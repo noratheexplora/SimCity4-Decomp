@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cFreshnessCOMDirector/COMDirectorFD53FF17.cpp placed at their original addresses (tools/check.py)
+S ??_GcCOMDirectorFD53FF17@@UAEPAXI@Z .text$00945636
+S _$E2 .text$00A7F60A
+S ??_7cCOMDirectorFD53FF17@@6BcIGZFrameworkHooks@@@ .rdata$00AD4790
+S ??_7cCOMDirectorFD53FF17@@6BcIGZCOMDllDirector@@@ .rdata$00AD47C0
+S ?sDirector@?1??GetCOMDirectorFD53FF17@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorFD53FF17@@A .bss$00B63448
+S ?$S1@?1??GetCOMDirectorFD53FF17@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B63494
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ

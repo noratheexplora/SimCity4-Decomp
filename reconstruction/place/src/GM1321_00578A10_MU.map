@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/GM1321_00578A10_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7B578_00578A10@@6BI578a_00578A10@@@ .rdata$00A9E2A8
+S ??_7Dis578_00578A10@@6BI578b_00578A10@@@ .rdata$00A9E380
+S ??_7Dis578_00578A10@@6BI578a_00578A10@@@ .rdata$00A9E390
+S ??_7Dis578_00578A10@@6B@ .rdata$00A9E3DC
+R ??_7B578_00578A10@@6BI578b_00578A10@@@

@@ -1,0 +1,9 @@
+# COMDATs of src/game/std/GM271_005F53C0_M.cpp placed at their original addresses (tools/check.py)
+S ??$fill@PAUWt271_005F53C0@@U1@@_STL@@YAXPAUWt271_005F53C0@@0ABU1@@Z .text$005F49E0
+S ??$__copy_backward@PAUWt271_005F53C0@@PAU1@H@_STL@@YAPAUWt271_005F53C0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$005F4A20
+S ?_M_fill_insert@?$vector@UWt271_005F53C0@@V?$allocator@UWt271_005F53C0@@@_STL@@@_STL@@QAEXPAUWt271_005F53C0@@IABU3@@Z .text$005F53C0
+K ?_M_fill_insert@?$vector@UWt271_005F53C0@@V?$allocator@UWt271_005F53C0@@@_STL@@@_STL@@QAEXPAUWt271_005F53C0@@IABU3@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_fill_n@PAUWt271_005F53C0@@IU1@@_STL@@YAPAUWt271_005F53C0@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUWt271_005F53C0@@PAU1@@_STL@@YAPAUWt271_005F53C0@@PAU1@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UWt271_005F53C0@@V?$allocator@UWt271_005F53C0@@@_STL@@@_STL@@IAEXPAUWt271_005F53C0@@ABU3@ABU__false_type@2@I_N@Z

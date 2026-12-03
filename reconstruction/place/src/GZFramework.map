@@ -1,0 +1,26 @@
+# COMDATs of src/o1/cGZFramework/GZFramework.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U32@@Z .text$0087985A
+S ?push_back@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZSystemService@@@@@Z .text$0090DBCD
+S ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@_STL@@QAEXXZ .text$009677E6
+S ?erase@?$list@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@2@U32@@Z .text$00968C53
+S ?insert@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U32@ABV?$cRZAutoRefCount@VcIGZSystemService@@@@@Z .text$0099D2C2
+S ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@PBVcIGZSystemService@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@0@U10@0ABQBVcIGZSystemService@@@Z .text$009D07A0
+S ??_C@_02DPKJAMEF@?$CFd?$AA@ .rdata$00A8281C
+S ??_C@_0BI@BFOKPGOO@GZFRAMEWORK_DEBUG_LEVEL?$AA@ .rdata$00AC2FB8
+S ??_C@_0BG@KNFPCNIM@Exception?5encountered?$AA@ .rdata$00AC2FD0
+S ??_C@_0BK@HPJAIBDN@?$DP?$DP?$DP?5Unknown?5exception?5?$DP?$DP?$DP?$AA@ .rdata$00AC2FE8
+S ??_C@_0CP@CCBJOHCH@cGZFrameWork?3?3AbortiveQuit?$CI?$CJ?3?5Ca@ .rdata$00AC3020
+S ??_C@_0BO@CEBNLNMH@cGZFrameWork?3?3AbortiveQuit?$CI?$CJ?6?$AA@ .rdata$00AC3050
+R ??0?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@PAVcIGZSystemService@@@Z
+R ??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
+R ??4?$cRZAutoRefCount@VcIGZSystemService@@@@QAEAAV0@PAVcIGZSystemService@@@Z
+R ??4?$cRZAutoRefCount@VcIGZOStream@@@@QAEAAV0@PAVcIGZOStream@@@Z
+R ??4?$cRZAutoRefCount@VcIGZIStream@@@@QAEAAV0@PAVcIGZIStream@@@Z
+R ??_G?$cRZAutoRefCount@VcIGZSystemService@@@@QAEPAXI@Z
+R ??1?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@QAE@XZ
+R ??$__find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@PBVcIGZSystemService@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@0@U10@0ABQBVcIGZSystemService@@ABUinput_iterator_tag@0@@Z
+R ?_M_create_node@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@IAEPAU?$_List_node@V?$cRZAutoRefCount@VcIGZSystemService@@@@@2@ABV?$cRZAutoRefCount@VcIGZSystemService@@@@@Z
+R ??_G?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@QAEPAXI@Z
+R ??$__find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@_STL@@PBVcIGZFrameworkHooks@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@0@U10@0ABQBVcIGZFrameworkHooks@@ABUinput_iterator_tag@0@@Z
+R ?_M_find@?$hashtable@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@ABI@Z
+R ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@_STL@@PBVcIGZFrameworkHooks@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@0@U10@0ABQBVcIGZFrameworkHooks@@@Z

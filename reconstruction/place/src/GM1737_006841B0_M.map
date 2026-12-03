@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSCResKeyTableEntryView/GM1737_006841B0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7IB684@@6B@ .rdata$00AAF8D0
+S ??_7View684@@6BCB684@@@ .rdata$00AAF8E8
+S ??_7View684@@6BIB684@@@ .rdata$00AAFB44
+S ??_7View684@@6BIA684@@@ .rdata$00AAFB58
+R ??_7IA684@@6B@

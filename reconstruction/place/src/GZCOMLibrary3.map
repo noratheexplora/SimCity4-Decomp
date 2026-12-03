@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cGZCOMLibrary/GZCOMLibrary3.cpp placed at their original addresses (tools/check.py)
+S ??0?$vector@GV?$allocator@G@_STL@@@_STL@@QAE@I@Z .text$0087B772
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_C@_0BG@EKANJBDB@GZDllGetGZCOMDirector?$AA@ .rdata$00AC3290
+S ??_C@_0EM@JFHPBADK@cGZCOMLibrary?3?3Load?3?5GZCOM?5Direc@ .rdata$00AC33C0
+S ??_C@_0EJ@NFNDEFAC@cGZCOMLibrary?3?3Load?3?5Failed?5to?5a@ .rdata$00AC3410
+S ??_C@_0ED@NONNPNNA@Failed?5to?5load?5the?5requested?5dll@ .rdata$00AC3460
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??$fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ??$__uninitialized_fill_n@PAGIG@_STL@@YAPAGPAGIABGABU__true_type@0@@Z
+R ??0?$_Vector_base@GV?$allocator@G@_STL@@@_STL@@QAE@IABV?$allocator@G@1@@Z
+R ??$uninitialized_fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

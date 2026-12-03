@@ -1,0 +1,20 @@
+00476900	87	dec/prmb_00476900.c	0.143	0.311	regalloc	F0102	src/game/_unsorted/GM38_004FB780_M.cpp
+0080E1D0	87	dec/prmb_0080E1D0.c	0.143	0.311	regalloc	F0102	src/game/_unsorted/GM38_0076B9F0_M.cpp
+004B6350	78	dec/prmb_004B6350.c	0.147	0.455	regalloc	F0342	src/game/cGZWinLuaScriptView/LuaDbg86_h.cpp
+00812A50	78	dec/prmb_00812A50.c	0.147	0.455	regalloc	F0342	src/game/cGZWinLuaScriptView/LuaDbg86_h.cpp
+005EFDB0	131	dec/prmb_005EFDB0.c	0.147	0.313	regalloc	F0416	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+005A4CC0	129	dec/prmb_005A4CC0.cpp	0.344	0.246	regalloc	F0416	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+006ADB20	95	dec/vc_006ADB20.cpp	0.148	0.259	regalloc	F0545	src/game/_unsorted/D38_Win991.cpp
+007BF530	87	dec/vc_007BF530.cpp	0.160	0.240	regalloc	F0545	src/game/cSC4WinCatalogView/F152_g79af.cpp
+00517150	54	dec/vc_00517150.cpp	0.149	0.489	regalloc	F0367	src/game/nSC4UI/GM24_0078E990_M.cpp
+00517190	54	dec/vc_00517190.cpp	0.149	0.489	regalloc	F0367	src/game/nSC4UI/GM24_0078E990_M.cpp
+00464760	62	dec/gx_00463C00_nm.c	0.158	0.579	regalloc	F0289	src/game/cSC4RegionalCity/GM257_004A8570_M.cpp
+004652F0	62	dec/gx_00463C00_nm.c	0.158	0.579	regalloc	F0289	src/game/_unsorted/GM181_00639040_M.cpp
+005C8800	48	dec/gx_005C3F60_nm.c	0.158	0.368	regalloc		src/o1/std/F153_stl.cpp
+005805C0	97	dec/gx_0057F310_nm.c	0.214	0.286			src/o1/std/F153_stl.cpp
+0079FB20	108	dec/vc_0079FB20.cpp	0.158	0.289	regalloc	F0217	src/game/std/GM213_006BDF10_M.cpp
+0079B640	108	dec/vc_0079B640.cpp	0.390	0.559		F0217	
+005BE370	100	dec/vc_005BE370.cpp	0.161	0.226	regalloc		src/game/cSC4BuildingSelectWinProc/GXM_00769750.CPP
+00547800	123	dec/prmb_00547800.c	0.186	0.559	regalloc		src/game/cSC4BuildingSelectWinProc/GXM_00769750.CPP
+005F41F0	64	dec/prmb_005F41F0.cpp	0.163	0.476	regalloc		src/game/std/GM10_00408A20_M.cpp
+007B6870	118	dec/gx_007B4B80_nm.c	0.208	0.292	regalloc		src/game/std/GM10_00408A20_M.cpp

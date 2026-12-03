@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM1313_00711DB0_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$vector@UG1313E_711DB0@@V?$allocator@UG1313E_711DB0@@@_STL@@@_STL@@QAEPAUG1313E_711DB0@@PAU3@0@Z .text$00710B40
+S ?_M_fill_assign@?$vector@UG1313E_711DB0@@V?$allocator@UG1313E_711DB0@@@_STL@@@_STL@@QAEXIABUG1313E_711DB0@@@Z .text$00711DB0
+K ?_M_fill_assign@?$vector@UG1313E_711DB0@@V?$allocator@UG1313E_711DB0@@@_STL@@@_STL@@QAEXIABUG1313E_711DB0@@@Z
+R ??$fill@PAUG1313E_711DB0@@U1@@_STL@@YAXPAUG1313E_711DB0@@0ABU1@@Z
+R ??$uninitialized_fill_n@PAUG1313E_711DB0@@IU1@@_STL@@YAPAUG1313E_711DB0@@PAU1@IABU1@@Z
+R ??0?$vector@UG1313E_711DB0@@V?$allocator@UG1313E_711DB0@@@_STL@@@_STL@@QAE@IABUG1313E_711DB0@@ABV?$allocator@UG1313E_711DB0@@@1@@Z

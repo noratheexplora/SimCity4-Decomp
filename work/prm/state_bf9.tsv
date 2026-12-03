@@ -1,0 +1,8 @@
+00800EC0	0	IMPROVED	13	3	local_copy,inline_temp,scope	regcopy:1
+0070E050	0	IMPROVED	16	5	local_copy,param_slot	pushpop:4,other:1,stack:1
+005E5620	0	IMPROVED	13	3	local_copy,inline_temp,scope	regcopy:1
+0079A430	0	IMPROVED	7	6	local_copy,neg_else_cont,scope,swap	stack:2,branch:1
+0079A430	1	SAME	6	6		other:2,pushpop:1,stack:1,branch:1,call:1
+005E5620	1	SAME	3	3		other:1,stack:1,const:1
+0070E050	1	SAME	5	5		stack:2,other:1
+00800EC0	1	SAME	3	3		other:1,stack:1,const:1

@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4AdvisorSafety/GM999_004166B0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BH@OALBDIG@g_health_strike_chance?$AA@ .rdata$00A824D4
+S ??_C@_0BH@NNAPJGHF@g_school_strike_chance?$AA@ .rdata$00A824EC
+S ??_C@_0BH@NKFAPOJF@g_police_strike_chance?$AA@ .rdata$00A82504
+S ??_C@_0P@POEIJPAG@g_arrest_count?$AA@ .rdata$00A8251C
+S ??_C@_0BH@MLKENOLF@g_crime_commited_count?$AA@ .rdata$00A8252C
+S ??_C@_0BB@HJICNNFG@g_criminal_count?$AA@ .rdata$00A82544
+S ??_C@_0P@ENMMCABN@g_inmate_count?$AA@ .rdata$00A82558
+S ??_C@_09NHLDPJPH@l_crime_h?$AA@ .rdata$00A82568
+S ??_C@_08PLPBIPAE@ga_crime?$AA@ .rdata$00A82574
+S ??_C@_0BB@JODCIAJA@l_flammability_h?$AA@ .rdata$00A82580
+S ??_C@_0N@HKAODPPF@g_population?$AA@ .rdata$00A82594
+S ??_C@_0BF@BCJKMFEK@g_fire_strike_chance?$AA@ .rdata$00A825A4
+R __real@41f0000000000000
+R __real@42c80000

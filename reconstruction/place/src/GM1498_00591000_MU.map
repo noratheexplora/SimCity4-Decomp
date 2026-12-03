@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4EffectsManager/GM1498_00591000_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@URef_591_00591000@@V?$allocator@URef_591_00591000@@@_STL@@@_STL@@IAEXPAURef_591_00591000@@ABU3@ABU__false_type@2@I_N@Z

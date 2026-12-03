@@ -1,0 +1,189 @@
+Counter({'renamed': 2, 'kept': 1})
+dec/gm1668_00761A00_m.cpp kept original (DIFF  00761A00  363 ?CreateShore@Ripple_00761A00@@QAEXABV?$d)
+dec/gm1668_00761A00_m.cpp:GM1668_00761A00_M.cpp
+== work/gx/q_d283.txt
+OK    gm1668_004E4F60_mu -> src/game/cSC4AudioAmbienceLayer/GM1668_004E4F60_MU.cpp (== 1 matched, 0 different)
+OK    gm1668_0078D520_mu -> src/game/nSC4UI/GM1668_0078D520_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+destatic: kept original dec/gm1667_004EFCC0_m.cpp (DIFF  004EFCC0  383 ?F@cAudH@@QAEXPAUMsg@@@Z)
+Counter({'kept': 8, 'renamed': 1})
+dec/gm1667_004CB140_m.cpp kept original (DIFF  004CB140  501 ?FUN_004cb140_004CB140@@YADPAURoot745_00)
+dec/gm1667_004D5C90_m.cpp kept original (DIFF  004D5C90  406 ?GetHeadlines_4D5_004D5C90@@YAXPAUIOcc_4)
+dec/gm1667_004D84B0_m.cpp kept original (DIFF  004D84B0  382 ?OnMouseMove@Tool_004D84B0@@QAEDHHH@Z)
+dec/gm1667_004EFCC0_m.cpp kept original (DIFF  004EFCC0  383 ?F@cAudH_004EFCC0@@QAEXPAUMsg_004EFCC0@@)
+dec/gm1667_00515290_m.cpp kept original (DIFF  00515290  363 ?F@S515_00515290@@QAEXPAUQ515_00515290@@)
+dec/gm1667_00557680_m.cpp kept original (C:\simcity4\try\gm1667_00557680_mu.cpp(582) : error C2039: ')
+dec/gm1667_005EEC00_m.cpp kept original (DIFF  005EEC00  467 ?Draw@Burnt_005EEC00@@QAEHPAUCtx_005EEC0)
+dec/gm1667_007751A0_m.cpp kept original (DIFF  007751A0  498 ?Setup@Pick_007751A0@@QAEXI@Z)
+dec/gm1667_004CB140_m.cpp:GM1667_004CB140_M.cpp
+dec/gm1667_004D5C90_m.cpp:GM1667_004D5C90_M.cpp
+dec/gm1667_004D84B0_m.cpp:GM1667_004D84B0_M.cpp
+dec/gm1667_004EFCC0_m.cpp:GM1667_004EFCC0_M.cpp
+dec/gm1667_00515290_m.cpp:GM1667_00515290_M.cpp
+dec/gm1667_00557680_m.cpp:GM1667_00557680_M.cpp
+dec/gm1667_005EEC00_m.cpp:GM1667_005EEC00_M.cpp
+dec/gm1667_007751A0_m.cpp:GM1667_007751A0_M.cpp
+== work/gx/q_d284.txt
+OK    gm1667_00433EB0_mu -> src/game/cSC4MySimDispatch/GM1667_00433EB0_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+destatic: kept original dec/gm1669_0077E440_m.cpp (DIFF  0077E440  270 ?on_shutdown@G991_Win@@QAEEH@Z)
+Counter({'kept': 9})
+dec/gm1669_0041A990_m.cpp kept original (DIFF  0041A990  258 ?Ctor@C41A_0041A990@@QAEPAU1@XZ)
+dec/gm1669_0043DFD0_m.cpp kept original (DIFF  0043DFD0  267 ?F@S43_0043DFD0@@QAEDPAUMsg43_0043DFD0@@)
+dec/gm1669_00470BC0_m.cpp kept original (DIFF  00470BC0  224 ??0cSC4Flame_00470BC0@@QAE@XZ)
+dec/gm1669_004E4490_m.cpp kept original (DIFF  004E4490  261 ?F@S4490_004E4490@@QAEDPAUQ4490_004E4490)
+dec/gm1669_00536560_m.cpp kept original (DIFF  00536560  235 ??0S_6560_00536560@@QAE@XZ)
+dec/gm1669_00662840_m.cpp kept original (DIFF  00662840  210 ?FUN_00662840@Tree66_00662840@@QAEPAUNod)
+dec/gm1669_00707680_k_m.cpp kept original (DIFF  00707680  449 ?Init@TractDev_00707680@@QAEDXZ)
+dec/gm1669_007103B0_m.cpp kept original (DIFF  007103B0  216 ?F@C17_007103B0@@QAEMHHH@Z)
+dec/gm1669_0077E440_m.cpp kept original (DIFF  0077E440  270 ?on_shutdown@G991_Win_0077E440@@QAEEH@Z)
+dec/gm1669_0041A990_m.cpp:GM1669_0041A990_M.cpp
+dec/gm1669_0043DFD0_m.cpp:GM1669_0043DFD0_M.cpp
+dec/gm1669_00470BC0_m.cpp:GM1669_00470BC0_M.cpp
+dec/gm1669_004E4490_m.cpp:GM1669_004E4490_M.cpp
+dec/gm1669_00536560_m.cpp:GM1669_00536560_M.cpp
+dec/gm1669_00662840_m.cpp:GM1669_00662840_M.cpp
+dec/gm1669_00707680_k_m.cpp:GM1669_00707680_K_M.cpp
+dec/gm1669_007103B0_m.cpp:GM1669_007103B0_M.cpp
+dec/gm1669_0077E440_m.cpp:GM1669_0077E440_M.cpp
+== work/gx/q_d285.txt
+CMP-IDENTICAL
+Counter({'renamed': 2, 'kept': 2})
+dec/gm1670_005D7F00_m.cpp kept original (DIFF  005D7F00  279 ?Get@Cache981k_005D7F00@@QAEHPAUTex981k_)
+dec/gm1670_007F1320_m.cpp kept original (DIFF  007F1320  785 ?FUN_007f1320@Win@@QAEDXZ)
+dec/gm1670_005D7F00_m.cpp:GM1670_005D7F00_M.cpp
+dec/gm1670_007F1320_m.cpp:GM1670_007F1320_M.cpp
+== work/gx/q_d286.txt
+OK    gm1670_00545F20_mu -> src/game/cSC4Pedestrian/GM1670_00545F20_MU.cpp (== 1 matched, 0 different)
+OK    gm1670_005A10B0_mu -> src/game/anonymous_namespace/GM1670_005A10B0_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'kept': 8, 'renamed': 1})
+dec/gm1671_004852A0_m.cpp kept original (DIFF  004852A0  238 ?Save@cSC4WinLotConfigurationEditor_0048)
+dec/gm1671_00494A30_m.cpp kept original (DIFF  00494A30  237 ?DoOccupantChanged@MM20_00494A30@@QAEXPA)
+dec/gm1671_004B2D10_m.cpp kept original (DIFF  004B2D10  204 ?F@TS_004B2D10_004B2D10@@QAE_NHPAUO_004B)
+dec/gm1671_005FC9B0_m.cpp kept original (DIFF  005FC9B0  185 ?G195_005FC9B0_005FC9B0@@YA_NPAUG195L_00)
+dec/gm1671_006155C0_m.cpp kept original (DIFF  006155C0  264 ?Ins@Tbl_6155C0_006155C0@@QAEPAUR_6155C0)
+dec/gm1671_00679450_m.cpp kept original (DIFF  00679450  206 ?Parse@G232_00679450_00679450@@QAEXPBD@Z)
+dec/gm1671_00697B80_m.cpp kept original (DIFF  00697B80  183 ?FUN_00697b80_00697B80@@YGIPAI0@Z)
+dec/gm1671_006AD430_m.cpp kept original (DIFF  006AD430  276 ?Calc@Sim_6ad_006AD430@@QAEXPAMPAUObj_6a)
+dec/gm1671_004852A0_m.cpp:GM1671_004852A0_M.cpp
+dec/gm1671_00494A30_m.cpp:GM1671_00494A30_M.cpp
+dec/gm1671_004B2D10_m.cpp:GM1671_004B2D10_M.cpp
+dec/gm1671_005FC9B0_m.cpp:GM1671_005FC9B0_M.cpp
+dec/gm1671_006155C0_m.cpp:GM1671_006155C0_M.cpp
+dec/gm1671_00679450_m.cpp:GM1671_00679450_M.cpp
+dec/gm1671_00697B80_m.cpp:GM1671_00697B80_M.cpp
+dec/gm1671_006AD430_m.cpp:GM1671_006AD430_M.cpp
+== work/gx/q_d287.txt
+OK    gm1671_004D3880_mu -> src/game/cSC4ViewInputControlQuery/GM1671_004D3880_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+debss: kept original dec/mb_00632D50_m.cpp
+Counter({'kept': 15, 'renamed': 5})
+dec/mb_0041B080_m.cpp kept original (C:\simcity4\try\mb_0041B080_mu.cpp(717) : error C2039: 's19')
+dec/mb_00431F70_m.cpp kept original (TAKEN 00431F70  109 ?Untrack@X1319l_00431F70@@QAE_NXZ (a lib)
+dec/mb_00433EB0_m.cpp kept original (TAKEN 00433EB0  458 ?Init@Disp_00433EB0@@QAEDXZ (a library o)
+dec/mb_004D3880_m.cpp kept original (TAKEN 004D3880  190 ?SetOrGetResidentialBuildingCommute_004D)
+dec/mb_004E4F60_m.cpp kept original (TAKEN 004E4F60  311 ?Fn_004E4F60@G230S_X_004E4F60@@QAEXXZ (a)
+dec/mb_004F6140_m.cpp kept original (TAKEN 004F6140  237 ??0C6_004F6140@@QAE@XZ (a library or ano)
+dec/mb_00545F20_m.cpp kept original (TAKEN 00545F20  254 ?ctor@Ped_545_00545F20@@QAEPAU1@HUV3_545)
+dec/mb_00552B80_m.cpp kept original (TAKEN 00552B80   80 ?StopEffect@M552_00552B80@@QAEDPAUD552_0)
+dec/mb_005945B0_m.cpp kept original (C:\simcity4\try\mb_005945B0_mu.cpp(817) : error C2039: 's4' )
+dec/mb_005A10B0_m.cpp kept original (TAKEN 005A10B0  354 ?FUN_005a10b0_005A10B0@@YGXPAUArgs_005A1)
+dec/mb_005DBF30_m.cpp kept original (TAKEN 005DBF30  108 ?FUN_005dbf30_005DBF30@@YAIPAUS5db_005DB)
+dec/mb_00612690_m.cpp kept original (TAKEN 00612690  232 ?FUN_00612690_00612690@@YGXHH@Z (a libra)
+dec/mb_00632D50_m.cpp kept original (TAKEN 00632D50  414 ?FUN_00632d50_00632D50@@YIPAIPAIH0@Z (a )
+dec/mb_00733F30_m.cpp kept original (TAKEN 00733F30  108 ?M@G110_00733F30_00733F30@@QAEXHHHH@Z (a)
+dec/mb_0078D520_m.cpp kept original (TAKEN 0078D520  328 ?InterpolateRampToPalette_0078D520@@YAXP)
+== work/gx/q_mb2_1124.txt
+FAIL  mb_0048EB50_mu: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_0053BAA0_mu: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_005945B0_m: range 00A9F339+1 overlaps or leaves its section
+FAIL  mb_005EDC60_mu: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_007D5030_mu: range 00B4E314+1 overlaps or leaves its section
+CMP-IDENTICAL
+Counter({'renamed': 1})
+== work/gx/q_lw_1124.txt
+OK    lw_004209D0_22_mu -> src/game/cSC4AdvisorUIImageWinProc/LW_004209D0_22_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'kept': 4, 'renamed': 1})
+dec/gm1672_005179C0_m.cpp kept original (DIFF  005179C0  201 ?Get@G193_005179C0_005179C0@@QAE_NMMIPAU)
+dec/gm1672_005921B0_m.cpp kept original (DIFF  005921B0  236 ?Activate@EM59_005921B0@@QAEXXZ)
+dec/gm1672_0067C060_m.cpp kept original (DIFF  0067C060  230 ?G201Parse_0067C060_0067C060@@YA?AUG201V)
+dec/gm1672_006F9390_m.cpp kept original (DIFF  006F9390  205 ?G221F_006F9390_006F9390@@YG?AUG221P_006)
+dec/gm1672_005179C0_m.cpp:GM1672_005179C0_M.cpp
+dec/gm1672_005921B0_m.cpp:GM1672_005921B0_M.cpp
+dec/gm1672_0067C060_m.cpp:GM1672_0067C060_M.cpp
+dec/gm1672_006F9390_m.cpp:GM1672_006F9390_M.cpp
+== work/gx/q_d288.txt
+FAIL  gm1672_007D5030_mu: range 00B4E314+1 overlaps or leaves its section
+CMP-IDENTICAL
+Counter({'kept': 3, 'renamed': 1})
+dec/gm1673_0091A497_m.cpp kept original (C:\simcity4\try\gm1673_0091A497_mu.cpp(151) : error C3861: ')
+dec/gm1673_0097BC17_m.cpp kept original (DIFF  0097BC17  571 ?OpenRecordInternal@cDirFiles_0097BC17@@)
+dec/gm1673_009AEB66_m.cpp kept original (DIFF  009AEB66  337 ?f9AEB66@Grid_009AEB66@@QAE_NHHPAXH@Z)
+dec/gm1673_0091A497_m.cpp:GM1673_0091A497_M.cpp
+dec/gm1673_0097BC17_m.cpp:GM1673_0097BC17_M.cpp
+dec/gm1673_009AEB66_m.cpp:GM1673_009AEB66_M.cpp
+== work/gx/q_d289.txt
+OK    gm1673_00972233_mu -> src/o1/cGZDBSegmentPackedFile/GM1673_00972233_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'renamed': 41})
+dec/sg_vtd_0059F3B0_mu.cpp:SG_VTD_0059F3B0_MU.cpp
+dec/sg_vtd_0059F3D0_mu.cpp:SG_VTD_0059F3D0_MU.cpp
+dec/sg_vtd_005F1B10_mu.cpp:SG_VTD_005F1B10_MU.cpp
+== work/gx/q_gen_1124.txt
+OK    sg_vtd_0059F3B0_mu -> src/game/anonymous_namespace/SG_VTD_0059F3B0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F3C0_mu -> src/game/anonymous_namespace/SG_VTD_0059F3C0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F3D0_mu -> src/game/anonymous_namespace/SG_VTD_0059F3D0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F410_mu -> src/game/anonymous_namespace/SG_VTD_0059F410_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F420_mu -> src/game/anonymous_namespace/SG_VTD_0059F420_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F460_mu -> src/game/anonymous_namespace/SG_VTD_0059F460_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F470_mu -> src/game/anonymous_namespace/SG_VTD_0059F470_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F490_mu -> src/game/anonymous_namespace/SG_VTD_0059F490_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_0059F4A0_mu -> src/game/anonymous_namespace/SG_VTD_0059F4A0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005D0550_mu -> src/game/cSC4ConstructionOccupant/SG_VTD_005D0550_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005EFA00_mu -> src/game/_unsorted/SG_VTD_005EFA00_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F1B10_mu -> src/game/cSC4PylonOccupant/SG_VTD_005F1B10_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5A00_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5A00_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5A40_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5A40_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5A50_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5A50_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5A90_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5A90_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5AE0_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5AE0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5B30_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5B30_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5B80_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5B80_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_005F5C20_mu -> src/game/cSC4SignpostOccupant/SG_VTD_005F5C20_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_00678A00_mu -> src/game/nSCRes/SG_VTD_00678A00_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_00678A10_mu -> src/game/nSCRes/SG_VTD_00678A10_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_00678A20_mu -> src/game/nSCRes/SG_VTD_00678A20_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_00678A80_mu -> src/game/nSCRes/SG_VTD_00678A80_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_00678A90_mu -> src/game/nSCRes/SG_VTD_00678A90_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007E4F50_mu -> src/game/_unsorted/SG_VTD_007E4F50_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007E4F60_mu -> src/game/_unsorted/SG_VTD_007E4F60_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007E4F70_mu -> src/game/_unsorted/SG_VTD_007E4F70_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007E4FC0_mu -> src/game/_unsorted/SG_VTD_007E4FC0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007E4FD0_mu -> src/game/_unsorted/SG_VTD_007E4FD0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007FE090_mu -> src/game/cS3DModelInstanceAnimatedSprite/SG_VTD_007FE090_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007FE0F0_mu -> src/game/cS3DModelInstanceAnimatedSprite/SG_VTD_007FE0F0_MU.cpp (== 1 matched, 0 different)
+OK    sg_vtd_007FE190_mu -> src/game/cS3DModelInstanceAnimatedSprite/SG_VTD_007FE190_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_004202E0_mu -> src/game/cSC4AdvisorUIImageWinProc/SG_ADJ_004202E0_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_006FEAC0_mu -> src/game/cSC4ResidentialSimulator/SG_ADJ_006FEAC0_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_00664690_mu -> src/game/_unsorted/SG_ADJ_00664690_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_006646A0_mu -> src/game/_unsorted/SG_ADJ_006646A0_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_006646B0_mu -> src/game/_unsorted/SG_ADJ_006646B0_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_008007F0_mu -> src/game/_unsorted/SG_ADJ_008007F0_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_00800800_mu -> src/game/_unsorted/SG_ADJ_00800800_MU.cpp (== 1 matched, 0 different)
+OK    sg_adj_00806220_mu -> src/game/_unsorted/SG_ADJ_00806220_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'renamed': 2})
+== work/gx/q_co_1124.txt
+OK    co_007E9900_55_mu -> src/game/cSC4View3DWin/CO_007E9900_55_MU.cpp (== 1 matched, 0 different)
+OK    co_00692210_lit3_mu -> src/game/cSC4BudgetSimulator/CO_00692210_LIT3_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

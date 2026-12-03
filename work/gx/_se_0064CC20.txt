@@ -1,0 +1,35 @@
+--- 0064CC20 full-line diff
+== strict: size 537
+(semantic view: 14 register/stack-slot-only hunks hidden, 30 register-only lines removed i
+@@ 0064CCE3
+  push   ecx
++ mov    dword ptr [eax], 0
+@@ 0064CCE8
+  mov    ecx, R
++ mov    dword ptr [esp + 4], R
++ call   R
++ lea    edx, [esp]
+@@ 0064CCED
+  mov    dword ptr [eax], 0
+- mov    dword ptr [esp + 0xc], R
+- call   R
+- lea    edx, [esp + 8]
+@@ 0064CD06
+  ~ 2 register-only lines removed
+  mov    ecx, R
+- mov    dword ptr [eax], 0
+@@ 0064CD38
+  mov    dword ptr [eax], 0
+- mov    edx, dword ptr [R]
++ mov    edx, dword ptr [4]
+@@ 0064CD65
+  lea    edx, [ecx + 0x14]
+- mov    dword ptr [R], edx
++ mov    dword ptr [4], edx
+@@ 0064CE8C
+  push   esi
+- call   dword ptr [edx + 0x1c]
++ call   dword ptr [edx + 0x20]
+hint: stack slot: 3 line(s) -4 bytes from yours, e.g. `lea    eax, [esp + 0xc]` vs yours `lea    eax, [esp + 0x10]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: stack slot: 2 line(s) +8 bytes from yours, e.g. `mov    dword ptr [esp + 0xc], R` vs yours `mov    dword ptr [esp + 4], R`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: vtable slot: 1 call(s) where the original uses offset -4 bytes (-1 slots) from yours, e.g. `call   dword ptr [edx + 0x1c]` vs yours `call   dword ptr [edx + 0x20]`: the dummy-virtual struct before that method is too long

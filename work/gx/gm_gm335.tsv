@@ -1,0 +1,20 @@
+00683E20	86	dec/vc_00683E20.cpp	0.209	0.302	regalloc		src/o1/cPairF83/D38_PairF83.cpp
+00793F30	78	dec/vc_00793F30.cpp	0.220	0.317	regalloc		src/o1/cPairF83/D38_PairF83.cpp
+0067CC50	69	dec/prmb_0067CC50.c	0.200	0.316	regalloc	F0514	src/o1/cGZWinIMEServer/D37_WinCIme.cpp
+005BAD00	71	dec/prmb_005BAD00.c	0.233	0.267	regalloc		src/o1/cHtmlContainer/HtmlContainer.cpp
+007FB070	80	dec/prmb_007FB070.cpp	0.233	0.433	regalloc		src/game/_unsorted/GM140_007FB3B0_M.cpp
+00509440	81	dec/vc_00509440.cpp	0.260	0.342			src/game/cSC4LocalGridHelper/GM72_005FB2A0_M.cpp
+005B0AF0	83	dec/d27_5AF940_nm.cpp	0.273	0.662			src/game/_unsorted/GM281_005F31D0_M.cpp
+0050E390	88	dec/gx_00509C40_nm.c	0.231	0.569			src/game/cSC4ViewInputControl/GXM_005FB070.CPP
+0055FA90	90	dec/vc_0055FA90.cpp	0.263	0.342			src/game/_unsorted/GM54_00473240_M.cpp
+00733FA0	92	dec/gm122_00733FA0.cpp	0.250	0.356	regalloc		src/o1/cGZWinMsgBox/GZWinMsgBox.cpp
+0053CEC0	101	dec/gx_005348C0_nm.c	0.256	0.442	regalloc		src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+0086BBE0	101	dec/gx_008688A0_nm.c	0.256	0.721			src/game/cSC4FireTruck/GM80_00532D30_M.cpp
+0082BBF0	106	dec/prmb_0082BBF0.c	0.263	0.298	regalloc		src/o1/cRZLanguageManager/RZLanguageManager.cpp
+0069F550	118	dec/d27_0069A210_nm.cpp	0.267	0.624	regalloc		src/game/cSC4AutomataScriptSystem/GM246_00521620_M.cpp
+005FDFD0	149	dec/vc_005FDFD0.cpp	0.269	0.442	regalloc		src/o1/cGZPersistASCIIWriter/GZPersistASCIIWriter.cpp
+0067CB20	150	dec/gm280_0067CB20.cpp	0.232	0.679	regalloc		src/game/std/GM268_00442880_M.cpp
+00424F30	168	dec/vc_00424F30.cpp	0.254	0.568	regalloc		src/game/cSC4AutomataManager/GM159_00506D50_M.cpp
+007C0120	170	dec/gx_007BF490_nm.c	0.228	0.228	regalloc		src/o1/cPropMapKeyed3B/D38_PropMap.cpp
+0067A250	201	dec/prmb_0067A250.c	0.244	0.496	regalloc	F0510	src/game/cSC4NetworkTypeInfo/GM219_0063FAF0_M.cpp
+007C6EC0	274	dec/prmb_007C6EC0.cpp	0.237	0.520	regalloc		src/game/_unsorted/GM198_00802C00_M.cpp

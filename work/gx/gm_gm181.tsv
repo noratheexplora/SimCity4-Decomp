@@ -1,0 +1,31 @@
+va	size	file	strict	rel	mac_name	mac_addr
+004D7950	328	dec/d26_004C90A0_nm.cpp	140	0.534	cSC4ViewInputControlSignLabelDemolish::SetSelection	0049350c
+004ED750	325	dec/d26_004EAD30_nm.cpp	160	0.615	cSC4AudioSemManager::Shutdown	00300cd6
+006F56F0	339	dec/d28_006F2270_nm.cpp	169	0.668	cSC4ProtectionSimulator::ProtectionShutdown	0007bedc
+006493B0	1068	dec/d27_00648040_nm.cpp	185	0.253	cSC4PowerPoleOccupant::EvaluateBezier	osc
+0068DEC0	1145	dec/d27_00685D30_nm.cpp	278	0.345	cSC4AuraSimulator::Shutdown	osc
+00509920	33	dec/d26_00509070_nm.cpp	11	0.524		
+00639040	34	dec/d27_006384E0_nm.cpp	11	0.314		
+00683B60	34	dec/d27_00680BB0_nm.cpp	11	0.314		
+005E3A90	35	dec/d27_005E01A0_nm.cpp	11	0.379		
+005819A0	49	dec/d26_005812C0_nm.cpp	11	0.297		
+0063C070	53	dec/d27_006384E0_nm.cpp	11	0.224		
+0082BAB0	59	dec/d28_0082ABF0_nm.cpp	11	0.169		
+0050C660	62	dec/d26_0050BD40_nm.cpp	11	0.208		
+00762360	65	dec/d28_007605B0_nm.cpp	11	0.186		
+00797E10	65	dec/d28_007940E0_nm.cpp	11	0.224		
+0059FA00	67	dec/d27_59F890_nm.cpp	11	0.164		
+00827ED0	87	dec/d28_008243B8_nm.cpp	11	0.164		
+008281E0	97	dec/d28_008243B8_nm.cpp	11	0.151		
+004BE130	24	dec/d26_004BDE30_nm.cpp	12	0.600		
+00777CC0	28	dec/d28_0076FCE0_nm.cpp	12	0.429		
+006337B0	42	dec/d27_0062C8C0_nm.cpp	12	0.353		
+00695CA0	42	dec/d27_00695770_nm.cpp	12	0.353		
+00812050	44	dec/d28_00811F00_nm.cpp	12	0.333		
+00621150	47	dec/d27_0061E860_nm.cpp	12	0.300		
+00621550	47	dec/d27_0061E860_nm.cpp	12	0.300		
+004618A0	57	dec/d26_0045F670_nm.cpp	12	0.214		
+0046FE80	59	dec/d26_0046F8D0_nm.cpp	12	0.250		
+0063C0B0	59	dec/d27_006384E0_nm.cpp	12	0.250		
+00683FF0	62	dec/d27_00680BB0_nm.cpp	12	0.231		
+00734860	75	dec/d28_0072D440_nm.cpp	12	0.214		

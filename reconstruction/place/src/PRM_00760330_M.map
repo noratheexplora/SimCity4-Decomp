@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSTEWaterRipple/PRM_00760330_M.cpp placed at their original addresses (tools/check.py)
+S __real@3e4ccccd .rdata$00AB45F8
+S __real@40000000 .data$00B0D7B8
+L __real@40000000

@@ -1,0 +1,20 @@
+00670180	383	dec/gx_0066EC00_nm.c	0.355	0.592		F0512	
+00670790	419	dec/gx_0066EC00_nm.c	0.433	0.622		F0512	src/game/_unsorted/GM279_00670010_M.cpp
+005780A0	180	dec/vc_005780A0.cpp	0.278	0.625			src/game/_unsorted/GM167_004A9970_M.cpp
+004C5620	110	dec/gx_004C3EE0_nm.c	0.288	0.552			src/game/cSC4WinCalloutBox/GM120_00798380_M.cpp
+0078EA50	110	dec/d28_0078CF80_nm.cpp	0.290	0.484			src/game/cSC4DispatchVehicleView/GM183_0046D0F0_M.cpp
+008206D0	140	dec/gxr2_00820540_nm.c	0.291	0.519			src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+006835F0	73	dec/d27_00680BB0_nm.cpp	0.292	0.785			src/game/std/GM252_0061C340_M.CPP
+00806290	494	dec/d28_00805390_nm.cpp	0.292	0.655			src/game/std/GM267_0073E7E0_M.cpp
+0076CCC0	164	dec/d28_0076A4F0_nm.cpp	0.295	0.655		F0596	src/game/_unsorted/GM188_004789F0_M.cpp
+007B3290	101	dec/d28_007B0BB0_nm.cpp	0.301	0.657		F0071	src/game/std/GM251_00586B00_M.cpp
+0047C1A0	69	dec/d26_0047C1A0_nm.cpp	0.321	0.607			src/game/std/SGLJitHashMap.cpp
+004C40B0	76	dec/d26_004BDE30_nm.cpp	0.322	0.559			src/game/_unsorted/M26_00458960.cpp
+004C3FD0	223	dec/vc_004C3FD0.cpp	0.323	0.662			src/game/cSC4ViewInputControlQuery/GM222_004C8A60_M.cpp
+0063FBF0	212	dec/gx_0063D3E0_nm.c	0.329	0.665		F0087	src/game/std/GM242_00705B80_M.cpp
+005AB3F0	197	dec/d27_5AB2F0_nm.cpp	0.330	0.697			src/game/cSC4PropOccupantTerrainDecal/GM192_005ED710_M.cpp
+00678650	298	dec/gx_00676F00_nm.c	0.338	0.723			src/game/_unsorted/GM282_005E86D0_M.cpp
+0078E9E0	104	dec/gx_0078D140_nm.c	0.341	0.576			src/game/std/F167_inc.cpp
+00505CA0	146	dec/gx_00505B50_nm.c	0.342	0.973			src/game/nSGLDX7/DX7Misc2.cpp
+00825C90	68	dec/d28_008243B8_nm.cpp	0.344	0.541			src/game/_unsorted/DX7PixelTables.cpp
+0049BD40	136	dec/d26_004974C0_nm.cpp	0.350	0.800			src/game/_unsorted/GM167_0053DC50_M.cpp

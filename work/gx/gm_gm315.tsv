@@ -1,0 +1,18 @@
+006FE720	276	dec/prmb_006FE720.c	0.107	0.219	regalloc	F0200	src/game/std/Gfx930.cpp
+0051A160	276	dec/prmb_0051A160.c	0.111	0.250	regalloc	F0200	src/game/cSC4ConfigRuleManager/GM243_007D0A50_M.cpp
+0075B340	276	dec/prmb_0075B340.c	0.111	0.250	regalloc	F0200	src/game/cSC4ConfigRuleManager/GM243_007D0A50_M.cpp
+00508D00	101	dec/vc_00508D00.cpp	0.108	0.351	regalloc	F0196	src/game/_unsorted/GM145_005D1BC0_M.cpp
+0054A950	101	dec/vc_0054A950.cpp	0.108	0.351	regalloc	F0196	src/game/_unsorted/GM145_005D1BC0_M.cpp
+0054A9C0	101	dec/vc_0054A9C0.cpp	0.108	0.351	regalloc	F0196	src/game/_unsorted/GM145_005D1BC0_M.cpp
+007D0EB0	285	dec/prmb_007D0EB0.c	0.117	0.399	regalloc	F0164	src/game/cSC4GraphsViewWinProc/GM239_0076CEB0_M.cpp
+005A8C30	268	dec/prmb_005A8C30.c	0.167	0.572	regalloc	F0164	src/game/std/GM267_006BBC10_M.cpp
+0042FC00	290	dec/prmb_0042FC00.cpp	0.224	0.605	regalloc	F0164	src/game/std/DX7TexTable.cpp
+004BA7D0	148	dec/gx_004B7E00_nm.c	0.122	0.195	regalloc		src/game/_unsorted/D40_LuaCtor.cpp
+005206B0	200	dec/gx_0051CBF0_nm.c	0.145	0.258	regalloc		src/game/_unsorted/D40_LuaCtor.cpp
+007E4DE9	344	dec/prmb_007E4DE9.c	0.163	0.234	regalloc		src/game/_unsorted/D40_LuaCtor.cpp
+007DCC90	93	dec/vc_007DCC90.cpp	0.125	0.156	regalloc	F0206	src/game/cSC4WinCatalogView/F152_g79af.cpp
+00580EB0	85	dec/vc_00580EB0.cpp	0.133	0.167	regalloc	F0206	src/game/cSC4WinCatalogView/F152_g79af.cpp
+00583FF0	94	dec/vc_00583FF0.cpp	0.133	0.167	regalloc	F0206	src/game/cSC4WinCatalogView/F152_g79af.cpp
+0082B780	75	dec/prmb_0082B780.c	0.128	0.263	regalloc	F0234	src/o1/std/GZWinGridSTL.cpp
+007A9770	83	dec/gx_007A8E30_nm.c	0.143	0.257	regalloc	F0234	src/o1/cRZSystemService/RZSystemService2.cpp
+007BF5E0	106	dec/gx_007BF490_nm.c	0.143	0.238	regalloc	F0234	src/game/cSC4WinCatalogView/F152_g79af.cpp

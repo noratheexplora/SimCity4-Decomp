@@ -1,0 +1,33 @@
+# COMDATs of src/o1/cGZWinF2/GZWinF2_126.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinF2@@W3AE_NIPAPAX@Z .text$009D2D71
+S ??_EcGZWinF2@@W3AEPAXI@Z .text$009D2D81
+S ?Release@cGZWinF2@@W3AEIXZ .text$009D2D89
+S ??_7cIGZUnknown@@6B@ .rdata$00AE2EF0
+L ??_7cIGZUnknown@@6B@
+S ??_7cGZWinF2@@6BcGZWin@@@ .rdata$00AE2FE0
+S ??_7cGZWinF2@@6BcIGZWinF2@@@ .rdata$00AE3240
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ?erase@?$list@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAUcItemF2@@U?$_Nonconst_traits@PAUcItemF2@@@_STL@@@2@U32@@Z
+R ?splice@?$list@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAEXU?$_List_iterator@PAUcItemF2@@U?$_Nonconst_traits@PAUcItemF2@@@_STL@@@2@AAV12@0@Z
+R ?erase@?$vector@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAEPAPAUcItemF2@@PAPAU3@@Z
+R ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@@Z
+R ?erase@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@2@@Z
+R ?_M_create_node@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@Z
+R ??$find@U?$_List_iterator@PAUcItemF2@@U?$_Nonconst_traits@PAUcItemF2@@@_STL@@@_STL@@PAUcItemF2@@@_STL@@YA?AU?$_List_iterator@PAUcItemF2@@U?$_Nonconst_traits@PAUcItemF2@@@_STL@@@0@U10@0ABQAUcItemF2@@@Z
+R ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@0@Z
+R ??0?$_List_base@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAE@ABV?$allocator@PAUcItemF2@@@1@@Z
+R ??1?$_List_base@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAE@XZ
+R ?insert@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
+R ?clear@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@QAEXXZ
+R ?push_back@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXABH@Z
+R ??1?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?erase@?$vector@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAEPAPAUcItemF2@@PAPAU3@0@Z
+R ??0?$map@HPAUcItemF2@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@3@@_STL@@QAE@XZ
+R ?AddRef@cGZWinF2@@W3AEIXZ
+R ?push_back@?$vector@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAEXABQAUcItemF2@@@Z
+R ??_GcGZWinF2@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4WinRegionClouds/GM1522_007A9B90_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4WinRegionClouds_007A9B90@@6B@ .rdata$00AB88C0
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ?clear@?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ??1?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
+R ??1?$list@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
+R ??_GcSC4WinRegionClouds_007A9B90@@UAEPAXI@Z

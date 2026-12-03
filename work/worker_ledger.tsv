@@ -1,0 +1,2250 @@
+# prefix	model	tokens	tool_uses	target  (Sonnet baseline: single-run workers from 24-26 Oct)
+f50	sonnet	322245	110	0x9D wm2
+f51	sonnet	288606	145	0x8A
+f52	sonnet	397741	142	0x9A
+f53	sonnet	380550	145	0x9D
+f54	sonnet	363556	136	0x8D
+f55	sonnet	295142	114	0x90
+f56	sonnet	420312	155	0x8F
+f57	sonnet	368365	135	0x96
+f58	sonnet	440962	166	0x94
+f59	sonnet	454973	151	0x97
+f60	sonnet	427136	151	0x98
+f61	sonnet	362381	133	0x88
+f68	sonnet	331949	130	0x99
+f70	sonnet	350851	127	0x9C
+f71	sonnet	350232	123	0x92
+f72	sonnet	339405	122	0x94C
+f73	sonnet	370006	139	0x97C
+f74	sonnet	509359	188	0x9B
+f75	sonnet	350240	150	0x99b
+f76	sonnet	589559	144	0x9CC
+f77	sonnet	299891	111	0x8E
+f78	sonnet	492455	152	0x921
+f84	sonnet	487121	106	0x9C0
+f85	sonnet	390407	112	0x97mgr
+f86	sonnet	419339	140	0x8B
+f87	sonnet	465258	199	0x91
+f88	sonnet	368492	107	0x9Bpie
+f89	sonnet	354522	141	0x92b
+f91	sonnet	449105	143	0x87
+f94	sonnet	328436	124	0x9B leftovers
+f92	sonnet	379704	163	0x8C/8B
+f93	sonnet	382763	152	0x95
+f90	sonnet	433412	135	0x90 2nd
+f95	sonnet	342273	162	0x91 leftovers
+h1	haiku	182163	77	0x98B-0x98F
+h2	haiku	263723	0	0x93
+f96	sonnet	294297	0	0x87
+h6	haiku	228756	0	0x89
+h5	haiku	262046	0	0x9D
+h3	haiku	267821	0	0x8D-rejected-asm
+h4	haiku	198575	0	Lua-statics-none-left
+f97	sonnet	351663	0	0x9A
+f98	sonnet	185305	0	0x98B-retry
+h7	haiku	235399	77	0x8F9
+h8	haiku	232591	76	0x9A-grid
+h9	haiku	150972	56	0x96
+h10	haiku	122871	32	0x8D-C++
+h12	haiku	140734	46	0x94
+h11	haiku	236055	71	0x9D-leftovers
+f99	sonnet	394035	155	0x93-retry
+h13	haiku	202909	70	0x97-leftovers
+f100	sonnet	312012	113	0x96-dumps
+f103	sonnet	285262	112	0x9A-fb
+f101	sonnet	396131	162	0x94
+f104	sonnet	352488	134	0x97-leftovers
+f102	sonnet	0	0	0x98-MI-class
+f102	sonnet	457767	142	0x98-MI-class
+f105	sonnet	0	0	dumps-not-integrable
+f105	sonnet	377293	118	dumps-not-integrable
+f107	sonnet	291784	134	0x94-big
+f110	sonnet	387151	134	0x97-rest
+f108	sonnet	412664	137	T2K
+f112	sonnet	0	0	0x8A
+f112	sonnet	242962	104	0x8A
+f109	sonnet	444365	176	0x90-3rd
+f111	sonnet	332282	136	0x98-DD
+f117	sonnet	155625	0	0x90-pool
+f113	sonnet	331321	0	0x94-props
+f115	sonnet	286826	0	DBPF
+f114	sonnet	244805	0	T2K-giants
+f116	sonnet	253756	0	0x8D
+f118	sonnet	368780	74	0x98-canvas
+f121	sonnet	289971	114	0x9A
+f119	sonnet	352628	115	DBPF-rest
+f120	sonnet	472504	169	0x9D
+f122	sonnet	0	0	0x8D-radio
+f122	sonnet	490090	160	0x8D-radio
+f123	sonnet	289720	133	0x880000
+f124	sonnet	407664	148	0x930000
+f125	sonnet	451561	156	0x96D800
+f126	sonnet	370789	141	0x9D0000
+f128	sonnet	274242	113	0x900000
+f129	sonnet	307244	138	0x960000
+f130	sonnet	400776	145	0x9A0000
+f127	sonnet	436787	192	0x8D0000
+f131	sonnet	415729	0	0x890000
+f132	sonnet	333491	0	0x8A1A4A
+f133	sonnet	303219	0	0x950000
+f134	sonnet	209060	0	0x990000
+f135	sonnet	249124	0	0x970000
+f136	sonnet	293220	103	0x8D0000
+f139	sonnet	457114	147	0x980000
+f137	sonnet	341279	103	0x95BAD7
+f138	sonnet	417526	155	0x940000
+f140	sonnet	400956	159	0x9B0000
+f141	sonnet	371856	172	0x9C0000
+f142	sonnet	405963	156	0x870000
+f144	sonnet	187764	81	0x8E0000
+f143	sonnet	364351	130	0x880000
+f146	sonnet	403343	140	0x930000
+f147	sonnet	450311	131	0x9D0000
+f145	sonnet	406798	163	0x8F0000
+f148	sonnet	441488	150	0x95E6F0
+f149	sonnet	350025	122	0x969000
+f150	sonnet	372008	0	0x900000
+f153	sonnet	125038	0	0x910000
+f151	sonnet	342999	0	0x870000-STL
+f152	sonnet	372062	0	0x9D-GZWin
+f154	sonnet	323704	0	0x963688
+f149b	sonnet	401604	0	0x96CD17
+f156	sonnet	363842	103	0x8A8A8C
+f159	sonnet	344721	126	0x893E00
+f155	sonnet	390699	152	STL2
+f158	sonnet	342024	143	0x920000
+f157	sonnet	339688	131	0x8B0000
+f160	sonnet	447905	142	0x9A0000
+f161	sonnet	259554	105	0x870000
+f162	sonnet	320176	107	0x94C000
+f164	sonnet	365816	151	0x980000
+f163	sonnet	305456	129	0x9C0000
+f166	sonnet	381943	133	0x8F3200
+f167	sonnet	153405	61	0x8AE100
+f165	sonnet	384990	141	0x940000
+f170	sonnet	108723	37	anchors
+f169	sonnet	434776	145	0x984500
+f168	sonnet	412782	145	0x94C000
+f171	sonnet	342117	157	0x990000
+f173	sonnet	368915	139	0x9B0000
+f172	sonnet	385221	141	0x9A5C00
+f174	sonnet	328804	131	0x890000
+f176	sonnet	264169	94	0x990000
+f175	sonnet	0	0	0x8D0000
+f175	sonnet	400540	140	0x8D0000
+f178	sonnet	358467	151	0x900000
+f179	sonnet	302785	126	0x960000
+f177	sonnet	608517	203	0x890000-big
+f180	sonnet	301663	102	0x980000/0x9A0000
+f181	sonnet	334048	124	0x9D0000/0x8E0000
+f183	sonnet	360055	110	0x880000
+f182	sonnet	469324	171	0x930000
+f184	sonnet	304522	112	0x9C0000
+f186	sonnet	254133	82	0x9B0000
+f185	sonnet	340747	159	0x970000
+f187	sonnet	175795	67	nm-strtemp
+f189	sonnet	217435	83	tailmerge
+f188	sonnet	361830	162	0x940000
+f190	sonnet	0	0	loop-big
+f190	sonnet	170699	70	loop-big
+f192	sonnet	140342	48	insuniq
+f191	sonnet	261903	123	0x950000/0x920000
+f194	sonnet	201238	88	0x910000
+f193	sonnet	253845	113	0x8F0000/0x980000
+f195	sonnet	100066	42	smartptr
+f196	sonnet	111185	50	nm-sweep
+f197	opus	298951	96	big-trial
+f198	sonnet	208813	108	swaps
+f199	opus	398452	138	e2da/t1app
+f199	opus	50643	29	e2da-resume
+f200	opus	265629	138	swaps
+f201	opus	326232	136	midnm
+f202	opus	277890	93	slots
+f203	sonnet	205288	97	slotsweep
+f204	opus	244219	96	dumptree/msgbox
+f205	opus	261865	100	lastnm
+d1	sonnet	502917	161	nosrc-g1
+d5	sonnet	420717	148	nosrc-g5
+d7	sonnet	649135	157	nosrc-g7
+d3	sonnet	517830	133	nosrc-g3
+d8	sonnet	495111	147	nosrc-g8
+d6	sonnet	449407	128	nosrc-g6
+d2	sonnet	701022	162	nosrc-g2
+d4	sonnet	540132	164	nosrc-g4
+d9	sonnet	93245	34	nosrc-g9
+d12	sonnet	191790	110	nosrc-g12
+d10	sonnet	267467	120	nosrc-g10
+d14	sonnet	221382	150	nosrc-g14
+d11	sonnet	282754	150	nosrc-g11
+d13	sonnet	228176	120	nosrc-g13
+d15	sonnet	518449	2	giants-g15 (resume leg only; first leg usage lost to 429)
+d16	sonnet	422556	136	window-family g16
+d17	sonnet	382994	138	breadth g17
+d18	sonnet	481365	3	breadth g18 (resume leg; first leg lost to 429)
+d19	sonnet	103221	48	split matched-not-integrated
+d21	sonnet	350242	71	giants g21
+d22	sonnet	444358	104	giants g22
+d20	sonnet	443920	100	giants g20
+d23	sonnet	208376	6	nodraft g23 (resume leg; first leg lost to 429)
+d25	sonnet	192884	19	num_get/num_put (resume leg; first leg lost to 429)
+d24	sonnet	331269	56	nodraft g24 (resume leg; first leg lost to 429)
+d29	sonnet	71533	29	split stranded matches
+d28	sonnet	108184	62	ghidra game g3 (generator)
+d27	sonnet	377925	98	ghidra game g2
+d26	sonnet	275450	113	ghidra game g1
+d30	sonnet	283380	136	rough->draft g30
+d31	sonnet	235014	136	rough->draft pass: 3 match, 6 draft, 1 near, 9 rough of 19
+d34	sonnet	189240	81	rough->draft pass: 0 match, 1 near, 3 draft, 17 rough of 21; flags-line lever
+d33	sonnet	191981	103	rough->draft pass: 0 match, 2 near, 4 draft, 18 rough of 24
+d32	sonnet	185473	105	rough->draft pass: 1 match, 1 near, 11 rough of 13; flags-line lever
+d36	sonnet	200740	127	near-miss pass: 5 match (499 B integrated), 27 near
+d37	sonnet	221244	144	near-miss pass: 10 match (~1970 B), 38 near
+d35	sonnet	243715	162	near-miss pass: 4 match (739 B), ~52 near
+d39	opus	264969	219	Opus near-miss pass (resume leg; pre-429 leg lost): 17 match, 2472 B
+d38	opus	302907	300	Opus near-miss pass (resume leg; pre-429 leg lost): 23 match, ~4379 B
+d40	opus	117012	68	short Opus near batch: 7 match (653 B)
+d41	opus	116353	75	short Opus near batch: 3 match (485 B)
+d42	opus	548950	71	decomp-near Opus near-miss batch (8): 1 match 0x92AB69 (99B), 2 cut to strict 2; weighted tokens from txstats
+d44	opus	677639	94	decomp-near Opus near-miss batch (8): 3 matches 0x9D320F 0x883100 0x9A9ADA (540B); weighted tokens from txstats
+d43	opus	665781	76	decomp-near Opus near-miss batch (8): 1 match 0x9A5B6E (132B), 6 closer (0x993EA8 & 0x99E344 strict 2, 0x938B6E 3); weighted tokens from txstats
+d45	opus	668398	84	decomp-near Opus DRAFT batch (7): 6 matches 0x8F32A0 0x87CFC0 0x8FDD39 0x87A74B 0x9C1A9A 0x9D80AD; weighted tokens from txstats
+d46	opus	818091	90	decomp-near Opus DRAFT batch (7): 3 matches 0x8E1160 0x9A423E 0x93B508, 2 to near; weighted tokens from txstats
+d48	opus	892241	102	decomp-near Opus DRAFT batch (7): 2 matches 0x8986E3 0x934C88 (301B), 3 to near; weighted tokens from txstats
+d49	opus	1078121	114	decomp-near Opus DRAFT batch (7): 4 matches 0x9BF335 0x8B8890 0x87A90E 0x8FF8AB, 3 closer; weighted tokens from txstats
+d47	opus	958309	90	decomp-near Opus DRAFT batch (7): 3 matches 0x8ACC81 0x908CA6 0x9A7C69, 2 to near; weighted tokens in worker_usage.tsv
+d53	opus	417558	61	decomp-near Opus EQUIV batch (8): 1 match 0x899D2A (16->0), 1 equiv 0x991DA0; weighted tokens from txstats
+d50	opus	487636	64	decomp-near Opus EQUIV batch (8): 1 match 0x8A1267, 1 equiv 0x997BFA
+d51	opus	443779	59	decomp-near Opus EQUIV batch (8): 1 match 0x9C82A2, 2 equiv 0x9BCBC5 0x9BCC0E
+d52	opus	543117	78	decomp-near Opus EQUIV batch (8): 1 equiv 0x8F9BED, 1 semantic fix (RZMemSet) 0x96BD94
+d56	opus	571058	70	decomp-near Opus ROUGH equiv batch (5): 2 matches 0x90C443 0x9359E5
+d54	opus	642594	81	Opus ROUGH equiv batch (5): 0 match/equiv, 2 real bugs fixed
+d55	opus	623505	67	Opus ROUGH equiv batch (5): 2 matches 0x8B2960 0x8B0690
+d57	opus	593296	74	Opus ROUGH equiv batch (5): 1 match 0x93C0EC
+d61	opus	794857	0	Opus ROUGH equiv batch (5): 0 handed in, 4 real bugs fixed
+d59	opus	766540	0	Opus ROUGH equiv batch (5): 0 handed in, 3 real bugs fixed
+d58	opus	820345	93	Opus ROUGH equiv batch (5): 2 matches 0x8B0860 0x8B5460
+d60	opus	1229974	131	Opus ROUGH equiv batch (5): 1 match 0x9397F8, 1 equiv 0x8BCD50
+d63	opus	479803	0	Opus DRAFT equiv batch (6): 3 equiv 0x8FBF73 0x8D09C0 0x96E99A
+d62	opus	506899	63	Opus DRAFT equiv batch (6): 0 handed in, 1 real bug fixed
+d65	opus	518490	0	Opus DRAFT equiv batch (6): 2 matches 0x9D7DE1 0x9DCCA0, 1 equiv 0x895DCF
+d64	opus	518503	68	Opus DRAFT equiv batch (6): 2 matches 0x9A8F16 0x979B1F, 2 equiv 0x876180 0x8B51A0
+d66	opus	368739	53	Opus DRAFT equiv batch (6): 2 matches 0x8ED3C0 0x8ED670, 1 equiv 0x8ECEC0
+d67	opus	405352	50	Opus DRAFT equiv batch (6): 0 (prover limits: arg count incl. save slot, region layout)
+d69	opus	418505	0	Opus DRAFT equiv batch (6): 4 equiv 0x9C3D3B 0x8B5880 0x8DF330 0x99A276; 2 real bugs fixed 0x8B1E00
+d71	opus	430002	0	Opus DRAFT equiv batch (6): 1 match 0x88B7B0, 2 equiv 0x92C218 0x992F80, 3 real bugs fixed
+d68	opus	744227	92	Opus DRAFT equiv batch (6): 1 match 0x91958B, 2 equiv 0x88F130 0x875B2E
+d70	opus	719819	84	Opus DRAFT equiv batch (6): 1 equiv 0x9D3F7B
+d72	opus	663203	87	Opus DRAFT equiv batch (6): 1 equiv 0x97AD40 (3 real fixes)
+d73	opus	550225	0	Opus DRAFT equiv batch (6): 1 equiv 0x9B1541 (3 real fixes)
+d74	opus	680509	0	Opus DRAFT equiv batch (6): 1 equiv 0x8BCEE0 (TAKEN siblings), real fixes 0x90D494/0x90D6AB/0x889450
+d75	opus	565437	0	Opus DRAFT equiv batch (6): 1 equiv 0x9A7405
+d76	opus	469156	0	Opus DRAFT equiv batch (6): 2 match files (4 fns: 0x9C8002, 0x8FAFA2+2 siblings), 2 equiv 0x9DB3CE 0x8EAF30
+d77	opus	746952	0	Opus DRAFT equiv batch (6): 1 match 0x8855F0, real fixes in 4
+d78	opus	638768	0	Opus DRAFT equiv batch (6): 1 equiv 0x87C870; 3 blocked by escaped-local layout
+d79	opus	685522	0	Opus DRAFT equiv batch (6): 1 equiv 0x8DFEC0, real fixes 0x93906D 0x99A0AF
+d80	opus	718014	85	Opus DRAFT equiv batch (6): 1 match 0x99B285, 2 equiv 0x898CD9 0x898A5A
+d81	opus	991153	0	Opus DRAFT equiv batch (6): 3 equiv 0x9AC519 0x991EC0 0x87D880
+d83	opus	835825	0	Opus DRAFT equiv batch (6): 0 handed in, real fixes in 5
+d82	opus	966464	0	Opus DRAFT equiv batch (6): 2 matches 0x9A5CEE 0x9C40F4
+gs2	sonnet	838974	94	Sonnet giant draft fixes (22): 21 draft, 1 partial
+gs3	sonnet	552864	54	Sonnet giant draft fixes (22): 22 draft
+gs1	sonnet	708437	0	Sonnet giant draft fixes (23): 23 draft
+gs4	sonnet	383621	45	Sonnet giant draft fixes (22): 22 partial (heavily stubbed, placeholders)
+gm4	sonnet	318530	0	Sonnet game near-miss (25): 24 match incl 17 thunks via mkthunks, 1 near
+gm1	sonnet	420245	0	Sonnet game near-miss (25): 24 match (17 thunks)
+gm3	sonnet	431657	0	Sonnet game near-miss (25): 23 match (15 thunks)
+gm5	sonnet	458281	0	Sonnet game near-miss (25): 7 match, 16 thunks left for mkthunks
+gm6	sonnet	584515	0	Sonnet game near-miss (25): 24 match (17 thunks)
+gm2	sonnet	621499	0	Sonnet game near-miss (25): 24 match (16 thunks + vtordisp)
+gm12	sonnet	94100	39	game drafts->matches: 26/30 MATCH (gm12_a-f_m)
+gm11	sonnet	85008	34	game drafts->matches: 26/30 MATCH, 2 near (gm11_a-g_m)
+gm7	sonnet	101172	61	game drafts->matches: 26/30 MATCH (gm7_*_m)
+gm10	sonnet	103325	52	game drafts->matches: 26/30 MATCH, 1 near (gm10_*_m)
+gm8	sonnet	109507	60	game drafts->matches: 25/30 MATCH, 5 near (gm8_*_m)
+gm9	sonnet	122028	71	game drafts->matches: 25/30 MATCH (gm9_*_m)
+gm14	sonnet	107554	51	game drafts->matches: 25/30 MATCH, 4 near (gm14_*_m)
+gm17	sonnet	76422	36	game drafts->matches: 22/30 MATCH, 4 near (gm17_*_m)
+gm15	sonnet	81460	35	game drafts->matches: 26/30 MATCH, 1 near (gm15_*_m)
+gm13	sonnet	127195	66	game drafts->matches: 24/30 MATCH, 6 near (gm13_*_m)
+gm16	sonnet	98798	44	game drafts->matches: 23/30 MATCH, 6 near (gm16_*_m)
+gm19	sonnet	84036	35	game drafts->matches: 23/30 MATCH, 2 near (gm19_*_m)
+gm18	sonnet	79330	48	game drafts->matches: 25/30 MATCH, 2 near (gm18_*_m)
+gm22	sonnet	86600	32	game drafts->matches: 27/30 MATCH, 3 near (gm22_*_m)
+gm21	sonnet	101600	67	game drafts->matches: 24/30 MATCH, 4 near (gm21_*_m)
+gm20	sonnet	115004	53	game drafts->matches: 25/30 MATCH, 5 near (gm20_*_m)
+gm23	sonnet	100937	45	game drafts->matches: 27/30 MATCH, 3 near (gm23_*_m)
+gm24	sonnet	108892	67	game drafts->matches: 24/30 MATCH, 4 near (gm24_*_m)
+gm25	sonnet	70132	31	game drafts->matches: 11/30 MATCH (6 already integrated, 13 vtordisp thunks skipped)
+gm26	sonnet	85548	49	game drafts->matches: 14/30 MATCH (3 already integrated, 13 vtordisp skipped)
+gm27	sonnet	74260	41	game drafts->matches: 13/30 MATCH (3 already integrated, 13 vtordisp skipped)
+lib1	sonnet	192046	87	library/runtime coverage survey -> work/lib1_report.md
+gm29	sonnet	59485	14	game drafts->matches: 30/30 MATCH (factories, releases)
+gm28	sonnet	64352	23	game drafts->matches: 29/30 MATCH (factories, releases)
+gm30	sonnet	59850	12	game drafts->matches: 16/30 MATCH (factories/releases left to pat)
+gm32	sonnet	60800	14	game drafts->matches: 19/30 MATCH (factories/releases left to pat)
+pat	sonnet	82510	26	mkpat.py generator: 172 MATCH (fac 24, del 73, rel 6, glob 71, fld 33... )
+vtd	sonnet	103374	48	mkvtd.py generator: 365/365 vtordisp thunks MATCH (dec/vtd_thunks_o2.cpp)
+gm31	sonnet	74213	32	game drafts->matches: 22/30 MATCH
+gm34	sonnet	75190	27	game drafts->matches: 27/30 MATCH, 2 near
+gm33	sonnet	72657	24	game drafts->matches: 29/30 MATCH, 1 near
+gm36	sonnet	89595	46	game drafts->matches: 21/30 MATCH
+gm37	sonnet	99147	53	game drafts->matches: 20/30 MATCH
+gm40	sonnet	69369	23	game drafts->matches: 27/30 MATCH, 2 near
+gm35	sonnet	96295	58	game drafts->matches: 20/30 MATCH, 2 near
+gm38	sonnet	100993	67	game drafts->matches: 24/30 MATCH, 3 near
+gm39	sonnet	78747	36	game drafts->matches: 27/30 MATCH, 2 near
+gm41	sonnet	94987	46	game drafts->matches: 24/30 MATCH, 3 near
+gm43	sonnet	88755	39	game drafts->matches: 24/30 MATCH, 3 near
+gm42	sonnet	112546	53	game drafts->matches: 23/30 MATCH, 4 near
+gm44	sonnet	89775	40	game drafts->matches: 18/30 MATCH, 6 near
+gm45	sonnet	98234	47	game drafts->matches: 25/30 MATCH, 1 near
+lib1b	sonnet	254464	38	jpeg 6a test: icl /O2 /MT, boolean=int; 87,248 B placeable (work/lib1_jpeg6a.md)
+lib1c	sonnet	396898	220	lib patches (jpeg6a, ircmt, data1, png_usermem) + 31 icl EA matches (dec/lib1_*_m.cpp)
+gm47	sonnet	92366	38	game drafts->matches: 29/30 MATCH
+gm46	sonnet	91530	51	game drafts->matches: 28/30 MATCH
+gm48	sonnet	93271	46	game drafts->matches: 29/30 MATCH, 1 near
+gm49	sonnet	64588	21	game drafts->matches: 10/30 MATCH (8 already integrated, 7 large skipped)
+gm50	sonnet	85787	46	game drafts->matches: 14/30 MATCH (8 wrongly skipped as integrated)
+gm51	sonnet	96148	45	game drafts->matches: 18/30 MATCH (7 wrongly skipped)
+gm52	sonnet	74088	37	game drafts->matches: 9/30 MATCH, 5 near (16 generator shapes skipped)
+gm53	sonnet	80781	30	game drafts->matches: 24/30 MATCH (13 releases)
+cln	sonnet	120140	50	mkclone.py: 136/170 template clones MATCH (dec/cln_0x_m.cpp)
+gm54	sonnet	87928	45	game drafts->matches: 19/30 MATCH, 1 near
+gm55	sonnet	83413	42	game drafts->matches: 16/30 MATCH, 2 near
+pat2	sonnet	161007	52	mkpat --pass2: 47 MATCH (39 inlined sdd, 8 factories with args)
+gm56	sonnet	87779	33	game drafts->matches: 18/30 MATCH, 5 near
+gm57	sonnet	80832	35	game drafts->matches: 16/30 MATCH, 3 near (8 integrated meanwhile)
+gm58	sonnet	86947	44	game drafts->matches: 24/30 MATCH
+gm59	sonnet	87445	37	game drafts->matches: 17/30 MATCH, 5 near
+gm60	sonnet	121932	59	game drafts->matches: 18/30 MATCH, 8 near
+gm61	sonnet	96428	44	game drafts->matches: 21/30 MATCH, 3 near
+gm62	sonnet	99078	48	game drafts->matches: 16/30 MATCH, 5 near
+gm63	sonnet	109831	72	game drafts->matches: 18/30 MATCH, 6 near
+gm64	sonnet	119641	65	game drafts->matches: 20/30 MATCH, 8 near
+gm66	sonnet	114892	64	game drafts->matches: 17/30 MATCH, 6 near
+gm65	sonnet	118093	58	game drafts->matches: 18/30 MATCH, 7 near
+gm70	sonnet	102453	38	game drafts->matches: 19/30 MATCH, 6 near
+gm72	sonnet	103588	59	game drafts->matches: 19/30 MATCH, 5 near
+gm67	sonnet	115198	73	game drafts->matches: 20/30 MATCH, 2 near
+gm69	sonnet	107737	84	game drafts->matches: 17/30 MATCH, 6 near
+gm71	sonnet	123538	64	game drafts->matches: 21/30 MATCH, 4 near
+gm68	sonnet	119672	76	game drafts->matches: 20/30 MATCH, 6 near
+gm73	sonnet	109637	58	game drafts->matches: 24/30 MATCH, 2 near
+gm74	sonnet	107600	68	game drafts->matches: 24/30 MATCH, 2 near
+gm75	sonnet	80125	35	game drafts->matches: 9/30 MATCH (14 not reached)
+gm78	sonnet	104523	56	game drafts->matches: 22/30 MATCH, 3 near
+gm77	sonnet	116688	65	game drafts->matches: 25/30 MATCH, 4 near
+gm76	sonnet	122717	68	game drafts->matches: 27/30 MATCH, 2 near
+gm79	sonnet	110445	61	game drafts->matches: 21/30 MATCH, 4 near
+gm80	sonnet	144861	101	game drafts->matches: 23/30 MATCH, 6 near
+gm81	sonnet	133140	92	game drafts->matches: 20/30 MATCH, 3 near
+gm83	sonnet	122170	71	game drafts->matches: 22/30 MATCH, 6 near
+gm86	sonnet	123160	69	game drafts->matches: 22/30 MATCH, 4 near
+gm82	sonnet	132544	80	game drafts->matches: 19/30 MATCH, 6 near
+gm85	sonnet	146866	96	game drafts->matches: 21/30 MATCH, 3 near
+gm84	sonnet	132973	104	game drafts->matches: 18/30 MATCH, 5 near
+gm87	sonnet	137163	97	game drafts->matches: 20/30 MATCH, 4 near
+gm88	sonnet	145702	106	game drafts->matches: 27/30 MATCH, 2 near
+gm89	sonnet	159775	100	game drafts->matches: 20/30 MATCH, 7 near
+gm90	sonnet	151440	95	game drafts->matches: 21/30 MATCH, 7 near
+gm93	sonnet	150146	92	game drafts->matches: 25/30 MATCH
+gm92	sonnet	159610	94	game drafts->matches: 18/30 MATCH, 6 near
+gm91	sonnet	153242	102	game drafts->matches: 22/30 MATCH, 5 near
+gm94	sonnet	144288	80	game drafts->matches: 21/30 MATCH, 7 near
+gm95	sonnet	140936	88	game drafts->matches: 22/30 MATCH, 1 near
+gm96	sonnet	155832	99	game drafts->matches: 25/30 MATCH, 1 near
+gm98	sonnet	105152	44	game drafts->matches: 21/30 MATCH, 3 near
+gm99	sonnet	103799	70	game drafts->matches: 14/30 MATCH, 9 near
+gm97	sonnet	125307	62	game drafts->matches: 14/30 MATCH, 8 near
+vpc	sonnet	144148	44	mkvpc.py lifter: 152 vptr ctor/dtor MATCH (dec/vpc_line1-3_m.cpp)
+gm101	sonnet	102966	62	game drafts->matches: 21/30 MATCH, 4 near
+gm103	sonnet	109572	59	game drafts->matches: 26/30 MATCH, 3 near
+gm102	sonnet	126314	75	game drafts->matches: 27/30 MATCH, 3 near
+gm100	sonnet	125827	99	game drafts->matches: 25/30 MATCH, 4 near
+gm104	sonnet	113756	72	game drafts->matches: 15/30 MATCH, 2 near
+gm106	sonnet	125381	80	game drafts->matches: 18/30 MATCH, 6 near
+gm105	sonnet	148596	98	game drafts->matches: 25/30 MATCH, 3 near
+gm108	sonnet	137680	83	game drafts->matches: 17/30 MATCH, 9 near
+gm107	sonnet	125528	88	game drafts->matches: 21/30 MATCH, 3 near
+gen1	sonnet	341507	149	Generals source: RefPack + GIF/Gimex shims, 49 icl MATCH (dec/gen1_*_m.cpp)
+gm109	sonnet	107277	59	game drafts->matches: 21/30 MATCH, 4 near
+gm110	sonnet	144744	74	game drafts->matches: 18/30 MATCH, 6 near
+gm112	sonnet	123086	7	game drafts->matches: 26/30 MATCH, 2 near (resumed after limit)
+gm111	sonnet	132178	14	game drafts->matches: 16/30 MATCH, 3 near (resumed after limit)
+skt	sonnet	81632	30	socket conv lever (same-TU callee): 15 MATCH incl. 0081FED0
+gm113	sonnet	146472	34	game drafts->matches: 25/30 MATCH, 2 near (resumed)
+gm114	sonnet	118945	46	game drafts->matches: 23/30 MATCH, 6 near (resumed)
+gen2	sonnet	187460	58	Gimex continued: 13 icl MATCH (dec/gen2_*_m.cpp)
+gm116	sonnet	142773	82	game drafts->matches: 22/30 MATCH, 4 near
+gm115	sonnet	160005	101	game drafts->matches: 16/30 MATCH, 5 near
+gm117	sonnet	125046	76	game drafts->matches: 10/30 MATCH, 9 near
+gm119	sonnet	168970	102	game drafts->matches: 21/30 MATCH, 9 near
+gm120	sonnet	152398	95	game drafts->matches: 25/30 MATCH, 1 near
+gm118	sonnet	168625	116	game drafts->matches: 21/30 MATCH, 4 near
+cln2	sonnet	125433	5	mkclone second pass: 129 clones MATCH (dec/cln2_0x_m.cpp)
+gm122	sonnet	121499	61	game drafts->matches: 15/30 MATCH, 4 near
+gm121	sonnet	168394	124	game drafts->matches: 23/30 MATCH, 6 near
+gm123	sonnet	147541	84	game drafts->matches: 12/30 MATCH, 5 near
+gm124	sonnet	177686	108	game drafts->matches: 20/30 MATCH, 7 near
+gm125	sonnet	163400	112	game drafts->matches: 17/30 MATCH, 4 near
+gm126	sonnet	194164	114	game drafts->matches: 24/30 MATCH, 6 near
+gm129	sonnet	133129	71	game drafts->matches: 18/30 MATCH, 6 near
+gm131	sonnet	148171	86	game drafts->matches: 14/30 MATCH, 9 near
+gm130	sonnet	165354	98	game drafts->matches: 24/30 MATCH, 5 near
+gm127	sonnet	170350	109	game drafts->matches: 22/30 MATCH, 5 near
+gm128	sonnet	164437	116	game drafts->matches: 26/30 MATCH, 2 near
+gm133	sonnet	184083	136	game drafts->matches: 18/30 MATCH, 4 near
+gm132	sonnet	190797	132	game drafts->matches: 20/30 MATCH, 3 near
+gm136	sonnet	179591	114	game drafts->matches: 21/30 MATCH, 4 near
+gm135	sonnet	166752	108	game drafts->matches: 12/30 MATCH, 1 near
+gm134	sonnet	185232	117	game drafts->matches: 21/30 MATCH, 1 near
+gm137	sonnet	172720	110	game drafts->matches: 19/30 MATCH, 5 near
+gm140	sonnet	144778	79	game drafts->matches: 21/30 MATCH, 6 near
+gm138	sonnet	173483	122	game drafts->matches: 18 MATCH, 6 near
+gm142	sonnet	149333	94	game drafts->matches: 13/30 MATCH, 4 near
+gm141	sonnet	149347	83	game drafts->matches: 14/30 MATCH, 5 drafts
+gm139	sonnet	206577	141	game drafts->matches: 22/30 MATCH, 6 near
+gm143	sonnet	155948	99	game drafts->matches: 19/30 MATCH, 2 near
+gm144	sonnet	179412	132	game drafts->matches: 15/30 MATCH, 4 near
+gm147	sonnet	155647	113	game drafts->matches: 15/30 MATCH, 3 near
+gm148	sonnet	203757	108	game drafts->matches: 16/30 MATCH, 4 near
+gm146	sonnet	192427	127	game drafts->matches: 21/30 MATCH, 6 near
+gm150	sonnet	161506	100	game drafts->matches: 15/30 MATCH, 3 near
+gm145	sonnet	207323	143	game drafts->matches: 17/30 MATCH, 4 near
+gm149	sonnet	188990	117	game drafts->matches: 19/30 MATCH, 4 near
+cln3	sonnet	128697	6	mkclone third pass: 52 clones MATCH (dec/cln3_0x_m.cpp)
+gm151	sonnet	156440	87	game drafts->matches: 16/30 MATCH (+1 bonus), 3 near
+gm154	sonnet	174132	84	game drafts->matches: 20/30 MATCH, 6 near
+gm153	sonnet	203236	125	game drafts->matches: 18/30 MATCH, 1 near
+gm152	sonnet	220236	153	game drafts->matches: 21/30 MATCH, 3 near
+gm157	sonnet	141132	84	game drafts->matches: 8/30 MATCH, 4 near (13 not reached)
+gm155	sonnet	203253	4	game drafts->matches: 20/30 MATCH, 2 near (resumed)
+gm158	sonnet	174345	18	game drafts->matches: 9/30 MATCH, 7 near (resumed)
+gm160	sonnet	115353	48	game drafts->matches: 1/30 MATCH, 3 near (redo-heavy list)
+gm159	sonnet	134506	49	game drafts->matches: 9/30 MATCH, 3 near
+gm156	sonnet	212290	68	game drafts->matches: 15/30 MATCH, 3 near (resumed)
+gm164	sonnet	167321	96	game drafts->matches: 9/30 MATCH, 4 near
+gm161	sonnet	178735	119	game drafts->matches: 13/30 MATCH, 1 near
+gm163	sonnet	196570	133	game drafts->matches: 14/30 MATCH, 8 near
+gm165	sonnet	230870	142	game drafts->matches: 14/30 MATCH, 4 near
+gm162	sonnet	249405	178	game drafts->matches: 20/30 MATCH, 5 near (resumed)
+gm166	sonnet	194728	117	game drafts->matches: 16/30 MATCH, 4 near
+gm167	sonnet	225599	133	game drafts->matches: 16/30 MATCH, 10 near
+gm168	sonnet	174969	101	game drafts->matches: 7/30 MATCH, 2 near
+gm169	sonnet	171617	94	game drafts->matches: 17/30 MATCH, 3 drafts
+gm171	sonnet	188903	115	game drafts->matches: 16/30 MATCH, 1 near
+gm170	sonnet	204401	117	game drafts->matches: 17/30 MATCH, 9 near
+gm173	sonnet	167814	88	game drafts->matches: 11/30 MATCH, 2 near
+gm172	sonnet	223532	146	game drafts->matches: 13/30 MATCH, 1 near
+gm175	sonnet	242477	153	game drafts->matches: 16/30 MATCH, 3 near
+gm174	sonnet	252206	142	game drafts->matches: 12/30 MATCH, 4 near
+gm180	sonnet	177365	90	game drafts->matches (rough tier): 8/30 MATCH, 7 near
+gm176	sonnet	181258	106	game near tier->matches: 23/27 MATCH, 2 near
+gm177	sonnet	197727	127	game rough tier->matches: 15/30 MATCH, 2 near
+gm181	sonnet	177880	108	game draft tier->matches: 25/30 MATCH, 3 near
+gm179	sonnet	234318	126	game rough tier->matches: 14/30 MATCH, 1 near
+gm178	sonnet	234867	120	game draft tier->matches: 25/30 MATCH
+gm182	sonnet	149512	100	game near tier (2nd try)->matches: 10/30 MATCH, 20 near
+gm183	sonnet	243777	125	game rough tier->matches: 14/30 MATCH, 3 near
+gm184	sonnet	146970	98	game draft tier->matches: 23/30 MATCH, 5 near
+gm187	sonnet	146086	94	game draft tier->matches: 25/30 MATCH, 5 near
+gm186	sonnet	232558	111	game rough tier->matches: 9/30 MATCH, 7 near
+gm185	sonnet	197445	135	game near tier (2nd try)->matches: 13/30 MATCH, 15 near
+gm188	sonnet	175634	126	game near tier (2nd try)->matches: 18/30 MATCH, 11 near
+gm189	sonnet	250793	158	game rough tier->matches: 12/30 MATCH, 2 near
+gm190	sonnet	152414	129	game draft tier->matches: 16/30 MATCH, 1 near (11 unfinished, container slow)
+gm191	sonnet	139984	6	game near tier (2nd try)->matches: 11 VAs/30 MATCH, 8 near (usage = resume leg only; first leg cut by 429)
+gm192	sonnet	216659	5	game rough tier->matches: 12/30 MATCH, 1 near (usage = resume leg only; first leg cut by 429)
+gm190	sonnet	172231	16	follow-up leg: +4 MATCH (unchecked drafts), 3 near at strict 1
+gm197	sonnet	257452	140	game rough tier->matches: 14/30 MATCH, 3 near
+gm194	sonnet	241525	121	game rough tier->matches: 18/30 MATCH, 2 near
+gm196	sonnet	278201	161	game rough tier->matches: 16/30 MATCH, 4 near
+gm193	sonnet	287008	168	game rough tier->matches: 19/30 MATCH, 3 near
+gm195	sonnet	302105	178	game rough tier->matches: 9/30 MATCH, 6 near
+gm199	sonnet	233749	123	game rough tier->matches: 11/30 MATCH, 2 near
+gm201	sonnet	215945	115	game rough tier->matches: 14/30 MATCH, 2 near
+gm198	sonnet	269506	158	game rough tier->matches: 16/30 MATCH, 2 near
+gm200	sonnet	242783	126	game rough tier->matches: 18/30 MATCH, 4 near
+gm202	sonnet	167059	88	game rough tier, 10-fn list->matches: 5/10 MATCH
+gm203	sonnet	109270	51	game rough tier, 10-fn list->matches: 5/10 MATCH, 2 near
+gm208	sonnet	54555	10	game rough tier, 10-fn budgeted->matches: 5/10 MATCH (RenderBlt family)
+gm206	sonnet	73014	30	game rough tier, 10-fn budgeted->matches: 1/10 MATCH, 3 near
+gm207	sonnet	80829	28	game rough tier, 10-fn budgeted->matches: 0/10, 2 near (6 not attempted)
+gm204	sonnet	109866	51	game rough tier, 10-fn list->matches: 1/10 MATCH, 4 near
+gm205	sonnet	126798	73	game rough tier, 10-fn list->matches: 4/10 MATCH, 3 near
+gm209	sonnet	83818	43	game rough tier, 10-fn list->matches: 3/10 MATCH, 1 identical-but-SHORT
+gm210	sonnet	87676	50	game rough tier, 10-fn list->matches: 7/10 MATCH, 1 near
+gm211	sonnet	116562	73	game rough tier, 10-fn list->matches: 3/10 MATCH (+2 need same-TU socket Conv)
+gm212	sonnet	170499	91	game rough tier->matches: 6/30 MATCH (1 dup of gm211), 2 near
+gm214	sonnet	139995	82	game rough tier, 20-fn list->matches: 7/20 MATCH, 1 near
+gm216	sonnet	62546	8	game rough tier, 20-fn list->matches: 6/20 MATCH (QI template), 14 skipped
+gm215	sonnet	90005	28	game rough tier, 20-fn list->matches: 1/20 MATCH, 2 near, 16 not attempted (stopped early after outage resume)
+gm213	sonnet	182024	37	game rough tier->matches: 11/30 MATCH, 16 overlap with gm214 (list bug, fixed)
+gm217	sonnet	115519	48	game rough tier, 20-fn list->matches: 4/20 MATCH, 1 near (resume leg usage only)
+gm218	sonnet	165188	92	game rough tier (mostly re-dealt skips), 20-fn->matches: 2/20 MATCH, 3 near
+gm220	sonnet	176965	97	game rough tier, 20-fn->matches: 6/20 MATCH, 2 near
+gxs	sonnet	125805	77	drafts for undrafted game functions: 657/683 compile (542 draft, 115 partial), 340 KB
+gm221	sonnet	210464	119	game rough tier, 20-fn->matches: 6/20 MATCH, 1 near
+gm219	sonnet	223832	160	game rough tier, 20-fn->matches: 8/20 MATCH, 3 near
+gm223	sonnet	177468	104	game rough tier, 20-fn->matches: 8/20 MATCH, 3 near
+gm222	sonnet	198663	119	game rough tier, 20-fn->matches: 9/20 MATCH, 3 near
+gm224	sonnet	194302	122	game rough tier, 20-fn->matches: 10/20 MATCH, 3 near
+gm225	sonnet	240940	143	game rough tier, 20-fn->matches: 12/20 MATCH, 1 near
+gm226	sonnet	119323	85	game rough tier, 20-fn->matches: 10/20 MATCH (+8 socket fns blocked by same-TU Conv)
+gm228	sonnet	158299	80	game rough tier, 20-fn->matches: 4/20 MATCH, 1 near
+gm227	sonnet	203519	122	game rough tier, 20-fn->matches: 9/20 MATCH, 3 near (+1 socket same-TU)
+gm231	sonnet	186742	111	game rough tier, 20-fn->matches: 7/20 MATCH, 1 near
+gm229	sonnet	231187	132	game rough tier, 20-fn->matches: 7/20 MATCH, 3 near
+gm233	sonnet	86906	33	game rough tier, 20-fn->matches: 1/20 MATCH, 16 cRegk ctors blocked by one scheduling diff
+gm230	sonnet	230518	144	game rough tier, 20-fn->matches: 9/20 MATCH, 2 near at strict 2
+gm232	sonnet	190091	95	game rough tier, 20-fn->matches: 3/20 MATCH, 1 near
+gm237	sonnet	77446	29	game rough tier, 20-fn->matches: 0/20, 17 cRegk siblings not attempted (same blocker)
+gm236	sonnet	185764	102	game rough tier, 20-fn->matches: 3/20 MATCH, 2 near
+gm235	sonnet	198653	4	game rough tier, 20-fn->matches: 6/20 MATCH, 1 near (usage = resume leg only)
+gm234	sonnet	222272	36	game rough tier, 20-fn->matches: 6/20 MATCH, 5 near (usage = resume leg only)
+rgk	sonnet	197995	44	opus: cRegk family, 52/52 MATCH via real STLport headers (usage = last leg only)
+gm240	sonnet	57875	11	family pilot, seed/no relative: 0/20, MMX family looks like __asm, 1 tried
+gm238	sonnet	45861	8	family pilot, same-shape with relative: 43/43 MATCH
+gm239	sonnet	109099	66	family pilot, ~90% alike with relative: 10 READY + 9 match blocked by WRONG (vector ctor copy), of 20
+gm241	sonnet	91393	54	family pilot, seed/no relative, non-MMX: 0/20, best strict 14 (one member tried)
+gm246	sonnet	52965	10	family wave: 20/20 MATCH (STLport copy loops)
+gm244	sonnet	59653	15	family wave: 27/27 MATCH (insert_unique, key type varies)
+gm242	sonnet	97911	61	family wave: 28/28 MATCH (_Rb_tree::_M_insert)
+gm245	sonnet	79930	37	family wave: 17/21 MATCH (vector erase), 4 regalloc
+gm243	sonnet	95546	55	family wave: 26/27 MATCH (_M_insert_overflow)
+gm248	sonnet	66209	18	family wave: 27/27 MATCH (uninit copy loops + kXxx regkey ctors)
+gm247	sonnet	60112	25	family wave: 17/17 MATCH (run-flag forwarders)
+gm249	sonnet	65490	27	family wave: 21/21 MATCH (uninit fill, vector resize)
+gm250	sonnet	89884	35	family wave: overflow+copy, reported 14/29, F0046 and F0052 blocked by one load-order diff
+gm251	sonnet	80119	33	family wave: 29/29 MATCH (deque dtor via real templates, copy, resize)
+gm254	sonnet	97433	40	family wave: 28/29 MATCH (7 small families)
+gm253	sonnet	96025	49	family wave: 25/30 READY +5 socket merged, all 30 byte-identical
+gm252	sonnet	135169	89	family wave: 19/30 MATCH (push_back, find_or_insert, erase via real templates)
+gm258	sonnet	53535	9	family wave: 1/1 MATCH
+gm255	sonnet	113925	75	family wave: 23/29 MATCH (12 small families)
+gm256	sonnet	112032	78	family wave: 29/30 MATCH (15 tiny families)
+gm257	sonnet	137334	91	family wave: 26/30 READY +2 hash_map merge
+gm260	sonnet	90400	46	family wave: 27/27 MATCH, real STL templates solved the _M_copy blocker
+gm261	sonnet	144193	93	family list, tried-before functions: 13/28 READY (+2 socket merge)
+gm259	sonnet	130554	77	family list: 19/27 MATCH, real template chains solved deque copy
+gm264	sonnet	73969	33	real STL seed, no relative: 17/18 MATCH (map operator[])
+gm262	sonnet	110861	70	family list, residue of tried functions: 6/28 MATCH
+gm266	sonnet	114414	81	functions with a relative, no family: 28/30 MATCH
+gm265	sonnet	139498	106	relative no family: 19/30 MATCH (real templates for fill/copy/list clear)
+gm263	sonnet	132472	69	first solve with no relative: 31/31 MATCH (_Rb_tree hint insert, hand model)
+gm269	sonnet	169239	101	relative no family: 27/30 MATCH
+gm267	sonnet	155834	99	STL-named vector list, labels often wrong: 9/41 MATCH
+gm268	sonnet	136181	98	STL-named vector list, classified from disassembly: 18/40 MATCH
+prm	sonnet	210239	63	opus: permuter survey + prototype, backtest 23/68 upper bound, no unsolved run
+gm270	sonnet	167058	169	STL-named _Rb_tree: 15/30 MATCH
+gm271	sonnet	98851	54	family list: 16/30 MATCH (fill_insert, operator= via real templates)
+gm273	sonnet	98382	54	tried-before residue: 3/30 MATCH, 22 not attempted (usage pending)
+gm274	sonnet	121219	73	tried-before, real templates: 18/30 MATCH (fill_insert, erase, list dispatch)
+gm275	sonnet	63690	18	fresh family: 18/18 in family (pool deleting dtors), 14 singletons skipped
+gm276	sonnet	78408	34	fresh families, no relative: 26/26 MATCH (set copy ctor, uninit copy with allocate)
+gm272	sonnet	196527	138	families with relatives: 22/30 MATCH
+gm277	sonnet	100142	46	fresh families, no relative: 16/21 MATCH (insert_unique_noresize, serializers)
+gm278	sonnet	149055	94	fresh families, no relative: 18/26 MATCH (fill_insert, vector copy ctor via real templates)
+gm279	sonnet	207712	112	fresh families: 17/28 MATCH (string parse family, misc real templates)
+gm282	sonnet	125911	53	fresh families, stopped at goal change: 7/28 MATCH (insert_unique), 18 not attempted
+gm284	sonnet	92821	60	fresh families, goal changed mid-run: 12 MATCH, 6 near, 1 rough, rest not attempted
+gm281	sonnet	105939	46	fresh families, goal changed mid-run: 21 MATCH, 4 draft, 2 rough
+gm283	sonnet	118549	65	fresh families, goal changed mid-run: 7 MATCH, 2 near, 4 draft, 15 rough
+gm280	sonnet	108882	60	fresh families, goal changed mid-run: 9 MATCH, 2 near, 6 draft, 4 rough
+gm287	sonnet	149880	85	promotion, stopped at 145k ctx: 19/30 attempted: 4 MATCH, 6 near, 4 draft, 5 rough
+gm286	sonnet	160281	84	promotion, stopped at 152k ctx: 21/30 attempted: 6 near, 8 draft, 7 rough
+gm288	sonnet	65835	28	promotion, renderer F0001 span-blend: 23 attempted, 0 promoted (regalloc residue)
+gm289	sonnet	73733	34	promotion, renderer F0001 blenders: 12 attempted, 0 promoted, shape 0.25-0.37 to 0.14-0.20
+gm285	sonnet	125334	95	promotion, stopped at turn limit: 14/31 attempted: 4 MATCH, 3 near, 6 draft, 1 rough
+gm292	sonnet	106065	64	promotion: 15/20 attempted: 6 near, 5 draft, 4 rough
+gm293	sonnet	113218	63	promotion: 14/20 attempted: 1 MATCH, 7 near, 2 draft, 4 rough
+gm290	sonnet	99089	57	promotion: 13/20 attempted: 1 MATCH, 2 near, 3 draft, 7 rough
+gm296	sonnet	51469	18	promotion: stopped after 2/20, 0 promoted, 18 returned
+gm294	sonnet	131973	89	promotion: 16/20 attempted: 2 MATCH, 6 near, 5 draft, 3 rough
+gm291	sonnet	138386	85	promotion: 17/20 attempted: 2 MATCH, 5 near, 6 draft, 4 rough
+gm295	sonnet	117936	70	promotion: 14/20 attempted: 7 near, 6 draft, 1 rough; several already promoted by gm292 (dealer bug)
+gm297	sonnet	88873	45	promotion: 8/20 attempted: 1 MATCH, 2 near, 5 rough
+semplan	opus	258063	58	semantic decompilation plan report (work/SEMANTIC_PLAN.md), read-only
+gm302	sonnet	56811	14	promotion, families: stopped after 1/20, 0 promoted, 19 returned
+gm298	sonnet	61300	23	promotion, family with relatives: 18/18: 13 MATCH, 5 near
+gm299	sonnet	74701	41	promotion, families with relatives: 17 attempted: 8 MATCH, 6 near, 2 draft, 1 rough
+gm301	sonnet	90618	53	promotion, families few relatives: 11/17: 2 MATCH, 2 near, 1 draft, 6 rough
+gm300	sonnet	125204	71	promotion, families some relatives: 17/20: 2 MATCH, 4 near, 5 draft, 6 rough
+gm303	sonnet	104850	54	promotion, families no relatives: 20/20: 4 draft, 16 rough but closer
+gm305	sonnet	96568	56	promotion, relatives: 20/20: 3 MATCH, 3 near, 11 draft, 3 rough
+gm304	sonnet	138953	76	promotion, families no relatives: 20/20: 7 draft, 13 rough
+gm308	sonnet	124163	69	promotion, relatives: 18/18: 2 MATCH, 5 near, 7 draft, 4 rough
+gm307	sonnet	142393	83	promotion, relatives: 19/20: 5 MATCH, 2 near, 6 draft, 6 rough
+gm306	sonnet	142290	84	promotion, relatives: 19/20: 11 MATCH, 3 near, 1 draft, 4 rough
+gm309	sonnet	61636	23	promotion, regalloc family: 16/16: 11 near, 5 draft
+gm310	sonnet	106631	48	promotion, relatives+regalloc: 18/18: 14 near, 1 draft, 3 rough
+gm312	sonnet	121437	64	promotion, regalloc with relatives: 19/20: 5 MATCH, 1 near, 5 draft, 8 rough
+gm311	sonnet	103224	47	promotion, relatives+raster: 19/19: 2 MATCH, 1 near, 9 draft, 7 rough
+gm313	sonnet	114022	66	promotion, regalloc with relatives: 17/17: 5 MATCH, 6 near, 6 rough
+gm314	sonnet	90740	43	promotion, relatives+regalloc: 17/20: 2 MATCH, 1 near, 5 draft, 9 rough
+gm317	sonnet	93524	43	promotion, relatives shape 0.22-0.40: 16/19: 2 near, 2 draft, 12 rough
+gm315	sonnet	109473	54	promotion, regalloc shape 0.11-0.22: 16/18: 6 MATCH, 3 near, 6 draft, 1 rough
+gm316	sonnet	112403	54	promotion, regalloc+relatives: 18/18: 2 MATCH, 4 near, 5 draft, 7 rough
+gm319	sonnet	99921	56	promotion, regalloc+relatives: 19/19: 3 MATCH, 7 near, 5 draft, 4 rough
+gm318	sonnet	106361	64	promotion, relatives: 20/20: 6 near, 3 draft, 6 already draft, 5 rough
+gm321	sonnet	110824	73	promotion, relatives shape 0.10-0.12: 17/20: 2 MATCH, 4 near, 5 draft, 6 rough
+gm320	sonnet	96485	56	promotion, relatives: 20/20: 2 MATCH, 8 near, 5 draft, 5 rough
+gm322	sonnet	134886	71	promotion, relatives: 19/19: 5 MATCH, 2 near, 8 draft, 4 rough
+gm323	sonnet	112669	71	promotion, relatives shape 0.13-0.24: 20/20: 3 MATCH, 10 near, 6 draft, 1 rough
+gm324	sonnet	118136	57	promotion, relatives: 20/20: 3 MATCH, 9 near, 2 draft, 6 rough
+gm325	sonnet	117861	64	promotion, relatives: 19/19: 1 MATCH, 3 near, 5 draft, 10 rough
+gm326	sonnet	99540	62	promotion, relatives: 20/20: 5 MATCH, 4 near, 8 draft, 3 rough
+gm327	sonnet	121403	70	promotion, relatives: 20/20: 4 MATCH, 6 near, 7 draft, 3 rough
+gm328	sonnet	161041	72	promotion, relatives: 20/20: 4 MATCH, 5 near, 6 draft, 5 rough
+gm329	sonnet	142444	70	promotion, relatives: 19/19: 7 MATCH, 5 near, 3 draft, 4 rough
+gm330	sonnet	105224	73	promotion, relatives: 17/20: 3 MATCH (1 unkept), 7 near, 7 rough
+gm331	sonnet	90697	57	promotion, relatives small: 20/20: 10 MATCH, 6 near, 2 draft, 2 rough
+gm332	sonnet	119293	72	promotion, relatives: 20/20: 4 MATCH, 5 near, 6 draft, 5 rough
+gm333	sonnet	133830	69	promotion, relatives: 20/20: 5 MATCH, 5 near, 7 draft, 3 rough
+gm334	sonnet	107711	58	promotion, relatives: 18/20: 5 MATCH, 3 near, 4 draft, 5 rough
+gm335	sonnet	106982	73	promotion, relatives: 18/20: 4 MATCH, 6 near, 3 draft, 5 rough
+gm336	sonnet	122753	63	promotion, relatives: 20/20: 6 MATCH, 3 near, 1 draft, 10 rough
+gm337	sonnet	141442	71	promotion, relatives shape 0.32-0.42: 19/19: 1 MATCH, 2 near, 5 draft, 11 rough
+gm338	sonnet	105600	64	promotion, relatives shape 0.33-0.58: 19/19: 4 MATCH, 2 near, 5 draft, 8 rough
+gm340	sonnet	153544	73	class pilot cSC4AutomataManager, stopped by outage: 12/20: 2 near, 2 draft, 7 rough, 1 already integrated
+gm339	sonnet	97717	50	class pilot cSC4PathInfo, stopped by outage: 8/20: 1 draft, 7 rough improved
+gm341	sonnet	85838	51	promotion, relatives, stopped by outage: 9/19: 1 MATCH (unkept), 5 near, 2 draft, 1 rough
+patstudy	opus	229416	16	permuter pattern study (work/prm/PATTERNS.md), read-only plus small experiments
+gm343	sonnet	122991	73	promotion, relatives: 18/19: 4 MATCH, 6 near, 4 draft, 4 rough
+gm346	sonnet	126573	75	class retest cSC4PathInfo: 12/15: 0 promoted, 11 improved
+gm342	sonnet	141969	73	promotion, relatives: 20/20: 5 MATCH, 5 near, 4 draft, 6 rough
+gm344	sonnet	131249	72	promotion, relatives shape 0.45-0.87: 19/19: 4 MATCH, 4 near, 4 draft, 7 rough
+gm345	sonnet	145177	77	class retest cSC4AutomataManager: 11/15: 3 draft, 8 rough
+gm347	sonnet	54080	6	batch-turn pilot, size 10: 2 attempted of 10, 2 near (bt.py bug hid grades; 8 skipped)
+gm349	sonnet	87890	10	batch-turn pilot, size 20: 7 attempted: 2 MATCH, 2 near, 3 rough
+gm351	sonnet	170950	6	batch-turn pilot, size 38: 18 attempted, 1 round: 5 near, 3 draft, 10 rough
+gm348	sonnet	75820	13	batch-turn pilot, size 10: 7 attempted: 5 draft, 2 rough
+gm350	sonnet	155969	7	batch-turn pilot, size 20: 20 attempted, 2 rounds: 6 draft, 14 rough
+simstudy	opus	199853	52	similarity tooling study (work/SIMILARITY.md, work/sim/), offline
+gm352	sonnet	119219	12	batch-turn, new relatives, hints: 19/20: 3 near, 1 draft, 15 rough (10 raster)
+gm353	sonnet	126262	7	batch-turn, new relatives, hints: 19/20: 1 MATCH, 3 near, 6 draft, 9 rough
+gm354	sonnet	126064	7	batch-turn, new relatives: 20/20: 7 near, 2 draft, 11 rough
+gm355	sonnet	129101	8	batch-turn, new relatives: 20/20: 2 MATCH, 4 near, 5 draft, 9 rough
+gm356	sonnet	139168	9	batch-turn, new relatives: 17/17: 1 MATCH, 4 near, 1 draft, 11 rough
+gm358	sonnet	137371	8	batch-turn, relatives, no raster: 18/18: 3 MATCH, 1 near, 11 draft, 3 rough
+gm359	sonnet	131833	7	batch-turn, relatives, no raster: 19/19: 7 MATCH, 4 near, 4 draft, 4 rough
+gm360	sonnet	121926	6	batch-turn, relatives, no raster: 20/20: 12 MATCH, 4 near, 2 draft, 2 rough
+gm361	sonnet	140549	8	batch-turn, relatives: 17/17: 1 MATCH, 4 near, 6 draft, 6 rough
+gm357	sonnet	167138	11	batch-turn, relatives: 20/20: 5 MATCH, 2 near, 2 draft, 11 rough
+gm365	sonnet	112462	7	batch-turn relatives
+gm363	sonnet	140539	12	batch-turn relatives
+gm362	sonnet	162551	9	batch-turn relatives
+gm366	sonnet	147277	6	batch-turn relatives
+gm364	sonnet	157607	7	batch-turn relatives
+gm369	sonnet	113713	7	batch-turn relatives
+gm367	sonnet	131165	7	batch-turn relatives
+gm370	sonnet	133277	8	batch-turn relatives
+gm368	sonnet	168199	6	batch-turn relatives
+gm371	sonnet	126670	9	batch-turn relatives
+gm372	sonnet	112158	8	batch-turn relatives
+gm373	sonnet	121416	13	batch-turn relatives
+gm374	sonnet	113328	6	batch-turn relatives
+gm376	sonnet	122816	8	batch-turn relatives
+gm378	sonnet	111299	7	batch-turn relatives
+gm380	sonnet	118903	6	batch-turn relatives
+gm379	sonnet	152451	7	batch-turn relatives
+gm375	sonnet	196360	14	batch-turn relatives
+gm377	sonnet	196522	9	batch-turn relatives
+gm381	sonnet	128926	7	batch-turn relatives
+gm382	sonnet	139229	9	batch-turn relatives
+gm383	sonnet	125253	8	batch-turn relatives
+gm384	sonnet	134498	6	batch-turn relatives
+gm385	sonnet	151317	15	batch-turn relatives
+gm386	sonnet	132909	8	batch-turn relatives
+gm387	sonnet	131465	9	batch-turn relatives
+gm391	sonnet	116689	8	batch-turn relatives (10 stubs returned to pool)
+gm388	sonnet	137780	10	batch-turn relatives
+gm389	sonnet	143173	6	batch-turn relatives
+gm390	sonnet	138336	10	batch-turn relatives
+gm394	sonnet	120381	12	batch-turn relatives
+gm393	sonnet	120008	11	batch-turn relatives
+gm397	sonnet	100446	9	batch-turn relatives
+gm395	sonnet	134729	7	batch-turn relatives
+gm396	sonnet	121402	8	batch-turn relatives
+gm392	sonnet	207169	9	batch-turn relatives
+gm401	sonnet	115349	8	batch-turn fresh relatives
+gm399	sonnet	130120	10	batch-turn fresh relatives
+gm402	sonnet	154679	7	batch-turn fresh relatives
+gm404	sonnet	89279	6	batch-turn no relatives, part tiny
+gm398	sonnet	167368	6	batch-turn fresh relatives
+gm400	sonnet	178946	6	batch-turn fresh relatives
+gm405	sonnet	62940	9	batch-turn tiny, no relatives
+gm403	sonnet	132074	11	batch-turn no relatives, 276 B average
+gm407	sonnet	70300	7	batch-turn small, no relatives
+gm406	sonnet	67134	7	batch-turn tiny, no relatives
+gm408	sonnet	78491	7	batch-turn small, no relatives
+gm410	sonnet	77251	7	batch-turn small, no relatives
+gm409	sonnet	87118	7	batch-turn small, no relatives
+gm411	sonnet	92501	9	batch-turn small, no relatives
+gm412	sonnet	95947	6	batch-turn small, no relatives
+gm413	sonnet	111309	7	batch-turn small, no relatives
+gm416	sonnet	106277	6	second pass, new relatives
+gm415	sonnet	126372	7	second pass, new relatives
+gm414	sonnet	133873	10	second pass, new relatives
+gm417	sonnet	130650	7	batch-turn, 7 of 20 with relatives
+gm418	sonnet	79890	6	near-miss list, score <=2
+gm419	sonnet	53422	6	near-miss list, score <=2
+gm423	sonnet	50524	5	near-miss list, score <=2
+gm420	sonnet	62390	7	near-miss list, score <=2
+gm424	sonnet	57010	6	near-miss list, score <=2
+gm422	sonnet	58388	6	near-miss list, score <=2
+gm421	sonnet	77840	6	near-miss list, score <=2
+gm425	sonnet	63278	6	draft list, score <=12
+gm427	sonnet	85424	6	seed list, renderer range
+gm428	sonnet	66377	6	seed list
+gm426	sonnet	93419	6	seed list, hash iterators
+gm430	sonnet	65047	6	seed list, list copy ctors
+gm431	sonnet	85130	8	seed list, inlined erase
+gm433	sonnet	84135	8	seed list, float compare
+gm432	sonnet	97368	6	seed list, lookup tables
+gm429	sonnet	140418	6	seed list, volatile stores
+gm434	sonnet	108215	9	large functions, patch in place
+gm436	sonnet	124109	24	large functions, 2 KB+, compile trouble
+gm437	sonnet	150732	39	large functions, shape .2-.3, compile trouble
+gm435	sonnet	174821	52	large functions, patch in place
+gm438	sonnet	204102	47	large functions, Opus comparison
+gm443	sonnet	83293	8	framework near-miss list
+gm441	sonnet	72917	8	framework tiny, no relatives
+gm439	sonnet	120911	6	framework relatives
+gm440	sonnet	122954	8	framework relatives
+gm442	sonnet	159008	29	framework large, patch in place, Opus
+gm444	sonnet	189404	53	framework large, patch in place, Opus
+gm445	sonnet	185785	18	framework large, patch in place, Opus
+gm446	sonnet	168803	12	game large, shape .3-.4, Opus
+gm448	sonnet	202318	25	game 2 KB+, shape .2-.3, Opus
+gm447	opus	240183	17	game large, shape .4-.6, Opus
+gm449	opus	195213	21	game large, Opus
+gm452	opus	208636	20	game large, Opus
+gm450	opus	188932	34	game large, Opus
+gm451	opus	245831	32	game large, Opus
+gm454	opus	209422	37	game large, Opus
+gm456	opus	216960	17	game large, Opus
+gm453	opus	213606	39	game large, Opus
+gm457	opus	228835	11	game large, Opus
+gm455	opus	268049	17	game large, Opus
+gm458	opus	235504	15	game large, Opus
+gm459	opus	203418	5	game large, Opus
+gm460	opus	206793	11	game large, Opus
+gm462	opus	191353	17	game large, Opus
+gm461	opus	196910	11	game large, Opus
+gm463	opus	193126	11	game large, Opus
+gm465	opus	171465	15	game large, Opus
+gm464	opus	225523	19	game large, Opus
+gm467	opus	227016	20	game large, Opus
+gm466	opus	223778	59	game large, Opus
+gm468	opus	201131	19	game 2 KB+, shape .4-.6, Opus
+gm469	opus	239877	44	game 2 KB+, shape .4-.6, Opus
+gm472	opus	151597	5	game 6 KB function, Opus
+gm470	opus	267711	35	game 2 KB+, shape .4-.6, Opus
+gm471	opus	269865	19	game 2 KB+, shape .4-.6, Opus
+gm473	opus	207640	13	game 3 KB functions, shape .46, Opus
+gm475	opus	121634	6	game 4.5 KB function, Opus
+gm474	opus	254750	14	game 2 KB+, shape .48, Opus
+gm478	opus	122505	8	game single 6 KB, shape .59, Opus
+gm479	opus	155723	8	game single 8.7 KB, shape .60, Opus
+gm476	opus	281766	22	game large, Opus
+gm477	opus	236847	34	game large, Opus
+gm482	opus	96411	7	game single 3.6 KB, Opus
+gm481	opus	185905	5	game single 15 KB C draft, Opus
+gm480	opus	176302	11	game single 8 KB, Opus
+gm483	opus	141859	14	game single 4.5 KB, Opus
+gm484	opus	123774	10	game single 3.9 KB, float heavy, Opus
+gm485	opus	113575	5	game single 4.4 KB, Opus
+gm487	opus	130853	11	game single 3.4 KB, float, Opus
+gm489	opus	88137	6	game single 2.2 KB, Opus
+gm488	opus	118907	14	game single 3.8 KB, Opus
+gm490	opus	98311	9	game single 2.4 KB, Opus
+gm486	opus	220174	33	game single 14 KB C draft, Opus
+gm492	opus	141992	8	game single 7.3 KB C draft, Opus
+gm493	opus	137546	5	game single 7.2 KB, shape .91, Opus
+gm494	opus	140287	23	game single 6.8 KB, shape .76, Opus
+gm491	opus	170769	21	game single 7.5 KB C draft, Opus
+gm495	opus	173128	16	game single 6.7 KB, Opus
+gm496	opus	153764	14	game single 6.4 KB, shape .82, Opus
+gm497	opus	146120	11	game single 6.3 KB, Opus
+gm498	opus	155866	15	game single 6.1 KB, float, Opus
+gm503	opus	114245	6	game single 5 KB, exact, Opus
+gm499	opus	191939	14	game single 5.8 KB, Opus
+gm501	opus	150777	8	game single 5.3 KB, shape .95, Opus
+gm500	opus	180353	18	game single 5.7 KB, Opus
+gm502	opus	179217	19	game single 5.1 KB, Opus
+gm506	opus	119568	8	game single 4.6 KB, shape .95, Opus
+gm508	opus	106697	3	game single 4.5 KB, Opus
+gm509	opus	105427	7	game single 4.4 KB, shape .71, Opus
+gm513	opus	118265	6	game single 4.3 KB, shape .77, Opus
+gm511	opus	146662	17	game single 4.3 KB, Opus
+gm512	opus	144446	15	game single 4.3 KB, Opus
+gm514	opus	128640	6	game single 4.2 KB, shape .91, Opus
+gm510	opus	188055	19	game single 4.4 KB, Opus
+gm517	sonnet	76506	12	game single 4 KB, lean packet, Sonnet
+gm515	opus	127737	9	game single 4 KB, float, Opus
+gm518	haiku	115407	16	game single 4 KB, lean packet, Haiku
+gm516	opus	88009	9	game single 4 KB, lean packet, Opus
+gm520	sonnet	61225	9	game single 3.8 KB, lean packet, Sonnet
+gm519	sonnet	71985	9	game single 3.9 KB, lean packet, Sonnet
+gm524	sonnet	88917	11	game single 3.7 KB, float, lean, Sonnet
+gm521	opus	79127	7	game single 4 KB, lean packet, Opus
+gm522	sonnet	84367	17	game single 3.8 KB, lean, Sonnet
+gm523	opus	89339	15	game single 3.8 KB, lean packet, Opus
+gm525	opus	91623	9	game single 3.7 KB, float, lean, Opus
+gm526	opus	131482	28	game single 3.7 KB, float, lean, Opus
+gm528	opus	108061	8	game single 3.7 KB, float, lean, Opus
+gm527	opus	133678	14	game single 3.7 KB, float, lean, Opus
+gm529	opus	91339	8	game single 3.7 KB, lean, Opus
+gm530	opus	84230	10	game single 3.6 KB, lean, Opus
+gm533	opus	72099	10	game single 3.6 KB, lean, Opus
+gm531	opus	83219	12	game single 3.6 KB, lean, Opus
+gm532	opus	103782	11	single 3.6 KB, Opus
+gm536	opus	71251	5	single non-float, Opus
+gm534	opus	114835	18	single non-float, Opus
+gm539	opus	75591	6	single non-float, Opus
+gm537	opus	79772	6	single non-float, Opus
+gm535	opus	128251	34	single non-float, Opus
+gm538	opus	85608	9	single non-float, Opus
+gm543	opus	81740	8	single non-float, Opus
+gm541	sonnet	180233	27	mid-size patch pilot, Sonnet
+gm540	opus	83516	11	single non-float, Opus
+gm547	opus	70351	8	single non-float, Opus
+gm544	opus	116875	16	single non-float, Opus
+gm542	opus	175380	10	mid-size patch pilot, Opus
+gm549	opus	69171	6	single non-float, Opus
+gm545	opus	108317	8	single non-float, Opus
+gm548	opus	94819	11	single non-float, Opus
+gm550	opus	69698	6	single non-float, Opus
+gm551	opus	65811	5	single 2 KB, Opus
+gm546	sonnet	201010	15	mid-size patch, Sonnet
+gm552	sonnet	90917	15	single 2 KB, Sonnet
+gm553	opus	68463	5	single non-float, Opus
+gm555	opus	71755	7	single non-float, Opus
+gm557	opus	75455	6	single non-float, Opus
+gm556	opus	78812	7	single non-float, Opus
+gm554	opus	95059	18	single non-float, Opus
+gm558	opus	76094	10	single non-float, Opus
+gm559	opus	81625	16	single non-float, Opus
+gm561	opus	86307	5	single non-float, Opus
+gm564	opus	71203	5	single non-float, Opus
+gm562	opus	89997	16	single non-float, Opus
+gm560	opus	110741	8	single non-float, Opus
+gm563	opus	100436	16	single non-float, Opus
+gm565	opus	72859	5	single non-float, Opus
+gm570	opus	56036	9	single non-float, Opus
+gm567	opus	66136	5	single non-float, Opus
+gm566	opus	71849	6	single non-float, Opus
+gm569	opus	64885	5	single non-float, Opus
+gm568	opus	76755	7	single non-float, Opus
+gm572	opus	72326	8	single non-float, Opus
+gm571	opus	75255	10	single non-float, Opus
+gm574	opus	72492	9	single non-float, Opus
+gm576	opus	82189	12	single non-float, MMX, Opus
+gm573	opus	100207	22	single non-float, Opus
+gm575	opus	70321	6	single non-float, Opus
+gm577	opus	59002	5	single non-float, Opus
+gm579	opus	60325	5	single non-float, Opus
+gm578	opus	70828	5	single non-float, Opus
+gm580	opus	67681	7	single non-float, Opus
+gm582	opus	71089	7	single non-float, Opus
+gm581	opus	72736	5	single non-float, Opus
+gm583	opus	101745	13	single non-float, Opus
+gm585	opus	62642	6	single non-float, Opus
+gm584	opus	101335	11	single non-float, Opus
+gm587	opus	71707	9	single non-float, Opus
+gm586	opus	98973	12	single non-float, Opus
+gm589	opus	77377	8	single non-float, Opus
+gm588	opus	92284	10	single non-float, Opus
+gm590	opus	71506	5	single 2 KB, Opus
+gm591	opus	72492	5	single 2 KB, Opus
+gm593	opus	64865	6	single 2 KB, Opus
+gm594	opus	73351	13	single 2 KB, Opus
+gm595	opus	67569	8	single 2 KB, Opus
+gm596	opus	67990	5	single 2 KB, Opus
+gm592	opus	93212	15	single 2 KB, Opus
+gm598	opus	62908	5	single 2 KB, Opus
+gm599	opus	68457	5	single 2 KB, Opus
+gm601	opus	57428	5	single 2 KB, Opus
+gm597	opus	79496	10	single 2 KB, Opus
+gm600	opus	79314	10	single 2 KB, Opus
+gm603	opus	61639	7	single 2 KB, Opus
+gm604	opus	78278	7	single 2 KB, Opus
+gm602	opus	65098	16	single 2 KB, Opus
+gm606	opus	72788	5	single 2 KB, Opus
+gm605	opus	83509	9	single 2 KB, Opus
+gm609	opus	64298	10	single 2 KB, Opus
+gm610	opus	50767	6	single 2 KB, Opus
+gm611	opus	53107	5	single 2 KB, Opus
+gm607	opus	74184	7	single 2 KB, Opus
+gm608	opus	67975	5	single 2 KB, Opus
+gm615	opus	59138	6	single 2 KB, Opus
+gm614	opus	56205	6	single 2 KB, Opus
+gm612	opus	61527	5	single 2 KB, Opus
+gm616	opus	60457	11	single 2 KB, Opus
+gm613	opus	81087	11	single 2 KB, Opus
+gm618	opus	63562	5	single 2 KB, Opus
+gm617	opus	91112	10	single 2 KB, Opus
+gm620	opus	69129	6	single 2 KB, Opus
+gm619	opus	81708	7	single 2 KB, Opus
+gm621	opus	82606	18	single 2 KB, Opus
+gm624	opus	66265	7	single 2 KB, Opus
+gm623	opus	75734	10	single 2 KB, Opus
+gm622	opus	77362	14	single 2 KB, Opus
+gm625	opus	63079	7	single 2 KB, Opus
+gm626	opus	64161	6	single 2 KB, Opus
+gm627	opus	68318	6	single 2 KB, Opus
+gm629	opus	59780	5	single 2 KB, Opus
+gm630	opus	64957	7	single 2 KB, Opus
+gm628	opus	77682	6	single 2 KB, Opus
+gm632	opus	55528	6	single 2 KB, Opus
+gm633	opus	57325	5	single 2 KB, Opus
+gm631	opus	67278	7	single 2 KB, Opus
+gm634	opus	64123	5	control single, Opus
+gm635	opus	103918	8	budget 1500, Opus
+gm638	opus	132986	15	budget 1500 small, Opus
+gm636	opus	159281	16	budget 3000, Opus
+gm637	opus	149935	19	budget 1500 same class, Opus
+gm639	opus	102239	9	budget 1500, Opus
+gm640	opus	113803	17	lean agent, budget 1500
+gm642	opus	132790	9	lean, small, budget 1500
+gm644	opus	101322	3	lean,budget-1500
+gm641	opus	137891	7	lean,budget-3000
+gm643	opus	105325	7	lean,budget-1500
+gm645	opus	105410	17	lean,budget 1500
+gm649	opus	103226	11	lean,budget 1500
+gm646	opus	113893	22	lean,512-1024,budget 1500
+gm647	opus	110206	16	lean,budget 1500
+gm648	opus	110732	16	lean,budget 1500
+gm654	opus	103761	8	short-reasoning prompt, budget 1500
+gm655	opus	126544	16	short-reasoning prompt, budget 1500
+gm651	opus	159115	19	lean,512-1024,budget 3000
+gm650	opus	174443	18	lean,budget 3000
+gm656	opus	124808	22	effort low, budget 1500
+gm653	opus	203650	25	standard,budget 3000
+gm652	opus	192252	28	lean,budget 3000
+gm659	opus	105473	8	effort low, budget 1500
+gm660	opus	111589	10	effort medium, budget 1500
+gm658	opus	157758	26	effort high, budget 1500
+gm657	opus	172615	24	effort medium, budget 1500
+gm663	opus	109604	6	effort medium, budget 1500
+gm662	opus	118692	5	effort high, budget 1500
+gm661	opus	129623	8	default effort, budget 1500
+gm665	opus	96966	7	rewrite near line, budget 1500
+gm667	opus	156356	20	float pilot, budget 1500
+gm664	opus	126248	9	rewrite near line, budget 1500
+gm668	opus	143976	16	standard rewrite, budget 1500
+gm672	opus	125057	17	standard rewrite, budget 1500
+gm669	opus	124629	5	rewrite near line, budget 1500
+gm671	opus	148946	25	rewrite near line, budget 1500
+gm670	opus	165460	32	rewrite near line, budget 1500
+gm674	opus	133435	15	rewrite near line, budget 1500
+gm673	opus	138633	16	rewrite near line, budget 1500
+gm676	opus	102602	5	rewrite near line, budget 1500
+gm675	opus	114563	15	rewrite near line, budget 1500
+gm678	opus	103261	7	rewrite near line, budget 1500
+gm677	opus	121034	15	rewrite near line, budget 1500
+gm680	opus	110808	8	rewrite near line, budget 1500
+gm679	opus	107245	7	rewrite near line, budget 1500
+gm666	opus	123253	10	float pilot, budget 1500
+gm682	opus	123480	7	rewrite near line, budget 1500
+gm681	opus	131543	13	rewrite near line, budget 1500
+gm684	opus	111097	6	rewrite near line, budget 1500
+gm683	opus	125603	18	rewrite near line, budget 1500
+gm685	opus	127299	19	rewrite near line, budget 1500
+gm687	opus	103806	7	rewrite near line, budget 1500
+gm686	opus	134342	7	rewrite near line, budget 1500
+gm689	opus	130107	11	rewrite near line, budget 1500
+gm688	opus	130483	8	rewrite near line, budget 1500
+gm690	opus	122186	6	rewrite near line, budget 1500
+gm691	opus	142549	13	rewrite near line, budget 1500
+gm692	opus	136651	14	rewrite near line, budget 1500
+gm693	opus	151927	22	rewrite near line, budget 1500
+gm694	opus	113927	8	rewrite near line, budget 1500
+gm695	opus	130352	20	rewrite near line, budget 1500
+gm696	opus	126804	13	rewrite near line, budget 1500
+gm698	opus	125538	8	rewrite near line, budget 1500
+gm699	opus	148689	16	rewrite near line, budget 1500
+gm700	opus	125368	13	rewrite near line, budget 1500
+gm701	opus	137367	11	rewrite near line, budget 1500
+gm703	opus	111144	8	rewrite near line, budget 1500
+gm702	opus	122484	8	rewrite near line, budget 1500
+gm706	opus	119738	6	rewrite near line, budget 1500
+gm704	opus	130255	8	rewrite near line, budget 1500
+gm705	opus	136053	23	rewrite near line, budget 1500
+gm697	opus	154631	42	rewrite near line, budget 1500
+gm710	opus	127280	7	rewrite near line, budget 1500
+gm707	opus	143715	23	rewrite near line, budget 1500
+gm711	opus	137215	19	rewrite near line 256-512, budget 1500
+gm708	opus	145385	20	rewrite near line, budget 1500
+gm709	opus	159558	1	rewrite near line, budget 1500; tool count covers last stretch after limit
+gm713	opus	129175	12	rewrite near line, budget 1500
+gm712	opus	137989	13	rewrite near line, budget 1500
+gm715	opus	126194	7	rewrite near line, budget 1500
+gm714	opus	133881	16	rewrite near line 256-512, budget 1500
+gm716	opus	130004	8	rewrite near line 256-512, budget 1500
+gm717	opus	148971	15	rewrite near line 256-512, budget 1500
+gm718	opus	111287	9	rewrite 0.10-0.15 pilot, budget 1500
+gm719	opus	136706	9	rewrite near line 256-512, budget 1500
+gm720	opus	133114	8	rewrite near line 256-512, budget 1500
+gm721	opus	133122	11	rewrite near line 256-512, budget 1500
+gm723	opus	81717	11	rewrite near line, budget 1500
+gm722	opus	147037	17	rewrite near line 256-512, budget 1500
+gm724	opus	136981	20	rewrite near line 256-512, budget 1500
+gm725	opus	147272	13	rewrite 1-2 KB, budget 1500
+gm726	opus	128015	16	rewrite near line 256-512, budget 1500
+gm728	opus	129485	18	rewrite 1-2 KB, budget 1500
+gm727	opus	144907	14	rewrite near line 256-512, budget 1500
+gm730	opus	124857	11	rewrite 1-2 KB, budget 1500
+gm729	opus	149779	12	rewrite 1-2 KB, budget 1500
+gm731	opus	120207	18	rewrite 1-2 KB, budget 1500
+gm732	opus	133812	12	rewrite 1-2 KB, budget 1500
+gm735	opus	65320	6	rewrite 1-2 KB, budget 1500
+gm734	opus	129089	12	rewrite 1-2 KB, budget 1500
+gm733	opus	140860	24	rewrite 1-2 KB, budget 1500
+gm736	opus	125370	9	rewrite 512-1024, budget 1500
+gm739	opus	108615	6	rewrite 512-1024, budget 1500
+gm738	opus	146286	20	rewrite 512-1024, budget 1500
+gm737	opus	150931	10	rewrite 512-1024, budget 1500
+gm740	opus	142387	18	rewrite 512-1024, budget 1500
+gm741	opus	119274	13	rewrite 0.10-0.15, budget 1500
+gm742	opus	122549	8	rewrite 0.10-0.15, budget 1500
+gm743	opus	137434	14	rewrite 512-1024, budget 1500
+gm744	opus	128412	7	rewrite 512-1024, budget 1500
+gm745	opus	134045	9	rewrite 0.10-0.15 256-512, budget 1500
+gm748	opus	110466	7	rewrite 0.10-0.15, budget 1500
+gm746	opus	131396	11	rewrite 0.10-0.15, budget 1500
+gm747	opus	153117	14	rewrite 0.10-0.15, budget 1500
+gm750	opus	119917	12	rewrite 0.10-0.15, budget 1500
+gm749	opus	121268	12	rewrite 0.10-0.15, budget 1500
+gm751	opus	132714	21	rewrite 0.10-0.15, budget 1500
+gm752	opus	124549	11	rewrite 0.10-0.15, budget 1500
+gm754	opus	119816	10	rewrite 0.10-0.15, budget 1500
+gm753	opus	131564	11	rewrite 0.10-0.15, budget 1500
+gm756	opus	111613	5	rewrite 0.10-0.15, budget 1500
+gm755	opus	133333	11	rewrite 0.10-0.15, budget 1500
+gm757	opus	143625	17	rewrite 512-1024, budget 1500
+gm759	opus	127317	15	rewrite 0.10-0.15, budget 1500
+gm758	opus	134406	7	rewrite 0.10-0.15, budget 1500
+gm761	opus	141489	9	rewrite 0.10-0.15, budget 1500
+gm763	opus	130782	11	rewrite 0.10-0.15, budget 1500
+gm760	opus	157275	21	rewrite 0.10-0.15, budget 1500
+gm762	opus	140569	10	rewrite 0.10-0.15, budget 1500
+gm764	opus	141386	18	rewrite 512-1024, budget 1500
+gm767	opus	127819	11	rewrite 512-1024, budget 1500
+gm766	opus	127401	9	rewrite 0.10-0.15, budget 1500
+gm768	opus	120443	7	rewrite 512-1024, budget 1500
+gm765	opus	158734	34	rewrite 0.10-0.15, budget 1500
+gm769	opus	163850	24	rewrite 512-1024, budget 1500
+gm770	opus	136756	23	rewrite-0.10-0.15, budget 1500
+gm772	opus	134380	15	rewrite-512-1024, budget 1500
+gm773	opus	129780	7	rewrite-512-1024, budget 1500
+gm771	opus	144797	15	rewrite-0.10-0.15, budget 1500
+gm778	opus	116465	6	rewrite 512-1024, budget 1500
+gm774	opus	134354	10	rewrite-0.10-0.15, budget 1500
+gm777	opus	116766	6	rewrite-512-1024, budget 1500
+gm776	opus	122422	11	rewrite-512-1024, budget 1500
+gm775	opus	128724	7	rewrite-0.10-0.15, budget 1500
+gm779	opus	145042	13	rewrite near line 256-512, budget 1500
+gm781	opus	131819	3	rewrite 512-1024; tool count covers last stretch after limit
+gm783	opus	139844	9	rewrite 512-1024, tool count covers last stretch
+gm780	opus	144390	14	rewrite near line 256-512, tool count covers last stretch
+gm782	opus	148840	12	rewrite 512-1024, tool count covers last stretch
+gm784	opus	148980	20	rewrite near line 256-1024, budget 1500
+gm785	opus	146879	14	rewrite 0.10-0.15, budget 1500
+gm786	opus	152268	18	rewrite 512-1024, budget 1500
+gm787	opus	146307	11	rewrite near line 256-1024, budget 1500
+gm788	opus	131054	11	rewrite 0.10-0.15, budget 1500
+gm789	opus	142828	22	rewrite-512-1024, budget 1500
+gm790	opus	150296	18	rewrite-near-line, budget 1500
+gm791	opus	132549	13	rewrite-0.10-0.15, budget 1500
+gm792	opus	146957	9	rewrite 512-1024, budget 1500
+gm795	opus	121590	10	rewrite 0.10-0.15, budget 1500
+gm797	opus	139420	20	rewrite-512-1024, budget 1500
+gm794	opus	154125	23	rewrite-512-1024, budget 1500
+gm793	opus	154177	17	rewrite-near-line, budget 1500
+gm796	opus	148091	17	rewrite near line, budget 1500
+gm798	opus	122753	9	rewrite 0.10-0.15, budget 1500
+gm800	opus	127316	15	rewrite 0.10-0.15, budget 1500
+gm799	opus	131229	7	rewrite 512-1024, budget 1500
+gm802	opus	126533	16	moderate float, budget 1500
+gm801	opus	154467	12	rewrite near line, budget 1500
+gm803	opus	137209	18	rewrite 512-1024, budget 1500
+gm805	opus	124261	11	rewrite 0.10-0.15, budget 1500
+gm806	opus	107359	12	moderate float, budget 1500
+gm804	opus	161429	27	rewrite 256-512 at 0.30+, budget 1500
+gm807	opus	161101	13	moderate float, budget 1500
+gm809	opus	138213	19	moderate float, budget 1500
+gm808	opus	140245	22	moderate float, budget 1500
+gm810	opus	130368	11	moderate float, budget 1500
+gm811	opus	143903	16	rewrite 256-512 at 0.30+, budget 1500
+gm812	opus	139238	20	moderate float, budget 1500
+gm813	opus	125117	10	moderate float, budget 1500
+gm816	opus	130805	13	rewrite 0.10-0.15, budget 1500
+gm814	opus	149415	22	moderate float, budget 1500
+gm815	opus	164908	16	moderate float, budget 1500
+gm817	opus	142765	17	rewrite near line, budget 1500
+gm818	opus	161210	22	rewrite near line, budget 1500
+gm819	opus	131361	9	moderate float, budget 1500
+gm820	opus	120486	10	moderate float, budget 1500
+gm821	opus	131208	24	rewrite 0.10-0.15, budget 1500
+gm824	opus	121032	6	rewrite 512-1024 at 0.30+, budget 1500
+gm825	opus	113458	8	moderate float, budget 1500
+gm822	opus	124811	17	rewrite 0.10-0.15, budget 1500
+gm823	opus	122064	11	rewrite near line, budget 1500
+gm826	opus	144320	15	rewrite 256-512 at 0.30+, budget 1500
+gm827	opus	138760	9	rewrite 0.10-0.15, budget 1500
+gm828	opus	122416	8	rewrite near line, budget 1500
+gm831	opus	125134	10	rewrite 512-1024 at 0.30+, budget 1500
+gm830	opus	140141	11	rewrite near line, budget 1500
+gm832	opus	150457	10	rewrite 256-512 at 0.30+, budget 1500
+st1	opus	230411	76	function-start audit (read-only), work/starts
+gm829	opus	181443	29	rewrite 0.10-0.15, budget 1500
+gm833	opus	164772	21	gm833 rewrite 512-1024 at 0.30+, Opus
+gm834	opus	140738	9	gm834 rewrite worker, Opus
+gm838	opus	142416	17	gm838 rewrite worker, Opus
+gm839	opus	145207	9	gm839 rewrite worker, Opus
+gm837	opus	159248	13	gm837 rewrite worker, Opus
+gm835	opus	152064	21	gm835 rewrite worker, Opus
+gm836	opus	156456	14	gm836 rewrite worker, Opus
+gm840	opus	121133	4	gm840 rewrite worker, Opus (resumed after usage limit; first segment's usage not reported)
+gm843	opus	148170	18	gm843 rewrite worker, Opus (resumed after usage limit)
+gm841	opus	149251	19	gm841 rewrite worker, Opus (resumed after usage limit)
+gm842	opus	174306	21	gm842 rewrite worker, Opus (resumed after usage limit)
+gm844	opus	187777	28	gm844 rewrite worker, Opus (resumed after usage limit)
+gm849	opus	137065	8	gm849 rewrite worker, Opus
+gm845	opus	143875	11	gm845 rewrite worker, Opus
+gm848	opus	153331	17	gm848 rewrite worker, Opus
+gm846	opus	160893	25	gm846 rewrite worker, Opus
+gm847	opus	170804	26	gm847 rewrite worker, Opus
+gm850	opus	135828	13	gm850 rewrite worker, Opus
+gm854	opus	157491	24	gm854 rewrite worker, Opus
+gm852	opus	224048	23	gm852 rewrite worker, Opus
+gm851	opus	162746	31	gm851 rewrite worker, Opus
+gm853	opus	170670	22	gm853 rewrite worker, Opus
+gm857	sonnet	159706	24	gm857 rewrite worker, Sonnet trial
+gm858	opus	151575	10	gm858 rewrite worker, Opus
+gm856	opus	156093	22	gm856 rewrite worker, Opus
+gm859	opus	167968	9	gm859 rewrite worker, Opus
+gm855	opus	159658	10	gm855 rewrite worker, Opus
+gm863	opus	138405	8	gm863 rewrite worker, Opus
+gm861	opus	144889	13	gm861 rewrite worker, Opus
+gm860	opus	156931	15	gm860 rewrite worker, Opus
+gm862	opus	147887	26	gm862 rewrite worker, Opus
+gm864	opus	161157	22	gm864 rewrite worker, Opus
+gm868	opus	158785	16	gm868 rewrite worker, Opus
+gm866	opus	160611	12	gm866 rewrite worker, Opus
+gm869	opus	168156	32	gm869 rewrite worker, Opus
+gm867	opus	173617	9	gm867 rewrite worker, Opus
+gm865	opus	187862	27	gm865 rewrite worker, Opus
+gm871	opus	126722	7	gm871 rewrite worker, Opus
+gm872	opus	143274	13	gm872 rewrite worker, Opus
+gm874	opus	150587	9	gm874 rewrite worker, Opus
+gm873	opus	151714	13	gm873 rewrite worker, Opus
+gm870	opus	170164	18	gm870 rewrite worker, Opus
+gm875	opus	141566	13	gm875 rewrite worker, Opus
+gm878	opus	144353	18	gm878 rewrite worker, Opus
+gm877	opus	160146	22	gm877 rewrite worker, Opus
+gm879	opus	153540	29	gm879 rewrite worker, Opus
+gm876	opus	153927	10	gm876 rewrite worker, Opus
+gm884	opus	147965	10	gm884 rewrite worker, Opus
+gm882	opus	143043	15	gm882 rewrite worker, Opus
+gm883	opus	162515	17	gm883 rewrite worker, Opus
+gm881	opus	167975	21	gm881 rewrite worker, Opus
+gm880	opus	162256	6	gm880 rewrite worker, Opus
+gm887	opus	148775	16	gm887 rewrite worker, Opus
+gm885	opus	134597	10	gm885 rewrite worker, Opus
+gm888	opus	141448	23	gm888 rewrite worker, Opus
+gm889	opus	158379	21	gm889 rewrite worker, Opus
+gm886	opus	176925	30	gm886 rewrite worker, Opus
+gm891	sonnet	92589	9	gm891 draft-to-near pilot, Sonnet
+gm893	sonnet	104299	11	gm893 draft-to-near pilot, Sonnet
+gm892	sonnet	111527	6	gm892 draft-to-near pilot, Sonnet
+gm890	sonnet	107663	11	gm890 draft-to-near pilot, Sonnet
+gm894	opus	138276	48	gm894 draft-to-near control, Opus
+gm897	sonnet	119749	13	gm897 near arm: Sonnet persistent
+gm896	opus	113520	30	gm896 near arm: Opus lean packet
+gm899	opus	160449	46	gm899 near arm: Opus lean+big
+gm898	opus	204676	20	gm898 near arm: Opus big list
+gm895	opus	155153	61	gm895 near arm: Opus baseline
+gm902	opus	144912	16	gm902 near arm C: Opus low effort
+gm901	opus	182638	31	gm901 near arm B-medium
+gm903	opus	172835	32	gm903 near arm D-fewer-turns
+gm904	opus	191955	38	gm904 near arm E-fewer-turns-medium
+gm900	opus	203966	46	gm900 near arm A: Opus default
+gm905	opus	122447	22	gm905 draft-to-near, Opus
+gm907	opus	180242	29	gm907 draft-to-near, Opus
+gm909	opus	210954	48	gm909 draft-to-near, Opus
+gm906	opus	145718	80	gm906 draft-to-near, Opus
+gm908	opus	211403	49	gm908 draft-to-near, Opus
+gm910	opus	249192	101	gm910 draft-to-near, Opus
+gm911	opus	102459	36	gm911 draft-to-near, Opus
+gm915	opus	125684	53	gm915 draft-to-near, Opus
+gm912	opus	136575	40	gm912 draft-to-near, Opus
+gm914	opus	202764	30	gm914 draft-to-near, Opus
+gm913	opus	149383	50	gm913 draft-to-near, Opus
+gm920	opus	193350	59	gm920 draft-to-near, Opus
+gm917	opus	196135	17	gm917 draft-to-near, Opus
+gm918	opus	127831	57	gm918 draft-to-near, Opus
+gm916	opus	221995	41	gm916 draft-to-near, Opus
+gm919	opus	248929	28	gm919 draft-to-near, Opus
+gm921	opus	132454	43	gm921 draft-to-near, Opus
+gm925	opus	128117	41	gm925 draft-to-near, Opus
+gm923	opus	141878	73	gm923 draft-to-near, Opus
+gm924	opus	158304	54	gm924 draft-to-near, Opus
+gm922	opus	196118	31	gm922 draft-to-near, Opus
+gm928	opus	197020	40	gm928 near with hints, Opus
+gm927	opus	210160	50	gm927 near with hints, Opus
+gm930	opus	149101	44	gm930 near with hints, Opus
+gm926	opus	178866	51	gm926 near with hints, Opus
+gm929	opus	229394	98	gm929 near with hints, Opus
+gm934	opus	176253	16	gm934 near control, Opus
+gm935	opus	126022	52	gm935 near control, Opus
+gm931	opus	196161	51	gm931 near, generated types, Opus
+gm933	opus	137451	49	gm933 near, generated types, Opus
+gm932	opus	153092	47	gm932 near, generated types, Opus
+gm937	opus	119211	42	gm937 near, generated types, Opus
+gm940	opus	207974	26	gm940 near, generated types, Opus
+gm936	opus	176374	65	gm936 near, generated types, Opus
+gm938	opus	192509	82	gm938 near, generated types, Opus
+gm939	opus	168752	78	gm939 near, generated types, Opus
+gm944	opus	154137	38	gm944 near-to-match, Opus
+gm941	opus	147293	24	gm941 near-to-match, Opus
+gm943	opus	142673	22	gm943 near-to-match, Opus
+gm945	opus	158484	25	gm945 near-to-match, Opus
+gm942	opus	158863	27	gm942 near-to-match, Opus
+gm950	opus	122038	18	draft->near GROUP=1 arm, 0/2
+gm948	opus	162053	30	draft->near single 15KB fn, 1/1
+gm949	opus	107017	35	draft->near B5000 53 fns; diffs stop at 20
+gm946	opus	207579	62	draft->near base .15-.20 40 fns
+gm947	opus	222293	70	draft->near base .20-.25 40 fns
+gm951	opus	130891	14	draft->near big .15-.25, 0/2
+gm953	opus	156411	44	draft->near big .35-.50, 0/7
+gm952	opus	209420	55	draft->near big .25-.35, 0/6
+gm955	opus	155311	17	draft->near 2 big .20, 0/2
+gm954	opus	173600	30	draft->near 2 big .19-.21, 1/2
+gm956	opus	187948	18	draft->near 12 fns 512-1K, 2/12
+gm960	opus	125145	22	draft->near big std prompt, 0/3
+gm958	opus	178422	46	draft->near 2 huge std, 0/2
+gm957	opus	185522	53	draft->near big prompt, 2/4
+gm959	opus	180821	54	draft->near big prompt, 0/2
+gm961	opus	169988	79	draft->near big prompt+KEEP-WORSE, 0/8
+gm962	opus	209559	49	draft->near big prompt, 0/2 (0.247->0.17)
+gm963	opus	216289	70	draft->near triage-picked, 4/11
+gm965	opus	169720	63	draft->near triage-picked .26-.32, 4/14
+gm964	opus	253794	48	draft->near triage-picked .16-.25, 10/13
+gm967	opus	204505	66	draft->near triage .39-.45, 1/10
+gm966	opus	223671	56	draft->near triage .32-.39, 4/16
+gm969	opus	173725	72	draft->near re-deal semantic .15-.17, 2/12
+gm970	opus	228763	69	draft->near re-deal semantic .17-.20, 6/16
+gm968	opus	258344	99	draft->near triage-picked .45-.65, 9/14
+gm971	opus	177182	18	rough->draft .10-.104, 16/16
+gm972	opus	237457	27	rough->draft .104-.11, 8/13
+gm973	opus	180131	13	rough->draft .11-.117, 8/16
+gm974	opus	231122	18	rough->draft .117-.14, 15/16
+gm975	opus	216780	26	rough->draft .141-.153, 9/14
+gm976	opus	218307	12	rough->draft .153-.165, 16/16 (4 match)
+gm977	opus	190732	16	rough->draft .168-.189, 16/16
+gm978	opus	184889	9	rough->draft .19-.205, 12/16
+gm980	opus	180754	11	rough->draft .226-.248, 10/15
+gm979	opus	216390	15	rough->draft .205-.224, 13/15
+gm982	opus	166219	18	rough->draft .261-.275, 12/16
+gm981	opus	228366	34	rough->draft .25-.261, 12/16
+gm985	opus	216952	83	draft->near w8 .19-.21, 3/16
+gm986	opus	187758	12	rough->draft .277-.284, 14/16
+gm983	opus	253999	145	draft->near w8 .15-.167, 7/16
+gm984	opus	249934	89	draft->near w8 .167-.188, 7/16
+gm987	opus	199735	19	rough->draft .285-.29, 13/16
+gm989	opus	197356	103	draft->near ratio-sorted, 10/16
+gm988	opus	203054	66	draft->near ratio-sorted, 8/16
+gm990	opus	179344	14	rough->draft .29-.30, 12/16
+gm991	opus	179177	21	rough->draft .30-.35, 12/16
+gm992	opus	215485	71	draft->near ratio-sorted .26-.34, 10/16 (7 match)
+gm994	opus	175432	20	rough->draft .35-.45, 12/14
+gm995	opus	216894	26	rough->draft .30-.32 NOFLOAT.35, 15/16
+gm996	opus	251252	47	rough->draft .317-.345 NOFLOAT.35, 10/14
+gm997	opus	262225	105	draft->near w8 rel-sorted, 2/14
+gm998	opus	255495	18	rough->draft .346-.366, 13/14
+gm999	opus	279771	12	rough->draft .366-.398, 10/16
+gm1000	opus	300536	41	rough->draft .40-.43, 8/13
+gm1002	opus	246384	14	rough->draft .445-.53, 11/16
+gm1005	opus	200893	64	draft->near w10 ratio-sorted, 9/16
+gm1006	opus	255186	89	draft->near w10 ratio-sorted, 5/16
+gm1003	opus	249133	36	rough->draft .30-.32 NOFLOAT.6, 7/9
+gm1004	opus	246038	29	rough->draft .32-.35 NOFLOAT.6, 10/14
+gm1009	opus	199849	8	rough->draft .38-.39 floaty, 4/9
+gm1007	opus	214517	57	draft->near w10 ratio-sorted, 9/15
+gm1008	opus	245406	32	rough->draft .36-.38 floaty, 8/9
+gm1011	opus	250976	29	rough->draft .45-.54, 6/12
+gm1014	opus	160826	24	rough->draft C seeds .16-.19, 16/16 (2 match)
+gm1010	opus	276484	36	rough->draft .39-.45, 7/11
+gm1015	opus	221919	47	rough->draft float-heavy w/ recipes, 12/16
+gm1012	opus	235587	27	rough->draft C seeds .10-.16, 11/11
+gm1017	opus	169800	5	rough->draft C seeds .22-.27, 12/14 (resumed after limit)
+gm1016	opus	195956	10	rough->draft C seeds .19-.22, 13/16 (2 match; resumed)
+gm1018	opus	176116	5	rough->draft C seeds .27-.29, 15/16 (resumed)
+gm1020	opus	178742	15	rough->draft C seeds .29-.36, 11/16
+gm1019	opus	190261	22	rough->draft float-heavy .16-.19, 12/16
+gm1022	opus	196883	23	rough->draft float-heavy .19-.20, 12/16 (1 match)
+gm1021	opus	236798	29	rough->draft float-heavy .20-.22, 13/14
+gm1023	opus	256908	8	rough->draft float-heavy .22-.24, 12/16
+gm1024	opus	238504	15	rough->draft float-heavy .24-.27, 12/15
+gm1025	opus	272676	39	rough->draft float-heavy .27-.28, 11/15
+gm1027	opus	260017	35	rough->draft float-heavy .29-.30, 12/14 (1 match)
+gm1026	opus	265641	38	rough->draft float-heavy .28-.29, 11/12
+gm1028	opus	234844	51	rough->draft float-heavy .30-.32, 4/10
+gm1029	opus	246361	29	rough->draft float-heavy .32, 5/6
+gm1030	opus	217466	34	rough->draft float-heavy .32-.34, 6/12
+gm1031	opus	241311	39	rough->draft float-heavy .34-.36, 5/9 (1 match)
+gm1032	opus	264973	43	rough->draft float-heavy .36, 8/9
+gm1033	opus	251459	21	rough->draft float-heavy .365-.374, 8/10
+gm1034	opus	249711	33	rough->draft float-heavy .38-.41, 11/12 (1 match)
+gm1035	opus	252856	30	rough->draft float-heavy .41-.44, 7/16 (1 match)
+gm1037	opus	251237	20	rough->draft float-heavy .49-.54, 7/13
+gm1036	opus	237998	21	rough->draft float-heavy .45-.49, 3/9
+gm1039	opus	167373	12	rough->draft float-heavy .66-.76, 3/7
+gm1040	opus	189862	20	rough->draft .16-.20, 16/16 (1 match)
+gm1038	opus	281078	40	rough->draft float-heavy .54-.64, 9/15 (2 match)
+gm1041	opus	246596	36	rough->draft .205-.23, 8/16 (1 match)
+gm1042	opus	203763	18	rough->draft .23-.25, 14/16
+gm1043	opus	240346	20	rough->draft .26-.29, 15/16
+gm1044	opus	216255	31	rough->draft .29-.37, 15/16
+gm1046	opus	160944	13	rough->draft small 128-256 B, 19/20 (4 match)
+gm1045	opus	249739	26	rough->draft big >4KB, 2/3
+gm1048	opus	139849	12	rough->draft small .176-.184, 19/20 (3 match)
+gm1047	opus	163022	28	rough->draft small .169-.176, 16/20 (2 match)
+gm1049	opus	133535	3	rough->draft small .184-.191, 17/20 (4 match; resumed)
+gm1050	opus	142394	8	rough->draft small .192-.20, 18/20 (4 match; resumed)
+gm1051	opus	198273	30	draft->near w11 ratio-sorted, 8/16
+gm1052	opus	151081	7	rough->draft small .20-.21, 17/20 (4 match)
+gm1053	opus	208541	77	draft->near w11, 7/16 (3 match)
+gm1054	opus	156530	17	rough->draft small .21, 15/20 (5 match)
+gm1055	opus	175764	54	draft->near w11 far big, 2/9
+gm1056	opus	174144	26	rough->draft small .21-.22, 14/20 (2 match)
+gm1057	opus	146679	11	rough->draft small .23-.24, 13/20 (2 match)
+gm1058	opus	175325	32	rough->draft small .22-.23, 14/20 (3 match)
+gm1059	opus	163526	10	rough->draft small .24-.26, 14/20 (3 match)
+gm1060	opus	157042	8	rough->draft small .26-.27, 18/20 (4 match)
+gm1062	opus	148967	25	rough->draft small .29-.30, 14/20 (2 match)
+gm1061	opus	162721	30	rough->draft small .27-.29, 16/20 (1 match)
+gm1063	opus	182198	16	rough->draft small .30-.31, 12/20 (2 match)
+gm1064	opus	172442	24	rough->draft small .31-.32, 16/20 (4 match)
+gm1065	opus	153925	9	rough->draft small .32-.34, 18/20 (6 match)
+gm1066	opus	164790	32	rough->draft small .34-.35, 17/20 (1 match)
+gm1067	opus	164829	7	rough->draft small .35-.36, 15/20 (3 match)
+gm1068	opus	143231	10	rough->draft small .36-.38, 15/20 (6 match)
+gm1069	opus	141986	10	rough->draft small .38-.40, 15/20 (2 match)
+gm1070	opus	156010	7	rough->draft small .40-.43, 17/20 (5 match)
+gm1071	opus	167553	16	rough->draft small .44-.61, 15/20 (7 match)
+gm1074	opus	104486	8	rough->draft tiny 64-128 B, 13/20 (4 match)
+gm1073	opus	145662	17	rough->draft renderer-range pilot .16, 6/20
+gm1075	opus	190911	22	rough->draft renderer range, 3/20
+gm1076	opus	189126	15	rough->draft renderer range, 6/20
+gm1077	sonnet	123733	22	rough->draft 100-400B post-permuter
+gm1078	sonnet	130026	23	rough->draft 100-400B post-permuter
+gm1079	sonnet	58727	18	draft->near ntri w13 ratio>=0.6
+gm1080	sonnet	73487	22	draft->near ntri w13 shape .24-.31
+gm1079	sonnet	14540	20	draft->near follow-up resume (delta)
+gm1082	sonnet	152984	30	rough 2nd attempt shape .19-.25 (REDEAL)
+gm1081	sonnet	186314	38	rough 2nd attempt shape .16-.19 (REDEAL)
+gm1083	sonnet	89461	13	rough float-heavy 100-1600B fresh
+gm1083	sonnet	2593	3	follow-up resume (delta)
+gm1084	sonnet	90104	28	draft->near A standard, reachable rel .151-.155
+gm1085	sonnet	58023	33	draft->near B LEAN+SEM semantic diff, reachable rel .151-.157
+gm1086	sonnet	38251	5	draft->near LEAN+SEM rel .156-.160 (quit after 1 round)
+gm1087	sonnet	38341	4	draft->near LEAN+SEM rel .156-.160 (quit after 1 round)
+gm1087	sonnet	43577	4	resume with RESIDUE checklist (usage of resume, counted in full)
+gm1086	sonnet	50701	8	resume with RESIDUE checklist (usage of resume, counted in full)
+gm1088	sonnet	37278	4	draft->near LEAN+SEM band .152-.154 (quit after 1 round)
+gm1089	opus	133335	62	draft->near LEAN+SEM Opus, same 8 as gm1088
+gm1091	opus	90207	35	draft->near LEAN+SEM Opus large rel .161-.164
+gm1090	opus	141694	40	draft->near LEAN+SEM Opus large rel .154-.159
+gm1092	opus	96494	32	draft->near LEAN+SEM Opus large rel .155-.161
+gm1093	opus	142723	64	draft->near LEAN+SEM Opus large rel .163-.165
+gm1085	sonnet	797	0	late background-job delta
+gm1101	opus	150574	75	wave8 draft->near Opus rel .176-.179
+gm1096	opus	116659	40	wave8 draft->near Opus rel .166-.167
+gm1097	opus	119058	48	wave8 draft->near Opus rel .167-.170
+gm1098	opus	132271	63	wave8 draft->near Opus 3 very large rel .171-.172
+gm1100	opus	135385	54	wave8 draft->near Opus rel .175-.176
+gm1099	opus	108742	61	wave8 draft->near Opus rel .172-.174
+gm1094	opus	179652	102	wave8 draft->near Opus large rel .157-.164
+gm1095	opus	224310	109	wave8 draft->near Opus rel .165-.166
+gm1102	opus	84960	15	draft->near Opus fresh band rel .154-.162
+gm1103	opus	102550	42	draft->near Opus fresh band rel .163-.166
+gm1104	opus	136881	64	draft->near Opus redeal Sonnet-only band rel .152-.154
+gm1106	opus	33939	11	draft->near Opus small fresh band
+gm1105	opus	127371	32	draft->near Opus redeal band rel .154-.157
+gm1107	opus	123956	50	draft->near Opus redeal band rel .151-.159
+gm1108	opus	150140	43	draft->near Opus band rest rel .159-.165
+gm1109	opus	95855	42	draft->near Opus small band rel .152-.157
+gm1110	opus	85747	31	draft->near Opus small band rel .157-.162
+gm1111	opus	90874	22	draft->near Opus band rel .162-.165
+gm1110	opus	903	0	late background-job delta
+gm1113	opus	112959	39	draft->near Opus band rel .152-.166
+gm1115	opus	146837	48	draft->near Opus C drafts converted to C++, rel .151-.160
+gm1116	opus	106117	51	draft->near Opus mixed C band rel .154-.166
+gm1099	opus	598	0	late background-job delta
+gm1118	opus	151822	93	draft->near Opus band rel .163-.165
+gm1117	opus	185849	116	draft->near Opus band rel .151-.160
+gm1121	sonnet	69663	28	PILOT C: Sonnet FULLSRC+CTX3 rel .169
+gm1119	opus	145085	85	PILOT A: Opus LEAN+SEM rel .167-.168
+gm1120	opus	160869	95	PILOT B: Opus LEAN+SEM+FULLSRC+CTX3 rel .167-.169
+gm1122	sonnet	75713	23	PILOT E: Sonnet FULLSRC+CTX3 rel .169-.172
+gm1123	opus	124333	65	PILOT D: Opus FULLSRC+CTX3 rel .170-.172
+gm1124	opus	79250	42	NEAR->MATCH pilot strict 3-8
+gm1125	opus	81947	44	NEAR->MATCH pilot strict 8-16
+gm1126	opus	109146	66	NEAR->MATCH pilot strict 16-32
+gm1128	opus	69772	32	NEAR->MATCH production strict 3-16 size/strict
+gm1127	opus	64678	38	NEAR->MATCH production strict 3-16 size/strict
+gm1130	opus	59743	37	NEAR->MATCH production
+gm1131	opus	66139	34	NEAR->MATCH production
+gm1129	opus	129865	100	NEAR->MATCH tail pilot strict 64+ (0/3)
+gm1132	opus	69174	35	NEAR->MATCH production
+gm1133	opus	54076	37	NEAR->MATCH production
+gm1134	opus	68903	32	NEAR->MATCH production
+gm1135	opus	79860	40	NEAR->MATCH production
+gm1136	opus	72160	41	NEAR->MATCH production
+gm1137	opus	85393	69	NEAR->MATCH production
+gm1140	opus	51614	24	NEAR->MATCH production
+gm1141	opus	67639	34	NEAR->MATCH production
+gm1139	opus	68971	40	NEAR->MATCH production
+gm1144	opus	61722	33	NEAR->MATCH production
+gm1142	opus	74000	40	NEAR->MATCH production (usage pending, provisional)
+gm1142	opus	-8841	-9	correction: provisional 74000/40 -> actual 65159/31
+gm1143	opus	56409	31	NEAR->MATCH production
+gm1145	opus	52907	27	NEAR->MATCH production
+gm1146	opus	69074	35	NEAR->MATCH production
+gm1147	opus	61040	37	NEAR->MATCH production
+gm1150	opus	87078	50	NEAR->MATCH BIG_FIRST
+gm1148	opus	93526	49	NEAR->MATCH BIG_FIRST
+gm1149	opus	92404	59	NEAR->MATCH BIG_FIRST
+gm1151	opus	68368	39	NEAR->MATCH ranked size/strict
+gm1152	opus	56379	30	NEAR->MATCH ranked
+gm1154	opus	62055	32	NEAR->MATCH ranked
+gm1153	opus	93747	48	NEAR->MATCH ranked
+gm1155	opus	61683	37	NEAR->MATCH ranked
+gm1156	opus	78368	38	NEAR->MATCH ranked
+gm1157	opus	70000	40	NEAR->MATCH ranked (0/8, all scheduling; usage provisional)
+gm1157	opus	22966	3	correction: provisional 70000/40 -> actual 92966/43
+gm1158	opus	83473	53	NEAR->MATCH ranked
+gm1160	opus	68423	31	NEAR->MATCH residue-filtered
+gm1159	opus	80302	43	NEAR->MATCH residue-filtered
+gm1161	opus	92806	54	NEAR->MATCH residue-filtered
+gm1162	opus	50975	27	NEAR->MATCH residue-filtered
+gm1165	opus	79051	50	NEAR->MATCH residue-filtered
+gm1163	opus	78174	52	NEAR->MATCH residue-filtered
+gm1164	opus	92874	46	NEAR->MATCH residue-filtered
+gm1166	opus	99107	56	NEAR->MATCH residue-filtered
+gm1167	opus	59765	35	NEAR->MATCH residue-filtered
+gm1168	opus	89711	52	NEAR->MATCH residue-filtered
+gm1170	opus	65696	24	NEAR->MATCH residue-filtered
+gm1169	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1169	opus	9863	12	correction: provisional 80000/40 -> actual 89863/52
+gm1171	opus	110181	61	NEAR->MATCH residue-filtered
+gm1173	opus	60829	29	NEAR->MATCH residue-filtered
+gm1172	opus	85000	45	NEAR->MATCH residue-filtered (usage provisional)
+gm1172	opus	197	-15	correction: provisional 85000/45 -> actual 85197/30
+gm1174	opus	90948	34	NEAR->MATCH residue-filtered
+gm1175	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1175	opus	14	10	correction: provisional 80000/40 -> actual 80014/50
+gm1176	opus	83871	46	NEAR->MATCH residue-filtered
+gm1177	opus	68573	48	NEAR->MATCH residue-filtered
+gm1178	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1178	opus	12017	16	correction: provisional 80000/40 -> actual 92017/56
+gm1179	opus	81786	38	NEAR->MATCH residue-filtered
+gm1182	opus	67574	36	NEAR->MATCH residue-filtered
+gm1181	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1181	opus	17500	3	correction: provisional 80000/40 -> actual 97500/43
+gm1180	opus	101828	58	NEAR->MATCH residue-filtered
+gm1184	opus	69286	42	NEAR->MATCH residue-filtered
+gm1183	opus	77370	40	NEAR->MATCH residue-filtered
+gm1185	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1185	opus	17075	13	correction: provisional 80000/40 -> actual 97075/53
+gm1186	opus	65470	41	NEAR->MATCH residue-filtered
+gm1187	opus	62555	34	NEAR->MATCH residue-filtered
+gm1188	opus	85697	39	NEAR->MATCH residue-filtered
+gm1190	opus	79765	37	NEAR->MATCH residue-filtered
+gm1189	opus	87540	34	NEAR->MATCH residue-filtered
+gm1191	opus	99783	53	NEAR->MATCH residue-filtered
+gm1192	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1192	opus	40718	0	correction: provisional 80000/40 -> actual 120718/40
+gm1193	opus	61259	39	NEAR->MATCH residue-filtered
+gm1194	opus	84906	40	NEAR->MATCH residue-filtered
+gm1195	opus	81437	37	NEAR->MATCH residue-filtered
+gm1196	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1196	opus	32713	10	correction: provisional 80000/40 -> actual 112713/50
+gm1197	opus	78408	31	NEAR->MATCH residue-filtered
+gm1199	opus	80000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1199	opus	15519	2	correction: provisional 80000/40 -> actual 95519/42
+gm1198	opus	89121	49	NEAR->MATCH residue-filtered
+gm1200	opus	72649	39	NEAR->MATCH residue-filtered
+gm1202	opus	76099	32	NEAR->MATCH residue-filtered
+gm1201	opus	85000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1201	opus	34137	9	correction: provisional 85000/40 -> actual 119137/49
+gm1203	opus	77055	40	NEAR->MATCH residue-filtered
+gm1204	opus	85000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1204	opus	139	-3	correction: provisional 85000/40 -> actual 85139/37
+gm1205	opus	85000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1205	opus	13675	14	correction: provisional 85000/40 -> actual 98675/54
+gm1207	opus	88183	60	NEAR->MATCH residue-filtered
+gm1206	opus	85000	40	NEAR->MATCH residue-filtered (usage provisional)
+gm1206	opus	24	3	correction: provisional 85000/40 -> actual 85024/43
+gm1209	opus	90000	50	NEAR->MATCH double-lea family (usage provisional)
+gm1209	opus	45792	68	correction: provisional 90000/50 -> actual 135792/118
+gm1210	opus	122605	60	NEAR->MATCH residue-filtered
+gm1208	opus	85423	48	NEAR->MATCH residue-filtered
+gm1211	opus	135641	79	STL-conversion near list, large functions (0/8)
+gm1213	opus	85000	40	STL-conversion near list (usage provisional)
+gm1213	opus	64804	58	correction: provisional 85000/40 -> actual 149804/98
+gm1212	opus	207888	138	STL-conversion near list
+gm1214	opus	74993	34	STL-conversion small-distance near list
+gm1215	opus	85000	40	NEAR->MATCH residue (usage provisional)
+gm1215	opus	11172	15	correction: provisional 85000/40 -> actual 96172/55
+gm1216	opus	108945	63	NEAR->MATCH residue
+gm1217	opus	85000	40	STL small near (usage provisional)
+gm1217	opus	10468	21	correction: provisional 85000/40 -> actual 95468/61
+gm1218	opus	92624	58	STL small near
+gm1219	opus	85000	40	STL small near (usage provisional)
+gm1219	opus	-14948	-3	correction: provisional 85000/40 -> actual 70052/37
+gm1221	opus	101370	67	NEAR->MATCH residue
+gm1223	opus	64216	31	real-C++ near
+gm1224	opus	85000	40	real-C++ near (usage provisional)
+gm1224	opus	45249	24	correction: provisional 85000/40 -> actual 130249/64
+gm1222	opus	129469	81	nearm realcpp 8/8 match
+gm1227	opus	100000	60	nearm realcpp 7/8 match (provisional usage)
+gm1227	opus	-26857	-28	correction: actual 73143 tokens 32 tools
+gm1225	opus	112850	60	nearm realcpp 4/8 match
+gm1226	opus	106747	53	nearm realcpp 4/8 match
+gm1228	opus	90000	50	propagation siblings 11/12 match (provisional usage)
+gm1228	opus	-20159	-10	correction: actual 69841 tokens 40 tools
+gm1229	opus	66710	48	nearm realcpp lean packet 6/8 match
+gm1230	opus	90150	50	nearm realcpp 3/8 match
+gm1231	opus	90000	50	propagation mnem siblings 14/16 match (provisional usage)
+gm1231	opus	-29098	-11	correction: actual 60902 tokens 39 tools
+gm1233	opus	90000	50	propagation fuzzy siblings 7/12 match (provisional usage)
+gm1233	opus	2095	2	correction: actual 92095 tokens 52 tools
+gm1234	opus	90000	50	propagation fuzzy siblings 12/12 graded match (provisional usage)
+gm1234	opus	-3240	-8	correction: actual 86760 tokens 42 tools
+gm1232	opus	130053	57	propagation fuzzy siblings 10/12 match
+gm1236	opus	90000	50	propagation fuzzy siblings 10/12 match (provisional usage)
+gm1236	opus	-3465	-1	correction: actual 86535 tokens 49 tools
+gm1237	opus	90000	50	propagation fuzzy siblings 10/12 match (provisional usage)
+gm1237	opus	-3945	-3	correction: actual 86055 tokens 47 tools
+gm1235	opus	100000	55	propagation fuzzy siblings 6/12 match (provisional usage)
+gm1235	opus	41527	-3	correction: actual 141527 tokens 52 tools
+gm1238	opus	92372	49	propagation fuzzy siblings 9/12 match
+gm1239	opus	90000	50	propagation fuzzy siblings 9/12 match (provisional usage)
+gm1239	opus	25676	1	correction: actual 115676 tokens 51 tools
+gm1240	opus	90000	50	propagation fuzzy siblings 10/12 match (provisional usage)
+gm1240	opus	31727	20	correction: actual 121727 tokens 70 tools
+gm1241	opus	90000	50	propagation fuzzy siblings 11/12 match (provisional usage)
+gm1241	opus	10996	14	correction: actual 100996 tokens 64 tools
+gm1242	opus	90000	50	propagation fuzzy siblings 9/12 match (provisional usage)
+gm1242	opus	55103	8	correction: actual 145103 tokens 58 tools
+gm1245	opus	100000	55	propagation redeal 6/12 match (provisional usage)
+gm1245	opus	28854	7	correction: actual 128854 tokens 62 tools
+gm1243	opus	132249	71	propagation siblings 10/12 match
+gm1246	opus	90841	37	propagation siblings 12/12 match
+gm1248	opus	60000	20	propagation siblings 12/12 match (provisional usage)
+gm1248	opus	-10893	-7	correction: actual 49107 tokens 13 tools
+gm1247	opus	80000	40	propagation siblings 9/12 match (provisional usage)
+gm1247	opus	-16525	-12	correction: actual 63475 tokens 28 tools
+gm1249	opus	87558	37	propagation siblings 11/12 match
+gm1250	opus	90000	45	propagation siblings 10/12 match (provisional usage)
+gm1250	opus	-7723	-6	correction: actual 82277 tokens 39 tools
+gm1252	opus	90000	45	propagation siblings 8/12 match (provisional usage)
+gm1252	opus	-9348	-5	correction: actual 80652 tokens 40 tools
+gm1253	opus	93455	49	propagation siblings 8/12 match
+gm1251	opus	90000	45	propagation siblings 8/12 match (provisional usage)
+gm1251	opus	73677	31	correction: actual 163677 tokens 76 tools
+gm1256	opus	90000	45	propagation siblings 12/14 match (provisional usage)
+gm1256	opus	-29146	-28	correction: actual 60854 tokens 17 tools
+gm1255	opus	70000	30	propagation new siblings 14/14 match (provisional usage)
+gm1255	opus	7954	-9	correction: actual 77954 tokens 21 tools
+gm1257	opus	70000	30	propagation DRAFT siblings 12/12 match (provisional usage)
+gm1257	opus	388	0	correction: actual 70388 tokens 30 tools
+gm1254	opus	143995	60	propagation siblings 19/19 match
+gm1258	opus	90000	45	propagation DRAFT siblings 11/12 match (provisional usage)
+gm1258	opus	23889	25	correction: actual 113889 tokens 70 tools
+gm1259	opus	90000	45	propagation DRAFT siblings 10/12 match (provisional usage)
+gm1259	opus	41996	6	correction: actual 131996 tokens 51 tools
+gm1260	opus	170000	66	propagation DRAFT siblings 11/12 match (provisional usage)
+gm1260	opus	-1933	-1	correction: actual 168067 tokens 65 tools
+gm1261	opus	120000	60	vptr-order research 10/12 match (provisional usage)
+gm1261	opus	-6704	24	correction: actual 113296 tokens 84 tools
+gm1262	opus	79723	39	propagation DRAFT siblings 12/12 match
+gm1263	opus	100000	50	propagation DRAFT siblings 9/12 match (provisional usage)
+gm1263	opus	63951	31	correction: actual 163951 tokens 81 tools
+gm1265	opus	100000	50	nearm realcpp + vptr rule 5/8 match (provisional usage)
+gm1265	opus	4734	20	correction: actual 104734 tokens 70 tools
+gm1264	opus	110000	55	propagation DRAFT siblings 8/12 match +4 near (provisional usage)
+gm1264	opus	37061	36	correction: actual 147061 tokens 91 tools
+gm1267	opus	100000	50	nearm realcpp 3/8 match (provisional usage)
+gm1267	opus	708	0	correction: actual 100708 tokens 50 tools
+gm1266	opus	110000	55	propagation DRAFT siblings 8/12 match (provisional usage)
+gm1266	opus	61945	40	correction: actual 171945 tokens 95 tools
+gm1269	opus	70000	30	propagation new siblings 12/12 match (provisional usage)
+gm1269	opus	7288	11	correction: actual 77288 tokens 41 tools
+gm1268	opus	110000	55	propagation DRAFT siblings 11/12 match (provisional usage)
+gm1268	opus	41516	42	correction: actual 151516 tokens 97 tools
+gm1270	opus	110000	55	propagation new siblings 13/14 match (provisional usage)
+gm1270	opus	8655	-2	correction: actual 118655 tokens 53 tools
+gm1271	opus	100000	50	propagation DRAFT siblings 12/12 match (provisional usage)
+gm1271	opus	12999	0	correction: actual 112999 tokens 50 tools
+gm1272	opus	47030	12	propagation ROUGH siblings 12/12 match
+gm1275	opus	100000	50	near general pool 3/10 (2 were dup VAs; stale pool) (provisional usage)
+gm1275	opus	-1624	6	correction: actual 98376 tokens 56 tools
+gm1273	opus	40000	20	propagation leftovers 2/3 (shared agent with gm1274; provisional)
+gm1274	opus	60000	30	propagation leftovers 3/7 (shared agent with gm1273)
+gm1273	opus	35331	31	correction: gm1273+gm1274 agent actual 135331 tokens 81 tools (gm1274 row 60000)
+gm1277	opus	100000	50	propagation 0.75 near 12/12 match (5 overlapped gm1274) (provisional usage)
+gm1277	opus	-13512	-6	correction: actual 86488 tokens 44 tools
+gm1276	opus	142394	90	propagation ROUGH siblings 11/12 match
+gm1278	opus	100000	50	propagation 0.75 DRAFT 11/12 match (provisional usage)
+gm1278	opus	13974	-10	correction: actual 113974 tokens 40 tools
+gm1279	opus	90000	45	propagation 0.75 near 12/12 match (provisional usage)
+gm1279	opus	-12541	1	correction: actual 77459 tokens 46 tools
+gm1280	opus	100000	50	propagation 0.75 ROUGH 9/12 match (provisional usage)
+gm1280	opus	24500	36	correction: actual 124500 tokens 86 tools
+gm1282	opus	100000	50	propagation 0.75 near 4/12 match (provisional usage)
+gm1282	opus	12110	29	correction: actual 112110 tokens 79 tools
+gm1281	opus	90000	45	propagation 0.75 DRAFT 12/12 match (vptr rule) (provisional usage)
+gm1281	opus	30355	41	correction: actual 120355 tokens 86 tools
+gm1283	opus	117384	58	propagation 0.75 ROUGH 3/10 match
+gm1284	opus	110000	55	propagation 0.75 DRAFT 9/12 match (provisional usage)
+gm1284	opus	45000	18	correction: actual 155000 tokens 73 tools
+gm1285	opus	100000	50	ctor pool near 5/10 match (provisional usage)
+gm1285	opus	-24317	-11	correction: actual 75683 tokens 39 tools
+gm1286	opus	100000	50	ctor pool DRAFT 9/10 match (provisional usage)
+gm1286	opus	-13961	-23	correction: actual 86039 tokens 27 tools
+gm1287	opus	120000	60	ctor pool near 10/10 match (provisional usage, resumed after limit)
+gm1288	opus	110000	55	ctor pool near 7/10 match (provisional usage, resumed after limit)
+gm1290	opus	110000	55	ctor pool near 7/10 match (provisional usage)
+gm1290	opus	-9076	-5	correction: actual 100924 tokens 50 tools
+gm1289	opus	110000	55	ctor pool DRAFT 9/10 match (provisional usage)
+gm1289	opus	5001	7	correction: actual 115001 tokens 62 tools
+gm1291	opus	110000	55	ctor pool DRAFT 6/10 match (2 binding-blocked) (provisional usage)
+gm1291	opus	64824	18	correction: actual 174824 tokens 73 tools
+gm1292	opus	100000	50	ctor pool near 10/10 match (provisional usage)
+gm1292	opus	-10387	-1	correction: actual 89613 tokens 49 tools
+gm1295	opus	100000	50	ctor pool near 10/10 match (provisional usage)
+gm1295	opus	765	0	correction: actual 100765 tokens 50 tools
+gm1294	opus	120000	60	ctor pool DRAFT 4/10 match (provisional usage)
+gm1294	opus	30698	-3	correction: actual 150698 tokens 57 tools
+gm1293	opus	120000	60	ctor pool DRAFT 5/10 match (+1 binding-blocked) (provisional usage)
+gm1293	opus	142897	85	correction: actual 262897 tokens 145 tools
+gm1297	opus	110000	55	ctor pool near 6/10 match (provisional usage)
+gm1297	opus	27448	-5	correction: actual 137448 tokens 50 tools
+gm1296	opus	138458	77	ctor pool near 5/10 match
+gm1298	opus	120000	60	ctor pool near 7/10 match (provisional usage)
+gm1298	opus	13613	-19	correction: actual 133613 tokens 41 tools
+gm1300	opus	120000	60	ctor pool near 4/10 match (provisional usage)
+gm1300	opus	13229	-14	correction: actual 133229 tokens 46 tools
+gm1299	opus	123915	68	ctor pool near 5/10 match
+gm1301	opus	120000	60	ctor pool near 4/10 match (provisional usage)
+gm1301	opus	-16943	-24	correction: actual 103057 tokens 36 tools
+gm1303	opus	100000	50	propagation v4 near 9/12 match (provisional usage)
+gm1303	opus	16156	28	correction: actual 116156 tokens 78 tools
+gm1302	opus	100000	50	propagation v4 near 11/12 match (provisional usage)
+gm1302	opus	27461	15	correction: actual 127461 tokens 65 tools
+gm1304	opus	110000	55	propagation v4 DRAFT 10/12 match (provisional usage)
+gm1304	opus	35386	26	correction: actual 145386 tokens 81 tools
+gm1305	opus	100000	50	propagation v4 near 11/12 match (provisional usage)
+gm1305	opus	23056	-2	correction: actual 123056 tokens 48 tools
+gm1306	opus	100000	50	propagation v4 near 12/12 match (provisional usage)
+gm1306	opus	15063	3	correction: actual 115063 tokens 53 tools
+gm1309	opus	100000	50	propagation v4 near 11/12 match (provisional usage)
+gm1309	opus	46069	44	correction: actual 146069 tokens 94 tools
+gm1308	opus	156695	76	propagation v4 near 10/12 match
+gm1307	opus	120000	60	propagation v4 DRAFT 12/12 match (provisional usage)
+gm1307	opus	33475	36	correction: actual 153475 tokens 96 tools
+gm1310	opus	100000	50	propagation v4 near 12/12 match (provisional usage)
+gm1310	opus	-9134	9	correction: actual 90866 tokens 59 tools
+gm1312	opus	110000	55	propagation v4 near 7/12 match (provisional usage)
+gm1312	opus	46455	10	correction: actual 156455 tokens 65 tools
+gm1311	opus	163345	74	propagation v4 DRAFT 9/12 match
+gm1313	opus	122869	80	propagation v4 near 8/12 match
+gm1315	opus	110000	55	propagation v4 near 10/12 match (provisional usage)
+gm1315	opus	11735	1	correction: actual 121735 tokens 56 tools
+gm1314	opus	120000	60	propagation v4 DRAFT 8/12 match (provisional usage)
+gm1314	opus	30489	11	correction: actual 150489 tokens 71 tools
+gm1317	opus	60000	30	QI-merge research 2/2 (shared agent with gm1318; provisional)
+gm1318	opus	60000	30	QI-merge research 4/4 (shared agent with gm1317; provisional)
+gm1317	opus	-40000	-20	correction: shared agent actual 68155 tokens 41 tools (split 20000/48155)
+gm1318	opus	-11845	-9	correction: shared agent split
+gm1316	opus	180050	78	propagation v4 DRAFT 9/12 match
+gm1316	opus	0	0	note: usage 180050 recorded
+gm1320	opus	90000	45	QI pool near 3/6 match (provisional usage)
+gm1320	opus	-11306	-17	correction: actual 78694 tokens 28 tools
+gm1319	opus	120000	60	propagation v4 DRAFT 6/12 match +4 near (provisional usage)
+gm1319	opus	9050	-21	correction: actual 129050 tokens 39 tools
+gm1321	opus	110000	55	ctor pool near 6/8 match (provisional usage)
+gm1321	opus	-3310	-12	correction: actual 106690 tokens 43 tools
+gm1322	opus	110000	55	ctor pool near 4/8 match (provisional usage)
+gm1322	opus	15729	4	correction: actual 125729 tokens 59 tools
+gm1323	opus	110000	55	ctor pool near 3/8 match (pool exhausting) (provisional usage)
+gm1323	opus	-2388	-15	correction: actual 107612 tokens 40 tools
+gm1324	opus	110000	55	ctor pool near 5/8 match (provisional usage)
+gm1324	opus	44596	-6	correction: actual 154596 tokens 49 tools
+gm1326	opus	90000	45	propagation 0.65 near 11/12 match (provisional usage)
+gm1326	opus	-35212	-20	correction: actual 54788 tokens 25 tools
+gm1325	opus	120000	60	propagation v4 DRAFT 11/12 match (provisional usage)
+gm1325	opus	26438	32	correction: actual 146438 tokens 92 tools
+gm1327	opus	110000	55	propagation 0.65 near 7/12 match (provisional usage)
+gm1327	opus	8918	7	correction: actual 118918 tokens 62 tools
+gm1328	opus	110000	55	propagation 0.65 near 7/12 match (+1 WRONG) (provisional usage)
+gm1328	opus	46329	21	correction: actual 156329 tokens 76 tools
+gm1330	opus	120000	60	propagation 0.65 near 9/12 match (provisional usage)
+gm1330	opus	55112	12	correction: actual 175112 tokens 72 tools
+gm1331	opus	110000	55	propagation 0.65 near 11/12 match (provisional usage)
+gm1331	opus	3227	4	correction: actual 113227 tokens 59 tools
+gm1333	opus	40000	20	string-traits fix 3/3 (shared agent with gm1334; provisional)
+gm1334	opus	15000	8	string-traits fix 1/1 (shared agent with gm1333; provisional)
+gm1333	opus	-24000	-14	correction: shared agent actual 21986 tokens 8 tools (split 16000/5986)
+gm1334	opus	-9014	-6	correction: shared agent split
+gm1332	opus	116260	49	propagation 0.65 near 7/12 match
+gm1329	opus	120000	60	propagation 0.65 DRAFT 11/12 match (provisional usage)
+gm1329	opus	37173	44	correction: actual 157173 tokens 104 tools
+gm1335	opus	110000	55	propagation 0.65 near 11/12 match (provisional usage)
+gm1335	opus	2820	-1	correction: actual 112820 tokens 54 tools
+gm1337	opus	108763	50	propagation 0.65 near 8/12 match
+gm1336	opus	130000	60	propagation 0.65 DRAFT 5/12 match (provisional usage)
+gm1336	opus	61362	35	correction: actual 191362 tokens 95 tools
+gm1338	opus	110000	55	propagation 0.65 near 8/12 match (provisional usage)
+gm1338	opus	-3468	-4	correction: actual 106532 tokens 51 tools
+gm1340	opus	110000	55	propagation 0.65 near 10/12 match (provisional usage)
+gm1340	opus	23442	12	correction: actual 133442 tokens 67 tools
+gm1339	opus	120000	60	propagation 0.65 DRAFT 10/12 match (provisional usage)
+gm1339	opus	29726	16	correction: actual 149726 tokens 76 tools
+gm1341	opus	110000	55	propagation 0.65 near 8/12 match (provisional usage)
+gm1341	opus	26681	16	correction: actual 136681 tokens 71 tools
+gm1342	opus	71284	46	custom-convention static helper research 4/4 graded (2 READY)
+gm1343	opus	110000	55	propagation 0.65 near 10/12 match (provisional usage)
+gm1343	opus	11583	-1	correction: actual 121583 tokens 54 tools
+gm1346	opus	90000	45	propagation 0.65 ROUGH 12/12 match (provisional usage)
+gm1346	opus	-6024	-16	correction: actual 83976 tokens 29 tools
+gm1344	opus	110000	55	propagation 0.65 ROUGH 9/12 match (provisional usage)
+gm1344	opus	10835	8	correction: actual 120835 tokens 63 tools
+gm1345	opus	110000	55	propagation 0.65 near 9/12 match (provisional usage)
+gm1345	opus	14344	21	correction: actual 124344 tokens 76 tools
+gm1348	opus	110000	55	propagation 0.65 near 10/12 match (provisional usage)
+gm1348	opus	-9594	-2	correction: actual 100406 tokens 53 tools
+gm1347	opus	100000	50	propagation 0.65 ROUGH 8/10 match (provisional usage)
+gm1347	opus	17719	11	correction: actual 117719 tokens 61 tools
+gm1349	opus	195652	125	propagation 0.65 DRAFT 9/12 match
+gm1350	opus	110000	55	ctor pool near 6/8 match (provisional usage)
+gm1350	opus	34876	15	correction: actual 144876 tokens 70 tools
+gm1352	opus	110000	55	ctor pool near 4/8 match (provisional usage)
+gm1352	opus	414	-15	correction: actual 110414 tokens 40 tools
+gm1351	opus	120000	60	propagation 0.65 DRAFT 9/11 match (provisional usage)
+gm1351	opus	78170	30	correction: actual 198170 tokens 90 tools
+gm1354	sonnet	44005	12	pilot 4 Sonnet lean 24 near residue: 0 match
+gm1353	opus	100000	50	pilot 3 Opus lean 24 near residue: 0 match (provisional usage)
+gm1353	opus	-23973	-22	correction: actual 76027 tokens 28 tools
+gm1355	sonnet	50000	25	pilot 4b Sonnet lean 12 sibling near: 1 match (provisional usage)
+gm1355	sonnet	-4909	-13	correction: actual 45091 tokens 12 tools
+gm1356	opus	60000	30	pilot 3b Opus lean 10 draft siblings: 8 match (provisional usage)
+gm1356	opus	35181	5	correction: actual 95181 tokens 35 tools
+gm1357	opus	68869	49	big-function lean pilot: 0/5 match (8.1 KB of 2-8 insn near misses)
+gm1358	opus	90000	45	research R1 register swaps: 0/5 match, rule: member ptr via named local/reference loads into ecx (provisional usage)
+gm1358	opus	26520	43	correction: actual 116520 tokens 88 tools
+gm1359	opus	100000	50	research R2 add-esp/pop scheduling 4/7 match (provisional usage)
+gm1359	opus	39916	47	correction: actual 139916 tokens 97 tools
+gm1360	opus	80000	40	lean ctor list 3/8 match (provisional usage)
+gm1360	opus	-6144	1	correction: actual 73856 tokens 41 tools
+gm1361	opus	80000	40	R3 vtable-overlap fix: 6/10 READY (provisional usage)
+gm1361	opus	-27845	-14	correction: actual 52155 tokens 26 tools
+gm1363	opus	52736	27	R5 autoclone v3 spec: 5/8 seeds READY by hand; rules pad resize, dummy vslot, elem size, member narrowing, sibling filter
+gm1362	opus	186132	105	R4 ctor transform spec: T1 wrap member (4 near ctors -> MATCH), T2-T4
+gm1364	opus	120000	60	pilot P1 large drafts: 1/4 to near (799 B), 0 match; 2 drafts had behaviour bugs (provisional usage)
+gm1364	opus	-3060	6	correction: actual 116940 tokens 66 tools
+gm1365	opus	100000	50	research P2 x87 float: 5/6 match (provisional usage)
+gm1365	opus	13411	32	correction: actual 113411 tokens 82 tools
+gm1366	opus	150000	80	research P3 STLport inlining: no global switch; callee-size rule (provisional usage)
+gm1366	opus	22658	6	correction: actual 172658 tokens 86 tools
+gm1367	opus	100000	50	research A reg-copy residue: 4/6 match (provisional usage)
+gm1367	opus	23143	29	correction: actual 123143 tokens 79 tools
+gm1369	opus	123829	83	research C branch residue: 2/6 match
+gm1368	opus	120000	60	research B spill/push residue: 1/6 match (provisional usage)
+gm1368	opus	82502	57	correction: actual 202502 tokens 117 tools
+gm1372	opus	116371	50	R8 research: re-read loads (list-insert alias rule, char* store barrier)
+gm1370	opus	93192	63	R6 research: register rotation (member ctor types, local size frame order)
+gm1371	opus	131173	66	R7 research: stack slots (block-scoped struct sharing, const memcmp size, empty tag ctor)
+gm1373	opus	96203	57	R9 research: branch layout (negated if/else into shared tail, iterator-struct find)
+gm1374	opus	103914	58	R10 research: push placement (return join, reg-arg static, release order, scoped temp)
+gm1375	opus	157531	42	Phase 1 tooling: 9 new permuter moves in work/prm/prm3.py (backtest 3/8 new matches)
+gm1376	opus	216593	126	Phase 2 tooling: type/layout DB work/types (1782 classes, 11.9k members, checker)
+gm1378	opus	111971	54	R12 research: x87 float (const-fold split, fabs float cast, scoped param slot, member re-read)
+gm1377	opus	143790	62	Phase 5 tooling: work/big regions.py + prmf.py focused permuter, pilot 10 big near (0 match)
+gm1380	opus	101471	52	Phase 5 pilot: region packets on 5 big near (0 match; 006D21A0 21->4)
+gm1379	opus	228344	127	Moves v4 tooling: prm4.py float + type-DB moves, string-literal fix (backtest 1 new match)
+gm1381	opus	273246	153	Allocation model: work/alloc/MODEL.md + predict.py (84% pair order on clean corpus; 1 match 005216A0)
+gm1384	sonnet	49379	19	Pilot A1: Sonnet region packets on 6 drafts (0 moved, quit after 2 regrades)
+gm1383	opus	324721	206	Shared headers: work/types/inc (1437 headers, 22/40 validation pass, HDR=1 flag)
+gm1386	opus	118383	60	Pilot A3: Mac-guided rough rewrite, 4 fns (2 MATCH, 1 near)
+gm1385	opus	143949	122	Pilot A1 Opus: region packets on 6 drafts (3 MATCH, 1 near)
+gm1388	opus	175877	35	rough rewrite BUDGET=1500 (17/29 out of rough: 2 match, 4 near, 11 draft)
+gm1387	opus	199695	37	rough rewrite BUDGET=1500 (16/19 out of rough: 8 match, 3 near, 5 draft)
+gm1389	opus	154498	26	rough rewrite BUDGET=1500 (19/35 out of rough: 5 match, 5 near, 4 draft)
+gm1382	opus	242091	108	Allocation search tool work/alloc/asearch.py (pilot 2/28 match + twin, beats prm4)
+gm1382	opus	8273	5	asearch report tail (final usage 250364 minus logged 242091)
+gm1391	opus	169429	163	Tech list offsets: 3 MATCH + 4 near; u64 arg, base-cast lea, inline operator= sub-struct, ctor-not-Init
+gm1392	opus	186330	184	Tech list branch: 2 MATCH + 4 near; subobject-this barrier, constant-field jump threading, x87 NaN polarity
+gm1390	opus	218356	157	Tech list loads: 3 MATCH + 4 near; inline nesting, const add-chain parens, inline-setter arg order, vptr store before free
+gm1395	opus	135095	73	Tech list pushpop/float: 1 MATCH + 6 near; RAII-scope return join, release-then-null, chained float store order
+gm1394	opus	114531	78	Tech list call/const: 7/7 MATCH; same-file callee ecx, dead-slot by order/scope, vtable count lint
+gm1393	opus	119807	64	Tech list stack: 3 MATCH + 4 near; STLport push_back tag, Rel helper, single dtor fall-through, jl index loop
+gm1396	opus	183136	130	Tech list regcopy: 6 MATCH + 1 near; Vec3 const-float& ctor, base-subobject copy, byte-arg order, split loop counter
+gm1399	opus	154017	83	Tech list offset+float: 6 MATCH + 1 near; forceinline operator= byte serial, nested inline vptr/free, size() via begin/end
+gm1397	opus	219671	165	Tech list other+branch: 4 MATCH + 3 near; member re-read blocks threading, inline empty(), real std::string temp
+gm1400	opus	171668	84	Tech list stack+pushpop: 2 MATCH + 5 near; real MI for adjusted-this casts, pair<it,bool> sret size, for-loop indexing
+gm1401	opus	166926	97	Tech list call/const/mixed: 6 MATCH + 1 near; non-primary-base override, map::operator[] iterator by value, tail recursion
+gm1398	opus	317429	166	Tooling: work/lint/lint.py (11 rules, 14/15 confirmed on gm139x) + prm5.py (11 moves, no-op filter)
+gm1402	opus	218610	152	Tech list branch: 4 MATCH + 3 near; bool bit helper, new-expression ?: null check, by-value struct copy ctor, loop-invariant sink
+gm1403	opus	375332	208	Tooling: 11 more lint rules, work/lint/fix.py auto-fixer (4 matches), prm6.py (8 moves, adaptive reserve), var.py/regions.py patches
+gm1403	opus	8090	6	tooling-topup
+gm1403	opus	856	0	tooling-topup
+gm1404	opus	226830	132	Tooling: work/gen/rewrite.py draft generator rewrites; 38/500 improved, 0 match, 1 draft->near
+gm1405	opus	161334	47	draft->near wave1 200-800B reach<.12
+gm1406	opus	171372	84	draft->near wave1 800-2000B reach<.12
+gm1407	opus	204404	112	draft->near wave1 >=2000B reach<.12
+gm1408	opus	112396	35	draft->near wave2 big
+gm1410	opus	135869	64	draft->near wave2 big
+gm1409	opus	181005	83	draft->near wave2 big
+gm1411	opus	174523	69	draft->near wave3 low reach
+gm1412	opus	269099	93	draft->near wave3 high semantic share
+gm1413	opus	247722	96	draft->near wave4 high-sem rewrite
+gm1415	opus	268796	101	rough->near wave4 high-sem
+gm1414	opus	320857	129	draft->near wave4 high-sem rewrite
+gm1417	opus	226564	66	draft->near wave5 high-sem
+gm1419	opus	187748	88	draft->near wave6 mid high-sem lean
+gm1416	opus	384410	139	draft->near wave5 high-sem
+gm1418	opus	305918	118	rough->near wave6 big high-sem lean
+gm1420	opus	326833	112	rough->near wave6 mid high-sem lean
+gm1423	opus	195139	52	draft->near wave7 800-1500 mid-sem
+gm1422	opus	239190	75	rough->near wave7 800-1500 high-sem
+gm1421	opus	308018	123	draft->near wave7 800-1500 high-sem
+gm1424	opus	236809	57	draft->near wave8 800-1500 high-sem
+gm1425	opus	303727	117	rough->near wave8 800-1500 high-sem
+gm1427	opus	201464	54	draft->near wave8 800-1500 mid-sem
+gm1430	opus	127887	35	lean-only pilot (no prover), 4 behaviour-wrong drafts
+gm1428	opus	167670	56	lean+prover pilot, 4 behaviour-wrong drafts
+gm1429	opus	162591	77	lean+prover pilot, 8 behaviour-wrong drafts
+gm1431	opus	124915	49	lean stripped pilot, 3 high-sem drafts
+gm1433	opus	140961	47	lean stripped pilot, 2 high-sem drafts
+gm1432	opus	172429	86	lean+prover stripped pilot, 4 drafts
+gm1436	opus	128108	71	lean small-genuine wave, 8 drafts
+gm1435	opus	183324	119	lean small-genuine wave, 8 drafts
+gm1434	opus	196276	131	lean small-genuine wave, 8 drafts
+gm1439	opus	140772	60	lean small-genuine wave 2, 8 drafts
+gm1437	opus	149179	87	lean small-genuine wave 2, 8 drafts
+gm1438	opus	186595	111	lean small-genuine wave 2, 8 drafts
+gm1440	opus	168398	102	lean small-genuine wave 3, 8 drafts
+gm1441	opus	187130	101	lean small-genuine wave 3, 8 drafts
+gm1442	opus	205578	111	lean small-genuine wave 3, 8 drafts
+gm1443	opus	115498	57	lean small-genuine wave 4, 7 fns
+gm1444	opus	152274	69	lean small-genuine wave 4, 8 fns
+gm1445	opus	156846	99	lean small-genuine wave 4, 8 fns
+gm1446	opus	171937	101	lean large-draft pilot, 4 fns
+gm1448	opus	111530	70	pruned pilot decomp-lean compact brief 7 fns
+gm1447	opus	173696	99	control lean wave gqtri7 8 fns
+gm1449	opus	138341	113	pruned 15-fn batch cheap gqtri6
+gm1450	opus	75627	64	pruned cheap gqsel6 6 fns, brief read by section
+gm1451	opus	74253	37	pruned cheap gqsel8 7 fns rel .26-.36
+gm1452	opus	194927	123	tooling: proven-facts table, lint, fixer sample, facts brief
+gm1455	opus	66559	58	pruned on permuter-improved earlier-worked residue gqtri9
+gm1453	opus	138704	87	pruned + proven decls, lint pool
+gm1454	opus	181350	102	pruned + proven decls, lint pool 2
+gm1456	opus	146508	102	pruned untried close drafts ratio .39-.42
+gm1457	opus	198748	113	pruned per-function briefs, lint pool 3
+gm1458	opus	207149	111	pruned per-function briefs, lint pool 4
+gm1459	opus	116139	89	pruned untried close drafts ratio .43-.46
+gm1462	opus	95361	76	pruned lint pool 2 rows 10-18
+gm1460	opus	98738	79	pruned untried close drafts ratio .46-.47
+gm1461	opus	154737	115	pruned lint pool 2 rows 1-9
+gm1463	opus	170750	117	pruned lint pool 2 rows 19-27
+gm1464	opus	186982	117	pruned lint pool 2 rows 28-36
+gm1465	opus	209868	144	pruned larger lint drafts 0.7-2.3 KB
+gm1466	opus	150131	97	pruned mid lint drafts
+gm1467	opus	165626	100	pruned large lint drafts rel .23-.25
+gm1468	opus	138918	101	pruned untried large drafts gqtri
+gm1469	opus	146090	111	pruned large lint drafts rel .15-.18
+gm1470	opus	87287	69	pruned large lint drafts rel .18-.20 (permuter-hacked sources)
+gm1472	opus	115831	77	pruned large lint drafts rel .23-.25
+gm1473	opus	93235	71	pruned re-attempt large drafts (older waves)
+gm1471	opus	170290	123	pruned large lint drafts rel .20-.22
+gm1475	opus	98352	72	pruned small drafts rel .15-.16 batch of 14
+gm1474	opus	181712	132	pruned untried mid drafts several genuine regions
+gm1478	opus	114149	78	pruned midpool rel .19-.20
+gm1477	opus	157352	99	pruned midpool rel .16-.18
+gm1476	opus	103373	69	tooling: clean-start permuter pilot
+gm1480	opus	149944	68	small-draft batch pilot 33 fns 2 rounds
+gm1479	opus	153832	110	small-draft batch pilot 22 fns 3 rounds
+gm1481	opus	162545	101	lean pilot untried big rel .20-.24: 0 near, 5 KEEP-WORSE bug fixes
+gm1483	opus	115608	70	fix-then-permute clean untried .25-.27: 0 near, 4 bug-fix files
+gm1482	opus	168862	105	fix-then-permute clean untried .24-.26: 1 near (00438860), 5 bug-fix files
+gm1484	opus	81473	61	fix-then-permute clean untried .27-.28: 1 near (004F1A80), 3 fixes
+gm1485	opus	91851	65	fix-then-permute clean untried .29-.30: 0 near, decl/vtable fixes
+gm1486	opus	159866	81	batch 19 untried drafts .15-.20: 1 match (004D3500), 1 near, 10 bug-fix files
+gm1487	opus	181348	85	batch 24 once-tried drafts .15-.19: 2-3 near (rewrites), 9 bug-fix files
+gm1488	opus	161185	93	batch 17 untried .15-.21: 1 near (0057A540), 8 fix files
+gm1489	opus	198456	93	batch 23 untried .21-.23: 1 match (006B0660), 3 near rewrites, 16 fix files
+gm1490	opus	176102	86	batch 25 untried .23-.25: 1 match (005F0AF0), 4 near, 14 fix files
+gm1491	opus	180132	102	batch 22 once-tried .16-.22: 2 near, 10 fix files
+gm1492	opus	228864	101	batch 24 untried .25-.27: 3 match, 2 near, 12 fix files
+gm1493	opus	288306	142	batch 22 untried .27-.30 (rewrites): 6 match, 3 near
+gm1494	opus	203076	111	batch 22 no-source rewrites .30-.40: 4 match, 4 near
+gm1495	opus	234429	148	batch 24 hacked .15-.18 clean rewrites: 1 near (004C0090), 22 KEEP-WORSE clean files
+gm1496	opus	168619	94	batch 24 rewrites .30-.32: 2 match, 2 near
+gm1497	opus	248127	95	batch 23 rewrites .33-.40: 2 match, 3 near
+gm1499	opus	195911	81	batch 18 raw rewrites .45-.60: 4 match, 1 near
+gm1498	opus	230825	141	batch 24 rewrites .37-.44: 5 match, 4 near
+gm1501	opus	131119	65	renderer-range rewrite pilot 24: 1 match, 2 near; EA snd lib needs /G5
+gm1500	opus	181645	129	batch 17 raw rewrites .61-.87: 6 match, 2 near
+gm1502	opus	102747	48	renderer rewrites: 3 match, 1 near (18 MMX skipped)
+gm1503	opus	98406	52	renderer rewrites: 1 match, 2 near (20 MMX skipped)
+gm1504	opus	196312	65	rewrites of far src drafts .40-.45: 1 near
+gm1505	opus	164410	90	rewrites of far src drafts .43-.49: 5 match, 1 near
+gm1506	opus	213959	127	rewrites far src .52-.76: 6 match, 1 near
+gm1507	opus	199923	129	rewrites far src .35-.38: 3 match, 3 near
+gm1508	opus	180042	87	rewrites far src: 2 match, 3 near (20 untouched)
+gm1509	opus	101873	64	rewrites far src .40-.50: 0 near, 7 KEEP-WORSE fixes
+gm1510	opus	157904	76	rewrites far src: 1 match, 2 near (20 hard untouched twice)
+gm1512	opus	173451	85	rewrites far src .46-.49: 3 match, 3 near
+gm1511	opus	274350	182	small-draft rewrites 40 (200-250 B): 11 match, 2 near
+gm1514	opus	279341	177	small rewrites 40 (150-190 B): 21 match, 7 near
+gm1513	opus	289508	211	small rewrites 40 (180-230 B): 11 match, 9 near
+gm1515	opus	280975	185	small rewrites 40 (130-150 B): 20 match, 6 near
+gm1517	opus	205506	136	small rewrites 40 (110-120 B): 11 match, 7 near
+gm1516	opus	282632	161	small rewrites 40 (120-135 B): 9 match, 12 near
+gm1518	opus	245125	147	small rewrites 40 (105-110 B): 11 match, 1 near
+gm1519	opus	251018	146	small rewrites 40 (100-105 B): 13 match, 13 near
+gm1520	opus	248044	185	small rewrites 40 (~100 B): 20 match, 7 near
+gm1521	opus	253652	159	small rewrites 40 mixed: 18 match, 7 near
+gm1522	opus	297525	205	tiny rewrites 50 (80-100 B): 25 match, 10 near
+gm1524	opus	246851	110	once-tried small rewrites 40 (130-170 B): 10 match, 6 near
+gm1523	opus	248048	174	once-tried small rewrites 40 (100-130 B): 18 match, 6 near
+gm1526	opus	230570	134	once-tried small rewrites 40 (170-210 B): 7 match, 5 near
+gm1527	opus	227083	125	once-tried small rewrites 40 (210-260 B): 6 match, 7 near
+gm1525	opus	228039	172	tiny rewrites 60 (60-80 B): 20 match, 12 near
+gm1530	opus	189791	131	once-tried rewrites 40 (310-380 B): 3 match, 2 near
+gm1529	opus	198940	114	tiny rewrites 59 (55-65 B): 38 match, 9 near
+gm1528	opus	294659	165	once-tried small rewrites 40 (260-310 B): 6 match, 6 near
+gm1531	opus	191193	46	tiny rewrites 54 (48-55 B): 25 match, 10 near
+gm1532	opus	210103	143	big untried pilot 8 (1.5-2.8 KB): 0 near, 5 KEEP-WORSE
+gm1533	opus	261973	170	untried mid rewrites 35 (250-330 B): 8 match, 2 near
+gm1534	opus	225011	134	untried mid rewrites 36 (330-420 B): 0 match, 7 near
+gm1535	opus	195652	131	untried mid rewrites 36 (420-560 B): 2 match, 6 near
+gm1536	opus	258992	151	untried mid rewrites 36 (560-750 B): 4 match, 2 near
+gm1538	opus	164670	95	untried mid 750-900 B: 0 match, 1 near, 5 KEEP-WORSE
+gm1537	opus	233814	134	mid leftovers rewrites 30: 7 match, 3 near
+gm1540	opus	159549	105	small never-rewritten 52 (200-300 B): 2 match, 1 near (12 touched)
+gm1539	opus	176336	121	small never-rewritten 52 (50-200 B): 3 match, 3 near
+gm1541	opus	192379	113	once-tried mid 380-450 B: 1 match (dup), 3 near
+gm1542	opus	179891	150	sibling-template rewrites 42 (prop_v6 draft/rough): 33 match, 8 near
+gm1543	opus	130344	105	sibling rewrites 15 (prop_v7): 5 match, 1 near
+gm1544	opus	200000	120	siblings 27 (STOPPED by reboot; tokens ESTIMATED)
+gm1545	opus	150000	90	ctor/dtor 15 (STOPPED by reboot; tokens ESTIMATED)
+gm1546	opus	98065	77	siblings v8 15: 2 match 3 near
+gm1548	opus	152706	107	siblings v8 16: 2 match 2 near
+gm1547	opus	165000	130	v8 sibling templates (usage est.)
+gm1551	opus	107903	72	v9 fz.60 sibling templates
+gm1550	opus	102596	73	v9 fz.60 sibling templates
+gm1549	opus	118642	77	v9 fz.60 sibling templates
+gm1552	opus	53182	43	v9 fz.60 sibling templates
+gm1553	opus	114838	90	v10 fz.50 sibling templates
+gm1555	opus	117830	88	v10 fz.50 sibling templates
+gm1554	opus	179787	122	v10 fz.50 sibling templates
+gm1556	opus	117302	84	v10 fz.50 sibling templates
+gm1557	opus	154540	106	v10 fz.50 sibling templates
+gm1558	opus	109532	81	v10 fz.50 sibling templates
+gm1559	sonnet	43752	23	SONNET A/B fz.50 siblings (0 near)
+gm1561	sonnet	67090	46	SONNET near->match fz.85-.95 siblings
+gm1560	opus	137128	65	sibxfer.py tooling + full prop_v9c run
+gm1560	opus	216603	66	sibxfer round 2 (layout/vtable/kfix)
+gm1563	opus	92728	60	genuine-diff triage v2
+gm1562	opus	103228	72	genuine-diff triage v2
+gm1564	opus	114113	87	genuine-diff triage v2
+gm1565	opus	63124	59	near->match pilot, 1 genuine region, 1/11 match
+gm1567	opus	52957	51	near->match 1 genuine region, 7/11 match
+gm1568	opus	56460	58	near->match 1 genuine region, 1/12 match, 5 to perm
+gm1566	opus	73433	58	near->match 1 genuine region, 1/12 match, 3 to perm
+gm1569	opus	67140	57	near->match 1 genuine region, 3/12 match
+gm1570	opus	94937	87	near->match 1 genuine region, 3/11 match
+gm1571	opus	72228	62	near->match 1 genuine region, 6/11 match
+gm1573	opus	72005	49	near->match 1-2 genuine regions, 4/12 match
+gm1572	opus	75343	72	near->match 1-2 genuine regions, 2/12 match, big fns
+gm1574	opus	83340	81	near->match 1-2 genuine regions, 1/12 match
+gm1575	opus	65148	56	near->match 1-2 genuine regions, 1/12 match, 3 fix files
+gm1576	opus	61743	54	fix-then-permute pilot, 2/12 match, 3 fix files
+gm1578	opus	57891	48	fix-then-permute, 1/11 match, 8 fixed to 0 genuine
+gm1577	opus	80568	85	fix-then-permute, 5/11 match, 4 fix files
+gm1580	opus	59292	58	fix-then-permute, 0/12 match, 8 fix files
+gm1579	opus	64590	62	fix-then-permute, 6/12 match, 4 fix files
+gm1582	opus	53360	52	fix-then-permute near list 17 (nm_17)
+gm1581	opus	55544	46	fix-then-permute near list 16 (nm_16)
+gm1583	opus	43132	37	fix-then-permute near list 18 (nm_18)
+gm1584	opus	66803	68	fix-then-permute near list 19 (nm_19)
+gm1586	sonnet	44788	36	pilot B: Sonnet fix-then-permute near list 21 (nm_21)
+gm1585	opus	53515	47	pilot A: large near functions fix list (nm_20)
+gm1587	sonnet	41462	28	pilot B2: Sonnet fix-then-permute near list 22 (nm_22)
+gm1588	haiku	78998	40	pilot F Haiku fix list nm_23
+gm1589	haiku	92273	31	pilot F2 Haiku fix list nm_24
+gm1590	fable	65330	37	FABLE pilot nm_25 toughest (>=5 attempts) 8 near
+gm1591	opus	66398	64	OPUS control nm_26 toughest (>=5 attempts) 8 near
+gm1594	opus	55415	50	OPUS tough nm_29 8 near
+gm1592	opus	59643	44	OPUS tough nm_27 8 near
+gm1593	opus	57887	50	OPUS tough nm_28 8 near
+gm1595	fable	89417	44	FABLE hard-pattern nm_30 (8 distinct unsolved patterns), compact HARD.md setup
+gm1596	sonnet	57318	43	SONNET replication of Fable patterns A/B/C, 13 siblings
+gm1597	fable	94777	53	FABLE hard-pattern round 2 nm_32
+gm1598	sonnet	36635	28	SONNET same-callee siblings of Fable recipes T1/T2
+gm1601	sonnet	80149	54	SONNET hash family nm_36
+gm1600	sonnet	81474	69	SONNET hash family nm_35
+gm1599	sonnet	64617	51	SONNET hash family nm_34
+gm1602	sonnet	67077	47	SONNET hash family drafts nm_37
+gm1603	sonnet	89763	50	SONNET hash family drafts nm_38
+gm1604	sonnet	24365	14	SONNET hash drafts nm_39 (hung check, 1 fn touched)
+gm1606	sonnet	52990	40	SONNET family pilot 00411870
+gm1605	sonnet	70377	52	SONNET family pilot 00408480 string ctor
+gm1607	sonnet	84539	57	SONNET family pilot 00414250
+gm1610	fable	68078	43	FABLE g1-mid nm_42
+gm1608	opus	50351	42	OPUS g1-mid nm_40
+gm1609	opus	65121	56	OPUS g1-mid nm_41
+gm1613	sonnet	56093	33	SONNET family 004F0940 hash resize
+gm1612	sonnet	53124	41	SONNET family 0051CA60 vector push_back
+gm1611	sonnet	50415	43	SONNET family 0051CA60 vector push_back
+gm1617	sonnet	21276	9	SONNET vector family (1 fn touched)
+gm1614	sonnet	74674	46	SONNET hash leftovers
+gm1616	sonnet	63694	34	SONNET vector family rest
+gm1619	sonnet	27825	13	SONNET vector<int> getter family
+gm1620	sonnet	64693	31	SONNET vector<float> getter family
+gm1621	sonnet	66012	39	SONNET index-vector family 0067A660
+gm1623	sonnet	14652	6	SONNET iterator family (1 fn, stopped early)
+gm1622	sonnet	73472	42	SONNET index-vector family 2
+gm1625	sonnet	62390	40	SONNET iterator family redeal
+gm1626	sonnet	87102	47	SONNET vector family redeal
+gm1627	opus	44100	36	OPUS large near pilot nm_44
+gm1629	sonnet	50177	34	SONNET copy-ctor family 00462F00
+gm1631	opus	55838	40	OPUS large near nm_46
+gm1630	opus	58838	38	OPUS large near nm_45
+gm1633	opus	58720	40	OPUS large near nm_48
+gm1635	opus	68890	52	OPUS large near
+gm1632	opus	65448	66	OPUS jump-target list with real byte diff
+gm1636	opus	75966	58	OPUS large near
+gm1637	opus	65831	49	OPUS large near
+gm1638	opus	66534	79	OPUS real-diff list
+gm1640	opus	79067	49	OPUS large near
+gm1639	opus	76470	104	OPUS real-diff list
+gm1642	opus	72701	51	OPUS large near
+gm1641	opus	74329	70	OPUS real-diff list
+gm1644	opus	90082	70	OPUS real-diff list
+gm1643	opus	66615	72	OPUS real-diff list
+gm1645	opus	92219	83	OPUS real-diff list
+gm1647	opus	81791	78	OPUS real-diff list
+gm1646	opus	87550	83	OPUS real-diff list
+gm1649	opus	77845	71	OPUS real-diff list
+gm1650	opus	83000	67	OPUS real-diff list
+gm1648	opus	109064	82	OPUS real-diff list
+gm1651	opus	95182	73	OPUS real-diff list
+gm1652	opus	105432	84	OPUS real-diff list
+gm1653	opus	87050	63	OPUS real-diff list
+gm1654	opus	79012	65	OPUS real-diff list
+gm1655	opus	89572	78	OPUS real-diff list
+gm1656	opus	79636	69	OPUS real-diff list
+gm1657	opus	94927	78	OPUS real-diff list
+gm1659	opus	88504	63	OPUS real-diff list
+gm1658	opus	93145	66	OPUS real-diff list
+gm1660	opus	98264	80	OPUS real-diff list
+gm1663	opus	86020	64	OPUS real-diff list
+gm1661	opus	99136	73	OPUS real-diff list
+gm1662	opus	94935	77	OPUS real-diff list
+gm1665	opus	86683	77	OPUS real-diff list
+gm1664	opus	99794	82	OPUS real-diff list
+gm1666	opus	136935	100	OPUS real-diff list
+gm1668	opus	100200	91	OPUS real-diff list
+gm1667	opus	98613	95	OPUS real-diff list
+gm1669	opus	126121	100	OPUS real-diff list
+gm1670	opus	70570	73	OPUS real-diff list pool2
+gm1671	opus	85238	82	OPUS real-diff list pool2
+gm1672	opus	77042	45	OPUS real-diff DRAFT pilot
+an1	opus	174039	59	near-miss error analysis -> work/an/near_patterns.md
+gm1673	opus	89105	82	OPUS real-diff FRAMEWORK pilot
+lw1	opus	126362	58	litwidth tool: 1 READY
+cb1	opus	173159	49	ranked cookbook + toy lab
+sg1	opus	119729	45	shape generators: 41 thunks READY
+co1	opus	152828	110	callorder tool: 1 new READY
+rt1	opus	126485	52	diff classifier + router
+pm8	opus	126058	44	prm8 new permuter moves: 0 match
+gm1676	opus	81337	71	OPUS real-diff router 1-2 line
+gm1675	opus	81157	72	OPUS real-diff router 1-2 line
+gm1674	opus	92856	100	OPUS real-diff router 1-2 line
+gm1677	fable	84568	52	FABLE hard tried-failed list
+gm1678	fable	84689	63	FABLE hard tried-failed list
+gm1679	fable	79564	60	FABLE hard tried-failed list
+gm1680	opus	73202	51	OPUS real-diff router 1-2 line
+gm1682	opus	95986	74	OPUS real-diff router 1-2 line
+gm1681	opus	91196	72	OPUS real-diff router 1-2 line
+gm1684	opus	72192	61	OPUS real-diff router 1-2 line
+gm1683	opus	108668	78	OPUS real-diff router 1-2 line
+gm1685	opus	86204	80	OPUS real-diff router 1-2 line
+gm1687	fable	76647	48	FABLE hard Opus-failed list
+gm1686	fable	87866	57	FABLE hard Opus-failed list
+gm1688	fable	97514	59	FABLE hard Opus-failed list
+gm1691	fable	55324	24	FABLE hard Opus-failed list (last)
+gm1689	fable	86110	42	FABLE hard Opus-failed list (last)
+gm1690	fable	87611	44	FABLE hard Opus-failed list (last)
+lb1	opus	126803	66	lab pilot open causes: R37 tag lea solved (2 matches), R38 reg order, R39 slots
+fw1	opus	149875	67	framework finish investigation (no matches; plan in work/fw1/findings.md)
+lr1	opus	154253	77	library investigation: static-init generators 28.4 KB READY (needs .CRT$XCU objplace rule)
+stl1	opus	199186	89	STLport version: 4.5.3 /O2 vc7-makefile config; +7,972 B placement dry run
+si2	opus	170088	72	static-init: diagnosed both failures (.data placement; /OPT:REF drops _$E chain), 4 new shapes, 15 READY
+gl1	opus	158040	79	framework DX/sound/GL glue: 6 READY 956 B
+ht1	opus	162413	72	HTML table giants generators: no match; inline-budget cutoff off by 0.5/3.5 entries
+pl1	opus	207085	85	library placement fixes: dry runs +12.6 KB (4.6.0) / +19.3 KB (with 4.5.3)
+sc1	opus	201737	132	scout framework/library: 6 READY 329 B; no big cheap lanes left; fndb stale ~34 KB
+si3	opus	153419	68	static-init integration failures: alignment->o1, lib bss overlap, POD .bss flag; 6 files fixed
+rf1	opus	187226	68	rough<0x807000 family analysis: boundaries 8.7K, try/catch 9.6K, clones 4.5K, STL 53K, x87 105K
+gm1702	sonnet	172340	95	first-draft pass 38 no-draft fns: 7 MATCH, 13 nm
+gm1701	sonnet	206008	94	clones/siblings 27 fns: 21 MATCH (5 files), 4 nm
+gm1700	opus	277061	124	try/catch 12 fns: 3 MATCH (1519 B), 3 nm
+stlh	opus	226316	81	STL hint annotator: 10,988 fns hinted, mkhints.py
+gm1704	sonnet	248976	106	first-draft large fns 14: 6 MATCH (3292 B), 2 nm
+gm1703	fable	245414	96	x87 float recipes FP1-FP11, 9 MATCH (1488 B)
+nc1	sonnet	137489	37	near-miss survey: 3070 game near fns classified (work/nc1)
+gm1705	opus	200029	102	float wave 25 fns: 2 MATCH (317 B), 5 nm, 4 new recipes
+gm1707	opus	268273	128	float wave 25 fns: 6 MATCH (1579 B), 10 nm, recipes R1-R9
+gm1706	opus	258715	135	float wave 25 fns: 2 MATCH (684 B), 9 nm, recipes R1-R6
+gm1711	sonnet	258516	166	frame-size lane 40 near fns: 11 MATCH (1420 B), 9 nm, causes table
+gm1708	sonnet	224929	163	vtable-slot lane 51 near fns: 4 MATCH (1739 B), 31 slot-fixed nm, slot table
+gm1710	opus	270990	157	near-float lane 25 fns: 17 MATCH (5917 B), 4 nm, recipes N1-N7
+gm1709	opus	309519	182	near-float lane 25 fns: 15 MATCH (3677 B), 3 nm, recipes G1-G11
+gm1713	sonnet	220355	103	STL-hint pass 20 fns: 4 MATCH (808 B), 6 nm
+gm1712	sonnet	242230	117	STL-hint pass 20 fns: 11 MATCH (2595 B), 4 nm
+gm1714	sonnet	243292	121	STL-hint pass 20 fns: 11 MATCH (1962 B), 5 nm
+gm1715	opus	282023	161	near-float lane 25 fns: 3 MATCH (1050 B), 8 nm (5 at <=8 lines)
+frm1	sonnet	166845	100	frame generator on 259 near fns: 0 MATCH, 34 frame fixed, 56 nm
+dc1	sonnet	130666	32	draft-tier survey: 1352 fns classified, families (work/dc1)
+gm1716	sonnet	222138	99	STL-hint pass 25 fns: 7 MATCH (1546 B), 5 nm
+gm1718	sonnet	289204	135	STL-hint pass 25 fns: 6 MATCH (2747 B), 9 nm
+gm1717	sonnet	277253	121	STL-hint pass 25 fns: 6 MATCH (1787 B), 9 nm
+gm1720	opus	258862	132	draft float lane 25 fns: 5 MATCH (1049 B), 7 nm
+gm1719	opus	303812	159	draft twin groups: 10 MATCH (4037 B) incl 3 off-list, 4 nm
+ix1	opus	357875	203	STL out-of-line investigation: _STLP_NO_FORCE_INSTANTIATE + header fixes
+gm1723	opus	164897	100	regalloc/frame lane 30 small near: 30 MATCH (2.2 KB), 7 rules
+gm1725	opus	165262	134	spill/copy lane 30 small near: 27 MATCH in 26 files
+gm1722	opus	161316	125	small missing/extra lane 30 near: 24 MATCH (459 B), 7 rules
+gm1721	opus	224031	142	sched-order lane 30 small near: 28 MATCH in 27 files
+gm1724	opus	287160	213	STL-hint lane 30 near: 18 MATCH (1877 B), 7 nm
+gm1726	opus	286354	195	condition lane 30 small near: 17 MATCH, 3 nm, rules C1-C12
+gm1727	opus	244733	138	regalloc/frame lane part 2, 30 near: 24 MATCH (4096 B)
+gm1729	opus	206018	144	small lane part 2, 30 near: 27 MATCH in 25 files
+gm1728	opus	258058	153	spill lane part 2, 30 near: 18 MATCH, 5 nm
+gm1731	opus	273682	182	sched lane part 3, 30 near: 17 MATCH (1658 B) + 2 STL helpers
+gm1730	opus	256592	169	sched lane part 2, 30 near: 26 MATCH + 13 ws2_32 thunks
+gm1732	opus	271961	167	spill lane part 3, 30 near: 19 MATCH, 3 nm
+gm1733	opus	269443	189	regframe lane part 3, 30 near: 13 MATCH (5118 B)
+gm1734	opus	240531	168	small lane part 3, 30 near: 19 MATCH, 1 nm
+gm1735	opus	288102	165	sched lane part 4, 30 near: 23 MATCH, 1 nm
+gm1737	opus	306443	173	sched lane part 5, 30 near: 22 MATCH (3087 B), 4 tool-blocked
+gm1736	opus	326522	199	spill lane part 4, 30 near: 10 MATCH, 7 nm
+gm1738	opus	349387	204	spill lane part 5, 30 near: 16 MATCH (3.3 KB), 3 nm
+gm1740	opus	313008	24	small lane part 4, 30 near: 11 MATCH + helper 006CF5C0, 4 nm (resumed after limit)
+gm1741	opus	270902	30	sched lane part 7, 30 near: 11 MATCH, 2 nm (resumed)
+gm1739	opus	304679	32	sched lane part 6, 30 near: 12 MATCH, 4 nm (resumed)
+gm1743	opus	278563	74	sched lane part 8, 30 near: 16 MATCH (3765 B), 1 nm (resumed)
+gm1742	opus	376520	114	spill lane part 6, 30 near: 13 MATCH (4550 B), 7 nm (resumed)
+gm1744	opus	346341	161	sched lane part 9, 30 near: 14 MATCH (4175 B), 1 nm (resumed)
+gm1746	opus	227983	154	mixed lane part 2, 30 near: 23 MATCH, 1 nm
+gm1745	opus	273756	203	mixed lane part 1, 30 near: 9 MATCH, 6 nm
+gm1749	opus	283843	143	mixed lane part 5, 30 near: 21 MATCH, 3 nm
+gm1748	opus	266678	153	mixed lane part 4, 30 near: 24 MATCH, 3 nm
+gm1747	opus	284825	183	mixed lane part 3, 30 near: 21 MATCH, 2 nm
+gm1750	opus	262466	147	mixed lane part 6, 30 near: 23 MATCH, 5 nm
+gm1751	opus	285458	184	mixed lane part 7, 30 near: 21 MATCH, 7 nm
+gm1752	opus	277824	162	near 150-700B sched/regframe: 7/30 MATCH 2658 B
+gm1753	opus	362934	242	near 150-700B sched: 11/30 MATCH 4022 B
+gm1754	opus	325349	244	near 150-700B sched/spill: 23/30 MATCH 5957 B
+gm1756	opus	341799	221	near 150-700B cond/spill: 11/30 MATCH 2702 B
+gm1760	opus	74966	22	near 150-700B: 0/30 (29 MMX mis-dealt by main + 1 EH fragment)
+gm1758	opus	0	0	stopped by main within minutes (MMX list mis-dealt); usage not reported
+gm1759	opus	0	0	stopped by main within minutes (MMX list mis-dealt); usage not reported
+gm1761	opus	0	0	stopped by main within minutes (MMX list mis-dealt); usage not reported
+gm1755	opus	358596	237	near 150-700B spill/copy: 14/30 MATCH 3482 B
+gm1757	opus	332556	249	near 150-700B cond/structure: 9/30 MATCH 2389 B (5 MMX mis-dealt)
+gm1767	opus	347742	188	near 150-700B mixed 6-12 diff: 19/30 MATCH 5872 B
+gm1765	opus	344053	200	near 150-700B mixed 5-12 diff: 9/30 MATCH 2324 B
+gm1764	opus	333804	44	near 150-700B mixed 4-12 diff: 14/30 MATCH 4118 B (resumed after rate limit)
+gm1766	opus	442115	77	near 150-700B mixed 6-12 diff: 16/30 MATCH 4085 B (resumed after rate limit)
+gm1770	opus	337735	209	near 150-700B 12-14 diff: 16/30 MATCH 3739 B
+gm1769	opus	390408	207	near 150-700B 12-14 diff: 13/30 MATCH 3659 B
+gm1768	opus	353094	242	near 150-700B 12-14 diff: 19/30 MATCH 6876 B
+gm1772	opus	351864	30	near 150-700B 14-16 diff: 16/30 MATCH 4687 B (resumed)
+gm1773	opus	365171	33	near 150-700B 14-16 diff: 19/30 MATCH 5562 B (resumed)
+gm1771	opus	394507	46	near 150-700B 14-16 diff: 15/30 MATCH 4153 B (resumed)
+gm1774	opus	341127	111	near 150-700B 16-18 diff: 11/30 MATCH 2449 B (resumed)
+gm1776	opus	373626	153	near 150-700B 16-19 diff: 14/30 MATCH 4130 B (resumed)
+gm1775	opus	350818	150	near 150-700B 16-18 diff: 16/30 MATCH 5314 B (resumed)
+gm1777	opus	311730	166	near 16-18 diff, 4 MATCH 1363 B (list overlapped gm1774-76)
+gm1778	opus	285948	180	near 18-19 diff, 10 MATCH 2520 B (19 overlap gm1774-76)
+gm1782	opus	392476	221	near 21-22 diff, 19 MATCH 6793 B
+gm1781	opus	369011	205	near 20-21 diff, 14 MATCH 4065 B
+gm1780	opus	481962	241	near 20 diff, 10 MATCH 2411 B
+gm1779	opus	478671	276	near 19-20 diff, 14 MATCH 5136 B
+gm1783	opus	455201	18	near 22-23 diff, 14 MATCH ~5300 B
+gm1787	opus	403115	37	near 26-28 diff, 12 MATCH 4136 B
+gm1785	opus	436330	53	near 24-25 diff, 15 MATCH 5955 B
+gm1788	opus	446181	59	near 28-29 diff, 10 MATCH 3672 B
+gm1784	opus	458740	70	near 23-24 diff, 13 MATCH 4843 B
+gm1786	opus	422763	72	near 25-26 diff, 14 MATCH 4899 B
+wave1-c	opus	86024	48	sc4 loop: 2 MATCH (0047B050 69 B, 00718A30 74 B)
+wave1-d	opus	96301	57	sc4 loop: 4 MATCH (004DCD90, 0082CFF0, 007754B0, 0066EB30)
+wave1-a	opus	101645	70	sc4 loop: 2 MATCH (005C3050, 00680BB0)
+wave2-b	opus	110967	78	sc4 loop: 4 MATCH (004F64F0, 00672360, 0082C7D0, 0058BFF0)
+wave2-d	opus	100482	64	sc4 loop: 1 MATCH (005EC570)
+wave2-a	opus	125534	93	sc4 loop: 2 MATCH (005C6610, 00668480); found static-helper submit hole
+wave2-c	opus	122657	83	sc4 loop: 2 MATCH (0075C420 1442 B, 005017C0 1134 B), 1 improved (0086E5D0)
+wave3-a	opus	98371	61	sc4 loop: 2 MATCH (00829DB0, 0086E240), 1 improved (004DA880)
+wave3-c	opus	123347	76	sc4 loop: 2 MATCH (00475F70, 004ADE10), 2 improved volatile-free (0081CA90, 00679AB0)
+wave3-b	opus	111050	77	sc4 loop: 2 MATCH (0070DE70+0070DF70 pair, 0064B6E0), 1 match needing merge (007F7850)
+wave3-d	opus	109849	73	sc4 loop: 4 MATCH (00616110, 00760740, 004D9970, 007048E0), 1 improved (00433A60)
+wave1-b	opus	126378	91	sc4 loop: 3 MATCH (005C2620, 006E9520, 0086D5A0), 1 improved (0086D7D0)
+wave4-d	opus	103311	46	sc4 loop: 3 MATCH (00869300, 004E1680, 005E3D80)
+wave4-c	opus	101298	49	sc4 loop: 4 MATCH (007D5200, 006EB0A0, 004929F0, 0057F600), 1 improved (00646D00)
+wave4-b	opus	102319	60	sc4 loop: 2 MATCH (006EB070, 005DBFA0), 1 merge (007F78E0), 1 improved (0086D280)
+wave4-a	opus	96786	63	sc4 loop: 4 MATCH (005A6340, 00826730, 008295C0, 0056D5F0); 004D96E0 merge blocked by permission check
+wave5-b	opus	80813	48	sc4 loop: 4 MATCH (008306C0, 0086D890, 005BCDD0, 008687D0), 3 notes
+wave5-d	opus	129690	81	sc4 loop: 4 MATCH (0069FA80, 0086D760, 0086E840, 007FEEA0), 2 improved volatile-free, 2 notes
+wave5-c	opus	129421	97	sc4 loop: 3 MATCH (0051EE10, 00467530, 0082B330), 1 merge (007428E0), 3 notes
+wave5-c	opus	129421	97	sc4 loop: 3 MATCH (0051EE10, 00467530, 0082B330), 1 merge (007428E0), 3 notes
+wave5-a	opus	142716	79	sc4 loop: 4 MATCH (00777640, 004E2120, 007571D0, 00532D80), 3 notes
+merge-1	opus	30359	2	hand merge 007F7850 into GM21_007F77D0 (G21Pj::F)
+merge-2	opus	32399	5	hand merges 007F78E0 (G21Pj::G), 007428E0 (into GM1522_007409B0)
+wave6-a	opus	100181	55	wave6 contributor: 2 match, 1 improved, 4 notes
+wave6-c	opus	115582	56	wave6 contributor: 5 match, 2 notes
+wave6-d	opus	109561	54	wave6 contributor: 5 match, 2 notes
+wave6-b	opus	137604	61	wave6 contributor: 2 match, 1 improved, 4 notes
+wave6-b2	opus	4292	1	wave6-b follow-up: 2 clean improvements filed
+wave6-d2	opus	4181	1	wave6-d follow-up: 0079AE90 --fixes-bug filed
+wave7-d	opus	118465	54	wave7 contributor: 4 match (5 VAs), 1 improved, 2 notes
+wave7-b	opus	133476	62	wave7 contributor: 1 match, 1 improved, 4 notes
+wave7-a	opus	157907	95	wave7 contributor: 2 match, 4 improved, 5 notes
+wave7-c	opus	163858	93	wave7 contributor: 2 match, 4 improved, 5 notes
+wave8-a	opus	125832	63	wave8 contributor: 4 match, 1 cleaner, 2 notes
+wave8-d	opus	137907	59	wave8 contributor: 3 match, 1 cleaner, 3 notes
+wave8-b	opus	137271	69	wave8 contributor: 2 match, 3 improved, 4 notes
+wave8-c	opus	152822	92	wave8 contributor: 2 match, 3 improved, 2 notes
+wave9-c	opus	102332	40	wave9 contributor: 3 match, 3 notes
+wave9-b	opus	149374	96	wave9 contributor: 3 match, 2 improved, 4 notes
+wave9-a	opus	139833	75	wave9 contributor: 3 match (5 VAs), 1 improved, 3 notes
+wave9-d	opus	147669	82	wave9 contributor: 4 match, 2 cleaner, 3 notes
+fix-826b80	opus	123120	38	00826B80 merge attempt: improved 1.0->0.203, not matched (spill slot order)
+exp-a	opus	284813	151	A/B round1 slim one-at-a-time 16 near: 3 match 2301 B, 7 improved, 6 notes
+exp-b	opus	326824	155	A/B round1 CONTROL full packets one-at-a-time 16 near: 1 match 479 B, 10 improved, 5 notes
+exp-c	opus	254668	133	A/B round1 slim batch16 mixed: 1 match 1002 B, 7 improved, 8 notes
+exp-d	opus	229562	134	A/B round1 slim batch16 grouped by diff kind + RULES section: 4 match 1292 B, 7 improved, 5 notes
+exp-e	opus	292810	181	A/B round2 = D replicate (slim batch16 grouped): 4 match 2333 B, 9 improved, 3 notes
+exp-f	opus	362774	212	A/B round2 slim batch32 grouped: 5 match 2215 B, 12 improved, 15 notes (notification said 128447 after compaction; final ctx 362774 used)
+exp-g	sonnet	88632	42	A/B round2 slim batch16 grouped SONNET: 0 match, 4 improved, 12 notes
+exp-h	opus	251896	145	A/B round2 slim batch16 grouped, sc4-contributor lean agent: 7 match 3232 B, 9 improved

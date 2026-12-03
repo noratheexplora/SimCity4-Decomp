@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cGZSndPropertyCache/RegFinderP.cpp placed at their original addresses (tools/check.py)
+S ??_GcRegFinderP@@UAEPAXI@Z .text$0096A3C2
+S ??_7cRegFinderP@@6B@ .rdata$00AD73F8
+R ??_7cSndValue@@6B@
+R ??_GcSndValue@@UAEPAXI@Z
+R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
+R ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@I$0OLGBOEPH@@@UAEPAXI@Z
+R ??_7?$tSndValue@I$0OLGBOEPH@@@6B@

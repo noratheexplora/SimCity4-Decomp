@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/SUB12011849_00737DB0_MU.cpp placed at their original addresses (tools/check.py)
+S ??4?$slist@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$00737DB0
+K ??4?$slist@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_erase_after@?$_Slist_base@HV?$allocator@H@_STL@@@_STL@@IAEPAU_Slist_node_base@2@PAU32@0@Z
+R ??$_M_insert_after_range@U?$_Slist_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$slist@HV?$allocator@H@_STL@@@_STL@@AAEXPAU_Slist_node_base@1@U?$_Slist_iterator@HU?$_Const_traits@H@_STL@@@1@1ABU__false_type@1@@Z

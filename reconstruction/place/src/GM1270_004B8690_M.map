@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ViewInputControlCitySituations/GM1270_004B8690_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G13Ctl@@6BG13Sec@@@ .rdata$00A900C4
+S ??_7G13Ctl@@6BG13Base@@@ .rdata$00A900D8
+R ??_7G13Sec@@6B@
+R ??_GG13Ctl@@UAEPAXI@Z

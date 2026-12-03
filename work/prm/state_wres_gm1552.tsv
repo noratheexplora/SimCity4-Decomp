@@ -1,0 +1,5 @@
+006C71C0	0	SAME	2	2		order:1
+00678AB0	0	SAME	2	2		order:1
+00505300	0	IMPROVED	12	6	swap,inplace_update	branch:3,float:3
+0078D980	0	SAME	32	32		pushpop:5,other:2,regcopy:1
+00505300	1	SAME	6	6		offset:1,branch:1

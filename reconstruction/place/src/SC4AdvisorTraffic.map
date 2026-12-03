@@ -1,0 +1,27 @@
+# COMDATs of src/game/cSC4AdvisorTraffic/SC4AdvisorTraffic.cpp placed at their original addresses (tools/check.py)
+S ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z .text$0041B890
+S ?insert@?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@_STL@@_N@2@ABI@Z .text$0041BFD0
+S ??_GcSC4AdvisorTraffic@@UAEPAXI@Z .text$0041C0F0
+S __real@41f0000000000000 .rdata$00A80AB8
+S ??_7cSC4AdvisorTraffic@@6BcIGZMessageTarget@@@ .rdata$00A82F6C
+S ??_7cSC4AdvisorTraffic@@6BcIGZSerializable@@@ .rdata$00A82F7C
+S ??_7cSC4AdvisorTraffic@@6BcISC4Advisor@@@ .rdata$00A82F98
+S ??_7cSC4AdvisorTraffic@@6BcRZUnknown@@@ .rdata$00A82FEC
+S ??_C@_0BA@FCMMLDFJ@g_car_zot_count?$AA@ .rdata$00A834F0
+R ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@@Z
+R ??0?$_Rb_tree_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z
+R ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE@XZ
+R ?insert_unique@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@_N@2@ABI@Z
+R ?AddRef@cSC4Advisor@@UAEIXZ
+R ?Release@cSC4Advisor@@UAEIXZ
+R ?QueryInterface@cSC4Advisor@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@W7AEIXZ
+R ?Release@cSC4Advisor@@W7AEIXZ
+R ?QueryInterface@cSC4Advisor@@WM@AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@WM@AEIXZ
+R ?Release@cSC4Advisor@@WM@AEIXZ
+R ?QueryInterface@cSC4Advisor@@WBA@AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@WBA@AEIXZ
+R ?Release@cSC4Advisor@@WBA@AEIXZ
+R ??0?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QAE@XZ
+R ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAEIABI@Z

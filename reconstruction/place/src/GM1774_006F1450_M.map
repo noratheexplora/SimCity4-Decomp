@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1774_006F1450_M.cpp placed at their original addresses (tools/check.py)
+S ?reserve@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEXI@Z .text$006F1450
+K ?reserve@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEXI@Z
+R ??$__copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@H@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00@Z

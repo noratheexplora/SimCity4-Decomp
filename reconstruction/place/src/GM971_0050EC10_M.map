@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4Automaton/GM971_0050EC10_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0L@CMILHJBE@push_state?$AA@ .rdata$00A95694
+S ??_C@_08HIIJFCM@play_sfx?$AA@ .rdata$00A956A0
+S ??_C@_09CAPMNENG@play_anim?$AA@ .rdata$00A956AC
+S ??_C@_0M@DOIHKMPD@attach_anim?$AA@ .rdata$00A956B8
+S ??_C@_08MNGBOMED@fade_out?$AA@ .rdata$00A956CC
+R ??_C@_06LEMKAMD@remove?$AA@

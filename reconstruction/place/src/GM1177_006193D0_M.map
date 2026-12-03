@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4NetworkOccupant/GM1177_006193D0_M.cpp placed at their original addresses (tools/check.py)
+S __real@ff7fffff .rdata$00AA7D74
+L __real@ff7fffff
+R __real@3e800000

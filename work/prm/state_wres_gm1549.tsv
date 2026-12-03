@@ -1,0 +1,7 @@
+007780C0	0	SAME	4	4		order:1
+006A8300	0	IMPROVED	21	7	local_copy,local_copy	float:4,other:1
+0067A250	0	IMPROVED	33	21	local_size,param_slot_block,flip_cmp,swap	offset:1,stack:1,regcopy:1
+007D3C60	0	IMPROVED	14	12	wrap	order:1
+007D3C60	1	SAME	12	12		order:1
+006A8300	1	SAME	6	6		stack:4
+0067A250	1	SAME	19	19		offset:3,branch:2,pushpop:1,call:1,const:1,regcopy:1

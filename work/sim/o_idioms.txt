@@ -1,0 +1,22 @@
+index nc12 1.1s
+rough 5536 functions (no renderer), 1003374 instr, matched 0.6s; distinct idioms 1494, instr in them 59644 (5.9%)
+  top    10 idioms cover 0.82% of rough instructions, touching 326 function slots
+  top    30 idioms cover 1.38% of rough instructions, touching 592 function slots
+  top   100 idioms cover 2.38% of rough instructions, touching 1036 function slots
+  top   300 idioms cover 3.67% of rough instructions, touching 1695 function slots
+  top  1000 idioms cover 5.31% of rough instructions, touching 2652 function slots
+   1517 instr   41 funcs donor 00456910 src/game/cSC4App/GM225_00456910_M.cpp | cmp r r / mov Sd r / je J / push r | char G225_00456910::Run() { char r = 0; if (f50) { Close(1); if (f50) goto done; } G225S_0
+   1070 instr   37 funcs donor 004A3990 src/game/cSC4PropManager/GM194_004A3990_M.cpp | cmp r r / mov Sd r / jne J / mov Sd r | void G194_004A3990::M(int a, int b) { G194L_004A3990 l; l.h = 0; if (g_B207E4 == 0) { Hold
+    963 instr   48 funcs donor 004A3990 src/game/cSC4PropManager/GM194_004A3990_M.cpp | jne J / mov Sd r / call C / cmp r r | void G194_004A3990::M(int a, int b) { G194L_004A3990 l; l.h = 0; if (g_B207E4 == 0) { Hold
+    889 instr   37 funcs donor 0068FE10 src/game/cSC4BudgetSimulator/GM119_0068FE10_M.cpp | push I / call C / add sp I / test r r | void G119_B_0068FE10::Reset() { if (l) { void *m = G119_New_009133DA(0x2c); G119_O_0068FE1
+    803 instr   37 funcs donor 006C1DA0 src/game/cSC4Lot/GM139_006C1DA0_M.cpp | je J / mov r r / mov r Md / test r r | void G139V_006C1DA0::F006C1DA0() { F6c1a30(); G139N_006C1DA0 *n = head->left; while (n != 
+    641 instr   26 funcs donor 004A3990 src/game/cSC4PropManager/GM194_004A3990_M.cpp | mov r Ad / xor r r / cmp r r / mov Sd r | void G194_004A3990::M(int a, int b) { G194L_004A3990 l; l.h = 0; if (g_B207E4 == 0) { Hold
+    632 instr   25 funcs donor 0066F8E0 src/game/_unsorted/GM279_0066F8E0_M.cpp | cmp r r / mov Sd sp / je J / push r | void G279F_0066F8E0(G279RZ_0066F8E0 s, unsigned char *out, unsigned n) { G279RZ_0066F8E0 d
+    611 instr   24 funcs donor 004A3850 src/game/cSC4PropManager/GM152_004A3850_M.cpp | jne J / mov Sd r / call C / test r r | bool G152Pm_004A3850::Remove(unsigned a) { G152List_004A3850 l; l.h = 0; if (DAT_00b207e4 
+    582 instr   19 funcs donor 00477D00 src/game/cSC4LotConfiguration/GM134_00477D00_M.cpp | mov r r / cdq / and r I / add r r | bool G134C_00477D00::F(int i) { G134It_00477D00 it = beg; it.Add(i); G134It_00477D00 j = i
+    519 instr   32 funcs donor 007DEED0 src/game/_unsorted/GM272_007DEED0_M.cpp | mov r Sd / cmp r r / je J / push r | K_007DEED0::K_007DEED0() { P_007DEED0 e; e.t = 0x0; e.a = "kForceSoftwareDriver"; e.x = 0;
+    406 instr   24 funcs donor 005EFD20 src/game/cSC4PropOccupantAutomataController/GM213_005EFD20_M.cpp | mov r Md / cmp r r / mov r Md / jne J | bool G213_005EFD20::F() { if (V5()) { Base(); if (start != finish) { for (int i = 0; i < 5
+    384 instr   22 funcs donor 0046C4B0 src/game/cSC4DispatchVehicleView/GM234_0046C4B0_M.cpp | jne J / jmp J / mov r Md / cmp r Md | int G234_0046C4B0::Do(int x, int y) { G234N_0046C4B0* end = tree; int r = 0; for (G234N_00
+    351 instr   24 funcs donor 007DEED0 src/game/_unsorted/GM272_007DEED0_M.cpp | call C / mov r Sd / cmp r r / je J | K_007DEED0::K_007DEED0() { P_007DEED0 e; e.t = 0x0; e.a = "kForceSoftwareDriver"; e.x = 0;
+    307 instr   15 funcs donor 008B1290 src/game/cGZLuaScriptServer/LuaDbg92b.cpp | jne J / mov Sd sp / call C / cmp r sp | int Obj12::fn8B1290(int key) { if (key == -1) { sIntVec v; v.b = 0; v.e = 0; v.cap = 0; s1
+    306 instr    9 funcs donor 0045A5A0 src/game/cSC4City/SC4City1.cpp | lea r M? / test r r / je J / add r I | void cSC4City::SetCityName(const cIGZString &szName) { if (mStr88.empty()) mStr88 = mCityN

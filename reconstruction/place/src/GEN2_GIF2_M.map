@@ -1,0 +1,8 @@
+# COMDATs of src/icl/_unsorted/GEN2_GIF2_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_01A@w?$AA@ .rdata$00AED214
+S ??_C@_04A@con?3?$AA@ .rdata$00AED280
+S ??_C@_0DJ@NNOLPKOO@?$CFs?5?9?9input?5?$CFs?5?9?9output?5?$CFs?4bmp?5?9?9@ .rdata$00AED2F8
+S ??_C@_06A@GIF87a?$AA@ .rdata$00AED334
+S ??_C@_06A@GIF89a?$AA@ .rdata$00AED348
+R ??_C@_06A@?$CFs?4err?$AA@
+R ??_C@_06A@?$CFs?4bmp?$AA@

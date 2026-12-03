@@ -1,0 +1,13 @@
+0048D800	0	IMPROVED	91	85	type_local,arg_temp,field_type,local_copy,ret_type,flip_cmp,flip_cmp,local_copy,ret_type,flip_cmp,swap,swap	stack:6,other:5,branch:3,pushpop:2,call:1,const:1,offset:1
+005302D0	0	SAME	39	39		stack:5,pushpop:4,other:2
+00798090	0	SAME	10	10		order:1
+004E2120	0	SAME	25	25		branch:2,regcopy:1,stack:1,call:1
+00662BE0	0	SAME	17	17		stack:1
+0055F640	0	IMPROVED	40	30	swap,local_copy,volatile	offset:8,other:7,stack:1
+004C92A0	0	IMPROVED	27	9	guard,guard,callconv,dup_tail	pushpop:2,stack:2,float:1
+006F9390	0	SAME	25	25		regcopy:1,pushpop:1,stack:1
+006F85F0	0	SAME	34	34		stack:7,float:6,other:2,offset:1
+0062BF60	0	SAME	17	17		pushpop:2,stack:1
+0055F640	1	SAME	30	30		offset:8,other:8,stack:2
+004C92A0	1	SAME	9	9		other:2,stack:2,float:1
+0048D800	1	SAME	85	85		stack:8,other:4,branch:3,pushpop:2,call:1,const:1,regcopy:1,offset:1

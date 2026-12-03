@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4WinLoadHeightField/F152_g79d8.cpp placed at their original addresses (tools/check.py)
+S ??_7cWinG79D810@@6B@ .rdata$00AB7B58
+N ?Release@cGZWin@@UAEIXZ ?Release@cGZWin@@UAEIXZ$D
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??_GcWinG79D810@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/GM1744_004C8760_MU.cpp placed at their original addresses (tools/check.py)
+R __real@3c23d70a
+R __real@4b400000
+R __real@42c80000
+N __real@4b400000 __real@4b400000$00A90978

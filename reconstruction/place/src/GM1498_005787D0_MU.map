@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/GM1498_005787D0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKPAUSpA_578_005787D0@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAUSpA_578_005787D0@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAUSpA_578_005787D0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKPAUSpA_578_005787D0@@@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKPAUSpB_578_005787D0@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAUSpB_578_005787D0@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAUSpB_578_005787D0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKPAUSpB_578_005787D0@@@_STL@@@2@@Z
+R ??_7d26D00578B10_005787D0@@6BIB_578_005787D0@@@
+R ??_7d26D00578B10_005787D0@@6BIA_578_005787D0@@@
+R ??_7d26D00578B10_005787D0@@6BSysSvc_578_005787D0@@@

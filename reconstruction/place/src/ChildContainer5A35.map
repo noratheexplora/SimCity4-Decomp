@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cChildVector/ChildContainer5A35.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZPoolAllocator@@UAEPAXI@Z .text$0093050B
+S ?QueryInterface@cClass5A354595@@W3AE_NIPAPAX@Z .text$0094C0DC
+S ?Release@cClass5A354595@@W3AEIXZ .text$0094C0E4
+S ??_GcClass5A354595@@UAEPAXI@Z .text$0094C188
+S ?AddRef@cClass5A354595@@W3AEIXZ .text$00995BFC
+S ??_7cRZPoolAllocator@@6B@ .rdata$00AD1DC0
+S ??_7cClass5A354595@@6BcIChildNotify@@@ .rdata$00AD5234
+S ??_7cClass5A354595@@6BcIChildContainer@@@ .rdata$00AD5248
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@

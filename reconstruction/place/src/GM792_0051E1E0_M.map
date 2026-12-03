@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/GM792_0051E1E0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BE@MCOGBOHO@LiftFactorFullStall?$AA@ .rdata$00A965BC
+S ??_C@_0BD@HMLBCOAC@LiftFactorMaxClimb?$AA@ .rdata$00A965D0
+S ??_C@_0BG@FOKEOIEC@LiftFactorLevelFlight?$AA@ .rdata$00A965E4
+S ??_C@_0L@BHHMKEKP@StallAngle?$AA@ .rdata$00A965FC
+S ??_C@_0BA@OGCCFEJ@FlapsChangeRate?$AA@ .rdata$00A96608
+S ??_C@_08GMCGCGKO@FlapsMax?$AA@ .rdata$00A96618
+S ??_C@_0BD@KBMHGGAM@ThrottleChangeRate?$AA@ .rdata$00A96624
+S ??_C@_0M@PJHCLKAJ@ThrottleMax?$AA@ .rdata$00A96638
+S ??_C@_0BB@BEGKPJLC@RudderChangeRate?$AA@ .rdata$00A96644
+S ??_C@_09CMFOHOJO@RudderMax?$AA@ .rdata$00A96658
+S ??_C@_0BC@EMKDOEHH@AileronChangeRate?$AA@ .rdata$00A96664
+S ??_C@_0L@OPMKBMEB@AileronMax?$AA@ .rdata$00A96678
+S ??_C@_0BD@NAPPJGFH@ElevatorChangeRate?$AA@ .rdata$00A96684
+S ??_C@_0M@HLAIAANA@ElevatorMax?$AA@ .rdata$00A96698
+S ??_C@_0N@BAADMEP@TakeOffSpeed?$AA@ .rdata$00A966A4
+S ??_C@_08JIEGDOOH@WingArea?$AA@ .rdata$00A966B4
+S ??_C@_04EIIBPIEA@Mass?$AA@ .rdata$00A966C0
+R ??_C@_08MFFAALKH@MaxSpeed?$AA@

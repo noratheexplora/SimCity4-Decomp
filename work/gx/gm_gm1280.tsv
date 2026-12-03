@@ -1,0 +1,12 @@
+005649D0	69	dec/gm330_005649D0.cpp	0.125	0.292	regalloc		
+005B0AF0	83	dec/gm335_005B0AF0.cpp	0.139	0.333	regalloc		
+007BA6D0	165	dec/prms_007BA6D0.cpp	0.143	0.304	regalloc		
+00446C40	66	dec/prmb_00446C40.c	0.138	0.379	regalloc		
+00677290	37	dec/gm331_00677290.cpp	0.143	0.429	regalloc		
+007AACE0	79	dec/gm313_007AACE0.cpp	0.125	0.250	regalloc		
+00425B80	68	dec/prms_00425B80.cpp	0.148	0.370	usercall,regalloc		
+0073CD50	85	dec/gm126_0073CD50.cpp	0.125	0.175			
+00751540	160	dec/prms_00751540.cpp	0.109	0.491	regalloc		
+0053CEC0	101	dec/gm335_0053CEC0.cpp	0.120	0.280	regalloc		
+006221F0	74	dec/gm321_006221F0.cpp	0.111	0.433	regalloc		
+007B6870	118	dec/gx_007B4B80_nm.c	0.111	0.375	regalloc		

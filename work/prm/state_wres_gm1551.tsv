@@ -1,0 +1,10 @@
+006FCE10	0	MATCH	4	0	arg_temp	order:1
+007C5750	0	IMPROVED	44	41	swap,local_copy,local_copy,local_copy,flip_cmp,local_copy,swap,ret_join,neg_else	other:17,offset:3,pushpop:2,regcopy:1,const:1
+004E1C20	0	IMPROVED	8	6	wrap,wrap,db_type,wrap,wrap,init_body,swap,wrap,swap	order:1
+006B1790	0	IMPROVED	31	30	param_type,scope,ret_type,pad,pad,pad,ret_type,pad,pad,local_copy,pad,pad,pad,pad,pad,pad,pad,pad,pad,pad,ret_type,pad,swap,undead	pushpop:2,offset:2,other:1
+004FBFE0	0	IMPROVED	162	39	u64_merge,swap,swap,swap,scope,inline_temp,callconv,split_var	other:28,stack:20,pushpop:16,call:16,const:11,branch:10,regcopy:10,offset:1
+00532190	0	SAME	2	2		order:1
+004FBFE0	1	SAME	39	39		stack:15,branch:7,other:5,pushpop:4,regcopy:2
+007C5750	1	SAME	41	41		other:16,pushpop:2,offset:2,const:1
+006B1790	1	SAME	30	30		pushpop:2,offset:2,other:1,const:1
+004E1C20	1	SAME	6	6		offset:2

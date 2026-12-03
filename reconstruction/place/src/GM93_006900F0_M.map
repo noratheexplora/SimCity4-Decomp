@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4BudgetSimulator/GM93_006900F0_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB0888
+L __real@4b400000
+R __real@41200000

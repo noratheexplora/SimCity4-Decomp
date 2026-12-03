@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4AdvisorSafety/SC4AdvisorSafety.cpp placed at their original addresses (tools/check.py)
+S ??_GcSC4AdvisorSafety@@UAEPAXI@Z .text$00415BF0
+S ??_7cSC4AdvisorSafety@@6BcIGZMessageTarget@@@ .rdata$00A82300
+S ??_7cSC4AdvisorSafety@@6BcIGZSerializable@@@ .rdata$00A82310
+S ??_7cSC4AdvisorSafety@@6BcISC4Advisor@@@ .rdata$00A82328
+S ??_7cSC4AdvisorSafety@@6BcRZUnknown@@@ .rdata$00A8237C
+R ?AddRef@cSC4Advisor@@UAEIXZ
+R ?Release@cSC4Advisor@@UAEIXZ
+R ?QueryInterface@cSC4Advisor@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@W7AEIXZ
+R ?Release@cSC4Advisor@@W7AEIXZ
+R ?QueryInterface@cSC4Advisor@@WM@AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@WM@AEIXZ
+R ?Release@cSC4Advisor@@WM@AEIXZ
+R ?QueryInterface@cSC4Advisor@@WBA@AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@WBA@AEIXZ
+R ?Release@cSC4Advisor@@WBA@AEIXZ

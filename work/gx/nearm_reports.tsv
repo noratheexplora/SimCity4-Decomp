@@ -1,0 +1,113 @@
+gm944	00428970	MATCH	stack-slot	padded the Reader struct by 0xc so the frame is 0x24
+gm944	00493EF0	MATCH	inline	zeroing moved into a nested inlined sub-struct ctor; count in init list
+gm944	0049A7F0	MATCH	stack-slot	passed the second output (L.o2) instead of L.o1
+gm944	004DCA70	MATCH	load-store	vtable set before Dtor call so the store is not dropped
+gm944	006C08B0	MATCH	callconv	fastcall stand-in with dummy edx -> thiscall member, 1 arg
+gm944	0070AF60	MATCH	operand-order	inlined copy loop increments source before destination
+gm944	00711810	MATCH	regalloc-decl	i=0 declared after the Props() call; Min result into tmp before store
+gm944	007977D0	MATCH	operand-order	f * (1000.0f / x) instead of 1000.0f / x * f
+gm944	007A2080	MATCH	load-store	first overwritten vtable store made volatile so it is kept
+gm944	0076A9D0	NEAR	other	diff empty, strict 0, still near (grader issue?)
+gm944	00486770	NEAR	regalloc-decl	o loads into eax then ebx
+gm944	004DFCB0	NEAR	load-store	list-link store scheduled early; bool return cmp/setne
+gm944	005169F0	NEAR	load-store	f48=0 store sinks past the p0c load
+gm944	005A3930	NEAR	control-flow	null-new path fixed (behaviour); dead spill left
+gm944	005A4B50	NEAR	load-store	v loads before d pointer
+gm944	00672670	NEAR	control-flow	pops before PInfo dtor call
+gm944	00718D20	NEAR	control-flow	store placement, duplicate test
+gm944	00761FF0	NEAR	control-flow	push esi after beg==end check
+gm944	007CD810	NEAR	load-store	f4c store / p0c compare scheduling
+gm941	00764DF0	MATCH	layout	cSLString made 0x20 (pad[6]); dropped unused[0x10] local
+gm941	005535D0	NEAR	control-flow	push edi / mov ecx,esi order in shared tail
+gm941	00445CC0	MATCH	control-flow	return true right after SetHour; cmdLine[1] not args[1]
+gm941	004FD2C0	MATCH	callconv	tail thunk declared __fastcall, param_1 passed
+gm941	00447A00	MATCH	load-store	removed spurious stack store; only its address passed
+gm941	00673940	NEAR	constant	node alloc 0x28 vs 0x14 (element 24 bytes); @place name blocks fix
+gm941	00470430	MATCH	operand-order	3 < x became x >= 4 (cmp 4 / jl)
+gm941	00458D10	MATCH	constant	(id != X) + C became ternary id == X ? C : C+1
+gm941	006E03F0	MATCH	callconv	callee made a thiscall member on param_1
+gm941	00768130	NEAR	load-store	literal vtable constant; one store still early
+gm941	006C3D50	NEAR	regalloc-decl	one mov ecx,esi misplaced
+gm941	00552A80	NEAR	type	byte argument needs xor edx,edx / mov dl
+gm941	005756F0	MATCH	callconv	raw function-pointer call -> virtual call, ecx passed
+gm941	00693D30	MATCH	load-store	volatile string-vtable store and volatile load keep order
+gm941	00449C70	NEAR	load-store	[edi+0x3a0] loaded early
+gm941	00769920	MATCH	load-store	literal 0xa80810 vtable store; global cached in a local
+gm941	008014D0	NEAR	load-store	original reloads m8 and end
+gm941	0063E060	MATCH	operand-order	this != &o became &o != this
+gm941	00760930	MATCH	inline	element operator= declared out of line (real call)
+gm941	005089F0	NEAR	regalloc-decl	original copies reloaded b with mov edx,ecx
+gm941	00713AB0	NEAR	operand-order	[ecx+eax] vs [eax+ecx]
+gm941	0073CEF0	NEAR	stack-slot	original leaves l uninitialised; compiler moves it into a2's slot
+gm941	00513810	NEAR	regalloc-decl	&tag recomputed; s in ebp
+gm943	00425490	MATCH	stack-slot	second read reuses the first b local (param slot) instead of b2
+gm943	004DCC70	MATCH	layout	rb-tree member is 12 bytes (comparator int added)
+gm943	006AACB0	MATCH	layout	same 12-byte tree fix
+gm943	0054EB20	MATCH	callconv	vtable +0x250 made a real thiscall virtual, not a code pointer
+gm943	0068BCA0	MATCH	other	At() calls on the second parameter (typed), not o
+gm943	006CE400	MATCH	callconv	callee made thiscall Write on this+4, not cdecl
+gm943	005E2CE0	MATCH	operand-order	*a5 < h gives fcom/fst
+gm943	00732830	MATCH	callconv	thiscall member, not fastcall with dummy edx 0
+gm943	0072AC60	NEAR	other	strict 0, distance 0, no MATCH (grader issue?)
+gm943	0042DF50	NEAR	regalloc-decl	mov ecx,edi placement
+gm943	0047B1F0	NEAR	load-store	original copies via mov eax,edx
+gm943	00495F10	NEAR	regalloc-decl	ebx/ebp swapped
+gm943	004BD6B0	NEAR	regalloc-decl	&key built in ecx vs eax
+gm943	004E1060	NEAR	control-flow	je/jne inverted
+gm943	00555B50	NEAR	regalloc-decl	reload order after call
+gm943	0057B350	NEAR	stack-slot	loop end compares a reload of l.h
+gm943	005E9410	NEAR	control-flow	y=h/cmp/jne after lower bound
+gm943	00605BB0	NEAR	load-store	compare n->val before advancing n
+gm943	006DC050	NEAR	other	fmul/fstp scheduling
+gm943	006F94F0	NEAR	load-store	original reloads b->head
+gm943	00703420	NEAR	control-flow	repeated dtor before success return merged
+gm943	00728000	NEAR	other	STL fill_insert scheduling
+gm943	007BD200	NEAR	stack-slot	idx should be in the create param slot
+gm945	00419740	MATCH	callconv	fastcall with dummy edx -> thiscall member
+gm945	006BDD10	MATCH	callconv	fastcall with dummy edx -> thiscall member
+gm945	0070C750	MATCH	callconv	fastcall with dummy edx -> thiscall members
+gm945	004FCEF0	MATCH	control-flow	removed early return so the path reaches the shared exit
+gm945	00545450	MATCH	load-store	copy p to temp, p=0, Release temp
+gm945	00654180	MATCH	constant	(id != X)+C written as ternary (add not sub)
+gm945	00673810	MATCH	layout	set element 24-byte struct (node 0x28)
+gm945	006840E0	MATCH	regalloc-decl	i=0 declared before the stores, not in for-init
+gm945	00767990	MATCH	operand-order	branch order to get jg before jl
+gm945	007CD200	MATCH	layout	Msg padded to 0x28 so new asks 0x2c
+gm945	00816AF0	MATCH	load-store	read through a pointer local to the member
+gm945	004618E0	NEAR	load-store	temp byte-0 store missing in second branch
+gm945	004D9970	NEAR	other	push before lea order
+gm945	004F4280	NEAR	regalloc-decl	m8 into eax then copied to ecx
+gm945	0050DD30	NEAR	other	store before the join; looks like grader fault
+gm945	00525330	NEAR	regalloc-decl	f2 spilled through the stack
+gm945	00699F70	NEAR	load-store	vptr store after load
+gm945	006A1530	NEAR	load-store	vptr store after load
+gm945	006A5F80	NEAR	load-store	key store to param slot two lines early
+gm945	006B4DF0	NEAR	load-store	base load after push/fild
+gm945	00703250	NEAR	control-flow	separate epilogue merged
+gm945	0075E670	NEAR	regalloc-decl	[eax+8] vs [esi+8]
+gm945	0078CCE0	NEAR	load-store	final store missing
+gm945	007AA110	NEAR	control-flow	inc ecx before stores
+gm942	00430250	MATCH	callconv	stdcall free function taking this -> thiscall member on the sub-object
+gm942	0045AA10	MATCH	callconv	two cdecl code* calls -> thiscall virtual calls
+gm942	00469E50	MATCH	regalloc-decl	named temporary q = *it, compare and Release through q
+gm942	00492780	MATCH	regalloc-decl	list head built in a temporary before storing
+gm942	0057D720	MATCH	regalloc-decl	successor walk with one variable instead of a separate r
+gm942	005A3710	MATCH	load-store	dropped a length local so it is not spilled
+gm942	005DCA10	MATCH	layout	removed 45 dummy vtable slots so Call sits at +0x74
+gm942	005F9BF0	MATCH	callconv	called on the sub-object (ecx = this+4)
+gm942	006039C0	MATCH	callconv	fastcall with dummy edx -> thiscall with one argument
+gm942	006C7A70	MATCH	regalloc-decl	named temporary v = t->val before the call
+gm942	006E7930	MATCH	regalloc-decl	named float temporary before multiplying
+gm942	0078EC90	MATCH	load-store	ctor variant storing b, e, then c (original order)
+gm942	007B3110	MATCH	callconv	callee made thiscall member (removes add esp,0xc)
+gm942	0080DCE0	MATCH	regalloc-decl	single-variable successor walk
+gm942	0048CC90	NEAR	load-store	flag=0 store placement
+gm942	004ED750	NEAR	other	strict 0 but near
+gm942	004FF6E0	NEAR	other	array load shows no relocation
+gm942	00545280	NEAR	load-store	r.p=0 after the call
+gm942	005C4240	NEAR	load-store	on=0 placement
+gm942	005EF5D0	NEAR	load-store	3-float copy order
+gm942	0069AB40	NEAR	constant	STL map node 0x14 vs 0x18
+gm942	006BF0D0	NEAR	regalloc-decl	esi/edi swap; also case-merge (behaviour error, hidden by J normalisation)
+gm942	007766A0	NEAR	load-store	store sinks past load
+gm942	007BA030	NEAR	load-store	missing *p = 0

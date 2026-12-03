@@ -1,0 +1,20 @@
+005CE3F0	210	dec/prmb_005CE3F0.cpp	0.185	0.419	regalloc	F0100	src/game/std/SpanListReserve.cpp
+006150D0	215	dec/vc4_006150D0.cpp	0.184	0.481	regalloc		src/game/std/GM272_0045BB20_M.cpp
+00707240	221	dec/prmb_00707240.c	0.186	0.846	regalloc		src/o1/cHTMLDrawContext/Html90_k.cpp
+00439890	225	dec/vc_00439890.cpp	0.198	0.538	regalloc		src/game/cSC4ViewInputControlPlayerDrive/GM142_00563140_M.cpp
+005E77F0	231	dec/vc4_005E77F0.cpp	0.189	0.492			src/game/_unsorted/GM269_005E7580_M.cpp
+006B7760	262	dec/vc4_006B7760.cpp	0.221	0.645	regalloc	F0083	src/game/std/GM278_00733450_M.cpp
+00419D60	333	dec/vc_00419D60.cpp	0.198	0.417			src/game/cSC4AdvisorSystem/GM196_00419B10_M.cpp
+004FCCA0	591	dec/d26_004FB2B0_nm.cpp	0.201	0.550			src/game/cSC4Helicopter/GM178_005340A0_M.cpp
+00626E80	38	dec/d27_006232F0_nm.cpp	0.231	0.692	regalloc		src/game/cSC4AudioAmbienceLayer/GM12_E_M.cpp
+004DE310	19	dec/gx_004DCC70_nm.c	0.273	0.545			src/game/cSC4AudioAmbienceLayer/GM12_E_M.cpp
+0078C340	83	dec/prmb_0078C340.c	0.238	0.281	regalloc		src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+0049FA80	132	dec/vc4_0049FA80.cpp	0.290	0.785	regalloc		src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+007E5160	192	dec/vc4_007E5160.cpp	0.250	0.442	regalloc	F0596	src/game/anonymous_namespace/GM219_007E4250_M.cpp
+007E5400	192	dec/prmb_007E5400.c	0.250	0.423	regalloc	F0596	src/game/anonymous_namespace/GM219_007E4250_M.cpp
+00817A70	116	dec/vc_00817A70.cpp	0.259	0.410			src/game/cSC4NetworkConstructionCrew/GM134_00607ED0_M.cpp
+00576E70	96	dec/vc_00576E70.cpp	0.381	0.429			src/game/cSC4NetworkConstructionCrew/GM134_00607ED0_M.cpp
+004FB7D0	256	dec/vc_004FB7D0.cpp	0.265	0.638			src/game/cSC4NetworkTool/GM200_00625580_M.cpp
+005D8A00	237	dec/vc_005D8A00.cpp	0.287	0.514			src/game/cSC4NetworkTool/GM200_00625580_M.cpp
+007B9140	314	dec/vc4_007B9140.cpp	0.267	0.756		F0587	src/game/cSC4App/GM197_00456860_M.cpp
+007B9280	314	dec/vc4_007B9280.cpp	0.267	0.756		F0587	src/game/cSC4App/GM197_00456860_M.cpp

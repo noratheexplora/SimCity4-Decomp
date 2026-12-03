@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cGZWinFlatRect/F152_wb.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cWinB152@@WNI@AE_NIPAPAX@Z .text$009CD6F1
+S ??_7cWinB152@@6BcIGZWinB152@@@ .rdata$00AE2050
+S ??_7cWinB152@@6BcGZWin@@@ .rdata$00AE20A0
+S ??_7cIGZWinB152@@6B@ .rdata$00AE2300
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?Init@cGZWin@@UAE_NXZ ?Init@cGZWin@@UAE_NXZ$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?Shutdown@cGZWin@@UAE_NXZ ?Shutdown@cGZWin@@UAE_NXZ$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_GcWinB152@@UAEPAXI@Z
+R ?AddRef@cWinB152@@WNI@AEIXZ
+R ?Release@cWinB152@@WNI@AEIXZ
+R ?Slot008@cWinB152@@WNI@AEXXZ

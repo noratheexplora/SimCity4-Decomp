@@ -1,0 +1,188 @@
+struct G269Q_Img_00762680 {
+virtual void G269Q_Img_d0();
+virtual void AddRef();
+virtual void Rel();
+virtual void G269Q_Img_d3();
+virtual void G269Q_Img_d4();
+virtual void G269Q_Img_d5();
+virtual void G269Q_Img_d6();
+virtual void G269Q_Img_d7();
+virtual void G269Q_Img_d8();
+virtual void G269Q_Img_d9();
+virtual void G269Q_Img_d10();
+virtual void G269Q_Img_d11();
+virtual void G269Q_Img_d12();
+virtual void G269Q_Img_d13();
+virtual void G269Q_Img_d14();
+virtual void G269Q_Img_d15();
+virtual void G269Q_Img_d16();
+virtual void G269Q_Img_d17();
+virtual void G269Q_Img_d18();
+virtual void G269Q_Img_d19();
+virtual void G269Q_Img_d20();
+virtual void G269Q_Img_d21();
+virtual void G269Q_Img_d22();
+virtual void V23(int c);
+};
+struct G269Q_G_00762680 {
+virtual void G269Q_G_d0();
+virtual void G269Q_G_d1();
+virtual void G269Q_G_d2();
+virtual void G269Q_G_d3();
+virtual void G269Q_G_d4();
+virtual void G269Q_G_d5();
+virtual void G269Q_G_d6();
+virtual void G269Q_G_d7();
+virtual void G269Q_G_d8();
+virtual void G269Q_G_d9();
+virtual void G269Q_G_d10();
+virtual void G269Q_G_d11();
+virtual void G269Q_G_d12();
+virtual void G269Q_G_d13();
+virtual void G269Q_G_d14();
+virtual void G269Q_G_d15();
+virtual void G269Q_G_d16();
+virtual void G269Q_G_d17();
+virtual void G269Q_G_d18();
+virtual void G269Q_G_d19();
+virtual void G269Q_G_d20();
+virtual void G269Q_G_d21();
+virtual void G269Q_G_d22();
+virtual void G269Q_G_d23();
+virtual void G269Q_G_d24();
+virtual void G269Q_G_d25();
+virtual void G269Q_G_d26();
+virtual void G269Q_G_d27();
+virtual void G269Q_G_d28();
+virtual void G269Q_G_d29();
+virtual void G269Q_G_d30();
+virtual void G269Q_G_d31();
+virtual void G269Q_G_d32();
+virtual void G269Q_G_d33();
+virtual int V34(int a,int b,int c);
+};
+struct G269Q_Sub_00762680 {
+virtual void G269Q_Sub_d0();
+virtual void G269Q_Sub_d1();
+virtual void G269Q_Sub_d2();
+virtual void G269Q_Sub_d3();
+virtual void G269Q_Sub_d4();
+virtual void G269Q_Sub_d5();
+virtual void G269Q_Sub_d6();
+virtual void G269Q_Sub_d7();
+virtual void G269Q_Sub_d8();
+virtual void G269Q_Sub_d9();
+virtual void G269Q_Sub_d10();
+virtual void G269Q_Sub_d11();
+virtual void G269Q_Sub_d12();
+virtual void G269Q_Sub_d13();
+virtual void G269Q_Sub_d14();
+virtual void G269Q_Sub_d15();
+virtual void G269Q_Sub_d16();
+virtual void G269Q_Sub_d17();
+virtual void G269Q_Sub_d18();
+virtual void G269Q_Sub_d19();
+virtual void G269Q_Sub_d20();
+virtual void G269Q_Sub_d21();
+virtual void G269Q_Sub_d22();
+virtual void G269Q_Sub_d23();
+virtual void G269Q_Sub_d24();
+virtual void G269Q_Sub_d25();
+virtual void G269Q_Sub_d26();
+virtual void G269Q_Sub_d27();
+virtual void G269Q_Sub_d28();
+virtual void G269Q_Sub_d29();
+virtual void G269Q_Sub_d30();
+virtual void G269Q_Sub_d31();
+virtual void G269Q_Sub_d32();
+virtual void G269Q_Sub_d33();
+virtual void G269Q_Sub_d34();
+virtual void G269Q_Sub_d35();
+virtual void G269Q_Sub_d36();
+virtual void G269Q_Sub_d37();
+virtual void G269Q_Sub_d38();
+virtual void G269Q_Sub_d39();
+virtual void G269Q_Sub_d40();
+virtual void G269Q_Sub_d41();
+virtual void G269Q_Sub_d42();
+virtual void G269Q_Sub_d43();
+virtual void G269Q_Sub_d44();
+virtual void G269Q_Sub_d45();
+virtual void G269Q_Sub_d46();
+virtual void G269Q_Sub_d47();
+virtual void G269Q_Sub_d48();
+virtual void G269Q_Sub_d49();
+virtual void G269Q_Sub_d50();
+virtual void G269Q_Sub_d51();
+virtual void G269Q_Sub_d52();
+virtual void G269Q_Sub_d53();
+virtual void G269Q_Sub_d54();
+virtual void G269Q_Sub_d55();
+virtual void G269Q_Sub_d56();
+virtual void G269Q_Sub_d57();
+virtual void G269Q_Sub_d58();
+virtual void G269Q_Sub_d59();
+virtual void G269Q_Sub_d60();
+virtual void G269Q_Sub_d61();
+virtual void G269Q_Sub_d62();
+virtual void G269Q_Sub_d63();
+virtual void G269Q_Sub_d64();
+virtual void G269Q_Sub_d65();
+virtual void G269Q_Sub_d66();
+virtual void G269Q_Sub_d67();
+virtual void G269Q_Sub_d68();
+virtual void G269Q_Sub_d69();
+virtual void G269Q_Sub_d70();
+virtual void G269Q_Sub_d71();
+virtual void G269Q_Sub_d72();
+virtual void G269Q_Sub_d73();
+virtual void G269Q_Sub_d74();
+virtual void G269Q_Sub_d75();
+virtual void G269Q_Sub_d76();
+virtual void G269Q_Sub_d77();
+virtual void G269Q_Sub_d78();
+virtual void G269Q_Sub_d79();
+virtual void G269Q_Sub_d80();
+virtual void G269Q_Sub_d81();
+virtual void G269Q_Sub_d82();
+virtual void G269Q_Sub_d83();
+virtual void G269Q_Sub_d84();
+virtual void G269Q_Sub_d85();
+virtual void G269Q_Sub_d86();
+virtual void G269Q_Sub_d87();
+virtual void G269Q_Sub_d88();
+virtual void G269Q_Sub_d89();
+virtual void G269Q_Sub_d90();
+virtual void G269Q_Sub_d91();
+virtual void V92();
+};
+G269Q_G_00762680 *__cdecl G269Q_Get913C1A();
+struct G269Q_00762680 {
+ virtual void v0();
+ G269Q_Sub_00762680 sub;
+ char pad[0xdc-8];
+ G269Q_Img_00762680 *icon;
+ void SetIcon(G269Q_Img_00762680 *p);
+ static void Set(G269Q_Img_00762680 *&slot, G269Q_Img_00762680 *p) {
+  G269Q_Img_00762680 *old = slot;
+  if (p != old) {
+   if (p) p->AddRef();
+   slot = p;
+   if (old) old->Rel();
+  }
+ }
+};
+#pragma code_seg(".text$00762680")
+void G269Q_00762680::SetIcon(G269Q_Img_00762680 *p)
+{
+ if (icon != p) {
+  Set(icon, p);
+  if (icon) {
+   G269Q_G_00762680 *g = G269Q_Get913C1A();
+   G269Q_Img_00762680 *i = icon;
+   i->V23(g->V34(0xff, 0, 0xff));
+  }
+  sub.V92();
+ }
+}
+#pragma code_seg()

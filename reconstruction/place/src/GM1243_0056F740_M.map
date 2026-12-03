@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1243_0056F740_M.cpp placed at their original addresses (tools/check.py)
+S ??$__destroy_aux@PAUT_0056F740@@@_STL@@YAXPAUT_0056F740@@0ABU__false_type@0@@Z .text$0056F740
+K ??$__destroy_aux@PAUT_0056F740@@@_STL@@YAXPAUT_0056F740@@0ABU__false_type@0@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

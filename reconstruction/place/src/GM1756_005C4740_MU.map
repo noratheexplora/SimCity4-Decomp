@@ -1,0 +1,9 @@
+# COMDATs of src/game/cGZToolCommandSystemSupport/GM1756_005C4740_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BH@LHHLHCAH@GZWinEnableUserInput?51?$AA@ .rdata$00AA1818
+S ??_C@_0CJ@NDBIFELN@GZWinMoveCursorToPosition?5?$CFd?5?$CFd?5@ .rdata$00AA1830
+S ??_C@_0BH@KOGAEDEG@GZWinEnableUserInput?50?$AA@ .rdata$00AA185C
+S ??_C@_0CK@CBFFCCGK@GZWinGenerateInputEvent?5cursorKe@ .rdata$00AA1874
+S ??_C@_0CM@MDJCNHPI@GZWinGenerateInputEvent?5cursorKe@ .rdata$00AA18A0
+R __real@41800000
+R __real@3f000000
+N __real@41800000 __real@41800000$00A8D45C

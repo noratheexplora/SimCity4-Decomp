@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/SpanListReserve.cpp placed at their original addresses (tools/check.py)
+S ?reserve@?$vector@UcSpan@@V?$allocator@UcSpan@@@_STL@@@_STL@@QAEXI@Z .text$009320D0
+K ?reserve@?$vector@UcSpan@@V?$allocator@UcSpan@@@_STL@@@_STL@@QAEXI@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_fill_n@PAUcSpan@@IU1@@_STL@@YAPAUcSpan@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUcSpan@@PAU1@@_STL@@YAPAUcSpan@@PAU1@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UcSpan@@V?$allocator@UcSpan@@@_STL@@@_STL@@IAEXPAUcSpan@@ABU3@ABU__false_type@2@I_N@Z

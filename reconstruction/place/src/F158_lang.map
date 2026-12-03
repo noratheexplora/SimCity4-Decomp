@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cRZLanguageManager/F158_lang.cpp placed at their original addresses (tools/check.py)
+R ??_7cRZLanguageManager@@6BcRZUnknown@@@
+R ??_7cRZLanguageManager@@6BcIGZSystemService@@@
+R ??_7cRZLanguageManager@@6B@
+R ?QueryInterface@cRZLanguageManager@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZLanguageManager@@W3AEIXZ
+R ?Release@cRZLanguageManager@@W3AEIXZ
+R ?Init@cRZLanguageManager@@W3AE_NXZ
+R ?Shutdown@cRZLanguageManager@@W3AE_NXZ
+R ?QueryInterface@cRZLanguageManager@@W7AE_NIPAPAX@Z
+R ?AddRef@cRZLanguageManager@@W7AEIXZ
+R ?Release@cRZLanguageManager@@W7AEIXZ
+R ??_EcRZLanguageManager@@W7AEPAXI@Z
+R ??_GcRZLanguageManager@@UAEPAXI@Z

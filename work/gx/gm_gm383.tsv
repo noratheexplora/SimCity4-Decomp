@@ -1,0 +1,20 @@
+00765800	155	dec/vc4_00765800.cpp	0.208	0.624	regalloc	F0227	src/game/cSC4ViewInputControlQuery/GM210_004D3260_M.cpp
+007639D0	148	dec/vc_007639D0.cpp	0.221	0.663	regalloc	F0227	src/game/cSC4ViewInputControlQuery/GM210_004D3260_M.cpp
+00764150	148	dec/vc_00764150.cpp	0.221	0.663	regalloc	F0227	src/game/cSC4ViewInputControlQuery/GM210_004D3260_M.cpp
+00775BE0	222	dec/vc2_00775BE0.cpp	0.219	0.411	regalloc		src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp
+0051D120	174	dec/vc_0051D120.cpp	0.266	0.431	regalloc		src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp
+007EABF0	119	dec/gx_007E9FA0_nm.c	0.517	0.724			src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp
+007D0580	176	dec/gx_007CE870_nm.c	0.176	0.611			src/game/_unsorted/GM269_00587890_M.cpp
+007D0950	170	dec/vc4_007D0950.cpp	0.190	0.621			src/game/_unsorted/GM269_00587890_M.cpp
+00760930	127	dec/prmb_00760930.c	0.179	0.365	regalloc	F0568	src/game/std/GM218_006E5660_M.cpp
+0075AE00	133	dec/prmb_0075AE00.c	0.183	0.322	regalloc	F0568	src/game/std/GM218_006E5660_M.cpp
+00483AA0	114	dec/d26_004839A0_nm.cpp	0.217	0.652	regalloc	F0101	src/game/cSC4TrafficSimulator/GM326_00711B50_M.cpp
+00483A20	126	dec/vc4_00483A20.cpp	0.273	0.714	regalloc	F0101	src/game/cSC4TrafficSimulator/GM326_00711B50_M.cpp
+006C17E0	40	dec/gm270_006C17E0.cpp	0.188	0.562			src/o1/cRZIniFile/RZIniFile.cpp
+00431400	41	dec/gm193_00431400.cpp	0.200	0.333	regalloc		src/game/cWinBMPView/GM70_007C07D0_M.cpp
+00562ED0	48	dec/gm79_00562ED0.cpp	0.191	0.320			src/o1/cGZDBSerialRecordAsIGZFile/GZDBSerialRecordAsIGZFile.cpp
+004A6AC0	60	dec/gx_004A3770_nm.c	0.179	0.231	regalloc		src/game/cSC4MySim/SC4MySim_mysim6.cpp
+00704810	63	dec/d28_007024A0_nm.cpp	0.180	0.475	regalloc		src/game/cSCPropertyHolder/GM23_005FDA80_M.cpp
+0065E810	81	dec/prmb_0065E810.cpp	0.190	0.449	regalloc		src/game/std/GM128_004B5C40_M.cpp
+0060D650	86	dec/gm146_0060D650.cpp	0.200	0.371			src/game/cSC4TrafficSimulator/GM122_00720070_M.cpp
+00449010	89	dec/prmb_00449010.cpp	0.182	0.212	regalloc		src/o1/cRW152/F152_scroll.cpp

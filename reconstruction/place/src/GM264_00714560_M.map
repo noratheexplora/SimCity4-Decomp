@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM264_00714560_M.cpp placed at their original addresses (tools/check.py)
+S ??A?$map@GPAVcSCPropertyHolder_00714560@@U?$less@G@_STL@@V?$allocator@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@3@@_STL@@QAEAAPAVcSCPropertyHolder_00714560@@ABG@Z .text$00714560
+K ??A?$map@GPAVcSCPropertyHolder_00714560@@U?$less@G@_STL@@V?$allocator@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@3@@_STL@@QAEAAPAVcSCPropertyHolder_00714560@@ABG@Z
+R ?insert_unique@?$_Rb_tree@GU?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@U?$_Select1st@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@2@@2@U32@ABU?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@2@@Z

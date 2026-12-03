@@ -1,0 +1,38 @@
+# COMDATs of src/o1/cGZGraph/GZWinPie2.cpp placed at their original addresses (tools/check.py)
+S ?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z .text$0096E960
+S ??_GcPieShape@@UAEPAXI@Z .text$009B4023
+S ??_GcPieShapeObj@@UAEPAXI@Z .text$009B4135
+S ?QueryInterface@cGZWinPie@@WNI@AE_NIPAPAX@Z .text$009B771E
+S ??_GcGZWinPie@@UAEPAXI@Z .text$009B9621
+S __real@4f800000 .rdata$00A80AA8
+S __real@3c23d70a .rdata$00A823A4
+S __real@3f000000 .rdata$00A84D2C
+S __real@3a83126f .rdata$00A867A4
+S __real@3dcccccd .rdata$00A8C950
+S __real@41200000 .rdata$00A94D50
+S __real@38d1b717 .rdata$00A99E1C
+S ??_C@_05MIPEAMDJ@arial?$AA@ .rdata$00ACE018
+S ??_7cPieShape@@6B@ .rdata$00ADDE30
+S __real@3f8e38e4 .rdata$00ADDE38
+S ??_7cPieShapeObj@@6B@ .rdata$00ADDE3C
+S ??_7cIGZWinPie@@6B@ .rdata$00ADDFF8
+S ??_7cPieShapeLine@@6B@ .rdata$00ADE0D4
+S ??_7cPieShapeFill@@6B@ .rdata$00ADE0DC
+S ??_7cPieShapeRadial@@6B@ .rdata$00ADE0E4
+S ??_7cGZWinPie@@6BcGZWin@@@ .rdata$00ADE188
+S ??_7cGZWinPie@@6BcIGZWinPie@@@ .rdata$00ADE450
+S ??_C@_09OEHPAIPD@helvetica?$AA@ .rdata$00ADE52C
+S __real@00800000 .data$00B17C1C
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?Slot2@cPieShapeObj@@UAE_NXZ
+R ??_GcPieShapeLine@@UAEPAXI@Z
+R ??_GcPieShapeFill@@UAEPAXI@Z
+R ??_GcPieShapeRadial@@UAEPAXI@Z
+R ?clear@?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAEXXZ
+R ??0?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcHtmlCell@@@1@@Z
+R ??1?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE@XZ
+R ?AddRef@cGZWinPie@@WNI@AEIXZ
+R ?Release@cGZWinPie@@WNI@AEIXZ

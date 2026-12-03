@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSTETerrain/GM438_0074B6A0_M.cpp placed at their original addresses (tools/check.py)
+S __real@40c00000 .rdata$00A90900
+S __real@3f91df46aaaaaaab .rdata$00A9E108

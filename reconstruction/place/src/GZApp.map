@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cGZCOMDirector/GZApp.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F2F8
+S ??_7cGZCOMDirector@@6BcIGZFrameworkHooks@@@ .rdata$00AC3218
+S ??_7cGZCOMDirector@@6BcIGZCOMDllDirector@@@ .rdata$00AC3248
+S ?sCOMDirector@?1??RZGetCOMDllDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcGZCOMDirector@@A .bss$00B540B8
+S ?$S1@?1??RZGetCOMDllDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B54104
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcGZCOMDirector@@UAEPAXI@Z

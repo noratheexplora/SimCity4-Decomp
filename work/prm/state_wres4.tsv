@@ -1,0 +1,20 @@
+006E3FE0	0	IMPROVED	40	36	local_copy	stack:1,regcopy:1,branch:1,other:1
+006BCAA0	0	IMPROVED	56	35	type_local,local_copy,param_type,decl_form,swap,local_copy,swap,pad,param_type,local_copy	other:2
+00822DF0	0	IMPROVED	69	42	flip_cmp,type_local,struct_ptr_order,pad,inline_local_n,member_reread2,pad,pad,inline_local_n,pad,local_size,pad,swap,pad,pad,pad,pad,pad,local_size,field_type,pad,pad,pad,field_type,pad,struct_ptr_order,pad,pad,pad,pad,swap,pad	other:6,stack:2,regcopy:2,offset:1
+00749130	0	IMPROVED	107	104	param_slot_block,ret_join,arg_temp,neg_else,inline_local_n	offset:2,branch:2,regcopy:1,const:1,other:1
+00522F30	0	IMPROVED	203	192	swap,swap	stack:4,other:2,branch:2,offset:1
+0075D050	0	IMPROVED	111	58	local_copy,inline_local_n	branch:5,other:2,stack:1,regcopy:1
+005FCB70	0	IMPROVED	48	36	type_local	order:1
+006520C0	0	IMPROVED	70	55	swap,swap,swap,swap	other:2,stack:1,regcopy:1,branch:1,const:1
+004DF430	0	IMPROVED	200	146	block_temp,split_var,callconv,flip_cmp,swap,callconv,hoist,swap,flip_cmp,arg_temp,type_local,callconv,inline_temp	other:4,pushpop:2,branch:2,call:2,regcopy:1,stack:1
+007BD3D0	0	IMPROVED	271	237	local_size,split_var,flip_cmp,pad,swap	stack:4,const:3,branch:2
+006BCAA0	1	IMPROVED	35	29	local_copy,pad,swap,pad,field_type,pad,pad,local_copy,inline_local_n,pad,pad,pad,swap,pad,pad,inline_temp,pad,swap	stack:3,offset:2,other:2
+006E3FE0	1	IMPROVED	36	34	local_copy,local_copy,swap,swap	stack:4
+00822DF0	1	SAME	42	42		other:9,offset:6,stack:2,regcopy:2,const:1
+00749130	1	IMPROVED	104	100	incr,scope,member_reread2	stack:3,offset:2,branch:2,regcopy:1,const:1,other:1
+00522F30	1	IMPROVED	192	187	cond_form,swap,swap,swap	stack:6,other:3,branch:2,offset:1
+0075D050	1	IMPROVED	58	48	scope,swap,cmp_const,dup_tail	branch:6,stack:3,other:2,offset:1
+005FCB70	1	IMPROVED	36	34	arg_temp,decl_form,volatile	order:1
+006520C0	1	SAME	55	55		other:2,stack:1
+004DF430	1	SAME	146	146		other:9,pushpop:7,branch:6,stack:5,call:3,const:2
+007BD3D0	1	SAME	237	237		stack:4,branch:2,const:2,other:1

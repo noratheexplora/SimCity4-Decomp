@@ -1,0 +1,12 @@
+0076B110	0	SAME	4	4		order:1
+0061C950	0	SAME	3	3		stack:1
+004A2A70	0	SAME	4	4		order:1
+004A24D0	0	SAME	4	4		order:1
+004E3840	0	SAME	5	5		branch:3,stack:2
+006F94F0	0	SAME	2	2		stack:1,branch:1
+004DFCB0	0	SAME	4	4		branch:2
+007EAC70	0	SAME	4	4		branch:2,other:1,stack:1
+006BF0D0	0	IMPROVED	15	6	swap,ret_join	branch:3
+005F8570	0	SAME	4	4		branch:2
+00564450	0	SAME	2	2		regcopy:1,offset:1
+006BF0D0	1	IMPROVED	6	2	param_slot,inplace_update,swap	branch:2,pushpop:2,const:1,other:1

@@ -1,0 +1,9 @@
+# COMDATs of src/o1/std/F155_lb.cpp placed at their original addresses (tools/check.py)
+S ??$swap@Uf155LB0@@@_STL@@YAXAAUf155LB0@@0@Z .text$009CA74F
+K ??$swap@Uf155LB0@@@_STL@@YAXAAUf155LB0@@0@Z
+S ??$__adjust_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155LBCmp0@@@Z .text$009CAB89
+K ??$__adjust_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155LBCmp0@@@Z
+S ??$__pop_heap@PAUf155LB0@@U1@Uf155LBCmp0@@H@_STL@@YAXPAUf155LB0@@00U1@Uf155LBCmp0@@PAH@Z .text$009CAD9A
+K ??$__pop_heap@PAUf155LB0@@U1@Uf155LBCmp0@@H@_STL@@YAXPAUf155LB0@@00U1@Uf155LBCmp0@@PAH@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__push_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155LBCmp0@@@Z

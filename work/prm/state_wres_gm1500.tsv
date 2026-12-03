@@ -1,0 +1,12 @@
+0072B480	0	IMPROVED	445	346	swap,scope,param_slot_block,local_copy,member_reread2,flit,swap,param_slot,inplace_update,local_copy,arg_temp,swap	stack:32,other:21,const:14,regcopy:3,branch:3,float:2,offset:1,pushpop:1
+0061C950	0	IMPROVED	42	7	local_copy,neg_else	stack:3,other:3,regcopy:2,branch:2
+006460F0	0	SAME	6	6		order:1
+0064C2C0	0	IMPROVED	107	63	wrap,flit,scope,db_type,swap,local_copy,swap,scope,flit,local_copy,flit,swap,flit,flit,inline_local_n,local_copy	stack:6,other:5,offset:3,float:2,regcopy:1
+005BCE80	0	SAME	19	19		branch:2,offset:1,const:1,regcopy:1
+0065EFA0	0	IMPROVED	126	68	neg_else,block_temp,loop_form,local_size,swap	other:9,branch:6,stack:5,offset:3,call:2,pushpop:1,regcopy:1,const:1
+005AF950	0	IMPROVED	132	113	local_copy,local_copy,param_slot,scope,swap,incr,cond_form,inline_local_n,loop_form,param_slot,undead	other:78,const:7,offset:6,branch:3,pushpop:2,stack:2
+0072B480	1	SAME	346	346		stack:105,other:65,branch:58,pushpop:35,float:16,const:13,call:13,regcopy:12,offset:9
+0061C950	1	IMPROVED	7	3	block_temp,hoist	regcopy:1
+0064C2C0	1	IMPROVED	63	52	flit,field_type,flit,swap,flit	stack:10,float:7,offset:5,other:3
+0065EFA0	1	IMPROVED	44	43	flit,pad,flit,swap	other:3,branch:1
+005AF950	1	SAME	113	113		other:78,branch:6,const:6,offset:6,pushpop:2,stack:2,regcopy:1

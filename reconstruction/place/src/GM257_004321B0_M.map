@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM257_004321B0_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_reallocate_map@?$deque@UG257E_004321B0@@V?$allocator@UG257E_004321B0@@@_STL@@@_STL@@IAEXI_N@Z .text$004321B0
+K ?_M_reallocate_map@?$deque@UG257E_004321B0@@V?$allocator@UG257E_004321B0@@@_STL@@@_STL@@IAEXI_N@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z

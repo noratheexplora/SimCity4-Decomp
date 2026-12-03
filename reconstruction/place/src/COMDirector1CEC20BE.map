@@ -1,0 +1,18 @@
+# COMDATs of src/o1eh/cWaveStream/COMDirector1CEC20BE.cpp placed at their original addresses (tools/check.py)
+S ??_GcCOMDirector1CEC20BE@@UAEPAXI@Z .text$0094AC27
+S __ehhandler$??0cCOMDirector1CEC20BE@@QAE@XZ .text$00A6F1F4
+S __ehhandler$?GetCOMDirector94AC43@@YAPAVcRZCOMDllDirector@@XZ .text$00A6F206
+S _$E2 .text$00A7F63C
+L _$E2
+S ??_7cCOMDirector1CEC20BE@@6BcIGZFrameworkHooks@@@ .rdata$00AD4F34
+S ??_7cCOMDirector1CEC20BE@@6BcIGZCOMDllDirector@@@ .rdata$00AD4F60
+S .xdata$x~1 .rdata$00B0324C
+L .xdata$x
+S .xdata$x~2 .rdata$00B03270
+L .xdata$x
+S ?sDirector@?1??GetCOMDirector94AC43@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector1CEC20BE@@A .bss$00B634D0
+S ?$S1@?1??GetCOMDirector94AC43@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B6351C
+R ??1cCOMDirector1CEC20BE@@UAE@XZ
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ

@@ -1,0 +1,19 @@
+005F5B30	76	dec/d27_005F4460_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+007FE090	76	dec/d28_007FCFB0_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+0067A250	201	dec/prmb_0067A250.c	0.244	0.496	regalloc	F0510	src/game/cSC4NetworkTypeInfo/GM219_0063FAF0_M.cpp
+007C6EC0	274	dec/prmb_007C6EC0.cpp	0.237	0.520	regalloc		src/game/_unsorted/GM198_00802C00_M.cpp
+006163D0	90	dec/gx_00615F80_nm.c	0.387	0.548		F0469	src/game/std/GM213_006BDF10_M.cpp
+00616430	90	dec/gx_00615F80_nm.c	0.387	0.548		F0469	src/game/std/GM213_006BDF10_M.cpp
+004C7D30	218	dec/vc_004C7D30.cpp	0.424	0.682		F0348	src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp
+004C81B0	218	dec/vc_004C81B0.cpp	0.424	0.682		F0348	src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp
+004A2A30	50	dec/gx_0049F940_nm.c	0.375	0.688			src/game/cSC4AutomataController/GM11_B_M.cpp
+00474DA0	58	dec/gx_004737E0_nm.c	0.388	0.837			src/game/cSC4RegionalCity/GM112_004A8530_M.cpp
+0078D6E0	60	dec/vc_0078D6E0.cpp	0.417	0.739			src/game/cWinBMPView/GM53_007BFC80_M.cpp
+00580F10	77	dec/gx_0057F310_nm.c	0.423	0.269	regalloc		src/o1/cTabWin2_152/F152_tabs.cpp
+00751BC0	101	dec/prmb_00751BC0.c	0.393	0.429	regalloc		src/o1/cGZClipboardManagerClipboard/GZClipboardManager.cpp
+0082AEA0	123	dec/vc_0082AEA0.cpp	0.386	0.636			src/game/_unsorted/GM111_00475660_M.cpp
+00776560	148	dec/prmb_00776560.c	0.412	0.153	regalloc	F0432	src/game/cSCStringDetokenizer/GM9_M_M.cpp
+00494970	177	dec/gx_00490820_nm.c	0.408	0.696			src/game/cSC4CitySituationManager/GM195_0052BF00_M.cpp
+0069B850	181	dec/gx_0069AB40_nm.c	0.425	0.825			src/game/cSC4TutorialUIWinProc/GM154_00441E50_M.cpp
+004C38D0	194	dec/vc_004C38D0.cpp	0.414	0.649			src/game/cSC4AdviceSubject/Subject28.cpp
+00675B00	374	dec/vc_00675B00.cpp	0.376	0.410	regalloc		src/game/cSCStandardTypeEntryView/GM225_00687960_M.cpp

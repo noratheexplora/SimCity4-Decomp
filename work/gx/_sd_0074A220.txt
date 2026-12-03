@@ -1,0 +1,73 @@
+--- 0074A220 full-line diff
+== strict: size 355
+@@ 0074A2CA
+  lea    ebx, [ebx]
+- mov    eax, dword ptr [esi + 0x6c]
+- lea    ecx, [eax + ebp]
+- test   byte ptr [ecx + 0x22], 1
++ mov    ecx, dword ptr [esi + 0x6c]
++ mov    al, byte ptr [ecx + ebp + 0x22]
++ add    ecx, ebp
++ test   al, 1
+@@ 0074A310
+  jp     J
+- mov    ecx, dword ptr [esp + 0x20]
++ mov    eax, dword ptr [esp + 0x20]
+@@ 0074A31A
+  push   1
+- push   ecx
++ push   eax
+@@ 0074A388
+  je     J
++ mov    ecx, dword ptr [R]
+@@ 0074A38D
+  push   2
+- xor    ecx, ecx
++ push   0
++ push   R
++ push   0
++ push   R
+@@ 0074A397
+  push   ecx
+- mov    eax, R
+- push   eax
+- xor    edi, edi
+- push   edi
+- mov    edx, R
+- push   edx
+- mov    edx, dword ptr [R]
++ mov    ecx, esi
++ call   R
++ push   2
++ lea    edx, [esp + 0x28]
+@@ 0074A3C9
+  call   R
++ mov    eax, dword ptr [R]
+@@ 0074A3CE
+  push   2
+- lea    eax, [esp + 0x28]
+@@ 0074A3D8
+  push   eax
+- mov    ecx, esi
+- call   R
+- mov    ecx, dword ptr [R]
+- push   2
++ lea    ecx, [esp + 0x2c]
+@@ 0074A3F1
+  push   ecx
+- lea    edx, [esp + 0x2c]
+- push   edx
+@@ 0074A41E
+  xor    edx, edx
+- jmp    J
+- lea    esp, [esp]
+- nop    
+@@ 0074A432
+  mov    eax, dword ptr [esi + 0x6c]
+- and    byte ptr [edx + eax + 0x22], 0xfc
++ mov    bl, byte ptr [edx + eax + 0x22]
+@@ 0074A43C
+  lea    eax, [edx + eax + 0x22]
++ and    bl, 0xfc
++ mov    byte ptr [eax], bl
+== loose (stack offsets masked): size 355, distance 44

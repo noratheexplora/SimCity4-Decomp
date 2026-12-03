@@ -1,0 +1,20 @@
+006D50E0	89	dec/vc_006D50E0.cpp	0.219	0.438	regalloc		src/game/cSC4PlumbingSimulator/GM163_006DA6A0_M.cpp
+0068BB30	118	dec/vc_0068BB30.cpp	0.226	0.548	regalloc		src/game/cSC4PlumbingSimulator/GM163_006DA6A0_M.cpp
+00718A30	74	dec/gx_00712190_nm.c	0.219	0.312	regalloc	F0554	src/game/_unsorted/GM47_0081DDE0_M.cpp
+00760740	74	dec/gx_0075D050_nm.c	0.219	0.312	regalloc	F0554	src/game/_unsorted/GM47_0081DDE0_M.cpp
+0069D8D0	77	dec/gm115_0069D8D0.cpp	0.220	0.322			src/game/cSC4View3DWin/GM77_007EB850_M.cpp
+00660130	103	dec/d27_0065A810_nm.cpp	0.299	0.392			src/game/cSC4View3DWin/GM77_007EB850_M.cpp
+00477600	90	dec/d26_00476980_nm.cpp	0.224	0.347	regalloc		src/game/cS3DCamera/M28_007FD640.cpp
+004F5520	119	dec/gx_004F4442_nm.c	0.394	0.838			src/game/cS3DCamera/M28_007FD640.cpp
+004B3C80	87	dec/vc4_004B3C80.cpp	0.224	0.536	regalloc		src/game/gnu_cxx/GM254_004F8D30_M.cpp
+0065FB60	119	dec/vc4_0065FB60.cpp	0.273	0.405	regalloc		src/game/gnu_cxx/GM254_004F8D30_M.cpp
+006E4300	262	dec/gx_006E41F0_nm.c	0.225	0.465			src/game/cSC4PollutionSimulator/GM162_006E4410_M.cpp
+006EC820	200	dec/vc4_006EC820.cpp	0.304	0.609			src/game/cSC4PollutionSimulator/GM162_006E4410_M.cpp
+00801720	44	dec/d28_007FF250_nm.cpp	0.214	0.500			src/game/cS3DModelInstance/GM209_00801750_M.cpp
+00441A10	51	dec/d26_0043FD50_nm.cpp	0.222	0.556			src/game/_unsorted/M27_005DB590.cpp
+00446C40	66	dec/prmb_00446C40.c	0.186	0.322	regalloc		src/game/_unsorted/GM44_005C2980_M.cpp
+0058FE70	75	dec/vc4_0058FE70.cpp	0.190	0.381	regalloc		src/o1/cGZPlayListEntry/GZPlayList.cpp
+006CF660	76	dec/vc_006CF660.cpp	0.225	0.225	regalloc		src/game/cSC4NetworkManager/GM120_00610880_M.cpp
+00621C90	82	dec/vc4_00621C90.cpp	0.206	0.397			src/game/cGZWinLuaScriptView/LuaDbg86_h.cpp
+00703790	86	dec/vc_00703790.cpp	0.200	0.169			src/game/cSC4BudgetSimulator/GM291_00692E20_M.cpp
+006152A0	88	dec/vc4_006152A0.cpp	0.180	0.213	regalloc		src/game/std/GM64_00615300_M.cpp

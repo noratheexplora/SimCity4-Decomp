@@ -1,0 +1,4 @@
+# COMDATs of src/game/cRZNetCommandGenerator/GM13_F_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G13Net@@6BG13Z@@@ .rdata$00AC0120
+S ??_7G13Net@@6BG13Pri@@@ .rdata$00AC0130
+R ??_7G13Z@@6B@

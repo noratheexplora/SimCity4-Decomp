@@ -1,0 +1,45 @@
+# COMDATs of src/o1/cGZDBSDFRecord/DB97f_filerd.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@f104FileRd@@W3AE_NIPAPAX@Z .text$009797D7
+S ?AddRef@f104FileRd@@W3AEIXZ .text$009797DF
+S ?Release@f104FileRd@@W3AEIXZ .text$009797E7
+S ?GetFieldVoid@f104FileRd@@W3AE_NPAXI@Z .text$009797EF
+S ?SetFieldVoid@f104FileRd@@W3AE_NPBXI@Z .text$009797F7
+S ?GetSize@f104FileRd@@W3AEIXZ .text$009797FF
+S ?QueryInterface@f104FileRd@@W7AE_NIPAPAX@Z .text$00979807
+S ?AddRef@f104FileRd@@W7AEIXZ .text$0097980F
+S ?Release@f104FileRd@@W7AEIXZ .text$00979817
+S ?GetFieldVoid@f104FileRd@@W7AE_NPAXI@Z .text$0097981F
+S ?SetFieldVoid@f104FileRd@@W7AE_NPBXI@Z .text$00979827
+S ?GetSize@f104FileRd@@W7AEIXZ .text$0097982F
+S ?GetPosition@f104FileRd@@W3AEIXZ .text$00979837
+S ?SeekAbsolute@f104FileRd@@W3AE_NI@Z .text$0097983F
+S ?SeekRelative@f104FileRd@@W3AE_NH@Z .text$00979847
+S ??_Ef104FileRd@@W7AEPAXI@Z .text$0097984F
+S ?QueryInterface@f104FileRd@@WCA@AE_NIPAPAX@Z .text$00979857
+S ?AddRef@f104FileRd@@WCA@AEIXZ .text$0097985F
+S ?Release@f104FileRd@@WCA@AEIXZ .text$00979867
+S ?Flush@f104FileRd@@WCA@AEXXZ .text$0097986F
+S ??_Ef104FileRd@@WCA@AEPAXI@Z .text$00979877
+S ?QueryInterface@f104FileRd@@WDA@AE_NIPAPAX@Z .text$0097987F
+S ?AddRef@f104FileRd@@WDA@AEIXZ .text$00979887
+S ?Release@f104FileRd@@WDA@AEIXZ .text$0097988F
+S ??_Ef104FileRd@@WDA@AEPAXI@Z .text$00979897
+S ??_Gf104FileRd@@UAEPAXI@Z .text$009799E5
+S ??_7f104RdIface@@6B@ .rdata$00AD9030
+S ??_7f104FileRd@@6BcRZIStream@@@ .rdata$00AD9078
+S ??_7f104FileRd@@6BcRZOStream@@@ .rdata$00AD90D8
+S ??_7f104FileRd@@6BcGZPersistDBRecord@@@ .rdata$00AD9138
+S ??_7f104FileRd@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD9178
+S ??_7f104FileRd@@6B@ .rdata$00AD9270
+N ?SetUint8@cRZOStream@@UAE_NE@Z ?SetUint8@cRZOStream@@UAE_NE@Z$D
+N ?SetFloat32@cRZOStream@@UAE_NM@Z ?SetFloat32@cRZOStream@@UAE_NM@Z$D
+N ?SetFloat64@cRZOStream@@UAE_NN@Z ?SetFloat64@cRZOStream@@UAE_NN@Z$D
+N ?SetUint16@cRZOStream@@UAE_NG@Z ?SetUint16@cRZOStream@@UAE_NG@Z$D
+N ?SetUint32@cRZOStream@@UAE_NI@Z ?SetUint32@cRZOStream@@UAE_NI@Z$D
+N ?SetUint64@cRZOStream@@UAE_N_K@Z ?SetUint64@cRZOStream@@UAE_N_K@Z$D
+R ??1cGZPersistDBSerialRecord@@UAE@XZ
+R ?SetSize@f104FileRd@@W3AE_NI@Z
+R ?GetError@cGZPersistDBSerialRecord@@WBA@BE_NXZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

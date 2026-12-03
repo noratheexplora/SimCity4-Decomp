@@ -1,0 +1,13 @@
+005DD480	0	SAME	4	4		order:1
+007241B0	0	IMPROVED	14	5	swap	order:1
+00550B60	0	SAME	5	5		float:1
+00718D20	0	SAME	8	8		other:1,regcopy:1,stack:1,const:1
+004FC440	0	SAME	4	4		order:1
+007E9900	0	SAME	2	2		order:1
+004CCCB0	0	IMPROVED	11	6	swap,switch,local_copy	stack:1,branch:1,const:1
+007AA110	0	SAME	2	2		order:1
+0047EBB0	0	MATCH	23	0	local_copy,inline_temp	stack:2,branch:1
+0079EB40	0	IMPROVED	5	4	cmp_const,cmp_const	branch:4,other:1
+0079EB40	1	SAME	4	4		branch:4
+004CCCB0	1	SAME	6	6		regcopy:1,const:1
+007241B0	1	SAME	5	5		stack:1,other:1,call:1

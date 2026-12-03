@@ -1,0 +1,20 @@
+0081DB10	95	dec/gx_00819200_nm.c	0.229	0.629			src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+005E7C50	115	dec/gx_005E7A90_nm.c	0.235	0.284			src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00680D20	109	dec/gx_0067DDC0_nm.c	0.247	0.273			src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0081DC10	79	dec/gx_00819200_nm.c	0.276	0.379			src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0051FB90	155	dec/gx_0051CBF0_nm.c	0.283	0.321			src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+008005F0	75	dec/d28_007FF250_nm.cpp	0.191	0.277			src/game/cSC4DisasterInstanceVolcano/GM86_0057F480_M.cpp
+00430250	80	dec/d26_0042DC90_nm.cpp	0.448	0.586			src/game/cSC4DisasterInstanceVolcano/GM86_0057F480_M.cpp
+0047E5F0	95	dec/gx_0047A830_nm.c	0.200	0.457			src/game/cSC4BudgetSimulator/GM291_00692E20_M.cpp
+0076BDF0	113	dec/gx_00769D20_nm.c	0.250	0.675			src/game/cSC4BudgetSimulator/GM291_00692E20_M.cpp
+007031C0	133	dec/gm161_007031C0.cpp	0.204	0.239			src/game/_unsorted/GM147_006A27E0_M.cpp
+005D8800	112	dec/vc_005D8800.cpp	0.333	0.634			src/game/_unsorted/GM147_006A27E0_M.cpp
+005885D0	95	dec/d26_00586BB0_nm.cpp	0.237	0.474			src/game/cSC4AutomataScriptSystem/GM246_00521620_M.cpp
+00714070	102	dec/d28_00713D60_nm.cpp	0.311	0.733			src/game/cSC4AutomataScriptSystem/GM246_00521620_M.cpp
+00804DF0	121	dec/gx_00802C00_nm.c	0.301	0.663		F0099	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+007EFE60	123	dec/gx_007E9FA0_nm.c	0.310	0.655		F0099	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+00615C40	111	dec/gx_00612820_nm.c	0.312	0.583			src/game/std/GM180_0050C4C0_M.cpp
+00615BB0	142	dec/gx_00612820_nm.c	0.352	0.722			src/game/std/GM180_0050C4C0_M.cpp
+00614490	312	dec/gx_00612820_nm.c	0.195	0.420			src/game/cSC4NetworkOccupantModelInstance/GM297_006145D0_M.cpp
+007FB130	69	dec/vc_007FB130.cpp	0.200	0.333			src/game/_unsorted/GM61_007FAF60_M.cpp
+00736720	97	dec/d28_00736250_nm.cpp	0.208	0.660			src/game/cSTEOverlayManager/GM106_007366C0_M.cpp

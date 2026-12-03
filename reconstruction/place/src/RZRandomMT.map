@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cRZRandomSuper/RZRandomMT.cpp placed at their original addresses (tools/check.py)
+S __real@0000000000000000 .rdata$00A80990
+S __real@3fe0000000000000 .rdata$00A92D28
+S __real@3df0000000000000 .rdata$00ACECB8

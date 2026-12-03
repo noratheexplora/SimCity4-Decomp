@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cStmRawC/SndStreamClasses.cpp placed at their original addresses (tools/check.py)
+S ??_GcStmWavC@@UAEPAXI@Z .text$0096B833
+S ??_GcStmRawC@@UAEPAXI@Z .text$0096B84F
+S ??_7cStmWavC@@6B@ .rdata$00AD74B8
+S ??_7cStmRawC@@6B@ .rdata$00AD7520
+R ??_C@_00CNPNBAHC@?$AA@

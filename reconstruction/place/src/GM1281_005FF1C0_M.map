@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSCPropertyHolder/GM1281_005FF1C0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1281B_F1C0@@6B@ .rdata$00AA6CA0
+S ??_7G1281D_F1C0@@6BG1281B_F1C0@@@ .rdata$00AA6D3C
+S ??_7G1281D_F1C0@@6BG1281A_F1C0@@@ .rdata$00AA6D50

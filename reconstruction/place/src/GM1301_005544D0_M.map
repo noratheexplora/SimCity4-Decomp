@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4TrafficAutomaton/GM1301_005544D0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7F6Traffic@@6BF6B5@@@ .rdata$00A9BF3C
+S ??_7F6Traffic@@6BF6B4@@@ .rdata$00A9BF4C
+S ??_7F6Traffic@@6BF6B3@@@ .rdata$00A9BF60
+S ??_7F6Traffic@@6BF6B2@@@ .rdata$00A9BFC4
+S ??_7F6Traffic@@6BF6B1@@@ .rdata$00A9BFE0
+S ??_7F6Traffic@@6BF6B0@@@ .rdata$00A9C068

@@ -1,0 +1,25 @@
+--- 00818DC0 full-line diff
+== strict: size 69
+(semantic view: 0 register/stack-slot-only hunks hidden, 2 register-only lines removed in 
+@@ 00818DFC
+  push   edx
+- mov    ecx, esi
+@@ 00818E06
+  call   R
++ add    esp, 0xc
+@@ 00818E1A
+  je     J
++ mov    ecx, dword ptr [edi + 0x10]
+@@ 00818E24
+  ~ 2 register-only lines removed
+  push   edx
+- mov    edx, dword ptr [eax + 4]
++ push   ecx
+@@ 00818E33
+  push   edx
+- push   eax
+@@ 00818E3D
+  call   R
++ add    esp, 0xc
+== loose (stack offsets masked): size 69, distance 9
+

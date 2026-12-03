@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cRZKeyboard/RZKeyboard.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$list@IV?$allocator@I@_STL@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@0@Z .text$00891BAD
+S ??_7cRZKeyboard@@6B@ .rdata$00AC5268
+R ?erase@?$list@IV?$allocator@I@_STL@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@I@_STL@@U12@V?$allocator@U?$_List_node@I@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@I@_STL@@@1@PAU?$_List_node@I@1@@Z
+R ??0?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z

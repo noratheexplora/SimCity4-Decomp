@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cRZExceptionNotification/RZExceptionNotification.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZExceptionNotification@@UAEPAXI@Z .text$00892AEB
+S __ehhandler$?Notify@cRZExceptionNotification@@UAE_NPBDH@Z .text$00A6F0D4
+S ??_7cRZExceptionNotification@@6B@ .rdata$00AC534C
+S ??_C@_0CG@JAMDNHNC@Exception?5about?5to?5be?5thrown?0?5ac@ .rdata$00AC5360
+S ??_C@_0BE@PCNKEMNP@Module?3?5?$CFs?6Line?3?5?$CFd?$AA@ .rdata$00AC5388
+S ??_C@_0O@BOPDKANB@not?5specified?$AA@ .rdata$00AC539C
+S .xdata$x .rdata$00B02CB8
+R ??0cIGZUnknown@@QAE@XZ

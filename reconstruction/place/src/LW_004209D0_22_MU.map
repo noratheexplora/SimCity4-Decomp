@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4AdvisorUIImageWinProc/LW_004209D0_22_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3feb333333333333 .rdata$00A83B00
+R __real@3ff0000000000000

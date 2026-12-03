@@ -1,0 +1,7 @@
+# COMDATs of src/o1/cGZGraph/PieWin94.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z
+R __real@38d1b717

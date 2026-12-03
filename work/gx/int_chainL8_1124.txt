@@ -1,0 +1,6 @@
+Counter({'renamed': 2})
+== work/gx/q_lb1.txt
+OK    lb1_007F5F00_mu -> src/game/cSC4View3DWin/LB1_007F5F00_MU.cpp (== 1 matched, 0 different)
+OK    lb1_00513810_mu -> src/game/_unsorted/LB1_00513810_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4GDriversCOMDirector/COMDirectorE8C5B006.cpp placed at their original addresses (tools/check.py)
+S ??_GcCOMDirectorE8C5B006@@UAEPAXI@Z .text$00989DA0
+S _$E4 .text$00A7AE20
+S _$E2 .text$00A7AE30
+S ??_7cCOMDirector64B2A903@@6BcIGZFrameworkHooks@@@ .rdata$00A87EB8
+S ??_7cCOMDirector64B2A903@@6BcIGZCOMDllDirector@@@ .rdata$00A87EE8
+S ??_7cCOMDirectorE8C5B006@@6BcIGZFrameworkHooks@@@ .rdata$00A87F2C
+S ??_7cCOMDirectorE8C5B006@@6BcIGZCOMDllDirector@@@ .rdata$00A87F58
+S ?sDirector@?1??GetCOMDirectorE8C5B006@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorE8C5B006@@A .bss$00B21548
+S ?$S3@?1??GetCOMDirectorE8C5B006@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B21594
+S ?sDirector@?1??GetCOMDirector64B2A903@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector64B2A903@@A .bss$00B21598
+S ?$S1@?1??GetCOMDirector64B2A903@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B215E4
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirector64B2A903@@UAEPAXI@Z

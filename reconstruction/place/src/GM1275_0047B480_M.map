@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/GM1275_0047B480_M.cpp placed at their original addresses (tools/check.py)
+S __real@3d4ccccd .rdata$00A8CF94
+L __real@3d4ccccd
+R __real@00000000

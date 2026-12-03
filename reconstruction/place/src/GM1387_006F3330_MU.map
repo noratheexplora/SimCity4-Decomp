@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/GM1387_006F3330_MU.cpp placed at their original addresses (tools/check.py)
+S ??$fill_n@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@PAV10@IABV10@@Z .text$006F22A0
+S ?erase@?$vector@V?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@V?$allocator@V?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@2@PAV32@0@Z .text$006F2A20
+R ??4?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??$__copy@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__destroy_aux@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@@_STL@@YAXPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@0ABU__false_type@0@@Z
+R ??$fill@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@0ABV10@@Z
+R ??$__uninitialized_fill_n@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z

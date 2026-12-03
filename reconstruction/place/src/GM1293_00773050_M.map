@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4NewsTickerWinProc/GM1293_00773050_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4NewsTickerWinProc_773@@6BB1_773@@@ .rdata$00AB5150
+S ??_7cSC4NewsTickerWinProc_773@@6BI0_773@@@ .rdata$00AB5164
+R ??_7B1_773@@6B@
+R ?clear@?$_List_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXXZ
+R ??1?$_List_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@XZ

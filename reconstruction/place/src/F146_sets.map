@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cU32Tree/F146_sets.cpp placed at their original addresses (tools/check.py)
+R ??$__distance@U?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@0@0ABUinput_iterator_tag@0@@Z
+R ?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@U?$A@I$01@@@_STL@@QAEPAU?$_Rb_tree_node@I@2@ABI@Z
+R ?_M_insert@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@U?$A@I$01@@@_STL@@QAE?AU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@PAU_Rb_tree_node_base@2@0ABI0@Z

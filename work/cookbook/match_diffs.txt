@@ -1,0 +1,5549 @@
+=== gm1600 004E6C10 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -34,2 +34,3 @@
+ //@@block 004E6C10
++#include <hash_map>
+ #define VP_(a,b) a##b
+@@ -42,7 +43,4 @@
+ struct Flt990 { V1 virtual void AddRef(); virtual int Release(); V1 virtual void f4(); };
+-struct HN990 { HN990* next; unsigned key; Flt990* val; };
+-struct HT990 { int pad; HN990** bb; HN990** be; HN990** bc; W_prmw<unsigned> num; };
+-struct HIt990 { HN990* cur; HT990* ht; };
+-struct HSet990 : HT990 { void begin(HIt990*); void clear(); };
+-extern HSet990 g_filters990;
++typedef std::hash_map<unsigned long, Flt990*> HM990;
++extern HM990 g_filters990;
+ struct RZStr990 { void* vt; char* b; char* f; char* e; int x; };
+@@ -55,13 +53,7 @@
+ {
+-    HIt990 it;
+-    RZStr990 s;
+-    HIt990* a_185 = &it;
+-    g_filters990.begin(a_185);
+-    HN990* n = it.cur;
+-    if (n)
++
++    for (HM990::iterator it = g_filters990.begin(); it != g_filters990.end(); ++it)
+     {
+-        HT990* ht = it.ht;
+-        do
+         {
+-            Flt990* f = n->val;
++            Flt990* f = (*it).second;
+             if (f)
+@@ -73,8 +65,8 @@
+             {
++                RZStr990 s;
+                 s.b = 0;
+-                char* c_717 = *(char* volatile*)&s.e;
+-                s.e = 0;
++                *(char* volatile*)&s.f = 0;
++                *(char* volatile*)&s.e = 0;
+                 char* p = (char*)new990(8);
+                 s.b = p;
+-                s.f = 0;
+                 s.e = p + 8;
+@@ -85,3 +77,3 @@
+                 RZStr990* a_486 = &s;
+-                Sprintf990(a_486, "Error: cSC4AudioAmbienceLayer::_StaticRemoveAllFilters : Failed to release filter (%08x)\n", n->key);
++                Sprintf990(a_486, "Error: cSC4AudioAmbienceLayer::_StaticRemoveAllFilters : Failed to release filter (%08x)\n", (*it).first);
+                 s.vt = g_rzstrvt990;
+@@ -93,19 +85,3 @@
+             f->Release();
+-            n = n->next;
+-            if (!n)
+-            {
+-                HN990* c_186 = *(HN990**)&n;
+-                HN990* old = c_186;
+-                HN990** c_180 = *(HN990** volatile*)&ht->bb;
+-                int bk = old->key % (unsigned)((*(HN990** volatile*)&ht->be) - c_180);
+-                HN990** c_1 = ht->bb;
+-                HN990** c_834 = *(HN990** volatile*)&ht->be;
+-                while (!n && ++bk < (unsigned)(c_834 - c_1))
+... (11 more)
+=== gm1600 0050D580 near (near strict 23 rel 0.13 shape 0.02 (near rel<=.15, )
+@@ -10,10 +10,7 @@
+ struct A15Named { V4 V1 virtual const char* Name(); };
+-struct A15HNode { A15HNode* next; int p4; A15Named a; char pc[0x1c - 0xc]; A15Named b; char* sb; char* se; };
+-struct A15It {
+-    A15HNode* cur; void* ht;
+-    A15HNode* skip();
+-    __forceinline void next() { A15HNode* n = cur->next; if (n == 0) n = skip(); cur = n; }
+-};
+-struct A15HT { void begin(A15It* out); };
+-struct A15Grp { char p0[0x10]; int id; char p14[0x70 - 0x14]; A15HT ht; char p71[0x80 - 0x71]; int size; };
++#include <hash_map>
++#include <vector>
++struct A15Val { A15Named a; char pc[0x14 - 4]; A15Named b; std::vector<char> v; };
++typedef std::hash_map<unsigned long, A15Val> A15M;
++struct A15Grp { char p0[0x10]; int id; char p14[0x70 - 0x14]; A15M ht; };
+ struct A15EM { V4 V4 V1 virtual int Find(A15Named* b, A15Named* a); };
+@@ -33,19 +30,14 @@
+     A15Grp* g = Group();
+-    if (g && *(volatile int*)&g->size != 0)
++    if (g && *(volatile unsigned*)((char*)&g->ht + 0x10) != 0)
+     {
+-        A15It tmp;
+-        g->ht.begin(&tmp);
+-        A15It it = tmp;
+-        if (it.cur != 0)
++        A15M::iterator it;
++        A15M::iterator tmp = g->ht.begin();
++        for (it = tmp; it != g->ht.end(); ++it)
+         {
+-            for (;;)
++            A15Val &val = (*it).second;
++            if (val.v.size())
+             {
+-                A15HNode* c_162 = *(A15HNode* volatile*)&it.cur;
+-                A15HNode* n = c_162;
+-                char* c_11 = *(char* volatile*)&n->sb;
+-                char* c_143 = *(char**)&n->sb;
+-                if (n->se - c_143)
+                 {
+-                    A15Named* a_61 = (A15Named*)(*(char* volatile*)&it.cur + 8);
+-                    A15Named* b_61 = (A15Named*)((char*)a_61 + 0x14);
++                    A15Named* a_61 = &val.a;
++                    A15Named* b_61 = &val.b;
+                     if (em.Find(b_61, a_61) == 0)
+@@ -73,7 +65,2 @@
+                 }
+-                it.next();
+-                if (it.cur == 0)
+-                {
+-                    break;
+-                }
+             }
+@@ -84 +71,2 @@
+ 
++
+=== gm1600 0051AC10 MATCH (MATCH kept)
+@@ -1,2 +1,4 @@
+ //@@block 0051AC10
++#include <hash_map>
++#include <list>
+ #define VP_(a,b) a##b
+@@ -5,22 +7,6 @@
+ struct E_51a { V1 V1 virtual void Release(); V1 virtual void F4(); };
+-struct LN_51a { LN_51a* next; LN_51a* prev; E_51a* data; };
+-struct HN_51a { HN_51a* next; E_51a* key; LN_51a* list; };
+-struct HT_51a { int h; HN_51a** b; HN_51a** e; HN_51a** c; };
+-struct It_51a { HN_51a* n; HT_51a* ht;
+-};
+-__forceinline HN_51a* Inc_51a(HN_51a* n, HT_51a* ht)
+-{
+-    HN_51a* nx = n->next;
+-    if (nx) return nx;
+-    unsigned b = (unsigned)n->key % (unsigned)(ht->e - ht->b);
+-    unsigned sz = (unsigned)(ht->e - ht->b);
+-    HN_51a* c = 0;
+-    while (!c && ++b < sz) c = ht->b[b];
+-    return c;
+-}
+-struct H_51a { void Begin(It_51a*); void Clear(); };
++typedef std::hash_map<unsigned long, std::list<E_51a*> > M_51a;
+ void* __cdecl Copy_51a(void*, void*, void*, char*, int);
+ void __cdecl Destroy_51a(void*, void*, char*);
+-void __cdecl Free_51a(void*);
+-struct X_51a { char p0[0x1c]; void* m1c; void* m20; char p24[0x34]; H_51a m58; void F(); };
++struct X_51a { char p0[0x1c]; void* m1c; void* m20; char p24[0x34]; M_51a m58; void F(); };
+ #pragma code_seg(".text$0051AC10")
+@@ -33,13 +19,10 @@
+     m20 = r;
+-    H_51a* h = &m58;
+-    It_51a it;
+-    h->Begin(&it);
+-    HN_51a* n = it.n;
+-    HT_51a* ht = it.ht;
+-    while (n)
++    M_51a::iterator it;
++    for (it = m58.begin(); it != m58.end(); ++it)
+     {
+-        E_51a* k = n->key;
+-        for (LN_51a* l = n->list->next; l != n->list; l = l->next)
++
++        E_51a* k = (E_51a*)(*it).first;
++        for (std::list<E_51a*>::iterator p = (*it).second.begin(); p != (*it).second.end(); ++p)
+         {
+-            E_51a* e = l->data;
++            E_51a* e = *p;
+             e->F4();
+@@ -47,19 +30,7 @@
+         }
+-        LN_51a* q = n->list->next;
+-        while (q != n->list)
+-        {
+-            LN_51a* t2 = q;
+-            q = q->next;
+-            Free_51a(t2);
+-        }
+-        n->list->next = n->list;
+... (21 more)
+=== gm1600 0053E740 draft (draft strict 40 rel 0.19 shape 0.01 (near rel<=.15,)
+=== gm1600 006CD010 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 006CD010
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -94,3 +95,3 @@
+     W_prmw<int> f0; u32 *buck; int f8, fc, size;
+-    void Init00829bc0(bool n); void Clr008eba60(); G207Nd *Begin004b0390(G207It *o);
++    void Init00829bc0(unsigned n); void Clr008eba60(); G207Nd *Begin004b0390(G207It *o);
+     G207H() { buck = 0; f8 = 0; fc = 0; size = 0; Init00829bc0(100); }
+@@ -107,4 +108,4 @@
+ {
+-    G207W w;
+-    G207It &it = w.it;
++
++
+     u32 * c_946 = v->b;
+@@ -117,3 +118,3 @@
+         }
+-        G207H &h = w.h;
++        G207H h; G207It it;
+         if (s->Fill(&h, id) && h.size != 0)
+@@ -138 +139,2 @@
+ 
++
+=== gm1600 00714460 near (near strict 14 rel 0.08 shape 0.02 (near rel<=.15, )
+@@ -110,6 +110,4 @@
+ struct I71 { V1 virtual void AddRef(); };
+-struct N71 { N71* next; unsigned key; I71* val; };
+-struct HT71 { int h; N71** b; N71** e; };
+-struct It71 { N71* n; HT71* ht; int _pad_prm[21]; };
+-struct HM71 { void begin(It71* out); };
++#include <hash_map>
++typedef std::hash_map<unsigned long, I71*> HM71;
+ struct LN71 { LN71* next; LN71* prev; I71* val; };
+@@ -126,11 +124,6 @@
+     out->clear();
+-    It71 it;
+-    It71* a_2 = &it;
+-    map.begin(a_2);
+-    N71* n = it.n;
+-    HT71* h = it.ht;
+-    while (n)
++
++    for (HM71::iterator it = map.begin(); it != map.end(); ++it)
+     {
+-        I71* c_29 = n->val;
+-        c_29->AddRef();
++        (*it).second->AddRef();
+         LN71* head = out->head;
+@@ -152,3 +145,3 @@
+         {
+-            *pv = n->val;
++            *pv = (*it).second;
+         }
+@@ -159,27 +152,3 @@
+         c_28->next = c_85;
+-        LN71* c_177 = *(LN71* volatile*)&head->prev;
+         head->prev = nn;
+-        if (n->next)
+-        {
+-            n = n->next;
+-        }
+-        else
+-        {
+-            N71** c_86 = *(N71** volatile*)&h->e;
+-            unsigned bk = n->key % (unsigned)(c_86 - h->b);
+-            unsigned cnt = h->e - h->b;
+-            N71* x = 0;
+-            do
+-            {
+-                if (++bk >= cnt)
+-                {
+-                    break;
+-                }
+-                N71** c_41 = h->b;
+-                x = c_41[bk];
+-                N71* c_122 = *(N71* volatile*)&x;
+-            }
+-            while (!x);
+-            n = x;
+-        }
+     }
+@@ -188 +157,2 @@
+ 
++
+=== gm1600 008099F0 near (near strict 8 rel 0.04 shape 0.03 (near rel<=.15, d)
+@@ -47,2 +47,3 @@
+ //@@block 008099F0
++#include <hash_map>
+ #define VP_(a,b) a##b
+@@ -57,21 +58,7 @@
+ struct Ent_809 { unsigned f0; char p4[8]; unsigned f0c; unsigned f10; };
+-struct HN_809 { HN_809* next; int p4; unsigned key; Ent_809* val; };
+-struct HT_809 { int h; HN_809** volatile b; HN_809** volatile e; HN_809** c; };
+-struct It_809 { HN_809* n; HT_809* ht;  };
+-__forceinline HN_809* Inc_809(HN_809* n, HT_809* ht)
+-{
+-    HN_809* nx = n->next;
+-    if (nx) return nx;
+-    unsigned b = n->key % (unsigned)(ht->e - ht->b);
+-    unsigned sz = (unsigned)(ht->e - ht->b);
+-    HN_809* c = 0;
+-    while (++b < sz) {
+-        c = ht->b[b];
+-        if (c) break;
+-    }
+-    return c;
+-}
+-struct H_809 { void Begin(It_809*); };
++struct Key_809 { int a; unsigned k; bool operator==(const Key_809& o) const { return k == o.k; } };
++struct Hf_809 { unsigned operator()(const Key_809& x) const { return x.k; } };
++typedef std::hash_map<Key_809, Ent_809*, Hf_809> HM_809;
+ struct Sb_809 { V4 V1 V1 V1 virtual void Set(unsigned, D_809*); };
+-struct X_809 { char p0[0x18]; H_809 m18; char p19[0x47]; RM_809* m58; bool DoMessage(M_809*); };
++struct X_809 { char p0[0x18]; HM_809 m18; char p19[0x47]; RM_809* m58; bool DoMessage(M_809*); };
+ #pragma code_seg(".text$008099F0")
+@@ -79,32 +66,19 @@
+ {
+-    HT_809 *ht;
+-    HN_809 *n;
+-    R_809 *res;
+     if (m->Type() == 0x8acaa95f)
+     {
++
++        for (HM_809::iterator it = m18.begin(); it != m18.end(); ++it)
+         {
+-            It_809 it;
+-            ht = it.ht;
+-            It_809 it_s1;
+-            m18.Begin(&it_s1);
+-            n = it.n;
+-        }
+-        while (n)
+-        {
++            Ent_809* e = (*it).second;
++            K_809 k;
++            k.t = 0x7ab50e44;
++            k.g = e->f10;
++            k.i = e->f0c;
++            R_809* res = 0;
++            if (m58->Load(&k, 0x1ab50c3f, &res, 0, 0))
+             {
+-                Ent_809* e = n->val;
++                D_809* d = res->Get();
++                if (d)
+                 {
+... (19 more)
+=== gm1602 00511990 MATCH (MATCH kept)
+@@ -6,14 +6,6 @@
+ #define V16 V4 V4 V4 V4
+-void RZFree_90cf63(void*);
+-struct HNode_511 { HNode_511* next; unsigned key; int v8; };
+-struct HT_511 { unsigned h; HNode_511** bb; HNode_511** be; };
+-struct HIt_511 {
+-    HNode_511* cur; HT_511* ht;
+-    HIt_511() {}
+-    HIt_511(const HIt_511& o) : cur(o.cur), ht(o.ht) {}
+-};
+-struct HTable_511 { int d[6]; HIt_511 begin(); void clear(); };
++#include <hash_map>
++#include <list>
+ struct Aut_511 { V1 V1 virtual void s8(); V1 virtual void s10(); };
+ extern Aut_511* DAT_00b21b8c;
+-struct LNode_511 { LNode_511* next; LNode_511* prev; Aut_511* val; };
+ struct Mgr_511 {
+@@ -21,4 +13,4 @@
+     V16 V4 V4 V1 V1 V1 virtual void sf8(Aut_511*);
+-    char pad[0x3e]; LNode_511* head; int size;
+-    char pad2[0xa50 - 0x4c]; HTable_511 ht;
++    char pad[0x40]; std::list<Aut_511*> lst; int size;
++    char pad2[0xa50 - 0x4c]; std::hash_map<unsigned long, int> ht;
+     bool F();
+@@ -28,29 +20,10 @@
+ {
+-    HIt_511 it = ht.begin();
+-    HNode_511* cur = it.cur;
+-    HT_511* c_1210 = *(HT_511* volatile*)&it.ht;
+-    HT_511* h = c_1210;
+-    while (cur)
++    std::hash_map<unsigned long, int>::iterator it;
++    for (it = ht.begin(); it != ht.end(); ++it)
++        s84(&(*it).second);
++    ht.clear();
++    std::list<Aut_511*>::iterator p;
++    for (p = lst.begin(); p != lst.end(); ++p)
+     {
+-        cur = cur->next;
+-        s84(&cur->v8);
+-        if (!cur)
+-        {
+-            unsigned bk = cur->key % (unsigned)(h->be - h->bb);
+-            if (!cur && ++bk < (unsigned)(c_1210->be - h->bb))
+-            {
+-                do
+-                {
+-                    HNode_511** c_609 = *(HNode_511** volatile*)&h->bb;
+-                    cur = c_609[bk];
+-                    HNode_511** c_851 = *(HNode_511** volatile*)&h->bb;
+-                }
+-                while (!cur && ++bk < (unsigned)(h->be - h->bb));
+-            }
+-        }
+-    }
+-    ht.clear();
+-    for (LNode_511* l = head->next; l != head; l = l->next)
+-    {
+-        Aut_511* a = l->val;
++        Aut_511* a = *p;
+... (20 more)
+=== gm1602 00517880 near (near strict 20 rel 0.09 shape 0.03 (near rel<=.15, )
+@@ -75,12 +75,10 @@
+ struct LN { LN *next; LN *prev; IC *val; };
+-struct HN { HN *next; unsigned key; LN *list; };
+-struct HT { char p0[4]; HN **b; HN **e; };
+-struct HIt { HN *node; HT *ht; int _pad_prm[1]; };
+-struct HTab { void begin(HIt *); };
++#include <hash_map>
++#include <list>
++typedef std::hash_map<unsigned long, std::list<IC*> > HM;
+ struct CGrid { long RemoveController(IC *); };
+ extern IMS *DAT_00b43ccc;
+-void __cdecl FUN_0090cf63(void *);
+ void *__cdecl FUN_009133da(unsigned);
+ struct Mgr {
+-    char p0[0x1c]; CGrid g1c; char p1d[0x58 - 0x1d]; HTab h58;
++    char p0[0x1c]; CGrid g1c; char p1d[0x58 - 0x1d]; HM m;
+     char Remove(IC *c);
+@@ -91,77 +89,34 @@
+     char res = 0;
+-    char r_36 = res;
+     if (c)
+     {
+-        HIt it;
+-        HIt * a_74 = &it;
+-        h58.begin(a_74);
++        HM::iterator it; for (it = m.begin(); it != m.end(); ++it)
+         {
+-            HT *tb = it.ht;
+-            HN * c_8 = it.node;
+-            HN *nd = c_8;
+-            while (nd)
++            std::list<IC*> &l = (*it).second;
++            std::list<IC*>::iterator e;
++            for (e = l.begin(); e != l.end(); ++e)
++                if (*e == c)
++                    break;
++            if (e != l.end())
+             {
+-                LN *l = nd->list;
+-                LN *e;
+-                for (e = l->next; e != l; e = e->next)
+-                {
+-                    if (e->val == c)
+-                    {
+-                        break;
+-                    }
+-                }
+-                if (e != nd->list)
+-                {
+-                    LN *nx = e->next;
+-                    res = 1;
+-                    LN *pv = e->prev;
+-                    pv->next = nx;
+-                    nx->prev = pv;
+-                    FUN_0090cf63(e);
+-                    IMS *ms = DAT_00b43ccc;
+-                    void *m = FUN_009133da(0x2c);
+-                    Msg *msg;
+-                    if (m != 0)
+-                    {
+... (70 more)
+=== gm1602 0053E550 MATCH (MATCH kept)
+@@ -89,7 +89,4 @@
+ //@@block 0053E550
+-struct HNode { HNode *next; unsigned key; };
+-struct HTab { int h; HNode **bb; HNode **be; __forceinline unsigned size() const { return be - bb; } __forceinline HNode *at(unsigned i) const { return bb[i]; } };
+-struct HIt { HNode *cur; HTab *tab; };
+-struct HSet { HIt *Begin(HIt *out); };
+-struct cSC4PathInfo { char pad[0x1c]; HSet set; int GetStopPointCount(unsigned a, unsigned char b, unsigned char c, unsigned char d); };
++#include <hash_set>
++struct cSC4PathInfo { char pad[0x1c]; std::hash_set<unsigned long> set; int GetStopPointCount(unsigned a, unsigned char b, unsigned char c, unsigned char d); };
+ #pragma code_seg(".text$0053E550")
+@@ -116,41 +113,19 @@
+     unsigned key = ((((a | 0x10) << 8 | d) << 8 | b) << 8) | c;
+-    HIt it;
+-    HIt * a_2 = &it;
+-    set.Begin(a_2);
+-    HNode *p = it.cur;
+-    HTab * c_12 = *(HTab * volatile*)&it.tab;
+-    HTab *t = c_12;
+-    if (p)
++    std::hash_set<unsigned long>::iterator it;
++    for (it = set.begin(); it != set.end(); ++it)
+     {
+-        do
++        unsigned k = *it;
++        unsigned m = 0;
++        if ((unsigned char)(k >> 8) == 0xff)
+         {
+-            unsigned k = p->key;
+-            unsigned m = 0;
+-            if ((unsigned char)(k >> 8) == 0xff)
+-            {
+-                m = 0xff00;
+-            }
+-            if ((unsigned char)k == 0xff)
+-            {
+-                m |= 0xff;
+-            }
+-            if ((m | k | m3) == (m | key | m3))
+-            {
+-                n++;
+-            }
+-            HNode *nx = p->next;
+-            if (!nx)
+-            {
+-                HTab * c_1227 = *(HTab * volatile*)&t;
+-                HTab * c_655 = *(HTab * volatile*)&t;
+-                unsigned i = k % c_655->size();
+-                unsigned nb = c_1227->size();
+-                while (!nx && ++i < nb)
+-                {
+-                    nx = t->at(i);
+-                }
+-            }
+-            p = nx;
++            m = 0xff00;
+         }
+-        while (p);
++        if ((unsigned char)k == 0xff)
++        {
++            m |= 0xff;
+... (12 more)
+=== gm1602 0053E990 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -90,55 +90,14 @@
+ //@@block 0053E990
+-extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
+-struct G991_TT {};
+-struct G991_It { unsigned* p; __forceinline G991_It(unsigned* x) : p(x) {} };
+-static __forceinline G991_It G991_cp(G991_It first, G991_It last, G991_It res)
+-{
+-    if (first.p == last.p) return res;
+-    int n = (char*)last.p - (char*)first.p;
+-    return G991_It((unsigned*)((char*)memmove(res.p, first.p, n) + n));
+-}
+-struct G991_VU {
+-    unsigned* f; unsigned* l; unsigned* e;
+-    __forceinline unsigned* erase(unsigned* a, unsigned* b) {
+-        unsigned* r;
+-        if (b == l) r = a;
+-        else { int n = (char*)l - (char*)b; r = (unsigned*)((char*)memmove(a, b, n) + n); }
+-        l = r; return a;
+-    }
+-    __forceinline G991_It begin() { return G991_It(f); }
+-    __forceinline G991_It end() { return G991_It(l); }
+-    __forceinline void erase2(G991_It a, G991_It b) { G991_It i = G991_cp(b, end(), a); l = i.p; }
+-    __forceinline void clear() { erase2(begin(), end()); }
+-    void insert_overflow(unsigned* pos, const unsigned& x, const G991_TT&, unsigned n, bool atend);
+-    __forceinline void push_back(const unsigned& x) {
+-        if (l != e) { if (l) *l = x; ++l; }
+-        else insert_overflow(l, x, G991_TT(), 1, true);
+-    }
+-};
+-struct G991_HN { G991_HN* next; W_prmw<int> val; };
+-struct G991_HT { int h; G991_HN** bb; G991_HN** be; G991_HN** bc; };
+-struct G991_HIt {
+-    G991_HN* cur; G991_HT* ht;
+-    G991_HIt() {}
+-    __forceinline void inc() {
+-        G991_HN* old = cur; cur = cur->next;
+-        if (!cur) {
+-            unsigned bucket = old->val % (unsigned)(ht->be - ht->bb);
+-            while (!cur && ++bucket < (unsigned)(ht->be - ht->bb)) cur = ht->bb[bucket];
+-        }
+-    } };
+-struct G991_HS { G991_HT t; void Begin(G991_HIt*); };
+-struct G991_PI { char pad[0x1c]; G991_HS set; unsigned GetPathsToExitEdge(unsigned, char, G991_VU&); };
++#include <hash_set>
++#include <vector>
++struct G991_PI { char pad[0x1c]; std::hash_set<unsigned long> set; unsigned GetPathsToExitEdge(unsigned, char, std::vector<unsigned long>&); };
+ #pragma code_seg(".text$0053E990")
+-unsigned G991_PI::GetPathsToExitEdge(unsigned edge, char v, G991_VU& out)
++unsigned G991_PI::GetPathsToExitEdge(unsigned edge, char v, std::vector<unsigned long>& out)
+ {
+     int count = 0;
+-    unsigned k;
+     out.clear();
+-    G991_HIt b;
+-    set.Begin(&b);
+-    G991_HIt it;
+-    while (it.cur != 0)
++    std::hash_set<unsigned long>::iterator it;
++    for (it = set.begin(); it != set.end(); ++it)
+     {
+... (9 more)
+=== gm1602 0053F000 MATCH (MATCH kept)
+@@ -90,88 +90,22 @@
+ //@@block 0053F000
+-struct HNode { HNode *next; unsigned key; char pad[0x10]; unsigned char flags; };
+-struct HT { int pad; HNode **b; HNode **e; };
+-struct HIt { HNode *cur; HT *ht; };
+-struct HSet { void Begin_004b0390(HIt *it); };
+-struct TT {};
+-struct UVec { unsigned *b, *e, *cap; unsigned char Ovf_0051ca60(unsigned *pos, const unsigned &x, const TT &t, unsigned n, bool atend); };
+-void * __cdecl FUN_009eeb70(void *d, const void *s, unsigned n);
++#include <hash_map>
++#include <vector>
++struct JV { char pad[0x10]; unsigned char flags; };
++union JK { unsigned long v; struct { unsigned lo : 8; unsigned mid : 8; unsigned m2 : 8; unsigned hi : 4; } b; };
+ struct cSC4PathInfo {
+-    char pad[0x1c]; HSet set;
+-    bool GetJunctionKeys(unsigned a, unsigned char b, UVec *out);
++    char pad[0x1c]; std::hash_map<unsigned long, JV> set;
++    bool GetJunctionKeys(unsigned a, unsigned char b, std::vector<unsigned long> *out);
+ };
+ #pragma code_seg(".text$0053F000")
+-bool cSC4PathInfo::GetJunctionKeys(unsigned a, unsigned char b, UVec *out)
++bool cSC4PathInfo::GetJunctionKeys(unsigned a, unsigned char b, std::vector<unsigned long> *out)
+ {
+-    unsigned *first = out->e;
+-    unsigned *last = out->e;
+-    unsigned *res = out->b;
+-    unsigned *ne;
+-    unsigned * c_158;
+-    c_158 = last;
+-    if (first == c_158)
+-    {
+-        ne = res;
++    out->clear();
++    typedef std::hash_map<unsigned long, JV>::iterator It;
++    It it;
++    for (it = set.begin(); it != set.end(); ++it) {
++        unsigned long k = (*it).first;
++        if ((unsigned char)(k >> 8) == b && ((k >> 24) & 0xf) == a && ((*it).second.flags & 1))
++            out->push_back(k);
+     }
+-    else
+-    {
+-        unsigned n = (char *)c_158 - (char *)first;
+-        ne = (unsigned *)((char *)FUN_009eeb70(res, first, n) + n);
+-    }
+-    out->e = ne;
+-    {
+-        HIt it;
+-        HIt * a_136 = &it;
+-        set.Begin_004b0390(a_136);
+-        {
+-            HNode *c = it.cur;
+-            HT *ht = it.ht;
+-            if (c)
+-            {
+-                do
+-                {
+-                    {
+-                        unsigned k = c->key;
+-                        unsigned char c_188 = c->flags;
+... (49 more)
+=== gm1602 0053FA40 draft (draft strict 58 rel 0.25 shape 0.01 (near rel<=.15,)
+@@ -89,15 +89,4 @@
+ //@@block 0053FA40
+-bool rz_free(void*);
+-struct UVec {
+-    unsigned long* b; unsigned long* e; unsigned long* c;
+-    unsigned insert_overflow(unsigned long* pos, const unsigned long& x, const char& tt, unsigned n, bool atend);
+-    __forceinline void push_back(const unsigned long& x) {
+-        if (e != c) { if (e) *e = x; ++e; }
+-        else { char tt; insert_overflow(e, x, tt, 1, true); }
+-    }
+-};
+-struct HNode { HNode* next; unsigned key; char val[8]; };
+-struct HTable { int h; HNode** bb; HNode** be; };
+-struct HIter { HNode* cur; HTable* ht; };
+-struct PathMap { char begin(HIter* out); };
++#include <hash_map>
++#include <vector>
+ struct cRZRandom { unsigned RandomUint32Uniform(unsigned); };
+@@ -106,3 +95,3 @@
+     char pad[0x1c];
+-    PathMap paths;
++    std::hash_map<unsigned long, PathRec> paths;
+     PathRec* GetRandomPath(int a, unsigned char b, unsigned char c, cRZRandom* rng, unsigned* out);
+@@ -113,59 +102,23 @@
+     unsigned key = (((a << 16) | b) << 8) | c;
++    PathRec* result = 0;
++    std::vector<unsigned long> v;
++    a = 0;
++    std::hash_map<unsigned long, PathRec>::iterator it;
++    for (it = paths.begin(); it != paths.end(); ++it)
+     {
+-        UVec v;
+-        v.b = 0;
+-        v.e = 0;
++        if (((*it).first & 0xff00ffff) == key)
+         {
+-            PathRec* result = 0;
+-            a = (int)(0);
+-            HIter it;
+-            HIter* a_565 = (&it);
+-            paths.begin(a_565);
+-            HNode* cur = it.cur;
+-            HTable* ht = it.ht;
+-            while (cur)
+-            {
+-                if ((cur->key & 0xff00ffff) == key)
+-                {
+-                    v.push_back((unsigned long)cur->val);
+-                    ++a;
+-                }
+-                HNode* old = cur;
+-                HNode* c_84 = *(HNode* volatile*)&cur;
+-                cur = c_84->next;
+-                if (!cur)
+-                {
+-                    HNode** c_567 = *(HNode** volatile*)&ht->be;
+-                    HNode** c_288 = *(HNode** volatile*)&ht->be;
+-                    {
+-                        HNode** c_511 = ht->bb;
+-                        int bkt = old->key % (unsigned)((*(HNode** volatile*)&ht->be) - ht->bb);
+... (45 more)
+=== gm1602 0061C5F0 MATCH (MATCH kept)
+@@ -158,14 +158,7 @@
+ struct G179_Ob_0061C5F0 { void Rel(); };
+-struct G179_Nd_0061C5F0 { G179_Nd_0061C5F0* next; unsigned key; G179_Ob_0061C5F0* val; };
+-struct G179_T_0061C5F0;
+-struct G179_It_0061C5F0 { G179_Nd_0061C5F0* cur; G179_T_0061C5F0* tbl; };
+-struct G179_T_0061C5F0 {
+-    int pad; G179_Nd_0061C5F0** bb; G179_Nd_0061C5F0** be;
+-    void Begin(G179_It_0061C5F0* out);
+-    void Clear();
+-    unsigned NB() { return be - bb; }
+-};
++#include <hash_map>
++typedef std::hash_map<unsigned long, G179_Ob_0061C5F0*> G179_M;
+ struct G179_A_0061C5F0 { char pad[0x14]; int f14; };
+ extern int DAT_00b0b374;
+-extern G179_T_0061C5F0 DAT_00b45278;
++extern G179_M DAT_00b45278;
+ void __stdcall G179_F_0061C5F0(G179_A_0061C5F0* a);
+@@ -175,44 +168,11 @@
+     DAT_00b0b374 = a->f14;
+-    G179_It_0061C5F0 it;
+-    DAT_00b45278.Begin(&it);
+-    G179_Nd_0061C5F0* cur = it.cur;
+-    G179_Nd_0061C5F0 * pm_cur = cur;
+-    if (pm_cur)
++    for (G179_M::iterator it = DAT_00b45278.begin(); it != DAT_00b45278.end(); ++it)
+     {
++        if ((*it).second)
+         {
+-            do
+-            {
+-                if (pm_cur->val)
+-                {
+-                    pm_cur->val = 0;
+-                    pm_cur->val->Rel();
+-                }
+-                {
+-                    G179_Nd_0061C5F0* n = pm_cur->next;
+-                    if (n)
+-                    {
+-                        cur = n;
+-                    }
+-                    else
+-                    {
+-                        G179_T_0061C5F0* c_154 = *(G179_T_0061C5F0* volatile*)&it.tbl;
+-                        unsigned b = pm_cur->key % c_154->NB();
+-                        do
+-                        {
+-                            b++;
+-                            if (b >= c_154->NB())
+-                            {
+-                                break;
+-                            }
+-                            cur = c_154->bb[b];
+-                        }
+-                        while (!cur);
+-                        cur = 0;
+-                    }
+-                }
+-            }
+... (12 more)
+=== gm1602 006358C0 near (near strict 8 rel 0.04 shape 0.04 (near rel<=.15, d)
+@@ -1,40 +1,13 @@
+ //@@block 006358C0
+-void FUN_0090cf63(void*);
+-template <class T> struct W_prmw { T v; W_prmw() {} W_prmw(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw &operator=(T x) { v = x; return *this; } };
+-struct HNode_635 { HNode_635* next; unsigned int val; };
+-struct HT_635;
+-struct HIt_635 { HNode_635* cur; HT_635* ht; HIt_635() {} __forceinline void operator++(); };
+-struct Pair_635 { HIt_635 it; bool ok; };
+-struct HT_635 {
+-    int hf; HNode_635** bb; HNode_635** be; HNode_635** bc; W_prmw<unsigned int> num;
+-    void init(unsigned int);
+-    void clear();
+-    void resize(unsigned int);
+-    Pair_635 ins(const unsigned int&);
+-    HIt_635 begin();
+-    __forceinline HT_635(unsigned int n) { bb = 0; be = 0; bc = 0; num = 0; init(n); }
+-    __forceinline ~HT_635() { clear(); if (bb) FUN_0090cf63(bb); }
+-    __forceinline unsigned int size() { return (unsigned int)(be - bb); }
+-    __forceinline void insert(const unsigned int& v) { resize(num + 1); ins(v); } int _pad_prm[14]; };
+-__forceinline void HIt_635::operator++()
+-{
+-    HNode_635* old = cur;
+-    cur = cur->next;
+-    if (!cur) {
+-        unsigned int bk = old->val % ht->size();
+-        unsigned int n = ht->size();
+-        HNode_635* i = 0;
+-        do { if (++bk >= n) break; i = ht->bb[bk]; } while (!i);
+-        cur = i;
+-    }
+-}
++#include <hash_set>
++typedef std::hash_set<unsigned long> HS_635;
+ struct P2_635 { char pad[0x10]; unsigned int num; };
+ struct Tool_635 {
+-    void Apply(HT_635* dst, P2_635* src, HT_635* tmp, int, int, int);
+-    void Run(HT_635* dst, P2_635* src, int a, int b, int c);
++    void Apply(HS_635* dst, P2_635* src, HS_635* tmp, int, int, int);
++    void Run(HS_635* dst, P2_635* src, int a, int b, int c);
+ };
+ #pragma code_seg(".text$006358C0")
+-void Tool_635::Run(HT_635* dst, P2_635* src, int a, int b, int c)
++void Tool_635::Run(HS_635* dst, P2_635* src, int a, int b, int c)
+ {
+-    HT_635 tmp(100);
++    HS_635 tmp(100);
+     Apply(dst, src, &tmp, a, b, c);
+@@ -42,35 +15,4 @@
+     {
+-        HIt_635 it = tmp.begin();
+-        HNode_635* cur = it.cur;
+-        HNode_635 * pm_cur = cur;
+-        if (!(!pm_cur))
+-        {
+-            {
+-                HT_635* ht = it.ht;
+-                do
+-                {
+-                    dst->insert(*(&pm_cur->val));
+-                    if (!cur)
+... (25 more)
+=== gm1602 0064C6C0 MATCH (MATCH kept)
+@@ -128,6 +128,4 @@
+ struct Bnd { void Release(); };
+-struct HNode { HNode *next; unsigned key; Bnd *val; };
+-struct HTab { char p0[4]; HNode **bb, **be; };
+-struct HIt { HNode *cur; HTab *ht; };
+-struct HMap { void begin(HIt *out); };
++#include <hash_map>
++typedef std::hash_map<unsigned long, Bnd*> HMap;
+ extern HMap DAT_00b46784;
+@@ -142,4 +140,3 @@
+ {
+-    HIt it;
+-    DAT_00b46784.begin(&it);
++    HMap::iterator it = DAT_00b46784.begin();
+     RKey key;
+@@ -152,5 +149,5 @@
+         DAT_00b0c0a8 = zoom;
+-        for (HNode *n = it.cur; n;)
++        for (; it != DAT_00b46784.end(); ++it)
+         {
+-            Bnd **pb = &n->val;
++            Bnd **pb = &(*it).second;
+             if (*pb)
+@@ -161,4 +158,3 @@
+             key.group = 0x1abe787d;
+-            key.inst = n->key;
+-            HNode *nx = n->next;
++            key.inst = (*it).first;
+             if (!DAT_00b46758->Get(&key, pb))
+@@ -168,11 +164,2 @@
+             }
+-            if (!nx)
+-            {
+-                unsigned b = n->key % (unsigned)(it.ht->be - it.ht->bb);
+-                while (!nx && ++b < (unsigned)(it.ht->be - it.ht->bb))
+-                {
+-                    nx = it.ht->bb[b];
+-                }
+-            }
+-            n = nx;
+         }
+@@ -187,5 +174 @@
+ 
+-
+-
+-
+-
+=== gm1602 006606E0 draft (draft strict 83 rel 0.39 shape 0.08 (near rel<=.15,)
+=== gm1602 0074B2D0 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -111,62 +111,7 @@
+ //@@block 0074B2D0
+-#include <new>
+-void __cdecl RZSTLFree_74B(void *p);   // 0090CF63
+-struct True_74B { True_74B() {} };
++#include <hash_set>
++#include <vector>
+ struct Pt_74B { unsigned x, y; Pt_74B(unsigned a, unsigned b) : x(a), y(b) {} };
+-struct PtVec_74B
+-{
+-    Pt_74B *start, *finish, *eos;
+-    PtVec_74B() : start(0), finish(0), eos(0) {}
+-    ~PtVec_74B() { if (start) RZSTLFree_74B(start); }
+-    void Ovf(Pt_74B *pos, const Pt_74B &x, const True_74B &t, unsigned n, bool atEnd);   // 007C61A0
+-    void push_back(const Pt_74B &x)
+-    {
+-        if (finish != eos)
+-        {
+-            new (finish) Pt_74B(x);
+-            ++finish;
+-        }
+-        else
+-            Ovf(finish, x, True_74B(), 1, true);
+-    }
+-};
+-struct HNode_74B { HNode_74B *next; unsigned key; };
+-struct Hash_74B;
+-struct HIt_74B
+-{
+-    HNode_74B *cur; Hash_74B *ht;
+-    HIt_74B &operator++();
+-};
+-struct HCIt_74B
+-{
+-    const HNode_74B *cur; const Hash_74B *ht;
+-    HCIt_74B(const HIt_74B &o) : cur(o.cur), ht(o.ht) {}
+-    HCIt_74B &operator++();
+-    const HNode_74B *skip();
+-};
+-struct Hash_74B
+-{
+-    char hf[4];
+-    struct BV { HNode_74B **b, **e, **c; unsigned size() const { return e - b; } HNode_74B *operator[](unsigned i) const { return b[i]; } } buckets;
+-    unsigned bkt_num(unsigned k) const { return k % buckets.size(); }
+-    void Begin(HIt_74B *it);   // 004B0390
+-    HIt_74B begin() { HIt_74B t; Begin(&t); return t; }
+-};
+-inline const HNode_74B *HCIt_74B::skip()
+-{
+-    unsigned b = ht->bkt_num(cur->key);
+-    unsigned sz = ht->buckets.size();
+-    const HNode_74B *i = 0;
+-    while (i == 0 && ++b < sz)
+-        i = ht->buckets[b];
+-    return i;
+-}
+-inline HCIt_74B &HCIt_74B::operator++()
+-{
+-    const HNode_74B *n = cur->next;
+-    cur = (n != 0 ? n : skip());
+... (28 more)
+=== gm1603 0048B860 near (near strict 31 rel 0.10 shape 0.01 (near rel<=.15, )
+@@ -1,679 +1,56 @@
+ //@@block 0048B860
+-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+-struct cSC4LotConfigurationManager_00a8ec30_VT {        // vtable 00a8ec30, 6 slots (OpenSC4 ABI tables)
+-    virtual int slot0(int, int);   // +0x0
+-    virtual int slot1();   // +0x4
+-    virtual int slot2();   // +0x8
+-    virtual int Write(int);   // +0xc
+-    virtual int Read(int);   // +0x10
+-    virtual int GetGZCLSID();   // +0x14
+-};
+-struct cSC4LotConfigurationManager_00a8ec58_VT {        // vtable 00a8ec58, 29 slots (OpenSC4 ABI tables)
+-    virtual int QueryInterface(int, int);   // +0x0
+-    virtual int AddRef();   // +0x4
+-    virtual int Release();   // +0x8
+-    virtual int Init();   // +0xc
+-    virtual int Shutdown();   // +0x10
+-    virtual int AddLotConfiguration(int);   // +0x14
+-    virtual int AddLotConfiguration_6(int, int);   // +0x18
+-    virtual int RemoveLotConfiguration(int);   // +0x1c
+-    virtual int GetLotConfiguration(int);   // +0x20
+-    virtual int GetLotConfigurationsByFilter(int, int);   // +0x24
+-    virtual int GetLotConfigurationsByFamily(int, int);   // +0x28
+-    virtual int GetLotConfigurationsBySize(int, int, int);   // +0x2c
+-    virtual int ClearLotConfigurationSet(int);   // +0x30
+-    virtual int GetLotConfigurationIDsByFilter(int, int);   // +0x34
+-    virtual int GetLotConfigurationIDsByFamily(int, int);   // +0x38
+-    virtual int GetLotConfigurationIDsBySize(int, int, int);   // +0x3c
+-    virtual int LotConfigurationHasBuildingFamily(int, int, int);   // +0x40
+-    virtual int LotConfigurationHasBuildingType(int, int, int);   // +0x44
+-    virtual int RegisterLotConfigurationFilter(int);   // +0x48
+-    virtual int UnregisterLotConfigurationFilter(int);   // +0x4c
+-    virtual int GetLotConfigurationMap();   // +0x50
+-    virtual int GetLotConfigurationFamilyIDSet();   // +0x54
+-    virtual int CreateGenericLotConfiguration(int, int);   // +0x58
+-    virtual int FixLotConfiguration(int);   // +0x5c
+-    virtual int GetMaxFootprintForBuildingFamilies(int, int);   // +0x60
+-    virtual int GetMaxFootprintForFloraFamilies(int, int);   // +0x64
+-    virtual int GetMaxFootprintForPropFamilies(int, int);   // +0x68
+-    virtual int GetObjectIDArray(int, int);   // +0x6c
+-    virtual int slot28(int);   // +0x70
+-};
+-struct cISC4LotConfigurationManager_VT {        // interface of cSC4LotConfigurationManager, 29 slots (OpenSC4 ABI tables)
+-    virtual int QueryInterface_iid__void___(int, int);   // +0x0
+-    virtual int AddRef();   // +0x4
+-    virtual int Release();   // +0x8
+-    virtual int Init();   // +0xc
+-    virtual int Shutdown();   // +0x10
+-    virtual int AddLotConfiguration_key_const__(int);   // +0x14
+-    virtual int AddLotConfiguration_cfg__bool_add_(int, int);   // +0x18
+-    virtual int RemoveLotConfiguration_id_(int);   // +0x1c
+-    virtual int GetLotConfiguration_id_(int);   // +0x20
+-    virtual int GetLotConfigurationsByFilter_set___filter_(int, int);   // +0x24
+-    virtual int GetLotConfigurationsByFamily_set___family_(int, int);   // +0x28
+-    virtual int GetLotConfigurationsBySize_set___x__z_(int, int, int);   // +0x2c
+-    virtual int ClearLotConfigurationSet_set__(int);   // +0x30
+-    virtual int GetLotConfigurationIDsByFilter_set___filter_(int, int);   // +0x34
+-    virtual int GetLotConfigurationIDsByFamily_set___family_(int, int);   // +0x38
+-    virtual int GetLotConfigurationIDsBySize_set___x__z_(int, int, int);   // +0x3c
+-    virtual int LotConfigurationHasBuildingFamily_cfg__family__obj___(int, int, int);   // +0x40
+... (664 more)
+=== gm1603 00518660 near (near strict 0 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -73,7 +73,5 @@
+ struct Au51 { V1 V1 virtual void f8(); virtual void fc(); virtual void f10(); V1 V1 virtual Tm51* GetTmpl(); V4 V1 V1 V1 virtual void SetTmpl(void*); };
+-struct LN51 { LN51* next; LN51* prev; Au51* val; };
+-struct HN51 { HN51* next; int key; LN51* lst; };
+-struct HT51 { int pad; HN51** bb; HN51** be; };
+-struct HI51 { HN51* cur; HT51* ht; };
+-struct Hash51 { void FUN_004b0390(HI51*); };
++#include <hash_map>
++#include <list>
++typedef std::hash_map<unsigned long, std::list<Au51*> > M51;
+ struct Grid51 { char c; void FUN_00517a90(Au51*); };
+@@ -85,3 +83,3 @@
+ extern char DAT_00a80810;
+-struct Self51 { char pad[0x11]; unsigned char inited; char pad2[0xa]; Grid51 grid; char pad3[0x27]; Mgr51* mgr; char pad4[0x10]; Hash51 hash; void FUN_00518660(); };
++struct Self51 { char pad[0x11]; unsigned char inited; char pad2[0xa]; Grid51 grid; char pad3[0x27]; Mgr51* mgr; char pad4[0x10]; M51 hash; void FUN_00518660(); };
+ #pragma code_seg(".text$00518660")
+@@ -91,63 +89,35 @@
+     {
+-        HI51 it;
+-        hash.FUN_004b0390(&it);
+-        HN51* n = it.cur;
+-        if (n)
++        M51::iterator it;
++        for (it = hash.begin(); it != hash.end(); ++it)
+         {
+-            do
++            std::list<Au51*> &l = (*it).second;
++            std::list<Au51*>::iterator p = l.begin();
++            while (p != l.end())
+             {
+-                LN51* e = n->lst->next;
+-                if (e != n->lst)
++                Au51* a = *p;
++                if (!a) { ++p; continue; }
++                Tm51* t = a->GetTmpl();
++                void* r = mgr->Find(t);
++                if (r == 0)
+                 {
+-                    do
++                    RZ51 s;
++                    s.b = 0;
++                    s.e = 0;
++                    s.c = 0;
++                    char* q = (char*)FUN_0090cf54(8);
++                    s.c = q + 8;
++                    s.b = q;
++                    s.e = q;
++                    *q = 0;
++                    (s.vt) = &DAT_00a80810;
++                    s.x = 0;
++                    FUN_0090f574(&s, "Couldn't find automata controller template '%s' in scripts.  Removing controller.\n", t->GetName());
++                    p = l.erase(p);
++                    a->f10();
++                    a->f8();
++                    (s.vt) = &DAT_00a80810;
++                    if (s.b)
+                     {
+-                        Au51* a = e->val;
+-                        if (a)
+-                        {
+... (82 more)
+=== gm1603 0053ECE0 draft (draft strict 101 rel 0.35 shape 0.09 (near rel<=.15)
+@@ -151 +151,2 @@
+ 
++
+=== gm1603 0053F6C0 draft (draft strict 108 rel 0.37 shape 0.08 (near rel<=.15)
+@@ -97,22 +97,7 @@
+ #pragma intrinsic(fabs)
++#include <hash_map>
++#include <vector>
+ struct Vec3 { float x, y, z; };
+-struct Node { Node* next; unsigned key; Vec3* pb; Vec3* pe; int pad[2]; unsigned char flags; };
+-struct HT;
+-struct It {
+-    Node* cur; HT* ht;
+-    It() {}
+-    __forceinline void inc();
+-};
+-struct HT { int h; Node** b; Node** e; void Begin(It*); };
+-__forceinline void It::inc()
+-{
+-    Node* old = cur;
+-    cur = cur->next;
+-    if (!cur)
+-    {
+-        unsigned bk = old->key % (unsigned)(ht->e - ht->b);
+-        while (!cur && ++bk < (unsigned)(ht->e - ht->b))
+-            cur = ht->b[bk];
+-    }
+-}
++struct Path { std::vector<Vec3> pts; int f14; unsigned char flags; };
++typedef std::hash_map<unsigned long, Path> PMap;
+ struct IOcc { V16 V16 V16 V4 V4 V1 V1 V1 virtual void GetCell(int*, int*); };
+@@ -120,4 +105,3 @@
+ extern IGrid* g_b43cec;
+-struct cSC4PathInfo { char pad[0x1c]; HT m1c; char VerifyPathEdges(IOcc*); };
+-template <class T> inline T *W_addr(T &r) { return &r; }
++struct cSC4PathInfo { char pad[0x1c]; PMap m1c; char VerifyPathEdges(IOcc*); };
+ #pragma code_seg(".text$0053F6C0")
+@@ -133,68 +117,60 @@
+     b[1] = wz - 8.0f;
+-    b[2] = wx + 8.0f;
+-    b[3] = wz + 8.0f;
+-    It first;
+-    m1c.Begin(&first);
+-    It it;
+-    if (it.cur)
++    PMap::iterator it;
++    for (it = m1c.begin(); it != m1c.end(); ++it)
+     {
+-        do
++        unsigned f = (*it).first;
++        Path &pa = (*it).second;
++        if ((f & 0xf0000000) == 0)
+         {
+-            unsigned f = it.cur->key;
+-            if ((f & 0xf0000000) == 0)
++            Vec3 fv = pa.pts.front();
++            float ax = fv.x, az = fv.z;
++            Vec3 lv = pa.pts.back(); Vec3* l = &lv;
+             {
+-                float ax = it.cur->pb->x, az = it.cur->pb->z;
+-                Vec3* l = it.cur->pe - 1;
++                float bx = l->x, bz = l->z;
++                float d;
++                switch ((unsigned char)(f >> 8))
+... (88 more)
+=== gm1603 0053FD70 rough (rough strict 91 rel 0.32 shape 0.11 (near rel<=.15,)
+@@ -188 +188,2 @@
+ 
++
+=== gm1603 00709650 rough (rough strict 61 rel 0.22 shape 0.10 (near rel<=.15,)
+@@ -124 +124,2 @@
+ 
++
+=== gm1606 004A8790 near (near strict 12 rel 0.11 shape 0.06 (near rel<=.15, )
+=== gm1606 006B15F0 draft (draft strict 17 rel 0.15 shape 0.06 (near rel<=.15,)
+=== gm1606 006CFF30 near (near strict 12 rel 0.08 shape 0.03 (near rel<=.15, )
+@@ -1 +1,2 @@
++//@@block 006CFF30
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -507,59 +508,46 @@
+ 
++struct Sa_CF { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
++    virtual int Create(unsigned clsid, unsigned iid, void *out); };
++struct Sb_CF { virtual void s0(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };
++struct Hold_CF { Sb_CF *p; void F00411870(); };
++struct Guard_CF { void F00411D70(); };
++Sa_CF *__cdecl GetSrv_8793EC();
++extern Sb_CF *g_B207DC;
++struct Ref_CF { virtual void s0(); virtual void AddRef(); virtual void Release(); virtual void s3(); virtual void s4(); virtual int GetId(); };
++struct N_CF { N_CF *next; N_CF *prev; Ref_CF *val; };
++struct T_CF { char pad[0x1c]; N_CF *head; void F(int id, int *dst); };
+ #pragma code_seg(".text$006CFF30")
+-void __fastcall FUN_006cff30(int param_1, int _edx, int param_2, int *param_3)
++void T_CF::F(int id, int *dst)
+ {
+-    int *piVar1;
+-    undefined4 *puVar2;
+-    {
+-        int iVar3;
+-        int *piVar4;
+-        {
+-            int *piVar5;
+-            int *piStack_8;
+-            int local_4;
+-            local_4 = param_1;
+-            FUN_00411d70();
+-            piVar5 = (int *)**(int **)(param_1 + 0x1c);
+-            if (piVar5 != *(int **)(param_1 + 0x1c))
+-            {
+-                do
+-                {
+-                    piVar1 = (int *)piVar5[2];
+-                    iVar3 = VC0(piVar1,5);
+-                    piVar5 = (int *)*piVar5;
+-                    if (iVar3 == param_2)
+-                    {
+-                        VC0(piVar1,1);
+-                        iVar3 = *param_3;
+-                        if ((int)(DAT_00b207dc) == (int)((int *)0x0))
+-                        {
+-                            piStack_8 = (int *)(DAT_00b207dc);
+-                            piVar4 = (int *)FUN_008793ec();
+-                            if (piVar4 != (int *)0x0)
+-                            {
+-                                VC3(piVar4,5,0x3ae4bea3,0x3ae4beab,&piStack_8);
+-                            }
+-                            DAT_00b207dc = (undefined)(piStack_8);
+-                            FUN_00411870();
+-                        }
+-                        piVar4 = (int *)VC1(*(uint**)&DAT_00b207dc,3,0xc);
+-                        if (piVar4 + 2 != (int *)0x0)
+-                        {
+-                            piVar4[2] = (int)piVar1;
+-                            VC0(piVar1,1);
+-                        }
+-                        puVar2 = *(undefined4 **)(iVar3 + 4);
+... (43 more)
+=== gm1606 006D5200 near (near strict 7 rel 0.08 shape 0.01 (near rel<=.15, d)
+=== gm1606 006E4270 near (near strict 2 rel 0.02 shape 0.02 (near rel<=.15, d)
+@@ -1 +1,2 @@
++//@@block 006E4270
+ typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+@@ -456,37 +457,33 @@
+ 
++struct Sa_6E { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
++    virtual int Create(unsigned clsid, unsigned iid, void *out); };
++struct Sb_6E { virtual void s0(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };
++struct Hold_6E { Sb_6E *p; void F00411870(); };
++Sa_6E *__cdecl GetSrv_8793EC();
++extern Sb_6E *g_B207E4;
++struct N_6E { N_6E *next; N_6E *prev; int val; };
++struct It_6E { N_6E *p; };
++struct L_6E { void Cc(It_6E it, N_6E *a, N_6E *b, const bool *f); };
+ #pragma code_seg(".text$006E4270")
+-void  FUN_006e4270(int param_1, int *param_2, int *param_3)
++void L_6E::Cc(It_6E it, N_6E *a, N_6E *b, const bool *f)
+ {
+-    int *piVar1;
+-    int *piVar2;
+-    int *piVar3;
+-    int *piVar4;
+-    int *c_54;
+-    piVar3 = param_3;
+-    for (piVar2 = param_2; piVar2 != piVar3; piVar2 = (int *)*piVar2)
+-    {
+-        if ((int)(DAT_00b207e4) == (int)((int *)0x0))
+-        {
+-            param_2 = (int *)(DAT_00b207e4);
+-            piVar4 = (int *)FUN_008793ec();
+-            if (piVar4 != (int *)0x0)
+-            {
+-                VC3(piVar4,5,0x3ae4bea3,0x3ae4beab,&param_2);
+-            }
+-            DAT_00b207e4 = (undefined)(param_2);
+-            FUN_00411870();
++    for (; a != b; a = a->next) {
++        if (g_B207E4 == 0) {
++            Hold_6E loc;
++            loc.p = g_B207E4;
++            Sa_6E *s = GetSrv_8793EC();
++            if (s != 0)
++                s->Create(0x3ae4bea3, 0x3ae4beab, &loc);
++            g_B207E4 = loc.p;
++            loc.F00411870();
+         }
+-        piVar4 = (int *)VC1(*(uint**)&DAT_00b207e4,3,0xc);
+-        if (!((int *)0x0 == piVar4 + 2))
+-        {
+-            piVar4[2] = piVar2[2];
+-        }
+-        piVar1 = *(int **)(param_1 + 4);
+-        *piVar4 = param_1;
+-        piVar4[1] = (int)piVar1;
+-        *piVar1 = (int)piVar4;
+-        c_54 = piVar4;
+-        *(int **)(param_1 + 4) = c_54;
++        N_6E *n = (N_6E *)g_B207E4->Alloc(0xc);
++        if (&n->val != 0)
++            n->val = a->val;
+... (8 more)
+=== gm1606 006FCCC0 near (near strict 10 rel 0.08 shape 0.06 (near rel<=.15, )
+=== gm1609 004CAF80 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -156,21 +156,7 @@
+                                 s.vt = VT_a80810;
+-                                if (s.p == 0)
+-                                {
+-                                    return r;
+-                                }
+-                                else
+-                                {
++                                if (s.p != 0)
+                                     F90cf63(s.p);
+-                                    return r;
+-                                }
++                                return r;
+                             }
+                         }
+-                        else
+-                        {
+-                            return 0;
+-                        }
+-                    }
+-                    else
+-                    {
+-                        return 0;
+                     }
+@@ -185 +171,2 @@
+ 
++
+=== gm1609 00699270 near (near strict 14 rel 0.04 shape 0.04 (near rel<=.15, )
+@@ -119,3 +119,3 @@
+     Map98 m9c;
+-    char pa0[0xb0 - 0xa0];
++    char pa0[0xb0 - 0x9d];
+     Map97 mb0;
+@@ -231 +231,2 @@
+ 
++
+=== gm1609 006CD770 near (near strict 10 rel 0.04 shape 0.02 (near rel<=.15, )
+@@ -248 +248,2 @@
+ 
++
+=== gm1609 006CF3E0 near (near strict 36 rel 0.09 shape 0.00 (near rel<=.15, )
+@@ -140,6 +140,10 @@
+         {
+-            d->SetTo(fromX, fromY);
+-            d->SetFrom(toX, toY);
++            d->SetFrom(fromX, fromY);
++            d->SetTo(toX, toY);
+             switch (d->GetType())
+             {
++                case 0x4773ffe0:
++                d->SetType(0x4773ffe1);
++                d->Release();
++                return true;
+                 case 0x4773ffe1:
+@@ -156,4 +160,4 @@
+                 return true;
+-                case 0x4773ffe0:
+-                d->SetType(0x4773ffe1);
++                case 0x4773ffe5:
++                d->SetType(0x4773ffe4);
+                 d->Release();
+@@ -162,6 +166,2 @@
+                 d->SetType(0x4773ffe5);
+-                d->Release();
+-                return true;
+-                case 0x4773ffe5:
+-                d->SetType(0x4773ffe4);
+                 d->Release();
+@@ -180 +180,2 @@
+ 
++
+=== gm1609 006DAB60 near (near strict 8 rel 0.02 shape 0.01 (near rel<=.15, d)
+@@ -234,3 +234,2 @@
+                             big->AddRef();
+-                            outBig = (IOccW**)(outPct);
+                             *outPct = (int)(bestRatio * 100.0f);
+@@ -260 +259,2 @@
+ 
++
+=== gm1609 007A8EA0 near (near strict 8 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -235 +235,2 @@
+ 
++
+=== gm1610 0047C510 near (near strict 17 rel 0.08 shape 0.03 (near rel<=.15, )
+@@ -483 +483,2 @@
+ 
++
+=== gm1610 005DF640 near (near strict 13 rel 0.04 shape 0.02 (near rel<=.15, )
+@@ -263 +263,2 @@
+ 
++
+=== gm1610 00623020 near (near strict 28 rel 0.08 shape 0.01 (near rel<=.15, )
+@@ -111 +111,2 @@
+ 
++
+=== gm1610 00643E10 near (near strict 12 rel 0.05 shape 0.03 (near rel<=.15, )
+@@ -81 +81,2 @@
+ 
++
+=== gm1610 006CAE30 near (near strict 0 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -284,6 +284,6 @@
+     char F9780(int* occ, unsigned int a);
+-    char TestWater(int a1, int* param_2, int param_3);
++    char TestWater(int* param_2, int a2, int param_3);
+ };
+ #pragma code_seg(".text$006CAE30")
+-char LD_6CAE30::TestWater(int a1, int* param_2, int param_3)
++char LD_6CAE30::TestWater(int* param_2, int a2, int param_3)
+ {
+@@ -315,3 +315,3 @@
+     }
+-    if (!(char)VC0(p18, 54) && !p2c->Test(param_2, param_3) && bVar2)
++    if (!(char)VC0(p18, 54) && !p2c->Test((int*)a2, param_3) && bVar2)
+     {
+@@ -357 +357,2 @@
+ 
++
+=== gm1610 006FD0F0 near (near strict 16 rel 0.07 shape 0.01 (near rel<=.15, )
+@@ -173,2 +173,3 @@
+ };
++extern const float DAT_00a81228;
+ #pragma code_seg(".text$006FD0F0")
+@@ -216,3 +217,3 @@
+                 Effects(o, k1, pp, &list);
+-                float prod = 1.0f;
++                double prod = DAT_00a81228;
+                 for (ENode *e = h->next; e != h; e = e->next)
+@@ -238 +239,2 @@
+ 
++
+=== gm1610 007862B0 near (near strict 23 rel 0.07 shape 0.04 (near rel<=.15, )
+@@ -119 +119,2 @@
+ 
++
+=== gm1612 004629B0 near (near strict 3 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -61 +61,2 @@
+ 
++
+=== gm1612 0055AAD0 near (near strict 20 rel 0.09 shape 0.05 (near rel<=.15, )
+@@ -168 +168,2 @@
+ 
++
+=== gm1612 005FC210 near (near strict 32 rel 0.13 shape 0.04 (near rel<=.15, )
+@@ -84 +84,2 @@
+ 
++
+=== gm1612 00691D00 near (near strict 20 rel 0.09 shape 0.03 (near rel<=.15, )
+@@ -237 +237,2 @@
+ 
++
+=== gm1613 00448C70 near (near strict 37 rel 0.12 shape 0.07 (near rel<=.15, )
+@@ -154 +154,2 @@
+ 
++
+=== gm1613 0048A690 near (near strict 26 rel 0.11 shape 0.06 (near rel<=.15, )
+@@ -158 +158,2 @@
+ 
++
+=== gm1613 004B44F0 near (near strict 40 rel 0.14 shape 0.01 (near rel<=.15, )
+@@ -131 +131,2 @@
+ 
++
+=== gm1613 0051B9D0 near (near strict 14 rel 0.09 shape 0.08 (near rel<=.15, )
+@@ -234 +234,2 @@
+ 
++
+=== gm1613 00529010 near (near strict 21 rel 0.13 shape 0.04 (near rel<=.15, )
+@@ -1 +1,2 @@
++//@@block 00529010
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -147 +148,2 @@
+ 
++
+=== gm1613 005E08F0 near (near strict 21 rel 0.14 shape 0.03 (near rel<=.15, )
+@@ -66 +66,2 @@
+ 
++
+=== gm1613 0069E820 near (near strict 30 rel 0.09 shape 0.01 (near rel<=.15, )
+@@ -127 +127,2 @@
+ 
++
+=== gm1627 0041AAC0 near (near strict 40 rel 0.04 shape 0.00 (near rel<=.15, )
+@@ -200,3 +200,3 @@
+                 char on = 0;
+-                Msg2* q = h.p;
++                Msg2* q;
+                 if (FUN_00418a40(&out.s, "on"))
+@@ -226,2 +226,3 @@
+                     h.FUN_004f20c0(n);
++                    q = h.p;
+                 }
+@@ -377,7 +378,4 @@
+             {
+-                if (!DAT_00b43d5c->Paused())
+-                {
+-                    goto tick;
+-                }
+-                if (!Expired41(&timer))
++                bool go = DAT_00b43d5c->Paused() && Expired41(&timer);
++                if (!go)
+                 {
+@@ -403 +401,2 @@
+ 
++
+=== gm1627 005F9F10 near (near strict 34 rel 0.05 shape 0.00 (near rel<=.15, )
+=== gm1627 00673CF0 near (near strict 0 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -239,3 +239,2 @@
+         }
+-        ini.~Ini();
+         CLR(DAT_00b4690c)
+@@ -282,13 +281,10 @@
+                 }
+-                TN* y = x;
+-                TN* z = x->right;
+-                if (z)
++                TN* n = x;
++                if (n->right != 0)
+                 {
+-                    z = y->left;
+-                    while (z != 0)
+-                    {
+-                        y = z;
+-                        z = y->left;
+-                    }
+-                    y = z;
++                    n = n->right;
++                    while (n->left != 0)
++                    {
++                        n = n->left;
++                    }
+                 }
+@@ -296,18 +292,14 @@
+                 {
+-                    if (z != y->right)
+-                    {
+-                        y = z;
+-                    }
+-                    z = x->parent;
+-                    if (x == z->right)
+-                    {
+-                        do
+-                        {
+-                            y = z;
+-                            TN* z_ip58 = z->parent;
+-                        }
+-                        while ((*(TN* volatile*)&z->right) == y);
++                    TN* p = n->parent;
++                    while (n == p->right)
++                    {
++                        n = p;
++                        p = p->parent;
++                    }
++                    if (n->right != p)
++                    {
++                        n = p;
+                     }
+                 }
+-                x = y;
++                x = n;
+             }
+@@ -325 +317,2 @@
+ 
++
+=== gm1627 006BE3B0 near (near strict 0 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -13,3 +13,4 @@
+ struct Map { V1 virtual void AddRef(); V1 virtual void f3(); V1 V1 virtual void f6(unsigned); V1 V1 virtual void f9(int); V1 V1 virtual int f12(); virtual int f13(); };
+-struct It { P(0,0x10) int x0; int y0; int x1; int y1; It* FUN_0060ce90(); };
++struct Rc4 { int a; int b; int c; int d; }; inline Rc4 MkRc4(int x, int y, int z, int w) { Rc4 t; t.a = x; t.b = y; t.c = z; t.d = w; return t; }
++struct It { P(0,0x10) union { struct { int x0; int y0; int x1; int y1; }; Rc4 r; }; It* FUN_0060ce90(); Rc4* R() { return &r; } };
+ struct AR { V1 virtual void AddRef(); V16 V4 V1 V1 virtual float f24(); };
+@@ -133,9 +134,3 @@
+             It* q = m3c;
+-            int* volatile r = &q->x0;
+-            int* c_736 = r;
+-            c_736[1] = 0;
+-            c_736[0] = 0;
+-            int* c_61 = *(int* volatile*)&r;
+-            c_61[2] = h;
+-            c_61[3] = w;
++            *q->R() = MkRc4(0, 0, h, w);
+             if (q->x1 < q->x0)
+@@ -166,9 +161,3 @@
+             It* q = m40;
+-            int* r = &q->x0;
+-            int* c_147 = *(int* volatile*)&r;
+-            c_147[0] = 0;
+-            c_147[1] = 0;
+-            int* c_316 = *(int* volatile*)&r;
+-            c_316[2] = h;
+-            c_316[3] = w;
++            *q->R() = MkRc4(0, 0, h, w);
+             if (q->x1 < q->x0)
+@@ -224 +213,2 @@
+ 
++
+=== gm1627 006EBF60 draft (draft strict 129 rel 0.18 shape 0.00 (near rel<=.15)
+=== gm1630 0041E4B0 near (near strict 29 rel 0.02 shape 0.00 (near rel<=.15, )
+@@ -249 +249,2 @@
+ 
++
+=== gm1630 004EFE80 near (near strict 12 rel 0.02 shape 0.01 (near rel<=.15, )
+@@ -185 +185,2 @@
+ 
++
+=== gm1630 00752E80 near (near strict 16 rel 0.03 shape 0.02 (near rel<=.15, )
+@@ -259,3 +259,3 @@
+         int v = DAT_00b4c6d8[i];
+-        if (v < DAT_00b4c6d8[i - 1])
++        if (DAT_00b4c6d8[i - 1] > v)
+         {
+@@ -264,3 +264,3 @@
+         int w = DAT_00b4c6d4[i];
+-        if (w > DAT_00b4c6d4[i - 1])
++        if (DAT_00b4c6d4[i - 1] < w)
+         {
+@@ -277 +277,2 @@
+ 
++
+=== gm1630 00753210 near (near strict 16 rel 0.03 shape 0.02 (near rel<=.15, )
+@@ -259,3 +259,3 @@
+         int v = DAT_00b4c6c8[i];
+-        if (v < DAT_00b4c6c8[i - 1])
++        if (DAT_00b4c6c8[i - 1] > v)
+         {
+@@ -264,3 +264,3 @@
+         int w = DAT_00b4c6c4[i];
+-        if (w > DAT_00b4c6c4[i - 1])
++        if (DAT_00b4c6c4[i - 1] < w)
+         {
+@@ -277 +277,2 @@
+ 
++
+=== gm1630 00771B90 near (near strict 29 rel 0.03 shape 0.01 (near rel<=.15, )
+@@ -342 +342,2 @@
+ 
++
+=== gm1635 004BFB30 MATCH (MATCH kept)
+@@ -194,7 +194,9 @@
+             {
++                *kind = 1;
+                 if (flag[1] != 0)
+                 {
+-                    rect[2] = cx + 1;
++                    rect[0] = cx;
+                     rect[1] = cz - 1;
+                     rect[3] = cz;
++                    rect[2] = cx + 1;
+                     pos[0] += 8.0f;
+@@ -204,4 +206,5 @@
+                 {
++                    rect[0] = cx;
++                    rect[1] = cz;
+                     rect[2] = cx + 1;
+-                    rect[1] = cz;
+                     rect[3] = cz + 1;
+@@ -209,4 +212,2 @@
+                 }
+-                rect[0] = cx;
+-                *kind = 1;
+                 *id = DAT_00a90650[orient];
+@@ -245 +246,2 @@
+ 
++
+=== gm1635 00670940 near (near strict 52 rel 0.06 shape 0.01 (near rel<=.15, )
+@@ -188 +188,2 @@
+ 
++
+=== gm1635 007CA4D0 near (near strict 46 rel 0.06 shape 0.01 (near rel<=.15, )
+@@ -214,20 +214,18 @@
+             {
+-                {
+-                    int t = x68;
+-                    dy = 0;
+-                    w = t - h;
+-                    y2 = 0;
+-                    sx = h;
+-                    dx = 0;
+-                    h = x6c;
+-                    rr[1].x = w;
+-                    rr[1].w = t;
+-                }
++                int t = x68;
++                dy = 0;
++                w = t - h;
++                sx = h;
++                h = x6c;
++                y2 = 0;
++                dx = 0;
++                rr[1].x = w;
+                 rr[1].y = 0;
++                rr[1].w = t;
++                rr[1].h = h;
++                rr[2].x = 0;
+                 rr[2].y = 0;
+                 rr[2].w = 0;
+-                rr[1].h = h;
+                 rr[2].h = 0;
+                 rr[0].w = w;
+-                rr[2].x = 0;
+             }
+@@ -241,13 +239,13 @@
+                     h = t + y2;
+-                    y2 = 0;
+                     sx = 0;
+                     w = x68;
++                    y2 = 0;
+                     dx = 0;
++                    rr[1].x = 0;
+                     rr[1].y = h;
+                     rr[1].w = w;
++                    rr[1].h = t;
+                     rr[2].x = 0;
+-                    rr[1].h = t;
+-                    rr[1].x = 0;
++                    rr[2].y = 0;
+                     rr[2].w = 0;
+-                    rr[2].y = 0;
+                     rr[2].h = 0;
+@@ -306,15 +304,15 @@
+                                 int ww = x68;
+-                                unsigned hh = x6c;
++                                int hh = x6c;
+                                 int t = dx;
+                                 sx = 0;
++                                dy = 0;
+                                 w = ww + h;
+-                                dy = 0;
+-                                h = hh;
+... (18 more)
+=== gm1640 00428C20 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 00428C20
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -623,2 +624,4 @@
+ 
++struct T1149 { void Rel(); };
++struct M426 { void FUN_00426000(); void FUN_00426a60(int); void FUN_0040ed30(); };
+ #pragma code_seg(".text$00428C20")
+@@ -630,3 +633,3 @@
+     int local_4;
+-    unsigned base = param_1 - 8;
++#define base ((unsigned)(param_1 - 8))
+     int iVar2;
+@@ -642,3 +645,3 @@
+         FUN_0058df10(param_1 + -8,local_4);
+-        FUN_00424e70();
++        ((T1149*)&local_4)->Rel();
+         piVar1 = (int *)FUN_00602600();
+@@ -671,4 +674,5 @@
+         }
++        unsigned self = param_1 - 8;
+         piVar1 = (int *)(DAT_00b43ccc);
+-        if (0 != base)
++        if (0 != self)
+         {
+@@ -680,6 +684,6 @@
+         }
+-        VC2(*(uint**)&DAT_00b43ccc,6,iVar2,0xb6f3e27);
+-        iVar2 = base != 0 ? param_1 + 8 : 0;
++        VC2(piVar1,6,iVar2,0xb6f3e27);
++        iVar2 = self != 0 ? param_1 + 8 : 0;
+         VC2(piVar1,6,iVar2,0xab6f3e2d);
+-        if (base != 0)
++        if (self != 0)
+         {
+@@ -692,3 +696,3 @@
+         VC2(piVar1,6,iVar2,0x4b6f3ebf);
+-        if (!(base == 0))
++        if (!(self == 0))
+         {
+@@ -701,3 +705,3 @@
+         VC2(piVar1,6,iVar2,0xbb04126);
+-        if (base != 0)
++        if (self != 0)
+         {
+@@ -710,3 +714,3 @@
+         VC2(piVar1,6,iVar2,0x4bc42c48);
+-        iVar2 = base != 0 ? param_1 + 8 : 0;
++        iVar2 = self != 0 ? param_1 + 8 : 0;
+         VC2(piVar1,6,iVar2,0x26d31ec1);
+@@ -812,3 +816,4 @@
+     }
+-    FUN_00426000(base);
++    unsigned self2 = param_1 - 8;
++    ((M426*)self2)->FUN_00426000();
+     if (0 != *(int *)(c_29 + 0x15c))
+@@ -824,9 +829,3 @@
+         {
+-            int * c_298;
+-            c_298 = piVar1;
+... (38 more)
+=== gm1640 00582920 MATCH (MATCH kept)
+@@ -76,3 +76,3 @@
+ {
+-    unsigned n = v.size() - 1;
++    unsigned n = (unsigned)(v.e - v.b) - 1;
+     if (n == 0)
+@@ -83,3 +83,3 @@
+     if (frac > 0.0f)
+-        return v.b[i + 1] * frac + v.b[i] * (1.0f - frac);
++        { V3_2920 hi = v.b[i + 1] * frac; return v.b[i] * (1.0f - frac) + hi; }
+     return v.b[i];
+@@ -158,3 +158,3 @@
+         V3V_2920& vv = M(V3V_2920,0x40);
+-        if (vv.size() > 1)
++        if ((unsigned)((M(int,0x44) - M(int,0x40)) / 12) > 1)
+         {
+@@ -180 +180,2 @@
+ 
++
+=== gm1640 006D0E50 near (near strict 32 rel 0.03 shape 0.02 (near rel<=.15, )
+@@ -476 +476,2 @@
+ 
++
+=== gm1640 006E4680 near (near strict 104 rel 0.10 shape 0.03 (near rel<=.15,)
+@@ -389 +389,2 @@
+ 
++
+=== gm1642 006D42B0 near (near strict 10 rel 0.02 shape 0.01 (near rel<=.15, )
+@@ -108,6 +108,6 @@
+   W_prmw<int> f4; int f8; W_prmw<unsigned char> fC; char pD[7]; City743* city; char p18[8];
+-  AL743 lst; char p21[0x1b]; unsigned char f3c; unsigned char f3d;
++  AL743 lst; char p21[0x1b]; bool f3c; bool f3d;
+   void DoTerrainChanged(Rect743*);
+   long simulate_deals();
+-  void update(int, int);
++  void update(bool, bool);
+ };
+@@ -151,9 +151,8 @@
+                     int y0 = (int)(b >> 16) - 1;
+-                    r.x1 = a & 0xffff;
+-                    r.y1 = b & 0xffff;
++                    r.x1 = (unsigned short)a;
++                    r.y1 = (unsigned short)b;
+                     r.x0 = x0;
+-                    *W_addr(r.y0) = y0;
++                    r.y0 = y0;
+                     int w = B->city->W() - 1;
+-                    City743* c_35 = B->city;
+-                    int h = (*(City743* volatile*)&(c_35))->H() - 1;
++                    int h = B->city->H() - 1;
+                     if (0 > x0)
+@@ -168,3 +167,3 @@
+                     {
+-                        *W_addr(r.y0) = 0;
++                        r.y0 = 0;
+                     }
+@@ -174,3 +173,2 @@
+                     }
+-                    Rect743 c_47 = r;
+                     B->DoTerrainChanged(&r);
+@@ -191,3 +189,3 @@
+                 {
+-                    List743 l;
++                    List743 l; l.head = 0;
+                     n = (Node743*)GetAlloc743()->Alloc(0xc);
+@@ -218,13 +216,10 @@
+                                 {
++                                    Node743* nx = e->next;
++                                    Node743* pv = e->prev;
++                                    pv->next = nx;
++                                    nx->prev = pv;
+                                     Deal743* c_18 = e->val;
+-                                    Node743* c_142 = *(Node743* volatile*)&e->next;
+-                                    c_142->prev = e->prev;
+-                                    Node743* c_267 = e->prev;
+-                                    Node743* c_188 = *(Node743* volatile*)&e->prev;
+-                                    c_198 = c_188->next;
+-                                    c_188->next = c_142;
+                                     if (c_18 != 0)
+                                     {
+-                                        Deal743* c_179 = c_18;
+-                                        c_179->Release();
++                                        c_18->Release();
+                                     }
+@@ -307 +302,2 @@
+ 
++
+=== gm1642 0075C420 near (near strict 26 rel 0.03 shape 0.01 (near rel<=.15, )
+@@ -223,6 +223,6 @@
+     {
+-        F(U650*, 0x1c) = g_b43cec;
+-        if (g_b43cec)
+-        {
+-            g_b43cec->AddRef();
++        F(App650*, 0x1c) = g_b43cec;
++        if (F(App650*, 0x1c))
++        {
++            F(App650*, 0x1c)->AddRef();
+         }
+@@ -236,4 +236,4 @@
+     {
+-        g_b43cf0->AddRef();
+         F(U650*, 0x24) = g_b43cf0;
++        F(U650*, 0x24)->AddRef();
+     }
+@@ -295,6 +295,6 @@
+     int rect[4];
+-    rect[3] = g_b4c748;
+-    rect[0] = 0;
+-    rect[1] = 0;
+-    rect[2] = g_b4c744;
++    rect[0] = 0; rect[1] = 0; rect[2] = g_b4c744; rect[3] = g_b4c748;
++
++
++
+     f7569f0(rect);
+@@ -370 +370,2 @@
+ 
++
+=== gm1642 007CB0B0 near (near strict 43 rel 0.06 shape 0.03 (near rel<=.15, )
+@@ -1 +1,2 @@
++//@@block 007CB0B0
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -514,7 +515,6 @@
+             {
++                G459_F(float, 0x108) = env->S89();
++                G459_F(float, 0x10c) = env->S90();
++                *(int*)(G459_F(int, 0x110) + 0x20) = G459_F(int, 0x108);
+                 *(int*)(G459_F(int, 0x110) + 0x24) = G459_F(int, 0x10c);
+-                *(int*)(G459_F(int, 0x110) + 0x20) = G459_F(int, 0x108);
+-                G459_F(float, 0x108) = env->S89();
+-                G459Env* c_153 = env;
+-                G459_F(float, 0x10c) = c_153->S90();
+             }
+@@ -522,7 +522,6 @@
+             {
+-                G459Win* volatile w = *(G459Win**)&DAT_00b43cf4;
+-                G459_F(G459Win*, 0x198) = w;
+-                w->AddRef();
+-            }
+-            *(G459Ref**)(G459_F(int, 0x118) + 0x4c) = G459_F(G459Win*, 0x198)->S66();
++                G459_F(G459Win*, 0x198) = *(G459Win**)&DAT_00b43cf4;
++                G459_F(G459Win*, 0x198)->AddRef();
++
++            }
+             if (G459_F(G459Win*, 0x198) != 0)
+@@ -553,2 +552,3 @@
+             *(int*)(G459_F(int, 0x118) + 0x48) = G459_F(int, 0x198);
++            *(G459Ref**)(G459_F(int, 0x118) + 0x4c) = G459_F(G459Win*, 0x198)->S66();
+             G459_BASE->FUN_007c4910();
+@@ -556,4 +556,4 @@
+         }
++        case 0xa6b79621:
+         case 0x6acb92a9:
+-        case 0xa6b79621:
+         G459_BASE->S20();
+@@ -642,4 +642,4 @@
+             {
++                G459_BASE->FUN_007c9600();
+                 return true;
+-                G459_BASE->FUN_007c9600();
+             }
+@@ -671 +671,2 @@
+ 
++
+=== gm1648 004B7EF0 near (near strict 20 rel 0.04 shape 0.02 (near rel<=.15, )
+=== gm1648 005125E0 MATCH (MATCH kept)
+@@ -3,3 +3,3 @@
+ extern char DAT_00a8298c, DAT_00a80784, DAT_00a81174, DAT_00a95880, DAT_00a95870, DAT_00a95858, DAT_00a95848;
+-struct AmRng { char pad[0x9c8]; void FUN_00913b74(int); };
++struct AmRng { int p0; char pad[0x9c4]; void FUN_00913b74(int); };
+ struct P_005125E0 { int v; P_005125E0() : v(0) {} };
+@@ -24,3 +24,3 @@
+     int fa18, fa1c, fa20; AmT_005125E0 tree; int fa2c;
+-    int fa30, fa34, fa38; char ca3c, ca3d; int fa40, fa44, fa48; char ca4c;
++    struct S30 { int fa30, fa34, fa38; S30() : fa30(0), fa34(0), fa38(0) {} } s30; char ca3c, ca3d; int fa40, fa44, fa48; char ca4c;
+     AmHash h1, h2;
+@@ -43,3 +43,3 @@
+     tree.AmT_005125E0::AmT_005125E0();
+-    fa30 = 0; fa34 = 0; fa38 = 0;
++    s30.S30::S30();
+     ca3c = 0; ca3d = 0;
+@@ -53 +53,2 @@
+ 
++
+=== gm1648 005E3D80 near (near strict 12 rel 0.02 shape 0.02 (near rel<=.15, )
+@@ -72 +72,2 @@
+ 
++
+=== gm1648 005E4130 near (near strict 12 rel 0.02 shape 0.02 (near rel<=.15, )
+@@ -72 +72,2 @@
+ 
++
+=== gm1648 005F2B30 near (near strict 4 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -53,3 +53,3 @@
+             found = true;
+-            std::vector<Elem_5F2B *> &v = (*(Row_5F2B * volatile*)&rows)[x].b[y].items;
++            std::vector<Elem_5F2B *> &v = rows[x].b[y].items;
+             std::vector<Elem_5F2B *>::iterator it = std::find(v.begin(), v.end(), c_22);
+@@ -77 +77,2 @@
+ 
++
+=== gm1648 0061A430 near (near strict 12 rel 0.02 shape 0.00 (near rel<=.15, )
+@@ -383 +383,2 @@
+ 
++
+=== gm1648 006B12D0 near (near strict 6 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -115,3 +115,3 @@
+ char FUN_005fd4f0(Holder*, unsigned, void*);
+-char FUN_005fd390(Holder*, unsigned, char*);
++char FUN_005fd390(Holder*, unsigned, bool*);
+ char FUN_005ff510(Holder*, unsigned, UVec*);
+@@ -164,12 +164,11 @@
+             float* a = p->Get()->Data();
+-            unsigned char* row = &d->x50[0][0];
++            unsigned char (*row)[16] = d->x50;
+             int cnt = 16;
+             do {
++                int j = 0;
+                 float* pa = a;
+-                for (int j = 0; j < 16; j++) {
+-                    row[j] = (unsigned char)(*pa * 255.0f);
+-                    pa++;
+-                }
++                for (; j < 16; j++, pa++)
++                    (*row)[j] = (unsigned char)(*pa * 255.0f);
+                 a = pa;
+-                row += 16;
++                row++;
+             } while (--cnt);
+@@ -178,3 +177,3 @@
+         d->f = (unsigned char)((d->f & 0xfe) | 6);
+-        char b;
++        bool b;
+         if (FUN_005fd390(h, 0xe9d117c3, &b))
+@@ -220 +219,2 @@
+ 
++
+=== gm1648 00740AB0 near (near strict 8 rel 0.05 shape 0.00 (near rel<=.15, d)
+=== gm1648 007E9DB0 near (near strict 6 rel 0.02 shape 0.01 (near rel<=.15, d)
+@@ -257 +257,2 @@
+ 
++
+=== gm1649 00409300 near (near strict 20 rel 0.04 shape 0.00 (near rel<=.15, )
+=== gm1649 00489F50 MATCH (MATCH kept)
+@@ -79,3 +79,3 @@
+     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+-    virtual bool GetIDs(std::vector<unsigned long> &, unsigned long);
++    virtual int GetIDs(std::vector<unsigned long> &, unsigned long);
+     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+@@ -93,4 +93,5 @@
+     out.h = 2.0f;
++    int i = 0;
+     int n = ids.size();
+-    for (int i = 0; i < n; i++)
++    for (; i < n; i++)
+     {
+@@ -137 +138,2 @@
+ 
++
+=== gm1649 0049D1C0 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -56,12 +56,13 @@
+         {
+-            lim = mc;
++            int lim2;
++            int x = m4;
++            lim2 = mc;
+             k = 0;
+             {
+-                int x;
+-                for (x = m4; x <= lim; x++)
++                if (x <= lim2) do
+                 {
++                    int y = m8;
+                     int e = m10;
+                     {
+-                        int y;
+-                        for (y = m8; y <= e; y++)
++                        for (; y <= e; y++)
+                         {
+@@ -71,3 +72,4 @@
+                     }
+-                }
++                    x++;
++                } while (x <= lim2);
+             }
+@@ -153 +155,2 @@
+ 
++
+=== gm1649 00587010 MATCH (MATCH kept)
+@@ -5,8 +5,4 @@
+ 
+-static const unsigned int __stl_prime_list[28] = {
+-    53ul, 97ul, 193ul, 389ul, 769ul, 1543ul, 3079ul, 6151ul, 12289ul, 24593ul,
+-    49157ul, 98317ul, 196613ul, 393241ul, 786433ul, 1572869ul, 3145739ul, 6291469ul,
+-    12582917ul, 25165843ul, 50331653ul, 100663319ul, 201326611ul, 402653189ul,
+-    805306457ul, 1610612741ul, 3221225473ul, 4294967291ul
+-};
++extern const unsigned int DAT_00a829b0[];
++#define __stl_prime_list DAT_00a829b0
+ 
+@@ -15,5 +11,7 @@
+     {
+-        unsigned int h = 0;
+-        for (unsigned int i = 0; i < s.size(); ++i)
+-            h = 5 * h + s[i];
++        unsigned long h = 0;
++        const char *p = s.data();
++        unsigned int n = s.size();
++        for (unsigned int i = 0; i < n; ++i)
++            h = 5 * h + p[i];
+         return h;
+@@ -30,3 +28,3 @@
+     char _M_functors[3];
+-    std::vector<void *> _M_buckets;
++    std::vector<Node *> _M_buckets;
+     unsigned int _M_num_elements;
+@@ -38,3 +36,3 @@
+         const unsigned int *pos = std::__lower_bound(first, last, n, std::__less((unsigned int *)0), (ptrdiff_t *)0);
+-        return (pos == last ? *(last - 1) : *pos);
++        return (pos == last ? 4294967291ul : *pos);
+     }
+@@ -54,3 +52,3 @@
+         if (__n > __old_n) {
+-            std::vector<void *> __tmp(__n, (void *)0, _M_buckets.get_allocator());
++            std::vector<Node *> __tmp(__n, (Node *)0, _M_buckets.get_allocator());
+             for (unsigned int __bucket = 0; __bucket < __old_n; ++__bucket) {
+@@ -72 +70,2 @@
+ 
++
+=== gm1649 00698490 MATCH (MATCH kept)
+@@ -14,3 +14,3 @@
+ struct IP_490 { virtual int QI(u32, void**); V4 V1 virtual IQ_490* Get6(); };
+-struct Trio_490 { int a, b, c; };
++struct Trio_490 { float a, b, c; };
+ struct IA_490 { V1 V1 V1 virtual IP_490* Get3(); virtual u32 Get4(); V1 V1 V1 virtual void Put(Trio_490*, u32); };
+@@ -64,8 +64,7 @@
+                 Trio_490 t;
+-                *W_addr(t.a) = 0;
+-                t.b = 0;
++                t.a = 0.0f;
++                t.b = 0.0f;
++                t.c = 0.0f;
+                 a_61 = r->Get()->Get();
+-                Trio_490 t_s1;
+-                a->Put(&t_s1, a_61);
+-                t_s1.c = 0;
++                a->Put(&t, a_61);
+             }
+@@ -84 +83,2 @@
+ 
++
+=== gm1649 006A68E0 MATCH (MATCH kept)
+@@ -53,3 +53,7 @@
+ {
+-    if (type == 0x1010 || type == 0x1020 || type == 0x1030)
++    switch (type)
++    {
++    case 0x1010:
++    case 0x1020:
++    case 0x1030:
+     {
+@@ -102,2 +106,3 @@
+     }
++    }
+ }
+@@ -105 +110,2 @@
+ 
++
+=== gm1649 006B1AB0 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 006B1AB0
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -94,3 +95,3 @@
+ struct B1 { V1(b0) V1(b1) virtual void Release(); virtual W *Get(); };
+-struct B2 { V1(c0) V1(c1) virtual void Release(); virtual int Mk(int a, int b); };
++struct B2 { V1(c0) V1(c1) virtual void Release(); virtual int Mk(); };
+ struct U { virtual bool Qi(unsigned id, B1 **out); V1(u1) virtual void Release(); };
+@@ -98,3 +99,3 @@
+ struct L { Nd *h; void Dtor_00413e60(); };
+-struct Q { V16(qa) V4(qb) V1(qc) virtual void Take(int x); V16(qd) V1(qe0) V1(qe1) V1(qe2) virtual bool Find(L *l, int *a, int *b, unsigned id, int n); };
++struct Q { V16(qa) V4(qb) V1(qc) virtual void Take(int x, int a, int b); V16(qd) V1(qe0) V1(qe1) V1(qe2) virtual bool Find(L *l, int *a, int *b, unsigned id, int n); };
+ struct G { V16(ga) V1(gb) V1(gc) virtual float H(float x, float z, int k); };
+@@ -123,5 +124,4 @@
+     {
+-        Nd *head;
+-        Nd *e = head->next;
+-        if (e != head)
++        Nd *e = l.h->next;
++        if (e != l.h)
+         {
+@@ -143,3 +143,3 @@
+                     {
+-                        q->Take(((B2 *)o)->Mk(1, 0));
++                        q->Take(((B2 *)o)->Mk(), 1, 0);
+                     }
+@@ -154,5 +154,4 @@
+             }
+-            while (e != head);
++            while (e != l.h);
+         }
+-        head = l.h;
+         l.Dtor_00413e60();
+@@ -166 +165,2 @@
+ 
++
+=== gm1649 006E9980 near (near strict 8 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -135 +135,2 @@
+ 
++
+=== gm1649 00700200 near (near strict 4 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -159 +159,2 @@
+ 
++
+=== gm1650 0042F5D0 MATCH (MATCH kept)
+@@ -55,7 +55,7 @@
+     {
+-        Ref8** c_59 = pv->b;
+-        Ref8* p = c_59[i];
++        Ref8** c_59 = &pv->b[i];
++        Ref8* p = *c_59;
+         if (p)
+         {
+-            c_59[i] = 0;
++            *c_59 = 0;
+             p->Release();
+@@ -67 +67,2 @@
+ 
++
+=== gm1650 0049E4D0 MATCH (MATCH kept)
+@@ -11,6 +11,6 @@
+ struct ILock { V1 virtual void Lock(); virtual void Unlock(); };
+-struct Guard {
++struct Guard { int _pad0;
+     ILock* p;
+     __forceinline Guard(ILock* l) : p(l) { p->Lock(); }
+-    __forceinline ~Guard() { p->Unlock(); } int _pad_prm[1]; };
++    __forceinline ~Guard() { p->Unlock(); } };
+ struct Node { Node* next; Node* prev; uint data; };
+@@ -60 +60,2 @@
+ 
++
+=== gm1650 004E8AD0 near (near strict 12 rel 0.06 shape 0.06 (near rel<=.15, )
+@@ -54 +54,2 @@
+ 
++
+=== gm1650 004F0C20 near (near strict 4 rel 0.02 shape 0.02 (near rel<=.15, d)
+@@ -62 +62,2 @@
+ 
++
+=== gm1650 00533410 MATCH (MATCH kept)
+@@ -148,2 +148,3 @@
+ struct V3 { float x, y, z; };
++struct V3c : V3 { __forceinline V3c(const float &a, const float &b, const float &c) { x = a; y = b; z = c; } };
+ struct X { V1 V1 virtual void f8(); V4 V4 V4 V1 virtual int f40(); };
+@@ -158,3 +159,3 @@
+ extern Sim *DAT_00b43cec;
+-extern int DAT_00b22818;
++extern float DAT_00b22818;
+ extern Al *DAT_00b207e4;
+@@ -188,8 +189,4 @@
+     *b = 0;
+-    V3 pos;
++    V3c pos(DAT_00b22818, DAT_00b22818, DAT_00b22818);
+     LS list;
+-    int g = DAT_00b22818;
+-    *(int *)&pos.x = g;
+-    *(int *)&pos.y = g;
+-    *(int *)&pos.z = g;
+     list.head = 0;
+@@ -212,11 +209,10 @@
+     float r = f304();
+-    V3 pos_s1;
+-    f1c(&pos_s1);
++    f1c(&pos);
+     V3 mn, mx;
+-    mn.x = pos_s1.x - r;
++    mn.x = pos.x - r;
+     *(int *)&mn.y = 0xff7fffff;
+     *(int *)&mx.y = 0x7f7fffff;
+-    mn.z = pos_s1.z - r;
+-    mx.x = pos_s1.x + r;
+-    mx.z = pos_s1.z + r;
++    mn.z = pos.z - r;
++    mx.x = pos.x + r;
++    mx.z = pos.z + r;
+     Mgr *m = DAT_00b43cec->f88();
+@@ -245 +241,2 @@
+ 
++
+=== gm1650 00694650 near (near strict 10 rel 0.03 shape 0.02 (near rel<=.15, )
+@@ -144,3 +144,3 @@
+ int FUN_0090cf63(void*);
+-struct Pt { int x, y; };
++struct Pt { float x, y; };
+ struct PVec { Pt* b; Pt* e; Pt* c; void Aux(Pt*, Pt*, char*, int, int); };
+@@ -306,3 +306,3 @@
+                                         {
+-                                            pt.x = 0x437f0000;
++                                            pt.x = 255.0f; pt.y = 10.0f;
+                                             {
+@@ -320,4 +320,4 @@
+                                                                 {
+-                                                                    e->x = 0x437f0000;
+-                                                                    e->y = 0x41200000;
++                                                                    e->x = 255.0f;
++                                                                    e->y = 10.0f;
+                                                                     {
+@@ -339,3 +339,2 @@
+                                             }
+-                                            pt.y = 0x41200000;
+                                         }
+@@ -362 +361,2 @@
+ 
++
+=== gm1650 00701A60 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 00701A60
+ #define D4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
+@@ -25,9 +26,9 @@
+     GETALLOC
+-    lst.h = (Node *)DAT_00b207e4->Alloc(0xc);
+-    lst.h->next = lst.h;
+-    lst.h->prev = lst.h;
+-    LList lst_s1;
+-    Fn_00701190(a1, &lst_s1, a2);
+-    Node *n = lst_s1.h->next;
+-    if (n != lst_s1.h)
++    Node *hn = (Node *)DAT_00b207e4->Alloc(0xc);
++    hn->next = hn;
++    hn->prev = hn;
++    lst.h = hn;
++    Fn_00701190(a1, &lst, a2);
++    Node *n = lst.h->next;
++    if (n != lst.h)
+     {
+@@ -53,7 +54,7 @@
+         }
+-        while (n != lst_s1.h);
++        while (n != lst.h);
+     }
+-    DAT_00b43d0c->V48(&lst_s1);
+-    lst_s1.F00413e60();
+-    Node * c_127 = lst_s1.h;
++    DAT_00b43d0c->V48(&lst);
++    lst.F00413e60();
++    Node * c_127 = lst.h;
+     GETALLOC
+@@ -63 +64,2 @@
+ 
++
+=== gm1650 00795E50 MATCH (MATCH kept)
+@@ -163,3 +163,3 @@
+ template <class T> struct W_prmw { T v; W_prmw() {} W_prmw(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw &operator=(T x) { v = x; return *this; } };
+-struct StrVec { char* b; char* e; char* c; int al; void FUN_004089b0(StrVec*, int, int, char*); int _pad_prm[2]; };
++struct StrVec { char* b; char* e; char* c; int al; void FUN_004089b0(StrVec*, int, int, char*); };
+ struct SV3 { char* b; char* e; char* c; };
+@@ -188,4 +188,4 @@
+     char tag;
+-    StrVec prefix;
+-    Str s;
++    struct LL_00795E50 { Str s; StrVec prefix; } L;
++    Str &s = L.s; StrVec &prefix = L.prefix;
+     {
+@@ -211,4 +211,4 @@
+                         (s.v).e = 0;
++                        s.v.c = 0;
+                         char* mem = FUN_0090cf54(8);
+-                        s.v.c = 0;
+                         s.v.c = mem + 8;
+@@ -232,5 +232,3 @@
+                             case 1:
+-                            Str c_71 = s;
+-                            Str c_250 = c_71;
+-                            FUN_0090f574(&s, "%c_250%c_250 %03d_%03d.bmp", m17c, prefix.b, m1c0, base + i);
++                            FUN_0090f574(&s, "%s%s %03d_%03d.bmp", m17c, prefix.b, m1c0, base + i);
+                             break;
+@@ -239,6 +237,4 @@
+                         {
+-                            Str c_139 = s;
+                             FUN_0091a1a6(&s);
+                         }
+-                        Str c_195 = s;
+                         ok = img->Save(&s, bmp, 100);
+@@ -280 +276,2 @@
+ 
++
+=== gm1650 007B8C70 near (near strict 4 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -30,4 +30,31 @@
+     *m = 0;
++    p->vt = &PTR_FUN_00a80810;
++    p->m = 0;
++}
++__forceinline void AlbInitA(AlbStr* p)
++{
++    p->s.b = 0;
++    p->s.e = 0;
++    p->s.c = 0;
++    char* m = FUN_0090cf54(8);
++    p->s.b = m;
++    p->s.e = m;
++    p->s.c = m + 8;
++    *m = 0;
+     p->m = 0;
+     p->vt = &PTR_FUN_00a80810;
++}
++__forceinline void AlbInitB(AlbStr* p)
++{
++    p->s.b = 0;
++    p->s.e = 0;
++    p->s.c = 0;
++    char* m = FUN_0090cf54(8);
++    char* end = &m[8];
++    p->s.b = m;
++    p->s.e = m;
++    p->s.c = end;
++    *m = 0;
++    p->vt = &PTR_FUN_00a80810;
++    p->m = 0;
+ }
+@@ -78,3 +105,3 @@
+         m3e = 0;
+-        AlbInit(&m40);
++        AlbInitA(&m40);
+         m54 = 0;
+@@ -100,3 +127,3 @@
+             AlbStr* a_46 = &m8c;
+-            AlbInit(a_46);
++            AlbInitB(a_46);
+         }
+@@ -127 +154,2 @@
+ 
++
+=== gm1651 0048E900 MATCH (MATCH kept)
+@@ -464,2 +464,3 @@
+ int __fastcall FUN_00496790_(void *);
++struct Q48 { void *vt; int x; char b; };
+ inline void Asg48(V0 *&d, V0 *s) { d = s; if (d) d->s1(); }
+@@ -503,9 +504,7 @@
+     *(int *)(param_1 + 0x10) = c->s94() - 1;
+-    V0 *q = (V0 *)(param_1 + 0x60);
+-    int r = q->s11();
+-    if (r == 0)
++    if (((V0 *)(param_1 + 0x60))->s11() == 0)
+     {
+         *(char *)(param_1 + 0x68) = 0;
+-        VC2(q,2,FUN_0048e8f0,param_1);
+-        VC1(q,10,3);
++        VC2(param_1 + 0x60,2,FUN_0048e8f0,param_1);
++        VC1(param_1 + 0x60,10,3);
+     }
+@@ -525 +524,2 @@
+ 
++
+=== gm1651 00491040 MATCH (MATCH kept)
+@@ -18,3 +18,3 @@
+     void FUN_005d5360(int, int);
+-    void FUN_005d53b0(int, int);
++    void FUN_005d53b0(float, float);
+     void FUN_005d5a60(float *);
+@@ -34,7 +34,8 @@
+     {
+-        int w = 0x41800000;
++
+         Ps *ps = o->f18();
++        float w = 16.0f;
+         int t1 = 0;
+         int t2 = 0;
+-        int h = 0x41800000;
++        float h = 16.0f;
+         int z = 0;
+@@ -62,17 +63,14 @@
+         }
+-        float mn[3];
+-        {
+-            float mx[3];
+-            mn[0] = 1.0f;
+-            mn[1] = 1.0f;
+-            mn[2] = 1.0f;
+-            mx[0] = 0.0f;
+-            mx[1] = 0.0f;
+-            mx[2] = 0.0;
+-            m->vb()->f4();
+-            m->FUN_005d5360(t1, t2);
+-            m->FUN_005d53b0(w, h);
+-            o->f28(mn, mx);
+-            mx[1] = mx[1] + 0.2f;
+-        }
++        float mn[6];
++        mn[0] = 1.0f;
++        mn[1] = 1.0f;
++        mn[2] = 1.0f;
++        mn[3] = 0.0f;
++        mn[4] = 0.0f;
++        mn[5] = 0.0;
++        m->vb()->f4();
++        m->FUN_005d5360(t1, t2);
++        m->FUN_005d53b0(w, h);
++        o->f28(mn, mn + 3);
++        mn[4] = mn[4] + 0.2f;
+         m->FUN_005d5a60(mn);
+@@ -89 +87,2 @@
+ 
++
+=== gm1651 00576150 near (near strict 2 rel 0.02 shape 0.02 (near rel<=.15, d)
+@@ -26,5 +26,5 @@
+     W_prmw<bool> active;
+-    int a14, a18, a1c, a20;
++    W_prmw<int> a14, a18, a1c, a20;
+     W_prmw<float> rate;
+-    float minA, minB;
++    W_prmw<float> minA, minB;
+     int pad30[2];
+@@ -55 +55,2 @@
+ 
++
+=== gm1651 00684280 MATCH (MATCH kept)
+@@ -179,6 +179,4 @@
+     T* self = this;
+-    {
+-        Var out;
+-        out.FUN_009166d4();
+-    }
++    Var out_s1;
++    out_s1.FUN_009166d4();
+     int* o = (int*)FUN_005e55e0(0x12c);
+@@ -198,11 +196,10 @@
+     ((Dlg*)o)->AddRef();
+-    {
+-        Var v;
+-        v.FUN_009166d4();
+-        v.FUN_00915014(0, 3);
+-        v.d[0] = AT(int, 0xfc);
+-        v.d[1] = AT(int, 0xf8);
+-        v.d[2] = AT(int, 0x100);
+-    }
++    char ok;
++    {
+     Var v_s1;
++    v_s1.FUN_009166d4();
++    v_s1.FUN_00915014(0, 3);
++    v_s1.d[0] = AT(int, 0xfc);
++    v_s1.d[1] = AT(int, 0xf8);
++    v_s1.d[2] = AT(int, 0x100);
+     ((Dlg*)o)->SetV(&v_s1);
+@@ -216,5 +213,4 @@
+         int added = ((Par*)((char*)this + 8))->GetH()->Add(win);
+-        char ok = added == 0;
++        ok = added == 0;
+         {
+-            Var out_s1;
+             ((Dlg*)o)->Exec(&out_s1);
+@@ -222,2 +218,6 @@
+             v_s1.FUN_00915eb5();
++        }
++    }
++    }
++        {
+             if (!ok)
+@@ -243,3 +243,2 @@
+         }
+-    }
+ }
+@@ -247 +246,2 @@
+ 
++
+=== gm1651 0070CFA0 near (near strict 6 rel 0.03 shape 0.00 (near rel<=.15, d)
+@@ -92 +92,2 @@
+ 
++
+=== gm1651 007ABF10 MATCH (MATCH kept)
+@@ -237,5 +237,5 @@
+         {
+-            int aa = *pa;
+-            *(int *)(c + 0xfc) = *pb;
+-            *(int *)(c + 0xf8) = aa;
++            int bb = *pb;
++            *(int *)(c + 0xf8) = *pa;
++            *(int *)(c + 0xfc) = bb;
+         }
+@@ -246 +246,2 @@
+ 
++
+=== gm1651 007B0E60 near (near strict 4 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -38 +38,2 @@
+ 
++
+=== gm1651 007CC290 near (near strict 8 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -13,2 +13,3 @@
+ struct V2_CC2 { float x, y; };
++struct V4_CC2 { float a, b, c, d; };
+ extern float DAT_00b4e268;
+@@ -80,6 +81,7 @@
+     float* q = f90;
+-    fa0[0] = q[0];
+-    fa0[1] = q[1];
+-    fa0[2] = q[2];
+-    fa0[3] = q[3];
++    float* d = fa0;
++    d[0] = f90[0];
++    d[1] = q[1];
++    d[2] = f90[2];
++    d[3] = f90[3];
+     Push(&f38, q);
+@@ -103 +105,2 @@
+ 
++
+=== gm1651 0080CDE0 near (near strict 12 rel 0.03 shape 0.00 (near rel<=.15, )
+@@ -40,7 +40,8 @@
+ {
++    void* st = stream;
+     char r = 0;
+     Iface* out = 0;
+-    if (DAT_00b43ca8->a3(stream, 0xa52160f5, &out, 0, 0))
++    if (DAT_00b43ca8->a3(st, 0xa52160f5, &out, 0, 0))
+     {
+-        a30(stream);
++        a30(st);
+         ((Emb*)&f1c)->a3(out);
+@@ -67,4 +68,3 @@
+         int* pf38 = &f38;
+-        int ver_s1;
+-        FUN_005fd480(pr, 0x10, &ver_s1);
++        FUN_005fd480(pr, 0x10, (int*)&stream);
+         int* c_34 = pf38;
+@@ -95,3 +95,3 @@
+             {
+-                ((Inner*)&f54)->FUN_00408a70(tmp.b, tmp.e, &ver_s1);
++                ((Inner*)&f54)->FUN_00408a70(tmp.b, tmp.e, (int*)&stream);
+             }
+@@ -135 +135,2 @@
+ 
++
+=== gm1652 00432F50 near (near strict 8 rel 0.02 shape 0.01 (near rel<=.15, d)
+@@ -77,3 +77,3 @@
+     p->h = 1;
+-    if ((f48 >> 7) & 1)
++    if ((unsigned char)(f48 >> 7) & 1)
+     {
+@@ -83,4 +83,5 @@
+         {
+-            int m = x11c->sub.Mode();
+-            Ctl *a;
++            Sim *sim = x11c;
++            int m = sim->sub.Mode();
++            Ctl *a = x124;
+             switch (m)
+@@ -100,3 +101,2 @@
+             }
+-            a = x124;
+         }
+@@ -185 +185,2 @@
+ 
++
+=== gm1652 0051A7D0 near (near strict 8 rel 0.04 shape 0.00 (near rel<=.15, d)
+=== gm1652 005397C0 near (near strict 4 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -183,2 +183,3 @@
+ struct Tmp_L { char b[0x50]; void Ctor(); };
++struct P2_L { float x, z; };
+ struct X_L { int m0; int m4; int m8; };
+@@ -186,3 +187,3 @@
+ struct Heli_L {
+-    X_L* x; int state; unsigned char flags; char p9[7]; float m10, m14, m18, m1c; char pad20[0x74]; Pos_L* pos;
++    X_L* x; int state; unsigned char flags; char p9[7]; union { struct { float m10, m14; }; P2_L a10; }; union { struct { float m18, m1c; }; P2_L a18; }; char pad20[0x74]; Pos_L* pos;
+     char pad98[0x28]; int mc0; char padc4[0x88]; int m14c; char pad150[0x18]; float m168; int m16c; char pad170[0x44];
+@@ -212,6 +213,6 @@
+         u = m * 120 + h->m1bc;
++        h->m1c8 = (ft - (float)u) / ft;
++        h->m1b4 = 0;
+         h->m14c = 0;
+-        h->m1b4 = 0;
+         h->m1b8 = 0;
+-        h->m1c8 = (ft - (float)u) / ft;
+     }
+@@ -262,3 +263,3 @@
+     Y(h, dt);
+-    *(int*)&h->m18 = *(int*)&h->pos->p.x;
++    *(volatile int*)&h->m18 = *(int*)&h->pos->p.x;
+     h->m1c = (*(Pos_L* volatile*)&h->pos)->p.z;
+@@ -266,4 +267,4 @@
+     {
+-        *(int*)&h->m10 = *(int*)&h->m18;
+-        *(int*)&h->m14 = *(int*)&h->m1c;
++        *(volatile int*)&h->m10 = *(int*)&h->m18;
++        *(int*)&h->m14 = *(volatile int*)&h->m1c;
+     }
+@@ -276 +277,2 @@
+ 
++
+=== gm1652 0054D8D0 near (near strict 8 rel 0.05 shape 0.00 (near rel<=.15, d)
+=== gm1652 005D8BA0 near (near strict 4 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -479 +479,2 @@
+ 
++
+=== gm1652 006F0110 near (near strict 2 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -589,2 +589,3 @@
+ }
++struct S84 { int a, b; void FUN_00465990(int, int); };
+ #pragma code_seg(".text$006F0110")
+@@ -683,7 +684,7 @@
+                                 {
+-                                    piVar3 = (int *)*piVar4;
+-                                    piVar4 = piVar3;
+-                                    FUN_0090cf63(piVar4);
++                                    piVar3 = piVar4;
++                                    piVar4 = (int *)*piVar4;
++                                    FUN_0090cf63(piVar3);
+                                 }
+-                                while (!(piVar3 == (int *)*(int *)(param_1 + 0x298)));
++                                while (!(piVar4 == *(int **)(param_1 + 0x298)));
+                             }
+@@ -703,3 +704,2 @@
+                         *(uint **)(param_1 + 0x2a0) = Cpy_6f0110(*(uint **)(param_1 + 0x2a0), *(uint **)(param_1 + 0x2a0), *(uint **)(param_1 + 0x29c));
+-                        param_1 = (int)(param_1);
+                         *(undefined4 *)(param_1 + 0x2b8) = 0;
+@@ -737,4 +737,7 @@
+                         }
++                        {
++                            S84 *v = (S84 *)(param_1 + 0x84);
++                            v->FUN_00465990(v->a, v->b);
++                        }
+                         return 1;
+-                        FUN_00465990(*(undefined4 *)(param_1 + 0x84),*(undefined4 *)(param_1 + 0x88));
+                     }
+@@ -751 +754,2 @@
+ 
++
+=== gm1652 0073AF80 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -49,5 +49,2 @@
+     *W_addr(dc.a) = pos->a;
+-    dc.b = pos->b;
+-    dc.c = c;
+-    dc.d = d;
+     dc.r = 1.0f;
+@@ -57,2 +54,5 @@
+     dc.f = 0;
++    dc.b = pos->b;
++    dc.c = c;
++    dc.d = d;
+     {
+@@ -124 +124,2 @@
+ 
++
+=== gm1652 0073B8A0 draft (draft strict 38 rel 0.18 shape 0.02 (near rel<=.15,)
+=== gm1652 007D2D20 near (near strict 13 rel 0.05 shape 0.02 (near rel<=.15, )
+=== gm1653 00483B20 near (near strict 15 rel 0.07 shape 0.02 (near rel<=.15, )
+=== gm1653 0048F380 near (near strict 5 rel 0.03 shape 0.02 (near rel<=.15, d)
+@@ -16,114 +16,50 @@
+ #pragma code_seg(".text$0048F380")
++struct SB_48F { u32 cap; Unk_48F** heap; Unk_48F* buf[10]; };
+ bool Src_48F::Fn()
+ {
+-    Unk_48F **c_563;
+-    Unk_48F **heap;
+-    Unk_48F **c_213;
++    bool changed;
++    u32 n = Count();
++    changed = false;
++    if (n != 0)
+     {
+-        bool changed;
+-        Unk_48F *local[10];
++        SB_48F sb;
++        sb.heap = 0;
++        sb.cap = n;
++        Unk_48F** data;
++        if (n < 10)
++            data = sb.buf;
++        else
+         {
+-            void **a_463;
++            sb.heap = (Unk_48F**)New_48F(n * 4);
++            data = sb.heap;
++        }
++        GetAll(data, &n);
++        for (u32 i = 0; i < n; i++)
++        {
++            List_48F* l = 0;
++            if (data[i]->QI(0x26a68448, (void**)&l))
+             {
+-                u32 n = Count();
++                u32 m = l->Count();
++                for (u32 j = 0; j < m; j++)
+                 {
+-                    Unk_48F **data;
++                    Item_48F* it = l->Get(j);
++                    if (it->lvl > 1)
+                     {
+-                        changed = false;
+-                        if (n != 0)
++                        it->lvl = 1;
++                        if (it->tex != 0)
+                         {
+-                            {
+-                                {
+-                                    u32 cap;
+-                                    cap = n;
+-                                    {
+-                                        if (n < 10)
+-                                        {
+-                                            data = local;
+-                                        }
+-                                        else
+-                                        {
+-                                            heap = (Unk_48F**)New_48F(n * 4);
+-                                            c_213 = heap;
+-                                            Unk_48F** c_382 = data;
+... (92 more)
+=== gm1653 004BFF30 MATCH (MATCH kept)
+@@ -2,3 +2,3 @@
+ #include <vector>
+-struct R1547_5A46_s004BFF30 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void AddRef(); virtual void Release(); };
++struct R1547_5A46_s004BFF30 { virtual void s0(); virtual void AddRef(); virtual void Release(); };
+ struct E1547_5A46_s004BFF30 {
+@@ -24 +24,2 @@
+ 
++
+=== gm1653 004E1C20 MATCH (MATCH kept)
+@@ -61,4 +61,4 @@
+     std::vector<E4_4E1C20 *> v28; int f34, f38, f3c; char p40[0xd0];
+-    W_prmw<float> f110; W_prmw<int> f114; W_prmw<int> f118; RC2_4E1C20 curve;
+-    int f12c, f130, f134; std::list<int> f138; float f13c, f140; int f144, f148, f14c;
++    struct G_ { float a, b; int c; __forceinline G_() : a(1.0f), b(1.0f), c(0x25) {} } f110; RC2_4E1C20 curve;
++    int f12c, f130, f134; std::list<int> f138; float f13c, f140; std::vector<int> f144;
+     Audio_4E1C20();
+@@ -67,5 +67,5 @@
+ #pragma code_seg(".text$004E1C20")
+-Audio_4E1C20::Audio_4E1C20() : cRZSystemService(0xac1fae31, 0x80000000), f34(0), f38(0), f3c(0), f110(1.0f), f114(1.0f), f118(0x25), f12c(0), f130(0), f134(0), f13c(1.0f), f140(1.0f), f144(0), f148(0)
++Audio_4E1C20::Audio_4E1C20() : cRZSystemService(0xac1fae31, 0x80000000), f34(0), f38(0), f3c(0), f12c(0), f130(0), f134(0), f13c(1.0f), f140(1.0f)
+ {
+-    f14c = 0;
++
+     v28 = std::vector<E4_4E1C20 *>(21);
+@@ -74 +74,2 @@
+ 
++
+=== gm1653 005E17C0 near (near strict 6 rel 0.03 shape 0.00 (near rel<=.15, d)
+@@ -56,3 +56,3 @@
+     int f68, f6c, f70, f74;
+-    unsigned char c78;
++    signed char c78;
+     float f7c, f80;
+@@ -69,14 +69,4 @@
+ #pragma code_seg(".text$005E17C0")
+-D_005E17C0::D_005E17C0()
++D_005E17C0::D_005E17C0() : c64(0xff), c65(0xff), f68(0), f6c(0), f70(0), f74(0), f98(0), c78(-1), f7c(16.0f), f80(0.0625f)
+ {
+-    c64 = 0xff;
+-    c65 = 0xff;
+-    f68 = 0;
+-    f6c = 0;
+-    f70 = 0;
+-    f74 = 0;
+-    f98 = 0;
+-    c78 = 0xff;
+-    f7c = 16.0f;
+-    f80 = 0.0625f;
+     f9c = 0;
+@@ -88 +78,2 @@
+ 
++
+=== gm1653 006460F0 near (near strict 6 rel 0.03 shape 0.01 (near rel<=.15, d)
+@@ -106 +106,2 @@
+ 
++
+=== gm1653 0067AAF0 MATCH (MATCH kept)
+@@ -499,36 +499,19 @@
+ {
++    for (; table->name; table++)
+     {
+-        for (table = table; table->name; table++)
++        if (Eq14(n, table->name))
++            return table->value;
++    }
++    if (table2)
++    {
++        for (; table2->name; table2++)
+         {
+-            if (Eq14(n, table->name))
+-            {
+-                goto found;
+-            }
++            if (Eq14(n, table2->name))
++                return table2->value;
+         }
+     }
+-    {
+-        Ent14* c_162 = table2;
+-        if (c_162)
+-        {
+-            while (table->name)
+-            {
+-                if (Eq14(n, ((table->name))))
+-                {
+-                    goto found;
+-                }
+-                ++table;
+-            }
+-            table = c_162;
+-        }
+-    }
+-    {
+-        char buf[28];
+-        {
+-            N14* c_204 = n;
+-            ParseErr14(buf, 4, "Unknown enum '%s'", c_204->Name());
+-        }
+-        Throw14(buf, TI14_b024f4);
+-    }
+-    found:
+-    return table->value;
++    char buf[28];
++    ParseErr14(buf, 4, "Unknown enum '%s'", n->Name());
++    Throw14(buf, TI14_b024f4);
++    return 0;
+ }
+@@ -536 +519,2 @@
+ 
++
+=== gm1653 00717D30 draft (draft strict 43 rel 0.35 shape 0.04 (near rel<=.15,)
+=== gm1653 0080A5B0 MATCH (MATCH kept)
+@@ -54,3 +54,4 @@
+ struct B24_80A { virtual void e0(); };
+-struct HM_80A { int f0; int a, b, c, d; void Init(unsigned n); __forceinline HM_80A() { a = 0; b = 0; c = 0; d = 0; Init(0x64); } };
++struct V_80A { int a, b, c; __forceinline V_80A() : a(0), b(0), c(0) {} };
++struct HM_80A { int f0; V_80A v; int d; void Init(unsigned n); __forceinline HM_80A(unsigned n = 0x64) : d(0) { Init(n); } };
+ struct Nd_80A { Nd_80A* next; Nd_80A* prev; int v; };
+@@ -77 +78,2 @@
+ 
++
+=== gm1654 00434520 near (near strict 8 rel 0.05 shape 0.00 (near rel<=.15, d)
+=== gm1654 0053BAA0 MATCH (MATCH kept)
+@@ -214,2 +214,6 @@
+     }
++    V3_7 old;
++    old.x = pos.x;
++    old.y = pos.y;
++    old.z = pos.z;
+     Occ7* o = GetX();
+@@ -221,8 +225,6 @@
+     m100(1, 1);
+-    {
+-        V3_7 old;
+-        float dx = pos.x - old.x;
+-        speed = (float)((float)sqrt((pos.z - old.z) * (pos.z - old.z) + (pos.y - old.y) * (pos.y - old.y) + dx * dx) / dt);
+-        old = pos;
+-    }
++    float dx = pos.x - old.x;
++    float dy = pos.y - old.y;
++    float dz = pos.z - old.z;
++    speed = (float)((float)sqrt(dz * dz + dy * dy + dx * dx) / dt);
+     if (o)
+@@ -235 +237,2 @@
+ 
++
+=== gm1654 005A16B0 near (near strict 6 rel 0.04 shape 0.00 (near rel<=.15, d)
+@@ -52 +52,2 @@
+ 
++
+=== gm1654 005A4940 MATCH (MATCH kept)
+@@ -2,3 +2,3 @@
+ #include <vector>
+-struct R1547_5A46_s005A4940 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void AddRef(); virtual void Release(); };
++struct R1547_5A46_s005A4940 { virtual void s0(); virtual void Release(); virtual void AddRef(); };
+ struct E1547_5A46_s005A4940 {
+@@ -24 +24,2 @@
+ 
++
+=== gm1654 006383A0 near (near strict 26 rel 0.13 shape 0.00 (near rel<=.15, )
+=== gm1654 00696A50 near (near strict 6 rel 0.03 shape 0.03 (near rel<=.15, d)
+@@ -608 +608,2 @@
+ 
++
+=== gm1654 006CE2E0 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 006CE2E0
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -119,3 +120,3 @@
+ };
+-struct G291S { int a, b; void *Get_0091297E(); int _pad_prm[1]; };
++struct G291S { int a, b; void *Get_0091297E(); };
+ struct G291T { int a, b; void Init_00913177(); void Done_009128BF(); };
+@@ -127,4 +128,3 @@
+ {
+-    G291T t;
+-    G291S s;
++    struct { G291T t; G291S s; } L;
+     f34 = r->V28();
+@@ -138,14 +138,14 @@
+     f48 = r->V50();
+-    t.Init_00913177();
+-    r->S60(&s);
+-    w58.Set_009B2C1C(s.Get_0091297E());
+-    r->S68(&s);
+-    w60.Set_009B2C1C(s.Get_0091297E());
+-    r->S70(&s);
+-    w68.Set_009B2C1C(s.Get_0091297E());
+-    r->S78(&s);
+-    w70.Set_009B2C1C(s.Get_0091297E());
++    L.t.Init_00913177();
++    r->S60(&L.s);
++    w58.Set_009B2C1C(L.s.Get_0091297E());
++    r->S68(&L.s);
++    w60.Set_009B2C1C(L.s.Get_0091297E());
++    r->S70(&L.s);
++    w68.Set_009B2C1C(L.s.Get_0091297E());
++    r->S78(&L.s);
++    w70.Set_009B2C1C(L.s.Get_0091297E());
+     r->G1(&f24, &f28);
+     r->G2(&f2c, &f30);
+-    t.Done_009128BF();
++    L.t.Done_009128BF();
+ }
+@@ -153 +153,2 @@
+ 
++
+=== gm1654 00797430 near (near strict 16 rel 0.10 shape 0.01 (near rel<=.15, )
+=== gm1654 007B3C10 MATCH (MATCH kept)
+@@ -35,4 +35,5 @@
+     objs.clear();
++    std::vector<Slot7>::iterator s = pool->slots.begin();
+     std::vector<Slot7>::iterator se = pool->slots.end();
+-    for (std::vector<Slot7>::iterator s = pool->slots.begin(); s != se; ++s)
++    for (; s != se; ++s)
+     {
+@@ -54 +55,2 @@
+ #pragma code_seg()
++
+=== gm1655 00497F60 MATCH (MATCH keep says: WRONG 00408420      ??$_M_range_in)
+@@ -90,3 +90,8 @@
+     if (m20 == idx)
+-        SetCurrent(m20 == regions.size() - 1 ? m20 - 1 : m20 + 1);
++    {
++        if (m20 == regions.size() - 1)
++            SetCurrent(m20 - 1);
++        else
++            SetCurrent(m20 + 1);
++    }
+     FUN_0091bf93(RZS2(DAT_00b2170c + regions[idx]->Info()->Name()), false);
+@@ -100 +105,2 @@
+ 
++
+=== gm1655 004BAD30 near (near strict 6 rel 0.03 shape 0.02 (near rel<=.15, d)
+@@ -235 +235,2 @@
+ 
++
+=== gm1655 004F6050 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -36,5 +36,5 @@
+         Item_6050 *p = new Item_6050;
+-        count++;
+         *p = *it;
+         items.push_back(p);
++        count++;
+         m48 = m38;
+@@ -42,2 +42,3 @@
+         int m48_ip58 = m48 / 1024;
++        m48 = m48_ip58;
+         Notify(p->d, p, p->e, m48_ip58);
+@@ -48 +49,2 @@
+ 
++
+=== gm1655 005704D0 near (near strict 18 rel 0.07 shape 0.01 (near rel<=.15, )
+=== gm1655 006196A0 near (near strict 14 rel 0.08 shape 0.01 (near rel<=.15, )
+=== gm1655 006597E0 near (near strict 28 rel 0.12 shape 0.03 (near rel<=.15, )
+=== gm1655 00760480 near (near strict 26 rel 0.11 shape 0.02 (near rel<=.15, )
+=== gm1655 007641F0 near (near strict 7 rel 0.03 shape 0.01 (near rel<=.15, d)
+@@ -61 +61,2 @@
+ 
++
+=== gm1655 0081FA60 MATCH (MATCH kept)
+@@ -7,6 +7,6 @@
+     char pad[8]; unsigned sock;
+-    int F(unsigned ms, unsigned flags);
++    int F(unsigned flags, unsigned ms);
+ };
+ #pragma code_seg(".text$0081FA60")
+-int G235_0081FA60::F(unsigned ms, unsigned flags)
++int G235_0081FA60::F(unsigned flags, unsigned ms)
+ {
+@@ -22,3 +22,2 @@
+     }
+-    flags &= 2;
+     rd.count = 0;
+@@ -29,5 +28,4 @@
+     }
+-    G235FD_0081FA60 c_299 = rd;
+     wr.count = 0;
+-    if (flags)
++    if (flags & 2)
+     {
+@@ -36,3 +34,3 @@
+     }
+-    if (G235_select_00823F24(0, ((flags & 1) ? &rd : 0), flags ? &wr : 0, 0, p) == -1)
++    if (G235_select_00823F24(0, ((flags & 1) ? &rd : 0), (flags & 2) ? &wr : 0, 0, p) == -1)
+     {
+@@ -56 +54,2 @@
+ 
++
+=== gm1656 00467530 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -47,3 +47,3 @@
+         Xf876 xf;
+-        xf.t[2] = z;
++        xf.t[0] = x;
+         xf.m[0] = 1.0f;
+@@ -59,3 +59,3 @@
+         xf.s = 1.0f;
+-        xf.t[0] = x;
++        xf.t[2] = z;
+         xf.b = 1;
+@@ -86 +86,2 @@
+ 
++
+=== gm1656 0049F240 near (near strict 8 rel 0.03 shape 0.01 (near rel<=.15, d)
+@@ -96 +96,2 @@
+ 
++
+=== gm1656 004BAF60 near (near strict 6 rel 0.04 shape 0.00 (near rel<=.15, d)
+@@ -107,3 +107,3 @@
+     float x, y, z;
+-    __forceinline V3() { x = g_b21804; y = g_b21804; z = g_b21804; }
++    __forceinline V3() : x(g_b21804), y(g_b21804), z(g_b21804) {}
+ };
+@@ -122,3 +122,3 @@
+     V3 v;
+-    bool b38, b39;
++    Flag b38, b39;
+     M3 m;
+@@ -126,3 +126,3 @@
+     float s;
+-    __forceinline Xf() : b38(false), b39(false)
++    __forceinline Xf()
+     {
+@@ -131,3 +131,3 @@
+         t.x = 0; t.y = 0; t.z = 0;
+-        b39 = false; b38 = false;
++        b39.b = false; b38.b = false;
+     }
+@@ -161 +161,2 @@
+ 
++
+=== gm1656 005066B0 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 005066B0
+ typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+@@ -316,3 +317,3 @@
+ undefined4 __fastcall FUN_00506600(int *param_1);
+-undefined4 __fastcall FUN_005066b0(int *param_1);
++bool __fastcall FUN_005066b0(int *param_1);
+ unsigned  FUN_00506850(...);
+@@ -415,92 +416,60 @@
+ #pragma code_seg(".text$005066B0")
+-undefined4 __fastcall FUN_005066b0(int *param_1)
++bool __fastcall FUN_005066b0(int *param_1)
+ {
+-    undefined3 extraout_var;
+     int *piVar2;
+-    undefined3 uVar3;
+-    int *c_17;
+-    int *c_150;
++    if ((char)param_1[0xd] == '\0')
+     {
+-        if ((char)param_1[0xd] == '\0')
+-        {
+-            int *c_30;
+-            int *piVar1;
+-            {
+-                *(undefined1 *)(param_1 + 0xd) = 1;
+-                VC0(param_1,39);
+-                piVar2 = (int *)(DAT_00b43ccc);
+-                if ((int)(DAT_00b43ccc) != (int)((int *)0x0))
+-                {
+-                    piVar1 = param_1 + 3;
+-                    undefined c_370 = DAT_00b43ccc;
+-                    VC2(piVar2,5,piVar1,0xa6b79612);
+-                    VC2(*(uint**)&DAT_00b43ccc,5,piVar1,0xa6b79602);
+-                    VC2(piVar2,5,piVar1,0x6cdb65a);
+-                    VC2(piVar2,5,piVar1,0x26d31ec1);
+-                    VC2(piVar2,5,piVar1,0x26d31ec2);
+-                    VC2(piVar2,5,piVar1,0x99ef1142);
+-                    {
+-                        int * c_79 = piVar2;
+-                        VC2(c_79,5,piVar1,0x2977ae2f);
+-                        VC2(c_79,5,piVar1,0x4a7fb807);
+-                        VC2(c_79,5,piVar1,0x99ef1143);
+-                        VC2(c_79,5,piVar1,0xea298d50);
+-                        VC2(c_79,5,piVar1,0xc9f775bb);
+-                        VC2(c_79,5,piVar1,0xcad61e00);
+-                        VC2(c_79,5,piVar1,0xead61e16);
+-                        VC2(c_79,5,piVar1,0xebff18a3);
+-                    }
+-                }
+-                piVar2 = (int *)FUN_00602600();
+-                if (!(piVar2 == (int *)0x0))
+-                {
+-                    VC2(piVar2,5,param_1 + 3,0xff);
+-                }
+-                if ((int)(DAT_00b43cac) != (int)((int *)0x0))
+-                {
+-                    VC2(*(uint**)&DAT_00b43cac,5,param_1 + 1,0);
+-                }
+-                if (0 == param_1[0x29f])
+... (95 more)
+=== gm1656 00530AF0 near (near strict 12 rel 0.05 shape 0.00 (near rel<=.15, )
+=== gm1656 0057B640 draft (draft strict 62 rel 0.24 shape 0.00 (near rel<=.15,)
+=== gm1656 0061FD10 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 0061FD10
+ #define D1(n) virtual void n();
+@@ -10,3 +11,3 @@
+ extern W_0061FD10 *DAT_00b43cc4;
+-extern void *VT0_0061FD10, *VT4_0061FD10;
++extern void *VT0_0061FD10[], *VT4_0061FD10[];
+ void *__cdecl Alloc_005E55E0(unsigned n);
+@@ -47,6 +48,9 @@
+                 n->Base_005ea080();
++                n->vt0 = VT0_0061FD10;
++                n->vt4 = VT4_0061FD10;
+                 n->pc = 0x1f4f;
+-                void * c_27 = VT0_0061FD10;
+-                n->vt4 = VT4_0061FD10;
+-                n->vt0 = c_27;
++            }
++            else
++            {
++                n = 0;
+             }
+@@ -73 +77,2 @@
+ 
++
+=== gm1656 0067A250 MATCH (MATCH kept)
+@@ -19,7 +19,7 @@
+     RZ_0067A250_0067A250 msg;
+-    ParseError_0067A250_0067A250(int c, const char *fmt, ...);
++    ParseError_0067A250_0067A250(const char *fmt, ...);
+ };
+ #pragma code_seg(".text$0067A250")
+-ParseError_0067A250_0067A250::ParseError_0067A250_0067A250(int c, const char *fmt, ...)
+-    : code(c)
++ParseError_0067A250_0067A250::ParseError_0067A250_0067A250(const char *fmt, ...)
++    : code(1)
+ {
+@@ -35 +35,2 @@
+ 
++
+=== gm1656 007C27A0 near (near strict 8 rel 0.03 shape 0.03 (near rel<=.15, d)
+@@ -614 +614,2 @@
+ 
++
+=== gm1657 0049CC60 MATCH (MATCH kept)
+@@ -52,5 +52,5 @@
+     {
+-        m[0] = 1.0f; m[1] = 0; m[2] = 0;
+-        m[3] = 0; m[4] = 1.0f; m[5] = 0;
+-        m[6] = 0; m[7] = 0; m[8] = 1.0f;
++        m[0] = 1.0f; m[3] = 0; m[6] = 0;
++        m[1] = 0; m[4] = 1.0f; m[7] = 0;
++        m[2] = 0; m[5] = 0; m[8] = 1.0f;
+         scale = 1.0f;
+@@ -104 +104,2 @@
+ 
++
+=== gm1657 005E4D60 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 005E4D60
+ struct G287_Row { unsigned char* p; int b; unsigned c; };
+@@ -32,4 +33,3 @@
+                     unsigned char c0 = row[x];
+-                    row[x] = (unsigned char)acc;
+-                    int v = c0;
++                    unsigned char v = c0;
+                     acc++;
+@@ -40,2 +40,3 @@
+                     diff |= v ^ acc;
++                    row[x] = (unsigned char)acc;
+                     x--;
+@@ -50,10 +51,10 @@
+             {
+-                int v;
++                unsigned char v;
+                 {
+-                    unsigned char* c_132 = (img->rows[y].p + x);
+-                    unsigned char c0 = *c_132;
+-                    v = c0;
++                unsigned char* c_132 = (img->rows[y].p + x);
++                unsigned char c0 = *c_132;
++                v = c0;
+                 }
+                 acc++;
+-                if (acc < v == 0)
++                if (!(acc < v))
+                 {
+@@ -84 +85,2 @@
+ 
++
+=== gm1657 005EDC60 MATCH (MATCH kept)
+@@ -1,2 +1,3 @@
+ //@@block 005EDC60
++struct V5EDC { float x, y, z; V5EDC& operator=(const V5EDC& o) { x = o.x; y = o.y; z = o.z; return *this; } void operator*=(float f) { x *= f; y *= f; z *= f; } };
+ struct Pt5EDC { float x, y, z, a, b; };
+@@ -6,5 +7,3 @@
+     char pad0[0x3c];
+-    float x;
+-    float y;
+-    float z;
++    V5EDC p;
+     float x2;
+@@ -15,5 +14,3 @@
+     char padbc[0xc4 - 0xbc];
+-    float sx;
+-    float sy;
+-    float sz;
++    V5EDC s;
+     void Rebuild();
+@@ -27,23 +24,20 @@
+     {
+-        quad[0].y = y + 0.1f;
+-        quad[1].y = y + 0.1f;
+-        quad[2].y = y + 0.1f;
+-        quad[3].y = y + 0.1f;
+-        quad[0].x = x;
+-        quad[0].z = z;
++        quad[0].y = p.y + 0.1f;
++        quad[1].y = p.y + 0.1f;
++        quad[2].y = p.y + 0.1f;
++        quad[3].y = p.y + 0.1f;
++        quad[0].x = p.x;
++        quad[0].z = p.z;
+         quad[1].x = x2;
+-        quad[1].z = z;
++        quad[1].z = p.z;
+         quad[2].x = x2;
+         quad[2].z = z2;
+-        quad[3].x = x;
++        quad[3].x = p.x;
+         quad[3].z = z2;
+     }
+-    sx = x;
+-    sy = y;
+-    sz = z;
++    s = p;
+     float f = DAT_00b0a8d8 * 0.0625f;
+-    sx = f * sx;
+-    sy = f * sy;
+-    sz = f * sz;
++    s *= f;
+ }
+ #pragma code_seg()
++
+=== gm1657 0064DFC0 near (near strict 14 rel 0.09 shape 0.01 (near rel<=.15, )
+=== gm1657 00687AE0 near (near strict 22 rel 0.10 shape 0.01 (near rel<=.15, )
+=== gm1657 00760EE0 near (near strict 8 rel 0.04 shape 0.03 (near rel<=.15, d)
+@@ -65 +65,2 @@
+ 
++
+=== gm1657 00762D30 MATCH (MATCH kept)
+@@ -49,22 +49,18 @@
+     {
++        case 0xa2bf8ad6:
++        return true;
++        case 3:
++        if (m->m4 != 0x287259f6)
++            break;
++        ((Tracker_762*)((char*)this - 4))->EndDialog(w);
++        return true;
+         case 0xa2bf8ad5:
+         return true;
+-        case 3:
+-        case 0xa2bf8ad6:
+-        if (m->m4 != 0x287259f6)
++        case 0xe4a85d91:
+         {
+-            break;
+-            case 0xe4a85d91:
+-            {
+-                Link_762 h;
+-                u32 a_269 = m->m8;
+-                bool r = !h.DoURL(a_269, 0);
+-                ((Tracker_762*)((char*)this - 4))->EndDialog(w);
+-                return r;
+-            }
+-        }
+-        else
+-        {
++            Link_762 h;
++            u32 a_269 = m->m8;
++            bool r = !h.DoURL(a_269, 0);
+             ((Tracker_762*)((char*)this - 4))->EndDialog(w);
+-            return true;
++            return r;
+         }
+=== gm1657 007A54D0 near (near strict 20 rel 0.09 shape 0.00 (near rel<=.15, )
+=== gm1658 004B0840 near (near strict 8 rel 0.04 shape 0.02 (near rel<=.15, d)
+@@ -65 +65,2 @@
+ 
++
+=== gm1658 005602F0 MATCH (MATCH kept)
+@@ -57,9 +57,8 @@
+     bool r = FUN_00555310();
+-    G196Mx_005602F0 *& pm_m1 = m1;
+-    if (pm_m1)
++    if (m1)
+     {
+-        {
+-            m1 = 0;
+-            pm_m1->Release();
+-        }
++        G196Mx_005602F0 *t1 = m1;
++        m1 = 0;
++        G196VB_005602F0 *b = t1;
++        b->Release();
+     }
+@@ -82 +81,2 @@
+ 
++
+=== gm1658 005DC790 MATCH (MATCH kept)
+@@ -17,3 +17,3 @@
+   Vec3 v; int x;
+-  Str(int f, int l) : v(f, l) { vt = g5dc_vt; x = 0; }
++  Str(int f, int n) : v(f, f + n) { vt = g5dc_vt; x = 0; }
+   ~Str() { vt = g5dc_vt; if (v.b) FUN_0090cf63(v.b); }
+@@ -28,8 +28,5 @@
+     O *r = p->v5();
+-    int len = r->v7();
+-    int beg = r->v6();
+-    Str s1(beg, beg + len);
++    Str s1(r->v6(), r->v7());
+     O *r2 = q->v5();
+-    int beg2 = r2->v6();
+-    Str s2(beg2, beg2 + (r2->v7()));
++    Str s2(r2->v6(), r2->v7());
+     FUN_00919738(&s1, &s2, &s1);
+@@ -39 +36,2 @@
+ 
++
+=== gm1658 005F8300 near (near strict 8 rel 0.07 shape 0.02 (near rel<=.15, d)
+@@ -155 +155,2 @@
+ 
++
+=== gm1658 005FF860 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -63,3 +63,4 @@
+ struct Vec5F8 { Ent5F8* b; Ent5F8* e; Ent5F8* c; void Insert(Ent5F8* pos, Ent5F8* v); };
+-extern "C" Ent5F8* __cdecl LowerBound5F8(Ent5F8* b, Ent5F8* e, Ent5F8* key, unsigned __int64 id);
++struct Cmp5F8 {};
++extern "C" Ent5F8* __cdecl LowerBound5F8(Ent5F8* b, Ent5F8* e, Ent5F8* key, Cmp5F8 c, int* d);
+ struct PoolImpl5F8 { int a, b; void** freeList; int count; };
+@@ -73,11 +74,9 @@
+ {
++    Cmp5F8 cmp;
+     Ent5F8 e;
++    e.p = 0;
+     e.id = id;
+-    Prop5F8* *ps_p = &e.p;
+-    *ps_p = 0;
+-    Ent5F8* c_8 = *(Ent5F8* *)&v.e;
+-    Ent5F8* volatile c_190 = *(Ent5F8* volatile*)&v.e;
+-    Ent5F8 e_s1;
+-    Ent5F8* it = LowerBound5F8(v.b, c_8, &e_s1, id);
+-    if (it != c_8 && it->id == id)
++    Ent5F8* end = v.e;
++    Ent5F8* it = LowerBound5F8(v.b, end, &e, cmp, (int*)0);
++    if (it != end && it->id == id)
+     {
+@@ -99,8 +98,7 @@
+     Prop5F8* pr = (Prop5F8*)p;
+-    Prop5F8* c_64 = pr;
+-    c_64->AddRef();
+-    c_64->GetVariant()->Set(val);
+-    v.Insert(it, &e_s1);
+-    c_64->Release();
+-    e_s1.p = c_64;
++    e.p = pr;
++    pr->AddRef();
++    pr->GetVariant()->Set(val);
++    v.Insert(it, &e);
++    pr->Release();
+ }
+=== gm1658 005FF950 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -60,6 +60,7 @@
+ struct Var5F9 { V16 V16 V16 V4 V4 V4 V1 virtual void Set(unsigned long v); };
+-struct Prop5F9 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual Var5F9* GetVariant(); };
++struct Prop5F9 { V1 virtual int AddRef(); virtual int Release(); V1 V1 virtual Var5F9* GetVariant(); };
+ struct Ent5F9 { unsigned id; Prop5F9* p; };
+ struct Vec5F9 { Ent5F9* b; Ent5F9* e; Ent5F9* c; void Insert(Ent5F9* pos, Ent5F9* v); };
+-extern "C" Ent5F9* __cdecl LowerBound5F9(Ent5F9* b, Ent5F9* e, Ent5F9* key, unsigned __int64 id);
++struct Cmp5F9 {};
++extern "C" Ent5F9* __cdecl LowerBound5F9(Ent5F9* b, Ent5F9* e, Ent5F9* key, Cmp5F9 c, int* d);
+ struct PoolImpl5F9 { int a, b; void** freeList; int count; };
+@@ -73,12 +74,9 @@
+ {
++    Cmp5F9 cmp;
+     Ent5F9 e;
++    e.p = 0;
+     e.id = id;
+-    Prop5F9* *ps_p = &e.p;
+-    *ps_p = 0;
+-    Ent5F9* c_8 = *(Ent5F9* *)&v.e;
+-    Ent5F9* volatile c_209 = *(Ent5F9* volatile*)&v.e;
+-    Ent5F9 e_s1;
+-    Ent5F9* a_119 = &e_s1;
+-    Ent5F9* it = LowerBound5F9(v.b, c_8, a_119, id);
+-    if (it != c_8 && it->id == id)
++    Ent5F9* end = v.e;
++    Ent5F9* it = LowerBound5F9(v.b, end, &e, cmp, (int*)0);
++    if (it != end && it->id == id)
+     {
+@@ -100,8 +98,7 @@
+     Prop5F9* pr = (Prop5F9*)p;
+-    Prop5F9* c_64 = pr;
+-    c_64->AddRef();
+-    c_64->GetVariant()->Set(val);
+-    v.Insert(it, &e_s1);
+-    c_64->Release();
+-    e_s1.p = c_64;
++    e.p = pr;
++    pr->AddRef();
++    pr->GetVariant()->Set(val);
++    v.Insert(it, &e);
++    pr->Release();
+ }
+=== gm1658 0064FED0 MATCH (MATCH kept)
+@@ -1,3 +1,3 @@
+ //@@block 0064FED0
+-typedef unsigned unsigned u32;
++typedef unsigned u32;
+ struct Seg_ED0 { u32 start; u32 end; u32 x; };
+@@ -50,5 +50,2 @@
+                                                                     }
+-                                                                    Cell_ED0* c_601 = cells;
+-                                                                    Cell_ED0* c_624 = *(Cell_ED0* volatile*)&c_32;
+-                                                                    c_32 = (*(Cell_ED0* *)&cells);
+                                                                     {
+@@ -56,6 +53,5 @@
+                                                                             u32 c_254 = j;
+-                                                                            u32 a_641 = c_32[c_254].b;
+-                                                                            r = CellIsOK(c_32[c_254].a, a_641);
++                                                                            Cell_ED0* cc = cells;
++                                                                            r = CellIsOK(cc[c_254].a, cc[c_254].b);
+                                                                         }
+-                                                                        prev = r;
+                                                                         switch (r)
+@@ -69,6 +65,2 @@
+                                                                             case 3:
+-                                                                            c_240 = m20c;
+-                                                                            c_204 = c_240;
+-                                                                            u32 c_226 = c_240;
+-                                                                            u32 c_642 = m20c;
+                                                                             m20c = 0xf0000013;
+@@ -94,2 +86,3 @@
+                                                                     }
++                                                                    prev = r;
+                                                                     ++j;
+@@ -118 +111,2 @@
+ 
++
+=== gm1658 0080B730 near (near strict 8 rel 0.06 shape 0.00 (near rel<=.15, d)
+@@ -10,3 +10,3 @@
+     G203V_0080B730 v;
+-    float d, s;
++    float s, d;
+     do
+@@ -20,3 +20,3 @@
+     s = DAT_00b0ec64 / (float)sqrt(v.z * v.z + v.y * v.y + v.x * v.x);
+-    v.x *= s; v.y = s * v.y; v.z = s * v.z;
++    v.x = s * v.x; v.y = s * v.y; v.z = s * v.z;
+     out->x = v.x; out->y = v.y; out->z = v.z;
+@@ -30 +30,2 @@
+ 
++
+=== gm1658 0081CA90 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -5,4 +5,4 @@
+ struct HS2 { char* b; char* e; char* c; void FUN_004425c0(int, int); };
+-struct HE { char p[0xb]; char* b; char* e; };
+-struct HV { HE* b; HE* e; void FUN_0081ac20(HE*); };
++struct HE { char p[0xc]; char* b; char* e; int size() const { return e - b; } };
++struct HIt { HE* p; }; struct HV { HE* b; HE* e; void FUN_0081ac20(HE*); bool empty() const { return b == e; } HE& front() { return *b; } };
+ struct HMsg { int a; int refs; int p8; char* mb; char* me; char* mc; char p18[8]; char* ub; char* ue; char p28[0x24]; HS2 hdr; HV v; void FUN_0081acf0(HS2*); };
+@@ -42,10 +42,3 @@
+         {
+-            HE* vb = r->v.b;
+-            if (vb != r->v.e)
+-            {
+-                if (meth != 1 && vb->e - vb->b == 0)
+-                {
+-                    r->v.FUN_0081ac20(vb);
+-                }
+-            }
++            if (!r->v.empty() && meth != 1 && r->v.front().size() == 0) r->v.FUN_0081ac20(r->v.b);
+         }
+@@ -56,3 +49,2 @@
+     e.c = 1;
+-    e.r = r;
+     e.b = 0;
+@@ -61,2 +53,3 @@
+     e.ctx = ctx;
++    e.r = r;
+     Mtx* m = &mtx;
+@@ -73 +66,2 @@
+ 
++
+=== gm1659 0047D6B0 near (near strict 3 rel 0.02 shape 0.01 (near rel<=.15, d)
+@@ -4,3 +4,3 @@
+     char* b; char* e; char* c;
+-    __forceinline Str11(const char* f, const char* l) : b(0), e(0), c(0) { init(f, l, Alloc11()); }
++    __forceinline Str11(const char* f, const char* l) : b(0), e(0), c(0) { Alloc11 a; init(f, l, a); }
+     void init(const char* f, const char* l, const Alloc11& a);
+@@ -8,5 +8,5 @@
+ };
+-struct Msg11 {
+-    Str11 s; int z;
+-    __forceinline Msg11(const char* f, const char* l) : s(f, l), z(0) {}
++struct Msg11 : Str11 {
++    int z;
++    __forceinline Msg11(const char* f, const char* l) : Str11(f, l), z(0) {}
+     virtual ~Msg11() {}
+@@ -27,2 +27,3 @@
+     LotObj11* e = cfg->e;
++    bool res = true;
+     if (p != e)
+@@ -32,4 +33,3 @@
+             char t = p->type;
+-            LotObj11* c_24 = p;
+-            if (t != 0 && t != 4 && t != 1 || IsObjectWithinLotBounds(c_24, bounds))
++            if (t != 0 && t != 4 && t != 1 || IsObjectWithinLotBounds(p, bounds))
+             {
+@@ -57,3 +57,3 @@
+     }
+-    return true;
++    return res;
+ }
+=== gm1659 005E27C0 MATCH (MATCH kept)
+@@ -55,8 +55,8 @@
+     void FUN_005e1710(int oldZoom, int newZoom, DC5E *dc);
+-    bool FUN_005e1bc0(bool a, int b, bool *ok, int c, int d, bool e);
++    bool FUN_005e1bc0(bool a, int b, bool *ok, int c, int d, int e);
+     int Draw(DC5E *dc, bool skip);
+-    void SetRot(int r, bool *ok, char x)
++    void SetRot(int r, bool *ok, DC5E *dc)
+     {
+         rot = (unsigned char)r;
+-        FUN_005e1bc0(0, 1, ok, 0, 0, x);
++        FUN_005e1bc0(0, 1, ok, 0, 0, dc->f44);
+     }
+@@ -67,3 +67,2 @@
+     int res = 1;
+-    int r;
+     if (!skip)
+@@ -74,6 +73,7 @@
+         }
+-        if (dc->rot != rot)
++        int nr = dc->rot;
++        if (nr != rot)
+         {
+             {
+-                SetRot(dc->rot, (&skip), dc->f44);
++                SetRot(nr, &skip, dc);
+             }
+@@ -82,3 +82,4 @@
+         {
+-            if (face == (r + 3) % 4 || face == (r + 4) % 4)
++            int fc = face; int r = dc->rot;
++            if (fc == (r + 3) % 4 || fc == (r + 4) % 4)
+             {
+@@ -93,3 +94,2 @@
+             }
+-            r = dc->rot;
+         }
+@@ -101 +101,2 @@
+ 
++
+=== gm1659 005FF770 draft (draft strict 37 rel 0.22 shape 0.07 (near rel<=.15,)
+=== gm1659 00650760 MATCH (MATCH kept)
+@@ -9,2 +9,3 @@
+ struct P_0760 { int a; int b; };
++struct V3_0760 { int x, y, z; };
+ struct C_0760 {
+@@ -18,8 +19,8 @@
+     E_0760 t;
+-    t.a = tab[idx].a;
++    int a0 = tab[idx].a;
++    int b0 = tab[idx].b;
+     t.idx = idx;
+-    t.z = d[2];
+-    t.b = tab[idx].b;
+-    t.x = d[0];
+-    t.y = d[1];
++    t.a = a0;
++    t.b = b0;
++    *(V3_0760 *)&t.x = *(const V3_0760 *)d;
+     int cnt = vec.size();
+@@ -39 +40,2 @@
+ 
++
+=== gm1659 0065F850 MATCH (MATCH kept)
+@@ -31,4 +31,4 @@
+         float pt[2];
+-        pt[0] = (*n).fx - pos[1];
+-        pt[1] = (*n).fy - pos[0];
++        pt[0] = pos[0] - (*n).fx;
++        pt[1] = pos[1] + (*n).fx;
+         bool ok;
+@@ -43 +43,2 @@
+ 
++
+=== gm1659 006A5920 MATCH (MATCH kept)
+@@ -52,3 +52,3 @@
+ struct MIt11 { MN11* n; MIt11() {} MIt11(const MIt11& o) : n(o.n) {} };
+-struct Map11 { MN11* hdr; MIt11 find(const unsigned&); };
++struct Map11 { MN11* hdr; void find(MIt11*, const unsigned*); };
+ extern Map11 g_map11;
+@@ -63,10 +63,14 @@
+         EN11 *n;
+-        MN11* c_117 = g_map11.find(id).n;
++        MIt11 it;
++        g_map11.find(&it, &id);
++        MN11* c_117 = it.n;
+         if (c_117 != g_map11.hdr)
+         {
+-            EN11* h = c_117->list;
++            EN11* h0 = c_117->list;
++            EN11*& h = *(EN11**)&id;
+             {
+                 {
+-                    n = (h->next);
+-                    if (n != h)
++                    n = h0->next;
++                    h = h0;
++                    if (n != h0)
+                     {
+@@ -109 +113,2 @@
+ 
++
+=== gm1659 00728970 MATCH (MATCH kept)
+@@ -8,3 +8,3 @@
+     if (x.a < y.a) return true;
+-    if (x.a > y.a) return false;
++    if (y.a < x.a) return false;
+     if (x.b < y.b) return true;
+@@ -19,3 +19,3 @@
+ #pragma code_seg(".text$00728970")
+-void __cdecl F728970(E *first, E *mid, E *last, int cmp)
++void __cdecl F728970(E *first, E *mid, E *last, int unused, int cmp)
+ {
+@@ -31 +31,2 @@
+ 
++
+=== gm1659 007C50F0 MATCH (MATCH kept)
+@@ -191,3 +191,3 @@
+         {
+-            float k = DAT_00b0dc20 / (float)sqrt(dir.z * dir.z + dir.y * dir.y + dir.x * dir.x);
++            float k = DAT_00b0dc20 / (float)sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+             dir.x *= k;
+@@ -208 +208,2 @@
+ 
++
+=== gm1659 007D4340 near (near strict 8 rel 0.06 shape 0.01 (near rel<=.15, d)
+@@ -92 +92,2 @@
+ 
++
+=== gm1660 0057B170 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 0057B170
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -108,3 +109,3 @@
+     float f = cm.FUN_005f4250((float)g_B43D7C->Get()->Chk(p1, p2));
+-    if (p3 && rn.FUN_00913761(0.0, 1.0e+02) > f)
++    if (p3 && f < (float)rn.FUN_00913761(0.0, 1.0e+02))
+     {
+@@ -159 +160,2 @@
+ 
++
+=== gm1660 00583C10 near (near strict 8 rel 0.06 shape 0.01 (near rel<=.15, d)
+@@ -50 +50,2 @@
+ 
++
+=== gm1660 005FBF50 near (near strict 10 rel 0.08 shape 0.00 (near rel<=.15, )
+=== gm1660 00689A80 near (near strict 21 rel 0.07 shape 0.01 (near rel<=.15, )
+=== gm1660 006D5E50 near (near strict 26 rel 0.09 shape 0.09 (near rel<=.15, )
+=== gm1660 0070B440 near (near strict 4 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -544,4 +544,8 @@
+                     {
+-                        ARef ref(lot);
+-                        l.push_back(ref);
++                        struct { IRef *p; } r;
++                        IRef *x = lot;
++                        r.p = x;
++                        if (x) x->AddRef();
++                        l.push_back(*(ARef *)&r);
++                        if (x) x->Release();
+                     }
+@@ -573 +577,2 @@
+ 
++
+=== gm1660 0079AA70 near (near strict 28 rel 0.11 shape 0.00 (near rel<=.15, )
+=== gm1660 007A6EE0 near (near strict 8 rel 0.06 shape 0.00 (near rel<=.15, d)
+@@ -5,5 +5,5 @@
+ {
+-    unsigned *r2 = dst + dpitch * 2;
+     dpitch = dpitch >> 2;
+     h = h >> 2;
++    unsigned *r2 = dst + dpitch * 2;
+     unsigned *r1 = dst + dpitch;
+@@ -34,3 +34,2 @@
+             dst += 4;
+-            unsigned * c_51 = r1;
+             r1 += 4;
+@@ -50 +49,2 @@
+ 
++
+=== gm1660 007C55C0 MATCH (MATCH kept)
+@@ -118,5 +118,5 @@
+     if (grid) {
+-        int i = grid->count;
+-        El **arr = (El **)operator new(i * 4);
+-        int n;
++        int n = grid->count;
++        El **arr = (El **)operator new(n * 4);
++        int i;
+         grid->GetAllElements(arr, &n);
+@@ -131,6 +131,8 @@
+         std::vector<std::vector<Cell> > &rows = grid->rows;
++        std::vector<std::vector<Cell> >::iterator it = rows.begin();
+         std::vector<std::vector<Cell> >::iterator end = rows.end();
+-        for (std::vector<std::vector<Cell> >::iterator it = rows.begin(); it != end; ++it) {
++        for (; it != end; ++it) {
++            Cell *c = it->begin();
+             Cell *ce = it->end();
+-            for (Cell *c = it->begin(); c != ce; ++c)
++            for (; c != ce; ++c)
+                 c->flags |= 1;
+@@ -144 +146,2 @@
+ 
++
+=== gm1661 00534460 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 00534460
+ #define V4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
+@@ -26,2 +27,4 @@
+ template <class T> inline T *W_addr(T &r) { return &r; }
++static inline float M91(G390I_00534460 *p) { return p->f91() * (float)p->i93(); }
++static inline float M92(G390I_00534460 *p) { return p->f92() * (float)p->i94(); }
+ #pragma code_seg(".text$00534460")
+@@ -29,24 +32,17 @@
+ {
+-    if (!(!(V86())))
++    if (V86())
+     {
+-        float g;
++        const float &g = DAT_00b22898;
+         G390V3_00534460 A = { g, g, g };
+         G390V3_00534460 B = { g, g, g };
+-        DAT_00b43cec = DAT_00b43cec;
+-        g = 1.4888963e-38f;
+-        G390I_00534460 * c_1006 = DAT_00b43cec;
+-        float X = (*(G390I_00534460 * volatile*)&DAT_00b43cec)->f91() * ((float)DAT_00b43cec->i93());
+-        float Z = (*(G390I_00534460 * volatile*)&DAT_00b43cec)->f92() * ((float)(*(G390I_00534460 * volatile*)&DAT_00b43cec)->i94());
+-        const float c_208 = 0.5f;
+-        A.x = DAT_00b21af4->Range(X * c_208, X * 0.75f);
+-        double a_159 = Z * 0.5f;
+-        *W_addr(A.z) = DAT_00b21af4->Range(a_159, Z * 0.75f);
+-        A.y = Get_004FB0B0(&A) + 2.0e+02f;
++        float X = M91(DAT_00b43cec);
++        float Z = M92(DAT_00b43cec);
++        A.x = DAT_00b21af4->Range(X * 0.5f, X * 0.75f);
++        A.z = DAT_00b21af4->Range(Z * 0.5f, Z * 0.75f);
++        A.y = Get_004FB0B0(&A) + 200.0f;
+         V131(&A, &B);
+         V8(&A);
++        return true;
+     }
+-    else
+-    {
+-        return false;
+-    }
++    return false;
+ }
+=== gm1661 005F4300 near (near strict 22 rel 0.09 shape 0.02 (near rel<=.15, )
+=== gm1661 0067A960 draft (draft strict 48 rel 0.17 shape 0.01 (near rel<=.15,)
+=== gm1661 006886A0 MATCH (MATCH kept)
+@@ -9,3 +9,3 @@
+ extern void __cdecl FUN_0090cf63_006896A0_006886A0(void *);
+-extern double __cdecl FUN_009f0cd8_006896A0_006886A0(const char *);
++extern unsigned long __cdecl FUN_0090fe93_006896A0_006886A0(const char *);
+ struct StdStr_006896A0_006886A0 { char *b; char *e; char *c; StdStr_006896A0_006886A0() { b = 0; e = 0; c = 0; b = (char *)FUN_0090cf54_006896A0_006886A0(8); c = b + 8; e = b; *b = 0; } ~StdStr_006896A0_006886A0() { if (b) FUN_0090cf63_006896A0_006886A0(b); } };
+@@ -13,3 +13,3 @@
+ struct Str_006896A0_006886A0 : StdStr_006896A0_006886A0, IStr_006896A0_006886A0 { int x; Str_006896A0_006886A0() { x = 0; } };
+-struct Sub_006896A0_006886A0 { V1_006896A0_006886A0(a) V1_006896A0_006886A0(b) V1_006896A0_006886A0(c) virtual int Kind(); virtual unsigned Count(); V16_006896A0_006886A0(d) V16_006896A0_006886A0(e) V1_006896A0_006886A0(f) virtual void Set(float); V64_006896A0_006886A0(g) V4_006896A0_006886A0(h) V1_006896A0_006886A0(i) V1_006896A0_006886A0(j) V1_006896A0_006886A0(k) virtual void SetArr(float *, unsigned); };
++struct Sub_006896A0_006886A0 { V1_006896A0_006886A0(a) V1_006896A0_006886A0(b) V1_006896A0_006886A0(c) virtual int Kind(); virtual unsigned Count(); V16_006896A0_006886A0(d) V4_006896A0_006886A0(e) V1_006896A0_006886A0(f) virtual void Set(unsigned long); V64_006896A0_006886A0(g) V4_006896A0_006886A0(h) V4_006896A0_006886A0(l) V1_006896A0_006886A0(i) V1_006896A0_006886A0(j) V1_006896A0_006886A0(k) virtual void SetArr(unsigned long *, unsigned); };
+ struct Ctx_006896A0_006886A0 { V4_006896A0_006886A0(a) V1_006896A0_006886A0(b) V1_006896A0_006886A0(c) virtual void Done(Sub_006896A0_006886A0 *); };
+@@ -30,6 +30,6 @@
+             o->Release();
+-            s->Set((float)FUN_009f0cd8_006896A0_006886A0(str.b));
++            s->Set(FUN_0090fe93_006896A0_006886A0(str.b));
+         }
+     } else {
+-        float *arr = (float *)FUN_005e55e0_006896A0_006886A0(s->Count() << 2);
++        unsigned long *arr = (unsigned long *)FUN_005e55e0_006896A0_006886A0(s->Count() << 2);
+         for (unsigned i = 0; i < s->Count(); i++) {
+@@ -39,3 +39,3 @@
+                 o->Release();
+-                arr[i] = (float)FUN_009f0cd8_006896A0_006886A0(str.b);
++                arr[i] = FUN_0090fe93_006896A0_006886A0(str.b);
+             }
+@@ -48 +48,2 @@
+ 
++
+=== gm1661 006889C0 MATCH (MATCH kept)
+@@ -9,3 +9,4 @@
+ extern void __cdecl FUN_0090cf63_006896A0_006889C0(void *);
+-extern double __cdecl FUN_009f0cd8_006896A0_006889C0(const char *);
++extern long __cdecl FUN_009ef7c2_006896A0_006889C0(const char *);
++extern unsigned long __cdecl FUN_0090fe93_006896A0_006889C0(const char *);
+ struct StdStr_006896A0_006889C0 { char *b; char *e; char *c; StdStr_006896A0_006889C0() { b = 0; e = 0; c = 0; b = (char *)FUN_0090cf54_006896A0_006889C0(8); c = b + 8; e = b; *b = 0; } ~StdStr_006896A0_006889C0() { if (b) FUN_0090cf63_006896A0_006889C0(b); } };
+@@ -13,3 +14,3 @@
+ struct Str_006896A0_006889C0 : StdStr_006896A0_006889C0, IStr_006896A0_006889C0 { int x; Str_006896A0_006889C0() { x = 0; } };
+-struct Sub_006896A0_006889C0 { V1_006896A0_006889C0(a) V1_006896A0_006889C0(b) V1_006896A0_006889C0(c) virtual int Kind(); virtual unsigned Count(); V16_006896A0_006889C0(d) V16_006896A0_006889C0(e) V1_006896A0_006889C0(f) virtual void Set(float); V64_006896A0_006889C0(g) V4_006896A0_006889C0(h) V1_006896A0_006889C0(i) V1_006896A0_006889C0(j) V1_006896A0_006889C0(k) virtual void SetArr(float *, unsigned); };
++struct Sub_006896A0_006889C0 { V1_006896A0_006889C0(a) V1_006896A0_006889C0(b) V1_006896A0_006889C0(c) virtual int Kind(); virtual unsigned Count(); V16_006896A0_006889C0(d) V4_006896A0_006889C0(e) V4_006896A0_006889C0(f) virtual void Set(long); V64_006896A0_006889C0(g) V4_006896A0_006889C0(h) V4_006896A0_006889C0(l) V1_006896A0_006889C0(i) V1_006896A0_006889C0(j) virtual void SetArr(unsigned long *, unsigned); };
+ struct Ctx_006896A0_006889C0 { V4_006896A0_006889C0(a) V1_006896A0_006889C0(b) V1_006896A0_006889C0(c) virtual void Done(Sub_006896A0_006889C0 *); };
+@@ -30,6 +31,6 @@
+             o->Release();
+-            s->Set((float)FUN_009f0cd8_006896A0_006889C0(str.b));
++            s->Set(FUN_009ef7c2_006896A0_006889C0(str.b));
+         }
+     } else {
+-        float *arr = (float *)FUN_005e55e0_006896A0_006889C0(s->Count() << 2);
++        unsigned long *arr = (unsigned long *)FUN_005e55e0_006896A0_006889C0(s->Count() << 2);
+         for (unsigned i = 0; i < s->Count(); i++) {
+@@ -39,3 +40,3 @@
+                 o->Release();
+-                arr[i] = (float)FUN_009f0cd8_006896A0_006889C0(str.b);
++                arr[i] = FUN_0090fe93_006896A0_006889C0(str.b);
+             }
+@@ -48 +49,2 @@
+ 
++
+=== gm1661 00711BA0 near (near strict 22 rel 0.09 shape 0.02 (near rel<=.15, )
+=== gm1661 0072EC60 near (near strict 9 rel 0.03 shape 0.02 (near rel<=.15, d)
+@@ -137 +137,2 @@
+ 
++
+=== gm1661 007AD7A0 near (near strict 22 rel 0.09 shape 0.02 (near rel<=.15, )
+=== gm1661 007B2500 near (near strict 5 rel 0.03 shape 0.01 (near rel<=.15, d)
+@@ -55,7 +55,6 @@
+                 unsigned t = (G994_GetMs() - t0) % 1500;
+-                float fs_36 = t * 0.00066666666666666667;
+-                double a_23 = fs_36 * 6.28318;
+-                double f = 1.0 - fabs((float)sin(a_23));
+-                int h = pm_w->Parent()->H42() - pm_w->H42();
+-                pm_w->Set56(0, (int)(h * f));
++                double f = 1.0 - fabs(sin(6.28318 * (t * 0.00066666666666666667)));
++                G994_W2* par = pm_w->Parent();
++                G994_W2* ww = pm_w;
++                ww->Set56(0, (int)((par->H42() - ww->H42()) * f));
+             }
+@@ -68 +67,2 @@
+ 
++
+=== gm1662 0048EB50 MATCH (MATCH kept)
+@@ -7,15 +7,10 @@
+ {
+-    unsigned b;
++    Ob48 o;
++    struct { unsigned a, b; } m;
++    m.a = 0;
++    m.b = 0;
++    if (o.Get(&m.a, &m.b))
+     {
+-        unsigned a;
+-        unsigned *c_550;
+-        {
+-            float f;
+-            {
+-                Ob48 o;
+-                a = 0;
+-                if (o.Get(&a, (&b)))
+-                {
+-                    f = (float)a;
+-                    RNDM(f * 0.5f, r[0] = ri; if (ri < 8) r[0] = 8;)
++        float f = (float)m.a;
++        RNDM(f * 0.5f, r[0] = ri; if (ri < 8) r[0] = 8;)
+         RNDM(f * 0.25f, r[1] = ri; if (ri < 8) r[1] = 8;)
+@@ -24,8 +19,2 @@
+         RNDM(f * 0.03125f, r[4] = ri; if (ri < 6) r[4] = 6;)
+-                }
+-                b = 0;
+-                unsigned * volatile c_622 = *(unsigned * volatile*)&b;
+-                c_550 = *(unsigned * volatile*)&b;
+-            }
+-        }
+     }
+@@ -34,3 +23 @@
+ 
+-
+-
+=== gm1662 004B6140 MATCH (MATCH kept)
+@@ -51,4 +51,6 @@
+     {
++        EList82::reverse_iterator r = n->list.rbegin();
++        if (r == n->list.rend()) return 0;
+         EList82::reverse_iterator res = n->list.rend();
+-        for (EList82::reverse_iterator r = n->list.rbegin(); r != n->list.rend(); ++r)
++        for (; r != n->list.rend(); ++r)
+         {
+@@ -73 +75,2 @@
+ 
++
+=== gm1662 004D9B90 near (near strict 10 rel 0.03 shape 0.01 (near rel<=.15, )
+@@ -151 +151,2 @@
+ 
++
+=== gm1662 00557530 MATCH (MATCH kept)
+@@ -143,3 +143,3 @@
+ struct T921 { char Enter(int s); };
+-struct T921b { unsigned char Get(); };
++struct T921b { int Get(); };
+ #define W921D(n) virtual void d##n();
+@@ -203,4 +203,5 @@
+                     {
+-                        q = *(int *)(g + 100);
+-                        if (q == 0)
++                        int m = *(int *)(g + 100);
++                        if (m != 0) q = m; else
++
+                         {
+@@ -240 +241,2 @@
+ 
++
+=== gm1662 00566A70 near (near strict 16 rel 0.05 shape 0.00 (near rel<=.15, )
+=== gm1662 0064A870 near (near strict 10 rel 0.03 shape 0.03 (near rel<=.15, )
+@@ -218 +218,2 @@
+ 
++
+=== gm1662 0069E720 near (near strict 9 rel 0.06 shape 0.03 (near rel<=.15, d)
+@@ -34 +34,2 @@
+ 
++
+=== gm1662 006F1270 MATCH (MATCH kept)
+@@ -67,2 +67,3 @@
+ extern Ter6F* g_b43cf4;
++__forceinline float Abs6F(float x) { int i = *(int*)&x & 0x7fffffff; return *(float*)&i; }
+ __forceinline const float& Max6F(const float& a, const float& b) { return a < b ? b : a; }
+@@ -77,3 +78,2 @@
+     LN6F* c_1952 = head->next;
+-    V6F c_1887;
+     for (LN6F* n = c_1952; n != head; n = n->next)
+@@ -85,3 +85,2 @@
+             {
+-                c_1887 = pos;
+                 o->GetPos(&pos);
+@@ -89,8 +88,10 @@
+                 Ter6F* c_2031 = ter;
+-                float m = Max6F((c_2031->H13(pos.x, pos.z)), h1);
+-                float d = pos.y - m;
+-                if (0.01f < d)
++                float t = c_2031->H13(pos.x, pos.z);
++                float m = Max6F(t, h1);
++                t = pos.y - m;
++
++                if (Abs6F(t) > 0.01f)
+                 {
+                     pos.y = m;
+-                    V6F* volatile a_1969 = &pos;
++                    V6F* a_1969 = &pos;
+                     o->SetPos(a_1969);
+@@ -99,3 +100,2 @@
+                 }
+-                *(int*)&d &= 0x7fffffff;
+             }
+@@ -106 +106,2 @@
+ 
++
+=== gm1662 00713B70 MATCH (MATCH kept)
+@@ -619,2 +619,3 @@
+ {
++    char* res;
+     {
+@@ -644,8 +645,4 @@
+             }
++            if (!it.node) return 0;
+             HN71* a = it.node;
+-            y1 = (int)(*(HN71* volatile*)&a);
+-            if (!y1)
+-            {
+-                return 0;
+-            }
+             if (x2 >= bx0 && y2 >= by0 && x2 <= bx1 && y2 <= by1)
+@@ -663,3 +660,3 @@
+                         {
+-                            return (char*)n + 0x14;
++                            res = (char*)n; goto found;
+                         }
+@@ -675,3 +672,3 @@
+                         {
+-                            return (char*)n + 0x14;
++                            res = (char*)n; goto found;
+                         }
+@@ -681,3 +678,2 @@
+             }
+-            Val71* c_182 = *(Val71* *)&a->val;
+             Sub71* sa = &a->val->sub;
+@@ -691,4 +687,3 @@
+                     {
+-                        LA71* c_74 = *(LA71* volatile*)&n;
+-                        return (char*)c_74 + 0x14;
++                        res = (char*)n; goto found;
+                     }
+@@ -701,2 +696,4 @@
+     return 0;
++found:
++    return res + 0x14;
+ }
+@@ -704 +701,2 @@
+ 
++
+=== gm1663 004BC670 near (near strict 26 rel 0.12 shape 0.02 (near rel<=.15, )
+=== gm1663 005DA930 near (near strict 10 rel 0.05 shape 0.00 (near rel<=.15, )
+@@ -62 +62,2 @@
+ 
++
+=== gm1663 0062A480 near (near strict 10 rel 0.07 shape 0.07 (near rel<=.15, )
+@@ -79 +79,2 @@
+ 
++
+=== gm1663 0065F2C0 near (near strict 10 rel 0.03 shape 0.02 (near rel<=.15, )
+@@ -66 +66,2 @@
+ 
++
+=== gm1663 0066E9F0 MATCH (MATCH kept)
+@@ -164,8 +164,8 @@
+ #endif
+-void* __cdecl operator new(unsigned int);
+-void __cdecl operator delete(void*);
++extern "C" void* FUN_0090cf54(unsigned);
++extern "C" void FUN_0090cf63(void*);
+ struct O15Key { unsigned t, g, i; };
+ struct O15Data { V4 V4 V4 virtual int GetSize(); };
+-struct O15Buf { int a; O15Data* data; char rest[0x1c]; void Ctor(int); void SetResKey(const O15Key*); bool Load(); void Dtor(); int _pad_prm[1]; };
+-struct O15Str { void** vt; char* b; char* e; char* c; int x; int _pad_prm[2]; };
++struct O15Buf { int a; O15Data* data; char rest[0x1c]; void Ctor(int); void SetResKey(const O15Key*); bool Load(); void Dtor(); int _pad_prm[3]; };
++struct O15Str { void** vt; char* b; char* e; char* c; int x; };
+ extern void* g_a80810[];
+@@ -183,3 +183,3 @@
+     s.c = 0;
+-    char* m = (char*)operator new(8);
++    char* m = (char*)FUN_0090cf54(8);
+     s.b = m;
+@@ -220,3 +220,3 @@
+     {
+-        operator delete(s.b);
++        FUN_0090cf63(s.b);
+     }
+@@ -226 +226,2 @@
+ 
++
+=== gm1663 006AB810 MATCH (MATCH kept)
+@@ -24,11 +24,13 @@
+ {
+-    float f = *pv;
+-    if (f < g14l_min)
++    struct FW { float v; };
++    FW fw = *(const FW*)pv;
++    if (fw.v < g14l_min)
+     {
+-        f = g14l_min;
++        fw = *(FW*)&g14l_min;
+     }
+-    if (f > max)
++    if (fw.v > max)
+     {
+-        f = max;
++        fw = *(FW*)&max;
+     }
++#define f fw.v
+     if (!locked)
+@@ -38,3 +40,3 @@
+             G14l_Node* head = header;
+-            cur = f;
++            *(FW*)&cur = fw;
+             for (G14l_Node* n = head->left; n != head;)
+@@ -87,2 +89,3 @@
+ }
++#undef f
+ #pragma code_seg()
+@@ -93 +96,2 @@
+ 
++
+=== gm1663 006FA070 MATCH (MATCH kept)
+@@ -232,3 +232,3 @@
+                 res->st.e += info.st.e;
+-                res->st.f = info.st.f + res->st.f;
++                res->st.f += info.st.f;
+                 ++count;
+@@ -241 +241,2 @@
+ 
++
+=== gm1663 007DA690 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -1 +1,2 @@
++//@@block 007DA690
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -354,3 +355,3 @@
+ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ long  FUN_007da490(int param_1, undefined4 *param_2, undefined4 *param_3, undefined4 *param_4, undefined4 *param_5, undefined4 *param_6, undefined4 *param_7);
+-undefined4 __fastcall FUN_007da690(int param_1);
++bool __fastcall FUN_007da690(int param_1);
+ /* WARNING: Removing unreachable block (ram,0x007dacbb) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __cdecl FUN_007da7e0(int param_1);
+@@ -525,3 +526,3 @@
+ #pragma code_seg(".text$007DA690")
+-undefined4 __fastcall FUN_007da690(int param_1)
++bool __fastcall FUN_007da690(int param_1)
+ {
+@@ -565,5 +566,5 @@
+                                                 {
+-                                                    VC2(piVar2,6,iVar1,0xc9f775bb);
+-                                                }
+-                                                VC2(*(uint**)&DAT_00b43ccc,6,iVar1,0xc53d10aa);
++                                                    VC2(piVar2,6,iVar1,0xc53d10aa);
++                                                }
++                                                VC2(piVar2,6,iVar1,0xc9f775bb);
+                                                 VC2(piVar2,6,iVar1,0x2b96b3ea);
+@@ -577,5 +578,3 @@
+                                             }
+-                                            *(undefined1 *)(param_1 + 9) = 0;
+-                                            int * c_762 = piVar2;
+-                                            int * c_1073 = piVar2;
++                                            *(bool *)(param_1 + 9) = false;
+                                             piVar2 = *(int **)(param_1 + 0x10);
+@@ -674 +673,2 @@
+ 
++
+=== gm1664 00427030 MATCH (MATCH kept)
+@@ -948,5 +948,3 @@
+         SFx fx;
+-        fx.b = true;
+-        fx.a = true;
+-        fx.m[2] = 0;
++        fx.pos = p;
+         fx.m[0] = 1.0f;
+@@ -957,6 +955,8 @@
+         fx.m[7] = 0;
++        fx.m[2] = 0;
+         fx.m[5] = 0;
+         fx.m[8] = 1.0f;
+-        fx.pos = p;
+         fx.scale = 1.0f;
++        fx.b = true;
++        fx.a = true;
+         F(cRZAutoRefCount<FxI>, 0x18c)->s07(&fx);
+@@ -967 +967,2 @@
+ 
++
+=== gm1664 004A2210 MATCH (MATCH kept)
+@@ -28,5 +28,4 @@
+     if (msg->QI(0xe9793a65, &t)) {
+-        int k = m0c;
+-        if (t->GetKind() == k) {
+-            if (k == 3 && m10) {
++        if (t->GetKind() == m0c) {
++            if (m0c == 3 && m10) {
+                 IX_A2* x = m10->Find();
+@@ -42,4 +41,2 @@
+                         l->Release();
+-                        t->Release();
+-                        return result;
+                     }
+@@ -58 +55,2 @@
+ 
++
+=== gm1664 004F64F0 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -21,72 +21,29 @@
+ #pragma code_seg(".text$004F64F0")
++struct M13GL { int u; M13Guard g; __forceinline M13GL(M13Lock* x) : g(x) {} };
+ bool M13Mgr::CreateLayer(int a1, int id, int a3, int a4)
+ {
+-    M13Node *n;
+-    M13Guard g(&lock);
++    M13GL g(&lock);
++    for (M13Node* n = list->next; n != list; n = n->next)
+     {
+-        n = list->next;
+-        while (n != list)
+-        {
+-            M13Node* c_377 = n;
+-            {
+-                M13Node* c_331 = *(M13Node* volatile*)&n;
+-                n = c_331->next;
+-            }
+-            {
+-                M13Layer* c_462 = n->data;
+-                {
+-                    M13Layer* c_299 = c_462;
+-                    if (!(c_299->m18 != id))
+-                    {
+-                        return false;
+-                    }
+-                }
+-            }
+-        }
++        if (n->data->m18 == id)
++            return false;
+     }
++    M13Layer* l = new M13Layer;
++    l->Init(a1);
++    l->m18 = id;
++    l->m24 = a3;
++    l->m2c = a4;
++    M13Node* head = list;
++    M13Node* nn = (M13Node*)M13_alloc(0xc);
++    M13Layer** pd = &nn->data;
++    if (pd)
++        *pd = l;
++    M13Node* pv = head->prev;
++    nn->next = head;
++    nn->prev = pv;
++    pv->next = nn;
++    head->prev = nn;
++    if (l->m24 & 1)
+     {
+-        M13Layer **pd;
+-        M13Node *nn;
+-        M13Node *head;
+-        M13Layer* l = new M13Layer;
+-        l->Init(a1);
+-        l->m18 = id;
+-        *(&l->m24) = a3;
+-        l->m2c = a4;
+-        {
+-            M13Node *c_54;
+-            M13Node* c_369 = head;
+... (35 more)
+=== gm1664 0052FE50 draft (draft strict 36 rel 0.21 shape 0.03 (near rel<=.15,)
+=== gm1664 005336C0 near (near strict 10 rel 0.05 shape 0.05 (near rel<=.15, )
+@@ -144,3 +144,3 @@
+ #define V16 V4 V4 V4 V4
+-struct G994_Crew { G994_Crew(void* truck); virtual void d0(); virtual void AddRef(); virtual void Release(); int Setup(); };
++struct G994_Crew { G994_Crew(void* truck); virtual void d0(); virtual void AddRef(); virtual void Release(); int Setup(); static void* operator new(unsigned int); char pad_[0x2c0]; };
+ struct G994_Mgr { V4 V1 V1 V1 virtual void Add(G994_Crew*); };
+@@ -160,80 +160,35 @@
+     BaseSet(st);
+-    if (0 != Has57(0x10))
++    if (Has57(0x10) != 0)
++        return;
++    switch (State26())
+     {
++    case 5:
++    {
++        RelCrew();
++        int x, t1;
++        GetFire(&x, &st);
++        GetToxic(&t1, &x);
++        if (st > 0 || x > 0 || I59() == 0x10)
++            CreateCrew();
+         return;
+     }
+-    switch (State26())
++    case 1:
+     {
+-        case 0:
+-        case 3:
+-        case 6:
+-        default:
+-        case 5:
+         RelCrew();
++        G994_Crew* n = new G994_Crew(this);
++        G994_Crew* old = crew;
++        if (n != old)
+         {
+-            {
+-                int t2;
+-                {
+-                    int f2;
+-                    {
+-                        int f1;
+-                        int* a_420 = (&f1);
+-                        int* a_459 = (&f2);
+-                        GetFire(a_420, a_459);
+-                    }
+-                    {
+-                        int t1;
+-                        {
+-                            int* a_200 = &t2;
+-                            int* a_292 = &t1;
+-                            GetToxic(a_292, a_200);
+-                        }
+-                    }
+-                    if (f2 <= 0)
+-                    {
+-                        if (0 >= t2)
+-                        {
+-                            if (I59() != 0x10 == 0)
+-                            {
+-                                CreateCrew();
+... (51 more)
+=== gm1664 005A20C0 near (near strict 10 rel 0.07 shape 0.01 (near rel<=.15, )
+@@ -40 +40,2 @@
+ 
++
+=== gm1664 007C0830 near (near strict 4 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -21,4 +21,5 @@
+ {
+-    int s30 = f30;
+-    float s18 = zoom;
++    struct { int b, a; float s18; int u; int s30; } L;
++    L.s30 = f30;
++    L.s18 = zoom;
+     int s2c = f2c;
+@@ -41,11 +42,9 @@
+         int cy = o->Height() / 2;
+-        int a;
+-        int b;
+-        GetCenter(cx, cy, &a, &b);
++        GetCenter(cx, cy, &L.a, &L.b);
+         zoom = z;
+         o->CalculateAllMetrics();
+-        SetCenter(a, b);
+-        Out3* c_7 = *(Out3* volatile*)&o;
++        SetCenter(L.a, L.b);
++        Out3* c_7 = o;
+         c_7->CalculateAllMetrics();
+-        if (f2c != s2c || f30 != s30 || zoom != s18)
++        if (f2c != s2c || f30 != L.s30 || zoom != L.s18)
+         {
+@@ -58 +57,2 @@
+ 
++
+=== gm1664 007C5F40 near (near strict 11 rel 0.03 shape 0.01 (near rel<=.15, )
+@@ -183 +183,2 @@
+ 
++
+=== gm1664 007E7130 near (near strict 23 rel 0.14 shape 0.02 (near rel<=.15, )
+=== gm1665 00535820 near (near strict 4 rel 0.02 shape 0.02 (near rel<=.15, d)
+@@ -20,2 +20,3 @@
+ template <class T> inline T *W_addr(T &r) { return &r; }
++struct FW { float v; };
+ #pragma code_seg(".text$00535820")
+@@ -24,59 +25,26 @@
+     float len;
+-    G4h_Sim* c_387 = g4h_sim;
+-    G4h_Sim* c_82 = c_387;
+-    G4h_Sim* c_47 = c_82;
+-    G4h_Sim* c_41 = c_47;
+-    G4h_Sim* c_16 = c_41;
+-    G4h_Sim* c_216 = c_16;
+-    G4h_Sim* c_195 = c_216;
++    G4h_Sim* s1 = g4h_sim;
++    float sx = s1->F91() * (float)g4h_sim->F93();
++    G4h_Sim* s2 = g4h_sim;
++    float sz = s2->F92() * (float)g4h_sim->F94();
++    float inv;
++    *W_addr(out->x) = (float)g4h_rng->RandomDoubleRangeUniform(0.0, sx);
++    *W_addr(out->z) = (float)g4h_rng->RandomDoubleRangeUniform(0.0, sz);
+     {
+-        G4h_Sim* c_376 = c_195;
+-        G4h_Sim* c_175 = c_376;
+-        G4h_Sim* c_100 = c_175;
+-        {
+-            G4h_Sim* c_404 = c_100;
+-            float sx = c_404->F91() * ((float)(*(G4h_Sim* volatile*)&c_216)->F93());
+-            G4h_Sim* s2 = c_16;
+-            G4h_Sim* c_231 = s2;
+-            G4h_Sim* c_140 = c_231;
+-            G4h_Sim* c_84 = c_140;
+-            {
+-                float sz;
+-                G4h_Sim* c_157 = *(G4h_Sim* volatile*)&c_84;
+-                {
+-                    float fh = (float)c_157->F94();
+-                    sz = c_84->F92() * fh;
+-                }
+-                float inv;
+-                G4h_Rng* c_118 = g4h_rng;
+-                {
+-                    float py;
+-                    *W_addr(out->x) = (float)c_118->RandomDoubleRangeUniform(0.0, sx);
+-                    *W_addr(out->z) = (float)g4h_rng->RandomDoubleRangeUniform(0.0, sz);
+-                    {
+-                        G4h_V3* c_19 = out;
+-                        G4h_V3* c_304 = c_19;
+-                        {
+-                            G4h_V3* c_258 = c_304;
+-                            {
+-                                float alt = GetAltitude(c_258) + 100.0f;
+-                                py = pos->y;
+-                                c_258->y = G4h_Max(py, alt);
+-                            }
+-                        }
+-                    }
+-                }
+-                out->x = out->x - pos->x;
+-                *W_addr(out->y) = out->y - pos->y;
+-                out->z = out->z - pos->z;
+... (27 more)
+=== gm1665 00562AC0 near (near strict 11 rel 0.05 shape 0.00 (near rel<=.15, )
+@@ -50,2 +50,3 @@
+ struct K { int a, b, c; };
++struct KV { K* b; K* e; K* c; __forceinline bool empty() const { return b == e; } __forceinline K& front() { return *b; } };
+ struct cSC4Vehicle {
+@@ -61,4 +62,5 @@
+   k.a = 0; k.b = 0; k.c = 0;
+-  if (F(K*,0xc0) != F(K*,0xc4)) {
+-    k = *Front();
++  KV* v = &F(KV,0xc0);
++  if (v->e != v->b) {
++    k = v->front();
+   }
+@@ -87 +89,2 @@
+ 
++
+=== gm1665 005D9120 near (near strict 12 rel 0.04 shape 0.04 (near rel<=.15, )
+@@ -55,3 +55,2 @@
+ {
+-    char result_prm;
+     Node* n=m.FUN_005d7cc0(k);
+@@ -64,8 +63,4 @@
+     }
+-    Font* f=FUN_00913c72()->Get(k->a14);
+-    if (!f)
+-    {
+-        result_prm = 0;
+-    }
+-    else
++    Font* f=FUN_00913c72()->Get(*(int*)((char*)k+0x14));
++    if (f)
+     {
+@@ -122,5 +117,5 @@
+         f->Release();
+-        result_prm = 1;
++        return 1;
+     }
+-    return result_prm;
++    return 0;
+ }
+@@ -128 +123,2 @@
+ 
++
+=== gm1665 005F2830 MATCH (MATCH kept)
+@@ -139,14 +139,10 @@
+ {
+-    int r = 1;
+     if (f)
++        return 1;
++    bool b;
++    b = true;
++    volatile int r = 1;
+     {
+-    }
+-    else
+-    {
+-        bool b;
+-        b = true;
+         if (c->m38->m0c->m39c)
+-        {
+-        }
+-        else
++            return 1;
+         {
+@@ -173,2 +169,3 @@
+                 r = 2;
++                return r;
+             }
+@@ -198 +195,2 @@
+ 
++
+=== gm1665 006A35E0 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -1 +1,2 @@
++//@@block 006A35E0
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -52,3 +53,3 @@
+ struct L2_006A35E0 { Nd2 *head; Nd2 *Alloc_411B60(int a, int b); L2_006A35E0() : head(0) { Nd2 *n = Alloc_411B60(1, 0); n->c = 0, *(Nd2 **)n = n; n->parent = n; head = n; } };
+-struct T3_006A35E0 { int a, b, c; T3_006A35E0() : a(0), b(0), c(0) {} };
++struct T3_006A35E0 { int a, b, c; T3_006A35E0() { a = 0; b = 0; c = 0; } void F464130(unsigned n, const float &v); };
+ struct LN_006A35E0 { LN_006A35E0 *next, *prev; };
+@@ -68,4 +69,4 @@
+     f18 = 0; f14 = 3;
+-    int t = 0;
+-    F464130(0xd, &t);
++    float t = 0;
++    fbc.F464130(0xd, t);
+ }
+@@ -73 +74,2 @@
+ 
++
+=== gm1665 006F8070 near (near strict 8 rel 0.02 shape 0.02 (near rel<=.15, d)
+@@ -180,3 +180,3 @@
+     unsigned __int64 total;
+-    void FUN_006f7d00(unsigned, int);
++    void FUN_006f7d00(unsigned, unsigned);
+     void Post();
+@@ -190,3 +190,3 @@
+     fa4 = n;
+-    FUN_006f7d00(0x2a5e7009, n != 0 ? (int)(total / n) : 0);
++    FUN_006f7d00(0x2a5e7009, n != 0 ? (unsigned)(total / n) : 0);
+     {
+@@ -196,5 +196,5 @@
+         {
+-            if (a > 0)
++            if (A[i] > 0)
+             {
+-                r[i] = (float)B[i] / (float)a;
++                r[i] = (float)B[i] / (float)A[i];
+             }
+@@ -204,3 +204,2 @@
+             }
+-            a = A[i];
+         }
+@@ -269 +268,2 @@
+ 
++
+=== gm1665 00734E10 MATCH (MATCH kept)
+@@ -68,8 +68,8 @@
+         DGs *gs;
+-        gs = DAT_00b43cd8;
+         DAT_00b43ce0->Push(w, 1);
+         int r = app->Modal(w);
++        DAT_00b43ce0->Pop(w);
+         Btn *btn = 0;
+         res = (r == 0x6a4d0a6b);
+-        DAT_00b43ce0->Pop(w);
++        gs = DAT_00b43cd8;
+         char old = gs->b;
+@@ -103 +103,2 @@
+ 
++
+=== gm1665 007CE900 near (near strict 8 rel 0.03 shape 0.00 (near rel<=.15, d)
+@@ -26,2 +26,3 @@
+ {
++    unsigned i;
+     if ((o->m18 & m24) != o->m14)
+@@ -30,6 +31,6 @@
+     }
+-    for (unsigned i = 0; i < o->v34.size(); i++)
++    for (i = 0; i < o->v34.size(); i++)
+     {
+         const Pair& p = o->v34[i];
+-        if (f34[p.i] < (float)p.v)
++        if ((float)p.v > f34[p.i])
+         {
+@@ -46,5 +47,4 @@
+     }
+-    for (unsigned i = 0; i < (unsigned)(o->v1c.e - o->v1c.b); ++i)
++    for (i = 0; i < (unsigned)(o->v1c.e - o->v1c.b); ++i)
+     {
+-        Ent * c_37 = *(Ent * *)&o->v1c.b;
+         Ent * c_4 = *(Ent * volatile*)&o->v1c.b;
+@@ -58,3 +58,3 @@
+     }
+-    unsigned i = 0;
++    i = 0;
+     while (!(i >= (unsigned)(o->v28.e - o->v28.b)))
+@@ -80 +80,2 @@
+ 
++
+=== gm1666 0047C660 near (near strict 11 rel 0.03 shape 0.03 (near rel<=.15, )
+@@ -20,3 +20,4 @@
+ struct El4 { char p[0x34]; };
+-struct S190 { char p[0x90]; El4* b; El4* e; __forceinline unsigned size() { return e - b; } };
++struct VE4 { El4* b; El4* e; El4* c; __forceinline unsigned size() const { return e - b; } __forceinline El4& operator[](unsigned i) { return b[i]; } };
++struct S190 { char p[0x90]; VE4 v; };
+ extern D08* g4_b43d08;
+@@ -70,13 +71,6 @@
+             {
+-                x190 = x190;
+                 int idx = -1;
+-                unsigned i = 0;
+-                while (i < x190->size())
+-                {
+-                    if ((El4*)p == &x190->b[i])
+-                    {
++                for (unsigned i = 0; i < x190->v.size(); i++)
++                    if ((El4*)p == &x190->v[i])
+                         idx = i;
+-                    }
+-                    i++;
+-                }
+                 if (idx != -1)
+@@ -129 +123,2 @@
+ 
++
+=== gm1666 00582F00 near (near strict 4 rel 0.03 shape 0.03 (near rel<=.15, d)
+@@ -33,3 +33,3 @@
+     __forceinline V2_10(float a, float b) : x(a), y(b) {}
+-    __forceinline V2_10 operator+(const V2_10& o) const { return V2_10(x + o.x, y + o.y); }
++    __forceinline V2_10 operator+(const V2_10& o) const { return V2_10(o.x + x, o.y + y); }
+     __forceinline V2_10 operator*(float s) const { return V2_10(x * s, y * s); }
+@@ -37,3 +37,3 @@
+ struct C10 {
+-    int pad[3]; unsigned fl0 : 3; unsigned b3 : 1; char p[0xe4 - 0x10]; float cx, cy, w; int f0; char p2[0x100 - 0xf4];
++    int pad[3]; unsigned fl; char p[0xe4 - 0x10]; float cx, cy, w; int f0; char p2[0x100 - 0xf4];
+     float f100, f104, f108, f10c; char f110;
+@@ -52,9 +52,7 @@
+             float* c_18 = d;
+-            V2_10 c = (*(V2_10*)&d[0] + *(V2_10*)&d[2]) * 8.0f;
++            V2_10 c = V2_10(d[0] + d[2], d[1] + d[3]) * 8.0f;
+             cx = c.x;
+             cy = c.y;
+-            float* c_32 = d;
+-            float ww = c_32[2] - c_32[0];
+-            float* c_4 = c_32;
+-            float h = c_4[3] - c_4[1];
++            float ww = d[2] - d[0];
++            float h = d[3] - d[1];
+             f0 = 0;
+@@ -62,3 +60,3 @@
+             f104 = h / ww;
+-            if (!b3 == 0)
++            char one = 1; if (((char)(fl >> 3) & one) != 0)
+             {
+@@ -66,3 +64,3 @@
+             }
+-            f110 = 1;
++            f110 = one;
+             return 1;
+@@ -77 +75,2 @@
+ 
++
+=== gm1666 00661010 MATCH (MATCH kept)
+@@ -39,4 +39,4 @@
+ };
+-struct IR66 { char DoAutoComplete(int a, int b, int c); };
+-IR66 *__cdecl GetIntersectionRule66(NT66 *t);
++struct NT66; struct IR66 { char DoAutoComplete(int a, int b, NT66 *c); };
++IR66 *__cdecl GetIntersectionRule66(unsigned t);
+ struct NM66 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual NT66 *GetTool(int a, int b); };
+@@ -69,3 +69,3 @@
+     SetCapture();
+-    if (cur && cur->Active())
++    Cur66 *c = cur; if (c && c->Active())
+         cur->Set(0);
+@@ -76,3 +76,3 @@
+         t->a5();
+-        GetIntersectionRule66(t)->DoAutoComplete(m54, m50, m4c);
++        GetIntersectionRule66(m4c)->DoAutoComplete(m50, m54, t);
+         t->InsertIsolatedHighwayIntersection(m50, m54, m4c, 1);
+@@ -103 +103,2 @@
+ 
++
+=== gm1666 0067DFD0 near (near strict 11 rel 0.08 shape 0.02 (near rel<=.15, )
+@@ -34 +34,2 @@
+ 
++
+=== gm1666 0070FB70 draft (draft strict 30 rel 0.16 shape 0.05 (near rel<=.15,)
+=== gm1666 00749540 MATCH (MATCH kept)
+@@ -1 +1,2 @@
++//@@block 00749540
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -244,3 +245,3 @@
+ extern undefined DAT_00b43cb8;
+-extern undefined DAT_00b43dd8;
++extern int DAT_00b43dd8;
+ extern undefined DAT_00b4bc48;
+@@ -273,110 +274,68 @@
+ 
++struct TRef { virtual int s0(); virtual int AddRef(); };
++struct TSub { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3(); virtual int s4(); virtual int s5(); virtual int s6(); virtual int s7(); virtual int s8(); virtual int s9(); virtual int s10(); virtual int s11(); virtual int s12(); virtual int s13(); virtual int s14(); virtual int s15(); virtual int s16(); virtual int s17(); virtual TRef *Get(int); };
++struct TCOM { virtual int s0(); virtual int s1(); virtual int s2(); virtual bool GetClassObject(unsigned, unsigned, void **); };
++TCOM *FUN_0090ddf1b(void);
++struct TView : TRef {
++    TView();
++    bool Init(int);
++    char pad0[8];
++    TSub sub;
++    char pad1[0x70 - 0x10];
++    TRef *r70;
++    TRef *r74;
++    char pad2[0xe8 - 0x78];
++};
++struct TObj5 { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3(); virtual int s4(); virtual int s5(); };
++struct TTerr {
++    char pad0[0x14];
++    char inited;
++    char pad1[0x40 - 0x15];
++    char grid[0xbc - 0x40];
++    int bc;
++    char pad2[0xe8 - 0xc0];
++    TView *view;
++    char ec;
++    char pad3[3];
++    TRef *f0;
++    TRef *f4;
++    TRef *f8;
++    char pad4[0x100 - 0xfc];
++    TObj5 *o100;
++    void Calc(void *);
++    void Assign(void *);
++};
++
+ #pragma code_seg(".text$00749540")
+-void __fastcall FUN_00749540(int param_1)
++void __fastcall FUN_00749540(TTerr *t)
+ {
+-    {
+-        int *piVar2;
+-        {
+-            int *c_28;
+-            {
+-                int iVar3;
+-                int *c_109;
+-                char cVar1;
+-                {
+-                    int *c_225;
+-                    {
+-                        {
+... (120 more)
+=== gm1666 0080D0B0 MATCH (MATCH kept)
+@@ -25,3 +25,3 @@
+ };
+-struct StdStr { char* b; char* e; char* c; void assign(const char*, const char*, void*); };
++struct StdStr { char* b; char* e; char* c; void assign(const char*, const char*, void*); __forceinline void Set(const StdStr& r, void* pc) { if (&r != this) assign(r.b, r.e, pc); } };
+ struct RZStr { void* vt; StdStr s; int pad; };
+@@ -60,7 +60,5 @@
+ {
+-    StdStr c_29;
+     ushort ver;
+-    float f;
++
+     uchar c;
+-    StdStr c_245;
+     s->GetUint16(ver);
+@@ -72,2 +70,3 @@
+     s->GetUint32(m60);
++    { float f;
+     if (ver >= 4)
+@@ -81,3 +80,3 @@
+         m64 = f * 0.01f;
+-    }
++    } }
+     s->GetSint64(m6c);
+@@ -114,6 +113,3 @@
+             {
+-                if (&t.s != &s38.s)
+-                {
+-                    s38.s.assign(t.s.b, t.s.e, &c);
+-                }
++                s38.s.Set(t.s, &c);
+             }
+@@ -126,6 +122,3 @@
+             {
+-                if (&t.s != &s4c.s)
+-                {
+-                    s4c.s.assign(t.s.b, t.s.e, &c);
+-                }
++                s4c.s.Set(t.s, &c);
+             }
+@@ -141,3 +134,5 @@
+ }
++
+ #pragma code_seg()
+ 
++
+=== gm1667 00433EB0 MATCH (MATCH kept)
+@@ -16,2 +16,3 @@
+ struct Ref { V1 virtual void AddRef(); virtual void Release(); };
++struct ARef { Ref* p; __forceinline ARef& operator=(Ref* o) { Ref* old = p; if (o != old) { if (o) o->AddRef(); p = o; if (old) old->Release(); } return *this; } };
+ struct Listen;
+@@ -24,3 +25,3 @@
+ struct Loc {
+-    int a; int f1; int f2; int i3, i4, i5, i6; char c1, c2; int j1, j2;
++    int a; float f1; float f2; int i3, i4, i5, i6; char c1, c2; int j1, j2;
+     void FUN_00425f80(const Loc*);
+@@ -29,3 +30,3 @@
+         c1 = 1; c2 = 0; j1 = 0; j2 = 0;
+-        f1 = 0xc1800000; f2 = 0xc1800000;
++        f1 = -16.0f; f2 = -16.0f;
+     }
+@@ -46,3 +47,3 @@
+     char pfc[0x24];
+-    Ref* m120;
++    ARef m120;
+     Ref* m124;
+@@ -83,18 +84,3 @@
+     {
+-        Ref* nw = DAT_00b43dbc;
+-        {
+-            Ref* cur = m120;
+-            if (DAT_00b43dbc != cur)
+-            {
+-                m120 = nw;
+-                if (nw != 0)
+-                {
+-                    nw->AddRef();
+-                }
+-                if (cur != 0)
+-                {
+-                    cur->Release();
+-                }
+-            }
+-        }
++        m120 = DAT_00b43dbc;
+         l.reset();
+@@ -130 +116,2 @@
+ 
++
+=== gm1667 004CB140 near (near strict 4 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -7,3 +7,3 @@
+ struct Node745 { Node745 *next; Node745 *prev; struct Nb745 *val; };
+-struct Nb745 { V4 V4 V1 V1 virtual int f10(); V16 V4 V4 V4 V1 V1 V1 virtual char f38(int); };
++struct Nb745 { V4 V4 V1 V1 virtual int f10(); V16 V4 V4 V1 V1 V1 virtual char f38(int); };
+ struct List745 { Node745 *n; void FUN_00421760(); };
+@@ -17,3 +17,3 @@
+     virtual int f12(void *, void *);
+-    V16 V1 V1 V1 V1 V4 V4 virtual void f29(int, int, List745 *);
++    V16 virtual void f29(int, int, List745 *);
+ };
+@@ -78,3 +78,3 @@
+             r = 0;
+-            X745 *x;
++            X745 *&x = *(X745 **)&list.n;
+             if (a1 && a1->f37(a2, 0x212cdc1f, &x)) {
+@@ -99 +99,2 @@
+ 
++
+=== gm1667 004D5C90 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -10,3 +10,3 @@
+ template <class T> struct W_prmw { T v; W_prmw() {} W_prmw(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw &operator=(T x) { v = x; return *this; } };
+-struct SStr_4D5 { char* b; char* e; char* c; void appendC(const char*, const char*, void*); void appendS(const char*, const char*, void*); };
++struct SStr_4D5 { char* b; char* e; char* c; bool empty() const { return b == e; } void appendC(const char*, const char*, void*); void appendS(const char*, const char*, void*); };
+ struct RZ_4D5 { u32 vt; SStr_4D5 s; u32 m10; };
+@@ -32,4 +32,4 @@
+ {
++    IOcc_4D5* c_216 = occ;
+     Map_4D5 m;
+-    IOcc_4D5* c_216 = *(IOcc_4D5* volatile*)&occ;
+     IOcc_4D5* c_199 = c_216;
+@@ -52,3 +52,3 @@
+         }
+-        if (out->s.b != out->s.e)
++        if (!out->s.empty())
+         {
+@@ -65 +65,2 @@
+ 
++
+=== gm1667 004D84B0 near (near strict 12 rel 0.04 shape 0.03 (near rel<=.15, )
+@@ -170 +170,2 @@
+ 
++
+=== gm1667 004EFCC0 near (near strict 21 rel 0.07 shape 0.05 (near rel<=.15, )
+=== gm1667 00515290 near (near strict 12 rel 0.05 shape 0.05 (near rel<=.15, )
+@@ -38 +38,2 @@
+ 
++
+=== gm1667 00557680 near (near strict 12 rel 0.05 shape 0.00 (near rel<=.15, )
+@@ -597 +597,2 @@
+ 
++
+=== gm1667 005EEC00 near (near strict 4 rel 0.02 shape 0.00 (near rel<=.15, d)
+@@ -119,2 +119,6 @@
+ struct Burnt { int Draw(Ctx* ctx, char flag); };
++struct VBase0 { int a; };
++struct VD0 : virtual VBase0 { };
++struct VPad0 { char p[0x6c]; };
++struct VFull : VPad0, VD0 { };
+ #pragma code_seg(".text$005EEC00")
+@@ -127,3 +131,3 @@
+     }
+-    int*** volatile tbl = *(int****)(s - 0x40);
++    int*** tbl = *(int****)(s - 0x40);
+     if (tbl[ctx->idx] != 0)
+@@ -132,7 +136,4 @@
+         ctx->SetRenderState(s - 0x18);
+-        char* sh = s - 0xd4;
+-        if (sh)
+-        {
+-            sh = s - 0x68 + *(int*)(*(char**)(s - 0x68) + 4);
+-        }
++        VFull* fu = (VFull*)(s - 0xd4);
++        VBase0* sh = fu;
+         ctx->SetModelShade(sh, s - 0x50);
+@@ -184 +185,2 @@
+ 
++
+=== gm1667 007751A0 near (near strict 12 rel 0.04 shape 0.01 (near rel<=.15, )
+@@ -132 +132,2 @@
+ 
++
+=== gm1668 0044D570 near (near strict 8 rel 0.04 shape 0.00 (near rel<=.15, d)
+@@ -180,7 +180,7 @@
+ struct Bs;
+-Pr *__cdecl Fn_00408AE0(Pr *out, Bs *bp, Str *s);
++Pr *__cdecl Fn_00408AE0(Pr *out, Bs *bp, struct VS *s);
+ bool __cdecl Fn_00919E96(Str *s);
+ struct VS { char *b, *e, *c; void Init_00408420(int f, int l, void *tag); };
+-struct D { D1(a0) D1(a1) D1(a2) virtual void V3(int, int); D8(b) D1(c0) D1(c1) virtual void V14(Str *); D1(d0) D1(d1) virtual void V17(int, int); };
+-struct T { D16(a) D8(b) D4(c) virtual void V28(Str *); char pad[0x110 - 0x4]; int f110, f114; void F(D *arg); }; // KEEP-WORSE (V3 member offsets 0x110/0x114)
++struct D { D1(a0) D1(a1) D1(a2) virtual void V3(char *, int); D8(b) D1(c0) D1(c1) virtual void V14(Str *); D1(d0) D1(d1) virtual void V17(int, int); };
++struct T { D16(a) D8(b) D4(c) virtual void V28(Str *); char pad[0x110 - 0x4]; char *f110, *f114; void F(D *arg); }; // KEEP-WORSE (V3 member offsets 0x110/0x114)
+ #pragma code_seg(".text$0044D570")
+@@ -192,3 +192,3 @@
+     Pr tmp;
+-    Pr *r = Fn_00408AE0(&tmp, (((char *)this + 0x6c) ? (Bs *)(((char *)this + 0x6c) + 4) : 0), &s1);
++    Pr *r = Fn_00408AE0(&tmp, (((char *)this + 0x6c) ? (Bs *)(((char *)this + 0x6c) + 4) : 0), (VS *)&s1.b);
+     Str s2;
+@@ -200,6 +200,6 @@
+     s2.z = 0;
+-    char * c_72 = s1.b;
+-    if (c_72)
+-    {
+-        Free_0090CF63(s1.b);
++
++    if (tmp.a)
++    {
++        Free_0090CF63((char *)tmp.a);
+     }
+@@ -211,2 +211,3 @@
+     {
++
+         D * c_101 = *(D * volatile*)&arg;
+@@ -224 +225,2 @@
+ 
++
+=== gm1668 004E4F60 MATCH (MATCH kept)
+@@ -74,4 +74,3 @@
+                 G230S_T* o = r2c.p;
+-                G230S_T* c_190 = *(G230S_T* volatile*)&o;
+-                if (c_190 != t)
++                if (t != o)
+                 {
+@@ -91,3 +90,4 @@
+         }
+-        long a = (f34 == 2) ? f24 : f20;
++        volatile long a;
++        if (f34 == 2) a = f24; else a = f20;
+         void* m = G230S_Alloc_005E55E0(0x28);
+@@ -122 +122,2 @@
+ 
++
+=== gm1668 00508E10 near (near strict 14 rel 0.06 shape 0.02 (near rel<=.15, )
+=== gm1668 00607190 near (near strict 16 rel 0.07 shape 0.02 (near rel<=.15, )
+=== gm1668 006A2680 near (near strict 12 rel 0.04 shape 0.01 (near rel<=.15, )
+@@ -88 +88,2 @@
+ 
++
+=== gm1668 006F6FC0 near (near strict 12 rel 0.06 shape 0.00 (near rel<=.15, )
+@@ -185 +185,2 @@
+ 
++
+=== gm1668 00761A00 near (near strict 4 rel 0.02 shape 0.01 (near rel<=.15, d)
+@@ -6,5 +6,14 @@
+ struct tRipple { int d[0x13]; };
++extern "C" void *FUN_0090cf54(unsigned int);
++extern "C" void FUN_0090cf63(void *);
++struct RNode { RNode *next; RNode *prev; tRipple r; };
++struct RList {
++    RNode *node;
++    RList() { RNode *n = (RNode *)FUN_0090cf54(sizeof(RNode)); n->next = n; n->prev = n; node = n; }
++    ~RList() { clear(); if (node) FUN_0090cf63(node); }
++    void clear();
++};
+ struct Shore {
+     std::vector<Pt> v;
+-    std::list<tRipple> l;
++    RList l;
+     char rest[0x38 - 0x10];
+@@ -41 +50,2 @@
+ 
++
+=== gm1668 0078D520 MATCH (MATCH kept)
+@@ -151,3 +151,3 @@
+ {
+-    // KEEP-WORSE
++
+     int j = 0;
+@@ -171,5 +171,6 @@
+         uint t = ((i - base) << 8) / (ramp[j + 2] - base);
+-        uint lo = ramp[j + 1] & 0xff00ff;
+-        uint hi = ramp[j + 1] & 0xff00ff00;
++        uint c0 = ramp[j + 1];
+         uint c1 = ramp[j + 3];
++        uint lo = c0 & 0xff00ff;
++        uint hi = c0 & 0xff00ff00;
+         out[i] = (((((((c1 & 0xff00ff) - lo) * t + 0x800080) >> 8) + lo) ^ ((((c1 >> 8) & 0xffff00ff) - (hi >> 8)) * t + hi - 0x7fff80)) & 0xff00ff) ^ ((((c1 >> 8) & 0xff00ff) - (hi >> 8)) * t + hi + 0x800080);
+@@ -193 +194,2 @@
+ 
++
+=== gm1668 007D3C60 near (near strict 12 rel 0.07 shape 0.01 (near rel<=.15, )
+@@ -44 +44,2 @@
+ 
++
+=== gm1669 0041A990 near (near strict 21 rel 0.14 shape 0.06 (near rel<=.15, )
+=== gm1669 0043DFD0 draft (draft strict 46 rel 0.25 shape 0.05 (near rel<=.15,)
+=== gm1669 00470BC0 near (near strict 8 rel 0.06 shape 0.00 (near rel<=.15, d)
+@@ -10,6 +10,6 @@
+     __forceinline M3_0BC0() {}
+-    void SetIdentity() {
+-        r[0].Set(1.0f, 0.0f, 0.0f);
+-        r[1].Set(0.0f, 1.0f, 0.0f);
+-        r[2].Set(0.0f, 0.0f, 1.0f);
++    __forceinline void SetIdentity() {
++        r[0].x = 1.0f; r[1].x = 0.0f; r[2].x = 0.0f;
++        r[0].y = 0.0f; r[1].y = 1.0f; r[2].y = 0.0f;
++        r[0].z = 0.0f; r[1].z = 0.0f; r[2].z = 1.0f;
+     }
+@@ -44 +44,2 @@
+ 
++
+=== gm1669 004E4490 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -5,25 +5,10 @@
+ #define V4 V1 V1 V1 V1 V1
+-struct Q4490 { virtual char qi(unsigned, Q4490 **); V1 virtual void rel(); V4 V1 V4 virtual int get(); };
++struct Q4490 { virtual char qi(unsigned, Q4490 **); V1 virtual void rel(); V4 V1 V1 V1 virtual int get(); };
++struct V4490 { float f; float l; float e; };
+ struct T4490 {
+-    int type;
+-    struct In { void fill(int); } in;
+-    T4490() {
+-        type = 0;
+-        *(volatile int *)((char *)this + 4) = 0;
+-        *(volatile short *)((char *)this + 8) = 0;
+-        *(volatile char *)((char *)this + 0xa) = 0;
+-        *(volatile int *)((char *)this + 0xc) = 0;
+-        *(volatile int *)((char *)this + 0x10) = 0;
+-        *(volatile int *)((char *)this + 0x14) = 0;
+-        *(volatile char *)((char *)this + 0x18) = 0;
+-        *(volatile int *)((char *)this + 0x1c) = 0;
+-        *(volatile int *)((char *)this + 0x30) = 0;
+-        *(volatile int *)((char *)this + 0x34) = 0;
+-        *(volatile int *)((char *)this + 0x38) = 0;
+-        *(volatile int *)((char *)this + 0x3c) = 0;
+-        *(volatile int *)((char *)this + 0x28) = 0;
+-        *(volatile int *)((char *)this + 0x24) = 0;
+-        *(volatile int *)((char *)this + 0x20) = 0;
+-    }
+-    void dtor(); int _pad_prm[13]; };
++    int type; int a4; short a8; char aa; int ac; int a10; int a14; char a18; int a1c;
++    V4490 v; int a2c; int a30; int a34; int a38; int a3c;
++    T4490() { type = 0; a4 = 0; a8 = 0; aa = 0; ac = 0; a10 = 0; a14 = 0; a18 = 0; a1c = 0; a30 = 0; a34 = 0; a38 = 0; a3c = 0; v.e = 0; v.l = 0; v.f = 0; }
++    void fill(int);
++    void dtor(); };
+ struct S4490 { int pad; Q4490 *cur; char flag; char F(Q4490 *o); };
+@@ -51,5 +36,5 @@
+     {
+-        int a_83 = r->get();
++        Q4490 *p = r;
+         T4490 t;
+-        t.in.fill(a_83);
++        t.fill(p->get());
+         if (t.type != 8)
+@@ -77 +62,2 @@
+ 
++
+=== gm1669 00536560 near (near strict 8 rel 0.06 shape 0.00 (near rel<=.15, d)
+@@ -10,6 +10,7 @@
+     __forceinline M3_6560() {}
++    static void sc(float &a, float &b, float &d) { a = 0.0f; b = 0.0f; d = 1.0f; }
+     void SetIdentity() {
+-        r[0].Set(1.0f, 0.0f, 0.0f);
+-        r[1].Set(0.0f, 1.0f, 0.0f);
+-        r[2].Set(0.0f, 0.0f, 1.0f);
++        sc(r[1].x, r[2].x, r[0].x);
++        sc(r[0].y, r[2].y, r[1].y);
++        sc(r[0].z, r[1].z, r[2].z);
+     }
+@@ -36 +37,2 @@
+ 
++
+=== gm1669 00662840 near (near strict 7 rel 0.04 shape 0.04 (near rel<=.15, d)
+@@ -18,2 +18,4 @@
+ bool __cdecl FUN_004b5ca0(const SStr66* a, const SStr66* b);
++__forceinline bool Lt66(const RZ66* a, const RZ66* b) { return FUN_004b5ca0(a, b); }
++struct It66 { Node66* n; };
+ struct Tree66 {
+@@ -21,2 +23,7 @@
+     Node66* FUN_00662840(const RZ66* k);
++    __forceinline Node66* lb(const RZ66* k) {
++        Node66* y = head; Node66* x = head->parent;
++        while (x != 0) { const RZ66* v = &x->val; const SStr66* ks = k; const SStr66* ns = v;
++            if (Cmp66(ns, ks) >= 0) { y = x; x = x->left; } else x = x->right; }
++        return y; }
+ };
+@@ -25,126 +32,10 @@
+ {
+-    Node66 *c_394;
+-    {
+-        RZ66 c_205;
+-        {
+-            Node66 *r_17;
+-            Node66* c_193 = head->parent;
+-            {
+-                Node66 *c_835;
+-                {
+-                    {
+-                        Node66 *c_81;
+-                        {
+-                            Node66 *c_9;
+-                            Node66* c_1258 = head->parent;
+-                            Node66* x = (*(Node66* *)&head->parent);
+-                            {
+-                                Node66* y = head;
+-                                if (x != 0)
+-                                {
+-                                    Node66 *c_194;
+-                                    do
+-                                    {
+-                                        {
+-                                            c_205 = x->val;
+-                                        }
+-                                        {
+-                                            const SStr66* ks = k;
+-                                            RZ66 c_1387 = x->val;
+-                                            const SStr66* ns = &x->val;
+-                                            {
+-                                                if (0 <= Cmp66(ns, ks))
+-                                                {
+-                                                    y = x;
+-                                                    x = x->left;
+-                                                }
+-                                                else
+-                                                {
+-                                                    c_194 = x->right;
+-                                                    x = (c_194);
+-                                                }
+-                                            }
+-                                        }
+-                                    }
+-                                    while (x != 0);
+-                                }
+... (88 more)
+=== gm1669 00707680 MATCH (MATCH keep says: DIFF  00707680  449 ?Init@TractDev)
+@@ -9,6 +9,8 @@
+ template <class T> struct W_prmw { T v; W_prmw() {} W_prmw(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw &operator=(T x) { v = x; return *this; } };
+-struct IntVec { int* b; int* e; int* c; unsigned char resize(unsigned n, const int* v); };
++struct P41 { int* v; P41(int* x) : v(x) {} };
++struct IntVec { int* b; int* e; P41 c; IntVec() : b(0), e(0), c(0) {} unsigned char resize(unsigned n, const int* v); };
+ struct TreeNode { char color; TreeNode* parent; TreeNode* left; TreeNode* right; };
++struct Tree41 { TreeNode* head; int size; Tree41() { head = 0; TreeNode *n = (TreeNode*)FUN_0090cf54(0x14); head = n; size = 0; n->color = 0; head->parent = 0; head->left = head; head->right = head; } };
+ struct CandidateLot {
+-  long a0; int a4; int a8; int ac; int b0; W_prmw<char> c14; W_prmw<char> c15; TreeNode* head; int size; int p20;
++  long a0; int a4; int a8; int ac; int b0; W_prmw<char> c14; W_prmw<char> c15; Tree41 tr; int p20;
+   int a24; long a28; int p2c; int p30; float f34; W_prmw<long> a38; W_prmw<int> a3c; int a40; W_prmw<unsigned> a44;
+@@ -30,112 +32,15 @@
+ #pragma code_seg(".text$00707680")
+-CandidateLot::CandidateLot() : a0(0)
++CandidateLot::CandidateLot() : a0(0), a4(0), a8(-1), ac(-1), b0(-1), c14(0), c15(0), tr(),
++    a24(-1), a28(-1), f34(-1.0f), a38(-1), a3c(-1), a40(-1), a44(-1), b6c(0), ba0(0)
+ {
+-    a4 = 0;
+-    TreeNode *c_750;
+-    {
+-        int *c_14;
+-        int t;
+-        {
+-            char *ps_color;
+-            TreeNode *n;
+-            {
+-                a8 = -1;
+-                ac = -1;
+-                b0 = -1;
+-                c14 = 0;
+-                c15 = 0;
+-                c_750 = head;
+-                TreeNode* c_979 = head;
+-                TreeNode* c_880 = c_979;
+-                TreeNode* c_873 = c_880;
+-                head = 0;
+-                {
+-                    n = (TreeNode*)FUN_0090cf54(0x14);
+-                    TreeNode* c_964 = head;
+-                    TreeNode* c_856 = c_964;
+-                    TreeNode* c_642 = c_856;
+-                    head = n;
+-                    size = 0;
+-                    {
+-                        ps_color = &n->color;
+-                        *ps_color = 0;
+-                    }
+-                }
+-            }
+-        }
+-        {
+-            TreeNode *c_175;
+-            c_175 = (head->parent);
+-        }
+-        {
+-            TreeNode* c_941 = head->parent;
+-            TreeNode* c_732 = c_941;
+-        }
+-        TreeNode* *ps_parent = &head->parent;
+-        *ps_parent = 0;
+... (78 more)
+=== gm1669 007103B0 draft (draft strict 62 rel 0.38 shape 0.10 (near rel<=.15,)
+=== gm1669 0077E440 near (near strict 13 rel 0.06 shape 0.02 (near rel<=.15, )
+@@ -12,3 +12,3 @@
+ //@@block 0077E440
+-extern "C" void* __fastcall memmove(void*, const void*, unsigned int);
++char * __cdecl FUN_009eeb70_005216A0(char *,char const *,int);
+ void __cdecl operator delete[](void*);
+@@ -24,3 +24,3 @@
+         G991_P8* s = b; G991_P8* d = a;
+-        for (int n = l - b; n > 0; --n) { *d = *s; ++d; ++s; }
++        for (int n = l - b; n > 0; --n) { *d = *s; ++s; ++d; }
+         l = d; return a;
+@@ -29,2 +29,7 @@
+ };
++static __forceinline unsigned* G991_copy(unsigned* first, unsigned* last, unsigned* result) {
++    if (first == last) return result;
++    int n = (char*)last - (char*)first;
++    return (unsigned*)(FUN_009eeb70_005216A0((char*)result, (const char*)first, n) + n);
++}
+ struct G991_VecU {
+@@ -32,5 +37,3 @@
+     __forceinline unsigned* erase(unsigned* a, unsigned* b) {
+-        unsigned* r;
+-        if (b == l) r = a;
+-        else { int n = (char*)l - (char*)b; r = (unsigned*)((char*)memmove(a, b, n) + n); }
++        unsigned* r = G991_copy(b, l, a);
+         l = r; return a;
+@@ -88 +91,2 @@
+ 
++
+=== gm1670 004748F0 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -438,2 +438,3 @@
+ struct G973_Map { int *FUN_00497a00(int *); };
++static __forceinline int MkHead() { int p = FUN_0090cf54(0xc); *(int *)p = p; *(int *)(p + 4) = p; return p; }
+ #pragma code_seg(".text$004748F0")
+@@ -443,3 +444,2 @@
+     undefined1 *puVar2;
+-    int iVar3;
+     param_1[0] = (undefined4)(&PTR_PTR_00a8cb38);
+@@ -466,12 +466,6 @@
+     *(undefined4 *)(param_1[0xc] + 0xc) = param_1[0xc];
+-    param_1[0xf] = iVar3;
+     param_1[0xf] = 0;
+-    iVar3 = FUN_0090cf54(0xc);
+-    *(int *)iVar3 = iVar3;
+-    *(int *)(iVar3 + 4) = iVar3;
++    param_1[0xf] = MkHead();
+     param_1[0x10] = 0;
+-    int iVar4 = FUN_0090cf54(0xc);
+-    *(int *)iVar4 = iVar4;
+-    *(int *)(iVar4 + 4) = iVar4;
+-    param_1[0x10] = iVar4;
++    param_1[0x10] = MkHead();
+     int key;
+@@ -493 +487,2 @@
+ 
++
+=== gm1670 00545F20 MATCH (MATCH kept)
+@@ -166,2 +166,3 @@
+ };
++extern "C" const float DAT_00a9a3fc;
+ #pragma code_seg(".text$00545F20")
+@@ -184,6 +185,5 @@
+     *(int*)&m28 = 0x496e5783;
+-    float f = (float)DAT_00b21d78.RandomSint32RangeUniform(DAT_00b21be0, DAT_00b21be4) * 0.00027777778f;
++    float f = m80 = (float)DAT_00b21d78.RandomSint32RangeUniform(DAT_00b21be0, DAT_00b21be4) * DAT_00a9a3fc;
+     tw.SetTarget(f);
+     return this;
+-    m80 = f;
+ }
+@@ -191 +191,2 @@
+ 
++
+=== gm1670 00546220 near (near strict 1 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -267 +267,2 @@
+ 
++
+=== gm1670 005A10B0 MATCH (MATCH kept)
+@@ -22,2 +22,6 @@
+     FUN_005a1220(args, fl);
++    if (FUN_0067a7d0(&DAT_00b22d2c, args, "vflip", 0))
++    {
++        *fl |= 0x40000000;
++    }
+     if (FUN_0067a7d0(&DAT_00b22d2c, args, "hflip", 0))
+@@ -25,6 +29,2 @@
+         *fl |= 0x20000000;
+-    }
+-    if (FUN_0067a7d0(&DAT_00b22d2c, args, "vflip", 0))
+-    {
+-        *fl |= 0x40000000;
+     }
+@@ -67 +67,2 @@
+ 
++
+=== gm1670 005D7F00 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -94,4 +94,4 @@
+                                     int **o = n->d.out;
++                                    n->d.flag = 1;
+                                     return **o;
+-                                    n->d.flag = 1;
+                                 }
+@@ -154 +154,2 @@
+ 
++
+=== gm1670 00607C30 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -69,3 +69,2 @@
+ {
+-    int v;
+     bool any = false;
+@@ -93,2 +92,3 @@
+             }
++            int v = 0;
+             cISCPropertyHolder* ph = c->occ->fc0()->GetPropertyHolder();
+@@ -121 +121,2 @@
+ 
++
+=== gm1670 00656C80 near (near strict 8 rel 0.02 shape 0.01 (near rel<=.15, d)
+=== gm1670 006F91C0 near (near strict 1 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -622 +622,2 @@
+ 
++
+=== gm1670 007F1320 near (near strict 38 rel 0.08 shape 0.00 (near rel<=.15, )
+=== gm1671 004852A0 near (near strict 4 rel 0.03 shape 0.03 (near rel<=.15, d)
+=== gm1671 00494A30 near (near strict 21 rel 0.11 shape 0.02 (near rel<=.15, )
+=== gm1671 004B2D10 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+=== gm1671 004D3880 MATCH (MATCH kept)
+@@ -38,3 +38,3 @@
+ struct SLStr_4D3 {
+-    void *vt; int a, b, c; char *buf; int d, e, f;
++    void *vt; char *buf; int a, b, c, d, e, f;
+     SLStr_4D3();
+@@ -68,3 +68,3 @@
+ void __cdecl GetSubjectiveOccupantRatingString(Occ_4D3 *o, int (__cdecl *fn)(void *, int, int, int *), int *data, SLStr_4D3 *out);
+-bool __stdcall SetStaticControlText(int win, unsigned int id, SLStr_4D3 *s);
++bool __cdecl SetStaticControlText(int win, unsigned int id, SLStr_4D3 *s);
+ #pragma code_seg(".text$004D3880")
+@@ -93,3 +93,2 @@
+     return true;
+-    id = id;
+ }
+@@ -97 +96,2 @@
+ 
++
+=== gm1671 005FC9B0 near (near strict 1 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -1 +1,2 @@
++//@@block 005FC9B0
+ void __cdecl G195Free_0090cf63(void *p);
+@@ -124 +125,2 @@
+ 
++
+=== gm1671 006155C0 draft (draft strict 48 rel 0.29 shape 0.04 (near rel<=.15,)
+=== gm1671 00679450 near (near strict 1 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -76 +76,2 @@
+ 
++
+=== gm1671 00697B80 near (near strict 1 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -48 +48,2 @@
+ 
++
+=== gm1671 006AD430 near (near strict 1 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -185 +185,2 @@
+ 
++
+=== gm1672 005179C0 draft (draft strict 32 rel 0.21 shape 0.08 (near rel<=.15,)
+@@ -65,3 +65,3 @@
+ //@@block 005179C0
+-struct G193V3_005179C0 { int x, y, z; };
++struct G193V3_005179C0 { float x, y, z; };
+ struct G193E_005179C0 {
+@@ -76,3 +76,3 @@
+ struct G193L_005179C0 { G193N_005179C0 *head; };
+-struct G193Sub_005179C0 { G193L_005179C0 *FUN_00515660(int a, int b); };
++struct G193Sub_005179C0 { G193L_005179C0 *FUN_00515660(float a, float b); };
+ void *__cdecl FUN_0090cf54(unsigned n);
+@@ -82,9 +82,9 @@
+ 	char pad2[0x55 - 0x1d];
+-	char en;
+-	short Get(int a, int b, unsigned id, G193L_005179C0 *out);
++	bool en;
++	bool Get(float a, float b, unsigned id, G193L_005179C0 *out);
+ };
+ #pragma code_seg(".text$005179C0")
+-short G193_005179C0::Get(int a, int b, unsigned id, G193L_005179C0 *out)
++bool G193_005179C0::Get(float a, float b, unsigned id, G193L_005179C0 *out)
+ {
+-    if (en != 0)
++    if (en)
+     {
+@@ -94,2 +94,3 @@
+         pos.y = 0;
++        pos.z = b;
+         G193N_005179C0 *h = l->head;
+@@ -120,3 +121,2 @@
+         }
+-        pos.z = b;
+     }
+@@ -130 +130,2 @@
+ 
++
+=== gm1672 005921B0 draft (draft strict 25 rel 0.17 shape 0.06 (near rel<=.15,)
+@@ -123 +123,2 @@
+ 
++
+=== gm1672 0067C060 rough (rough strict 60 rel 0.39 shape 0.12 (near rel<=.15,)
+=== gm1672 006F9390 draft (draft strict 25 rel 0.17 shape 0.05 (near rel<=.15,)
+@@ -183,6 +183,5 @@
+         {
+-            G221P_006F9390 tmp;
+-            if (G221P_005FD4F0(o->Holder(), id, (float*)&tmp))
++            if (G221P_005FD4F0(o->Holder(), id, (float*)&list))
+             {
+-                prop = tmp;
++                prop = *(G221P_006F9390*)&list;
+             }
+@@ -201 +200,2 @@
+ 
++
+=== gm1672 007D5030 MATCH (MATCH kept)
+@@ -8,3 +8,3 @@
+ struct G14a_P3 { int x, y, z; };
+-extern int g14a_zero;
++extern volatile int g14a_zero;
+ void G14a_MakeBoxCorners(const float* box, G14a_P3* out);
+@@ -37,3 +37,3 @@
+         G14a_P3 corners[8];
+-        G14a_P3* volatile p = corners;
++        G14a_P3* p = corners;
+         int n = 8;
+@@ -55 +55,2 @@
+ 
++
+=== gm1673 008A1986 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+=== gm1673 008B51A0 near (near strict 1 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -1 +1,2 @@
++//@@block 008B51A0
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -558 +559,2 @@
+ 
++
+=== gm1673 008D319B near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -1,2 +1,3 @@
+ // flags: o1
++//@@block 008D319B
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -806 +807,2 @@
+ 
++
+=== gm1673 008FBC38 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -1,2 +1,3 @@
+ // flags: o1
++//@@block 008FBC38
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -759 +760,2 @@
+ 
++
+=== gm1673 0091A497 near (near strict 1 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -1,2 +1,3 @@
+ // flags: o1
++//@@block 0091A497
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -218 +219,2 @@
+ 
++
+=== gm1673 00972233 MATCH (MATCH kept)
+@@ -1,2 +1,3 @@
+ // flags: o1
++//@@block 00972233
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -1110,3 +1111,4 @@
+ 								{
+-									if (CopyDatabaseRecords((cIGZPersistDBSegment *)((char *)other + 4), 0, false, true) != (uint32_t)-1)
++									cGZPersistDBSegment *seg = other;
++									if (CopyDatabaseRecords(seg, 0, false, true) != (uint32_t)-1)
+ 									{
+@@ -1151 +1153,2 @@
+ 
++
+=== gm1673 0097BC17 near (near strict 1 rel 0.00 shape 0.00 (near rel<=.15, d)
+@@ -1,2 +1,3 @@
+ // flags: o1
++//@@block 0097BC17
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -848 +849,2 @@
+ 
++
+=== gm1673 009AEB66 near (near strict 2 rel 0.01 shape 0.01 (near rel<=.15, d)
+@@ -1,2 +1,3 @@
+ // flags: o1
++//@@block 009AEB66
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -234,4 +235,2 @@
+     {
+-        void *c_870;
+-        Entry *c_911;
+         if (!mode)
+@@ -292,3 +291,2 @@
+                     Method9ADE44(r, c, 1, mode);
+-                    Pool c_949 = g_entryPool;
+                     Entry *t = new (g_entryPool.Allocate()) Entry;
+@@ -296,7 +294,4 @@
+                     t->row = r;
+-                    int *ps_col = &t->col;
+-                    *ps_col = c;
+-                    c_870 = t->obj;
+-                    ((Mat *)((char *)this + 0x1e4))->F9AC157(r, c, (mode = (int)c_911, c_911->obj = obj, (Entry **)&mode), 0);
+-                    c_911 = t;
++                    t->col = c;
++                    ((Mat *)((char *)this + 0x1e4))->F9AC157(r, c, (*(Entry **)&mode = t, t->obj = obj, (Entry **)&mode), 0);
+                     FLD(uint8_t, 0xe4) = 1;
+@@ -319 +314,2 @@
+ 
++
+=== gm1673 009BDB83 near (near strict 2 rel 0.01 shape 0.00 (near rel<=.15, d)
+@@ -1,2 +1,3 @@
+ // flags: o1
++//@@block 009BDB83
+ // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+@@ -1577 +1578,2 @@
+ 
++

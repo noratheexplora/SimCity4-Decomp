@@ -1,0 +1,26 @@
+# COMDATs of src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cSC4AdvisorCityPlanning@@W7AE_NIPAPAX@Z .text$00411EE0
+S ?QueryInterface@cSC4AdvisorCityPlanning@@WM@AE_NIPAPAX@Z .text$00411EF0
+S ?QueryInterface@cSC4AdvisorCityPlanning@@WBA@AE_NIPAPAX@Z .text$00411F00
+S ??_GcSC4AdvisorCityPlanning@@UAEPAXI@Z .text$00412180
+S ?find@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABH@Z .text$006C0030
+S __real@42c80000 .rdata$00A80AA0
+S ??_C@_0BB@BHNBPBDP@g_num_recreation?$AA@ .rdata$00A8143C
+S ??_C@_0M@PGBJDOEH@g_num_parks?$AA@ .rdata$00A81450
+S ??_C@_0BA@MJGLFHML@g_num_buildings?$AA@ .rdata$00A8145C
+S ??_C@_0BG@JHHMDFGJ@g_landmarks_funding_p?$AA@ .rdata$00A8146C
+S ??_C@_0BC@FHBMBIJG@g_parks_funding_p?$AA@ .rdata$00A81484
+S ??_7cSC4AdvisorCityPlanning@@6BcIGZMessageTarget@@@ .rdata$00A81498
+S ??_7cSC4AdvisorCityPlanning@@6BcIGZSerializable@@@ .rdata$00A814A8
+S ??_7cSC4AdvisorCityPlanning@@6BcISC4Advisor@@@ .rdata$00A814C0
+S ??_7cSC4AdvisorCityPlanning@@6BcRZUnknown@@@ .rdata$00A81514
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@@Z
+R ?AddRef@cSC4Advisor@@UAEIXZ
+R ?Release@cSC4Advisor@@UAEIXZ
+R ?AddRef@cSC4Advisor@@W7AEIXZ
+R ?Release@cSC4Advisor@@W7AEIXZ
+R ?AddRef@cSC4Advisor@@WM@AEIXZ
+R ?Release@cSC4Advisor@@WM@AEIXZ
+R ?AddRef@cSC4Advisor@@WBA@AEIXZ
+R ?Release@cSC4Advisor@@WBA@AEIXZ
+R ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBHH@2@@Z

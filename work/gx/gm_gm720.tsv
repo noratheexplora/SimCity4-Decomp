@@ -1,0 +1,11 @@
+00517B70	460	dec/prms_00517B70.c	0.179	0.643			
+00429590	459	dec/prms_00429590.cpp	0.180	0.424			
+00433EB0	458	dec/vc2_00433EB0.cpp	0.252	0.357	regalloc		
+005BFF80	457	dec/prms_005BFF80.cpp	0.158	0.254	regalloc		
+0041B3A0	453	dec/prms_0041B3A0.cpp	0.178	0.547			
+0078EAC0	452	dec/prms_0078EAC0.cpp	0.203	0.538			
+006D15E0	451	dec/prms_006D15E0.cpp	0.163	0.396			
+006FA070	450	dec/prms_006FA070.cpp	0.173	0.647	regalloc		
+006335E0	449	dec/gx_0062F760_nm.c	0.180	0.732			
+0070E320	449	dec/prms_0070E320.cpp	0.166	0.558			
+007D18E0	449	dec/prms_007D18E0.cpp	0.215	0.566	regalloc		

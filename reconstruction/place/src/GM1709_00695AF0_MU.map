@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4BuildingDevelopmentSimulator/GM1709_00695AF0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f000000 .rdata$00AB0A04
+L __real@3f000000
+R __real@00000000
+R __real@bf000000
+R __real@3fe0000000000000

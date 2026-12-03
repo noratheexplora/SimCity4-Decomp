@@ -1,0 +1,15 @@
+00868560	0	IMPROVED	63	52	member_ctor,inline_local_n,swap,cond_form,swap,loop_form,undead,swap,field_type	other:21,const:5,regcopy:4,branch:3,stack:2
+0086F620	0	IMPROVED	86	36	callconv,inline_local_n,wrap,local_copy,local_copy,swap,swap,wrap,swap,callconv,swap,swap	other:10,branch:3,const:1
+00864D60	0	IMPROVED	42	38	local_copy,swap,swap,swap,wrap,callconv	offset:12,other:11,branch:1
+008698D0	0	IMPROVED	97	21	split_var,ternary,swap,cond_form,pad,swap	branch:8,pushpop:7,other:6,const:5,stack:5,call:4
+008660B0	0	IMPROVED	92	67	ternary,field_type,swap,inline_local_n,wrap,callconv,chain_store,local_copy,callconv	other:10,offset:9,branch:6,pushpop:4,const:1
+008683B0	0	SAME	21	21		other:4,const:4,pushpop:2,stack:1
+0082F440	0	UNPLACED	4	0	local_copy	float:4
+0086CA60	0	IMPROVED	39	34	arg_temp,inline_temp,local_copy,pad,local_copy	other:2,offset:2,stack:1,pushpop:1,const:1
+0086AED0	0	SAME	38	38		other:6,stack:4,branch:1,call:1
+0086F620	1	SAME	36	36		other:8,branch:3,stack:1
+00864D60	1	SAME	38	38		offset:12,other:11,const:1
+008698D0	1	SAME	21	21		other:6,offset:2,const:2,branch:2,pushpop:1,stack:1,call:1
+00868560	1	SAME	52	52		other:14,branch:4,regcopy:4,const:2,pushpop:2
+008660B0	1	SAME	67	67		other:6,offset:5,pushpop:1,const:1
+0086CA60	1	SAME	34	34		other:3,offset:2,pushpop:1,const:1,regcopy:1

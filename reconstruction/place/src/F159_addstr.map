@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cGZFontSys/F159_addstr.cpp placed at their original addresses (tools/check.py)
+R ?_M_find@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@UsValD@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@UsValD@@@_STL@@@3@U?$LRH@$00@@V?$allocator@U?$pair@$$CBVcRZString@@UsValD@@@_STL@@@3@@_STL@@QBEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@UsValD@@@_STL@@@2@ABVcRZString@@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

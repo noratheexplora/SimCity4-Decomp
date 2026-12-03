@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4DisasterInstancePipeBurst/GM1252_0057CED0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1252_I1_57CED0@@6B@ .rdata$00A9E0E4
+S ??_7gm1252_C57CED0@@6Bgm1252_I2_57CED0@@@ .rdata$00A9E720
+S ??_7gm1252_C57CED0@@6Bgm1252_I1_57CED0@@@ .rdata$00A9E730
+S ??_7gm1252_C57CED0@@6Bgm1252_U57CED0@@@ .rdata$00A9E750
+R ??_7gm1252_I2_57CED0@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

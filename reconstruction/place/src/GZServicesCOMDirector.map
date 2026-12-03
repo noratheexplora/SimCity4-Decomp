@@ -1,0 +1,11 @@
+# COMDATs of src/o1/GZSndSysMacCOMDirector/GZServicesCOMDirector.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F2DA
+S ??_7cGZServicesCOMDirector@@6BcIGZFrameworkHooks@@@ .rdata$00AC281C
+S ??_7cGZServicesCOMDirector@@6BcIGZCOMDllDirector@@@ .rdata$00AC2848
+S ?sDirector@?1??GetGZServicesCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcGZServicesCOMDirector@@A .bss$00B54038
+S ?$S1@?1??GetGZServicesCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B54084
+R ??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcGZServicesCOMDirector@@UAEPAXI@Z

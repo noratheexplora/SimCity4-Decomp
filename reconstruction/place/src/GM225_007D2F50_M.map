@@ -1,0 +1,7 @@
+# COMDATs of src/game/SC4DrawContext/GM225_007D2F50_M.cpp placed at their original addresses (tools/check.py)
+S __real@41700000 .rdata$00AB3CC8
+S __real@3d888889 .rdata$00ABB4CC
+S __real@4b400000 .rdata$00ABB4D4
+L __real@4b400000
+R __real@bf800000
+R __real@4f800000

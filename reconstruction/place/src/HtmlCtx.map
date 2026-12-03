@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cHtmlCtx/HtmlCtx.cpp placed at their original addresses (tools/check.py)
+S ?push_back@?$vector@UsYEntry@@V?$allocator@UsYEntry@@@_STL@@@_STL@@QAEXABUsYEntry@@@Z .text$008FE4DE
+S ?push_back@?$vector@UsLineEntry@@V?$allocator@UsLineEntry@@@_STL@@@_STL@@QAEXABUsLineEntry@@@Z .text$009214A4
+R ??$_Construct@UsLineEntry@@U1@@_STL@@YAXPAUsLineEntry@@ABU1@@Z
+R ??$_Construct@UsYEntry@@U1@@_STL@@YAXPAUsYEntry@@ABU1@@Z
+R ?erase@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcHtmlCell@@U?$_Nonconst_traits@PAVcHtmlCell@@@_STL@@@2@U32@@Z
+R ??0?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcHtmlCell@@@1@@Z
+R ??1?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAEXABQAVcHtmlCell@@@Z
+R ?_M_insert_overflow@?$vector@UsLineEntry@@V?$allocator@UsLineEntry@@@_STL@@@_STL@@IAEXPAUsLineEntry@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UsYEntry@@V?$allocator@UsYEntry@@@_STL@@@_STL@@IAEXPAUsYEntry@@ABU3@ABU__false_type@2@I_N@Z

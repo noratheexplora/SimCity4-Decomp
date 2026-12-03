@@ -1,0 +1,31 @@
+va	size	file	strict	rel	mac_name	mac_addr
+005EDAE0	48	dec/d27_005ED0C0_nm.cpp	13	0.565	cSC4PropOccupantBurntBuilding::operator.new	osc
+00604BC0	48	dec/gx_00602590_nm.c	13	0.619	cSC4NetworkBridgeOccupant::QueryInterface	osc
+00647170	48	dec/gx_00646260_nm.c	13	0.619	cSC4NetworkTunnelOccupant::QueryInterface	osc
+00652FE0	48	dec/d27_00652E00_nm.cpp	13	0.565	cSC4SubwayOccupant::operator new	osc
+006E2F90	48	dec/gxr2_006D2A20_nm.c	13	0.619	cSC4PollutionSimulator::IsWaterPolluted	osc
+0086D7A0	48	dec/gx_0086BE90_nm.c	13	0.619	SNDPLATFORM_highpass	osc
+0079FB90	64	dec/d28_0079FB20_nm.cpp	13	0.333	cSC4DataViewOccupantFilter::AddType	osc
+007107A0	80	dec/d28_0070EF90_nm.cpp	13	0.228	cSC4TrafficSimulator::TrafficSourceIterator::Reset	osc
+005ABCE0	112	dec/d27_5ABC80_nm.cpp	13	0.143	std::vector<cSC4EffectDescription::cDescriptionRec,std::allocator<cSC4EffectDescription::cDescriptionRec>>::resize	osc
+0069E5B0	32	dec/gx_0069AB40_nm.c	14	0.778	cSC4CivicBuildingSimulator::IsBuildingExcluded	osc
+0048C8F0	48	dec/d26_00489B40_nm.cpp	14	0.700	cSC4MissingPluginDataReporter::DoMessage	osc
+0051CFC0	48	dec/gx_0051CBF0_nm.c	14	0.438	cSC4AutomataScriptSystem::GetOccupantGroup	osc
+006808A0	48	dec/gx_0067DDC0_nm.c	14	0.636	nSCRes::cFileParser::QueryInterface	osc
+00801720	48	dec/d28_007FF250_nm.cpp	14	0.500	cS3DModelInstance::Pick	osc
+00551FC0	64	dec/d26_0054EA30_nm.cpp	14	0.233	cSC4TrafficEffectManager::Clear	osc
+005E3330	64	dec/gx_005E17C0_nm.c	14	0.583	GZCOM_CreatecSC4LotRetainingWallOccupant	osc
+005F0560	64	dec/d27_005F02B0_nm.cpp	14	0.389	GZCOM_CreatecSC4PropOccupantVisualEffect	osc
+006E0A00	64	dec/d28_006E0220_nm.cpp	14	0.467	cSC4PoliceSimulator::ResetUnjailedCriminals	osc
+0082BFE0	64	dec/d28_0082ABF0_nm.cpp	14	0.500	cGZDrawContext::Clear	osc
+00741C60	80	dec/d28_00741180_nm.cpp	14	0.259	cSTETerrain::IsWholeCellHidden	osc
+00821230	112	dec/gx_00820260_nm.c	14	0.179	cRZNetStreamSocket::WriteOOB	osc
+004BDF90	32	dec/d26_004BDE30_nm.cpp	15	0.652	cSC4OccupantFilter::IsOccupantIncluded	osc
+0085E720	32	dec/d28_0085B0A0_nm.cpp	15	0.652	nGZDrawSoftRender::cSpanRender8::RenderAlpha	osc
+004B86F0	48	dec/d26_004B69D0_nm.cpp	15	0.517	cSC4ViewInputControlCitySituations::~cSC4ViewInputControlCitySituations (body)	osc
+007BF9D0	48	dec/gx_007BF490_nm.c	15	0.789	cWinBMPView::Shutdown	osc
+0080D4A0	64	dec/d28_0080C780_nm.cpp	15	0.319	cSC4OrdinanceSimulator::IsOrdinanceAvailableButOff	osc
+004C75A0	80	dec/gx_004C6E30_nm.c	15	0.366	cSC4ViewInputControlQuery::SetOrGetJailComfortableCapacity	osc
+004DC740	32	dec/d26_004DC380_nm.cpp	16	0.800	cSC4ZoneManager::GetZoneType	osc
+004DFC60	48	dec/gx_004DCC70_nm.c	16	0.667	std::set<cRZString,std::less<cRZString>,std::allocator<cRZString>>::insert	osc
+0068FF80	48	dec/gx_0068CE00_nm.c	16	0.533	cSC4BudgetSimulator::GetLineItemFromBudgetItem	osc

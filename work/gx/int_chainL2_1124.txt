@@ -1,0 +1,48 @@
+Counter({'kept': 6, 'renamed': 1})
+dec/gm1676_00476E40_m.cpp kept original (DIFF  00476E40  161 ?Get@O15Obj_00476E40@@QAE?AUO15It_00476E)
+dec/gm1676_0050B290_m.cpp kept original (C:\simcity4\try\gm1676_0050B290_mu.cpp(467) : error C2039: ')
+dec/gm1676_0060A920_m.cpp kept original (DIFF  0060A920  290 ?Update@View990_0060A920@@QAE_NPAUDC990_)
+dec/gm1676_00681700_m.cpp kept original (DIFF  00681700  178 ??0C_681_00681700@@QAE@XZ)
+dec/gm1676_006A7F90_m.cpp kept original (DIFF  006A7F90  160 ?Sort_006a7f90_006A7F90@@YAXPAH0UM@@@Z)
+dec/gm1676_007E8F30_m.cpp kept original (DIFF  007E8F30  341 ?Tick@View_007E8F30@@QAEXM@Z)
+dec/gm1676_00476E40_m.cpp:GM1676_00476E40_M.cpp
+dec/gm1676_0050B290_m.cpp:GM1676_0050B290_M.cpp
+dec/gm1676_0060A920_m.cpp:GM1676_0060A920_M.cpp
+dec/gm1676_00681700_m.cpp:GM1676_00681700_M.cpp
+dec/gm1676_006A7F90_m.cpp:GM1676_006A7F90_M.cpp
+dec/gm1676_007E8F30_m.cpp:GM1676_007E8F30_M.cpp
+== work/gx/q_d290.txt
+OK    gm1676_0042DC90_mu -> src/game/cSC4MySim/GM1676_0042DC90_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+destatic: kept original dec/gm1675_00550B60_m.cpp (DIFF  00550B60  975 ?Func@cSC4Vehicle_0B60@@QAE_NXZ)
+Counter({'renamed': 3, 'kept': 3})
+dec/gm1675_00550B60_m.cpp kept original (DIFF  00550B60  975 ?Func@cSC4Vehicle_0B60_00550B60@@QAE_NXZ)
+dec/gm1675_005F9800_m.cpp kept original (DIFF  005F9800  181 ?F@G206_B_005F9800_005F9800@@SA_NDHHHHHH)
+dec/gm1675_00668FF0_m.cpp kept original (DIFF  00668FF0  212 ?F@Sec_8FF0_00668FF0@@QAE_NPAUObj_8FF0_0)
+dec/gm1675_00550B60_m.cpp:GM1675_00550B60_M.cpp
+dec/gm1675_005F9800_m.cpp:GM1675_005F9800_M.cpp
+dec/gm1675_00668FF0_m.cpp:GM1675_00668FF0_M.cpp
+== work/gx/q_d291.txt
+OK    gm1675_00494970_mu -> src/game/cSC4ModelMaker/GM1675_00494970_MU.cpp (== 1 matched, 0 different)
+OK    gm1675_005B3CF0_mu -> src/game/_unsorted/GM1675_005B3CF0_MU.cpp (== 1 matched, 0 different)
+OK    gm1675_007D0580_mu -> src/game/cSC4ConfigRuleManager/GM1675_007D0580_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'kept': 5, 'renamed': 3})
+dec/gm1674_00454C10_m.cpp kept original (DIFF  00454C10  389 ?F@cApp_00454C10@@QAEDD@Z)
+dec/gm1674_004B28C0_m.cpp kept original (DIFF  004B28C0  161 ?F@S_4B28C0_004B28C0@@QAEPAFHH@Z)
+dec/gm1674_005276A0_m.cpp kept original (DIFF  005276A0  350 ?Run@T286_005276A0@@QAEXXZ)
+dec/gm1674_005DD480_m.cpp kept original (DIFF  005DD480 1470 ?ReadThumbs_005DD480@@YADPAUSeg_005DD480)
+dec/gm1674_007EB8A0_m.cpp kept original (DIFF  007EB8A0  205 ?Retract@G199W_007EB8A0_007EB8A0@@QAEXI@)
+dec/gm1674_00454C10_m.cpp:GM1674_00454C10_M.cpp
+dec/gm1674_004B28C0_m.cpp:GM1674_004B28C0_M.cpp
+dec/gm1674_005276A0_m.cpp:GM1674_005276A0_M.cpp
+dec/gm1674_005DD480_m.cpp:GM1674_005DD480_M.cpp
+dec/gm1674_007EB8A0_m.cpp:GM1674_007EB8A0_M.cpp
+== work/gx/q_d292.txt
+OK    gm1674_004CADE0_mu -> src/game/cSC4ViewInputControlQuery/GM1674_004CADE0_MU.cpp (== 1 matched, 0 different)
+OK    gm1674_0075FEE0_mu -> src/game/cSTEWaterRipple/GM1674_0075FEE0_MU.cpp (== 1 matched, 0 different)
+OK    gm1674_00778CD0_mu -> src/game/cSC4ImportCityDialog/GM1674_00778CD0_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

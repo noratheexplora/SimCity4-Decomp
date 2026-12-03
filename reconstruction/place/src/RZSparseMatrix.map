@@ -1,0 +1,58 @@
+# COMDATs of src/o1/std/RZSparseMatrix.cpp placed at their original addresses (tools/check.py)
+S ??8Iterator@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z .text$009A7577
+K ??8Iterator@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z
+S ??8RowIter@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z .text$009A75A3
+K ??8RowIter@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z
+S ?FindCol@?$cRZSparseMatrix@PAX@@QAE?AUCellIter@1@H@Z .text$009A9122
+K ?FindCol@?$cRZSparseMatrix@PAX@@QAE?AUCellIter@1@H@Z
+S ?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z .text$009A917D
+K ?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
+S ?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z .text$009A91A6
+K ?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
+S ?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z .text$009A9225
+K ?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
+S ?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z .text$009A92DB
+K ?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z
+S ?begin@?$cRZSparseMatrix@PAX@@QAE?AUIterator@1@XZ .text$009A935D
+K ?begin@?$cRZSparseMatrix@PAX@@QAE?AUIterator@1@XZ
+S ?GetCell@Row@?$cRZSparseMatrix@PAX@@QAE_NHPAPAUCell@2@@Z .text$009A947F
+K ?GetCell@Row@?$cRZSparseMatrix@PAX@@QAE_NHPAPAUCell@2@@Z
+S ?GetMatrixRow@?$cRZSparseMatrix@PAX@@QAE_NHPAPAURow@1@@Z .text$009A94A6
+K ?GetMatrixRow@?$cRZSparseMatrix@PAX@@QAE_NHPAPAURow@1@@Z
+S ?row_begin@?$cRZSparseMatrix@PAX@@QAE?AURowIter@1@H@Z .text$009A9A09
+K ?row_begin@?$cRZSparseMatrix@PAX@@QAE?AURowIter@1@H@Z
+S ?row_end@?$cRZSparseMatrix@PAX@@QAE?AURowIter@1@H@Z .text$009A9A4C
+K ?row_end@?$cRZSparseMatrix@PAX@@QAE?AURowIter@1@H@Z
+S ?GetColCountForRow@?$cRZSparseMatrix@PAX@@QAEHH@Z .text$009A9B7D
+K ?GetColCountForRow@?$cRZSparseMatrix@PAX@@QAEHH@Z
+S ?GetRowCountForCol@?$cRZSparseMatrix@PAX@@QAEHH@Z .text$009A9B9E
+K ?GetRowCountForCol@?$cRZSparseMatrix@PAX@@QAEHH@Z
+S ?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z .text$009A9BD7
+K ?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z
+S ??_G?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@QAEPAXI@Z .text$009AAD36
+S ??0Row@?$cRZSparseMatrix@PAX@@QAE@ABU01@@Z .text$009AB299
+S ??0Row@?$cRZSparseMatrix@UCellFormat40@@@@QAE@ABU01@@Z .text$009AB2B6
+S ?erase@?$_Rb_tree@HU?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@@2@@Z .text$009AB2D3
+S ?RemoveCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX@Z .text$009AB6B4
+K ?RemoveCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX@Z
+S ?RemoveRow@?$cRZSparseMatrix@PAX@@QAE_NHH@Z .text$009AB716
+K ?RemoveRow@?$cRZSparseMatrix@PAX@@QAE_NHH@Z
+S ?InsertCell@?$cRZSparseMatrix@UCellFormat40@@@@QAE_NHHPAUCellFormat40@@0@Z .text$009AC02F
+K ?InsertCell@?$cRZSparseMatrix@UCellFormat40@@@@QAE_NHHPAUCellFormat40@@0@Z
+S ?InsertCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX0@Z .text$009AC157
+K ?InsertCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX0@Z
+R ?erase@?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@2@@Z
+R ?_M_find@?$_Rb_tree@HU?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@ABH@Z
+R ?_M_find@?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@ABH@Z
+R ?_M_find@?$_Rb_tree@HU?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@ABH@Z
+R ?_M_find@?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@ABH@Z
+R ??1?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAE@XZ
+R ??1?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@QAE@XZ
+R ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@2@@Z
+R ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@2@@Z
+R ??0?$map@HUCell@?$cRZSparseMatrix@PAX@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@4@@_STL@@QAE@XZ
+R ??0?$map@HUCell@?$cRZSparseMatrix@UCellFormat40@@@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@4@@_STL@@QAE@XZ
+R ??0?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAE@ABV01@@Z
+R ??0?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@QAE@ABV01@@Z
+R ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@2@@Z
+R ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@2@@Z

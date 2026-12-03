@@ -1,0 +1,9 @@
+# COMDATs of src/game/anonymous_namespace/GM1212_005A1E80_MK.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05OEPGNJB@light?$AA@ .rdata$00A9F490
+S ??_C@_06KLHHMIGM@offset?$AA@ .rdata$00AA0220
+S ??_C@_0BG@MOFEOLNO@No?5such?5texture?3?5?8?$CFs?8?$AA@ .rdata$00AA06B4
+S ??_C@_04LNDCPPFO@draw?$AA@ .rdata$00AA06F0
+S ??_C@_04JEBEBIIO@ring?$AA@ .rdata$00AA078C
+S ??_C@_05ELAABIKM@water?$AA@ .rdata$00AA0794
+N ?FUN_009f0543@@YAHH@Z ?FUN_009f0543@@YAHH@Z$F
+R ??_C@_06LGDBIFHB@repeat?$AA@

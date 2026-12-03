@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSCResFilterFixedGroupAndTypeId/GM1269_00682020_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1269_682020_B@@6B@ .rdata$00A873B0
+S ??_7gm1269_682020@@6Bgm1269_682020_B@@@ .rdata$00AAF4E0
+S ??_7gm1269_682020@@6Bgm1269_682020_U@@@ .rdata$00AAF4F0

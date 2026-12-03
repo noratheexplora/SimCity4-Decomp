@@ -1,0 +1,7 @@
+# COMDATs of src/game/_unsorted/F183_enum.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PBUsDXMode@nSGLDX7@@PAU12@@_STL@@YAPAUsDXMode@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z
+R ??$__copy@PAUsDXMode@nSGLDX7@@PAU12@H@_STL@@YAPAUsDXMode@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PBUsDXMode@nSGLDX7@@PAU12@H@_STL@@YAPAUsDXMode@nSGLDX7@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUsDXMode@nSGLDX7@@PAU12@@_STL@@YAPAUsDXMode@nSGLDX7@@PAU12@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UsDXMode@nSGLDX7@@V?$allocator@UsDXMode@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsDXMode@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z

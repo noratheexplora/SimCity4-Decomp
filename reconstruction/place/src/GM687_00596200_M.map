@@ -1,0 +1,22 @@
+# COMDATs of src/game/_unsorted/GM687_00596200_M.cpp placed at their original addresses (tools/check.py)
+S ??_7K1@@6B@ .rdata$00A9F85C
+S ??_7K2@@6B@ .rdata$00A9F86C
+S ??_7K3@@6B@ .rdata$00A9F87C
+S ??_7K4@@6B@ .rdata$00A9F88C
+S ??_7K5@@6B@ .rdata$00A9F89C
+S ??_7K6@@6B@ .rdata$00A9F8AC
+S ??_7K7@@6B@ .rdata$00A9F8BC
+S ??_7K9@@6B@ .rdata$00A9F8D8
+S ??_7K10@@6B@ .rdata$00A9F8E8
+S ??_7K11@@6B@ .rdata$00A9F8F8
+S ??_7K12@@6B@ .rdata$00A9F908
+S ??_7K13@@6B@ .rdata$00A9F918
+S ??_7K14@@6B@ .rdata$00A9F934
+S ??_7K15@@6B@ .rdata$00A9F944
+S ??_7K16@@6B@ .rdata$00A9F960
+S ??_7K17@@6B@ .rdata$00A9F97C
+S ??_7K18@@6B@ .rdata$00A9F998
+S ??_7K19@@6B@ .rdata$00A9F9B4
+S ??_7K20@@6B@ .rdata$00A9F9D0
+S ??_7K21@@6B@ .rdata$00A9F9EC
+R ??_7K8@@6B@

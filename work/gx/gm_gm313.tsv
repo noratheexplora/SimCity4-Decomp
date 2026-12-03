@@ -1,0 +1,17 @@
+00440F30	336	dec/gx_00440420_nm.c	0.188	0.232	regalloc		src/o1/cGZWinF2/GZWinF2_126.cpp
+004D9430	300	dec/gx_004D8DD0_nm.c	0.190	0.174	regalloc		src/o1/cGZWinF2/GZWinF2_126.cpp
+004B3EB0	290	dec/gx_004B3EB0_nm.c	0.246	0.319	regalloc		src/o1/cGZWinF2/GZWinF2_126.cpp
+00799DD0	347	dec/prmb_00799DD0.c	0.259	0.215	regalloc		src/o1/cGZWinF2/GZWinF2_126.cpp
+005E5CB0	376	dec/prmb_005E5CB0.c	0.435	0.368	regalloc		src/o1/cGZWinF2/GZWinF2_126.cpp
+006F21C0	82	dec/vc_006F21C0.cpp	0.111	0.397	regalloc		src/game/std/Gfx930.cpp
+007DCD30	83	dec/prmb_007DCD30.cpp	0.158	0.368	regalloc		src/game/std/Gfx930.cpp
+0058AD50	106	dec/prmb_0058AD50.c	0.200	0.462	regalloc		src/game/std/Gfx930.cpp
+00629170	145	dec/gm217_00629170.cpp	0.295	0.629	regalloc		src/game/std/Gfx930.cpp
+004B6250	74	dec/gx_004B3EB0_nm.c	0.123	0.263	regalloc	F0107	src/game/std/GM270_005D82E0_M.cpp
+004CB8B0	74	dec/gx_004C8760_nm.c	0.123	0.263	regalloc	F0107	src/game/std/GM270_005D82E0_M.cpp
+00600580	74	dec/gx_005FFD80_nm.c	0.123	0.263	regalloc	F0107	src/game/std/GM270_005D82E0_M.cpp
+0081D960	74	dec/gx_00819200_nm.c	0.123	0.263	regalloc	F0107	src/game/std/GM270_005D82E0_M.cpp
+007AACE0	79	dec/prmb_007AACE0.c	0.136	0.333	regalloc		src/o1/cRZSystemService/RZSystemService2.cpp
+006C0800	76	dec/prmb_006C0800.c	0.179	0.231	regalloc		src/o1/cRZSystemService/RZSystemService2.cpp
+00580BA0	99	dec/vc_00580BA0.cpp	0.192	0.269	regalloc		src/o1/cRZSystemService/RZSystemService2.cpp
+005812F0	86	dec/prmb_005812F0.c	0.256	0.349	regalloc		src/o1/cRZSystemService/RZSystemService2.cpp

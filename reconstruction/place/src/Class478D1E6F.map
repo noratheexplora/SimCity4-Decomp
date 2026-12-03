@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cSC4WinLotConfigurationEditor/Class478D1E6F.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cClass478D1E6F@@WNI@AE_NIPAPAX@Z .text$0095BA76
+S ??_GcClass478D1E6F@@UAEPAXI@Z .text$0095BA97
+S ??_7cClass478D1E6F@@6BcIGZClass678D1E84@@@ .rdata$00AD6A8C
+S ??_7cClass478D1E6F@@6BcGZWin@@@ .rdata$00AD6AA0
+S ??_7cIGZClass678D1E84@@6B@ .rdata$00AD6CFC
+R ??0cIGZUnknown@@QAE@XZ
+R ?AddRef@cClass478D1E6F@@WNI@AEIXZ
+R ?Release@cClass478D1E6F@@WNI@AEIXZ

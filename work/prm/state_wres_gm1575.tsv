@@ -1,0 +1,14 @@
+004DCD90	0	SAME	2	2		order:1
+004E3A10	0	SAME	5	5		stack:2,regcopy:1
+005BEBA0	0	DIFF	0	0		order:1
+0051C3D0	0	SAME	4	4		stack:2
+00668FF0	0	IMPROVED	4	3	split_var	order:1
+007FB1E0	0	IMPROVED	14	5	local_copy,swap,dup_tail,early_return_join	offset:3,pushpop:3,const:1,other:1
+005BD910	0	SAME	6	6		pushpop:3,other:2,stack:1
+00513810	0	SAME	2	2		stack:2
+004D3880	0	IMPROVED	2	1	callconv	order:1
+004B28C0	0	SAME	1	1		stack:1
+004B2970	0	SAME	1	1		stack:1
+00668FF0	1	SAME	3	3		stack:1
+007FB1E0	1	IMPROVED	5	4	undead,dup_tail	offset:1,branch:1,pushpop:1
+004D3880	1	SAME	1	1		other:1

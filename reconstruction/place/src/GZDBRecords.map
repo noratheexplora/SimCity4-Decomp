@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cGZDBWriteRecordPackedFile/GZDBRecords.cpp placed at their original addresses (tools/check.py)
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_C@_0N@DLABNHOJ@Record_?$CF08x_?$AA@ .rdata$00AD888C
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

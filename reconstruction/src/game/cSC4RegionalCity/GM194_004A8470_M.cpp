@@ -1,0 +1,37 @@
+struct G194S_004A8470 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void S18(void *a, unsigned id);
+};
+extern G194S_004A8470 *DAT_00b43ccc;
+struct G194A_004A8470 { void F_00411d70(); };
+struct G194B_004A8470 { void Clear_00421660(); };
+struct G194_004A8470 {
+    char pad[4]; char f4[8]; char b0c;
+    char pad2[0x90 - 0xd];
+    G194A_004A8470 a90; char pad3[0x18c - 0x91];
+    G194B_004A8470 b18c; char pad4[3]; G194B_004A8470 b190;
+    bool M();
+};
+#pragma code_seg(".text$004A8470")
+bool G194_004A8470::M()
+{
+    if (b0c) {
+        b0c = 0;
+        G194S_004A8470 *s = DAT_00b43ccc;
+        s->S18(f4, 0x26c63342);
+        s->S18(f4, 0x26c63343);
+        s->S18(f4, 0x26d31ec1);
+        s->S18(f4, 0x26d31ec3);
+        s->S18(f4, 0xca63d517);
+        a90.F_00411d70();
+        b18c.Clear_00421660();
+        b190.Clear_00421660();
+    }
+    return 1;
+}
+#pragma code_seg()

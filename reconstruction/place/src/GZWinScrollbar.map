@@ -1,0 +1,17 @@
+# COMDATs of src/o1/cGZWinScrollbar/GZWinScrollbar.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinScrollbar@@WNI@AE_NIPAPAX@Z .text$009C4094
+S ?QueryInterface@cGZWinScrollbar@@WBCE@AE_NIPAPAX@Z .text$009C409F
+S ?AddRef@cGZWinScrollbar@@WBCE@AEIXZ .text$009C40AA
+S ?Release@cGZWinScrollbar@@WBCE@AEIXZ .text$009C40B5
+S ?AsIGZWin@cGZWinScrollbar@@WEM@AEPAVcIGZWin@@XZ .text$009C40C0
+S ?SetValue@cGZWinScrollbar@@WEM@AE_NH@Z .text$009C40C8
+S ?GetValue@cGZWinScrollbar@@WEM@AEHXZ .text$009C40D0
+S ??_GcGZWinScrollbar@@UAEPAXI@Z .text$009C40D8
+S ??_7cGZWinScrollbar@@6B@ .rdata$00AE0788
+S ??_7cGZWinScrollbar@@6BcIGZWinSlider@@@ .rdata$00AE07D8
+S ??_7cGZWinScrollbar@@6BcGZWin@@@ .rdata$00AE0810
+S ??_7cIGZWinScrollbarX@@6B@ .rdata$00AE0AB0
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cGZWinScrollbar@@WNI@AEIXZ
+R ?Release@cGZWinScrollbar@@WNI@AEIXZ

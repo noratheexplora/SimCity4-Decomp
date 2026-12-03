@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/PRM_0047DDF0_MKU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0CN@EDKKDLNH@Slope?5is?5outside?5min?1max?5values?5@ .rdata$00A8DB08
+S ??_C@_0BM@IELDOOPF@Slope?5limited?5to?580?5degrees?$AA@ .rdata$00A8DB38
+S ??_C@_0BL@NPEKKFN@Set?5Slope?5of?5Displayed?5Lot?$AA@ .rdata$00A8DB54
+R __real@4f800000
+R ??_C@_02DPKJAMEF@?$CFd?$AA@

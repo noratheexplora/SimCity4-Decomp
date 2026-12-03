@@ -1,0 +1,36 @@
+00705E90	0	IMPROVED	35	25	local_copy,ptr_store	stack:3,regcopy:1,branch:1
+006B3E40	0	IMPROVED	217	207	type_local,local_copy,param_slot,swap,swap,swap	stack:14,other:12,branch:7,const:5,regcopy:1
+00446D20	0	IMPROVED	90	78	loop_form,pad,swap,pad,inline_local_n,swap,split_var,scope,incr,swap,swap	stack:7,branch:3,other:2
+0059E8D0	0	IMPROVED	66	10	local_copy	order:1
+005A9E10	0	IMPROVED	138	111	inplace_update,swap,swap	other:16,stack:6,branch:5,const:5,float:5,regcopy:5,pushpop:2,offset:2
+007F9B40	0	IMPROVED	243	241	arg_temp,flit,swap,inline_temp,swap,swap,flit,swap,swap,swap,swap,flip_cmp,swap,inline_local_n,swap,local_copy,init_split	offset:16,other:12,stack:7,float:3,regcopy:2,const:1
+0061F7C0	0	IMPROVED	299	298	flip_cmp,u64_merge,swap,swap	other:15,stack:15,branch:9,regcopy:7,offset:2,const:2,call:1
+004A3B90	0	IMPROVED	85	68	type_local,hoist,neg_else,param_slot_block,neg_else,swap	regcopy:6,call:6,other:6,branch:5,pushpop:4,stack:4,const:2
+005D7800	0	IMPROVED	82	61	swap,invert_if,local_copy,swap,flip_cmp,swap,cond_form	order:1
+005DCAD0	0	IMPROVED	98	87	swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap	stack:14,other:9,branch:8,regcopy:4,pushpop:3,offset:3,const:1
+0068DA80	0	IMPROVED	261	248	swap,dup_tail,cond_form,local_copy,local_copy,volatile,swap,dup_tail,local_copy,swap,swap,swap,swap,swap	stack:24,branch:13,other:11,const:10,offset:5,pushpop:2,call:2
+00645AC0	0	IMPROVED	75	63	param_slot_block,flip_cmp,swap,flip_cmp	stack:8,other:5,call:2
+006D6510	0	IMPROVED	177	38	guard,invert_if,cmp_const,flip_cmp,inplace_update,inline_local_n,invert_if	other:8,branch:6,regcopy:2,const:1
+00423320	0	SKIP	None	None		
+00748950	0	SAME	231	231		stack:11,branch:8,offset:7,other:6,const:3,regcopy:1,float:1
+0073C9A0	0	IMPROVED	53	28	swap,ptr_store,local_copy,local_size,swap,swap,swap,swap,swap	pushpop:3,const:1,call:1
+005D8330	0	IMPROVED	190	134	local_size,inline_local_n,swap,inline_temp,pad,inline_temp,ret_join,swap,member_reread2,inline_local_n,arg_temp,flip_cmp,flip_cmp,inline_local_n,local_size,volatile	branch:16,other:11,stack:9,offset:5,const:4,pushpop:4,regcopy:1
+0068C950	0	IMPROVED	223	220	scope,flip_cmp,field_type,local_copy,flip_cmp	stack:32,other:22,branch:19,const:5,regcopy:3
+006D8A90	0	IMPROVED	363	345	swap,local_size,vslot,swap,vslot,vslot,vslot,vslot,pad,vslot,swap,vslot,vslot,swap	stack:12,offset:8,branch:8,const:2,regcopy:2,other:1
+00446D20	1	IMPROVED	78	77	loop_form,ptr_store,scope,hoist,scope,swap	stack:6,other:4,branch:3,offset:1
+006B3E40	1	IMPROVED	207	200	cmp_const,hoist,swap,swap,cmp_const	stack:15,other:10,branch:6,const:5,regcopy:1
+00705E90	1	IMPROVED	25	20	wrap,local_copy,local_copy	branch:2,regcopy:1,stack:1,offset:1
+0059E8D0	1	SAME	10	10		stack:2
+007F9B40	1	IMPROVED	239	234	swap,inline_local_n,swap,flit,swap,swap,local_copy,swap,swap,flit,swap,swap,swap,flip_cmp,swap,swap,swap	offset:16,other:12,stack:6,float:4,regcopy:2,const:1
+005A9E10	1	SAME	111	111		other:12,stack:7,branch:6,const:5,float:5,pushpop:2,offset:2,regcopy:2
+0061F7C0	1	IMPROVED	298	297	swap,flip_cmp,flip_cmp,local_copy,swap	stack:17,other:16,branch:9,regcopy:7,call:3,offset:2,const:2
+004A3B90	1	SAME	68	68		other:7,regcopy:6,call:6,pushpop:4,branch:3,stack:2
+005D7800	1	IMPROVED	61	57	invert_if,swap,swap	other:9,branch:4,stack:2
+005DCAD0	1	IMPROVED	87	86	local_copy,swap,swap,swap,swap,swap,swap,callconv,swap,swap	stack:14,branch:10,other:8,regcopy:4,pushpop:3,const:1,offset:1
+0068DA80	1	IMPROVED	246	242	swap,swap,scope,swap,swap,swap,swap,split_var	stack:21,other:13,branch:13,const:10,offset:4,pushpop:1,regcopy:1,call:1
+00645AC0	1	SAME	63	63		stack:14,branch:7,other:3,call:2,regcopy:1
+006D6510	1	SAME	38	38		branch:4,other:3,regcopy:1
+0073C9A0	1	SAME	26	26		stack:2,pushpop:1,const:1,regcopy:1,call:1
+005D8330	1	IMPROVED	134	120	ret_join,single_exit,flip_cmp,swap,swap,flip_cmp,swap,pad,swap,swap,member_zero,callconv,inplace_update,flip_cmp,flip_cmp,pad,flip_cmp,hoist,flip_cmp,swap,pad,flip_cmp,inplace_update,local_copy,flip_cmp	branch:16,stack:12,offset:9,other:5,regcopy:2,const:2
+0068C950	1	SAME	220	220		stack:30,branch:20,other:19,const:5,regcopy:4
+006D8A90	1	SAME	345	345		stack:12,offset:8,branch:8,const:2,call:2,regcopy:2,other:1

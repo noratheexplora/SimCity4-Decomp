@@ -1,0 +1,20 @@
+004F2140	98	dec/vc4_004F2140.cpp	0.231	0.508			src/game/_unsorted/GM332_005F9790_M.cpp
+004C6E00	35	dec/d26_004C42F0_nm.cpp	0.750	0.750			src/game/cSC4ViewInputControlQuery/GXM_004CC210.c
+007E4F50	43	dec/d28_007E4730_nm.cpp	0.909	0.909			src/game/cSC4TrafficSimulator/M28_0071FFA0.cpp
+00678A00	40	dec/gxs_00678A00_nm.c	0.913	0.913			src/game/cSC4TrafficSimulator/M28_0071FFA0.cpp
+005C1E50	37	dec/gx_005C0EB0_nm.c	0.118	0.412	regalloc	F0207	src/game/cDDraw/BackBufferDib.cpp
+005C1E80	37	dec/gx_005C0EB0_nm.c	0.118	0.412	regalloc	F0207	src/game/cDDraw/BackBufferDib.cpp
+005C1EB0	37	dec/gx_005C0EB0_nm.c	0.118	0.412	regalloc	F0207	src/game/cDDraw/BackBufferDib.cpp
+004C4D10	175	dec/prmb_004C4D10.c	0.111	0.288	regalloc	F0337	src/game/cSC4View3DWin/GM148_007E5890_M.cpp
+004C4DC0	175	dec/prmb_004C4DC0.c	0.111	0.288	regalloc	F0337	src/game/cSC4View3DWin/GM148_007E5890_M.cpp
+0079BD00	117	dec/prmb_0079BD00.c	0.125	0.405	regalloc		src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+004FAC60	109	dec/gx_004F8130_nm.c	0.244	0.378	regalloc		src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+005EA440	55	dec/vc4_005EA440.cpp	0.125	0.375	regalloc		src/o1/cRZCOMDllDirector/RZCOMDllDirector.cpp
+0050BC20	64	dec/prmb_0050BC20.cpp	0.120	0.373	regalloc		src/game/_unsorted/GM10_00462D10_M.cpp
+00588D90	64	dec/d26_00588680_nm.cpp	0.123	0.263	regalloc		src/game/_unsorted/GM190_005894C0_M.cpp
+004465D0	78	dec/vc_004465D0.cpp	0.115	0.344	regalloc		src/game/cSC4ProtectionSimulator/GM96_006F5A40_M.cpp
+006AD6B0	101	dec/vc2_006AD6B0.cpp	0.117	0.325	regalloc		src/o1/cRZOStream/RZStream.cpp
+004B62A0	105	dec/prmb_004B62A0.c	0.111	0.250	regalloc		src/game/std/GM285_006004B0_M.cpp
+005BE430	106	dec/vc_005BE430.cpp	0.106	0.318	regalloc		src/game/cSC4WinCalloutBox/GM269_00762680_M.cpp
+0057C060	118	dec/vc_0057C060.cpp	0.109	0.261	regalloc		src/o1/cGZPersistStringResource/PersistStringResource.cpp
+004F8510	119	dec/prmb_004F8510.cpp	0.120	0.163	regalloc		src/game/_unsorted/GM41_D_M.cpp

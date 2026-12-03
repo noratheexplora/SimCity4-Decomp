@@ -1,0 +1,14 @@
+00567BF0	153	dec/vc_00567BF0.cpp	0.125	0.375	regalloc		src/game/cSC4AircraftManager/GM363_004FAA50_M.cpp
+00584050	139	dec/vc_00584050.cpp	0.159	0.318	regalloc		src/game/cSC4AircraftManager/GM363_004FAA50_M.cpp
+005AB0F0	155	dec/vc2_005AB0F0.cpp	0.229	0.438	regalloc		src/game/cSC4AircraftManager/GM363_004FAA50_M.cpp
+006BC930	367	dec/vc2_006BC930.cpp	0.162	0.592	regalloc		src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+004A9580	405	dec/vc4_004A9580.cpp	0.172	0.425	regalloc		src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+0064FD00	459	dec/vc_0064FD00.cpp	0.173	0.410			src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+006C95E0	404	dec/vc_006C95E0.cpp	0.203	0.594	regalloc		src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+006C15D0	527	dec/vc_006C15D0.cpp	0.208	0.527			src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+0057B350	430	dec/vc_0057B350.cpp	0.221	0.557			src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+006B1AB0	448	dec/prmb_006B1AB0.c	0.246	0.661	regalloc		src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+006C9AD0	428	dec/gx_006C5F20_nm.c	0.322	0.731			src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+00575750	317	dec/vc4_00575750.cpp	0.133	0.322	regalloc		src/game/cSC4PowerPoleOccupant/GM379_0064A170_M.cpp
+00758990	378	dec/vc4_00758990.cpp	0.237	0.409			src/game/cSC4PowerPoleOccupant/GM379_0064A170_M.cpp
+007DE030	99	dec/prmb_007DE030.cpp	0.175	0.333	regalloc		src/game/_unsorted/GM381_007DE0A0_M.cpp

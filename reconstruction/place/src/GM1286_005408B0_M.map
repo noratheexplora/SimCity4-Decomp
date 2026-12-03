@@ -1,0 +1,21 @@
+# COMDATs of src/game/cSC4PathInfo/GM1286_005408B0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4PathInfo_005408B0@@6B@ .rdata$00A99D78
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__copy_aux@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ?_M_insert_overflow@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEXPAPAXABQAXABU__true_type@2@I_N@Z
+R ?reserve@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXI@Z
+R ?_M_fill_insert@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXPAPAXIABQAX@Z
+R ?_M_copy_from@?$hashtable@U?$pair@$$CBKM@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKM@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKM@_STL@@@2@@_STL@@AAEXABV12@@Z
+R ??_7cSC4PathInfo_005408B0@@6BcISC4PathInfo_005408B0@@@
+R ??_7cSC4PathInfo_005408B0@@6BcGZPersistResource_005408B0@@@

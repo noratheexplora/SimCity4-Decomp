@@ -1,0 +1,29 @@
+--- 0051D120 full-line diff
+== strict: size 188
+(semantic view: 2 register/stack-slot-only hunks hidden, 10 register-only lines removed in
+@@ 0051D170
+  lea    ecx, [eax + 8]
++ mov    dword ptr [esp + 0x18], ecx
+@@ 0051D175
+  mov    dword ptr [esp + 0x10], eax
+- mov    dword ptr [esp + 0x14], eax
+- mov    dword ptr [esp + 0x18], ecx
+@@ 0051D184
+  ~ 2 register-only lines removed
+  mov    byte ptr [eax], bl
++ mov    edx, dword ptr [esp + 0x10]
+@@ 0051D19D
+  mov    ecx, esi
++ mov    dword ptr [esp + 0x14], edx
+@@ 0051D210
+  ~ 2 register-only lines removed
+  ret    
++ mov    ecx, dword ptr [esp + 0x1c]
+@@ 0051D21F
+  push   eax
+- mov    ecx, esi
+@@ 0051D23D
+  sbb    eax, eax
++ neg    eax
++ neg    eax
+== loose (stack offsets masked): size 188, distance 19

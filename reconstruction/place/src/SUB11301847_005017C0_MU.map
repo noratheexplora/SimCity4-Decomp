@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4Airplane/SUB11301847_005017C0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_07FLICCFO@jetbomb?$AA@ .rdata$00A94D6C
+S ??_C@_0BB@CFEKDBCP@aircraftindicate?$AA@ .rdata$00A94D74
+S ??_C@_0BA@BAALNMNF@fx_00_waterdrop?$AA@ .rdata$00A94D88
+S ??_C@_0BB@LEDCNFHF@fx_00_skywriting?$AA@ .rdata$00A94D98
+S ??_C@_0BE@MJPMEGIF@fx_00_fireplaneprop?$AA@ .rdata$00A94DAC
+S ??_C@_0BA@LOHHEICP@fx_00_planeprop?$AA@ .rdata$00A94DC0
+S ??_C@_0BJ@CONAEJLG@fx_00_fireplanepropstill?$AA@ .rdata$00A94DD0
+S ??_C@_0BF@HJIGKCOC@fx_00_planepropstill?$AA@ .rdata$00A94DEC

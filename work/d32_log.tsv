@@ -1,0 +1,25 @@
+va	size	shape_before	shape_after	status_after	turns	cause	fix	what_would_have_helped
+0088E900	239	0.158	0.158	rough	3	pixel family strength-reduced row ptrs	-	known unsolved
+008DBED0	148	0.241	0.241	rough	6	default reload of arg from stack	-	prior near-miss (w18)
+008DBF70	272	0.289	0.289	rough	2	default reload of arg + ebx const	-	same as 8DBED0
+008806C0	67	0.500	0.000	match	10	wrong flags (default not o1) + cast via cRZUnknown header	drop // flags: o1, mimic LuaDbg86_f.cpp	check integrated twin for flags
+008EE900	198	0.448	0.125	rough	8	Put() len++ / reg for this	(no-flag build is closer 0.125)	
+008DC160	416	0.465	0.280	rough	3	no-flag build closer; float negation via int xor	-	
+0088FDC0	287	0.228	0.309	rough	2	inline cpuid/rdtsc	-	skip
+0097C995	132	0.355	0.263	rough	5	ebp frame original, w spilled	-	
+008FFAC2	314	0.314	0.314	rough	3	ebp frame + lazy push ebx	-	skip
+009AEB66	337	0.197	0.000	near	45	param slots reused as locals; NewEntry via placement new with ctor; goto into cols block; false return after true block	match mnemonics; 2-insn swap (store of entry ptr vs push ecx)	
+00921621	423	0.203	0.203	rough	2	EH string temps	-	skip
+008AA8F0	590	0.166	0.307	rough	2	T2K scan converter, register args; no-flag worse	-	skip
+008A3B53	688	0.183	0.582	rough	1	not attempted (no-flag worse)	-	
+009877F0	969	0.199	0.199	rough	2	blit loop pointer/strength reduction	-	skip
+0099A3A7	466	0.212	0.212	rough	2	big switch/goto cursor logic	-	skip
+008B2380	444	0.295	0.295	rough	1	transcription covers only part of function (ref 164 lines vs 100)	-	needs full retranscription
+00888820	524	0.274	0.274	rough	1	EH string temps / transcription mismatch	-	skip
+0087FA00	451	0.306	0.306	rough	1	STL vector insert inlines	-	skip
+00942D87	413	0.257	0.257	rough	1	EH string temps	-	skip
+0096C893	397	0.193	0.193	rough	1	x87 stack allocation (original keeps values on FP stack)	-	skip
+008A7327	542	0.267	0.267	rough	1	pointer-walking T2K loops	-	skip
+009DEE90	489	0.286	0.286	rough	1	stream iterator inlined vs called	-	skip
+00908B04	418	0.374	0.374	rough	1	EH function	-	skip
+009317F0	1267	0.637	0.291	rough	1	no-flag build closer; loop order of 4 unrolled loops	-	skip

@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM272_00431E00_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_initialize_map@?$_Deque_base@UG272S3_00431E00@@V?$allocator@UG272S3_00431E00@@@_STL@@@_STL@@IAEXI@Z .text$00431E00
+K ?_M_initialize_map@?$_Deque_base@UG272S3_00431E00@@V?$allocator@UG272S3_00431E00@@@_STL@@@_STL@@IAEXI@Z

@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cHTMLDrawContext/Html90_k.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cGZWinY/GZWinClassY.cpp placed at their original addresses (tools/check.py)
+S ??_GcGZWinY@@UAEPAXI@Z .text$009CDB7E
+S ?QueryInterface@cGZWinY@@WNI@AE_NIPAPAX@Z .text$009CDB9A
+S ??_7cIGZWinY@@6B@ .rdata$00AE2350
+S ??_7cGZWinY@@6BcGZWin@@@ .rdata$00AE2398
+S ??_7cGZWinY@@6BcIGZWinY@@@ .rdata$00AE25F4
+R ??0cIGZUnknown@@QAE@XZ
+R ?AddRef@cGZWinY@@WNI@AEIXZ
+R ?Release@cGZWinY@@WNI@AEIXZ

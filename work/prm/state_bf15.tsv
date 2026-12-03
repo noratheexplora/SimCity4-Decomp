@@ -1,0 +1,7 @@
+004773D0	0	SAME	4	4		order:1
+005A27A0	0	IMPROVED	4	3	swap,local_copy	order:1
+004A4210	0	IMPROVED	10	3	ptr_store,scope,scope,local_copy,type_local,scope,arg_temp,arg_temp,hoist,wrap,scope,local_copy,scope,guard,hoist,hoist,ret_type,swap	order:1
+004593B0	0	IMPROVED	6	4	field_type,wrap,wrap,wrap,swap	order:1
+004A4210	1	SAME	1	1		stack:1
+005A27A0	1	SAME	3	3		other:1
+004593B0	1	SAME	4	4		float:1,stack:1,call:1,offset:1

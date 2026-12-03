@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4DemandSimulator/PRM_006A52D0_MU.cpp placed at their original addresses (tools/check.py)
+R ?find@?$_Rb_tree@KU?$pair@$$CBKPAUI6a5_006A52D0@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAUI6a5_006A52D0@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAUI6a5_006A52D0@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAUI6a5_006A52D0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAUI6a5_006A52D0@@@_STL@@@2@@2@ABK@Z
+R ??A?$map@KPAUI6a5_006A52D0@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAUI6a5_006A52D0@@@_STL@@@3@@_STL@@QAEAAPAUI6a5_006A52D0@@ABK@Z

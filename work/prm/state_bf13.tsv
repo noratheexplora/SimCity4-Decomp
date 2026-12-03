@@ -1,0 +1,12 @@
+004F0480	0	IMPROVED	6	5	swap,swap	regcopy:2
+004C75F0	0	IMPROVED	24	2	hoist,arg_temp,single_exit,scope,hoist,arg_temp,swap,guard,guard	pushpop:3,const:3
+004C5690	0	IMPROVED	20	6	release_null,swap,swap,swap,swap,swap	order:1
+00778CD0	0	IMPROVED	4	1	split_var	order:1
+005ED870	0	IMPROVED	9	1	swap,swap	stack:4,branch:2,other:1
+00711590	0	IMPROVED	4	2	pad,local_copy,scope,hoist,swap	order:1
+004C75F0	1	SAME	2	2		stack:2
+00778CD0	1	SAME	1	1		stack:1
+004F0480	1	SAME	5	5		regcopy:2,stack:1
+004C5690	1	SAME	6	6		order:1
+005ED870	1	SAME	1	1		stack:1
+00711590	1	SAME	2	2		order:1

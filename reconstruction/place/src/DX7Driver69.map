@@ -1,0 +1,32 @@
+# COMDATs of src/game/std/DX7Driver69.cpp placed at their original addresses (tools/check.py)
+S ??$fill@PAUsStage@nSGLDX7@@U12@@_STL@@YAXPAUsStage@nSGLDX7@@0ABU12@@Z .text$00886F20
+S ??$__uninitialized_copy@PBUsDXMode@nSGLDX7@@PAU12@@_STL@@YAPAUsDXMode@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z .text$00886F50
+K ??$__uninitialized_copy@PBUsDXMode@nSGLDX7@@PAU12@@_STL@@YAPAUsDXMode@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z
+S ??$__uninitialized_copy@PBUs28@nSGLDX7@@PAU12@@_STL@@YAPAUs28@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z .text$00886F80
+K ??$__uninitialized_copy@PBUs28@nSGLDX7@@PAU12@@_STL@@YAPAUs28@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z
+S ??$__copy@PAUsDXMode@nSGLDX7@@PAU12@H@_STL@@YAPAUsDXMode@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00886FB0
+S ??$__copy@PAUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00887000
+K ??$__copy@PAUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+S ??$__copy_backward@PAUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00887050
+K ??$__copy_backward@PAUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+S ??$__uninitialized_copy@PBUsStage@nSGLDX7@@PAU12@@_STL@@YAPAUsStage@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z .text$00887610
+K ??$__uninitialized_copy@PBUsStage@nSGLDX7@@PAU12@@_STL@@YAPAUsStage@nSGLDX7@@PBU12@0PAU12@ABU__false_type@0@@Z
+S ??$__uninitialized_fill_n@PAUsStage@nSGLDX7@@IU12@@_STL@@YAPAUsStage@nSGLDX7@@PAU12@IABU12@ABU__false_type@0@@Z .text$00887650
+K ??$__uninitialized_fill_n@PAUsStage@nSGLDX7@@IU12@@_STL@@YAPAUsStage@nSGLDX7@@PAU12@IABU12@ABU__false_type@0@@Z
+S ?_M_insert_overflow@?$vector@UsStage@nSGLDX7@@V?$allocator@UsStage@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsStage@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z .text$00887C80
+K ?_M_insert_overflow@?$vector@UsStage@nSGLDX7@@V?$allocator@UsStage@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsStage@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
+S ?_M_insert_overflow@?$vector@UsDXMode@nSGLDX7@@V?$allocator@UsDXMode@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsDXMode@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z .text$00887D80
+K ?_M_insert_overflow@?$vector@UsDXMode@nSGLDX7@@V?$allocator@UsDXMode@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsDXMode@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
+S ?_M_insert_overflow@?$vector@Us28@nSGLDX7@@V?$allocator@Us28@nSGLDX7@@@_STL@@@_STL@@IAEXPAUs28@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z .text$00887EA0
+K ?_M_insert_overflow@?$vector@Us28@nSGLDX7@@V?$allocator@Us28@nSGLDX7@@@_STL@@@_STL@@IAEXPAUs28@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
+S ?_M_fill_insert@?$vector@UsStage@nSGLDX7@@V?$allocator@UsStage@nSGLDX7@@@_STL@@@_STL@@QAEXPAUsStage@nSGLDX7@@IABU34@@Z .text$00887FD0
+K ?_M_fill_insert@?$vector@UsStage@nSGLDX7@@V?$allocator@UsStage@nSGLDX7@@@_STL@@@_STL@@QAEXPAUsStage@nSGLDX7@@IABU34@@Z
+S ?push_back@?$vector@Us28@nSGLDX7@@V?$allocator@Us28@nSGLDX7@@@_STL@@@_STL@@QAEXABUs28@nSGLDX7@@@Z .text$008882B0
+K ?push_back@?$vector@Us28@nSGLDX7@@V?$allocator@Us28@nSGLDX7@@@_STL@@@_STL@@QAEXABUs28@nSGLDX7@@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$uninitialized_fill_n@PAUsStage@nSGLDX7@@IU12@@_STL@@YAPAUsStage@nSGLDX7@@PAU12@IABU12@@Z
+R ??$__copy@PBUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PBUsDXMode@nSGLDX7@@PAU12@H@_STL@@YAPAUsDXMode@nSGLDX7@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUsStage@nSGLDX7@@PAU12@@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUsDXMode@nSGLDX7@@PAU12@@_STL@@YAPAUsDXMode@nSGLDX7@@PAU12@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUs28@nSGLDX7@@PAU12@@_STL@@YAPAUs28@nSGLDX7@@PAU12@00ABU__false_type@0@@Z

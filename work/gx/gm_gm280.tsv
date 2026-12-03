@@ -1,0 +1,29 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+005F3690	92	dec/gx_005EFCC0_nm.c	20	0.238			F0096	src/game/std/GM278_004B3D60_M.cpp
+00624EA0	92	dec/d27_006232F0_nm.cpp	20	0.238			F0096	src/game/std/GM278_004B3D60_M.cpp
+00625190	92	dec/gx_006241D0_nm.c	20	0.238			F0096	src/game/std/GM278_004B3D60_M.cpp
+0064F610	92	dec/gx_0064F610_nm.c	20	0.238			F0096	src/game/std/GM278_004B3D60_M.cpp
+006BBAB0	92	dec/gx_006B9D70_nm.c	20	0.238	cSC4LandfillZone::RemoveZot	0007e7fc	F0096	src/game/std/GM278_004B3D60_M.cpp
+005DEBB0	56	dec/d27_005DA0A0_nm.cpp	30	0.682				src/game/std/GM271_005F53C0_M.cpp
+005E1340	68	dec/d27_005E01A0_nm.cpp	38	0.731				src/game/std/GM271_005F53C0_M.cpp
+005E1390	104	dec/d27_005E01A0_nm.cpp	69	0.831				src/game/std/GM271_005F53C0_M.cpp
+004634A0	217	dec/gx_00461190_nm.c	119	0.721			F0180	
+004622D0	211	dec/gm259_004622D0.cpp	7	0.042			F0180	src/game/cTexMgr/DX7TexMgr.cpp
+00676CC0	211	dec/gm259_00676CC0.cpp	7	0.043	std::vector<float,std::allocator<float>>::push_back	0067f250	F0180	src/game/std/GM272_004658B0_M.cpp
+007DE810	147	dec/d28_007DE140_nm.cpp	67	0.528			F0627	
+007DE8B0	161	dec/d28_007DE140_nm.cpp	67	0.489			F0627	src/game/std/GM278_007DED60_M.cpp
+0056BD50	47	dec/d26_00567B10_nm.cpp	19	0.422				src/game/std/GM268_007573F0_M.cpp
+00589E00	121	dec/d26_00588680_nm.cpp	38	0.358				src/game/std/GM278_005ABAD0_M.cpp
+0067CB20	150	dec/d27_00677290_nm.cpp	97	0.829				src/game/std/GM268_00442880_M.cpp
+006681D0	78	dec/d27_00667C50_nm.cpp	22	0.324				src/game/std/GM270_007037F0_M.cpp
+007DE710	127	dec/d28_007DE140_nm.cpp	36	0.346				src/game/std/GM278_007DED60_M.cpp
+0064F670	148	dec/gx_0064F610_nm.c	18	0.141				src/game/std/GM278_004B3D60_M.cpp
+0040AC10	241	dec/w25_d1.cpp	12	0.067				src/game/std/LuaExtensions.cpp
+00464930	414	dec/gxr2_0045FBA0_nm.c	262	0.834	cSC4SimGrid<float>::Read	osc	F0029	
+004638F0	418	dec/gxr2_0045FBA0_nm.c	232	0.748			F0029	
+00463EA0	418	dec/gxr2_0045FBA0_nm.c	232	0.748			F0029	
+00465480	418	dec/gxr2_0045FBA0_nm.c	239	0.722			F0029	
+004626E0	414	dec/gxr2_0045FBA0_nm.c	261	0.834			F0029	
+00463070	414	dec/gxr2_0045FBA0_nm.c	262	0.834			F0029	
+00465EE0	414	dec/gxr2_0045FBA0_nm.c	262	0.834			F0029	
+00465C30	414	dec/gm278_00465C30.cpp	104	0.315	cSC4SimGrid<unsigned_short>::Read	0064aa46	F0029	

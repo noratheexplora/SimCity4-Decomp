@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1328_00713E60_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$queue@UE_00713E60@@V?$deque@UE_00713E60@@V?$allocator@UE_00713E60@@@_STL@@@_STL@@@_STL@@QAE@XZ .text$00713E60
+K ??0?$queue@UE_00713E60@@V?$deque@UE_00713E60@@V?$allocator@UE_00713E60@@@_STL@@@_STL@@@_STL@@QAE@XZ
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_initialize_map@?$_Deque_base@UE_00713E60@@V?$allocator@UE_00713E60@@@_STL@@@_STL@@IAEXI@Z

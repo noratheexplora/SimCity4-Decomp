@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/SI3_FLT02_KUU.cpp placed at their original addresses (tools/check.py)
+S ?g_00B500A4_00A78ED0@@3UF3_si2_00A78ED0_00A78ED0@@A .bss$00B500A4
+R __real@3f733333

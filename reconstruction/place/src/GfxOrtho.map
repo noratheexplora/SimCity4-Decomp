@@ -1,0 +1,5 @@
+# COMDATs of src/game/cGfxX/GfxOrtho.cpp placed at their original addresses (tools/check.py)
+S __real@40000000 .rdata$00A8825C
+S __real@c0000000 .rdata$00ABD2D4
+S ?m@?4??Setup98EA30@cGfxX@@QAEXXZ@4PAMA .bss$00BABFC0
+S ?$S1@?4??Setup98EA30@cGfxX@@QAEXXZ@4IA .bss$00BAC000

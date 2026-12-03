@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cRegListQ/RegListQ.cpp placed at their original addresses (tools/check.py)
+S ??0cSndList@@QAE@XZ .text$0096A7F5
+S ??_GcRegListQ@@UAEPAXI@Z .text$0096A8DB
+S ??_7cRegListQ@@6B@ .rdata$00AD7440

@@ -1,0 +1,15 @@
+0068C270	0	SAME	2	2		order:1
+0069FA80	0	SAME	20	20		other:14,offset:6
+00461C10	0	IMPROVED	32	10	local_copy,guard,swap,arg_temp,local_copy,inline_temp,inline_temp,swap,local_copy,local_copy	order:1
+0041DB50	0	SAME	38	38		other:2
+005F41F0	0	MATCH	10	0	wrap,wrap,wrap,wrap	order:1
+007D5C20	0	SKIP	None	None		
+007FF2E0	0	MATCH	12	0	swap,callconv,swap,param_type,swap	order:1
+004B1090	0	IMPROVED	17	11	local_copy,local_copy,arg_temp	other:4,const:1
+004652F0	0	IMPROVED	17	14	pad,pad,decl_form,scope,swap,pad	other:2,stack:1
+0081EB30	0	SAME	27	27		pushpop:2,regcopy:1
+007D1C40	0	SKIP	None	None		
+0072A1C0	0	SAME	2	2		order:1
+00461C10	1	SAME	10	10		other:2
+004652F0	1	SAME	14	14		other:3,stack:2,const:1
+004B1090	1	SAME	11	11		other:4,const:1

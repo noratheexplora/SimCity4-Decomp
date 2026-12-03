@@ -1,0 +1,91 @@
+# COMDATs of src/o1/cGZGraph/GZWinPieDerived.cpp placed at their original addresses (tools/check.py)
+S ?Slot54@cPieWinD4@@UAEPAVcGZWin@@XZ .text$0076B630
+S ?QueryInterface@cPieWinD4@@WNI@AE_NIPAPAX@Z .text$0076B6B0
+S ?QueryInterface@cPieWinD4@@WCCM@AE_NIPAPAX@Z .text$0076B6C0
+S ?AddRef@cPieWinD4@@WCCM@AEIXZ .text$0076B6D0
+S ?Release@cPieWinD4@@WCCM@AEIXZ .text$0076B6E0
+S ?V164@cPieWinD4@@WCCM@AEMH@Z .text$0076B6F0
+S ?V165@cPieWinD4@@WCCM@AEMH@Z .text$0076B700
+S ?Refresh@cPieWinD4@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$0076B710
+S ?V157@cPieWinD4@@WCCM@AEXPAVcIGZPieCanvas@@@Z .text$0076B720
+S ?V151@cPieWinD4@@WCCM@AEXXZ .text$0076B730
+S ?Slot54@cPieWinD4@@WBFE@AEPAVcGZWin@@XZ .text$0076B740
+S ?QueryInterface@cPieWinBar@@WNI@AE_NIPAPAX@Z .text$009B9EB2
+S ?QueryInterface@cPieWinBar@@WCCM@AE_NIPAPAX@Z .text$009B9EBD
+S ?AddRef@cPieWinB2@@WCCM@AEIXZ .text$009B9EC8
+S ?Release@cPieWinB2@@WCCM@AEIXZ .text$009B9ED3
+S ?Refresh@cPieWinBar@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$009B9EDE
+S ?V157@cPieWinBar@@WCCM@AEXPAVcIGZPieCanvas@@@Z .text$009B9EE9
+S ?Slot54@cPieWinB2@@WBFE@AEPAVcGZWin@@XZ .text$009B9EF4
+S ?Slot40@cPieWinBar@@WBFE@AEXXZ .text$009B9EFF
+S ?V164@cPieWinBar@@WCCM@AEMH@Z .text$009B9F0A
+S ?V165@cPieWinBar@@WCCM@AEMH@Z .text$009B9F15
+S ?QueryInterface@cPieWinB2@@WNI@AE_NIPAPAX@Z .text$009BA0A4
+S ?QueryInterface@cPieWinB2@@WCCM@AE_NIPAPAX@Z .text$009BA0AF
+S ?V174@cPieWinB2@@WCCM@AEXHPAM@Z .text$009BA0BA
+S ?V175@cPieWinB2@@WCCM@AEXHPAM@Z .text$009BA0C5
+S ?Refresh@cPieWinB2@@WBFE@AEXPAVcIGZPieCanvas@@@Z .text$009BA0D0
+S ?V164@cPieWinB2@@WCCM@AEMH@Z .text$009BA0DB
+S ?V165@cPieWinB2@@WCCM@AEMH@Z .text$009BA0E6
+S ?V157@cPieWinB2@@WCCM@AEXPAVcIGZPieCanvas@@@Z .text$009BA0F1
+S ?V172@cPieWinB2@@WCCM@AEXPAUcRZRect@@@Z .text$009BA0FC
+S ?V151@cPieWinB2@@WCCM@AEXXZ .text$009BA107
+S ?GetWinPie@cPieWinBar@@UAEPAVcIGZWinPie@@XZ .text$009BA2F4
+S ?QueryInterface@cPieWinC3@@WNI@AE_NIPAPAX@Z .text$009BA307
+S ?QueryInterface@cPieWinC3@@WCCM@AE_NIPAPAX@Z .text$009BA312
+S ?Init@cPieWinC3@@WCCM@AE_NXZ .text$009BA31D
+S ?SetRect08@cPieWinC3@@WBFE@AEXPBUcRZRect@@@Z .text$009BA328
+S ?Shutdown@cPieWinC3@@WCCM@AE_NXZ .text$009BA333
+S ?V157@cPieWinC3@@WCCM@AEXPAVcIGZPieCanvas@@@Z .text$009BA33E
+S ??_GcPieWinBar@@UAEPAXI@Z .text$009BAB4F
+S ??_GcPieWinB2@@UAEPAXI@Z .text$009BAB6B
+S ??_GcPieWinC3@@UAEPAXI@Z .text$009BAB87
+S ??_GcPieWinD4@@UAEPAXI@Z .text$009BAE56
+S ??_7cPieIfaceC1@@6B@ .rdata$00ADDE50
+S ??_7cPieIfaceC2@@6B@ .rdata$00ADDEF0
+S ??_7cPieIfaceC3@@6B@ .rdata$00ADDF78
+S ??_7cPieIfaceC4@@6B@ .rdata$00ADE0F0
+S ??_7cPieWinBar@@6BcIGZWinPie@@@ .rdata$00ADE568
+S ??_7cPieWinBar@@6BcGZWin@@@ .rdata$00ADE648
+S ??_7cPieWinBar@@6B@ .rdata$00ADE910
+S ??_7cPieWinB2@@6BcIGZWinPie@@@ .rdata$00ADE9B0
+S ??_7cPieWinB2@@6BcGZWin@@@ .rdata$00ADEA90
+S ??_7cPieWinB2@@6B@ .rdata$00ADED58
+S ??_7cPieWinC3@@6BcIGZWinPie@@@ .rdata$00ADEDE0
+S ??_7cPieWinC3@@6BcGZWin@@@ .rdata$00ADEEC0
+S ??_7cPieWinC3@@6B@ .rdata$00ADF188
+S ??_7cPieWinD4@@6BcIGZWinPie@@@ .rdata$00ADF208
+S ??_7cPieWinD4@@6BcGZWin@@@ .rdata$00ADF2E8
+S ??_7cPieWinD4@@6B@ .rdata$00ADF5B0
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
+R ??_GcElemB@@QAEPAXI@Z
+R ??_GcElemC@@QAEPAXI@Z
+R ??_GcElemA@@QAEPAXI@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??$__destroy_aux@PAUcElemA@@@_STL@@YAXPAUcElemA@@0ABU__false_type@0@@Z
+R ??_G?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAXI@Z
+R ??$_Destroy@PAUcElemC@@@_STL@@YAXPAUcElemC@@0@Z
+R ??$_Destroy@PAUcElemA@@@_STL@@YAXPAUcElemA@@0@Z
+R ??1?$vector@UcElemB@@V?$allocator@UcElemB@@@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@UcElemC@@V?$allocator@UcElemC@@@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@UcElemD@@V?$allocator@UcElemD@@@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@UcElemA@@V?$allocator@UcElemA@@@_STL@@@_STL@@QAE@XZ
+R ?AddRef@cPieWinB2@@WNI@AEIXZ
+R ?Release@cPieWinB2@@WNI@AEIXZ
+R ?AddRef@cPieWinC3@@WNI@AEIXZ
+R ?Release@cPieWinC3@@WNI@AEIXZ
+R ?AddRef@cPieWinC3@@WCCM@AEIXZ
+R ?Release@cPieWinC3@@WCCM@AEIXZ
+R ?Refresh@cPieWinC3@@WBFE@AEXPAVcIGZPieCanvas@@@Z
+R ?Slot54@cPieWinC3@@WBFE@AEPAVcGZWin@@XZ
+R ??1?$vector@V?$vector@MV?$allocator@M@_STL@@@_STL@@V?$allocator@V?$vector@MV?$allocator@M@_STL@@@_STL@@@2@@_STL@@QAE@XZ
+R ?AddRef@cPieWinBar@@WNI@AEIXZ
+R ?Release@cPieWinBar@@WNI@AEIXZ
+R ?AddRef@cPieWinBar@@WCCM@AEIXZ
+R ?Release@cPieWinBar@@WCCM@AEIXZ
+R ?Slot54@cPieWinBar@@WBFE@AEPAVcGZWin@@XZ
+R ?GetWinPie@cPieWinD4@@UAEPAVcIGZWinPie@@XZ
+R ?AddRef@cPieWinD4@@WNI@AEIXZ
+R ?Release@cPieWinD4@@WNI@AEIXZ

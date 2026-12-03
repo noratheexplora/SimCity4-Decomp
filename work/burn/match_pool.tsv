@@ -1,0 +1,102 @@
+0040ED30	394	dec/gm1149_00410AF0.cpp	
+00410AF0	734	dec/mb_00410AF0_m.cpp	gm1149 4: 
+00415A00	378	dec/gxm_00415A00.cpp	
+00418630	6	dec/d26_00418630_nm.cpp	
+00418A80	144	dec/gm1233_00418A80.cpp	gm1169 5:  | gm1233 4:  | gm142 gave-up: ecx=ptr, stack args, caller-pops (userc
+004197E0	90	dec/gm1342_004197E0.cpp	gm1313 6:  | gm1342 4:  | gm87 gave-up: callee 418a80 is ecx+cdecl stack args (u
+00419EB0	131	dec/ix1_00419EB0.cpp	gm1713_00419EB0_nm.cpp: NM 00419EB0: real std::map<uint,set<uint>> find/erase; w
+0041C110	83	dec/ix1_0041C110.cpp	gm284 near: one iterator-copy store order off | gm423 1: 
+0041D830	349	dec/gm836_0041D830.cpp	gm836 5: 
+00431270	22	dec/mb_00431270_m.cpp	
+0044960A	6	dec/gxm_0044960A.c	
+00456AAA	6	dec/gxm_00456AAA.c	
+004766F0	215	dec/gm1194_004766F0.cpp	gm1194 4:  | gm373 2: 
+00486690	211	dec/gm1214_00486690.cpp	gm1214 3:  | gm300 1: same body as 0047AD40
+0048EB50	462	dec/gm1662_0048EB50.cpp	gm1662 2:  | gm368 1:  | gm9997 1:  | gm9998 2: 
+00497F60	287	dec/gm1655_00497F60.cpp	gm1533 4:  | gm1655 2:  | gm976 3: 
+0049E1B0	146	dec/gm379_0049E1B0.cpp	gm379 1: 
+0049E250	288	dec/gm1259_0049E250.cpp	gm1259 5:  | gm397 4:  | gm923 4: 
+004BFB30	921	dec/gm1635_004BFB30.cpp	gm1635 2:  | gm739 2: 
+004CDF80	924	dec/gm1406_004CDF80.cpp	gm1406 4:  | gm739 2:  | gm905 3:  | gm989 7: 
+004D7BAA	6	dec/gxm_004D7BAA.c	
+004D95D0	261	dec/gm1394_004D95D0.cpp	gm1394 7:  | gm179 draft: OnKeyDown; original stores masked flag byte into param
+004DC760	64	dec/gm103_004DC760.cpp	
+004DE4AA	6	dec/gxm_004DE4AA.c	
+004E848A	6	dec/gxm_004E848A.c	
+004EAAE0	271	dec/gm1533_004EAAE0.cpp	gm1533 4: 
+004ED17A	6	dec/gxm_004E848A.c	
+004ED2A0	327	dec/lf_004ED2A0_3.cpp	gm1188 5:  | gm1580 2:  | gm1596 2:  | gm387 5: 
+004EDF4A	6	dec/gxm_004EDF4A.c	
+004F84FB	6	dec/ff1_004F8650.c	
+0051D510	304	dec/mb_0051D510_m.cpp	gm886 7: 
+005244C0	71	dec/gm1276_005244C0.cpp	gm1276 6:  | gm319 2: vptr ctor, struct-by-value+zero ecx sharing not reproduced
+00532AE0	261	dec/mb_00532AE0_m.cpp	gm1018 3:  | gm1378 7: 
+00533BA0	71	dec/gm1276_00533BA0.cpp	gm1276 6:  | gm319 2: same family as 005244C0
+0053BAA0	246	dec/gm1654_0053BAA0.cpp	gm1067 3:  | gm1654 2: 
+0053C5E0	254	dec/mb_0053C5E0_m.cpp	gm1048 4: 
+0053CBB0	71	dec/gm1276_0053CBB0.cpp	gm1276 6:  | gm319 1: same family as 005244C0
+005402D0	198	dec/gm900_005402D0.cpp	gm192 gave-up: not attempted in depth | gm375 2:  | gm900 4: 
+00562E1A	6	dec/gxm_00562E1A.c	
+005811F0	156	dec/gm1110_005811F0.cpp	gm1110 6:  | gm153 gave-up: function-local static vector init with atexit; skipp
+00589F90	130	dec/gm1519_00589F90.cpp	gm1519 4: 
+0058AD50	106	dec/gm1389_0058AD50.cpp	gm1389 3:  | gm313 2: vector push_back w/ inlined elem copy ctor; shape 0.36 (2n
+0058F940	53	dec/gm33_0058F940.cpp	
+005945B0	1141	dec/gm1639_005945B0.cpp	gm1126 4:  | gm1211 4:  | gm1639 2:  | gm446 2:  | gm957 6: 
+005A4E70	356	dec/gm330_005A4E70.cpp	gm330 1: vector<struct{string;int;int}>::_M_fill_insert (keep.py refused: needs 
+005B8290	383	dec/gm1143_005B8290.cpp	gm1143 4:  | gm873 4: 
+005C0DC0	106	dec/gm1206_005C0DC0.cpp	gm1206 4: 
+005C3F2A	6	dec/gxm_005C3F2A.c	
+005CE110	588	dec/gm1709_005CE110.cpp	gm1024 5: 
+005D2740	154	dec/gm1293_005D2740.cpp	gm1047 1:  | gm1293 12: 
+005D27E0	159	dec/gm1296_005D27E0.cpp	gm1296 4:  | gm925 4:  | gm988 5: 
+005D499A	6	dec/ff1_005D38D0.c	
+005E9CA0	401	dec/gm1374_005E9CA0.cpp	gm1374 7:  | gm977 4: 
+005ED0C0	137	dec/gm1291_005ED0C0.cpp	gm1291 5:  | gm319 1: inline V3 ctors as members
+005EDC60	285	dec/gm1657_005EDC60.cpp	gm1657 8: 
+005F5B40	60	dec/gm343_005F5B30.cpp	
+005F8940	12	dec/gm35_a.cpp	gm35 gave-up: SetErrorMode IAT binds to wrong addr
+005F8F6A	6	dec/gxm_005F8F6A.c	
+0060220A	6	dec/gxm_005FFEB0.c	
+00603040	468	dec/gm1193_00603040.cpp	gm1193 4:  | gm719 2: 
+0060E3C0	182	dec/gm1196_0060E3C0.cpp	gm1196 4:  | gm201 gave-up: hash_map operator[] with cookie-flag temp destructio
+0061087A	6	dec/gxm_006104D0.c	
+006122B0	76	dec/gm1529_006122B0.cpp	gm1529 4:  | gm84 draft: vector push_back+AddRef; reg alloc/eos load order diffe
+00616360	106	dec/gm1523_00616360.cpp	gm1389 3:  | gm1523 4: 
+006555E0	367	dec/gm1506_006555E0.cpp	gm1040 1:  | gm1506 3:  | gm404 1: 
+0065CFF0	367	dec/gm1506_0065CFF0.cpp	gm1040 1:  | gm1506 3:  | gm404 1: 
+0066280A	6	dec/gxm_006606C0.c	
+00673940	302	dec/gm1143_00673940.cpp	gm1143 4:  | gm283 rough: not attempted | gm299 1: same | gm422 1:  | gm941 4: 
+0067E3E0	451	dec/gm925_0067E3E0.cpp	gm397 2:  | gm925 4: 
+0067E5B0	451	dec/gm913_0067E5B0.cpp	gm397 2:  | gm913 4: 
+00683AF0	101	dec/gm1523_00683AF0.cpp	gm1077 5:  | gm1523 4: 
+00689510	386	dec/gm1232_00689510.cpp	gm1232 5:  | gm975 6:  | gm9999 1: 
+006982B0	263	dec/gm1373_006982B0.cpp	gm1143 4:  | gm1373 6:  | gm852 1: 
+006A1FD0	488	dec/mb_006A1FD0_m.cpp	gm811 3: 
+006B7640	286	dec/gm1307_006B7640.cpp	gm1307 9:  | gm318 1: subobject thiscalls on this+off, cdecl free
+006C1E50	456	dec/prmb_006C1E50.cpp	gm1493 6: 
+006CF5C0	156	dec/gm1232_006CF5C0.cpp	gm1232 5:  | gm167 gave-up: usercall (ecx deal ptr + 2 stack args, caller cleanu
+006CF960	95	dec/gm1581_006CF960.cpp	gm135 gave-up: cdecl call with ecx set (usercall) | gm1522 4:  | gm1581 3: 
+006CFA50	99	dec/gm1342_006CFA50.cpp	gm1229 6:  | gm1342 4:  | gm87 gave-up: callee 6cf5c0 ecx+cdecl stack args (user
+006F6BC0	645	dec/gm1691_006F6BC0.cpp	gm1494 3:  | gm1666 2:  | gm1691 2: 
+006FCF30	145	dec/gm1295_006FCF30.cpp	gm1295 5:  | gm938 4: 
+006FCFD0	148	dec/gm1295_006FCFD0.cpp	gm1295 5:  | gm938 4: 
+00707680	256	dec/gm1669_00707680.cpp	gm1107 6:  | gm1475 9:  | gm1669 2:  | gm824 2:  | gm895 4:  | gm983 6: 
+007140E0	705	dec/mb_007140E0_m.cpp	gm1033 4:  | gm1135 4: 
+007335A0	449	dec/gm1494_007335A0.cpp	gm1494 3: 
+00741CB0	298	dec/gm1573_00741CB0.cpp	gm1025 5:  | gm1573 3: 
+007638E0	151	dec/gm1265_007638E0.cpp	gm1265 5:  | gm902 4:  | gm988 5: 
+00774FC0	258	dec/prm_00774FC0.cpp	gm1323 4:  | gm1358 8:  | gm986 5: 
+0078C8C0	279	dec/gm1350_0078C8C0.cpp	gm1102 6:  | gm1350 4:  | gm971 6: 
+0079BC10	17	dec/zf_w15_anm.cpp	
+0079D610	54	dec/gm9_d.cpp	
+007B24FA	6	dec/gxm_007B2320.c	
+007CE1EA	6	dec/ff1_007CBE40.c	
+007D5030	307	dec/gm1672_007D5030.cpp	gm1014 4:  | gm1480 4:  | gm1672 2: 
+007F8390	83	dec/gm272_007F8390.cpp	gm116 gave-up: usercall-like tail | gm272 match-sibling: MATCHes only with 007F7
+007FE0A0	60	dec/gm343_007FE090.cpp	
+00801D70	76	dec/gm1249_00801D70.cpp	gm1249 4: 
+0080426A	6	dec/gxm_00804020.c	
+00819200	144	dec/gm1293_00819200.cpp	gm1293 11:  | gm1333 2:  | gm308 2: struct local + member call
+00820540	74	dec/gm1560_00820540.cpp	gm1560 5: 
+00821400	65	dec/gm1597_00821400.cpp	gm1264 8:  | gm1560 3:  | gm1561 4:  | gm1582 2:  | gm1593 2:  | gm1595 3:  | gm
+00821570	95	dec/gm121_00821570.cpp	gm121 near: matches in-file only with Conv_0081FED0 co-located (keep.py refuses)

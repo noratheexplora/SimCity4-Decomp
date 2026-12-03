@@ -1,0 +1,7 @@
+# COMDATs of src/o1/cGZDBSerialRecordAsIGZFile/GZDBSerialRecordAsIGZFile.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F6C9
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ?sEmpty@?1??GetPath@cGZDBSerialRecordAsIGZFile@@UBEABVcIGZString@@XZ@4VcRZString@@A .bss$00B63620
+S ?$S1@?1??GetPath@cGZDBSerialRecordAsIGZFile@@UBEABVcIGZString@@XZ@4IA .bss$00B63634
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ImportCityDialog/GM1296_00778C10_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4ImportCityDialog_00778C10@@6BcRZRefCount_00778C10@@@ .rdata$00AB5440
+S ??_7cSC4ImportCityDialog_00778C10@@6BIA_00778C10@@@ .rdata$00AB5454
+R ??_7RZS_00778C10@@6B@
+R ??_7IA_00778C10@@6B@

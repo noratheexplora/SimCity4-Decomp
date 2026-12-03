@@ -1,0 +1,39 @@
+== work/gx/q_mbs_00.txt
+FAIL  mb_00456AAA_m: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_004766F0_muu: range 00A8A6B8+1 overlaps or leaves its section
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+== work/gx/q_mbs_01.txt
+FAIL  mb_004D7BAA_m: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_004DE4AA_m: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_004E848A_m: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_004EAAE0_muu: range 00A8EDBC+C overlaps or leaves its section
+FAIL  mb_004ED17A_m: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_004EDF4A_m: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_004F84FB_m: DIFFERENT (file sizes 7524352 / 7524352)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+== work/gx/q_mbs_02.txt
+CMP-IDENTICAL
+== work/gx/q_mbs_03.txt
+CMP-IDENTICAL
+== work/gx/q_mbs_04.txt
+CMP-IDENTICAL
+== work/gx/q_mbs_05.txt
+CMP-IDENTICAL
+== work/gx/q_mbs_06.txt
+CMP-IDENTICAL
+== work/gx/q_mbs_07.txt
+CMP-IDENTICAL
+== work/gx/q_mb_ul.txt
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+== work/gx/q_d239.txt
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+== work/gx/q_d240.txt
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+== work/gx/q_d242.txt
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

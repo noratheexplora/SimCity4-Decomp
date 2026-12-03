@@ -1,0 +1,18 @@
+008235F0	107	dec/gx_00821370_nm.c	0.178	0.315		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+008236A0	99	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00823710	99	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00823780	99	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+008237F0	99	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00823860	99	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+008238D0	99	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00823940	102	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+008239B0	102	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00823A20	102	dec/gx_00821370_nm.c	0.194	0.343		F0024	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+006ADA50	142	dec/prmb_006ADA50.c	0.119	0.263	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004BC310	160	dec/gx_004BB160_nm.c	0.140	0.161	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+005836A0	92	dec/gx_005812F0_nm.c	0.188	0.156	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+007DDD50	90	dec/prmb_007DDD50.c	0.228	0.214	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0081A910	227	dec/gx_00819200_nm.c	0.253	0.173	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+005997B0	264	dec/d27_599750_nm.cpp	0.254	0.478	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004797A0	306	dec/prmb_004797A0.c	0.305	0.244	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004FBFE0	194	dec/vc_004FBFE0.cpp	0.835	0.898			src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp

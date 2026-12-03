@@ -1,0 +1,26 @@
+005D7710	0	IMPROVED	20	14	param_slot,swap,swap	float:18
+006BABC0	0	SAME	44	44		stack:5,offset:4,branch:4,other:2,regcopy:1,call:1,pushpop:1
+007C38D0	0	SAME	22	22		offset:3,regcopy:1
+006AD530	0	IMPROVED	20	19	local_copy,local_copy,inplace_update	offset:1,regcopy:1
+005C2010	0	IMPROVED	12	10	swap,swap	order:1
+00662BE0	0	SAME	17	17		stack:1
+00590540	0	MATCH	2	0	wrap,flip_cmp	order:1
+006F4E10	0	SAME	3	3		branch:2,offset:1
+005759B0	0	IMPROVED	10	2	arg_temp,hoist,swap	pushpop:2
+007629A0	0	IMPROVED	44	22	release_order	offset:4
+007DB450	0	SAME	30	30		stack:4,pushpop:4,regcopy:2,const:1,branch:1
+00585110	0	SKIP	None	None		
+0078D720	0	SAME	14	14		regcopy:1,other:1
+00493750	0	SAME	19	19		stack:5,pushpop:2,regcopy:1,other:1
+006AA480	0	MATCH	9	0	local_copy,local_copy,inplace_update,wrap	stack:1,regcopy:1,offset:1
+0057F600	0	SAME	16	16		order:1
+00507CD0	0	IMPROVED	28	4	hoist,hoist,local_copy	order:1
+00497EE0	0	SAME	21	21		pushpop:2,stack:2,regcopy:1
+006183C0	0	SAME	2	2		order:1
+0063F700	0	SAME	2	2		order:1
+006AD530	1	SAME	18	18		offset:2,stack:1,regcopy:1
+005D7710	1	SAME	14	14		float:7,stack:1
+005759B0	1	SAME	2	2		stack:2
+005C2010	1	SAME	10	10		stack:1,const:1
+007629A0	1	SAME	22	22		offset:4
+00507CD0	1	SAME	4	4		regcopy:1,stack:1

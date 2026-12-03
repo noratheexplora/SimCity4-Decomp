@@ -1,0 +1,74 @@
+--- 00747510 full-line diff
+== strict: size 374
+@@ 0074755B
+  fcos   
+- fmul   st(2)
++ fld    st(2)
++ fmulp  st(1)
+@@ 0074756A
+  fsin   
+- fmul   st(1)
++ fmulp  st(1)
+@@ 00747574
+  fstp   dword ptr [esp + 0xc]
+- fstp   st(0)
+@@ 007475BA
+  fld    dword ptr [esp + 0x44]
+- fld    st(0)
+@@ 007475C9
+  fst    dword ptr [esp + 0x10]
+- fmul   st(2)
++ fmul   st(1)
+@@ 007475D3
+  fadd   dword ptr [esp + 0x3c]
+- fstp   dword ptr [esp + 0x44]
++ fld    dword ptr [esp + 0x44]
+@@ 007475E2
+  fst    dword ptr [esp + 0x14]
+- fmulp  st(1)
++ fmul   st(2)
+@@ 007475EC
+  fadd   dword ptr [esp + 0x40]
++ fstp   dword ptr [esp + 0x44]
++ fld    dword ptr [esp + 8]
++ fadd   st(1)
++ fstp   dword ptr [esp + 0x20]
+@@ 007475F1
+  fld    dword ptr [esp + 0x44]
+- fadd   dword ptr [esp + 8]
+- fstp   dword ptr [esp + 0x20]
+- fld    dword ptr [esp + 0xc]
+- fadd   st(1)
++ fadd   dword ptr [esp + 0xc]
+@@ 0074760A
+  fstp   dword ptr [esp + 0x24]
+- fld    dword ptr [esp + 0x44]
+@@ 00747619
+  fstp   dword ptr [esp + 0x28]
++ fstp   st(0)
++ fld    dword ptr [esp + 0x44]
+@@ 0074768C
+  fadd   dword ptr [esp + 0x3c]
+- fld    dword ptr [esp + 0x14]
+- fmul   st(2)
++ fxch   st(1)
++ fmul   dword ptr [esp + 0x14]
+@@ 007476C8
+  fstp   dword ptr [esp + 0x30]
+- fstp   st(0)
+@@ 007476E6
+  test   al, al
+- jne    J
+- xor    al, al
+- pop    esi
+- add    esp, 0x30
+- ret    0xc
++ je     J
+@@ 0074773B
+  ret    0xc
++ xor    al, al
++ pop    esi
++ add    esp, 0x30
++ ret    0xc
+== loose (stack offsets masked): size 374, distance 34
+hint: stack slot: 1 line(s) -4 bytes from yours, e.g. `fadd   dword ptr [esp + 8]` vs yours `fadd   dword ptr [esp + 0xc]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)

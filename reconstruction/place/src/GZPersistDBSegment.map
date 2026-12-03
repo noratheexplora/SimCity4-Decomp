@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZPersistDBSegment/GZPersistDBSegment.cpp placed at their original addresses (tools/check.py)
+S ??_GcGZPersistDBSegment@@UAEPAXI@Z .text$00975C3F
+S ??_7cGZPersistDBSegment@@6B@ .rdata$00AD8CA0
+R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
+R ??_7cRZCriticalSectionHolder@@6B@
+R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4PickSimWinProc/GM1308_00776600_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1308_D776@@6Bgm1308_J776b@@@ .rdata$00AB5260
+S ??_7gm1308_D776@@6Bgm1308_J776a@@@ .rdata$00AB5270
+S ??_7gm1308_D776@@6Bgm1308_B776@@@ .rdata$00AB5284
+R ??_7gm1308_S776@@6B@
+R ??$__destroy_aux@PAUgm1308_T776@@@_STL@@YAXPAUgm1308_T776@@0ABU__false_type@0@@Z
+R ??_Ggm1308_D776@@UAEPAXI@Z

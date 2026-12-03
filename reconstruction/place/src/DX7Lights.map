@@ -1,0 +1,13 @@
+# COMDATs of src/game/std/DX7Lights.cpp placed at their original addresses (tools/check.py)
+S ??$fill@PAUsLight7@nSGLDX7@@U12@@_STL@@YAXPAUsLight7@nSGLDX7@@0ABU12@@Z .text$00882930
+S ??$__copy@PAUsLight7@nSGLDX7@@PAU12@H@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00882960
+S ??$__copy_backward@PAUsLight7@nSGLDX7@@PAU12@H@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$008829B0
+S ??$__uninitialized_copy@PAUsLight7@nSGLDX7@@PAU12@@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABU__false_type@0@@Z .text$008846F0
+S ??$uninitialized_fill_n@PAUsLight7@nSGLDX7@@IU12@@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@IABU12@@Z .text$00884720
+S ?_M_insert_overflow@?$vector@UsLight7@nSGLDX7@@V?$allocator@UsLight7@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsLight7@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z .text$00885E70
+S ?_M_fill_insert@?$vector@UsLight7@nSGLDX7@@V?$allocator@UsLight7@nSGLDX7@@@_STL@@@_STL@@QAEXPAUsLight7@nSGLDX7@@IABU34@@Z .text$008865A0
+S ?resize@cLightVector@nSGLDX7@@QAEXIABUsLight7@2@@Z .text$00886B30
+S __real@4f800000 .rdata$00A80AA8
+S __real@3f000000 .rdata$00A84D2C
+S __real@bf000000 .rdata$00A949FC
+S __real@47efffffe0000000 .rdata$00AC4658

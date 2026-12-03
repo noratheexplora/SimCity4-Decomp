@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4GetawayVan/GM817_005339B0_M.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00A98A28
+L __real@3d800000

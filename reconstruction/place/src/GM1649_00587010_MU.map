@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/GM1649_00587010_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAUNode_00587010@@V?$allocator@PAUNode_00587010@@@_STL@@@_STL@@QAE@IABQAUNode_00587010@@ABV?$allocator@PAUNode_00587010@@@1@@Z

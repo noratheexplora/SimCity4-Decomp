@@ -1,0 +1,20 @@
+005ABF50	114	dec/prmb_005ABF50.c	0.130	0.250	regalloc		src/game/_unsorted/GM59_005ABFD0_M.cpp
+0044CCF0	119	dec/prmb_0044CCF0.c	0.129	0.176	regalloc	F0271	src/game/cRZURL/GM83_008128A0_M.cpp
+006183C0	119	dec/prmb_006183C0.c	0.143	0.575	regalloc		src/o1/cGZWinTextTicker/GZTicker.cpp
+00589E00	121	dec/prmb_00589E00.cpp	0.126	0.204	regalloc		src/game/std/GM278_005ABAD0_M.cpp
+006CF270	122	dec/gx_006C9C80_nm.c	0.129	0.161	regalloc		src/o1/cGZCOM/D39_COMember.cpp
+004D7710	124	dec/prmb_004D7710.c	0.128	0.290	regalloc		src/game/cSC4PickSimWinProc/GM86_00774620_M.cpp
+005D3250	124	dec/vc_005D3250.cpp	0.162	0.495	regalloc		src/game/cSC4ZoneDeveloper/GM199_0072C0E0_M.cpp
+007DD390	124	dec/prmb_007DD390.c	0.167	0.505	regalloc		src/game/std/GM259_00530630_M.cpp
+0068FFB0	128	dec/vc_0068FFB0.cpp	0.175	0.588	regalloc		src/game/_unsorted/GM161_005DA240_M.cpp
+006A7B60	131	dec/d27_006A2500_nm.cpp	0.153	0.224	regalloc		src/game/cDDraw/BackBufferDib.cpp
+0057CA60	137	dec/prmb_0057CA60.cpp	0.146	0.394	regalloc		src/game/cSC4MySimPool/GM96_0043BBD0_M.cpp
+00448730	140	dec/vc_00448730.cpp	0.132	0.623	regalloc		src/game/cSC4DisasterManager/GM128_00577A70_M.cpp
+006C8A20	140	dec/prmb_006C8A20.c	0.146	0.260	regalloc		src/o1/cSndTrack/SndTrack.cpp
+00603270	144	dec/gx_00602590_nm.c	0.170	0.542	regalloc		src/game/_unsorted/GM151_005FFEE0_M.cpp
+0063C600	148	dec/prmb_0063C600.cpp	0.156	0.477	regalloc		src/game/cSC4PropManager/GM252_004A2930_M.cpp
+004C4590	151	dec/prmb_004C4590.c	0.147	0.194	regalloc		src/game/_unsorted/GM161_005DA390_M.cpp
+006D0930	151	dec/prmb_006D0930.c	0.158	0.226	regalloc		src/game/SCLuaHelp/GM150_005FB550_M.cpp
+0076CE00	162	dec/prmb_0076CE00.cpp	0.145	0.252	regalloc	F0590	src/game/_unsorted/GM188_004789F0_M.cpp
+005DC2E0	177	dec/prmb_005DC2E0.cpp	0.168	0.195	regalloc	F0441	src/game/_unsorted/GM167_005DBFE0_M.cpp
+00520410	181	dec/gx_0051CBF0_nm.c	0.126	0.301	regalloc		src/o1/cRZCrashReporter/RZCrashHandler.cpp

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4ConstructionOccupant/GM1394_005CBC10_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0L@PNAJFFOL@large_dust?$AA@ .rdata$00AA1FF8
+S ??_C@_0M@OFCGBONC@medium_dust?$AA@ .rdata$00AA2004
+S __real@4034000000000000 .rdata$00AA2010
+S ??_C@_0L@IHIEKCFJ@small_dust?$AA@ .rdata$00AA2018
+R __real@4024000000000000

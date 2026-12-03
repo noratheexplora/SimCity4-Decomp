@@ -1,0 +1,19 @@
+004A9150	194	dec/prmb_004A9150.c	0.183	0.509	regalloc	F0317	src/game/std/GM383_0075AE00_M.cpp
+007ADD80	194	dec/prmb_007ADD80.c	0.183	0.475	regalloc	F0317	src/game/std/GM383_0075AE00_M.cpp
+005290F0	197	dec/vc_005290F0.cpp	0.214	0.542			src/game/_unsorted/GM367_00688100_M.cpp
+0066C060	277	dec/vc4_0066C060.cpp	0.294	0.765			src/game/_unsorted/GM367_00688100_M.cpp
+00449780	56	dec/d26_00447E60_nm.cpp	0.216	0.725	regalloc	F0262	src/game/cSC4LandfillDeveloper/PRM_006B8C30_M.cpp
+004A7A70	198	dec/d26_004A6C80_nm.cpp	0.233	0.673	regalloc		src/game/cSC4GrowthDeveloper/GM381_006B4A90_M.cpp
+0080FAB0	166	dec/gx_0080D580_nm.c	0.246	0.862	regalloc		src/game/cSC4GrowthDeveloper/GM381_006B4A90_M.cpp
+00726B10	212	dec/gx_0071CB80_nm.c	0.295	0.746			src/game/cSC4GrowthDeveloper/GM381_006B4A90_M.cpp
+007AC4D0	236	dec/gx_007ABCD0_nm.c	0.326	0.701	regalloc		src/game/cSC4GrowthDeveloper/GM381_006B4A90_M.cpp
+0047D610	146	dec/vc4_0047D610.cpp	0.238	0.667	regalloc		src/game/cSC4App/GM367_00454DA0_M.cpp
+0042C820	190	dec/vc4_0042C820.cpp	0.333	0.648			src/game/cSC4App/GM367_00454DA0_M.cpp
+007B7230	146	dec/vc_007B7230.cpp	0.372	0.488			src/game/cSC4App/GM367_00454DA0_M.cpp
+0063D8F0	80	dec/vc4_0063D8F0.cpp	0.241	0.474	regalloc		src/game/std/GM363_0063D8B0_M.cpp
+006AA610	101	dec/vc_006AA610.cpp	0.231	0.569			src/game/_unsorted/GM384_006AA680_M.cpp
+0053F8A0	156	dec/vc4_0053F8A0.cpp	0.258	0.506	regalloc		src/game/cSC4TutorialTask/GM367_00440B50_M.cpp
+007D39C0	324	dec/d28_007D3030_nm.cpp	0.235	0.989			src/game/SC4DrawContext/GM360_007D3B10_M.cpp
+0058D940	95	dec/d27_58D8D0_nm.cpp	0.306	0.583			src/game/_unsorted/GM390_0062DBD0_M.cpp
+00671080	187	dec/d27_0066EE80_nm.cpp	0.294	0.673			src/game/_unsorted/GM380_0066ED80_M.cpp
+00480310	239	dec/gx_0047EBB0_nm.c	0.313	0.545			src/game/cSTETerrainView3D/GM372_00759680_M.cpp

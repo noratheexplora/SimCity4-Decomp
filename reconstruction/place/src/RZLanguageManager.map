@@ -1,0 +1,286 @@
+# COMDATs of src/o1/cRZLanguageManager/RZLanguageManager.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cRZLanguageManager@@W3AE_NIPAPAX@Z .text$00928B74
+S ?Init@cRZLanguageManager@@W3AE_NXZ .text$00928B7C
+S ?QueryInterface@cRZLanguageManager@@W7AE_NIPAPAX@Z .text$00928B84
+S ??_EcRZLanguageManager@@W7AEPAXI@Z .text$00928B8C
+S ??_GcRZLanguageUtility@@UAEPAXI@Z .text$00928C1D
+S ??_GcRZLanguageManager@@UAEPAXI@Z .text$00928C39
+S ??_C@_01EPMOAMKG@$?$AA@ .rdata$00A9F36C
+S ??_C@_02GBFBMEMD@bg?$AA@ .rdata$00AA121C
+S ??_C@_02BLODAKEJ@au?$AA@ .rdata$00ABFF70
+S ??_C@_02CPIDLAI@at?$AA@ .rdata$00AC2D70
+S ??_C@_02PINLEBJB@fi?$AA@ .rdata$00AC6B68
+S ??_C@_02ILLPOEGM@nl?$AA@ .rdata$00AC87B0
+S ??_C@_02BPBMPCEP@pt?$AA@ .rdata$00ACE0B4
+S ??_C@_04DGDHOAPI@thai?$AA@ .rdata$00ACFF68
+S ??_C@_06IOFFBGCK@hebrew?$AA@ .rdata$00ACFF70
+S ??_C@_08NIGMNMOK@albanian?$AA@ .rdata$00ACFF78
+S ??_C@_07DGGCKAHE@tagalog?$AA@ .rdata$00ACFF84
+S ??_C@_0L@KKLFLEPJ@vietnamese?$AA@ .rdata$00ACFF8C
+S ??_C@_08DFOGNFFE@romanian?$AA@ .rdata$00ACFF98
+S ??_C@_05MNHMEOMN@latin?$AA@ .rdata$00ACFFA4
+S ??_C@_06DFBDGCKE@arabic?$AA@ .rdata$00ACFFAC
+S ??_C@_05BOKAPFHF@hindi?$AA@ .rdata$00ACFFB4
+S ??_C@_07BJCCCFMJ@turkish?$AA@ .rdata$00ACFFBC
+S ??_C@_09NIEMDAFA@icelandic?$AA@ .rdata$00ACFFEC
+S ??_C@_09FLPOKFJC@hungarian?$AA@ .rdata$00ACFFF8
+S ??_C@_05BMDDGOIH@greek?$AA@ .rdata$00AD0004
+S ??_C@_06CPABNGLB@korean?$AA@ .rdata$00AD0064
+S ??_C@_0L@GEKPNGCP@portuguese?$AA@ .rdata$00AD0094
+S ??_C@_07DLDGKILF@finnish?$AA@ .rdata$00AD00A0
+S ??_C@_05OPICNPLC@dutch?$AA@ .rdata$00AD00B4
+S ??_C@_08IHPNMLGM@japanese?$AA@ .rdata$00AD00BC
+S ??_C@_06JGCGFIEG@polish?$AA@ .rdata$00AD00C8
+S ??_C@_07NHJPDDA@russian?$AA@ .rdata$00AD00D0
+S ??_C@_07BIPLJIAL@swedish?$AA@ .rdata$00AD00D8
+S ??_C@_06EFHNNCIL@danish?$AA@ .rdata$00AD00E0
+S ??_C@_07MHNPMDC@spanish?$AA@ .rdata$00AD00E8
+S ??_C@_07CGHBHGDK@italian?$AA@ .rdata$00AD00F0
+S ??_C@_06IMIOLHEM@german?$AA@ .rdata$00AD00F8
+S ??_C@_06KBIBBJEP@french?$AA@ .rdata$00AD0100
+S ??_C@_08DPFEOLLB@Vietnmse?$AA@ .rdata$00AD0120
+S ??_C@_08FJPNLBPD@MSpanish?$AA@ .rdata$00AD012C
+S ??_C@_06BHBEMAAJ@BDutch?$AA@ .rdata$00AD0138
+S ??_C@_08BHPDKCBI@SItalian?$AA@ .rdata$00AD0140
+S ??_C@_07GANEHKOC@SGerman?$AA@ .rdata$00AD014C
+S ??_C@_07PNMKOFFE@BFrench?$AA@ .rdata$00AD0154
+S ??_C@_07DBGAOFMK@CFrench?$AA@ .rdata$00AD015C
+S ??_C@_07ENNLNEOB@SFrench?$AA@ .rdata$00AD0164
+S ??_C@_08OAPMHDGC@Portgese?$AA@ .rdata$00AD016C
+S ??_C@_08JEDIDHKI@Blgarian?$AA@ .rdata$00AD0178
+S ??_C@_08EDDDLKEL@Hngarian?$AA@ .rdata$00AD0184
+S ??_C@_08ONLONAGD@Icelandc?$AA@ .rdata$00AD0190
+S ??_C@_08GCDPOFMD@TChinese?$AA@ .rdata$00AD019C
+S ??_C@_08NAHINBGH@UKEnglsh?$AA@ .rdata$00AD01A8
+S ??_C@_08LEOKIJEC@Norwgian?$AA@ .rdata$00AD01B4
+S ??_C@_08FEOGBFBO@Portuges?$AA@ .rdata$00AD01C0
+S ??_C@_08GFOIIAK@SChinese?$AA@ .rdata$00AD01CC
+S ??_C@_0L@CMCJDLCO@Vietnamese?$AA@ .rdata$00AD01D8
+S ??_C@_07MPBEMCCC@Tagalog?$AA@ .rdata$00AD01E4
+S ??_C@_0BA@PJAGHJDG@Mexican?5Spanish?$AA@ .rdata$00AD01EC
+S ??_C@_0O@DNNMLIL@Belgian?5Dutch?$AA@ .rdata$00AD01FC
+S ??_C@_0O@LKMHPIAL@Swiss?5Italian?$AA@ .rdata$00AD020C
+S ??_C@_0N@DDAGCPII@Swiss?5German?$AA@ .rdata$00AD021C
+S ??_C@_0P@POGIMOFD@Belgian?5French?$AA@ .rdata$00AD022C
+S ??_C@_0BA@CEIEBJGN@Canadian?5French?$AA@ .rdata$00AD023C
+S ??_C@_0N@BOAJIBIL@Swiss?5French?$AA@ .rdata$00AD024C
+S ??_C@_07OAFEEHJP@Turkish?$AA@ .rdata$00AD025C
+S ??_C@_08FKJNFOEJ@Albanian?$AA@ .rdata$00AD0264
+S ??_C@_06JFLCBACN@Slovak?$AA@ .rdata$00AD0270
+S ??_C@_05MKNAELPL@Latin?$AA@ .rdata$00AD0278
+S ??_C@_08LHBHFHPH@Romanian?$AA@ .rdata$00AD0280
+S ??_C@_09BEKDKGEC@Hungarian?$AA@ .rdata$00AD0298
+S ??_C@_05BLJPGLLB@Greek?$AA@ .rdata$00AD02A4
+S ??_C@_05JPNOENBH@Czech?$AA@ .rdata$00AD02AC
+S ??_C@_08MGKKNIOD@Ukranian?$AA@ .rdata$00AD02B4
+S ??_C@_08DNBONLIE@Cyrillic?$AA@ .rdata$00AD02C0
+S ??_C@_09EBKEDBPG@Bulgarian?$AA@ .rdata$00AD02CC
+S ??_C@_06PKKOFLDI@Arabic?$AA@ .rdata$00AD02D8
+S ??_C@_05BJAMPAED@Hindi?$AA@ .rdata$00AD02E0
+S ??_C@_06OALMOPCN@Korean?$AA@ .rdata$00AD02E8
+S ??_C@_04PHPGMPPM@Thai?$AA@ .rdata$00AD02F0
+S ??_C@_0BE@EBIBOAGA@Traditional?5Chinese?$AA@ .rdata$00AD02F8
+S ??_C@_0BD@GILKDNOM@Simplified?5Chinese?$AA@ .rdata$00AD030C
+S ??_C@_0BF@PPJALLFN@Brazilian?5Portuguese?$AA@ .rdata$00AD0320
+S ??_C@_0L@OCDDFJPI@Portuguese?$AA@ .rdata$00AD0338
+S ??_C@_08FAMEJMP@Japanese?$AA@ .rdata$00AD0344
+S ??_C@_09FPAIPMKE@Norwegian?$AA@ .rdata$00AD0358
+S ??_C@_05OICONKIE@Dutch?$AA@ .rdata$00AD0364
+S ??_C@_06FJJLGBNK@Polish?$AA@ .rdata$00AD036C
+S ??_C@_07PEAPJBGG@Russian?$AA@ .rdata$00AD0374
+S ??_C@_06EBOICPLG@Hebrew?$AA@ .rdata$00AD037C
+S ??_C@_06IKMAOLBH@Danish?$AA@ .rdata$00AD038C
+S ??_C@_07NPAHBEGM@Italian?$AA@ .rdata$00AD039C
+S ??_C@_0L@DHEAJADB@UK?5English?$AA@ .rdata$00AD03B4
+S ??_C@_0N@LKEHBKHK@Untranslated?$AA@ .rdata$00AD041C
+S ??_C@_02OEPNOCOB@vi?$AA@ .rdata$00AD042C
+S ??_C@_02JKAOMCMK@tl?$AA@ .rdata$00AD0430
+S ??_C@_02HJDGIJBC@sp?$AA@ .rdata$00AD0434
+S ??_C@_02MOLGKLA@it?$AA@ .rdata$00AD0438
+S ??_C@_02FACPOADM@gr?$AA@ .rdata$00AD043C
+S ??_C@_02FBONIKAL@fr?$AA@ .rdata$00AD0440
+S ??_C@_02NAAAECII@sk?$AA@ .rdata$00AD0444
+S ??_C@_02DNJFEOEP@la?$AA@ .rdata$00AD0448
+S ??_C@_02LFKOONLL@ro?$AA@ .rdata$00AD044C
+S ??_C@_02EDKKPMHH@is?$AA@ .rdata$00AD0450
+S ??_C@_02BEDCDBMG@hu?$AA@ .rdata$00AD0454
+S ??_C@_02IHOKALIN@el?$AA@ .rdata$00AD0458
+S ??_C@_02EODNHJKB@cs?$AA@ .rdata$00AD045C
+S ??_C@_02FIDBHGA@ru?$AA@ .rdata$00AD0464
+S ??_C@_02FEKCJMIO@ar?$AA@ .rdata$00AD0468
+S ??_C@_02PCEFGMJL@hi?$AA@ .rdata$00AD046C
+S ??_C@_02EOEPPNBF@tr?$AA@ .rdata$00AD0470
+S ??_C@_02IAODKDFB@al?$AA@ .rdata$00AD0474
+S ??_C@_02KGFJHFEE@ko?$AA@ .rdata$00AD0478
+S ??_C@_02POGCAHMO@th?$AA@ .rdata$00AD047C
+S ??_C@_02PEPMCKME@zh?$AA@ .rdata$00AD0480
+S ??_C@_02JNAHGKBG@pl?$AA@ .rdata$00AD0484
+S ??_C@_02DJBIDCPN@ja?$AA@ .rdata$00AD0488
+S ??_C@_02CHMGDJHD@iw?$AA@ .rdata$00AD048C
+S ??_C@_02CPGMCOJE@sv?$AA@ .rdata$00AD0490
+S ??_C@_02DDIGBPPH@da?$AA@ .rdata$00AD0494
+S ??_C@_02EKLAAFBD@es?$AA@ .rdata$00AD0498
+S ??_C@_02FHOKNKPD@de?$AA@ .rdata$00AD049C
+S ??_C@_02LFNMGJAP@en?$AA@ .rdata$00AD04A0
+S ??_C@_02JNGPIIB@yu?$AA@ .rdata$00AD04A4
+S ??_C@_02KLLMHECG@vn?$AA@ .rdata$00AD04A8
+S ??_C@_02BKONPCGN@gb?$AA@ .rdata$00AD04AC
+S ??_C@_02COGCNGLA@ua?$AA@ .rdata$00AD04B0
+S ??_C@_02DDDIAJFA@tw?$AA@ .rdata$00AD04B4
+S ??_C@_02KIPEDCFL@sy?$AA@ .rdata$00AD04B8
+S ??_C@_02OHALLCDL@ch?$AA@ .rdata$00AD04BC
+S ??_C@_02EOIDGPAG@se?$AA@ .rdata$00AD04C0
+S ??_C@_02OCDGCAAK@si?$AA@ .rdata$00AD04C4
+S ??_C@_02HMLFANIE@sg?$AA@ .rdata$00AD04C8
+S ??_C@_02PJGLKPBC@ph?$AA@ .rdata$00AD04CC
+S ??_C@_02KHFHINGA@mx?$AA@ .rdata$00AD04D4
+S ??_C@_02FJDFBJFI@kr?$AA@ .rdata$00AD04D8
+S ??_C@_02GKMBBBON@jp?$AA@ .rdata$00AD04DC
+S ??_C@_02IOPAPCOJ@il?$AA@ .rdata$00AD04E0
+S ??_C@_02FPDCEJKA@ie?$AA@ .rdata$00AD04E4
+S ??_C@_02HBJMJOPF@iq?$AA@ .rdata$00AD04E8
+S ??_C@_02FKLBMNDG@ir?$AA@ .rdata$00AD04EC
+S ??_C@_02MAHDAOBJ@hk?$AA@ .rdata$00AD04F0
+S ??_C@_02FFKMGEKK@ge?$AA@ .rdata$00AD04F4
+S ??_C@_02GEBONCEG@eg?$AA@ .rdata$00AD04F8
+S ??_C@_02MJGJPHHN@dk?$AA@ .rdata$00AD04FC
+S ??_C@_02JPPPMCOI@cz?$AA@ .rdata$00AD0500
+S ??_C@_02BIGHNOCH@cu?$AA@ .rdata$00AD0504
+S ??_C@_02KIEKCEPM@co?$AA@ .rdata$00AD0508
+S ??_C@_02LBFBBFLN@cn?$AA@ .rdata$00AD050C
+S ??_C@_02IDGHHHDP@cl?$AA@ .rdata$00AD0510
+S ??_C@_02DGMJAJHC@ca?$AA@ .rdata$00AD0514
+S ??_C@_02FGOECCNH@br?$AA@ .rdata$00AD0518
+S ??_C@_02FDGHKGEB@be?$AA@ .rdata$00AD051C
+S ??_C@_0N@DLKMJDMJ@UnitedStates?$AA@ .rdata$00AD0520
+S ??_C@_0L@MFHCLDHH@Yugoslavia?$AA@ .rdata$00AD0530
+S ??_C@_07BGODPMK@Vietnam?$AA@ .rdata$00AD053C
+S ??_C@_0O@MFEBAJDB@United?5States?$AA@ .rdata$00AD0544
+S ??_C@_0P@FDIJOBLP@United?5Kingdom?$AA@ .rdata$00AD0554
+S ??_C@_07PAPPPGFN@Ukraine?$AA@ .rdata$00AD0564
+S ??_C@_06DBDCHJIO@Turkey?$AA@ .rdata$00AD056C
+S ??_C@_08KLPMBLEF@Thailand?$AA@ .rdata$00AD0574
+S ??_C@_06KGAAFLPN@Taiwan?$AA@ .rdata$00AD0580
+S ??_C@_05MKDDGEOF@Syria?$AA@ .rdata$00AD0588
+S ??_C@_08MECDCDIC@Slovenia?$AA@ .rdata$00AD05AC
+S ??_C@_08GHNHFHA@Slovakia?$AA@ .rdata$00AD05B8
+S ??_C@_09CDCGKFGG@Singapore?$AA@ .rdata$00AD05C4
+S ??_C@_06HBCOHLEJ@Russia?$AA@ .rdata$00AD05D0
+S ??_C@_07BIACB@Romania?$AA@ .rdata$00AD05D8
+S ??_C@_08JOLFLDFM@Portugal?$AA@ .rdata$00AD05E0
+S ??_C@_06CEGEDGBK@Poland?$AA@ .rdata$00AD05EC
+S ??_C@_0M@OINIJJGD@Philippines?$AA@ .rdata$00AD05F4
+S ??_C@_06ENBHNLAI@Norway?$AA@ .rdata$00AD0600
+S ??_C@_0M@KINPGJFG@New?5Zealand?$AA@ .rdata$00AD0608
+S ??_C@_0M@MMEPFGKC@Netherlands?$AA@ .rdata$00AD0614
+S ??_C@_05MDAMHPFF@Korea?$AA@ .rdata$00AD0628
+S ??_C@_05JNPIGOAJ@Japan?$AA@ .rdata$00AD0630
+S ??_C@_05FGJCCDGK@Italy?$AA@ .rdata$00AD0638
+S ??_C@_06LJGKGBON@Israel?$AA@ .rdata$00AD0640
+S ??_C@_07BDEBOEBI@Ireland?$AA@ .rdata$00AD0648
+S ??_C@_04NCDJLDGN@Iraq?$AA@ .rdata$00AD0650
+S ??_C@_04BPGDLNPD@Iran?$AA@ .rdata$00AD0658
+S ??_C@_05MPMMAGMJ@India?$AA@ .rdata$00AD0660
+S ??_C@_07LBMHMIIK@Hungray?$AA@ .rdata$00AD0670
+S ??_C@_09LKINMODL@Hong?5Kong?$AA@ .rdata$00AD0678
+S ??_C@_08FLKDJLKA@Holy?5See?$AA@ .rdata$00AD0684
+S ??_C@_06KKOENCCL@Greece?$AA@ .rdata$00AD0690
+S ??_C@_07HIGNCDOF@Germany?$AA@ .rdata$00AD0698
+S ??_C@_07IHKKODPD@Georgia?$AA@ .rdata$00AD06A0
+S ??_C@_05DDCPFFGK@Egypt?$AA@ .rdata$00AD06B8
+S ??_C@_07OPDOMMCB@Denmark?$AA@ .rdata$00AD06C0
+S ??_C@_0P@MKFEAIPB@Czech?5Republic?$AA@ .rdata$00AD06C8
+S ??_C@_04ENNKDPHN@Cuba?$AA@ .rdata$00AD06D8
+S ??_C@_05BGDCBOFH@China?$AA@ .rdata$00AD06EC
+S ??_C@_08KEBNKPE@Bulgaria?$AA@ .rdata$00AD0704
+S ??_C@_06NJHDCCBK@Brazil?$AA@ .rdata$00AD0710
+S ??_C@_07DCILBOKB@Albania?$AA@ .rdata$00AD0740
+S ??_C@_05GFDFBEAB@?b?0?$IC?0?$KM?$AA@ .rdata$00AD1154
+S ??_C@_04MKPHDAAF@K?D?$IN?$HL?$AA@ .rdata$00AD115C
+S ??_C@_02DHMHKAII@TL?$AA@ .rdata$00AD1164
+S ??_C@_03MHGMHMMB@Lek?$AA@ .rdata$00AD1168
+S ??_C@_03PFFKBOED@Lei?$AA@ .rdata$00AD116C
+S ??_C@_02KKHOEPMP@FT?$AA@ .rdata$00AD1170
+S ??_C@_03KANEHMAE@?$OA?$LI?$LP?$AA@ .rdata$00AD1174
+S ??_C@_02EBOFCMGP@?B?$KF?$AA@ .rdata$00AD1178
+S ??_C@_02JOGPIIIP@?E?$IC?$AA@ .rdata$00AD117C
+S ??_C@_04JBNCKMPM@Esc?4?$AA@ .rdata$00AD1180
+S ??_C@_03BEJEDCNN@?b?$IC?$KK?$AA@ .rdata$00AD1188
+S ??_C@_02HAOJIMCE@?P?$LB?$AA@ .rdata$00AD118C
+S ??_C@_02BHLPILOJ@?B?$KD?$AA@ .rdata$00AD1190
+S ??_7cIGZLanguageManager@@6B@ .rdata$00AD1198
+S ??_7cRZLanguageUtility@@6B@ .rdata$00AD1250
+S ??_C@_02DMJCNICK@?B?$KA?$AA@ .rdata$00AD12D4
+S ??_7cRZLanguageManager@@6BcRZUnknown@@@ .rdata$00AD1450
+S ??_7cRZLanguageManager@@6BcIGZSystemService@@@ .rdata$00AD1468
+S ??_7cRZLanguageManager@@6B@ .rdata$00AD14A0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_C@_0BA@BPAPGBCM@spanish?9mexican?$AA@
+R ??_C@_06FKAPCJLB@slovak?$AA@
+R ??_C@_0O@EAJFJDFG@italian?9swiss?$AA@
+R ??_C@_0N@EDHBGCKG@german?9swiss?$AA@
+R ??_C@_0N@GCAEPEBK@french?9swiss?$AA@
+R ??_C@_0BA@NNCEDFIC@french?9canadian?$AA@
+R ??_C@_0P@CMPOCLM@french?9belgian?$AA@
+R ??_C@_0O@KIDLNNBA@dutch?9belgian?$AA@
+R ??_C@_05JIHCEICB@czech?$AA@
+R ??_C@_0BE@JBKABBMH@chinese?9traditional?$AA@
+R ??_C@_0BD@FDKADDCP@chinese?9simplified?$AA@
+R ??_C@_09BAFFPPHE@norwegian?$AA@
+R ??_C@_0L@HJCCDMNC@english?9uk?$AA@
+R ??_C@_0L@PLDJKEIL@english?9us?$AA@
+R ??_C@_00CNPNBAHC@?$AA@
+R ??_C@_09JHBBDDIA@Icelandic?$AA@
+R ??_C@_07MCEAMKOD@Finnish?$AA@
+R ??_C@_07OBINPKFN@Swedish?$AA@
+R ??_C@_07PFALJOGE@Spanish?$AA@
+R ??_C@_06EDDDIONA@German?$AA@
+R ??_C@_06GODMCAND@French?$AA@
+R ??_C@_07NEKHPBCG@English?$AA@
+R __real@3f800000
+R ??_C@_02NEINDODK@uk?$AA@
+R ??_C@_02KAJCLHKP@no?$AA@
+R ??_C@_02FGJGKGGD@us?$AA@
+R ??_C@_02JHCHFBLL@nz?$AA@
+R ??_C@_02LMMGJAGL@in?$AA@
+R ??_C@_0M@KGBPELAM@Switzerland?$AA@
+R ??_C@_06DGHNDJFJ@Sweden?$AA@
+R ??_C@_05CBHOCCK@Spain?$AA@
+R ??_C@_06DIAOLLEH@Mexico?$AA@
+R ??_C@_07NCOIHDGC@Iceland?$AA@
+R ??_C@_06COBCPIFO@France?$AA@
+R ??_C@_07MFHPMOED@Finland?$AA@
+R ??_C@_08IJPLNLKH@Colombia?$AA@
+R ??_C@_05HBNKAPDN@Chile?$AA@
+R ??_C@_06ECHIPDMK@Canada?$AA@
+R ??_C@_07LIIIOFOA@Belgium?$AA@
+R ??_C@_07LKIIOGFH@Austria?$AA@
+R ??_C@_09EFGJAPAD@Australia?$AA@
+R ??_C@_09PGNFPGME@Argentina?$AA@
+R ??_C@_01LFCBOECM@?4?$AA@
+R ??_C@_01IHBHIGKO@?0?$AA@
+R ??_C@_01KICIPPFI@?2?$AA@
+R ?allocate@?$allocator@U?$_Rb_tree_node@I@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@I@2@IPBX@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$_Rb_tree_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ?AddRef@cRZLanguageManager@@W3AEIXZ
+R ?Release@cRZLanguageManager@@W3AEIXZ
+R ?Shutdown@cRZLanguageManager@@W3AE_NXZ
+R ?AddRef@cRZLanguageManager@@W7AEIXZ
+R ?Release@cRZLanguageManager@@W7AEIXZ

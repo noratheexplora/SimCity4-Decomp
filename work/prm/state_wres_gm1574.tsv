@@ -1,0 +1,14 @@
+00448730	0	SAME	2	2		regcopy:1,offset:1
+006E1570	0	SAME	3	3		stack:2,branch:1
+00757560	0	SAME	4	4		regcopy:1,stack:1
+005D22F0	0	SAME	6	6		branch:2,pushpop:1,other:1
+005F9800	0	SAME	3	3		branch:1
+0067F0D0	0	SAME	3	3		const:1,pushpop:1,other:1
+004852A0	0	IMPROVED	4	1	swap	order:1
+0045A850	0	IMPROVED	21	9	neg_else,invert_if,swap	branch:5,stack:3,regcopy:2,other:1
+0065AF10	0	IMPROVED	12	5	swap,local_copy	order:1
+00550F40	0	SAME	4	4		stack:4
+006596C0	0	SAME	2	2		stack:1,const:1
+0065AF10	1	IMPROVED	11	2	local_copy,scope,inplace_update,swap,local_copy,swap	offset:2,other:2,stack:1
+0045A850	1	IMPROVED	9	8	decl_form,inplace_update,swap	other:1,stack:1,branch:1
+004852A0	1	SAME	1	1		const:1

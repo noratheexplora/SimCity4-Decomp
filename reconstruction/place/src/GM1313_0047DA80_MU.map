@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/GM1313_0047DA80_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7G1185Editor_0047DA80@@6B@ .rdata$00A8D7F4
+S ??_7G1185Editor_0047DA80@@6BG1185B0_0047DA80@@@ .rdata$00A8D808
+S ??_7G1185Editor_0047DA80@@6BG1185A0_0047DA80@@@ .rdata$00A8D888
+R ??_7G1185C0_0047DA80@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ

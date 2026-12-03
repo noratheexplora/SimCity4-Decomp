@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/GM1700_004735F0_MU.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?Update@G1700H_004735F0_004735F0@@QAEXXZ .text$00A6EEF0
+S .xdata$x~1 .rdata$00B020A0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@PAUG1700T_004735F0_004735F0@@V?$allocator@PAUG1700T_004735F0_004735F0@@@_STL@@@_STL@@IAEXPAPAUG1700T_004735F0_004735F0@@ABQAU3@ABU__true_type@2@I_N@Z

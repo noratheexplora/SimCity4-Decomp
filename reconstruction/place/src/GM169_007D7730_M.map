@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4LightingManager/GM169_007D7730_M.cpp placed at their original addresses (tools/check.py)
+S __real@47400000 .rdata$00ABB4FC
+L __real@47400000

@@ -1,0 +1,115 @@
+--- 007BC910 full-line diff
+== strict: size 389
+@@ 007BC910
+- sub    esp, 0x10
++ sub    esp, 0x14
+@@ 007BC91F
+  mov    ebx, ecx
+- mov    eax, dword ptr [ebx + 0x20]
++ mov    eax, dword ptr [ebx + 0x2c]
+@@ 007BC942
+  call   R
+- mov    eax, dword ptr [ebx + 0x7c]
+- cmp    eax, dword ptr [ebx + 0x80]
+- mov    dword ptr [esp + 0xc], 0
++ mov    eax, dword ptr [ebx + 0x88]
++ mov    ecx, dword ptr [ebx + 0x8c]
++ cmp    eax, ecx
++ lea    esi, [ebx + 0x88]
+@@ 007BC956
+  je     J
+- mov    eax, dword ptr [ebx + 0x74]
++ mov    eax, dword ptr [ebx + 0x80]
+@@ 007BC974
+  call   R
+- mov    eax, dword ptr [ebx + 0x74]
+- cmp    dword ptr [eax], eax
++ mov    eax, dword ptr [ebx + 0x80]
++ mov    ecx, dword ptr [eax]
++ cmp    ecx, eax
+@@ 007BC9AB
+  pop    ebx
+- add    esp, 0x10
++ add    esp, 0x14
+@@ 007BC9B5
+  ret    
+- mov    ecx, dword ptr [ebx + 0x74]
+- mov    eax, dword ptr [ecx]
++ mov    eax, dword ptr [ebx + 0x80]
++ mov    edx, dword ptr [eax]
++ mov    eax, dword ptr [eax]
+@@ 007BC9C9
+  je     J
+- add    eax, 4
++ lea    eax, [ecx + 0xc]
+@@ 007BC9D8
+  xor    eax, eax
+- lea    ecx, [ebx + 0x7c]
++ lea    ecx, [ebx + 0x84]
++ neg    ecx
++ sbb    ecx, ecx
++ and    ecx, esi
+@@ 007BCA14
+  call   R
+- mov    eax, dword ptr [ebx + 0x74]
+- mov    edx, dword ptr [eax]
++ mov    ecx, dword ptr [ebx + 0x80]
++ mov    edx, dword ptr [ecx]
++ mov    eax, dword ptr [ebx + 0x80]
+@@ 007BCA23
+  cmp    edx, eax
+- mov    dword ptr [esp + 0x14], edx
++ mov    dword ptr [esp + 0xc], 0
++ mov    dword ptr [esp + 0x18], edx
++ mov    dword ptr [esp + 0x14], eax
+@@ 007BCA32
+  push   ebp
+- lea    ebp, [ebx + 0x78]
++ lea    ebp, [ebx + 0x84]
+@@ 007BCA3C
+  push   edi
+- nop    
+@@ 007BCA46
+  mov    esi, dword ptr [esp + 0x14]
++ inc    esi
+@@ 007BCA4B
+  lea    eax, [edx + 8]
+- inc    esi
+@@ 007BCA5F
+  je     J
+- lea    ecx, [eax + 4]
++ lea    ecx, [edx + 0xc]
+@@ 007BCA87
+  sbb    eax, eax
+- lea    esi, [ebx + 0x7c]
++ lea    esi, [ebx + 0x88]
+@@ 007BCAC8
+  mov    edx, dword ptr [edx]
+- cmp    edx, dword ptr [ebx + 0x74]
++ cmp    edx, dword ptr [esp + 0x1c]
+@@ 007BCAE6
+  pop    ebp
+- mov    ecx, dword ptr [ebx + 0x74]
++ mov    ecx, dword ptr [ebx + 0x80]
+@@ 007BCAF5
+  jne    J
+- mov    eax, ecx
++ mov    eax, dword ptr [ebx + 0x80]
+@@ 007BCB04
+  je     J
+- mov    edx, dword ptr [esp + 0x14]
++ mov    edx, dword ptr [esp + 0x18]
+@@ 007BCB18
+  je     J
+- mov    ecx, dword ptr [ebx + 0x74]
++ mov    ecx, dword ptr [ebx + 0x80]
+@@ 007BCB90
+  pop    ebx
+- add    esp, 0x10
++ add    esp, 0x14
+== loose (stack offsets masked): size 389, distance 52
+hint: member offset: 8 line(s) where the original is -12 bytes from yours, e.g. `mov    eax, dword ptr [ebx + 0x20]` vs yours `mov    eax, dword ptr [ebx + 0x2c]`: a member or padding before it is too long by 12
+hint: member offset: 1 line(s) where the original is -8 bytes from yours, e.g. `lea    ecx, [ebx + 0x7c]` vs yours `lea    ecx, [ebx + 0x84]`: a member or padding before it is too long by 8
+hint: stack slot: 1 line(s) -4 bytes from yours, e.g. `mov    edx, dword ptr [esp + 0x14]` vs yours `mov    edx, dword ptr [esp + 0x18]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: frame size: original `sub    esp, 0x10`, yours `sub    esp, 0x14`
+

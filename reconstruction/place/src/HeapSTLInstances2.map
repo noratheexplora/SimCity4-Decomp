@@ -1,0 +1,20 @@
+# COMDATs of src/o1/std/HeapSTLInstances2.cpp placed at their original addresses (tools/check.py)
+S ??$__copy_ptrs@PAUsPairF55@@PAU1@@_STL@@YAPAUsPairF55@@PAU1@00ABU__false_type@0@@Z .text$009098F2
+S ??$__copy_backward_ptrs@PAUsPairF55@@PAU1@@_STL@@YAPAUsPairF55@@PAU1@00ABU__false_type@0@@Z .text$00909935
+K ??$__copy_backward_ptrs@PAUsPairF55@@PAU1@@_STL@@YAPAUsPairF55@@PAU1@00ABU__false_type@0@@Z
+S ??$uninitialized_fill_n@PAUsPairF55@@IU1@@_STL@@YAPAUsPairF55@@PAU1@IABU1@@Z .text$00909952
+K ??$uninitialized_fill_n@PAUsPairF55@@IU1@@_STL@@YAPAUsPairF55@@PAU1@IABU1@@Z
+S ?erase@?$vector@UsPairF55@@U?$HA@UsPairF55@@@@@_STL@@QAEPAUsPairF55@@PAU3@0@Z .text$00909B9D
+K ?erase@?$vector@UsPairF55@@U?$HA@UsPairF55@@@@@_STL@@QAEPAUsPairF55@@PAU3@0@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_fill_n@PAUsPairF55@@IU1@@_STL@@YAPAUsPairF55@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__copy_backward@PAUsPairF55@@PAU1@H@_STL@@YAPAUsPairF55@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUsPairF55@@PAU1@H@_STL@@YAPAUsPairF55@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBII@_STL@@@2@@Z
+R ??$_Construct@U?$pair@$$CBII@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBII@0@ABU10@@Z
+R ?clear@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAEXXZ
+R ?_M_create_node@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBII@_STL@@@2@ABU?$pair@$$CBII@2@@Z
+R ?_M_insert@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBII@_STL@@U?$_Nonconst_traits@U?$pair@$$CBII@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBII@2@0@Z
+R ??0?$_Rb_tree_base@U?$pair@$$CBII@_STL@@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAE@ABU?$HA@U?$pair@$$CBII@_STL@@@@@Z
+R ??0?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAE@ABU?$less@I@1@ABU?$HA@U?$pair@$$CBII@_STL@@@@@Z
+R ??0?$map@IIU?$less@I@_STL@@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAE@XZ

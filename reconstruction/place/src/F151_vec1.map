@@ -1,0 +1,59 @@
+# COMDATs of src/o1/std/F151_vec1.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__true_type@2@I_N@Z .text$00897D22
+K ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__true_type@2@I_N@Z
+S ?_M_fill_insert@?$vector@Uf151W36_0@@U?$f151Al@Uf151W36_0@@@@@_STL@@QAEXPAUf151W36_0@@IABU3@@Z .text$0089874D
+K ?_M_fill_insert@?$vector@Uf151W36_0@@U?$f151Al@Uf151W36_0@@@@@_STL@@QAEXPAUf151W36_0@@IABU3@@Z
+S ??$_M_allocate_and_copy@PBUf151W4_1@@@?$vector@Uf151W4_1@@U?$f151Al@Uf151W4_1@@@@@_STL@@IAEPAUf151W4_1@@IPBU2@0@Z .text$008D521A
+K ??$_M_allocate_and_copy@PBUf151W4_1@@@?$vector@Uf151W4_1@@U?$f151Al@Uf151W4_1@@@@@_STL@@IAEPAUf151W4_1@@IPBU2@0@Z
+S ??$__copy_backward_ptrs@PAUf151W4_0@@PAU1@@_STL@@YAPAUf151W4_0@@PAU1@00ABU__false_type@0@@Z .text$008D54C2
+K ??$__copy_backward_ptrs@PAUf151W4_0@@PAU1@@_STL@@YAPAUf151W4_0@@PAU1@00ABU__false_type@0@@Z
+S ?_M_insert_overflow@?$vector@Uf151W16_0@@U?$f151Al@Uf151W16_0@@@@@_STL@@IAEXPAUf151W16_0@@ABU3@ABU__false_type@2@I_N@Z .text$008FE324
+K ?_M_insert_overflow@?$vector@Uf151W16_0@@U?$f151Al@Uf151W16_0@@@@@_STL@@IAEXPAUf151W16_0@@ABU3@ABU__false_type@2@I_N@Z
+S ?_M_insert_overflow@?$vector@Uf151W8_0@@U?$f151Al@Uf151W8_0@@@@@_STL@@IAEXPAUf151W8_0@@ABU3@ABU__false_type@2@I_N@Z .text$008FE3DC
+K ?_M_insert_overflow@?$vector@Uf151W8_0@@U?$f151Al@Uf151W8_0@@@@@_STL@@IAEXPAUf151W8_0@@ABU3@ABU__false_type@2@I_N@Z
+S ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__false_type@2@I_N@Z .text$008FEF8F
+K ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__false_type@2@I_N@Z
+S ?_M_fill_insert@?$vector@Uf151W28_0@@U?$f151Al@Uf151W28_0@@@@@_STL@@QAEXPAUf151W28_0@@IABU3@@Z .text$00909DB9
+K ?_M_fill_insert@?$vector@Uf151W28_0@@U?$f151Al@Uf151W28_0@@@@@_STL@@QAEXPAUf151W28_0@@IABU3@@Z
+S ?push_back@?$vector@Uf151W4_1@@U?$f151Al@Uf151W4_1@@@@@_STL@@QAEXABUf151W4_1@@@Z .text$0092A562
+K ?push_back@?$vector@Uf151W4_1@@U?$f151Al@Uf151W4_1@@@@@_STL@@QAEXABUf151W4_1@@@Z
+S ?reserve@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@QAEXI@Z .text$00968DC5
+K ?reserve@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@QAEXI@Z
+S ??$_M_allocate_and_copy@PBUf151W4_2@@@?$vector@Uf151W4_2@@U?$f151Al@Uf151W4_2@@@@@_STL@@IAEPAUf151W4_2@@IPBU2@0@Z .text$0096F6BE
+K ??$_M_allocate_and_copy@PBUf151W4_2@@@?$vector@Uf151W4_2@@U?$f151Al@Uf151W4_2@@@@@_STL@@IAEPAUf151W4_2@@IPBU2@0@Z
+S ??$_M_allocate_and_copy@PBUf151Q4_0@@@?$vector@Uf151Q4_0@@U?$f151Al@Uf151Q4_0@@@@@_STL@@IAEPAUf151Q4_0@@IPBU2@0@Z .text$00973BE8
+K ??$_M_allocate_and_copy@PBUf151Q4_0@@@?$vector@Uf151Q4_0@@U?$f151Al@Uf151Q4_0@@@@@_STL@@IAEPAUf151Q4_0@@IPBU2@0@Z
+S ??$uninitialized_fill_n@PAUf151W4_1@@IU1@@_STL@@YAPAUf151W4_1@@PAU1@IABU1@@Z .text$009A96E2
+K ??$uninitialized_fill_n@PAUf151W4_1@@IU1@@_STL@@YAPAUf151W4_1@@PAU1@IABU1@@Z
+S ??$uninitialized_fill_n@PAUf151W4_2@@IU1@@_STL@@YAPAUf151W4_2@@PAU1@IABU1@@Z .text$009CA719
+K ??$uninitialized_fill_n@PAUf151W4_2@@IU1@@_STL@@YAPAUf151W4_2@@PAU1@IABU1@@Z
+S ??0?$_Vector_base@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@QAE@IABU?$f151Al@Uf151W4_0@@@@@Z .text$009D16D9
+K ??0?$_Vector_base@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@QAE@IABU?$f151Al@Uf151W4_0@@@@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_fill_n@PAUf151W4_0@@IU1@@_STL@@YAPAUf151W4_0@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$fill_n@PAUf151W4_0@@IU1@@_STL@@YAPAUf151W4_0@@PAU1@IABU1@@Z
+R ??$__uninitialized_fill_n@PAUf151W4_1@@IU1@@_STL@@YAPAUf151W4_1@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PBUf151W4_1@@PAU1@@_STL@@YAPAUf151W4_1@@PBU1@0PAU1@ABU__false_type@0@@Z
+R ??$__uninitialized_fill_n@PAUf151W4_2@@IU1@@_STL@@YAPAUf151W4_2@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PBUf151W4_2@@PAU1@@_STL@@YAPAUf151W4_2@@PBU1@0PAU1@ABU__false_type@0@@Z
+R ??$_Construct@Uf151W8_0@@U1@@_STL@@YAXPAUf151W8_0@@ABU1@@Z
+R ??$__uninitialized_fill_n@PAUf151W8_0@@IU1@@_STL@@YAPAUf151W8_0@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$_Construct@Uf151W16_0@@U1@@_STL@@YAXPAUf151W16_0@@ABU1@@Z
+R ??$__uninitialized_fill_n@PAUf151W16_0@@IU1@@_STL@@YAPAUf151W16_0@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$uninitialized_fill_n@PAUf151W28_0@@IU1@@_STL@@YAPAUf151W28_0@@PAU1@IABU1@@Z
+R ??$uninitialized_fill_n@PAUf151W36_0@@IU1@@_STL@@YAPAUf151W36_0@@PAU1@IABU1@@Z
+R ??$fill@PAUf151W28_0@@U1@@_STL@@YAXPAUf151W28_0@@0ABU1@@Z
+R ??$fill@PAUf151W36_0@@U1@@_STL@@YAXPAUf151W36_0@@0ABU1@@Z
+R ??$__copy_backward@PAUf151W4_0@@PAU1@H@_STL@@YAPAUf151W4_0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUf151W4_0@@PAU1@@_STL@@YAPAUf151W4_0@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUf151W8_0@@PAU1@@_STL@@YAPAUf151W8_0@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUf151W16_0@@PAU1@@_STL@@YAPAUf151W16_0@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUf151W28_0@@PAU1@@_STL@@YAPAUf151W28_0@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_backward_ptrs@PAUf151W28_0@@PAU1@@_STL@@YAPAUf151W28_0@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUf151W36_0@@PAU1@@_STL@@YAPAUf151W36_0@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_backward_ptrs@PAUf151W36_0@@PAU1@@_STL@@YAPAUf151W36_0@@PAU1@00ABU__false_type@0@@Z
+R ??$_M_allocate_and_copy@PAUf151W4_0@@@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEPAUf151W4_0@@IPAU2@0@Z
+R ?_M_insert_overflow@?$vector@Uf151W4_1@@U?$f151Al@Uf151W4_1@@@@@_STL@@IAEXPAUf151W4_1@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@Uf151W28_0@@U?$f151Al@Uf151W28_0@@@@@_STL@@IAEXPAUf151W28_0@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@Uf151W36_0@@U?$f151Al@Uf151W36_0@@@@@_STL@@IAEXPAUf151W36_0@@ABU3@ABU__false_type@2@I_N@Z

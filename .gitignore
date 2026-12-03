@@ -1,0 +1,102 @@
+# SC4 decompilation: what stays out of git.
+# README.md lists the inputs that are not in git and how to bring them over
+# (tools/pack_inputs.sh).
+
+# --- binaries, intermediates, caches (anywhere) -----------------------------
+*.obj
+*.exe
+*.dll
+*.lib
+*.pdb
+*.idb
+*.ilk
+*.pch
+*.res
+*.ncb
+*.suo
+*.pkl
+*.pyc
+__pycache__/
+*.log
+*.out
+*.bak*
+*.tmp
+*.err
+
+# community RE repos and data (see docs/external_sources.md)
+/external/
+# the three toolchain zips in buildenv/ ARE tracked (icl60_ia32, vs2003_vc71, vc6);
+# the original installer media are not
+/buildenv/icl_installer.zip
+/buildenv/VS2003.zip
+/venv/
+/ext/
+/dl/
+# generated from work/reference.exe by tools/gen_scaffold.py (intq2 finalize)
+/reconstruction/scaffold/text/
+/reconstruction/scaffold/data.c
+/reconstruction/scaffold/header_pad.c
+# resources taken from the original executable
+/reconstruction/scaffold/res/
+
+# --- buildroot/: the build disk mounted in the container --------------------------
+# Only the open-source third-party sources build.bat compiles are tracked;
+# everything else there is synced from reconstruction/ (tools/sync.py), build
+# output or compile scratch (buildroot/try).
+/buildroot/*
+!/buildroot/ThirdParty/
+!/buildroot/build_deps.bat
+!/buildroot/lua_only.bat
+/buildroot/ThirdParty/*
+!/buildroot/ThirdParty/lua-5.0/
+!/buildroot/ThirdParty/STLport-4.6.0/
+!/buildroot/ThirdParty/STLport-4.5.3/
+!/buildroot/ThirdParty/scion/
+!/buildroot/ThirdParty/zlib-1.1.3/
+!/buildroot/ThirdParty/jpeg-6a/
+!/buildroot/ThirdParty/libpng-1.0.5/
+/buildroot/ThirdParty/scion/obj_*/
+/buildroot/ThirdParty/STLport-4.6.0/lib/
+/buildroot/ThirdParty/*/obj/
+
+# --- dec: worker output ----------------------------------------------
+# Matched code lives in reconstruction/src once integrated. Only the current best
+# draft of each unfinished function is tracked, added with
+# `python tools/git_dec.py` (git add -f), so 70k superseded attempts stay out.
+/dec/*
+
+# --- work: process data ----------------------------------------------
+# Scripts, docs, ledgers and the function database are tracked; caches,
+# per-worker scratch and generated packets are not.
+/work/*
+!/work/*.md
+!/work/*.py
+!/work/*.sh
+!/work/*.txt
+!/work/*.tsv
+!/work/*.patch
+!/work/*.html
+!/work/gx/
+!/work/burn/
+!/work/prm/
+!/work/sim/
+!/work/cookbook/
+!/work/fp1/
+!/work/llm/
+!/work/pl1/
+!/work/bt/
+/work/gx/*/
+/work/gx/*.np
+/work/prm/*/
+/work/prm/*.json
+/work/sim/*.json
+/work/sim/*.jsonl
+/work/llm/*/
+/work/pl1/*/
+/work/fp1/*.diff
+# worker reports are kept (findings and reusable rules); their scratch is not
+/work/bt/*
+!/work/bt/*_report.md
+
+# per-contributor scratch (./sc4 next work folders)
+/.local/

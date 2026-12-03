@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1514_007CEDE0_M.cpp placed at their original addresses (tools/check.py)
+S ??4?$vector@UE_CEDE0@@V?$allocator@UE_CEDE0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$007CEDE0
+K ??4?$vector@UE_CEDE0@@V?$allocator@UE_CEDE0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??$__copy_ptrs@PBUE_CEDE0@@PAU1@@_STL@@YAPAUE_CEDE0@@PBU1@0PAU1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PBUE_CEDE0@@PAU1@@_STL@@YAPAUE_CEDE0@@PBU1@0PAU1@ABU__false_type@0@@Z
+R ??$_M_allocate_and_copy@PBUE_CEDE0@@@?$vector@UE_CEDE0@@V?$allocator@UE_CEDE0@@@_STL@@@_STL@@IAEPAUE_CEDE0@@IPBU2@0@Z

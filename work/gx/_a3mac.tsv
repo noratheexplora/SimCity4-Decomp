@@ -1,0 +1,6 @@
+006F1F30	cSC4PropDeveloper::Init	ext/mac/artifacts/code/Mac-RevA-x86-named/functions/000d7344.c
+0051CD90	cSC4OccupantGroupTemplate::GetGroupIDVariant	ext/mac/artifacts/code/Mac-RevA-x86-named/functions/0015adf8.c
+00679120	nSCRes::cCommandParser::ParseCommandArguments	ext/mac/artifacts/code/Mac-RevA-x86-named/functions/003f8f44.c
+007AAF20	cSC4WinRegionScroll::GZOnMouseMove	ext/mac/artifacts/code/Mac-RevA-x86-named/functions/0019f91c.c
+00680EA0	nSCRes::cFileParser::DoParseFile	ext/mac/artifacts/code/Mac-RevA-x86-named/functions/0041db38.c
+0062C2F0	__gnu_cxx::hash_map<unsigned_long,nSC4Networks::cIntRule,__gnu_cxx::hash<unsigned_long>,std::equal_to<unsigned_long>,std::allocator<nSC4Networks::cIntRule>>::operator[]	ext/mac/artifacts/code/Mac-RevA-x86-named/functions/0067353a.c

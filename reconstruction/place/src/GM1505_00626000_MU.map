@@ -1,0 +1,2 @@
+# COMDATs of src/game/gnu_cxx/GM1505_00626000_MU.cpp placed at their original addresses (tools/check.py)
+S ?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ .text$004B0390

@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM264_0066C570_M.cpp placed at their original addresses (tools/check.py)
+S ??A?$map@FMU?$less@F@_STL@@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAEAAMABF@Z .text$0066C570
+K ??A?$map@FMU?$less@F@_STL@@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAEAAMABF@Z
+R ?insert_unique@?$_Rb_tree@FU?$pair@$$CBFM@_STL@@U?$_Select1st@U?$pair@$$CBFM@_STL@@@2@U?$less@F@2@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBFM@_STL@@U?$_Nonconst_traits@U?$pair@$$CBFM@_STL@@@2@@2@U32@ABU?$pair@$$CBFM@2@@Z

@@ -1,0 +1,37 @@
+# COMDATs of src/o1/std/StrSet124.cpp placed at their original addresses (tools/check.py)
+S ??0?$_Rb_tree_base@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAE@ABU?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@Z .text$00933E4B
+K ??0?$_Rb_tree_base@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAE@ABU?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@Z
+S ?_M_allocate_block@?$_String_base@DU?$A@D$00@@@_STL@@QAEXI@Z .text$00933EC9
+K ?_M_allocate_block@?$_String_base@DU?$A@D$00@@@_STL@@QAEXI@Z
+S ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z .text$00933F29
+K ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+S ??_G?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@QAEPAXI@Z .text$00934207
+K ??_G?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@QAEPAXI@Z
+S ?erase@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAEXU?$_Rb_tree_iterator@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@U?$_Nonconst_traits@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@@2@@Z .text$00934630
+K ?erase@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAEXU?$_Rb_tree_iterator@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@U?$_Nonconst_traits@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@@2@@Z
+S ?_M_erase@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@AAEXPAU?$_Rb_tree_node@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@@Z .text$0093466F
+K ?_M_erase@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@AAEXPAU?$_Rb_tree_node@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@@Z
+S ?_M_create_node@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@IAEPAU?$_Rb_tree_node@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@2@@Z .text$009346AC
+K ?_M_create_node@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@IAEPAU?$_Rb_tree_node@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@2@@Z
+S ??1?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAE@XZ .text$009348B5
+K ??1?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAE@XZ
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?fill@_STL@@YAXPAD0ABD@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?assign@?$char_traits@D@_STL@@SAPADPADID@Z
+R ?_M_throw_length_error@?$_String_base@DU?$A@D$00@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ??$__find_if@PBDU?$_Neq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Neq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD000U?$_Eq_traits@V?$char_traits@D@_STL@@@0@@Z
+R ??$find_if@PBDU?$_Neq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Neq_char_bound@V?$char_traits@D@_STL@@@0@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??R?$_Not_within_traits@V?$char_traits@D@_STL@@@_STL@@QBE_NABD@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$__find_if@V?$reverse_iterator@PBD@_STL@@U?$_Not_within_traits@V?$char_traits@D@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBD@0@V10@0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ??$find_if@V?$reverse_iterator@PBD@_STL@@U?$_Not_within_traits@V?$char_traits@D@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBD@0@V10@0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@QAE@ABV01@@Z
+R ?clear@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@@2@U?$A@V?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@$0A@@@@_STL@@QAEXXZ

@@ -1,0 +1,20 @@
+006A35E0	409	dec/prmb_006A35E0.c	0.175	0.177	regalloc		src/game/cGfxDriverDD/GfxDriverDD.cpp
+0074FB60	187	dec/vc_0074FB60.cpp	0.269	0.752			src/game/cGfxDriverDD/GfxDriverDD.cpp
+004DA850	38	dec/gm101_004DA850.cpp	0.152	0.455	regalloc		src/game/cGZAlphaBlt/AlphaGS_wrap.cpp
+00418CE0	40	dec/d26_00418B10_nm.cpp	0.135	0.568	regalloc		src/game/cSC4EffectsManager/GM21_0058E4A0_M.cpp
+00510210	41	dec/d26_0050BD40_nm.cpp	0.143	0.643	regalloc		src/game/cSC4TutorialSystem/GM70_0043F470_M.cpp
+00738590	42	dec/d28_00736250_nm.cpp	0.167	0.333	regalloc		src/game/cSC4PropOccupant/GM69_005EE160_M.cpp
+00574230	42	dec/vc_00574230.cpp	0.172	0.400	regalloc		src/game/_unsorted/GM187_0056C910_M.cpp
+006488A0	44	dec/gm210_006488A0.cpp	0.143	0.727	regalloc		src/game/cSCResKeyTableEntryView/M27_00681F80.cpp
+00434470	47	dec/batch2.cpp	0.133	0.400	regalloc		src/game/std/GM73_004467A0_M.cpp
+00417A30	49	dec/gx_004179A0_nm.c	0.150	0.300	regalloc		src/game/std/GM92_00408000_M.cpp
+006036D0	54	dec/gm125_006036D0.cpp	0.167	0.458	regalloc		src/game/_unsorted/GM101_00424DA0_M.cpp
+005BE2A0	62	dec/gx_005BD0F0_nm.c	0.154	0.423	regalloc		src/o1/std/RZPoolTree117.cpp
+0050CDA0	63	dec/d26_0050BD40_nm.cpp	0.172	0.483	regalloc		src/game/_unsorted/GM111_00514CA0_M.cpp
+00711B50	68	dec/gm215_00711B50.cpp	0.172	0.241	regalloc		src/game/cSC4CitySituationManager/GM87_005254D0_M.cpp
+00581C50	70	dec/vc_00581C50.cpp	0.156	0.188	regalloc		src/game/_unsorted/GM190_005DA030_M.cpp
+005E7A10	78	dec/prmb_005E7A10.cpp	0.128	0.359	regalloc		src/game/cSC4LotDeveloper/GM58_006C3CF0_M.cpp
+005A17A0	80	dec/d27_5A0760_nm.cpp	0.147	0.235	regalloc		src/game/anonymous_namespace/GM266_0059B4E0_M.cpp
+00474150	83	dec/prmb_00474150.cpp	0.158	0.158	regalloc	F0290	src/game/std/GM126_00426AA0_M.cpp
+00524910	84	dec/prmb_00524910.cpp	0.161	0.452	regalloc	F0114	src/game/cSC4CitySituationManager/GM200_00524880_M.cpp
+005883C0	85	dec/d26_00586BB0_nm.cpp	0.151	0.151	regalloc		src/game/_unsorted/GM255_00570D10_M.cpp

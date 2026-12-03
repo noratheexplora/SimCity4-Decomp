@@ -1,0 +1,21 @@
+# COMDATs of src/o1/cGZPersistResourceManager/GZPersistResourceManager3.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZPersistResourceManager@@W3AE_NIPAPAX@Z .text$00973ED3
+S ?QueryInterface@cGZPersistResourceManager@@W7AE_NIPAPAX@Z .text$00973EDB
+S ??_EcGZPersistResourceManager@@W7AEPAXI@Z .text$00973EE3
+S ??_GcGZPersistResourceManager@@UAEPAXI@Z .text$0097429B
+S ??_7cIGZPersistResourceManager@@6B@ .rdata$00AD88C0
+S ??_7cGZPersistResourceManager@@6BcRZUnknown@@@ .rdata$00AD8984
+S ??_7cGZPersistResourceManager@@6BcIGZSystemService@@@ .rdata$00AD899C
+S ??_7cGZPersistResourceManager@@6B@ .rdata$00AD89D0
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??0?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@QAE@PAVcIGZPersistCacheStrategy@@@Z
+R ??0?$_List_base@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@1@@Z
+R ??1?$_Deque_base@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$list@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@Z
+R ??0?$_Deque_base@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZPersistDBSegment@@@1@I@Z
+R ??1?$_List_base@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@_STL@@@_STL@@QAE@XZ
+R ?AddRef@cGZPersistResourceManager@@W3AEIXZ
+R ?Release@cGZPersistResourceManager@@W3AEIXZ
+R ?AddRef@cGZPersistResourceManager@@W7AEIXZ
+R ?Release@cGZPersistResourceManager@@W7AEIXZ

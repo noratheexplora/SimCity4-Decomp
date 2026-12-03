@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4MySimDispatch/PRM_00434E30_MU.cpp placed at their original addresses (tools/check.py)
+S ?_M_push_back_aux_v@?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@IAEXABUSwitchSeg_00434E30@@@Z .text$004335F0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_advance@?$_Deque_iterator_base@USwitchSeg_00434E30@@@_STL@@QAEXH@Z
+R ?_M_reallocate_map@?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@IAEXI_N@Z
+R ?clear@?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@QAEXXZ

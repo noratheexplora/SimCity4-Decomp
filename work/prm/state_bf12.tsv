@@ -1,0 +1,13 @@
+004F9990	0	IMPROVED	8	5	param_type	order:1
+00476160	0	IMPROVED	4	3	ret_var,flip_cmp	order:1
+007C2220	0	IMPROVED	10	6	swap,local_copy,swap,inline_local_n,swap,swap,arg_temp,swap,swap,swap,local_copy,swap,swap,swap,swap,swap,decl_form,swap	regcopy:2
+007E5BB0	0	IMPROVED	8	1	local_copy,inplace_update,swap	order:1
+00684F10	0	IMPROVED	22	4	block_temp,swap,swap	order:1
+007CB530	0	SAME	6	6		order:1
+004BEEF0	0	IMPROVED	74	15	local_copy,neg_else,type_local,chain_store,swap,type_local	other:10,branch:7,stack:3,const:1,regcopy:1
+004F9990	1	SAME	5	5		other:1
+00476160	1	SAME	3	3		branch:2,other:1
+007E5BB0	1	SAME	1	1		offset:1
+007C2220	1	SAME	6	6		stack:4,regcopy:2
+00684F10	1	SAME	4	4		order:1
+004BEEF0	1	SAME	15	15		other:5,branch:4

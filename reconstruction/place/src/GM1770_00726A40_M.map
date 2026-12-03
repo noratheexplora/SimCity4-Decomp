@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1770_00726A40_M.cpp placed at their original addresses (tools/check.py)
+S ??$__unguarded_partition@PAUE72@@U1@U?$less@UE72@@@_STL@@@_STL@@YAPAUE72@@PAU1@0U1@U?$less@UE72@@@0@@Z .text$00726A40
+K ??$__unguarded_partition@PAUE72@@U1@U?$less@UE72@@@_STL@@@_STL@@YAPAUE72@@PAU1@0U1@U?$less@UE72@@@0@@Z

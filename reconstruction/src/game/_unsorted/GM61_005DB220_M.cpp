@@ -1,0 +1,9 @@
+struct G61A_005DB220 { char d_005DB220[20]; void Copy_005DB220(const G61A_005DB220 *s_005DB220); };
+#pragma code_seg(".text$005DB220")
+G61A_005DB220 *__cdecl G61F_005DB220(const G61A_005DB220 *a_005DB220, const G61A_005DB220 *b_005DB220, G61A_005DB220 *c_005DB220)
+{
+    G61A_005DB220 *d_005DB220 = c_005DB220;
+    for (; a_005DB220 != b_005DB220; ++a_005DB220, ++d_005DB220) { if (d_005DB220) d_005DB220->Copy_005DB220(a_005DB220); }
+    return d_005DB220;
+}
+#pragma code_seg()

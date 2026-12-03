@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4LightingManager/GM1214_007DA400_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1214_C7DA400@@6Bgm1214_B1@@@ .rdata$00ABB51C
+S ??_7gm1214_C7DA400@@6Bgm1214_B0@@@ .rdata$00ABB530
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

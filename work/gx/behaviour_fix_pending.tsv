@@ -1,0 +1,52 @@
+007AA110	work/bt/gm1572_aa_b.cpp	correct (tmp[0],tmp[1]) but rel 0.17 reg swap only; dec holds buggy near draft
+005D22F0	gm1574	Ok() early return fix rel 0.28 reg swap
+006596C0	gm1574	*pend=false dead store fix rel 0.21 reg-only
+006E1570	gm1574	second find rewrite reg-only 0.02
+00448730	gm1574	loop start fix reg-only 0.55
+0060CEE0	gm1571	d set before Max, rel 0.30
+004320D0	gm1567	flag byte direct read, rel 0.22
+00800EC0	gm1582	work/bt/gm1582_00800EC0_fix.cpp
+005E5620	gm1582	work/bt/gm1582_005E5620_fix.cpp
+0070E050	gm1582	work/bt/gm1582_0070E050_fix.cpp
+0079A430	gm1582	work/bt/gm1582_0079A430_fix.cpp
+006C6530	gm1581	work/bt/gm1581_006C6530_fix.cpp
+0080EEA0	gm1581	work/bt/gm1581_0080EEA0_fix.cpp
+00793ED0	gm1583	work/bt/gm1583_00793ED0_fix.cpp
+0070FD90	gm1583	work/bt/gm1583_0070FD90_fix.cpp
+0068BE10	gm1583	work/bt/gm1583_0068BE10_fix.cpp
+00697FE0	gm1583	work/bt/gm1583_00697FE0_fix.cpp
+006F9340	gm1583	work/bt/gm1583_006F9340_fix.cpp
+00797BC0	gm1584	work/bt/gm1584_00797BC0_fix.cpp
+00483A20	gm1584	work/bt/gm1584_00483A20_fix.cpp
+00602540	gm1584	work/bt/gm1584_00602540_fix.cpp
+005E96E0	gm1584	work/bt/gm1584_005E96E0_fix.cpp
+004A2F80	gm1584	work/bt/gm1584_004A2F80_fix.cpp
+00676110	gm1584	work/bt/gm1584_00676110_fix.cpp
+00741890	gm1584	work/bt/gm1584_00741890_fix.cpp
+0042F8E0	gm1584	work/bt/gm1584_0042F8E0_fix.cpp
+004F9990	gm1586	work/bt/gm1586_004F9990_fix.cpp
+00476160	gm1586	work/bt/gm1586_00476160_fix.cpp
+007C2220	gm1586	work/bt/gm1586_007C2220_fix.cpp
+007E5BB0	gm1586	work/bt/gm1586_007E5BB0_fix.cpp
+00684F10	gm1585	work/bt/gm1585_00684F10_fix.cpp
+007CB530	gm1585	work/bt/gm1585_007CB530_fix.cpp
+004BEEF0	gm1585	work/bt/gm1585_004BEEF0_fix.cpp
+004C75F0	gm1587	work/bt/gm1587_004C75F0_fix.cpp
+004F0480	gm1587	work/bt/gm1587_004F0480_fix.cpp
+004C5690	gm1587	work/bt/gm1587_004C5690_fix.cpp
+00778CD0	gm1587	work/bt/gm1587_00778CD0_fix.cpp
+00711590	gm1587	work/bt/gm1587_00711590_fix.cpp
+005ED870	gm1587	work/bt/gm1587_005ED870_fix.cpp
+007AD8D0	gm1588	work/bt/gm1588_007AD8D0_fix.cpp
+0048A7E0	gm1588	work/bt/gm1588_0048A7E0_fix.cpp
+007A77E0	gm1588	work/bt/gm1588_007A77E0_fix.cpp
+004C8CE0	gm1588	work/bt/gm1588_004C8CE0_fix.cpp
+006A9A00	gm1588	work/bt/gm1588_006A9A00_fix.cpp
+004BBAA0	gm1588	work/bt/gm1588_004BBAA0_fix.cpp
+004773D0	gm1589	work/bt/gm1589_004773D0_fix.cpp
+005A27A0	gm1589	work/bt/gm1589_005A27A0_fix.cpp
+004593B0	gm1589	work/bt/gm1589_004593B0_fix.cpp
+004A4210	gm1589	work/bt/gm1589_004A4210_fix.cpp
+gm1591	005BD910 006061B0 0050B660 00494970 00679450	bf16 (all EQUIV fixes)
+gm1594/1592	007A6FB0 00668FF0 006155C0 00454C10 0079EFD0 00775B50	bf17
+gm1593	005EA550 00427540 005290F0 0047D790	bf17

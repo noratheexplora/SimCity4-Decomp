@@ -1,0 +1,4 @@
+# COMDATs of src/game/nS3D/GM203_0080B680_M.cpp placed at their original addresses (tools/check.py)
+S __real@3f1a36e2eb1c432d .rdata$00A84E60
+R __real@bff0000000000000
+R __real@3ff0000000000000

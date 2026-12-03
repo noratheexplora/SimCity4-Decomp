@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4WinNetworkLotEditor/GM1513_0049C480_MU.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$vector@UcSC4LotConfigurationObject_0049C480@@V?$allocator@UcSC4LotConfigurationObject_0049C480@@@_STL@@@_STL@@QAEPAUcSC4LotConfigurationObject_0049C480@@PAU3@0@Z
+R ?reserve@?$vector@UcSC4LotConfigurationObject_0049C480@@V?$allocator@UcSC4LotConfigurationObject_0049C480@@@_STL@@@_STL@@QAEXI@Z
+R ?_M_insert_overflow@?$vector@UcSC4LotConfigurationObject_0049C480@@V?$allocator@UcSC4LotConfigurationObject_0049C480@@@_STL@@@_STL@@IAEXPAUcSC4LotConfigurationObject_0049C480@@ABU3@ABU__false_type@2@I_N@Z

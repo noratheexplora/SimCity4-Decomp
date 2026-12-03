@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1721_004732E0_M.cpp placed at their original addresses (tools/check.py)
+S ?pop_front@?$deque@UGeneralMessageTargetInfo@cGZMessageServer2@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@_STL@@QAEXXZ .text$004732E0
+K ?pop_front@?$deque@UGeneralMessageTargetInfo@cGZMessageServer2@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@_STL@@QAEXXZ
+R ??1GeneralMessageTargetInfo@cGZMessageServer2@@QAE@XZ
+R ?_M_pop_front_aux@?$deque@UGeneralMessageTargetInfo@cGZMessageServer2@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@_STL@@IAEXXZ

@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSCHappinessCurveEntryView/PRM_0066BD70_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AADEAC
+L __real@4b400000
+R __real@42c80000

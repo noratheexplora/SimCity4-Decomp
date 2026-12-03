@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZWinFileBrowser/GZWinFileBrowser2.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?clear@?$_List_base@PAVcRZString@@V?$allocator@PAVcRZString@@@_STL@@@_STL@@QAEXXZ
+R ?erase@?$vector@PAUcBrowserEntryA@@V?$allocator@PAUcBrowserEntryA@@@_STL@@@_STL@@QAEPAPAUcBrowserEntryA@@PAPAU3@0@Z

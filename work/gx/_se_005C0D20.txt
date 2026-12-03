@@ -1,0 +1,40 @@
+--- 005C0D20 full-line diff
+== strict: size 145
+(semantic view: 0 register/stack-slot-only hunks hidden, 4 register-only lines removed in 
+@@ 005C0D25
+  sub    esp, 0x18
+- push   ebx
+@@ 005C0D48
+  mov    ecx, edi
+- xor    bl, bl
+@@ 005C0D66
+  mov    edx, dword ptr [edi]
++ push   ebx
+@@ 005C0DA7
+  cmp    byte ptr [esi], 0
++ pop    ebx
+@@ 005C0DAC
+  ~ 2 register-only lines removed
+  je     J
+- lea    ecx, [ecx]
++ lea    ecx, [esp + 8]
+@@ 005C0DE3
+  ~ 2 register-only lines removed
+  jne    J
+- mov    bl, 1
+@@ 005C0DF7
+  pop    edi
++ mov    al, 1
+@@ 005C0DFC
+  pop    esi
+- mov    al, bl
+- pop    ebx
+@@ 005C0E1F
+  pop    edi
++ xor    al, al
+@@ 005C0E24
+  pop    esi
+- mov    al, bl
+- pop    ebx
+== loose (stack offsets masked): size 145, distance 13
+hint: stack slot: 2 line(s) +4 bytes from yours, e.g. `lea    ecx, [esp + 0xc]` vs yours `lea    ecx, [esp + 8]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)

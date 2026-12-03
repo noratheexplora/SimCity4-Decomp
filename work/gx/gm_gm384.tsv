@@ -1,0 +1,20 @@
+00600450	92	dec/vc4_00600450.cpp	0.183	0.355	regalloc	F0273	src/game/std/PRM_004425C0_M.cpp
+0057FAF0	96	dec/prmb_0057FAF0.c	0.200	0.164	regalloc		src/game/cISC4BuildingOccupant/GM126_004591E0_M.cpp
+007A8E30	105	dec/vc4_007A8E30.cpp	0.190	0.452	regalloc		src/game/cSC4WinAdviceList/GM60_00793100_M.cpp
+00697FE0	105	dec/d27_00695770_nm.cpp	0.195	0.287		F0321	src/game/_unsorted/GM129_0048A2D0_M.cpp
+004F9690	109	dec/vc2_004F9690.cpp	0.195	0.378	regalloc		src/game/tSound/GM81_004F9640_M.cpp
+00675A60	110	dec/vc_00675A60.cpp	0.182	0.364	regalloc		src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
+00580660	110	dec/vc_00580660.cpp	0.184	0.342			src/game/cSC4EmergencyVehicle/GM77_0052F330_M.cpp
+0054D860	111	dec/vc4_0054D860.cpp	0.183	0.548	regalloc		src/game/_unsorted/F157_map.cpp
+005EC850	111	dec/prmb_005EC850.cpp	0.221	0.448	regalloc		src/game/_unsorted/GM116_005EC8C0_M.cpp
+006AA680	113	dec/vc_006AA680.cpp	0.205	0.590	regalloc		src/game/cSC4PowerSimulator/GM164_006EB350_M.cpp
+00624510	121	dec/prmb_00624510.c	0.182	0.382	regalloc		src/game/cSC4ModelMaker/GM131_004919F0_M.cpp
+0075A9D0	130	dec/prmb_0075A9D0.c	0.200	0.455	regalloc		src/game/std/GM274_006F15C0_M.cpp
+005A8FF0	130	dec/vc4_005A8FF0.cpp	0.223	0.806	regalloc		src/game/cSC4PowerPoleOccupant/GM269_0064D2D0_M.cpp
+0042FD30	135	dec/d26_0042DC90_nm.cpp	0.197	0.517			src/game/_unsorted/GM230_00513FF0_M.cpp
+00707F20	140	dec/prmb_00707F20.c	0.185	0.292	regalloc		src/game/cSC4TractDeveloper/GXM_00704320.c
+005F9920	141	dec/prmb_005F9920.cpp	0.200	0.587	regalloc		src/o1/std/RZShortcut.cpp
+00683CD0	148	dec/vc2_00683CD0.cpp	0.197	0.350	regalloc		src/game/_unsorted/GM115_005EF750_M.cpp
+005EB850	150	dec/gx_005E9CA0_nm.c	0.217	0.333	regalloc		src/o1/cRZFile/RZFile.cpp
+004A88C0	150	dec/gx_004A78E0_nm.c	0.225	0.766	regalloc		src/game/cSC4RegionalCity/GM333_004A8CF0_M.cpp
+007BA6D0	165	dec/prmb_007BA6D0.cpp	0.225	0.300	regalloc		src/o1/std/D12_list2.cpp

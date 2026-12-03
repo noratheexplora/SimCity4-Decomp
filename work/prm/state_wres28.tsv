@@ -1,0 +1,6 @@
+005B71E0	0	IMPROVED	71	63	flip_cmp,flip_cmp,float_cmp	float:4,stack:4,other:1
+004FFD80	0	IMPROVED	126	42	float_cmp,fabs_cast,swap,decl_form,flit,ptr_store,inplace_update,dup_tail,swap,flip_cmp,flit	float:15,stack:8,branch:1
+00554AB0	0	IMPROVED	77	73	swap,pad,flip_cmp,flit,flip_cmp,inline_local_n,flip_cmp,flip_cmp,local_copy,flip_cmp,flip_cmp,local_copy,vslot,flip_cmp,flip_cmp,pad,volatile	stack:6,float:6,branch:5,pushpop:4,other:3,const:2,offset:2,regcopy:1
+00554AB0	1	IMPROVED	73	71	vslot	stack:6,float:6,branch:5,other:5,pushpop:4,const:2,offset:2,call:2,regcopy:1
+005B71E0	1	SAME	63	63		float:4,stack:4,branch:2,other:1
+004FFD80	1	SAME	42	42		float:18,stack:6,regcopy:1,branch:1

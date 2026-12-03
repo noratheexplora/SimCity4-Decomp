@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp placed at their original addresses (tools/check.py)
+N ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F
+N ?GetFillColorNative@cGZWin@@UAEIXZ ?GetFillColorNative@cGZWin@@UAEIXZ$F
+N ?SetFillColorRGB@cGZWin@@UAEXEEE@Z ?SetFillColorRGB@cGZWin@@UAEXEEE@Z$F
+N ?GetFillColorRGB@cGZWin@@UAEXAAE00@Z ?GetFillColorRGB@cGZWin@@UAEXAAE00@Z$F

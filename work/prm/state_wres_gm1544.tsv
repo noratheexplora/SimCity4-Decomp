@@ -1,0 +1,27 @@
+005F41F0	0	IMPROVED	11	7	wrap,wrap,swap,wrap,swap	stack:1
+00425B80	0	SAME	15	15		stack:2,pushpop:2,other:1,regcopy:1,call:1
+007D5C20	0	SKIP	None	None		
+004F63B0	0	SAME	39	39		other:3,regcopy:1,stack:1
+00581F80	0	SAME	6	6		order:1
+007FF2E0	0	MATCH	12	0	swap,callconv,swap,param_type,swap	order:1
+00547800	0	SAME	25	25		offset:4,branch:2,other:2,regcopy:1
+00464760	0	MATCH	11	0	local_copy	other:3
+004652F0	0	MATCH	11	0	local_copy	other:3
+006C7E50	0	SAME	79	79		other:2,stack:2,const:1
+0081EB30	0	SAME	27	27		pushpop:2,regcopy:1
+007E3550	0	IMPROVED	12	11	callconv,arg_temp	order:1
+007E35D0	0	IMPROVED	12	11	callconv,arg_temp	order:1
+004F98F0	0	SAME	20	20		order:1
+004BFF30	0	SKIP	None	None		
+005A46E0	0	SKIP	None	None		
+005A4940	0	SKIP	None	None		
+006B1190	0	SAME	2	2		order:1
+007C6EC0	0	SKIP	None	None		
+006AD530	0	IMPROVED	19	18	swap,swap,swap,swap	offset:2,regcopy:1
+0072A1C0	0	SAME	25	25		pushpop:3,stack:2
+007D1C40	0	SKIP	None	None		
+00620AD0	0	IMPROVED	22	12	wrap,swap,wrap	offset:8,other:2,const:2
+007E3550	1	SAME	11	11		const:1
+007E35D0	1	SAME	11	11		const:1
+006AD530	1	SAME	18	18		offset:2,stack:1,regcopy:1
+00620AD0	1	SAME	12	12		offset:8,other:2,const:2

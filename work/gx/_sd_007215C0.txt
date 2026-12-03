@@ -1,0 +1,184 @@
+--- 007215C0 full-line diff
+== strict: size 810
+@@ 007215CF
+  and    esp, R
+- sub    esp, 0x18
++ sub    esp, 0x20
+@@ 00721615
+  push   ebp
+- lea    edx, [esp + 0x18]
++ lea    edx, [esp + 0x24]
+@@ 0072162E
+  call   dword ptr [eax + 0x18]
+- mov    eax, dword ptr [esp + 0x10]
++ mov    eax, dword ptr [esp + 0x1c]
+@@ 00721714
+  jne    J
+- mov    ebx, dword ptr [R]
+@@ 00721723
+  push   eax
+- lea    ecx, [esp + 0x1c]
+- push   ecx
++ lea    edx, [esp + 0x2c]
++ push   edx
+@@ 00721737
+  call   R
+- mov    edi, dword ptr [esp + 0x18]
+- cmp    edi, dword ptr [esp + 0x1c]
++ mov    edi, dword ptr [eax]
++ mov    eax, dword ptr [eax + 4]
++ mov    ebx, dword ptr [R]
++ mov    dword ptr [esp + 0x14], eax
++ mov    dword ptr [esp + 0x18], ebx
++ cmp    edi, eax
+@@ 00721746
+  je     J
+- lea    esp, [esp]
+@@ 007217A0
+  mov    edx, dword ptr [ebp]
+- mov    byte ptr [esp + 0x14], al
+- mov    ecx, dword ptr [esp + 0x14]
+- push   ecx
++ mov    ecx, ebp
++ movzx  ebx, al
++ call   dword ptr [edx + 0xc]
++ push   ebx
+@@ 007217B4
+  push   R
+- mov    ecx, ebp
+- call   dword ptr [edx + 0xc]
+@@ 007217C8
+  call   R
++ mov    ebx, dword ptr [esp + 0x24]
+@@ 007217CD
+  add    esp, 0xc
+- mov    ecx, dword ptr [edi + 0xc]
+- test   ecx, ecx
+- mov    eax, edi
++ mov    eax, dword ptr [edi + 0xc]
++ test   eax, eax
+@@ 007217E1
+  je     J
+- mov    eax, ecx
+- mov    ecx, dword ptr [eax + 8]
+- test   ecx, ecx
++ mov    edi, eax
++ mov    eax, dword ptr [eax + 8]
++ test   eax, eax
+@@ 007217F5
+  je     J
+- lea    ebx, [ebx]
+- mov    eax, ecx
+- mov    ecx, dword ptr [eax + 8]
+- test   ecx, ecx
++ mov    edi, eax
++ mov    eax, dword ptr [eax + 8]
++ test   eax, eax
+@@ 0072180E
+  jne    J
++ mov    eax, dword ptr [esp + 0x14]
++ xor    ebp, ebp
+@@ 0072181D
+  cmp    edi, dword ptr [ecx + 0xc]
+- jne    J
+- mov    eax, ecx
++ je     J
++ cmp    ecx, eax
++ je     J
++ mov    edi, ecx
++ mov    eax, dword ptr [esp + 0x14]
++ xor    ebp, ebp
++ jmp    J
+@@ 0072182C
+  mov    ecx, dword ptr [ecx + 4]
+- cmp    eax, dword ptr [ecx + 0xc]
+- je     J
+- cmp    dword ptr [eax + 0xc], ecx
+- je     J
+- mov    eax, ecx
+- mov    ecx, dword ptr [esp + 0x1c]
+- xor    ebp, ebp
+- cmp    eax, ecx
+- mov    edi, eax
+- jne    J
++ jmp    J
+@@ 0072189F
+  mov    ebx, 1
+- lea    esp, [esp]
++ jmp    J
++ lea    ecx, [ecx]
+@@ 00721903
+  cmp    edx, ebx
++ mov    dword ptr [esp + 0x10], ebx
++ mov    dword ptr [esp + 0x18], edx
+@@ 00721908
+  mov    dword ptr [esi + 0x91c], ecx
+- mov    dword ptr [esp + 0x18], ebx
+- mov    dword ptr [esp + 0x14], edx
++ lea    eax, [esp + 0x10]
++ jb     J
+@@ 00721917
+  lea    eax, [esp + 0x18]
+- jb     J
+- lea    eax, [esp + 0x14]
+@@ 0072197B
+  cmp    edx, ebx
++ mov    dword ptr [esp + 0x10], ebx
++ mov    dword ptr [esp + 0x18], edx
+@@ 00721980
+  mov    dword ptr [esi + 0x91c], ecx
+- mov    dword ptr [esp + 0x14], ebx
+- mov    dword ptr [esp + 0x18], edx
+- lea    eax, [esp + 0x14]
++ lea    eax, [esp + 0x10]
+@@ 007219DA
+  mov    dword ptr [esi + 0x968], ebp
++ cmp    edi, 2
+@@ 007219DF
+  mov    dword ptr [esi + 0x96c], ebp
+- cmp    edi, 2
+@@ 00721A48
+  cmp    edx, ebx
++ mov    dword ptr [esp + 0x10], ebx
++ mov    dword ptr [esp + 0x18], edx
+@@ 00721A4D
+  mov    dword ptr [esi + 0x91c], ecx
+- mov    dword ptr [esp + 0x18], ebx
+- mov    dword ptr [esp + 0x14], edx
++ lea    eax, [esp + 0x10]
++ jb     J
+@@ 00721A5C
+  lea    eax, [esp + 0x18]
+- jb     J
+- lea    eax, [esp + 0x14]
+@@ 00721A7F
+  mov    dword ptr [esi + 0x94c], ebp
+- mov    al, 1
+- pop    edi
+- pop    esi
+- pop    ebp
+- pop    ebx
+- mov    esp, ebp
+- pop    ebp
+- ret    
+- mov    eax, dword ptr [esi + 0x814]
+- cmp    eax, 0x10
+- jl     J
+- cmp    eax, 0x12
+- jg     J
+- mov    eax, dword ptr [esi + 0x918]
+- mov    edi, dword ptr [esi + 0x92c]
+- cmp    eax, edi
+- jae    J
+- lea    ecx, [eax + 1]
+- mov    eax, dword ptr [esi + 0x91c]
+- imul   eax, ecx
+- xor    edx, edx
+- div    edi
+- cmp    dword ptr [esi + 0x914], eax
+- jb     J
+- mov    dword ptr [esi + 0x918], ecx
+== loose (stack offsets masked): size 810, distance 100
+hint: stack slot: 2 line(s) -12 bytes from yours, e.g. `lea    edx, [esp + 0x18]` vs yours `lea    edx, [esp + 0x24]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: frame size: original `sub    esp, 0x18`, yours `sub    esp, 0x20`
+hint: call FUN_00474150 passes 1 argument(s); the original callee is stdcall with 2 stack argument(s)

@@ -1,0 +1,11 @@
+va	size	file	strict	rel	mac_name	mac_addr
+00570AE0	353	dec/gx_0056CF50_nm.c	86	0.448	cSC4Watercraft::GetDebugExtraText	00380b5e
+004CB900	378	dec/gx_004C8760_nm.c	86	0.339	cSC4LegendDialogWinProc::DoWinProcMessage	0020e81a
+007B6EF0	133	dec/gx_007B4B80_nm.c	87	0.707	std::list<cRZString,std::allocator<cRZString>>::remove	006f42a2
+00831470	146	dec/gx_0082FFD0_nm.c	87	0.978	nGZDrawSoftRender::cSpanRender1555::RenderBlt	osc
+0083E210	146	dec/gx_0083C930_nm.c	87	0.978	nGZDrawSoftRender::cSpanRender565::RenderBlt	osc
+008480C0	146	dec/gx_00847C20_nm.c	87	0.978	nGZDrawSoftRender::cSpanRender4444::RenderBlt	osc
+008551D0	146	dec/gx_00854190_nm.c	87	0.978	nGZDrawSoftRender::cSpanRender8888::RenderBlt	osc
+0085E750	146	dec/gx_0085D350_nm.c	87	0.978	nGZDrawSoftRender::cSpanRender8::RenderBlt	osc
+00508C50	162	dec/gx_00505B50_nm.c	87	0.707	cSC4Automaton::DoPlayerDriveTick	000bc412
+00494970	177	dec/gx_00490820_nm.c	87	0.696	cSC4ModelMaker::DoOccupantCreated	0024c2cc

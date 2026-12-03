@@ -1,0 +1,17 @@
+004CC160	108	dec/vc_004CC160.cpp	0.108	0.415	regalloc		src/game/_unsorted/GM115_004C42F0_M.cpp
+00812190	122	dec/vc_00812190.cpp	0.117	0.297	regalloc		src/game/cSC4MySimDispatch/GM195_00431A30_M.cpp
+006205C0	211	dec/vc4_006205C0.cpp	0.115	0.382	regalloc		src/game/_unsorted/GM257_0063C1C0_M.cpp
+0048F4D0	217	dec/prmb_0048F4D0.c	0.111	0.550	regalloc		src/game/cSC4ModelMaker/GM178_0048F5B0_M.cpp
+005FF5D0	250	dec/prmb_005FF5D0.c	0.118	0.373	regalloc		src/game/_unsorted/GM198_00802C00_M.cpp
+00710F90	90	dec/prmb_00710F90.cpp	0.143	0.250	regalloc		src/game/std/SGLJitHashMap.cpp
+004C6920	113	dec/prmb_004C6920.cpp	0.163	0.429	regalloc		src/game/std/SGLJitHashMap.cpp
+00490B80	139	dec/gx_00490820_nm.c	0.247	0.341			src/game/std/SGLJitHashMap.cpp
+00638AE0	93	dec/d27_006384E0_nm.cpp	0.264	0.770			src/game/std/SGLJitHashMap.cpp
+007C5BE0	146	dec/gx_007C3400_nm.c	0.267	0.356			src/game/std/SGLJitHashMap.cpp
+00525AA0	71	dec/d26_005254D0_nm.cpp	0.368	0.684			src/game/std/SGLJitHashMap.cpp
+006585E0	302	dec/vc_006585E0.cpp	0.175	0.492	regalloc	F0060	src/game/cSC4PropManager/GM194_004A3990_M.cpp
+006584D0	265	dec/vc_006584D0.cpp	0.222	0.473	regalloc	F0060	src/game/cSC4PropManager/GM194_004A3990_M.cpp
+00648F70	265	dec/vc_00648F70.cpp	0.224	0.479	regalloc	F0060	src/game/cSC4PropManager/GM194_004A3990_M.cpp
+00649080	265	dec/vc_00649080.cpp	0.224	0.479	regalloc	F0060	src/game/cSC4PropManager/GM194_004A3990_M.cpp
+0064FBF0	267	dec/vc_0064FBF0.cpp	0.257	0.533	regalloc	F0060	src/game/cSC4PropManager/GM194_004A3990_M.cpp
+00655750	247	dec/vc_00655750.cpp	0.309	0.506	regalloc	F0060	src/game/cSC4PropManager/GM194_004A3990_M.cpp

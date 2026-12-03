@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1515_00697D10_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?begin@?$hashtable@IIU?$hash@I@_STL@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@QBE?AU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@2@XZ
+R ?_M_insert_overflow@?$vector@PAUId_698_00697D10@@V?$allocator@PAUId_698_00697D10@@@_STL@@@_STL@@IAEXPAPAUId_698_00697D10@@ABQAU3@ABU__true_type@2@I_N@Z

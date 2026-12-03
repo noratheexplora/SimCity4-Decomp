@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4LotDeveloper/GM1500_006CD120_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_advance@?$_Deque_iterator_base@PAUOcc_6CD120_006CD120@@@_STL@@QAEXH@Z
+R ?_M_fill_assign@?$deque@PAUOcc_6CD120_006CD120@@V?$allocator@PAUOcc_6CD120_006CD120@@@_STL@@@_STL@@QAEXIABQAUOcc_6CD120_006CD120@@@Z

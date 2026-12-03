@@ -1,0 +1,38 @@
+# COMDATs of src/game/cSC4AdvisorFinance/SC4AdvisorFinance.cpp placed at their original addresses (tools/check.py)
+S ??_GcSC4AdvisorFinance@@UAEPAXI@Z .text$004139D0
+S ??_7cSC4AdvisorFinance@@6BcIGZMessageTarget@@@ .rdata$00A81CD0
+S ??_7cSC4AdvisorFinance@@6BcIGZSerializable@@@ .rdata$00A81CE0
+S ??_7cSC4AdvisorFinance@@6BcISC4Advisor@@@ .rdata$00A81CF8
+S ??_7cSC4AdvisorFinance@@6BcRZUnknown@@@ .rdata$00A81D4C
+S ??_C@_0N@DCBJDLCB@g_nd_expense?$AA@ .rdata$00A81D74
+S ??_C@_0M@LIIDNKLB@g_nd_income?$AA@ .rdata$00A81D84
+S ??_C@_0BI@IPDLFADC@g_bond_payments_monthly?$AA@ .rdata$00A81D90
+S ??_C@_0BC@HOFIOFIA@g_borrowing_limit?$AA@ .rdata$00A81DA8
+S ??_C@_0L@EBMMLJEB@g_borrowed?$AA@ .rdata$00A81DBC
+S ??_C@_0N@LDMFCENL@g_tax_income?$AA@ .rdata$00A81DC8
+S ??_C@_0BG@OHOABBIK@g_tax_rate_i_hightech?$AA@ .rdata$00A81DD8
+S ??_C@_0BL@KFKKFJGC@g_tax_rate_i_manufacturing?$AA@ .rdata$00A81DF0
+S ??_C@_0BD@JCAHKKMN@g_tax_rate_i_dirty?$AA@ .rdata$00A81E0C
+S ??_C@_0BG@ECDFHMJE@g_tax_rate_i_resource?$AA@ .rdata$00A81E20
+S ??_C@_0BD@DCNICDCO@g_tax_rate_co_high?$AA@ .rdata$00A81E38
+S ??_C@_0BC@FGMPHOND@g_tax_rate_co_med?$AA@ .rdata$00A81E4C
+S ??_C@_0BD@JCKGNFJE@g_tax_rate_cs_high?$AA@ .rdata$00A81E60
+S ??_C@_0BC@CCNLLMDD@g_tax_rate_cs_med?$AA@ .rdata$00A81E74
+S ??_C@_0BC@PGBPBPBC@g_tax_rate_cs_low?$AA@ .rdata$00A81E88
+S ??_C@_0BC@KAEOIGKH@g_tax_rate_r_high?$AA@ .rdata$00A81E9C
+S ??_C@_0BB@BCOEGMBP@g_tax_rate_r_med?$AA@ .rdata$00A81EB0
+S ??_C@_0BB@MGCAMPDO@g_tax_rate_r_low?$AA@ .rdata$00A81EC4
+S ??_C@_0BC@BEHCOFEL@g_expense_monthly?$AA@ .rdata$00A81ED8
+S ??_C@_0BB@PBFKFDGN@g_income_monthly?$AA@ .rdata$00A81EEC
+S ??_C@_07OKMEFKGL@g_funds?$AA@ .rdata$00A81F00
+R ?AddRef@cSC4Advisor@@UAEIXZ
+R ?Release@cSC4Advisor@@UAEIXZ
+R ?QueryInterface@cSC4Advisor@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@W7AEIXZ
+R ?Release@cSC4Advisor@@W7AEIXZ
+R ?QueryInterface@cSC4Advisor@@WM@AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@WM@AEIXZ
+R ?Release@cSC4Advisor@@WM@AEIXZ
+R ?QueryInterface@cSC4Advisor@@WBA@AE_NIPAPAX@Z
+R ?AddRef@cSC4Advisor@@WBA@AEIXZ
+R ?Release@cSC4Advisor@@WBA@AEIXZ

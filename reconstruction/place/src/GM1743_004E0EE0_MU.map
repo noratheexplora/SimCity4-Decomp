@@ -1,0 +1,7 @@
+# COMDATs of src/game/cWinSC4App/GM1743_004E0EE0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1303_C_4E0EE0_004E0EE0@@6Bgm1303_I_4E0EE0_004E0EE0@@@ .rdata$00A92F18
+S ??_7gm1303_C_4E0EE0_004E0EE0@@6Bgm1303_W_4E0EE0_004E0EE0@@@ .rdata$00A92F28
+R ??_7gm1303_I_4E0EE0_004E0EE0@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ

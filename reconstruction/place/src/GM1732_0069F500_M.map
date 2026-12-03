@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1732_0069F500_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_fill_n@PAUW376j_006A02E0@@IU1@@_STL@@YAPAUW376j_006A02E0@@PAU1@IABU1@ABU__false_type@0@@Z .text$0069F500
+K ??$__uninitialized_fill_n@PAUW376j_006A02E0@@IU1@@_STL@@YAPAUW376j_006A02E0@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??0S@@QAE@ABU0@@Z

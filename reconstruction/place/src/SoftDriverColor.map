@@ -1,0 +1,7 @@
+# COMDATs of src/game/cDX7View/SoftDriverColor.cpp placed at their original addresses (tools/check.py)
+S __real@3ff0000000000000 .rdata$00A80AB0
+S __real@bff0000000000000 .rdata$00A80AD0
+S __real@3fe8000000000000 .rdata$00A90B90
+S __real@3fe0000000000000 .rdata$00A92D28
+S __real@3fd0000000000000 .rdata$00AA74E8
+S __real@40ffffe000000000 .rdata$00ACC4B8

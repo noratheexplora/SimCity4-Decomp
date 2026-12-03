@@ -1,0 +1,35 @@
+0055B6D0	0	MATCH	4	0	neg_else,invert_if,swap,undead	order:1
+0053CEC0	0	SAME	13	13		regcopy:1
+00581F80	0	IMPROVED	14	12	swap,swap	offset:5,branch:2,pushpop:2,other:1
+004F2580	0	IMPROVED	24	21	pad,split_var,local_copy,pad,swap,inline_temp,pad,swap,pad,sink_invariant,local_copy	other:4,regcopy:3,const:2,offset:2,stack:1
+005EA280	0	SAME	2	2		order:1
+0068D700	0	IMPROVED	51	19	neg_else,swap	pushpop:6,other:3,branch:2,call:2,stack:1,const:1
+0072A1C0	0	IMPROVED	52	4	swap,swap,decl_form,swap,swap	pushpop:3,stack:1
+00727F20	0	SAME	8	8		other:2
+00420140	0	IMPROVED	30	27	local_copy,param_slot,swap	other:25,offset:3,stack:1,branch:1
+006E9520	0	IMPROVED	15	13	swap	pushpop:2,stack:1
+0070FCE0	0	IMPROVED	19	18	scope,ptr_store,arg_temp	branch:9
+0069FA80	0	SAME	20	20		other:14,offset:6
+004C6920	0	IMPROVED	44	40	member_reread2	stack:5,other:3,branch:2
+00546990	0	IMPROVED	13	11	local_copy,volatile	other:4,const:3,pushpop:3,regcopy:1
+00562C10	0	IMPROVED	13	11	local_copy,volatile	other:4,const:3,pushpop:3,regcopy:1
+00649D00	0	SAME	12	12		stack:2
+0078CBF0	0	MATCH	8	0	inline_local_n,inline_local_n,ternary	branch:2
+00818CA0	0	SAME	4	4		order:1
+0053EB30	0	SAME	3	3		stack:1
+00620FF0	0	IMPROVED	44	43	swap	stack:7,other:3,regcopy:2,const:2
+007E3550	0	IMPROVED	12	11	callconv,arg_temp	order:1
+007E35D0	0	IMPROVED	12	11	callconv,arg_temp	order:1
+00581F80	1	SAME	12	12		offset:5,branch:2,pushpop:2,other:1
+004F2580	1	SAME	21	21		other:3,const:2,regcopy:2,offset:2
+0072A1C0	1	SAME	4	4		other:1,stack:1
+0068D700	1	SAME	19	19		other:4,pushpop:3,call:2,regcopy:1,stack:1
+00420140	1	SAME	27	27		other:13,branch:7,const:3,offset:3,stack:1
+0070FCE0	1	SAME	18	18		branch:9,offset:1
+006E9520	1	SAME	13	13		pushpop:2,stack:1
+004C6920	1	IMPROVED	40	37	wrap,member_reread2,decl_form,swap,field_type	stack:5,other:3,branch:2
+00546990	1	SAME	11	11		other:4,const:3,stack:2
+00562C10	1	SAME	11	11		other:4,const:3,stack:2
+00620FF0	1	SAME	43	43		stack:8,other:3,regcopy:2,const:2
+007E3550	1	SAME	11	11		const:1
+007E35D0	1	IMPROVED	18	15	callconv	order:1

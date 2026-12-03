@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/GM1514_006306D0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__unguarded_partition@PAMMULess_06D0@@@_STL@@YAPAMPAM0MULess_06D0@@@Z .text$0062E9E0
+S ??$sort_heap@PAMULess_06D0@@@_STL@@YAXPAM0ULess_06D0@@@Z .text$0062EE50
+S ??$__partial_sort@PAMMULess_06D0@@@_STL@@YAXPAM000ULess_06D0@@@Z .text$0062F6E0
+S ??$__introsort_loop@PAMMHULess_06D0@@@_STL@@YAXPAM00HULess_06D0@@@Z .text$006306D0
+K ??$__introsort_loop@PAMMHULess_06D0@@@_STL@@YAXPAM00HULess_06D0@@@Z
+R ??$__adjust_heap@PAMHMULess_06D0@@@_STL@@YAXPAMHHMULess_06D0@@@Z
+R ??$__make_heap@PAMULess_06D0@@MH@_STL@@YAXPAM0ULess_06D0@@0PAH@Z

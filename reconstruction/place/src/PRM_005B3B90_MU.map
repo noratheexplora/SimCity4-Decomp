@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/PRM_005B3B90_MU.cpp placed at their original addresses (tools/check.py)
+S __real@38d1b717 .rdata$00AA0D00
+L __real@38d1b717
+S __real@3f800000 .data$00B0A664
+L __real@3f800000
+R __real@00000000

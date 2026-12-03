@@ -1,0 +1,9 @@
+struct G61B_0064D270 { char d_0064D270[44]; void Copy_0064D270(const G61B_0064D270 *s_0064D270); };
+#pragma code_seg(".text$0064D270")
+G61B_0064D270 *__cdecl G61G_0064D270(const G61B_0064D270 *a_0064D270, const G61B_0064D270 *b_0064D270, G61B_0064D270 *c_0064D270)
+{
+    G61B_0064D270 *d_0064D270 = c_0064D270;
+    for (; a_0064D270 != b_0064D270; ++a_0064D270, ++d_0064D270) { if (d_0064D270) d_0064D270->Copy_0064D270(a_0064D270); }
+    return d_0064D270;
+}
+#pragma code_seg()

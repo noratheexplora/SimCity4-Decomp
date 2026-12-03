@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ViewInputControlFlora/GM1745_004BBAA0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00A903B0
+L __real@3d800000

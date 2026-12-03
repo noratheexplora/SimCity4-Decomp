@@ -1,0 +1,7 @@
+# COMDATs of src/o1/std/F146_vrec.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_copy@PAUcRec1C@@PAU1@@_STL@@YAPAUcRec1C@@PAU1@00ABU__false_type@0@@Z .text$0090990F
+S ?_M_insert_overflow@?$vector@UcRec1C@@UcRecAlloc@@@_STL@@IAEXPAUcRec1C@@ABU3@ABU__false_type@2@I_N@Z .text$00933663
+K ?_M_insert_overflow@?$vector@UcRec1C@@UcRecAlloc@@@_STL@@IAEXPAUcRec1C@@ABU3@ABU__false_type@2@I_N@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$_Construct@UcRec1C@@U1@@_STL@@YAXPAUcRec1C@@ABU1@@Z
+R ??$__uninitialized_fill_n@PAUcRec1C@@IU1@@_STL@@YAPAUcRec1C@@PAU1@IABU1@ABU__false_type@0@@Z

@@ -1,0 +1,12 @@
+# COMDATs of src/o1/cFontKind/D38_FontType.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04MDCOKCOB@?4ttf?$AA@ .rdata$00A92EA0
+S ??_C@_04KIOEMAHO@ttcf?$AA@ .rdata$00AC541C
+S ??_C@_03NPHJEKNE@?$AA?$AB?$AA?$AA@ .rdata$00AC5424
+S ??_C@_04NFFIEAOK@?$CF?$CBPS?$AA@ .rdata$00AC542C
+S ??_C@_04DHICIHKM@?4pfb?$AA@ .rdata$00AC5434
+S ??_C@_04EEDGHCHP@?4otf?$AA@ .rdata$00AC543C
+S ??_C@_04LOFJFGKE@?4ttc?$AA@ .rdata$00AC5444
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

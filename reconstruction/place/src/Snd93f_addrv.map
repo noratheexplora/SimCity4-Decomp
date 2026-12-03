@@ -1,0 +1,17 @@
+# COMDATs of src/o1/cAdDerived/Snd93f_addrv.cpp placed at their original addresses (tools/check.py)
+S ??_GcAdDerived@@UAEPAXI@Z .text$0093533F
+S ??_C@_02LMMGGCAJ@?3?5?$AA@ .rdata$00A92700
+S ??_C@_0L@ECLMPOPH@?8?5showing?5?$AA@ .rdata$00AD2064
+S ??_C@_07IDFFKMEJ@Group?5?8?$AA@ .rdata$00AD2070
+S ??_C@_0CA@PCCKBDBN@All?5unspecified?5groups?5showing?5?$AA@ .rdata$00AD2078
+S ??_C@_0P@GPIPOIM@?9?9?9?9?9?9?9?9?9?9?9?9?9?6?$AA@ .rdata$00AD2098
+S ??_7cAdDerived@@6B@ .rdata$00AD2164
+S ??_C@_09OIDDHCLL@BackEnd?$CFd?$AA@ .rdata$00AD2190
+S ??_C@_02NDKNKOCB@?3?6?$AA@ .rdata$00AD21A8
+S ??_C@_08HNMPPGEH@Backend?5?$AA@ .rdata$00AD21AC
+S ?sepLen@?4??Slot7@cAdDerived@@UAEXPBDH0@Z@4IA .bss$00B63318
+S ?$S1@?4??Slot7@cAdDerived@@UAEXPBDH0@Z@4IA .bss$00B6331C
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_01EEMJAFIK@?6?$AA@

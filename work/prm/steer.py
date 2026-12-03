@@ -1,0 +1,91 @@
+"""Move steering for the permuter (15 Nov): pick moves by what still differs, and by what has worked.
+
+residue(ref, ours): the order-free difference between the original's and our register-masked lines,
+classified into kinds (branch, regcopy, stack, pushpop, call, offset, const, float, other), or {'order': 1}
+when the multisets agree (pure order/register choice).
+Steer(names, base_weights): .weights() = base weight x residue boost x credit, where
+  residue boost = 1 + sum over kinds of (share of that kind) x GROUPS[kind][move]
+  credit        = (good + 1) / (tries + 2) of the move, relative to the mean over moves, clamped to 0.3..3
+                  ("good": the child scored no worse than its parent).
+"""
+import collections, os, re, sys
+D = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(D, 'work', 'gx'))
+import semdiff  # noqa: E402
+
+GROUPS = {
+    'branch': {'switch': 3, 'flip_cmp': 4, 'cond_form': 3, 'invert_if': 4, 'guard': 3, 'split_cond': 3, 'single_exit': 3,
+               'ternary': 2, 'cmp_const': 3, 'bool_tern': 2, 'loop_form': 2},
+    'regcopy': {'local_copy': 4, 'inline_temp': 4, 'decl_form': 2, 'type_local': 2, 'scope': 3, 'hoist': 2,
+                'member_ref': 3, 'ptr_store': 2, 'arg_temp': 2, 'undead': 2},
+    'stack': {'scope': 4, 'local_copy': 3, 'inline_temp': 3, 'hoist': 3, 'undead': 3, 'decl_form': 2,
+              'type_local': 2, 'volatile': 1},
+    'pushpop': {'scope': 4, 'hoist': 3, 'single_exit': 3, 'guard': 3, 'local_copy': 2},
+    'order': {'swap': 4, 'commute': 3, 'scope': 3, 'hoist': 3, 'local_copy': 2, 'arg_temp': 2, 'inline_temp': 2},
+    'call': {'arg_temp': 4, 'callconv': 3, 'param_slot': 3, 'param_type': 3, 'ret_type': 3, 'qi_tail': 2},
+    'offset': {'pad': 4, 'field_type': 3, 'vslot': 3, 'wrap': 2, 'member_ctor': 2, 'init_body': 2},
+    'const': {'cmp_const': 4, 'flit': 3},
+    'float': {'flit': 4, 'local_copy': 3, 'type_local': 3, 'ptr_store': 3, 'swap': 2},
+    'other': {'local_copy': 2, 'scope': 2, 'swap': 2, 'switch': 2},
+}
+
+
+def kind(line):
+    if re.match(r'(push|pop) r$', line):
+        return 'pushpop'
+    if re.match(r'mov r, r$', line):
+        return 'regcopy'
+    if '[stack]' in line or 'esp' in line:
+        return 'stack'
+    if line.startswith(('call', 'push')):
+        return 'call'
+    if line.startswith('f'):
+        return 'float'
+    if line.startswith('j') or line.startswith(('cmp', 'test', 'set')):
+        return 'branch'
+    if re.search(r'\+ 0x[0-9a-f]+\]', line):
+        return 'offset'
+    if re.search(r', (0x[0-9a-f]+|\d+)$', line):
+        return 'const'
+    return 'other'
+
+
+def residue(ref, ours):
+    A = collections.Counter(semdiff.noreg(x) for x in ref)
+    B = collections.Counter(semdiff.noreg(x) for x in ours)
+    res = list(((A - B) + (B - A)).elements())
+    if not res:
+        return collections.Counter({'order': 1})
+    return collections.Counter(kind(x) for x in res)
+
+
+class Steer:
+    def __init__(self, names, base):
+        self.names = list(names)
+        self.base = dict(base)
+        self.kinds = collections.Counter()
+        self.tries = collections.Counter()
+        self.good = collections.Counter()
+
+    def set_residue(self, kinds):
+        self.kinds = kinds
+
+    def credit(self, moves, ok):
+        for m in set(moves):
+            self.tries[m] += 1
+            if ok:
+                self.good[m] += 1
+
+    def weights(self):
+        tot = sum(self.kinds.values()) or 1
+        rate = {m: (self.good[m] + 1.0) / (self.tries[m] + 2.0) for m in self.names}
+        mean = sum(rate.values()) / max(1, len(rate))
+        out = []
+        for m in self.names:
+            boost = 1.0 + sum(n / tot * GROUPS.get(k, {}).get(m, 0) for k, n in self.kinds.items())
+            c = min(3.0, max(0.3, rate[m] / mean)) if mean else 1.0
+            out.append(self.base[m] * boost * c)
+        return out
+
+    def describe(self):
+        return ' '.join('%s:%d' % kv for kv in self.kinds.most_common())

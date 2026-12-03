@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4MySimDispatch/GM1515_00435540_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_initialize_map@?$_Deque_base@USwitchSeg_00435540@@V?$allocator@USwitchSeg_00435540@@@_STL@@@_STL@@IAEXI@Z
+R ??1?$deque@USwitchSeg_00435540@@V?$allocator@USwitchSeg_00435540@@@_STL@@@_STL@@QAE@XZ

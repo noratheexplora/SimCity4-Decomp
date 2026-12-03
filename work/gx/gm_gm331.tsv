@@ -1,0 +1,20 @@
+0080CC50	243	dec/gx_0080B530_nm.c	0.221	0.176	regalloc		src/game/cSC4CitySituationAdvice/SC4CitySituationAdvice.cpp
+004B9070	332	dec/gx_004B7E00_nm.c	0.234	0.234			src/game/cSC4CitySituationAdvice/SC4CitySituationAdvice.cpp
+007E3B30	31	dec/d28_007E1290_nm.cpp	0.222	0.667	regalloc		src/game/cSC4View3DWin/GM73_007E5B40_M.cpp
+00677290	37	dec/gx_00676F00_nm.c	0.214	0.500	regalloc		src/o1/cRZCOMDllDirector/RZCOMDllDirector.cpp
+00695740	42	dec/d27_0068FD10_nm.cpp	0.222	0.611	regalloc		src/game/cSC4App/SC4App1.cpp
+004AE1D0	45	dec/d26_004A9F60_nm.cpp	0.212	0.758	regalloc		src/game/cSC4PathInfo/GM117_0053D060_M.cpp
+0080D550	47	dec/vc_0080D550.cpp	0.200	0.422	regalloc		src/game/cSC4OrdinanceSimple/GM103_0080C190_M.cpp
+008094C0	48	dec/d28_00805390_nm.cpp	0.217	0.739	regalloc		src/game/cSC4LotDeveloper/GM111_006C5D90_M.cpp
+007D01F0	53	dec/gx_007CE870_nm.c	0.192	0.423	regalloc		src/game/_unsorted/GM248_007DE110_M.cpp
+0072B950	56	dec/gx_00726BF0_nm.c	0.185	0.593			src/game/_unsorted/GM181_0063C070_M.cpp
+00586900	56	dec/vc_00586900.cpp	0.188	0.312	regalloc		src/o1/_unsorted/Win99_h.cpp
+0070AF20	58	dec/d28_00709570_nm.cpp	0.176	0.412	regalloc		src/game/cSC4DisasterInstancePipeBurst/GM71_0057C640_M.cpp
+007D7420	58	dec/vc_007D7420.cpp	0.200	0.400	regalloc		src/game/cSC4AutoFlushInputMessageQueue/GM17_005F8630_M.cpp
+00822FC0	58	dec/gm80_00822FC0.cpp	0.224	0.265	regalloc		src/game/cRZURL/GM260_008220F0_M.cpp
+00662AB0	63	dec/gx_0065F2C0_nm.c	0.191	0.234			src/game/_unsorted/PRM_00680DE0_M.cpp
+004B82A0	65	dec/vc_004B82A0.cpp	0.200	0.400	regalloc		src/game/cSC4TutorialSystem/GM130_0043F490_M.cpp
+0045F420	67	dec/d26_0045DD10_nm.cpp	0.206	0.365	regalloc		src/game/_unsorted/GM105_0045F0F0_M.cpp
+00506230	69	dec/prmb_00506230.cpp	0.208	0.265	regalloc		src/game/cDX7TexTable/SoftDriverTextures.cpp
+007C01D0	69	dec/prmb_007C01D0.c	0.214	0.500	regalloc		src/game/cSC4MySim/SC4MySim_mysim1.cpp
+006248D0	72	dec/gxr2_00618B00_nm.c	0.176	0.412	regalloc		src/game/_unsorted/GM31_00648470_M.cpp

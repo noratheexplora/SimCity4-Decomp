@@ -1,0 +1,12 @@
+007595A0	0	IMPROVED	43	18	swap,flip_cmp,swap,swap,swap,flip_cmp,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap	other:1,const:1,pushpop:1
+006C0640	0	IMPROVED	86	37	neg_else,local_copy,volatile,local_copy,hoist	stack:7,branch:7,other:7,pushpop:4,offset:2,float:1
+004BD320	0	IMPROVED	48	39	arg_temp,local_copy,swap	stack:6,other:3,float:2,regcopy:2,offset:1
+007A2AE0	0	IMPROVED	105	56	scope,volatile,swap,local_copy,local_copy	other:12,stack:5,offset:2,const:2
+004470A0	0	IMPROVED	80	32	dup_tail,guard,swap,flip_cmp,local_copy,flip_cmp,swap,local_copy,dup_tail,local_copy,local_copy,inline_local_n,local_copy,inline_temp,swap	other:7,stack:5,pushpop:2
+004FD790	0	IMPROVED	39	20	compound_float,inline_local_n,local_copy,ret_join,compound_float	stack:5,other:3,regcopy:2,float:1
+007A2AE0	1	SAME	56	56		other:7,stack:4,regcopy:1
+007595A0	1	SAME	18	18		other:1,const:1
+004BD320	1	SAME	39	39		stack:5,other:3,float:2,regcopy:2,offset:1
+006C0640	1	SAME	37	37		stack:5,branch:2,regcopy:1,float:1
+004FD790	1	SAME	20	20		stack:4,other:4,regcopy:3,float:1
+004470A0	1	SAME	32	32		other:2,regcopy:1,stack:1

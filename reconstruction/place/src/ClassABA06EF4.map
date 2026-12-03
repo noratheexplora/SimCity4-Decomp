@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cPropertySetUint32XmlReader/ClassABA06EF4.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cABA06EF4Impl@@W3AE_NIPAPAX@Z .text$00935EA5
+S ?AddRef@cABA06EF4Impl@@W3AEIXZ .text$00935EAD
+S ?Release@cABA06EF4Impl@@W3AEIXZ .text$00935EB5
+S ??_GcABA06EF4Impl@@UAEPAXI@Z .text$00935EDE
+S ??_7cIFaceB@@6B@ .rdata$00AD221C
+S ??_7cABA06EF4Impl@@6BcIFaceB@@@ .rdata$00AD22B4
+S ??_7cABA06EF4Impl@@6BcIPrimA@@@ .rdata$00AD22C4
+R ?Slot3@cABA06EF4Impl@@W3AEXXZ

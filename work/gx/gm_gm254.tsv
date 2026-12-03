@@ -1,0 +1,30 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+004928C0	232	dec/d26_00490C10_nm.cpp	58	0.319			F0128	src/game/cSC4MySimBalloonWinProc/GM176_00430A90_M.cpp
+005880C0	205	dec/gx_00585110_nm.c	24	0.145			F0128	src/game/cSC4EffectsManager/GM176_0058FF70_M.cpp
+00588260	205	dec/gx_00585110_nm.c	24	0.145			F0128	src/game/cSC4MySimBalloonWinProc/GM176_00430A90_M.cpp
+0077D7E0	211	dec/gx_0077C3C0_nm.c	24	0.141			F0128	src/game/cSC4EffectsManager/GM176_0058FF70_M.cpp
+007B3D80	215	dec/gx_007AFAA0_nm.c	24	0.140			F0128	src/game/cSC4MySimBalloonWinProc/GM176_00430A90_M.cpp
+00586B70	52	dec/d26_00583750_nm.cpp	14	0.259			F0181	src/game/_unsorted/GM53_0058DFE0_M.cpp
+00586C70	52	dec/d26_00586BB0_nm.cpp	14	0.259			F0181	src/game/cSC4MySimAgentSimulator/GM46_0042E4C0_M.cpp
+007B35F0	58	dec/d28_007B0BB0_nm.cpp	14	0.241			F0181	src/game/cSC4SubBudgetWindow/GM184_0077ACA0_M.cpp
+0077AC20	58	dec/gx_00777EB0_nm.c	16	0.276			F0181	src/game/_unsorted/GM53_0058DFE0_M.cpp
+00557290	63	dec/d26_005544D0_nm.cpp	17	0.548			F0179	src/game/cSC4Pedestrian/GM77_00544890_M.cpp
+0055B970	63	dec/d26_0055B2C0_nm.cpp	17	0.548			F0179	src/game/cSC4Pedestrian/GM77_00544890_M.cpp
+007FB640	63	dec/d28_007F8340_nm.cpp	17	0.548			F0179	src/game/cSC4Pedestrian/GM77_00544890_M.cpp
+007FC440	63	dec/d28_007F8340_nm.cpp	17	0.548			F0179	src/game/cSC4Pedestrian/GM77_00544890_M.cpp
+00619D90	48	dec/d27_00619050_nm.cpp	21	0.412			F0198	src/game/std/Snd87_stl.cpp
+006A9880	48	dec/d27_006A2500_nm.cpp	21	0.412			F0198	src/game/std/Snd87_stl.cpp
+006E9150	48	dec/d28_006E5F00_nm.cpp	21	0.412			F0198	src/game/std/Snd87_stl.cpp
+00735350	48	dec/d28_0072D440_nm.cpp	21	0.412			F0198	src/game/std/Snd87_stl.cpp
+00527110	98	dec/gx_00525DC0_nm.c	31	0.437			F0172	src/game/gnu_cxx/GM185_0060DA50_M.cpp
+00713DF0	103	dec/d28_00713D60_nm.cpp	34	0.472	__gnu_cxx::hash_map<unsigned_short,std::_List_iterator<cSC4TrafficSimulator::FerryTerminal>,__gnu_cxx::hash<unsigned_short>,std::equal_to<unsigned_short>,std::allocator<std::_List_iterator<cSC4TrafficSimulator::FerryTerminal>>>::operator[]	006193c0	F0172	src/game/gnu_cxx/GM185_0060DA50_M.cpp
+004F8D30	99	dec/d26_004F6C80_nm.cpp	27	0.360	__gnu_cxx::hash_map<unsigned_long,unsigned_long,__gnu_cxx::hash<unsigned_long>,std::equal_to<unsigned_long>,std::allocator<unsigned_long>>::operator[]	0073551a	F0172	src/game/gnu_cxx/GM185_0060DA50_M.cpp
+007515E0	97	dec/gm118_007515E0.cpp	3	0.038	cSTESelectedTerrainArea::AddUntexturedSelection	osc	F0172	
+0082E9D0	66	dec/gx_0082BC70_nm.c	37	0.587			F0208	src/game/cGZDrawContext/GM150_0082FA50_M.cpp
+0082F970	66	dec/gx_0082BC70_nm.c	41	0.631			F0208	src/game/cGZDrawContext/GM150_0082FA50_M.cpp
+0082FAA0	66	dec/gx_0082BC70_nm.c	41	0.631			F0208	src/game/cGZDrawContext/GM150_0082FA50_M.cpp
+0082FB90	66	dec/gm138_0082FB90.cpp	2	0.030	cGZDrawContext::DirectFillPolygon	osc	F0208	src/game/cGZDrawContext/GM150_0082FA50_M.cpp
+00621850	288	dec/gx_0061FE60_nm.c	88	0.373			F0173	src/game/_unsorted/GM222_00511F00_M.cpp
+0068E580	290	dec/gx_0068CE00_nm.c	89	0.363			F0173	src/game/cSC4Automaton/GM222_005117D0_M.cpp
+007093F0	290	dec/gx_00707370_nm.c	89	0.363			F0173	src/game/cSC4Automaton/GM222_005117D0_M.cpp
+0050C540	288	dec/d26_0050BD40_nm.cpp	88	0.373	std::vector<cS3DVector3,std::allocator<cS3DVector3>>::operator=	0063b550	F0173	src/game/cSC4Automaton/GM222_005117D0_M.cpp

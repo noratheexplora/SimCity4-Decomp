@@ -1,0 +1,150 @@
+--- 0052A8B0 full-line diff
+== strict: size 579
+@@ 0052AA18
+  call   R
+- mov    ebp, dword ptr [esp + 0x20]
+- cmp    ebp, ebx
++ mov    eax, dword ptr [esp + 0x20]
++ cmp    eax, ebx
+@@ 0052AA27
+  mov    ecx, dword ptr [esp + 0x24]
+- mov    dword ptr [esp + 0x18], ebp
++ mov    dword ptr [esp + 0x18], eax
+@@ 0052AA36
+  je     J
+- mov    edi, dword ptr [ebp + 4]
++ mov    edi, dword ptr [eax + 4]
+@@ 0052AA59
+  cmp    byte ptr [esp + 0x50], bl
+- mov    eax, dword ptr [esi]
++ mov    eax, dword ptr [esp + 0x14]
+@@ 0052AA63
+  je     J
+- mov    edx, dword ptr [esp + 0x14]
+- push   edx
+@@ 0052AA72
+  mov    edx, dword ptr [edi]
++ mov    ebp, dword ptr [esi]
++ push   eax
+@@ 0052AA77
+  mov    ecx, edi
+- mov    dword ptr [esp + 0x58], eax
+@@ 0052AA86
+  push   eax
+- mov    eax, dword ptr [esp + 0x5c]
+@@ 0052AA90
+  mov    ecx, esi
+- call   dword ptr [eax + 0x58]
++ call   dword ptr [ebp + 0x58]
+@@ 0052AAA4
+  jmp    J
+- mov    ecx, dword ptr [esp + 0x14]
++ mov    edx, dword ptr [esi]
+@@ 0052AAB3
+  push   edi
+- push   ecx
++ push   eax
+@@ 0052AABD
+  mov    ecx, esi
+- call   dword ptr [eax + 0x90]
++ call   dword ptr [edx + 0x90]
+@@ 0052AACC
+  jne    J
+- mov    ebp, dword ptr [ebp]
+- cmp    ebp, ebx
++ mov    ecx, dword ptr [esp + 0x18]
++ mov    eax, dword ptr [ecx]
++ cmp    eax, ebx
+@@ 0052AAE5
+  call   R
+- mov    ebp, eax
+- cmp    ebp, ebx
+- mov    dword ptr [esp + 0x18], ebp
++ cmp    eax, ebx
++ mov    dword ptr [esp + 0x18], eax
+@@ 0052AB58
+  cmp    edi, ebx
+- je     J
++ jne    J
++ mov    eax, dword ptr [esp + 0x14]
++ mov    edx, dword ptr [esi]
++ push   1
++ push   ebx
++ push   eax
++ mov    ecx, esi
++ call   dword ptr [edx + 0x90]
++ jmp    J
+@@ 0052AB71
+  cmp    byte ptr [esp + 0x50], bl
++ mov    ecx, dword ptr [esp + 0x14]
++ jne    J
++ mov    eax, dword ptr [esi]
++ push   ebx
++ push   edi
++ push   ecx
++ mov    ecx, esi
++ call   dword ptr [eax + 0x90]
++ test   al, al
+@@ 0052AB76
+  je     J
+- mov    eax, dword ptr [esp + 0x14]
+- mov    edx, dword ptr [edi]
++ mov    edx, dword ptr [esi]
++ mov    ecx, esi
++ mov    byte ptr [esp + 0x13], 1
++ call   dword ptr [edx + 0x94]
++ jmp    J
++ mov    eax, dword ptr [edi]
+@@ 0052AB85
+  mov    ebp, dword ptr [esi]
+- push   eax
++ push   ecx
+@@ 0052AB8F
+  mov    ecx, edi
+- call   dword ptr [edx + 0x14]
++ call   dword ptr [eax + 0x14]
+@@ 0052ABB2
+  jne    J
+- mov    eax, dword ptr [edi]
++ mov    edx, dword ptr [edi]
+@@ 0052ABC1
+  mov    ecx, edi
+- call   dword ptr [eax + 0x34]
+- mov    edx, dword ptr [edi]
++ call   dword ptr [edx + 0x34]
++ mov    eax, dword ptr [edi]
+@@ 0052ABD0
+  mov    ecx, edi
+- call   dword ptr [edx + 8]
++ call   dword ptr [eax + 8]
+@@ 0052AC3E
+  je     J
+- mov    eax, dword ptr [ecx]
+- call   dword ptr [eax + 8]
++ mov    edx, dword ptr [ecx]
++ call   dword ptr [edx + 8]
+@@ 0052AC57
+  ret    0xc
+- mov    ecx, dword ptr [esp + 0x14]
+- mov    eax, dword ptr [esi]
+- push   ebx
+- push   edi
+- push   ecx
+- mov    ecx, esi
+- call   dword ptr [eax + 0x90]
+- test   al, al
+- je     J
+- mov    edx, dword ptr [esi]
+- mov    ecx, esi
+- mov    byte ptr [esp + 0x13], 1
+- call   dword ptr [edx + 0x94]
+- jmp    J
+- mov    eax, dword ptr [esp + 0x14]
+- mov    edx, dword ptr [esi]
+- push   1
+- push   ebx
+- push   eax
+- mov    ecx, esi
+- call   dword ptr [edx + 0x90]
+- jmp    J
+== loose (stack offsets masked): size 579, distance 99

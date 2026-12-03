@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZPersistResourceKeyList/D50_KEYLIST_CTORU.cpp placed at their original addresses (tools/check.py)
+S ??_7cGZPersistResourceKeyList_00974E7A@@6B@ .rdata$00AADA64
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??0?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAE@XZ
+R ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ
+R ??0?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PAPAUcGZPersistResourceKey@@PAU1@V?$allocator@PAUcGZPersistResourceKey@@@_STL@@@_STL@@QAE@ABV?$allocator@PAUcGZPersistResourceKey@@@1@PAPAUcGZPersistResourceKey@@@Z
+R ??0?$_STLP_alloc_proxy@IUcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@QAE@ABV?$allocator@UcGZPersistResourceKey@@@1@I@Z
+R ??0?$_Deque_base@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@QAE@ABV?$allocator@UcGZPersistResourceKey@@@1@I@Z
+R ??_GcGZPersistResourceKeyList_00974E7A@@UAEPAXI@Z

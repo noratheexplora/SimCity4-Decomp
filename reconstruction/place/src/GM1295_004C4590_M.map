@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/GM1295_004C4590_M.cpp placed at their original addresses (tools/check.py)
+S ??_7D328m@@6BB328m@@@ .rdata$00A90A78
+S ??_7D328m@@6BA328m@@@ .rdata$00A90A88
+R ??_7B328m@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

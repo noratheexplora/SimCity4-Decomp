@@ -1,0 +1,23 @@
+# COMDATs of src/o1/cGZSndMgr/SndMessageService2.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cClass7AF85B98@@W3AE_NIPAPAX@Z .text$0096991C
+S ?Release@cClass7AF85B98@@W3AEIXZ .text$00969924
+S ??_EcClass7AF85B98@@W3AEPAXI@Z .text$0096992C
+S ?QueryInterface@cClass7AF85B98@@WBM@AE_NIPAPAX@Z .text$00969934
+S ?Release@cClass7AF85B98@@WBM@AEIXZ .text$0096993C
+S ?QueryInterface@cClass7AF85B98@@WCA@AE_NIPAPAX@Z .text$00969944
+S ?AddRef@cClass7AF85B98@@WCA@AEIXZ .text$0096994C
+S ?Release@cClass7AF85B98@@WCA@AEIXZ .text$00969954
+S ??_GcClass7AF85B98@@UAEPAXI@Z .text$00969AB9
+S ??_7cIDisp@@6B@ .rdata$00AD7270
+S ??_7cClass7AF85B98@@6BcITickTarget@@@ .rdata$00AD72F0
+S ??_7cClass7AF85B98@@6BcIDisp@@@ .rdata$00AD7300
+S ??_7cClass7AF85B98@@6BcRZUnknown@@@ .rdata$00AD7380
+S ??_7cClass7AF85B98@@6BcIGZSystemService@@@ .rdata$00AD7398
+R ??_7cITickTarget@@6B@
+R ??0?$_List_base@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRefA@VcIGZUnknown@@@@@1@@Z
+R ??0?$_List_base@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRefB@VcIGZUnknown@@@@@1@@Z
+R ??1?$_List_base@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ
+R ?clear@?$_List_base@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXXZ
+R ??1?$_List_base@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ
+R ?AddRef@cClass7AF85B98@@W3AEIXZ
+R ?AddRef@cClass7AF85B98@@WBM@AEIXZ

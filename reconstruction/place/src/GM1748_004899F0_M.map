@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1748_004899F0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__adjust_heap@PAIHIU?$less@I@_STL@@@_STL@@YAXPAIHHIU?$less@I@0@@Z .text$004899F0
+K ??$__adjust_heap@PAIHIU?$less@I@_STL@@@_STL@@YAXPAIHHIU?$less@I@0@@Z
+R ??$__push_heap@PAIHIU?$less@I@_STL@@@_STL@@YAXPAIHHIU?$less@I@0@@Z

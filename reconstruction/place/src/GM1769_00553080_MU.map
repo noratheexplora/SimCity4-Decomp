@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4TrafficAutomataManager/GM1769_00553080_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00A9BCF4
+L __real@3d800000

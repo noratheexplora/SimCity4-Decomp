@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4DisasterInstanceToxic/GM1285_0057EF20_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4DisasterInstanceToxic@@6BIC_57EF20@@@ .rdata$00A9E910
+S ??_7cSC4DisasterInstanceToxic@@6BI8_57EF20@@@ .rdata$00A9E920
+S ??_7cSC4DisasterInstanceToxic@@6BcRZUnknown_57EF20@@@ .rdata$00A9E940
+R ??_7I8_57EF20@@6B@
+R ??_7IC_57EF20@@6B@
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

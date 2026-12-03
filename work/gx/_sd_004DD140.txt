@@ -1,0 +1,171 @@
+--- 004DD140 full-line diff
+== strict: size 697
+@@ 004DD253
+  ret    0xc
+- push   ebp
+- lea    ecx, [edi + 8]
++ mov    ebx, dword ptr [esp + 0x24]
++ push   ebx
++ lea    ebp, [edi + 8]
+@@ 004DD262
+  push   eax
++ mov    ecx, ebp
++ mov    dword ptr [esp + 0x28], esi
+@@ 004DD299
+  ret    0xc
+- lea    ecx, [esp + 0x24]
+- mov    dword ptr [esp + 0x24], esi
+- call   R
+- mov    ebx, dword ptr [esp + 0x24]
+- cmp    ebx, dword ptr [edi]
++ mov    eax, dword ptr [esp + 0x20]
++ cmp    eax, dword ptr [edi]
+@@ 004DD2BC
+  push   esi
+- push   ebp
++ push   ebx
+@@ 004DD302
+  ret    0xc
+- lea    edx, [ebx + 0x10]
+- push   edx
+- push   ebp
+- lea    ecx, [edi + 8]
++ add    eax, 0x10
++ push   eax
++ push   ebx
++ mov    ecx, ebp
+@@ 004DD33E
+  push   esi
+- push   ebp
++ push   ebx
+@@ 004DD37F
+  ret    0xc
++ mov    eax, dword ptr [esp + 0x20]
+@@ 004DD389
+  push   0
+- push   ebp
+@@ 004DD393
+  push   ebx
+- push   ebx
++ push   eax
++ push   eax
+@@ 004DD3C5
+  ret    0xc
++ push   ebx
++ jmp    J
+@@ 004DD48D
+  cmp    al, cl
+- lea    ebx, [esi + 0x10]
+@@ 004DD497
+  jge    J
+- mov    byte ptr [esp + 0x24], 1
++ mov    bl, 1
+@@ 004DD4A6
+  jle    J
+- mov    byte ptr [esp + 0x24], 0
+- lea    ecx, [esp + 0x10]
+- mov    dword ptr [esp + 0x10], esi
++ xor    bl, bl
++ lea    ecx, [esp + 0x24]
++ mov    dword ptr [esp + 0x24], esi
+@@ 004DD4BA
+  call   R
+- mov    al, byte ptr [esp + 0x24]
+- test   al, al
+- sete   cl
+- test   al, al
++ test   bl, bl
++ sete   al
++ test   bl, bl
+@@ 004DD4D8
+  push   ebp
++ lea    eax, [esi + 0x10]
+@@ 004DD4DD
+  lea    ecx, [edi + 8]
+- push   ebx
++ push   eax
+@@ 004DD4EC
+  test   al, al
+- mov    byte ptr [esp + 0x20], al
++ mov    ebx, dword ptr [esp + 0x24]
+@@ 004DD4F6
+  je     J
+- mov    ebx, dword ptr [esp + 0x10]
+@@ 004DD523
+  test   al, al
+- jne    J
+- mov    cl, byte ptr [esp + 0x20]
+- mov    al, byte ptr [esp + 0x24]
+- cmp    al, cl
+@@ 004DD53C
+  je     J
++ mov    eax, dword ptr [esi + 0xc]
++ test   eax, eax
++ mov    ecx, edi
++ je     J
++ mov    esi, dword ptr [esp + 0x1c]
++ push   0
+@@ 004DD541
+  push   ebp
+- lea    edx, [esp + 0x14]
+- push   edx
+- mov    ecx, edi
++ push   ebx
++ push   ebx
++ push   esi
+@@ 004DD555
+  call   R
+- mov    ecx, dword ptr [eax]
+- mov    eax, dword ptr [esp + 0x1c]
+@@ 004DD564
+  pop    edi
++ mov    eax, esi
+@@ 004DD56E
+  pop    ebp
+- mov    dword ptr [eax], ecx
+@@ 004DD582
+  ret    0xc
+- mov    al, byte ptr [ebx]
+@@ 004DD58C
+  mov    dl, byte ptr [ebp]
+- cmp    dl, al
+- setl   al
+- test   al, al
+- mov    byte ptr [esp + 0x24], al
++ cmp    dl, byte ptr [esi + 0x10]
++ setl   bl
++ test   bl, bl
+@@ 004DD672
+  ret    0xc
++ push   esi
++ push   ebp
++ push   esi
++ mov    esi, dword ptr [esp + 0x28]
++ push   0
++ push   esi
++ call   R
++ pop    edi
++ mov    eax, esi
++ pop    esi
++ pop    ebp
++ pop    ebx
++ add    esp, 8
++ ret    0xc
++ cmp    bl, al
++ je     J
++ push   ebp
++ lea    edx, [esp + 0x14]
++ push   edx
++ mov    ecx, edi
++ call   R
++ mov    ecx, dword ptr [eax]
++ mov    eax, dword ptr [esp + 0x1c]
++ pop    edi
++ pop    esi
++ pop    ebp
++ mov    dword ptr [eax], ecx
++ pop    ebx
++ add    esp, 8
++ ret    0xc
+== loose (stack offsets masked): size 697, distance 109
+hint: stack slot: 2 line(s) -20 bytes from yours, e.g. `lea    ecx, [esp + 0x10]` vs yours `lea    ecx, [esp + 0x24]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)

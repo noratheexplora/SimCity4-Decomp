@@ -1,0 +1,18 @@
+004F5310	200	dec/prmb_004F5310.cpp	0.107	0.253	regalloc		src/game/_unsorted/GM185_00506280_M.cpp
+00464530	101	dec/prmb_00464530.cpp	0.136	0.465	regalloc		src/game/_unsorted/GM185_00506280_M.cpp
+005A6480	153	dec/prmb_005A6480.cpp	0.370	0.522	regalloc		src/game/_unsorted/GM185_00506280_M.cpp
+007D0230	358	dec/prmb_007D0230.c	0.107	0.225	regalloc	F0070	src/game/_unsorted/GM254_00621850_M.cpp
+007D07E0	358	dec/prmb_007D07E0.c	0.107	0.225	regalloc	F0070	src/game/_unsorted/GM254_00621850_M.cpp
+0058B180	328	dec/prmb_0058B180.c	0.182	0.390	regalloc	F0070	src/game/_unsorted/GM254_007093F0_M.cpp
+0068BCA0	168	dec/vc_0068BCA0.cpp	0.108	0.369	regalloc		src/game/cSC4CitySituationManager/GM200_00524880_M.cpp
+00525550	236	dec/vc_00525550.cpp	0.137	0.344	regalloc		src/game/cSC4CitySituationManager/GM200_00524880_M.cpp
+0042E460	90	dec/prmb_0042E460.cpp	0.176	0.314	regalloc		src/game/cSC4CitySituationManager/GM200_00524880_M.cpp
+005AFC90	107	dec/d27_5AF940_nm.cpp	0.111	0.576	regalloc		src/game/_unsorted/GM186_005AFC10_M.cpp
+005AB510	125	dec/d27_5AB2F0_nm.cpp	0.179	0.726	regalloc		src/game/_unsorted/GM186_005AFC10_M.cpp
+005AFD00	87	dec/d27_5AF940_nm.cpp	0.181	0.663	regalloc		src/game/_unsorted/GM186_005AFC10_M.cpp
+00615360	293	dec/prmb_00615360.c	0.111	0.380	regalloc	F0219	src/game/_unsorted/GM243_00626330_M.cpp
+00615490	299	dec/prmb_00615490.c	0.118	0.385	regalloc	F0219	src/game/_unsorted/GM243_0082CDF0_M.cpp
+00615A90	279	dec/vc4_00615A90.cpp	0.125	0.369	regalloc	F0219	src/game/std/LuaExtensions.cpp
+007565F0	93	dec/d28_00750C30_nm.cpp	0.114	0.743	regalloc		src/o1/NetworkFileCache/NetCache.cpp
+00419440	70	dec/prmb_00419440.c	0.152	0.182	regalloc		src/o1/NetworkFileCache/NetCache.cpp
+006BB570	70	dec/prmb_006BB570.c	0.160	0.561	regalloc		src/o1/NetworkFileCache/NetCache.cpp

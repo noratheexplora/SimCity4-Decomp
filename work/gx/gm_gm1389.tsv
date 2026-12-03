@@ -1,0 +1,35 @@
+00686290	119	dec/prms_00686290.cpp	0.107	0.292	regalloc		
+006A52D0	119	dec/vc4_006A52D0.cpp	0.103	0.353	regalloc		
+007BFCC0	118	dec/vc_007BFCC0.cpp	0.104	0.208	regalloc		
+00476FC0	117	dec/prms_00476FC0.cpp	0.152	0.616	usercall,regalloc		
+004F23D0	117	dec/gm412_004F23D0.cpp	0.120	0.653	regalloc		
+005A4AD0	117	dec/prmb_005A4AD0.c	0.130	0.407	regalloc		
+0053EB30	116	dec/prms_0053EB30.cpp	0.158	0.495			
+007A6E60	116	dec/prms_007A6E60.cpp	0.106	0.391	usercall,regalloc		
+006B55D0	115	dec/prms_006B55D0.c	0.118	0.419	regalloc		
+00818CA0	115	dec/prms_00818CA0.cpp	0.122	0.204	regalloc		
+0067CD50	114	dec/prms_0067CD50.cpp	0.136	0.610	regalloc		
+0078CBF0	114	dec/prms_0078CBF0.cpp	0.101	0.371	regalloc		
+004C6920	113	dec/prms_004C6920.cpp	0.102	0.429	regalloc		
+004F0AC0	113	dec/prms_004F0AC0.cpp	0.111	0.373	regalloc		
+00546990	113	dec/prms_00546990.cpp	0.147	0.481	regalloc		
+00562C10	113	dec/prms_00562C10.cpp	0.147	0.481	regalloc		
+004B6AA0	111	dec/gm387_004B6AA0.cpp	0.106	0.341	regalloc		
+005EC850	111	dec/prms_005EC850.cpp	0.140	0.448	regalloc		
+006679F0	110	dec/prms_006679F0.cpp	0.123	0.512	regalloc		
+00812290	110	dec/prms_00812290.cpp	0.102	0.429	regalloc		
+005DBF30	108	dec/vc_005DBF30.cpp	0.127	0.296	regalloc		
+0070FCE0	108	dec/gm380_0070FCE0.cpp	0.136	0.235			
+00614EB0	107	dec/prmb_00614EB0.c	0.122	0.190	regalloc		
+00624920	107	dec/prmb_00624920.c	0.111	0.250	regalloc		
+004B2450	106	dec/prms_004B2450.cpp	0.103	0.419	regalloc		
+0058AD50	106	dec/prmb_0058AD50.c	0.101	0.462	regalloc		
+00616360	106	dec/prms_00616360.c	0.104	0.373	regalloc		
+006577F0	106	dec/prms_006577F0.cpp	0.105	0.447	regalloc		
+004E18B0	105	dec/prms_004E18B0.cpp	0.123	0.479	regalloc		
+00420140	104	dec/gm410_00420140.cpp	0.122	0.548	regalloc		
+00660130	103	dec/prms_00660130.cpp	0.157	0.392	regalloc		
+0079B7B0	103	dec/prmb_0079B7B0.c	0.114	0.250	regalloc		
+004F2580	102	dec/prmb_004F2580.cpp	0.105	0.333	regalloc		
+0058F530	102	dec/prms_0058F530.cpp	0.153	0.388	regalloc		
+005B7170	102	dec/prms_005B7170.cpp	0.118	0.235	regalloc		

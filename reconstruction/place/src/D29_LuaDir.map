@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSCLuaCOMDirector/D29_LuaDir.cpp placed at their original addresses (tools/check.py)
+S ??_GcSCLuaCOMDirectorD29@@UAEPAXI@Z .text$00880150
+K ??_GcSCLuaCOMDirectorD29@@UAEPAXI@Z
+R ??_7cSCLuaCOMDirectorD29@@6BcIGZFrameworkHooks@@@
+R ??_7cSCLuaCOMDirectorD29@@6BcIGZCOMDllDirector@@@
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ

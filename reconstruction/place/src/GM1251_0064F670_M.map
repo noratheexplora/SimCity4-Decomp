@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1251_0064F670_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_copy@PAV?$vector@Ugm1251_E16@@V?$allocator@Ugm1251_E16@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@Ugm1251_E16@@V?$allocator@Ugm1251_E16@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z .text$0064F670
+K ??$__uninitialized_copy@PAV?$vector@Ugm1251_E16@@V?$allocator@Ugm1251_E16@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@Ugm1251_E16@@V?$allocator@Ugm1251_E16@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

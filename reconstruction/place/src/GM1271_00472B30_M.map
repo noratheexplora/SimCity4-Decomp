@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4FloraOccupant/GM1271_00472B30_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1271_I472@@6B@ .rdata$00A884AC
+S ??_7G1271_F472@@6BG1271_D472@@@ .rdata$00A884E8
+S ??_7G1271_F472@@6BG1271_C472@@@ .rdata$00A88500
+S ??_7G1271_F472@@6BG1271_B472@@@ .rdata$00A88564
+S ??_7G1271_F472@@6BG1271_A472@@@ .rdata$00A88580
+S ??_7G1271_F472@@6B@ .rdata$00A88608

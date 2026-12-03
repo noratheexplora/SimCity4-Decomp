@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/GM1779_006A8AE0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__introsort_loop@PAKKHUG14c_Cmp@@@_STL@@YAXPAK00HUG14c_Cmp@@@Z .text$006A8AE0
+K ??$__introsort_loop@PAKKHUG14c_Cmp@@@_STL@@YAXPAK00HUG14c_Cmp@@@Z
+R ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@UL14c@@V?$allocator@K@2@@_STL@@AAEXPAU?$_Rb_tree_node@K@2@@Z
+R ??0?$_Rb_tree@KKU?$_Identity@K@_STL@@UL14c@@V?$allocator@K@2@@_STL@@QAE@ABV01@@Z
+R ??$__median@KUG14c_Cmp@@@_STL@@YAABKABK00UG14c_Cmp@@@Z
+R ??$__unguarded_partition@PAKKUG14c_Cmp@@@_STL@@YAPAKPAK0KUG14c_Cmp@@@Z
+R ??$partial_sort@PAKUG14c_Cmp@@@_STL@@YAXPAK00UG14c_Cmp@@@Z

@@ -1,0 +1,17 @@
+# COMDATs of src/game/cTexMgr/DX7TexMgr.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z .text$0051CA60
+L ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+S ??$__copy@PAUsTexSlot@nSGLDX7@@PAU12@H@_STL@@YAPAUsTexSlot@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z .text$0088ABF0
+S ??1?$vector@UsTexSlot@nSGLDX7@@V?$allocator@UsTexSlot@nSGLDX7@@@_STL@@@_STL@@QAE@XZ .text$0088AE90
+S ?erase@?$vector@UsTexSlot@nSGLDX7@@V?$allocator@UsTexSlot@nSGLDX7@@@_STL@@@_STL@@QAEPAUsTexSlot@nSGLDX7@@PAU34@0@Z .text$0088AED0
+S ??_GcTexMgr@nSGLDX7@@UAEPAXI@Z .text$0088B070
+S __real@3f733333 .rdata$00A9BEF8
+S ??_7cTexMgr@nSGLDX7@@6B@ .rdata$00AC4F44
+N ?Release@cRZRefCount@@UAEIXZ ?Release@cRZRefCount@@UAEIXZ$D
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??0sTexSlot@nSGLDX7@@QAE@ABU01@@Z
+R ??4sTexSlot@nSGLDX7@@QAEAAU01@ABU01@@Z
+R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?_M_insert_overflow@?$vector@UsTexSlot@nSGLDX7@@V?$allocator@UsTexSlot@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsTexSlot@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z

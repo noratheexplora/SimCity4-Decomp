@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1724_00442850_MU.cpp placed at their original addresses (tools/check.py)
+S ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z .text$00442850
+K ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z
+R ??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD000U?$_Eq_traits@V?$char_traits@D@_STL@@@0@@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z

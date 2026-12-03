@@ -1,0 +1,19 @@
+# COMDATs of src/game/std/GM1688_006CCE30_MU.cpp placed at their original addresses (tools/check.py)
+S ??$fill@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@PAUBOcc_6CCE30_006CCE30@@@_STL@@YAXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@0ABQAUBOcc_6CCE30_006CCE30@@@Z .text$006C6530
+S ??$uninitialized_fill@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@PAUBOcc_6CCE30_006CCE30@@@_STL@@YAXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@0ABQAUBOcc_6CCE30_006CCE30@@@Z .text$006C6A90
+S ??$__uninitialized_copy_fill@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@U12@PAUBOcc_6CCE30_006CCE30@@@_STL@@YAXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@000ABQAUBOcc_6CCE30_006CCE30@@@Z .text$006C7100
+S ??$__uninitialized_fill_copy@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@PAUBOcc_6CCE30_006CCE30@@U12@@_STL@@YA?AU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@U10@0ABQAUBOcc_6CCE30_006CCE30@@00@Z .text$006C71C0
+S ?_M_insert_aux@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@2@IABQAUBOcc_6CCE30_006CCE30@@@Z .text$006C8080
+S ?_M_fill_insert@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@QAEXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@2@IABQAUBOcc_6CCE30_006CCE30@@@Z .text$006C8C50
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_advance@?$_Deque_iterator_base@PAUBOcc_6CCE30_006CCE30@@@_STL@@QAEXH@Z
+R ??$__uninitialized_copy@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@U10@00ABU__true_type@0@@Z
+R ??H?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@QBE?AU01@H@Z
+R ??G?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@QBE?AU01@H@Z
+R ??$copy@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@U10@00@Z
+R ??$uninitialized_copy@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@U10@00@Z
+R ??$copy_backward@U?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@0@U10@00@Z
+R ?erase@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@2@U32@0@Z
+R ?_M_new_elements_at_front@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXI@Z
+R ?_M_new_elements_at_back@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXI@Z

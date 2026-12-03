@@ -1,0 +1,24 @@
+//@@block 004652F0
+struct E004652F0_004652F0 { int a, b; };
+struct T004652F0_004652F0 { T004652F0_004652F0() {} };
+struct A004652F0_004652F0 { A004652F0_004652F0() {} A004652F0_004652F0(const A004652F0_004652F0 &) {} };
+struct AP004652F0_004652F0 : A004652F0_004652F0 { E004652F0_004652F0 *data; };
+struct B004652F0_004652F0 {
+    E004652F0_004652F0 *first; E004652F0_004652F0 *last; AP004652F0_004652F0 eos;
+    B004652F0_004652F0(unsigned n, const A004652F0_004652F0 &a);
+};
+struct V004652F0_004652F0 : B004652F0_004652F0 {
+    unsigned size() const { return unsigned(last - first); }
+    E004652F0_004652F0 *begin() const { return first; }
+    E004652F0_004652F0 *end() const { return last; }
+    A004652F0_004652F0 get_allocator() const { return (const A004652F0_004652F0 &)eos; }
+    V004652F0_004652F0(const V004652F0_004652F0 &o);
+};
+E004652F0_004652F0 *__cdecl Cp004652F0_004652F0(E004652F0_004652F0 *a, E004652F0_004652F0 *b, E004652F0_004652F0 *d, const T004652F0_004652F0 &p);
+#pragma code_seg(".text$004652F0")
+V004652F0_004652F0::V004652F0_004652F0(const V004652F0_004652F0 &o) : B004652F0_004652F0(o.size(), o.get_allocator())
+{
+    E004652F0_004652F0 * c_1 = first;
+    last = Cp004652F0_004652F0(o.begin(), o.end(), c_1, T004652F0_004652F0());
+}
+#pragma code_seg()

@@ -1,0 +1,89 @@
+--- 007BA580 full-line diff
+== strict: size 328
+@@ 007BA5A3
+  cmp    eax, ebx
+- push   edi
+@@ 007BA5B2
+  mov    eax, dword ptr [esi + 0x7c]
+- mov    ecx, dword ptr [esi + 0x80]
+- cmp    eax, ecx
+- lea    edi, [esi + 0x7c]
++ cmp    eax, dword ptr [esi + 0x80]
+@@ 007BA5C6
+  je     J
++ push   ebp
+@@ 007BA607
+  cmp    eax, ebx
+- mov    dword ptr [esp + 0x10], R
++ mov    ebp, R
++ mov    dword ptr [esp + 0x10], ebp
+@@ 007BA64D
+  lea    eax, [esi + 0x60]
+- test   eax, eax
+- mov    dword ptr [esp + 0x24], R
++ cmp    eax, ebx
++ mov    dword ptr [esp + 0x24], ebp
+@@ 007BA661
+  je     J
+- lea    eax, [esi + 0x64]
++ add    eax, 4
+@@ 007BA69D
+  lea    eax, [esi + 0x78]
+- neg    eax
+- sbb    eax, eax
+- and    eax, edi
++ cmp    eax, ebx
++ je     J
++ add    eax, 4
++ jmp    J
++ xor    eax, eax
+@@ 007BA6B6
+  mov    eax, dword ptr [eax]
+- lea    ecx, [esp + 0xf]
++ push   edi
++ lea    ecx, [esp + 0x13]
+@@ 007BA6CA
+  push   eax
+- lea    ecx, [esp + 0x34]
++ lea    ecx, [esp + 0x38]
+@@ 007BA6DE
+  mov    edx, dword ptr [ecx]
+- lea    eax, [esp + 0x10]
++ lea    eax, [esp + 0x14]
+@@ 007BA6F2
+  lea    edi, [esi + 0xa0]
+- lea    ecx, [esp + 0x10]
++ lea    ecx, [esp + 0x14]
+@@ 007BA715
+  je     J
+- lea    edx, [esp + 0x10]
++ lea    edx, [esp + 0x14]
+@@ 007BA729
+  call   R
+- lea    eax, [esp + 0x10]
++ lea    eax, [esp + 0x14]
+@@ 007BA733
+  push   eax
+- lea    ecx, [esp + 0x28]
++ lea    ecx, [esp + 0x2c]
+@@ 007BA747
+  call   R
+- mov    eax, dword ptr [esp + 0x28]
++ mov    eax, dword ptr [esp + 0x2c]
+@@ 007BA751
+  cmp    eax, ebx
++ mov    dword ptr [esp + 0x28], ebp
++ pop    edi
+@@ 007BA76F
+  cmp    eax, ebx
+- mov    dword ptr [esp + 0x10], R
++ mov    dword ptr [esp + 0x10], ebp
++ pop    ebp
+@@ 007BA788
+  add    esp, 4
+- pop    edi
+@@ 007BA7A6
+  ret    
+- pop    edi
+== loose (stack offsets masked): size 328, distance 31
+hint: stack slot: 7 line(s) -4 bytes from yours, e.g. `lea    ecx, [esp + 0x34]` vs yours `lea    ecx, [esp + 0x38]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)

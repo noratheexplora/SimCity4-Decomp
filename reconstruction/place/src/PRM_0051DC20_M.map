@@ -1,0 +1,37 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/PRM_0051DC20_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BG@PJHFECPI@OffRoadTurnAngleRange?$AA@ .rdata$00A96368
+S ??_C@_07HJAFNLAO@MaxTrim?$AA@ .rdata$00A96380
+S ??_C@_08PIECCLNH@TrimRate?$AA@ .rdata$00A96388
+S ??_C@_0BA@GFIKBBCB@LandingElevator?$AA@ .rdata$00A96394
+S ??_C@_0BA@HDBOJKMH@LandingThrottle?$AA@ .rdata$00A963A4
+S ??_C@_0N@EPIHEOG@FlapRateDive?$AA@ .rdata$00A963B4
+S ??_C@_0O@MNCKBPKF@FlapRateClimb?$AA@ .rdata$00A963C4
+S ??_C@_0M@NBPMBIGL@MinThrottle?$AA@ .rdata$00A963D4
+S ??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@ .rdata$00A963E0
+S ??_C@_0L@OELLIGOI@RudderRate?$AA@ .rdata$00A963F8
+S ??_C@_08IJGCKJB@DiveRate?$AA@ .rdata$00A96404
+S ??_C@_09DJGNDCNN@ClimbRate?$AA@ .rdata$00A96410
+S ??_C@_08MGFCPLHH@BankRate?$AA@ .rdata$00A9641C
+S ??_C@_09HKAEBOOO@AccelRate?$AA@ .rdata$00A96428
+S ??_C@_09ILIEFDMF@HitPoints?$AA@ .rdata$00A96434
+S ??_C@_0BA@OABGIHHP@TankTurnInPlace?$AA@ .rdata$00A96440
+S ??_C@_0P@JKIKHNHM@MaxTapDuration?$AA@ .rdata$00A96450
+S ??_C@_0BK@HPJGLEOI@TrainFullThrottlePitchMax?$AA@ .rdata$00A96460
+S ??_C@_0CA@PDCJHFAE@TrainDerailmentThrottleDuration?$AA@ .rdata$00A9647C
+S ??_C@_0BA@KKMBHNMC@RelativeDensity?$AA@ .rdata$00A9649C
+S ??_C@_0BF@PNDDEEKI@OffRoadSpeedModifier?$AA@ .rdata$00A964AC
+S ??_C@_0BE@NCGOJMHO@GuardrailPercentage?$AA@ .rdata$00A964C4
+S ??_C@_0BC@FKJLOCBH@GuardrailDistance?$AA@ .rdata$00A964D8
+S ??_C@_0BG@CNKMNMMA@GuardrailDotTolerance?$AA@ .rdata$00A964EC
+S ??_C@_0P@CBBAGJII@GripPercentage?$AA@ .rdata$00A96504
+S ??_C@_0BE@MOEGDAHP@TurnAngleThreshhold?$AA@ .rdata$00A96514
+S ??_C@_0BC@KGHCHBFF@RestoreTurnPerSec?$AA@ .rdata$00A96528
+S ??_C@_0L@HGMBKCKB@TurnPerSec?$AA@ .rdata$00A9653C
+S ??_C@_0N@NPLLKIHN@MaxTurnAngle?$AA@ .rdata$00A96548
+S ??_C@_0BB@MFGAABMC@DecaySpeedPerSec?$AA@ .rdata$00A96558
+S ??_C@_0P@HAIEEME@AccelPerSecond?$AA@ .rdata$00A9657C
+S ??_C@_0N@COMMMMMP@StartingZoom?$AA@ .rdata$00A965A4
+S ??_C@_07IGKLDJHO@MinZoom?$AA@ .rdata$00A965B4
+R ??_C@_0P@MMENLBPJ@DecelPerSecond?$AA@
+R ??_C@_08BCLLLJOG@MinSpeed?$AA@
+R ??_C@_08MFFAALKH@MaxSpeed?$AA@

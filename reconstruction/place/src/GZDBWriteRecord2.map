@@ -1,0 +1,26 @@
+# COMDATs of src/o1/cGZDBWriteRecordPackedFile/GZDBWriteRecord2.cpp placed at their original addresses (tools/check.py)
+S ??_7cGZDBWriteRecordPackedFile@@6BcRZIStreamBase@@@ .rdata$00AD8528
+S ??_7cGZDBWriteRecordPackedFile@@6BcRZOStreamBase@@@ .rdata$00AD8588
+S ??_7cGZDBWriteRecordPackedFile@@6BcGZPersistDBRecordBase@@@ .rdata$00AD85E8
+S ??_7cGZDBWriteRecordPackedFile@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD8628
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@W3AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@W3AEIXZ
+R ?GetFieldVoid@cGZDBWriteRecordPackedFile@@W3AE_NPAXI@Z
+R ?SetFieldVoid@cGZDBWriteRecordPackedFile@@W3AE_NPBXI@Z
+R ?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ
+R ?SetSize@cGZDBWriteRecordPackedFile@@W3AE_NI@Z
+R ?GetPosition@cGZDBWriteRecordPackedFile@@W3AEIXZ
+R ?SeekAbsolute@cGZDBWriteRecordPackedFile@@W3AE_NI@Z
+R ?SeekRelative@cGZDBWriteRecordPackedFile@@W3AE_NH@Z
+R ??_EcGZDBWriteRecordPackedFile@@W3AEPAXI@Z
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@WBM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@WBM@AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@WBM@AEIXZ
+R ??_EcGZDBWriteRecordPackedFile@@WBM@AEPAXI@Z
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@WCM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@WCM@AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@WCM@AEIXZ
+R ?GetError@cGZPersistDBSerialRecordBase@@WBA@BE_NXZ
+R ??_EcGZDBWriteRecordPackedFile@@WCM@AEPAXI@Z
+R ??_GcGZDBWriteRecordPackedFile@@UAEPAXI@Z

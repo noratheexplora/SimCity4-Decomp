@@ -1,0 +1,19 @@
+0053FF10	184	dec/prmb_0053FF10.c	0.127	0.433	regalloc		src/game/std/GM277_00510C80_M.cpp
+006CAAF0	190	dec/prmb_006CAAF0.c	0.164	0.463	regalloc		src/game/cSC4PropManager/GM155_004A3AF0_M.cpp
+0080C780	199	dec/prmb_0080C780.cpp	0.129	0.242	regalloc		src/game/cSC4FireTruck/GM173_00532C40_M.cpp
+00583C10	201	dec/prmb_00583C10.c	0.160	0.383	regalloc		src/game/cSC4CitySituationManager/GM151_00525430_M.cpp
+007932B0	203	dec/prmb_007932B0.c	0.159	0.172	regalloc	F0277	src/game/_unsorted/D40_LuaCtor.cpp
+004634A0	217	dec/prmb_004634A0.c	0.148	0.494	regalloc	F0170	src/game/std/GM272_004658B0_M.cpp
+0055B880	225	dec/vc_0055B880.cpp	0.126	0.417	regalloc		src/game/cSC4VehicleManager/GM201_0055B7E0_M.cpp
+006A9B60	230	dec/vc_006A9B60.cpp	0.175	0.196	regalloc		src/game/cSC4NeighborConnection/GM140_006CF0F0_M.cpp
+007A0280	250	dec/prmb_007A0280.c	0.141	0.308	regalloc		src/game/_unsorted/GM167_005C6230_M.cpp
+0059B570	260	dec/prmb_0059B570.cpp	0.139	0.188	regalloc	F0409	src/game/std/GM281_00461500_M.cpp
+00547C80	261	dec/prmb_00547C80.c	0.155	0.381	regalloc		src/game/cSC4RiotPolice/GM224_00546E20_M.cpp
+005808B0	274	dec/vc_005808B0.cpp	0.148	0.244	regalloc		src/game/cSC4ViewInputControlTorch/GM235_00580A30_M.cpp
+005F3940	292	dec/prmb_005F3940.c	0.129	0.218	regalloc		src/game/std/GM271_0063C4F0_M.cpp
+004272B0	313	dec/prmb_004272B0.c	0.147	0.440	regalloc		src/game/cSC4MySim/GM189_00426660_M.cpp
+007E4DE9	344	dec/prmb_007E4DE9.c	0.163	0.234	regalloc		src/game/_unsorted/D40_LuaCtor.cpp
+004A8DB0	49	dec/gx_004A78E0_nm.c	0.179	0.590	regalloc	F0333	src/o1/cGZWin/GZWin.cpp
+006CFF00	46	dec/d27_006C7280_nm.cpp	0.179	0.590	regalloc	F0333	src/o1/std/STLInstances4.cpp
+0069F4D0	47	dec/vc_0069F4D0.cpp	0.179	0.385			src/game/cSC4CrimeSimulator/GM111_0069F490_M.cpp
+004ADF00	68	dec/vc_004ADF00.cpp	0.185	0.296	regalloc		src/game/cSC4CrimeSimulator/GM111_0069F490_M.cpp

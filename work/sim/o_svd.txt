@@ -1,0 +1,7 @@
+matrix 12289 x 20000, nnz 322254, 1.5s
+range 4s
+power 8s
+svd64          build 10s 13.8 ms/q | H p70 0.389 mean 0.591 hit5 0.439 | M p70 0.415 mean 0.633 hit5 0.551
+svd64+rr       build 10s 13.8 ms/q | H p70 0.425 mean 0.622 hit5 0.459 | M p70 0.475 mean 0.672 hit5 0.595
+randproj64     build 10s 13.9 ms/q | H p70 0.378 mean 0.557 hit5 0.410 | M p70 0.420 mean 0.611 hit5 0.521
+randproj64+rr  build 10s 13.9 ms/q | H p70 0.406 mean 0.598 hit5 0.435 | M p70 0.458 mean 0.651 hit5 0.551

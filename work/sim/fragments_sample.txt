@@ -1,0 +1,638 @@
+Fragment hints for 20 rough functions (sample). Analysis data only: a hint says "these instructions have the same class sequence
+as this part of an integrated function"; read the donor source and write your own. Class view: r register, S stack slot, M memory
+through a register, A global, I immediate, C direct call, V virtual call, J jump. exact = share of the run that is also identical
+in offsets and constants. Source lines are estimates: anchored = placed between calls; position = by proportion only.
+
+====================================================================================================
+004B8AB0  606 B, 174 instr, 48% in fragments; best whole relative score 0.56 (00466EF0)
+-- instr 8-24 (17 long), exact 82%, seen in 5 places; donor 0079E400 src/game/cSC4WinMapView/GM224_0079E400_M.cpp
+   class: mov r Md ; test r r ; jne J ; push I ; call C ; add sp I ; test r r ; je J ; mov r r ; call C ; jmp J ; xor r r ...
+   donor source, lines 19-25 of 31 (anchored):
+                   f130->Sub(G224Q_BASE, 0xa6b79602);
+     >         }
+     >         if (!f134) {
+     >             void *m = G224Q_New_005E55E0(0x50);
+     >             G224Q_M_0079E400 *mm = m ? ((G224Q_M_0079E400 *)m)->Ctor_7dcc10() : 0;
+     >             f134 = mm;
+     >             mm->AddRef();
+     >             f134->F_7dc200();
+                   f134->F_7dc1a0(1);
+-- instr 54-70 (17 long), exact 59%, seen in 3 places; donor 0048A5E0 src/game/_unsorted/GM153_0048A5E0_M.cpp
+   class: call V ; mov r Md ; test r r ; jne J ; mov r Ad ; mov r r ; mov Md r ; mov r Md ; call V ; mov r Md ; test r r ; jne J ...
+   donor source, lines 6-8 of 13 (anchored):
+               F0048a540_153(this);
+     >         if (!f14) { f14 = DAT_00b43d68; f14->AddRef(); }
+     >         if (!f18) { f18 = DAT_00b43d80; f18->AddRef(); }
+     >         if (!f1c) { f1c = DAT_00b43d10; f1c->AddRef(); }
+               if (DAT_00b43ccc)
+-- instr 66-82 (17 long), exact 59%, seen in 4 places; donor 0048A5E0 src/game/_unsorted/GM153_0048A5E0_M.cpp
+   class: mov r Ad ; mov r r ; mov Md r ; mov r Md ; call V ; mov r Md ; test r r ; jne J ; mov r Ad ; mov r r ; mov Md r ; mov r Md ...
+   donor source, lines 6-7 of 13 (anchored):
+               F0048a540_153(this);
+     >         if (!f14) { f14 = DAT_00b43d68; f14->AddRef(); }
+     >         if (!f18) { f18 = DAT_00b43d80; f18->AddRef(); }
+               if (!f1c) { f1c = DAT_00b43d10; f1c->AddRef(); }
+-- instr 83-99 (17 long), exact 71%, seen in 2 places; donor 00466EF0 src/game/cSC4Demolition/GM231_00466EF0_M.cpp
+   class: mov r Md ; call V ; mov Md r ; mov r Md ; mov r r ; call V ; mov r Md ; test r r ; jne J ; mov r Ad ; mov r r ; mov Md r ...
+   donor source, lines 16-18 of 27 (anchored):
+           if (!c28) { c28 = DAT_00b43d0c; c28->AddRef(); }
+     >     if (!c24) { c24 = DAT_00b43d68->G90(); c24->AddRef(); }
+     >     if (!c2c) { c2c = DAT_00b43cf4; c2c->AddRef(); }
+     >     if (!c1c) {
+             G231Obj_00466EF0 *o = (G231Obj_00466EF0*)New_005E55E0(0x34);
+-- instr 100-111 (12 long), exact 83%, seen in 54 places; donor 00610590 src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+   class: push r ; push I ; call C ; mov r r ; add sp I ; test r r ; je J ; mov r r ; call C ; mov Md A ; mov Md A ; mov r r
+   donor source, lines 1-8 of 12 (position):
+     > int V_00610590::m()
+     > {
+     >     int r1 = F_005e55e0(0xC);
+     >     if (r1) {
+     >         int r2 = ((T_005ea080*)(void*)r1)->m();
+     >         *(int*)r1 = (int)&VT_00aa7a54;
+     >         *(int*)((char*)r1 + 4) = (int)&VT_00aa7a3c;
+     >         return r1;
+           }
+-- instr 0-7 (8 long), exact 75%, seen in 2 places; donor 004D9E50 src/game/cImageARGB8/GM11_C_M.cpp
+   class: push r ; mov r r ; mov rb Mb ; test rb rb ; jne J ; mov Md I ; mov Md I ; call C
+   donor source, lines 1-1 of 1 (position):
+     > bool G11C1::Init() { if (!init) { a = 0x8bfc65a7; b = 0x88e70b76; G11f5fb1d0(); m = 1; } return true; }
+
+====================================================================================================
+0066A940  148 B, 51 instr, 47% in fragments; best whole relative score 0.45 (005D16D0)
+-- instr 10-17 (8 long), exact 62%, seen in 1 places; donor 0078CF30 src/game/cSC4TipOfTheDayWinProc/GM134_0078CF30_M.cpp
+   class: mov rb I ; pop r ; ret I ; mov r r ; call C ; mov rb I ; pop r ; ret I
+   donor source, lines 4-5 of 11 (anchored):
+           if (src == i->S0C()) {
+     >         switch (m->id) {
+     >         case 3: return A_0078CD50(m);
+               case 0xa2bf8ad5: B_0078CDB0(); return true;
+-- instr 22-29 (8 long), exact 62%, seen in 1 places; donor 004C37B0 src/game/cSC4HoverQueriableOccupantFilter/GM148_004C37B0_M.cpp
+   class: ret I ; mov r Md ; mov r r ; call V ; mov r Md ; push I ; mov r r ; call V
+   donor source, lines 10-11 of 14 (anchored):
+           case 0x74758926:
+     >     case 0xa823821e:
+     >         return o->Props()->Has(0x8a416a99);
+           }
+-- instr 30-37 (8 long), exact 62%, seen in 1 places; donor 0078CF30 src/game/cSC4TipOfTheDayWinProc/GM134_0078CF30_M.cpp
+   class: mov rb I ; pop r ; ret I ; mov r r ; call C ; mov rb I ; pop r ; ret I
+   donor source, lines 4-5 of 11 (anchored):
+           if (src == i->S0C()) {
+     >         switch (m->id) {
+     >         case 3: return A_0078CD50(m);
+               case 0xa2bf8ad5: B_0078CDB0(); return true;
+
+====================================================================================================
+00544060  465 B, 161 instr, 33% in fragments; best whole relative score 0.39 (0041E1C0)
+-- instr 89-108 (20 long), exact 90%, seen in 64 places; donor 00532C40 src/game/cSC4FireTruck/GM173_00532C40_M.cpp
+   class: je J ; mov r Md ; mov r r ; call V ; mov r Md ; test r r ; je J ; mov r Md ; push r ; mov r r ; call V ; test rb rb ...
+   donor source, lines 13-18 of 26 (anchored):
+               G173_M_00532C40 *mgr = DAT_00b43d78;
+     >         int v = DAT_00b09b18;
+     >         if (mgr) mgr->AddRef();
+     >         if (f2c4) {
+     >             if (mgr->Has(f2c4)) {
+     >                 int t;
+     >                 v = *mgr->Get(&t, f2c4);
+                   }
+-- instr 123-131 (9 long), exact 67%, seen in 1 places; donor 007781A0 src/game/_unsorted/GM382_007781A0_M.cpp
+   class: mov r Md ; test r r ; je J ; mov r Md ; push I ; call V ; test r r ; je J ; mov r Md
+   donor source, lines 2-5 of 19 (anchored):
+       void S_007781A0::F()
+     > {
+     >     if (p) {
+     >         O_007781A0 *o = p->Get(0x1000);
+     >         if (o) {
+                   O_007781A0 *loc = 0;
+-- instr 43-50 (8 long), exact 100%, seen in 1 places; donor 00535760 src/game/cSC4Helicopter/GM172_00535760_M.cpp
+   class: call V ; mov r Md ; push I ; push r ; mov r r ; call V ; test r r ; jne J
+   donor source, lines 10-11 of 17 (anchored):
+                   i++;
+     >             b->M2c(1);
+     >             b = (G172C_00535760*)s->A28(&f40, 20.0f);
+               }
+-- instr 132-139 (8 long), exact 88%, seen in 3 places; donor 005FD190 src/game/_unsorted/PRM_005FD190_M.cpp
+   class: mov r r ; call V ; pop r ; pop r ; mov rb I ; pop r ; add sp I ; ret I
+   donor source, lines 7-9 of 11 (anchored):
+               char tmp[12];
+     >         m8((a->a3(tmp)));
+     >         return true;
+     >     }
+           return false;
+-- instr 153-160 (8 long), exact 88%, seen in 3 places; donor 005FD190 src/game/_unsorted/PRM_005FD190_M.cpp
+   class: mov r r ; call V ; pop r ; pop r ; mov rb I ; pop r ; add sp I ; ret I
+   donor source, lines 7-9 of 11 (anchored):
+               char tmp[12];
+     >         m8((a->a3(tmp)));
+     >         return true;
+     >     }
+           return false;
+
+====================================================================================================
+007B3C10  283 B, 102 instr, 32% in fragments; best whole relative score 0.46 (005779C0)
+-- instr 35-47 (13 long), exact 100%, seen in 5 places; donor 005E3960 src/game/cSC4LotRetainingWallOccupant/GM225_005E3960_M.cpp
+   class: mov r r ; mov r Md ; test r r ; mov r Md ; je J ; mov r Md ; call V ; push r ; call C ; mov r Sd ; add sp I ; cmp r r ...
+   donor source, lines 15-19 of 23 (anchored):
+           while (n != head) {
+     >         G225N_005E3960* cur = n;
+     >         n = n->next;
+     >         cur->v.Rel();
+     >         FUN_0090cf63(cur);
+     >     }
+           head->next = head;
+-- instr 59-70 (12 long), exact 83%, seen in 2 places; donor 005EFD20 src/game/cSC4PropOccupantAutomataController/GM213_005EFD20_M.cpp
+   class: mov r Md ; cmp r r ; mov r Md ; jne J ; mov r r ; jmp J ; mov r r ; sub r r ; push r ; push r ; push r ; call C
+   donor source, lines 10-17 of 27 (anchored):
+       			G213E_005EFD20 **f = start;
+     > 			G213E_005EFD20 **l = finish;
+     > 			G213E_005EFD20 **e = finish;
+     > 			G213E_005EFD20 **r;
+     > 			if (l == e)
+     > 				r = f;
+     > 			else {
+     > 				unsigned c = (char *)e - (char *)l;
+     > 				r = (G213E_005EFD20 **)((char *)Memmove_009EEB70(f, l, c) + c);
+       			}
+-- instr 16-23 (8 long), exact 100%, seen in 1 places; donor 004A9720 src/game/_unsorted/GM382_004A9720_M.cpp
+   class: mov r Sd ; mov r Md ; cmp r r ; je J ; jmp J ; lea r M? ; mov r Md ; mov r Md
+   donor source, lines 17-19 of 32 (anchored):
+           ls.h = n;
+     >     GetList(&ls);
+     >     for (Nd_004A9720 *i = ls.h->next; i != ls.h; i = i->next)
+     >         i->val->Do(this);
+           ls.Clr_00411d70();
+
+====================================================================================================
+0080E8B0  353 B, 133 instr, 32% in fragments; best whole relative score 0.50 (006A9B60)
+-- instr 84-99 (16 long), exact 88%, seen in 1 places; donor 00614890 src/game/cSC4NetworkOccupantModelInstance/GM129_00614890_M.cpp
+   class: mov r r ; mov r Md ; cmp r r ; je J ; test r r ; je J ; mov r Md ; mov r r ; call V ; test r r ; mov Md r ; je J ...
+   donor source, lines 2-7 of 13 (anchored):
+       bool G129_C_00614890::F(G129_O_00614890* n, int a)
+     > {
+     >     G129_O_00614890* old = o;
+     >     if (n != old) {
+     >         if (n) n->AddRef();
+     >         o = n;
+     >         if (old) old->Release();
+           }
+-- instr 64-74 (11 long), exact 91%, seen in 2 places; donor 009379EF src/o1/cS937/Snd937_124.cpp
+   class: test rb rb ; je J ; mov r Sd ; lea r S? ; push r ; mov Sd r ; mov r Md ; push I ; call V ; test rb rb ; je J
+   donor source, lines 10-13 of 33 (position):
+       		{
+     > 			cIBlkB *b = 0;
+     > 			if (a->Get(id, &b, 1))
+     > 			{
+     > 				cIGZUnknown *c = 0;
+       				if (b->QueryInterface(0xC56B8F08, (void **)&c))
+-- instr 10-17 (8 long), exact 75%, seen in 2 places; donor 00546E20 src/game/cSC4RiotPolice/GM224_00546E20_M.cpp
+   class: call V ; cmp Sw I ; je J ; pop r ; xor rb rb ; pop r ; add sp I ; ret I
+   donor source, lines 4-5 of 23 (anchored):
+           unsigned short ver;
+     >     s->GetU16(&ver);
+     >     if (ver != 2) return false;
+           if (Base(s)) {
+-- instr 117-124 (8 long), exact 75%, seen in 1 places; donor 006A9B60 src/game/cSC4LineItem/GM329_006A9B60_M.cpp
+   class: push r ; mov r r ; call V ; mov Mb I ; mov r Md ; mov r r ; call V ; neg rb
+   donor source, lines 21-23 of 24 (anchored):
+           s->R24(b+0x1c);
+     >     s->R24(b+0x20);
+     >     b[0x24] = 1;
+     >     return !s->R48();
+       }
+
+====================================================================================================
+00707680  485 B, 158 instr, 30% in fragments; best whole relative score 0.41 (0098FDC0)
+-- instr 98-105 (8 long), exact 62%, seen in 2 places; donor 004BDC90 src/game/cSC4ViewInputControlLevelTerrain/GM151_004BDC90_M.cpp
+   class: mov r Ad ; mov r r ; test r r ; mov Md r ; je J ; mov r Md ; call V ; mov r Md
+   donor source, lines 4-7 of 14 (anchored):
+           if (!flag) {
+     >         FUN_005fb1d0_004BDC90();
+     >         a = DAT_00b43cf4;
+     >         if (a) {
+     >             a->AddRef();
+                   f = a->GetF();
+-- instr 108-115 (8 long), exact 62%, seen in 2 places; donor 004BDC90 src/game/cSC4ViewInputControlLevelTerrain/GM151_004BDC90_M.cpp
+   class: mov r Ad ; mov r r ; test r r ; mov Md r ; je J ; mov r Md ; call V ; mov r Md
+   donor source, lines 4-7 of 14 (anchored):
+           if (!flag) {
+     >         FUN_005fb1d0_004BDC90();
+     >         a = DAT_00b43cf4;
+     >         if (a) {
+     >             a->AddRef();
+                   f = a->GetF();
+-- instr 118-125 (8 long), exact 75%, seen in 2 places; donor 004BDC90 src/game/cSC4ViewInputControlLevelTerrain/GM151_004BDC90_M.cpp
+   class: mov r Ad ; mov r r ; test r r ; mov Md r ; je J ; mov r Md ; call V ; mov r Md
+   donor source, lines 4-7 of 14 (anchored):
+           if (!flag) {
+     >         FUN_005fb1d0_004BDC90();
+     >         a = DAT_00b43cf4;
+     >         if (a) {
+     >             a->AddRef();
+                   f = a->GetF();
+-- instr 128-135 (8 long), exact 75%, seen in 2 places; donor 004BDC90 src/game/cSC4ViewInputControlLevelTerrain/GM151_004BDC90_M.cpp
+   class: mov r Ad ; mov r r ; test r r ; mov Md r ; je J ; mov r Md ; call V ; mov r Md
+   donor source, lines 4-7 of 14 (anchored):
+           if (!flag) {
+     >         FUN_005fb1d0_004BDC90();
+     >         a = DAT_00b43cf4;
+     >         if (a) {
+     >             a->AddRef();
+                   f = a->GetF();
+-- instr 138-145 (8 long), exact 62%, seen in 2 places; donor 004BDC90 src/game/cSC4ViewInputControlLevelTerrain/GM151_004BDC90_M.cpp
+   class: mov r Ad ; mov r r ; test r r ; mov Md r ; je J ; mov r Md ; call V ; mov r Md
+   donor source, lines 4-7 of 14 (anchored):
+           if (!flag) {
+     >         FUN_005fb1d0_004BDC90();
+     >         a = DAT_00b43cf4;
+     >         if (a) {
+     >             a->AddRef();
+                   f = a->GetF();
+-- instr 148-155 (8 long), exact 62%, seen in 2 places; donor 004BDC90 src/game/cSC4ViewInputControlLevelTerrain/GM151_004BDC90_M.cpp
+   class: mov r Ad ; mov r r ; test r r ; mov Md r ; je J ; mov r Md ; call V ; mov r Md
+   donor source, lines 4-7 of 14 (anchored):
+           if (!flag) {
+     >         FUN_005fb1d0_004BDC90();
+     >         a = DAT_00b43cf4;
+     >         if (a) {
+     >             a->AddRef();
+                   f = a->GetF();
+
+====================================================================================================
+00528360  533 B, 192 instr, 30% in fragments; best whole relative score 0.43 (004A3990)
+-- instr 63-84 (22 long), exact 100%, seen in 3 places; donor 004A3990 src/game/cSC4PropManager/GM194_004A3990_M.cpp
+   class: cmp r r ; mov Sd r ; jne J ; mov Sd r ; call C ; cmp r r ; je J ; mov r Md ; lea r S? ; push r ; push I ; push I ...
+   donor source, lines 4-13 of 29 (position):
+           G194L_004A3990 l;
+     >     l.h = 0;
+     >     if (g_B207E4 == 0) {
+     >         Hold_004A3990 loc;
+     >         loc.p = 0;
+     >         Sa_004A3990 *s = GetSrv_8793EC();
+     >         if (s != 0)
+     >             s->Create(0x3ae4bea3, 0x3ae4beab, &loc);
+     >         g_B207E4 = loc.p;
+     >         loc.F00411870();
+     >     }
+           G194N_004A3990 *hd = (G194N_004A3990 *)g_B207E4->Alloc(12);
+-- instr 37-45 (9 long), exact 56%, seen in 1 places; donor 00885F90 src/game/cGDriver/DX7DriverCtor.cpp
+   class: call C ; push I ; call C ; add sp I ; cmp r r ; je J ; mov r r ; call C ; mov r r
+   donor source, lines 13-13 of 22 (position):
+       	gIdentityMatrix[1] = gIdentityMatrix[2] = gIdentityMatrix[3] = 0.0f;
+     > 	gIdentityMatrix[13] = 0.0f;
+       	gIdentityMatrix[4] = gIdentityMatrix[6] = gIdentityMatrix[7] = 0.0f;
+-- instr 95-103 (9 long), exact 100%, seen in 1 places; donor 006A6E40 src/game/cSC4DemandSimulator/GM381_006A6E40_M.cpp
+   class: mov r Sd ; cmp r r ; je J ; push r ; call C ; add sp I ; pop r ; pop r ; pop sp
+   donor source, lines 24-26 of 27 (position):
+               m.h->r = m.h;
+     >         m.n = 0;
+     >     }
+     >     if (m.h) FUN_0090cf63(m.h);
+       }
+-- instr 162-170 (9 long), exact 100%, seen in 2 places; donor 007DEED0 src/game/_unsorted/GM272_007DEED0_M.cpp
+   class: mov r Sd ; cmp r r ; je J ; push r ; call C ; add sp I ; mov r Sd ; cmp r r ; je J
+   donor source, lines 6-7 of 8 (position):
+           e.a = "kForceSoftwareDriver";
+     >     e.x = 0; e.y = 0; e.z = 0;
+     >     DAT_00b4e3a4.push_back(e);
+       }
+-- instr 11-18 (8 long), exact 88%, seen in 1 places; donor 008AF640 src/game/cGZWinLuaScriptView/LuaDebugWin3.cpp
+   class: mov r Sd ; cmp r r ; je J ; mov r Md ; call V ; cmp r r ; je J ; mov r Md
+   donor source, lines 7-9 of 14 (position):
+       	cSvc5P s;
+     > 	if (s.p)
+     > 	{
+     > 		cIWinMgr5 *m = s.p->GetMgr();
+       		if (m)
+
+====================================================================================================
+006C1A30  733 B, 240 instr, 29% in fragments; best whole relative score 0.46 (006B2620)
+-- instr 159-183 (25 long), exact 100%, seen in 3 places; donor 006B24F0 src/game/cSC4FloraSimulator/GM381_006B24F0_M.cpp
+   class: lea r S? ; call C ; mov r Ad ; cmp r r ; mov r Sd ; jne J ; mov Sd r ; call C ; cmp r r ; je J ; mov r Md ; lea r S? ...
+   donor source, lines 20-24 of 26 (anchored):
+               l.Dtor_00413e60();
+     >     }
+     >     l.Dtor_00413e60();
+     >     Nd_006B24F0 *h2 = l.h;
+     >     if (!g_B207E4) { Hold_006B24F0 h; h.p = 0; Sa_006B24F0 *s = GetSrv_8793EC(); if (s) s->Create(0x3ae4bea3, 
+     >     g_B207E4->Free(h2);
+           return ok;
+-- instr 208-232 (25 long), exact 100%, seen in 3 places; donor 006C95E0 src/game/cSC4LotDeveloper/GM398_006C95E0_M.cpp
+   class: call C ; mov r Ad ; cmp r r ; mov r Sd ; jne J ; mov Sd r ; call C ; cmp r r ; je J ; mov r Md ; lea r S? ; push r ...
+   donor source, lines 33-41 of 42 (position):
+       				u->Release();
+     > 				e = e->next;
+     > 			} while (e != head);
+     > 		}
+     > 	}
+     > 	l.Dtor_00413e60();
+     > 	Nd_006C95E0 *h = l.h;
+     > 	GETA(g_B207E4)
+     > 	g_B207E4->Free(h);
+     > 	return found;
+       }
+-- instr 13-22 (10 long), exact 90%, seen in 36 places; donor 004E3F00 src/game/_unsorted/GM190_004E3F00_M.cpp
+   class: je J ; mov r Md ; mov r r ; call V ; mov r Md ; push I ; mov r r ; call V ; test rb rb ; je J
+   donor source, lines 7-10 of 17 (anchored):
+           G190_X_004E3F00* p = o->S48();
+     >     if (p) {
+     >       G190_Y_004E3F00* q = p->M3();
+     >       if (q->Y(0x1702)) {
+     >         a = x; b = y; val = 1;
+               return 1;
+-- instr 135-144 (10 long), exact 60%, seen in 18 places; donor 0040AD10 src/game/cTablePropertyReader/LuaExtensions2.cpp
+   class: mov r Md ; push I ; call V ; test rb rb ; je J ; mov r Sd ; mov r Md ; push I ; call V ; test rb rb
+   donor source, lines 4-5 of 13 (position):
+       	sLuaRef lua(L);
+     > 	if (lua->GetTop() > 1 && lua->IsNumber(-1) && lua->IsNumber(-2))
+     > 	{
+       		int a = (int)lua->ToNumber(-1);
+
+====================================================================================================
+005C0F90  417 B, 142 instr, 29% in fragments; best whole relative score 0.48 (009852AF)
+-- instr 98-108 (11 long), exact 91%, seen in 1 places; donor 009852AF src/o1/cGZThreadService/GZThreadMain.cpp
+   class: test r r ; je J ; push I ; push I ; push r ; push I ; call Ad ; test r r ; jne J ; mov r r ; call C
+   donor source, lines 39-45 of 67 (anchored):
+       					service->PostChangeMessage();
+     > 					if (!oneShot)
+     > 					{
+     > 						while (!st->stopRequested)
+     > 						{
+     > 							if (!FindNextChangeNotification(*handles))
+     > 								break;
+     > 							if (WaitForMultipleObjects(2, handles, 0, (uint32_t)-1) != 0)
+       								break;
+-- instr 131-141 (11 long), exact 82%, seen in 1 places; donor 008B1A80 src/game/cGZWinLuaScriptView/F157_b.cpp
+   class: je J ; push r ; call C ; add sp I ; pop r ; mov r r ; pop r ; pop sp ; pop r ; add sp I ; ret I
+   donor source, lines 14-15 of 15 (position):
+       		r = Handle(&out, src, extra);
+     > 	return r;
+     > }
+-- instr 33-42 (10 long), exact 70%, seen in 1 places; donor 00741770 src/game/cSTETerrain/GM191_00741770_M.cpp
+   class: mov r I ; test rb I ; je J ; or r I ; test rb I ; je J ; or r I ; test rb I ; je J ; or r I
+   donor source, lines 9-12 of 13 (position):
+               if (c & 0x40) r |= 2;
+     >         if (c & 0x200) r |= 4;
+     >         if (c & 0x2000) r |= 8;
+     >         return r;
+     >     }
+       }
+-- instr 79-87 (9 long), exact 89%, seen in 1 places; donor 009852AF src/o1/cGZThreadService/GZThreadMain.cpp
+   class: push I ; push I ; push r ; push I ; call Ad ; test r r ; jne J ; mov r r ; call C
+   donor source, lines 40-45 of 67 (anchored):
+       					if (!oneShot)
+     > 					{
+     > 						while (!st->stopRequested)
+     > 						{
+     > 							if (!FindNextChangeNotification(*handles))
+     > 								break;
+     > 							if (WaitForMultipleObjects(2, handles, 0, (uint32_t)-1) != 0)
+       								break;
+
+====================================================================================================
+0050C7E0  208 B, 82 instr, 28% in fragments; best whole relative score 0.53 (0098BD00)
+-- instr 7-21 (15 long), exact 87%, seen in 6 places; donor 004D7680 src/game/_unsorted/GM141_004D7680_M.cpp
+   class: mov r r ; call V ; cmp r I ; jne J ; mov r Md ; lea r S? ; push r ; push I ; mov r r ; mov Sd I ; call V ; test rb rb ...
+   donor source, lines 2-5 of 14 (anchored):
+       bool G141F_004D7680::Inc(G141Q_004D7680* o) {
+     >     if (o->Type() == 0xa823821e) {
+     >         G141Q_004D7680* q = 0;
+     >         if (o->QI(0xe9793a65, (void**)&q)) {
+     >             unsigned t = q->Type();
+                   if (t == 0xab72fbb3 || t == 0xcb79919b) {
+-- instr 20-29 (10 long), exact 90%, seen in 6 places; donor 00825BF0 src/game/cGZDrawCOMDirector/COMDirector0B2EA939.cpp
+   class: mov r Sd ; mov r Md ; push r ; mov r r ; call V ; mov r Sd ; test r r ; je J ; mov r Md ; call V
+   donor source, lines 5-7 of 9 (anchored):
+       	com->GetClassObject(0xAB2EA3AA, GZIID_cIGZSystemService, (void **)&service);
+     > 	RZGetFramework()->AddSystemService(service);
+     > 	if (service)
+     > 		service->Release();
+       	return true;
+
+====================================================================================================
+006B00F0  296 B, 93 instr, 28% in fragments; best whole relative score 0.60 (00445220)
+-- instr 22-31 (10 long), exact 70%, seen in 5 places; donor 006AC710 src/game/cSC4FirePlaneDispatchSource/GM94_006AC710_M.cpp
+   class: push r ; call V ; lea r S? ; push r ; mov r r ; push I ; push r ; call C ; add sp I ; test rb rb
+   donor source, lines 3-5 of 17 (anchored):
+       {
+     >   void *h = o->Get();
+     >   unsigned b, c;
+     >   if (!G94G_006AC710(h, 0x0c0afdd7, (unsigned*)&o)) return false;
+         if (pc) *pc = (unsigned)o;
+-- instr 13-20 (8 long), exact 88%, seen in 16 places; donor 00619320 src/game/cSC4NetworkOccupant/GM74_00619320_M.cpp
+   class: mov r Md ; push r ; call V ; test rb rb ; je J ; mov r Sd ; mov r Md ; push r
+   donor source, lines 2-3 of 5 (anchored):
+       bool G74L_Net_00619320::Connects(int a, int b)
+     > {
+     > 	if (Pred(b)) return G74L_Helper_00620EE0(Get(b), a);
+       	return false;
+-- instr 49-56 (8 long), exact 50%, seen in 1 places; donor 006E2A80 src/game/cSC4PoliceSimulator/GM161_006E2A80_M.cpp
+   class: push r ; call C ; lea r S? ; push r ; push I ; push r ; call C ; add sp I
+   donor source, lines 21-22 of 26 (anchored):
+       		G161Get_005fd480(o, 0x48d71ee0, &a);
+     > 		G161Get_005fd480(o, 0x48d71ee1, &b);
+     > 		G161Get_005fd480(o, 0x48d71ee4, &e);
+       	}
+
+====================================================================================================
+00796040  461 B, 156 instr, 27% in fragments; best whole relative score 0.44 (008B2960)
+-- instr 98-113 (16 long), exact 100%, seen in 8 places; donor 00456910 src/game/cSC4App/GM225_00456910_M.cpp
+   class: cmp r r ; mov Sd r ; je J ; push r ; call C ; add sp I ; mov r Sd ; cmp r r ; mov Sd r ; je J ; push r ; call C ...
+   donor source, lines 23-28 of 33 (anchored):
+                   FUN_0078dd80(&t1, &t2);
+     >             t2.vp = DAT_00a80810;
+     >             if (t2.b) FUN_0090cf63(t2.b);
+     >             t1.vp = DAT_00a80810;
+     >             if (t1.b) FUN_0090cf63(t1.b);
+     >         }
+     >     }
+           s.vp = DAT_00a80810;
+-- instr 131-146 (16 long), exact 100%, seen in 8 places; donor 0040B5B0 src/game/std/LuaExtensions.cpp
+   class: cmp r r ; mov Sd r ; je J ; push r ; call C ; add sp I ; mov r Sd ; cmp r r ; mov Sd r ; je J ; push r ; call C ...
+   donor source, lines 11-12 of 13 (position):
+       	}
+     > 	gAdviceMessageBox(&cRZString("LUAExtension_trigger_event()"), &cRZString("'eventGUID' was not specified or wa
+     > 	return 0;
+       }
+-- instr 114-123 (10 long), exact 100%, seen in 2 places; donor 007DEED0 src/game/_unsorted/GM272_007DEED0_M.cpp
+   class: je J ; push r ; call C ; add sp I ; mov r Sd ; cmp r r ; je J ; push r ; call C ; add sp I
+   donor source, lines 7-8 of 8 (position):
+           e.x = 0; e.y = 0; e.z = 0;
+     >     DAT_00b4e3a4.push_back(e);
+     > }
+
+====================================================================================================
+0055DBE0  304 B, 100 instr, 26% in fragments; best whole relative score 0.54 (008B5250)
+-- instr 81-90 (10 long), exact 80%, seen in 3 places; donor 005AC140 src/game/_unsorted/GM39_005AC140_M.cpp
+   class: call V ; mov r Md ; test r r ; je J ; mov Md I ; mov r Md ; mov r Md ; lea r X? ; mov r Md ; call V
+   donor source, lines 3-6 of 7 (position):
+         if (on) {
+     >     if (o) { G39O *t = o; o = 0; t->Rel(); }
+     >     if (d) { G39D *t = d; d = 0; t->Rel(); }
+     >     M005b2440();
+     >   }
+       }
+-- instr 30-37 (8 long), exact 75%, seen in 1 places; donor 0054A850 src/game/cSC4Tank/GM113_0054A850_M.cpp
+   class: test rb rb ; je J ; mov r Md ; test r r ; je J ; mov Md I ; mov r Md ; mov r Md
+   donor source, lines 4-8 of 24 (position):
+           if (sub.Check()) {
+     >         if (f35c) {
+     >             G113D_0054A850 *p = f35c;
+     >             f35c = 0;
+     >             ((G113V_0054A850 *)p)->Release();
+     >         }
+               if (f360) {
+-- instr 69-76 (8 long), exact 88%, seen in 4 places; donor 005E86B0 src/game/_unsorted/GM58_005E86B0_M.cpp
+   class: push r ; mov r r ; call C ; mov r Md ; test r r ; je J ; mov Md I ; mov r Md
+   donor source, lines 1-1 of 1 (position):
+     > bool G58_005E86B0::Run() { F005E8510(); if (p) { G58I_005E86B0 *q = p; p = 0; q->Release(); } return true; }
+
+====================================================================================================
+0055BA20  237 B, 73 instr, 23% in fragments; best whole relative score 0.49 (006CE640)
+-- instr 6-14 (9 long), exact 78%, seen in 1 places; donor 007AAB10 src/game/_unsorted/GM424_007AAB10_M.cpp
+   class: call V ; test rb rb ; mov r Sd ; je J ; mov r Md ; push r ; mov r r ; call V ; mov r Sd
+   donor source, lines 5-6 of 16 (anchored):
+           p->S68(0x8000, 0);
+     >     if (p->QI(0x8810, &r1)) {
+     >         p->S86(c);
+               r1->Release();
+-- instr 35-42 (8 long), exact 62%, seen in 1 places; donor 00516AA0 src/game/cSC4AutomataController/GM140_00516AA0_M.cpp
+   class: fcomp Ad ; fnstsw rw ; test rb I ; jne J ; mov r Md ; push I ; push I ; mov r r
+   donor source, lines 12-13 of 16 (anchored):
+                   v34(0x400, 0);
+     >             if ((char)b && ref && ref->f50 > DAT_00a81054)
+     >                 v34(0x400, 1);
+               }
+
+====================================================================================================
+004FBE70  357 B, 136 instr, 23% in fragments; best whole relative score 0.46 (0064A3A0)
+-- instr 33-44 (12 long), exact 92%, seen in 3 places; donor 00648840 src/game/_unsorted/GM106_00648840_M.cpp
+   class: ret I ; push r ; mov r r ; call C ; test rb rb ; je J ; mov r Md ; lea r S? ; push r ; mov r r ; call V ; mov r Sd
+   donor source, lines 5-9 of 13 (anchored):
+       	s->GetUint16(&w);
+     > 	if (w != 3) return false;
+     > 	if (Read2_0065E510(s)) {
+     > 		int t;
+     > 		s->GetUint32(&t);
+     > 		val = t;
+       		flag = 1;
+-- instr 124-133 (10 long), exact 100%, seen in 5 places; donor 007C30F0 src/game/cSC43DRender/GM149_007C30F0_M.cpp
+   class: mov r Md ; mov r r ; call V ; neg rb ; pop r ; pop r ; pop sp ; pop r ; sbb r r ; inc r
+   donor source, lines 10-12 of 12 (anchored):
+           s->WU32b(f8c);
+     >     s->WU32(fd4);
+     >     return !s->Err();
+     > }
+-- instr 100-108 (9 long), exact 78%, seen in 3 places; donor 005B9F80 src/game/_unsorted/GXM_005B9F80.c
+   class: mov r Md ; push I ; call C ; lea r M? ; add sp I ; test r r ; je J ; mov r Sd ; mov Md r
+   donor source, lines 5-11 of 18 (anchored):
+         undefined4 *puVar2;
+     >   int *piVar3;
+     >   iVar1 = *(int *)(param_1 + 0x10);
+     >   piVar3 = (int *)FUN_0090cf54(0xc);
+     >   if (piVar3 + 2 != (int *)0x0) {
+     >     piVar3[2] = param_2;
+     >   }
+     >   puVar2 = *(undefined4 **)(iVar1 + 4);
+         *piVar3 = iVar1;
+
+====================================================================================================
+007C0220  361 B, 120 instr, 21% in fragments; best whole relative score 0.41 (00794100)
+-- instr 50-58 (9 long), exact 56%, seen in 2 places; donor 005254D0 src/game/cSC4CitySituationManager/GM87_005254D0_M.cpp
+   class: je J ; mov r Md ; mov r Md ; push I ; call V ; test rb rb ; je J ; mov r Md ; mov r Md
+   donor source, lines 4-5 of 6 (anchored):
+       	G87_O_005254D0 *p = o;
+     > 	if (G87_F_005FB6A0(p, a, b) && o->Chk_005254D0(-1))
+     > 		*out = o->Get_005254D0(1);
+       }
+-- instr 28-35 (8 long), exact 100%, seen in 3 places; donor 00675D80 src/game/cSCResCatBaseView/GM111_00675D80_M.cpp
+   class: mov r Md ; mov r Md ; push I ; call V ; test rb rb ; je J ; mov r Md ; mov r Md
+   donor source, lines 1-4 of 8 (position):
+     > void P111_00675D80::Paint()
+     > {
+     >     if (w->Test(0x8001)) {
+     >         w->Draw(0, rect, 0);
+               w->Begin(0x8001);
+-- instr 41-48 (8 long), exact 25%, seen in 3 places; donor 0043FC70 src/game/_unsorted/GM132_0043FC70_M.cpp
+   class: call V ; mov r Md ; push r ; call V ; mov r Md ; mov r Md ; push I ; call V
+   donor source, lines 6-7 of 16 (anchored):
+        if (o) {
+     >   o->V33(p->V5());
+     >   o->V38(-2);
+         if (!o->V14(-1)) { flag = 0; return 0; }
+
+====================================================================================================
+005F73A0  361 B, 113 instr, 18% in fragments; best whole relative score 0.42 (0040EF30)
+-- instr 84-103 (20 long), exact 80%, seen in 75 places; donor 0040EF30 src/game/cSC4Advisor/SC4Advisor.cpp
+   class: je J ; lea r M? ; jmp J ; xor r r ; mov r Ad ; mov r Md ; push I ; push r ; call V ; test r r ; pop r ; je J ...
+   donor source, lines 10-12 of 17 (anchored):
+       			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0x99EF1143);
+     > 			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0x26D31EC1);
+     > 			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0xEA8AE29A);
+     > 			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0xC2C09554);
+       		}
+
+====================================================================================================
+005DAEF0  251 B, 102 instr, 17% in fragments; best whole relative score 0.54 (005DB110)
+-- instr 84-92 (9 long), exact 100%, seen in 3 places; donor 00477D00 src/game/cSC4LotConfiguration/GM134_00477D00_M.cpp
+   class: and r I ; lea r X? ; jns J ; dec r ; or r I ; inc r ; jns J ; add r I ; sub r I
+   donor source, lines 3-5 of 7 (position):
+       {
+     >     G134It_00477D00 it = beg;
+     >     it.Add(i);
+     >     G134It_00477D00 j = it;
+           return j.Test();
+-- instr 26-33 (8 long), exact 88%, seen in 9 places; donor 004F5AB0 src/game/cSC4AudioScapeManager/GM37_F_M.cpp
+   class: mov r Md ; test r r ; je J ; push r ; call C ; add sp I ; mov r Md ; mov r Md
+   donor source, lines 4-7 of 13 (position):
+           for (G37LN6 *n = h->next; n != h; ) {
+     >         if (n->p) operator delete(n->p);
+     >         G37LN6 *nx = n->next;
+     >         G37LN6 *pv = n->prev;
+     >         pv->next = nx;
+               nx->prev = pv;
+
+====================================================================================================
+00680EA0  623 B, 206 instr, 17% in fragments; best whole relative score 0.27 (0091F04B)
+-- instr 28-37 (10 long), exact 80%, seen in 1 places; donor 00679A20 src/game/nSCRes/GM132_00679A20_M.cpp
+   class: push r ; call C ; add sp I ; push A ; lea r S? ; push r ; call C ; xor r r ; mov Sd r ; mov Sd r
+   donor source, lines 6-8 of 13 (anchored):
+         G132T_Str_00679A20 s;
+     >   G132T_Str00067A250(&s, DAT_00a9fcf0);
+     >   G132T_Throw009EF84F(&s, DAT_00b024f4);
+     >  }
+        G132T_Vec_00679A20 v;
+-- instr 59-66 (8 long), exact 75%, seen in 3 places; donor 008FC6E0 src/o1/NetworkFileCache/D37_NetScan.cpp
+   class: lea r S? ; call C ; lea r S? ; push r ; lea r S? ; call C ; test rb rb ; je J
+   donor source, lines 7-9 of 25 (position):
+       	w.SetPattern(&pattern, 0);
+     > 	if (w.ReadEntries(&files))
+     > 	{
+     > 		tStrNode *end = files.header;
+       		for (tStrNode *node = end->next; node != end; node = node->next)
+-- instr 137-144 (8 long), exact 75%, seen in 2 places; donor 005187F0 src/game/cSC4AutomataControllerManager/GM133_005187F0_M.cpp
+   class: jmp J ; xor r r ; push A ; push r ; call C ; add sp I ; test rb rb ; je J
+   donor source, lines 7-9 of 17 (position):
+                   void *p = ((G133_005187F0VB_005187F0*)&s)->F40(1);
+     >             if (G133_005187F0Cmp_00418a40(p ? (char*)p + 4 : 0, DAT_00a82b94)) f51 = false;
+     >             else {
+     >                 p = ((G133_005187F0VB_005187F0*)&s)->F40(1);
+                       if (G133_005187F0Cmp_00418a40(p ? (char*)p + 4 : 0, DAT_00a82b98)) f51 = true;
+-- instr 147-154 (8 long), exact 100%, seen in 2 places; donor 00676170 src/game/nSCRes/GM210_00676170_M.cpp
+   class: mov r I ; imul r ; sar r I ; mov r r ; shr r I ; add r r ; cmp r I ; je J
+   donor source, lines 3-6 of 13 (position):
+       	static void __stdcall Parse(G210Vec_00676170* v, G210O_00676170* o);
+     > };
+     > void __stdcall G210_00676170::Parse(G210Vec_00676170* v, G210O_00676170* o) {
+     > 	G210E_00676170 ex;
+     > 	G210El_00676170* p = v->b;
+       	if (v->e - (G210El_00676170*)p != 2) {
+
+====================================================================================================
+005D2F60  125 B, 51 instr, 16% in fragments; best whole relative score 0.59 (00563140)
+-- instr 23-30 (8 long), exact 88%, seen in 2 places; donor 0053C970 src/game/cSC4MassTransitTrain/GM163_0053C970_M.cpp
+   class: mov r Md ; push sp ; push r ; mov r r ; call V ; test rb rb ; je J ; mov r Md
+   donor source, lines 7-8 of 16 (anchored):
+                   G163_B_0053C970 *bb = o->Get();
+     >             if (bb->Has(0x1303) || bb->Has(0x1307)) {
+     >                 if (Try(a, b)) {
+                           Fire(0x1e, 0, 0x459c4000, 0, 0, 0xc16dc50, 0);
+

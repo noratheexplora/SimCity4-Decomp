@@ -1,0 +1,19 @@
+005244C0	71	dec/prmb_005244C0.c	0.297	0.471	regalloc	F0113	src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+00533BA0	71	dec/prmb_00533BA0.c	0.297	0.471	regalloc	F0113	src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+0053CBB0	71	dec/prmb_0053CBB0.c	0.297	0.471	regalloc	F0113	src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+00472D30	141	dec/prmb_00472D30.c	0.111	0.259	regalloc	F0101	src/game/cSC4TrafficSimulator/GM275_0070F040_M.cpp
+00540820	130	dec/prmb_00540820.c	0.190	0.286	regalloc	F0101	src/game/_unsorted/LuaDbg86_l.cpp
+00813D30	53	dec/d28_00811F00_nm.cpp	0.111	0.422	regalloc		src/o1/cGZCheatCodeManager/GZCheatCodeManager.cpp
+004DCC30	53	dec/gx_004D8DD0_nm.c	0.161	0.290	regalloc		src/o1/cGZCheatCodeManager/GZCheatCodeManager.cpp
+005D3060	79	dec/gx_005D2080_nm.c	0.111	0.333	regalloc		src/o1/cKeyedTrack/F188_pm114.cpp
+005ED0C0	137	dec/gx_005ECB10_nm.c	0.424	0.788			src/o1/cKeyedTrack/F188_pm114.cpp
+00667FC0	75	dec/vc_00667FC0.cpp	0.111	0.323	regalloc	F0501	src/game/std/CLN_00K_M.cpp
+0079FAD0	75	dec/vc_0079FAD0.cpp	0.111	0.323	regalloc	F0501	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+004C3B90	105	dec/prmb_004C3B90.cpp	0.114	0.294	regalloc		src/game/cSC4ViewInputControlQuery/GM128_004C3C50_M.cpp
+00505D40	60	dec/gx_00505B50_nm.c	0.167	0.458	regalloc		src/game/cSC4ViewInputControlQuery/GM128_004C3C50_M.cpp
+004ECE70	284	dec/prmb_004ECE70.c	0.116	0.299	regalloc	F0354	src/o1/cPropOpsF138/SndPropOps138.cpp
+004ECF90	284	dec/prmb_004ECF90.c	0.116	0.299	regalloc	F0354	src/o1/cPropOpsF138/SndPropOps138.cpp
+00586CF0	95	dec/prmb_00586CF0.cpp	0.116	0.163	regalloc	F0070	src/game/cSC4MySimBalloonWinProc/GM46_004309F0_M.cpp
+00586E90	95	dec/prmb_00586E90.cpp	0.116	0.163	regalloc	F0070	src/game/cSC4MySimBalloonWinProc/GM46_004309F0_M.cpp
+00621970	208	dec/prmb_00621970.c	0.117	0.274	regalloc	F0220	src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+007CEDE0	208	dec/prmb_007CEDE0.c	0.117	0.274	regalloc	F0220	src/game/nsGZLua5ThreadLib/LuaThreads.cpp

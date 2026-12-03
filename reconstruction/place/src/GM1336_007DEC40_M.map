@@ -1,0 +1,9 @@
+# COMDATs of src/game/std/GM1336_007DEC40_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_fill_insert@?$vector@UW1336E_007DEC40@@V?$allocator@UW1336E_007DEC40@@@_STL@@@_STL@@QAEXPAUW1336E_007DEC40@@IABU3@@Z .text$007DEC40
+K ?_M_fill_insert@?$vector@UW1336E_007DEC40@@V?$allocator@UW1336E_007DEC40@@@_STL@@@_STL@@QAEXPAUW1336E_007DEC40@@IABU3@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$uninitialized_fill_n@PAUW1336E_007DEC40@@IU1@@_STL@@YAPAUW1336E_007DEC40@@PAU1@IABU1@@Z
+R ??$fill@PAUW1336E_007DEC40@@U1@@_STL@@YAXPAUW1336E_007DEC40@@0ABU1@@Z
+R ??$__copy_backward@PAUW1336E_007DEC40@@PAU1@H@_STL@@YAPAUW1336E_007DEC40@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUW1336E_007DEC40@@PAU1@@_STL@@YAPAUW1336E_007DEC40@@PAU1@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UW1336E_007DEC40@@V?$allocator@UW1336E_007DEC40@@@_STL@@@_STL@@IAEXPAUW1336E_007DEC40@@ABU3@ABU__false_type@2@I_N@Z

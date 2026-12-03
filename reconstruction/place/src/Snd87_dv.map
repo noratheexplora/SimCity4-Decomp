@@ -1,0 +1,11 @@
+# COMDATs of src/o1/std/Snd87_dv.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_copy@PBUsDevRec91@@PAU1@@_STL@@YAPAUsDevRec91@@PBU1@0PAU1@ABU__false_type@0@@Z .text$008750F7
+K ??$__uninitialized_copy@PBUsDevRec91@@PAU1@@_STL@@YAPAUsDevRec91@@PBU1@0PAU1@ABU__false_type@0@@Z
+S ??$__uninitialized_fill_n@PAUsDevRec91@@IU1@@_STL@@YAPAUsDevRec91@@PAU1@IABU1@ABU__false_type@0@@Z .text$00875120
+K ??$__uninitialized_fill_n@PAUsDevRec91@@IU1@@_STL@@YAPAUsDevRec91@@PAU1@IABU1@ABU__false_type@0@@Z
+S ??$__destroy_aux@PAUsDevRec91@@@_STL@@YAXPAUsDevRec91@@0ABU__false_type@0@@Z .text$00875148
+K ??$__destroy_aux@PAUsDevRec91@@@_STL@@YAXPAUsDevRec91@@0ABU__false_type@0@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PAUsDevRec91@@PAU1@@_STL@@YAPAUsDevRec91@@PAU1@00ABU__false_type@0@@Z
+R ??$__destroy@PAUsDevRec91@@U1@@_STL@@YAXPAUsDevRec91@@00@Z
+R ??$_Destroy@PAUsDevRec91@@@_STL@@YAXPAUsDevRec91@@0@Z

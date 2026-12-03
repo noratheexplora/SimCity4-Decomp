@@ -1,0 +1,21 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+005DB070	69	dec/gx_005D9E70_nm.c	36	0.581			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+006272A0	69	dec/gx_006241D0_nm.c	36	0.581			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+0058E120	69	dec/d27_58D8D0_nm.cpp	38	0.594			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+00521620	78	dec/gx_005215A0_nm.c	39	0.565			F0013	
+005DB0C0	77	dec/gx_005D9E70_nm.c	42	0.656			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+00512C80	69	dec/d26_gen4_nm.cpp	43	0.683			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+00588510	69	dec/d26_gen4_nm.cpp	43	0.683			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+005AB920	69	dec/d27_5AB2F0_nm.cpp	43	0.683			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+007D3BC0	69	dec/gx_007D0FD0_nm.c	43	0.683			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+004473A0	77	dec/gx_00443BD0_nm.c	43	0.662			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+00588630	77	dec/d26_00586BB0_nm.cpp	43	0.662			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+005AB790	77	dec/d27_5AB2F0_nm.cpp	43	0.662			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+007D3C10	77	dec/gx_007D0FD0_nm.c	43	0.662			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+004B23B0	77	dec/d26_004AE420_nm.cpp	44	0.667			F0013	src/game/cSC4MySimPool/GM141_0043B360_M.cpp
+00586800	77	dec/d26_00583750_nm.cpp	44	0.667			F0013	src/game/cSC4MySimPool/GM141_0043B360_M.cpp
+00611CB0	77	dec/gx_0060FB60_nm.c	44	0.667			F0013	src/game/cSC4PowerLineTool/GM127_0064FA10_M.cpp
+0064B610	77	dec/d27_0064AB70_nm.cpp	44	0.667			F0013	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+006C0B40	77	dec/d27_006BCF20_nm.cpp	44	0.667			F0013	src/game/cSC4PowerLineTool/GM127_0064FA10_M.cpp
+0072C890	77	dec/d28_00728A40_nm.cpp	44	0.667			F0013	src/game/cSC4PowerLineTool/GM127_0064FA10_M.cpp
+005F3BE0	77	dec/d27_005F02B0_nm.cpp	46	0.676			F0013	src/game/_unsorted/GM129_008022E0_M.cpp

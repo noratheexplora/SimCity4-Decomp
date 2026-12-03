@@ -1,0 +1,383 @@
+va	size	diff_lines	primary	tags	stl	best_file
+004FADF0	11	4	condition_codegen	lines+4,ours_extra		dec/gm37_j.cpp
+007ECF45	18	3	condition_codegen	lines-3,ours_missing		dec/gx_007E9FA0_nm.c
+004317F0	44	3	condition_codegen	lines-1,ours_missing		dec/try1.cpp
+0059F860	44	5	condition_codegen	lines-1,ours_missing		dec/prmb_0059F860.cpp
+0086D0D0	47	6	condition_codegen	ours_equal_n,jumptarget		dec/gm191_0086D0D0.cpp
+007F6D70	49	6	condition_codegen	ours_equal_n,jumptarget		dec/prmb_007F6D70.cpp
+0043FD70	51	4	condition_codegen	ours_equal_n		dec/prmb_0043FD70.cpp
+0086CEF0	52	6	condition_codegen	ours_equal_n,jumptarget		dec/prmb_0086CEF0.cpp
+0086D100	54	6	condition_codegen	ours_equal_n,jumptarget		dec/gm21_0086D0D0.cpp
+005BB390	70	2	condition_codegen	lines-2,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1183_005BB390.cpp
+005A62B0	86	5	condition_codegen	lines-5,ours_missing		dec/gm372_005A62B0.cpp
+00741890	86	6	condition_codegen	lines-2,ours_missing		dec/prmb_00741890.cpp
+0051C030	89	2	condition_codegen	ours_equal_n,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1340_0051C030.cpp
+004C8290	93	4	condition_codegen	lines+2,ours_extra		dec/if_004C8290_0.cpp
+004FA7D0	96	6	condition_codegen	lines+2,ours_extra		dec/prmb_004FA7D0.cpp
+004A2F80	105	2	condition_codegen	lines-2,ours_missing,stlhint	med:std::find @004696C0	dec/bf_004A2F80.cpp
+00697FE0	105	2	condition_codegen	lines-2,ours_missing,stlhint	med:std::find @004696C0	dec/bf_00697FE0.cpp
+0051BCE0	110	6	condition_codegen	lines-4,ours_missing,stlhint	low:std::list<cISC4Automaton*>{mac}	dec/gm1267_0051BCE0.cpp
+006EB1C0	112	2	condition_codegen	ours_equal_n		dec/gm1576_006EB1C0.cpp
+006B8FB0	116	2	condition_codegen	lines-2,ours_missing		dec/gm1161_006B8FB0.cpp
+00483A20	126	4	condition_codegen	lines+2,ours_extra,stlhint	low:std::vector<unsigned long>{mac}	dec/gm1584_00483A20.cpp
+006F4E10	127	3	condition_codegen	lines+1,ours_extra		dec/gm1520_006F4E10.cpp
+004F5A20	131	6	condition_codegen	lines+2,ours_extra,stlhint	med:std::vector<cSC4AudioScapeManager::tSort	dec/prmb_004F5A20.cpp
+006F94F0	154	2	condition_codegen	ours_equal_n,jumptarget,stlhint	low:std::list<unsigned long>{mac}	dec/gm1146_006F94F0.cpp
+005B96E0	175	6	condition_codegen	ours_equal_n,jumptarget		dec/prmb_005B96E0.cpp
+006A2C80	217	6	condition_codegen	ours_equal_n,jumptarget		dec/gm1181_006A2C80.cpp
+004E3840	218	5	condition_codegen	lines+1,ours_extra		dec/gm1566_004E3840.cpp
+007C0830	251	4	condition_codegen	ours_equal_n		dec/gm1664_007C0830.cpp
+007FB1E0	295	4	condition_codegen	lines+2,ours_extra		dec/prmb_007FB1E0.cpp
+006E1570	357	3	condition_codegen	lines-1,ours_missing		dec/gm1574_006E1570.cpp
+00550F40	395	4	condition_codegen	ours_equal_n		dec/gm1574_00550F40.cpp
+00508AA0	432	6	condition_codegen	ours_equal_n,jumptarget,stlhint	low:std::vector<tAutomataState*>{mac}	dec/mb_00508AA0_m.cpp
+007EAC70	574	4	condition_codegen	lines+2,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1566_007EAC70.cpp
+0079EB40	587	4	condition_codegen	ours_equal_n,jumptarget		dec/prmb_0079EB40.cpp
+0065A3F0	588	3	condition_codegen	lines+1,ours_extra		dec/gm706_0065A3F0.cpp
+0079EFD0	593	4	condition_codegen	ours_equal_n,jumptarget		dec/gm1128_0079EFD0.cpp
+00604920	652	4	condition_codegen	lines-2,ours_missing		dec/gm984_00604920.cpp
+0041F830	1243	6	condition_codegen	lines-4,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1124_0041F830.cpp
+007E65E0	25	8	condition_codegen	lines-2,ours_missing,stlhint	low:std::vector<cISC4ViewInputControl*>{mac}	dec/d28_007E4730_nm.cpp
+00624130	26	8	condition_codegen	lines-2,ours_missing		dec/d27_006232F0_nm.cpp
+00826AA0	40	7	condition_codegen	lines-3,ours_missing		dec/prmb_00826AA0.cpp
+00664720	42	7	arith_form_multi	lines-5,ours_missing		dec/ff1_00665510.c
+00801720	44	7	condition_codegen	lines-5,ours_missing		dec/prmb_00801720.cpp
+00868370	64	8	arith_form_multi	lines-2,ours_missing		dec/d28_00866E20_nm.cpp
+004BE950	68	7	condition_codegen	lines-3,ours_missing		dec/prmb_004BE950.cpp
+00447EE0	76	8	arith_form_multi	lines-4,ours_missing		dec/gm73_00447EE0.cpp
+004E16F0	80	7	condition_codegen	lines-5,ours_missing		dec/prmb_004E16F0.cpp
+00741830	86	7	condition_codegen	lines-1,ours_missing		dec/prmb_00741830.cpp
+007418F0	86	9	condition_codegen	lines-1,ours_missing		dec/prmb_007418F0.cpp
+00741F90	87	9	arith_form_multi	lines+3,ours_extra		dec/prmb_00741F90.cpp
+0079BA40	89	9	condition_codegen	lines+1,ours_extra		dec/prmb_0079BA40.cpp
+0064F570	92	7	condition_codegen	lines-3,ours_missing,stlhint	low:std::vector<SC4Point<unsigned int>>{mac}	dec/prmb_0064F570.cpp
+0073CDE0	92	7	condition_codegen	lines-3,ours_missing,stlhint	low:uninitialized copy/fill/destroy	dec/prmb_0073CDE0.cpp
+0086E630	93	7	arith_form_multi	lines+5,ours_extra		dec/prmb_0086E630.cpp
+0068B960	95	8	arith_form_multi	lines-4,ours_missing		dec/gm409_0068B960.cpp
+00530A80	97	10	condition_codegen	lines+2,ours_extra,stlhint	med:std::deque<SwitchSeg_00434E30>{callee,va	dec/prmb_00530A80.cpp
+004B5CA0	98	9	arith_form_multi	lines-3,ours_missing		dec/prmb_004B5CA0.cpp
+0072B990	99	13	condition_codegen	lines+5,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0072B990.cpp
+0043FE10	100	7	arith_form_multi	lines+1,ours_extra		dec/prmb_0043FE10.cpp
+0075A8F0	101	11	condition_codegen	lines-3,ours_missing,stlhint	med:std::list<S274_00758700>{callee,fake-nam	dec/prmb_0075A8F0.cpp
+004980A0	102	9	arith_form_multi	lines-3,ours_missing,stlhint	med:std::string{callee,fake-names}	dec/prmb_004980A0.cpp
+005184E0	102	11	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/if_005184E0_1.cpp
+0058A8C0	102	11	arith_form_multi	lines-5,ours_missing,stlhint	med:std::vector<S24_0058A3B0>{callee,fake-na	dec/prmb_0058A8C0.cpp
+005B7170	102	7	condition_codegen	lines-3,ours_missing		dec/gm1389_005B7170.cpp
+005DB350	106	8	condition_codegen	ours_equal_n		dec/gm1236_005DB350.cpp
+005AFC90	107	10	condition_codegen	lines-2,ours_missing		dec/prmb_005AFC90.cpp
+004588F0	110	14	condition_codegen	ours_equal_n,jumptarget		dec/gm123_004588F0.cpp
+004F9B90	114	8	condition_codegen	lines-4,ours_missing		dec/prmb_004F9B90.cpp
+00740900	114	13	condition_codegen	lines+5,ours_extra		dec/prmb_00740900.cpp
+005215A0	117	9	condition_codegen	lines-1,ours_missing		dec/prmb_005215A0.cpp
+0057BA70	119	9	arith_form_multi	lines-3,ours_missing		dec/prmb_0057BA70.cpp
+00743460	123	7	condition_codegen	lines-5,ours_missing		dec/prmb_00743460.cpp
+006FD070	124	12	condition_codegen	ours_equal_n,stlhint	med:std::list<cSC4ResidentialSimulator::tOrd	dec/prmb_006FD070.cpp
+005304B0	127	13	arith_form_multi	lines-5,ours_missing		dec/prmb_005304B0.cpp
+005FE9E0	131	9	arith_form_multi	lines-3,ours_missing		dec/prmb_005FE9E0.c
+00600170	135	13	condition_codegen	lines+3,ours_extra,stlhint	low:std::map<cRZString,long,G1519Less_006001	dec/co_00600170_1.cpp
+0086B490	135	15	condition_codegen	lines+3,ours_extra		dec/prmb_0086B490.cpp
+00707F20	140	12	condition_codegen	lines-4,ours_missing,stlhint	low:std::sort	dec/prmb_00707F20.cpp
+0075F340	141	13	condition_codegen	lines+5,ours_extra		dec/prmb_0075F340.cpp
+00867E50	141	13	arith_form_multi	lines-3,ours_missing		dec/prmb_00867E50.cpp
+00440220	144	12	condition_codegen	lines+2,ours_extra		dec/prmb_00440220.cpp
+0047AA50	145	11	arith_form_multi	lines-1,ours_missing		dec/gm321_0047AA50.cpp
+006FCD70	148	10	condition_codegen	lines+2,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_006FCD70.cpp
+006B15F0	153	10	condition_codegen	lines-2,ours_missing		dec/gm1606_006B15F0.cpp
+00508D70	155	13	condition_codegen	lines-5,ours_missing		dec/if_00508D70_0.cpp
+00726360	158	17	condition_codegen	lines-3,ours_missing,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/prmb_00726360.cpp
+007E96E0	158	10	condition_codegen	ours_equal_n,stlhint,regdriven	low:std::vector<cISC4ViewInputControl*>{mac}	dec/gm195_007E96E0.cpp
+005058A0	159	13	condition_codegen	lines-3,ours_missing		dec/prmb_005058A0.cpp
+0051BD50	159	16	condition_codegen	lines-2,ours_missing,stlhint	med:std::list<cISC4Automaton*>{mac}	dec/prmb_0051BD50.cpp
+00489AA0	160	13	condition_codegen	lines+1,ours_extra,stlhint	med:std::find @004696C0	dec/prmb_00489AA0.cpp
+00758B10	167	8	condition_codegen	lines+4,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_00758B10.cpp
+0079A940	167	8	condition_codegen	lines+2,ours_extra		dec/if_0079A940_0.cpp
+006677B0	170	20	condition_codegen	ours_equal_n,jumptarget		dec/prmb_006677B0.cpp
+006A8F40	171	17	arith_form_multi	lines-1,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_006A8F40.cpp
+006BAE30	171	9	condition_codegen	lines-1,ours_missing		dec/if_006BAE30_0.cpp
+006F1450	172	17	arith_form_multi	lines-3,ours_missing,stlhint	med:algorithm @00477E20; inlined allocate (R	dec/gm1058_006F1450.cpp
+00692E80	173	16	condition_codegen	ours_equal_n,jumptarget,stlhint	med:std::string{callee,fake-names}	dec/prmb_00692E80.c
+0051BAB0	174	13	condition_codegen	lines-1,ours_missing		dec/prmb_0051BAB0.cpp
+00600200	174	20	arith_form_multi	ours_equal_n,jumptarget		dec/prmb_00600200.cpp
+00663AC0	174	11	condition_codegen	lines+3,ours_extra,stlhint	med:std::string{callee,fake-names}	dec/gm1297_00663AC0.cpp
+0053DEB0	177	16	condition_codegen	lines+2,ours_extra		dec/prmb_0053DEB0.cpp
+005260C0	182	7	condition_codegen	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1208_005260C0.cpp
+00474F70	183	9	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_00474F70.cpp
+00475030	183	9	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_00475030.cpp
+00514FC0	185	16	condition_codegen	lines-2,ours_missing		dec/lf_00514FC0_0.cpp
+005DADE0	186	16	condition_codegen	lines+2,ours_extra,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/if_005DADE0_0.cpp
+00601930	186	7	condition_codegen	lines+3,ours_extra,stlhint	med:std::map<cRZString,long,G1519Less_006001	dec/prmb_00601930.cpp
+0086DB40	186	19	arith_form_multi	lines-1,ours_missing		dec/prmb_0086DB40.cpp
+005500D0	191	10	condition_codegen	lines-2,ours_missing		dec/prmb_005500D0.cpp
+00568C10	193	7	condition_codegen	lines-3,ours_missing		dec/gm1204_00568C10.cpp
+006683B0	195	7	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1680_006683B0.cpp
+007B67A0	196	21	condition_codegen	lines+3,ours_extra		dec/if_007B67A0_0.cpp
+0072A820	197	18	arith_form_multi	lines-4,ours_missing		dec/prmb_0072A820.cpp
+00679E50	199	21	arith_form_multi	lines+3,ours_extra,stlhint	med:std::vector<cRZString>{mac}	dec/prmb_00679E50.cpp
+00846430	202	19	arith_form_multi	lines+3,ours_extra		dec/prmb_00846430.cpp
+004CA2C0	206	14	condition_codegen	ours_equal_n,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm416_004CA2C0.cpp
+004CA390	206	14	condition_codegen	ours_equal_n,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm416_004CA390.cpp
+00430B60	207	16	condition_codegen	lines-2,ours_missing,stlhint	low:std::vector<cSC4MySimBalloonWinProc::cIc	dec/prmb_00430B60.cpp
+006817E0	209	16	arith_form_multi	lines-4,ours_missing,stlhint	med:std::map<cRZString_00680CC0,H270_00680CC	dec/prmb_006817E0.cpp
+00611890	214	16	condition_codegen	ours_equal_n,jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm9998_00611890.cpp
+005FFD80	217	27	condition_codegen	lines+3,ours_extra,stlhint	med:std::vector<long_long>{mac}	dec/prmb_005FFD80.cpp
+0068D030	220	20	arith_form_multi	lines-4,ours_missing,stlhint	med:std::list<cSC4AuraSimulator::tHotspot>{m	dec/if_0068D030_1.cpp
+0050E3F0	221	7	condition_codegen	lines-7,ours_missing		dec/gm1192_0050E3F0.cpp
+005906C0	222	24	arith_form_multi	ours_equal_n,jumptarget		dec/prmb_005906C0.cpp
+005BD260	224	25	condition_codegen	lines-3,ours_missing		dec/prmb_005BD260.cpp
+007E8E40	226	21	condition_codegen	lines-1,ours_missing		dec/gm1387_007E8E40.cpp
+0079F9A0	227	20	condition_codegen	lines+6,ours_extra		dec/prmb_0079F9A0.cpp
+006E1A00	229	20	condition_codegen	lines-4,ours_missing		dec/prmb_006E1A00.cpp
+007E7130	229	10	condition_codegen	ours_equal_n,jumptarget		dec/gm1664_007E7130.cpp
+005BFD70	231	23	condition_codegen	lines-3,ours_missing		dec/prmb_005BFD70.cpp
+004BD4B0	233	14	condition_codegen	ours_equal_n,jumptarget		dec/prmb_004BD4B0.cpp
+007B6D90	233	11	arith_form_multi	lines-3,ours_missing,stlhint	low:std::vector<cRZSize>{mac}	dec/prmb_007B6D90.cpp
+007103B0	234	12	condition_codegen	lines+2,ours_extra		dec/gm1669_007103B0.cpp
+00442340	235	15	arith_form_multi	lines+1,ours_extra		dec/prmb_00442340.cpp
+006384E0	236	19	arith_form_multi	lines-3,ours_missing		dec/prmb_006384E0.cpp
+00578FC0	237	23	condition_codegen	lines-3,ours_missing		dec/prmb_00578FC0.cpp
+00529ED0	241	22	condition_codegen	lines+2,framesz-4,ours_extra,stlhint	low:std::list<cSC4CitySituationManager::tSit	dec/gm318_00529ED0.cpp
+004B9EF0	248	15	arith_form_multi	lines+3,ours_extra		dec/co_004B9EF0_1.cpp
+0070FB70	255	11	arith_form_multi	lines-5,ours_missing		dec/gm1666_0070FB70.cpp
+005843B0	257	19	condition_codegen	lines-3,ours_missing,stlhint	med:std::vector<unsigned long>{mac}	dec/gm1322_005843B0.cpp
+00544300	263	23	arith_form_multi	lines-5,framesz-8,ours_missing		dec/gm915_00544300.cpp
+005997B0	264	22	arith_form_multi	lines+4,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1323_005997B0.cpp
+00734FE0	264	21	arith_form_multi	lines-1,framesz-8,ours_missing		dec/prmb_00734FE0.cpp
+0069F600	267	16	condition_codegen	lines+2,ours_extra,stlhint	low:std::vector<cSC4CrimeSimulator::tCrimeEv	dec/fs_0069F600_1.cpp
+00705E90	269	20	condition_codegen	lines+4,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/if_00705E90_0.cpp
+00745800	275	18	condition_codegen	lines-4,ours_missing,regdriven		dec/prmb_00745800.cpp
+0046ACE0	279	16	condition_codegen	ours_equal_n,jumptarget		dec/prmb_0046ACE0.cpp
+0062ECD0	280	22	condition_codegen	ours_equal_n,jumptarget		dec/prmb_0062ECD0.cpp
+006BFD20	281	15	condition_codegen	lines+3,ours_extra		dec/prmb_006BFD20.cpp
+00516410	282	15	condition_codegen	lines-7,ours_missing		dec/if_00516410_1.cpp
+00671AE0	282	26	condition_codegen	lines-4,ours_missing,stlhint	med:std::map<unsigned char,cRZString_0067047	dec/if_00671AE0_0.cpp
+004081D0	283	9	condition_codegen	lines+1,ours_extra,stlhint	med:length/range check throw (allocate n>max	dec/gm1192_004081D0.cpp
+005329B0	285	31	arith_form_multi	lines+1,ours_extra		dec/prmb_005329B0.cpp
+008101B0	286	16	condition_codegen	lines-6,ours_missing		dec/vc2_008101B0.cpp
+004D7820	289	28	condition_codegen	ours_equal_n,jumptarget		dec/gr_004D7820.cpp
+00581D80	289	15	condition_codegen	lines-3,ours_missing,stlhint	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/prmb_00581D80.cpp
+00735120	290	26	arith_form_multi	ours_equal_n,jumptarget,regdriven		dec/prmb_00735120.cpp
+0075BBE0	292	19	arith_form_multi	lines-3,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1355_0075BBE0.cpp
+0082E8A0	293	18	condition_codegen	lines-2,ours_missing,stlhint,regdriven	low:std::vector<unsigned long>{mac}	dec/if_0082E8A0_0.cpp
+00545500	297	20	arith_form_multi	lines-4,framesz-8,ours_missing,stlhint	med:std::list<cSC4TrafficAutomataManager::La	dec/prmb_00545500.cpp
+005C4C80	298	20	condition_codegen	ours_equal_n,jumptarget		dec/prmb_005C4C80.cpp
+008027D0	299	17	arith_form_multi	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_008027D0.cpp
+0055DBE0	304	20	condition_codegen	lines+2,ours_extra		dec/if_0055DBE0_0.cpp
+004EABF0	305	29	condition_codegen	lines+1,ours_extra,stlhint	low:std::list<long>{member,fake-names}	dec/prmb_004EABF0.cpp
+0057B500	306	26	condition_codegen	lines-6,ours_missing		dec/prmb_0057B500.cpp
+005E10B0	306	27	condition_codegen	lines+1,ours_extra		dec/prmb_005E10B0.cpp
+0069FB00	306	30	arith_form_multi	lines+6,ours_extra,stlhint	low:std::vector<std::vector<float>>{mac} | s	dec/prmb_0069FB00.cpp
+007AE3D0	309	35	arith_form_multi	lines-1,ours_missing		dec/prmb_007AE3D0.cpp
+0044C170	310	12	arith_form_multi	lines-2,ours_missing,eh		dec/prmb_0044C170.cpp
+00809CD0	311	31	condition_codegen	lines-1,ours_missing,stlhint,regdriven	med:std::list<long>{member,fake-names}	dec/prmb_00809CD0.cpp
+0081F4A0	313	23	arith_form_multi	lines-7,ours_missing		dec/prmb_0081F4A0.cpp
+004B3B40	314	26	arith_form_multi	lines-4,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_004B3B40.cpp
+0042E500	315	8	condition_codegen	lines-2,ours_missing		dec/gm1201_0042E500.cpp
+006AE240	316	18	arith_form_multi	ours_equal_n,jumptarget		dec/prmb_006AE240.cpp
+004F10C0	319	21	condition_codegen	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_004F10C0.cpp
+006AFDA0	320	27	condition_codegen	lines-1,ours_missing		dec/prmb_006AFDA0.cpp
+0047C510	322	17	condition_codegen	lines-3,ours_missing		dec/gm1534_0047C510.cpp
+007E6A00	327	21	condition_codegen	lines+5,ours_extra,stlhint	low:std::vector<cISC4ViewInputControl*>{mac}	dec/prmb_007E6A00.cpp
+006EAA60	329	22	condition_codegen	lines-2,ours_missing,stlhint	med:std::vector<cPortTypeConfig*>{mac} | std	dec/if_006EAA60_0.cpp
+007388C0	329	29	condition_codegen	lines-5,ours_missing,stlhint	low:std::vector<cSTEOverlayManager::cDecal>{	dec/prmb_007388C0.cpp
+008691B0	330	17	arith_form_multi	lines+1,ours_extra		dec/prmb_008691B0.cpp
+004546B0	332	30	condition_codegen	ours_equal_n,jumptarget		dec/prmb_004546B0.cpp
+004CAAE0	332	10	condition_codegen	ours_equal_n		dec/mb_004CAAE0_m.cpp
+007BCA60	333	29	condition_codegen	lines+3,ours_extra,stlhint	low:std::list<cRZString>{mac}	dec/if_007BCA60_1.cpp
+007E59B0	333	11	condition_codegen	lines-1,ours_missing		dec/prmb_007E59B0.cpp
+007C2960	342	15	condition_codegen	lines-1,ours_missing		dec/prmb_007C2960.cpp
+005C05E0	343	13	condition_codegen	lines-5,ours_missing		dec/prmb_005C05E0.cpp
+00714940	344	24	condition_codegen	lines+2,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00714940.cpp
+0080F1E0	349	25	arith_form_multi	lines-1,ours_missing		dec/prmb_0080F1E0.cpp
+0080F600	349	25	arith_form_multi	lines-1,ours_missing		dec/prmb_0080F600.cpp
+007440C0	351	26	condition_codegen	lines-4,ours_missing,stlhint	low:std::vector<cSTESurfaceWater::tWaterInfo	dec/gm1442_007440C0.cpp
+007CD540	352	18	condition_codegen	lines-2,ours_missing		dec/prmb_007CD540.cpp
+006F7E80	354	22	condition_codegen	ours_equal_n		dec/gm1486_006F7E80.cpp
+006BA900	358	38	condition_codegen	lines+6,framesz+8,ours_extra		dec/prmb_006BA900.cpp
+007C27A0	358	8	condition_codegen	ours_equal_n		dec/gm1656_007C27A0.cpp
+007D07E0	358	34	arith_form_multi	lines-8,framesz+8,ours_missing,stlhint	med:uninitialized copy/fill/destroy @007CF6F	dec/prmb_007D07E0.cpp
+0048F090	360	35	arith_form_multi	lines+7,ours_extra		dec/prmb_0048F090.cpp
+005F73A0	361	23	condition_codegen	lines-3,ours_missing,stlhint	low:std::vector<cRZAutoRefCount<cISC4GlyphTe	dec/prmb_005F73A0.cpp
+0072FCA0	362	27	condition_codegen	lines+1,ours_extra		dec/prmb_0072FCA0.cpp
+0051ECA0	363	14	condition_codegen	lines-4,ours_missing,stlhint	med:std::list<cGZPersistResourceKey>{mac} | 	dec/prmb_0051ECA0.cpp
+0074A220	365	24	condition_codegen	ours_equal_n,jumptarget		dec/lf_0074A220_3.cpp
+0055F640	368	30	arith_form_multi	lines+4,ours_extra		dec/prmb_0055F640.cpp
+004E94E0	374	28	arith_form_multi	ours_equal_n,jumptarget,stlhint,regdriven	low:std::list<long>{member,fake-names}	dec/if_004E94E0_0.cpp
+0078CDB0	379	25	condition_codegen	lines-1,ours_missing,stlhint	low:std::vector<cGZPersistResourceKey>{mac}	dec/if_0078CDB0_1.cpp
+0044AA50	385	19	arith_form_multi	lines+1,ours_extra,stlhint	med:algorithm @006D6880; inlined allocate (R	dec/prmb_0044AA50.cpp
+006B91D0	385	26	condition_codegen	lines-2,ours_missing		dec/prmb_006B91D0.cpp
+0069E010	387	35	condition_codegen	lines-1,ours_missing,stlhint	med:std::list<cISC4Occupant*,cGZAllocatorSer	dec/if_0069E010_1.cpp
+0054FC30	388	15	condition_codegen	lines-1,ours_missing,stlhint	med:std::deque<cSC4TrafficAutomaton::tLookah	dec/prmb_0054FC30.cpp
+0049ECF0	389	28	condition_codegen	ours_equal_n,jumptarget,regdriven		dec/prmb_0049ECF0.cpp
+004EFCC0	389	12	condition_codegen	lines-4,ours_missing,stlhint	med:std::list<cIGZWin*>{mac}	dec/gm1667_004EFCC0.cpp
+00669640	389	24	condition_codegen	lines-4,ours_missing		dec/prmb_00669640.cpp
+007F06B0	389	26	condition_codegen	lines-4,ours_missing,stlhint	med:std::multimap<int,cISC4CatalogItem*>{mac	dec/prmb_007F06B0.cpp
+0070DBA0	392	13	condition_codegen	lines+3,ours_extra		dec/prmb_0070DBA0.cpp
+00865380	395	34	condition_codegen	lines-2,ours_missing		dec/prmb_00865380.cpp
+00613450	396	32	condition_codegen	lines-2,ours_missing,stlhint	low:std::vector<cISC4Occupant*>{mac} | std::	dec/prmb_00613450.cpp
+00427120	397	39	condition_codegen	lines-3,framesz-52,ours_missing		dec/prmb_00427120.cpp
+0051C140	397	21	arith_form_multi	lines-3,framesz-20,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0051C140.cpp
+0079AA70	399	9	condition_codegen	lines-5,ours_missing,stlhint	low:std::vector<cISC4CatalogItem*>{mac}	dec/gm1660_0079AA70.cpp
+006C4630	400	21	condition_codegen	lines-9,ours_missing,stlhint	low:std::deque<cISC4BuildingOccupant*>{membe	dec/if_006C4630_0.cpp
+0058E580	402	19	condition_codegen	lines-3,ours_missing,stlhint	low:std::vector<int>{mac} | std::vector<cRZA	dec/if_0058E580_1.cpp
+00688370	402	34	condition_codegen	ours_equal_n,jumptarget,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_00688370.cpp
+004B4710	404	27	arith_form_multi	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_004B4710.cpp
+004A9580	405	38	condition_codegen	lines+2,ours_extra,stlhint	med:std::vector<Ent_4A8_004A8DF0>{callee,va-	dec/prmb_004A9580.cpp
+00750600	406	18	condition_codegen	lines-8,ours_missing		dec/prmb_00750600.cpp
+006457E0	409	20	arith_form_multi	lines+4,ours_extra,stlhint	low:std::vector<SC4Point<unsigned int>>{mac}	dec/prmb_006457E0.cpp
+00480170	411	32	condition_codegen	lines-4,ours_missing,stlhint	med:std::vector<cSC4LotConfigurationObject>{	dec/prmb_00480170.cpp
+004D8830	414	16	condition_codegen	lines+2,ours_extra,regdriven		dec/gm1607_004D8830.cpp
+005096B0	418	29	condition_codegen	lines+1,ours_extra		dec/if_005096B0_0.cpp
+006C4A20	419	19	arith_form_multi	lines-3,framesz+4,ours_missing		dec/prmb_006C4A20.cpp
+00658040	421	25	condition_codegen	lines+1,ours_extra,stlhint	low:std::hash_set<unsigned int>{mac}	dec/prmb_00658040.cpp
+0079F7F0	423	45	condition_codegen	lines+3,ours_extra,stlhint	med:std::find @004696C0	dec/gm1213_0079F7F0.cpp
+00797530	424	35	arith_form_multi	lines-5,ours_missing		dec/prmb_00797530.cpp
+008683B0	424	21	arith_form_multi	lines-3,ours_missing		dec/gm1501_008683B0.cpp
+007BF820	426	21	condition_codegen	lines-1,ours_missing,regdriven		dec/prmb_007BF820.cpp
+007CAE00	427	20	condition_codegen	lines-2,ours_missing,stlhint	med:std::list<cSC43DRender::DirtyRectangleQu	dec/prmb_007CAE00.cpp
+00439C90	433	20	condition_codegen	lines-2,ours_missing		dec/prmb_00439C90.cpp
+004B4120	433	23	condition_codegen	lines+1,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/if_004B4120_0.cpp
+006AF380	433	25	condition_codegen	lines+3,ours_extra,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/prmb_006AF380.cpp
+00740FC0	434	39	condition_codegen	lines-7,ours_missing		dec/prmb_00740FC0.cpp
+00461CF0	436	42	condition_codegen	lines+4,ours_extra,stlhint	med:std::vector<f155E0>{callee,fake-names}	dec/gm1628_00461CF0.cpp
+00462460	436	42	condition_codegen	lines+4,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00462460.cpp
+00463580	436	42	condition_codegen	lines+4,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00463580.cpp
+00821A40	439	25	arith_form_multi	lines+1,ours_extra,stlhint	med:algorithm @006D6880; inlined allocate (R	dec/if_00821A40_1.cpp
+005110A0	448	20	condition_codegen	ours_equal_n,jumptarget,stlhint	low:std::map<unsigned long,std::vector<unsig	dec/co_005110A0_1.cpp
+004FA2F0	453	35	condition_codegen	lines-7,ours_missing		dec/prmb_004FA2F0.cpp
+00517B70	460	34	condition_codegen	lines+2,ours_extra,stlhint	med:std::list<cISC4AutomataController*>{mac}	dec/prmb_00517B70.cpp
+007C1670	470	35	arith_form_multi	lines-1,ours_missing		dec/prmb_007C1670.cpp
+006D1FC0	472	14	condition_codegen	lines-4,ours_missing		dec/mb_006D1FC0_m.cpp
+006D6510	475	38	condition_codegen	lines+2,ours_extra,regdriven		dec/gm1608_006D6510.cpp
+0066BB50	477	35	arith_form_multi	lines+1,ours_extra,stlhint	med:std::map<short,float>{member,fake-names}	dec/if_0066BB50_0.cpp
+004C3120	479	32	condition_codegen	lines-2,framesz-4,ours_missing		dec/lf_004C3120_2.cpp
+0063AF40	481	43	condition_codegen	lines-5,ours_missing		dec/if_0063AF40_0.cpp
+005BCE80	491	19	condition_codegen	lines-1,ours_missing,regdriven		dec/gm1500_005BCE80.cpp
+0072FAB0	491	8	condition_codegen	lines-4,ours_missing		dec/prmb_0072FAB0.cpp
+0069DE20	492	16	condition_codegen	ours_equal_n,jumptarget,stlhint	low:std::list<cISC4Occupant*,cGZAllocatorSer	dec/gm1490_0069DE20.cpp
+0071DC90	496	29	condition_codegen	lines-3,ours_missing		dec/if_0071DC90_2.cpp
+00704C00	501	22	condition_codegen	lines-2,ours_missing,regdriven		dec/prmb_00704C00.cpp
+00704120	503	25	arith_form_multi	lines-7,ours_missing,stlhint	med:std::vector<float>{mac} | std::set<cSC4S	dec/prmb_00704120.cpp
+00711610	512	46	arith_form_multi	lines+2,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_00711610.cpp
+007CD330	519	49	condition_codegen	lines-3,ours_missing		dec/prmb_007CD330.cpp
+007D6320	531	19	arith_form_multi	lines-7,ours_missing,stlhint	low:std::vector<SC4DrawContext::cStageInfo>{	dec/prmb_007D6320.cpp
+007A0B30	542	37	condition_codegen	lines+1,ours_extra,stlhint	med:inlined _M_insert (insert / operator[]) 	dec/gm1623_007A0B30.cpp
+007CDE60	544	18	condition_codegen	lines-4,ours_missing		dec/prmb_007CDE60.cpp
+006DCEE0	547	32	condition_codegen	lines-4,ours_missing,regdriven		dec/prmb_006DCEE0.cpp
+007D2D20	553	9	arith_form_multi	lines-1,ours_missing		dec/gm1652_007D2D20.cpp
+0056D0E0	556	30	condition_codegen	lines-8,ours_missing		dec/prmb_0056D0E0.cpp
+006AF150	556	34	condition_codegen	lines-2,ours_missing,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/prmb_006AF150.cpp
+00484E10	557	32	arith_form_multi	lines-12,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1596_00484E10.cpp
+00646AC0	561	48	condition_codegen	lines-10,ours_missing,stlhint	low:std::vector<SC4Point<unsigned int>>{mac}	dec/if_00646AC0_0.cpp
+008698D0	562	21	condition_codegen	lines+1,ours_extra		dec/prmb_008698D0.cpp
+0082F5D0	563	38	condition_codegen	lines-8,ours_missing		dec/prmb_0082F5D0.cpp
+007721A0	580	17	condition_codegen	lines+1,ours_extra		dec/prmb_007721A0.cpp
+00422770	584	21	condition_codegen	lines-3,ours_missing		dec/lw_00422770_0.cpp
+004E84D0	584	30	condition_codegen	lines-4,ours_missing,stlhint	low:std::list<long>{member,fake-names}	dec/prmb_004E84D0.cpp
+006608C0	587	37	condition_codegen	lines-9,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_006608C0_0.cpp
+0052B200	588	51	condition_codegen	lines-9,ours_missing,stlhint	med:std::vector<unsigned long>{mac}	dec/if_0052B200_0.cpp
+007947D0	592	18	condition_codegen	lines-4,ours_missing		dec/mb_007947D0_m.cpp
+007A8BD0	596	29	arith_form_multi	lines-1,ours_missing		dec/gm766_007A8BD0.cpp
+006EBD00	598	52	condition_codegen	lines-2,ours_missing		dec/if_006EBD00_1.cpp
+004EE300	603	17	arith_form_multi	lines+13,ours_extra		dec/mb_004EE300_m.cpp
+00678D80	603	19	condition_codegen	lines+3,ours_extra		dec/gm1623_00678D80.cpp
+0047ED90	605	37	condition_codegen	lines+1,ours_extra,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/prmb_0047ED90.cpp
+006B9EA0	608	52	condition_codegen	ours_equal_n,jumptarget		dec/fs_006B9EA0_1.cpp
+004DC460	611	26	condition_codegen	lines-2,framesz+4,ours_missing		dec/if_004DC460_0.cpp
+00624210	612	24	condition_codegen	lines-8,ours_missing		dec/prmb_00624210.cpp
+0078DD80	613	63	condition_codegen	lines-3,ours_missing,regdriven		dec/gm1117_0078DD80.cpp
+005C7F40	618	55	condition_codegen	lines+7,ours_extra,stlhint	med:std::map<unsigned long,cGZMiscCommandSys	dec/prmb_005C7F40.cpp
+0078E2F0	619	63	condition_codegen	lines-1,framesz+352,ours_missing,regdriven		dec/prmb_0078E2F0.cpp
+0047BE20	623	39	condition_codegen	lines-9,ours_missing		dec/prmb_0047BE20.cpp
+0056E340	626	18	condition_codegen	lines-14,ours_missing		dec/mb_0056E340_m.cpp
+005E3070	630	59	condition_codegen	lines-3,ours_missing		dec/prmb_005E3070.cpp
+006CABB0	634	26	condition_codegen	ours_equal_n,jumptarget,stlhint,regdriven	low:std::deque<cISC4BuildingOccupant*>{membe	dec/if_006CABB0_1.cpp
+007E9460	636	26	condition_codegen	lines-6,ours_missing,stlhint	low:std::vector<cISC4ViewInputControl*>{mac}	dec/prmb_007E9460.cpp
+00553080	639	14	condition_codegen	ours_equal_n,jumptarget,stlhint	med:std::vector<cISC4NetworkOccupant*>{mac}	dec/prmb_00553080.cpp
+0059FA50	639	26	condition_codegen	lines-4,ours_missing,stlhint	med:std::map<K_FDB0,int>{callee,fake-names}	dec/prmb_0059FA50.cpp
+0080A910	639	44	condition_codegen	lines-6,ours_missing		dec/prmb_0080A910.cpp
+006F1F30	641	36	condition_codegen	lines-4,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1386_006F1F30.cpp
+00411570	646	56	condition_codegen	lines-6,ours_missing,stlhint	low:std::vector<cSC4Advisor::cAdviceInfo>{ma	dec/if_00411570_0.cpp
+0072C370	653	54	condition_codegen	lines+8,ours_extra		dec/gm1623_0072C370.cpp
+005E0200	662	46	condition_codegen	lines-4,ours_missing,stlhint	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/prmb_005E0200.cpp
+0061A190	663	64	arith_form_multi	lines-16,ours_missing,stlhint	low:std::vector<cSC4NetworkOccupant::tAddOnP	dec/prmb_0061A190.cpp
+007C7070	664	26	condition_codegen	lines-4,ours_missing		dec/prmb_007C7070.cpp
+004FCFE0	666	33	arith_form_multi	lines-7,ours_missing		dec/prmb_004FCFE0.cpp
+006CAFC0	669	20	condition_codegen	lines+2,ours_extra,stlhint	low:std::deque<cISC4BuildingOccupant*>{membe	dec/prmb_006CAFC0.cpp
+004205D0	672	65	condition_codegen	lines-1,ours_missing		dec/prmb_004205D0.cpp
+00637EB0	676	61	condition_codegen	lines+3,ours_extra,regdriven		dec/prmb_00637EB0.cpp
+004ED3F0	678	24	condition_codegen	lines-6,ours_missing		dec/lw_004ED3F0_0.cpp
+00602290	686	51	condition_codegen	lines-13,ours_missing,regdriven		dec/prmb_00602290.cpp
+00800860	698	26	condition_codegen	ours_equal_n,jumptarget		dec/if_00800860_2.cpp
+006632B0	700	52	condition_codegen	ours_equal_n,jumptarget,stlhint	med:std::set<unsigned int,L<1>>{callee,fake-	dec/prmb_006632B0.cpp
+006819E0	700	52	condition_codegen	ours_equal_n,jumptarget		dec/prmb_006819E0.cpp
+0056D9A0	702	40	condition_codegen	lines-6,ours_missing,stlhint	med:std::vector<cSC4Watercraft::TravelPoint>	dec/prmb_0056D9A0.cpp
+00725E80	705	18	arith_form_multi	lines-8,ours_missing,stlhint	low:std::vector<cRZRect>{mac}	dec/prmb_00725E80.cpp
+004DC7A0	710	55	condition_codegen	lines-9,ours_missing		dec/if_004DC7A0_0.cpp
+006AF540	713	20	condition_codegen	lines-8,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/co_006AF540_1.cpp
+004929F0	718	15	condition_codegen	lines+1,ours_extra,stlhint	low:std::vector<cSC4ModelMaker::DeferredOccu	dec/prmb_004929F0.cpp
+0049EF60	722	29	arith_form_multi	lines-3,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_0049EF60.cpp
+006027C0	726	50	condition_codegen	lines-2,ours_missing,stlhint	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/prmb_006027C0.cpp
+007467F0	727	38	condition_codegen	lines-2,ours_missing,stlhint	low:std::vector<cSTESurfaceWater::tWaterInfo	dec/gm1465_007467F0.cpp
+004251A0	740	65	arith_form_multi	lines-13,ours_missing		dec/prmb_004251A0.cpp
+0040E4D0	753	32	condition_codegen	lines+2,ours_extra		dec/if_0040E4D0_3.cpp
+004E5370	760	53	condition_codegen	lines+1,ours_extra,stlhint,regdriven	low:std::vector<cISC4AmbienceFilter*>{mac} |	dec/prmb_004E5370.cpp
+0066AB50	762	16	condition_codegen	ours_equal_n,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0066AB50.cpp
+004A1A20	763	41	arith_form_multi	lines-11,ours_missing,stlhint	med:std::vector<Node_647C_00647CC0*>{callee,	dec/prmb_004A1A20.cpp
+00611530	774	42	condition_codegen	lines+2,ours_extra,stlhint,regdriven	low:std::vector<unsigned long>{member,fake-n	dec/gm1477_00611530.cpp
+0042CCF0	775	55	arith_form_multi	lines-17,ours_missing		dec/prmb_0042CCF0.cpp
+0073EBF0	783	46	condition_codegen	lines+2,ours_extra		dec/if_0073EBF0_0.cpp
+006A8C20	789	23	condition_codegen	lines-7,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_006A8C20.cpp
+006C4BD0	792	19	condition_codegen	lines-1,ours_missing,stlhint	low:std::deque<cISC4BuildingOccupant*>{membe	dec/lw_006C4BD0_1.cpp
+005CD250	797	31	arith_form_multi	lines-5,ours_missing,stlhint	low:std::list<cISC4PropOccupant*>{mac} | std	dec/prmb_005CD250.cpp
+00485D60	799	50	arith_form_multi	lines+4,ours_extra,stlhint	med:std::vector<unsigned long>{mac}	dec/if_00485D60_2.cpp
+00563D40	800	8	arith_form_multi	lines-4,ours_missing		dec/if_00563D40_0.cpp
+00498270	805	77	arith_form_multi	lines-3,ours_missing,stlhint,regdriven	med:std::list<cRZString>{mac}	dec/prmb_00498270.cpp
+006C9C80	806	49	arith_form_multi	lines-7,ours_missing		dec/if_006C9C80_0.cpp
+005AF060	814	50	condition_codegen	lines-6,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/if_005AF060_1.cpp
+0071D920	814	30	condition_codegen	ours_equal_n,jumptarget,stlhint,regdriven	med:std::list<cSC4TripData>{mac}	dec/prmb_0071D920.cpp
+005F12D0	828	50	condition_codegen	lines-4,ours_missing,regdriven		dec/gm1429_005F12D0.cpp
+004BCEE0	839	48	condition_codegen	lines-14,framesz-16,ours_missing		dec/if_004BCEE0_1.cpp
+006EA3F0	842	46	arith_form_multi	lines-2,ours_missing,stlhint	low:std::vector<cPortGrowthRule>{mac} | std:	dec/prmb_006EA3F0.cpp
+0074F4A0	854	17	condition_codegen	lines-3,ours_missing,stlhint	med:std::vector<float>{mac} | std::vector<cS	dec/gm1126_0074F4A0.cpp
+005E48F0	859	65	condition_codegen	lines+1,ours_extra,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/if_005E48F0_2.cpp
+0052E300	870	23	arith_form_multi	lines-13,ours_missing,stlhint	low:std::vector<cRZAutoRefCount<cISC4Automat	dec/prmb_0052E300.cpp
+004EBF40	878	21	condition_codegen	lines+3,ours_extra		dec/prmb_004EBF40.cpp
+00715940	879	84	condition_codegen	lines+6,ours_extra,stlhint	med:std::vector<cS3DVector3_00548F10>{callee	dec/prmb_00715940.cpp
+00697800	892	72	condition_codegen	lines+4,ours_extra		dec/prmb_00697800.cpp
+006DB620	892	58	condition_codegen	lines-14,ours_missing,stlhint	med:std::list<cSC4PlumbingSimulator::WaterPr	dec/prmb_006DB620.cpp
+00752E80	906	16	condition_codegen	lines+4,ours_extra		dec/gm1630_00752E80.cpp
+00753210	906	16	condition_codegen	lines+4,ours_extra		dec/gm1630_00753210.cpp
+007FF580	935	47	condition_codegen	lines-1,ours_missing		dec/prmb_007FF580.cpp
+005D0CE0	937	19	condition_codegen	lines-1,ours_missing,stlhint	med:std::vector<std::vector<cS3DTextureBindi	dec/co_005D0CE0_1.cpp
+00490C70	965	78	arith_form_multi	framesz-20,ours_equal_n,jumptarget,stlhint,regdriven	med:std::vector<unsigned long>{mac} | std::v	dec/prmb_00490C70.cpp
+006BCFC0	973	25	condition_codegen	lines-1,ours_missing		dec/prmb_006BCFC0.cpp
+005E4500	998	67	condition_codegen	lines+1,ours_extra,stlhint	low:std::vector<std::vector<short>>{mac} | s	dec/gm1560_005E4500.cpp
+006DBBC0	1015	57	condition_codegen	lines-9,ours_missing,stlhint	med:std::list<cSC4PlumbingSimulator::WaterPr	dec/prmb_006DBBC0.cpp
+00644710	1032	47	condition_codegen	lines+1,ours_extra,stlhint	med:std::hash_map<unsigned long,K63_Rule_006	dec/mb_00644710_m.cpp
+0071D020	1050	54	condition_codegen	lines-2,ours_missing,stlhint	med:std::list<cSC4TripData>{mac}	dec/prmb_0071D020.cpp
+0079CA90	1073	75	condition_codegen	lines+3,ours_extra,stlhint	med:length/range check throw (allocate n>max	dec/if_0079CA90_4.cpp
+00552000	1096	20	condition_codegen	lines+12,ours_extra,stlhint	med:std::list<cSC4TrafficAutomataManager::La	dec/gm1633_00552000.cpp
+0071C6C0	1106	88	condition_codegen	lines+8,ours_extra		dec/prmb_0071C6C0.cpp
+004CE440	1108	24	condition_codegen	lines-2,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1631_004CE440.cpp
+006E7B60	1128	79	condition_codegen	lines-7,ours_missing,stlhint	low:std::list<cRZAutoRefCount<cISC4NeighborD	dec/lf_006E7B60_0.cpp
+00746AD0	1130	55	condition_codegen	lines-1,ours_missing,stlhint	low:std::vector<cSTESurfaceWater::tWaterInfo	dec/prmb_00746AD0.cpp
+0071C250	1132	98	condition_codegen	lines-12,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_0071C250_4.cpp
+0045BD20	1143	51	arith_form_multi	lines-9,framesz-20,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0045BD20.cpp
+00654F00	1144	83	arith_form_multi	lines-3,framesz+8,ours_missing,stlhint	med:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/gm1415_00654F00.cpp
+0068DEC0	1145	64	condition_codegen	lines-4,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0068DEC0.cpp
+00608770	1195	79	arith_form_multi	lines-1,ours_missing,stlhint	med:std::vector<cSC4NetworkTool::tDraggedSte	dec/if_00608770_3.cpp
+00622B50	1231	84	condition_codegen	lines-12,ours_missing,stlhint	med:std::vector<E_1970>{callee,fake-names} |	dec/asb2_00622B50.cpp
+00415480	1240	103	arith_form_multi	lines-5,framesz-68,ours_missing,stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_00415480.cpp
+0073B3B0	1254	93	arith_form_multi	lines-3,ours_missing,stlhint	low:std::vector<cSC4PackedRenderState>{membe	dec/prmb_0073B3B0.cpp
+00868CA0	1271	96	condition_codegen	lines-14,ours_missing		dec/prmb_00868CA0.cpp
+00618B00	1331	32	condition_codegen	lines-2,ours_missing		dec/if_00618B00_1.cpp
+007B13C0	1331	86	condition_codegen	lines-8,ours_missing,stlhint	med:std::vector<cISC4Region::cLocation>{mac}	dec/prmb_007B13C0.cpp
+0064B010	1349	68	arith_form_multi	lines-6,framesz+4,ours_missing,stlhint,regdriven	low:std::vector<cSC4PowerPoleOccupant::tConn	dec/prmb_0064B010.cpp
+0045C5B0	1361	18	arith_form_multi	lines-2,ours_missing,stlhint	med:std::vector<char>{mac}	dec/prmb_0045C5B0.cpp
+007E8510	1395	34	arith_form_multi	lines-2,ours_missing		dec/if_007E8510_0.cpp
+00771B90	1540	12	condition_codegen	lines-2,ours_missing		dec/gm1630_00771B90.cpp
+007E9FA0	1550	43	arith_form_multi	lines-3,ours_missing		dec/prmb_007E9FA0.cpp
+007B0470	1650	132	condition_codegen	lines-6,ours_missing,stlhint	med:std::set<cIGZWin*>{mac}	dec/if_007B0470_0.cpp
+0043A0B0	1652	66	condition_codegen	lines-2,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0043A0B0.cpp
+004A7D10	1667	90	condition_codegen	lines-8,ours_missing		dec/prmb_004A7D10.cpp
+00595060	2007	81	arith_form_multi	lines+1,ours_extra,stlhint	med:std::hash_set<E6CC_006CCEF0*,H6CC_006CCE	dec/gm1407_00595060.cpp

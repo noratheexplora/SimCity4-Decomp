@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZThreadService/GZThreadService.cpp placed at their original addresses (tools/check.py)
+S ??_GcGZThreadService@@UAEPAXI@Z .text$009851DD
+S ??_7cGZThreadService@@6B@ .rdata$00ADA628
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

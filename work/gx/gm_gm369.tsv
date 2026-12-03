@@ -1,0 +1,20 @@
+00818CA0	115	dec/prmb_00818CA0.cpp	0.180	0.224	regalloc		src/game/_unsorted/GM38_005C2930_M.cpp
+00446C90	79	dec/prmb_00446C90.c	0.200	0.415	regalloc		src/game/_unsorted/GM38_005C2930_M.cpp
+006AC7C0	132	dec/gx_006A96C0_nm.c	0.188	0.558	regalloc	F0521	src/game/cSC4ProtectionSimulator/GM200_006F5620_M.cpp
+006DF820	132	dec/gx_006DB4A0_nm.c	0.252	0.558		F0521	src/game/cSC4ProtectionSimulator/GM200_006F5620_M.cpp
+0049DF80	36	dec/d26_0049C7C0_nm.cpp	0.189	0.500	regalloc	F0317	src/game/_unsorted/GM10_005DA520_M.cpp
+004DE4B0	36	dec/d26_004DC380_nm.cpp	0.189	0.500	regalloc	F0317	src/game/_unsorted/GM10_005DA520_M.cpp
+00423320	259	dec/gm267_00423320.cpp	0.194	0.728	regalloc		src/game/std/GM279_00615CB0_M.cpp
+00614F20	282	dec/vc2_00614F20.cpp	0.481	0.829			src/game/std/GM279_00615CB0_M.cpp
+004F0AC0	113	dec/vc4_004F0AC0.cpp	0.200	0.373	regalloc		src/game/cSC4VertexHtConstraintSatisfier/PRM_0065ECA0_M.cpp
+004F9AF0	151	dec/vc2_004F9AF0.cpp	0.259	0.426			src/game/cSC4VertexHtConstraintSatisfier/PRM_0065ECA0_M.cpp
+006F22A0	45	dec/vc4_006F22A0.cpp	0.200	0.289			src/game/std/GM123_007AE9B0_M.cpp
+00595000	84	dec/vc4_00595000.cpp	0.254	0.642			src/game/std/GM123_007AE9B0_M.cpp
+005F3870	67	dec/gx_005EFCC0_nm.c	0.200	0.200	regalloc	F0437	src/game/anonymous_namespace/M27_0059EB20.cpp
+00667D40	69	dec/gx_006663A0_nm.c	0.200	0.236	regalloc	F0437	src/game/std/SGLJitDeque.cpp
+007188A0	140	dec/prmb_007188A0.cpp	0.203	0.271	regalloc	F0384	src/game/cSC4EffectsCollection/GM176_00588A70_M.cpp
+005845D0	140	dec/prmb_005845D0.cpp	0.246	0.404	regalloc	F0384	src/game/cSC4EffectsCollection/GM176_00588A70_M.cpp
+004710A0	41	dec/gx_00471070_nm.c	0.209	0.488	regalloc	F0287	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+007E4C10	41	dec/d28_007E4730_nm.cpp	0.209	0.488	regalloc	F0287	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0049EF30	43	dec/d26_0049E1B0_nm.cpp	0.211	0.421			src/o1/cGZWin/GZWin.cpp
+006A9860	32	dec/gx_006A96C0_nm.c	0.278	0.722			src/o1/cGZWin/GZWin.cpp

@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cGZGraph/F140_rowsd.cpp placed at their original addresses (tools/check.py)
+S ?push_back@?$vector@UcElemD@@V?$allocator@UcElemD@@@_STL@@@_STL@@QAEXABUcElemD@@@Z .text$009BAC34
+S ?insert@?$vector@UcElemD@@V?$allocator@UcElemD@@@_STL@@@_STL@@QAEPAUcElemD@@PAU3@ABU3@@Z .text$009BB062
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAMPAM@Z
+R ??$__copy_backward_ptrs@PAUcElemD@@PAU1@@_STL@@YAPAUcElemD@@PAU1@00ABU__false_type@0@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_GcElemD@@QAEPAXI@Z
+R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z
+R ?insert@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAMPAMABM@Z
+R ?erase@?$vector@UcElemD@@V?$allocator@UcElemD@@@_STL@@@_STL@@QAEPAUcElemD@@PAU3@@Z
+R ?_M_insert_overflow@?$vector@UcElemD@@V?$allocator@UcElemD@@@_STL@@@_STL@@IAEXPAUcElemD@@ABU3@ABU__false_type@2@I_N@Z

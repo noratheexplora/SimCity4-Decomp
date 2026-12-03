@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM265_007EDE50_M.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@UE265_007EDE50@@V?$allocator@UE265_007EDE50@@@_STL@@@_STL@@QAEXXZ .text$007EDE50
+K ?clear@?$_List_base@UE265_007EDE50@@V?$allocator@UE265_007EDE50@@@_STL@@@_STL@@QAEXXZ
+R ??_7Y265_007EDE50@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z

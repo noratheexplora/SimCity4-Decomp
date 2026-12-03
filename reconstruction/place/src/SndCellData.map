@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cFreshCell/SndCellData.cpp placed at their original addresses (tools/check.py)
+S ??1cClass7DD9C9F2@@QAE@XZ .text$00945F24
+S ??0?$_List_base@UcBDDA72DDPos@@V?$allocator@UcBDDA72DDPos@@@_STL@@@_STL@@QAE@ABV?$allocator@UcBDDA72DDPos@@@1@@Z .text$009A88C4
+S ??_7cClass7DD9C9F2@@6B@ .rdata$00AD4908
+R ??0cIGZUnknown@@QAE@XZ
+R ??1?$_List_base@UcBDDA72DDPos@@V?$allocator@UcBDDA72DDPos@@@_STL@@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

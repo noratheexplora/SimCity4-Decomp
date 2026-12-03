@@ -1,0 +1,26 @@
+# COMDATs of src/o1/cGZMemRecord79/GZMemRecord79.cpp placed at their original addresses (tools/check.py)
+S ?GetFieldVoid@cGZMemRecord79@@W3AE_NPAXI@Z .text$0097CF9D
+S ?GetSize@cGZMemRecord79@@W3AEIXZ .text$0097CFA5
+S ?GetPosition@cGZMemRecord79@@W3AEIXZ .text$0097CFAD
+S ??_EcGZMemRecord79@@W3AEPAXI@Z .text$0097CFB5
+S ??_EcGZMemRecord79@@WBM@AEPAXI@Z .text$0097CFBD
+S ??_EcGZMemRecord79@@WCM@AEPAXI@Z .text$0097CFC5
+S ??_GcGZMemRecord79@@UAEPAXI@Z .text$0097D61A
+S ??_7cGZMemRecord79@@6BcRZIStreamBase@@@ .rdata$00AD94E8
+S ??_7cGZMemRecord79@@6BcRZOStreamBase@@@ .rdata$00AD9548
+S ??_7cGZMemRecord79@@6BcGZPersistDBRecordBase@@@ .rdata$00AD95A8
+S ??_7cGZMemRecord79@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD95E8
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@W3AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@W3AEIXZ
+R ?SetFieldVoid@cGZMemRecord79@@W3AE_NPBXI@Z
+R ?SetSize@cGZMemRecord79@@W3AE_NI@Z
+R ?SeekAbsolute@cGZMemRecord79@@W3AE_NI@Z
+R ?SeekRelative@cGZMemRecord79@@W3AE_NH@Z
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@WBM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@WBM@AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@WBM@AEIXZ
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@WCM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@WCM@AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@WCM@AEIXZ
+R ?GetError@cGZPersistDBSerialRecordBase@@WBA@BE_NXZ

@@ -1,0 +1,37 @@
+006339B0	0	SKIP	None	None		
+007DC2F0	0	IMPROVED	45	22	swap,swap	stack:4,float:3,other:2
+006EAD70	0	IMPROVED	30	26	swap,swap,dup_tail,swap	other:4
+0059E820	0	MATCH	8	0	local_copy	order:1
+006FCE10	0	SAME	21	21		other:2,stack:2,pushpop:2,regcopy:1
+00728170	0	SKIP	None	None		
+007B5CA0	0	IMPROVED	47	16	swap,local_copy,block_temp,hoist,inplace_update,swap,swap,swap,local_copy	stack:1
+00520120	0	MATCH	54	0	loop_form,scope,hoist,scope	order:1
+0045F050	0	SAME	26	26		order:1
+0081EB30	0	SAME	27	27		pushpop:2,regcopy:1
+007D6540	0	SAME	55	55		other:26,offset:4,stack:4,pushpop:3,branch:3,regcopy:2,const:1
+007D68B0	0	MATCH	10	0	swap,param_slot,swap	float:10
+005D71F0	0	IMPROVED	59	36	swap,swap,swap,swap	float:13,stack:6,other:2
+0059FDB0	0	SKIP	None	None		
+005A2620	0	SKIP	None	None		
+005D4880	0	IMPROVED	9	6	local_copy,param_type,pad	other:2,offset:2,regcopy:1
+0045E590	0	SAME	38	38		order:1
+00663670	0	SKIP	None	None		
+0045FB00	0	SAME	38	38		order:1
+0045E910	0	SAME	38	38		order:1
+0053EC40	0	SAME	10	10		regcopy:1,stack:1
+0045EB10	0	SAME	40	40		order:1
+00686150	0	IMPROVED	65	46	scope,swap,ret_join	stack:5,other:5,offset:4,branch:2,pushpop:2,const:1
+00696B80	0	SAME	27	27		stack:4,branch:4,pushpop:2,offset:2,other:1
+0080B490	0	SAME	30	30		order:1
+00427540	0	IMPROVED	51	41	swap,swap,type_local,undead	other:3,branch:2
+0045FDC0	0	IMPROVED	58	57	local_copy,loop_form,inline_temp,loop_form	order:1
+0044AC30	0	IMPROVED	37	34	swap,undead	stack:6,pushpop:4,const:3,call:2,regcopy:1,other:1
+007DC2F0	1	SAME	22	22		stack:6,float:4,other:4,regcopy:1,const:1
+005D71F0	1	SAME	36	36		other:2
+007B5CA0	1	SAME	16	16		stack:3,other:1
+006EAD70	1	IMPROVED	26	25	local_copy,inline_local_n,callconv,swap	other:4
+00686150	1	IMPROVED	46	33	swap,swap,flip_cmp,swap,local_copy	stack:4,branch:4,pushpop:3,offset:3,other:3,call:1
+005D4880	1	SAME	6	6		offset:2,other:1,regcopy:1
+0045FDC0	1	SAME	57	57		other:5,branch:3,stack:2,regcopy:1
+00427540	1	IMPROVED	9	5	flip_cmp	branch:4,other:1
+0044AC30	1	SAME	34	34		stack:5,pushpop:4,const:3,call:2,other:1,regcopy:1

@@ -1,0 +1,3 @@
+// @place 00525F10 ?insert_unique_noresize@?$hashtable@U?$pair@$$CBKF@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKF@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKF@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBKF@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKF@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKF@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKF@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBKF@2@@Z
+#include <hash_map>
+template class std::hashtable<std::pair<const unsigned long, short>, unsigned long, std::hash<unsigned long>, std::_Select1st<std::pair<const unsigned long, short> >, std::equal_to<unsigned long>, std::allocator<std::pair<const unsigned long, short> > >;

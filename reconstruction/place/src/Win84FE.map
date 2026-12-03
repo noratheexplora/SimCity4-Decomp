@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSCStandardTypeEntryView/Win84FE.cpp placed at their original addresses (tools/check.py)
+S ??_GcWin687C20@@UAEPAXI@Z .text$00664030
+S ??_7cWin687C20@@6BcWin687C20Secondary@@@ .rdata$00AAB530
+S ??_7cWin687C20@@6BcWin687C20Primary@@@ .rdata$00AAB558
+S ??_7cWin687C20Secondary@@6B@ .rdata$00AACE34
+S ??_7cWinCA0CB10F@@6BcWin687C20Secondary@@@ .rdata$00AAD684
+S ??_7cWinCA0CB10F@@6BcWin687C20Primary@@@ .rdata$00AAD6A8
+S ??_7cWin0A09AC46@@6BcWin687C20Secondary@@@ .rdata$00AAFF00
+S ??_7cWin0A09AC46@@6BcWin687C20Primary@@@ .rdata$00AAFF28
+S ??_7cWin8739DFC1@@6BcWin687C20Secondary@@@ .rdata$00AB0184
+S ??_7cWin8739DFC1@@6BcWin687C20Primary@@@ .rdata$00AB01A8
+S ??_7cWin87C34EDA@@6BcWin687C20Secondary@@@ .rdata$00AB0404
+S ??_7cWin87C34EDA@@6BcWin687C20Primary@@@ .rdata$00AB0428
+R ??_GcWin0A09AC46@@UAEPAXI@Z
+R ??_GcWinCA0CB10F@@UAEPAXI@Z
+R ??_GcWin8739DFC1@@UAEPAXI@Z
+R ??_GcWin87C34EDA@@UAEPAXI@Z

@@ -1,0 +1,20 @@
+0085B030	102	dec/d28_00853C60_nm.cpp	0.179	0.615	regalloc	F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+0085B890	116	dec/d28_0085B0A0_nm.cpp	0.182	0.659	regalloc	F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+0085CAE0	116	dec/d28_0085B0A0_nm.cpp	0.182	0.659		F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+0085C1E0	114	dec/d28_0085B0A0_nm.cpp	0.186	0.535	regalloc	F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+00848160	104	dec/d28_00842880_nm.cpp	0.190	0.620		F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+00834050	118	dec/d28_00831470_nm.cpp	0.213	0.640		F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+008430E0	118	dec/d28_00842880_nm.cpp	0.213	0.596		F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+00848DB0	118	dec/d28_00842880_nm.cpp	0.213	0.640		F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+00835C70	128	dec/d28_00831470_nm.cpp	0.226	0.656		F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+00834EE0	119	dec/d28_00831470_nm.cpp	0.233	0.581		F0025	src/game/_unsorted/GM43_00847A50_M.cpp
+006D57D0	144	dec/prmb_006D57D0.c	0.169	0.273	regalloc		src/game/cSC4NeighborsSimulator/GM328_006D0930_M.cpp
+007AA5A0	83	dec/d28_007AA4F0_nm.cpp	0.210	0.309			
+005F2E30	284	dec/vc4_005F2E30.cpp	0.250	0.862			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+006788B9	314	dec/prmb_006788B9.c	0.243	0.306	regalloc		src/game/cSC4CitySituationAdvice/SC4CitySituationAdvice.cpp
+00647BB0	267	dec/vc4_00647BB0.cpp	0.473	0.734			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+00827F30	137	dec/d28_008243B8_nm.cpp	0.221	0.663			src/game/_unsorted/GM181_008281E0_M.cpp
+008646C0	80	dec/prmb_008646C0.cpp	0.118	0.382	regalloc		src/game/_unsorted/GM43_00847A50_M.cpp
+00461210	253	dec/gx_00461190_nm.c	0.339	0.536			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+0069B720	297	dec/vc4_0069B720.cpp	0.263	0.584			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+0073BE00	267	dec/vc4_0073BE00.cpp	0.136	0.160	regalloc		src/game/cSC4ConfigRuleManager/PRM_007D0630_M.c

@@ -1,0 +1,20 @@
+005ECE90	284	dec/vc_005ECE90.cpp	0.167	0.313	regalloc		src/game/cSC4TripData/GM183_0070E0B0_M.cpp
+005DF1E0	296	dec/vc_005DF1E0.cpp	0.233	0.469			src/game/cSC4TripData/GM183_0070E0B0_M.cpp
+006B4A90	177	dec/prmb_006B4A90.cpp	0.171	0.471	regalloc		src/game/cSC4TractDeveloper/GM327_00704AF0_M.cpp
+006A6E40	235	dec/gx_006A35E0_nm.c	0.235	0.682			src/game/cSC4TractDeveloper/GM327_00704AF0_M.cpp
+006B2620	308	dec/gx_006AFDA0_nm.c	0.175	0.590			src/game/cSC4FloraSimulator/GM198_006B19E0_M.cpp
+006B24F0	300	dec/vc_006B24F0.cpp	0.202	0.523			src/game/cSC4FloraSimulator/GM198_006B19E0_M.cpp
+00647E20	27	dec/vc4_00647E20.cpp	0.130	0.391	regalloc		src/game/cSC4RegionalCity/GM73_004A90D0_M.cpp
+00624AF0	43	dec/d27_006232F0_nm.cpp	0.167	0.750	regalloc		src/game/SC4DrawContext/GM81_007D29C0_M.cpp
+00657740	47	dec/vc4_00657740.cpp	0.143	0.429	regalloc		src/game/cGDriverDD/GDriverDD.cpp
+0049DEC0	61	dec/d26_0049C7C0_nm.cpp	0.133	0.733			src/game/_unsorted/GM294_0049DF00_M.cpp
+00530C70	67	dec/vc4_00530C70.cpp	0.154	0.500	regalloc		src/game/_unsorted/GM64_005BC270_M.cpp
+004DB920	82	dec/gm134_004DB920.cpp	0.175	0.312	regalloc		src/game/cSC4ViewInputControlDemolish/GM23_004B8830_M.cpp
+0046C2A0	83	dec/prmb_0046C2A0.cpp	0.139	0.316	regalloc	F0283	src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+006BFB20	84	dec/prmb_006BFB20.c	0.143	0.412	regalloc		src/o1/cGZWinMgrBase/D37_SvcBase.cpp
+0045D5E0	98	dec/vc_0045D5E0.cpp	0.139	0.408	regalloc		src/game/cSC4PlumbingSimulator/GM151_006DC8F0_M.cpp
+007DE0A0	99	dec/prmb_007DE0A0.cpp	0.175	0.333	regalloc	F0592	src/game/_unsorted/GM139_00583750_M.cpp
+0079B7B0	103	dec/prmb_0079B7B0.c	0.127	0.250	regalloc		src/game/anonymous_namespace/GM64_005A0760_M.cpp
+00764B70	110	dec/vc_00764B70.cpp	0.136	0.753	regalloc		src/game/_unsorted/GM147_00762C80_M.cpp
+0078D0C0	114	dec/vc_0078D0C0.cpp	0.175	0.522	regalloc		src/game/cSC4WinLotConfigurationEditor/GM327_004838C0_M.cpp
+00729F90	116	dec/vc_00729F90.cpp	0.153	0.153	regalloc		src/game/cSC4AutomataManager/GM144_0054D6C0_M.cpp

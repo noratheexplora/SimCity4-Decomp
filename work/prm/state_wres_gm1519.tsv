@@ -1,0 +1,31 @@
+00490B80	0	SKIP	None	None		
+00469C80	0	MATCH	2	0	ret_join	order:1
+00459050	0	SAME	2	2		order:1
+004590E0	0	SAME	2	2		order:1
+006AE590	0	SAME	28	28		other:2,branch:2,stack:1,const:1
+006C5B70	0	SAME	30	30		order:1
+00672CD0	0	SAME	2	2		order:1
+0061B6C0	0	IMPROVED	28	17	swap,swap,local_copy,param_slot_block,inplace_update,inplace_update,swap,swap,swap,inplace_update,swap,dup_tail	float:5,stack:4,offset:1
+0057CA60	0	SAME	33	33		stack:1,pushpop:1,other:1,const:1,call:1
+00744F90	0	IMPROVED	19	12	local_copy,pad,pad,ret_type,local_copy,pad,swap,swap,pad,pad,pad	other:2,branch:2,float:2,offset:1
+00607890	0	MATCH	5	0	inline_local_n	stack:1
+00600170	0	SKIP	None	None		
+004D9A30	0	IMPROVED	42	30	pad,pad,inline_temp,local_copy,alias_link,pad,swap,local_copy	offset:4,pushpop:4,stack:2,const:1,other:1
+006CFCA0	0	MATCH	8	0	scope,init_split	order:1
+004A8660	0	MATCH	8	0	scope,init_split	order:1
+004C6A60	0	SAME	18	18		pushpop:4,stack:2
+007B6EF0	0	SKIP	None	None		
+0072A790	0	SAME	42	42		other:12,offset:2
+0049FA80	0	IMPROVED	23	22	local_copy,swap,swap,swap,pad,pad,ptr_store,arg_temp	other:6,offset:4,stack:1
+005173A0	0	SAME	18	18		other:2,pushpop:2,regcopy:1,branch:1
+00680B20	0	SAME	4	4		order:1
+00596F50	0	MATCH	48	0	swap,local_copy,arg_temp,swap,inline_local_n	order:1
+007C57E0	0	SAME	29	29		other:11,pushpop:4,offset:3,branch:2,stack:2,regcopy:1
+00741680	0	MATCH	40	0	inplace_update	float:1,stack:1
+0047B390	0	SAME	2	2		order:1
+005DBEA0	0	MATCH	2	0	swap	order:1
+005177F0	0	SAME	10	10		order:1
+0049FA80	1	SAME	30	30		order:1
+0061B6C0	1	SAME	17	17		stack:5,offset:4,float:2
+004D9A30	1	SAME	30	30		other:9,stack:8,offset:3,pushpop:2,branch:2,regcopy:1,const:1
+00744F90	1	SAME	12	12		branch:2,float:2,other:1,offset:1

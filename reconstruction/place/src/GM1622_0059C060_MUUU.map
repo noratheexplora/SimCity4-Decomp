@@ -1,0 +1,17 @@
+# COMDATs of src/game/anonymous_namespace/GM1622_0059C060_MUUU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DUTr_0059C060_0059C060_0059C060_0059C060@@V?$allocator@D@_STL@@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
+R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z
+R __real@3b808081
+R __real@0000000000000000
+R __real@3ff0000000000000
+R ??_C@_03EAIPFAE@255?$AA@
+R __real@3f800000
+R __real@00000000

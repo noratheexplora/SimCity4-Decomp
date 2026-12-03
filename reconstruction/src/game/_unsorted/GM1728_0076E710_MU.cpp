@@ -1,0 +1,6 @@
+struct A131_0076E710_0076E710 { virtual void p0_0076E710(); virtual void p1(); virtual void p2_0076E710(); virtual void p3_0076E710(); virtual void p4_0076E710(); virtual void p5_0076E710(); virtual void p6_0076E710(); virtual void p7_0076E710(); virtual int Get(int a); virtual void p100_0076E710(); virtual void p101_0076E710(); virtual void p102_0076E710(); virtual void p103_0076E710(); virtual void p104_0076E710(); virtual void p105_0076E710(); virtual void p106_0076E710(); virtual void p107_0076E710(); virtual void p108_0076E710(); virtual int Chk(int a); };
+struct B131_0076E710_0076E710 { virtual void p0_0076E710(); virtual void p1(); virtual void p2_0076E710(); virtual void p3_0076E710(); virtual void p4_0076E710(); virtual void p5_0076E710(); virtual void p6_0076E710(); virtual void p7_0076E710(); virtual void p8_0076E710(); virtual void p9_0076E710(); virtual void p10_0076E710(); virtual void Done(int a); };
+void __cdecl Log131_0076E710_0076E710(unsigned, int, int, int, int, int);
+#pragma code_seg(".text$0076E710")
+bool G131_0076E710_0076E710(int a1, B131_0076E710_0076E710 *a2, char a3, A131_0076E710_0076E710 *a4) { bool r = a4->Chk(a4->Get(a1)) != 0; if (r && !a3) { Log131_0076E710_0076E710(0xac08746e, 0, 0, 0, 0, 0); a2->Done(1); } return true; }
+#pragma code_seg()

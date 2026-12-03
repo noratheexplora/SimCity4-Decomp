@@ -1,0 +1,26 @@
+# COMDATs of src/o1/cGZWinGrid/F155_sort.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$__unguarded_linear_insert@PAHHUSortCmp@@@_STL@@YAXPAHHUSortCmp@@@Z
+R ?_M_allocate_buffer@?$_Temporary_buffer@PAHH@_STL@@AAEXXZ
+R ??$__gcd@H@_STL@@YAHHH@Z
+R ??$__lower_bound@PAHHUSortCmp@@H@_STL@@YAPAHPAH0ABHUSortCmp@@0@Z
+R ??$__upper_bound@PAHHUSortCmp@@H@_STL@@YAPAHPAH0ABHUSortCmp@@0@Z
+R ??0?$_Temporary_buffer@PAHH@_STL@@QAE@PAH0@Z
+R ??$swap_ranges@PAHPAH@_STL@@YAPAHPAH00@Z
+R ??$lower_bound@PAHHUSortCmp@@@_STL@@YAPAHPAH0ABHUSortCmp@@@Z
+R ??$upper_bound@PAHHUSortCmp@@@_STL@@YAPAHPAH0ABHUSortCmp@@@Z
+R ??$__rotate@PAHHH@_STL@@YAPAHPAH0000@Z
+R ??$merge@PAHPAHPAHUSortCmp@@@_STL@@YAPAHPAH0000USortCmp@@@Z
+R ??$__linear_insert@PAHHUSortCmp@@@_STL@@YAXPAH0HUSortCmp@@@Z
+R ??$__merge_sort_loop@PAHPAHHUSortCmp@@@_STL@@YAXPAH00HUSortCmp@@@Z
+R ??$rotate@PAH@_STL@@YAPAHPAH00@Z
+R ??$__insertion_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z
+R ??$__merge_without_buffer@PAHHUSortCmp@@@_STL@@YAXPAH00HHUSortCmp@@@Z
+R ??$__chunk_insertion_sort@PAHHUSortCmp@@@_STL@@YAXPAH0HUSortCmp@@@Z
+R ??$__inplace_stable_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z
+R ??$__merge_adaptive@PAHHPAHUSortCmp@@@_STL@@YAXPAH00HH0HUSortCmp@@@Z
+R ??$__merge_sort_with_buffer@PAHPAHHUSortCmp@@@_STL@@YAXPAH000USortCmp@@@Z
+R ??$__stable_sort_adaptive@PAHPAHHUSortCmp@@@_STL@@YAXPAH00HUSortCmp@@@Z
+R ??$__stable_sort_aux@PAHHHUSortCmp@@@_STL@@YAXPAH000USortCmp@@@Z
+R ??$stable_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z

@@ -1,0 +1,43 @@
+# COMDATs of src/o1/cHitPropertySetTrackResource/SndPropsDump.cpp placed at their original addresses (tools/check.py)
+S _$E3 .text$00A7F5CA
+S _$E2 .text$00A7F5E5
+L _$E2
+S ??_C@_04DHODOIHP@?$CFld?0?$AA@ .rdata$00AD448C
+S ??_C@_08FCPPFJIK@0x?$CF08lx?0?$AA@ .rdata$00AD4494
+S ??_C@_04FHLKPAO@ETKD?$AA@ .rdata$00AD44A0
+S ??_C@_07KANNJHIO@TKDT?02?0?$AA@ .rdata$00AD44A8
+S ?sep@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633CC
+S ?etkd@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633E0
+S ?$S1@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4IA .bss$00B633F4
+N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
+N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cSndValue@@6B@
+R ??_GcSndValue@@UAEPAXI@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??_7?$tSndValue@I$0OLGBOEPH@@@6B@
+R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z
+R ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@I$0OLGBOEPH@@@UAEPAXI@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??_C@_00CNPNBAHC@?$AA@
+R ??_C@_01IHBHIGKO@?0?$AA@

@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZGraph/F140_pie1.cpp placed at their original addresses (tools/check.py)
+N ?Slot43@cGZWinPie@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z ?Slot43@cGZWinPie@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z$F
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ?erase@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcHtmlCell@@U?$_Nonconst_traits@PAVcHtmlCell@@@_STL@@@2@U32@@Z
+R ?remove@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAEXABQAVcHtmlCell@@@Z
+R ?push_back@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAEXABQAVcHtmlCell@@@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/o1/cFreshScore/SndDataRecord.cpp placed at their original addresses (tools/check.py)
+S ??_GcClass5C1CF5A3@@UAEPAXI@Z .text$0094601D
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_7cClass5C1CF5A3@@6B@ .rdata$00AD4818
+R ??0cIGZUnknown@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

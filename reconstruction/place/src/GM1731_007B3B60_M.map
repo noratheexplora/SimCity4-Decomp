@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1731_007B3B60_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$vector@UT_007B3B60@@V?$allocator@UT_007B3B60@@@_STL@@@_STL@@QAE@I@Z .text$007B3B60
+K ??0?$vector@UT_007B3B60@@V?$allocator@UT_007B3B60@@@_STL@@@_STL@@QAE@I@Z
+R ??$__uninitialized_fill_n@PAUT_007B3B60@@IU1@@_STL@@YAPAUT_007B3B60@@PAU1@IABU1@ABU__false_type@0@@Z

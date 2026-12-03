@@ -1,0 +1,72 @@
+gm992_006689C0_m	DONE 12 Nov: preamble defined `uint DAT_00000004_1;` (shifted .bss, 637 1-byte diffs); made extern, _mk integrated IDENTICAL. intq2 now WARNs on such definitions
+0075F8C0	gm1019	MATCH but keep.py flags constant 12582912.0f address 0xAB44D0 vs 0xAB2324: bind the constant to the original address
+gm1014_0074BE80_m	DONE 12 Nov: second operator new/delete copy via FUN_0090cf54/FUN_0090cf63; _mk integrated IDENTICAL
+gm1068_00745BA0_m	DONE 12 Nov: bound 0.00390625f/0.0f to DAT_00aa6e60/DAT_00a81054 (dup constants), _mk integrated IDENTICAL
+gm1063_006761D0_m	DONE 12 Nov: TAKEN, STL basic_string::compare already supplied by library; nothing to integrate
+gm1110_005811F0_m	SKIP EXTRA _$E2: function-local static SS58 o; original registers its dtor via thunk at 0x00A7B690. Fix: write the guard by hand (static guard + storage as DAT_ externs, placement-new, atexit(FUN_00a7b690)) so no _$E2 is emitted; re-keep as _mk.
+gm1127_0070B210_mk	DIFFERENT after destatic (Erase7 helper made non-static); intq2 restored. Investigate: helper may be a real out-of-line function elsewhere.
+gm1193_00603040	MATCH but keep WRONG _$E3 (function-local static init thunk; original at 0x00A7BFA0). Same class as gm1110_005811F0: write the static guard by hand.
+FAMILY	double-lea &x	00599A10 00599F10 0059A060 0059A120 0059A1E0 00556260 00558DC0 00599E50: original computes &x twice (lea, lea) for STLport insert/push_back calls; msvc CSEs to one. Crack once (likely STLport _M_insert_overflow tag/by-value arg shape), then propagate.
+gm1206_005C0DC0	MATCH but keep WRONG __imp__FindCloseChangeNotification@4 binding (0x00A800A8): source may call FindClose vs FindCloseChangeNotification; check before integrating.
+gm1143_005B8290_m	EXTRA _$E2 static-init thunk
+gm1143_00673940_m	BINDING CONFLICT: STL _Rb_tree<S24>::_M_erase name already bound to 0066F6A0; rename struct S24
+gm1147_006DFA00_m	LNK2005 cBits::Next also defined in GM1147_006ACA00_M; make one inline or rename
+gm1155_004DE330_m	DIFFERENT: defines .bss _param_2/_param_3/unique0x0000aa00, make extern
+gm1162_006FCEC0_m	DIFFERENT: defines .bss NAN, make extern
+gm1233_00418A80_m	match relies on a dummy non-original caller G142_00418A80::Notify in default .text; not queued. Needs the real caller or another way to get the ecx/plain-ret static convention
+TOOL	bt.py keep step drops struct decls that sit between other blocks code_segs (gm1233 0079D880, gm1222 00654C50 helper); fix block extraction
+gm1234_008206D0/008210A0/008211A0	SKT socket fns match only with converter 0081FED0 defined in the same TU (callee body visible changes regalloc); 0081FED0 already integrated -> add these 3 into the src file that holds 0081FED0 instead of separate files; keep DIFF 142/148 standalone
+gm1243_0056F740+00573580	same STLport element type instantiated twice under different names (T_0056F740/T_00573580); merge if both land in one TU
+gm1249_00801D70	keep NOT READY (1 matched, 1 different): virtual-base template instantiation emits a second (vtordisp/thunk?) function that differs; not queued
+PATTERN	add esp,4 (after operator new for a container head node) lands earlier than the original in ctor near-misses: 00414210 00476A40 006AAE20 00603000 (gm1250/1252). One research list could find the construct.
+gm1175_007719F0 gm1176_005AB690 gm1212_005AFFF0 gm1219_005FB900 gm1227_00772440 gm1230_006D09D0	q_d43 .bss junk globals -> rerun via destatic (now handles uint X; preamble globals) in the next batch
+00820590	SKT family: needs 0081FED0 defined in the same TU (like gm1234 SKT 008206D0/008210A0/008211A0); do together when SKT_0081FED0_M.cpp is extended
+gm1280_0073CD50	match uses an invented case 0xffffffff (returns false) to get the compare tree; bytes identical so behaviour identical; rename if the real id is found
+PATTERN	QI with two identical case blocks the original keeps separate (00776BF0 007AA2A0 007B23A0 007A7930): cl /O2 merges them; unknown construct
+PATTERN	lea ecx,[esi+N] for a member ctor scheduled before member stores (004F2450 007E9300 006620A0); collected with add-esp/push-ebx/xor cases in work/gx/sched_research.txt for one research list
+gm1289_0044D6E0	keep WRONG: real std::string range_initialize binds to the library copy at 0x933F57, original calls the game-side copy at 0x408420; fix like gm1268 0058B8B0 (hand-written STLport-style string base). Not queued
+gm1291_00578600	keep WRONG 00408420 string range-init binding (same as 0044D6E0)
+gm1291_005ED0C0	keep WRONG: cGZPersistResource ctor bound to 0x5FF100, code calls the other copy at 0x975633; needs a distinct name for the second copy
+TOOL	dual-instance binding: the same mangled symbol exists twice in the original (std::string _M_range_initialize<char*> at 0x408420 game copy and 0x933F57 lib copy; cGZPersistResource ctor 0x5FF100/0x975633). keep/intq bind one address per name, so callers of the other copy are WRONG (0044D6E0, 00578600, 005ED0C0, 00819200, 007B8BC0 family). A per-caller/per-TU binding would unlock these
+NOTE	dual-instance binding is a linker limit (one absolute symbol per name, check.py defs_at); the source-level workaround is a hand-written, differently named copy of the template body (gm1268 0058B8B0 did this and matched). Use that recipe for the WRONG-00408420 family
+NOTE	WRONG-00408420 family fix found (gm1331 005A4FE0): basic_string<char, custom traits>. Redo 0044D6E0 00578600 00819200 005BDF60 (work/gx/strwrong.txt)
+NOTE	custom-convention callees (file-static helper in eax/ecx/edi etc.): a file-static __declspec(noinline) helper in the SAME file as its callers gets the custom convention and matches (gm1340 0079E540 + 007A0FA0/007A0FE0). Retry held ones: 007A0F30 (same helper 79e540), 006CFA50 (6cf5c0), 0067C380, 004197E0 (418a80), 00425B80
+gm1342_004197E0+006CFA50	helpers 00418A80 / 006CF5C0 (file-static, custom conv) differ by an eax/edx register rotation in AddRef/SetType; callers match. Not queued
+NOTE	file-static helpers: every original caller of a static helper must live in the SAME src file. 0067C380 callers 67c430 (in), 67c578 67c786 67c8ad 67c986 67caad 67daba 67dd9a; 00418A80 callers 41982a 419ac8 419bfa; 006CF5C0 callers 6cf9ac 6cfa40 6cfaa4 6d106f 6d1117 6d118a 6d149a 6d150d. Later decomps of those callers must be added to that file
+gm1356_0067C510	SetCohort sibling of 0067C430; callee 0067C380 is a file-static helper -> must be added to dec/gm1342_0067C380_mu.cpp (same TU), not integrated standalone
+OVERLAP	q_d47: real-class compiler vtables (or data) overlap existing section ranges: gm1261_0043E760_m gm1261_00581C10_m gm1261_005BE300_m gm1261_007B3560_m gm1265_007638E0_m gm1291_00584A80_m gm1295_006FCF30_mk gm1295_006FCFD0_mk gm1293_005D2740_m gm1296_005D27E0_m  - investigate placement of ??_7 vtables from new real classes
+VTCLAIM	006FCF30 006FCFD0 (need 10 slots at 00A87C20, GM1248_0045F910 claims 4 B), 005D2740 005D27E0 (need 22/3 slots at 00AA2280/00AA22F4 and 00AA2310/00AA2384, GM1236_005D2290/005D23B0 claim 4 B): re-integrate the claimers with full-length vtables (vtlen.py) first
+TOOL	tools/tumerge.py (15 Nov): adds matched functions into an integrated src file (unifies _<VA>-suffixed duplicate decls, maps FUN_/DAT_ by address, drops duplicate prototypes/helper bodies, externs .bss junk), verifies with intq2.precheck; queue line dec/mg_x.cpp:!Name.cpp. work/gx/tusweep.py lists near fns calling into integrated files (tu_cands.tsv: 1705 fns, 5 with a static callee)
+DONE	SKT family 008206D0 008210A0 008211A0 00820590 merged into SKT_0081FED0_M.cpp (dec/mg_skt_0081fed0.cpp, 37 matched); 0067C510 merged into GM1342_0067C380_MU.cpp (dec/mg_gm1342_0067c380.cpp) - q_d60
+prm_009EF468_m	library permuter match, intq2 DIFFERENT in build (same size): likely data/placement side effect; investigate
+00774FC0	permuter match but WRONG: operator delete bound to 0x5E5620, original calls copy at 0x90CF63 (dual-instance; use the FUN_0090cf63 recipe from gm1014)
+TODO	006982B0	dec/gm1373_006982B0_mf2.cpp matches but static (force)inline Find returning iterator struct is still emitted (EXTRA, no /Gy); needs a same-TU form that is not emitted or an EXTRA-tolerant placement
+TODO	00532AE0	dec/prm4_00532AE0_mu.cpp keep READY but intq2 FAIL DIFFERENT (whole exe differs, code matched): likely float literal/rdata placement from fold_split; check data diff
+TODO	004D95D0	dec/gm1394_004D95D0.cpp matches only with callee 004D8AC0 body earlier in the same file; tumerge into GM102_004D8AC0_M.cpp gives DIFF (base callee version differs?); also 004D96E0 OnKeyUp same pattern
+TODO	00774FC0	dec/prm_00774FC0.cpp prm match; keep says operator delete must be 0x0090CF63 not 0x005E5620: call FUN_0090cf63 directly (TECHNIQUES gm1390)
+TODO	00431270	dec/prm_00431270.cpp prm match gives DIFF at keep (SetValue50b)
+TODO	00410AF0	dec/prm_00410AF0.cpp prm6 match; keep says _Rb_tree::_M_insert must bind to 0x007478F0 (duplicate template instance)
+TODO	006BA330	dec/prm_006BA330.cpp prm6 match; needs separate float const copy __real@4b400000 at 0x00AB15D4 (extern const float DAT rule)
+TODO	004CDF80	dec/gm1406_004CDF80.cpp gm1406: eax/esi args = file-static fn; matched with stand-in caller gm1406_caller; must integrate into the same file as its real caller, drop the stand-in
+TODO	004CC240	dec/gm1415_004CC240_m.cpp gm1415: case 0x1067 calls Q240_4cc210b (second name for 0x4cc210, linker-merged identical fn); needs alias at integration
+00611B00	sibxfer m: NOT READY after uniqify
+007A1310	sibxfer m: NOT READY after uniqify
+00829E30	sibxfer m: NOT READY after uniqify
+006F2A60	sibxfer m: NOT READY after uniqify
+0048A100	gm1562 m (insertion_sort @place): NOT READY after uniqify
+00750960	prm r2 1122 _mu DIFFERENT at intq2
+00741CB0	gm1573 _mu DIFFERENT at intq2 (extern const float DAT_00ab3bdc)
+006CF960	gm1581 _m: keep strips file-static helper sReportDealStatus (C3861); needs helper in same file
+004B2640	dec/gm1590_004B2640_m.cpp	keep WRONG: vector<unsigned>::_M_insert_overflow name binds at 00994D77 in build but call needs 0051CA60 (DX7TexMgr instance); matched bytes otherwise
+0075EA60	dec/gm1594_0075EA60_m.cpp	BINDING CONFLICT same as 004B2640: vector<unsigned>::_M_insert_overflow name -> symbols.txt 00994D77, callers need 0051CA60 (DX7TexMgr instance). Fix once for both: distinct element type name for the 0051CA60 copy
+004ED2A0	dec/lf_004ED2A0_3_m.cpp	litfix match, intq2 DIFFERENT (literal __real@ constant placement?)
+00821400	dec/gm1597_00821400.cpp	FABLE match needs caller in SAME TU as Conv 0081FED0 (src/game/cRZNetSocket/SKT_0081FED0_M.cpp, SKT_Conv_0081FED0 int __cdecl(int)): cl keeps e in edx only when it sees the callee body. Merge caller (and twin 008212A0) into that TU; stub body in dec file must not be integrated.
+0051DAA0	dec/gm1601_0051DAA0_m.cpp	same vector<unsigned> _M_insert_overflow binding conflict (0051CA60 vs 00994D77) as 004B2640/0075EA60
+00497F60	dec/gm1655_00497F60.cpp	bytes MATCH but basic_string<char>::_M_range_initialize<char*> binds to framework 00933F57; game copy 00408420 only reachable via stand-in names (?RangeInit@sBody96@@QAEXPBD0ABUforward_iterator_tag@_STL@@@Z). Rewrite the string build to call a stand-in.
+FNTABLE	005D0560 005EFA10 005F1B20 005F5A10 005F5AA0 005F5AF0 005F5B40 005F5B90 005F5C30 007FE0A0 007FE100 007FE1A0	fndb rows of these vtordisp thunks also contain the NEXT function (no fndb row of its own): integrating the thunk would credit ~917 B not rebuilt. Add the missing function starts before counting.
+007D5030	range 00B4E314+1 overlaps (data placement) - gm1672/mb
+005945B0	range 00A9F339+1 overlaps (data placement) - mb
+0048EB50	mb DIFFERENT on integration
+0053BAA0	mb DIFFERENT on integration
+005EDC60	mb DIFFERENT on integration
+006F6BC0	range 00A878C0+70 overlaps (vtable data) - gm1691

@@ -1,0 +1,16 @@
+00474B30	288	dec/vc2_00474B30.cpp	0.190	0.467	regalloc		
+004EF490	305	dec/prms_004EF490.cpp	0.190	0.340			
+004E6070	379	dec/d26_004E2C00_nm.cpp	0.190	0.529			
+005329B0	285	dec/vc4_005329B0.cpp	0.192	0.472	regalloc		
+004DAD40	309	dec/prms_004DAD40.cpp	0.192	0.529	regalloc		
+007641F0	257	dec/vc4_007641F0.cpp	0.193	0.726			
+0069B720	297	dec/prms_0069B720.cpp	0.193	0.547	regalloc		
+007E5C10	261	dec/vc4_007E5C10.cpp	0.195	0.423	regalloc		
+007E5D80	261	dec/vc4_007E5D80.cpp	0.195	0.423	regalloc		
+0067BCD0	267	dec/prms_0067BCD0.cpp	0.195	0.500	regalloc		
+00698490	295	dec/vc_00698490.cpp	0.196	0.451	regalloc		
+006D54F0	307	dec/prms_006D54F0.cpp	0.196	0.416			
+00809B90	311	dec/d28_008095C0_nm.cpp	0.196	0.689	regalloc		
+005FCE90	315	dec/vc_005FCE90.cpp	0.200	0.600	regalloc		
+0077B7B0	420	dec/vc_0077B7B0.cpp	0.204	0.405	regalloc		
+0064FED0	270	dec/prms_0064FED0.cpp	0.205	0.557			

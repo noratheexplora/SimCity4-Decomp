@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4NetworkManager/GM1308_00612000_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1308_NM612@@6Bgm1308_I612c@@@ .rdata$00AA7AA4
+S ??_7gm1308_NM612@@6Bgm1308_I612b@@@ .rdata$00AA7ABC
+S ??_7gm1308_NM612@@6Bgm1308_I612a@@@ .rdata$00AA7AD0
+R ??_I@YGXPAXIHP6EX0@Z@Z

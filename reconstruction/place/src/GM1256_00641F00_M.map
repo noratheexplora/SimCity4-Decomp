@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/GM1256_00641F00_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1256_B_641F00@@6B@ .rdata$00AA8C58
+S ??_7gm1256_C_641F00@@6B@ .rdata$00AA8EB4
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ

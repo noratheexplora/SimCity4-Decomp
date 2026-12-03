@@ -1,0 +1,3 @@
+# COMDATs of src/game/cGDriver/DX7BufferRegions.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UsRegion@nSGLDX7@@V?$allocator@UsRegion@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsRegion@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z .text$00748F20
+S ??$__uninitialized_copy@PAUsRegion@nSGLDX7@@PAU12@@_STL@@YAPAUsRegion@nSGLDX7@@PAU12@00ABU__false_type@0@@Z .text$008042B0

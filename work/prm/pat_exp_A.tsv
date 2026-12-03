@@ -1,0 +1,80 @@
+007CCF80	hist	new	ZERO	9	0	33	31	guard_swap	
+007CCF80	hist	old	ZERO	9	0	65	64	local_copy,guard	
+00761F80	hist	old	IMPROVED	26	13	673	290	swap	
+00761F80	hist	new	IMPROVED	26	5	641	452	conv,conv,conv,conv	
+007CE1F0	hist	old	SAME	12	12	641	340		
+0069F9A0	hist	old	ZERO	6	0	33	31	guard	
+0069F9A0	hist	new	ZERO	6	0	33	31	guard_swap	
+0057C640	hist	new	ZERO	2	0	33	26	pad_ins	
+007CE1F0	hist	new	SAME	12	12	737	659		
+0057C640	hist	old	SAME	2	2	705	338		
+00418A40	hist	old	IMPROVED	18	4	641	493	arg_temp,guard	
+00418A40	hist	new	IMPROVED	18	4	641	521	guard_swap	
+0049EB90	hist	old	SAME	8	8	641	351		
+0049EB90	hist	new	SAME	8	8	705	311		
+004467A0	hist	old	ZERO	10	0	33	29	flip_cmp,arg_temp	
+0041B370	hist	old	SAME	10	10	641	429		
+00619320	hist	old	SKIP	None	None	1	0		base does not compile or no section: v0.cpp C:\simcity4\try\prm_4048\v0.cpp(22) 
+00619320	hist	new	SKIP	None	None	1	0		base does not compile or no section: v0.cpp C:\simcity4\try\prm_4048\v0.cpp(22) 
+0070C8D0	hist	old	ZERO	6	0	33	27	swap,inline_temp	
+0041B370	hist	new	IMPROVED	10	1	730	412	conv,conv	
+004467A0	hist	new	SAME	10	10	705	589		
+0070C8D0	hist	new	IMPROVED	6	2	577	492	small_type,vol_read	
+00454800	hist	old	IMPROVED	8	6	545	342	inline_temp	
+00454800	hist	new	SAME	8	8	609	368		
+00829790	hist	old	IMPROVED	14	12	641	439	incr,loop_form	
+0054A620	hist	new	ZERO	6	0	33	31	pad	
+00829790	hist	new	SAME	14	14	734	336		
+0054A620	hist	old	IMPROVED	6	5	641	483	local_copy	
+0067B360	hist	old	SAME	11	11	641	536		
+0067B360	hist	new	SAME	11	11	776	395		
+004FDF90	hist	old	ZERO	2	0	33	15	flip_cmp	
+004DFC60	hist	old	SAME	14	14	737	660		
+004DFC60	hist	new	IMPROVED	14	13	832	796	conv	
+004FDF90	hist	new	SAME	2	2	650	590		
+006C4310	hist	old	ZERO	7	0	33	26	type_local,flip_cmp	
+00458880	hist	old	SAME	4	4	609	397		
+00458880	hist	new	SAME	4	4	673	505		
+006C4310	hist	new	IMPROVED	7	4	545	455	ident	
+005D7B50	hist	old	ZERO	0	0	1	1		
+005D7B50	hist	new	ZERO	0	0	1	1		
+004E9490	hist	old	ZERO	11	0	33	20	local_copy	
+004E9490	hist	new	ZERO	11	0	33	24	loop2	
+007E6DA0	hist	old	SAME	4	4	545	284		
+007E6DA0	hist	new	IMPROVED	4	2	609	436	vslot	
+0072C0E0	hist	old	IMPROVED	12	10	609	515	swap	
+0072C0E0	hist	new	IMPROVED	12	4	673	604	pad	
+007A7140	hist	old	IMPROVED	6	1	673	519	split_cond,guard	
+007A7140	hist	new	SAME	6	6	705	550		
+004766B0	hist	old	IMPROVED	3	1	673	412	local_copy	
+004F18C0	hist	old	SAME	24	24	114	57		
+007E5840	hist	old	ZERO	4	0	129	112	local_copy,swap,cond_form,ret_type,swap,swap	
+004766B0	hist	new	IMPROVED	3	1	705	395	commute2,sub_temp	
+004F18C0	hist	new	IMPROVED	24	4	641	574	pad	
+007E5840	hist	new	IMPROVED	4	2	769	516	chain	
+00692BA0	hist	old	IMPROVED	14	2	641	399	guard	
+00692BA0	hist	new	IMPROVED	14	2	705	424	guard_swap	
+0049CA70	hist	old	SAME	39	39	577	295		
+0049CA70	hist	new	IMPROVED	39	32	641	328	ident	
+006099A0	hist	old	SAME	12	12	705	412		
+006099A0	hist	new	IMPROVED	12	10	641	437	sub_temp,pad	
+007B29E0	hist	old	IMPROVED	28	8	673	358	local_copy,incr,loop_form,swap,loop_form,field_type,local_copy	
+007B29E0	hist	new	IMPROVED	28	16	705	469	vslot,loop2	
+00578E70	hist	old	SAME	4	4	737	345		
+00578E70	hist	new	SAME	4	4	705	475		
+004664B0	hist	old	SAME	8	8	833	255		
+004664B0	hist	new	IMPROVED	8	6	705	574	vslot	
+004A74E0	hist	old	SAME	4	4	737	396		
+004A74E0	hist	new	IMPROVED	4	2	769	443	vslot	
+0082BEC0	hist	old	SAME	2	2	705	474		
+0082BEC0	hist	new	SAME	2	2	792	542		
+004F1F30	hist	old	SKIP	None	None	1	0		base does not compile or no section: bal functions do not have 'this' pointers C
+004F1F30	hist	new	SKIP	None	None	1	0		base does not compile or no section: bal functions do not have 'this' pointers C
+00525100	hist	old	ZERO	5	0	33	22	flip_cmp,local_copy	
+00809330	hist	old	SAME	6	6	636	551		
+00408000	hist	old	SKIP	None	None	1	0		base does not compile or no section: v0.cpp C:\simcity4\try\prm_6612\v0.cpp(9) :
+00408000	hist	new	SKIP	None	None	1	0		base does not compile or no section: v0.cpp C:\simcity4\try\prm_6612\v0.cpp(9) :
+0055B7E0	hist	old	ZERO	75	0	33	33	local_copy,ret_type	
+00809330	hist	new	IMPROVED	6	4	641	589	ident	
+00525100	hist	new	SAME	5	5	801	722		
+0055B7E0	hist	new	SAME	75	75	737	666		

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4PoliceHelicopterDispatchSource/GM1287_006DFF70_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G325S_006DFF70@@6BB2_006DFF70@@@ .rdata$00AB22A4
+S ??_7G325S_006DFF70@@6BB1_006DFF70@@@ .rdata$00AB22BC
+S ??_7G325S_006DFF70@@6BI0_006DFF70@@@ .rdata$00AB22D0
+R ??_7B1_006DFF70@@6B@
+R ??_7B2_006DFF70@@6B@

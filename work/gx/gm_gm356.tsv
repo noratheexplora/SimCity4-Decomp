@@ -1,0 +1,17 @@
+00828970	147	dec/d28_00828250_nm.cpp	0.120	0.620	regalloc	F0088	src/game/_unsorted/GM259_00828BC0_M.cpp
+008282D0	138	dec/d28_00828250_nm.cpp	0.158	0.642	regalloc	F0088	src/game/_unsorted/GM259_00828BC0_M.cpp
+00827A30	138	dec/d28_008243B8_nm.cpp	0.175	0.629	regalloc	F0088	src/game/_unsorted/GM259_00827AC0_M.cpp
+0085DD40	111	dec/d28_0085B0A0_nm.cpp	0.271	0.600		F0654	src/game/_unsorted/GM43_00847A50_M.cpp
+0085D470	113	dec/d28_0085B0A0_nm.cpp	0.317	0.561		F0654	src/game/_unsorted/GM43_00847A50_M.cpp
+0044B990	236	dec/gx_00448130_nm.c	0.176	0.176	regalloc	F0271	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0062A480	311	dec/gx_00628390_nm.c	0.200	0.200	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00433D70	311	dec/vc_00433D70.cpp	0.132	0.187	regalloc		src/game/cSC4AudioCOMDirector/COMDirectorFDB5CA17.cpp
+00748E90	130	dec/gm180_00748E90.cpp	0.129	0.267	regalloc		src/game/_unsorted/GM190_00760630_M.cpp
+00640030	499	dec/gx_0063D3E0_nm.c	0.486	0.514			
+0061C170	162	dec/vc_0061C170.cpp	0.150	0.200	regalloc		src/game/cGDriver/GLDriver.cpp
+00532190	174	dec/gx_00530200_nm.c	0.378	0.432			
+0051EEE0	299	dec/vc_0051EEE0.cpp	0.337	0.576			
+0082B2F0	61	dec/d28_0082ABF0_nm.cpp	0.226	0.806	regalloc		src/o1/cGZWin/GZWin.cpp
+0075A960	105	dec/prmb_0075A960.c	0.293	0.558	regalloc		src/game/_unsorted/GM113_0082FF70_M.cpp
+00513E60	250	dec/vc4_00513E60.cpp	0.119	0.289	regalloc		src/game/cSC4CitySituationAdvice/SC4CitySituationAdvice.cpp
+0051D9B0	238	dec/vc_0051D9B0.cpp	0.532	0.538			

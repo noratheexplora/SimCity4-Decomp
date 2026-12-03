@@ -1,0 +1,123 @@
+[
+{
+"gm": 1119,
+"model": "opus-5-5",
+"turns": 121,
+"out": 185344,
+"ctx": 11632650,
+"cw": 400133,
+"minutes": 10.932583333333334,
+"calls": {
+"cat": 1,
+"Read": 7,
+"grep": 13,
+"Edit": 57,
+"bt.regrade": 5,
+"sed/head/tail": 1,
+"SubagentHandback": 1
+},
+"res": {
+"cat": 1851,
+"Read": 72544,
+"grep": 35473,
+"Edit": 5592,
+"bt.regrade": 48781,
+"sed/head/tail": 6,
+"SubagentHandback": 97
+},
+"time": {
+"cat": 1.829,
+"Read": 0.692,
+"grep": 19.910999999999998,
+"Edit": 107.27799999999996,
+"bt.regrade": 90.40100000000001,
+"sed/head/tail": 1.664,
+"SubagentHandback": 1.894
+},
+"err": {
+"Edit": 1
+}
+},
+{
+"gm": 1120,
+"model": "opus-5-5",
+"turns": 132,
+"out": 181825,
+"ctx": 13804698,
+"cw": 356038,
+"minutes": 12.657316666666667,
+"calls": {
+"cat": 2,
+"Read": 4,
+"grep": 17,
+"Write": 1,
+"py-inline": 1,
+"Edit": 56,
+"bt.apply": 1,
+"bt.regrade": 5,
+"sed/head/tail": 7,
+"SubagentHandback": 1
+},
+"res": {
+"cat": 16391,
+"Read": 83554,
+"grep": 29222,
+"Write": 150,
+"py-inline": 363,
+"Edit": 7167,
+"bt.apply": 1203,
+"bt.regrade": 12839,
+"sed/head/tail": 29238,
+"SubagentHandback": 97
+},
+"time": {
+"cat": 3.668,
+"Read": 0.163,
+"grep": 23.784999999999997,
+"Write": 0.089,
+"py-inline": 2.843,
+"Edit": 173.98500000000004,
+"bt.apply": 3.91,
+"bt.regrade": 87.59300000000002,
+"sed/head/tail": 7.4479999999999995,
+"SubagentHandback": 0.543
+},
+"err": {}
+},
+{
+"gm": 1121,
+"model": "sonnet-5-5",
+"turns": 39,
+"out": 35338,
+"ctx": 2123286,
+"cw": 148824,
+"minutes": 1.7621,
+"calls": {
+"Read": 4,
+"grep": 3,
+"sed/head/tail": 1,
+"Edit": 16,
+"bt.regrade": 3,
+"SubagentHandback": 1
+},
+"res": {
+"Read": 89763,
+"grep": 1215,
+"sed/head/tail": 959,
+"Edit": 1452,
+"bt.regrade": 15534,
+"SubagentHandback": 97
+},
+"time": {
+"Read": 0.293,
+"grep": 3.237,
+"sed/head/tail": 0.636,
+"Edit": 39.904,
+"bt.regrade": 22.42,
+"SubagentHandback": 0.357
+},
+"err": {
+"Edit": 1
+}
+}
+]

@@ -1,0 +1,49 @@
+--- 0063AF40 full-line diff
+== strict: size 451
+(semantic view: 7 register/stack-slot-only hunks hidden, 32 register-only lines removed in
+@@ 0063B116
+  ~ 4 register-only lines removed
+  jle    J
+- add    eax, 4
+- mov    dword ptr [esp + 0x24], eax
+- mov    eax, dword ptr [esi + 0x54]
+- mov    ecx, dword ptr [esp + 0x24]
+- cmp    eax, dword ptr [ecx]
++ lea    esp, [esp]
++ cmp    eax, dword ptr [edx + ebx + 4]
+@@ 0063B14D
+  lea    ecx, [ecx + eax*8]
+- lea    ecx, [ecx]
+- cmp    dword ptr [ecx], edi
++ mov    ebx, dword ptr [ecx + 8]
++ add    ecx, 8
++ cmp    ebx, edi
+@@ 0063B175
+  inc    eax
+- add    ecx, 8
+@@ 0063B189
+  mov    eax, dword ptr [esp + 0x1c]
+- mov    edi, dword ptr [esp + 0x24]
+@@ 0063B198
+  inc    eax
+- add    edi, 0xc
+@@ 0063B1AC
+  mov    dword ptr [esp + 0x1c], eax
+- mov    dword ptr [esp + 0x24], edi
+@@ 0063B21A
+  ~ 10 register-only lines removed
+  jle    J
+- lea    esp, [esp]
+- mov    edx, ecx
+- mov    ebx, edi
++ mov    dword ptr [edi + 8], edx
+@@ 0063B251
+  dec    eax
+- mov    dword ptr [ebx + 8], edx
+@@ 0063B25B
+  jne    J
+- mov    dword ptr [esi + 0x58], edi
+@@ 0063B27E
+  test   ecx, ecx
++ mov    dword ptr [esi + 0x58], edi
+== loose (stack offsets masked): size 451, distance 55

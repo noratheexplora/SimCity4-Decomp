@@ -1,0 +1,12 @@
+# COMDATs of src/o1/cRZLanguageManager/F191_lang.cpp placed at their original addresses (tools/check.py)
+S ??_C@_09LGPLHJBO@Portugues?$AA@ .rdata$00AD03C0
+S ??_C@_05GCGACEHC@Suomi?$AA@ .rdata$00AD03CC
+S ??_C@_0L@IOKKFEJO@Nederlands?$AA@ .rdata$00AD03D4
+S ??_C@_06PHEACBBP@Svensk?$AA@ .rdata$00AD03E0
+S ??_C@_05HFOBKMIO@Dansk?$AA@ .rdata$00AD03E8
+S ??_C@_08BFECEPM@Espa?C?$LBol?$AA@ .rdata$00AD03F0
+S ??_C@_08KGLOFNAP@Italiano?$AA@ .rdata$00AD03FC
+S ??_C@_07CHAGMOBK@Deutsch?$AA@ .rdata$00AD0408
+S ??_C@_09MCHINGME@Fran?C?$IHais?$AA@ .rdata$00AD0410
+R ??_C@_07NEKHPBCG@English?$AA@
+R ??_C@_0N@LKEHBKHK@Untranslated?$AA@

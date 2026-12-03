@@ -1,0 +1,20 @@
+0067E360	49	dec/gx_0067DDC0_nm.c	0.118	0.353	regalloc	F0518	src/game/cSC4DispatchManager/GM105_00469D10_M.cpp
+0067E3A0	49	dec/gx_0067DDC0_nm.c	0.118	0.353	regalloc	F0518	src/game/cSC4DispatchManager/GM105_00469D10_M.cpp
+005F2DD0	92	dec/prmb_005F2DD0.c	0.120	0.360	regalloc		src/game/_unsorted/LuaParserStatics.cpp
+004899F0	95	dec/gx_00486BA0_nm.c	0.210	0.753			src/game/_unsorted/LuaParserStatics.cpp
+004DCC70	152	dec/prmb_004DCC70.c	0.123	0.281	regalloc	F0173	src/game/_unsorted/GM167_005C6230_M.cpp
+006AACB0	159	dec/prmb_006AACB0.c	0.143	0.529	regalloc	F0173	src/game/_unsorted/GM167_005C6230_M.cpp
+004FAE30	47	dec/vc_004FAE30.cpp	0.125	0.625	regalloc	F0360	src/o1/cS937/Snd937_124.cpp
+004FAE60	47	dec/vc_004FAE60.cpp	0.125	0.625	regalloc	F0360	src/o1/cS937/Snd937_124.cpp
+0058B920	121	dec/d27_58B920_nm.cpp	0.125	0.167	regalloc		src/game/std/GM278_007DED60_M.cpp
+007DE5C0	151	dec/d28_007DE140_nm.cpp	0.197	0.576	regalloc		src/game/std/GM278_007DED60_M.cpp
+00802240	106	dec/prmb_00802240.c	0.125	0.200	regalloc		src/game/_unsorted/GfxSysFactory.cpp
+005D99A0	128	dec/prmb_005D99A0.cpp	0.183	0.326	regalloc		src/game/_unsorted/GfxSysFactory.cpp
+00418710	32	dec/vc_00418710.cpp	0.118	0.429	regalloc		src/game/_unsorted/GM265_00473180_M.cpp
+007B62A0	39	dec/vc_007B62A0.cpp	0.103	0.310	regalloc		src/game/SL/GM65_00602230_M.cpp
+00424F00	40	dec/vc_00424F00.cpp	0.118	0.471	regalloc		src/game/cSC4AudioAmbienceLayer/GM18_004E6210_M.cpp
+004F9610	48	dec/gm83_004F9610.cpp	0.116	0.442	regalloc		src/game/_unsorted/GM47_00667B70_M.cpp
+00469680	52	dec/vc_00469680.cpp	0.122	0.561	regalloc		src/game/_unsorted/GM63_005AB390_M.cpp
+0072A230	54	dec/vc_0072A230.cpp	0.115	0.346	regalloc		src/game/cSC4TrafficSimulator/GM64_0071DC50_M.cpp
+004C51C0	60	dec/vc_004C51C0.cpp	0.111	0.422	regalloc	F0189	src/game/cSC4ViewInputControlQuery/GM98_004C7390_M.cpp
+0047E580	66	dec/gx_0047A830_nm.c	0.106	0.447	regalloc		src/game/_unsorted/GM107_0061D0D0_M.cpp

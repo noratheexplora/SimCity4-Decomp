@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cSvcPtr0b91/Snd87_svc.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$??1cSvcPtr0b91@@QAE@XZ .text$00A6F0CA
+S .xdata$x~1 .rdata$00B02C68
+R __real@42c80000

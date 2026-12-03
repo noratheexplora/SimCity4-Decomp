@@ -1,0 +1,18 @@
+--- 0043B200 full-line diff
+== strict: size 144
+(semantic view: 4 register/stack-slot-only hunks hidden, 12 register-only lines removed in
+@@ 0043B29B
+  ~ 4 register-only lines removed
+  lea    ecx, [edi + 0x1c]
++ mov    esi, eax
+@@ 0043B2AA
+  je     J
+- mov    eax, dword ptr [esp + 0x14]
+@@ 0043B2B9
+  push   edx
++ mov    edx, dword ptr [esp + 0x18]
++ push   edx
+@@ 0043B2BE
+  push   eax
+- push   esi
+hint: frame size: original `sub    esp, 0x18`, yours `sub    esp, 0x14`

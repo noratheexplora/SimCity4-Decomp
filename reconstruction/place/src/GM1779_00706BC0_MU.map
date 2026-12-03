@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4TractDeveloper/GM1779_00706BC0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB3048
+L __real@4b400000
+R __real@3f800000
+R __real@00000000
+R __real@3ff0000000000000
+R __real@3c23d70a

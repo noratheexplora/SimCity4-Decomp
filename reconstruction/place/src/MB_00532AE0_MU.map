@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4FireTruck/MB_00532AE0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@3d800000
+R __real@40400000
+N __real@3d800000 __real@3d800000$00A8E174

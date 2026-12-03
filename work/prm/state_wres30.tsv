@@ -1,0 +1,16 @@
+0051C090	0	IMPROVED	24	17	flip_cmp,swap,flip_cmp	float:2,regcopy:1,stack:1
+0050B660	0	IMPROVED	30	7	ret_join,local_copy,local_copy	branch:4,offset:2
+006639A0	0	IMPROVED	28	16	wrap,arg_temp,local_copy,swap	stack:2
+006B15F0	0	IMPROVED	27	12	swap,local_copy,swap,inline_temp,swap,flip_cmp,swap,swap,flip_cmp,swap,swap	offset:2,stack:2,other:1
+005CFA60	0	IMPROVED	74	14	local_copy,flip_cmp,swap,decl_form,swap	stack:5,regcopy:4,branch:2,other:1
+00568570	0	IMPROVED	113	29	u64_merge,swap,swap,vslot,swap,pad,pad,undead,pad,swap	float:7,call:7,stack:5,other:4,pushpop:3,branch:2,regcopy:1
+007D2A80	0	IMPROVED	101	31	callconv,local_copy,swap	other:4,stack:2,pushpop:2,branch:1
+005FFD80	0	IMPROVED	30	27	ptr_store,ret_type,hoist,scope,ptr_store,local_copy	pushpop:3,branch:1
+0050B660	1	IMPROVED	7	4	flit,ret_join,cond_form,flip_cmp	branch:2,offset:1
+006B15F0	1	IMPROVED	12	10	flip_cmp,swap	branch:4,other:2
+006639A0	1	SAME	16	16		stack:2
+0051C090	1	SAME	17	17		stack:3,other:2,const:1,float:1,call:1,regcopy:1
+00568570	1	SAME	29	29		float:7,stack:6,other:1,regcopy:1
+005CFA60	1	SAME	14	14		regcopy:3,stack:2,other:1
+007D2A80	1	IMPROVED	31	29	swap,swap,hoist	regcopy:3,stack:3,other:2,branch:1
+005FFD80	1	SAME	27	27		pushpop:3,branch:1,other:1

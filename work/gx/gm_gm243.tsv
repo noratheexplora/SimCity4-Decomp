@@ -1,0 +1,28 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+0058AF00	227	dec/gx_0058A930_nm.c	36	0.194			F0008	src/game/cSC4AudioScapeManager/GM176_004F5D50_M.cpp
+004DD050	225	dec/gx_004DCC70_nm.c	31	0.171			F0008	src/game/std/LuaExtensions.cpp
+0077D8C0	237	dec/gx_0077C3C0_nm.c	34	0.179			F0008	src/game/_unsorted/GM176_0058A770_M.cpp
+00758D40	209	dec/gx_00758990_nm.c	44	0.256			F0008	src/game/cSC4AudioScapeManager/GM176_004F5D50_M.cpp
+00694340	245	dec/gx_00692110_nm.c	45	0.228			F0008	src/game/std/LuaExtensions.cpp
+00447210	260	dec/gx_00443BD0_nm.c	45	0.217			F0008	src/game/std/LuaExtensions.cpp
+0075AD10	226	dec/gx_00758990_nm.c	46	0.253			F0008	
+004714E0	245	dec/gx_00471070_nm.c	55	0.279			F0008	src/game/std/LuaExtensions.cpp
+004BF8E0	245	dec/gx_004BE0C0_nm.c	55	0.279			F0008	src/game/std/LuaExtensions.cpp
+006323E0	289	dec/gx_0062F760_nm.c	65	0.284			F0008	
+00638C60	222	dec/d27_006384E0_nm.cpp	77	0.421			F0008	src/game/cSC4AudioScapeManager/GM176_004F5D50_M.cpp
+0082CDF0	253	dec/d28_0082C350_nm.cpp	62	0.307	operator*	0065f8c4	F0008	src/game/std/LuaExtensions.cpp
+007385C0	220	dec/gx_00734DF0_nm.c	11	0.061			F0008	src/game/std/TexSlotSTL143.cpp
+0073DDC0	269	dec/gx_0073A1B0_nm.c	11	0.052			F0008	
+007C62B0	226	dec/gx_007C3400_nm.c	13	0.070			F0008	src/game/std/TexSlotSTL143.cpp
+0077D9B0	242	dec/gx_0077C3C0_nm.c	13	0.067			F0008	
+005F3DB0	244	dec/gx_005F3A70_nm.c	13	0.065			F0008	src/game/std/LuaExtensions.cpp
+0081AAA0	245	dec/gx_00819200_nm.c	13	0.065			F0008	src/game/std/LuaExtensions.cpp
+005D0010	216	dec/gx_005CA7A0_nm.c	14	0.080			F0008	src/game/_unsorted/GM176_004B3950_M.cpp
+00650480	218	dec/gx_0064F610_nm.c	14	0.080			F0008	src/game/std/TexSlotSTL143.cpp
+005C2F60	238	dec/gx_005C0EB0_nm.c	14	0.073			F0008	src/game/_unsorted/GM176_0058A770_M.cpp
+0063C9B0	228	dec/gx_00636AB0_nm.c	15	0.080			F0008	src/game/cSC4AudioScapeManager/GM176_004F5D50_M.cpp
+0062BFE0	261	dec/gx_00628390_nm.c	16	0.078			F0008	
+007D0A50	234	dec/gx_007CE870_nm.c	18	0.093			F0008	
+005F3A70	238	dec/gx_005F3A70_nm.c	18	0.093			F0008	
+00626330	247	dec/gm167_00626330.cpp	3	0.015	std::vector<nSGLDX7::cPrimitive,std::allocator<nSGLDX7::cPrimitive>>::_M_insert_aux	osc	F0008	src/game/std/LuaExtensions.cpp
+00578930	220	dec/gx_00577810_nm.c	14	0.076	std::vector<cISC4DisasterLayer::tSpecialBldgInfo,std::allocator<cISC4DisasterLayer::tSpecialBldgInfo>>::_M_insert_aux	osc	F0008	

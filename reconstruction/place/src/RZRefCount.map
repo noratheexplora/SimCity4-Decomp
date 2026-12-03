@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cRZRefCount/RZRefCount.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZRefCount@@UAEPAXI@Z .text$0090DA01
+S ??_GcRZUnknown@@UAEPAXI@Z .text$0090DA2B
+S ??_7cRZRefCount@@6B@ .rdata$00ACE624
+S ??_7cRZUnknown@@6B@ .rdata$00ACE638
+R ??0cIGZUnknown@@QAE@XZ

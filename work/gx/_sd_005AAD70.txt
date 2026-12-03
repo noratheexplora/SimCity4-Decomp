@@ -1,0 +1,65 @@
+--- 005AAD70 full-line diff
+== strict: size 276
+@@ 005AAD70
+- sub    esp, 8
++ sub    esp, 0xc
+@@ 005AAD7F
+  mov    ebp, ecx
+- mov    eax, dword ptr [ebp + 0x240]
+- cmp    eax, eax
+- mov    ecx, dword ptr [ebp + 0x23c]
++ mov    ecx, dword ptr [ebp + 0x240]
++ mov    eax, dword ptr [ebp + 0x23c]
+@@ 005AAD9D
+  push   edi
+- jne    J
+- mov    eax, ecx
+- jmp    J
+- mov    edi, eax
+- sub    edi, eax
++ mov    edi, ecx
++ sub    edi, ecx
++ je     J
+@@ 005AADBB
+  push   edi
++ push   ecx
+@@ 005AADC0
+  push   eax
+- push   ecx
+@@ 005AADE8
+  je     J
++ mov    edi, edi
+@@ 005AAE2E
+  jmp    J
++ lea    ecx, [esp + 0xe]
++ lea    edx, [esp + 0x10]
++ jmp    J
+@@ 005AAE38
+  cmp    eax, dword ptr [esi + 8]
+- mov    dword ptr [esp + 0x10], 0
++ mov    dword ptr [esp + 0x14], 0
+@@ 005AAE5B
+  jmp    J
++ lea    ecx, [esp + 0xf]
++ lea    edx, [esp + 0x14]
+@@ 005AAE65
+  push   1
+- lea    ecx, [esp + 0x17]
+@@ 005AAE6F
+  push   ecx
+- lea    edx, [esp + 0x1c]
+@@ 005AAEA1
+  mov    ecx, dword ptr [esi]
+- mov    eax, dword ptr [esi + 4]
++ mov    eax, dword ptr [ebp + 0x240]
+@@ 005AAED3
+  je     J
+- jmp    J
+- lea    ecx, [ecx]
+@@ 005AAF55
+  pop    ebp
+- add    esp, 8
++ add    esp, 0xc
+== loose (stack offsets masked): size 276, distance 29
+hint: stack slot: 1 line(s) -4 bytes from yours, e.g. `mov    dword ptr [esp + 0x10], 0` vs yours `mov    dword ptr [esp + 0x14], 0`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: frame size: original `sub    esp, 8`, yours `sub    esp, 0xc`

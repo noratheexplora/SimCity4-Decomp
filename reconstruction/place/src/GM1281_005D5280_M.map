@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4Demand/GM1281_005D5280_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1281D_5280@@6BG1281R_5280@@@ .rdata$00AA273C
+S ??_7G1281D_5280@@6BG1281I_5280@@@ .rdata$00AA2758
+R ??_7G1281R_5280@@6B@

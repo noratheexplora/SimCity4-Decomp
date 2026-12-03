@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='196' viewBox='0 0 820 196' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' role='img' aria-label='Function bytes by region and status'>
+<title>Function bytes by region and status</title>
+<rect x='16' y='12' width='12' height='12' rx='3' fill='#2f9e44'/>
+<text x='34' y='23' fill='#8b949e'>Integrated</text>
+<rect x='128' y='12' width='12' height='12' rx='3' fill='#8fce6b'/>
+<text x='146' y='23' fill='#8b949e'>Matched, not integrated</text>
+<rect x='333' y='12' width='12' height='12' rx='3' fill='#3b8eea'/>
+<text x='351' y='23' fill='#8b949e'>Near</text>
+<rect x='402' y='12' width='12' height='12' rx='3' fill='#8b7cf0'/>
+<text x='420' y='23' fill='#8b949e'>Draft</text>
+<rect x='478' y='12' width='12' height='12' rx='3' fill='#e8963a'/>
+<text x='496' y='23' fill='#8b949e'>Rough</text>
+<rect x='554' y='12' width='12' height='12' rx='3' fill='#8a8f98'/>
+<text x='572' y='23' fill='#8b949e'>Not started</text>
+<rect x='673' y='12' width='12' height='12' rx='3' fill='#5d6470'/>
+<text x='691' y='23' fill='#8b949e'>Set aside</text>
+<text x='16' y='61' fill='#8b949e' font-weight='600'>Game code</text>
+<text x='16' y='77' fill='#8b949e' font-size='11'>4,371.6 KB</text>
+<rect x='190.00' y='52' width='204.48' height='26' rx='3' fill='#2f9e44'><title>Integrated: 1,671.6 KB (38.24%)</title></rect>
+<rect x='396.48' y='52' width='1.75' height='26' rx='0' fill='#8fce6b'><title>Matched, not integrated: 14.1 KB (0.32%)</title></rect>
+<rect x='398.22' y='52' width='141.83' height='26' rx='3' fill='#3b8eea'><title>Near: 1,164.4 KB (26.63%)</title></rect>
+<rect x='542.05' y='52' width='133.04' height='26' rx='3' fill='#8b7cf0'><title>Draft: 1,093.2 KB (25.01%)</title></rect>
+<rect x='677.09' y='52' width='46.25' height='26' rx='3' fill='#e8963a'><title>Rough: 390.6 KB (8.94%)</title></rect>
+<rect x='725.34' y='52' width='2.66' height='26' rx='0' fill='#8a8f98'><title>Not started: 37.7 KB (0.86%)</title></rect>
+<text x='742' y='64' fill='#8b949e' font-weight='600'>38.56%</text>
+<text x='742' y='78' fill='#8b949e' font-size='11'>integrated</text>
+<text x='16' y='109' fill='#8b949e' font-weight='600'>Framework</text>
+<text x='16' y='125' fill='#8b949e' font-size='11'>1,452.1 KB</text>
+<rect x='190.00' y='100' width='335.00' height='26' rx='3' fill='#2f9e44'><title>Integrated: 906.2 KB (62.41%)</title></rect>
+<rect x='527.00' y='100' width='1.67' height='26' rx='0' fill='#8fce6b'><title>Matched, not integrated: 4.5 KB (0.31%)</title></rect>
+<rect x='528.67' y='100' width='48.72' height='26' rx='3' fill='#3b8eea'><title>Near: 136.4 KB (9.39%)</title></rect>
+<rect x='579.39' y='100' width='58.47' height='26' rx='3' fill='#8b7cf0'><title>Draft: 162.6 KB (11.20%)</title></rect>
+<rect x='639.87' y='100' width='86.76' height='26' rx='3' fill='#e8963a'><title>Rough: 238.7 KB (16.44%)</title></rect>
+<rect x='728.63' y='100' width='0.50' height='26' rx='0' fill='#8a8f98'><title>Not started: 1.1 KB (0.08%)</title></rect>
+<rect x='729.04' y='100' width='0.96' height='26' rx='0' fill='#5d6470'><title>Set aside: 2.6 KB (0.18%)</title></rect>
+<text x='742' y='112' fill='#8b949e' font-weight='600'>62.72%</text>
+<text x='742' y='126' fill='#8b949e' font-size='11'>integrated</text>
+<text x='16' y='157' fill='#8b949e' font-weight='600'>Libraries and runtime</text>
+<text x='16' y='173' fill='#8b949e' font-size='11'>626.2 KB</text>
+<rect x='190.00' y='148' width='287.40' height='26' rx='3' fill='#2f9e44'><title>Integrated: 335.6 KB (53.59%)</title></rect>
+<rect x='479.40' y='148' width='1.32' height='26' rx='0' fill='#8fce6b'><title>Matched, not integrated: 1.5 KB (0.24%)</title></rect>
+<rect x='480.72' y='148' width='3.24' height='26' rx='0' fill='#3b8eea'><title>Near: 6.1 KB (0.97%)</title></rect>
+<rect x='485.97' y='148' width='2.05' height='26' rx='0' fill='#8b7cf0'><title>Draft: 2.4 KB (0.38%)</title></rect>
+<rect x='488.01' y='148' width='222.60' height='26' rx='3' fill='#e8963a'><title>Rough: 260.5 KB (41.59%)</title></rect>
+<rect x='712.62' y='148' width='15.38' height='26' rx='3' fill='#8a8f98'><title>Not started: 20.2 KB (3.22%)</title></rect>
+<text x='742' y='160' fill='#8b949e' font-weight='600'>53.84%</text>
+<text x='742' y='174' fill='#8b949e' font-size='11'>integrated</text>
+</svg>

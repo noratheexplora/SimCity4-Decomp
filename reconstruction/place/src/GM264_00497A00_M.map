@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM264_00497A00_M.cpp placed at their original addresses (tools/check.py)
+S ??A?$map@KPAVcISC4Demand_00497A00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand_00497A00@@ABK@Z .text$00497A00
+K ??A?$map@KPAVcISC4Demand_00497A00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand_00497A00@@ABK@Z
+R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@2@@2@U32@ABU?$pair@$$CBKPAVcISC4Demand_00497A00@@@2@@Z

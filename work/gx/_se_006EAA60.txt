@@ -1,0 +1,57 @@
+--- 006EAA60 full-line diff
+== strict: size 332
+(semantic view: 7 register/stack-slot-only hunks hidden, 18 register-only lines removed in
+@@ 006EAA65
+  sub    esp, 0x10
+- push   ebx
+@@ 006EAA6F
+  push   ebp
++ mov    ebp, ecx
+@@ 006EAA7E
+  ~ 2 register-only lines removed
+  mov    eax, dword ptr [esi]
+- mov    ebp, ecx
+- push   edi
+@@ 006EAAAB
+  je     J
++ pop    esi
+@@ 006EAAB0
+  xor    al, al
+- pop    edi
+- pop    esi
+@@ 006EAABF
+  pop    ebp
+- pop    ebx
+@@ 006EAAD3
+  mov    edx, dword ptr [esi]
++ push   ebx
+@@ 006EAB4B
+  jbe    J
++ push   edi
+@@ 006EAB55
+  mov    ebp, dword ptr [esp + 0x1c]
+- mov    edi, edi
++ lea    esp, [esp]
+@@ 006EAC77
+  mov    dword ptr [ecx], edi
++ mov    dword ptr [eax], ebp
+@@ 006EAC7C
+  mov    ecx, dword ptr [ebp + 4]
+- mov    dword ptr [eax], ebp
+@@ 006EAC86
+  ~ 2 register-only lines removed
+  mov    dword ptr [eax + 4], ecx
++ mov    edx, dword ptr [ebp + 4]
+@@ 006EAC9F
+  pop    edi
++ pop    ebx
+@@ 006EACA4
+  pop    esi
++ mov    al, 1
+@@ 006EACA9
+  pop    ebp
+- mov    al, 1
+- pop    ebx
+== loose (stack offsets masked): size 332, distance 21
+hint: stack slot: 5 line(s) +4 bytes from yours, e.g. `mov    esi, dword ptr [esp + 0x20]` vs yours `mov    esi, dword ptr [esp + 0x1c]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: stack slot: 2 line(s) +8 bytes from yours, e.g. `mov    dword ptr [esp + 0x20], ebp` vs yours `mov    dword ptr [esp + 0x18], ebp`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)

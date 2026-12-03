@@ -1,0 +1,18 @@
+007D5C20	318	dec/d28_007D3030_nm.cpp	0.373	0.841		F0362	src/game/std/GM271_006161B0_M.cpp
+00819200	144	dec/gx_00819200_nm.c	0.390	0.634			src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp
+00612690	232	dec/gx_0060FB60_nm.c	0.394	0.775			src/game/cSC4FloraSimulator/GM198_006B19E0_M.cpp
+00540610	433	dec/gx_0053D2E0_nm.c	0.396	0.556			src/game/_unsorted/GM279_0066FEA0_M.cpp
+00769CA0	99	dec/vc_00769CA0.cpp	0.403	0.612			src/game/cSC4LightingManager/GM151_007D65E0_M.cpp
+006D5C50	147	dec/gx_006D4C10_nm.c	0.410	0.600			src/game/cSC4DisasterInstancePipeBurst/GM196_0057CE20_M.cpp
+00584A80	140	dec/vc_00584A80.cpp	0.429	0.476			src/o1/cGZClipboardManagerClipboard/GZClipboardManager.cpp
+0058D9E0	163	dec/d27_58D8D0_nm.cpp	0.443	0.757			src/game/cSC4Automaton/GM183_00505D80_M.cpp
+004E3D90	136	dec/vc_004E3D90.cpp	0.455	0.677			src/game/_unsorted/GM253_004E3E90_M.cpp
+00464D90	217	dec/gx_00463C00_nm.c	0.464	0.798			src/game/std/GM272_004658B0_M.cpp
+004774C0	158	dec/gx_004766B0_nm.c	0.541	0.405			src/o1/cFreshCellPlayer/SndCellPlayer.cpp
+00420036	95	dec/vc_00420036.cpp	0.702	0.830			src/game/cSC4PropOccupant/GM121_005EC960_M.cpp
+0080B730	252	dec/gx_0080B530_nm.c	0.716	0.819			src/game/nS3D/GM203_0080B680_M.cpp
+006836E0	76	dec/w1_nearmiss_dir84fe.cpp	1.000	1.000		F0467	src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+0048A8B0	225	dec/d26_00489B40_nm.cpp	0.257	0.687		F0053	
+0048A7E0	197	dec/gm232_0048A7E0.cpp	0.263	0.526		F0053	
+00699C50	194	dec/d27_00695770_nm.cpp	0.272	0.709		F0053	
+0048AA80	197	dec/d26_00489B40_nm.cpp	0.338	0.634		F0053	

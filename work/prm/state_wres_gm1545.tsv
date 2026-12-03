@@ -1,0 +1,19 @@
+0079F620	0	SAME	35	35		stack:5,pushpop:2,regcopy:1,float:1
+004BAF60	0	SAME	8	8		order:1
+006C5DC0	0	SAME	72	72		other:5,float:5,branch:2,stack:1,regcopy:1
+00643830	0	IMPROVED	75	73	inline_temp,swap,swap,swap,swap,swap,flit,swap,swap,swap,swap,swap,dup_tail	stack:8,float:5,other:1,regcopy:1
+00740BB0	0	IMPROVED	122	113	swap,for_index,flit,swap,flip_cmp,swap,flit,flip_cmp,swap,flit,flip_cmp,swap,pad,param_slot_block	float:14,other:7,branch:6,stack:4,regcopy:3,offset:1,const:1
+00491AD0	0	IMPROVED	45	44	swap,local_copy,swap,swap,local_copy,swap,swap,swap,inline_temp,swap,swap,swap,swap,swap,swap,swap,swap	offset:11,other:5,pushpop:2,const:1
+00802950	0	SAME	63	63		offset:32,other:6,pushpop:2,const:2,regcopy:1
+0053D6C0	0	IMPROVED	130	118	local_copy,local_copy,fabs_cast,flit,swap,param_slot_block,hoist,scope,swap,arg_temp,scope,swap,flit,type_local,swap,flit,swap,init_split	stack:12,float:11,regcopy:2,branch:1
+00584890	0	SAME	95	95		stack:8,offset:8,branch:6,pushpop:3,const:2,other:1,float:1
+00665990	0	SAME	64	64		branch:16,offset:4,pushpop:3,regcopy:2,other:2,call:1
+00535560	0	SAME	56	56		float:12,stack:5,other:3,const:2
+00663130	0	IMPROVED	154	120	loop_form,scope,arg_temp,type_local,local_copy,swap,flip_cmp,inplace_update,swap,inplace_update,type_local,flip_cmp,local_copy	other:10,stack:4,const:3,regcopy:2,branch:1
+005EE800	0	IMPROVED	167	79	member_ref,local_copy,local_size,hoist,hoist,local_copy,local_copy,local_size,hoist	float:19,stack:16
+00491AD0	1	SAME	44	44		offset:11,other:5,pushpop:2,const:2
+00643830	1	SAME	73	73		stack:12,float:8,regcopy:1
+0053D6C0	1	SAME	118	118		stack:14,float:10,branch:2
+00740BB0	1	SAME	113	113		float:14,other:6,branch:5,stack:4,offset:3,regcopy:3,const:2
+00663130	1	IMPROVED	120	116	local_copy,hoist,local_copy,block_temp,local_size,inplace_update,arg_temp,callconv,inplace_update,callconv	other:6,stack:5,const:3,regcopy:2
+005EE800	1	IMPROVED	79	78	local_copy,pad,swap,local_size,local_size,member_reread2,local_copy,flip_cmp	float:21,offset:3,stack:2,pushpop:2,regcopy:1

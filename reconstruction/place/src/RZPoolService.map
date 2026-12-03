@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cRZPoolService/RZPoolService.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cRZPoolService@@W3AE_NIPAPAX@Z .text$009305C4
+S ?QueryInterface@cRZPoolService@@W7AE_NIPAPAX@Z .text$009305DC
+S ??_EcRZPoolService@@W7AEPAXI@Z .text$009305F4
+S ??_GcRZPoolService@@UAEPAXI@Z .text$00930614
+S ??_7cIGZPoolService@@6B@ .rdata$00AD1DDC
+S ??_7cRZPoolService@@6BcIGZSystemService@@@ .rdata$00AD1DF4
+S ??_7cRZPoolService@@6BcRZUnknown@@@ .rdata$00AD1E28
+S ??_7cRZPoolService@@6B@ .rdata$00AD1E40
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cRZPoolService@@W3AEIXZ
+R ?Release@cRZPoolService@@W3AEIXZ
+R ?AddRef@cRZPoolService@@W7AEIXZ
+R ?Release@cRZPoolService@@W7AEIXZ

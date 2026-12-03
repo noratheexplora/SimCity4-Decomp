@@ -1,0 +1,19 @@
+struct A306_006005D0 { A306_006005D0() {} };
+struct G306B_006005D0_006005D0 { char pad[12]; long Init_004089B0(const G306B_006005D0_006005D0 *p, unsigned a, unsigned b, const A306_006005D0 &r); };
+struct G306W_006005D0_006005D0 { void *vt; };
+struct G306I_006005D0_006005D0 : G306W_006005D0_006005D0, G306B_006005D0_006005D0 { int rc; };
+extern void *PTR_00a80810_006005D0;
+struct G306P_006005D0_006005D0 { G306I_006005D0_006005D0 a; G306I_006005D0_006005D0 b; G306P_006005D0_006005D0 *Copy_006005D0(G306P_006005D0_006005D0 *s); };
+#pragma code_seg(".text$006005D0")
+G306P_006005D0_006005D0 *G306P_006005D0_006005D0::Copy_006005D0(G306P_006005D0_006005D0 *s)
+{
+    a.Init_004089B0(&s->a, 0, (unsigned)-1, A306_006005D0());
+    a.vt = &PTR_00a80810_006005D0;
+    a.rc = 0;
+    G306I_006005D0_006005D0 *sb = &s->b;
+    b.Init_004089B0(sb, 0, (unsigned)-1, A306_006005D0());
+    b.vt = &PTR_00a80810_006005D0;
+    b.rc = 0;
+    return this;
+}
+#pragma code_seg()

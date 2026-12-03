@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cGZWinListBox/GZWinListBox2.cpp placed at their original addresses (tools/check.py)
+S ?pop_back@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXXZ .text$00955144
+S ?_M_create_node@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@IAEPAU?$_List_node@UcLBItem@@@2@ABUcLBItem@@@Z .text$009560FE
+S ??$__advance@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@H@_STL@@YAXAAU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@HABUbidirectional_iterator_tag@0@@Z .text$009C9B72
+S ??$advance@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@H@_STL@@YAXAAU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@H@Z .text$009C9E29
+S ?insert@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@2@U32@ABUcLBItem@@@Z .text$009CAA5C
+S ?push_front@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXABUcLBItem@@@Z .text$009CAA81
+S ?push_back@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXABUcLBItem@@@Z .text$009CAA9D
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ?erase@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@2@U32@@Z
+R ?pop_front@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXXZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0cLBItem@@QAE@ABVcIGZString@@@Z

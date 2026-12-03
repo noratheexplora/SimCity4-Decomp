@@ -1,0 +1,2 @@
+# COMDATs of src/game/cView/SoftDriver3.cpp placed at their original addresses (tools/check.py)
+S __real@3f000000 .rdata$00A84D2C

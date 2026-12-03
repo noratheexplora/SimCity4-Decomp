@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4PowerSimulator/GM1537_006EC3F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$random_shuffle@PAPAUPwPole_006EC3F0@@@_STL@@YAXPAPAUPwPole_006EC3F0@@0@Z
+R ??0?$vector@PAUPwPole_006EC3F0@@V?$allocator@PAUPwPole_006EC3F0@@@_STL@@@_STL@@QAE@ABV01@@Z
+R __real@4f800000
+R __real@0000000000000000
+R __real@3ff0000000000000
+R __real@42c80000

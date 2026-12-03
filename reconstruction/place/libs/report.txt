@@ -1,0 +1,2039 @@
+lapi                     ok 68/76 sections placed
+lauxlib                  ok 59/64 sections placed
+lbaselib                 ok 121/124 sections placed
+lcode                    ok 46/53 sections placed
+ldblib                   ok 58/62 sections placed
+ldebug                   ok 48/52 sections placed
+ldo                      ok 31/32 sections placed
+ldump                    ok 9/16 sections placed
+lfunc                    ok 8/8 sections placed
+lgc                      ok 19/24 sections placed
+liolib                   ok 122/132 sections placed
+llex                     ok 56/58 sections placed
+lmathlib                 ok 59/59 sections placed
+lmem                     ok 3/3 sections placed
+loadlib                  ok 0/7 sections placed
+lobject                  ok 14/15 sections placed
+    _luaO_str2d                              external _strtod placed elsewhere
+lopcodes                 ok 1/1 sections placed
+lparser                  ok 1/97 sections placed
+    _next                                    not reachable from an external placed function
+    ??_C@_0O@BHLEKGEF@?$GA?$CFs?8?5expected? not reachable from an external placed function
+    _check_match                             not reachable from an external placed function
+    ??_C@_0CJ@LBNCBJHF@?$GA?$CFs?8?5expected not reachable from an external placed function
+    _str_checkname                           not reachable from an external placed function
+    ??_C@_0BA@JPNMEOII@?$DMname?$DO?5expecte not reachable from an external placed function
+    _codestring                              not reachable from an external placed function
+    _luaI_registerlocalvar                   not reachable from an external placed function
+    ??_C@_00CNPNBAHC@?$AA@                   not reachable from an external placed function
+    ??_C@_0BA@EIDMAHJI@local?5variables?$AA@ not reachable from an external placed function
+    _adjustlocalvars                         not reachable from an external placed function
+    _removevars                              not reachable from an external placed function
+    _new_localvarstr                         not reachable from an external placed function
+    _indexupvalue                            not reachable from an external placed function
+    ??_C@_08JKPCMKJ@upvalues?$AA@            not reachable from an external placed function
+    _singlevaraux                            not reachable from an external placed function
+    _adjust_assign                           not reachable from an external placed function
+    _code_params                             not reachable from an external placed function
+    ??_C@_03CAOIPBNL@arg?$AA@                not reachable from an external placed function
+    ??_C@_0L@HHPOFMCB@parameters?$AA@        not reachable from an external placed function
+    _pushclosure                             not reachable from an external placed function
+    ??_C@_0BI@DGLMJHJB@constant?5table?5over not reachable from an external placed function
+    _open_func                               not reachable from an external placed function
+    _close_func                              not reachable from an external placed function
+    _luaY_field                              not reachable from an external placed function
+    _luaY_index                              references unplaced static _subexpr
+    _recfield                                references unplaced static _luaY_index
+    ??_C@_0BH@IAOKECIM@items?5in?5a?5constru not reachable from an external placed function
+    _lastlistfield                           not reachable from an external placed function
+    _constructor                             references unplaced static _subexpr
+    _parlist                                 not reachable from an external placed function
+    ??_C@_0BJ@JGHMPHBJ@?$DMname?$DO?5or?5?$G not reachable from an external placed function
+    _body                                    references unplaced static _chunk
+    ??_C@_04PJDNGLKJ@self?$AA@               not reachable from an external placed function
+    _explist1                                references unplaced static _subexpr
+    _funcargs                                references unplaced static _constructor
+    ??_C@_0DB@LGGKFLCP@ambiguous?5syntax?5?$ not reachable from an external placed function
+    ??_C@_0BM@HEIHHEKF@function?5arguments?5 not reachable from an external placed function
+    _prefixexp                               references unplaced static _subexpr
+    ??_C@_0BC@KBCKKGAJ@unexpected?5symbol?$A not reachable from an external placed function
+    _primaryexp                              references unplaced static _prefixexp
+    _simpleexp                               references unplaced static _body
+    _getbinopr                               not reachable from an external placed function
+    _subexpr                                 references unplaced static _simpleexp
+    ??_C@_0BH@EPLHAPOA@too?5many?5syntax?5le not reachable from an external placed function
+    _block                                   references unplaced static _chunk
+    _check_conflict                          not reachable from an external placed function
+    _assignment                              references unplaced static _primaryexp
+    ??_C@_0N@MNJHOOI@syntax?5error?$AA@      not reachable from an external placed function
+    _repeatstat                              references unplaced static _block
+    _forbody                                 references unplaced static _block
+    _fornum                                  references unplaced static _subexpr
+    __real@3ff0000000000000                  not reachable from an external placed function
+    ??_C@_0L@ELGHHMFI@?$CIfor?5step?$CJ?$AA@ not reachable from an external placed function
+    ??_C@_0M@HGGGDCAE@?$CIfor?5limit?$CJ?$AA not reachable from an external placed function
+    _forlist                                 references unplaced static _forbody
+    ??_C@_0M@CCNPGEGC@?$CIfor?5state?$CJ?$AA not reachable from an external placed function
+    ??_C@_0BA@IJIMMPHF@?$CIfor?5generator?$C not reachable from an external placed function
+    _forstat                                 references unplaced static _fornum
+    ??_C@_0BF@EJFBMCLB@?$GA?$DN?8?5or?5?$GAi not reachable from an external placed function
+    _test_then_block                         references unplaced static _subexpr
+    _ifstat                                  references unplaced static _test_then_block
+    _localfunc                               references unplaced static _body
+    _localstat                               references unplaced static _explist1
+    _funcname                                not reachable from an external placed function
+    _funcstat                                references unplaced static _body
+    _exprstat                                references unplaced static _primaryexp
+    _retstat                                 references unplaced static _explist1
+    _breakstat                               not reachable from an external placed function
+    ??_C@_0BB@DBFONGCK@no?5loop?5to?5break?$ not reachable from an external placed function
+    _statement                               references unplaced static _whilestat
+    _chunk                                   references unplaced static _statement
+    _luaY_parser                             references unplaced static _chunk
+    ??_C@_0P@NKPPCNBC@?$DMeof?$DO?5expected? not reachable from an external placed function
+lstate                   ok 0/14 sections placed
+    _default_panic                           not reachable from an external placed function
+    _stack_init                              not reachable from an external placed function
+    _f_luaopen                               not reachable from an external placed function
+    ??_C@_0BC@ENOOLCNF@not?5enough?5memory?$ not reachable from an external placed function
+lstring                  ok 5/5 sections placed
+lstrlib                  ok 68/72 sections placed
+ltable                   ok 23/25 sections placed
+ltablib                  ok 25/27 sections placed
+ltm                      ok 27/27 sections placed
+lundump                  ok 33/41 sections placed
+lvm                      ok 30/30 sections placed
+lzio                     ok 5/5 sections placed
+m100_ftime               ok 0/3 sections placed
+m101_dtoxtime            ok 1/1 sections placed
+m102_difftime            ok 1/1 sections placed
+m103_days                ok 1/1 sections placed
+m104_ctime               ok 0/1 sections placed
+m105_clock               ok 3/4 sections placed
+m106_asctime             ok 0/3 sections placed
+m107_mbdup               ok 0/0 sections placed
+m108_strcmpi             ok 0/0 sections placed
+m109_mbcpy               ok 0/0 sections placed
+m10_log10_pentium4       ok 2/2 sections placed
+m110_mbcat               ok 0/0 sections placed
+m111_mbslen              ok 0/0 sections placed
+m112_nset                ok 0/0 sections placed
+m113_nicoll              ok 0/0 sections placed
+m114_nicmp               ok 0/0 sections placed
+m115_ncpy                ok 0/0 sections placed
+m116_ncoll               ok 0/0 sections placed
+m117_ncmp                ok 0/0 sections placed
+m118_ncat                ok 0/0 sections placed
+m119_nbset               ok 0/0 sections placed
+m11_log_pentium4         ok 2/2 sections placed
+m120_nbicoll             ok 0/0 sections placed
+m121_nbicmp              ok 0/0 sections placed
+m122_nbcpy               ok 0/0 sections placed
+m123_nbcoll              ok 0/0 sections placed
+m124_nbcmp               ok 0/0 sections placed
+m125_nbcat               ok 0/0 sections placed
+m126__mbscpy             ok 0/0 sections placed
+m127__mbclen             ok 0/0 sections placed
+m128_len                 ok 0/0 sections placed
+m129_icoll               ok 0/0 sections placed
+m12_exp_pentium4         ok 0/2 sections placed
+m130_coll                ok 0/0 sections placed
+m131_icmp                ok 0/0 sections placed
+m132_cmp                 ok 0/0 sections placed
+m133_upr                 ok 0/0 sections placed
+m134_lwr                 ok 0/0 sections placed
+m135_spnp                ok 0/0 sections placed
+m136_ninc                ok 0/0 sections placed
+m137_nextc               ok 0/0 sections placed
+m138_nccnt               ok 0/0 sections placed
+m139_nbcnt               ok 0/0 sections placed
+m13_atan_table           ok 0/1 sections placed
+m140_inc                 ok 0/0 sections placed
+m141_dec                 ok 0/0 sections placed
+m142_set                 ok 0/0 sections placed
+m143_rev                 ok 0/0 sections placed
+m144_tok                 ok 0/0 sections placed
+m145_str                 ok 0/0 sections placed
+m146_spn                 ok 0/0 sections placed
+m147_rchr                ok 0/0 sections placed
+m148_pbrk                ok 0/0 sections placed
+m149_cspn                ok 0/0 sections placed
+m14_atan_pentium4        ok 0/2 sections placed
+m150_chr                 ok 0/0 sections placed
+m151_wcsxfrm             ok 0/1 sections placed
+m152_wcsupr              ok 0/2 sections placed
+m153_wcstok              ok 0/1 sections placed
+m154_wcsstr              ok 0/1 sections placed
+m155_wcsspn              ok 0/1 sections placed
+m156_wcsset              ok 0/1 sections placed
+m157_wcsrev              ok 0/1 sections placed
+m158_wcsrchr             ok 0/1 sections placed
+m159_wcspbrk             ok 0/1 sections placed
+m15_ceil_pentium4        ok 2/2 sections placed
+m160_wcsnset             ok 0/1 sections placed
+m161_wcsnicol            ok 0/1 sections placed
+m162_wcsnicmp            ok 0/1 sections placed
+m163_wcsncpy             ok 0/1 sections placed
+m164_wcsncoll            ok 0/1 sections placed
+m165_wcsncmp             ok 0/1 sections placed
+m166_wcsncat             ok 0/1 sections placed
+m167_wcslwr              ok 0/2 sections placed
+m168_wcslen              ok 1/1 sections placed
+m169_wcsicoll            ok 0/1 sections placed
+m16_floor_pentium4       ok 2/2 sections placed
+m170_wcsicmp             ok 1/1 sections placed
+m171_wcsdup              ok 0/1 sections placed
+m172_wcscspn             ok 0/1 sections placed
+m173_wcscoll             ok 0/1 sections placed
+m174_wcscmp              ok 0/1 sections placed
+m175_wcschr              ok 0/1 sections placed
+m176_wcscat              ok 0/2 sections placed
+m177_strxfrm             ok 0/1 sections placed
+m178_strupr              ok 0/2 sections placed
+m179_strtok              ok 0/1 sections placed
+m17_modf_pentium4        ok 0/2 sections placed
+m180_strnicol            ok 0/1 sections placed
+m181_strncoll            ok 0/1 sections placed
+m182_strlwr              ok 0/2 sections placed
+m183_stricoll            ok 0/1 sections placed
+m184_strcoll             ok 0/1 sections placed
+    _strcoll                                 overlaps another placement
+m185_strstr              ok 1/1 sections placed
+m186_strspn              ok 0/1 sections placed
+m187_strset              ok 0/1 sections placed
+m188_strrev              ok 0/1 sections placed
+m189_strrchr             ok 1/1 sections placed
+m18_cpu_disp             ok 4/6 sections placed
+m190_strpbrk             ok 1/1 sections placed
+m191_strnset             ok 0/1 sections placed
+m192__strnicm            ok 1/1 sections placed
+m193_strnicmp            ok 1/1 sections placed
+m194_strncpy             ok 1/1 sections placed
+m195_strncmp             ok 1/1 sections placed
+m196_strncat             ok 1/1 sections placed
+m197_strlen              ok 1/1 sections placed
+m198_stricmp             ok 1/1 sections placed
+m199__stricmp            ok 1/1 sections placed
+m19_xmmi2_fp_emul        ok 0/13 sections placed
+m1_util                  ok 5/8 sections placed
+m200_strdup              ok 1/1 sections placed
+m201_strcspn             ok 1/1 sections placed
+m202_strcmp              ok 1/1 sections placed
+m203_strchr              ok 1/1 sections placed
+m204_strcat              ok 1/1 sections placed
+m205_memset              ok 1/1 sections placed
+m206_memmove             ok 1/1 sections placed
+m207_memicmp             ok 0/1 sections placed
+m208__memicmp            ok 0/1 sections placed
+m209_memccpy             ok 0/1 sections placed
+m20_xmmi_fp_emul         ok 0/10 sections placed
+m210_memcmp              ok 1/1 sections placed
+m211_memchr              ok 1/1 sections placed
+m212_memcpy              ok 1/1 sections placed
+m213_ncommode            ok 0/1 sections placed
+m214_wtmpfile            ok 0/7 sections placed
+m215_wtempnam            ok 0/6 sections placed
+m216_wscanf              ok 0/2 sections placed
+m217_wprintf             ok 0/2 sections placed
+    _wprintf                                 overlaps another placement
+    .rdata                                   references unplaced static $L19997
+m218_wpopen              ok 0/9 sections placed
+m219_woutput             ok 0/6 sections placed
+m21_sqrt                 ok 2/2 sections placed
+m220__wopen              ok 0/1 sections placed
+m221_winput              ok 0/6 sections placed
+m222_wfreopen            ok 0/2 sections placed
+    __wfreopen                               overlaps another placement
+    .rdata                                   references unplaced static $L20424
+m223_wfopen              ok 0/3 sections placed
+    __wfsopen                                overlaps another placement
+    .rdata                                   references unplaced static $L20434
+    __wfopen                                 overlaps another placement
+m224_wfdopen             ok 0/2 sections placed
+m225_vwprintf            ok 0/2 sections placed
+m226_vswprinn            ok 0/2 sections placed
+m227_vswprint            ok 0/2 sections placed
+m228_vsnwprnt            ok 0/1 sections placed
+m229_vsnprint            ok 1/1 sections placed
+m22_pow                  ok 2/2 sections placed
+m230_vsprintf            ok 0/2 sections placed
+m231_vfwprint            ok 0/2 sections placed
+m232_vfprintf            ok 0/2 sections placed
+m233_vprintf             ok 0/2 sections placed
+m234_ungetwc             ok 0/3 sections placed
+m235_ungetc              ok 3/3 sections placed
+m236_tmpfile             ok 9/10 sections placed
+m237_tempnam             ok 0/6 sections placed
+m238_swscanf             ok 0/1 sections placed
+m239_swprintn            ok 0/2 sections placed
+m23_log10                ok 2/2 sections placed
+m240_swprintf            ok 0/2 sections placed
+m241_stream              ok 2/2 sections placed
+m242_sscanf              ok 1/1 sections placed
+m243_sprintf             ok 1/2 sections placed
+m244_snwscanf            ok 0/1 sections placed
+m245_snwprint            ok 0/1 sections placed
+m246_snscanf             ok 0/1 sections placed
+m247_snprintf            ok 1/1 sections placed
+m248_setvbuf             ok 2/2 sections placed
+m249_setbuf              ok 0/1 sections placed
+m24_log                  ok 2/2 sections placed
+m250_setmaxf             ok 0/3 sections placed
+m251_scanf               ok 0/2 sections placed
+m252_rmtmp               ok 2/5 sections placed
+m253_rewind              ok 0/2 sections placed
+m254_putws               ok 0/2 sections placed
+m255_putw                ok 0/2 sections placed
+m256_puts                ok 0/2 sections placed
+m257_printf              ok 2/2 sections placed
+m258_popen               ok 0/12 sections placed
+m259_output              ok 8/11 sections placed
+m25_tan                  ok 2/2 sections placed
+m260_input               ok 3/6 sections placed
+m261_getws               ok 0/2 sections placed
+m262_getw                ok 0/2 sections placed
+m263_gets                ok 0/2 sections placed
+m264_fwscanf             ok 0/2 sections placed
+    _fwscanf                                 overlaps another placement
+    .rdata                                   references unplaced static $L20357
+m265_fwrite              ok 3/3 sections placed
+m266_fwprintf            ok 0/2 sections placed
+    _fwprintf                                overlaps another placement
+    .rdata                                   references unplaced static $L20001
+m267_ftelli64            ok 3/3 sections placed
+m268_ftell               ok 3/3 sections placed
+m269_fsetpos             ok 1/1 sections placed
+m26_cos                  ok 2/2 sections placed
+m270_fseeki64            ok 3/3 sections placed
+m271_fseek               ok 3/3 sections placed
+m272_fscanf              ok 2/2 sections placed
+m273_freopen             ok 2/2 sections placed
+m274_fread               ok 3/3 sections placed
+m275_fprintf             ok 2/2 sections placed
+m276_fopen               ok 3/3 sections placed
+m277_fgetpos             ok 1/1 sections placed
+m278_fflush              ok 6/7 sections placed
+m279_fdopen              ok 0/2 sections placed
+m27_sin                  ok 2/2 sections placed
+m280_fclose              ok 3/3 sections placed
+m281_cwscanf             ok 0/7 sections placed
+m282_cscanf              ok 0/7 sections placed
+m283_cwprintf            ok 0/7 sections placed
+m284_cprintf             ok 0/8 sections placed
+m285_closeall            ok 2/2 sections placed
+m286_clearerr            ok 0/2 sections placed
+m287__sftbuf             ok 3/3 sections placed
+m288__open               ok 1/1 sections placed
+m289__getbuf             ok 1/1 sections placed
+m28_atan                 ok 0/2 sections placed
+    _NAME_                                   overlaps another placement
+m290__freebuf            ok 1/1 sections placed
+m291__flswbuf            ok 0/1 sections placed
+m292__flsbuf             ok 1/1 sections placed
+m293__file               ok 7/11 sections placed
+m294__filwbuf            ok 0/1 sections placed
+m295__filbuf             ok 1/1 sections placed
+m296_fputwchr            ok 0/2 sections placed
+m297_fputws              ok 0/2 sections placed
+m298_fputwc              ok 0/4 sections placed
+m299_fputchar            ok 0/2 sections placed
+m29_acos                 ok 2/2 sections placed
+m2_matherr               ok 0/2 sections placed
+m300_fputs               ok 2/2 sections placed
+m301_fputc               ok 4/4 sections placed
+m302_fileno              ok 0/1 sections placed
+m303_fgetwchr            ok 0/2 sections placed
+m304_fgetws              ok 0/2 sections placed
+m305_fgetwc              ok 0/4 sections placed
+m306_fgets               ok 2/2 sections placed
+m307_fgetchar            ok 0/2 sections placed
+m308_fgetc               ok 4/4 sections placed
+m309_feoferr             ok 1/2 sections placed
+m30_asin                 ok 2/2 sections placed
+m310_fp8                 ok 1/1 sections placed
+m311_atlssup             ok 0/0 sections placed
+m312_wwincrt0            ok 0/7 sections placed
+    ___app_type                              overlaps another placement
+    ___error_mode                            overlaps another placement
+    __amsg_exit                              overlaps another placement
+    _fast_error_exit                         not reachable from an external placed function
+m313_wwild               ok 0/9 sections placed
+m314_wwncmdln            ok 0/2 sections placed
+m315_wstdenvp            ok 0/1 sections placed
+m316_wstdargv            ok 0/3 sections placed
+m317_wincrt0             ok 6/7 sections placed
+m318_wincmdln            ok 2/2 sections placed
+m319_wild                ok 0/9 sections placed
+m31_testfdiv             ok 7/7 sections placed
+m320_wcrt0               ok 0/7 sections placed
+m321_tlssup              ok 0/6 sections placed
+m322_tidtable            ok 15/17 sections placed
+m323_threadex            ok 4/4 sections placed
+m324_thread              ok 0/4 sections placed
+m325_stdenvp             ok 1/1 sections placed
+m326_stdargv             ok 3/3 sections placed
+m327_mlock               ok 8/9 sections placed
+m328_dllmain             ok 0/1 sections placed
+m329_dllcrt0             ok 0/6 sections placed
+m32_powhlp               ok 5/5 sections placed
+m330_crt0msg             ok 28/29 sections placed
+m331_crt0init            ok 0/8 sections placed
+m332_crt0fp              ok 1/1 sections placed
+m333_crt0dat             ok 14/15 sections placed
+m334_crt0                ok 0/7 sections placed
+m335_chkstk              ok 1/1 sections placed
+m336__wstargv            ok 0/3 sections placed
+m337__setargv            ok 0/3 sections placed
+m338_userapi             ok 0/11 sections placed
+m339_stack               ok 0/2 sections placed
+m33_modf                 ok 0/4 sections placed
+m340_shadow              ok 0/0 sections placed
+m341_pdblkup             ok 0/32 sections placed
+m342_memory              ok 0/0 sections placed
+m343_initsect            ok 0/8 sections placed
+m344_init                ok 0/3 sections placed
+m345_fileio              ok 0/0 sections placed
+m346_error               ok 1/36 sections placed
+m347_convert             ok 0/6 sections placed
+m348_contain             ok 0/0 sections placed
+m349_chsyheap            ok 0/0 sections placed
+m34_ieee87               ok 4/8 sections placed
+m350_callsite            ok 0/0 sections placed
+m351_bintree             ok 0/0 sections placed
+m352_wtombenv            ok 1/1 sections placed
+m353_wrt2err             ok 0/1 sections placed
+m354_wsplitpa            ok 0/1 sections placed
+m355_wsetloca            ok 0/3 sections placed
+m356_wsetenv             ok 0/4 sections placed
+    _copy_environ                            not reachable from an external placed function
+m357_wsearche            ok 0/1 sections placed
+m358_wputenv             ok 0/3 sections placed
+    __wputenv                                overlaps another placement
+    .rdata                                   references unplaced static $L20544
+m359_wperror             ok 0/4 sections placed
+m35_hypot                ok 0/4 sections placed
+m360_wmakepat            ok 0/1 sections placed
+m361_wgetpath            ok 0/1 sections placed
+m362_wgetenv             ok 0/3 sections placed
+    __wgetenv                                overlaps another placement
+    .rdata                                   references unplaced static $L20493
+m363_winxfltr            ok 2/4 sections placed
+m364_winsig              ok 8/10 sections placed
+m365__wcserr             ok 0/3 sections placed
+m366_wcserror            ok 0/2 sections placed
+m367_w_str               ok 4/4 sections placed
+m368_w_map               ok 4/5 sections placed
+m369_w_loc               ok 3/3 sections placed
+m36_huge                 ok 0/1 sections placed
+m370_w_env               ok 0/2 sections placed
+m371_w_cmp               ok 0/5 sections placed
+m372_umask               ok 0/1 sections placed
+m373_convrtcp            ok 3/3 sections placed
+m374_syserr              ok 0/41 sections placed
+m375_strerror            ok 2/2 sections placed
+m376__strerr             ok 0/3 sections placed
+m377_splitpat            ok 0/1 sections placed
+m378_setlocal            ok 30/33 sections placed
+m379_setenv              ok 3/3 sections placed
+m37_genexcep             ok 1/1 sections placed
+m380_searchen            ok 0/1 sections placed
+m381_rotr                ok 0/3 sections placed
+m382_rotl                ok 0/3 sections placed
+m383_rand                ok 2/2 sections placed
+m384_qsort               ok 0/3 sections placed
+m385_putenv              ok 0/3 sections placed
+    __putenv                                 overlaps another placement
+    .rdata                                   references unplaced static $L20316
+m386_purevirt            ok 0/3 sections placed
+m387_perror              ok 0/4 sections placed
+m388_onexit              ok 5/6 sections placed
+m389_nlsdata3            ok 0/1 sections placed
+m38_ftol2                ok 1/1 sections placed
+m390_nlsdata2            ok 0/2 sections placed
+m391_nlsdata1            ok 1/1 sections placed
+m392_mbtowenv            ok 0/1 sections placed
+m393_makepath            ok 0/1 sections placed
+m394_lsearch             ok 0/1 sections placed
+m395_lfind               ok 0/1 sections placed
+m396_ldiv                ok 0/1 sections placed
+m397_lconv               ok 1/3 sections placed
+m398_lcnvinit            ok 0/1 sections placed
+m399_labs                ok 1/1 sections placed
+m39_ftol                 ok 1/1 sections placed
+m3_ldexp                 ok 3/3 sections placed
+m400_inittime            ok 4/4 sections placed
+m401_initnum             ok 2/3 sections placed
+m402_initmon             ok 3/4 sections placed
+m403_inithelp            ok 2/2 sections placed
+m404_initctyp            ok 1/5 sections placed
+m405_initcrit            ok 6/6 sections placed
+m406_initcoll            ok 0/1 sections placed
+m407_getqloc             ok 144/144 sections placed
+m408_getpath             ok 1/1 sections placed
+m409_getenv              ok 3/3 sections placed
+m40_fsqrt                ok 0/1 sections placed
+m410_errmode             ok 0/2 sections placed
+m411_dbgrpt              ok 0/0 sections placed
+m412_dbgnew              ok 0/0 sections placed
+m413_dbgdel              ok 0/0 sections placed
+m414_dbghook             ok 0/0 sections placed
+m415_dbgheap             ok 0/0 sections placed
+m416_div                 ok 0/1 sections placed
+m417_ctype               ok 1/4 sections placed
+m418_crtmbox             ok 8/8 sections placed
+m419_cmiscdat            ok 0/1 sections placed
+m41_frnd                 ok 1/1 sections placed
+m420_checkclr            ok 0/7 sections placed
+m421_charmax             ok 0/2 sections placed
+m422_bswap               ok 0/3 sections placed
+m423_bsearch             ok 0/1 sections placed
+m424_aw_com              ok 0/2 sections placed
+m425_assert              ok 0/14 sections placed
+m426_abs                 ok 1/2 sections placed
+m427_abort               ok 1/1 sections placed
+m428_a_str               ok 4/4 sections placed
+m429_a_map               ok 4/5 sections placed
+    _strncnt                                 not reachable from an external placed function
+m42_fpctrl               ok 5/5 sections placed
+m430_a_loc               ok 3/3 sections placed
+m431_a_env               ok 2/2 sections placed
+m432_a_cmp               ok 5/5 sections placed
+m433_setjmpex            ok 0/2 sections placed
+m434_setjmp3             ok 1/1 sections placed
+m435_setjmp              ok 0/1 sections placed
+m436_sehsupp             ok 2/2 sections placed
+m437_sehprolg            ok 1/1 sections placed
+m438_secfail             ok 12/15 sections placed
+m439_seccook             ok 0/1 sections placed
+m43_floor                ok 3/3 sections placed
+m440_seccinit            ok 1/1 sections placed
+m441_secchk              ok 3/4 sections placed
+m442_longjmp             ok 1/1 sections placed
+m443_loadcfg             ok 0/1 sections placed
+m444_exsup3              ok 1/1 sections placed
+m445_exsup2              ok 0/1 sections placed
+m446_exsup               ok 2/2 sections placed
+m447_eh3valid            ok 2/2 sections placed
+m448_chkesp              ok 0/2 sections placed
+m449_tombbmbc            ok 0/3 sections placed
+m44_filter_simd          ok 0/33 sections placed
+m450_tojisjms            ok 0/2 sections placed
+m451_mbtoupr             ok 0/1 sections placed
+m452_mbtolwr             ok 1/1 sections placed
+m453_mbtokata            ok 0/1 sections placed
+m454_mbtohira            ok 0/1 sections placed
+m455_mbsupr              ok 0/1 sections placed
+m456_mbstok              ok 0/1 sections placed
+m457_mbsstr              ok 0/1 sections placed
+m458_mbsspnp             ok 0/2 sections placed
+    __mbsspnp                                overlaps another placement
+m459_mbsspn              ok 0/2 sections placed
+    __mbsspn                                 overlaps another placement
+m45_filter               ok 0/14 sections placed
+m460_mbsset              ok 0/1 sections placed
+m461_mbsrev              ok 0/1 sections placed
+m462_mbsrchr             ok 1/1 sections placed
+m463_mbspbrk             ok 2/2 sections placed
+m464_mbsnset             ok 0/1 sections placed
+m465_mbsninc             ok 0/1 sections placed
+m466_mbsnicol            ok 0/1 sections placed
+m467_mbsnicmp            ok 0/1 sections placed
+m468_mbsnextc            ok 0/1 sections placed
+m469_mbsncpy             ok 0/1 sections placed
+m46_fabs                 ok 2/2 sections placed
+m470_mbsncoll            ok 0/1 sections placed
+m471_mbsncmp             ok 0/1 sections placed
+m472_mbsnccnt            ok 0/1 sections placed
+m473_mbsncat             ok 0/1 sections placed
+m474_mbsnbset            ok 0/1 sections placed
+m475_mbsnbico            ok 1/1 sections placed
+m476_mbsnbicm            ok 0/1 sections placed
+m477_mbsnbcpy            ok 0/1 sections placed
+m478_mbsnbcol            ok 0/1 sections placed
+m479_mbsnbcnt            ok 0/2 sections placed
+    __mbsnbcnt                               overlaps another placement
+m47_common               ok 2/2 sections placed
+m480_mbsnbcmp            ok 0/1 sections placed
+m481_mbsnbcat            ok 0/1 sections placed
+m482_mbslwr              ok 0/1 sections placed
+m483_mbslen              ok 0/1 sections placed
+m484_mbsinc              ok 0/1 sections placed
+m485_mbsicoll            ok 0/1 sections placed
+m486_mbsicmp             ok 1/1 sections placed
+m487_mbsdec              ok 0/1 sections placed
+m488_mbscspn             ok 0/2 sections placed
+    __mbscspn                                overlaps another placement
+m489_mbscoll             ok 0/1 sections placed
+m48_ceil                 ok 3/3 sections placed
+m490_mbscmp              ok 0/1 sections placed
+m491_mbschr              ok 1/1 sections placed
+m492_mbsbtype            ok 0/2 sections placed
+    __mbsbtype                               overlaps another placement
+m493_mbctype             ok 11/14 sections placed
+m494_mbclevel            ok 0/3 sections placed
+m495_mbclen              ok 0/1 sections placed
+m496_mbccpy              ok 0/1 sections placed
+m497_mbbtype             ok 0/2 sections placed
+    __mbbtype                                overlaps another placement
+m498_ismbupr             ok 0/1 sections placed
+m499_ismbstr             ok 0/1 sections placed
+m49_adj_fdiv             ok 2/2 sections placed
+m4_ieeemisc              ok 5/10 sections placed
+m500_ismbspc             ok 0/1 sections placed
+m501_ismbsle             ok 0/2 sections placed
+    __ismbslead                              overlaps another placement
+m502_ismbpunc            ok 0/1 sections placed
+m503_ismbprn             ok 0/1 sections placed
+m504_ismblwr             ok 0/1 sections placed
+m505_ismblgl             ok 0/1 sections placed
+m506_ismbknj             ok 0/3 sections placed
+m507_ismbgrph            ok 0/1 sections placed
+m508_ismbdgt             ok 0/1 sections placed
+m509_ismbbyte            ok 2/12 sections placed
+m50_87trigh              ok 0/2 sections placed
+m510_ismbalph            ok 0/1 sections placed
+m511_ismbalnm            ok 0/1 sections placed
+m512_wopen               ok 0/5 sections placed
+    __wsopen                                 references unplaced static __tsopen_lk
+    .rdata                                   references unplaced static $L21111
+m513_outp                ok 0/1 sections placed
+m514_inp                 ok 0/1 sections placed
+m515_wmktemp             ok 0/1 sections placed
+m516_wcreat              ok 0/1 sections placed
+m517_putwch              ok 0/6 sections placed
+m518_putch               ok 0/3 sections placed
+m519_getwch              ok 0/10 sections placed
+m51_87triga              ok 2/2 sections placed
+m520_getch               ok 0/16 sections placed
+m521_cputs               ok 0/1 sections placed
+m522_cgetws              ok 0/4 sections placed
+m523_cgets               ok 0/2 sections placed
+m524_write               ok 3/3 sections placed
+m525_txtmode             ok 0/1 sections placed
+m526_telli64             ok 0/1 sections placed
+m527_tell                ok 0/1 sections placed
+m528_setmode             ok 1/3 sections placed
+m529_read                ok 3/3 sections placed
+m52_87trig               ok 0/2 sections placed
+m530_pipe                ok 0/2 sections placed
+m531_osfinfo             ok 8/10 sections placed
+m532_open                ok 3/5 sections placed
+m533_mktemp              ok 0/1 sections placed
+m534_lseeki64            ok 3/3 sections placed
+m535_lseek               ok 3/3 sections placed
+m536_locking             ok 0/3 sections placed
+m537_isatty              ok 1/1 sections placed
+m538_ioinit              ok 2/3 sections placed
+m539_initcon             ok 0/7 sections placed
+m53_87tran               ok 2/2 sections placed
+m540_fstati64            ok 0/2 sections placed
+m541_fstat64             ok 0/2 sections placed
+m542_fstat               ok 2/2 sections placed
+m543_fleni64             ok 0/2 sections placed
+m544_flength             ok 0/2 sections placed
+m545_eof                 ok 0/2 sections placed
+m546_dup2                ok 0/4 sections placed
+m547_dup                 ok 0/4 sections placed
+m548_creat               ok 0/1 sections placed
+m549_commit              ok 2/2 sections placed
+m54_87sqrt               ok 0/1 sections placed
+m550_close               ok 3/3 sections placed
+m551_chsize              ok 1/3 sections placed
+m552_ullshr              ok 1/1 sections placed
+m553_ullrem              ok 0/1 sections placed
+m554_ulldvrm             ok 1/1 sections placed
+m555_ulldiv              ok 1/1 sections placed
+m556_llshr               ok 1/1 sections placed
+m557_llshl               ok 1/1 sections placed
+m558_llrem               ok 0/1 sections placed
+m559_llmul               ok 1/1 sections placed
+m55_87fmod               ok 2/2 sections placed
+m560_lldvrm              ok 1/1 sections placed
+m561_lldiv               ok 1/1 sections placed
+m562_newopnt             ok 0/3 sections placed
+m563_newaopnt            ok 0/1 sections placed
+m564_delopnt             ok 0/1 sections placed
+m565_delaopnt            ok 0/1 sections placed
+m566_new2                ok 0/1 sections placed
+m567_new                 ok 0/1 sections placed
+m568__newmode            ok 0/1 sections placed
+m569_delete2             ok 0/1 sections placed
+m56_87except             ok 1/1 sections placed
+m570_delete              ok 0/1 sections placed
+m571_nothrow0            ok 0/1 sections placed
+m572_new_mode            ok 0/2 sections placed
+m573_setnewh             ok 0/3 sections placed
+m574_handler             ok 2/4 sections placed
+m575_sbheap              ok 7/11 sections placed
+m576_realloc             ok 2/2 sections placed
+m577_msize               ok 2/2 sections placed
+m578_malloc              ok 4/4 sections placed
+m579_heapwalk            ok 0/2 sections placed
+m57_87disp               ok 2/2 sections placed
+m580_heapused            ok 0/1 sections placed
+m581_hpabort             ok 0/1 sections placed
+m582_heapmin             ok 0/2 sections placed
+m583_heapinit            ok 2/5 sections placed
+m584_heapchk             ok 0/3 sections placed
+m585_heapadd             ok 0/1 sections placed
+m586_free                ok 2/2 sections placed
+m587_expand              ok 0/2 sections placed
+m588_calloc              ok 2/2 sections placed
+m589_resetstk            ok 1/1 sections placed
+m58_87ctrigh             ok 0/1 sections placed
+m590_align               ok 0/5 sections placed
+    __aligned_realloc                        overlaps another placement
+m591_wsystem             ok 0/5 sections placed
+    __wsystem                                overlaps another placement
+    ??_C@_1BA@DBKIDAPL@?$AAc?$AAm?$AAd?$AA?4 data at 0xAE6544 does not match
+    ??_C@_1BI@LHBFHNF@?$AAc?$AAo?$AAm?$AAm?$ data at 0xAE654C does not match
+    ??_C@_15JBFELBFC@?$AA?1?$AAc?$AA?$AA@    data at 0xAE6558 does not match
+    ??_C@_1BA@HMCCKBDK@?$AAC?$AAO?$AAM?$AAS? data at 0xAE655C does not match
+m592_wspwnvpe            ok 0/3 sections placed
+m593_wspawnvp            ok 0/1 sections placed
+    __wspawnvp                               overlaps another placement
+m594_wspawnve            ok 0/8 sections placed
+    _wcomexecmd                              not reachable from an external placed function
+m595_wspawnv             ok 0/1 sections placed
+    __wspawnv                                overlaps another placement
+m596_wspwnlpe            ok 0/1 sections placed
+m597_wspawnlp            ok 0/1 sections placed
+m598_wspawnle            ok 0/1 sections placed
+m599_wspawnl             ok 0/1 sections placed
+m59_87ctriga             ok 1/1 sections placed
+m5_frexp                 ok 2/2 sections placed
+m600_wexecvpe            ok 0/3 sections placed
+m601_wexecvp             ok 0/1 sections placed
+m602_wexecve             ok 0/8 sections placed
+m603_wexecv              ok 0/1 sections placed
+m604_wexeclpe            ok 0/1 sections placed
+m605_wexeclp             ok 0/1 sections placed
+m606_wexecle             ok 0/1 sections placed
+m607_wexecl              ok 0/1 sections placed
+m608_wdospawn            ok 0/1 sections placed
+m609_wcenvarg            ok 0/1 sections placed
+m60_87ctran              ok 0/1 sections placed
+m610_wait                ok 0/1 sections placed
+m611_system              ok 5/5 sections placed
+m612_spawnvpe            ok 3/3 sections placed
+m613_spawnvp             ok 0/1 sections placed
+    __spawnvp                                external __spawnvpe placed elsewhere
+m614_spawnve             ok 8/8 sections placed
+m615_spawnv              ok 1/1 sections placed
+m616_spawnlpe            ok 0/1 sections placed
+m617_spawnlp             ok 0/1 sections placed
+m618_spawnle             ok 0/1 sections placed
+m619_spawnl              ok 0/1 sections placed
+m61_87cdisp              ok 2/2 sections placed
+m620_loaddll             ok 0/2 sections placed
+m621_getproc             ok 0/1 sections placed
+m622_execvpe             ok 0/3 sections placed
+m623_execvp              ok 0/1 sections placed
+m624_execve              ok 0/8 sections placed
+m625_execv               ok 0/1 sections placed
+m626_execlpe             ok 0/1 sections placed
+m627_execlp              ok 0/1 sections placed
+m628_execle              ok 0/1 sections placed
+m629_execl               ok 0/1 sections placed
+m62_fltinf               ok 0/3 sections placed
+m630_dospawn             ok 1/2 sections placed
+m631_fileinfo            ok 0/1 sections placed
+m632_cenvarg             ok 1/1 sections placed
+m633_trnsctrl            ok 14/15 sections placed
+m634_lowhelpr            ok 1/1 sections placed
+m635_ehprolog            ok 1/1 sections placed
+m636_ehprolg2            ok 0/1 sections placed
+m637_validate            ok 1/3 sections placed
+m638_user                ok 0/4 sections placed
+m639_unhandld            ok 4/6 sections placed
+m63_x10fout              ok 5/5 sections placed
+m640_undname             ok 0/316 sections placed
+m641_typname             ok 0/2 sections placed
+m642_typinfo             ok 8/15 sections placed
+m643_stdexcpt            ok 12/44 sections placed
+    ??0bad_cast@@QAE@PBD@Z                   overlaps another placement
+    ??_R1A@?0A@A@bad_cast@@8                 overlaps another placement
+    ??_R2bad_cast@@8                         overlaps another placement
+    ??_R3bad_cast@@8                         overlaps another placement
+    ??_R0?AVbad_cast@@@8                     not reachable from an external placed function
+    ??_R4bad_cast@@6B@                       overlaps another placement
+    ??_7bad_cast@@6B@                        overlaps another placement
+    ??0bad_typeid@@QAE@PBD@Z                 overlaps another placement
+    ??_R1A@?0A@A@bad_typeid@@8               overlaps another placement
+    ??_R2bad_typeid@@8                       overlaps another placement
+    ??_R3bad_typeid@@8                       overlaps another placement
+    ??_R0?AVbad_typeid@@@8                   data at 0xB17E1C does not match
+    ??_R4bad_typeid@@6B@                     overlaps another placement
+    ??_7bad_typeid@@6B@                      overlaps another placement
+m644_rtti                ok 0/29 sections placed
+m645_throw               ok 2/3 sections placed
+m646_hooks               ok 5/6 sections placed
+m647_frame               ok 15/27 sections placed
+m648_ehvecdtr            ok 4/5 sections placed
+m649_ehveccvb            ok 0/2 sections placed
+m64_tenpow               ok 2/2 sections placed
+m650_ehvecctr            ok 2/2 sections placed
+m651_ehvcccvb            ok 0/2 sections placed
+m652_ehvccctr            ok 0/2 sections placed
+m653_wunlink             ok 0/2 sections placed
+m654_wstati64            ok 0/4 sections placed
+m655_wstat64             ok 0/4 sections placed
+m656_wstat               ok 0/9 sections placed
+m657_wrmdir              ok 0/1 sections placed
+m658_wrename             ok 0/1 sections placed
+    __wrename                                overlaps another placement
+m659_wmkdir              ok 0/1 sections placed
+    __wmkdir                                 overlaps another placement
+m65_strgtold             ok 1/2 sections placed
+m660_wgetcwd             ok 0/5 sections placed
+    __wgetcwd                                overlaps another placement
+    .rdata                                   references unplaced static $L20639
+    __wgetdcwd                               overlaps another placement
+    .rdata                                   references unplaced static $L20655
+m661_wfullpat            ok 0/1 sections placed
+m662_wchmod              ok 0/1 sections placed
+m663_wchdir              ok 0/2 sections placed
+m664_waccess             ok 0/1 sections placed
+    __waccess                                overlaps another placement
+m665_unlink              ok 1/2 sections placed
+m666_stati64             ok 0/4 sections placed
+    _IsRootUNCName                           not reachable from an external placed function
+m667_stat64              ok 0/4 sections placed
+    _IsRootUNCName                           not reachable from an external placed function
+m668_stat                ok 9/9 sections placed
+m669_rmdir               ok 0/1 sections placed
+m66_mantold              ok 5/5 sections placed
+m670_rename              ok 0/1 sections placed
+    _rename                                  overlaps another placement
+m671_mterrno             ok 0/0 sections placed
+m672_mkdir               ok 0/1 sections placed
+    __mkdir                                  overlaps another placement
+m673_getpid              ok 0/1 sections placed
+m674_getcwd              ok 6/6 sections placed
+m675_fullpath            ok 1/1 sections placed
+m676_drive               ok 2/4 sections placed
+m677_dosmap              ok 4/4 sections placed
+m678_chdir               ok 0/2 sections placed
+m679_chmod               ok 0/1 sections placed
+m67_intrncvt             ok 8/15 sections placed
+m680_access              ok 0/1 sections placed
+    __access                                 overlaps another placement
+m681_wfndfi64            ok 0/2 sections placed
+m682_wfndf64             ok 0/2 sections placed
+m683_wfindfil            ok 0/2 sections placed
+m684_enable              ok 0/1 sections placed
+m685_slbeep              ok 0/2 sections placed
+m686_seterrm             ok 1/1 sections placed
+m687_findfi64            ok 0/2 sections placed
+m688_findf64             ok 0/3 sections placed
+m689_findfile            ok 0/4 sections placed
+m68_fpinit               ok 4/6 sections placed
+m690_drivfree            ok 0/1 sections placed
+m691_drivemap            ok 0/1 sections placed
+m692_xtow                ok 0/5 sections placed
+m693_xtoa                ok 3/7 sections placed
+m694_wtox                ok 0/3 sections placed
+m695_wtof                ok 0/3 sections placed
+m696_wctomb              ok 2/2 sections placed
+m697_wcstombs            ok 0/3 sections placed
+    _wcstombs                                overlaps another placement
+m698_wcstoq              ok 0/3 sections placed
+    __wcstoi64                               references unplaced static _wcstoxq
+    __wcstoui64                              references unplaced static _wcstoxq
+m699_wcstol              ok 0/3 sections placed
+    _wcstol                                  references unplaced static _wcstoxl
+    _wcstoul                                 references unplaced static _wcstoxl
+m69_cvt                  ok 13/13 sections placed
+m6_fpexcept              ok 40/41 sections placed
+m700_wcstod              ok 0/3 sections placed
+m701_wchtodig            ok 0/1 sections placed
+m702_towupper            ok 2/2 sections placed
+m703_towlower            ok 2/2 sections placed
+m704_toupper             ok 2/3 sections placed
+m705_tolower             ok 2/3 sections placed
+m706_swab                ok 0/1 sections placed
+m707_strtoq              ok 0/3 sections placed
+    __strtoi64                               references unplaced static _strtoxq
+    __strtoui64                              references unplaced static _strtoxq
+m708_strtol              ok 2/3 sections placed
+    _strtol                                  calls _strtoxl at 0x9FFD0E, where its bytes do not match
+m709_strtod              ok 1/1 sections placed
+m70_constpow             ok 1/1 sections placed
+m710_mbtowc              ok 2/2 sections placed
+m711_mbstowcs            ok 0/2 sections placed
+    _mbstowcs                                overlaps another placement
+m712_mblen               ok 0/1 sections placed
+m713_iswctype            ok 1/3 sections placed
+m714_isctype             ok 1/2 sections placed
+    __isctype                                calls ___isctype_mt at 0xA01E32, where its bytes do not match
+m715_gcvt                ok 0/1 sections placed
+m716_fcvt                ok 3/3 sections placed
+m717_atox                ok 1/3 sections placed
+m718_atof                ok 1/1 sections placed
+m719__wctype             ok 0/13 sections placed
+m71_cfout                ok 2/2 sections placed
+m720__mbslen             ok 0/1 sections placed
+m721__fptostr            ok 1/1 sections placed
+m722__ctype              ok 10/15 sections placed
+m72_cfin                 ok 1/1 sections placed
+m73_wutime64             ok 0/1 sections placed
+m74_wutime               ok 0/1 sections placed
+m75_wstrtime             ok 0/1 sections placed
+m76_wstrdate             ok 0/1 sections placed
+m77_wctime64             ok 0/1 sections placed
+m78_wctime               ok 0/1 sections placed
+m79_wasctime             ok 0/3 sections placed
+m7_bessel                ok 0/17 sections placed
+m80_wcsftime             ok 0/2 sections placed
+m81_utime64              ok 0/2 sections placed
+m82_time64               ok 0/1 sections placed
+m83_systime              ok 0/2 sections placed
+m84_mktime64             ok 0/3 sections placed
+    __mktime64                               references unplaced static __make__time64_t
+m85_loctim64             ok 0/1 sections placed
+m86_gmtime64             ok 0/2 sections placed
+m87_ftime64              ok 0/3 sections placed
+m88_dtoxtm64             ok 0/1 sections placed
+m89_ctime64              ok 0/1 sections placed
+m8_libm_error            ok 14/14 sections placed
+m90_utime                ok 0/2 sections placed
+m91_tzset                ok 13/13 sections placed
+m92_timeset              ok 2/2 sections placed
+m93_time                 ok 1/1 sections placed
+m94_strtime              ok 0/1 sections placed
+m95_strdate              ok 0/1 sections placed
+m96_strftime             ok 10/58 sections placed
+m97_mktime               ok 2/3 sections placed
+m98_localtim             ok 1/1 sections placed
+m99_gmtime               ok 2/2 sections placed
+m9_pow_pentium4          ok 2/2 sections placed
+c_locale_stub            ok 0/538 sections placed
+codecvt                  ok 8/590 sections placed
+collate                  ok 8/650 sections placed
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L14048
+complex                  ok 0/573 sections placed
+complex_exp              ok 0/600 sections placed
+complex_io               ok 7/668 sections placed
+complex_io_w             ok 0/538 sections placed
+complex_trig             ok 0/580 sections placed
+ctype                    ok 35/609 sections placed
+    ?_S_lower@?$ctype@D@_STL@@0QBEB          data at 0xAE4DF0 does not match
+dll_main                 ok 65/1224 sections placed
+    ?_S_heap_size@?$__node_alloc@$00$0A@@_ST not reachable from an external placed function
+    ?_S_end_free@?$__node_alloc@$00$0A@@_STL not reachable from an external placed function
+    ?_S_start_free@?$__node_alloc@$00$0A@@_S not reachable from an external placed function
+    ?_S_heap_size@?$__node_alloc@$0A@$0A@@_S not reachable from an external placed function
+    ?_S_end_free@?$__node_alloc@$0A@$0A@@_ST not reachable from an external placed function
+    ?_S_start_free@?$__node_alloc@$0A@$0A@@_ not reachable from an external placed function
+    ?_S_free_list@?$__node_alloc@$0A@$0A@@_S not reachable from an external placed function
+    ??_R0?AVbad_alloc@std@@@8                data at 0xB17E1C does not match
+    ??_R1A@?0A@A@runtime_error@_STL@@8       external ??_R0?AVruntime_error@_STL@@@8 has several addresses
+    ??_R2runtime_error@_STL@@8               external ??_R1A@?0A@A@runtime_error@_STL@@8 has several addresses
+    ??_R3runtime_error@_STL@@8               external ??_R2runtime_error@_STL@@8 has several addresses
+    ??_R0?AVruntime_error@_STL@@@8           data at 0xB17C94 does not match
+    ??_R4runtime_error@_STL@@6B@             external ??_R0?AVruntime_error@_STL@@@8 has several addresses
+    ??_7runtime_error@_STL@@6B@              external ??_Eruntime_error@_STL@@UAEPAXI@Z has several addresses
+    ?_S_chunk_alloc@?$__node_alloc@$0A@$0A@@ overlaps another placement
+    ?_S_chunk_alloc@?$__node_alloc@$00$0A@@_ overlaps another placement
+    __CT??_R0?AVexception@@@8??0exception@@Q not reachable from an external placed function
+    ?_S_refill@?$__node_alloc@$0A@$0A@@_STL@ overlaps another placement
+    ?_S_refill@?$__node_alloc@$00$0A@@_STL@@ overlaps another placement
+    __ehhandler$?_M_allocate@?$__node_alloc@ not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __CT??_R0?AV__Named_exception@_STL@@@8?? not reachable from an external placed function
+    __ehhandler$?__stl_throw_range_error@_ST external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L31385
+    ??0runtime_error@_STL@@QAE@ABV01@@Z      external ??_7runtime_error@_STL@@6B@ has several addresses
+    ?__stl_throw_out_of_range@_STL@@YAXPBD@Z external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z placed elsewhere
+    __CT??_R0?AVlogic_error@_STL@@@8??0logic not reachable from an external placed function
+    __CT??_R0?AVout_of_range@_STL@@@8??0out_ not reachable from an external placed function
+    __CTA4?AVout_of_range@_STL@@             not reachable from an external placed function
+    __ehhandler$?__stl_throw_out_of_range@_S external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    __TI4?AVout_of_range@_STL@@              not reachable from an external placed function
+    .xdata$x                                 references unplaced static $L31487
+    ?__stl_throw_length_error@_STL@@YAXPBD@Z external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z placed elsewhere
+    __CT??_R0?AVlength_error@_STL@@@8??0leng not reachable from an external placed function
+    __CTA4?AVlength_error@_STL@@             not reachable from an external placed function
+    __ehhandler$?__stl_throw_length_error@_S external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    __TI4?AVlength_error@_STL@@              not reachable from an external placed function
+    .xdata$x                                 references unplaced static $L31587
+    __ehhandler$?__stl_throw_invalid_argumen external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L31681
+    __ehhandler$?__stl_throw_overflow_error@ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L31775
+facets_byname            ok 41/1258 sections placed
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L25049
+    __ehhandler$?do_transform@?$collate_byna not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?do_transform@?$collate_byna not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+fstream                  ok 105/1103 sections placed
+    ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
+    ??_R1A@?0A@A@?$basic_ios@DV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@DV?$char_traits@D@_S conflicting addresses 0xB18400/0xB18438
+    ??_R4?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ conflicting addresses 0xAE4CC0/0xAE4CC8
+    ??_R1A@A@3BA@?$basic_ios@DV?$char_traits external ??_R0?AV?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@@8 placed elsewhere
+    ??_R1A@?0A@A@?$basic_istream@DV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R3?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R0?AV?$basic_istream@DV?$char_traits@ data at 0xB184B0 does not match
+    ??_R4?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_7?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_R1A@?0A@A@?$basic_istream@GV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R3?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R0?AV?$basic_istream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_7?$basic_istream@GV?$char_traits@G@_S overlaps another placement
+    ??_R1A@?0A@A@?$basic_ostream@DV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@DV?$char_traits@ data at 0xB185A8 does not match
+    ??_R4?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_7?$basic_ostream@DV?$char_traits@D@_S external ??_E?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z has several addresses
+    ??1?$_Filebuf_Tmp_Buf@G@_STL@@QAE@XZ     conflicting addresses 0x9E95D0/0x414250
+    ?pubimbue@?$basic_streambuf@GV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+    ?_M_write@?$basic_filebuf@DV?$char_trait external ?_M_write@_Filebuf_base@_STL@@QAE_NPADH@Z has several addresses
+    ??_G?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_G?$basic_ostream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    __ehhandler$??0?$basic_filebuf@DV?$char_ external ??1?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L38998
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L39460
+    __ehhandler$?seekoff@?$basic_filebuf@GV? external ??1?$_Filebuf_Tmp_Buf@G@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 references unplaced static $L41093
+    __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    ??0?$basic_ostream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
+    ??0?$basic_istream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_istream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_istream@GV?$char_traits@G@_S not reachable from an external placed function
+ios                      ok 48/775 sections placed
+    ?pubimbue@?$basic_streambuf@GV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+    ?imbue@ios_base@_STL@@QAE?AVlocale@2@ABV references unplaced static __ehhandler$?imbue@ios_base@_STL@@QAE?AVlocale@2@ABV32@@Z
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L16051
+    ?_M_throw_failure@ios_base@_STL@@IAEXXZ  external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z placed elsewhere
+    __CT??_R0?AVexception@@@8??0exception@@Q not reachable from an external placed function
+    __CT??_R0?AV__Named_exception@_STL@@@8?? not reachable from an external placed function
+    __CT??_R0?AVfailure@ios_base@_STL@@@8??0 not reachable from an external placed function
+    __CTA3?AVfailure@ios_base@_STL@@         not reachable from an external placed function
+    __ehhandler$?_M_throw_failure@ios_base@_ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    __TI3?AVfailure@ios_base@_STL@@          not reachable from an external placed function
+    ??_C@_0M@DGBAOIAO@ios?5failure?$AA@      not reachable from an external placed function
+    .xdata$x                                 references unplaced static $L17914
+    ??_R2__Named_exception@_STL@@8           not reachable from an external placed function
+    ??_R3__Named_exception@_STL@@8           not reachable from an external placed function
+    ??_R4__Named_exception@_STL@@6B@         not reachable from an external placed function
+    ??_7__Named_exception@_STL@@6B@          overlaps another placement
+    ??0ios_base@_STL@@IAE@XZ                 external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    ??_R1A@?0A@A@ios_base@_STL@@8            not reachable from an external placed function
+    ??_R2ios_base@_STL@@8                    not reachable from an external placed function
+    ??_R3ios_base@_STL@@8                    not reachable from an external placed function
+    ??_R0?AVios_base@_STL@@@8                not reachable from an external placed function
+    ??_R4ios_base@_STL@@6B@                  not reachable from an external placed function
+    __ehhandler$??0ios_base@_STL@@IAE@XZ     not reachable from an external placed function
+    ??_7ios_base@_STL@@6B@                   not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$??1ios_base@_STL@@UAE@XZ     external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L17957
+    ??_R1A@?0A@A@?$basic_ios@DV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@DV?$char_traits@D@_S not reachable from an external placed function
+    ??_R4?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ overlaps another placement
+    __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+iostream                 ok 76/912 sections placed
+    ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
+    ??_R0?AVios_base@_STL@@@8                not reachable from an external placed function
+    ??_R1A@?0A@A@ios_base@_STL@@8            not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_ios@DV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@DV?$char_traits@D@_S conflicting addresses 0xB18400/0xB18438
+    ??_R4?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ conflicting addresses 0xAE4CC0/0xAE4CC8
+    ??_R1A@A@3A@ios_base@_STL@@8             not reachable from an external placed function
+    ??_R1A@A@3BA@?$basic_ios@DV?$char_traits external ??_R0?AV?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@@8 placed elsewhere
+    ??_R1A@?0A@A@?$basic_istream@DV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R3?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R0?AV?$basic_istream@DV?$char_traits@ data at 0xB184B0 does not match
+    ??_R4?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_7?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_R0?AV?$basic_ios@GV?$char_traits@G@_S not reachable from an external placed function
+    ??_R1A@A@3BA@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_istream@GV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R3?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R0?AV?$basic_istream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_7?$basic_istream@GV?$char_traits@G@_S overlaps another placement
+    ??_R1A@?0A@A@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R4?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@GV?$char_traits@G@_STL@@ overlaps another placement
+    ??_R1A@?0A@A@?$basic_ostream@DV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@DV?$char_traits@ data at 0xB185A8 does not match
+    ??_R4?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_7?$basic_ostream@DV?$char_traits@D@_S external ??_E?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z has several addresses
+    ??_R1A@?0A@A@?$basic_ostream@GV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_7?$basic_ostream@GV?$char_traits@G@_S overlaps another placement
+    ??_R1A@?0A@A@?$basic_streambuf@GV?$char_ not reachable from an external placed function
+    ??_R2?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_R3?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_R0?AV?$basic_streambuf@GV?$char_trait not reachable from an external placed function
+    ??_R4?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_7?$basic_streambuf@GV?$char_traits@G@ overlaps another placement
+    ?pubimbue@?$basic_streambuf@GV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+    ??_G?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_G?$basic_ostream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    __ehhandler$??0?$basic_filebuf@DV?$char_ external ??1?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L19203
+    ??_R1A@?0A@A@?$basic_filebuf@GV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_filebuf@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R3?$basic_filebuf@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R0?AV?$basic_filebuf@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_filebuf@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_7?$basic_filebuf@GV?$char_traits@G@_S overlaps another placement
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L20290
+    __ehhandler$?seekoff@?$basic_filebuf@DV? external ??1?$_Filebuf_Tmp_Buf@D@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 data at 0xB04280 does not match
+    ??1?$_Filebuf_Tmp_Buf@D@_STL@@QAE@XZ     conflicting addresses 0x9E95D0/0x9DD870
+    __ehhandler$?seekoff@?$basic_filebuf@GV? external ??1?$_Filebuf_Tmp_Buf@G@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB04280 does not match
+    ??1?$_Filebuf_Tmp_Buf@G@_STL@@QAE@XZ     conflicting addresses 0x9E95D0/0x9DD870
+    __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    ??0?$basic_ostream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
+    ??0?$basic_istream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_istream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_istream@GV?$char_traits@G@_S not reachable from an external placed function
+istream                  ok 29/1229 sections placed
+    ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
+    ??_R0?AVios_base@_STL@@@8                not reachable from an external placed function
+    ??_R1A@?0A@A@ios_base@_STL@@8            not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_ios@DV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@DV?$char_traits@D@_S conflicting addresses 0xB18400/0xB18438
+    ??_R4?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ conflicting addresses 0xAE4CC0/0xAE4CC8
+    ??_R1A@A@3A@ios_base@_STL@@8             not reachable from an external placed function
+    ??_R1A@A@3BA@?$basic_ios@DV?$char_traits external ??_R0?AV?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@@8 placed elsewhere
+    ??_R1A@?0A@A@?$basic_istream@DV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R3?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R0?AV?$basic_istream@DV?$char_traits@ data at 0xB184B0 does not match
+    ??_R4?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_7?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_R0?AV?$basic_ios@GV?$char_traits@G@_S not reachable from an external placed function
+    ??_R1A@A@3BA@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_istream@GV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R3?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R0?AV?$basic_istream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_7?$basic_istream@GV?$char_traits@G@_S overlaps another placement
+    ??_R1A@?0A@A@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R4?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@GV?$char_traits@G@_STL@@ overlaps another placement
+    ??_R1A@?0A@A@?$basic_ostream@DV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@DV?$char_traits@ data at 0xB185A8 does not match
+    ??_R4?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_7?$basic_ostream@DV?$char_traits@D@_S external ??_E?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z has several addresses
+    ??_R1A@?0A@A@?$basic_ostream@GV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_7?$basic_ostream@GV?$char_traits@G@_S overlaps another placement
+    ?max@?$_Integer_limits@H$0?IAAAAAAA@$0HP overlaps another placement
+    ?pubimbue@?$basic_streambuf@GV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+    ??_G?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_G?$basic_ostream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L27629
+    __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    ??0?$basic_ostream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
+    ??0?$basic_istream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_istream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_istream@GV?$char_traits@G@_S not reachable from an external placed function
+locale                   ok 23/714 sections placed
+    ?_M_incr@_Refcount_Base@_STL@@QAEXXZ     overlaps another placement
+    ?_M_decr@_Refcount_Base@_STL@@QAEXXZ     overlaps another placement
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L18993
+locale_catalog           ok 99/1334 sections placed
+    __ehhandler$?do_put@?$num_put@DV?$ostrea not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?do_put@?$num_put@GV?$ostrea not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L32902
+    __ehhandler$??$__put_integer@V?$ostreamb not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?__release_category@_STL@@YA not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?do_put@?$money_put@DV?$ostr external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L40260
+    __ehhandler$?do_put@?$money_put@GV?$ostr not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$??1_Time_Info@_STL@@QAE@XZ   external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L40969
+    ??0_Time_Info@_STL@@QAE@XZ               external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    __ehhandler$??0_Time_Info@_STL@@QAE@XZ   external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L42116
+    __ehhandler$?do_get@?$money_get@DV?$istr external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L43161
+    __ehhandler$??$__get_decimal_integer@PAD external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L43830
+    __ehhandler$?do_get@?$money_get@GV?$istr not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$??$__get_decimal_integer@PAG external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L46595
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L48756
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L49659
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L49896
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L50137
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L50706
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L51440
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L51677
+    __ehhandler$?do_get@?$num_get@GV?$istrea not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$??$__get_decimal_integer@V?$ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L52417
+    __ehhandler$??$__get_decimal_integer@V?$ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L52769
+    __ehhandler$??$__put_float@V?$ostreambuf external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L53205
+    __ehhandler$??$__put_float@V?$ostreambuf external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L53655
+    ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
+locale_impl              ok 122/1192 sections placed
+    ??_R0?AVexception@@@8                    not reachable from an external placed function
+    ??_R1A@?0A@A@exception@@8                not reachable from an external placed function
+    ??_R0?AV__Named_exception@_STL@@@8       not reachable from an external placed function
+    ??_R1A@?0A@A@__Named_exception@_STL@@8   not reachable from an external placed function
+    ??_R1A@?0A@A@runtime_error@_STL@@8       external ??_R0?AVruntime_error@_STL@@@8 has several addresses
+    ??_R2runtime_error@_STL@@8               external ??_R1A@?0A@A@runtime_error@_STL@@8 has several addresses
+    ??_R3runtime_error@_STL@@8               external ??_R2runtime_error@_STL@@8 has several addresses
+    ??_R0?AVruntime_error@_STL@@@8           data at 0xB183C0 does not match
+    ??_R4runtime_error@_STL@@6B@             external ??_R0?AVruntime_error@_STL@@@8 has several addresses
+    ??_7runtime_error@_STL@@6B@              external ??_Eruntime_error@_STL@@UAEPAXI@Z has several addresses
+    ??_R0?AU_Refcount_Base@_STL@@@8          not reachable from an external placed function
+    ??_R13?0A@8_Refcount_Base@_STL@@8        not reachable from an external placed function
+    ??_R1A@?0A@A@facet@locale@_STL@@8        not reachable from an external placed function
+    ??_R0?AVfacet@locale@_STL@@@8            not reachable from an external placed function
+    ??_R1A@?0A@A@?$money_get@DV?$istreambuf_ not reachable from an external placed function
+    ??_R2?$money_get@DV?$istreambuf_iterator not reachable from an external placed function
+    ??_R3?$money_get@DV?$istreambuf_iterator not reachable from an external placed function
+    ??_R0?AV?$money_get@DV?$istreambuf_itera not reachable from an external placed function
+    ??_R4?$money_get@DV?$istreambuf_iterator not reachable from an external placed function
+    ??_7?$money_get@DV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_R1A@?0A@A@?$money_put@DV?$ostreambuf_ not reachable from an external placed function
+    ??_R2?$money_put@DV?$ostreambuf_iterator not reachable from an external placed function
+    ??_R3?$money_put@DV?$ostreambuf_iterator not reachable from an external placed function
+    ??_R0?AV?$money_put@DV?$ostreambuf_itera not reachable from an external placed function
+    ??_R4?$money_put@DV?$ostreambuf_iterator not reachable from an external placed function
+    ??_7?$money_put@DV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_R1A@?0A@A@?$num_get@DV?$istreambuf_it not reachable from an external placed function
+    ??_R2?$num_get@DV?$istreambuf_iterator@D not reachable from an external placed function
+    ??_R3?$num_get@DV?$istreambuf_iterator@D not reachable from an external placed function
+    ??_R0?AV?$num_get@DV?$istreambuf_iterato not reachable from an external placed function
+    ??_R4?$num_get@DV?$istreambuf_iterator@D not reachable from an external placed function
+    ??_7?$num_get@DV?$istreambuf_iterator@DV not reachable from an external placed function
+    ??_R1A@?0A@A@?$num_put@DV?$ostreambuf_it not reachable from an external placed function
+    ??_R2?$num_put@DV?$ostreambuf_iterator@D not reachable from an external placed function
+    ??_R3?$num_put@DV?$ostreambuf_iterator@D not reachable from an external placed function
+    ??_R0?AV?$num_put@DV?$ostreambuf_iterato not reachable from an external placed function
+    ??_R4?$num_put@DV?$ostreambuf_iterator@D not reachable from an external placed function
+    ??_7?$num_put@DV?$ostreambuf_iterator@DV not reachable from an external placed function
+    ??_R1A@?0A@A@?$money_get@GV?$istreambuf_ not reachable from an external placed function
+    ??_R2?$money_get@GV?$istreambuf_iterator not reachable from an external placed function
+    ??_R3?$money_get@GV?$istreambuf_iterator not reachable from an external placed function
+    ??_R0?AV?$money_get@GV?$istreambuf_itera not reachable from an external placed function
+    ??_R4?$money_get@GV?$istreambuf_iterator not reachable from an external placed function
+    ??_7?$money_get@GV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_R1A@?0A@A@?$money_put@GV?$ostreambuf_ not reachable from an external placed function
+    ??_R2?$money_put@GV?$ostreambuf_iterator not reachable from an external placed function
+    ??_R3?$money_put@GV?$ostreambuf_iterator not reachable from an external placed function
+    ??_R0?AV?$money_put@GV?$ostreambuf_itera not reachable from an external placed function
+    ??_R4?$money_put@GV?$ostreambuf_iterator not reachable from an external placed function
+    ??_7?$money_put@GV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_R1A@?0A@A@?$num_get@GV?$istreambuf_it not reachable from an external placed function
+    ??_R2?$num_get@GV?$istreambuf_iterator@G not reachable from an external placed function
+    ??_R3?$num_get@GV?$istreambuf_iterator@G not reachable from an external placed function
+    ??_R0?AV?$num_get@GV?$istreambuf_iterato not reachable from an external placed function
+    ??_R4?$num_get@GV?$istreambuf_iterator@G not reachable from an external placed function
+    ??_7?$num_get@GV?$istreambuf_iterator@GV not reachable from an external placed function
+    ??_R1A@?0A@A@?$num_put@GV?$ostreambuf_it not reachable from an external placed function
+    ??_R2?$num_put@GV?$ostreambuf_iterator@G not reachable from an external placed function
+    ??_R3?$num_put@GV?$ostreambuf_iterator@G not reachable from an external placed function
+    ??_R0?AV?$num_put@GV?$ostreambuf_iterato not reachable from an external placed function
+    ??_R4?$num_put@GV?$ostreambuf_iterator@G not reachable from an external placed function
+    ??_7?$num_put@GV?$ostreambuf_iterator@GV not reachable from an external placed function
+    ??_R0?AVctype_base@_STL@@@8              not reachable from an external placed function
+    ??_R1M@?0A@A@ctype_base@_STL@@8          not reachable from an external placed function
+    ??_R1A@?0A@A@?$ctype@G@_STL@@8           not reachable from an external placed function
+    ??_R2?$ctype@G@_STL@@8                   not reachable from an external placed function
+    ??_R3?$ctype@G@_STL@@8                   not reachable from an external placed function
+    ??_R0?AV?$ctype@G@_STL@@@8               not reachable from an external placed function
+    ??_R4?$ctype@G@_STL@@6B@                 not reachable from an external placed function
+    ??_7?$ctype@G@_STL@@6B@                  not reachable from an external placed function
+    ??_R1A@?0A@A@?$numpunct@D@_STL@@8        not reachable from an external placed function
+    ??_R2?$numpunct@D@_STL@@8                not reachable from an external placed function
+    ??_R3?$numpunct@D@_STL@@8                not reachable from an external placed function
+    ??_R0?AV?$numpunct@D@_STL@@@8            not reachable from an external placed function
+    ??_R4?$numpunct@D@_STL@@6B@              not reachable from an external placed function
+    ??_7?$numpunct@D@_STL@@6B@               not reachable from an external placed function
+    ??_R1A@?0A@A@?$numpunct@G@_STL@@8        not reachable from an external placed function
+    ??_R2?$numpunct@G@_STL@@8                not reachable from an external placed function
+    ??_R3?$numpunct@G@_STL@@8                not reachable from an external placed function
+    ??_R0?AV?$numpunct@G@_STL@@@8            not reachable from an external placed function
+    ??_R4?$numpunct@G@_STL@@6B@              not reachable from an external placed function
+    ??_7?$numpunct@G@_STL@@6B@               not reachable from an external placed function
+    ??_R0?AVcodecvt_base@_STL@@@8            not reachable from an external placed function
+    ??_R1M@?0A@A@codecvt_base@_STL@@8        not reachable from an external placed function
+    ??_R1A@?0A@A@?$codecvt@DDH@_STL@@8       not reachable from an external placed function
+    ??_R2?$codecvt@DDH@_STL@@8               not reachable from an external placed function
+    ??_R3?$codecvt@DDH@_STL@@8               not reachable from an external placed function
+    ??_R0?AV?$codecvt@DDH@_STL@@@8           not reachable from an external placed function
+    ??_R4?$codecvt@DDH@_STL@@6B@             not reachable from an external placed function
+    ??_7?$codecvt@DDH@_STL@@6B@              not reachable from an external placed function
+    ??_R1A@?0A@A@?$codecvt@GDH@_STL@@8       not reachable from an external placed function
+    ??_R2?$codecvt@GDH@_STL@@8               not reachable from an external placed function
+    ??_R3?$codecvt@GDH@_STL@@8               not reachable from an external placed function
+    ??_R0?AV?$codecvt@GDH@_STL@@@8           not reachable from an external placed function
+    ??_R4?$codecvt@GDH@_STL@@6B@             not reachable from an external placed function
+    ??_7?$codecvt@GDH@_STL@@6B@              not reachable from an external placed function
+    ??_R1A@?0A@A@?$collate@D@_STL@@8         not reachable from an external placed function
+    ??_R2?$collate@D@_STL@@8                 not reachable from an external placed function
+    ??_R3?$collate@D@_STL@@8                 not reachable from an external placed function
+    ??_R0?AV?$collate@D@_STL@@@8             not reachable from an external placed function
+    ??_R4?$collate@D@_STL@@6B@               not reachable from an external placed function
+    ??_7?$collate@D@_STL@@6B@                not reachable from an external placed function
+    ??_R1A@?0A@A@?$collate@G@_STL@@8         not reachable from an external placed function
+    ??_R2?$collate@G@_STL@@8                 not reachable from an external placed function
+    ??_R3?$collate@G@_STL@@8                 not reachable from an external placed function
+    ??_R0?AV?$collate@G@_STL@@@8             not reachable from an external placed function
+    ??_R4?$collate@G@_STL@@6B@               not reachable from an external placed function
+    ??_7?$collate@G@_STL@@6B@                not reachable from an external placed function
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L34236
+    ?do_get@?$num_get@DV?$istreambuf_iterato overlaps another placement
+    ?do_get@?$num_get@DV?$istreambuf_iterato overlaps another placement
+    ?do_get@?$num_get@GV?$istreambuf_iterato overlaps another placement
+    ?do_get@?$num_get@GV?$istreambuf_iterato overlaps another placement
+    __ehhandler$?do_put@?$money_put@DV?$ostr external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L41727
+    ??0_Time_Info@_STL@@QAE@XZ               external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    __ehhandler$??0_Time_Info@_STL@@QAE@XZ   external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L42442
+    __ehhandler$??1_Time_Info@_STL@@QAE@XZ   external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L42458
+    ??_R1A@?0A@A@_Locale_impl@_STL@@8        not reachable from an external placed function
+    ??_R2_Locale_impl@_STL@@8                not reachable from an external placed function
+    ??_R3_Locale_impl@_STL@@8                not reachable from an external placed function
+    ??_R0?AV_Locale_impl@_STL@@@8            not reachable from an external placed function
+    ??_R4_Locale_impl@_STL@@6B@              not reachable from an external placed function
+    ??_7_Locale_impl@_STL@@6B@               not reachable from an external placed function
+    ??_R2__Named_exception@_STL@@8           not reachable from an external placed function
+    ??_R3__Named_exception@_STL@@8           not reachable from an external placed function
+    ??_R4__Named_exception@_STL@@6B@         not reachable from an external placed function
+    ??_7__Named_exception@_STL@@6B@          not reachable from an external placed function
+    ??0runtime_error@_STL@@QAE@ABV01@@Z      external ??_7runtime_error@_STL@@6B@ has several addresses
+    ??_R0?AVtime_base@_STL@@@8               not reachable from an external placed function
+    ??_R1M@?0A@A@time_base@_STL@@8           not reachable from an external placed function
+    ??_R1A@?0A@A@?$time_get@DV?$istreambuf_i not reachable from an external placed function
+    ??_R2?$time_get@DV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_R3?$time_get@DV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_R0?AV?$time_get@DV?$istreambuf_iterat not reachable from an external placed function
+    ??_R4?$time_get@DV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_7?$time_get@DV?$istreambuf_iterator@D not reachable from an external placed function
+    ??_R1A@?0A@A@?$time_put@DV?$ostreambuf_i not reachable from an external placed function
+    ??_R2?$time_put@DV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_R3?$time_put@DV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_R0?AV?$time_put@DV?$ostreambuf_iterat not reachable from an external placed function
+    ??_R4?$time_put@DV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_7?$time_put@DV?$ostreambuf_iterator@D not reachable from an external placed function
+    ??_R1A@?0A@A@?$time_get@GV?$istreambuf_i not reachable from an external placed function
+    ??_R2?$time_get@GV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_R3?$time_get@GV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_R0?AV?$time_get@GV?$istreambuf_iterat not reachable from an external placed function
+    ??_R4?$time_get@GV?$istreambuf_iterator@ not reachable from an external placed function
+    ??_7?$time_get@GV?$istreambuf_iterator@G not reachable from an external placed function
+    ??_R1A@?0A@A@?$time_put@GV?$ostreambuf_i not reachable from an external placed function
+    ??_R2?$time_put@GV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_R3?$time_put@GV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_R0?AV?$time_put@GV?$ostreambuf_iterat not reachable from an external placed function
+    ??_R4?$time_put@GV?$ostreambuf_iterator@ not reachable from an external placed function
+    ??_7?$time_put@GV?$ostreambuf_iterator@G not reachable from an external placed function
+    __ehhandler$?do_get@?$money_get@DV?$istr external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L45238
+    __ehhandler$??$__get_decimal_integer@PAD external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L45907
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L47957
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L48860
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L49097
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L49338
+    __ehhandler$??$__get_decimal_integer@V?$ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L49923
+    __ehhandler$?do_get@?$money_get@GV?$istr not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$??$__get_decimal_integer@PAG external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L50772
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L52942
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L53676
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L53913
+    __ehhandler$??$__get_decimal_integer@V?$ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L54659
+    ?make_classic_locale@_Locale_impl@_STL@@ external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z placed elsewhere
+    __ehhandler$?make_classic_locale@_Locale not reachable from an external placed function
+    ??_C@_01GFHCPBMG@C?$AA@                  not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    ?_S_initialize@locale@_STL@@SAXXZ        references unplaced static ?_Stl_loc_assign_ids@_STL@@YAXXZ
+    __ehhandler$??$__put_float@V?$ostreambuf external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L55607
+    __ehhandler$??$__put_float@V?$ostreambuf external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L56171
+    ??0_Loc_init@ios_base@_STL@@QAE@XZ       references unplaced static ?_Stl_loc_assign_ids@_STL@@YAXXZ
+    ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
+    _$E1                                     references unplaced static ?_Stl_loc_assign_ids@_STL@@YAXXZ
+messages                 ok 16/688 sections placed
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L17158
+monetary                 ok 64/1036 sections placed
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L21677
+    __ehhandler$?do_put@?$money_put@DV?$ostr external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L28025
+    __ehhandler$??$__get_decimal_integer@PAD external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L29635
+    __ehhandler$??$__get_decimal_integer@PAG external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L30893
+    __ehhandler$?do_get@?$money_get@DV?$istr external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L31304
+    __ehhandler$?do_get@?$money_get@GV?$istr not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
+num_get                  ok 26/819 sections placed
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L21379
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L28086
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L28488
+    __ehhandler$?do_get@?$num_get@GV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L28890
+    __ehhandler$?do_get@?$num_get@GV?$istrea not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L30261
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L30709
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L31157
+    __ehhandler$?do_get@?$num_get@DV?$istrea external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L31609
+num_get_float            ok 10/562 sections placed
+num_put                  ok 40/824 sections placed
+    __ehhandler$?do_put@?$num_put@DV?$ostrea not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?do_put@?$num_put@GV?$ostrea not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L18337
+    __ehhandler$??$__put_integer@V?$ostreamb not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    __ehhandler$??$__put_float@V?$ostreambuf external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L21613
+    __ehhandler$??$__put_float@V?$ostreambuf external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L21653
+num_put_float            ok 4/568 sections placed
+numpunct                 ok 19/709 sections placed
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L14418
+    ?do_grouping@?$numpunct@D@_STL@@MBE?AV?$ external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    ?do_grouping@?$numpunct@G@_STL@@MBE?AV?$ external ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+ostream                  ok 30/933 sections placed
+    ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
+    ??_R0?AVios_base@_STL@@@8                not reachable from an external placed function
+    ??_R1A@?0A@A@ios_base@_STL@@8            not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_ios@DV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@DV?$char_traits@D@_S conflicting addresses 0xB18400/0xB18438
+    ??_R4?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ conflicting addresses 0xAE4CC0/0xAE4CC8
+    ??_R1A@?0A@A@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@GV?$char_traits@G@_S not reachable from an external placed function
+    ??_R4?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@GV?$char_traits@G@_STL@@ overlaps another placement
+    ??_R1A@A@3A@ios_base@_STL@@8             not reachable from an external placed function
+    ??_R1A@A@3BA@?$basic_ios@DV?$char_traits external ??_R0?AV?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@@8 placed elsewhere
+    ??_R1A@?0A@A@?$basic_ostream@DV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@DV?$char_traits@ data at 0xB185A8 does not match
+    ??_R4?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_7?$basic_ostream@DV?$char_traits@D@_S external ??_E?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z has several addresses
+    ??_R1A@A@3BA@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_ostream@GV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_7?$basic_ostream@GV?$char_traits@G@_S overlaps another placement
+    ?pubimbue@?$basic_streambuf@GV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+    ??_G?$basic_ostream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L19688
+    __ehhandler$?put@?$basic_ostream@DV?$cha external ??1sentry@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB03294 does not match
+    __ehhandler$?write@?$basic_ostream@DV?$c external ??1sentry@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB03294 does not match
+    __ehhandler$?_M_put_char@?$basic_ostream external ??1sentry@?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB03294 does not match
+    __ehhandler$?_M_put_nowiden@?$basic_ostr external ??1sentry@?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB03294 does not match
+    __ehhandler$?_M_put_widen@?$basic_ostrea external ??1sentry@?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB03294 does not match
+    __ehhandler$?put@?$basic_ostream@GV?$cha external ??1sentry@?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB03294 does not match
+    __ehhandler$?write@?$basic_ostream@GV?$c external ??1sentry@?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB03294 does not match
+    __ehhandler$??6?$basic_ostream@DV?$char_ external ??1sentry@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB04280 does not match
+    __ehhandler$??6?$basic_ostream@GV?$char_ external ??1sentry@?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@XZ has several addresses
+    .xdata$x                                 data at 0xB04280 does not match
+    __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    ??0?$basic_ostream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
+sstream                  ok 50/1113 sections placed
+    ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
+    ??_R0?AVios_base@_STL@@@8                not reachable from an external placed function
+    ??_R1A@?0A@A@ios_base@_STL@@8            not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_ios@DV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@DV?$char_traits@D@_S conflicting addresses 0xB18400/0xB18438
+    ??_R4?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ conflicting addresses 0xAE4CC0/0xAE4CC8
+    ??_R1A@A@3A@ios_base@_STL@@8             not reachable from an external placed function
+    ??_R1A@A@3BA@?$basic_ios@DV?$char_traits external ??_R0?AV?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@@8 placed elsewhere
+    ??_R1A@?0A@A@?$basic_istream@DV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R3?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_R0?AV?$basic_istream@DV?$char_traits@ data at 0xB184B0 does not match
+    ??_R4?$basic_istream@DV?$char_traits@D@_ overlaps another placement
+    ??_7?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_R1A@?0A@A@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@GV?$char_traits@G@_S not reachable from an external placed function
+    ??_R4?$basic_ios@GV?$char_traits@G@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@GV?$char_traits@G@_STL@@ overlaps another placement
+    ??_R1A@A@3BA@?$basic_ios@GV?$char_traits not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_istream@GV?$char_tr overlaps another placement
+    ??_R2?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R3?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_R0?AV?$basic_istream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_istream@GV?$char_traits@G@_ overlaps another placement
+    ??_7?$basic_istream@GV?$char_traits@G@_S overlaps another placement
+    ??_R1A@?0A@A@?$basic_ostream@DV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@DV?$char_traits@ data at 0xB185A8 does not match
+    ??_R4?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_7?$basic_ostream@DV?$char_traits@D@_S external ??_E?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z has several addresses
+    ??_R1A@?0A@A@?$basic_streambuf@GV?$char_ not reachable from an external placed function
+    ??_R2?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_R3?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_R0?AV?$basic_streambuf@GV?$char_trait not reachable from an external placed function
+    ??_R4?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_7?$basic_streambuf@GV?$char_traits@G@ overlaps another placement
+    ??_R1A@?0A@A@?$basic_ostream@GV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@GV?$char_traits@ not reachable from an external placed function
+    ??_R4?$basic_ostream@GV?$char_traits@G@_ not reachable from an external placed function
+    ??_7?$basic_ostream@GV?$char_traits@G@_S overlaps another placement
+    ?pubimbue@?$basic_streambuf@GV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+    ??_G?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_G?$basic_ostream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L20094
+    ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
+    __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+    ??0?$basic_istream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_istream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_istream@GV?$char_traits@G@_S not reachable from an external placed function
+    ??0?$basic_ostream@GV?$char_traits@G@_ST references unplaced static __ehhandler$??0?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z
+    ??_8?$basic_ostream@GV?$char_traits@G@_S not reachable from an external placed function
+stdio_streambuf          ok 20/579 sections placed
+streambuf                ok 28/652 sections placed
+    ??_R1A@?0A@A@?$basic_streambuf@DV?$char_ not reachable from an external placed function
+    ??_R2?$basic_streambuf@DV?$char_traits@D not reachable from an external placed function
+    ??_R3?$basic_streambuf@DV?$char_traits@D not reachable from an external placed function
+    ??_R0?AV?$basic_streambuf@DV?$char_trait not reachable from an external placed function
+    ??_R4?$basic_streambuf@DV?$char_traits@D not reachable from an external placed function
+    ??_7?$basic_streambuf@DV?$char_traits@D@ overlaps another placement
+    ?pubimbue@?$basic_streambuf@DV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+    ??_R1A@?0A@A@?$basic_streambuf@GV?$char_ not reachable from an external placed function
+    ??_R2?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_R3?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_R0?AV?$basic_streambuf@GV?$char_trait not reachable from an external placed function
+    ??_R4?$basic_streambuf@GV?$char_traits@G not reachable from an external placed function
+    ??_7?$basic_streambuf@GV?$char_traits@G@ overlaps another placement
+    ?pubimbue@?$basic_streambuf@GV?$char_tra references unplaced static __ehhandler$?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+string_w                 ok 17/820 sections placed
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L18441
+    ??$insert@PAG@?$basic_string@GV?$char_tr overlaps another placement
+    ??$insert@PBG@?$basic_string@GV?$char_tr overlaps another placement
+    ??4?$basic_string@GV?$char_traits@G@_STL overlaps another placement
+strstream                ok 15/820 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            overlaps another placement
+    ??1?$basic_ios@DV?$char_traits@D@_STL@@@ external ??_7?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@6B@ placed elsewhere
+    ??_R0?AVios_base@_STL@@@8                not reachable from an external placed function
+    ??_R1A@?0A@A@ios_base@_STL@@8            not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_ios@DV?$char_traits not reachable from an external placed function
+    ??_R2?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R3?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_R0?AV?$basic_ios@DV?$char_traits@D@_S conflicting addresses 0xB18400/0xB18438
+    ??_R4?$basic_ios@DV?$char_traits@D@_STL@ not reachable from an external placed function
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ conflicting addresses 0xAE4CC0/0xAE4CC8
+    ??_R1A@A@3A@ios_base@_STL@@8             not reachable from an external placed function
+    ??_R1A@A@3BA@?$basic_ios@DV?$char_traits external ??_R0?AV?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@@8 placed elsewhere
+    ??_R1A@?0A@A@?$basic_istream@DV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_istream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R3?$basic_istream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R0?AV?$basic_istream@DV?$char_traits@ data at 0xB184B0 does not match
+    ??_R4?$basic_istream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_7?$basic_istream@DV?$char_traits@D@_S not reachable from an external placed function
+    ??_R1A@?0A@A@?$basic_ostream@DV?$char_tr not reachable from an external placed function
+    ??_R2?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R3?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_R0?AV?$basic_ostream@DV?$char_traits@ data at 0xB185A8 does not match
+    ??_R4?$basic_ostream@DV?$char_traits@D@_ not reachable from an external placed function
+    ??_7?$basic_ostream@DV?$char_traits@D@_S external ??_E?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z has several addresses
+    ??_G?$basic_istream@DV?$char_traits@D@_S overlaps another placement
+    ??_G?$basic_ostream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L18017
+    __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
+    .xdata$x                                 not reachable from an external placed function
+time_facets              ok 24/833 sections placed
+    ?_Atomic_swap@_STL@@YAJPCJJ@Z            overlaps another placement
+    __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
+    .xdata$x                                 references unplaced static $L20145
+    ??0_Time_Info@_STL@@QAE@XZ               external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    __ehhandler$??0_Time_Info@_STL@@QAE@XZ   external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L23836
+    __ehhandler$??1_Time_Info@_STL@@QAE@XZ   external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L23852
+    __ehhandler$??$__get_decimal_integer@V?$ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L25001
+    __ehhandler$??$__get_decimal_integer@V?$ external ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ used as both code and data
+    .xdata$x                                 references unplaced static $L25237
+GZResourceD              ok 2/28 sections placed
+RZFindFileUtil           ok 2/6 sections placed
+    ??1RZFileFindData@@QAE@XZ                external ??1cRZString@@UAE@XZ has several addresses
+RZPathUtil               ok 0/1 sections placed
+RZPlatform               ok 0/5 sections placed
+RZStatics                ok 1/7 sections placed
+cGZAllocatorService      ok 0/37 sections placed
+cGZApp                   ok 5/74 sections placed
+    ??$_M_range_initialize@PBD@?$basic_strin external ?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z has several addresses
+cGZCOM                   ok 7/211 sections placed
+    ??_7cIGZUnknown@@6B@                     external __purecall has several addresses
+    ??0cIGZUnknown@@QAE@ABV0@@Z              overlaps another placement
+    ??0cIGZString@@QAE@ABV0@@Z               overlaps another placement
+    ??_7cIGZString@@6B@                      external __purecall has several addresses
+    ??0cIGZCOMLibrary@@QAE@ABV0@@Z           overlaps another placement
+    ??_7cIGZCOMLibrary@@6B@                  external __purecall has several addresses
+    ?_M_create_node@?$_Rb_tree@IU?$pair@$$CB overlaps another placement
+cGZCOMDirector           ok 1/9 sections placed
+    ??0cGZCOMDirector@@QAE@XZ                external ?GZCOM@cRZCOMDllDirector@@UAEPAVcIGZCOM@@XZ used as both code and data
+    ??_7cGZCOMDirector@@6BcIGZFrameworkHooks not reachable from an external placed function
+    ??_7cGZCOMDirector@@6BcIGZCOMDirector@@@ external ?Release@cRZCOMDllDirector@@UAEIXZ used as both code and data
+    ?Release@cRZCOMDllDirector@@W3AEIXZ      external ?Release@cRZCOMDllDirector@@UAEIXZ used as both code and data
+cGZCOMLibrary            ok 2/72 sections placed
+    ?GZCOMFreeLibrary@@YAXPAUHINSTANCE__@@PB not reachable from an external placed function
+    .rdata                                   not reachable from an external placed function
+    ??_7cIGZUnknown@@6B@                     external __purecall has several addresses
+    ??1cGZCOMLibrary@@UAE@XZ                 external ??1cRZString@@UAE@XZ has several addresses
+    ??_7cGZCOMLibrary@@6B@                   not reachable from an external placed function
+    ?QueryInterface@cGZCOMLibrary@@UAE_NIPAP conflicting addresses 0x87B319/0x48C940
+    ?AddRef@cGZCOMLibrary@@UAEIXZ            conflicting addresses 0x94C4B1/0x4BDF00
+    ?Release@cGZCOMLibrary@@UAEIXZ           conflicting addresses 0x87B33E/0x5B9DB0
+    ??0cIGZUnknown@@QAE@ABV0@@Z              overlaps another placement
+    ?Free@cGZCOMLibrary@@UAE_NXZ             conflicting addresses 0x87B3B3/0x8179F0
+    ?GetPath@cGZCOMLibrary@@UBEXAAVcIGZStrin conflicting addresses 0x87B345/0x5B9CC0
+    ?SetHandle@cGZCOMLibrary@@UAEXPAUHINSTAN conflicting addresses 0x664010/0x5B9E70
+    ??0cIGZString@@QAE@ABV0@@Z               overlaps another placement
+    ??_7cIGZString@@6B@                      external __purecall has several addresses
+cGZDBReadRecordPackedFile ok 6/65 sections placed
+    ??_7cGZPersistDBRecord@@6B@              external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcGZPersi external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcIGZPers external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@W3AEIX external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@W3AEI external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?SeekAbsolute@cGZPersistDBSerialRecord@@ external ?SeekAbsolute@cGZPersistDBSerialRecord@@UAE_NI@Z used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WBM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WBM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WCM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WCM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ??_7cGZDBReadRecordPackedFile@@6BcRZIStr not reachable from an external placed function
+    ??_7cGZDBReadRecordPackedFile@@6BcRZOStr not reachable from an external placed function
+    ??_7cGZDBReadRecordPackedFile@@6BcGZPers not reachable from an external placed function
+    ??_7cGZDBReadRecordPackedFile@@6BcIGZPer external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?GetSize@cGZDBReadRecordPackedFile@@W3AE external ?GetSize@cGZDBReadRecordPackedFile@@UAEIXZ used as both code and data
+    ?SetSize@cGZDBReadRecordPackedFile@@W3AE external ?SetSize@cGZDBReadRecordPackedFile@@UAE_NI@Z used as both code and data
+    ?GetPosition@cGZDBReadRecordPackedFile@@ external ?GetPosition@cGZDBReadRecordPackedFile@@UAEIXZ used as both code and data
+    ?SeekAbsolute@cGZDBReadRecordPackedFile@ external ?SeekAbsolute@cGZDBReadRecordPackedFile@@UAE_NI@Z used as both code and data
+    ?SeekRelative@cGZDBReadRecordPackedFile@ external ?SeekRelative@cGZDBReadRecordPackedFile@@UAE_NH@Z used as both code and data
+    ??1cGZDBReadRecordPackedFile@@UAE@XZ     overlaps another placement
+    ?GetFieldVoid@cGZDBReadRecordPackedFile@ external ?GetFieldVoid@cGZDBReadRecordPackedFile@@UAE_NPAXI@Z used as both code and data
+cGZDBReadRecordRAM       ok 6/64 sections placed
+    ??_7cGZPersistDBRecord@@6B@              external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcGZPersi external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcIGZPers external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@W3AEIX external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@W3AEI external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?SeekAbsolute@cGZPersistDBSerialRecord@@ external ?SeekAbsolute@cGZPersistDBSerialRecord@@UAE_NI@Z used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WBM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WBM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WCM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WCM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ??_7cGZDBReadRecordRAM@@6BcRZIStream@@@  not reachable from an external placed function
+    ??_7cGZDBReadRecordRAM@@6BcRZOStream@@@  not reachable from an external placed function
+    ??_7cGZDBReadRecordRAM@@6BcGZPersistDBRe not reachable from an external placed function
+    ??_7cGZDBReadRecordRAM@@6BcIGZPersistDBS external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?GetFieldVoid@cGZDBReadRecordRAM@@W3AE_N external ?GetFieldVoid@cGZDBReadRecordRAM@@UAE_NPAXI@Z used as both code and data
+    ?SetFieldVoid@cGZDBReadRecordRAM@@W3AE_N external ?SetFieldVoid@cGZDBReadRecordRAM@@UAE_NPBXI@Z used as both code and data
+    ?GetSize@cGZDBReadRecordRAM@@W3AEIXZ     external ?GetSize@cGZDBReadRecordRAM@@UAEIXZ used as both code and data
+    ?SetSize@cGZDBReadRecordRAM@@W3AE_NI@Z   external ?SetSize@cGZDBReadRecordRAM@@UAE_NI@Z used as both code and data
+    ?GetPosition@cGZDBReadRecordRAM@@W3AEIXZ external ?GetPosition@cGZDBReadRecordRAM@@UAEIXZ used as both code and data
+    ?SeekAbsolute@cGZDBReadRecordRAM@@W3AE_N external ?SeekAbsolute@cGZDBReadRecordRAM@@UAE_NI@Z used as both code and data
+    ?SeekRelative@cGZDBReadRecordRAM@@W3AE_N external ?SeekRelative@cGZDBReadRecordRAM@@UAE_NH@Z used as both code and data
+    ??1cGZDBReadRecordRAM@@UAE@XZ            overlaps another placement
+cGZDBSDFRecord           ok 0/0 sections placed
+cGZDBSegmentDirectoryFiles ok 0/0 sections placed
+cGZDBSegmentPackedFile   ok 46/640 sections placed
+    ??0RecordDataInfo@cGZDBSegmentPackedFile conflicting addresses 0x473110/0x97AB7F
+    ??$?0UcGZPersistResourceKey@@UCompressed overlaps another placement
+    ??$?0UcGZPersistResourceKey@@URecordData overlaps another placement
+    ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIA conflicting addresses 0x9CFF7A/0x4186F0
+    ??0?$pair@$$CBUcGZPersistResourceKey@@UC overlaps another placement
+    ??0?$pair@UcGZPersistResourceKey@@UCompr overlaps another placement
+    ??0?$pair@UcGZPersistResourceKey@@URecor overlaps another placement
+    ??E?$_Deque_iterator@UcGZPersistResource external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
+    ??0?$_String_base@DV?$allocator@D@_STL@@ external ?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z has several addresses
+    ?_M_new_node@?$hashtable@U?$pair@$$CBIH@ overlaps another placement
+    ?_M_create_node@?$_Rb_tree@UcGZPersistRe conflicting addresses 0x96EEE1/0x9346AC
+    ??$_M_range_initialize@PBD@?$basic_strin external ?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z has several addresses
+    ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
+    ?_M_initialize_buckets@?$hashtable@IIU?$ overlaps another placement
+    ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
+    ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
+cGZDBSerialRecordAsIGZFile ok 11/53 sections placed
+    ??_7cIGZFile@@6B@                        external __purecall has several addresses
+    ??1cGZDBSerialRecordAsIGZFile@@UAE@XZ    external ?Close@cGZDBSerialRecordAsIGZFile@@UAE_NXZ used as both code and data
+    ??_7cGZDBSerialRecordAsIGZFile@@6BcIGZFi external ?Close@cGZDBSerialRecordAsIGZFile@@UAE_NXZ used as both code and data
+    ??_7cGZDBSerialRecordAsIGZFile@@6BcIGZDB external ?QueryInterface@cGZDBSerialRecordAsIGZFile@@UAE_NIPAPAX@Z used as both code and data
+    ?QueryInterface@cGZDBSerialRecordAsIGZFi external ?QueryInterface@cGZDBSerialRecordAsIGZFile@@UAE_NIPAPAX@Z used as both code and data
+    ?GetPath@cGZDBSerialRecordAsIGZFile@@UBE references unplaced static _$E2
+    ?sEmpty@?1??GetPath@cGZDBSerialRecordAsI not reachable from an external placed function
+    ?$S1@?1??GetPath@cGZDBSerialRecordAsIGZF not reachable from an external placed function
+cGZDBWriteRecordPackedFile ok 10/116 sections placed
+    ??_7cGZPersistDBRecord@@6B@              external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcGZPersi external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcIGZPers external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@W3AEIX external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@W3AEI external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WBM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WBM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WCM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WCM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?SeekAbsolute@cGZPersistDBSerialRecord@@ external ?SeekAbsolute@cGZPersistDBSerialRecord@@UAE_NI@Z used as both code and data
+cGZDate                  ok 17/62 sections placed
+cGZFramework             ok 41/379 sections placed
+    ?mnReturnCode@cGZFramework@@2HA          conflicting addresses 0xB540B4/0xB540A8
+    ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIA conflicting addresses 0x9CFF7A/0x4186F0
+    ??$_Destroy@V?$cRZAutoRefCount@VcIGZFram overlaps another placement
+    ??$_Destroy@V?$cRZAutoRefCount@VcIGZSyst overlaps another placement
+    ??$_Destroy@U?$pair@$$CBHV?$cRZAutoRefCo overlaps another placement
+    ??$_Destroy@U?$pair@$$CBIV?$cRZAutoRefCo overlaps another placement
+    ??1?$vector@VcRZString@@V?$allocator@VcR overlaps another placement
+    ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
+cGZKeyMessage            ok 9/21 sections placed
+cGZMessageQueue          ok 16/92 sections placed
+cGZMessageQueue2         ok 15/101 sections placed
+    ??$_Destroy@V?$cRZAutoRefCount@VcIGZMess overlaps another placement
+cGZMessageQueueManager2  ok 0/0 sections placed
+cGZMessageServer         ok 22/313 sections placed
+    ??0GeneralMessageTargetInfo@cGZMessageSe conflicting addresses 0x473110/0x92EE7C
+    ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIA conflicting addresses 0x9CFF7A/0x4186F0
+    ??F?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
+    ??E?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
+    ?_M_new_node@?$hashtable@U?$pair@$$CBIPA overlaps another placement
+    ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
+cGZMessageServer2        ok 40/348 sections placed
+    ??0?$cRZAutoRefCount@VcIGZMessageTarget2 conflicting addresses 0x966956/0x4E4BB0
+    ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QA conflicting addresses 0x966956/0x4E4BB0
+    ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIA conflicting addresses 0x9CFF7A/0x4186F0
+    ??0GeneralMessageTargetInfo@cGZMessageSe external ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@ABV0@@Z placed elsewhere
+    ??$_Destroy@V?$cRZAutoRefCount@VcIGZMess overlaps another placement
+    ??F?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
+    ??E?$_Deque_iterator@UGeneralMessageTarg overlaps another placement
+    ??$_Destroy@UDelayedAddOrRemove@cGZMessa overlaps another placement
+    ?_M_new_node@?$hashtable@U?$pair@$$CBIPA overlaps another placement
+    ??1?$vector@V?$cRZAutoRefCount@VcIGZMess overlaps another placement
+    ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
+cGZMouseMessage          ok 4/22 sections placed
+cGZPersistASCIIWriter    ok 0/0 sections placed
+cGZPersistBinaryReader   ok 5/85 sections placed
+cGZPersistBinaryResource ok 0/20 sections placed
+cGZPersistBinaryResourceFactory ok 0/0 sections placed
+cGZPersistBinaryWriter   ok 1/36 sections placed
+cGZPersistCacheStrategyBasic ok 19/156 sections placed
+    ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIA conflicting addresses 0x9CFF7A/0x4186F0
+    ?_M_initialize_buckets@?$hashtable@U?$pa overlaps another placement
+cGZPersistDBRecord       ok 9/25 sections placed
+    ??_7cGZPersistDBRecord@@6B@              external __purecall has several addresses
+cGZPersistDBSegment      ok 16/30 sections placed
+cGZPersistDBSegmentMultiPackedFiles ok 0/0 sections placed
+cGZPersistDBSerialRecord ok 23/100 sections placed
+    ?GetKey@cGZPersistDBSerialRecord@@UAE?AU conflicting addresses 0x5D6360/0x975666
+    ??_7cGZPersistDBRecord@@6B@              external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcGZPersi external __purecall has several addresses
+    ??_7cGZPersistDBSerialRecord@@6BcIGZPers external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@W3AEIX external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@W3AEI external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?SeekAbsolute@cGZPersistDBSerialRecord@@ external ?SeekAbsolute@cGZPersistDBSerialRecord@@UAE_NI@Z used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WBM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WBM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?QueryInterface@cGZPersistDBSerialRecord external ?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z used as both code and data
+    ?AddRef@cGZPersistDBSerialRecord@@WCM@AE external ?AddRef@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+    ?Release@cGZPersistDBSerialRecord@@WCM@A external ?Release@cGZPersistDBSerialRecord@@UAEIXZ used as both code and data
+cGZPersistResource       ok 3/22 sections placed
+    ?AddRef@cGZPersistResource@@UAEIXZ       conflicting addresses 0x9753B7/0x5F47F0
+cGZPersistResourceFactory ok 6/16 sections placed
+cGZPersistResourceKeyFilter ok 1/11 sections placed
+cGZPersistResourceKeyFilterByGroup ok 1/7 sections placed
+cGZPersistResourceKeyFilterByType ok 1/7 sections placed
+cGZPersistResourceKeyFilterByTypeAndGroup ok 0/7 sections placed
+cGZPersistResourceKeyList ok 13/113 sections placed
+    ??8cGZPersistResourceKey@@QAE_NABU0@@Z   conflicting addresses 0x96D895/0x431180
+    ??F?$_Deque_iterator@UcGZPersistResource overlaps another placement
+    ??E?$_Deque_iterator@UcGZPersistResource external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
+    ??E?$_Deque_iterator@UcGZPersistResource external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
+    ??$__find@U?$_Deque_iterator@UcGZPersist external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
+    ??$__destroy_aux@U?$_Deque_iterator@UcGZ external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
+    ??$__copy@U?$_Deque_iterator@UcGZPersist external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
+    ??E?$_Deque_iterator@UcGZPersistResource external ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ has several addresses
+cGZPersistResourceManager ok 0/0 sections placed
+cGZPersistSurveyorWriter ok 0/0 sections placed
+cRZAutoMsg2Notification  ok 1/42 sections placed
+cRZCOMDllDirector        ok 10/126 sections placed
+    ?_M_create_node@?$_Rb_tree@IU?$pair@$$CB overlaps another placement
+cRZCmdLine               ok 11/134 sections placed
+    ??_7cIGZUnknown@@6B@                     external __purecall has several addresses
+    ??0cIGZUnknown@@QAE@ABV0@@Z              overlaps another placement
+    ??0cIGZString@@QAE@ABV0@@Z               overlaps another placement
+    ??_7cIGZString@@6B@                      external __purecall has several addresses
+    ??$_M_range_initialize@PBD@?$basic_strin external ?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z has several addresses
+    ??1?$vector@VcRZString@@V?$allocator@VcR overlaps another placement
+    ??_7cRZCmdLine@@6B@                      excluded
+cRZCriticalSection       ok 1/10 sections placed
+cRZDate                  ok 10/44 sections placed
+cRZDirectory             ok 9/177 sections placed
+    ??0cIGZUnknown@@QAE@ABV0@@Z              overlaps another placement
+    ??_7cIGZUnknown@@6B@                     external __purecall has several addresses
+    ??0cIGZString@@QAE@ABV0@@Z               overlaps another placement
+    ??_7cIGZString@@6B@                      external __purecall has several addresses
+    ??$_Destroy@UcRZDirectoryEntry@@@_STL@@Y overlaps another placement
+    ??0?$_String_base@DV?$allocator@D@_STL@@ external ?_M_allocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXI@Z has several addresses
+    ??1cRZDirectory@@QAE@XZ                  external ??1cRZString@@UAE@XZ has several addresses
+cRZExceptionNotification ok 2/12 sections placed
+cRZFastCompression3      ok 6/31 sections placed
+cRZFile                  ok 11/136 sections placed
+    ??_7cIGZUnknown@@6B@                     external __purecall has several addresses
+    ??0cIGZUnknown@@QAE@ABV0@@Z              overlaps another placement
+    ??0cIGZString@@QAE@ABV0@@Z               overlaps another placement
+    ??_7cIGZString@@6B@                      external __purecall has several addresses
+cRZHashStringCRCInitializer ok 1/1 sections placed
+cRZIStream               ok 5/30 sections placed
+cRZKeyboard              ok 8/48 sections placed
+    ??0?$_List_base@IV?$allocator@I@_STL@@@_ conflicting addresses 0x93F7EB/0x4F5A00
+    ??0cRZKeyboard@@QAE@XZ                   external ?ClearKeyboard@cRZKeyboard@@UAEXXZ used as both code and data
+    ??_7cRZKeyboard@@6B@                     external ?ClearKeyboard@cRZKeyboard@@UAEXXZ used as both code and data
+cRZMessage2Standard      ok 27/47 sections placed
+cRZMutex                 ok 0/10 sections placed
+cRZNullIStream           ok 3/7 sections placed
+cRZNullOStream           ok 0/7 sections placed
+cRZOFStream              ok 39/171 sections placed
+    ??_7?$basic_streambuf@DV?$char_traits@D@ overlaps another placement
+    ?_M_write@?$basic_filebuf@DV?$char_trait external ?_M_write@_Filebuf_base@_STL@@QAE_NPADH@Z has several addresses
+    ??_7?$basic_ios@DV?$char_traits@D@_STL@@ overlaps another placement
+    ??_7?$basic_ostream@DV?$char_traits@D@_S external ??_E?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z has several addresses
+    ?_M_unshift@?$basic_filebuf@DV?$char_tra external ?_M_write@_Filebuf_base@_STL@@QAE_NPADH@Z has several addresses
+    ??_D?$basic_ostream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    ??4?$basic_string@DV?$char_traits@D@_STL external ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z placed elsewhere
+    ??0?$basic_ostream@DV?$char_traits@D@_ST external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+    ??_8?$basic_ostream@DV?$char_traits@D@_S not reachable from an external placed function
+    ??1?$basic_ofstream@DV?$char_traits@D@_S external ??_7?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@6B@ has several addresses
+cRZOStream               ok 3/29 sections placed
+cRZRandom                ok 3/23 sections placed
+cRZRefCount              ok 1/4 sections placed
+cRZSystemService         ok 1/31 sections placed
+cRZTextOStream           ok 1/16 sections placed
+cRZThread                ok 1/1 sections placed
+cRZThreadSignal          ok 1/20 sections placed
+    ??1SignalPlatformData@@QAE@XZ            external ??1cRZString@@UAE@XZ has several addresses
+cRZTime                  ok 0/3 sections placed
+cRZUnknown               ok 1/5 sections placed
+cRZVariant               ok 1/150 sections placed
+nRZHash                  ok 0/1 sections placed
+adler32                  ok 1/1 sections placed
+compress                 ok 0/3 sections placed
+crc32                    ok 2/3 sections placed
+deflate                  ok 15/19 sections placed
+gzio                     ok 0/30 sections placed
+infblock                 ok 10/12 sections placed
+infcodes                 ok 6/6 sections placed
+inffast                  ok 3/3 sections placed
+inflate                  ok 11/16 sections placed
+inftrees                 ok 12/12 sections placed
+infutil                  ok 2/2 sections placed
+trees                    ok 21/22 sections placed
+uncompr                  ok 0/2 sections placed
+zutil                    ok 1/15 sections placed
+jcapimin                 ok 6/8 sections placed
+    _jpeg_abort_compress                     external _jpeg_abort placed elsewhere
+jcapistd                 ok 2/3 sections placed
+jccoefct                 ok 6/6 sections placed
+jccolor                  ok 8/8 sections placed
+jcdctmgr                 ok 6/6 sections placed
+jchuff                   ok 14/14 sections placed
+jcinit                   ok 1/1 sections placed
+jcmainct                 ok 3/3 sections placed
+jcmarker                 ok 18/18 sections placed
+jcmaster                 ok 8/8 sections placed
+jcomapi                  ok 4/4 sections placed
+jcparam                  ok 10/14 sections placed
+jcphuff                  ok 15/15 sections placed
+jcprepct                 ok 6/6 sections placed
+jcsample                 ok 10/10 sections placed
+jctrans                  ok 0/7 sections placed
+    _start_iMCU_row                          not reachable from an external placed function
+jdapimin                 ok 8/11 sections placed
+    _jpeg_abort_decompress                   external _jpeg_abort placed elsewhere
+jdapistd                 ok 3/6 sections placed
+jdatadst                 ok 0/4 sections placed
+    _init_destination                        not reachable from an external placed function
+    _jpeg_stdio_dest                         references unplaced static _empty_output_buffer
+jdatasrc                 ok 0/5 sections placed
+    _init_source                             not reachable from an external placed function
+    _skip_input_data                         references unplaced static _fill_input_buffer
+    _term_source                             not reachable from an external placed function
+    _jpeg_stdio_src                          references unplaced static _fill_input_buffer
+jdcoefct                 ok 10/10 sections placed
+jdcolor                  ok 7/7 sections placed
+jddctmgr                 ok 3/3 sections placed
+jdhuff                   ok 8/8 sections placed
+jdinput                  ok 8/8 sections placed
+jdmainct                 ok 9/9 sections placed
+jdmarker                 ok 18/18 sections placed
+jdmaster                 ok 7/8 sections placed
+jdmerge                  ok 7/7 sections placed
+jdphuff                  ok 8/8 sections placed
+jdpostct                 ok 5/5 sections placed
+jdsample                 ok 10/10 sections placed
+jdtrans                  ok 0/2 sections placed
+jerror                   ok 128/128 sections placed
+jfdctflt                 ok 2/2 sections placed
+jfdctfst                 ok 1/1 sections placed
+jfdctint                 ok 1/1 sections placed
+jidctflt                 ok 2/2 sections placed
+jidctfst                 ok 1/1 sections placed
+jidctint                 ok 1/1 sections placed
+jidctred                 ok 3/3 sections placed
+jmemansi                 ok 10/12 sections placed
+jmemmgr                  ok 18/18 sections placed
+jquant1                  ok 18/18 sections placed
+jquant2                  ok 18/18 sections placed
+jutils                   ok 6/6 sections placed
+png                      ok 11/23 sections placed
+pngerror                 ok 11/12 sections placed
+pngget                   ok 3/36 sections placed
+pngmem                   ok 11/15 sections placed
+    _png_create_struct                       calls _png_create_struct_2 at 0xA2E030, where its bytes do not match
+pngpread                 ok 1/35 sections placed
+pngread                  ok 20/29 sections placed
+pngrio                   ok 7/7 sections placed
+pngrtran                 ok 24/39 sections placed
+pngrutil                 ok 124/125 sections placed
+pngset                   ok 18/19 sections placed
+pngtrans                 ok 8/18 sections placed
+pngwio                   ok 9/9 sections placed
+pngwrite                 ok 21/37 sections placed
+pngwtran                 ok 5/5 sections placed
+pngwutil                 ok 66/66 sections placed
+cpcheck_mt               ok 0/13 sections placed
+cpu_disp_mt              ok 4/4 sections placed
+dispfail_mt              ok 0/1 sections placed
+pgopti_mt                ok 0/53 sections placed
+psa_mt                   ok 0/67 sections placed
+vecmem                   ok 11/15 sections placed
+xmm_malloc_mt            ok 0/2 sections placed

@@ -1,0 +1,20 @@
+va	size	shape_before	shape_after	status_after	turns	cause	fix	what_would_have_helped
+00991750	85	0.191	0.000	match	4	dtor shape	scalar-deleting dtor as __fastcall free fn with raw vptr stores	-
+00943489	46	0.136	0.136	rough	4	IV strength reduction (f=d+off)	none of 12 loop forms stopped it	knowing the original loop form
+008B6C80	99	0.149	0.149	rough	3	guard + ptr cast nullcheck	none	-
+0087DCA0	468	0.142	0.142	rough	4	vector fill ctor out-of-line, ebx zero reg	tried raw vec struct: ebp frame + switch turned into if-chain	-
+00883550	164	0.193	0.123	near	8	switch layout	switch w/o case0 gives cmp chain (core 0.053); error block placement stays at end	goto/nesting variants tried
+0090FCEF	161	0.178	0.153	rough	5	signed char / reg save placement	int c=s[i] (signed) + count-- loop gave small gain	knowing why ebx is pushed mid-function
+0088E250	239	0.158	0.158	rough	3	regalloc/stack in /O2 pixel loops	pointer-row rewrite worse	-
+00881C90	166	0.180	0.016	draft	7	OR-chain reassociation (alpha hoisted)	mask -(v&1)&0xFF000000 instead of <<24 stops cl factoring the alpha into the rg term	-
+00881D40	167	0.246	0.016	draft	1	same	same lever as 00881C90	-
+00967DD4	123	0.297	0.067	draft	7	temp in param slot	placement-new cRefA onto the dead param, use ctor return ptr, explicit target->Release() after	push eax before list select still off
+0087B9A1	113	0.417	0.029	draft	5	member ctor order	base class w/ vptr for first store; map/obj/rnd/svc as byte arrays with declared Ctor() methods called in the body (no placement-new null checks)	-
+008898D0	93	0.292	0.000	match	6	loop guard + late edi push	if (0<size()) { n=size(); b=begin(); do{..}while(i<n) } -- guard evaluates size() twice, edi pushed lazily	-
+0088C7D0	85	0.385	0.385	rough	4	/O2 IV elimination in vertex copy	none (8 forms)	-
+0097868A	258	0.286	0.000	match	5	if-chain vs switch	nested switch(sb)/switch(dst) with explicit return false for the stacked cases	-
+0089671F	233	0.200	0.097	draft	4	shared tails	goto ascii/decode labels in the else branch, enc==8 branch jumps into them	-
+0099A70F	245	0.200	0.022	draft	5	early return false blocks merged	wrap body in for(;;) with separate if(!a) return false; if(b==0) return false (f189 lever); || form re-merges	-
+00877D7A	711	0.209	0.209	rough	2	early-return-false layout	for(;;) wrapper blew up to 648 B	-
+0099D0ED	189	0.167	0.167	rough	0	epilogue block order	not attempted	-
+008B4BA0	694	0.127	0.127	rough	0	zero in ebx + stack	not attempted	-

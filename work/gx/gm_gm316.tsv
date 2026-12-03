@@ -1,0 +1,18 @@
+004CACC0	276	dec/vc_004CACC0.cpp	0.135	0.503	regalloc		src/game/cSC4PropManager/GM194_004A3990_M.cpp
+006FCD70	148	dec/gx_006FA070_nm.c	0.143	0.196	regalloc		src/game/cSC4PropManager/GM194_004A3990_M.cpp
+0057B500	306	dec/gx_00579C10_nm.c	0.323	0.634			src/game/cSC4PropManager/GM194_004A3990_M.cpp
+004D7F00	168	dec/prmb_004D7F00.c	0.157	0.216	regalloc	F0192	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0051D040	133	dec/prmb_0051D040.c	0.178	0.169	regalloc	F0192	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00661130	163	dec/prmb_00661130.c	0.242	0.183	regalloc	F0192	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+005E82D0	69	dec/vc_005E82D0.cpp	0.158	0.263	regalloc		src/game/cSC4Advice/SC4Advice.cpp
+004410D0	159	dec/vc_004410D0.cpp	0.165	0.165	regalloc		src/game/cSC4Advice/SC4Advice.cpp
+004FB5B0	263	dec/vc_004FB5B0.cpp	0.175	0.282	regalloc		src/game/cSC4Advice/SC4Advice.cpp
+007F6B50	66	dec/d28_007EFE60_nm.cpp	0.172	0.517	regalloc		src/o1/std/GZWinListBoxSort.cpp
+00522540	69	dec/gx_005215A0_nm.c	0.185	0.296	regalloc		src/o1/std/GZWinListBoxSort.cpp
+006B3C70	129	dec/prmb_006B3C70.cpp	0.196	0.314	regalloc		src/o1/std/GZWinListBoxSort.cpp
+00703AF0	159	dec/prmb_00703AF0.cpp	0.180	0.344	regalloc		src/game/cSC4Lot/GM139_006C1DA0_M.cpp
+00667D90	115	dec/vc_00667D90.cpp	0.196	0.364	regalloc		src/game/cSC4Lot/GM139_006C1DA0_M.cpp
+00690990	160	dec/vc_00690990.cpp	0.299	0.597			src/game/cSC4Lot/GM139_006C1DA0_M.cpp
+0060A7D0	53	dec/gm106_0060A7D0.cpp	0.188	0.312	regalloc	F0131	src/game/cSC4NetworkLot/GM22_0060C800_M.cpp
+007AA2A0	53	dec/gm106_007AA2A0.cpp	0.188	0.312	regalloc	F0131	src/game/cSC4ScriptServiceResourceFactory/GM20_005F47C0_M.cpp
+00829920	53	dec/vc_00829920.cpp	0.188	0.438	regalloc	F0131	src/game/cSC4NetworkLot/GM22_0060C800_M.cpp

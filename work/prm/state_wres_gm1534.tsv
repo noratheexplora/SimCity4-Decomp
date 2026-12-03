@@ -1,0 +1,50 @@
+004C7F00	0	MATCH	22	0	scope,dup_tail	stack:6,pushpop:3,other:1
+00663710	0	IMPROVED	72	70	volatile	other:5,stack:4,const:2,regcopy:1
+005A0A90	0	SAME	18	18		offset:6,stack:6
+00435170	0	IMPROVED	38	22	local_size	stack:6
+00632EF0	0	IMPROVED	6	4	swap,swap	order:1
+00687AE0	0	IMPROVED	30	8	decl_form,hoist,swap,arg_temp,arg_temp	order:1
+00489E10	0	IMPROVED	52	2	decl_form,arg_temp	order:1
+00689940	0	IMPROVED	10	3	scope,local_size,local_size,pad,pad,local_size,local_size,pad,pad,callconv,local_copy,loop_form,inplace_update,local_size,local_size,local_size	order:1
+0067A040	0	SAME	47	47		other:5,pushpop:2,stack:2,const:2,regcopy:1,branch:1
+0065F180	0	SAME	72	72		float:8,offset:3,other:3,branch:3,const:2,regcopy:1
+004BFF30	0	IMPROVED	58	45	local_copy,swap,local_copy,block_temp,loop_form	pushpop:3,other:3,const:3,stack:3,regcopy:1,branch:1
+005A46E0	0	IMPROVED	58	45	local_copy,swap,local_copy,block_temp,loop_form	pushpop:3,other:3,const:3,stack:3,regcopy:1,branch:1
+00528ED0	0	IMPROVED	52	51	ret_type,swap	stack:5,regcopy:2,call:2,other:2,pushpop:1
+00446620	0	SAME	44	44		other:2,regcopy:1,stack:1
+0053FA40	0	SAME	73	73		other:6,branch:5,stack:4,const:1,offset:1
+0075AA60	0	SAME	63	63		other:11,stack:5,branch:4,const:3,pushpop:3,regcopy:1
+006EC3F0	0	SAME	50	50		const:6,stack:5,regcopy:4,other:3,float:3,offset:2,branch:2,pushpop:1
+0047C510	0	SAME	17	17		regcopy:2,branch:2,other:1
+004E9C10	0	IMPROVED	88	30	local_size,alias_link,swap,swap,local_size,local_size,dup_tail,local_size,local_size,local_size,swap,arg_temp,swap,callconv,local_size,dup_tail,block_temp,ptr_store,local_size	other:4,branch:4,stack:3,const:1
+005DA930	0	SAME	10	10		order:1
+0043B710	0	IMPROVED	32	14	swap,swap	order:1
+005864F0	0	SAME	66	66		stack:4,other:3,regcopy:2,branch:2,offset:2,const:1
+00591160	0	SAME	65	65		other:8,const:6,offset:5,pushpop:4,regcopy:3,stack:3,branch:2
+0075BA90	0	IMPROVED	74	46	ret_join,local_copy,local_size,local_size,swap,inline_temp,local_size,local_size,local_size,local_copy,local_size,local_size,local_size,local_size,pad,local_size,local_size,local_size,pad,scope	stack:5,offset:2,regcopy:1,other:1,branch:1
+0047F0B0	0	SAME	45	45		stack:3
+0057C460	0	SAME	52	52		branch:10,other:10,const:3,stack:3,regcopy:2,pushpop:2
+006C0BA0	0	SAME	62	62		branch:4,regcopy:3,other:2,stack:2,const:1
+006F9DD0	0	SAME	70	70		offset:10,other:9,float:7,stack:6,branch:6
+006F9F20	0	SAME	70	70		offset:10,other:9,float:7,stack:6,branch:6
+0075B010	0	SAME	72	72		other:10,stack:7,branch:4,regcopy:3,offset:2
+006E2920	0	SAME	60	60		other:5,pushpop:4,stack:4,regcopy:4,branch:4,call:3,const:2
+00656150	0	IMPROVED	99	97	field_type,wrap,swap,swap,param_type,pad,pad,split_var,pad,pad,pad,pad,wrap,pad,wrap,swap,wrap,pad,pad,block_temp,field_type,arg_temp,pad,inline_local_n	stack:19,offset:12,other:11,const:4,branch:3,regcopy:1,float:1
+004199B0	0	IMPROVED	114	112	local_copy,undead	regcopy:12,stack:8,other:5,pushpop:5,call:5,const:3,offset:2,branch:2
+0066F740	0	IMPROVED	54	52	swap,scope,swap	stack:10,call:3,const:3,regcopy:2,pushpop:1,offset:1,other:1,branch:1
+0075EBD0	0	SAME	50	50		stack:6,other:3,offset:2,branch:1
+00632EF0	1	MATCH	4	0	swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,wrap,swap,swap,swap	order:1
+00687AE0	1	SAME	8	8		order:1
+00435170	1	SAME	22	22		stack:6
+00663710	1	SAME	70	70		other:5,stack:4,const:2,regcopy:1
+00489E10	1	SAME	2	2		order:1
+00689940	1	SAME	3	3		stack:3
+004BFF30	1	SAME	45	45		other:5,regcopy:2,stack:2,branch:2
+005A46E0	1	SAME	45	45		other:5,regcopy:2,stack:2,branch:2
+00528ED0	1	IMPROVED	51	48	hoist,param_type,dup_tail,swap,scope	stack:4,regcopy:3,other:3,call:2,pushpop:1
+004E9C10	1	SAME	30	30		call:3,branch:2,pushpop:1
+0043B710	1	SAME	14	14		order:1
+0075BA90	1	IMPROVED	46	43	local_size,local_size,single_exit,local_copy,flip_cmp,local_copy,volatile	stack:3,regcopy:1,branch:1,other:1
+00656150	1	SAME	97	97		stack:19,offset:12,other:11,const:4,branch:3,regcopy:1,float:1
+004199B0	1	IMPROVED	109	107	inplace_update,callconv,swap,local_copy,inplace_update,swap	regcopy:11,stack:7,other:5,call:5,pushpop:4,const:3,offset:2
+0066F740	1	SAME	52	52		stack:10,call:3,const:3,regcopy:2,pushpop:1,offset:1,other:1,branch:1

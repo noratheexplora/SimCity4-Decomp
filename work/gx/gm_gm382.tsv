@@ -1,0 +1,18 @@
+00493750	124	dec/gm165_00493750.cpp	0.136	0.341	regalloc	F0314	src/game/cSC4ModelMaker/GM163_00494290_M.cpp
+0044D6E0	126	dec/prmb_0044D6E0.c	0.129	0.347	regalloc	F0272	src/game/std/GM278_00733450_M.cpp
+007781A0	126	dec/prmb_007781A0.c	0.130	0.370	regalloc		src/game/_unsorted/GM272_005A3F40_M.cpp
+004F5AF0	137	dec/vc2_004F5AF0.cpp	0.135	0.297	regalloc		src/game/cSC4AudioScapeManager/GM65_004F5C70_M.cpp
+004BC870	138	dec/prmb_004BC870.cpp	0.140	0.220	regalloc		src/game/_unsorted/GM113_004BC900_M.cpp
+004E69D0	151	dec/prmb_004E69D0.c	0.152	0.326	regalloc		src/game/cSC4ViewInputControlPlayerDrive/GM90_00565FA0_M.cpp
+00605070	162	dec/vc_00605070.cpp	0.134	0.522	regalloc		src/o1/cGZPersistBinaryWriter/GZPersistBinaryWriter.cpp
+0065F440	194	dec/prmb_0065F440.c	0.145	0.398	regalloc		src/game/cSC4FloraSimulator/GM227_006B23A0_M.cpp
+0080A5B0	200	dec/prmb_0080A5B0.c	0.165	0.347	regalloc		src/game/_unsorted/D40_LuaCtor.cpp
+006F64F0	222	dec/prmb_006F64F0.c	0.146	0.481	regalloc		src/game/cSC4ProtectionSimulator/GM121_006F6250_M.cpp
+006574A0	226	dec/vc4_006574A0.cpp	0.128	0.419	regalloc		src/game/_unsorted/GM143_005DA480_M.cpp
+0080D690	227	dec/vc_0080D690.cpp	0.159	0.292	regalloc		src/game/cSC4NetworkOccupant/GM153_0061B880_M.cpp
+004A9720	249	dec/vc_004A9720.cpp	0.132	0.342	regalloc		src/game/cSC4PropManager/GM154_004A3A50_M.cpp
+0055BCF0	257	dec/vc_0055BCF0.cpp	0.158	0.392	regalloc		src/game/cSC4PowerLineOccupant/GM173_0064A3A0_M.cpp
+00517FD0	267	dec/vc4_00517FD0.cpp	0.171	0.264	regalloc		src/game/cSC4CameraControl/GM144_007CBB10_M.cpp
+007CC0B0	321	dec/prmb_007CC0B0.c	0.140	0.374	regalloc		src/game/cSC4CameraControl/GM212_007CC000_M.cpp
+0061FD10	331	dec/prmb_0061FD10.c	0.126	0.155	regalloc		src/game/cSC4PathView/GM138_007DCD90_M.cpp
+005AFAA0	353	dec/gx_005AFAA0_nm.c	0.135	0.881	regalloc		src/game/cSTETerrainView3D/GM178_00752D10_M.cpp

@@ -1,0 +1,40 @@
+# COMDATs of src/o1/std/BrowserSortInstances.cpp placed at their original addresses (tools/check.py)
+S ??$__median@PAUElem@@UCmp@@@_STL@@YAABQAUElem@@ABQAU1@00UCmp@@@Z .text$009A08FA
+K ??$__median@PAUElem@@UCmp@@@_STL@@YAABQAUElem@@ABQAU1@00UCmp@@@Z
+S ??$__unguarded_linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@PAU1@UCmp@@@Z .text$009A098B
+K ??$__unguarded_linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@PAU1@UCmp@@@Z
+S ??$__push_heap@PAPAUElem@@HPAU1@UCmp@@@_STL@@YAXPAPAUElem@@HHPAU1@UCmp@@@Z .text$009A09C3
+K ??$__push_heap@PAPAUElem@@HPAU1@UCmp@@@_STL@@YAXPAPAUElem@@HHPAU1@UCmp@@@Z
+S ??$__unguarded_insertion_sort_aux@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@00UCmp@@@Z .text$009A0E07
+K ??$__unguarded_insertion_sort_aux@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@00UCmp@@@Z
+S ??$__adjust_heap@PAPAUElem@@HPAU1@UCmp@@@_STL@@YAXPAPAUElem@@HHPAU1@UCmp@@@Z .text$009A0E35
+K ??$__adjust_heap@PAPAUElem@@HPAU1@UCmp@@@_STL@@YAXPAPAUElem@@HHPAU1@UCmp@@@Z
+S ??$__unguarded_partition@PAPAUElem@@PAU1@UCmp@@@_STL@@YAPAPAUElem@@PAPAU1@0PAU1@UCmp@@@Z .text$009A1982
+K ??$__unguarded_partition@PAPAUElem@@PAU1@UCmp@@@_STL@@YAPAPAUElem@@PAPAU1@0PAU1@UCmp@@@Z
+S ??$__unguarded_insertion_sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z .text$009A19DC
+S ??$__pop_heap@PAPAUElem@@PAU1@UCmp@@H@_STL@@YAXPAPAUElem@@00PAU1@UCmp@@PAH@Z .text$009A1A00
+K ??$__pop_heap@PAPAUElem@@PAU1@UCmp@@H@_STL@@YAXPAPAUElem@@00PAU1@UCmp@@PAH@Z
+S ??$__make_heap@PAPAUElem@@UCmp@@PAU1@H@_STL@@YAXPAPAUElem@@0UCmp@@0PAH@Z .text$009A1A36
+K ??$__make_heap@PAPAUElem@@UCmp@@PAU1@H@_STL@@YAXPAPAUElem@@0UCmp@@0PAH@Z
+S ??$__pop_heap_aux@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@00UCmp@@@Z .text$009A1A8E
+K ??$__pop_heap_aux@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@00UCmp@@@Z
+S ??$__linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@0PAU1@UCmp@@@Z .text$009A1BCA
+K ??$__linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@0PAU1@UCmp@@@Z
+S ??$make_heap@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z .text$009A1C1F
+K ??$make_heap@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z
+S ??$pop_heap@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z .text$009A1C45
+S ??$__insertion_sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z .text$009A1D2E
+K ??$__insertion_sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z
+S ??$sort_heap@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z .text$009A1D6E
+K ??$sort_heap@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z
+S ??$__final_insertion_sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z .text$009A1E0E
+K ??$__final_insertion_sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z
+S ??$__partial_sort@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@000UCmp@@@Z .text$009A1E61
+K ??$__partial_sort@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@000UCmp@@@Z
+S ??$partial_sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@00UCmp@@@Z .text$009A2DDF
+K ??$partial_sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@00UCmp@@@Z
+S ??$__introsort_loop@PAPAUElem@@PAU1@HUCmp@@@_STL@@YAXPAPAUElem@@00HUCmp@@@Z .text$009A2F27
+K ??$__introsort_loop@PAPAUElem@@PAU1@HUCmp@@@_STL@@YAXPAPAUElem@@00HUCmp@@@Z
+S ??$sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z .text$009A308D
+K ??$sort@PAPAUElem@@UCmp@@@_STL@@YAXPAPAUElem@@0UCmp@@@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z

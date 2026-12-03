@@ -1,0 +1,2 @@
+# COMDATs of src/game/std/GM1273_006C69D0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__find@U?$_Deque_iterator@PAUgm1273_Occ_6C69D0@@U?$_Nonconst_traits@PAUgm1273_Occ_6C69D0@@@_STL@@@_STL@@PAUgm1273_Occ_6C69D0@@@_STL@@YA?AU?$_Deque_iterator@PAUgm1273_Occ_6C69D0@@U?$_Nonconst_traits@PAUgm1273_Occ_6C69D0@@@_STL@@@0@U10@0ABQAUgm1273_Occ_6C69D0@@ABUrandom_access_iterator_tag@0@@Z .text$006C63C0

@@ -1,0 +1,25 @@
+# COMDATs of src/game/nsGZLua5CompatWithLua4/LuaTagCompat.cpp placed at their original addresses (tools/check.py)
+S ??_C@_02DPGMDCM@gc?$AA@ .rdata$00A82C00
+S ??_C@_02FJPJILEL@le?$AA@ .rdata$00A85450
+S ??_C@_03BDGOHNNK@add?$AA@ .rdata$00AAEA20
+S __real@41a65ff184000000 .rdata$00ACA780
+S __real@41d2cf40f5400000 .rdata$00ACA788
+S ??_C@_03BAEAIDIN@unm?$AA@ .rdata$00ACA808
+S ??_C@_03FEJMGOGI@div?$AA@ .rdata$00ACA80C
+S ??_C@_03IMIFIBCN@mul?$AA@ .rdata$00ACA810
+S ??_C@_08KMHNMNKC@settable?$AA@ .rdata$00ACA818
+S ??_C@_08CINEPMMC@newindex?$AA@ .rdata$00ACA824
+S ??_C@_08FNFBNONP@gettable?$AA@ .rdata$00ACA830
+S ??_C@_07NAPALOBA@globals?$AA@ .rdata$00ACA844
+S ??_C@_0P@GJPFIGAB@copytagmethods?$AA@ .rdata$00ACA84C
+S ??_C@_06CNCFNOLD@newtag?$AA@ .rdata$00ACA85C
+S ??_C@_0N@BBBHEOCE@gettagmethod?$AA@ .rdata$00ACA864
+S ??_C@_0N@GFKJICGI@settagmethod?$AA@ .rdata$00ACA874
+S ??_C@_06GMIMFJGN@settag?$AA@ .rdata$00ACA884
+S ??_C@_03FJEPELFP@tag?$AA@ .rdata$00ACA88C
+R __real@bff0000000000000
+R ??_C@_08HFFPPCHF@function?$AA@
+R ??_C@_06CMLIEHFC@concat?$AA@
+R ??_C@_03JGHBODFD@pow?$AA@
+R ??_C@_03KCMAIMAP@sub?$AA@
+R ??_C@_05FKHKFDID@index?$AA@

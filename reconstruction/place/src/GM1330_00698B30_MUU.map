@@ -1,0 +1,12 @@
+# COMDATs of src/game/_unsorted/GM1330_00698B30_MUU.cpp placed at their original addresses (tools/check.py)
+S ??_7C_698B30_00698B30_00698B30@@6BI3_698B30_00698B30_00698B30@@@ .rdata$00AB0AC0
+S ??_7C_698B30_00698B30_00698B30@@6BI2_698B30_00698B30_00698B30@@@ .rdata$00AB0AD8
+S ??_7C_698B30_00698B30_00698B30@@6BI1_698B30_00698B30_00698B30@@@ .rdata$00AB0AE8
+S ??_7C_698B30_00698B30_00698B30@@6BI0_698B30_00698B30_00698B30@@@ .rdata$00AB0AF8
+R ?_M_erase@?$_Rb_tree@GU?$pair@$$CBGF@_STL@@U?$_Select1st@U?$pair@$$CBGF@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGF@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGF@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@GU?$pair@$$CBGD@_STL@@U?$_Select1st@U?$pair@$$CBGD@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGD@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@GU?$pair@$$CBGG@_STL@@U?$_Select1st@U?$pair@$$CBGG@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGG@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGG@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@@Z
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_GC_698B30_00698B30_00698B30@@UAEPAXI@Z

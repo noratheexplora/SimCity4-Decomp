@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ConstructionOccupant/PRM_005D0890_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AA1E8C
+L __real@4b400000
+R __real@3f50624dd2f1a9fc

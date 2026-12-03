@@ -1,0 +1,35 @@
+destatic: kept original dec/gm1691_0047C660_m.cpp (DIFF  0047C660  610 ?F@C4@@QAEXXZ)
+Counter({'kept': 2, 'renamed': 1})
+dec/gm1691_0047C660_m.cpp kept original (DIFF  0047C660  610 ?F@C4_0047C660@@QAEXXZ)
+dec/gm1691_0070FB70_m.cpp kept original (DIFF  0070FB70  241 ?Get@Grid_fb70_0070FB70@@QAEPAUNd_fb70_0)
+dec/gm1691_0047C660_m.cpp:GM1691_0047C660_M.cpp
+dec/gm1691_0070FB70_m.cpp:GM1691_0070FB70_M.cpp
+== work/gx/q_d305.txt
+FAIL  gm1691_006F6BC0_mu: range 00A878C0+70 overlaps or leaves its section
+CMP-IDENTICAL
+Counter({'kept': 4, 'renamed': 1})
+dec/gm1689_00558510_m.cpp kept original (DIFF  00558510  951 ?Update@Veh8510_00558510@@QAEDM@Z)
+dec/gm1689_005A2A50_m.cpp kept original (DIFF  005A2A50  667 ?FUN_005a2a50_005A2A50@@YGXPAUArgs_005A2)
+dec/gm1689_006D21A0_m.cpp kept original (DIFF  006D21A0 1757 ?ProposeDeals@G626Sim_006D21A0@@QAE_NAAU)
+dec/gm1689_007BA030_m.cpp kept original (DIFF  007BA030  349 ?Save@SAlbum_007BA030@@QAEDHH@Z)
+dec/gm1689_00558510_m.cpp:GM1689_00558510_M.cpp
+dec/gm1689_005A2A50_m.cpp:GM1689_005A2A50_M.cpp
+dec/gm1689_006D21A0_m.cpp:GM1689_006D21A0_M.cpp
+dec/gm1689_007BA030_m.cpp:GM1689_007BA030_M.cpp
+== work/gx/q_d306.txt
+OK    gm1689_00527320_mu -> src/game/_unsorted/GM1689_00527320_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'kept': 4, 'renamed': 1})
+dec/gm1690_00432F50_m.cpp kept original (DIFF  00432F50  670 ?Validate@MySim_00432F50@@QAEDPAULoc_004)
+dec/gm1690_00483B20_m.cpp kept original (DIFF  00483B20  342 ?FUN_00483b20_00483B20@@YI_NH@Z)
+dec/gm1690_00700200_m.cpp kept original (DIFF  00700200  288 ?Ins@V200_00700200@@QAEXHIH@Z)
+dec/gm1690_008113E0_m.cpp kept original (DIFF  008113E0  384 ?F@cAnim_008113E0@@QAEDXZ)
+dec/gm1690_00432F50_m.cpp:GM1690_00432F50_M.cpp
+dec/gm1690_00483B20_m.cpp:GM1690_00483B20_M.cpp
+dec/gm1690_00700200_m.cpp:GM1690_00700200_M.cpp
+dec/gm1690_008113E0_m.cpp:GM1690_008113E0_M.cpp
+== work/gx/q_d307.txt
+OK    gm1690_004E8AD0_mu -> src/game/cSC4AudioAmbienceManager/GM1690_004E8AD0_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

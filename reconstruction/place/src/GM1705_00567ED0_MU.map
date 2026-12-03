@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4Watercraft/GM1705_00567ED0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40000000 .data$00B0A154
+L __real@40000000
+R __real@3f800000
+R __real@bf800000

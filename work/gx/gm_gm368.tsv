@@ -1,0 +1,20 @@
+005E8E20	333	dec/vc_005E8E20.cpp	0.225	0.719			src/game/_unsorted/GM221_00735380_M.cpp
+0075D7E0	328	dec/gx_0075D050_nm.c	0.241	0.559			src/game/_unsorted/GM221_00735380_M.cpp
+00515290	363	dec/vc_00515290.cpp	0.252	0.712			src/game/_unsorted/GM221_00735380_M.cpp
+0048EB50	462	dec/vc4_0048EB50.cpp	0.431	0.385			src/game/_unsorted/GM221_00735380_M.cpp
+005563C0	148	dec/gm183_005563C0.cpp	0.186	0.221	regalloc		src/game/_unsorted/GM343_005F3040_M.cpp
+006A1530	128	dec/vc4_006A1530.cpp	0.282	0.515	regalloc		src/game/_unsorted/GM343_005F3040_M.cpp
+00794A20	114	dec/prmb_00794A20.cpp	0.289	0.526	regalloc		src/game/_unsorted/GM343_005F3040_M.cpp
+00758E20	127	dec/prmb_00758E20.c	0.189	0.477	regalloc		src/game/std/GM218_006E5660_M.cpp
+004B69D0	195	dec/gx_004B3EB0_nm.c	0.195	0.657	regalloc		src/game/std/GM218_006E5660_M.cpp
+0070B130	212	dec/prmb_0070B130.c	0.220	0.321	regalloc		src/game/std/GM218_006E5660_M.cpp
+0049DCB0	34	dec/gx_0049CA70_nm.c	0.200	0.440	regalloc	F0178	src/game/_unsorted/GM284_0049DE80_M.cpp
+0049DCE0	37	dec/gx_0049CA70_nm.c	0.200	0.440	regalloc	F0178	src/game/_unsorted/GM284_0049DE80_M.cpp
+0049DD10	37	dec/gx_0049CA70_nm.c	0.200	0.440	regalloc	F0178	src/game/_unsorted/GM284_0049DE80_M.cpp
+006B4A50	63	dec/gx_006AFDA0_nm.c	0.208	0.434	regalloc	F0179	src/game/std/GM274_0064B660_M.cpp
+007AC490	63	dec/gx_007ABCD0_nm.c	0.208	0.434	regalloc	F0179	src/game/std/GM274_0064B660_M.cpp
+004A7A20	69	dec/gx_004A78E0_nm.c	0.228	0.474	regalloc	F0179	src/game/cSC4TrafficSimulator/GM35_F_M.cpp
+0070BF20	73	dec/prmb_0070BF20.c	0.176	0.451	regalloc		src/game/std/GM306_005D31A0_M.cpp
+0070C390	88	dec/prmb_0070C390.c	0.238	0.377	regalloc		src/game/std/GM306_005D31A0_M.cpp
+00410F00	44	dec/gm89_00410F00.cpp	0.179	0.487	regalloc		src/game/std/GM92_00408000_M.cpp
+00408480	81	dec/vc4_00408480.cpp	0.208	0.585			src/game/std/GM92_00408000_M.cpp

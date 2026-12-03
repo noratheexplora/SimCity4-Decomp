@@ -1,0 +1,29 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+004634A0	217	dec/gx_00461190_nm.c	119	0.721			F0102	
+004658B0	209	dec/gx_00463C00_nm.c	129	0.763			F0102	src/game/cTexMgr/DX7TexMgr.cpp
+0045BB20	201	dec/gx_004580E0_nm.c	138	0.841			F0102	src/game/cTexMgr/DX7TexMgr.cpp
+00676CC0	211	dec/gx_00672480_nm.c	115	0.714	std::vector<float,std::allocator<float>>::push_back	0067f250	F0102	src/game/cTexMgr/DX7TexMgr.cpp
+004622D0	211	dec/gx_00461190_nm.c	115	0.714			F0102	src/game/cTexMgr/DX7TexMgr.cpp
+006C7080	119	dec/gx_006C5F20_nm.c	61	0.813			F0033	src/game/std/SGLJitDeque.cpp
+005D1520	70	dec/gm108_005D1520.cpp	14	0.269	cSC4DBSegmentIStream::QueryInterface	osc	F0498	src/game/_unsorted/GM61_005790C0_M.cpp
+005D1620	70	dec/gm107_005D1620.cpp	14	0.269	cSC4DBSegmentOStream::QueryInterface	osc	F0498	src/game/_unsorted/GM61_005790C0_M.cpp
+00588E50	116	dec/gm156_00588E50.cpp	19	0.209	cSC4EffectsCollection::GetDynamicParticleDescription	osc	F0465	src/game/_unsorted/GM215_00588F50_M.cpp
+00588DD0	116	dec/gm158_00588DD0.cpp	21	0.216	cSC4EffectsCollection::GetParticleDescription	003e4420	F0465	src/game/cSC4EffectsCollection/GM162_0058B500_M.cpp
+004C7760	106	dec/gm170_004C7760.cpp	20	0.233	cSC4ViewInputControlQuery::SetOrGetAirportCapacity	osc	F0403	src/game/cSC4ViewInputControlQuery/GM171_004C76F0_M.cpp
+004C7840	106	dec/gm170_004C7840.cpp	20	0.233	cSC4ViewInputControlQuery::SetOrGetSeaportCapacity	osc	F0403	src/game/cSC4ViewInputControlQuery/GM171_004C76F0_M.cpp
+008211A0	138	dec/gx_00820260_nm.c	21	0.204	cRZNetStreamSocket::ReadOOB	osc	F0705	src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+008210A0	138	dec/skt_all.cpp	4	0.039	cRZNetStreamSocket::Peek	osc	F0705	src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+004F7E90	108	dec/gm165_004F7E90.cpp	4	0.047	cSC4AudioSoundManager::StopAllSounds	002d3a9e	F0416	src/game/cSC4AudioSoundManager/GM163_004F7CB0_M.cpp
+004F7E20	100	dec/gm158_004F7E20.cpp	5	0.059	cSC4AudioSoundManager::UpdateAllSounds	002d39ec	F0416	src/game/cSC4AudioSoundManager/GM163_004F7CB0_M.cpp
+007476D0	72	dec/gm66_007476D0.cpp	5	0.098	cSTETerrain::IsWaterVertex	osc	F0649	src/game/cSTETerrain/GM191_00741AB0_M.cpp
+00747680	72	dec/gm126_00747680.cpp	8	0.148	cSTETerrain::IsLandVertex	osc	F0649	src/game/cSTETerrain/GM191_00741AB0_M.cpp
+006B3AB0	39	dec/d27_006AE390_nm.cpp	8	0.364			F0620	src/game/_unsorted/GM58_006B3B30_M.cpp
+006B3B00	39	dec/d27_006AE390_nm.cpp	8	0.364			F0620	src/game/_unsorted/GM58_006B3B30_M.cpp
+00793080	88	dec/gm124_00793080.cpp	12	0.194	cSC4WinAdviceList::QueryInterface	00400aca	F0669	src/game/cSC4View3DWin/CLN2_01_M.cpp
+005AB970	342	dec/gx_005A77F0_nm.c	113	0.473	std::vector<cSC4EffectDescription::cDescriptionRec,std::allocator<cSC4EffectDescription::cDescriptionRec>>::_M_fill_insert	osc	F0084	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+007D5D60	324	dec/gx_007D0FD0_nm.c	173	0.742			F0084	src/game/std/Snd87_stl.cpp
+0064E200	316	dec/gx_0064A870_nm.c	129	0.554			F0084	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0058A020	333	dec/gx_00585110_nm.c	144	0.600			F0084	src/game/std/Snd87_stl.cpp
+00804C80	315	dec/gx_00802C00_nm.c	141	0.580	std::vector<cS3DMaterial,std::allocator<cS3DMaterial>>::_M_fill_insert	osc	F0084	src/game/std/Snd87_stl.cpp
+006CF5C0	156	dec/gx_006CF2F0_nm.c	58	0.460	sReportDealStatus<cISC4NeighborDeal>	0004ccb2	F0308	src/game/cSC4Advisor/SC4Advisor.cpp
+00418A80	144	dec/gm142_00418A80.cpp	14	0.117	sNotify<cISC4Advisor>	001e583c	F0308	src/game/cSC4Advisor/SC4Advisor.cpp

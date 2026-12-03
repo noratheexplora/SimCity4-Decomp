@@ -1,0 +1,20 @@
+007F5F00	257	dec/vc4_007F5F00.cpp	0.142	0.269	regalloc		src/game/std/GM267_00727D70_M.cpp
+00461C10	223	dec/prmb_00461C10.cpp	0.161	0.420	regalloc		src/game/std/GM267_00727D70_M.cpp
+006602C0	145	dec/gx_0065F2C0_nm.c	0.143	0.238	regalloc		src/game/_unsorted/GM314_0063C470_M.cpp
+005BB5E0	192	dec/gx_005B9BA0_nm.c	0.380	0.519			src/game/_unsorted/GM314_0063C470_M.cpp
+005C2910	28	dec/vc2_005C2910.cpp	0.158	0.579	regalloc		src/game/cSC4TrafficSimulator/GM105_0070EC10_M.cpp
+0072A0D0	49	dec/d28_00728A40_nm.cpp	0.158	0.474	regalloc		src/game/cSC4TrafficSimulator/GM105_0070EC10_M.cpp
+006764B0	284	dec/prmb_006764B0.c	0.159	0.401	regalloc	F0385	src/game/std/SGLJitHashMap.cpp
+00587010	299	dec/gx_00585110_nm.c	0.187	0.561	regalloc	F0385	src/game/std/SGLJitHashMap.cpp
+00635C60	78	dec/d27_0062C8C0_nm.cpp	0.167	0.443	regalloc		src/game/std/GM126_006A2ED0_M.cpp
+0068B570	149	dec/d27_00685D30_nm.cpp	0.302	0.746			src/game/std/GM126_006A2ED0_M.cpp
+0070F9C0	40	dec/gm109_0070F9C0.cpp	0.161	0.613	regalloc		src/game/cSC4TrafficSimulator/GM119_0070F9F0_M.cpp
+00473B20	42	dec/d26_00471C00_nm.cpp	0.171	0.610	regalloc		src/game/cDDraw/BackBufferDib.cpp
+00736250	44	dec/gx_00734DF0_nm.c	0.143	0.429	regalloc		src/game/std/GM274_0064B660_M.cpp
+005C6030	47	dec/gx_005C3F60_nm.c	0.143	0.333	regalloc		src/game/cSC4WinRegionView/GM69_007B2440_M.cpp
+007A12D0	53	dec/d28_0079FB20_nm.cpp	0.128	0.333	regalloc	F0112	src/game/std/GM19_007EBD30_M.cpp
+0066B340	53	dec/gm133_0066B340.cpp	0.171	0.561	regalloc	F0488	src/game/_unsorted/GM10_00462D10_M.cpp
+0042EB60	61	dec/d26_0042E3B0_nm.cpp	0.161	0.387	regalloc		src/game/cSC4MySimAgentSimulator/SC4MySim_mysim8.cpp
+00588A00	62	dec/d26_00588680_nm.cpp	0.132	0.472	regalloc		src/game/_unsorted/GM43_00588080_M.cpp
+007B6330	69	dec/prmb_007B6330.cpp	0.143	0.697	regalloc		src/game/anonymous_namespace/GM124_0059B530_M.cpp
+0080EEA0	74	dec/prmb_0080EEA0.c	0.136	0.444	regalloc		src/game/cSC4MySimBalloonAdvice/SC4MySim_mysim9.cpp

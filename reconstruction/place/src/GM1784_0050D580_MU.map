@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4Automaton/GM1784_0050D580_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0GI@EFCNHHHD@Warning?3?5Could?5not?5create?5effect@ .rdata$00A95628
+R ?begin@?$hashtable@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@@2@XZ
+R ?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CBKUA15Val_0050D580@@@_STL@@@2@XZ

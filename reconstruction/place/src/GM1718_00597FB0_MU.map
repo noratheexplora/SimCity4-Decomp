@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1718_00597FB0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BF@NGLLGBDB@Not?5enough?5arguments?$AA@ .rdata$00A9FEF0
+S ??_C@_08GPJFELCA@windBank?$AA@ .rdata$00AA008C
+S ??_C@_04JNPFOIOP@bank?$AA@ .rdata$00AA0098
+S ??_C@_04LJMFGIIM@damp?$AA@ .rdata$00AA00A0
+R ??_C@_0BH@BBKDOKML@Not?5in?5particles?5block?$AA@

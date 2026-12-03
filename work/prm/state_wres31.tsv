@@ -1,0 +1,10 @@
+006632B0	0	IMPROVED	154	56	flip_cmp,guard,neg_else,swap,local_copy,block_temp,local_copy,flip_cmp	pushpop:7,stack:5,branch:5,const:5,other:4,regcopy:3,offset:3,call:2
+007898A0	0	IMPROVED	812	792	local_size	other:14,float:12,stack:9,branch:9,regcopy:3,const:2,offset:1
+006819E0	0	IMPROVED	154	56	flip_cmp,guard,neg_else,swap,local_copy,block_temp,local_copy,flip_cmp	pushpop:7,stack:5,branch:5,const:5,other:4,regcopy:3,offset:3,call:2
+00435840	0	IMPROVED	516	473	neg_else,block_temp,undead,swap,pad,neg_else,split_var,swap,swap,split_var	other:43,stack:25,branch:19,pushpop:14,offset:12,call:8,const:3,regcopy:2
+00450350	0	IMPROVED	623	603	dup_tail	stack:23,regcopy:22,call:18,other:10,pushpop:7,const:5,branch:4,offset:2
+006819E0	1	IMPROVED	56	52	swap,undead	offset:4,other:3,stack:3,branch:2,const:2,pushpop:1,regcopy:1
+006632B0	1	IMPROVED	56	52	swap,undead	offset:4,other:3,stack:3,branch:2,const:2,pushpop:1,regcopy:1
+00435840	1	IMPROVED	473	467	ptr_store,swap,swap,switch,local_copy,swap,swap,switch,swap,local_copy	other:43,stack:27,branch:18,pushpop:14,offset:12,call:7,regcopy:3,const:3
+007898A0	1	IMPROVED	792	779	field_type,local_size,local_copy	other:14,float:12,stack:9,branch:9,regcopy:3,const:2,offset:1
+00450350	1	SAME	603	603		stack:25,regcopy:22,call:16,other:11,pushpop:7,const:5,branch:5,offset:2

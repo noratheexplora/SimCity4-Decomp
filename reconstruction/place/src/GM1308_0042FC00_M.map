@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1308_0042FC00_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UG1308E@@V?$allocator@UG1308E@@@_STL@@@_STL@@IAEXPAUG1308E@@ABU3@ABU__false_type@2@I_N@Z .text$0042FC00
+K ?_M_insert_overflow@?$vector@UG1308E@@V?$allocator@UG1308E@@@_STL@@@_STL@@IAEXPAUG1308E@@ABU3@ABU__false_type@2@I_N@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PAUG1308E@@PAU1@@_STL@@YAPAUG1308E@@PAU1@00ABU__false_type@0@@Z

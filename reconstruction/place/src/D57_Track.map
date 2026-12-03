@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cHitTrackPlayer/D57_Track.cpp placed at their original addresses (tools/check.py)
+R ?AsPPVoid@?$cRZAutoRefCount@VcI206077D2@@@@QAEPAPAXXZ
+R ??4?$cSndRef@VcIPropMap@@@@QAEAAV0@ABV0@@Z
+R ?insert@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@U32@ABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z

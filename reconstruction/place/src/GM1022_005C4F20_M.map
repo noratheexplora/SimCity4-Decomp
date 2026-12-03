@@ -1,0 +1,6 @@
+# COMDATs of src/game/cGZWinCommandSystemSupport/GM1022_005C4F20_M.cpp placed at their original addresses (tools/check.py)
+S __real@40800000 .rdata$00A8E17C
+R __real@3f800000
+R __real@40000000
+R __real@3a83126f
+R __real@4f800000

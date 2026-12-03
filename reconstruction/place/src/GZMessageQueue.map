@@ -1,0 +1,21 @@
+# COMDATs of src/o1/cGZMessageQueue/GZMessageQueue.cpp placed at their original addresses (tools/check.py)
+S ?pop_back@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXXZ .text$0092F00C
+S ??0?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@ABV?$allocator@UcGZMessage@@@1@@Z .text$0092F04B
+S ?insert@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcGZMessage@@U?$_Nonconst_traits@UcGZMessage@@@_STL@@@2@U32@ABUcGZMessage@@@Z .text$0092F511
+S ?push_front@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXABUcGZMessage@@@Z .text$0092FA73
+S ?push_back@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXABUcGZMessage@@@Z .text$0092FA8F
+S ??_GcGZMessageQueue@@UAEPAXI@Z .text$0092FB90
+S ?erase@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcGZMessage@@U?$_Nonconst_traits@UcGZMessage@@@_STL@@@2@U32@@Z .text$00949259
+S ??1?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@XZ .text$0096EDBC
+S ?clear@?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXXZ .text$009A841F
+S ?pop_front@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXXZ .text$009D6185
+S ??_7cGZMessageQueue@@6B@ .rdata$00AD1C60
+R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
+R ??_7cRZCriticalSectionHolder@@6B@
+R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??$_Construct@UcGZMessage@@U1@@_STL@@YAXPAUcGZMessage@@ABU1@@Z
+R ?_M_create_node@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@IAEPAU?$_List_node@UcGZMessage@@@2@ABUcGZMessage@@@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@UcGZMessage@@@_STL@@U12@V?$allocator@U?$_List_node@UcGZMessage@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@UcGZMessage@@@_STL@@@1@PAU?$_List_node@UcGZMessage@@@1@@Z
+R ??$__distance@U?$_List_iterator@UcGZMessage@@U?$_Const_traits@UcGZMessage@@@_STL@@@_STL@@@_STL@@YAHABU?$_List_iterator@UcGZMessage@@U?$_Const_traits@UcGZMessage@@@_STL@@@0@0ABUinput_iterator_tag@0@@Z
+R ??$distance@U?$_List_iterator@UcGZMessage@@U?$_Const_traits@UcGZMessage@@@_STL@@@_STL@@@_STL@@YAHABU?$_List_iterator@UcGZMessage@@U?$_Const_traits@UcGZMessage@@@_STL@@@0@0@Z

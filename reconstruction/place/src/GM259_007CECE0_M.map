@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM259_007CECE0_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$vector@UG259S_007CECE0@@V?$allocator@UG259S_007CECE0@@@_STL@@@_STL@@QAE@ABV01@@Z .text$007CECE0
+K ??0?$vector@UG259S_007CECE0@@V?$allocator@UG259S_007CECE0@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

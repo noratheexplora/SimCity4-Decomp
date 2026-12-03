@@ -1,0 +1,31 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+00473BD0	27	dec/d26_00473BB0_nm.cpp	11	0.440				src/game/cGDriver/GLDriver.cpp
+007D2730	24	dec/d28_007CF5B0_nm.cpp	15	0.714				src/game/cGDriver/GLDriver.cpp
+0049DB80	22	dec/gm44_0049DB80.cpp	4	0.286				src/game/cGDriver/GLDriver.cpp
+00710A70	82	dec/gx_0070CB90_nm.c	12	0.194				src/game/std/SGLJitHashMap.cpp
+00690C50	92	dec/gx_0068CE00_nm.c	18	0.273				src/game/std/SGLJitHashMap.cpp
+00615FE0	239	dec/gx_00615F80_nm.c	89	0.497				src/game/std/SGLJitHashMap.cpp
+00778BA0	66	dec/d28_007780C0_nm.cpp	25	0.455				src/game/std/LuaExtensions.cpp
+004DC3F0	49	dec/d26_004DC380_nm.cpp	29	0.707				src/game/std/LuaExtensions.cpp
+0040AC10	241	dec/w25_d1.cpp	12	0.067				src/game/std/LuaExtensions.cpp
+00826210	274	dec/gxr2_008247E8_nm.c	53	0.251				src/game/std/Gfx930.cpp
+00716950	106	dec/gm137_00716950.cpp	34	0.472	cSC4TrafficSimulator::AddIntersectionToAccidentProneList	osc		src/game/std/Gfx930.cpp
+00506200	47	dec/d26_00505970_nm.cpp	10	0.250	__gnu_cxx::new_allocator<cGZPersistResourceKey>::construct	006385f4		src/game/std/Gfx930.cpp
+0054DB50	78	dec/d26_0054A620_nm.cpp	44	0.595				src/game/std/DX7Driver69.cpp
+007386A0	295	dec/d28_00736250_nm.cpp	152	0.650				src/game/std/DX7Driver69.cpp
+00619E40	78	dec/d27_00619050_nm.cpp	46	0.657				src/game/std/DX7Lights.cpp
+00619DF0	78	dec/d27_00619050_nm.cpp	47	0.627				src/game/std/DX7Lights.cpp
+00829C30	229	dec/d28_00828250_nm.cpp	73	0.412				src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+007D26F0	33	dec/gm40_007D26F0.cpp	2	0.067				src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+007D1070	59	dec/gx_007D0FD0_nm.c	15	0.306				src/game/std/CLN_00K_M.cpp
+00641640	53	dec/gm62_00641640.cpp	6	0.125				src/game/std/CLN_00K_M.cpp
+004DE9D0	132	dec/d26_004DE9D0_nm.cpp	28	0.255				src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+007EDE50	90	dec/gm108_007EDE50.cpp	6	0.073	cSC4View3DWin::ClearCursorTextEntries	osc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00505880	28	dec/d26_005000B0_nm.cpp	11	0.478				src/o1/_unsorted/SndStreamSmall.cpp
+004EDA60	20	dec/d26_004EAD30_nm.cpp	12	0.750				src/o1/cF99Strm/Snd93f_strm.cpp
+007AB560	36	dec/d28_007AA4F0_nm.cpp	12	0.667				src/game/cSC4OrdinanceFreeClinics/GM70_0080C750_M.cpp
+005DA650	46	dec/d27_005DA0A0_nm.cpp	12	0.261				src/game/_unsorted/GM72_005DA6B0_M.cpp
+006DF970	76	dec/gx_006DB4A0_nm.c	12	0.182				src/game/cSC4PoliceHelicopterDispatchSource/GM67_006AC970_M.cpp
+006241B0	27	dec/gx_0061FE60_nm.c	13	0.619				src/game/cSC43DRender/GM37_I_M.cpp
+00473180	28	dec/gx_00471070_nm.c	13	0.448				src/o1/cStmX/SndStmX2.cpp
+008201A0	26	dec/d28_0081FC66_nm.cpp	14	0.778				src/game/_unsorted/M26_00527300.cpp

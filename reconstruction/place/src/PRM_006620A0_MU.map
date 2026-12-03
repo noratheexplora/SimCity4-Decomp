@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ViewInputControlNetworkTool/PRM_006620A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4ViewInputControlNetworkTool_006620A0@@6BI28_6620A0_006620A0@@@ .rdata$00AAAFF8
+S ??_7cSC4ViewInputControlNetworkTool_006620A0@@6BcSC4ViewInputControl_6620A0_006620A0@@@ .rdata$00AAB008
+R ??_7I28_6620A0_006620A0@@6B@

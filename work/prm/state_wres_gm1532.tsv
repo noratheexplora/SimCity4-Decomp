@@ -1,0 +1,14 @@
+00467BB0	0	IMPROVED	252	207	dup_tail,local_copy,flip_cmp,member_reread2,flip_cmp,dup_tail,invert_if,split_cond,flip_cmp,inline_local_n	other:14,call:6,branch:5,stack:2,pushpop:2,regcopy:2,const:1
+00444480	0	IMPROVED	354	252	local_copy,param_slot_block,local_size,swap,pad,split_var,local_copy,scope,local_size,init_split,invert_if,init_split,local_size,init_split,init_split,pad,pad,invert_if,arg_temp,scope	other:21,regcopy:14,call:14,pushpop:12,stack:10,branch:10,const:1
+006FA450	0	IMPROVED	303	297	arg_temp,arg_temp,hoist,volatile	stack:15,other:10,call:4,const:1,regcopy:1
+0062EEB0	0	IMPROVED	231	227	flip_cmp,member_ref,pad,local_copy,inline_temp	stack:21,offset:18,float:15,branch:10,other:5,regcopy:2,call:2
+00503CB0	0	SAME	313	313		float:25,stack:12,branch:4,other:2,offset:1,const:1
+00733770	0	IMPROVED	439	345	inline_temp,split_var,init_split,local_copy,dup_tail,swap,undead,init_split	offset:22,other:21,branch:15,stack:13,const:5,call:1
+00478AC0	0	SAME	449	449		other:17,stack:12,branch:7,const:4,pushpop:1,offset:1,regcopy:1
+00661260	0	IMPROVED	407	377	arg_temp,param_slot_block,flit,local_copy	stack:48,float:27,branch:12,other:10,call:5,offset:3,regcopy:2,const:2
+00467BB0	1	IMPROVED	207	204	invert_if,member_reread2,flip_cmp,ret_type,arg_temp,member_reread2,flip_cmp,flip_cmp	other:11,branch:6,call:6,stack:5,regcopy:4,pushpop:2,const:1
+0062EEB0	1	SAME	227	227		stack:21,offset:18,float:15,branch:10,other:5,regcopy:2,call:2,const:2
+006FA450	1	IMPROVED	297	289	inline_temp,swap,swap,swap,swap,vslot,vslot	stack:17,other:10,call:4,const:1,regcopy:1
+00444480	1	IMPROVED	252	243	callconv,block_temp,invert_if,wrap,invert_if,scope,swap,vslot	other:18,call:13,regcopy:11,stack:10,branch:10,pushpop:8
+00661260	1	IMPROVED	377	339	field_type,scope,hoist,vslot,local_size,type_local,hoist,swap	stack:48,float:30,branch:12,other:9,call:5,offset:3,regcopy:2,const:2
+00733770	1	IMPROVED	345	329	arg_temp,scope,swap,flip_cmp,loop_form,flip_cmp,inline_local_n,flip_cmp,flip_cmp,swap,flip_cmp,flip_cmp,swap,ptr_store	branch:18,stack:18,offset:15,other:13,const:4,regcopy:1

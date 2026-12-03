@@ -1,0 +1,4 @@
+# COMDATs of src/o1eh/_unsorted/COMDirector1CEC20BE_A.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?CreateWinList@@YAPAVcIGZUnknown@@XZ .text$00A6F162
+S .xdata$x~1 .rdata$00B0314C
+L .xdata$x

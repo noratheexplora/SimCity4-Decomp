@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSTEVolcanoLava/PRM_0075D680_MKU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00AB44CC
+L __real@3d800000
+R __real@4b400000
+R __real@3f000000
+N __real@4b400000 __real@4b400000$00AB44D0

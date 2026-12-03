@@ -1,0 +1,23 @@
+# COMDATs of src/o1/cGZMessageQueue2/GZMessageQueue2.cpp placed at their original addresses (tools/check.py)
+S ?pop_back@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXXZ .text$0092D4B9
+S ?push_front@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessage2@@@@@Z .text$0092DC08
+S ??_GcGZMessageQueue2@@UAEPAXI@Z .text$0092E27C
+S ??_7cGZMessageQueue2@@6B@ .rdata$00AD1AD0
+R ??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z
+R ??_7cRZCriticalSectionHolder@@6B@
+R ??_GcRZCriticalSectionHolder@@UAEPAXI@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z
+R ??1?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@XZ
+R ??_G?$cRZAutoRefCount@VcIGZMessage2@@@@QAEPAXI@Z
+R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@ABV0@@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@U12@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@1@PAU?$_List_node@V?$cRZAutoRefCount@VcIGZMessage2@@@@@1@@Z
+R ??$__distance@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessage2@@@@U?$_Const_traits@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@@_STL@@YAHABU?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessage2@@@@U?$_Const_traits@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@0@0ABUinput_iterator_tag@0@@Z
+R ?erase@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessage2@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@2@U32@@Z
+R ?pop_front@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXXZ
+R ??0?$_List_base@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@1@@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXXZ
+R ??$distance@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessage2@@@@U?$_Const_traits@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@@_STL@@YAHABU?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessage2@@@@U?$_Const_traits@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@0@0@Z
+R ?insert@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessage2@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@2@U32@ABV?$cRZAutoRefCount@VcIGZMessage2@@@@@Z
+R ??1?$_List_base@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessage2@@@@@Z

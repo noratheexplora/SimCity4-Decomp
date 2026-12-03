@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/GM1216_004A0540_M.cpp placed at their original addresses (tools/check.py)
+S ??_7C_4A0540@@6BI2_4A0540@@@ .rdata$00A8F7C4
+S ??_7C_4A0540@@6BI1_4A0540@@@ .rdata$00A8F7D4
+S ??_7C_4A0540@@6BI0_4A0540@@@ .rdata$00A8F7F0
+R ??_7I1_4A0540@@6B@
+R ??_7I2_4A0540@@6B@

@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4BuildingSelectWinProc/GM1724_007697F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__find@PAKK@_STL@@YAPAKPAK0ABKABUrandom_access_iterator_tag@0@@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z

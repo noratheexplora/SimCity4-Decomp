@@ -1,0 +1,67 @@
+--- a/ep1/build.bat	2026-10-31 21:47:58.149635900 -0700
++++ b/ep1/build.bat	2026-10-31 21:48:13.902875100 -0700
+@@ -74,9 +74,9 @@
+     /I%STLP%\stlport /DWIN32 /DNDEBUG /Fo%OBJ%\libsrc\ %SCION%\framework\src\*.cpp %SCION%\gzresource\src\*.cpp >nul || goto fail
+   echo.>%OBJ%\libsrc\scion.done
+ )
+-rem Gimex's zlib 1.1.3, libpng 1.0.5 and IJG jpeg-6b were built with Intel C++ 6.0 (build
++rem Gimex's zlib 1.1.3, libpng 1.0.5 and IJG jpeg-6a (jconfig.h with boolean = int) were built with Intel C++ 6.0 (build
+ rem 020321Z), /O2; compiled once with that compiler (its paths set only here)
+-if not exist %OBJ%\libsrc\icl2.done call :icllibs || goto fail
++if not exist %OBJ%\libsrc\icl3.done call :icllibs || goto fail
+ rem Placed sections get 1-byte alignment: the original has some at addresses
+ rem their compiled alignment does not allow (e.g. STLport COMDATs at odd addresses).
+ for %%f in (place\libs\*.map) do (
+@@ -147,9 +147,8 @@
+ set PATH=%ICL%\Bin;%PATH%
+ set INCLUDE=%ICL%\Include;%INCLUDE%
+ set Z=C:\SimCity4\ThirdParty\zlib-1.1.3
+-set J=C:\SimCity4\ThirdParty\jpeg-6b
++set J=C:\SimCity4\ThirdParty\jpeg-6a
+ set P=C:\SimCity4\ThirdParty\libpng-1.0.5
+-if not exist %J%\jconfig.h copy %J%\jconfig.vc %J%\jconfig.h >nul
+ icl /nologo /c /O2 /MT /Fo%OBJ%\libsrc\ %Z%\adler32.c %Z%\compress.c %Z%\crc32.c %Z%\deflate.c %Z%\gzio.c %Z%\infblock.c %Z%\infcodes.c %Z%\inffast.c %Z%\inflate.c %Z%\inftrees.c %Z%\infutil.c %Z%\trees.c %Z%\uncompr.c %Z%\zutil.c >nul || exit /b 1
+ for %%f in (jcapimin jcapistd jccoefct jccolor jcdctmgr jchuff jcinit jcmainct jcmarker jcmaster jcomapi jcparam jcphuff jcprepct jcsample jctrans jdapimin jdapistd jdatadst jdatasrc jdcoefct jdcolor jddctmgr jdhuff jdinput jdmainct jdmarker jdmaster jdmerge jdphuff jdpostct jdsample jdtrans jerror jfdctflt jfdctfst jfdctint jidctflt jidctfst jidctint jidctred jmemmgr jmemnobs jquant1 jquant2 jutils) do (
+   icl /nologo /c /O2 /MT /I%J% /Fo%OBJ%\libsrc\ %J%\%%f.c >nul || exit /b 1
+@@ -157,7 +156,7 @@
+ for %%f in (png pngerror pngget pngmem pngpread pngread pngrio pngrtran pngrutil pngset pngtrans pngwio pngwrite pngwtran pngwutil) do (
+   icl /nologo /c /O2 /MT /I%Z% /Fo%OBJ%\libsrc\ %P%\%%f.c >nul || exit /b 1
+ )
+-echo.>%OBJ%\libsrc\icl2.done
++echo.>%OBJ%\libsrc\icl3.done
+ endlocal
+ exit /b 0
+ 
+--- a/ep1/place/hints.txt	2026-10-31 21:47:58.227278500 -0700
++++ b/ep1/place/hints.txt	2026-10-31 22:10:19.854887300 -0700
+@@ -2,3 +2,19 @@
+ # "<section label> <VA>". Roots like these anchor the rest of their library.
+ _luaopen_string 008C2470   # lstrlib root (w21)
+ _luaopen_table 008BFAA0    # ltablib root (its pattern also matches luaopen_string at 0x8C2470)
++# IJG jpeg 6a (tools/place.py -P): empty METHODDEF stubs folded by ICF into one ret at 0xA38380, plus
++# statics/aliases that look alike once relocated bytes are masked (EA edit: jpeg_mem_init returns 10000000 at 0xA45F80)
++_null_method 00A38380
++_emit_dac 00A38380
++_start_pass_downsample 00A38380
++_start_pass_dcolor 00A38380
++_finish_pass_1_quant 00A38380
++_finish_pass2 00A38380
++_write_scan_header 00A38860
++_start_pass_2_quant 00A4D9B0
++_jpeg_mem_init 00A45F80
++_jpeg_get_small 00A45E20
++_jpeg_free_small 00A45E30
++_jpeg_get_large 00A45E20
++_jpeg_free_large 00A45E30
++_jpeg_abort 00A37280
+--- a/tools/sync_place.sh	2026-10-31 21:47:58.184200500 -0700
++++ b/tools/sync_place.sh	2026-10-31 21:48:21.667851000 -0700
+@@ -3,7 +3,7 @@
+ # derived name lists, and upload what changed to the VM project.
+ D=$(cd "$(dirname "$0")/.." && pwd)
+ P="$D/venv/Scripts/python.exe"
+-"$P" "$D/tools/place.py" "$D/work/reference.exe" "$D/work/place_libs" libs "$D/work/lua" "$D/work/libcmt" "$D/work/stlport460" "$D/work/scion_o1" "$D/work/icl/O2/z" "$D/work/icl/O2/j" "$D/work/icl/pa" -x "$D/ep1/place/exclude.txt" -P "$D/ep1/place/hints.txt" 2>&1 | grep -v "platform independent" | tail -3
++"$P" "$D/tools/place.py" "$D/work/reference.exe" "$D/work/place_libs" libs "$D/work/lua" "$D/work/libcmt" "$D/work/stlport460" "$D/work/scion_o1" "$D/work/icl/O2/z" "$D/work/icl/O2/j6a" "$D/work/icl/pa" -x "$D/ep1/place/exclude.txt" -P "$D/ep1/place/hints.txt" 2>&1 | grep -v "platform independent" | tail -3
+ rm -rf "$D/ep1/place/libs" && mkdir -p "$D/ep1/place/libs"
+ cp "$D/work/place_libs"/*.map "$D/work/place_libs"/defined.txt "$D/work/place_libs"/externs.txt "$D/work/place_libs"/ranges.txt "$D/work/place_libs"/report.txt "$D/ep1/place/libs/"
+ sed 's/$/\r/' "$D/work/place_libs/includes.txt" > "$D/ep1/place/libs/includes.txt"

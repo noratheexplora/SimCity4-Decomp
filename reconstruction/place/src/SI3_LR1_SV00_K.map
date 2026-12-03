@@ -1,0 +1,122 @@
+# COMDATs of src/o1/_unsorted/SI3_LR1_SV00_K.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A79940
+L _$E2
+S _$E5 .text$00A79960
+L _$E5
+S _$E8 .text$00A79980
+L _$E8
+S _$E11 .text$00A799A0
+L _$E11
+S _$E14 .text$00A799C0
+L _$E14
+S _$E17 .text$00A799E0
+L _$E17
+S _$E20 .text$00A79A00
+L _$E20
+S _$E23 .text$00A79A20
+L _$E23
+S _$E26 .text$00A79A40
+L _$E26
+S _$E29 .text$00A79A60
+L _$E29
+S _$E32 .text$00A79A80
+L _$E32
+S _$E35 .text$00A7B7B0
+L _$E35
+S _$E38 .text$00A7BA60
+L _$E38
+S _$E41 .text$00A7C610
+L _$E41
+S _$E44 .text$00A7CF80
+L _$E44
+S _$E47 .text$00A7D0C0
+L _$E47
+S _$E50 .text$00A7D240
+L _$E50
+S _$E53 .text$00A7D320
+L _$E53
+S _$E56 .text$00A7D3C0
+L _$E56
+S _$E59 .text$00A7D3E0
+L _$E59
+S _$E62 .text$00A7D400
+L _$E62
+S _$E65 .text$00A7D420
+L _$E65
+S _$E68 .text$00A7D440
+L _$E68
+S _$E71 .text$00A7D460
+L _$E71
+S _$E74 .text$00A7D480
+L _$E74
+S _$E77 .text$00A7D4A0
+L _$E77
+S _$E80 .text$00A7D580
+L _$E80
+S _$E83 .text$00A7D5A0
+L _$E83
+S _$E86 .text$00A7D5F0
+L _$E86
+S _$E89 .text$00A7D610
+L _$E89
+S _$E92 .text$00A7D630
+L _$E92
+S _$E95 .text$00A7D650
+L _$E95
+S _$E98 .text$00A7D670
+L _$E98
+S _$E101 .text$00A7D690
+L _$E101
+S _$E104 .text$00A7D6B0
+L _$E104
+S _$E107 .text$00A7D6D0
+L _$E107
+S _$E110 .text$00A7D6F0
+L _$E110
+S _$E113 .text$00A7E9E0
+L _$E113
+S _$E116 .text$00A7EA00
+L _$E116
+S _$E119 .text$00A7F3F9
+L _$E119
+S ?g_00B207CC@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B207CC
+S ?g_00B207E8@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B207E8
+S ?g_00B207F4@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B207F4
+S ?g_00B20800@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B20800
+S ?g_00B2080C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B2080C
+S ?g_00B20818@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B20818
+S ?g_00B20824@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B20824
+S ?g_00B20830@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B20830
+S ?g_00B2083C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B2083C
+S ?g_00B20848@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B20848
+S ?g_00B20854@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .data$00B20854
+S ?g_00B22D2C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B22D2C
+S ?g_00B22FA0@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B22FA0
+S ?g_00B46798@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B46798
+S ?g_00B48620@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B48620
+S ?g_00B49044@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B49044
+S ?g_00B4AFCC@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4AFCC
+S ?g_00B4BC90@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BC90
+S ?g_00B4BCF8@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BCF8
+S ?g_00B4BD04@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BD04
+S ?g_00B4BD10@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BD10
+S ?g_00B4BD1C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BD1C
+S ?g_00B4BD28@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BD28
+S ?g_00B4BD34@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BD34
+S ?g_00B4BD40@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BD40
+S ?g_00B4BD4C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4BD4C
+S ?g_00B4C7EC@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4C7EC
+S ?g_00B4C808@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4C808
+S ?g_00B4C8BC@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4C8BC
+S ?g_00B4D548@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D548
+S ?g_00B4D554@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D554
+S ?g_00B4D560@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D560
+S ?g_00B4D56C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D56C
+S ?g_00B4D578@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D578
+S ?g_00B4D584@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D584
+S ?g_00B4D590@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D590
+S ?g_00B4D59C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D59C
+S ?g_00B4E224@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4E224
+S ?g_00B4E230@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4E230
+S ?g_00B62524@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B62524
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

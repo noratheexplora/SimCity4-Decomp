@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1721_00621810_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@XZ .text$00621810
+K ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@XZ
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ??0?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@@Z

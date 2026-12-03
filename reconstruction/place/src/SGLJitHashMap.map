@@ -1,0 +1,47 @@
+# COMDATs of src/game/std/SGLJitHashMap.cpp placed at their original addresses (tools/check.py)
+S ?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IUG239H448@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z .text$00448250
+K ?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IUG239H448@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBUG257K2@@H@_STL@@UG257K2@@UG257H4A4@@U?$_Select1st@U?$pair@$$CBUG257K2@@H@_STL@@@2@U?$equal_to@UG257K2@@@2@V?$allocator@U?$pair@$$CBUG257K2@@H@_STL@@@2@@_STL@@QAEXI@Z .text$004A4830
+K ?resize@?$hashtable@U?$pair@$$CBUG257K2@@H@_STL@@UG257K2@@UG257H4A4@@U?$_Select1st@U?$pair@$$CBUG257K2@@H@_STL@@@2@U?$equal_to@UG257K2@@@2@V?$allocator@U?$pair@$$CBUG257K2@@H@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z .text$004F0940
+K ?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z
+S ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z .text$0051C950
+L ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+S ?resize@?$hashtable@U?$pair@$$CBEH@_STL@@EUG239H51C@@U?$_Select1st@U?$pair@$$CBEH@_STL@@@2@U?$equal_to@E@2@V?$allocator@U?$pair@$$CBEH@_STL@@@2@@_STL@@QAEXI@Z .text$0051CE70
+K ?resize@?$hashtable@U?$pair@$$CBEH@_STL@@EUG239H51C@@U?$_Select1st@U?$pair@$$CBEH@_STL@@@2@U?$equal_to@E@2@V?$allocator@U?$pair@$$CBEH@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBUG239K16@@H@_STL@@UG239K16@@UG239H526@@U?$_Select1st@U?$pair@$$CBUG239K16@@H@_STL@@@2@U?$equal_to@UG239K16@@@2@V?$allocator@U?$pair@$$CBUG239K16@@H@_STL@@@2@@_STL@@QAEXI@Z .text$00526510
+K ?resize@?$hashtable@U?$pair@$$CBUG239K16@@H@_STL@@UG239K16@@UG239H526@@U?$_Select1st@U?$pair@$$CBUG239K16@@H@_STL@@@2@U?$equal_to@UG239K16@@@2@V?$allocator@U?$pair@$$CBUG239K16@@H@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H58F@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z .text$0058F3C0
+K ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H58F@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H63C2@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z .text$0063C290
+K ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H63C2@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H63C@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z .text$0063C380
+K ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H63C@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H696@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z .text$00696540
+K ?resize@?$hashtable@U?$pair@$$CBUG239K2@@H@_STL@@UG239K2@@UG239H696@@U?$_Select1st@U?$pair@$$CBUG239K2@@H@_STL@@@2@U?$equal_to@UG239K2@@@2@V?$allocator@U?$pair@$$CBUG239K2@@H@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBUG257K4@@H@_STL@@UG257K4@@UG257H696@@U?$_Select1st@U?$pair@$$CBUG257K4@@H@_STL@@@2@U?$equal_to@UG257K4@@@2@V?$allocator@U?$pair@$$CBUG257K4@@H@_STL@@@2@@_STL@@QAEXI@Z .text$00696940
+K ?resize@?$hashtable@U?$pair@$$CBUG257K4@@H@_STL@@UG257K4@@UG257H696@@U?$_Select1st@U?$pair@$$CBUG257K4@@H@_STL@@@2@U?$equal_to@UG257K4@@@2@V?$allocator@U?$pair@$$CBUG257K4@@H@_STL@@@2@@_STL@@QAEXI@Z
+S ?resize@?$hashtable@U?$pair@$$CBGH@_STL@@GUG239H710@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@QAEXI@Z .text$00710DD0
+K ?resize@?$hashtable@U?$pair@$$CBGH@_STL@@GUG239H710@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@QAEXI@Z
+S ?_M_find@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CB_KUsMapped@@@_STL@@@2@AB_K@Z .text$008EB8D0
+K ?_M_find@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CB_KUsMapped@@@_STL@@@2@AB_K@Z
+S ?insert_unique_noresize@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CB_KUsMapped@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CB_KUsMapped@@@_STL@@@2@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CB_KUsMapped@@@2@@Z .text$008EB920
+K ?insert_unique_noresize@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CB_KUsMapped@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CB_KUsMapped@@@_STL@@@2@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CB_KUsMapped@@@2@@Z
+S ?erase@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CB_KUsMapped@@@_STL@@U?$_Const_traits@U?$pair@$$CB_KUsMapped@@@_STL@@@2@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@2@@Z .text$008EB9E0
+K ?erase@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CB_KUsMapped@@@_STL@@U?$_Const_traits@U?$pair@$$CB_KUsMapped@@@_STL@@@2@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@2@@Z
+S ?clear@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXXZ .text$008EBA60
+K ?clear@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXXZ
+S ?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CB_KUsMapped@@@_STL@@@2@XZ .text$008EBAC0
+K ?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CB_KUsMapped@@@_STL@@@2@XZ
+S ?resize@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXI@Z .text$008EBB70
+K ?resize@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXI@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?_M_next_size@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@ABEII@Z

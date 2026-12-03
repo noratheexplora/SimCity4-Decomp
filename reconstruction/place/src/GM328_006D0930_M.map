@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4NeighborsSimulator/GM328_006D0930_M.cpp placed at their original addresses (tools/check.py)
+S ??_7D328n_006D0930@@6BB2_328_006D0930@@@ .rdata$00AB1EB8
+S ??_7D328n_006D0930@@6BB1_328_006D0930@@@ .rdata$00AB1ED0
+S ??_7D328n_006D0930@@6BB0_328_006D0930@@@ .rdata$00AB1EE0
+R ??_7B1_328_006D0930@@6B@
+R ??_7B2_328_006D0930@@6B@

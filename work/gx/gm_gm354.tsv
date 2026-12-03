@@ -1,0 +1,20 @@
+005C87A0	91	dec/gm267_005C87A0.cpp	0.158	0.333	regalloc	F0118	src/game/cGZWinLuaScriptConsole/LuaDbg86_j.cpp
+005ABDC0	99	dec/vc4_005ABDC0.cpp	0.216	0.451	regalloc	F0118	src/game/cSC4View3DWin/CLN2_01_M.cpp
+005BE1E0	91	dec/gx_005BD0F0_nm.c	0.512	0.733		F0118	src/game/cSC4WinLotConfigurationEditor/GM327_004838C0_M.cpp
+0076D370	91	dec/prmb_0076D370.c	0.545	0.758	regalloc	F0118	src/game/cGZWinLuaScriptConsole/LuaDbg86_j.cpp
+00678AB0	79	dec/vc4_00678AB0.cpp	0.296	0.741	regalloc		src/game/cSC4App/SC4App1.cpp
+004F9830	180	dec/gx_004F8130_nm.c	0.149	0.204	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004F6140	237	dec/gx_004F4442_nm.c	0.636	0.267			src/game/_unsorted/D40_LuaCtor.cpp
+0076F010	212	dec/vc2_0076F010.cpp	0.135	0.297	regalloc		src/game/cSC4ViewInputControlDemolish/GM149_004B91E0_M.cpp
+004BF9E0	275	dec/vc4_004BF9E0.cpp	0.110	0.187	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0060FA10	125	dec/prmb_0060FA10.c	0.165	0.404	regalloc		src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+004A4C30	106	dec/prmb_004A4C30.c	0.111	0.211	regalloc		src/game/cSC4PathFinder/GM5_006D6CA0_M.cpp
+005FDE80	97	dec/prmb_005FDE80.c	0.182	0.302	regalloc		src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+005FBF50	200	dec/gx_005FAB10_nm.c	0.271	0.626			src/game/cSC4Pedestrian/GM306_005457C0_M.cpp
+005BB950	144	dec/d27_005BAF30_nm.cpp	0.209	0.256	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00648000	52	dec/d27_00640EF0_nm.cpp	0.143	0.286	regalloc		src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+00555400	212	dec/gx_00554160_nm.c	0.304	0.570			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+004B3200	210	dec/prmb_004B3200.c	0.118	0.280	regalloc		src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+00574860	172	dec/gx_005744A0_nm.c	0.125	0.425	regalloc		src/game/cSC4NeighborsSimulator/GM328_006D0930_M.cpp
+0076F160	220	dec/vc4_0076F160.cpp	0.159	0.186	regalloc		src/game/cSC4CitySituationAdvice/SC4CitySituationAdvice.cpp
+0070BDA0	149	dec/prmb_0070BDA0.c	0.143	0.257	regalloc		src/game/_unsorted/GM59_0070BD30_M.cpp

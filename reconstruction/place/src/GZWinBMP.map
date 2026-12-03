@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cGZWinBMP/GZWinBMP.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinBMP@@WNI@AE_NIPAPAX@Z .text$009BC31A
+S ??_GcGZWinBMP@@UAEPAXI@Z .text$009BC511
+S ??_7cIGZWinBMP@@6B@ .rdata$00ADF63C
+S ??_7cGZWinBMP@@6BcIGZWinBMP@@@ .rdata$00ADF66C
+S ??_7cGZWinBMP@@6BcGZWin@@@ .rdata$00ADF6A0
+R ??0cIGZUnknown@@QAE@XZ
+R ?AddRef@cGZWinBMP@@WNI@AEIXZ
+R ?Release@cGZWinBMP@@WNI@AEIXZ

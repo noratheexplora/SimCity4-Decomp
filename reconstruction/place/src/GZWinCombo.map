@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZWinCombo/GZWinCombo.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinCombo@@WNI@AE_NIPAPAX@Z .text$009CF875
+S ??_7cIGZWinCombo@@6B@ .rdata$00AE28C8
+S ??_7cGZWinCombo@@6BcGZWin@@@ .rdata$00AE2970
+S ??_7cGZWinCombo@@6BcIGZWinCombo@@@ .rdata$00AE2BE8
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cGZWinCombo@@WNI@AEIXZ
+R ?Release@cGZWinCombo@@WNI@AEIXZ
+R ??_GcGZWinCombo@@UAEPAXI@Z

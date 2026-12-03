@@ -1,0 +1,6 @@
+# COMDATs of src/o1/std/GZWinGridSet.cpp placed at their original addresses (tools/check.py)
+S ?_M_find@?$_Rb_tree@UK4@@U1@U?$_Identity@UK4@@@_STL@@U?$less@UK4@@@3@V?$allocator@UK4@@@3@@_STL@@ABEPAU?$_Rb_tree_node@UK4@@@2@ABUK4@@@Z .text$009A851A
+K ?_M_find@?$_Rb_tree@UK4@@U1@U?$_Identity@UK4@@@_STL@@U?$less@UK4@@@3@V?$allocator@UK4@@@3@@_STL@@ABEPAU?$_Rb_tree_node@UK4@@@2@ABUK4@@@Z
+S ?_M_insert@?$_Rb_tree@UK4@@U1@U?$_Identity@UK4@@@_STL@@U?$less@UK4@@@3@V?$allocator@UK4@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@UK4@@U?$_Nonconst_traits@UK4@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABUK4@@0@Z .text$009A89AF
+K ?_M_insert@?$_Rb_tree@UK4@@U1@U?$_Identity@UK4@@@_STL@@U?$less@UK4@@@3@V?$allocator@UK4@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@UK4@@U?$_Nonconst_traits@UK4@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABUK4@@0@Z
+R ?_M_create_node@?$_Rb_tree@UK4@@U1@U?$_Identity@UK4@@@_STL@@U?$less@UK4@@@3@V?$allocator@UK4@@@3@@_STL@@IAEPAU?$_Rb_tree_node@UK4@@@2@ABUK4@@@Z

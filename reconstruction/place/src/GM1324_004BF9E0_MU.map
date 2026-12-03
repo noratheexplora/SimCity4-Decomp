@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4ViewInputControlPlaceLot/GM1324_004BF9E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7C4_004BF9E0@@6BP1_4_004BF9E0@@@ .rdata$00A90728
+S ??_7C4_004BF9E0@@6BP0_4_004BF9E0@@@ .rdata$00A90738
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

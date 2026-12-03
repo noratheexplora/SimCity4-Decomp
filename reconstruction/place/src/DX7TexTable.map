@@ -1,0 +1,17 @@
+# COMDATs of src/game/std/DX7TexTable.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UsTexEntry@@V?$allocator@UsTexEntry@@@_STL@@@_STL@@IAEXPAUsTexEntry@@ABU3@ABU__false_type@2@I_N@Z .text$008DEC30
+S ?_M_insert_overflow@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@IAEXPAUsSlotMap@@ABU3@ABU__false_type@2@I_N@Z .text$008DED50
+K ?_M_insert_overflow@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@IAEXPAUsSlotMap@@ABU3@ABU__false_type@2@I_N@Z
+S ?_M_fill_insert@?$vector@UsTexEntry@@V?$allocator@UsTexEntry@@@_STL@@@_STL@@QAEXPAUsTexEntry@@IABU3@@Z .text$008DEF60
+S ?_M_fill_insert@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@QAEXPAUsSlotMap@@IABU3@@Z .text$008DF0B0
+K ?_M_fill_insert@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@QAEXPAUsSlotMap@@IABU3@@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??$__uninitialized_copy@PAUsTexEntry@@PAU1@@_STL@@YAPAUsTexEntry@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUsSlotMap@@PAU1@@_STL@@YAPAUsSlotMap@@PAU1@00ABU__false_type@0@@Z
+R ??$fill@PAUsTexEntry@@U1@@_STL@@YAXPAUsTexEntry@@0ABU1@@Z
+R ??$uninitialized_fill_n@PAUsTexEntry@@IU1@@_STL@@YAPAUsTexEntry@@PAU1@IABU1@@Z
+R ??$fill@PAUsSlotMap@@U1@@_STL@@YAXPAUsSlotMap@@0ABU1@@Z
+R ??$uninitialized_fill_n@PAUsSlotMap@@IU1@@_STL@@YAPAUsSlotMap@@PAU1@IABU1@@Z
+R ??$__copy@PAUsTexEntry@@PAU1@H@_STL@@YAPAUsTexEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy_backward@PAUsTexEntry@@PAU1@H@_STL@@YAPAUsTexEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy_backward@PAUsSlotMap@@PAU1@H@_STL@@YAPAUsSlotMap@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

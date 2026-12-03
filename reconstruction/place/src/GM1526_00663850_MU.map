@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1526_00663850_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7P0_6638_00663850@@6B@ .rdata$00A80700
+S ??_7P1_6638_00663850@@6B@ .rdata$00A807A0
+R ??_7T_6638_00663850@@6B@

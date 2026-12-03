@@ -1,0 +1,26 @@
+# COMDATs of src/o1/cRZDiskRadioStation/SndObject206077D2.cpp placed at their original addresses (tools/check.py)
+S __real@00000000 .rdata$00A81054
+S ??_7?$tSndValue@I$0OLGBOEPH@@@6B@ .rdata$00AD25FC
+S ??_7?$tSndValue@M$0KLMHIHAI@@@6B@ .rdata$00AD2BA4
+R ??_7cSndValue@@6B@
+R ??_GcSndValue@@UAEPAXI@Z
+R ??4?$cRZAutoRefCount@VcISndPlayer@@@@QAEAAV0@PAVcISndPlayer@@@Z
+R ??4?$cRZAutoRefCountL@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z
+R ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@I$0OLGBOEPH@@@UAEPAXI@Z
+R ?CopyFrom@?$tSndValue@M$0KLMHIHAI@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@M$0KLMHIHAI@@@UAE_NABVcSndValue@@@Z
+R ?GetType@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?GetSize@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?Compare@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@M$0KLMHIHAI@@@UAEPAXI@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
+R ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEPAVcSndValue@@PAX@Z

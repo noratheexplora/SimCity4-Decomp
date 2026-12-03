@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1748_0073CDE0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_fill_n@PAUS1748_0073CDE0@@IU1@@_STL@@YAPAUS1748_0073CDE0@@PAU1@IABU1@ABU__false_type@0@@Z .text$0073CDE0
+K ??$__uninitialized_fill_n@PAUS1748_0073CDE0@@IU1@@_STL@@YAPAUS1748_0073CDE0@@PAU1@IABU1@ABU__false_type@0@@Z

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4PollutionSimulator/PRM_006E3BC0_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB2554
+L __real@4b400000
+S __real@38000100 .rdata$00AB25E4
+R __real@4f800000

@@ -1,0 +1,10 @@
+# COMDATs of src/game/std/GM375_006C7C50_M.cpp placed at their original addresses (tools/check.py)
+S ??$__copy@U?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$006C6630
+S ??$__copy_aux@U?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@0@U10@00ABU__false_type@0@@Z .text$006C6C20
+S ??$copy@U?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@0@U10@00@Z .text$006C6F50
+S ?erase@?$deque@PAVcISC4BuildingOccupant_006C7C50@@V?$allocator@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@2@U32@@Z .text$006C7C50
+K ?erase@?$deque@PAVcISC4BuildingOccupant_006C7C50@@V?$allocator@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@2@U32@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??H?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@QBE?AU01@H@Z
+R ??$copy_backward@U?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@0@U10@00@Z

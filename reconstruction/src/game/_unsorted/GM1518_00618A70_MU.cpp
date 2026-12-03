@@ -1,0 +1,194 @@
+//@@block 00618A70
+typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_00618A70; typedef long long longlong;
+typedef unsigned int uint32_t; typedef int int32_t;
+typedef int code(...); typedef double float10_00618A70;
+int FUN_006130e0_00618A70(...);
+int FUN_00613140_00618A70(...);
+void  FUN_006132e0_00618A70(int param_1, int param_2);
+int FUN_00613330_00618A70(...);
+undefined4 __fastcall FUN_006135e0_00618A70(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
+void __fastcall FUN_00613640_00618A70(uint *param_1, int _edx, uint param_2, undefined4 param_3, undefined4 param_4, uint param_5, char param_6);
+int FUN_00613750_00618A70(...);
+int FUN_00613770_00618A70(...);
+void __fastcall FUN_006138b0_00618A70(int *param_1, int _edx, uint param_2, undefined4 param_3);
+int FUN_00613920_00618A70(...);
+char __fastcall FUN_00614100_00618A70(float *param_1, int _edx, float param_2, float param_3, float param_4);
+void  FUN_00614170_00618A70(float *param_1, float *param_2, float *param_3, float param_4);
+void __fastcall FUN_00614350_00618A70(int param_1);
+int FUN_00614380_00618A70(...);
+undefined4 *  FUN_006143e0_00618A70(undefined4 *param_1, int param_2, undefined4 *param_3);
+undefined4 *  FUN_00614430_00618A70(int param_1, undefined4 *param_2, undefined4 *param_3);
+int FUN_00614490_00618A70(...);
+undefined4 * __fastcall FUN_006145d0_00618A70(float *param_1, int _edx, undefined4 *param_2, byte param_3, float *param_4, float *param_5);
+int FUN_00614720_00618A70(...);
+int FUN_00614730_00618A70(...);
+int FUN_00614830_00618A70(...);
+undefined1 __stdcall FUN_00614890_00618A70(int param_1, int _edx, int *param_2, undefined4 param_3);
+undefined4  FUN_006148f0_00618A70(int param_1);
+undefined4  FUN_00614930_00618A70(int param_1);
+undefined4  FUN_00614970_00618A70(int param_1);
+undefined4  FUN_006149b0_00618A70(int param_1, undefined4 param_2, undefined4 param_3);
+undefined4 __fastcall FUN_00614a20_00618A70(int param_1);
+int FUN_00614a30_00618A70(...);
+void __fastcall FUN_00614a90_00618A70(int *param_1, int _edx, undefined4 param_2, char param_3, float *param_4, float *param_5, float *param_6, char param_7);
+int FUN_00614d00_00618A70(...);
+undefined4  FUN_00614df0_00618A70(int param_1, undefined4 param_2, undefined4 param_3);
+undefined4  FUN_00614e50_00618A70(int param_1, undefined4 param_2, undefined4 param_3);
+int FUN_00614eb0_00618A70(...);
+int FUN_00615040_00618A70(...);
+int FUN_006150d0_00618A70(...);
+int FUN_006151b0_00618A70(...);
+undefined2 *  FUN_006152a0_00618A70(int param_1, int param_2, int param_3);
+int FUN_00615300_00618A70(...);
+int FUN_00615360_00618A70(...);
+int FUN_00615490_00618A70(...);
+int FUN_006155c0_00618A70(...);
+undefined4 * __fastcall FUN_006156b0_00618A70(undefined4 *param_1, int _edx, undefined4 param_2);
+int FUN_00615730_00618A70(...);
+int * __fastcall FUN_006157b0_00618A70(int *param_1, int _edx, int *param_2);
+int FUN_00615970_00618A70(...);
+int FUN_00615a90_00618A70(...);
+int FUN_00615bb0_00618A70(...);
+int FUN_00615c40_00618A70(...);
+int FUN_00615cb0_00618A70(...);
+int FUN_00615dd0_00618A70(...);
+int FUN_00615e80_00618A70(...);
+int FUN_00615f30_00618A70(...);
+int FUN_00615f80_00618A70(...);
+int FUN_00615fe0_00618A70(...);
+int FUN_006160d0_00618A70(...);
+int FUN_006161b0_00618A70(...);
+int FUN_006162f0_00618A70(...);
+int FUN_00616360_00618A70(...);
+int FUN_006163d0_00618A70(...);
+int FUN_00616430_00618A70(...);
+void FUN_00616490_00618A70(...);
+int FUN_006164e0_00618A70(...);
+/* WARNING: Removing unreachable block (ram,0x00616575) */ void __fastcall FUN_00616550_00618A70(int *param_1, int _edx, uint param_2, undefined4 param_3);
+int FUN_006165b0_00618A70(...);
+int FUN_006167a0_00618A70(...);
+int FUN_006167d0_00618A70(...);
+int FUN_00616800_00618A70(...);
+int FUN_00616cc0_00618A70(...);
+int FUN_00616d20_00618A70(...);
+int FUN_00616da0_00618A70(...);
+undefined2 __fastcall FUN_00616e20_00618A70(int param_1, int _edx, ushort param_2);
+undefined2 __fastcall FUN_00616ec0_00618A70(int param_1, int _edx, ushort param_2);
+int FUN_006175c0_00618A70(...);
+int FUN_00618030_00618A70(...);
+int FUN_006183c0_00618A70(...);
+int  FUN_00618440_00618A70();
+int  FUN_00618500_00618A70();
+int __fastcall FUN_006189e0_00618A70(int param_1, int _edx, undefined4 *param_2, undefined4 param_3, int param_4);
+int __fastcall FUN_00618a70_00618A70(int param_1, int _edx, undefined4 *param_2, undefined4 param_3, int param_4);
+undefined4  FUN_00619040_00618A70();
+int FUN_00408480_00618A70(...);
+int FUN_004638b0_00618A70(...);
+int FUN_0046fe60_00618A70(...);
+int FUN_0048a460_00618A70(...);
+int FUN_005b9fc0_00618A70(...);
+int FUN_005e55e0_00618A70(...);
+int FUN_005e5620_00618A70(...);
+int FUN_005f51b0_00618A70(...);
+int FUN_005f9670_00618A70(...);
+int FUN_00611240_00618A70(...);
+int FUN_00611bd0_00618A70(...);
+int FUN_00611c00_00618A70(...);
+int FUN_00611c30_00618A70(...);
+int FUN_00611c60_00618A70(...);
+int FUN_00611cb0_00618A70(...);
+int FUN_00612610_00618A70(...);
+int FUN_00612e00_00618A70(...);
+int FUN_00612eb0_00618A70(...);
+int FUN_00612f70_00618A70(...);
+int FUN_00613030_00618A70(...);
+int FUN_00614200_00618A70(...);
+int FUN_00614f20_00618A70(...);
+int FUN_00615840_00618A70(...);
+int FUN_006185c0_00618A70(...);
+int FUN_006187d0_00618A70(...);
+int FUN_00623fa0_00618A70(...);
+int FUN_00623fe0_00618A70(...);
+int FUN_00624020_00618A70(...);
+int FUN_00624070_00618A70(...);
+int FUN_006240d0_00618A70(...);
+int FUN_00637e60_00618A70(...);
+int FUN_0063bfa0_00618A70(...);
+int FUN_007257c0_00618A70(...);
+int FUN_0079fa90_00618A70(...);
+int FUN_007ced60_00618A70(...);
+int FUN_00800e80_00618A70(...);
+int FUN_00800ec0_00618A70(...);
+int FUN_00801cd0_00618A70(...);
+int FUN_00801ed0_00618A70(...);
+int FUN_00802620_00618A70(...);
+int FUN_00802950_00618A70(...);
+int FUN_00802b30_00618A70(...);
+int FUN_00803060_00618A70(...);
+int FUN_008030a0_00618A70(...);
+int FUN_008038d0_00618A70(...);
+int FUN_00803e10_00618A70(...);
+int FUN_00829bc0_00618A70(...);
+int FUN_0082c140_00618A70(...);
+int FUN_008d0370_00618A70(...);
+int FUN_008eba60_00618A70(...);
+int FUN_0090cf54_00618A70(...);
+int FUN_0090cf63_00618A70(...);
+int FUN_0091cde3_00618A70(...);
+int FUN_0091cf46_00618A70(...);
+int FUN_0091d91c_00618A70(...);
+extern undefined DAT_00a829b0_00618A70;
+extern undefined DAT_00aa7ce0_00618A70;
+extern undefined DAT_00b43c94_00618A70;
+extern undefined DAT_00b43ddc_00618A70;
+extern undefined DAT_00b45240_00618A70;
+extern undefined DAT_00b45244_00618A70;
+extern undefined DAT_00b45248_00618A70;
+extern undefined DAT_00b45249_00618A70;
+extern undefined DAT_00b4524c_00618A70;
+extern undefined DAT_00b62698_00618A70;
+extern undefined DAT_00b6270c_00618A70;
+extern undefined PTR_FUN_00a80810_00618A70;
+extern undefined PTR_FUN_00a82a20_00618A70;
+extern undefined PTR_FUN_00aa7aa4_00618A70;
+extern undefined PTR_FUN_00aa7abc_00618A70;
+extern undefined PTR_FUN_00aa7ad0_00618A70;
+extern undefined PTR_FUN_00aa7c70_00618A70;
+extern undefined PTR_FUN_00aa7cbc_00618A70;
+extern undefined PTR_PTR_00a80784_00618A70;
+extern undefined PTR_PTR_00a81174_00618A70;
+extern undefined PTR_PTR_00aa1f38_00618A70;
+
+struct E_8A70_00618A70 { int a; int b; int c; };
+struct S_8A70_00618A70 {
+    char pad[0x2c];
+    short *vb; short *ve;
+    void F6187d0_00618A70(int p, int b, int c);
+    int F(E_8A70_00618A70 *p, int q, int n);
+};
+#pragma code_seg(".text$00618A70")
+int S_8A70_00618A70::F(E_8A70_00618A70 *p, int q, int n)
+{
+    E_8A70_00618A70 *out = p;
+    E_8A70_00618A70 *it = p;
+    for (; n != 0; --n)
+    {
+        E_8A70_00618A70 *e = it++;
+        e->b = ve - vb;
+        F6187d0_00618A70(q, e->b, e->c);
+        e->c = (ve - vb) - e->b;
+        if (e->c != 0)
+        {
+            if (out != e)
+                *out = *e;
+            ++out;
+        }
+    }
+    return out - p;
+}
+#pragma code_seg()
+
+
+

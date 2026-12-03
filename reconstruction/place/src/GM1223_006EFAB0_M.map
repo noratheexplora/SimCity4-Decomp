@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4PowerSimulator/GM1223_006EFAB0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7C6EF@@6BI2_6EF@@@ .rdata$00AB288C
+S ??_7C6EF@@6BI1_6EF@@@ .rdata$00AB28A4
+S ??_7C6EF@@6BI0_6EF@@@ .rdata$00AB28B8
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_7O350_6EF@@6B@
+R ??_GC6EF@@UAEPAXI@Z

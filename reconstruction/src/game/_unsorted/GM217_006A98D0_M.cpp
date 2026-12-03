@@ -1,0 +1,104 @@
+struct G217Msg_006A98D0 {
+    virtual void v0();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void v3();
+    virtual void v4();
+    virtual void SetType(unsigned t);
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void SetA(void *a);
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void SetC(int a);
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void SetD(int a);
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void SetB(void *a);
+    G217Msg_006A98D0 *Ctor_009134d6();
+};
+struct G217Srv_006A98D0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void Post(G217Msg_006A98D0 *m, int a);
+};
+struct G217Mg_006A98D0 {
+    virtual void m0();
+    virtual void m1();
+    virtual void m2();
+    virtual void m3();
+    virtual void m4();
+    virtual void m5();
+    virtual void m6();
+    virtual void m7();
+    virtual void m8();
+    virtual void m9();
+    virtual void m10();
+    virtual void m11();
+    virtual void m12();
+    virtual void m13();
+    virtual void m14();
+    virtual void m15();
+    virtual void m16();
+    virtual void m17();
+    virtual void m18();
+    virtual void m19();
+    virtual void m20();
+    virtual void m21();
+    virtual void m22();
+    virtual void m23();
+    virtual void m24();
+    virtual void m25();
+    virtual void m26();
+    virtual void m27();
+    virtual void m28();
+    virtual void m29();
+    virtual void m30();
+    virtual void m31();
+    virtual void N(void *a);
+    virtual void O(void *a);
+};
+extern G217Srv_006A98D0 *DAT_00b43ccc;
+extern G217Mg_006A98D0 *DAT_00b43d64;
+void *__cdecl GlobalHeapAlloc_009133da(int n);
+struct G217D_006A98D0 {
+    char pad[0x10]; int f10;
+    void M(unsigned id, int b);
+};
+#pragma code_seg(".text$006A98D0")
+void G217D_006A98D0::M(unsigned id, int b)
+{
+    if (id == 0x8dac3e7) DAT_00b43d64->O(this);
+    else if (id == 0x8dac3e8) DAT_00b43d64->N(this);
+    void *m = GlobalHeapAlloc_009133da(0x2c);
+    G217Msg_006A98D0 *msg = m ? ((G217Msg_006A98D0 *)m)->Ctor_009134d6() : 0;
+    msg->AddRef();
+    msg->SetType(id);
+    msg->SetA(this);
+    msg->SetB(this);
+    msg->SetC(f10);
+    msg->SetD(b);
+    DAT_00b43ccc->Post(msg, 0);
+    msg->Release();
+}
+#pragma code_seg()

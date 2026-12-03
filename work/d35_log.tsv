@@ -1,0 +1,42 @@
+va	size	score_before	score_after	status_after	file	cause	fix
+008899B0	212	0	0	match	dec/d35_devlock.cpp	jump target of hr<0 branch merged into Unlock-path tail	Unlock path ends with goto fail (shared tail) instead of return 0
+008896B0	194	6	6	near	dec/d35_dev.cpp	smart-ptr Release: orig stores 0 after push, before call; ours before vtable load	comma/volatile/operator= variants no effect
+0088A1F0	63	8	8	near	dec/d35_dev.cpp	vector begin hoisted into esi vs eax in orig	operator[]/pointer/cast/if-shape variants no effect
+009BDB83	334	2	2	near	dec/f186_te_nm.cpp	lea [edi+ebx] operand order in TextWidth(p+rel,..)	&p[rel], rel+p, cast, local pr: cl normalises
+008F9BED	299	2	2	near	dec/f56_bsvc_nm.cpp	first vptr store [esi] sunk below push imm / mov ecx	reorder stores, comma expr, volatile store no effect
+009AE813	184	2	0	match	dec/d35_grid106.cpp	cmp eax,ebx (zero var) vs test	named int z=0 used as arg and compare: if(scrollX!=z) x=...; else x=z;
+008FBC38	361	2	2	gave-up	dec/d4_net_nm.cpp	vptr store order in ctor (volatile-heavy)	not tried (same class as 008F9BED)
+008EFEC0	176	2	2	near	dec/f49_jitH_nm.cpp	[esi+edi+8] vs [edi+esi+8] address operand order	temp, direct, local ptr variants
+009C7A8A	159	2	2	near	dec/f28_optgrp_nm.cpp	cmp [mem],ebx(ok==0) vs cmp [mem],0	(int)ok compare, !=0, ok=expr no effect
+009C7B29	143	2	2	near	dec/f28_optgrp_nm.cpp	same as 009C7A8A	same
+0092CE7B	123	2	2	near	dec/f191_ofs_nm.cpp	and [esi+0xc] grouped with and [esi+4]	volatile f8, body stores, init-order variants
+0092CEF6	113	2	2	near	dec/f191_ofs_nm.cpp	same	same
+0092A6C4	64	2	2	near	dec/f83_f_nm.cpp	push 0x28 hoisted before field stores	comma arg, volatile f14 no effect
+0092A514	43	2	2	near	dec/f83_f_nm.cpp	vptr store sinks below load/test	plain/volatile/order no effect
+008B8DD0	50	2	2	near	dec/f86_e_nm.cpp	xor eax,eax hoisted above store	local zero var no effect (VF already volatile)
+008DEA60	177	4	4	near	dec/f116_freeentry_nm.cpp	[eax+esi] vs [esi+eax] operand order	maps[j]/begin()/base-first/index-first no effect
+009A82C6	308	4	4	near	dec/f52_g_nm5.cpp	mov ecx,esi placed between pushes of 9A6FD7 call in orig	bool args, named bool locals no effect
+009AAB01	197	6	6	near	dec/h8_aab.cpp	false-return block placed right after first test in ours, at end in orig	r-variable, goto bad, for(;;), if(node) wrap: no effect
+009DAB04	166	5	0	match	dec/d35_winr_setref.cpp	member read twice (cmp [eax]; mov ecx,[eax]) kept in lea reg	pointee-volatile local pointer: void *volatile *pp = &FLD(...)
+008FAEA0	129	6	3	near	dec/f166_win_nm.cpp	orig loads sib vtable from local but this from member again	m_cc->SetArea(...) in first branch gives 3 (not saved)
+008FAF21	129	6	3	near	dec/f166_win_nm.cpp	same as 008FAEA0	same
+009CF6EC	86	6	6	near	dec/f163_combo_nm.cpp	shared tail (stringCount--;dirty;ret true) placed after erase path in ours, after pop_front in orig	goto label inside first branch, duplicated tails, ok flag: no effect
+009DC087	36	7	4	near	dec/f147_wm_nm.cpp	xor ecx,ecx;test;setne cl;mov al,cl vs setne al	bool r/int t/cast/(bool)/!!: all strict 4 or worse
+0096FA30	59	7	8	near	dec/d13_dbseg_nm.cpp	orig compares iterator temp in memory after lock release	tHashIterator it outside lock scope etc no gain
+009A32AB	97	8	8	near	dec/f121_fbnm.cpp	end re-read from member instead of reg copy (mov esi,edx)	end-first, h=l->node, head->next forms: 8 or worse
+0092A2A6	145	2	2	near	dec/f83_b_nm.cpp	final store [esi]=new_start scheduled before pop edi in ours, after in orig	permuted start/finish/*a stores: no effect
+009AC269	128	2	2	near	dec/f46_g8_nm.cpp	value load (mov ecx,[ebp+8]) after pointer loads in orig vs before in ours	int32 store, .v store, local v: no effect
+009AC2E9	128	2	2	near	dec/f46_g8_nm.cpp	same as 009AC269	same
+0097989F	75	3	3	near	dec/d6_dirfiles_nm.cpp	orig enters while loop with jmp to bottom test; ours test+je at top	goto-shaped and for(;;) forms: cl threads the jump
+009C93D7	214	8	8	near	dec/d30_lb_nm.cpp	vtable load edx hoisted above conditional dec in orig	ternary/arith forms no effect
+00888E10	306	6	6	near	dec/f20_drvnm.cpp	vector index imul before begin load in orig	pointer arithmetic forms no effect
+009CF8C7	177	7	0	match	dec/d35_combo_setsel.cpp	orig has the early return-false block right after the first test (out-of-line body)	do { if (idx<0) break; if (idx>=count) break; ...; return true; } while (0); return false;
+0090CD65	39	6	6	near	dec/w8_nm_misc.cpp	count kept in eax and stored back to arg slot after pushes in orig; cmp [mem],0 in ours	if/else, &(n=count) forms no effect
+0092314F	155	11	11	near	dec/d30_clip_nm.cpp	orig keeps &clips in dead param slot [ebp+8] (frame 8 vs ours 0xc)	*(void**)&id = &clips, volatile local: worse
+00923367	117	4	4	near	dec/d30_clip_nm.cpp	pair init stores sink below vtable load in orig	not retried
+0090962B	121	4	4	near	dec/f109_run_nm.cpp	width reload after movsd copy in orig	volatile read of width: no change
+0099EE91	128	9	9	near	dec/f171_fb1_nm.cpp	zero kept in ecx for cmp eax,ecx / cmp [eax],ecx	named zero local: no change
+0088BD70	51	8	8	near	dec/zf_f41_ctx_nm.cpp	QI: orig keeps two separate case bodies (edx vs eax regs), ours merges tails	different local forms in second case no effect
+009A6FD7	417	6	6	near	dec/f32_grid1_nm.cpp	vtable load of this hoisted before AsIGZWin call in ours	not retried
+009C4840	128	13	13	gave-up	dec/f14_spinner_nm.cpp	lazy push edi inside body (known unsolved shrink-wrap)	-
+0096CD17	1866	12	12	gave-up	dec/f149_utmdec_nm.cpp	large; not attempted	-

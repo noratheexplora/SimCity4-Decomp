@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1751_00680AA0_MU.cpp placed at their original addresses (tools/check.py)
+S ?find_last_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z .text$00680AA0
+K ?find_last_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z
+R ??$__find_first_of@V?$reverse_iterator@PBD@_STL@@PBDU?$_Eq_traits@V?$char_traits@D@_STL@@@2@@_STL@@YA?AV?$reverse_iterator@PBD@0@V10@0PBD1U?$_Eq_traits@V?$char_traits@D@_STL@@@0@@Z

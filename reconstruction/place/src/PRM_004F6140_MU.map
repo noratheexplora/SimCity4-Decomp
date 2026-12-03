@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4AudioScapeManager/PRM_004F6140_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7C6_004F6140@@6BIC6_004F6140@@@ .rdata$00A942F8
+S ??_7C6_004F6140@@6BIB6_004F6140@@@ .rdata$00A94308
+S ??_7C6_004F6140@@6BIA6_004F6140@@@ .rdata$00A94340
+R ??_7IB6_004F6140@@6B@
+R ??_7IC6_004F6140@@6B@

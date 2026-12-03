@@ -1,0 +1,19 @@
+00703C50	193	dec/prmb_00703C50.c	0.115	0.292	regalloc		src/game/_unsorted/GM167_005C6230_M.cpp
+006687E0	225	dec/prmb_006687E0.c	0.172	0.429	regalloc		src/game/_unsorted/GM167_005C6230_M.cpp
+00620770	159	dec/prmb_00620770.c	0.176	0.590	regalloc		src/game/_unsorted/GM167_005C6230_M.cpp
+005C4DB0	234	dec/prmb_005C4DB0.c	0.116	0.357	regalloc		src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+007AC7D0	89	dec/prmb_007AC7D0.c	0.185	0.185	regalloc		src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+005A4E20	79	dec/d27_5A4A80_nm.cpp	0.231	0.333	regalloc		src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+00738840	62	dec/gx_00734DF0_nm.c	0.123	0.333	regalloc		src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0048A170	64	dec/prmb_0048A170.cpp	0.185	0.296	regalloc		src/game/cISC4MySimPool/LuaDbgVec80.cpp
+007E9360	47	dec/gm131_007E9360.cpp	0.236	0.236	regalloc		src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0046AE00	97	dec/prmb_0046AE00.cpp	0.106	0.310	regalloc	F0257	src/game/cSC4AdviceSubject/SC4AdviceSubject.cpp
+00419840	97	dec/d26_00419180_nm.cpp	0.398	0.802		F0257	src/game/cSC4AdviceSubject/SC4AdviceSubject.cpp
+00756980	108	dec/vc_00756980.cpp	0.108	0.354	regalloc		src/game/cSCLua/SCLua.cpp
+0042FA70	125	dec/gx_0042EFA0_nm.c	0.216	0.255	regalloc		src/game/cSCLua/SCLua.cpp
+00676770	111	dec/gx_00672480_nm.c	0.111	0.341	regalloc		src/game/cSC4ModelBackgroundLoader/GM98_0048CC30_M.cpp
+0048A240	130	dec/gxr2_00480D10_nm.c	0.421	0.789			src/game/cSC4ModelBackgroundLoader/GM98_0048CC30_M.cpp
+007CEC30	79	dec/prmb_007CEC30.cpp	0.111	0.270	regalloc		src/game/_unsorted/GM146_0053D5A0_M.cpp
+007CEC80	81	dec/d28_007CA4D0_nm.cpp	0.278	0.639			src/game/_unsorted/GM146_0053D5A0_M.cpp
+007CDB20	302	dec/vc2_007CDB20.cpp	0.115	0.275	regalloc		src/game/cSC4CameraControl/GM219_007CD6E0_M.cpp
+007CD810	521	dec/vc_007CD810.cpp	0.317	0.526			src/game/cSC4CameraControl/GM219_007CD6E0_M.cpp

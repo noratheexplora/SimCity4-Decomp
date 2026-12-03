@@ -1,0 +1,19 @@
+006A6CD0	208	dec/gxs_006A31F0_nm.c	0.261	0.435			src/game/cSC4DemandSimulator/GM381_006A6E40_M.cpp
+006A3370	244	dec/vc4_006A3370.cpp	0.298	0.544			src/game/cSC4DemandSimulator/GM381_006A6E40_M.cpp
+006A7F90	160	dec/vc4_006A7F90.cpp	0.316	0.614			src/game/cSC4DemandSimulator/GM381_006A6E40_M.cpp
+006A3470	159	dec/gx_0069F260_nm.c	0.361	0.647			src/game/cSC4DemandSimulator/GM381_006A6E40_M.cpp
+006A3510	203	dec/vc4_006A3510.cpp	0.393	0.630			src/game/cSC4DemandSimulator/GM381_006A6E40_M.cpp
+007AD310	148	dec/prmb_007AD310.c	0.317	0.382	regalloc	F0510	src/game/_unsorted/GM387_00805F90_M.cpp
+006B5530	148	dec/prmb_006B5530.c	0.398	0.387	regalloc	F0510	src/game/_unsorted/GM387_00805F90_M.cpp
+00797E60	81	dec/gx_00793CB0_nm.c	0.375	0.500			src/game/cSCResExemplar/PRM_0067CBC0_M.cpp
+004B8880	243	dec/vc_004B8880.cpp	0.386	0.443			src/game/cSC4FloraSimulator/GM371_006AFD10_M.cpp
+005F4DF0	154	dec/vc4_005F4DF0.cpp	0.456	0.711			src/game/cSC4NetworkOccupant/GM377_0061B3A0_M.cpp
+004E84D0	584	dec/gx_004E8440_nm.c	0.432	0.598			src/game/cSC4AudioAmbienceManager/GM376_004E96A0_M.cpp
+007B6C60	132	dec/d28_007B6380_nm.cpp	0.484	0.656			src/game/_unsorted/GM377_0063C020_M.cpp
+00804BC0	183	dec/gx_00802C00_nm.c	0.625	0.542			src/game/_unsorted/GM365_0068B570_M.cpp
+00754C60	679	dec/gx_00751BC0_nm.c	0.449	0.894		F0544	
+00754F10	679	dec/gx_00751BC0_nm.c	0.449	0.894		F0544	
+007FBF30	142	dec/d28_007F8340_nm.cpp	0.468	0.780		F0581	
+007FCD30	142	dec/d28_007F8340_nm.cpp	0.468	0.780		F0581	
+005671D0	312	dec/gx_00566CF0_nm.c	0.469	0.782		F0362	
+00567080	329	dec/gx_00566CF0_nm.c	0.496	0.821		F0362	

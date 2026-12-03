@@ -1,0 +1,26 @@
+# Library sections tools/place.py must not place: byte matches that are wrong.
+# (Scion's cRZString.obj is left out of the placement altogether: its class
+# layout matches a different, abstract string class at vtable 0xACE650, while
+# the real cRZString uses vtable 0xA80810.)
+??_7cRZCmdLine@@6B@   # Scion declares no virtual destructor: its slot 15 (operator[]) is really the deleting destructor
+?StdErr@cGZFramework@@UAEPAVcIGZOStream@@XZ   # matches 0x8796BD, which the vtable shows is StdOut (Scion swapped the members)
+?GetDebugStream@cGZFramework@@UAEPAVcIGZDebugStream@@XZ   # a same-bytes getter in game code (0x459730); the real one is 0x879480
+??_G?$cRZAutoRefCount@VcIGZSystemService@@@@QAEPAXI@Z   # identical bytes at 0x93AB29 belong to other instantiations; this one is 0x4731A0
+?Release@cRZUnknown@@UAEIXZ   # Scion's Release matches 0x90D981, which is the shared RemoveRef; the real one (deleting) is 0x90D997
+?RandomUint32Uniform@cRZRandom@@QAEIXZ   # defined in src/o1/cRZRandom/RZRandom.cpp, ahead of its callers (they rely on it keeping ecx)
+?MessagePost@cGZMessageServer@@UAE_NABUcGZMessage@@_N@Z   # matches 0x92D0BB (cGZMessageServer2's identical copy); the real one is 0x92ED37
+?SetAlwaysClearQueueOnTick@cGZMessageServer@@UAEX_N@Z   # matches a same-bytes setter in game code (0x5ECAE0); the real one is 0x92ED9B
+?SetAlwaysClearQueueOnTick@cGZMessageServer2@@UAEX_N@Z   # likewise matches 0x5ECAE0, not cGZMessageServer2's own
+?AddRef@cRZVariant@@UAEIXZ   # library placement 0x005FCFF0; the source defines it at 0x00914E78 (tools/libfalse.py)
+?AsFloat32@cRZVariant@@UBEMXZ   # library placement 0x0040CE17; the source refers to it at 0x005FD630 (tools/libfalse.py)
+?AsFloat64@cRZVariant@@UBENXZ   # library placement 0x00797C90; the source refers to it at 0x005FD640 (tools/libfalse.py)
+?EnableCompressionByGroup@cGZDBSegmentPackedFile@@UAE_NI_N@Z   # library placement 0x009714FF; the source defines it at 0x00971543 (tools/libfalse.py)
+?SetMainHWND@cGZFramework@@UAEXPAUHWND__@@@Z   # library placement 0x009A6830; the source refers to it at 0x00472E80 (tools/libfalse.py)
+?CreateGZDBSegmentPackedFile@cGZResManCOMDirector@@KAPAVcIGZUnknown@@XZ
+__loaddll   # pl1: 11-byte match at 0x88FF19 in framework code (overlaps __seterrormode); its LoadLibraryA slot 0xA802F0 is not the CRT one (0xA800D0)
+?_M_find@?$hashtable@U?$pair@QBDU?$pair@PAXI@_STL@@@_STL@@PBDU?$hash@PBD@2@U?$_Select1st@U?$pair@QBDU?$pair@PAXI@_STL@@@_STL@@@2@U__eqstr@2@V?$allocator@U?$pair@QBDU?$pair@PAXI@_STL@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@QBDU?$pair@PAXI@_STL@@@_STL@@@2@ABQBD@Z   # pl1: hashtable<const char*,pair<void*,unsigned>>::_M_find; 0x6762F0 is integrated source (reconstruction/decompiled.txt) - keep the base result (find at 0x63C4D0 placed, _M_find bound by address)
+??4?$cRZAutoRefCount@VcIGZOStream@@@@QAEAAV0@PAVcIGZOStream@@@Z   # pl1: would define it at 0x94909A; reconstruction/symbols.txt binds the name to the game copy 0x5447B0
+??0type_info@@AAE@ABV0@@Z   # pl1: 11-byte match at 0x596740 (game code); it binds ??_7type_info@@6B@ to 0xA9FD0C, the real vtable (used by ~type_info 0x9F0565 and all RTTI) is 0xAE6370
+?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ   # pl1: unique 6-byte match at 0xA336D0 is inside zlib inflateReset (0xA33690, 80 B); nothing calls it there
+?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ   # pl1: 6-byte match at 0xA336D0, inside zlib inflateReset
+?max@?$_Integer_limits@J$0?IAAAAAAA@$0HPPPPPPP@$0?0$00@_STL@@SAJXZ   # pl1: 6-byte match at 0x9F4BCA, inside CRT strcoll (0x9F4B75)

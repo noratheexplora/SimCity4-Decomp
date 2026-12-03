@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZDBSegmentPackedFile/GZDBSegmentPackedFile2.cpp placed at their original addresses (tools/check.py)
+R ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE@XZ
+R ??0?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QAE@XZ
+R ?insert@?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@_STL@@_N@2@ABI@Z

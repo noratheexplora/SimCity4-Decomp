@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4Watercraft/GM638_0056EFE0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_09NJIMCLDE@LargeWash?$AA@ .rdata$00A9DE2C
+S ??_C@_09HOBHKHLB@LargeWake?$AA@ .rdata$00A9DE38
+S ??_C@_07FIIFFBBF@MEDWash?$AA@ .rdata$00A9DE44
+S ??_C@_07PPBONNJA@MEDWake?$AA@ .rdata$00A9DE4C
+S ??_C@_07OOAILOAG@SMLWash?$AA@ .rdata$00A9DE54
+S ??_C@_07EJJDDCID@SMLWake?$AA@ .rdata$00A9DE5C

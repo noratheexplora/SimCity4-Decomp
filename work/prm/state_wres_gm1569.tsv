@@ -1,0 +1,13 @@
+00607C30	0	IMPROVED	2	1	swap,split_var	order:1
+00454C10	0	IMPROVED	4	3	cond_form,swap	order:1
+004F6620	0	SAME	5	5		stack:1
+007C6D80	0	SAME	3	3		regcopy:1,stack:1,offset:1
+005367C0	0	IMPROVED	5	3	local_copy,inplace_update	float:5
+00434360	0	IMPROVED	5	4	swap	regcopy:1
+00668060	0	MATCH	17	0	local_copy,local_copy	regcopy:1
+0080EBE0	0	SAME	2	2		regcopy:1,offset:1
+005840E0	0	SAME	2	2		regcopy:1,other:1
+005367C0	1	SAME	3	3		float:3
+00434360	1	SAME	4	4		regcopy:1,stack:1
+00607C30	1	SAME	1	1		stack:1
+00454C10	1	SAME	3	3		stack:1

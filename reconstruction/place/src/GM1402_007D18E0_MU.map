@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ConfigRuleManager/GM1402_007D18E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BA@LIALMBCD@?9config?9log?4txt?$AA@ .rdata$00ABB43C
+S ??_C@_08EPLPLIE@writeLog?$AA@ .rdata$00ABB44C
+R ??_C@_02LIELOMNJ@on?$AA@
+R ??_C@_03MCADLMAF@off?$AA@

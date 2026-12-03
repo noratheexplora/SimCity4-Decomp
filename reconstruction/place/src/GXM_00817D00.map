@@ -1,0 +1,6 @@
+# COMDATs of src/game/cRZHTTPClient/GXM_00817D00.C placed at their original addresses (tools/check.py)
+S ??_C@_06DELKBJHG@UNLINK?$AA@ .rdata$00ABFC64
+S ??_C@_05CJDDEJDD@PATCH?$AA@ .rdata$00ABFC74
+S ??_C@_05EHILDPJH@TRACE?$AA@ .rdata$00ABFC7C
+S ??_C@_06FKDAMKFP@DELETE?$AA@ .rdata$00ABFC84
+S ??_C@_07KDKMIPIP@OPTIONS?$AA@ .rdata$00ABFC90

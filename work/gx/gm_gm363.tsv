@@ -1,0 +1,18 @@
+007D6A00	174	dec/prmb_007D6A00.cpp	0.126	0.485	regalloc		src/game/_unsorted/GM213_007D6950_M.cpp
+004AF970	149	dec/d26_004AE420_nm.cpp	0.167	0.604	regalloc		src/game/_unsorted/GM213_007D6950_M.cpp
+007D6BB0	260	dec/gx_007D0FD0_nm.c	0.277	0.716			src/game/_unsorted/GM213_007D6950_M.cpp
+004FAA50	145	dec/vc_004FAA50.cpp	0.133	0.333	regalloc		src/game/cSC4ViewInputControlCityScroll/GM312_004B8220_M.cpp
+0057C220	178	dec/prmb_0057C220.c	0.156	0.412	regalloc		src/game/cSC4ViewInputControlCityScroll/GM312_004B8220_M.cpp
+004D8BC0	230	dec/gxs_004D8BC0_nm.c	0.210	0.403	regalloc		src/game/cSC4ViewInputControlCityScroll/GM312_004B8220_M.cpp
+0072CAE0	174	dec/vc2_0072CAE0.cpp	0.139	0.381	regalloc		src/game/cSC4LotRetainingWallOccupant/GM225_005E3960_M.cpp
+006C7720	174	dec/vc4_006C7720.cpp	0.145	0.377	regalloc		src/game/cSC4LotRetainingWallOccupant/GM225_005E3960_M.cpp
+006C7630	227	dec/vc4_006C7630.cpp	0.174	0.435	regalloc		src/game/cSC4LotRetainingWallOccupant/GM225_005E3960_M.cpp
+00462C10	249	dec/prmb_00462C10.c	0.140	0.324	regalloc	F0071	src/game/std/GM267_00727D70_M.cpp
+00465A10	241	dec/prmb_00465A10.cpp	0.167	0.340	regalloc	F0071	src/game/std/GM267_00727D70_M.cpp
+00464FC0	249	dec/prmb_00464FC0.c	0.215	0.396	regalloc	F0071	src/game/std/GM267_00727D70_M.cpp
+005C8960	64	dec/vc4_005C8960.cpp	0.160	0.469	regalloc	F0208	src/o1/std/F155_mapv.cpp
+0063D8B0	64	dec/vc4_0063D8B0.cpp	0.160	0.409	regalloc	F0208	src/o1/std/F155_mapv.cpp
+00693E80	64	dec/prmb_00693E80.c	0.224	0.395	regalloc	F0208	src/o1/std/F155_mapv.cpp
+0069D740	81	dec/vc_0069D740.cpp	0.161	0.452	regalloc	F0110	src/game/cSC4CitySituationManager/GM200_00524880_M.cpp
+005247E0	75	dec/vc_005247E0.cpp	0.186	0.464	regalloc	F0110	src/game/cSC4CitySituationManager/GM200_00524880_M.cpp
+00524830	75	dec/prmb_00524830.cpp	0.222	0.429	regalloc	F0110	src/game/cSC4CitySituationManager/GM200_00524880_M.cpp

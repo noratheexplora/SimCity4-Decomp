@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cRZCriticalSection/RZCriticalSection.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZCriticalSection@@UAEPAXI@Z .text$00930BC3
+S ??_C@_0N@HAOHNMDE@Kernel32?4dll?$AA@ .rdata$00ACE9B8
+S ??_C@_0BI@NIPDNHMI@TryEnterCriticalSection?$AA@ .rdata$00AD1EDC
+S ??_7cRZCriticalSection@@6B@ .rdata$00AD1EF4

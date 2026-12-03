@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cStmRaw/StmRawDecode149.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AD74A8
+L __real@4b400000
+R __real@3f000000

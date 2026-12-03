@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/GM1548_00527920_M.cpp placed at their original addresses (tools/check.py)
+S ??$_S_sort@VE527@@V?$allocator@VE527@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VE527@@V?$allocator@VE527@@@_STL@@@0@P6A_NABVE527@@1@Z@Z .text$00527920
+K ??$_S_sort@VE527@@V?$allocator@VE527@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VE527@@V?$allocator@VE527@@@_STL@@@0@P6A_NABVE527@@1@Z@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??$_S_merge@VE527@@V?$allocator@VE527@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VE527@@V?$allocator@VE527@@@_STL@@@0@0P6A_NABVE527@@1@Z@Z
+R ?clear@?$_List_base@VE527@@V?$allocator@VE527@@@_STL@@@_STL@@QAEXXZ
+R ??_F?$list@VE527@@V?$allocator@VE527@@@_STL@@@_STL@@QAEXXZ

@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cRZRefHolder/RZRefHolder.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?ReleaseQuiet@cRZRefHolder@@QAEXXZ .text$00A6F144
+S .xdata$x .rdata$00B0305C
+L .xdata$x

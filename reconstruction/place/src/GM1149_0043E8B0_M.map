@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4MyStreetSimInputControl/GM1149_0043E8B0_M.cpp placed at their original addresses (tools/check.py)
+S __real@40e00000 .rdata$00A85FB8
+R __real@40400000

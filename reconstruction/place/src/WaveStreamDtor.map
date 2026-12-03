@@ -1,0 +1,12 @@
+# COMDATs of src/o1eh/cWaveStream/WaveStreamDtor.cpp placed at their original addresses (tools/check.py)
+S ??_GcWaveStream@@UAEPAXI@Z .text$0094AA9C
+S __ehhandler$?Slot5@cWaveStream@@UAE_NABVcIGZString@@@Z .text$00A6F18B
+S __ehhandler$??1cWaveStream@@UAE@XZ .text$00A6F1B5
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_7cWaveStream@@6B@ .rdata$00AD4ED8
+S .xdata$x~1 .rdata$00B03194
+S .xdata$x~2 .rdata$00B031D0
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??1?$cRZAutoRefCount@VcIGZFileSource@@@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

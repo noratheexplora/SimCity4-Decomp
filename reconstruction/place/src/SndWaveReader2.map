@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cStmRaw/SndWaveReader2.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?Open@cStmRaw@@QAE_NXZ .text$00A6F261
+S __ehhandler$?FillBuffer@cStmRaw@@QAE_NXZ .text$00A6F26B
+S .xdata$x~1 .rdata$00B0333C
+S .xdata$x~2 .rdata$00B0338C

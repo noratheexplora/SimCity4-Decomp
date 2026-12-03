@@ -1,0 +1,12 @@
+# COMDATs of src/o1/cRZVariant/RZVariant.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZVariant@@UAEPAXI@Z .text$009166F0
+L ??_GcRZVariant@@UAEPAXI@Z
+K ??_GcRZVariant@@UAEPAXI@Z
+S ??_7cRZVariant@@6B@ .rdata$00ACECD0
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1cIGZVariant@@UAE@XZ
+R __real@41f0000000000000
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

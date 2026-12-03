@@ -1,0 +1,10 @@
+0073B170	0	SAME	66	66		stack:6,branch:5,other:3,offset:3,regcopy:1
+007C3F80	0	SAME	250	250		regcopy:4,offset:3,float:3,stack:3,branch:1
+00549000	0	IMPROVED	315	213	flip_cmp,flit,incr,ret_join,inplace_update,volatile,swap,inplace_update,inline_local_n,flit,flit,param_slot_block,param_type,float_cmp,ptr_store,param_slot_block	float:26,stack:18,branch:5,regcopy:1,other:1
+00491CD0	0	IMPROVED	258	208	callconv,scope,inplace_update	other:12,stack:7,branch:4,const:4,regcopy:2,call:1
+004D07C0	0	IMPROVED	249	123	local_copy,type_local,block_temp,local_size,local_copy,swap,volatile,local_copy,flip_cmp,local_copy	other:6,stack:5,branch:4,const:2,offset:2
+00716180	0	IMPROVED	314	254	callconv,flip_cmp,inline_local_n,inline_temp,arg_temp,arg_temp,inline_temp,flip_cmp,scope,decl_form,local_copy,flip_cmp,block_temp,inline_local_n	offset:9,other:8,stack:7,branch:5,regcopy:4,const:1
+004D07C0	1	IMPROVED	123	105	type_local,swap,swap,swap,swap,neg_else,flip_cmp,pad,swap,local_copy,pad,cond_form	branch:9,other:7,stack:6,const:2,offset:1
+00491CD0	1	SAME	208	208		other:11,stack:6,branch:4,const:3,call:1,regcopy:1
+00716180	1	SAME	210	210		branch:9,other:7,stack:4,offset:4,const:1,regcopy:1
+00549000	1	IMPROVED	213	206	ret_type,float_cmp,block_temp,swap,type_local,scope,swap	stack:18,float:15,branch:4,regcopy:1,other:1

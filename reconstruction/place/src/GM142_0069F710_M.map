@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4CrimeSimulator/GM142_0069F710_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB0CF8
+L __real@4b400000
+R __real@3b808081

@@ -1,0 +1,20 @@
+0073D090	229	dec/vc_0073D090.cpp	0.210	0.375			src/game/cSTETerrain/GM126_00745760_M.cpp
+005207A0	249	dec/gx_0051CBF0_nm.c	0.200	0.477			src/game/cSC4BudgetUIWinProc/GM152_00764AD0_M.cpp
+007E63F0	263	dec/vc_007E63F0.cpp	0.212	0.683	regalloc		src/game/cSC4FlammabilitySimulator/GM230_006AF810_M.cpp
+0058B050	290	dec/prmb_0058B050.c	0.184	0.430	regalloc		src/game/_unsorted/GM222_00511F00_M.cpp
+005F5AE0	76	dec/d27_005F4460_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+005F5B30	76	dec/d27_005F4460_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+007FE090	76	dec/d28_007FCFB0_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+00778220	107	dec/d28_007780C0_nm.cpp	0.253	0.562		F0594	
+00778130	110	dec/d28_007780C0_nm.cpp	0.260	0.577		F0594	src/game/cSC4AnimationTickManager/GM110_00447FD0_M.cpp
+005D9F00	116	dec/gx_005D9E70_nm.c	0.263	0.500		F0439	src/game/_unsorted/GM134_00652BD0_M.cpp
+005D9E70	111	dec/gx_005D9E70_nm.c	0.278	0.528		F0439	src/game/_unsorted/GM134_00652BD0_M.cpp
+0086E6C0	44	dec/d28_0086DA80_nm.cpp	0.257	0.714			src/game/_unsorted/GM106_005D4B50_M.cpp
+0059FD80	48	dec/d27_59F890_nm.cpp	0.231	0.590			src/o1/cGZPersistResourceManager/GZPersistResourceManager.cpp
+005D1670	54	dec/vc_005D1670.cpp	0.244	0.467		F0430	src/game/cRZSystemService/GM69_005D1960_M.cpp
+0069AC70	59	dec/d27_0069A210_nm.cpp	0.250	0.542	regalloc		src/game/cSTETerrain/GM32_0074DBB0_M.cpp
+006B8C30	61	dec/gx_006B51C0_nm.c	0.231	0.231	regalloc		src/game/cSC43DRender/GM107_007C3B60_M.cpp
+004B6100	62	dec/gx_004B3EB0_nm.c	0.227	0.273		F0029	src/game/cSC4BudgetSimulator/GM291_00692E20_M.cpp
+00577360	64	dec/gx_005744A0_nm.c	0.261	0.391			src/game/_unsorted/GM109_006BD6B0_M.cpp
+0072A080	68	dec/vc_0072A080.cpp	0.242	0.303			src/game/cSC4MissingPluginPackOccupantFilter/GM93_0048C4D0_M.cpp
+005781E0	69	dec/gx_00577810_nm.c	0.267	0.467			src/o1/cGZDBReadRecordRAM/GZDBRecordCtors.cpp

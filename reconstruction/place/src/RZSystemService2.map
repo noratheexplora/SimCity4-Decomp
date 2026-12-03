@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cRZSystemService/RZSystemService2.cpp placed at their original addresses (tools/check.py)
+S ??_7cIGZSystemService@@6B@ .rdata$00A93658
+S ??_7cRZSystemService@@6BcRZUnknown@@@ .rdata$00ACF1B4
+S ??_7cRZSystemService@@6BcIGZSystemService@@@ .rdata$00ACF1CC
+R ??0cIGZUnknown@@QAE@XZ
+R ?QueryInterface@cRZSystemService@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZSystemService@@W3AEIXZ
+R ?Release@cRZSystemService@@W3AEIXZ
+R ??_EcRZSystemService@@W3AEPAXI@Z
+R ??_GcRZSystemService@@UAEPAXI@Z

@@ -1,0 +1,20 @@
+00667ED0	228	dec/gx_006663A0_nm.c	0.243	0.542			src/game/cSC4OrdinanceSimulator/GM192_0080E070_M.cpp
+006CE4E0	299	dec/gx_006C9C80_nm.c	0.231	0.745			src/game/cSC4TripData/GM170_0070E160_M.cpp
+004ED2A0	327	dec/vc_004ED2A0.cpp	0.230	0.358			src/game/_unsorted/GM319_004ECF90_M.cpp
+004546B0	332	dec/vc_004546B0.cpp	0.251	0.306			src/game/cSC4App/GM213_00454800_M.cpp
+006B5650	158	dec/prmb_006B5650.c	0.286	0.518	regalloc	F0530	src/game/_unsorted/GM342_006B5780_M.cpp
+007AD960	158	dec/prmb_007AD960.c	0.288	0.522	regalloc	F0530	src/game/_unsorted/GM342_006B5780_M.cpp
+00805F90	95	dec/gx_00802C00_nm.c	0.293	0.354		F0360	src/o1/std/GZWinListBoxSort.cpp
+00522350	100	dec/d26_0051EE10_nm.cpp	0.315	0.444		F0360	src/o1/std/GZWinListBoxSort.cpp
+0068BDA0	98	dec/d27_00685D30_nm.cpp	0.294	0.588		F0511	src/game/_unsorted/GM136_006BD640_M.cpp
+0068BEE0	98	dec/d27_00685D30_nm.cpp	0.294	0.588		F0511	
+00615DD0	163	dec/vc4_00615DD0.cpp	0.308	0.549		F0452	src/game/_unsorted/GM167_0053DC50_M.cpp
+00615E80	163	dec/vc4_00615E80.cpp	0.308	0.549		F0452	src/game/_unsorted/GM167_0053DC50_M.cpp
+0043D1F0	41	dec/vc_0043D1F0.cpp	0.294	0.412	regalloc		src/game/cSC4NeighborDeal/GM72_006CE610_M.cpp
+006AA5D0	59	dec/vc4_006AA5D0.cpp	0.297	0.611			src/game/cSC4AutomataManager/GM77_0050C300_M.cpp
+0058E170	85	dec/d27_58D8D0_nm.cpp	0.278	0.472			src/game/cSC4SubBudgetWindow/GM184_0077ACA0_M.cpp
+0080C1D0	100	dec/vc_0080C1D0.cpp	0.319	0.362			src/game/cSC4OrdinanceSimple/GM107_0080C240_M.cpp
+005A6220	103	dec/d27_5A4A80_nm.cpp	0.304	0.971			src/game/_unsorted/GM59_0070BD30_M.cpp
+004B6AA0	111	dec/gx_004B3EB0_nm.c	0.275	0.475	regalloc		src/game/std/GM332_0081DBC0_M.cpp
+006156B0	126	dec/d27_006130E0_nm.cpp	0.311	0.443	regalloc		src/game/_unsorted/GM306_00517340_M.cpp
+0073CE40	127	dec/d28_0073C980_nm.cpp	0.283	0.604	regalloc		src/game/_unsorted/GM307_006835F0_M.cpp

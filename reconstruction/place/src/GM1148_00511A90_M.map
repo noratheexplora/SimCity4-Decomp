@@ -1,0 +1,26 @@
+# COMDATs of src/game/cSC4Automaton/GM1148_00511A90_M.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00A952F0
+L __real@3d800000
+S __real@4b400000 .rdata$00A952F4
+L __real@4b400000
+S ??_C@_09HKNOMIPH@?5?$FLON?5LOT?$FN?$AA@ .rdata$00A95718
+S ??_C@_0P@NAFDHHNL@?5?$CIavoid?5roads?$CJ?$AA@ .rdata$00A95724
+S ??_C@_0O@HGPFHAOE@?5?$CIavoid?5lots?$CJ?$AA@ .rdata$00A95734
+S ??_C@_0BA@INPPLEJH@?5?$CIignore?5roads?$CJ?$AA@ .rdata$00A95744
+S ??_C@_0BF@KPHMGPCN@?5?$CIignore?5attractors?$CJ?$AA@ .rdata$00A95754
+S ??_C@_0BA@MCLMGDIE@?5?$CIignore?5paths?$CJ?$AA@ .rdata$00A9576C
+S ??_C@_0BG@KKPMKNDL@?5?$CIignore?5speed?5limit?$CJ?$AA@ .rdata$00A9577C
+S ??_C@_0BB@MPBEONFI@?5?$CIignore?5lights?$CJ?$AA@ .rdata$00A95794
+S ??_C@_0P@KNEBEKPM@?5?$CIteleporting?$CJ?$AA@ .rdata$00A957A8
+S ??_C@_0N@JKCPLGDF@?5?$CIrepathing?$CJ?$AA@ .rdata$00A957B8
+S ??_C@_07KHBKGELP@?5?$CIidle?$CJ?$AA@ .rdata$00A957C8
+S ??_C@_0O@FEHEKMLN@?5?$CIEmergency?$CB?$CJ?$AA@ .rdata$00A957D0
+S ??_C@_0BB@MGDMGJGD@?5?$CIspecial?5route?$CJ?$AA@ .rdata$00A957E0
+S ??_C@_0L@CHDEMILO@?5?$CIstopped?$CJ?$AA@ .rdata$00A957F4
+S ??_C@_0O@JPJILJKG@?5?$CIstop?5light?$CJ?$AA@ .rdata$00A95800
+S ??_C@_0L@DLFHIHGO@?5?$CIcollide?$CJ?$AA@ .rdata$00A95810
+S ??_C@_0BA@MCHAABOD@?5?$CIreached?5dest?$CJ?$AA@ .rdata$00A9581C
+S ??_C@_0BA@NOECDCHD@?5?$CIself?5control?$CJ?$AA@ .rdata$00A9582C
+S ??_C@_09LGPMNEDF@?5?$CIremove?$CJ?$AA@ .rdata$00A9583C
+R __real@3f000000
+R ??_C@_00CNPNBAHC@?$AA@

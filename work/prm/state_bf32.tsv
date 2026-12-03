@@ -1,0 +1,10 @@
+007B7F90	0	IMPROVED	8000	4002	scope,swap,swap	order:1
+007D5710	0	IMPROVED	44000	9014	local_copy,local_copy,inplace_update	order:1
+007CA4D0	0	IMPROVED	46000	36028	swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,dup_tail,swap	order:1
+0059A2A0	0	IMPROVED	114034	67008	pad,vslot,pad,vslot,loop_form,pad,vslot,vslot,incr,vslot,vslot,local_copy,vslot,vslot,vslot,vslot,flit,pad,local_copy,pad,vslot,vslot,vslot,decl_form,vslot,vslot,vslot,vslot,vslot,vslot,vslot,arg_temp,vslot,wrap,vslot,incr,vslot,vslot,param_slot,vslot,pad,type_local,vslot,pad,vslot,vslot,swap,pad,vslot,vslot,vslot,vslot,pad,vslot,pad,vslot,vslot,vslot,vslot,vslot,vslot,ret_type,pad,vslot,vslot,vslot,vslot,pad,vslot,vslot,vslot,vslot,vslot,vslot,pad,vslot,vslot,pad,vslot,param_slot_block,vslot,vslot,vslot,vslot	branch:6,stack:2,other:2
+006A8FF0	0	IMPROVED	115008	35028	inline_local_n,neg_else,local_copy,init_split,guard,swap,init_split,init_split,block_temp,swap	branch:2,stack:1
+0059A2A0	1	SAME	67008	67008		stack:2,offset:1
+007D5710	1	SAME	9014	9014		stack:1
+007CA4D0	1	IMPROVED	36028	34028	flip_cmp,swap,swap,swap,inline_local_n,swap,swap,swap	stack:2
+007B7F90	1	SAME	4002	4002		order:1
+006A8FF0	1	SAME	35028	35028		branch:2,regcopy:1

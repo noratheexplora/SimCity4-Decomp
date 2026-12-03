@@ -1,0 +1,11 @@
+# COMDATs of src/game/std/GM1536_007B75F0_MU.cpp placed at their original addresses (tools/check.py)
+S ??$_S_sort@VcRZString@@V?$allocator@VcRZString@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@0@P6A_NABVcRZString@@1@Z@Z .text$007B75F0
+K ??$_S_sort@VcRZString@@V?$allocator@VcRZString@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@0@P6A_NABVcRZString@@1@Z@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@VcRZString@@@_STL@@U12@V?$allocator@U?$_List_node@VcRZString@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@VcRZString@@@_STL@@@1@PAU?$_List_node@VcRZString@@@1@@Z
+R ?clear@?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXXZ
+R ??$_S_merge@VcRZString@@V?$allocator@VcRZString@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@0@0P6A_NABVcRZString@@1@Z@Z
+R ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
+R ??1?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+R ??_F?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXXZ

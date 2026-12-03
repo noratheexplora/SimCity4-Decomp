@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4UndergroundOccupant/PRM_0065A720_M.cpp placed at their original addresses (tools/check.py)
+S __real@7f7fffff .rdata$00AAABB0
+L __real@7f7fffff
+R __real@3e800000

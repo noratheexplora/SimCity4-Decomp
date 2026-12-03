@@ -1,0 +1,10 @@
+struct I004E2840_004E2840 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual bool Q(int id); };
+struct C004E2840_004E2840 { int a; I004E2840_004E2840 *p; bool ok; bool A(I004E2840_004E2840 *n); };
+#pragma code_seg(".text$004E2840")
+bool C004E2840_004E2840::A(I004E2840_004E2840 *n)
+{
+    if (n == p) return ok;
+    if (n->Q(0x4005)) { p = n; ok = true; return true; }
+    p = n; ok = false; return false;
+}
+#pragma code_seg()

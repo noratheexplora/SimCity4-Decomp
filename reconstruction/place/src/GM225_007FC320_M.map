@@ -1,0 +1,3 @@
+# COMDATs of src/game/cAnimatedSpriteTableData/GM225_007FC320_M.cpp placed at their original addresses (tools/check.py)
+S __real@40c90fdb .rdata$00ABD010
+R __real@4f800000

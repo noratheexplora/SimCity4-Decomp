@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4AudioAmbienceManager/GM1712_004EA690_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@MV?$allocator@M@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@MV?$allocator@M@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_create_node@?$list@UsAlarmInfo_004EA690@@V?$allocator@UsAlarmInfo_004EA690@@@_STL@@@_STL@@IAEPAU?$_List_node@UsAlarmInfo_004EA690@@@2@ABUsAlarmInfo_004EA690@@@Z
+R __real@4f800000

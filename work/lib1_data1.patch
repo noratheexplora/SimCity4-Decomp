@@ -1,0 +1,75 @@
+--- a/tools/place.py	2026-10-23 19:31:36.796356400 -0700
++++ b/tools/place.py	2026-10-31 21:57:30.285416700 -0700
+@@ -103,9 +103,9 @@
+ 
+ 
+ def data_matches(img, sec, va):
+-    if not sec.is_code and not any(n in ('.rdata', '.data') and sva <= va < sva + vsize
++    if not sec.is_code and not any(n in ('.rdata', '.data', '.data1') and sva <= va < sva + vsize
+                                    for n, sva, vsize, raw, rsize in img.secs):
+-        return False    # (e.g. Intel C++ data in .data1, which the scaffold doesn't model)
++        return False    # (outside .rdata/.data/.data1)
+     if sec.is_bss:
+         b = img.bytes_at(va, sec.size)
+         return b is not None and not any(b)
+@@ -419,8 +419,9 @@
+                 # literals in .data where the original image has them in .rdata)
+                 for n, sva, vsize, raw, rsize in img.secs:
+                     if sva <= va < sva + vsize:
+-                        kind = {'.rdata': 'rdata', '.data': 'data' if va < sva + rsize else 'bss'}.get(n, kind)
+-            prefix = {'text': '.text', 'rdata': '.rdata', 'data': '.data', 'bss': '.bss'}[kind]
++                        # (.data1: Intel C++ float-literal packets and zlib message tables)
++                        kind = {'.rdata': 'rdata', '.data': 'data' if va < sva + rsize else 'bss', '.data1': 'data1'}.get(n, kind)
++            prefix = {'text': '.text', 'rdata': '.rdata', 'data': '.data', 'bss': '.bss', 'data1': '.data1'}[kind]
+             lines.append('%d %s$%08X  # %s\n' % (sec.index, prefix, va, sec.label()))
+             ranges.append((va, sec.size, kind,'%s %s:%s' % (os.path.basename(os.path.dirname(os.path.abspath(obj.path))), base, sec.label())))
+             if sec.is_code:
+--- a/tools/gen_scaffold.py	2026-10-21 02:29:40.311711800 -0700
++++ b/tools/gen_scaffold.py	2026-10-31 21:59:36.482795000 -0700
+@@ -155,7 +155,7 @@
+ 
+ 
+ def write_data(outdir, secs, replaced):
+-    holes = {'rdata': [], 'data': [], 'bss': []}
++    holes = {'rdata': [], 'data': [], 'bss': [], 'data1': []}
+     for va, size, kind, label in replaced:
+         if kind in holes:
+             holes[kind].append((va, size))
+@@ -188,6 +188,17 @@
+         for name in ('STLPORT_', '.data1', 'LBMPEG_D'):
+             va, size, blob = secs[name]
+             ident = name.strip('.').lower()
++            if name == '.data1' and holes['data1']:
++                # placed library data (Intel C++ literals, zlib tables) leaves holes:
++                # one grouped section per remaining piece, like .data; without
++                # holes the single blob below is emitted exactly as before
++                for a, b in pieces(va, va + size, holes['data1']):
++                    f.write('#pragma section(".data1$%08X", read, write)\n'
++                            '__declspec(allocate(".data1$%08X")) unsigned char data1_%08X[0x%X] = {\n'
++                            % (a, a, a, b - a))
++                    f.write(c_array(blob[a - va:b - va]) + '};\n')
++                f.write('\n')
++                continue
+             f.write('#pragma data_seg("%s")\nunsigned char %s_%08X[0x%X] = {\n' % (name, ident, va, size))
+             f.write(c_array(blob) + '};\n#pragma data_seg()\n\n')
+ 
+--- a/ep1/build.bat	2026-10-29 17:45:40.342375000 -0700
++++ b/ep1/build.bat	2026-10-31 21:59:53.705482200 -0700
+@@ -40,7 +40,7 @@
+ )
+ if not exist %OBJ%\data.obj (
+   cl /nologo /c /Fo%OBJ%\ scaffold\data.c >nul || goto fail
+-  %OUT%\objplace.exe %OBJ%\data.obj %OBJ%\data.obj -align1 .rdata$ -align1 .data$ -align1 .bss$ >nul || goto fail
++  %OUT%\objplace.exe %OBJ%\data.obj %OBJ%\data.obj -align1 .rdata$ -align1 .data$ -align1 .data1$ -align1 .bss$ >nul || goto fail
+ )
+ if not exist %OBJ%\header_pad.obj cl /nologo /c /Fo%OBJ%\ scaffold\header_pad.c >nul || goto fail
+ 
+@@ -80,7 +80,7 @@
+ rem Placed sections get 1-byte alignment: the original has some at addresses
+ rem their compiled alignment does not allow (e.g. STLport COMDATs at odd addresses).
+ for %%f in (place\libs\*.map) do (
+-  %OUT%\objplace.exe %OBJ%\libsrc\%%~nf.obj %OBJ%\libs\%%~nf.obj %%f -align1 .text$ -align1 .rdata$ -align1 .data$ -align1 .bss$ >nul || goto fail
++  %OUT%\objplace.exe %OBJ%\libsrc\%%~nf.obj %OBJ%\libs\%%~nf.obj %%f -align1 .text$ -align1 .rdata$ -align1 .data$ -align1 .data1$ -align1 .bss$ >nul || goto fail
+ )
+ 
+ rem decompiled sources, compiled with the flags recovered for the game code

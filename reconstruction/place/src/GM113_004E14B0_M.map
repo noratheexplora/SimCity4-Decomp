@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4AudioAEMSEventSystem/GM113_004E14B0_M.cpp placed at their original addresses (tools/check.py)
+S __real@3a800000 .rdata$00A931FC
+R __real@4f800000

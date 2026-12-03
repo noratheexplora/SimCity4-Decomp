@@ -1,0 +1,12 @@
+0073AF80	0	IMPROVED	59	8	ptr_store,ptr_store,local_copy,local_copy,flip_cmp,local_copy,inline_temp	stack:2,other:2,regcopy:1
+00778630	0	IMPROVED	48	6	local_copy,split_var,ptr_store	order:1
+007D6CC0	0	IMPROVED	283	150	neg_else_cont,neg_else,local_copy,wrap,cond_form,neg_else_cont,neg_else_cont,inline_local_n,neg_else_cont,neg_else	float:13,stack:12,other:11,offset:3,const:2,regcopy:1,branch:1
+005CF790	0	IMPROVED	74	68	param_type,inplace_update,swap,local_copy,param_type	stack:9,other:5,branch:4,regcopy:2
+007567C0	0	IMPROVED	31	15	swap,wrap,swap,ptr_store,swap,swap,swap,swap,wrap,swap,swap,wrap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,wrap,swap,swap,swap,swap,swap,swap,wrap,swap,swap,wrap,swap,swap,swap,wrap,swap,swap,wrap,swap,swap,swap,wrap,swap,swap,swap,wrap,swap,swap,swap,swap,swap,wrap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,wrap,swap,wrap,swap,swap	other:1
+0078D140	0	IMPROVED	64	41	block_temp,member_reread2,invert_if	branch:8,stack:5,regcopy:4,pushpop:2,call:2,other:1
+00778630	1	SAME	6	6		stack:3,regcopy:1
+0073AF80	1	SAME	8	8		order:1
+007D6CC0	1	IMPROVED	150	147	local_copy,compound_float,float_cmp,float_cmp,swap	stack:12,other:11,float:5,branch:4,offset:3,const:2,regcopy:1
+005CF790	1	SAME	68	68		stack:12,other:6,branch:4,regcopy:2
+007567C0	1	SAME	15	15		other:1
+0078D140	1	IMPROVED	41	32	split_cond,member_reread2	branch:2,regcopy:2,stack:1

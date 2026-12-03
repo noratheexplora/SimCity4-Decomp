@@ -1,0 +1,10 @@
+00489A60	0	MATCH	22	0	hoist,swap,local_copy	order:1
+0078D720	0	SAME	10	10		order:1
+004B24C0	0	SAME	18	18		other:3,offset:1
+005FAEF0	0	SAME	49	49		pushpop:2,stack:1
+00525DC0	0	MATCH	29	0	local_copy,loop_form	stack:3,regcopy:2
+00552450	0	IMPROVED	29	28	local_copy	offset:5,other:3,regcopy:1
+00692C70	0	SAME	40	40		order:1
+006019F0	0	IMPROVED	37	36	inline_temp,swap,pad,block_temp,swap,flip_cmp,scope,scope,param_slot_block,swap	stack:5,pushpop:3,other:2,regcopy:1,offset:1,const:1
+006019F0	1	SAME	36	36		offset:5,stack:4,pushpop:3,branch:2,other:2,regcopy:1,const:1
+00552450	1	SAME	28	28		offset:5,other:3,stack:2

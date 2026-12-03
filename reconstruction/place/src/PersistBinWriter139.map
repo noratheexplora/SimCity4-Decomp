@@ -1,0 +1,18 @@
+# COMDATs of src/o1/cGZPersistBinaryWriter/PersistBinWriter139.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??_G?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@QAEPAXI@Z
+R ??0?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@QAE@ABV0@@Z
+R ?_M_increment@?$_Deque_iterator_base@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@QAEXXZ
+R ?_M_decrement@?$_Deque_iterator_base@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@QAEXXZ
+R ??1?$_Deque_base@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAE@XZ
+R ?_M_pop_back_aux@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@IAEXXZ
+R ??$__destroy_aux@U?$_Deque_iterator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@0@0ABU__false_type@0@@Z
+R ?back@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAEAAV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@XZ
+R ?pop_back@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAEXXZ
+R ??$__destroy@U?$_Deque_iterator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@YAXU?$_Deque_iterator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@0@0PAV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@Z
+R ?_M_reserve_map_at_back@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@IAEXI@Z
+R ?_M_push_back_aux_v@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@IAEXABV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@Z
+R ??$_Destroy@U?$_Deque_iterator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@0@0@Z
+R ??1?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@Z

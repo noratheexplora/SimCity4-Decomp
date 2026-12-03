@@ -1,0 +1,20 @@
+0050A7B0	376	dec/vc_0050A7B0.cpp	0.109	0.241	regalloc		
+0050BE30	94	dec/gm117_0050BE30.cpp	0.115	0.213	regalloc		
+0050F930	137	dec/prmb_0050F930.cpp	0.121	0.407	regalloc		
+0050A930	292	dec/vc_0050A930.cpp	0.126	0.709	regalloc		
+00505410	112	dec/prmb_00505410.cpp	0.140	0.204	regalloc		
+0050C990	425	dec/vc_0050C990.cpp	0.149	0.292	regalloc		
+0050CDE0	124	dec/prmb_0050CDE0.cpp	0.154	0.280	regalloc		
+004FB8D0	279	dec/vc_004FB8D0.cpp	0.160	0.470	regalloc		
+0050FEB0	396	dec/vc_0050FEB0.cpp	0.170	0.404	regalloc		
+0050CDA0	63	dec/d26_0050BD40_nm.cpp	0.172	0.483	regalloc		src/game/_unsorted/GM111_00514CA0_M.cpp
+0050F790	410	dec/vc_0050F790.cpp	0.182	0.500	regalloc		
+0050F9C0	1258	dec/vc_0050F9C0.cpp	0.187	0.676	regalloc		
+00510040	398	dec/d26_0050BD40_nm.cpp	0.199	0.599			
+0050CB80	284	dec/vc_0050CB80.cpp	0.222	0.694			
+00513A60	478	dec/gx_0050F140_nm.c	0.222	0.679	regalloc		
+0050CCA0	249	dec/vc_0050CCA0.cpp	0.228	0.354			
+005125E0	342	dec/gx_0050F140_nm.c	0.230	0.230	regalloc		
+00512860	216	dec/gx_0050F140_nm.c	0.237	0.353	regalloc		
+0050BE90	569	dec/vc_0050BE90.cpp	0.239	0.529			
+00513910	326	dec/vc_00513910.cpp	0.280	0.452			

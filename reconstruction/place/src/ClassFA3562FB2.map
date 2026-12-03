@@ -1,0 +1,54 @@
+# COMDATs of src/o1/cGZUIScriptService/ClassFA3562FB2.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cClassFA3562FB@@W3AE_NIPAPAX@Z .text$0094B4A2
+S ?AddRef@cClassFA3562FB@@W3AEIXZ .text$0094B4AA
+S ?Release@cClassFA3562FB@@W3AEIXZ .text$0094B4B2
+S ?QueryInterface@cClassFA3562FB@@W7AE_NIPAPAX@Z .text$0094B4BA
+S ?AddRef@cClassFA3562FB@@W7AEIXZ .text$0094B4C2
+S ?Release@cClassFA3562FB@@W7AEIXZ .text$0094B4CA
+S ?QueryInterface@cClassFA3562FB@@WM@AE_NIPAPAX@Z .text$0094B4D2
+S ?AddRef@cClassFA3562FB@@WM@AEIXZ .text$0094B4DA
+S ?Release@cClassFA3562FB@@WM@AEIXZ .text$0094B4E2
+S ?QueryInterface@cClassFA3562FB@@WBA@AE_NIPAPAX@Z .text$0094B4EA
+S ?AddRef@cClassFA3562FB@@WBA@AEIXZ .text$0094B4F2
+S ?Release@cClassFA3562FB@@WBA@AEIXZ .text$0094B4FA
+S ?QueryInterface@cClassFA3562FB@@WBE@AE_NIPAPAX@Z .text$0094B502
+S ?AddRef@cClassFA3562FB@@WBE@AEIXZ .text$0094B50A
+S ?Release@cClassFA3562FB@@WBE@AEIXZ .text$0094B512
+S ?QueryInterface@cClassFA3562FB@@WBI@AE_NIPAPAX@Z .text$0094B51A
+S ?AddRef@cClassFA3562FB@@WBI@AEIXZ .text$0094B522
+S ?Release@cClassFA3562FB@@WBI@AEIXZ .text$0094B52A
+S ??_EcClassFA3562FB@@WBI@AEPAXI@Z .text$0094B532
+S ??_GcClassFA3562FB@@UAEPAXI@Z .text$0094BBE2
+S ??_C@_06EPMMJFDC@define?$AA@ .rdata$00AAE8B8
+S ??_7cIFA0@@6B@ .rdata$00AD502C
+S ??_7cIFA1@@6B@ .rdata$00AD5058
+S ??_7cIFA2@@6B@ .rdata$00AD506C
+S ??_7cIFA3@@6B@ .rdata$00AD5084
+S ??_7cIFA4@@6B@ .rdata$00AD509C
+S ??_7cClassFA3562FB@@6BcRZUnknown@@@ .rdata$00AD50B8
+S ??_7cClassFA3562FB@@6BcIGZSystemService@@@ .rdata$00AD50D0
+S ??_7cClassFA3562FB@@6BcIFA4@@@ .rdata$00AD5104
+S ??_7cClassFA3562FB@@6BcIFA3@@@ .rdata$00AD5114
+S ??_7cClassFA3562FB@@6BcIFA2@@@ .rdata$00AD512C
+S ??_7cClassFA3562FB@@6BcIFA1@@@ .rdata$00AD5144
+S ??_7cClassFA3562FB@@6BcIFA0@@@ .rdata$00AD5158
+S ??_C@_07EKHDFDMD@comic10?$AA@ .rdata$00AD5184
+S ??_C@_06ECPGDIMA@comic9?$AA@ .rdata$00AD518C
+S ??_C@_06GOHDMKNG@LEGACY?$AA@ .rdata$00AD5194
+S ??_C@_03BALCFKBP@val?$AA@ .rdata$00AD519C
+S ??_C@_09LNDNPJNE@?1children?$AA@ .rdata$00AD51A0
+S ??_C@_08GOINNFB@children?$AA@ .rdata$00AD51AC
+S ??_C@_04ENJHCKAE@_val?$AA@ .rdata$00AD51B8
+S ??_C@_05EOPIHKKF@_name?$AA@ .rdata$00AD51C0
+S ??_C@_07DLIEHEEP@_define?$AA@ .rdata$00AD51C8
+S ??_C@_0L@NOHGAJKM@_?1children?$AA@ .rdata$00AD51D0
+S ??_C@_09ELHEHMEM@_children?$AA@ .rdata$00AD51DC
+S ??_C@_05EBIDGLBD@_null?$AA@ .rdata$00AD51E8
+N ?AddRef@cRZSystemService@@UAEIXZ ?AddRef@cRZSystemService@@UAEIXZ$F
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_04MEMAJGDJ@name?$AA@
+R ??_C@_04CGFJFPFD@none?$AA@

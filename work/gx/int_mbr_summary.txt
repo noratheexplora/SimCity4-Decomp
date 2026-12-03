@@ -1,0 +1,20 @@
+== work/gx/q_mbr_00.txt
+FAIL  mb_00456AAA_m: DIFFERENT (file sizes 7524352 / 7524352)
+FAIL  mb_004766F0_muu: range 00A8A6B8+1 overlaps or leaves its section
+CMP-IDENTICAL
+== work/gx/q_mbr_01.txt
+CMP-IDENTICAL
+== work/gx/q_mbr_02.txt
+CMP-IDENTICAL
+== work/gx/q_mbr_03.txt
+CMP-IDENTICAL
+== work/gx/q_mb_ul.txt
+CMP-IDENTICAL
+== work/gx/q_d239.txt
+CMP-IDENTICAL
+== work/gx/q_d240.txt
+CMP-IDENTICAL
+== work/gx/q_d242.txt
+CMP-IDENTICAL
+== work/gx/q_d234.txt
+CMP-IDENTICAL

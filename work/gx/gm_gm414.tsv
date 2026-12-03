@@ -1,0 +1,20 @@
+0051AB40	49	dec/vc2_0051AB40.cpp	0.122	0.512	regalloc		src/game/_unsorted/GM336_00474D70_M.cpp
+005BB530	88	dec/gm355_005BB530.cpp	0.104	0.522	regalloc		src/game/std/GM363_0063D8B0_M.cpp
+00497780	114	dec/prmb_00497780.c	0.105	0.169	regalloc		src/game/_unsorted/GM323_0057D6B0_M.cpp
+005D8900	114	dec/gx_005D8080_nm.c	0.108	0.364	regalloc		src/game/_unsorted/GM323_0057D6B0_M.cpp
+004B6D90	210	dec/prmb_004B6D90.c	0.103	0.352	regalloc		src/game/std/GM279_00694A50_M.cpp
+004DA850	38	dec/gm101_004DA850.cpp	0.152	0.455	regalloc		src/game/cSC4Helicopter/GM380_005357F0_M.cpp
+007F6B50	66	dec/gm316_007F6B50.cpp	0.172	0.273	regalloc		src/game/cSC4LightingManager/GM331_007D7420_M.cpp
+0069E3A0	70	dec/gx_0069AB40_nm.c	0.154	0.292			src/game/cSC4TutorialRegistry/GM334_004B6100_M.cpp
+0069E3F0	76	dec/gx_0069AB40_nm.c	0.143	0.308			src/game/cSC4TutorialRegistry/GM334_004B6100_M.cpp
+0069E440	79	dec/gx_0069AB40_nm.c	0.160	0.259			src/game/cSC4TutorialRegistry/GM334_004B6100_M.cpp
+007DCD30	83	dec/prmb_007DCD30.cpp	0.148	0.368	regalloc		src/game/cSC4VertexHtConstraintSatisfier/GM366_006600D0_M.cpp
+004B6030	86	dec/gm290_004B6030.cpp	0.133	0.333			src/game/cSC4TutorialRegistry/GM334_004B6100_M.cpp
+005D8800	112	dec/gm305_d.cpp	0.128	0.191	regalloc		src/game/_unsorted/GM375_006AA040_M.cpp
+005EFB20	118	dec/gm332_005EFB20.cpp	0.133	0.233	regalloc		src/game/cSC4NetworkOccupant/GM356_0061C170_M.cpp
+005C27C0	158	dec/gm303_F0125a.cpp	0.143	0.600	regalloc		src/game/cSC4WinSnapshotAlbum/GM399_007B7230_M.cpp
+00690990	160	dec/gm316_00690990.cpp	0.135	0.348	regalloc		src/game/cSC4BudgetSimulator/GM374_00690A30_M.cpp
+0076CE00	162	dec/prmb_0076CE00.cpp	0.145	0.252	regalloc		src/game/std/GM342_00805850_M.cpp
+005C2650	168	dec/gm303_F0125c.cpp	0.158	0.544	regalloc		src/game/cSC4WinSnapshotAlbum/GM399_007B7230_M.cpp
+005C2860	168	dec/gm303_F0125c.cpp	0.158	0.544	regalloc		src/game/cSC4WinSnapshotAlbum/GM399_007B7230_M.cpp
+0063DBB0	186	dec/gm300_0063DBB0.cpp	0.145	0.255	regalloc		src/game/std/GM306_005D31A0_M.cpp

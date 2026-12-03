@@ -1,0 +1,19 @@
+00711460	123	dec/gx_0070CB90_nm.c	0.447	0.574			src/game/_unsorted/GM254_00527110_M.cpp
+007D1C40	168	dec/gx_007D0FD0_nm.c	0.453	0.789			src/game/_unsorted/GM254_00527110_M.cpp
+0058F980	70	dec/d27_58F690_nm.cpp	0.469	0.281	regalloc	F0073	src/game/cSC4LandfillZone/GM129_006BA120_M.cpp
+006B5730	78	dec/gx_006B51C0_nm.c	0.642	0.726		F0073	
+00515D50	65	dec/d26_00515100_nm.cpp	0.467	0.778			src/game/_unsorted/GM90_005DA2E0_M.cpp
+00704850	96	dec/d28_00704850_nm.cpp	0.463	0.585			src/game/_unsorted/GM316_006B3C70_M.cpp
+005395F0	109	dec/gx_005348C0_nm.c	0.459	0.689			src/game/cS3DVector4/GM197_007507A0_M.cpp
+004FA4C0	129	dec/vc_004FA4C0.cpp	0.441	0.651			src/game/cSC4AudioSoundManager/GM323_004F9D20_M.cpp
+00620500	187	dec/prmb_00620500.cpp	0.429	0.619	regalloc		src/game/cSC4LandfillZone/GM175_006BA3C0_M.cpp
+0061E1A9	335	dec/gx_0061B510_nm.c	0.439	0.409	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+007AAB10	146	dec/vc_007AAB10.cpp	0.510	0.510			src/game/cSC4AudioEventHandler/PRM_004EF010_M.cpp
+006C71C0	186	dec/gx_006C5F20_nm.c	0.504	0.736	regalloc		src/game/std/GM259_005305B0_M.cpp
+007E3550	117	dec/gx_007E02E0_nm.c	0.531	0.719		F0599	src/game/cSC4WinLotConfigurationEditor/GM327_004838C0_M.cpp
+007E35D0	117	dec/gx_007E02E0_nm.c	0.531	0.719		F0599	src/game/cSC4WinLotConfigurationEditor/GM327_004838C0_M.cpp
+0045EEF0	82	dec/d26_0045DD10_nm.cpp	0.609	0.826			src/game/cSC4AutomataManager/M26_00505040.cpp
+006956A0	88	dec/vc_006956A0.cpp	0.633	0.700	regalloc		src/game/cSC4ViewInputControlQuery/GM129_004CC1D0_M.cpp
+0044BF10	127	dec/gx_00448130_nm.c	0.631	0.534			src/game/cSC4EffectsCollection/GM176_00588A70_M.cpp
+00869B10	51	dec/gxr2_00868860_nm.c	0.680	0.520			src/game/_unsorted/GM99_00800650_M.cpp
+0040E4D0	753	dec/vc2_0040E4D0.cpp	0.873	0.836			src/game/_unsorted/GM263_006A7D80_M.cpp

@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC43DRender/GM1707_007C3230_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00ABAA28
+L __real@4b400000

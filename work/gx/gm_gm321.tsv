@@ -1,0 +1,20 @@
+0077A030	68	dec/vc_0077A030.cpp	0.125	0.156	regalloc		src/game/cSC4SubBudgetWindow/GM249_0077AC60_M.cpp
+006221F0	74	dec/prmb_006221F0.c	0.111	0.556	regalloc		src/game/_unsorted/GM42_00587920_M.cpp
+00430C60	87	dec/vc_00430C60.cpp	0.111	0.185	regalloc		src/o1/cGZCommandServer/Reg92_j.cpp
+0046D5E0	99	dec/vc_0046D5E0.cpp	0.123	0.205	regalloc		src/game/std/GM270_00680CC0_M.cpp
+0041DF90	102	dec/prmb_0041DF90.cpp	0.120	0.243	regalloc		src/o1/cGZWinSpinner/GZWinSpinner.cpp
+0057FF60	114	dec/prmb_0057FF60.c	0.105	0.351	regalloc		src/game/cSC43DPlaceableObject/GXM_005EB900.c
+0063D760	117	dec/prmb_0063D760.cpp	0.102	0.320	regalloc		src/game/cSC4TrafficSimulator/GM253_00718930_M.cpp
+00736640	120	dec/prmb_00736640.cpp	0.104	0.508	regalloc		src/game/cSTEOverlayManager/GM104_00736580_M.cpp
+00573230	121	dec/prmb_00573230.c	0.113	0.347	regalloc		src/game/gnu_cxx/GM126_0081AC20_M.cpp
+0063D3E0	123	dec/prmb_0063D3E0.cpp	0.103	0.172	regalloc		src/game/cSC4NetworkTypeInfo/GM219_0063FAF0_M.cpp
+005D9AA0	125	dec/prmb_005D9AA0.c	0.103	0.429	regalloc	F0437	src/game/_unsorted/GM151_005FFEE0_M.cpp
+00677B10	128	dec/gx_00676F00_nm.c	0.104	0.333	regalloc		src/game/nSCRes/GM210_00676170_M.cpp
+00829F70	128	dec/gx_008271C0_nm.c	0.121	0.297	regalloc		src/game/cSC4LandfillZone/GM129_006BA120_M.cpp
+005B08A0	134	dec/prmb_005B08A0.cpp	0.104	0.167	regalloc		src/game/_unsorted/PRM_005E1020_M.cpp
+00693DF0	136	dec/prmb_00693DF0.cpp	0.107	0.268	regalloc	F0530	src/game/_unsorted/GM188_004789F0_M.cpp
+00638680	143	dec/vc_00638680.cpp	0.111	0.222	regalloc		src/game/cSC4TutorialSystem/GM118_0043F260_M.cpp
+0047AA50	145	dec/prmb_0047AA50.c	0.117	0.261	regalloc		src/game/cSC4WinLoadHeightField/GM223_0079D740_M.cpp
+00432860	155	dec/prmb_00432860.c	0.118	0.354	regalloc		src/o1/cSndSystem/SndSystem.cpp
+005F1C50	162	dec/vc_005F1C50.cpp	0.125	0.275	regalloc		src/game/cGZLuaScriptServer/LuaDebugService11.cpp
+00473D40	165	dec/vc_00473D40.cpp	0.108	0.365	regalloc		src/game/cSC4ModelMaker/GM230_00495360_M.cpp

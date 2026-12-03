@@ -1,0 +1,28 @@
+# COMDATs of src/o1/cGZPropertyArrayFloat32/GZPropertyArray.cpp placed at their original addresses (tools/check.py)
+S ??_GcGZPropertyArray@@UAEPAXI@Z .text$0097F9BA
+S ??_GcGZPropertyArrayUint8@@UAEPAXI@Z .text$00980327
+S ??_GcGZPropertyArrayUint16@@UAEPAXI@Z .text$00980364
+S ??_GcGZPropertyArrayUint32@@UAEPAXI@Z .text$009803A1
+S ??_GcGZPropertyArraySint32@@UAEPAXI@Z .text$009803BD
+S ??_GcGZPropertyArraySint64@@UAEPAXI@Z .text$009803FA
+S ??_GcGZPropertyArrayFloat32@@UAEPAXI@Z .text$00980437
+S ??_GcGZPropertyArrayKey@@UAEPAXI@Z .text$00980474
+S ??_GcGZPropertyArrayString@@UAEPAXI@Z .text$009804B1
+S ??_GcGZPropertyArraySint8@@UAEPAXI@Z .text$00980504
+S ??_GcGZPropertyArraySint16@@UAEPAXI@Z .text$00980541
+S ??_GcGZPropertyArrayUint64@@UAEPAXI@Z .text$0098057E
+S ??_GcGZPropertyArrayFloat64@@UAEPAXI@Z .text$009805BB
+S ??_7cGZPropertyArray@@6B@ .rdata$00AD9B70
+S ??_7cGZPropertyArrayUint8@@6B@ .rdata$00AD9BC8
+S ??_7cGZPropertyArrayUint16@@6B@ .rdata$00AD9C20
+S ??_7cGZPropertyArrayUint32@@6B@ .rdata$00AD9C78
+S ??_7cGZPropertyArraySint32@@6B@ .rdata$00AD9CD0
+S ??_7cGZPropertyArraySint64@@6B@ .rdata$00AD9D28
+S ??_7cGZPropertyArrayFloat32@@6B@ .rdata$00AD9D80
+S ??_7cGZPropertyArrayKey@@6B@ .rdata$00AD9DD8
+S ??_7cGZPropertyArrayString@@6B@ .rdata$00AD9E30
+S ??_7cGZPropertyArraySint8@@6B@ .rdata$00AD9E88
+S ??_7cGZPropertyArraySint16@@6B@ .rdata$00AD9EE0
+S ??_7cGZPropertyArrayUint64@@6B@ .rdata$00AD9F38
+S ??_7cGZPropertyArrayFloat64@@6B@ .rdata$00AD9F90
+R ??_H@YGXPAXIHP6EPAX0@Z@Z

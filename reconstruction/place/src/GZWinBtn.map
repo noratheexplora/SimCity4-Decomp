@@ -1,0 +1,18 @@
+# COMDATs of src/o1/cGZWinBtn/GZWinBtn.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinBtn@@W3AE_NIPAPAX@Z .text$009B1D78
+S ?GetID@cGZWinBtn@@W3BEIXZ .text$009B1D80
+S ?SetID@cGZWinBtn@@W3AEXI@Z .text$009B1D88
+S ?GetCaption@cGZWinBtn@@W3BEPAVcIGZString@@XZ .text$009B1D90
+S ??_EcGZWinBtn@@W3AEPAXI@Z .text$009B1D98
+S ?SetCaption@cGZWinBtn@@W3AEAAVcIGZString@@ABV2@@Z .text$009B1DA0
+S ??_GcGZWinBtn@@UAEPAXI@Z .text$009B1E2E
+S ??_7cIGZWinBtn@@6B@ .rdata$00ADDA20
+S ??_7cGZWinBtn@@6BcGZWin@@@ .rdata$00ADDAF0
+S ??_7cGZWinBtn@@6BcIGZWinBtn@@@ .rdata$00ADDD50
+R ??0cIGZUnknown@@QAE@XZ
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?AddRef@cGZWinBtn@@W3AEIXZ
+R ?Release@cGZWinBtn@@W3AEIXZ
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@II@Z

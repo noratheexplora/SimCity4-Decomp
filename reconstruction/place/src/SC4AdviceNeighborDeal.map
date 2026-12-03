@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4AdviceNeghborDeal/SC4AdviceNeighborDeal.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cSC4AdviceNeghborDeal@@W3AE_NIPAPAX@Z .text$00420DA0
+S ??_EcSC4AdviceNeghborDeal@@W3AEPAXI@Z .text$00420DB0
+S ?QueryInterface@cSC4AdviceNeghborDeal@@WM@AE_NIPAPAX@Z .text$00420DC0
+S ??_GcSC4AdviceNeghborDeal@@UAEPAXI@Z .text$00420EA0
+S ??_7cSC4AdviceNeghborDeal@@6BcIGZSerializable@@@ .rdata$00A83BB4
+S ??_7cSC4AdviceNeghborDeal@@6BcRZUnknown@@@ .rdata$00A83BCC
+S ??_7cSC4AdviceNeghborDeal@@6BcISC4Advice@@@ .rdata$00A83BE8
+R ?AddRef@cSC4Advice@@UAEIXZ
+R ?Release@cSC4Advice@@UAEIXZ
+R ?AddRef@cSC4Advice@@W3AEIXZ
+R ?Release@cSC4Advice@@W3AEIXZ
+R ?AddRef@cSC4Advice@@WM@AEIXZ
+R ?Release@cSC4Advice@@WM@AEIXZ

@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZDBSegmentPackedFile/F196_f119.cpp placed at their original addresses (tools/check.py)
+N ?Read@cRZFile@@UAE_NPAXI@Z ?Read@cRZFile@@UAE_NPAXI@Z$F
+N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
+N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F

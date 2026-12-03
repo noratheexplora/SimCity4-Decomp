@@ -1,0 +1,28 @@
+# COMDATs of src/game/_unsorted/LuaParserStatics.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0O@BHLEKGEF@?$GA?$CFs?8?5expected?$AA@ .rdata$00ACBABC
+S ??_C@_0CJ@LBNCBJHF@?$GA?$CFs?8?5expected?5?$CIto?5close?5?$GA?$CFs?8?5at?5@ .rdata$00ACBACC
+S ??_C@_0BA@JPNMEOII@?$DMname?$DO?5expected?$AA@ .rdata$00ACBAF8
+S ??_C@_0BA@EIDMAHJI@local?5variables?$AA@ .rdata$00ACBB08
+S ??_C@_08JKPCMKJ@upvalues?$AA@ .rdata$00ACBB18
+S ??_C@_0L@HHPOFMCB@parameters?$AA@ .rdata$00ACBB24
+S ??_C@_0BH@IAOKECIM@items?5in?5a?5constructor?$AA@ .rdata$00ACBB48
+S ??_C@_0BJ@JGHMPHBJ@?$DMname?$DO?5or?5?$GA?4?4?4?8?5expected?$AA@ .rdata$00ACBB60
+S ??_C@_04PJDNGLKJ@self?$AA@ .rdata$00ACBB7C
+S ??_C@_0DB@LGGKFLCP@ambiguous?5syntax?5?$CIfunction?5call?5@ .rdata$00ACBB84
+S ??_C@_0BM@HEIHHEKF@function?5arguments?5expected?$AA@ .rdata$00ACBBB8
+S ??_C@_0BC@KBCKKGAJ@unexpected?5symbol?$AA@ .rdata$00ACBBD4
+S ??_C@_0BH@EPLHAPOA@too?5many?5syntax?5levels?$AA@ .rdata$00ACBBE8
+S ??_C@_0N@MNJHOOI@syntax?5error?$AA@ .rdata$00ACBC00
+S ??_C@_0BO@IEICNJMN@?$GAwhile?8?5condition?5too?5complex?$AA@ .rdata$00ACBC10
+S ??_C@_0L@ELGHHMFI@?$CIfor?5step?$CJ?$AA@ .rdata$00ACBC30
+S ??_C@_0M@HGGGDCAE@?$CIfor?5limit?$CJ?$AA@ .rdata$00ACBC3C
+S ??_C@_0M@CCNPGEGC@?$CIfor?5state?$CJ?$AA@ .rdata$00ACBC48
+S ??_C@_0BA@IJIMMPHF@?$CIfor?5generator?$CJ?$AA@ .rdata$00ACBC54
+S ??_C@_0BF@EJFBMCLB@?$GA?$DN?8?5or?5?$GAin?8?5expected?$AA@ .rdata$00ACBC64
+S ??_C@_0BB@DBFONGCK@no?5loop?5to?5break?$AA@ .rdata$00ACBC7C
+S ??_C@_0P@NKPPCNBC@?$DMeof?$DO?5expected?$AA@ .rdata$00ACBC90
+R _priority
+R ??_C@_00CNPNBAHC@?$AA@
+R ??_C@_03CAOIPBNL@arg?$AA@
+R ??_C@_0BI@DGLMJHJB@constant?5table?5overflow?$AA@
+R __real@3ff0000000000000

@@ -1,0 +1,16 @@
+00818ED0	0	IMPROVED	5	3	type_local	pushpop:2,const:2,stack:1
+00427410	0	SAME	6	6		other:1,regcopy:1
+00427440	0	SAME	6	6		other:1,regcopy:1
+005CC3E0	0	SAME	5	5		regcopy:1
+00821400	0	SAME	3	3		regcopy:1
+005BB390	0	SAME	2	2		branch:2
+006620A0	0	MATCH	2	0	wrap	order:1
+00695F10	0	SAME	11	11		stack:1
+0041DA00	0	SAME	4	4		order:1
+0079B750	0	MATCH	2	0	rel_helper,swap,swap	order:1
+005E9220	0	SAME	4	4		order:1
+00793ED0	0	SAME	6	6		other:3,stack:1,call:1,const:1
+00797BC0	0	SAME	6	6		other:3,stack:1,call:1,const:1
+00602F10	0	SAME	2	2		order:1
+00793FF0	0	SAME	4	4		regcopy:1,stack:1
+00818ED0	1	SAME	3	3		stack:1

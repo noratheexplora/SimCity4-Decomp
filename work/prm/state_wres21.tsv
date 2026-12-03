@@ -1,0 +1,6 @@
+00503030	0	IMPROVED	277	244	inline_local_n,arg_temp,fabs_cast,flit,swap,inline_local_n	float:50,other:17,stack:12,offset:4,branch:3,pushpop:2,call:1,const:1,regcopy:1
+0053BBA0	0	IMPROVED	309	291	swap,swap,swap	other:47,float:34,stack:22,offset:13,pushpop:8,branch:3,call:2,const:2
+00812390	0	IMPROVED	62	44	local_copy,swap,swap,swap,inline_temp,swap,inplace_update	const:3,offset:1
+00812390	1	SAME	44	44		const:3,stack:2,offset:2,other:1
+00503030	1	IMPROVED	244	242	ret_type,ptr_store,swap,swap,swap	float:46,other:17,stack:7,offset:4,branch:3,pushpop:2,call:1,const:1,regcopy:1
+0053BBA0	1	SAME	291	291		other:38,float:34,stack:22,offset:12,pushpop:4,call:2,const:2,branch:1

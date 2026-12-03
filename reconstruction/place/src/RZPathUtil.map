@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cRZFile/RZPathUtil.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BE@HIJKCDNA@GetDiskFreeSpaceExW?$AA@ .rdata$00ACEEE4
+S ??_C@_0N@DAENKDLF@GetTempPathW?$AA@ .rdata$00ACEEF8
+S ??_C@_0BB@PPFKPLJJ@GetLongPathNameW?$AA@ .rdata$00ACEF08
+S ??_C@_0BD@NPHOKPBO@SetFileAttributesW?$AA@ .rdata$00ACEF1C
+S ??_C@_0BD@CFFEJJPG@GetFileAttributesW?$AA@ .rdata$00ACEF30
+S ??_C@_0M@DNECCFPG@DeleteFileW?$AA@ .rdata$00ACEF44
+S ??_C@_0P@ENHAKBMH@FindFirstFileW?$AA@ .rdata$00ACEF50
+S ??_C@_0M@NIIDHDHA@MoveFileExW?$AA@ .rdata$00ACEF60
+S ??_C@_09LILHBHJJ@CopyFileW?$AA@ .rdata$00ACEF6C
+S ??_C@_0M@GPOOGHPH@CreateFileW?$AA@ .rdata$00ACEF78
+S ??_C@_0BE@GEACJGAH@GetDiskFreeSpaceExA?$AA@ .rdata$00ACEF84
+S ??_C@_0BB@ODMCEOEO@GetLongPathNameA?$AA@ .rdata$00ACEF98
+S ??_C@_0N@MDJJJHMB@kernel32?4dll?$AA@ .rdata$00ACEFAC
+S ??_C@_02DIKICOBM@?1?4?$AA@ .rdata$00ACEFBC
+S ??_C@_02GOBPPIBF@?2?4?$AA@ .rdata$00ACEFC0

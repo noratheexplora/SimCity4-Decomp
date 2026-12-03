@@ -1,0 +1,100 @@
+005E8F70	draft	old	IMPROVED	19	16	609	419	cond_form,swap	
+00603520	prmb	old	SAME	9	9	609	242		
+005E8F70	draft	new	IMPROVED	19	16	641	409	small_type,param_add,term,ident,small_type	
+00603520	prmb	new	SAME	9	9	673	512		
+0076BDF0	draft	old	IMPROVED	41	23	545	455	local_copy,local_copy,local_copy,ret_type,decl_form,swap	
+0076BDF0	draft	new	IMPROVED	41	29	609	536	ident,ident	
+004DB020	other	old	SAME	6	6	609	287		
+004DB020	other	new	SAME	6	6	577	510		
+0086B2D0	prmb	old	SAME	9	9	609	391		
+00576280	prmb	old	SAME	14	14	577	344		
+0086B2D0	prmb	new	SAME	9	9	577	499		
+00576280	prmb	new	SAME	14	14	641	401		
+00683640	prmb	new	SAME	3	3	705	363		
+00683640	prmb	old	SAME	3	3	673	452		
+00864EC0	other	old	SAME	3	3	769	475		
+00864EC0	other	new	SAME	3	3	705	589		
+006C04A0	prmb	old	SAME	5	5	705	532		
+006C04A0	prmb	new	IMPROVED	5	2	641	546	conv,cast	
+00679E50	draft	new	IMPROVED	53	11	673	396	small_type,decl_move,decl_move,cast,vol_read	
+00679E50	draft	old	IMPROVED	53	41	737	394	local_copy	
+0082C2D0	prmb	new	ZERO	4	0	33	29	float,extern_lit	
+0082C2D0	prmb	old	SAME	4	4	705	427		
+007AB520	other	old	SAME	7	7	609	373		
+007AB520	other	new	SAME	7	7	673	487		
+006E2E70	other	old	SAME	6	6	929	455		
+006E2E70	other	new	SAME	6	6	895	727		
+0057EE40	draft	old	IMPROVED	62	13	609	420	local_copy,swap	
+0057EE40	draft	new	IMPROVED	62	7	641	413	small_type,sub_temp,sub_temp,ident	
+0044AA00	prmb	old	SAME	4	4	673	441		
+0044AA00	prmb	new	IMPROVED	4	2	801	494	shared_exit,ident	
+0057AD90	other	old	IMPROVED	19	17	673	510	swap,field_type,swap	
+0057AD90	other	new	SAME	19	19	673	500		
+00419490	gx	old	SAME	10	10	449	275		
+00419490	gx	new	SAME	10	10	481	341		
+005979B0	draft	old	IMPROVED	58	54	577	350	local_copy,arg_temp,type_local,arg_temp	
+005979B0	draft	new	IMPROVED	58	46	641	440	conv,conv	
+005E1400	other	old	SAME	2	2	417	317		
+005E1400	other	new	IMPROVED	2	1	417	346	conv,param_add	
+00581400	other	old	SAME	5	5	673	425		
+00581400	other	new	SAME	5	5	737	710		
+005985C0	other	old	SAME	13	13	641	430		
+005985C0	other	new	IMPROVED	13	11	641	549	conv,cast	
+005775E0	draft	old	IMPROVED	18	6	513	434	local_copy	
+005775E0	draft	new	IMPROVED	18	15	577	413	ident	
+00649290	other	old	SAME	6	6	865	573		
+00649290	other	new	SAME	6	6	833	733		
+0057D9A0	gx	old	SAME	4	4	673	304		
+0057D9A0	gx	new	SAME	4	4	545	446		
+00557080	other	old	SAME	2	2	737	536		
+00557080	other	new	SAME	2	2	705	542		
+007DE960	gx	old	SAME	15	15	705	325		
+007DE960	gx	new	IMPROVED	15	14	737	451	ident,conv	
+004DCE50	gx	old	SAME	7	7	641	330		
+004DCE50	gx	new	SAME	7	7	609	514		
+006070C0	gx	old	SAME	4	4	833	483		
+006070C0	gx	new	IMPROVED	4	3	705	532	commute2,conv	
+004C92A0	draft	old	SAME	23	23	737	697		
+004C92A0	draft	new	IMPROVED	23	17	801	463	param_type,conv	
+006149B0	draft	old	SAME	13	13	737	439		
+00822D50	draft	old	IMPROVED	26	25	641	443	local_copy	
+006149B0	draft	new	IMPROVED	13	9	673	649	conv,ident,ident	
+00822D50	draft	new	IMPROVED	26	16	705	440	ident	
+0049DFB0	draft	old	SAME	22	22	897	388		
+0049DFB0	draft	new	IMPROVED	22	21	833	655	small_type	
+00669C50	gx	old	SAME	5	5	673	313		
+0045F910	gx	old	SAME	1	1	641	274		
+00669C50	gx	new	SAME	5	5	577	542		
+0045F910	gx	new	SAME	1	1	641	571		
+006167D0	prmb	old	SAME	7	7	641	436		
+006167D0	prmb	new	IMPROVED	7	6	673	410	conv	
+005CE3AD	gx	old	SAME	5	5	502	465		
+005CE3AD	gx	new	SAME	5	5	808	779		
+00544580	prmb	old	SAME	11	11	769	442		
+00544580	prmb	new	SAME	11	11	705	635		
+00603000	gx	new	IMPROVED	8	4	673	533	ident	
+00603000	gx	old	SAME	8	8	801	344		
+0045F8C0	gx	old	SAME	1	1	705	295		
+004980A0	prmb	old	SAME	9	9	833	408		
+0045F8C0	gx	new	SAME	1	1	673	602		
+004980A0	prmb	new	SAME	9	9	705	520		
+00795100	prmb	old	SAME	7	7	577	425		
+00795100	prmb	new	SAME	7	7	577	504		
+00660C30	prmb	old	SAME	3	3	609	487		
+00660C30	prmb	new	IMPROVED	3	2	673	510	conv	
+007B3560	prmb	old	SAME	5	5	769	422		
+007B3560	prmb	new	SAME	5	5	719	668		
+0071CD90	prmb	old	SAME	43	43	705	371		
+0071CD90	prmb	new	IMPROVED	43	31	609	502	guard_swap,vol_read,init	
+004702B0	prmb	old	SAME	5	5	769	523		
+004702B0	prmb	new	SAME	5	5	833	618		
+004E1920	prmb	old	SAME	11	11	577	413		
+004E1920	prmb	new	SAME	11	11	568	531		
+004851B0	prmb	old	SAME	4	4	641	423		
+004851B0	prmb	new	SAME	4	4	641	500		
+0078CCE0	prmb	old	SAME	1	1	737	511		
+0078CCE0	prmb	new	SAME	1	1	769	544		
+00682330	prmb	old	SAME	9	9	641	299		
+00682330	prmb	new	IMPROVED	9	8	577	460	conv,ident	
+006DFC70	prmb	old	SAME	10	10	705	528		
+006DFC70	prmb	new	SAME	10	10	705	491		

@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZGraph/GZWinPie.cpp placed at their original addresses (tools/check.py)
+S __real@00000000 .rdata$00A81054
+S __real@3f000000 .rdata$00A84D2C
+S __real@3e000000 .rdata$00A867A8
+S __real@42b40000 .rdata$00A873A4
+S __real@3f8e38e4 .rdata$00ADDE38

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4WaterPathFinder/PRM_00725170_MU.cpp placed at their original addresses (tools/check.py)
+S __real@42200000 .rdata$00AB34F0
+S __real@3e4ccccd .rdata$00AB34F4
+L __real@3e4ccccd
+S __real@3dcccccd .data$00B0D490
+L __real@3dcccccd
+R __real@3f800000

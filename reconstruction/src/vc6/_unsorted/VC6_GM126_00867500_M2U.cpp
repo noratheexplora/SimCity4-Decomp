@@ -1,0 +1,25 @@
+// flags: vc6 /Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl
+struct G126A_00867500_00867500 { int w[0x26]; };
+struct G126O_00867500_00867500 { char p0[8]; short s8; char p1[0x12]; char b1c; char p2[0x0f]; char b2c; char p3[0x6b]; };
+struct G126B_00867500_00867500 { int w[0x34]; };
+extern int DAT_00b508dc_00867500;
+extern int DAT_00b508e0_00867500;
+extern G126O_00867500_00867500 DAT_00b50930_00867500;
+extern G126A_00867500_00867500 DAT_00b509e0_00867500;
+extern G126B_00867500_00867500 DAT_00b50910_00867500;
+int G126F_008683b0_00867500();
+#pragma code_seg(".text$00867500")
+int G126Fn_00867500_00867500(G126B_00867500_00867500 *out)
+{
+    if (!DAT_00b508dc_00867500) {
+        DAT_00b508e0_00867500 = G126F_008683b0_00867500();
+        DAT_00b50930_00867500.s8 = 0x10;
+        DAT_00b50930_00867500.b2c = 0x5a;
+        DAT_00b50930_00867500.b1c = 1;
+        DAT_00b508dc_00867500 = 1;
+        DAT_00b509e0_00867500 = *(G126A_00867500_00867500 *)&DAT_00b50930_00867500;
+    }
+    *out = DAT_00b50910_00867500;
+    return DAT_00b508e0_00867500;
+}
+#pragma code_seg()

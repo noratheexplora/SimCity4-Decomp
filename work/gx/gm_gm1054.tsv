@@ -1,0 +1,20 @@
+0080E760	165	dec/vc4_0080E760.cpp	0.207	0.405	regalloc		
+00431430	182	dec/vc_00431430.cpp	0.207	0.487	regalloc		
+0080FB60	199	dec/prmb_0080FB60.c	0.207	0.471	regalloc		
+00679530	227	dec/vc2_00679530.cpp	0.207	0.346	regalloc		
+006BA5C0	239	dec/prms_006BA5C0.cpp	0.207	0.511			
+0053E550	250	dec/prms_0053E550.cpp	0.207	0.443			
+00497180	158	dec/prms_00497180.c	0.208	0.485	usercall,regalloc		
+00596AB0	187	dec/prms_00596AB0.cpp	0.208	0.604	regalloc		
+006683B0	195	dec/vc2_006683B0.cpp	0.208	0.624	regalloc		
+00576490	225	dec/prms_00576490.cpp	0.208	0.438			
+004B4CF0	238	dec/prmb_004B4CF0.c	0.208	0.541	regalloc		
+005F5D80	146	dec/prms_005F5D80.c	0.209	0.363			
+0061B750	146	dec/prms_0061B750.cpp	0.209	0.488			
+005EB850	150	dec/gx_005E9CA0_nm.c	0.211	0.333	regalloc		
+005DDDC0	244	dec/prms_005DDDC0.cpp	0.211	0.431	regalloc		
+0054CD90	148	dec/ff1_00548BD0.c	0.212	0.303	regalloc		
+00595D40	173	dec/prms_00595D40.cpp	0.212	0.359	regalloc		
+0058F5A0	231	dec/vc4_0058F5A0.cpp	0.212	0.723			
+00504AF0	234	dec/prms_00504AF0.cpp	0.212	0.425			
+005A16B0	238	dec/ff1_005A16B0.cpp	0.212	0.438	regalloc		

@@ -1,0 +1,20 @@
+00608EC0	88	dec/gm268_00608EC0.cpp	0.221	0.325	regalloc		src/game/std/GM268_0048C290_M.cpp
+004C8290	93	dec/prmb_004C8290.cpp	0.214	0.286	regalloc		src/game/cSC4ViewInputControlQuery/GM100_004C75A0_M.cpp
+00466530	94	dec/vc4_00466530.cpp	0.200	0.397			src/game/cSC4HoverQueriableOccupantFilter/GM148_004C37B0_M.cpp
+007409B0	98	dec/gm151_007409B0.cpp	0.215	0.632			src/game/cSTETerrain/GM139_00744D60_M.cpp
+00581F80	101	dec/prmb_00581F80.cpp	0.191	0.391	regalloc		src/game/cS3DModelProcessor/GM130_00803060_M.cpp
+006F28F0	119	dec/prmb_006F28F0.cpp	0.180	0.320	regalloc		src/game/_unsorted/GM171_00809690_M.cpp
+005F9560	122	dec/gxr_005F8F20_nm.c	0.189	0.733	regalloc		src/game/_unsorted/GM144_005F9510_M.cpp
+006AFD10	133	dec/vc_006AFD10.cpp	0.191	0.681			src/game/cSC4ViewInputControlSignTool/GM137_004D7CC0_M.cpp
+005EA550	184	dec/vc_005EA550.cpp	0.222	0.556			src/game/_unsorted/GM224_005EA490_M.cpp
+005DB280	207	dec/vc4_005DB280.cpp	0.211	0.422	regalloc		src/game/_unsorted/GM159_005DA320_M.cpp
+006F2A90	208	dec/prmb_006F2A90.c	0.190	0.500	regalloc		src/game/std/GM329_0053FF10_M.cpp
+007B51D0	304	dec/vc4_007B51D0.cpp	0.179	0.661	regalloc	F0402	src/game/std/GM278_00733450_M.cpp
+004461C0	65	dec/d26_00443BD0_nm.cpp	0.227	0.273			src/game/_unsorted/M26_0043FD50.cpp
+007AA8E0	49	dec/d28_007AA4F0_nm.cpp	0.312	0.375			src/game/_unsorted/M26_0043FD50.cpp
+006A5F80	235	dec/vc_006A5F80.cpp	0.229	0.564			src/game/_unsorted/GM167_004A9970_M.cpp
+004A9890	214	dec/vc4_004A9890.cpp	0.398	0.705			src/game/_unsorted/GM167_004A9970_M.cpp
+006204B0	73	dec/d27_0061E860_nm.cpp	0.258	0.710	regalloc		src/o1/std/F155_mapv.cpp
+005A2770	36	dec/d27_5A2770_nm.cpp	0.556	0.600			src/o1/std/F155_mapv.cpp
+0070DFF0	88	dec/vc_0070DFF0.cpp	0.258	0.355	regalloc	F0552	src/game/_unsorted/GM139_0070DF90_M.cpp
+0070E050	88	dec/gm119_0070E050.cpp	0.258	0.258	regalloc	F0552	src/game/_unsorted/GM139_0070DF90_M.cpp

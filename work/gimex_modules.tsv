@@ -1,0 +1,70 @@
+start	end	placed	modules	library	flags
+00A05400	00A12160	no	cmn\maddec.cpp cmn\madidct.cpp cmn\maddeca.cpp cmn\gopenlib.cpp cmn\jp2write.cpp cmn\jp2read.cpp cmn\gifwrite.cpp cmn\gifread.cpp cmn\tgawrite.cpp cmn\tgaread.cpp cmn\bmpwrite.cpp cmn\bmpread.cpp png\pngwrite.c png\pngread.c cmn\ijlwrite.cpp cmn\ijlread.cpp jpeg\jpgwrite.c jpeg\jpgread.c cmn\fshwrite.cpp cmn\fshread.cpp	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A12160	00A123F0	yes	png\png.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A123F0	00A12640	yes	png\pngerror.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A12640	00A13AB0	yes	png\pnglwrite.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A13AB0	00A13BD0	yes	png\pngwio.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A13BD0	00A14300	yes	png\pngset.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A14300	00A14BE0	yes	png\pngtrans.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A14BE0	00A15C30	yes	png\pnglread.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A15C30	00A15D00	yes	png\pngrio.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A15D00	00A15DF0	yes	png\pngget.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A15DF0	00A1BD40	yes	png\pngrtran.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1BD40	00A1BF10	yes	jpeg\jerror.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1BF10	00A1C200	yes	jpeg\jcapimin.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1C200	00A1C300	no	jpeg\jcapimin.c jpeg\jdatadst.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1C300	00A1CAF0	yes	jpeg\jcparam.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1CAF0	00A1CC30	yes	jpeg\jcapistd.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1CC30	00A1D130	yes	jpeg\jdapimin.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1D130	00A1D290	no	jpeg\jdapimin.c jpeg\jdatasrc.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1D290	00A1D500	yes	jpeg\jdapistd.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A1D500	00A2DFB0	no	jpeg\jdapistd.c cmn\shpwrite.cpp cmn\shpread.cpp cmn\shpcmn.cpp	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A2DFB0	00A2E170	yes	png\pngmem.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A2E170	00A2E270	yes	png\crc32.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A2E270	00A31670	yes	png\pngwutil.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A31670	00A320C0	yes	png\pngwtran.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A320C0	00A33690	yes	png\deflate.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A33690	00A33D30	yes	png\inflate.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A33D30	00A37280	yes	png\pngrutil.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A37280	00A37310	yes	jpeg\jcomapi.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A37310	00A38090	yes	jpeg\jmemmgr.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A38090	00A38A70	yes	jpeg\jcmarker.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A38A70	00A44D90	yes	png\trees.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A44D90	00A45E20	yes	png\infblock.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A45E20	00A45F80	yes	jpeg\jmemansi.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A45F80	00A45F90	no	jpeg\jmemansi.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A45F90	00A46040	yes	jpeg\jutils.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A46040	00A46D80	yes	jpeg\jcmaster.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A46D80	00A477A0	yes	jpeg\jcdctmgr.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A477A0	00A48790	yes	jpeg\jchuff.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A48790	00A49140	yes	jpeg\jccoefct.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A49140	00A492F0	yes	jpeg\jcmainct.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A492F0	00A4A060	yes	jpeg\jcphuff.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4A060	00A4A960	yes	jpeg\jccolor.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4A960	00A4B520	yes	jpeg\jcsample.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4B520	00A4BBF0	yes	jpeg\jcprepct.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4BBF0	00A4DC40	yes	jpeg\jquant2.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4DC40	00A4E2C0	yes	jpeg\jdcolor.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4E2C0	00A4EB40	yes	jpeg\jdsample.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4EB40	00A4EE50	yes	jpeg\jdpostct.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4EE50	00A4F2C0	yes	jpeg\jddctmgr.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A4F2C0	00A50040	yes	jpeg\jdhuff.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A50040	00A513C0	yes	jpeg\jdcoefct.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A513C0	00A51D20	yes	jpeg\jdmainct.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A51D20	00A52F60	yes	jpeg\jquant1.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A52F60	00A53560	yes	jpeg\jdmerge.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A53560	00A54600	yes	jpeg\jdphuff.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A54600	00A55150	yes	png\infcodes.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A55150	00A552B0	yes	png\infutil.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A552B0	00A55D00	yes	png\inftrees.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A55D00	00A55EF0	yes	jpeg\jfdctfst.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A55EF0	00A560F0	yes	jpeg\jfdctflt.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A560F0	00A563F0	yes	jpeg\jfdctint.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A563F0	00A56AC0	yes	jpeg\jidctred.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A56AC0	00A56FE0	yes	jpeg\jidctfst.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A56FE0	00A57770	yes	jpeg\jidctflt.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A57770	00A57DF0	yes	jpeg\jidctint.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A57DF0	00A58430	yes	png\inffast.c	gimex	-Qvc6 -W3 -WX -GB -GF -MT -O2 -DWIN32_LEAN_AND_MEAN -DPC -DGIMEXLOAT
+00A58430	00A58A30	yes	vecmem.c	libircmt	-I../ -Zl -Zp8 -DVX -DWMT
+00A58A30	00A58BB0	yes	cpu_disp.c	libircmt	-I../ -Zl -Zp8 -DVX -DWMT
+00A58BB0	00A62000	no	cpu_disp.c cmn\dxtdecode.cpp cmn\refdecode.cpp cmn\refencode.cpp cmn\dxtencode.cpp cmn\s3tcencode.cpp	codex,libircmt	-I../ -Zl -Zp8 -DVX -DWMT | -Qvc6 -W3 -WX -GB -GF -MT -O2 -Zi -DWIN32_LEAN_AND_MEAN -DPC

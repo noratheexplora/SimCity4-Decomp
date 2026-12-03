@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZPersistResourceManager/GZPersistResourceManager2.cpp placed at their original addresses (tools/check.py)
+R ??0?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@QAE@PAVcIGZPersistCacheStrategy@@@Z
+R ?erase@?$list@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@_STL@@@2@U32@@Z
+R ?push_front@?$list@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZPersistCacheStrategy@@@@@Z

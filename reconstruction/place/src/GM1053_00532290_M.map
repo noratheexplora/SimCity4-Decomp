@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4EmergencyVehicle/GM1053_00532290_M.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7B460
+L _$E2
+S ??_C@_0BF@GCNDCNCJ@?5repath?5attempts?3?5?$CFd?$AA@ .rdata$00A984FC
+S ??_C@_0BC@FGMLNBIK@?5?$FLreturning?5home?$FN?$AA@ .rdata$00A98514
+S ??_C@_0BC@NIAMKDHJ@?5?$FLhandling?5event?$FN?$AA@ .rdata$00A98528
+S ??_C@_0BA@PFEGNK@?5?$FLno?5resources?$FN?$AA@ .rdata$00A9853C
+S ??_C@_0M@ILKOEBHH@?5?$FLen?5route?$FN?$AA@ .rdata$00A9854C
+S ??_C@_07FAIOPILP@?5?$FLdone?$FN?$AA@ .rdata$00A98558
+S ??_C@_0BB@LEHFJPJD@?5?$FLroute?5blocked?$FN?$AA@ .rdata$00A98560
+S ??_C@_0O@FJEPCLFC@?5?$FLat?5station?$FN?$AA@ .rdata$00A98574
+S ?s@?1??GetText@G1017l_Veh@@QAEPAUG1017l_RS@@XZ@4U3@A .bss$00B227FC
+S ?$S1@?1??GetText@G1017l_Veh@@QAEPAUG1017l_RS@@XZ@4IA .bss$00B22810

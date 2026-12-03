@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cRZTextFile/RZTextFile.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZTextFile@@UAEPAXI@Z .text$009307FC
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_7cRZTextFile@@6B@ .rdata$00AD1E58
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

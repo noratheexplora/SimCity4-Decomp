@@ -1,0 +1,60 @@
+# COMDATs of src/o1/cRZRadio/RZRadio122.cpp placed at their original addresses (tools/check.py)
+S ??$__find@PAPAVcIGZRadioStation@@PAV1@@_STL@@YAPAPAVcIGZRadioStation@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z .text$008D2C96
+S ?erase@?$vector@PAVcIGZRadioStation@@V?$allocator@PAVcIGZRadioStation@@@_STL@@@_STL@@QAEPAPAVcIGZRadioStation@@PAPAV3@@Z .text$008D3333
+S ??$find@PAPAVcIGZRadioStation@@PAV1@@_STL@@YAPAPAVcIGZRadioStation@@PAPAV1@0ABQAV1@@Z .text$008D335B
+S ?QueryInterface@cRZRadio@@W3AE_NIPAPAX@Z .text$008D367B
+S ?AddRef@cRZRadio@@W3AEIXZ .text$008D3683
+S ?Release@cRZRadio@@W3AEIXZ .text$008D368B
+S ??_EcRZRadio@@W3AEPAXI@Z .text$008D3693
+S ?QueryInterface@cRZRadio@@WBM@AE_NIPAPAX@Z .text$008D369B
+S ?AddRef@cRZRadio@@WBM@AEIXZ .text$008D36A3
+S ?Release@cRZRadio@@WBM@AEIXZ .text$008D36AB
+S ?Shutdown@cRZRadio@@WBM@AE_NXZ .text$008D36B3
+S ?QueryInterface@cRZRadio@@WCA@AE_NIPAPAX@Z .text$008D36BB
+S ?AddRef@cRZRadio@@WCA@AEIXZ .text$008D36C3
+S ?Release@cRZRadio@@WCA@AEIXZ .text$008D36CB
+S ??_GcRZRadio@@UAEPAXI@Z .text$008D38C9
+S ?Init@cRZRadio@@WBM@AE_NXZ .text$008D51DB
+S ??_7cIGZMessageTarget@@6B@ .rdata$00A931C4
+L ??_7cIGZMessageTarget@@6B@
+S ??_7cIGZRadio@@6B@ .rdata$00ACC1F8
+S ??_7cRZRadio@@6BcIGZMessageTarget@@@ .rdata$00ACC2FC
+S ??_7cRZRadio@@6BcIGZRadio@@@ .rdata$00ACC310
+S ??_7cRZRadio@@6BcRZUnknown@@@ .rdata$00ACC3A4
+S ??_7cRZRadio@@6BcIGZSystemService@@@ .rdata$00ACC3C0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?erase@?$vector@PAVcIGZRadioStation@@V?$allocator@PAVcIGZRadioStation@@@_STL@@@_STL@@QAEPAPAVcIGZRadioStation@@PAPAV3@0@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?SetMessageServer@cRZRadio@@UAEXPAVcMsgServer@@@Z
+R ?GetRadioSound@cRZRadio@@UAEPAVcRadioSound@@XZ
+R ?GetVolume@cRZRadio@@UAEHXZ
+R ?SetOnDemandState@cRZRadio@@UAEX_N@Z
+R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z
+R ?push_back@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXD@Z
+R ?push_back@?$vector@PAVcIGZRadioStation@@V?$allocator@PAVcIGZRadioStation@@@_STL@@@_STL@@QAEXABQAVcIGZRadioStation@@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z
+R ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
+R ??$?HDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@ABV10@PBD@Z

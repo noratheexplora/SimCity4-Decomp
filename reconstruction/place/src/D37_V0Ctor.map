@@ -1,0 +1,3 @@
+# COMDATs of src/o1/cGZSndSysMac/D37_V0Ctor.cpp placed at their original addresses (tools/check.py)
+R ?_M_insert_overflow@?$vector@UsDevRec@@V?$allocator@UsDevRec@@@_STL@@@_STL@@IAEXPAUsDevRec@@ABU3@ABU__false_type@2@I_N@Z
+R ?push_back@?$vector@UsDevRec@@V?$allocator@UsDevRec@@@_STL@@@_STL@@QAEXABUsDevRec@@@Z

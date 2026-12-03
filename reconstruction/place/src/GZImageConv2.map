@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cGZImageConv2/GZImageConv2.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZImageConv2@@WBI@AE_NIPAPAX@Z .text$0097CFCD
+S ??_GcGZImageConv2@@UAEPAXI@Z .text$0097CFD5
+S ?AddRef@cGZImageConv2@@WBI@AEIXZ .text$00983E87
+S ?Release@cGZImageConv2@@WBI@AEIXZ .text$00983E8F
+S ??_7cGZImageConv2@@6BcIGZImgConv@@@ .rdata$00AD9484
+S ??_7cGZImageConv2@@6BcGZPersistResourceImpl@@@ .rdata$00AD94A8
+S ??_7cIGZImgConv@@6B@ .rdata$00AD96EC
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@

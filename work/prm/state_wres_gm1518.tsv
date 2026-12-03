@@ -1,0 +1,37 @@
+004E69D0	0	SAME	2	2		order:1
+0048BC50	0	IMPROVED	40	27	flip_cmp,member_reread2,local_copy,ret_join,local_copy	other:5,branch:3,const:3,pushpop:1
+0046EFB0	0	SAME	23	23		branch:5,stack:4,regcopy:3,pushpop:2,other:1,call:1,const:1
+004F1210	0	SAME	25	25		stack:4,other:3,pushpop:3,offset:1
+00668F50	0	SKIP	None	None		
+007D1D10	0	SAME	26	26		other:5,branch:3,stack:3,regcopy:2,const:1
+005FDFD0	0	IMPROVED	25	24	scope,swap,hoist,swap	other:9,stack:3,regcopy:2,call:2,pushpop:1
+005B0930	0	SAME	33	33		stack:9,other:4,pushpop:3,regcopy:3,call:2
+0061C5F0	0	SAME	40	40		other:10,branch:9,const:4,regcopy:1
+00710910	0	SAME	22	22		stack:4,other:3,branch:1
+0050F0A0	0	SAME	26	26		other:19,const:1
+00555350	0	IMPROVED	52	50	swap,swap	other:7,stack:6,offset:4,regcopy:2,const:1
+00527800	0	SAME	23	23		branch:3,other:3,const:1
+007C5BE0	0	SAME	25	25		stack:3,other:3,pushpop:2,offset:1
+007BEF50	0	SAME	25	25		other:4,const:4,stack:2,offset:1
+00809600	0	SAME	23	23		stack:4,other:2,regcopy:1
+0065FED0	0	IMPROVED	41	21	hoist,wrap,local_copy,volatile,local_copy	pushpop:3,offset:2,other:1,stack:1
+0043F330	0	IMPROVED	17	12	local_copy,local_copy,local_copy,volatile	regcopy:2,pushpop:2,stack:1
+00809B00	0	SAME	35	35		other:6,branch:5,offset:3,call:2,const:1,stack:1,regcopy:1
+005BA180	0	SAME	15	15		stack:4,float:3
+00598840	0	SAME	16	16		order:1
+0053EBB0	0	SAME	26	26		branch:7,other:6,regcopy:3,stack:3,const:1
+007189A0	0	SAME	46	46		offset:12,other:5,stack:3,pushpop:1,call:1
+0040EFF0	0	SAME	35	35		regcopy:5,other:3,pushpop:2,stack:2,const:1
+0075F340	0	IMPROVED	34	13	pad,swap,decl_form,pad,inplace_update,swap,field_type,loop_form,dup_tail,pad,swap	order:1
+007C5750	0	SAME	84	84		other:24,offset:13,const:3,stack:2,pushpop:2,regcopy:2
+0044D760	0	IMPROVED	30	29	local_copy,volatile	pushpop:2,const:2,other:1,stack:1
+00575A30	0	SAME	30	30		float:10,stack:2
+004E03F0	0	IMPROVED	38	36	flip_cmp,flip_cmp,swap	other:7,offset:6,branch:5,regcopy:1,const:1
+0065FED0	1	IMPROVED	21	18	wrap,scope,local_copy,local_copy,pad,block_temp	stack:4,other:1
+005FDFD0	1	SAME	2	2		order:1
+0048BC50	1	IMPROVED	27	25	single_exit,early_return_join,swap	other:8,branch:6,const:3,regcopy:1,pushpop:1
+00555350	1	SAME	50	50		other:7,stack:6,offset:4,regcopy:2,const:1
+0043F330	1	SAME	12	12		stack:3,pushpop:2,other:1
+004E03F0	1	SAME	36	36		other:8,offset:6,branch:5,regcopy:3,const:1,call:1
+0075F340	1	SAME	13	13		stack:6,branch:4,regcopy:1,offset:1,other:1
+0044D760	1	SAME	29	29		pushpop:2,const:2,stack:2,other:1

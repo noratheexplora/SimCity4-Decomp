@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4Airplane/GM1708_00504980_MU.cpp placed at their original addresses (tools/check.py)
+R __real@00000000
+R __real@3e4ccccd
+R __real@3a83126f
+N __real@3e4ccccd __real@3e4ccccd$00A94D54

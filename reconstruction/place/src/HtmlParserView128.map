@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cHTMLDocument/HtmlParserView128.cpp placed at their original addresses (tools/check.py)
+S ??_C@_03HMCGBKKA@MAP?$AA@ .rdata$00ACDEAC
+S ??_C@_08HCOLHGBB@ParseMAP?$AA@ .rdata$00ACE09C
+S ??_C@_06NPAINOJL@ParseA?$AA@ .rdata$00ACE110
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@II@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_01FHEEJDEE@A?$AA@
+R ??_C@_04IPKHEEB@NAME?$AA@
+R ??_C@_04OACIHLOL@HREF?$AA@

@@ -1,0 +1,20 @@
+--- 00713D60 full-line diff
+== strict: size 127
+(semantic view: 0 register/stack-slot-only hunks hidden, 10 register-only lines removed in
+@@ 00713D6F
+  push   ebx
+- mov    ebx, ecx
+- mov    ecx, dword ptr [ebx + 8]
+@@ 00713D88
+  ~ 4 register-only lines removed
+  push   edi
++ mov    ebx, ecx
++ mov    edi, dword ptr [ebx + 8]
+@@ 00713D9C
+  ~ 6 register-only lines removed
+  xor    edx, edx
+- mov    eax, edi
+@@ 00713DBA
+  je     J
+- lea    ebx, [ebx]
+== loose (stack offsets masked): size 127, distance 16

@@ -1,0 +1,31 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+00762680	122	dec/d28_007605B0_nm.cpp	37	0.457				src/game/cSC4WinCalloutBox/GM132_00798440_M.cpp
+005BE6F0	66	dec/d27_005BAF30_nm.cpp	40	0.690				src/game/_unsorted/GM190_005DA030_M.cpp
+0080C590	98	dec/gx_0080B530_nm.c	40	0.556				src/game/_unsorted/GM141_0080EC90_M.cpp
+004AE460	120	dec/d26_004AE420_nm.cpp	41	0.350				src/game/cSC4WinLotConfigurationEditor/GM139_004696C0_M.cpp
+005AB340	76	dec/d27_5AB2F0_nm.cpp	42	0.583				src/game/_unsorted/GM120_005DA600_M.cpp
+006A6F50	200	dec/gxr2_006A31F0_nm.c	43	0.426				src/game/cSC4DemandSimulator/GM175_006A7CA0_M.cpp
+004ADEB0	78	dec/gx_004AA6D0_nm.c	44	0.688				src/game/_unsorted/GM152_0046FD70_M.cpp
+005E7580	112	dec/d27_005E5830_nm.cpp	46	0.460				src/game/cSC4NetworkLot/GM146_005E75F0_M.cpp
+00458A90	124	dec/d26_004588F0_nm.cpp	52	0.491				src/game/cSC4FoundationOccupant/GM150_005D6250_M.cpp
+0070E260	80	dec/d28_00709570_nm.cpp	54	0.794				src/game/cSC4NetworkOccupantModelInstance/GM159_006143E0_M.cpp
+005DB350	106	dec/gx_005D9E70_nm.c	55	0.632				src/game/_unsorted/GM137_005DB520_M.cpp
+00570D60	133	dec/d26_0056F740_nm.cpp	57	0.514				src/game/cSC4SubBudgetWindow/GM158_0077AD20_M.cpp
+005450A0	138	dec/gx_00544240_nm.c	60	0.698				src/game/cSC4TrafficAutomataManager/GM217_0055C9D0_M.cpp
+0045E230	166	dec/d26_0045DD10_nm.cpp	60	1.000				src/game/_unsorted/GM168_0045DF40_M.cpp
+00587890	139	dec/d26_00586BB0_nm.cpp	66	0.688				src/game/cSC4DecalDescription/GM177_005833F0_M.cpp
+006865B0	259	dec/gx_00684280_nm.c	66	0.330				src/game/std/RGK_007DF4E0_M.cpp
+0050B540	148	dec/gx_00509C40_nm.c	69	0.590				src/game/cSC4ViewInputControlPlayerDrive/GM200_005644E0_M.cpp
+004AE350	138	dec/d26_004A9F60_nm.cpp	80	0.769				src/game/cSC4CitySituationManager/GM180_005246B0_M.cpp
+0064D2D0	134	dec/gx_0064A870_nm.c	84	0.792				src/game/cSC4PowerPoleOccupant/GM116_0064D3D0_M.cpp
+0082CF40	156	dec/d28_0082C350_nm.cpp	94	0.746				src/game/std/SpanListReserve.cpp
+0047D790	174	dec/d26_0047C1A0_nm.cpp	98	0.721				src/game/_unsorted/GM188_004789F0_M.cpp
+00601FF0	270	dec/gx_005FFD80_nm.c	110	0.982	SL::OnCityShutdown	00029e90		src/game/cGDriver/GLExtensions.cpp
+00504EF0	51	dec/gx_005000B0_nm.c	18	0.529				src/game/_unsorted/GM101_0080EBA0_M.cpp
+0079AC00	89	dec/d28_007982C0_nm.cpp	22	0.440				src/game/_unsorted/GM107_0061D0D0_M.cpp
+006E8F10	53	dec/d28_006E5F00_nm.cpp	23	0.742				src/game/cS3DModelInstanceBasic/M28_00801850.cpp
+007D07A0	63	dec/gx_007CE870_nm.c	23	0.418				src/game/cSC4PylonOccupant/M27_005F02B0.cpp
+00466590	40	dec/d26_00464180_nm.cpp	25	0.926				src/game/cSC4ParticlesDescriptionBase/GM82_0059BAD0_M.cpp
+0043A050	50	dec/d26_004350D0_nm.cpp	26	0.565				src/game/cSC4MySimInputControlChangeHouse/GM114_004387D0_M.cpp
+007266F0	55	dec/d28_00720040_nm.cpp	28	0.636				src/game/std/GM88_0050A2D0_M.cpp
+0048EE10	59	dec/d26_0048C960_nm.cpp	29	0.569				src/game/_unsorted/GM22_0054DB10_M.cpp

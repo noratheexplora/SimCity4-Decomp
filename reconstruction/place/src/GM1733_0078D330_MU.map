@@ -1,0 +1,5 @@
+# COMDATs of src/eh/cSC4UIHTMLHook/GM1733_0078D330_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06NLEJKIPA@sc4?3?1?1?$AA@ .rdata$00AB5540
+S ??_C@_04PNIFHPHN@html?$AA@ .rdata$00AB5548
+S ??_C@_05NGOMGBBD@image?$AA@ .rdata$00AB5550
+L ??_C@_05NGOMGBBD@image?$AA@

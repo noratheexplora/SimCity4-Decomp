@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cGZPersistStringResource/PersistStringResource.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZPersistStringResource@@WBE@AE_NIPAPAX@Z .text$0098417A
+S ?AddRef@cGZPersistStringResource@@WBE@AEIXZ .text$00984182
+S ?Release@cGZPersistStringResource@@WBE@AEIXZ .text$0098418A
+S ??_EcGZPersistStringResource@@WBE@AEPAXI@Z .text$00984192
+S ??_GcGZPersistStringResource@@UAEPAXI@Z .text$009841D0
+S ??_7cGZPersistStringResource@@6BcRZStringF@@@ .rdata$00ADA4F0
+S ??_7cGZPersistStringResource@@6BcGZPersistResourceImpl@@@ .rdata$00ADA564

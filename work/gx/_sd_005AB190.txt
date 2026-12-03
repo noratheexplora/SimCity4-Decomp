@@ -1,0 +1,62 @@
+--- 005AB190 full-line diff
+== strict: size 343
+@@ 005AB1F4
+  mov    eax, dword ptr [esi + 0x24]
++ xor    ecx, ecx
+@@ 005AB1F9
+  mov    byte ptr [esi + 0x21a], bl
+- movzx  ecx, byte ptr [eax + 0xd4]
++ mov    cl, byte ptr [eax + 0xd4]
+@@ 005AB20D
+  call   R
++ fld    dword ptr [R]
+@@ 005AB212
+  mov    ecx, dword ptr [esi + 0x24]
+- fld    dword ptr [R]
+- add    ecx, 0x14
++ fcomp  dword ptr [ecx + 0x14]
++ lea    edx, [ecx + 0x14]
+@@ 005AB221
+  mov    dword ptr [esp + 0x14], R
+- fcomp  dword ptr [ecx]
+@@ 005AB230
+  test   ah, 5
++ mov    eax, edx
+@@ 005AB235
+  jnp    J
+- lea    ecx, [esp + 0x14]
++ lea    eax, [esp + 0x14]
+@@ 005AB23F
+  fld    dword ptr [R]
+- mov    eax, R
+- fdiv   dword ptr [ecx]
+@@ 005AB24E
+  mov    dword ptr [esi + 0x88], R
+- mov    dword ptr [esi + 0x1cc], eax
+- mov    dword ptr [esi + 0x1d0], eax
++ mov    edx, R
++ mov    dword ptr [esi + 0x1cc], edx
++ mov    dword ptr [esi + 0x1d0], edx
++ fdiv   dword ptr [eax]
+@@ 005AB276
+  mov    dword ptr [esi + 0x1d8], eax
+- mov    ecx, dword ptr [R]
+- mov    dword ptr [esi + 0x1dc], ecx
++ mov    edx, dword ptr [R]
+@@ 005AB2B7
+  mov    dword ptr [esi + 0x1b4], ebx
+- mov    edx, dword ptr [esi + 0x24]
+- fld    dword ptr [edx + 0xf0]
++ mov    dword ptr [esi + 0x1dc], edx
++ fld    dword ptr [ecx + 0xf0]
+@@ 005AB30C
+  mov    eax, dword ptr [esi + 0xb4]
++ mov    ecx, dword ptr [esi + 0xb8]
++ mov    edx, dword ptr [esi + 0xbc]
+@@ 005AB311
+  mov    dword ptr [esi + 0x25c], eax
+- mov    ecx, dword ptr [esi + 0xb8]
+@@ 005AB31B
+  mov    dword ptr [esi + 0x260], ecx
+- mov    edx, dword ptr [esi + 0xbc]
+== loose (stack offsets masked): size 343, distance 31

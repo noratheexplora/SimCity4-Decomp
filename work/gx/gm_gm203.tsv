@@ -1,0 +1,11 @@
+va	size	file	strict	rel	mac_name	mac_addr
+005A2960	227	dec/gx_005A0BD0_nm.c	83	0.643	cSC4EffectsParser::AddAnonDescription	004025c8
+00757560	233	dec/gx_00751BC0_nm.c	83	0.516	cSTETerrainView3D::DoMessage	004f22f8
+004B0840	238	dec/gx_004AFE50_nm.c	83	0.464	cSC4TrafficNetworkMap::UnmarkTrainInCell	osc
+005D75D0	132	dec/gx_005D49A0_nm.c	84	0.824	SC4GeometryUtilities::TwiceTriangleArea	osc
+00469C80	139	dec/gx_00466980_nm.c	84	0.677	cSC4DispatchManager::HandleAutomataEventMessage	00186ff4
+0048F200	142	dec/gx_0048C060_nm.c	84	0.764	cSC4ModelMaker::GetOccupantLotCondition	002451e4
+0046A1A0	173	dec/gx_00466980_nm.c	84	0.600	cSC4DispatchManager::Shutdown	0018721c
+0080B680	174	dec/gx_0080B530_nm.c	84	0.700	nS3D::RandomDirection2	osc
+0070EB60	175	dec/gx_0070CB90_nm.c	84	0.808	cSC4TrafficSimulator::InvalidateIntersectionData	00053554
+0076A430	175	dec/gx_00769D20_nm.c	84	0.592	cSC4EstablishCityWinProc::EndDialog	0029cb02

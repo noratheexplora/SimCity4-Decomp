@@ -1,0 +1,2 @@
+# COMDATs of src/o1/std/GZDBHoleSet.cpp placed at their original addresses (tools/check.py)
+R ?insert_unique@?$_Rb_tree@UHoleRecord@@U1@U?$_Identity@UHoleRecord@@@_STL@@U?$less@UHoleRecord@@@3@V?$allocator@UHoleRecord@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@UHoleRecord@@U?$_Nonconst_traits@UHoleRecord@@@_STL@@@_STL@@_N@2@ABUHoleRecord@@@Z

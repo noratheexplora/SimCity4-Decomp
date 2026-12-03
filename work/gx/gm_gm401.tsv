@@ -1,0 +1,17 @@
+005AA290	271	dec/vc4_005AA290.cpp	0.138	0.615	regalloc	F0079	src/game/std/GM373_007DA570_M.cpp
+007D0B40	290	dec/gx_007CE870_nm.c	0.336	0.764	regalloc	F0079	src/game/std/GM373_007DA570_M.cpp
+005F3C30	308	dec/vc4_005F3C30.cpp	0.374	0.794	regalloc	F0079	src/game/std/GM373_007DA570_M.cpp
+004618E0	259	dec/gm267_004618E0.cpp	0.132	0.377	regalloc		src/game/std/GM373_007DA570_M.cpp
+008031F0	379	dec/gx_00802C00_nm.c	0.310	0.527			src/game/std/GM373_007DA570_M.cpp
+0079D400	90	dec/vc_0079D400.cpp	0.143	0.224	regalloc		src/game/cSC4OrdinanceSimple/GM387_0080C1D0_M.cpp
+0064F1D0	95	dec/vc_0064F1D0.cpp	0.173	0.307	regalloc		src/game/cSC4AudioScapeManager/GM388_004F5970_M.cpp
+00590540	127	dec/d27_58FE70_nm.cpp	0.151	0.342	regalloc		src/game/cSC4EffectsManager/GM370_0058FE70_M.cpp
+004C6D50	174	dec/vc_004C6D50.cpp	0.200	0.619	regalloc	F0181	src/game/_unsorted/GM367_00688100_M.cpp
+004C6BF0	174	dec/vc4_004C6BF0.cpp	0.204	0.437	regalloc	F0181	src/game/cSC4WinLotConfigurationChooser/GM367_0047D9C0_M.cpp
+004C6CA0	174	dec/vc4_004C6CA0.cpp	0.204	0.437	regalloc	F0181	src/game/cSC4WinLotConfigurationChooser/GM367_0047D9C0_M.cpp
+0058D4D0	136	dec/vc4_0058D4D0.cpp	0.200	0.387	regalloc		src/game/cSC4NetworkTool/GM367_0062CA40_M.cpp
+006C3560	144	dec/gx_006C1E10_nm.c	0.370	0.703			src/game/cSC4NetworkTool/GM367_0062CA40_M.cpp
+00795020	191	dec/vc2_00795020.cpp	0.383	0.617			src/game/cSC4NetworkTool/GM367_0062CA40_M.cpp
+0080B3B0	106	dec/gx_008089A0_nm.c	0.215	0.325			src/game/_unsorted/GM378_004465D0_M.cpp
+007EAAA0	183	dec/vc4_007EAAA0.cpp	0.211	0.505	regalloc		src/game/cSC4BudgetUIWinProc/GM367_00764D50_M.cpp
+004D7FC0	222	dec/vc_004D7FC0.cpp	0.214	0.531			src/game/cSC4Region/GM367_004A5120_M.cpp

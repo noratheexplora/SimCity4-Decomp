@@ -1,0 +1,17 @@
+# COMDATs of src/vc6/_unsorted/GM1743_0086B520_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4@3ffaf0f0f10000000000 .rdata$00AC26F8
+S __real@4@3ffbf0f0f10000000000 .rdata$00AC26FC
+S __real@4@3ffcb4b4b50000000000 .rdata$00AC2700
+S __real@4@3ffcf0f0f10000000000 .rdata$00AC2704
+S __real@4@3ffd9696970000000000 .rdata$00AC2708
+S __real@4@3ffdb4b4b50000000000 .rdata$00AC270C
+S __real@4@3ffdd2d2d30000000000 .rdata$00AC2710
+S __real@4@3ffdf0f0f10000000000 .rdata$00AC2714
+S __real@4@3ffe8787880000000000 .rdata$00AC2718
+S __real@4@3ffe9696970000000000 .rdata$00AC271C
+S __real@4@3ffea5a5a60000000000 .rdata$00AC2720
+S __real@4@3ffeb4b4b50000000000 .rdata$00AC2724
+S __real@4@3ffec3c3c40000000000 .rdata$00AC2728
+S __real@4@3ffed2d2d30000000000 .rdata$00AC272C
+S __real@4@3ffee1e1e20000000000 .rdata$00AC2730
+S __real@4@3ffef0f0f10000000000 .rdata$00AC2734

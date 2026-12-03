@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4App/GM1450_004584A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BI@LLHAKGAJ@DBSegmentDirectoryFiles?$AA@ .rdata$00A87148
+S ??_C@_0L@JMMINMNE@DBSegments?$AA@ .rdata$00A87160
+S ??_C@_0P@OMKOGBMG@packedtextures?$AA@ .rdata$00A8716C
+S ??_C@_0BA@PHFPBEPG@packedexemplars?$AA@ .rdata$00A8717C
+S ??_C@_0O@GBMFNAGN@Resources?4ini?$AA@ .rdata$00A87190
+R ??_C@_02LIELOMNJ@on?$AA@
+R ??_C@_03MCADLMAF@off?$AA@
+R ??_C@_03FIDBPJEF@Sys?$AA@

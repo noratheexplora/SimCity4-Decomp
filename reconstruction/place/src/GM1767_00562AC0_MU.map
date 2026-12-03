@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4Vehicle/GM1767_00562AC0_MU.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7B5B0
+L _$E2
+S ??_C@_0BJ@MPDIIEED@?5model?30x?$CF8x?50x?$CF8x?50x?$CF8x?$AA@ .rdata$00A9D788
+S ?text@?1??GetDebugExtraText@cSC4Vehicle_00562AC0@@QAEPAURStr_00562AC0@@XZ@4U3@A .bss$00B22988
+S ?$S1@?1??GetDebugExtraText@cSC4Vehicle_00562AC0@@QAEPAURStr_00562AC0@@XZ@4IA .bss$00B2299C

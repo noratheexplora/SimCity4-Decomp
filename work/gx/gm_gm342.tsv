@@ -1,0 +1,20 @@
+00580F10	77	dec/gm341_00580F10.cpp	0.107	0.250	regalloc		src/o1/cTabWin2_152/F152_tabs.cpp
+004F7FD0	82	dec/gx_004F4442_nm.c	0.114	0.676	regalloc		src/game/cSC4GraphsViewWinProc/GM330_0076C910_M.cpp
+00805850	118	dec/prmb_00805850.cpp	0.124	0.276	regalloc		src/game/_unsorted/GM321_00693DF0_M.cpp
+006834D0	283	dec/prmb_006834D0.cpp	0.112	0.195	regalloc		src/game/cSC4NetworkToolUI/GM333_00645180_M.cpp
+00606980	259	dec/gx_00604CA0_nm.c	0.149	0.315	regalloc		src/game/cRZFastAllocatorGeneral/GM313_005E5CB0_M.cpp
+004C0430	590	dec/gx_004BE0C0_nm.c	0.273	0.223	regalloc		src/game/cRZFastAllocatorGeneral/GM313_005E5CB0_M.cpp
+004E1C20	343	dec/prmb_004E1C20.c	0.387	0.560	regalloc		src/game/cRZFastAllocatorGeneral/GM313_005E5CB0_M.cpp
+0058B9A0	148	dec/prmb_0058B9A0.cpp	0.153	0.279	regalloc	F0393	src/game/_unsorted/GM327_00714000_M.cpp
+0058BA40	150	dec/d27_58B920_nm.cpp	0.262	0.574		F0393	
+00763CB0	160	dec/vc2_00763CB0.cpp	0.157	0.355	regalloc		src/game/cSC4AutoSaveStream/GM334_005D9F00_M.cpp
+004BCDC0	185	dec/d26_004BA7D0_nm.cpp	0.171	0.471	regalloc		src/game/cSC4AutoSaveStream/GM334_005D9F00_M.cpp
+004B19A0	79	dec/vc_004B19A0.cpp	0.161	0.290	regalloc		src/game/cSC4WinMapView/GM324_0079FB20_M.cpp
+005EC7C0	143	dec/d27_005E9E60_nm.cpp	0.381	0.500			src/game/cSC4WinMapView/GM324_0079FB20_M.cpp
+0044D6A0	57	dec/gx_00448130_nm.c	0.171	0.220	regalloc	F0273	src/game/cSC4TutorialRegistry/GM334_004B6100_M.cpp
+007CF670	64	dec/gx_007CE870_nm.c	0.277	0.532		F0273	src/game/cSC4TutorialRegistry/GM334_004B6100_M.cpp
+005E3370	134	dec/vc2_005E3370.cpp	0.160	0.259	regalloc	F0199	src/game/_unsorted/GM319_00472D30_M.cpp
+00829D20	136	dec/prmb_00829D20.cpp	0.146	0.469	regalloc		src/game/cSC4PropDeveloper/GM322_006F2970_M.cpp
+006B5780	181	dec/prmb_006B5780.c	0.127	0.300	regalloc		src/game/cSC4RegionalCity/GM333_004A8CF0_M.cpp
+00620AD0	199	dec/prmb_00620AD0.c	0.156	0.296	regalloc		src/game/_unsorted/GM323_007605B0_M.cpp
+0041A990	259	dec/prmb_0041A990.c	0.168	0.710	regalloc		src/game/cSC4NeighborsSimulator/GM328_006D0930_M.cpp

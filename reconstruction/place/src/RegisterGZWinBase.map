@@ -1,0 +1,80 @@
+# COMDATs of src/o1/cGZLegacyControl/RegisterGZWinBase.cpp placed at their original addresses (tools/check.py)
+S ??_C@_07BANDPJOM@caption?$AA@ .rdata$00A8138C
+S ??_C@_02EGCJHIOB@id?$AA@ .rdata$00A81394
+S ??_C@_03MCADLMAF@off?$AA@ .rdata$00A82B94
+S ??_C@_02LIELOMNJ@on?$AA@ .rdata$00A82B98
+S ??_C@_0BA@JDLAAFNJ@winflag_enabled?$AA@ .rdata$00A863C4
+S ??_C@_0BA@GLPIOCOD@winflag_visible?$AA@ .rdata$00A863D8
+S ??_C@_04IAGNFIBA@size?$AA@ .rdata$00A9F59C
+S ??_C@_05DHJDAOHK@right?$AA@ .rdata$00AA1BCC
+S ??_C@_04GOOOJOPP@left?$AA@ .rdata$00AA1BD8
+S ??_C@_0BE@LLPOLJNI@winflag_acceptfocus?$AA@ .rdata$00AD5444
+S ??_C@_0BE@OJNHBMGI@winflag_ignoremouse?$AA@ .rdata$00AD5458
+S ??_C@_0BD@FHABELOA@winflag_mousetrans?$AA@ .rdata$00AD546C
+S ??_C@_0BD@KJJLPFKB@winflag_alphablend?$AA@ .rdata$00AD5480
+S ??_C@_0BB@EHDBOPOP@winflag_pbuffvid?$AA@ .rdata$00AD5494
+S ??_C@_0BD@CMCDIIE@winflag_pbufferase?$AA@ .rdata$00AD54A8
+S ??_C@_0BD@MCCOGMEO@winflag_pbufftrans?$AA@ .rdata$00AD54BC
+S ??_C@_0O@BFDOOPHC@winflag_pbuff?$AA@ .rdata$00AD54D0
+S ??_C@_0BB@BMILLEJH@winflag_sortable?$AA@ .rdata$00AD54E0
+S ??_C@_0BB@CBIBCCEJ@winflag_sizeable?$AA@ .rdata$00AD54F4
+S ??_C@_0BB@EEEMNIFJ@winflag_moveable?$AA@ .rdata$00AD5508
+S ??_C@_0L@EANLPMDJ@commentskd?$AA@ .rdata$00AD551C
+S ??_C@_0L@BDACNPCJ@commentsku?$AA@ .rdata$00AD5528
+S ??_C@_0L@JFJEDLMC@commentsmm?$AA@ .rdata$00AD5534
+S ??_C@_0M@CPMNPNNN@commentsrmu?$AA@ .rdata$00AD5540
+S ??_C@_0M@JPALNNHB@commentslmu?$AA@ .rdata$00AD554C
+S ??_C@_0M@HMBENOMN@commentsrmd?$AA@ .rdata$00AD5558
+S ??_C@_0M@MMNCPOGB@commentslmd?$AA@ .rdata$00AD5564
+S ??_C@_08PGBJEHDC@comments?$AA@ .rdata$00AD5570
+S ??_C@_07PNNKHJNH@outline?$AA@ .rdata$00AD557C
+S ??_C@_09MANMMMMM@imagetype?$AA@ .rdata$00AD5590
+S ??_C@_0BE@EGHIJMJF@colorfonthilitedbkg?$AA@ .rdata$00AD559C
+S ??_C@_0BF@NNKKDKFP@colorfontdisabledbkg?$AA@ .rdata$00AD55B0
+S ??_C@_0BD@PJIKMMJF@colorfontnormalbkg?$AA@ .rdata$00AD55C8
+S ??_C@_0BB@JNCIADOI@colorfonthilited?$AA@ .rdata$00AD55DC
+S ??_C@_0BC@KHEGDGCL@colorfontdisabled?$AA@ .rdata$00AD55F0
+S ??_C@_0BA@JOLPFAIF@colorfontnormal?$AA@ .rdata$00AD5604
+S ??_C@_06JIGBIGDN@nofill?$AA@ .rdata$00AD5614
+S ??_C@_04OBAECEGJ@fill?$AA@ .rdata$00AD561C
+S ??_C@_06HIOJIAFK@raised?$AA@ .rdata$00AD5624
+S ??_C@_06JLLLIAIJ@sunken?$AA@ .rdata$00AD562C
+S ??_C@_06IKLLLDHL@normal?$AA@ .rdata$00AD5634
+S ??_C@_04FMBJNPFB@flat?$AA@ .rdata$00AD563C
+S ??_C@_05IAKJCFIM@style?$AA@ .rdata$00AD564C
+S ??_C@_0M@CEEDCJLA@transparent?$AA@ .rdata$00AD5684
+S ??_C@_0L@PBGELLKH@captionres?$AA@ .rdata$00AD5690
+S ??_C@_09EBGOAFJO@fillcolor?$AA@ .rdata$00AD569C
+S ??_C@_03PCBNCGFH@pos?$AA@ .rdata$00AD56A8
+S ??_C@_04GOEDGNCF@area?$AA@ .rdata$00AD56AC
+S ??_C@_05MEGBDCHP@GZWin?$AA@ .rdata$00AD56B4
+S ??_C@_03NOACMGGG@iid?$AA@ .rdata$00AD56BC
+S ??_C@_05KDICOIJK@clsid?$AA@ .rdata$00AD56C0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??_C@_09BIOKOPHC@imagerect?$AA@
+R ??_C@_05NGOMGBBD@image?$AA@
+R ??_C@_05CBJPDLOK@align?$AA@
+R ??_C@_06BBLOAEEI@center?$AA@
+R ??_C@_07DNNNOOFK@gutters?$AA@
+R ??_C@_06LIGDCBBN@notify?$AA@
+R ??_C@_09MONNBKNO@forecolor?$AA@
+R ??_C@_08BCIDMOEP@bkgcolor?$AA@
+R ??_C@_04EFPADHIC@font?$AA@
+R ??_C@_05LAPONLG@false?$AA@
+R ??_C@_02KAJCLHKP@no?$AA@
+R ??_C@_04LOAJBDKD@true?$AA@
+R ??_C@_03ICICOMAL@yes?$AA@

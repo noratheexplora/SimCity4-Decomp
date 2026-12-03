@@ -1,0 +1,16 @@
+0087F0E0	56	dec/near_miss_gldriver.cpp		1			
+009DD8D0	63	dec/d8_t1_nm.cpp	0.171	0.463	regalloc		
+008875C0	68	dec/f20_drvnm.cpp	0.102	0.184	regalloc		
+00884810	69	dec/zf_f123_gd.cpp	0.128	0.297	regalloc		
+0087DAB0	70	dec/d1_gl_nm.cpp	0.200	0.600	regalloc		
+0088B330	75	dec/w11_nulldev_nm.cpp	0.172	0.172	regalloc		
+008EC190	76	dec/f2_asm1_full_nm.cpp	0.164	0.569	regalloc		
+0088C7D0	85	dec/zf_w11_vertcopy_nm.cpp	0.250	0.875	regalloc		
+008D0FD0	90	dec/h10_expand_nm.cpp	0.294	0.765	regalloc		
+00886E30	95	dec/f20_drvnm.cpp	0.333	0.579	regalloc		
+0088A240	98	dec/zf_f123_dev.cpp	0.162	0.405	regalloc		
+008EA400	98	dec/f77_pix_nm.cpp	0.286	0.686			
+00881EC0	99	dec/f123_gd.cpp	0.167	0.300	regalloc		
+008EA470	100	dec/f77_pix_nm.cpp	0.444	0.722			
+008838D0	116	dec/f123_gd.cpp	0.181	0.373	regalloc		
+008E0FE0	121	dec/d3_quad_nm.cpp	0.140	0.518	regalloc		

@@ -1,0 +1,73 @@
+//@@block 00640FA0
+#include <vector>
+#include <set>
+#include <string>
+struct G8P { int a, b; };
+struct G8S28 { int a[7]; bool operator<(const G8S28& o) const { return a[0] < o.a[0]; } };
+struct G51V { G8P *b, *e, *cap; G51V(const G51V&); };
+typedef G51V VA;
+struct V00464760 { int *first, *last, *eos; V00464760(const V00464760&); };
+typedef V00464760 VB;
+typedef std::set<G8S28> Set;
+struct G8V3 { int x, y, z; G8V3(const G8V3& o) : x(o.x), y(o.y), z(o.z) {} G8V3() {} };
+extern char PTR_a80810[];
+struct G8VT0 { void* vt; };
+struct Str : G8VT0, std::string { int rc; __forceinline Str(const Str& o, unsigned pos = 0, unsigned n = (unsigned)-1) : std::string(*(const std::string*)&o, pos, n) { vt = PTR_a80810; rc = 0; } };
+struct G8Obj {
+    int i00;
+    int i04;
+    int i08;
+    int i0c;
+    int i10;
+    VA v14;
+    VB v20;
+    int i2c;
+    int i30;
+    int i34;
+    int i38;
+    int i3c;
+    int i40;
+    VA v44;
+    VB v50;
+    int i5c;
+    VB v60;
+    VB v6c;
+    int i78;
+    int i7c;
+    VB v80;
+    VB v8c;
+    char b98;
+    char b99;
+    int i9c;
+    int ia0;
+    int ia4;
+    int ia8;
+    int iac;
+    int ib0;
+    int ib4;
+    int ib8;
+    int ibc;
+    int ic0;
+    int ic4;
+    int ic8;
+    int icc;
+    int id0;
+    int id4;
+    char bd8;
+    int idc;
+    int ie0;
+    G8V3 a0e4[2];
+    G8V3 a0fc[2];
+    G8V3 a114[2];
+    G8V3 a12c[2];
+    int i144;
+    int i148;
+    int i14c;
+    int i150;
+    int i154;
+    Str s158;
+    Set set16c;
+};
+template <int N> struct G8Anchor { static void f(G8Obj* p, const G8Obj* q) { new (p) G8Obj(*q); } };
+template struct G8Anchor<0>;
+// @place 00640FA0 ??0G8Obj@@QAE@ABU0@@Z

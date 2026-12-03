@@ -1,0 +1,6 @@
+# COMDATs of src/game/cBlockCommand/GM1050_00595FB0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cTableCmd@@6B@ .rdata$00A9FC38
+S ??_7cShakeAspectCmd@@6B@ .rdata$00A9FC48
+S ??_7cFrequencyCmd@@6B@ .rdata$00A9FC58
+S ??_7cAmplitudeCmd@@6B@ .rdata$00A9FC68
+S ??_7cLengthCmd@@6B@ .rdata$00A9FC78

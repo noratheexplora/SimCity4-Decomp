@@ -1,0 +1,4 @@
+# COMDATs of src/game/cWinBMPViewGVExtra/GM1280_007B6870_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cWinBMPViewGVExtra_007B6870@@6BG1280B2_007B6870@@@ .rdata$00AB9910
+S ??_7cWinBMPViewGVExtra_007B6870@@6BG1280B1_007B6870@@@ .rdata$00AB9950
+S ??_7cWinBMPViewGVExtra_007B6870@@6BG1280B0_007B6870@@@ .rdata$00AB9980

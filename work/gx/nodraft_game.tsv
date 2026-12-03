@@ -1,0 +1,684 @@
+va	size	name	gx_error
+004118A2	24	FUN_004118a2	(not in gx results)
+00417822	24	FUN_00417822	(not in gx results)
+00421AB0	1516	FUN_00421ab0	C2100 illegal indirection
+00424EA2	24	FUN_00424ea2	(not in gx results)
+0042FE60	999	FUN_0042fe60	C2100 illegal indirection
+00430342	24	FUN_00430342	(not in gx results)
+00437340	436	FUN_00437340	C2143 syntax error : missing '{' before '__fastcall'
+00437500	1320	FUN_00437500	C2064 term does not evaluate to a function taking 23437848 arguments
+00440420	198	FUN_00440420	C2065 'int3' : undeclared identifier
+004445AB	13	switchD_00444537::caseD_2	C2143 syntax error : missing '{' before ':'
+004445B8	20	switchD_00444537::caseD_4	C2143 syntax error : missing '{' before ':'
+004445CC	2164	switchD_00444537::caseD_3	hdr
+0044C2B0	70	FUN_0044c2b0	C2146 syntax error : missing ')' before identifier 'param_3'
+0044CE40	1250	FUN_0044ce40	C2065 'int3' : undeclared identifier
+004572B0	3624	FUN_004572b0	C2065 'int3' : undeclared identifier
+00466610	65	FUN_00466610	C2064 term does not evaluate to a function taking 19112472 arguments
+00466730	484	FUN_00466730	C2440 'type cast' : cannot convert from 'int *' to 'float'
+004672E0	193	FUN_004672e0	C2440 'type cast' : cannot convert from 'float *' to 'float'
+00467BB0	1506	FUN_00467bb0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+0046B060	1082	FUN_0046b060	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0046B8F0	1154	FUN_0046b8f0	C2064 term does not evaluate to a function taking 22192664 arguments
+00471CF0	1668	FUN_00471cf0	C2440 'type cast' : cannot convert from 'float' to 'undefined1 *'
+004933A0	760	FUN_004933a0	C2050 switch expression not integral
+0049B070	3280	FUN_0049b070	C2040 'unaff_ESI' : 'undefined ** ' differs in levels of indirection from 'uint'
+0049D390	527	FUN_0049d390	C2143 syntax error : missing '{' before '__fastcall'
+0049EF60	722	FUN_0049ef60	C2440 'type cast' : cannot convert from 'int *' to 'float'
+004A0D70	1517	FUN_004a0d70	C2440 'type cast' : cannot convert from 'float' to 'float *'
+004A3240	330	FUN_004a3240	C2440 'type cast' : cannot convert from 'undefined4 *' to 'float'
+004AA6D0	4376	FUN_004aa6d0	C2040 'unaff_EBX' : 'int ******     ' differs in levels of indirection from 'uint'
+004B82A0	65	FUN_004b82a0	C2143 syntax error : missing '{' before '__fastcall'
+004BA1B0	359	FUN_004ba1b0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+004BE5D0	376	FUN_004be5d0	C2050 switch expression not integral
+004BFB30	921	FUN_004bfb30	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+004C3EE0	167	FUN_004c3ee0	C2440 'type cast' : cannot convert from 'float ** ' to 'float'
+004C67F0	237	FUN_004c67f0	C2061 syntax error : identifier 'FUN_004c67f0'
+004D0D30	431	FUN_004d0d30	C2061 syntax error : identifier 'FUN_004d0d30'
+004D5E30	3635	FUN_004d5e30	C2440 'type cast' : cannot convert from 'int *' to 'float'
+004D8BC0	230	FUN_004d8bc0	C2440 'type cast' : cannot convert from 'undefined4 *' to 'float'
+004DEF90	24	FUN_004def90	C2065 'int3' : undeclared identifier
+004E0A70	305	FUN_004e0a70	C2065 'int3' : undeclared identifier
+004E8EA0	812	FUN_004e8ea0	C2440 'type cast' : cannot convert from 'undefined4 ***  ' to 'float'
+004EF170	791	FUN_004ef170	C2440 'type cast' : cannot convert from 'double' to 'int *'
+004F5210	85	FUN_004f5210	C2143 syntax error : missing '{' before '__fastcall'
+004F7510	823	FUN_004f7510	C2440 'type cast' : cannot convert from 'float' to 'float ** '
+004F9D70	1033	FUN_004f9d70	C2100 illegal indirection
+004FC0D6	373	switchD_004fc244::default	hdr
+004FC26E	458	switchD_004fc244::caseD_1	hdr
+004FD420	478	FUN_004fd420	C2297 '*' : illegal, right operand has type 'uint *'
+005000B0	1003	FUN_005000b0	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00500680	765	FUN_00500680	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00500D50	816	FUN_00500d50	C2440 'type cast' : cannot convert from 'double' to 'float *'
+00509440	81	FUN_00509440	C2064 term does not evaluate to a function taking 22389272 arguments
+0050F2C0	973	FUN_0050f2c0	C2109 subscript requires array or pointer type
+005198A0	2232	FUN_005198a0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+00528C70	607	FUN_00528c70	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00529B80	836	FUN_00529b80	C2440 'type cast' : cannot convert from 'float' to 'float *'
+0052AD00	1268	FUN_0052ad00	C2040 'unaff_EBX' : 'int ****   ' differs in levels of indirection from 'uint'
+0052B450	1893	FUN_0052b450	C2040 'unaff_EBP' : 'undefined1 ***  ' differs in levels of indirection from 'uint'
+00532660	842	FUN_00532660	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+00533090	512	FUN_00533090	C2297 '*' : illegal, right operand has type 'uint *'
+00533DC0	473	FUN_00533dc0	C2065 'int3' : undeclared identifier
+00533FA0	241	FUN_00533fa0	C2064 term does not evaluate to a function taking 18784792 arguments
+00534E20	325	FUN_00534e20	C2065 'int3' : undeclared identifier
+00535560	500	FUN_00535560	C2297 '*' : illegal, right operand has type 'uint *'
+0053BBA0	2617	FUN_0053bba0	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00542900	1500	FUN_00542900	C2440 'type cast' : cannot convert from 'undefined ** ' to 'float'
+00544520	39	thunk_FUN_00555310	(not in gx results)
+00545840	719	FUN_00545840	C2040 'unaff_ESI' : 'int ***  ' differs in levels of indirection from 'uint'
+00545B10	592	FUN_00545b10	C2143 syntax error : missing '{' before '__fastcall'
+0054A660	88	FUN_0054a660	C2440 'type cast' : cannot convert from 'int *' to 'float'
+0054DFB0	149	FUN_0054dfb0	C2065 'int3' : undeclared identifier
+005500D0	191	FUN_005500d0	C2064 term does not evaluate to a function taking 23044632 arguments
+00550B60	977	FUN_00550b60	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00551730	799	FUN_00551730	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00552000	1096	FUN_00552000	C2050 switch expression not integral
+005554E0	1256	FUN_005554e0	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00555A90	71	FUN_00555a90	C2065 'int3' : undeclared identifier
+005570C0	170	FUN_005570c0	C2064 term does not evaluate to a function taking 18719256 arguments
+00557BF0	2321	FUN_00557bf0	C2064 term does not evaluate to a function taking 18719256 arguments
+00558510	953	FUN_00558510	C2440 'type cast' : cannot convert from 'float' to 'float *'
+005591A0	2696	FUN_005591a0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0055C030	785	FUN_0055c030	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0055D210	905	FUN_0055d210	C2440 'type cast' : cannot convert from 'float' to 'int *'
+00561A30	739	FUN_00561a30	C2440 'type cast' : cannot convert from 'int *' to 'float'
+005620E0	1334	FUN_005620e0	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00568C10	193	FUN_00568c10	C2440 'type cast' : cannot convert from 'int *' to 'float'
+0056C990	1321	FUN_0056c990	C2440 'type cast' : cannot convert from 'undefined4 *' to 'float'
+0056F510	344	FUN_0056f510	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0057AF10	596	FUN_0057af10	C2440 'type cast' : cannot convert from 'undefined4 *' to 'float'
+0057DFE0	997	FUN_0057dfe0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+005860A0	802	FUN_005860a0	C2440 'type cast' : cannot convert from 'float *' to 'float'
+005998E0	235	FUN_005998e0	C2113 '-' : pointer can only be subtracted from another pointer
+00599A10	265	FUN_00599a10	C2113 '-' : pointer can only be subtracted from another pointer
+00599B60	321	FUN_00599b60	C2113 '-' : pointer can only be subtracted from another pointer
+00599CE0	297	FUN_00599ce0	C2113 '-' : pointer can only be subtracted from another pointer
+00599F10	265	FUN_00599f10	C2113 '-' : pointer can only be subtracted from another pointer
+0059C060	541	FUN_0059c060	C2113 '-' : pointer can only be subtracted from another pointer
+0059D060	367	FUN_0059d060	C2113 '-' : pointer can only be subtracted from another pointer
+0059F3B0	46	FUN_0059f3b0	(not in gx results)
+0059F410	30	FUN_0059f410	(not in gx results)
+0059F460	24	FUN_0059f460	(not in gx results)
+0059F490	24	FUN_0059f490	(not in gx results)
+005A51E0	3931	FUN_005a51e0	C2067 cast to array type is illegal
+005A6520	1135	FUN_005a6520	C2440 'type cast' : cannot convert from 'float' to 'undefined1 *'
+005AA700	1329	FUN_005aa700	C2440 'type cast' : cannot convert from 'float' to 'float *'
+005B71E0	730	FUN_005b71e0	C2440 'type cast' : cannot convert from 'float' to 'undefined1 *'
+005BAF30	1113	FUN_005baf30	C2440 'type cast' : cannot convert from 'float' to 'int *'
+005BCE80	491	FUN_005bce80	C2069 cast of 'void' term to non-'void'
+005C0D10	6	FUN_005c0d10	C2069 cast of 'void' term to non-'void'
+005C2D10	370	FUN_005c2d10	C2143 syntax error : missing ')' before 'constant'
+005CB9F0	535	FUN_005cb9f0	C2440 'type cast' : cannot convert from 'float' to 'undefined1 ** '
+005CC820	1353	FUN_005cc820	C2440 'type cast' : cannot convert from 'float' to 'int *'
+005CCF20	749	FUN_005ccf20	C2440 'type cast' : cannot convert from 'float *' to 'float'
+005D49A0	100	FUN_005d49a0	C2143 syntax error : missing ')' before 'constant'
+005D4A20	129	FUN_005d4a20	C2064 term does not evaluate to a function taking 18522648 arguments
+005D7420	173	FUN_005d7420	C2069 cast of 'void' term to non-'void'
+005D8020	12	FUN_005d8020	(not in gx results)
+005F4480	404	FUN_005f4480	C2440 'type cast' : cannot convert from 'float' to 'int *'
+005F4870	55	FUN_005f4870	C2100 illegal indirection
+005F4DF0	154	FUN_005f4df0	C2069 cast of 'void' term to non-'void'
+005F5A40	18	FUN_005f5a40	(not in gx results)
+005F5A52	12	FUN_005f5a52	(not in gx results)
+005F7810	565	FUN_005f7810	C2440 'type cast' : cannot convert from 'int *' to 'float'
+005F86E0	234	FUN_005f86e0	C2146 syntax error : missing ')' before identifier 'param_2'
+005F87D0	203	FUN_005f87d0	C2223 left of '->dwOSVersionInfoSize' must point to struct/union
+005F89F0	185	FUN_005f89f0	C2143 syntax error : missing ';' before 'constant'
+005F8CD0	102	FUN_005f8cd0	not placed
+005F8D40	472	FUN_005f8d40	not placed
+005F91C0	351	FUN_005f91c0	C2100 illegal indirection
+005F9670	275	FUN_005f9670	C2100 illegal indirection
+005F9790	104	FUN_005f9790	C2100 illegal indirection
+005F9D70	411	FUN_005f9d70	C2143 syntax error : missing ';' before 'constant'
+005FA560	686	FUN_005fa560	C2100 illegal indirection
+005FA810	194	FUN_005fa810	C2061 syntax error : identifier 'FUN_005fa810'
+005FA8E0	559	FUN_005fa8e0	C2146 syntax error : missing ';' before identifier 'local_204'
+005FAB10	826	FUN_005fab10	C2146 syntax error : missing ';' before identifier 'local_404'
+005FAE50	159	FUN_005fae50	C2061 syntax error : identifier 'FUN_005fae50'
+005FB850	174	FUN_005fb850	C2064 term does not evaluate to a function taking 18391576 arguments
+005FC020	215	FUN_005fc020	(not in gx results)
+005FCB70	363	FUN_005fcb70	C2069 cast of 'void' term to non-'void'
+005FD5B0	66	FUN_005fd5b0	C2069 cast of 'void' term to non-'void'
+00604350	233	FUN_00604350	C2069 cast of 'void' term to non-'void'
+006049CD	479	switchD_006049b8::caseD_0	hdr
+006097E0	447	FUN_006097e0	C2069 cast of 'void' term to non-'void'
+00618B00	1331	FUN_00618b00	C2440 'type cast' : cannot convert from 'int *' to 'float'
+0061D660	292	FUN_0061d660	C2143 syntax error : missing ';' before '}'
+0061E340	1177	FUN_0061e340	C2440 'type cast' : cannot convert from 'float' to 'undefined1 *'
+00621DF0	306	FUN_00621df0	C2146 syntax error : missing ')' before identifier 'uVar7'
+00622800	104	FUN_00622800	C2069 cast of 'void' term to non-'void'
+00624510	121	FUN_00624510	C2069 cast of 'void' term to non-'void'
+006272F0	442	FUN_006272f0	C2109 subscript requires array or pointer type
+00628390	1073	FUN_00628390	C2440 'type cast' : cannot convert from 'int ** ' to 'float'
+0062C9C0	28	FUN_0062c9c0	C2069 cast of 'void' term to non-'void'
+0062E630	89	FUN_0062e630	C2440 'type cast' : cannot convert from 'undefined1 *' to 'float'
+006374B0	613	FUN_006374b0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00637EB0	676	FUN_00637eb0	C2143 syntax error : missing ';' before '}'
+0063CBE0	1171	FUN_0063cbe0	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+00643E10	402	FUN_00643e10	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00644710	1032	FUN_00644710	C2143 syntax error : missing ';' before '}'
+00647E10	13	FUN_00647e10	(not in gx results)
+006537E0	533	FUN_006537e0	C2440 'type cast' : cannot convert from 'float' to 'float *'
+006588D0	2402	FUN_006588d0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0065D160	1710	FUN_0065d160	C2440 'type cast' : cannot convert from 'float' to 'float *'
+0065ED80	486	FUN_0065ed80	C2440 'type cast' : cannot convert from 'undefined1 *' to 'float'
+00661260	2826	FUN_00661260	C2100 illegal indirection
+00664690	40	FUN_00664690	(not in gx results)
+00665130	371	FUN_00665130	C2069 cast of 'void' term to non-'void'
+00666900	103	FUN_00666900	(not in gx results)
+0066C180	998	FUN_0066c180	C2440 'type cast' : cannot convert from 'float' to 'int ** '
+00678A00	40	FUN_00678a00	(not in gx results)
+00678A80	24	FUN_00678a80	(not in gx results)
+00691E20	746	FUN_00691e20	C2440 'type cast' : cannot convert from 'float' to 'undefined1 *'
+0069C370	1768	FUN_0069c370	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006A0E50	661	FUN_006a0e50	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006A10F0	642	FUN_006a10f0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006A31F0	383	FUN_006a31f0	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+006A6CD0	208	FUN_006a6cd0	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+006A8FF0	1117	FUN_006a8ff0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006AB810	301	FUN_006ab810	C2440 'type cast' : cannot convert from 'float' to 'float *'
+006ABB50	1137	FUN_006abb50	C2440 'type cast' : cannot convert from 'float' to 'uint *'
+006ADBC0	473	FUN_006adbc0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006B1200	200	FUN_006b1200	C2440 'type cast' : cannot convert from 'undefined1 *' to 'float'
+006B1C70	557	FUN_006b1c70	C2440 '==' : cannot convert from 'undefined []' to 'float'
+006B1EA0	1269	FUN_006b1ea0	C2440 'type cast' : cannot convert from 'float' to 'float *'
+006B4B50	59	FUN_006b4b50	C2069 cast of 'void' term to non-'void'
+006B5F20	4364	FUN_006b5f20	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006B8DB0	349	FUN_006b8db0	C2440 'type cast' : cannot convert from 'float ** ' to 'float'
+006BCBC0	431	FUN_006bcbc0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006BD390	284	FUN_006bd390	C2297 '*' : illegal, right operand has type 'uint *'
+006BE7B0	2328	FUN_006be7b0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006C3B10	109	FUN_006c3b10	C2069 cast of 'void' term to non-'void'
+006C4BD0	792	FUN_006c4bd0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006C5620	154	FUN_006c5620	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006C56C0	1193	FUN_006c56c0	C2440 'type cast' : cannot convert from 'float *' to 'float'
+006C5CF0	152	FUN_006c5cf0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006C8AB0	408	FUN_006c8ab0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006C9C80	806	FUN_006c9c80	C2109 subscript requires array or pointer type
+006CB760	476	FUN_006cb760	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006CC880	236	FUN_006cc880	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006CC970	1212	FUN_006cc970	C2050 switch expression not integral
+006CEBA0	576	FUN_006ceba0	C2143 syntax error : missing ';' before '}'
+006D0520	570	FUN_006d0520	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006D0BE0	619	FUN_006d0be0	C2040 'unaff_EBP' : 'int ***  ' differs in levels of indirection from 'uint'
+006D21A0	1738	FUN_006d21a0	C2100 illegal indirection
+006D3250	964	FUN_006d3250	C2100 illegal indirection
+006D3620	688	FUN_006d3620	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006DA700	455	FUN_006da700	C2440 'type cast' : cannot convert from 'float *' to 'float'
+006DD380	7504	FUN_006dd380	C2100 illegal indirection
+006E1190	96	FUN_006e1190	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006E11F0	79	FUN_006e11f0	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006E13F0	186	FUN_006e13f0	C2440 'type cast' : cannot convert from 'undefined1 *' to 'float'
+006E1830	456	FUN_006e1830	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006E3D00	579	FUN_006e3d00	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006E7B60	1128	FUN_006e7b60	C2040 'unaff_ESI' : 'int ****   ' differs in levels of indirection from 'uint'
+006EC8F0	855	FUN_006ec8f0	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006ED6E0	1119	FUN_006ed6e0	(not in gx results)
+006EDDA0	872	FUN_006edda0	C2040 'unaff_EBX' : 'int ** ' differs in levels of indirection from 'uint'
+006EE960	3664	FUN_006ee960	C2040 'unaff_EBX' : 'int ***  ' differs in levels of indirection from 'uint'
+006F1270	237	FUN_006f1270	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006F7720	330	FUN_006f7720	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006F7870	333	FUN_006f7870	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006F8F60	599	FUN_006f8f60	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006FA280	455	FUN_006fa280	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006FA450	2187	FUN_006fa450	C2440 'type cast' : cannot convert from 'int *' to 'float'
+006FD680	748	FUN_006fd680	C2440 'type cast' : cannot convert from 'float' to 'int *'
+007017D0	46	FUN_007017d0	C2069 cast of 'void' term to non-'void'
+00708110	1516	FUN_00708110	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+007097E0	948	FUN_007097e0	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+007140E0	705	FUN_007140e0	C2440 'type cast' : cannot convert from 'undefined4 *' to 'float'
+00714E60	1364	FUN_00714e60	C2109 subscript requires array or pointer type
+0071A0C0	1937	FUN_0071a0c0	C2069 cast of 'void' term to non-'void'
+00720F00	1655	FUN_00720f00	C2143 syntax error : missing '{' before '__fastcall'
+007215C0	910	FUN_007215c0	C2069 cast of 'void' term to non-'void'
+00721990	7304	FUN_00721990	C2040 'unaff_EBP' : 'undefined4 *****    ' differs in levels of indirection from 'uint
+00730A80	285	FUN_00730a80	C2069 cast of 'void' term to non-'void'
+00740D60	419	FUN_00740d60	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00741260	337	FUN_00741260	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00741420	113	FUN_00741420	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00742000	172	FUN_00742000	C2069 cast of 'void' term to non-'void'
+00742660	499	FUN_00742660	C2440 'type cast' : cannot convert from 'float' to 'float *'
+0074A220	365	FUN_0074a220	C2297 '*' : illegal, right operand has type 'uint *'
+0074AF00	246	FUN_0074af00	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00758EA0	1783	FUN_00758ea0	C2297 '*' : illegal, right operand has type 'uint *'
+0075A230	1330	FUN_0075a230	C2297 '*' : illegal, right operand has type 'uint *'
+0075B460	806	FUN_0075b460	C2297 '*' : illegal, right operand has type 'uint *'
+0075B790	757	FUN_0075b790	C2297 '*' : illegal, right operand has type 'uint *'
+0075C420	1442	FUN_0075c420	C2297 '*' : illegal, right operand has type 'uint *'
+00760060	719	FUN_00760060	C2297 '*' : illegal, right operand has type 'uint *'
+00761E70	264	FUN_00761e70	C2297 '*' : illegal, right operand has type 'uint *'
+00761FF0	259	FUN_00761ff0	C2069 cast of 'void' term to non-'void'
+00763450	827	FUN_00763450	C2143 syntax error : missing '{' before '__fastcall'
+0076A530	463	FUN_0076a530	C2040 'unaff_EBX' : 'undefined ** ' differs in levels of indirection from 'uint'
+0076BE70	2716	FUN_0076be70	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00775CC0	2193	FUN_00775cc0	(not in gx results)
+0077C660	4478	FUN_0077c660	(not in gx results)
+00781C90	15016	FUN_00781c90	C2040 'unaff_EBX' : 'undefined ******     ' differs in levels of indirection from 'uin
+0079F9A0	227	FUN_0079f9a0	C2069 cast of 'void' term to non-'void'
+007AB9F0	257	FUN_007ab9f0	C2069 cast of 'void' term to non-'void'
+007AEDD0	1756	FUN_007aedd0	C2040 'unaff_EBP' : 'undefined ** ' differs in levels of indirection from 'uint'
+007B13C0	1331	FUN_007b13c0	C2297 '*' : illegal, right operand has type 'uint *'
+007B5FDC	124	switchD_007b5fce::caseD_0	C2143 syntax error : missing '{' before ':'
+007C4910	1766	FUN_007c4910	C2440 'type cast' : cannot convert from 'float *' to 'float'
+007C6830	908	FUN_007c6830	C2440 'type cast' : cannot convert from 'float' to 'undefined4 *'
+007C86D0	2142	FUN_007c86d0	C2106 '=' : left operand must be l-value
+007CB0B0	1151	FUN_007cb0b0	C2069 cast of 'void' term to non-'void'
+007CDC50	523	FUN_007cdc50	C2440 'type cast' : cannot convert from 'float' to 'int *'
+007D1E40	664	FUN_007d1e40	C2440 'type cast' : cannot convert from 'float' to 'int *'
+007D7940	406	FUN_007d7940	C2440 'type cast' : cannot convert from 'float' to 'char *'
+007D8550	1476	FUN_007d8550	C2440 'type cast' : cannot convert from 'int *' to 'float'
+007D9DF0	682	FUN_007d9df0	C2440 'type cast' : cannot convert from 'double' to 'int *'
+007DDEC0	17	FUN_007ddec0	C2069 cast of 'void' term to non-'void'
+007EC800	251	FUN_007ec800	C2069 cast of 'void' term to non-'void'
+007F1640	1476	FUN_007f1640	C2069 cast of 'void' term to non-'void'
+007F82F0	15	FUN_007f82f0	not placed
+007F8300	56	FUN_007f8300	not placed
+007FAE90	165	FUN_007fae90	C2069 cast of 'void' term to non-'void'
+00802DB0	405	FUN_00802db0	C2440 'type cast' : cannot convert from 'double' to 'float *'
+00808080	1330	FUN_00808080	(not in gx results)
+0081E740	18	FUN_0081e740	C2069 cast of 'void' term to non-'void'
+0081F770	90	FUN_0081f770	C2146 syntax error : missing ')' before identifier 'param_2'
+0081F7D0	242	FUN_0081f7d0	C2143 syntax error : missing ')' before 'constant'
+0081F8D0	42	FUN_0081f8d0	C2143 syntax error : missing '{' before '__fastcall'
+008201C0	20	FUN_008201c0	C2146 syntax error : missing ')' before identifier 'param_1'
+00820450	65	FUN_00820450	C2143 syntax error : missing '{' before '__fastcall'
+008204E0	94	FUN_008204e0	C2223 left of '->sa_family' must point to struct/union
+00820540	74	FUN_00820540	C2143 syntax error : missing '{' before '__fastcall'
+00820590	74	FUN_00820590	C2143 syntax error : missing ')' before '*'
+008205E0	232	FUN_008205e0	C2143 syntax error : missing ')' before '*'
+00820760	133	FUN_00820760	C2143 syntax error : missing '{' before '__fastcall'
+008209E0	67	FUN_008209e0	C2143 syntax error : missing '{' before '__fastcall'
+00820A30	67	FUN_00820a30	C2143 syntax error : missing '{' before '__fastcall'
+00820A80	73	FUN_00820a80	C2143 syntax error : missing '{' before '__fastcall'
+00820AD0	67	FUN_00820ad0	C2143 syntax error : missing '{' before '__fastcall'
+00820B20	67	FUN_00820b20	C2143 syntax error : missing '{' before '__fastcall'
+00820B70	99	FUN_00820b70	C2143 syntax error : missing '{' before '__fastcall'
+00820BE0	113	FUN_00820be0	C2143 syntax error : missing '{' before '__fastcall'
+00820C60	99	FUN_00820c60	C2143 syntax error : missing '{' before '__fastcall'
+008212A0	127	FUN_008212a0	C2224 left of '.fd_array' must have struct/union type
+00821450	162	FUN_00821450	C2059 syntax error : ')'
+00821500	99	FUN_00821500	C2143 syntax error : missing '{' before '__fastcall'
+00823EF4	6	WSOCK32.DLL::gethostbyname	unattributed error
+00823EFA	6	WSOCK32.DLL::WSAGetLastError	unattributed error
+00823F00	6	WSOCK32.DLL::inet_addr	unattributed error
+00823F06	6	WSOCK32.DLL::WSAStartup	C2146 syntax error : missing ')' before identifier 'wVersionRequired'
+00823F0C	6	WSOCK32.DLL::WSACleanup	unattributed error
+00823F12	6	WSOCK32.DLL::closesocket	unattributed error
+00823F18	6	WSOCK32.DLL::socket	unattributed error
+00823F1E	6	WSOCK32.DLL::__WSAFDIsSet	C2143 syntax error : missing ')' before '*'
+00823F24	6	WSOCK32.DLL::select	not placed
+00823F2A	6	WSOCK32.DLL::WSAAsyncSelect	not placed
+00823F30	6	WSOCK32.DLL::shutdown	not placed
+00823F36	6	WSOCK32.DLL::bind	not placed
+00823F3C	6	WSOCK32.DLL::getsockname	not placed
+00823F42	6	WSOCK32.DLL::getpeername	not placed
+00823F48	6	WSOCK32.DLL::ioctlsocket	not placed
+00823F4E	6	WSOCK32.DLL::setsockopt	not placed
+00823F54	6	WSOCK32.DLL::getsockopt	not placed
+00823F5A	6	WSOCK32.DLL::recv	not placed
+00823F60	6	WSOCK32.DLL::send	not placed
+00823F66	6	WSOCK32.DLL::listen	not placed
+00823F6C	6	WSOCK32.DLL::connect	not placed
+00823F72	6	WSOCK32.DLL::accept	not placed
+00823F78	1040	FUN_00823f78	not placed
+008246C8	288	FUN_008246c8	not placed
+008256E8	416	FUN_008256e8	not placed
+0082FFD0	713	FUN_0082ffd0	C2440 'type cast' : cannot convert from 'undefined4 *' to 'float'
+00831680	288	FUN_00831680	C2064 term does not evaluate to a function taking 22716952 arguments
+008317A0	404	FUN_008317a0	C2064 term does not evaluate to a function taking 22716952 arguments
+00831B50	341	FUN_00831b50	C2064 term does not evaluate to a function taking 22716952 arguments
+00831CB0	459	FUN_00831cb0	C2064 term does not evaluate to a function taking 22716952 arguments
+008320A0	349	FUN_008320a0	C2061 syntax error : identifier 'FUN_008320a0'
+00832200	463	FUN_00832200	C2064 term does not evaluate to a function taking 22716952 arguments
+00832570	320	FUN_00832570	C2064 term does not evaluate to a function taking 22716952 arguments
+008326B0	444	FUN_008326b0	C2064 term does not evaluate to a function taking 22716952 arguments
+00832AB0	362	FUN_00832ab0	C2064 term does not evaluate to a function taking 22716952 arguments
+00832C20	477	FUN_00832c20	C2064 term does not evaluate to a function taking 22716952 arguments
+00833070	373	FUN_00833070	C2061 syntax error : identifier 'FUN_00833070'
+008331F0	494	FUN_008331f0	C2064 term does not evaluate to a function taking 22716952 arguments
+00833470	287	FUN_00833470	C2064 term does not evaluate to a function taking 22716952 arguments
+00833590	403	FUN_00833590	C2064 term does not evaluate to a function taking 22716952 arguments
+008338D0	340	FUN_008338d0	C2064 term does not evaluate to a function taking 22716952 arguments
+00833A30	458	FUN_00833a30	C2064 term does not evaluate to a function taking 22716952 arguments
+00833D20	349	FUN_00833d20	C2061 syntax error : identifier 'FUN_00833d20'
+00833E80	462	FUN_00833e80	C2064 term does not evaluate to a function taking 22716952 arguments
+00834170	319	FUN_00834170	C2064 term does not evaluate to a function taking 22716952 arguments
+008342B0	442	FUN_008342b0	C2064 term does not evaluate to a function taking 22716952 arguments
+00834630	361	FUN_00834630	C2064 term does not evaluate to a function taking 22716952 arguments
+008347A0	474	FUN_008347a0	C2064 term does not evaluate to a function taking 22716952 arguments
+00834B70	373	FUN_00834b70	C2064 term does not evaluate to a function taking 23241240 arguments
+00834CF0	494	FUN_00834cf0	C2061 syntax error : identifier 'FUN_00834cf0'
+00834FF0	276	FUN_00834ff0	C2064 term does not evaluate to a function taking 23241240 arguments
+00835110	392	FUN_00835110	C2064 term does not evaluate to a function taking 23241240 arguments
+00835450	329	FUN_00835450	C2064 term does not evaluate to a function taking 23241240 arguments
+008355A0	447	FUN_008355a0	C2064 term does not evaluate to a function taking 23241240 arguments
+00835940	338	FUN_00835940	C2061 syntax error : identifier 'FUN_00835940'
+00835AA0	451	FUN_00835aa0	C2064 term does not evaluate to a function taking 23241240 arguments
+00835D90	308	FUN_00835d90	C2064 term does not evaluate to a function taking 23241240 arguments
+00835ED0	431	FUN_00835ed0	C2064 term does not evaluate to a function taking 23241240 arguments
+00836260	350	FUN_00836260	C2064 term does not evaluate to a function taking 23241240 arguments
+008363C0	463	FUN_008363c0	C2064 term does not evaluate to a function taking 23241240 arguments
+00836790	363	FUN_00836790	C2064 term does not evaluate to a function taking 22127128 arguments
+00836900	483	FUN_00836900	C2061 syntax error : identifier 'FUN_00836900'
+00836C40	292	FUN_00836c40	C2064 term does not evaluate to a function taking 22127128 arguments
+00836D70	408	FUN_00836d70	C2064 term does not evaluate to a function taking 22127128 arguments
+00837110	345	FUN_00837110	C2064 term does not evaluate to a function taking 22127128 arguments
+00837270	463	FUN_00837270	C2064 term does not evaluate to a function taking 22127128 arguments
+00837650	353	FUN_00837650	C2061 syntax error : identifier 'FUN_00837650'
+008377C0	467	FUN_008377c0	C2064 term does not evaluate to a function taking 22127128 arguments
+00837B30	324	FUN_00837b30	C2064 term does not evaluate to a function taking 22127128 arguments
+00837C80	447	FUN_00837c80	C2064 term does not evaluate to a function taking 22127128 arguments
+00838060	366	FUN_00838060	C2064 term does not evaluate to a function taking 22127128 arguments
+008381D0	481	FUN_008381d0	C2064 term does not evaluate to a function taking 22127128 arguments
+00838630	377	FUN_00838630	C2061 syntax error : identifier 'FUN_00838630'
+008387B0	498	FUN_008387b0	C2064 term does not evaluate to a function taking 22127128 arguments
+00838B30	232	FUN_00838b30	C2064 term does not evaluate to a function taking 22127128 arguments
+00838C20	365	FUN_00838c20	C2064 term does not evaluate to a function taking 22127128 arguments
+00838FB0	283	FUN_00838fb0	C2064 term does not evaluate to a function taking 22127128 arguments
+008390D0	401	FUN_008390d0	C2064 term does not evaluate to a function taking 22127128 arguments
+008394C0	292	FUN_008394c0	C2061 syntax error : identifier 'FUN_008394c0'
+008395F0	405	FUN_008395f0	C2064 term does not evaluate to a function taking 22127128 arguments
+00839960	258	FUN_00839960	C2064 term does not evaluate to a function taking 22127128 arguments
+00839A70	379	FUN_00839a70	C2064 term does not evaluate to a function taking 22127128 arguments
+00839E60	299	FUN_00839e60	C2064 term does not evaluate to a function taking 22127128 arguments
+00839F90	417	FUN_00839f90	C2064 term does not evaluate to a function taking 22127128 arguments
+0083A3D0	313	FUN_0083a3d0	C2061 syntax error : identifier 'FUN_0083a3d0'
+0083A510	437	FUN_0083a510	C2064 term does not evaluate to a function taking 22127128 arguments
+0083A830	242	FUN_0083a830	C2064 term does not evaluate to a function taking 22127128 arguments
+0083A930	375	FUN_0083a930	C2064 term does not evaluate to a function taking 22716952 arguments
+0083ACC0	295	FUN_0083acc0	C2064 term does not evaluate to a function taking 22716952 arguments
+0083ADF0	413	FUN_0083adf0	C2064 term does not evaluate to a function taking 22716952 arguments
+0083B1B0	304	FUN_0083b1b0	C2061 syntax error : identifier 'FUN_0083b1b0'
+0083B2E0	417	FUN_0083b2e0	C2064 term does not evaluate to a function taking 22716952 arguments
+0083B640	260	FUN_0083b640	C2064 term does not evaluate to a function taking 22716952 arguments
+0083B750	380	FUN_0083b750	C2064 term does not evaluate to a function taking 22716952 arguments
+0083BB10	305	FUN_0083bb10	C2064 term does not evaluate to a function taking 22716952 arguments
+0083BC50	419	FUN_0083bc50	C2064 term does not evaluate to a function taking 22716952 arguments
+0083C070	319	FUN_0083c070	C2061 syntax error : identifier 'FUN_0083c070'
+0083C1B0	440	FUN_0083c1b0	C2064 term does not evaluate to a function taking 22716952 arguments
+0083C500	239	FUN_0083c500	C2064 term does not evaluate to a function taking 22716952 arguments
+0083C5F0	362	FUN_0083c5f0	C2064 term does not evaluate to a function taking 22716952 arguments
+0083C930	293	FUN_0083c930	C2064 term does not evaluate to a function taking 18915864 arguments
+0083CA60	411	FUN_0083ca60	C2064 term does not evaluate to a function taking 18915864 arguments
+0083CDE0	300	FUN_0083cde0	C2061 syntax error : identifier 'FUN_0083cde0'
+0083CF10	413	FUN_0083cf10	C2064 term does not evaluate to a function taking 18915864 arguments
+0083D1D0	259	FUN_0083d1d0	C2064 term does not evaluate to a function taking 18915864 arguments
+0083D2E0	385	FUN_0083d2e0	C2064 term does not evaluate to a function taking 18915864 arguments
+0083D650	305	FUN_0083d650	C2064 term does not evaluate to a function taking 18915864 arguments
+0083D790	427	FUN_0083d790	C2064 term does not evaluate to a function taking 18915864 arguments
+0083DB50	314	FUN_0083db50	C2061 syntax error : identifier 'FUN_0083db50'
+0083DC90	437	FUN_0083dc90	C2064 term does not evaluate to a function taking 18915864 arguments
+0083EFD0	365	FUN_0083efd0	C2064 term does not evaluate to a function taking 18915864 arguments
+0083F280	402	FUN_0083f280	C2064 term does not evaluate to a function taking 18915864 arguments
+0083F570	405	FUN_0083f570	C2061 syntax error : identifier 'FUN_0083f570'
+0083F800	390	FUN_0083f800	C2064 term does not evaluate to a function taking 18915864 arguments
+0083FAE0	418	FUN_0083fae0	C2064 term does not evaluate to a function taking 18915864 arguments
+0083FE10	436	FUN_0083fe10	C2061 syntax error : identifier 'FUN_0083fe10'
+0083FFD0	364	FUN_0083ffd0	C2064 term does not evaluate to a function taking 18915864 arguments
+00840140	401	FUN_00840140	C2064 term does not evaluate to a function taking 18915864 arguments
+008402E0	404	FUN_008402e0	C2061 syntax error : identifier 'FUN_008402e0'
+00840480	388	FUN_00840480	C2064 term does not evaluate to a function taking 18915864 arguments
+00840610	417	FUN_00840610	C2064 term does not evaluate to a function taking 18915864 arguments
+008407C0	436	FUN_008407c0	C2061 syntax error : identifier 'FUN_008407c0'
+00840BE0	353	FUN_00840be0	C2064 term does not evaluate to a function taking 18915864 arguments
+00841070	390	FUN_00841070	C2064 term does not evaluate to a function taking 18915864 arguments
+00841440	276	FUN_00841440	C2061 syntax error : identifier 'FUN_00841440'
+00841560	393	FUN_00841560	C2064 term does not evaluate to a function taking 18915864 arguments
+008419A0	377	FUN_008419a0	C2064 term does not evaluate to a function taking 18915864 arguments
+00841E70	406	FUN_00841e70	C2064 term does not evaluate to a function taking 18850328 arguments
+00842290	292	FUN_00842290	C2061 syntax error : identifier 'FUN_00842290'
+008423C0	425	FUN_008423c0	C2064 term does not evaluate to a function taking 18850328 arguments
+00842700	369	FUN_00842700	C2064 term does not evaluate to a function taking 18850328 arguments
+00842AB0	406	FUN_00842ab0	C2064 term does not evaluate to a function taking 18850328 arguments
+00842F40	409	FUN_00842f40	C2064 term does not evaluate to a function taking 24027672 arguments
+00843320	393	FUN_00843320	C2064 term does not evaluate to a function taking 24027672 arguments
+008437A0	422	FUN_008437a0	C2064 term does not evaluate to a function taking 24027672 arguments
+00843B40	331	FUN_00843b40	C2061 syntax error : identifier 'FUN_00843b40'
+00843C90	440	FUN_00843c90	C2064 term does not evaluate to a function taking 24027672 arguments
+00843E50	302	FUN_00843e50	C2064 term does not evaluate to a function taking 24027672 arguments
+00843F80	343	FUN_00843f80	C2064 term does not evaluate to a function taking 24027672 arguments
+008440E0	347	FUN_008440e0	C2061 syntax error : identifier 'FUN_008440e0'
+00844240	327	FUN_00844240	C2064 term does not evaluate to a function taking 24027672 arguments
+00844390	364	FUN_00844390	C2064 term does not evaluate to a function taking 24027672 arguments
+00844500	379	FUN_00844500	C2061 syntax error : identifier 'FUN_00844500'
+008448B0	323	FUN_008448b0	C2064 term does not evaluate to a function taking 24027672 arguments
+00844CE0	355	FUN_00844ce0	C2064 term does not evaluate to a function taking 24027672 arguments
+00845060	224	FUN_00845060	C2061 syntax error : identifier 'FUN_00845060'
+00845140	359	FUN_00845140	C2064 term does not evaluate to a function taking 24027672 arguments
+00845590	328	FUN_00845590	C2064 term does not evaluate to a function taking 24027672 arguments
+00845A00	366	FUN_00845a00	C2064 term does not evaluate to a function taking 24027672 arguments
+00845DD0	263	FUN_00845dd0	C2061 syntax error : identifier 'FUN_00845dd0'
+00845EE0	381	FUN_00845ee0	C2064 term does not evaluate to a function taking 24027672 arguments
+008460D0	306	FUN_008460d0	C2064 term does not evaluate to a function taking 24027672 arguments
+008462C0	353	FUN_008462c0	C2064 term does not evaluate to a function taking 24027672 arguments
+00846500	356	FUN_00846500	C2061 syntax error : identifier 'FUN_00846500'
+008466F0	328	FUN_008466f0	C2064 term does not evaluate to a function taking 24027672 arguments
+00846900	365	FUN_00846900	C2064 term does not evaluate to a function taking 24027672 arguments
+00846B50	379	FUN_00846b50	C2061 syntax error : identifier 'FUN_00846b50'
+00848260	288	FUN_00848260	C2064 term does not evaluate to a function taking 23175704 arguments
+00848380	404	FUN_00848380	C2064 term does not evaluate to a function taking 23175704 arguments
+00848630	341	FUN_00848630	C2064 term does not evaluate to a function taking 23175704 arguments
+00848790	459	FUN_00848790	C2064 term does not evaluate to a function taking 23175704 arguments
+00848A80	350	FUN_00848a80	C2061 syntax error : identifier 'FUN_00848a80'
+00848BE0	463	FUN_00848be0	C2064 term does not evaluate to a function taking 23175704 arguments
+00848ED0	320	FUN_00848ed0	C2064 term does not evaluate to a function taking 23175704 arguments
+00849010	444	FUN_00849010	C2064 term does not evaluate to a function taking 23175704 arguments
+00849390	362	FUN_00849390	C2064 term does not evaluate to a function taking 23175704 arguments
+00849500	477	FUN_00849500	C2064 term does not evaluate to a function taking 23175704 arguments
+008498D0	385	FUN_008498d0	C2061 syntax error : identifier 'FUN_008498d0'
+00849A60	494	FUN_00849a60	C2064 term does not evaluate to a function taking 23175704 arguments
+00849DE0	287	FUN_00849de0	C2064 term does not evaluate to a function taking 23175704 arguments
+00849F00	403	FUN_00849f00	C2064 term does not evaluate to a function taking 23175704 arguments
+0084A2C0	340	FUN_0084a2c0	C2064 term does not evaluate to a function taking 23175704 arguments
+0084A420	458	FUN_0084a420	C2064 term does not evaluate to a function taking 23175704 arguments
+0084A840	348	FUN_0084a840	C2061 syntax error : identifier 'FUN_0084a840'
+0084A9A0	462	FUN_0084a9a0	C2064 term does not evaluate to a function taking 23175704 arguments
+0084AD30	319	FUN_0084ad30	C2064 term does not evaluate to a function taking 23175704 arguments
+0084AE70	442	FUN_0084ae70	C2064 term does not evaluate to a function taking 23175704 arguments
+0084B270	361	FUN_0084b270	C2064 term does not evaluate to a function taking 23175704 arguments
+0084B3E0	474	FUN_0084b3e0	C2064 term does not evaluate to a function taking 23175704 arguments
+0084B850	385	FUN_0084b850	C2061 syntax error : identifier 'FUN_0084b850'
+0084B9E0	494	FUN_0084b9e0	C2064 term does not evaluate to a function taking 23175704 arguments
+0084BDB0	276	FUN_0084bdb0	C2064 term does not evaluate to a function taking 23175704 arguments
+0084BED0	392	FUN_0084bed0	C2064 term does not evaluate to a function taking 23175704 arguments
+0084C270	329	FUN_0084c270	C2064 term does not evaluate to a function taking 23175704 arguments
+0084C3C0	447	FUN_0084c3c0	C2064 term does not evaluate to a function taking 18457112 arguments
+0084C7A0	337	FUN_0084c7a0	C2061 syntax error : identifier 'FUN_0084c7a0'
+0084C900	451	FUN_0084c900	C2064 term does not evaluate to a function taking 18457112 arguments
+0084CC70	308	FUN_0084cc70	C2064 term does not evaluate to a function taking 18457112 arguments
+0084CDB0	431	FUN_0084cdb0	C2064 term does not evaluate to a function taking 18457112 arguments
+0084D1A0	350	FUN_0084d1a0	C2064 term does not evaluate to a function taking 18457112 arguments
+0084D300	463	FUN_0084d300	C2064 term does not evaluate to a function taking 18457112 arguments
+0084D740	374	FUN_0084d740	C2061 syntax error : identifier 'FUN_0084d740'
+0084D8C0	483	FUN_0084d8c0	C2064 term does not evaluate to a function taking 18457112 arguments
+0084DC20	292	FUN_0084dc20	C2064 term does not evaluate to a function taking 18457112 arguments
+0084DD50	408	FUN_0084dd50	C2064 term does not evaluate to a function taking 18457112 arguments
+0084E100	346	FUN_0084e100	C2064 term does not evaluate to a function taking 22192664 arguments
+0084E260	463	FUN_0084e260	C2064 term does not evaluate to a function taking 22192664 arguments
+0084E650	347	FUN_0084e650	C2061 syntax error : identifier 'FUN_0084e650'
+0084E7B0	467	FUN_0084e7b0	C2064 term does not evaluate to a function taking 22192664 arguments
+0084EB30	324	FUN_0084eb30	C2064 term does not evaluate to a function taking 22192664 arguments
+0084EC80	447	FUN_0084ec80	C2064 term does not evaluate to a function taking 22192664 arguments
+0084F080	366	FUN_0084f080	C2064 term does not evaluate to a function taking 22192664 arguments
+0084F1F0	481	FUN_0084f1f0	C2064 term does not evaluate to a function taking 22192664 arguments
+0084F650	389	FUN_0084f650	C2061 syntax error : identifier 'FUN_0084f650'
+0084F7E0	498	FUN_0084f7e0	C2064 term does not evaluate to a function taking 22192664 arguments
+0084FB60	232	FUN_0084fb60	C2064 term does not evaluate to a function taking 22192664 arguments
+0084FC50	365	FUN_0084fc50	C2064 term does not evaluate to a function taking 22192664 arguments
+0084FFE0	283	FUN_0084ffe0	C2064 term does not evaluate to a function taking 22192664 arguments
+00850100	401	FUN_00850100	C2064 term does not evaluate to a function taking 22192664 arguments
+008504F0	292	FUN_008504f0	C2061 syntax error : identifier 'FUN_008504f0'
+00850620	405	FUN_00850620	C2064 term does not evaluate to a function taking 22192664 arguments
+00850990	258	FUN_00850990	C2064 term does not evaluate to a function taking 22192664 arguments
+00850AA0	379	FUN_00850aa0	C2064 term does not evaluate to a function taking 22192664 arguments
+00850E90	299	FUN_00850e90	C2064 term does not evaluate to a function taking 22192664 arguments
+00850FC0	417	FUN_00850fc0	C2064 term does not evaluate to a function taking 22192664 arguments
+00851400	310	FUN_00851400	C2061 syntax error : identifier 'FUN_00851400'
+00851540	437	FUN_00851540	C2064 term does not evaluate to a function taking 22192664 arguments
+00851860	242	FUN_00851860	C2064 term does not evaluate to a function taking 22192664 arguments
+00851960	375	FUN_00851960	C2064 term does not evaluate to a function taking 22192664 arguments
+00851CF0	295	FUN_00851cf0	C2064 term does not evaluate to a function taking 22192664 arguments
+00851E20	413	FUN_00851e20	C2064 term does not evaluate to a function taking 22192664 arguments
+008521E0	304	FUN_008521e0	C2061 syntax error : identifier 'FUN_008521e0'
+00852310	417	FUN_00852310	C2064 term does not evaluate to a function taking 19505688 arguments
+00852670	260	FUN_00852670	C2064 term does not evaluate to a function taking 19505688 arguments
+00852780	380	FUN_00852780	C2064 term does not evaluate to a function taking 19505688 arguments
+00852B40	305	FUN_00852b40	C2064 term does not evaluate to a function taking 19505688 arguments
+00852C80	419	FUN_00852c80	C2064 term does not evaluate to a function taking 19505688 arguments
+008530A0	316	FUN_008530a0	C2061 syntax error : identifier 'FUN_008530a0'
+008531E0	440	FUN_008531e0	C2064 term does not evaluate to a function taking 19505688 arguments
+008534C0	239	FUN_008534c0	C2064 term does not evaluate to a function taking 19505688 arguments
+008535B0	362	FUN_008535b0	C2064 term does not evaluate to a function taking 19505688 arguments
+008538F0	293	FUN_008538f0	C2064 term does not evaluate to a function taking 19505688 arguments
+00853A20	411	FUN_00853a20	C2064 term does not evaluate to a function taking 19505688 arguments
+00853DA0	300	FUN_00853da0	C2061 syntax error : identifier 'FUN_00853da0'
+00853ED0	413	FUN_00853ed0	C2064 term does not evaluate to a function taking 19505688 arguments
+00854190	259	FUN_00854190	C2064 term does not evaluate to a function taking 23503384 arguments
+008542A0	385	FUN_008542a0	C2064 term does not evaluate to a function taking 23503384 arguments
+00854610	305	FUN_00854610	C2064 term does not evaluate to a function taking 23503384 arguments
+00854750	427	FUN_00854750	C2064 term does not evaluate to a function taking 23503384 arguments
+00854B10	314	FUN_00854b10	C2061 syntax error : identifier 'FUN_00854b10'
+00854C50	437	FUN_00854c50	C2064 term does not evaluate to a function taking 23503384 arguments
+008553E0	218	FUN_008553e0	C2064 term does not evaluate to a function taking 23503384 arguments
+008554C0	240	FUN_008554c0	C2064 term does not evaluate to a function taking 23503384 arguments
+00855760	252	FUN_00855760	C2064 term does not evaluate to a function taking 23503384 arguments
+00855860	267	FUN_00855860	C2064 term does not evaluate to a function taking 23503384 arguments
+00855B40	278	FUN_00855b40	C2061 syntax error : identifier 'FUN_00855b40'
+00855C60	297	FUN_00855c60	C2064 term does not evaluate to a function taking 23503384 arguments
+00855F30	238	FUN_00855f30	C2064 term does not evaluate to a function taking 23503384 arguments
+00856020	260	FUN_00856020	C2064 term does not evaluate to a function taking 23503384 arguments
+00856300	265	FUN_00856300	C2064 term does not evaluate to a function taking 23503384 arguments
+00856410	289	FUN_00856410	C2064 term does not evaluate to a function taking 23503384 arguments
+00856760	300	FUN_00856760	C2061 syntax error : identifier 'FUN_00856760'
+00856890	338	FUN_00856890	C2064 term does not evaluate to a function taking 23503384 arguments
+00856B60	219	FUN_00856b60	C2064 term does not evaluate to a function taking 23503384 arguments
+00856C40	239	FUN_00856c40	C2064 term does not evaluate to a function taking 23503384 arguments
+00856EE0	269	FUN_00856ee0	C2064 term does not evaluate to a function taking 23503384 arguments
+00856FF0	266	FUN_00856ff0	C2064 term does not evaluate to a function taking 23503384 arguments
+008572D0	264	FUN_008572d0	C2061 syntax error : identifier 'FUN_008572d0'
+008573E0	296	FUN_008573e0	C2064 term does not evaluate to a function taking 23503384 arguments
+00857740	249	FUN_00857740	C2064 term does not evaluate to a function taking 23503384 arguments
+00857840	277	FUN_00857840	C2064 term does not evaluate to a function taking 23503384 arguments
+00857B40	278	FUN_00857b40	C2064 term does not evaluate to a function taking 23503384 arguments
+00857C60	288	FUN_00857c60	C2064 term does not evaluate to a function taking 23110168 arguments
+00857F90	280	FUN_00857f90	C2061 syntax error : identifier 'FUN_00857f90'
+008580B0	337	FUN_008580b0	C2064 term does not evaluate to a function taking 23110168 arguments
+00858360	206	FUN_00858360	C2064 term does not evaluate to a function taking 23110168 arguments
+00858430	224	FUN_00858430	C2064 term does not evaluate to a function taking 23110168 arguments
+008586B0	244	FUN_008586b0	C2064 term does not evaluate to a function taking 23110168 arguments
+008587B0	255	FUN_008587b0	C2064 term does not evaluate to a function taking 23110168 arguments
+00858A70	249	FUN_00858a70	C2061 syntax error : identifier 'FUN_00858a70'
+00858B70	291	FUN_00858b70	C2064 term does not evaluate to a function taking 23110168 arguments
+00858E20	222	FUN_00858e20	C2064 term does not evaluate to a function taking 23110168 arguments
+00858F00	245	FUN_00858f00	C2064 term does not evaluate to a function taking 22192664 arguments
+008591C0	267	FUN_008591c0	C2064 term does not evaluate to a function taking 22192664 arguments
+008592D0	273	FUN_008592d0	C2064 term does not evaluate to a function taking 22192664 arguments
+00859600	269	FUN_00859600	C2061 syntax error : identifier 'FUN_00859600'
+00859710	318	FUN_00859710	C2064 term does not evaluate to a function taking 22192664 arguments
+008599C0	222	FUN_008599c0	C2064 term does not evaluate to a function taking 22192664 arguments
+00859AA0	244	FUN_00859aa0	C2064 term does not evaluate to a function taking 22192664 arguments
+00859D60	255	FUN_00859d60	C2064 term does not evaluate to a function taking 22192664 arguments
+00859E60	271	FUN_00859e60	C2064 term does not evaluate to a function taking 22192664 arguments
+0085A150	273	FUN_0085a150	C2061 syntax error : identifier 'FUN_0085a150'
+0085A270	301	FUN_0085a270	C2064 term does not evaluate to a function taking 22192664 arguments
+0085A540	252	FUN_0085a540	C2064 term does not evaluate to a function taking 22192664 arguments
+0085A640	274	FUN_0085a640	C2064 term does not evaluate to a function taking 22192664 arguments
+0085A940	269	FUN_0085a940	C2064 term does not evaluate to a function taking 22192664 arguments
+0085AA50	293	FUN_0085aa50	C2064 term does not evaluate to a function taking 22192664 arguments
+0085ADA0	304	FUN_0085ada0	C2061 syntax error : identifier 'FUN_0085ada0'
+0085AED0	342	FUN_0085aed0	C2064 term does not evaluate to a function taking 22192664 arguments
+0085B120	158	FUN_0085b120	C2064 term does not evaluate to a function taking 22192664 arguments
+0085B1C0	179	FUN_0085b1c0	C2064 term does not evaluate to a function taking 22192664 arguments
+0085B3C0	186	FUN_0085b3c0	C2064 term does not evaluate to a function taking 22192664 arguments
+0085B480	206	FUN_0085b480	C2064 term does not evaluate to a function taking 22192664 arguments
+0085B6C0	203	FUN_0085b6c0	C2061 syntax error : identifier 'FUN_0085b6c0'
+0085B790	248	FUN_0085b790	C2064 term does not evaluate to a function taking 22192664 arguments
+0085B9A0	172	FUN_0085b9a0	C2064 term does not evaluate to a function taking 22192664 arguments
+0085BA50	195	FUN_0085ba50	C2064 term does not evaluate to a function taking 22192664 arguments
+0085BC80	200	FUN_0085bc80	C2064 term does not evaluate to a function taking 22192664 arguments
+0085BD50	241	FUN_0085bd50	C2064 term does not evaluate to a function taking 22192664 arguments
+0085BFE0	221	FUN_0085bfe0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085C0C0	275	FUN_0085c0c0	C2061 syntax error : identifier 'FUN_0085c0c0'
+0085C2F0	168	FUN_0085c2f0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085C3A0	204	FUN_0085c3a0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085C5C0	195	FUN_0085c5c0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085C690	218	FUN_0085c690	C2064 term does not evaluate to a function taking 19178008 arguments
+0085C900	201	FUN_0085c900	C2061 syntax error : identifier 'FUN_0085c900'
+0085C9D0	258	FUN_0085c9d0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085CC00	172	FUN_0085cc00	C2064 term does not evaluate to a function taking 19178008 arguments
+0085CCB0	197	FUN_0085ccb0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085CEF0	204	FUN_0085cef0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085CFC0	243	FUN_0085cfc0	C2064 term does not evaluate to a function taking 19178008 arguments
+0085D260	225	FUN_0085d260	C2061 syntax error : identifier 'FUN_0085d260'
+0085D350	277	FUN_0085d350	C2064 term does not evaluate to a function taking 22979096 arguments
+0085D580	168	FUN_0085d580	C2064 term does not evaluate to a function taking 22979096 arguments
+0085D630	185	FUN_0085d630	C2064 term does not evaluate to a function taking 22979096 arguments
+0085D830	194	FUN_0085d830	C2064 term does not evaluate to a function taking 22979096 arguments
+0085D900	216	FUN_0085d900	C2064 term does not evaluate to a function taking 22979096 arguments
+0085DB60	211	FUN_0085db60	C2061 syntax error : identifier 'FUN_0085db60'
+0085DC40	256	FUN_0085dc40	C2064 term does not evaluate to a function taking 22979096 arguments
+0085DE40	166	FUN_0085de40	C2064 term does not evaluate to a function taking 22979096 arguments
+0085DEF0	183	FUN_0085def0	C2064 term does not evaluate to a function taking 22979096 arguments
+0085E110	203	FUN_0085e110	C2064 term does not evaluate to a function taking 22979096 arguments
+0085E1E0	224	FUN_0085e1e0	C2064 term does not evaluate to a function taking 22979096 arguments
+0085E450	222	FUN_0085e450	C2061 syntax error : identifier 'FUN_0085e450'
+0085E530	271	FUN_0085e530	C2064 term does not evaluate to a function taking 22979096 arguments
+0085E870	219	FUN_0085e870	C2064 term does not evaluate to a function taking 22979096 arguments
+0085EAD0	249	FUN_0085ead0	C2064 term does not evaluate to a function taking 22979096 arguments
+0085ED80	274	FUN_0085ed80	C2064 term does not evaluate to a function taking 22979096 arguments
+0085F0D0	248	FUN_0085f0d0	C2064 term does not evaluate to a function taking 22979096 arguments
+0085F410	264	FUN_0085f410	C2064 term does not evaluate to a function taking 22979096 arguments
+0085F780	303	FUN_0085f780	C2064 term does not evaluate to a function taking 22979096 arguments
+0085FA60	220	FUN_0085fa60	C2064 term does not evaluate to a function taking 22979096 arguments
+0085FD00	274	FUN_0085fd00	C2064 term does not evaluate to a function taking 22979096 arguments
+0085FFC0	265	FUN_0085ffc0	C2061 syntax error : identifier 'FUN_0085ffc0'
+008602E0	249	FUN_008602e0	C2064 term does not evaluate to a function taking 22979096 arguments
+00860610	282	FUN_00860610	C2064 term does not evaluate to a function taking 22979096 arguments
+00860900	303	FUN_00860900	C2064 term does not evaluate to a function taking 22979096 arguments
+00860B50	207	FUN_00860b50	C2064 term does not evaluate to a function taking 22979096 arguments
+00860CF0	259	FUN_00860cf0	C2064 term does not evaluate to a function taking 22979096 arguments
+00860F00	267	FUN_00860f00	C2064 term does not evaluate to a function taking 22979096 arguments
+00861110	236	FUN_00861110	C2064 term does not evaluate to a function taking 22979096 arguments
+008612F0	271	FUN_008612f0	C2064 term does not evaluate to a function taking 22979096 arguments
+008615B0	292	FUN_008615b0	C2064 term does not evaluate to a function taking 22979096 arguments
+008617F0	223	FUN_008617f0	C2064 term does not evaluate to a function taking 22979096 arguments
+008619B0	253	FUN_008619b0	C2064 term does not evaluate to a function taking 22979096 arguments
+00861C30	278	FUN_00861c30	C2064 term does not evaluate to a function taking 22979096 arguments
+00861EE0	252	FUN_00861ee0	C2064 term does not evaluate to a function taking 22979096 arguments
+00862170	272	FUN_00862170	C2064 term does not evaluate to a function taking 22979096 arguments
+00862420	307	FUN_00862420	C2064 term does not evaluate to a function taking 22979096 arguments
+00862700	161	FUN_00862700	C2064 term does not evaluate to a function taking 22454808 arguments
+008628E0	190	FUN_008628e0	C2064 term does not evaluate to a function taking 22454808 arguments
+00862AF0	212	FUN_00862af0	C2061 syntax error : identifier 'FUN_00862af0'
+00862D10	174	FUN_00862d10	C2064 term does not evaluate to a function taking 22454808 arguments
+00862F10	204	FUN_00862f10	C2064 term does not evaluate to a function taking 22454808 arguments
+00863150	216	FUN_00863150	C2061 syntax error : identifier 'FUN_00863150'
+00863310	171	FUN_00863310	C2064 term does not evaluate to a function taking 22454808 arguments
+00863470	200	FUN_00863470	C2064 term does not evaluate to a function taking 22454808 arguments
+00863610	205	FUN_00863610	C2061 syntax error : identifier 'FUN_00863610'
+00863830	176	FUN_00863830	C2064 term does not evaluate to a function taking 22454808 arguments
+00863A20	208	FUN_00863a20	C2064 term does not evaluate to a function taking 22454808 arguments
+00863C50	230	FUN_00863c50	C2061 syntax error : identifier 'FUN_00863c50'
+00863E70	168	FUN_00863e70	C2064 term does not evaluate to a function taking 22454808 arguments
+00864050	199	FUN_00864050	C2064 term does not evaluate to a function taking 22454808 arguments
+008641F0	126	FUN_008641f0	C2061 syntax error : identifier 'FUN_008641f0'
+00864270	220	FUN_00864270	C2064 term does not evaluate to a function taking 22454808 arguments
+008644D0	165	FUN_008644d0	C2064 term does not evaluate to a function taking 22454808 arguments
+00864710	207	FUN_00864710	C2064 term does not evaluate to a function taking 22454808 arguments
+008649B0	217	FUN_008649b0	C2061 syntax error : identifier 'FUN_008649b0'
+00866CF0	292	FUN_00866cf0	C2064 term does not evaluate to a function taking 22454808 arguments
+00867730	185	FUN_00867730	C2064 term does not evaluate to a function taking 22454808 arguments
+008698D0	562	FUN_008698d0	C2064 term does not evaluate to a function taking 23175704 arguments
+00869E00	776	FUN_00869e00	C1001 INTERNAL COMPILER ERROR
+0086ABC0	78	FUN_0086abc0	C2064 term does not evaluate to a function taking 23175704 arguments
+0086AC20	684	FUN_0086ac20	C2100 illegal indirection
+0086AED0	271	FUN_0086aed0	C2297 '*' : illegal, right operand has type 'uint *'
+0086B850	320	FUN_0086b850	C2064 term does not evaluate to a function taking 23175704 arguments
+0086BE70	23	FUN_0086be70	C2064 term does not evaluate to a function taking 23175704 arguments
+0086BF90	647	FUN_0086bf90	C2064 term does not evaluate to a function taking 22716952 arguments
+0086D610	158	FUN_0086d610	C2224 left of '.dwOSVersionInfoSize' must have struct/union type
+0086E950	163	FUN_0086e950	C2064 term does not evaluate to a function taking 22716952 arguments
+0086F480	404	FUN_0086f480	C2064 term does not evaluate to a function taking 22716952 arguments
+0086F620	451	FUN_0086f620	C2064 term does not evaluate to a function taking 22716952 arguments
+0086FA10	158	FUN_0086fa10	C2224 left of '.dwOSVersionInfoSize' must have struct/union type

@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM279_0080FF30_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_push_back_aux_v@?$deque@UE279_0080FF30@@V?$allocator@UE279_0080FF30@@@_STL@@@_STL@@IAEXABUE279_0080FF30@@@Z .text$0080FF30
+K ?_M_push_back_aux_v@?$deque@UE279_0080FF30@@V?$allocator@UE279_0080FF30@@@_STL@@@_STL@@IAEXABUE279_0080FF30@@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_reallocate_map@?$deque@UE279_0080FF30@@V?$allocator@UE279_0080FF30@@@_STL@@@_STL@@IAEXI_N@Z

@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/GM970_00521800_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08PNBPAFID@override?$AA@ .rdata$00A96CD8
+S ??_C@_0BA@BLLLMJBI@hard_transition?$AA@ .rdata$00A96CE4
+S ??_C@_08DDCDLLNB@one_shot?$AA@ .rdata$00A96CF4
+S ??_C@_04LDIGEPNM@hold?$AA@ .rdata$00A96D00
+S ??_C@_0L@DNGLJIEO@controller?$AA@ .rdata$00A96D08
+S ??_C@_04ODKJLCFC@bone?$AA@ .rdata$00A96D14
+S ??_C@_02KLACGCIB@fx?$AA@ .rdata$00A96D1C
+S ??_C@_03LGLGIONO@cmd?$AA@ .rdata$00A96D20

@@ -1,0 +1,38 @@
+// flags: o1
+// Template sweep with the allocator that goes through HeapAlloc/HeapFree (0x90CF72/0x90CF86).
+#include <string>
+#include <map>
+#include <set>
+#include <vector>
+#include <list>
+#include <utility>
+
+typedef unsigned int u32;
+void *RZHeapAlloc(unsigned int n);  // 0x0090CF72
+void RZHeapFree2(void *p, unsigned n);  // 0x0090CF86 (the original passes the element count too)
+template <class T> struct HA : public std::allocator<T>
+{
+	template <class U> struct rebind { typedef HA<U> other; };
+	HA() {}
+	HA(const HA &) {}
+	template <class U> HA(const HA<U> &) {}
+	T *allocate(size_t n, const void * = 0) { return (T *)RZHeapAlloc(n * sizeof(T)); }
+	void deallocate(T *p, size_t n) { RZHeapFree2(p, n); }
+};
+template class std::map<u32, u32, std::less<u32>, HA<std::pair<const u32, u32> > >;
+template class std::map<u32, void *, std::less<u32>, HA<std::pair<const u32, void *> > >;
+template class std::map<u32, int, std::less<u32>, HA<std::pair<const u32, int> > >;
+template class std::set<u32, std::less<u32>, HA<u32> >;
+template class std::set<void *, std::less<void *>, HA<void *> >;
+template class std::set<std::pair<u32, u32>, std::less<std::pair<u32, u32> >, HA<std::pair<u32, u32> > >;
+template class std::multimap<u32, u32, std::less<u32>, HA<std::pair<const u32, u32> > >;
+template class std::list<u32, HA<u32> >;
+template class std::list<void *, HA<void *> >;
+template class std::vector<u32, HA<u32> >;
+template class std::vector<std::pair<u32, u32>, HA<std::pair<u32, u32> > >;
+
+// @place 0090D104 ?_M_erase@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBII@_STL@@@2@@Z
+// @place 0090D134 ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAX@_STL@@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAX@_STL@@@2@@Z
+// @place 0090D18D ?erase@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBII@_STL@@U?$_Nonconst_traits@U?$pair@$$CBII@_STL@@@2@@2@@Z
+// @place 0090D267 ??1?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@QAE@XZ
+// @place 0090D27C ??1?$_Rb_tree@IU?$pair@$$CBIPAX@_STL@@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBIPAX@_STL@@@@@_STL@@QAE@XZ

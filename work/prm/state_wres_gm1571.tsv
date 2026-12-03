@@ -1,0 +1,6 @@
+00676DB0	0	IMPROVED	12	3	local_copy	order:1
+0060CEE0	0	SAME	3	3		offset:1,other:1,stack:1
+0062E630	0	SAME	4	4		other:4
+00679450	0	SAME	1	1		stack:1
+00640E10	0	SAME	3	3		stack:3
+00676DB0	1	SAME	3	3		stack:1

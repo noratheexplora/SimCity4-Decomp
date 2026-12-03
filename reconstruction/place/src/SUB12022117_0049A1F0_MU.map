@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/SUB12022117_0049A1F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_erase@?$_Rb_tree@PAVcIGZWinBtn_0049A1F0@@PAV1@U?$_Identity@PAVcIGZWinBtn_0049A1F0@@@_STL@@U?$less@PAVcIGZWinBtn_0049A1F0@@@3@V?$allocator@PAVcIGZWinBtn_0049A1F0@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcIGZWinBtn_0049A1F0@@@2@@Z
+R ?_M_erase@?$_Rb_tree@PAVcIGZWin@@PAV1@U?$_Identity@PAVcIGZWin@@@_STL@@U?$less@PAVcIGZWin@@@3@V?$allocator@PAVcIGZWin@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcIGZWin@@@2@@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z

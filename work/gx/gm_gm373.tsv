@@ -1,0 +1,20 @@
+006903E0	54	dec/d27_0068FD10_nm.cpp	0.310	0.828			src/game/std/DX7Driver69.cpp
+00464C20	329	dec/vc2_00464C20.cpp	0.417	0.749			src/game/std/DX7Driver69.cpp
+007DA570	251	dec/d28_007D73E0_nm.cpp	0.570	0.791			src/game/std/DX7Driver69.cpp
+00691A50	247	dec/vc4_00691A50.cpp	0.573	0.661			src/game/std/DX7Driver69.cpp
+00759960	69	dec/gx_00758990_nm.c	0.276	0.684		F0567	src/game/std/GM123_007AE9B0_M.cpp
+007D0750	69	dec/gx_007CE870_nm.c	0.276	0.684		F0567	src/game/std/GM123_007AE9B0_M.cpp
+00813CB0	119	dec/d28_00811F00_nm.cpp	0.287	0.564		F0266	src/game/cSLString/PRM_006035E0_M.cpp
+0043B2F0	107	dec/d26_004350D0_nm.cpp	0.462	0.570		F0266	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+006F1E10	143	dec/gx_006F0E90_nm.c	0.289	0.603	regalloc	F0518	src/game/std/GM218_006E5660_M.cpp
+006A2F40	137	dec/gx_0069F260_nm.c	0.339	0.559	regalloc	F0518	src/game/std/GM218_006E5660_M.cpp
+004B3150	33	dec/vc4_004B3150.cpp	0.294	0.875		F0180	src/game/cSC4Region/GM80_004A4930_M.cpp
+006F2A60	33	dec/vc4_006F2A60.cpp	0.294	0.875		F0180	src/game/cSC4Region/GM80_004A4930_M.cpp
+0043F7A0	196	dec/vc_0043F7A0.cpp	0.304	0.586			src/game/cSC4DisasterLayer/GM201_00577CA0_M.cpp
+004766F0	215	dec/vc4_004766F0.cpp	0.510	0.557			src/game/cSC4DisasterLayer/GM201_00577CA0_M.cpp
+0072BBD0	172	dec/vc4_0072BBD0.cpp	0.310	0.669	regalloc	F0343	src/game/_unsorted/GM283_0070C050_M.cpp
+004DCD90	182	dec/gx_004DCC70_nm.c	0.389	0.732		F0343	src/game/cSC4BuildingDevelopmentSimulator/GM283_00696710_M.cpp
+00813C50	94	dec/d28_00811F00_nm.cpp	0.313	0.471		F0610	src/game/cRZDirectory/LuaDbg86_b.cpp
+00819650	94	dec/d28_00818400_nm.cpp	0.313	0.471		F0610	src/game/cRZDirectory/LuaDbg86_b.cpp
+00683A90	91	dec/gx_006819E0_nm.c	0.322	0.356		F0507	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+00683B90	91	dec/gx_006819E0_nm.c	0.322	0.356		F0507	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp

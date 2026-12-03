@@ -1,0 +1,193 @@
+00728000	0	SKIP	None	None		
+00724F70	0	MATCH	2000	0	ptr_store	order:1
+00713AB0	0	SAME	2000	2000		order:1
+00743FA0	0	SAME	2000	2000		order:1
+0074FA40	0	SAME	2000	2000		order:1
+00755F30	0	SAME	2000	2000		order:1
+007566C0	0	SAME	2000	2000		order:1
+00764BE0	0	SAME	2000	2000		order:1
+00756000	0	SAME	2000	2000		order:1
+00779CA0	0	SAME	2000	2000		order:1
+00794260	0	IMPROVED	2006	2000	wrap,swap,swap	offset:2
+0078D670	0	SAME	2000	2000		order:1
+00794760	0	SAME	2000	2000		order:1
+007B3030	0	SAME	2000	2000		order:1
+007B5D50	0	SAME	2004	2004		stack:2
+007C0120	0	SAME	2000	2000		order:1
+007E5220	0	IMPROVED	2008	2004	swap,swap	other:2
+007F5F00	0	SAME	2002	2002		stack:1,regcopy:1
+007FF250	0	SAME	2000	2000		order:1
+00804400	0	SAME	2000	2000		order:1
+00829C30	0	SKIP	None	None		
+00806040	0	SAME	2000	2000		order:1
+00864D10	0	SKIP	None	None		
+0080CA50	0	SAME	2004	2004		float:2
+0080EBE0	0	SAME	2014	2014		regcopy:1,offset:1
+00829F70	0	SAME	2000	2000		order:1
+00869B50	0	SAME	2000	2000		order:1
+0086B520	0	SAME	2000	2000		order:1
+0086B610	0	SAME	2000	2000		order:1
+0086E800	0	SAME	2000	2000		order:1
+0086F3D0	0	SAME	2000	2000		order:1
+0051BFB0	0	IMPROVED	3015	2000	member_reread2,scope	branch:1
+005BCDD0	0	SAME	3002	3002		float:1
+005D4A20	0	SAME	3004	3004		branch:2,other:1
+005E8A60	0	IMPROVED	3000	2004	type_local	other:2,regcopy:1
+005E8AA0	0	IMPROVED	3000	2004	type_local	other:2,regcopy:1
+005FCFD0	0	IMPROVED	3000	2000	swap	other:2,const:1
+00676CC0	0	SAME	3005	3005		branch:3
+0069D740	0	IMPROVED	3000	2000	local_copy	stack:1
+006EB1C0	0	IMPROVED	3006	2000	param_slot_block,param_slot_block,ret_join,single_exit	stack:2,other:1
+00777BB0	0	IMPROVED	3000	2000	swap,swap	other:2,const:1
+00825D70	0	IMPROVED	3002	2002	swap	const:1
+00867AB0	0	IMPROVED	3004	2008	ret_var,type_local	other:1
+0047FA80	0	IMPROVED	4000	2000	swap	order:1
+0049DB80	0	SAME	4000	4000		order:1
+004F9990	0	SAME	4002	4002		branch:2
+00513810	0	SAME	4002	4002		stack:1,regcopy:1
+0051EE10	0	IMPROVED	4000	2000	ptr_store	order:1
+005EB970	0	IMPROVED	4000	2000	wrap	order:1
+00532D80	0	SAME	4014	4014		pushpop:1,call:1
+005572D0	0	IMPROVED	4000	2000	local_copy,flit	float:2,regcopy:1,const:1
+0058BFF0	0	SAME	4006	4006		stack:1,other:1
+005F1C50	0	IMPROVED	4000	2000	local_copy,decl_form,scope,local_copy,local_copy,local_copy	order:1
+0064A270	0	SAME	4000	4000		order:1
+006A1450	0	IMPROVED	4000	2000	ptr_store	order:1
+006ACAC0	0	IMPROVED	4000	2000	field_type	other:2
+0072A040	0	IMPROVED	4000	2000	field_type	regcopy:1,other:1
+00747EC0	0	IMPROVED	4018	2000	type_local	order:1
+0079AE90	0	IMPROVED	4012	2002	swap	offset:3,const:1
+007BD200	0	SAME	4000	4000		order:1
+007D0500	0	IMPROVED	4000	3000	swap,swap	stack:1,other:1
+007D6AB0	0	IMPROVED	4000	2000	wrap	order:1
+007DA0A0	0	IMPROVED	4000	2000	wrap	order:1
+00801F80	0	SAME	4004	4004		regcopy:1,stack:1
+00808CE0	0	IMPROVED	4000	2000	param_slot	order:1
+0081D7F0	0	IMPROVED	4015	2000	swap,param_slot_block	branch:1,stack:1,other:1,regcopy:1
+00826880	0	IMPROVED	4002	2002	swap	call:2
+0086E690	0	IMPROVED	4000	2000	alias_link,cond_form,swap	order:1
+005247E0	0	IMPROVED	5000	2000	arg_temp,local_copy	stack:1
+00524830	0	IMPROVED	5000	2000	arg_temp,local_copy	stack:1
+0055B3F0	0	IMPROVED	5001	2002	single_exit,early_return_join,guard,flip_cmp,swap,neg_else,undead	branch:2,other:2,const:1
+005C0E30	0	IMPROVED	5002	2000	swap	regcopy:1
+0061DB00	0	SAME	5004	5004		regcopy:3,other:1,const:1
+007EB8A0	0	IMPROVED	5012	3014	local_copy,hoist,local_copy,scope	pushpop:3,const:1,other:1
+00823F12	0	IMPROVED	5000	2000	ret_type,ret_type,swap	branch:1,stack:1,pushpop:1,call:1,other:1
+004209D0	0	IMPROVED	6000	2000	flit	order:1
+00603000	0	SAME	6000	6000		offset:6
+004A5030	0	IMPROVED	6000	2000	scope,scope,decl_form,wrap,swap	order:1
+004FC910	0	IMPROVED	6000	2018	swap	order:1
+0073CF40	0	IMPROVED	6002	5002	local_copy	pushpop:2,stack:1,other:1
+00553CF0	0	MATCH	7006	0	inline_local_n	regcopy:1
+004622D0	0	IMPROVED	7004	5004	inline_local_n,inline_temp	regcopy:1
+0048A3F0	0	IMPROVED	7008	5008	decl_form,wrap,local_copy,swap,flip_cmp,decl_form,member_reread2,local_copy	regcopy:1
+005A8ED0	0	IMPROVED	7000	2000	local_copy,decl_form,chain_store,inplace_update	regcopy:1
+005ED500	0	IMPROVED	7001	5001	local_copy,scope,ret_type,guard,invert_if,local_copy	branch:2,other:2,pushpop:1
+006841B0	0	SAME	7000	7000		other:3,regcopy:1,offset:1
+00823F06	0	IMPROVED	7000	2000	swap,ret_type,ret_type	stack:2,pushpop:2,branch:1,call:1,other:1
+00823F30	0	IMPROVED	7000	5000	swap	stack:2,pushpop:2,branch:1,call:1,other:1
+00823F1E	0	IMPROVED	7000	2000	struct_ptr_order,local_copy,swap,ret_type,inline_local_n	stack:2,pushpop:2,branch:1,call:1,other:1
+00823F66	0	IMPROVED	7000	2000	swap,local_copy,swap,local_copy,param_slot,ret_type,decl_form,ret_type,ret_type	stack:2,pushpop:2,branch:1,call:1,other:1
+004728B0	0	IMPROVED	8001	2008	local_copy,local_copy,wrap	branch:2,regcopy:1,other:1
+004BC310	0	IMPROVED	8000	5000	callconv,callconv,swap,callconv,local_copy,local_copy	order:1
+0054EC60	0	IMPROVED	8000	2000	swap	order:1
+005C5EC0	0	SAME	8007	8007		offset:3,call:3,branch:2
+005EB850	0	IMPROVED	8000	2000	swap,swap,wrap,flit,ptr_store,ret_type,member_zero,swap,swap	order:1
+0060C860	0	IMPROVED	8004	2000	flip_cmp,flip_cmp	branch:8
+00626E80	0	IMPROVED	8002	2002	pad,flip_cmp,inline_local_n,swap,decl_form,swap,pad,flip_cmp	pushpop:2,other:1,offset:1
+006AD720	0	IMPROVED	8000	7000	swap,swap,undead	regcopy:1,const:1
+006E0CB0	0	IMPROVED	8000	7000	swap,swap,undead	regcopy:1,const:1
+00756980	0	IMPROVED	8002	2002	local_copy,flip_cmp,local_size	offset:5,const:2,other:1
+007E5BB0	0	IMPROVED	8000	1004	local_copy,param_slot_block	order:1
+0086F2F0	0	IMPROVED	8006	7006	ret_type,scope,swap,swap,swap,swap,swap	const:4,other:2
+0049CD90	0	IMPROVED	9002	2000	wrap	offset:2,other:1
+00575890	0	IMPROVED	9004	2000	swap	stack:1
+005DF820	0	IMPROVED	9010	2000	local_copy,member_reread2,member_reread2,decl_form,swap	regcopy:1
+00602540	0	IMPROVED	9002	2002	swap,undead	other:4,branch:2,offset:1,const:1,pushpop:1
+00700490	0	SAME	9000	9000		other:2,pushpop:1
+007B3B60	0	IMPROVED	9003	4004	invert_if,swap,swap,commute2,swap,swap	other:2,branch:1,regcopy:1,const:1
+00459E80	0	IMPROVED	10000	2000	split_counter	order:1
+004C55A0	0	IMPROVED	10000	2000	dup_tail,local_copy	order:1
+004DAE80	0	IMPROVED	10000	9000	callconv,field_type,scope,commute2,swap	offset:2
+0057FCE0	0	IMPROVED	10000	2000	swap	order:1
+005D80C0	0	IMPROVED	10000	2000	local_copy,decl_form,swap	order:1
+0060FA90	0	IMPROVED	10002	5000	wrap,wrap,member_reread2,ret_type,swap,init_body,callconv	offset:2,other:2
+0070FD90	0	IMPROVED	10004	3000	swap,local_copy	branch:2,other:2,const:2,offset:1,pushpop:1
+0051C090	0	IMPROVED	11000	7000	field_type	float:2,regcopy:1
+006AD430	0	IMPROVED	11002	1000	local_copy,volatile,flit,local_copy,flit	pushpop:3,other:2,stack:1,float:1
+0044FE70	0	IMPROVED	12000	2000	swap,scope	order:1
+00464D70	0	IMPROVED	12000	2000	split_counter	order:1
+0047B390	0	SAME	12000	12000		other:2,pushpop:2
+007E5220	1	SAME	2004	2004		order:1
+00794260	1	SAME	2000	2000		order:1
+005E8A60	1	SAME	2004	2004		offset:2
+0051BFB0	1	SAME	2000	2000		order:1
+005FCFD0	1	SAME	2000	2000		other:1,const:1
+005E8AA0	1	SAME	2004	2004		offset:2
+0069D740	1	SAME	2000	2000		order:1
+006EB1C0	1	SAME	2000	2000		branch:2
+00825D70	1	SAME	2002	2002		offset:1,const:1
+00867AB0	1	SAME	2008	2008		stack:2
+00777BB0	1	SAME	2000	2000		other:1,const:1
+0047FA80	1	SAME	2000	2000		order:1
+005EB970	1	SAME	2000	2000		order:1
+0051EE10	1	SAME	2000	2000		order:1
+005572D0	1	SAME	2000	2000		regcopy:1,const:1
+005F1C50	1	SAME	2000	2000		order:1
+006A1450	1	SAME	2000	2000		order:1
+006ACAC0	1	SAME	2000	2000		other:2
+0072A040	1	SAME	2000	2000		order:1
+00747EC0	1	SAME	2000	2000		order:1
+0079AE90	1	SAME	2002	2002		order:1
+007D0500	1	SAME	3000	3000		other:1
+007DA0A0	1	SAME	2000	2000		order:1
+007D6AB0	1	SAME	2000	2000		order:1
+00808CE0	1	SAME	2000	2000		order:1
+0081D7F0	1	SAME	2000	2000		order:1
+00826880	1	SAME	2002	2002		call:2
+0086E690	1	SAME	2000	2000		order:1
+005247E0	1	SAME	2000	2000		order:1
+0055B3F0	1	SAME	2002	2002		other:2
+00524830	1	SAME	2000	2000		order:1
+005C0E30	1	SAME	2000	2000		order:1
+007EB8A0	1	SAME	3014	3014		stack:2,other:1
+00823F12	1	SAME	2000	2000		branch:1,other:1
+004209D0	1	SAME	2000	2000		float:2
+004A5030	1	SAME	2000	2000		order:1
+004FC910	1	SAME	2018	2018		offset:1,stack:1
+0073CF40	1	SAME	5002	5002		stack:2,other:1
+004622D0	1	SAME	5004	5004		regcopy:1
+0048A3F0	1	IMPROVED	5008	3008	local_copy,param_slot_block,cond_form,commute2,swap	branch:2,stack:2,offset:1
+005A8ED0	1	SAME	2000	2000		order:1
+005ED500	1	IMPROVED	5001	4004	guard,guard	branch:2,other:2,pushpop:1
+00823F06	1	SAME	2000	2000		branch:1,other:1
+00823F1E	1	SAME	2000	2000		branch:1,other:1
+00823F30	1	IMPROVED	5000	2000	ret_type,ret_type	pushpop:2,branch:1,stack:1,other:1
+00823F66	1	SAME	2000	2000		branch:1,other:1
+004728B0	1	SAME	2008	2008		regcopy:1,offset:1
+004BC310	1	IMPROVED	5000	4000	callconv,commute2,swap,ret_type,swap,swap,swap,swap	const:2,call:1
+0054EC60	1	SAME	2000	2000		order:1
+005EB850	1	SAME	2000	2000		offset:2
+0060C860	1	SAME	2000	2000		order:1
+00626E80	1	SAME	2002	2002		offset:1,stack:1
+006AD720	1	SAME	7000	7000		const:2,regcopy:1
+006E0CB0	1	SAME	7000	7000		const:2,regcopy:1
+00756980	1	SAME	2002	2002		order:1
+007E5BB0	1	SAME	1004	1004		offset:1
+0086F2F0	1	SAME	7006	7006		const:3,other:2
+0049CD90	1	SAME	2000	2000		order:1
+00575890	1	SAME	2000	2000		order:1
+005DF820	1	SAME	2000	2000		order:1
+00602540	1	SAME	2002	2002		other:1,const:1
+007B3B60	1	SAME	4004	4004		order:1
+00459E80	1	SAME	2000	2000		order:1
+004C55A0	1	SAME	2000	2000		order:1
+004DAE80	1	SAME	9000	9000		offset:3
+0057FCE0	1	SAME	2000	2000		order:1
+005D80C0	1	SAME	2000	2000		offset:1,stack:1
+0060FA90	1	SAME	5000	5000		const:2,call:1
+0070FD90	1	IMPROVED	3000	2000	neg_else,local_copy,inplace_update,local_copy,swap	const:2,other:1
+0051C090	1	SAME	7000	7000		regcopy:1
+006AD430	1	SAME	1000	1000		stack:1
+0044FE70	1	SAME	2000	2000		order:1
+00464D70	1	SAME	2000	2000		order:1

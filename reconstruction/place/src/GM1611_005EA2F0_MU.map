@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/GM1611_005EA2F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@PAIV?$allocator@PAI@_STL@@@_STL@@IAEXPAPAIABQAIABU__true_type@2@I_N@Z

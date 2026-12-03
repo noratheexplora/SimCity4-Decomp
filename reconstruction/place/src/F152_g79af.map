@@ -1,0 +1,24 @@
+# COMDATs of src/game/cSC4WinCatalogView/F152_g79af.cpp placed at their original addresses (tools/check.py)
+S ?AddRef@cWinG79AFF0@@W3AEIXZ .text$00762970
+S ?Release@cWinG79AFF0@@W3AEIXZ .text$00762980
+S ?QueryInterface@cWinG79AFF0@@W3AE_NIPAPAX@Z .text$0079B0C0
+S ??_EcWinG79AFF0@@W3AEPAXI@Z .text$0079B0D0
+S ??_GcWinG79AFF0@@UAEPAXI@Z .text$0079B490
+S ?QueryInterface@cWinG79B500@@W3AE_NIPAPAX@Z .text$0079B590
+S ??_EcWinG79B500@@W3AEPAXI@Z .text$0079B5A0
+S ??_GcWinG79B500@@UAEPAXI@Z .text$0079B620
+S ??_7cIGZWinH2@@6B@ .rdata$00AB6A28
+S ??_7cIGZWinH1@@6B@ .rdata$00AB6A84
+S ??_7cWinG79AFF0@@6BcGZWin@@@ .rdata$00AB6AA8
+S ??_7cWinG79AFF0@@6BcIGZWinH1@@@ .rdata$00AB6D04
+S ??_7cWinG79B500@@6BcIGZWinH2@@@ .rdata$00AB6D28
+S ??_7cWinG79B500@@6BcGZWin@@@ .rdata$00AB6D88
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cWinG79B500@@W3AEIXZ
+R ?Release@cWinG79B500@@W3AEIXZ
+R ?Slot008@cWinG79B500@@W3AEXXZ

@@ -1,0 +1,5 @@
+integrated, >=40 instr, no whole-function source relative >=.5: 284
+cover on this hold-out: mean 15.4%
+  fragment 12-19  n= 62  longest token run donor 12.6 vs control 7.0; tokens in runs>=6 donor 31.0 vs control 10.2; donor beats control 73%
+  fragment 20+    n=  9  longest token run donor 29.2 vs control 7.3; tokens in runs>=6 donor 77.7 vs control 17.1; donor beats control 89%
+  fragment 8-11   n=110  longest token run donor 11.7 vs control 6.8; tokens in runs>=6 donor 28.1 vs control 9.9; donor beats control 72%

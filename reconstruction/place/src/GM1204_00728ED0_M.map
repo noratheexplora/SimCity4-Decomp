@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4WeatherSimulator/GM1204_00728ED0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7C_00728ED0@@6BI3_00728ED0@@@ .rdata$00AB35D4
+S ??_7C_00728ED0@@6BI2_00728ED0@@@ .rdata$00AB35EC
+S ??_7C_00728ED0@@6BI1_00728ED0@@@ .rdata$00AB35FC
+S ??_7C_00728ED0@@6BI0_00728ED0@@@ .rdata$00AB3610

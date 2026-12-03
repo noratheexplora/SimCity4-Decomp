@@ -1,0 +1,9 @@
+# COMDATs of src/game/gnu_cxx/GM376_00638E80_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_fill_insert@?$vector@UW376f_00638E80@@V?$allocator@UW376f_00638E80@@@_STL@@@_STL@@QAEXPAUW376f_00638E80@@IABU3@@Z .text$00638E80
+K ?_M_fill_insert@?$vector@UW376f_00638E80@@V?$allocator@UW376f_00638E80@@@_STL@@@_STL@@QAEXPAUW376f_00638E80@@IABU3@@Z
+S ??$__copy_backward_ptrs@PAUW376f_00638E80@@PAU1@@_STL@@YAPAUW376f_00638E80@@PAU1@00ABU__false_type@0@@Z .text$0066B340
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$uninitialized_fill_n@PAUW376f_00638E80@@IU1@@_STL@@YAPAUW376f_00638E80@@PAU1@IABU1@@Z
+R ??$fill@PAUW376f_00638E80@@U1@@_STL@@YAXPAUW376f_00638E80@@0ABU1@@Z
+R ??$__uninitialized_copy@PAUW376f_00638E80@@PAU1@@_STL@@YAPAUW376f_00638E80@@PAU1@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UW376f_00638E80@@V?$allocator@UW376f_00638E80@@@_STL@@@_STL@@IAEXPAUW376f_00638E80@@ABU3@ABU__false_type@2@I_N@Z

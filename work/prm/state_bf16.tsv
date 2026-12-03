@@ -1,0 +1,10 @@
+0050B660	0	MATCH	7002	0	local_copy,local_copy	branch:2,offset:1
+005BD910	0	MATCH	24000	0	commute2,local_copy,member_reread2,commute2	order:1
+006061B0	0	IMPROVED	8000	4000	swap	order:1
+00494970	0	IMPROVED	21008	3002	swap	stack:1
+00679450	0	IMPROVED	48009	1008	flip_cmp,swap,decl_form	stack:4,pushpop:2,branch:2,other:2
+00494A30	0	IMPROVED	2002	1016	swap	order:1
+006061B0	1	SAME	4000	4000		regcopy:1,other:1
+00494970	1	SAME	3002	3002		stack:3
+00494A30	1	SAME	1016	1016		stack:1
+00679450	1	SAME	1008	1008		stack:1

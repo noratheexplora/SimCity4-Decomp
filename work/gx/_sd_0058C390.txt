@@ -1,0 +1,119 @@
+--- 0058C390 full-line diff
+== strict: size 495
+@@ 0058C3C7
+  add    edx, ecx
+- mov    ecx, dword ptr [esi + 4]
+@@ 0058C3DB
+  sar    edx, 5
++ mov    ecx, edx
+@@ 0058C3E5
+  push   edi
+- mov    edi, edx
+- shr    edi, 0x1f
+- add    edi, edx
+- sub    ebx, ecx
++ mov    edi, dword ptr [esi + 4]
++ shr    ecx, 0x1f
++ add    ecx, edx
++ sub    ebx, edi
+@@ 0058C41C
+  add    eax, edx
+- cmp    eax, edi
+- mov    dword ptr [esp + 0x14], edi
+- mov    eax, R
++ cmp    eax, ecx
++ mov    dword ptr [esp + 0x14], ecx
+@@ 0058C430
+  jb     J
+- sub    ecx, dword ptr [esp + 0x1c]
+- mov    ebp, dword ptr [esi + 4]
+- imul   ecx
+- add    edx, ecx
+- sar    edx, 5
+- mov    ebx, edx
+- shr    ebx, 0x1f
+- add    ebx, edx
+- cmp    ebx, edi
++ cmp    dword ptr [esp + 0x20], ecx
+@@ 0058C462
+  jbe    J
++ mov    ebp, dword ptr [esp + 0x20]
++ mov    edi, ecx
+@@ 0058C511
+  add    esp, 8
+- ret    0x10
++ ret    0xc
++ mov    ebp, dword ptr [esp + 0x1c]
++ mov    ebx, edi
++ sub    ebx, ebp
++ mov    eax, R
++ imul   ebx
++ add    edx, ebx
++ sar    edx, 5
++ mov    eax, edx
++ shr    eax, 0x1f
++ add    eax, edx
++ sub    ecx, eax
++ imul   eax, eax, 0x38
++ imul   ecx, ecx, 0x38
++ add    ecx, edi
++ mov    ebx, ecx
+@@ 0058C51B
+  mov    ecx, dword ptr [esp + 0x20]
+- mov    eax, ebx
+- imul   eax, eax, 0x38
+@@ 0058C53E
+  mov    ecx, dword ptr [esp + 0x28]
+- push   ebp
++ push   edi
+@@ 0058C557
+  call   R
+- sub    edi, ebx
+- mov    ebx, dword ptr [esi + 4]
+- imul   edi, edi, 0x38
+- add    ebx, edi
+- mov    edi, dword ptr [esp + 0x2c]
+@@ 0058C57A
+  push   edx
+- mov    eax, ebx
+- push   eax
++ push   ebx
++ push   edi
+@@ 0058C589
+  push   ebp
+- push   edi
+@@ 0058C5C5
+  push   ecx
+- push   edi
++ push   ebp
+@@ 0058C5F7
+  add    esp, 8
+- ret    0x10
+- sub    ecx, dword ptr [esi]
+- imul   ecx
+- add    edx, ecx
++ ret    0xc
++ cmp    dword ptr [esp + 0x10], ecx
++ lea    ebx, [esp + 0x14]
++ jb     J
++ lea    ebx, [esp + 0x10]
++ sub    edi, dword ptr [esi]
++ mov    eax, R
++ imul   edi
++ add    edx, edi
+@@ 0058C61F
+  add    eax, edx
+- cmp    eax, edi
+@@ 0058C629
+  mov    dword ptr [esp + 0x10], eax
+- lea    ecx, [esp + 0x14]
+- jb     J
+- lea    ecx, [esp + 0x10]
+- mov    edi, dword ptr [ecx]
++ mov    edi, dword ptr [ebx]
+@@ 0058C75F
+  add    esp, 8
+- ret    0x10
++ ret    0xc
+== loose (stack offsets masked): size 495, distance 81
+hint: own signature: the original ends `ret    0x10`, yours `ret    0xc`: `ret N` means a callee-pop convention (stdcall or thiscall) with N/4 stack argument words (thiscall: `this` comes in ecx, not counted); plain `ret` is cdecl or a no-stack-a

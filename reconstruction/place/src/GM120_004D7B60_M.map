@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ViewInputControlSignTool/GM120_004D7B60_M.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$??1G120_004D7B60@@QAE@XZ .text$00A6EF10
+S .xdata$x~1 .rdata$00B02140

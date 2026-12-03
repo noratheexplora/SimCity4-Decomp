@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4MySimWinProc/PRM_0076E9F0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BN@OINDOALE@pop_select_pedestrian_dialog?$AA@ .rdata$00AB50A8
+S ??_C@_0BG@IHGNKCIK@pop_select_car_dialog?$AA@ .rdata$00AB50C8
+S ??_C@_09CHOOBBLI@mysims_ui?$AA@ .rdata$00AB50E0

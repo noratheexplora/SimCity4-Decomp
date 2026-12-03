@@ -1,0 +1,25 @@
+# COMDATs of src/game/cSC4Advice/SC4Advice.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cSC4Advice@@W3AE_NIPAPAX@Z .text$00408720
+S ??_EcSC4Advice@@W3AEPAXI@Z .text$00408730
+S ?QueryInterface@cSC4Advice@@WM@AE_NIPAPAX@Z .text$00408740
+S ??_GcSC4Advice@@UAEPAXI@Z .text$0043EC10
+S ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ .text$005650A0
+S ?Release@cSC4Advice@@UAEIXZ .text$005BCB30
+S ?Release@cSC4Advice@@W3AEIXZ .text$005BCB60
+S ?AddRef@cSC4Advice@@WM@AEIXZ .text$00761850
+S ?Release@cSC4Advice@@WM@AEIXZ .text$00761860
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_7cSC4Advice@@6BcIGZSerializable@@@ .rdata$00A80884
+S ??_7cSC4Advice@@6BcRZUnknown@@@ .rdata$00A8089C
+S ??_7cSC4Advice@@6BcISC4Advice@@@ .rdata$00A808B8
+S ??_C@_0FG@EGGBOPBG@cSC4Advice?3?3GetTrigger?$CI?$CJ?5?9?9?5erro@ .rdata$00A80938
+S __real@0000000000000000 .rdata$00A80990
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?AddRef@cSC4Advice@@UAEIXZ
+R ?AddRef@cSC4Advice@@W3AEIXZ

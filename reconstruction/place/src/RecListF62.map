@@ -1,0 +1,16 @@
+# COMDATs of src/o1/std/RecListF62.cpp placed at their original addresses (tools/check.py)
+S ??1RecF62@@QAE@XZ .text$0094D163
+S ?erase@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@@Z .text$0095409E
+K ?erase@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@@Z
+S ?clear@?$_List_base@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAEXXZ .text$009540C8
+K ?clear@?$_List_base@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAEXXZ
+S ??0RecF62@@QAE@ABU0@@Z .text$009550C3
+K ??0RecF62@@QAE@ABU0@@Z
+S ??1?$_List_base@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE@XZ .text$0095517A
+K ??1?$_List_base@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE@XZ
+S ?_M_create_node@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@IAEPAU?$_List_node@URecF62@@@2@ABURecF62@@@Z .text$009560DD
+K ?_M_create_node@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@IAEPAU?$_List_node@URecF62@@@2@ABURecF62@@@Z
+S ?insert@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@ABURecF62@@@Z .text$009561F5
+K ?insert@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@ABURecF62@@@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z

@@ -1,0 +1,54 @@
+# COMDATs of src/o1/cHTMLAREA/HtmlItemCtors.cpp placed at their original addresses (tools/check.py)
+S ??_7cHtmlItem16@@6B@ .rdata$00ACD530
+S ??_7cHtmlItem05@@6B@ .rdata$00ACD55C
+S ??_7cHtmlItem1D@@6B@ .rdata$00ACD588
+S ??_7cHtmlItem18@@6B@ .rdata$00ACD614
+S ??_7cHtmlItem22@@6B@ .rdata$00ACD640
+S ??_7cHtmlItem14@@6B@ .rdata$00ACD66C
+S ??_7cHtmlItem0A@@6B@ .rdata$00ACD698
+S ??_7cHtmlItem13@@6B@ .rdata$00ACD6C4
+S ??_7cHtmlItem09@@6B@ .rdata$00ACD6F0
+S ??_7cHtmlItem1C@@6B@ .rdata$00ACD71C
+S ??_7cHtmlItem02@@6B@ .rdata$00ACD748
+S ??_7cHtmlItem0C@@6B@ .rdata$00ACD774
+S ??_7cHtmlItem0C2@@6B@ .rdata$00ACD7A0
+S ??_7cHtmlItem17@@6B@ .rdata$00ACD7CC
+S ??_7cHtmlItem1F@@6B@ .rdata$00ACD7F8
+S ??_7cHtmlItem15@@6B@ .rdata$00ACD824
+S ??_7cHtmlItem1E@@6B@ .rdata$00ACD850
+S ??_7cHtmlItem23@@6B@ .rdata$00ACD87C
+S ??_7cHtmlItem0F@@6B@ .rdata$00ACD8A8
+S ??_7cHtmlItem11@@6B@ .rdata$00ACD8D4
+R ??_7cHtmlItem@@6B@
+R ?Slot1@cHtmlItem@@UAEXPAV1@@Z
+R ?Slot2@cHtmlItem@@UAE_NXZ
+R ?Slot3@cHtmlItem@@UAEXPAUcHtmlCtx@@@Z
+R ?Slot4@cHtmlItem@@UAEXXZ
+R ?Slot5@cHtmlItem@@UAEXPAUcHtmlCtx@@@Z
+R ?IsLeaf@cHtmlItem@@UAE_NXZ
+R ?Slot8@cHtmlItem@@UAEXH@Z
+R ?Slot9@cHtmlItem@@UAEXH@Z
+R ?Slot10@cHtmlItem@@UAEXH@Z
+R ??_GcHtmlItem@@UAEPAXI@Z
+R ?Slot2@cHtmlContainer@@UAE_NXZ
+R ?Slot3@cHtmlItem0F@@UAEXPAUcHtmlCtx@@@Z
+R ??_GcHtmlItem16@@UAEPAXI@Z
+R ??_GcHtmlItem05@@UAEPAXI@Z
+R ??_GcHtmlItem1D@@UAEPAXI@Z
+R ??_GcHtmlItem18@@UAEPAXI@Z
+R ??_GcHtmlItem22@@UAEPAXI@Z
+R ??_GcHtmlItem14@@UAEPAXI@Z
+R ??_GcHtmlItem0A@@UAEPAXI@Z
+R ??_GcHtmlItem13@@UAEPAXI@Z
+R ??_GcHtmlItem09@@UAEPAXI@Z
+R ??_GcHtmlItem1C@@UAEPAXI@Z
+R ??_GcHtmlItem02@@UAEPAXI@Z
+R ??_GcHtmlItem0C@@UAEPAXI@Z
+R ??_GcHtmlItem0C2@@UAEPAXI@Z
+R ??_GcHtmlItem17@@UAEPAXI@Z
+R ??_GcHtmlItem1F@@UAEPAXI@Z
+R ??_GcHtmlItem15@@UAEPAXI@Z
+R ??_GcHtmlItem1E@@UAEPAXI@Z
+R ??_GcHtmlItem23@@UAEPAXI@Z
+R ??_GcHtmlItem0F@@UAEPAXI@Z
+R ??_GcHtmlItem11@@UAEPAXI@Z

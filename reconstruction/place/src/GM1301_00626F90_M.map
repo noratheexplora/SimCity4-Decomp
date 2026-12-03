@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4NetworkTool/GM1301_00626F90_M.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy@PAURCD_626@@PAU1@H@_STL@@YAPAURCD_626@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z

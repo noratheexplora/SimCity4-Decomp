@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4DisasterManager/GM1255_00578160_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1255_I1_578160@@6B@ .rdata$00A9E2F4
+S ??_7gm1255_C_578160@@6Bgm1255_I2_578160@@@ .rdata$00A9E324
+S ??_7gm1255_C_578160@@6Bgm1255_I1_578160@@@ .rdata$00A9E334
+S ??_7gm1255_C_578160@@6Bgm1255_U_578160@@@ .rdata$00A9E364
+R ??_7gm1255_I2_578160@@6B@
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

@@ -1,0 +1,4 @@
+0098F110	2760	dec/zf_d22_98F110_nm.cpp	0.158	0.583	regalloc		
+008E1F00	1382	dec/zf_d18_dirtyflush_nm.cpp	0.161	0.663	regalloc		
+008D8BC0	1107	dec/zf_d18_tileblit_nm.cpp	0.183	0.732	regalloc		
+008E07A0	2100	dec/d20_drawprim_nm.cpp	0.184	0.380	regalloc		

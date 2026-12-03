@@ -1,0 +1,5 @@
+005CBD90	0	MATCH	10	0	local_copy,neg_else,inline_temp	order:1
+005180E0	0	IMPROVED	34	10	local_copy,local_copy,ret_type,local_copy	order:1
+004B84B0	0	IMPROVED	50	6	pad,local_copy,guard,swap,pad	order:1
+004B84B0	1	SAME	6	6		order:1
+005180E0	1	SAME	4	4		stack:4

@@ -1,0 +1,130 @@
+//@@block 004F5CD0
+typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned bool undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned int uint32_t; typedef int int32_t;
+typedef int code(...); typedef double float10;
+int FUN_004f2a70(...);
+void  FUN_004f2d40();
+int FUN_004f31c0(...);
+char __fastcall FUN_004f5120(int param_1);
+void __fastcall FUN_004f51e0(int *param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5);
+bool  FUN_004f5200(int param_1);
+int FUN_004f5210(...);
+int __fastcall FUN_004f5270(int *param_1);
+void  FUN_004f5290();
+void  FUN_004f52d0();
+void  FUN_004f5310(int param_1, int param_2, undefined4 *param_3);
+int FUN_004f53e0(...);
+int FUN_004f5520(...);
+int FUN_004f55a0(...);
+int FUN_004f56b0(...);
+undefined4 __fastcall FUN_004f57b0(int param_1, int _edx, int param_2, undefined4 *param_3, int *param_4, undefined4 *param_5);
+undefined4  FUN_004f5860(int param_1, int param_2);
+undefined4 __fastcall FUN_004f58b0(int param_1, int _edx, int param_2, int *param_3);
+int FUN_004f5900(...);
+int * __fastcall FUN_004f5a00(int *param_1);
+undefined1 __fastcall FUN_004f5a20(int param_1, int _edx, int param_2, int param_3);
+int FUN_004f5ab0(...);
+int FUN_004f5af0(...);
+int FUN_004f5b80(...);
+int FUN_004f5bf0(...);
+undefined4 * __fastcall FUN_004f5cd0(undefined4 *param_1);
+void __fastcall FUN_004f5d50(int *param_1, int _edx, undefined4 param_2, undefined4 *param_3, undefined4 param_4, uint param_5, char param_6);
+int FUN_004f5e30(...);
+int FUN_004f5f20(...);
+int FUN_004f6050(...);
+int FUN_004f6140(...);
+int FUN_004f6340(...);
+int FUN_004f63b0(...);
+int FUN_004f64f0(...);
+int FUN_004f65c0(...);
+int FUN_004f6620(...);
+int FUN_004f67c0(...);
+int FUN_004f6a00(...);
+int FUN_004f6ab0(...);
+int FUN_004f6b30(...);
+int FUN_00408420(...);
+int FUN_004089b0(...);
+int FUN_00408a70(...);
+int FUN_00408ae0(...);
+int FUN_00430310(...);
+int FUN_00497360(...);
+int FUN_004bdec0(...);
+int FUN_004edf00(...);
+int FUN_004f22c0(...);
+int FUN_004f27a0(...);
+int FUN_004f2910(...);
+int FUN_004f2b70(...);
+int FUN_004f44c0(...);
+int FUN_004f5610(...);
+int FUN_004f5670(...);
+int FUN_004f5970(...);
+int FUN_004f5c70(...);
+int FUN_005447b0(...);
+int FUN_005650a0(...);
+int FUN_005e55e0(...);
+int FUN_005e5620(...);
+int FUN_005f9480(...);
+int FUN_00603580(...);
+int FUN_007266f0(...);
+int FUN_007d2a50(...);
+int FUN_008793ec(...);
+int FUN_0088fedf(...);
+int FUN_00890198(...);
+int FUN_008905c4(...);
+int FUN_0090cf54(...);
+int FUN_0090cf63(...);
+int FUN_0090cff9(...);
+int FUN_0090d031(...);
+int FUN_0090d8e0(...);
+int FUN_0090eac5(...);
+int FUN_00919e96(...);
+int FUN_00930b91(...);
+int FUN_009eef04(...);
+extern undefined DAT_00b21a38;
+extern undefined DAT_00b21a39;
+extern undefined DAT_00b21a88;
+extern undefined DAT_00b21a90;
+extern undefined DAT_00b21a94;
+extern undefined DAT_00b21aa8;
+extern undefined DAT_00b21ae8;
+extern undefined DAT_00b21aec;
+extern undefined DAT_00b43cd8;
+extern undefined PTR_FUN_00a80810;
+extern undefined PTR_FUN_00a942f8;
+extern undefined PTR_FUN_00a94308;
+extern undefined PTR_FUN_00a94340;
+extern undefined PTR_PTR_00a81174;
+extern undefined PTR_PTR_00a93658;
+
+#include <list>
+extern float g_b21ae8_4F5CD0;
+template <class T> struct W_prmw { T v; W_prmw() {} W_prmw(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw &operator=(T x) { v = x; return *this; } };
+struct T_4F5CD0 {
+    int f00, f04, f08;
+    float f0c, f10, f14;
+    int f18, f1c, f20;
+    std::list<unsigned short> l24;
+    std::list<unsigned short> l28;
+    int f2c, f30, f34;
+    int f38, f3c, f40, f44;
+    W_prmw<int> f48;
+    T_4F5CD0();
+};
+#pragma code_seg(".text$004F5CD0")
+T_4F5CD0::T_4F5CD0()
+    : f00(0), f04(0), f08(0),
+      f0c(g_b21ae8_4F5CD0), f10(g_b21ae8_4F5CD0), f14(g_b21ae8_4F5CD0),
+      f18(0), f1c(0), f20(0)
+{
+    f2c = 0;
+    f30 = 0;
+    f34 = 0;
+    f48 = 0;
+    f38 = 0;
+    f3c = 0;
+    f40 = 0x400;
+    f44 = 0x400;
+}
+#pragma code_seg()

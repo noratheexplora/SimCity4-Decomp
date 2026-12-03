@@ -1,0 +1,7 @@
+# The three prepared toolchain zips are tracked; anything else zipped here
+# (original installer media and the like) is not.
+*.zip
+!icl60_ia32.zip
+!vs2003_vc71.zip
+!vc6.zip
+licenses/*.lic

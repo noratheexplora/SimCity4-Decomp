@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4PortDeveloper/GM1255_006E9C60_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1255_C_6E9C60@@6Bgm1255_B8_6E9C60@@@ .rdata$00AB2768
+S ??_7gm1255_C_6E9C60@@6Bgm1255_B4_6E9C60@@@ .rdata$00AB2780
+S ??_7gm1255_C_6E9C60@@6Bgm1255_B0_6E9C60@@@ .rdata$00AB2790
+R ??_7gm1255_B4_6E9C60@@6B@
+R ??_7gm1255_B8_6E9C60@@6B@
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

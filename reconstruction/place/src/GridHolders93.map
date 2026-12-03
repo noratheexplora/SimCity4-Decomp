@@ -1,0 +1,24 @@
+# COMDATs of src/o1/cGZLegacyControl/GridHolders93.cpp placed at their original addresses (tools/check.py)
+S ??_7Holder93_3@@6B@ .rdata$00AD538C
+S ??_7Holder93_1@@6B@ .rdata$00AD5398
+S ??_7Holder93_2@@6B@ .rdata$00AD53A4
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUCellF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellF62@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHUCellF62@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUCellF62@@@_STL@@@2@@Z
+R ?clear@?$_Rb_tree@HU?$pair@$$CBHUCellF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellF62@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHUCellF62@@@_STL@@@2@@_STL@@QAEXXZ
+R ??_G?$pair@$$CBHUCellSF62@@@_STL@@QAEPAXI@Z
+R ??1?$_Rb_tree@HU?$pair@$$CBHUCellF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellF62@@@_STL@@@2@U?$LF62@$00@@V?$allocator@U?$pair@$$CBHUCellF62@@@_STL@@@2@@_STL@@QAE@XZ
+R ??1?$_Rb_tree@HU?$pair@$$CBHUCellF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellF62@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHUCellF62@@@_STL@@@2@@_STL@@QAE@XZ
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUCellSF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellSF62@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHUCellSF62@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUCellSF62@@@_STL@@@2@@Z
+R ?clear@?$_Rb_tree@HU?$pair@$$CBHUCellSF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellSF62@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHUCellSF62@@@_STL@@@2@@_STL@@QAEXXZ
+R ??1?$_Rb_tree@HU?$pair@$$CBHUCellSF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellSF62@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHUCellSF62@@@_STL@@@2@@_STL@@QAE@XZ
+R ??_G?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@QAEPAXI@Z
+R ??_G?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@QAEPAXI@Z
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$00@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@@Z
+R ?clear@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$00@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@QAEXXZ
+R ?clear@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@QAEXXZ
+R ??_G?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@QAEPAXI@Z
+R ??1?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$00@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@QAE@XZ
+R ??1?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@QAE@XZ
+R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@@Z
+R ?clear@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@@_STL@@QAEXXZ
+R ??1?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@@_STL@@QAE@XZ

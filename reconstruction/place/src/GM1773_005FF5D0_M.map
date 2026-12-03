@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1773_005FF5D0_M.cpp placed at their original addresses (tools/check.py)
+S ?insert@?$vector@UE361e@@V?$allocator@UE361e@@@_STL@@@_STL@@QAEPAUE361e@@PAU3@ABU3@@Z .text$005FF5D0
+K ?insert@?$vector@UE361e@@V?$allocator@UE361e@@@_STL@@@_STL@@QAEPAUE361e@@PAU3@ABU3@@Z
+R ??$__copy_backward@PAUE361e@@PAU1@H@_STL@@YAPAUE361e@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?_M_insert_overflow@?$vector@UE361e@@V?$allocator@UE361e@@@_STL@@@_STL@@IAEXPAUE361e@@ABU3@ABU__false_type@2@I_N@Z

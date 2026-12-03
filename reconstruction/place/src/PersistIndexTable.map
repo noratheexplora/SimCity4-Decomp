@@ -1,0 +1,21 @@
+# COMDATs of src/o1/cGZPersistIndexTable/PersistIndexTable.cpp placed at their original addresses (tools/check.py)
+S ??0?$pair@$$CBIUcGZMessage@@@_STL@@QAE@ABU01@@Z .text$0092EE7C
+S ??0?$pair@$$CBIUcGZMessage@@@_STL@@QAE@ABIABUcGZMessage@@@Z .text$0098427B
+K ??0?$pair@$$CBIUcGZMessage@@@_STL@@QAE@ABIABUcGZMessage@@@Z
+S ?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@ABU?$pair@$$CBIUcGZMessage@@@2@@Z .text$0098433C
+K ?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@ABU?$pair@$$CBIUcGZMessage@@@2@@Z
+S ?QueryInterface@cGZPersistIndexTable@@W3AE_NIPAPAX@Z .text$0098437D
+S ?AddRef@cGZPersistIndexTable@@W3AEIXZ .text$00984385
+S ?Release@cGZPersistIndexTable@@W3AEIXZ .text$0098438D
+S ??_EcGZPersistIndexTable@@W3AEPAXI@Z .text$00984395
+S ??_GcGZPersistIndexTable@@UAEPAXI@Z .text$00984452
+S ??_7cIGZUnknown@@6B@ .rdata$00ADA5B0
+L ??_7cIGZUnknown@@6B@
+S ??_7cGZPersistIndexTable@@6BcGZPersistResourceImpl@@@ .rdata$00ADA5C0
+S ??_7cGZPersistIndexTable@@6BcIGZUnknown@@@ .rdata$00ADA5F4
+R ??0cIGZUnknown@@QAE@XZ
+R ?erase@?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@2@@Z
+R ?_M_find@?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@ABI@Z
+R ??0?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@QAE@ABU?$less@I@1@ABV?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@1@@Z
+R ??1?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@QAE@XZ
+R ??0?$map@IUcGZMessage@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@3@@_STL@@QAE@XZ

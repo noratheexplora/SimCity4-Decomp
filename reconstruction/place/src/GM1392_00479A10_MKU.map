@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4LotConfiguration/GM1392_00479A10_MKU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ

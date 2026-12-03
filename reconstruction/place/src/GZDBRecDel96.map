@@ -1,0 +1,37 @@
+# COMDATs of src/o1/cGZDBRecordBase/GZDBRecDel96.cpp placed at their original addresses (tools/check.py)
+S ??_EcGZDBRecordBase@@W3AEPAXI@Z .text$0096E7CB
+S ??_EcGZDBRecordBase@@WBM@AEPAXI@Z .text$0096E7EB
+S ??_EcGZDBRecordBase@@WCM@AEPAXI@Z .text$0096E813
+S ??_GcGZDBReadRecordPackedFile@@UAEPAXI@Z .text$0096E8AF
+K ??_GcGZDBReadRecordPackedFile@@UAEPAXI@Z
+S ??_7cGZDBRecordBase@@6BcRZIStreamBase@@@ .rdata$00AD7DE8
+S ??_7cGZDBRecordBase@@6BcRZOStreamBase@@@ .rdata$00AD7E48
+S ??_7cGZDBRecordBase@@6BcGZPersistDBRecordBase@@@ .rdata$00AD7EA8
+S ??_7cGZDBRecordBase@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD7EE8
+R ??_7cGZDBReadRecordPackedFile@@6BcRZIStreamBase@@@
+R ??_7cGZDBReadRecordPackedFile@@6BcRZOStreamBase@@@
+R ??_7cGZDBReadRecordPackedFile@@6BcGZPersistDBRecordBase@@@
+R ??_7cGZDBReadRecordPackedFile@@6BcIGZPersistDBSerialRecord@@@
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@W3AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@W3AEIXZ
+R ?GetFieldVoid@cGZDBReadRecordPackedFile@@W3AE_NPAXI@Z
+R ?SetFieldVoid@cGZDBReadRecordPackedFile@@W3AE_NPBXI@Z
+R ?GetSize@cGZDBReadRecordPackedFile@@W3AEIXZ
+R ?SetSize@cGZDBReadRecordPackedFile@@W3AE_NI@Z
+R ?GetPosition@cGZDBReadRecordPackedFile@@W3AEIXZ
+R ?SeekAbsolute@cGZDBReadRecordPackedFile@@W3AE_NI@Z
+R ?SeekRelative@cGZDBReadRecordPackedFile@@W3AE_NH@Z
+R ??_EcGZDBReadRecordPackedFile@@W3AEPAXI@Z
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@WBM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@WBM@AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@WBM@AEIXZ
+R ??_EcGZDBReadRecordPackedFile@@WBM@AEPAXI@Z
+R ?QueryInterface@cGZPersistDBSerialRecordBase@@WCM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecordBase@@WCM@AEIXZ
+R ?Release@cGZPersistDBSerialRecordBase@@WCM@AEIXZ
+R ?GetError@cGZPersistDBSerialRecordBase@@WBA@BE_NXZ
+R ??_EcGZDBReadRecordPackedFile@@WCM@AEPAXI@Z
+R ?SeekAbsolute@cGZPersistDBSerialRecordBase@@W3AE_NI@Z
+R ?SeekRelative@cGZPersistDBSerialRecordBase@@W3AE_NH@Z
+R ??_GcGZDBRecordBase@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4NetworkConstructionCrew/GM1313_00607130_MU.cpp placed at their original addresses (tools/check.py)
+R ?clear@?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ
+R ??1?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$list@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
+R ??$__destroy_aux@PAUG1313D_607_00607130@@@_STL@@YAXPAUG1313D_607_00607130@@0ABU__false_type@0@@Z
+R ??_7G1313C_607_00607130@@6B@

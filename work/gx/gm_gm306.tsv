@@ -1,0 +1,20 @@
+00480400	87	dec/gx_0047EBB0_nm.c	0.213	0.639		F0319	src/game/std/GM270_00670470_M.cpp
+00667940	109	dec/vc_00667940.cpp	0.215	0.392			src/game/cSC4WinRegionView/PRM_007B6240_M.cpp
+005D31A0	170	dec/gx_005D2080_nm.c	0.216	0.392			src/game/std/GM260_00710B80_M.cpp
+0067C4B0	95	dec/vc_0067C4B0.cpp	0.218	0.402			src/game/cSCPropertyHolder/GM84_005FD9F0_M.cpp
+007CF500	93	dec/gx_007CE870_nm.c	0.221	0.481			src/game/_unsorted/GM246_006272A0_M.cpp
+0041D580	197	dec/gx_0041B080_nm.c	0.224	0.724			src/game/cSC4NewsTickerWinProc/GM224_00772760_M.cpp
+004C0300	298	dec/vc_004C0300.cpp	0.229	0.385			src/game/_unsorted/GM220_004A2370_M.cpp
+007E3DF0	217	dec/gx_007E02E0_nm.c	0.232	0.304			src/o1/cRZCursorManager/RZCursorManager.cpp
+0081DA90	125	dec/d28_00818400_nm.cpp	0.232	0.414			src/game/cSC4OrdinanceSimulator/GM148_0080DAE0_M.cpp
+00555A90	71	dec/gxs_00551730_nm.c	0.245	0.623			src/game/cSC4Train/GM92_005574F0_M.cpp
+00517340	82	dec/d26_00515100_nm.cpp	0.250	0.250			src/game/cSC4TrafficSimulator/M28_0070FB30.cpp
+005457C0	115	dec/vc_005457C0.cpp	0.250	0.625			src/game/cSC4NetworkTypeInfo/GM219_0063FAF0_M.cpp
+007E5FB0	118	dec/vc_007E5FB0.cpp	0.250	0.278			src/game/cSC4EffectsManager/GM290_0058E800_M.cpp
+00712190	235	dec/gx_00712190_nm.c	0.251	0.700			src/game/std/GM267_00691500_M.cpp
+00622540	142	dec/d27_0061E860_nm.cpp	0.254	0.540			src/game/_unsorted/GM269_005E7580_M.cpp
+0065EC40	82	dec/d27_0065A810_nm.cpp	0.254	0.433			src/game/cSC4VertexHtConstraintSatisfier/GM118_0065EB90_M.cpp
+006005D0	103	dec/gx_005FFD80_nm.c	0.260	0.315			src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0064A030	184	dec/gx_006484B0_nm.c	0.265	0.632			src/game/cSC4PylonOccupant/GM174_005F0820_M.cpp
+005B0AF0	83	dec/d27_5AF940_nm.cpp	0.273	0.662			src/game/_unsorted/GM281_005F31D0_M.cpp
+0065FAD0	142	dec/d27_0065A810_nm.cpp	0.273	0.697			src/game/gnu_cxx/GM254_004F8D30_M.cpp

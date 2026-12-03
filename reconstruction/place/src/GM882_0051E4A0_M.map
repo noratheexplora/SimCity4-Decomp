@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/GM882_0051E4A0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BA@ECPBHNBJ@PitchMultiplier?$AA@ .rdata$00A966C8
+S ??_C@_0P@DFFCIFCA@BankMultiplier?$AA@ .rdata$00A966D8
+S ??_C@_0L@BECLKOJ@YawRateMax?$AA@ .rdata$00A966E8
+S ??_C@_0BA@BOAFBNFP@PitchChangeRate?$AA@ .rdata$00A966F4
+S ??_C@_08FMIIHGPO@PitchMax?$AA@ .rdata$00A96704
+S ??_C@_0P@GJKGOFGG@BankChangeRate?$AA@ .rdata$00A96710
+S ??_C@_07MHDFFICI@BankMax?$AA@ .rdata$00A96720
+S ??_C@_0BF@PGPABACD@RotationalDragFactor?$AA@ .rdata$00A96728
+S ??_C@_0L@BBFNHMBN@DragFactor?$AA@ .rdata$00A96740
+S ??_C@_0BA@HHLAOIN@SpeedMultiplier?$AA@ .rdata$00A9674C
+S ??_C@_05PMCMDMKN@Power?$AA@ .rdata$00A9675C
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_08MFFAALKH@MaxSpeed?$AA@
+R ??_C@_04EIIBPIEA@Mass?$AA@

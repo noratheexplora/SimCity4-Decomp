@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cHitMan/Class3BC9Service.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cClass3BC9@@W3AE_NIPAPAX@Z .text$0093A2F3
+S ?Release@cClass3BC9@@W3AEIXZ .text$0093A2FB
+S ?QueryInterface@cClass3BC9@@W7AE_NIPAPAX@Z .text$0093A303
+S ?Release@cClass3BC9@@W7AEIXZ .text$0093A30B
+S ??_EcClass3BC9@@W7AEPAXI@Z .text$0093A313
+S ??_GcClass3BC9@@UAEPAXI@Z .text$0093A56C
+S ?AddRef@cClass3BC9@@W7AEIXZ .text$00995C0C
+S ??_7cIBase4@@6B@ .rdata$00AD2A8C
+S ??_7cClass3BC9@@6BcRZUnknown@@@ .rdata$00AD2AB8
+S ??_7cClass3BC9@@6BcIGZSystemService@@@ .rdata$00AD2AD0
+S ??_7cClass3BC9@@6B@ .rdata$00AD2B04
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cClass3BC9@@W3AEIXZ

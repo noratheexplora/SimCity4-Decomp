@@ -1,0 +1,20 @@
+006C22D0	38	dec/d27_006C2080_nm.cpp	0.438	0.812	regalloc		src/o1/cGZWinTextEdit/GZWinTextEdit.cpp
+0079A620	62	dec/d28_007982C0_nm.cpp	0.455	0.682	regalloc		src/game/cSC4MadCowPlayerWin/GM83_0080EEF0_M.cpp
+005A3890	153	dec/gx_005A0BD0_nm.c	0.466	0.618			src/game/nSCRes/GM214_00679080_M.cpp
+004C3EE0	167	dec/vc4_004C3EE0.cpp	0.440	0.653			src/game/cSC4ViewInputControlQuery/GM136_004C8330_M.cpp
+006AAD50	193	dec/vc4_006AAD50.cpp	0.436	0.649			src/game/cSC4AdvisorSystem/GM196_00418D10_M.cpp
+00741260	337	dec/vc_00741260.cpp	0.444	0.653			src/game/cSTETerrain/GM152_007449B0_M.cpp
+0070E870	511	dec/vc_0070E870.cpp	0.466	0.319			src/o1/cPropOpsF138/SndPropOps138.cpp
+0062DBD0	82	dec/d27_0062C8C0_nm.cpp	0.479	0.534			src/game/cSC4TractDeveloper/GM344_00704850_M.cpp
+00489740	74	dec/d26_004839A0_nm.cpp	0.569	0.508			src/game/cSC4TractDeveloper/GM344_00704850_M.cpp
+00596F50	130	dec/vc_00596F50.cpp	0.508	0.737		F0395	src/game/nSCRes/GM214_00679080_M.cpp
+00598430	151	dec/gx_00590EA0_nm.c	0.515	0.699		F0395	
+005302D0	239	dec/gx_00530200_nm.c	0.524	0.874	regalloc	F0364	src/game/std/SGLJitDeque.cpp
+005303C0	239	dec/gx_00530200_nm.c	0.524	0.874	regalloc	F0364	src/game/std/SGLJitDeque.cpp
+004F1470	53	dec/gm91_004F1470.cpp	0.515	0.737			src/game/cSC4ModelMaker/GM120_0048F490_M.cpp
+0043FF10	73	dec/gxr2_00435840_nm.c	0.500	0.600			src/game/cSC4LotConfiguration/GM119_00477A90_M.cpp
+00547930	184	dec/vc_00547930.cpp	0.487	0.632			src/game/_unsorted/GM120_007F6620_M.cpp
+007519A0	208	dec/vc4_007519A0.cpp	0.524	0.690	regalloc		src/game/_unsorted/GM115_00751910_M.cpp
+00534460	308	dec/gx_00530200_nm.c	0.512	0.728			src/game/cSC4Aircraft/GM222_004FAF80_M.cpp
+0068BF80	33	dec/gx_00688370_nm.c	0.526	0.737			src/game/_unsorted/GM31_00648470_M.cpp
+0063C0F0	84	dec/d27_006384E0_nm.cpp	0.532	0.830			src/game/cSC4VisualEffect/GM122_0058EF90_M.cpp

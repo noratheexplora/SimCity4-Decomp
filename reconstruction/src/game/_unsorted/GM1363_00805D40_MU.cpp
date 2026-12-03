@@ -1,0 +1,168 @@
+//@@block 00802F50
+typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_00805D40_00805D40; typedef long long longlong;
+typedef unsigned int uint32_t; typedef int int32_t;
+typedef int code(...); typedef double float10_00805D40_00805D40;
+void  FUN_008026c0_00805D40_00805D40();
+void  FUN_008026d0_00805D40_00805D40();
+void  FUN_008026e0_00805D40_00805D40();
+void  FUN_008026f0_00805D40_00805D40();
+void  FUN_00802700_00805D40_00805D40();
+int FUN_00802710_00805D40_00805D40(...);
+int FUN_00802720_00805D40_00805D40(...);
+void  FUN_00802730_00805D40_00805D40();
+void  FUN_00802740_00805D40_00805D40();
+void  FUN_00802750_00805D40_00805D40();
+void  FUN_00802760_00805D40_00805D40();
+void  FUN_00802770_00805D40_00805D40();
+void  FUN_00802780_00805D40_00805D40();
+void  FUN_00802790_00805D40_00805D40();
+void  FUN_008027a0_00805D40_00805D40();
+void  FUN_008027b0_00805D40_00805D40();
+void  FUN_008027c0_00805D40_00805D40();
+void __fastcall FUN_008027d0_00805D40_00805D40(uint *param_1, int _edx, undefined4 param_2, int *param_3, undefined4 param_4, uint param_5, char param_6);
+int FUN_00802900_00805D40_00805D40(...);
+int FUN_00802920_00805D40_00805D40(...);
+int FUN_00802950_00805D40_00805D40(...);
+int __fastcall FUN_00802b00_00805D40_00805D40(int param_1, int _edx, byte param_2);
+void __fastcall FUN_00802b30_00805D40_00805D40(int *param_1);
+void  FUN_00802b60_00805D40_00805D40(int *param_1, int param_2, int *param_3);
+int FUN_00802c00_00805D40_00805D40(...);
+void  FUN_00802cb0_00805D40_00805D40(int *param_1, int *param_2, int *param_3);
+int *  FUN_00802d20_00805D40_00805D40(int param_1, int *param_2, int *param_3);
+int FUN_00802db0_00805D40_00805D40(...);
+void __fastcall FUN_00802f50_00805D40_00805D40(int *param_1, int _edx, int *param_2, int *param_3, undefined4 param_4, uint param_5, char param_6);
+void __fastcall FUN_00803060_00805D40_00805D40(undefined4 *param_1);
+int FUN_008030a0_00805D40_00805D40(...);
+int FUN_008031f0_00805D40_00805D40(...);
+int FUN_00803370_00805D40_00805D40(...);
+int FUN_00804020_00805D40_00805D40(...);
+int FUN_00804050_00805D40_00805D40(...);
+undefined4  FUN_00804080_00805D40_00805D40();
+undefined4 __fastcall FUN_00804090_00805D40_00805D40(int *param_1, int _edx, int param_2, int *param_3);
+int FUN_00804220_00805D40_00805D40(...);
+void  FUN_00804270_00805D40_00805D40();
+void __fastcall FUN_00804400_00805D40_00805D40(int param_1, int _edx, float *param_2);
+void  FUN_00804570_00805D40_00805D40(undefined4 *param_1);
+short __fastcall FUN_008045b0_00805D40_00805D40(int param_1);
+int FUN_00804600_00805D40_00805D40(...);
+void  FUN_00804680_00805D40_00805D40(int param_1, int param_2, undefined4 param_3);
+int  FUN_008046b0_00805D40_00805D40(int param_1, int param_2, undefined4 param_3);
+int  FUN_008046e0_00805D40_00805D40(int param_1, int param_2, int param_3);
+int *  FUN_00804840_00805D40_00805D40(int *param_1, int param_2, int *param_3);
+int FUN_008048d0_00805D40_00805D40(...);
+void  FUN_008049c0_00805D40_00805D40(int *param_1, int *param_2);
+int FUN_00804a60_00805D40_00805D40(...);
+int  FUN_00804b20_00805D40_00805D40(int param_1, int param_2, int param_3);
+int FUN_00804bc0_00805D40_00805D40(...);
+int FUN_00804c80_00805D40_00805D40(...);
+void  FUN_00804dc0_00805D40_00805D40(int param_1, int param_2, undefined4 param_3);
+int FUN_00804df0_00805D40_00805D40(...);
+void  FUN_00804e70_00805D40_00805D40(int *param_1, int *param_2);
+int FUN_00804ed0_00805D40_00805D40(...);
+void  FUN_008050e0_00805D40_00805D40(undefined4 *param_1, undefined4 *param_2);
+void __fastcall FUN_00805190_00805D40_00805D40(int *param_1, int _edx, uint param_2, undefined4 param_3);
+undefined2 * __fastcall FUN_00805200_00805D40_00805D40(undefined2 *param_1, int _edx, undefined2 *param_2);
+int FUN_004089b0_00805D40_00805D40(...);
+int FUN_00408a70_00805D40_00805D40(...);
+int FUN_004641b0_00805D40_00805D40(...);
+int FUN_004fbd30_00805D40_00805D40(...);
+int FUN_00506280_00805D40_00805D40(...);
+int FUN_0050ba20_00805D40_00805D40(...);
+int FUN_0050c660_00805D40_00805D40(...);
+int FUN_0050dcf0_00805D40_00805D40(...);
+int FUN_00511040_00805D40_00805D40(...);
+int FUN_005e55e0_00805D40_00805D40(...);
+int FUN_005e5620_00805D40_00805D40(...);
+int FUN_00614380_00805D40_00805D40(...);
+int FUN_00614a20_00805D40_00805D40(...);
+int FUN_00616490_00805D40_00805D40(...);
+int FUN_00645ca0_00805D40_00805D40(...);
+int FUN_0064cf40_00805D40_00805D40(...);
+int FUN_0064d990_00805D40_00805D40(...);
+int FUN_00676cc0_00805D40_00805D40(...);
+int FUN_00800ec0_00805D40_00805D40(...);
+int FUN_00801160_00805D40_00805D40(...);
+int FUN_00801710_00805D40_00805D40(...);
+int FUN_00801720_00805D40_00805D40(...);
+int FUN_00801750_00805D40_00805D40(...);
+int FUN_00801790_00805D40_00805D40(...);
+int FUN_008017a0_00805D40_00805D40(...);
+int FUN_00801aa0_00805D40_00805D40(...);
+int FUN_00801b40_00805D40_00805D40(...);
+int FUN_00801b50_00805D40_00805D40(...);
+int FUN_00801b80_00805D40_00805D40(...);
+int FUN_00801be0_00805D40_00805D40(...);
+int FUN_00801f00_00805D40_00805D40(...);
+int FUN_00801f40_00805D40_00805D40(...);
+int FUN_00801f80_00805D40_00805D40(...);
+int FUN_00801fc0_00805D40_00805D40(...);
+int FUN_00802010_00805D40_00805D40(...);
+int FUN_008020f0_00805D40_00805D40(...);
+int FUN_00802130_00805D40_00805D40(...);
+int FUN_008021f0_00805D40_00805D40(...);
+int FUN_00802240_00805D40_00805D40(...);
+int FUN_008022b0_00805D40_00805D40(...);
+int FUN_008022e0_00805D40_00805D40(...);
+int FUN_00802330_00805D40_00805D40(...);
+int FUN_00802450_00805D40_00805D40(...);
+int FUN_008024a0_00805D40_00805D40(...);
+int FUN_008024f0_00805D40_00805D40(...);
+int FUN_008025c0_00805D40_00805D40(...);
+int FUN_00802620_00805D40_00805D40(...);
+int FUN_008090e0_00805D40_00805D40(...);
+int FUN_0080ae60_00805D40_00805D40(...);
+int FUN_0080ae70_00805D40_00805D40(...);
+int FUN_0080b320_00805D40_00805D40(...);
+int FUN_0080b420_00805D40_00805D40(...);
+int FUN_0080b490_00805D40_00805D40(...);
+int FUN_0090cf54_00805D40_00805D40(...);
+int FUN_0090cf63_00805D40_00805D40(...);
+int FUN_0090cff9_00805D40_00805D40(...);
+int FUN_0090d031_00805D40_00805D40(...);
+int FUN_0090d8e0_00805D40_00805D40(...);
+int FUN_00975428_00805D40_00805D40(...);
+int FUN_0097564d_00805D40_00805D40(...);
+short FUN_00a6f0b0_00805D40_00805D40(...);
+extern undefined DAT_00abd578_00805D40_00805D40;
+extern undefined DAT_00b0e35c_00805D40_00805D40;
+extern undefined DAT_00b0e360_00805D40_00805D40;
+extern undefined DAT_00b0e364_00805D40_00805D40;
+extern undefined DAT_00b4e710_00805D40_00805D40;
+extern undefined DAT_00b4e714_00805D40_00805D40;
+extern undefined PTR_FUN_00a80810_00805D40_00805D40;
+extern undefined PTR_FUN_00abd4e0_00805D40_00805D40;
+extern undefined PTR_FUN_00abd508_00805D40_00805D40;
+extern undefined PTR_FUN_00abd554_00805D40_00805D40;
+extern undefined PTR_FUN_00abd594_00805D40_00805D40;
+extern undefined PTR_PTR_00aa1f38_00805D40_00805D40;
+
+#pragma code_seg(".text$00805D40")
+struct O802_00805D40_00805D40 { short rc; };
+__forceinline void cons802_00805D40_00805D40(O802_00805D40_00805D40 **p, O802_00805D40_00805D40 *const &v) { if (p) { O802_00805D40_00805D40 *e = v; *p = e; if (e) e->rc++; } }
+__forceinline O802_00805D40_00805D40 **ucopy802_00805D40_00805D40(O802_00805D40_00805D40 **f, O802_00805D40_00805D40 **l, O802_00805D40_00805D40 **r) { for (; f != l; ++f, ++r) cons802_00805D40_00805D40(r, *f); return r; }
+__forceinline O802_00805D40_00805D40 **ufill802_00805D40_00805D40(O802_00805D40_00805D40 **r, uint n, O802_00805D40_00805D40 **x) { for (; n > 0; --n, ++r) cons802_00805D40_00805D40(r, *x); return r; }
+void __fastcall FUN_00802f50_00805D40_00805D40(int *param_1, int _edx, int *param_2, int *param_3, undefined4 param_4, uint param_5, char param_6)
+{
+    uint sz = (uint)((O802_00805D40_00805D40 **)param_1[1] - (O802_00805D40_00805D40 **)param_1[0]);
+    const uint &m = sz < param_5 ? param_5 : sz;
+    uint len = m + sz;
+    O802_00805D40_00805D40 **nb = len ? (O802_00805D40_00805D40 **)FUN_0090cf54_00805D40_00805D40(len * 4) : 0;
+    O802_00805D40_00805D40 **cur = ucopy802_00805D40_00805D40((O802_00805D40_00805D40 **)param_1[0], (O802_00805D40_00805D40 **)param_2, nb);
+    if (param_5 == 1)
+    {
+        cons802_00805D40_00805D40(cur, *(O802_00805D40_00805D40 **)param_3);
+        ++cur;
+    }
+    else
+        cur = ufill802_00805D40_00805D40(cur, param_5, (O802_00805D40_00805D40 **)param_3);
+    if (!param_6)
+        cur = (O802_00805D40_00805D40 **)FUN_0050ba20_00805D40_00805D40(param_2, param_1[1], cur, &param_6);
+    FUN_00511040_00805D40_00805D40(param_1[0], param_1[1], &param_6);
+    if (param_1[0])
+        FUN_0090cf63_00805D40_00805D40(param_1[0]);
+    param_1[0] = (int)nb;
+    param_1[1] = (int)cur;
+    param_1[2] = (int)(nb + len);
+}

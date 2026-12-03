@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4BudgetUIWinProc/GM1139_00768130_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB4A18
+L __real@4b400000
+R __real@4f800000
+R __real@41200000

@@ -1,0 +1,19 @@
+006577F0	106	dec/gx_00653D60_nm.c	0.270	0.595			src/game/cSC4View3DWin/CLN2_01_M.cpp
+00544547	46	dec/gx_00544240_nm.c	0.455	0.727			src/game/cSC4View3DWin/CLN2_01_M.cpp
+005A4DF0	45	dec/vc4_005A4DF0.cpp	0.273	0.818			src/game/cADVString/GM326_00417A30_M.cpp
+0061F560	47	dec/vc_0061F560.cpp	0.273	0.394	regalloc		src/game/cSC4AdvisorUIImageWinProc/GM255_00420100_M.cpp
+007F6D70	49	dec/gm115_007F6D70.cpp	0.227	0.545			src/game/SC4ViewUtilities/GM120_007F6DB0_M.cpp
+00473A40	54	dec/gx_004737E0_nm.c	0.241	0.379			src/game/cSC4Aircraft/GM11_E_M.cpp
+005D1C50	67	dec/vc_005D1C50.cpp	0.228	0.579			src/game/_unsorted/GM247_005D2030_M.cpp
+005A62B0	86	dec/d27_5A4A80_nm.cpp	0.228	0.579			src/game/_unsorted/GM110_007A04A0_M.cpp
+008017B0	90	dec/gm147_008017B0.cpp	0.242	0.242			src/game/cSC4LightingManager/GM151_007D65E0_M.cpp
+007A6A70	96	dec/gm217_007A6A70.cpp	0.227	0.307			src/game/_unsorted/DX7PixelCopy.cpp
+004F2140	98	dec/vc4_004F2140.cpp	0.231	0.508			src/game/_unsorted/GM332_005F9790_M.cpp
+007074D0	98	dec/prmb_007074D0.cpp	0.246	0.449	regalloc		src/o1/std/STLInstances1.cpp
+007E4D70	108	dec/prmb_007E4D70.cpp	0.229	0.565	regalloc		src/game/_unsorted/GM152_00465990_M.cpp
+0058E1D0	129	dec/d27_58D8D0_nm.cpp	0.258	0.485			src/game/_unsorted/GM332_0062EA20_M.cpp
+00615040	138	dec/vc_00615040.cpp	0.228	0.366			src/game/_unsorted/GM253_0062A3C0_M.cpp
+006437A0	144	dec/gx_00641680_nm.c	0.260	0.640			src/game/cSC4NetworkTypeInfo/GM219_0063FAF0_M.cpp
+007A9AE0	176	dec/prmb_007A9AE0.c	0.238	0.367	regalloc		src/o1/cGZWinGen/D38_Fn99B6A5.cpp
+00759680	193	dec/vc4_00759680.cpp	0.256	0.519			src/o1/std/GZWinPieData_l.cpp
+006F5920	277	dec/vc4_006F5920.cpp	0.227	0.459	regalloc		src/game/cSC4PropOccupantTerrainDecal/GM171_005EF4E0_M.cpp

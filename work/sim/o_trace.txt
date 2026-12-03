@@ -1,0 +1,3 @@
+functions >= 30 instr with source 5692; asm calls == source calls and >=3: 1890 (33%); median body 16 lines
+  anchored, hold one out   median error 0.4 lines; within 1 line 82%; within 2 lines 95%; n=12214
+  position only            median error 1.1 lines; within 1 line 46%; within 2 lines 74%; n=12214

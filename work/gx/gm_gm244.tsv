@@ -1,0 +1,28 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+005C8A70	180	dec/gx_005C3F60_nm.c	84	0.575			F0007	src/game/std/GM223_00467950_M.cpp
+005D3390	180	dec/gx_005D2080_nm.c	84	0.575			F0007	src/game/std/GM223_00467950_M.cpp
+006731A0	180	dec/gx_00672480_nm.c	84	0.575			F0007	src/game/std/GM223_00467950_M.cpp
+00673330	180	dec/gx_00672480_nm.c	84	0.575			F0007	src/game/std/GM223_00467950_M.cpp
+00694080	180	dec/gx_00692110_nm.c	84	0.575			F0007	src/game/std/GM223_00467950_M.cpp
+00704060	180	dec/gx_00703850_nm.c	84	0.575			F0007	src/game/std/GM223_00467950_M.cpp
+0041A010	180	dec/gx_004179A0_nm.c	85	0.578			F0007	src/game/std/GM221_00412040_M.cpp
+0063DC70	180	dec/gx_0063D3E0_nm.c	85	0.578			F0007	src/game/std/GM221_00412040_M.cpp
+0046C300	180	dec/d26_0046AEC0_nm.cpp	86	0.573			F0007	src/game/std/GM223_00467950_M.cpp
+006967C0	180	dec/d27_00695770_nm.cpp	86	0.573			F0007	src/game/std/GM221_00412040_M.cpp
+006C6AE0	180	dec/d27_006C2080_nm.cpp	86	0.573			F0007	src/game/std/GM221_00412040_M.cpp
+004A9D20	180	dec/gx_004A78E0_nm.c	89	0.582			F0007	src/game/std/GM221_00412040_M.cpp
+0070CB90	180	dec/gx_0070CB90_nm.c	89	0.582			F0007	src/game/std/GM221_00412040_M.cpp
+00510E50	180	dec/gx_0050F140_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+006682F0	180	dec/gx_006663A0_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+0066E5A0	180	dec/gx_0066A4E0_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+006717D0	180	dec/gx_0066EC00_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+00696480	180	dec/gx_00696480_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+0069A6E0	180	dec/gx_00696480_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+006A7980	180	dec/gx_006A35E0_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+006AA240	180	dec/gx_006A96C0_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+0074FAA0	180	dec/gx_0074B460_nm.c	90	0.592			F0007	src/game/std/GM223_00467950_M.cpp
+0066B570	183	dec/gx_0066A4E0_nm.c	93	0.608			F0007	src/game/cSC4DispatchVehicleView/GM222_0046C0E0_M.cpp
+007109B0	183	dec/gx_0070CB90_nm.c	94	0.618			F0007	
+00710D10	183	dec/gx_0070CB90_nm.c	94	0.618			F0007	
+00418FB0	180	dec/d26_00418B10_nm.cpp	206	0.774			F0007	src/game/std/GM221_00412040_M.cpp
+0040E8A0	180	dec/d26_0040E7D0_nm.cpp	227	0.870			F0007	src/game/std/GM223_00467950_M.cpp

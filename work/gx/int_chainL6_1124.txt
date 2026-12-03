@@ -1,0 +1,50 @@
+Counter({'renamed': 5, 'kept': 3})
+dec/gm1687_00513810_m.cpp kept original (DIFF  00513810  249 ??4G204V_00513810_00513810@@QAEAAU0@AAU0)
+dec/gm1687_0058BFF0_m.cpp kept original (DIFF  0058BFF0  240 ?Set@C58_0058BFF0@@QAEXPBDPAURec58_0058B)
+dec/gm1687_007F5F00_m.cpp kept original (DIFF  007F5F00  257 ?Assign@V32_007F5F00@@QAEAAU1@PBU1@@Z)
+dec/gm1687_00513810_m.cpp:GM1687_00513810_M.cpp
+dec/gm1687_0058BFF0_m.cpp:GM1687_0058BFF0_M.cpp
+dec/gm1687_007F5F00_m.cpp:GM1687_007F5F00_M.cpp
+== work/gx/q_d302.txt
+OK    gm1687_00576150_mu -> src/game/cSC4DisasterInstanceEarthquake/GM1687_00576150_MU.cpp (== 1 matched, 0 different)
+OK    gm1687_00639070_mu -> src/game/_unsorted/GM1687_00639070_MU.cpp (== 1 matched, 0 different)
+OK    gm1687_0063C7A0_mu -> src/game/anonymous_namespace/GM1687_0063C7A0_MU.cpp (== 1 matched, 0 different)
+OK    gm1687_00697EF0_mu -> src/game/std/GM1687_00697EF0_MU.cpp (== 1 matched, 0 different)
+OK    gm1687_00699D20_mu -> src/game/_unsorted/GM1687_00699D20_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+destatic: kept original dec/gm1686_007BD200_m.cpp (DIFF  007BD200  456 ?GoToAlbum@Alb854@@QAE_NPBDI_N@Z)
+Counter({'renamed': 4, 'kept': 4})
+dec/gm1686_004DA880_m.cpp kept original (DIFF  004DA880  295 ?Test@Zone845j_004DA880@@QAE_NPAUPt845j_)
+dec/gm1686_004EC2B0_m.cpp kept original (C:\simcity4\try\gm1686_004EC2B0_mu.cpp(547) : error C2039: ')
+dec/gm1686_005276A0_m.cpp kept original (DIFF  005276A0  350 ?Run@T286_005276A0@@QAEXXZ)
+dec/gm1686_007BD200_m.cpp kept original (DIFF  007BD200  456 ?GoToAlbum@Alb854_007BD200@@QAE_NPBDI_N@)
+dec/gm1686_004DA880_m.cpp:GM1686_004DA880_M.cpp
+dec/gm1686_004EC2B0_m.cpp:GM1686_004EC2B0_M.cpp
+dec/gm1686_005276A0_m.cpp:GM1686_005276A0_M.cpp
+dec/gm1686_007BD200_m.cpp:GM1686_007BD200_M.cpp
+== work/gx/q_d303.txt
+OK    gm1686_00435610_mu -> src/game/cSC4MySimDispatch/GM1686_00435610_MU.cpp (== 1 matched, 0 different)
+OK    gm1686_0058C6E0_mu -> src/game/_unsorted/GM1686_0058C6E0_MU.cpp (== 1 matched, 0 different)
+OK    gm1686_00675DF0_mu -> src/game/cSCResCatBaseView/GM1686_00675DF0_MU.cpp (== 1 matched, 0 different)
+OK    gm1686_00747EC0_mu -> src/game/cSTETerrain/GM1686_00747EC0_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+destatic dec/gm1688_004622D0_m.cpp -> dec/gm1688_004622D0_mk.cpp
+destatic dec/gm1688_00676CC0_m.cpp -> dec/gm1688_00676CC0_mk.cpp
+Counter({'renamed': 4, 'kept': 4})
+dec/gm1688_0047B1F0_m.cpp kept original (DIFF  0047B1F0  168 ?F@G206C_X_0047B1F0@@SA_NPAHPAUG206C_O_0)
+dec/gm1688_005C5EC0_m.cpp kept original (DIFF  005C5EC0  201 ?Erase@M323_005C5EC0@@QAEXPAUN323_005C5E)
+dec/gm1688_006BF0D0_m.cpp kept original (DIFF  006BF0D0  174 ?DoMessage@G177_S_006BF0D0_006BF0D0@@QAE)
+dec/gm1688_007EB8A0_m.cpp kept original (DIFF  007EB8A0  205 ?Retract@G199W_007EB8A0_007EB8A0@@QAEXI@)
+dec/gm1688_0047B1F0_m.cpp:GM1688_0047B1F0_M.cpp
+dec/gm1688_005C5EC0_m.cpp:GM1688_005C5EC0_M.cpp
+dec/gm1688_006BF0D0_m.cpp:GM1688_006BF0D0_M.cpp
+dec/gm1688_007EB8A0_m.cpp:GM1688_007EB8A0_M.cpp
+== work/gx/q_d304.txt
+OK    gm1688_004622D0_mku -> src/game/_unsorted/GM1688_004622D0_MKU.cpp (== 1 matched, 0 different)
+OK    gm1688_004DA6C0_mu -> src/game/cSC4ViewInputControlZone/GM1688_004DA6C0_MU.cpp (== 1 matched, 0 different)
+OK    gm1688_00676CC0_mku -> src/game/std/GM1688_00676CC0_MKU.cpp (== 1 matched, 0 different)
+OK    gm1688_006CCE30_mu -> src/game/std/GM1688_006CCE30_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

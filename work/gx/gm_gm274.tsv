@@ -1,0 +1,31 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+005B0AA0	74	dec/d27_5AF940_nm.cpp	4	0.057				src/game/cSC4EffectsCollection/GM41_L_M.cpp
+00829240	77	dec/d28_00828250_nm.cpp	4	0.062				src/game/_unsorted/GM42_00827960_M.cpp
+005E5A10	19	dec/gx_005E17C0_nm.c	5	0.556				src/o1/std/Sys89h_dtor.cpp
+0069EB50	37	dec/d27_0069A210_nm.cpp	7	0.189				src/game/_unsorted/GXM_0042E410.CPP
+005D1620	70	dec/gm107_005D1620.cpp	14	0.269	cSC4DBSegmentOStream::QueryInterface	osc	F0468	src/game/_unsorted/GM61_005790C0_M.cpp
+005D1520	70	dec/gm108_005D1520.cpp	14	0.269	cSC4DBSegmentIStream::QueryInterface	osc	F0468	src/game/_unsorted/GM61_005790C0_M.cpp
+00588E50	116	dec/gm156_00588E50.cpp	19	0.209	cSC4EffectsCollection::GetDynamicParticleDescription	osc	F0438	src/game/_unsorted/GM165_00588ED0_M.cpp
+00588DD0	116	dec/gm158_00588DD0.cpp	21	0.216	cSC4EffectsCollection::GetParticleDescription	003e4420	F0438	src/game/_unsorted/GM215_00588F50_M.cpp
+008211A0	138	dec/gx_00820260_nm.c	21	0.204	cRZNetStreamSocket::ReadOOB	osc	F0671	src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+008210A0	138	dec/skt_all.cpp	4	0.039	cRZNetStreamSocket::Peek	osc	F0671	src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+0064B660	117	dec/d27_0064AB70_nm.cpp	54	0.519	cSC4PowerPoleOccupant::tConnection::~tConnection	osc		src/game/std/GM218_006E5660_M.cpp
+00615FE0	239	dec/gx_00615F80_nm.c	89	0.497				src/game/std/SGLJitHashMap.cpp
+005AB970	342	dec/gx_005A77F0_nm.c	113	0.473	std::vector<cSC4EffectDescription::cDescriptionRec,std::allocator<cSC4EffectDescription::cDescriptionRec>>::_M_fill_insert	osc	F0104	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+007D5D60	324	dec/gx_007D0FD0_nm.c	173	0.742			F0104	src/game/std/GM252_0061C340_M.CPP
+0064E200	316	dec/gx_0064A870_nm.c	129	0.554			F0104	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0058A020	333	dec/gx_00585110_nm.c	144	0.600			F0104	src/game/std/DX7Lights.cpp
+00804C80	315	dec/gx_00802C00_nm.c	141	0.580	std::vector<cS3DMaterial,std::allocator<cS3DMaterial>>::_M_fill_insert	osc	F0104	src/game/std/Snd87_stl.cpp
+006CF5C0	156	dec/gx_006CF2F0_nm.c	58	0.460	sReportDealStatus<cISC4NeighborDeal>	0004ccb2	F0293	src/game/cSC4Advisor/SC4Advisor.cpp
+00418A80	144	dec/gm142_00418A80.cpp	14	0.117	sNotify<cISC4Advisor>	001e583c	F0293	src/game/cSC4Advisor/SC4Advisor.cpp
+0061B9F0	149	dec/gx_0061B510_nm.c	52	0.433	cSC4NetworkOccupant::SetOneWayDirections	00135f4c		src/game/cSC4NetworkOccupant/GM152_0061BA90_M.cpp
+005AAC40	77	dec/d27_5A9D00_nm.cpp	29	0.397			F0119	src/game/_unsorted/GM245_00641EB0_M.cpp
+0042FE10	77	dec/gm115_0042FE10.cpp	24	0.333	std::vector<cSLBuffer,std::allocator<cSLBuffer>>::push_back	007f0ac6	F0119	src/game/std/GM245_007B0BB0_M.cpp
+006BBB10	77	dec/gm119_006BBB10.cpp	24	0.333	std::vector<cGarbageHeap,std::allocator<cGarbageHeap>>::clear	0062096c	F0119	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+004863F0	78	dec/gm118_004863F0.cpp	24	0.333	std::vector<cRZString,std::allocator<cRZString>>::clear	005efae8	F0119	src/game/_unsorted/GM245_00641EB0_M.cpp
+006F1570	66	dec/gm45_006F1570.cpp	2	0.036			F0160	src/game/cSTEOverlayManager/GM37_G_M.cpp
+00758700	72	dec/gm59_00758700.cpp	2	0.033			F0160	
+006A2910	78	dec/gm64_006A2910.cpp	2	0.031			F0160	
+006F15C0	84	dec/gm184_006F15C0.cpp	2	0.029			F0160	
+006D6E10	33	dec/d27_006D38D0_nm.cpp	9	0.474	cSC4PathFinder::SetStartRect	00629f70	F0595	src/game/std/DX7Driver69.cpp
+006D6E40	33	dec/d27_006D38D0_nm.cpp	9	0.474	cSC4PathFinder::SetEndRect	00629f90	F0595	src/game/_unsorted/GM261_0082FD90_M.cpp

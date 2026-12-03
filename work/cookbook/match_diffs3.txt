@@ -1,0 +1,523 @@
+=== gm1600 0051A6F0 MATCH
+-    Htq *t;
+-    Itq *a_68;
++    Mq::iterator it;
++    for (it = m.begin(); it != m.end(); ++it)
+-        Objq5 *c_479;
+-        {
+-            Ndq *r;
+-            {
+-                Htq* h = &ht;
+-                {
+-                    Itq it;
+-                    {
+-                        Ndq *nx;
+-                        {
+-                            Ndq *c_172;
+-                            {
+-                                {
+-                                    a_68 = &it;
+-                                    Htq* c_883 = h;
+-                                    c_883->FUN_004b0390(a_68);
+-                                }
+-                                {
+-                                    c_172 = it.cur;
+-                                    {
+-                                        Ndq* n = c_172;
+-                                        {
+-                                            Htq* c_415 = it.ht;
+-                                            Htq* c_291 = c_415;
+-                                        }
+-                                        Htq* c_645 = it.ht;
+-                                        Htq* c_1018 = t;
+-                                        t = (*(Htq* volatile*)&it.ht);
+-                                        if (n == 0 == 0)
+-                                        {
+-                                            do
+-                                            {
+... (112 more)
+=== gm1600 0060DBF0 MATCH
+-    if (s->size)
++    s->clear();
++    for (O_M::iterator it = tbl.begin(); it != tbl.end(); ++it)
+-        s->erase(s->header->parent);
+-        s->header->left = s->header;
+-        s->header->parent = 0;
+-        s->header->right = s->header;
+-        s->size = 0;
+-    }
+-    O_It it;
+-    tbl.begin(&it);
+-    O_Node* n = it.cur;
+-    if (n)
+-    {
+-        O_HT* h = it.ht;
+-        do
++        std::vector<O_Obj*> &v = (*it).second;
++        for (unsigned i = 0; i < v.size(); i++)
+-            for (unsigned i = 0; i < (unsigned)(n->e - n->b); i++)
+-            {
+-                O_Obj* o = n->b[i];
+-                O_Pair r;
+-                s->insert(&r, &o);
+-                n->b[i]->AddRef();
+-            }
+-            if (n->next)
+-            {
+-                n = n->next;
+-            }
+-            else
+-            {
+-                unsigned bk = n->key % (unsigned)(h->e - h->b);
+-                unsigned cnt = h->e - h->b;
+-                O_Node* i = 0;
+-                while (i == 0 && ++bk < cnt)
+-                {
+... (7 more)
+=== gm1600 007137D0 MATCH
+-    J_It first = tbl.begin();
+-    for (J_It it = first; it.cur != 0; ++it)
++    J_M::iterator it;
++    for (it = tbl.begin(); it != tbl.end(); ++it)
+-        J_Val* n = &it.cur->v;
++        J_Val* n = &(*it).second;
+=== gm1601 0050F790 MATCH
+-    cISC4Automaton *c_6;
+-        c_6 = *(cISC4Automaton * volatile*)&a;
+-        c_6->AddRef();
++        a->AddRef();
+-            GMap_50F790::iterator c_126 = it;
+-            cISC4Automaton * c_65 = a;
+-            c_65->SetVisible(false);
++            a->SetVisible(false);
+=== gm1601 00510040 MATCH
+-        for (ASet_510040::iterator j = s.begin(); j != s.end(); ++j)
++        ASet_510040::iterator j;
++        for (j = s.begin(); j != s.end(); ++j)
+=== gm1601 00629CF0 MATCH
+-    HIt it;
+-    HIt* a_106 = &it;
+-    HIt* c_863 = *(HIt* volatile*)&a_106;
+-    a4.Begin(c_863);
+-    if (it.cur)
++    for (HSet::iterator it = a4.begin(); it != a4.end(); ++it)
+-        do
+-            unsigned key = (it.cur)->val;
++            unsigned key = *it;
++                    en.b = occ->V26();
+-                    en.b = occ->V26();
+-                    c->fb8 = v98.e - v98.b;
+-                    Entry3 c_114 = en;
+-                    v98.push_back(c_114);
++                    c->fb8 = v98.size();
++                                        v98.push_back(en);
+-            HNode* c_733 = *(HNode* volatile*)&it.cur;
+-            HNode* nx = (c_733)->next;
+-            HNode* c_157 = nx;
+-            if (c_157)
+-            {
+-                ((*(HNode* volatile*)&it.cur)) = nx;
+-            }
+-            else
+-            {
+-                HT* ht = it.ht;
+-                HNode* c_156 = *(HNode* volatile*)&it.cur;
+-                unsigned bk = (c_156)->val % (unsigned)(ht->e - ht->b);
+-                HNode* q = 0;
+-                (it.cur) = q;
+-                while (1)
+-                {
+-                    HNode** c_707 = *(HNode** volatile*)&ht->b;
+-                    if (0 != q)
+-                    {
+-                        break;
+... (9 more)
+=== gm1601 00636910 MATCH
+-    for (it = cells.begin(); it != cells.end(); ++it)
++    for (CellSet981n::iterator it = cells.begin(); it != cells.end(); ++it)
+=== gm1601 0069D920 MATCH
+-    s->w32(h1.n);
+-    for (HIt it = h1.begin(); it.cur; ++it)
+-        s->w32(it.cur->key);
++    s->w32(h1.size());
++    for (S69::iterator it = h1.begin(); it != h1.end(); ++it)
++        s->w32(*it);
+=== gm1608 00485390 MATCH
+-                                                                Str c_355;
+-                                                                {
+-                                                                    Str c_532;
+-                                                                    c_532 = c_355;
+-                                                                    Str c_347 = c_532;
+-                                                                }
+-                                                                c_355 = bak.s;
+-                                                                if (c_355.b != 0)
++                                                                if (bak.s.b != 0)
+=== gm1611 005EA2F0 MATCH
+-        G97F_Vec *q = &v;
+-        if (q->finish != q->eos) {
+-            if (q->finish) *q->finish = g;
+-            q->finish++;
+-        } else q->Ovf(q->finish, &g, &g, 1, 1);
++        v.push_back(g);
+-======================================================================
+-FUNCTION 00676B30  72 B  rel 0.016 (near miss; the goal is an exact match)  shape 0.000  edit this file: dec/gm1611_00676B30.cpp
+-Mac name (a hint): nSCRes::cBlockCommand::StartBlock
+---- called functions: address, convention, stack arguments, Mac name where known (inferred, usually right):
+-51ca60 thiscall 5 args regs ecx returns eax std::vector<unsigned_long,std::allocator<unsigned_long>>::push_back
+---- current source, lines 11-29 of 31 in the file (read only that range before editing):
+-#pragma code_seg(".text$00676B30")
+-void G80B_00676B30::StartBlock(G80P_00676B30 *p)
++int __stdcall G97F_006E14D0(G97F_Obj *o)
+-    void *loc[1];
+-    void *const *x = loc;
+-    G80V_00676B30 *v = (G80V_00676B30 *)(p->Get() + 0x30);
+-    if (v->finish != v->eos)
+-    {
+-        if (v->finish)
+-        {
+-            *v->finish = (void *)this;
+-        }
+-        v->finish++;
+-        return;
++    G97F_Tmp t = {0, 0, 0};
++    int r = 0;
++    if (G97F_5ff510((*(G97F_Fn**)o)[6](0x8a70a0b9, &t))) r = t.p->v4;
++    if (t.p) G97F_Free_0090CF63(t.p);
++    return r;
++}
++#pragma code_seg(".text$007418F0")
++void G97F_007418F0::Hide(u32 x, u32 z, bool hide)
++{
++    if (x < w && z < h) {
+... (5 more)
+=== gm1611 00676B30 MATCH
+-    void *loc[1];
+-    void *const *x = loc;
+-    G80V_00676B30 *v = (G80V_00676B30 *)(p->Get() + 0x30);
+-    if (v->finish != v->eos)
+-    {
+-        if (v->finish)
+-        {
+-            *v->finish = (void *)this;
+-        }
+-        v->finish++;
+-        return;
+-    }
+-    v->Ovf_0051CA60(v->finish, x, (void *const *const *)&p, 1, true);
+-    loc[0] = this;
++    G80B_00676B30 *t = this;
++    std::vector<G80B_00676B30 *> *v = (std::vector<G80B_00676B30 *> *)(p->Get() + 0x30);
++    v->push_back(t);
+=== gm1611 006EA2F0 MATCH
+-        PtA * c_6 = o;
+-        out->push_back(c_6);
++        out->push_back(o);
+=== gm1611 0079FB90 MATCH
+-void G191_0079FB90::AddType(unsigned t)
++void G191_0079FB90::AddType(unsigned long t)
+-	v.pb(t);
++	v.push_back(t);
+=== gm1620 004F1A80 MATCH
+-        if (p74) {
+-            Q4F* q = p74->s4();
++        T4F* t74 = p74;
++        if (t74) {
++            Q4F* q = t74->s4();
+=== gm1620 007025B0 MATCH
+-void __fastcall FUN_007025b0(int param_1)
++void __fastcall FUN_007025b0(GmSim *self)
+-    char cVar1;
+-    int *piVar2;
+-    int *piVar3;
+-    undefined4 *puVar4;
+-    int iVar5;
+-    int *piVar6;
+-    undefined4 local_10;
+-    undefined4 local_c;
+-    undefined4 local_8;
+-    undefined4 local_4;
+-    *(undefined4 *)(param_1 + 0xfc) = 5000;
+-    *(undefined4 *)(param_1 + 0x100) = 1000;
+-    *(undefined4 *)(param_1 + 0x104) = 100;
+-    piVar6 = (int *)0xa52160f5;
+-    local_c = 0x6534284a;
+-    local_8 = 0xe7e2c2db;
+-    local_4 = 0xe9590e52;
+-    local_10 = 0;
+-    undefined4 c_1897 = local_c;
+-    undefined4 local_10_s1;
+-    cVar1 = VC5(*(int**)&DAT_00b43ca8,3,&local_c,0xa52160f5,&local_10_s1,0,0);
+-    if (cVar1 != '\0')
+-    {
+-        int * c_1807 = piVar6;
+-        int * c_1716 = *(int * volatile*)&piVar6;
+-        int * c_1748 = piVar2;
+-        piVar2 = (int *)VC0(c_1716,7);
+-        int * c_1838 = *(int * volatile*)&piVar2;
+-        piVar3 = (int *)VC1(c_1838,9,0x89590e6d);
+-        if (piVar3 != (int *)0x0)
+-        {
+-            piVar3 = (int *)VC0(piVar3,5);
+-            puVar4 = (undefined4 *)VC0(piVar3,103);
+-            if ((puVar4 != (undefined4 *)0x0) && (iVar5 = VC0(piVar3,4), iVar5 == 3))
+... (40 more)
+=== gm1621 0059DA40 MATCH
+-void __stdcall F59da40(O *a, char *b)
++void __stdcall F59da40(O *a, P *b)
+-    Base *bs;
+-    char *c_604;
+-    void *a_153;
++    char l[28];
+-    char l[28];
+-    char * c_173;
+-    char *el;
+-    char *a_89;
+-    Str c_90;
+-    int n;
+-    c_173 = b;
++    Base *bs = &b->bm;
++    Str *s = bs ? &b->bm.s : 0;
++    char *bb = s->b;
++    if (s->e - bb == 0)
+-        Str c_410;
+-        Str *p;
+-        char * c_135;
+-        c_135 = c_173;
+-        bs = (Base *)(c_135 + 0x2f8);
+-        c_90 = bs->s;
+-        Str c_660 = bs->s;
+-        c_410 = c_660;
+-        Str *s = bs ? &bs->s : 0;
++        if (memcmp(bb, DAT_00a80bf0, 0) == 0)
+-            {
+-                n = (s->e) - s->b;
+-            }
+-            if (0 == n)
+-            {
+-                char * c_2 = *(char * volatile*)&s->b;
+-                if (!(memcmp(c_2, DAT_00a80bf0, 0) != 0))
+-                {
+-                    F67a250(l, DAT_00aa011c);
+... (29 more)
+=== gm1621 005A0350 MATCH
+-    if (p->recs.last != p->recs.end) {
+-        if (p->recs.last) p->recs.last->Copy(&rec);
+-        p->recs.last++;
+-    } else {
+-        char d;
+-        p->recs.Insert(p->recs.last, &rec, &d, 1, 1);
+-    }
++    p->recs.push_back(rec);
+=== gm1622 0059C060 MATCH
+-    Str_0059C060 &a0 = s->base[0].s;
+-    if (Substr_0059C060(a0, a0.size() - 3) == "255")
++    if (Substr_0059C060(s->base[0].s, s->base[0].s.size() - 3) == "255")
+=== gm1622 0059CE40 MATCH
+-    Str_0059CE40 &a0 = s->base[0].s;
+-    unsigned pos = a0.size() - 3;
+-    unsigned n = (unsigned)-1;
+-    if (pos > a0.size())
+-        FUN_009dd0a0("basic_string");
+-    if (Str_0059CE40(a0.begin() + pos, a0.begin() + pos + (std::min)(n, a0.size() - pos)) == "255")
++    if (Substr_0059CE40(s->base[0].s, s->base[0].s.size() - 3) == "255")
+=== gm1632 004A3240 MATCH
+-                if (p.x >= W[0] && p.z >= W[1] && p.x <= W[2] && p.z <= W[3] == 0)
++                if ((p.x >= W[0] && p.z >= W[1] && p.x <= W[2] && p.z <= W[3]) == 0)
+=== gm1632 004E1060 MATCH
+-    if (r && !(s.MakeLower(), !FUN_00418a40(&s.b, "off")) == 0)
++    if (!r)
++        goto intro;
++    s.MakeLower();
++    if (!FUN_00418a40(&s.b, "off"))
++intro:
+-    {
+-    }
++    ;
+=== gm1632 004FF6E0 MATCH
++            default:
++                return r;
+=== gm1632 005BEBA0 MATCH
+-        if (mode != 0 || Bit2())
++        if (mode == 0 && Bit2())
+=== gm1632 005EE4B0 MATCH
+-        }
+-        if (m9c)
+-        {
+-            cIRes_E4B0 *r = m9c;
+-            m9c = 0;
+-            r->Release();
++            RelE4B0(m9c);
+=== gm1632 0072AC60 MATCH
+-        if (l2) y = head;
++        if (!l2) return y;
+-    return y;
++    return head;
+=== gm1632 0079C5C0 MATCH
+-    if (x >= 0 && y >= 0 && x < r - l && y < b - t == 0)
++    if ((x >= 0 && y >= 0 && x < r - l && y < b - t) == 0)
+=== gm1633 006B8510 MATCH
+-            City* p = (*(City* volatile*)&DAT_00b43cec);
+-            m14 = p;
+-            City* c_236 = *(City* volatile*)&p;
++            m14 = DAT_00b43cec;
++            City* c_236 = m14;
+-            Unk* p = DAT_00b43d68;
+-            m1c = p;
++            m1c = DAT_00b43d68; Unk* p = m1c;
+-            Unk* p = DAT_00b43d14;
+-            m2c = p;
++            m2c = DAT_00b43d14; Unk* p = m2c;
+-            Unk* p = DAT_00b43d88;
+-            m20 = p;
++            m20 = DAT_00b43d88; Unk* p = m20;
+-            Unk* p = DAT_00b43da8;
+-            c_79 = *(Unk* volatile*)&m28;
+-            m28 = p;
++            m28 = DAT_00b43da8; Unk* p = m28;
+=== gm1633 006E2110 MATCH
+=== gm1635 006A07A0 MATCH
+=== gm1636 0061A850 MATCH
+-        for (unsigned k = 0; k < info->count; k++)
++        for (unsigned char k = 0; k < info->count; k++)
+-        for (g22a_Elem* e = begin; e != end; e++) {
+-            if (useDist && !((*(g22a_Cam**)&DAT_00b43cf4)->Dist(e->v[0], e->v[2]) <= e->v[1]))
++        g22a_Elem* last = end;
++        for (g22a_Elem* e = begin; e != last; e++) {
++            if (useDist && (*(g22a_Cam**)&DAT_00b43cf4)->Dist(e->v[0], e->v[2]) > e->v[1])
+=== gm1638 0042E020 MATCH
+=== gm1638 004BF2F0 MATCH
+-            t.FUN_00407fa0(title, title + 18, (char*)&cur);
++            ((RZSb*)&t.b)->FUN_00407fa0(title, title + 18, (char*)&cur);
+=== gm1638 004D81D0 MATCH
+-        m30->f1c(0);
++        { Sel81* p = m30; m2c = 0; p->f1c(0); }
+-        m2c = 0;
+=== gm1638 007A9D60 MATCH
+-        dt = (float)mn7A((tm->Elapsed()), 200) * 0.001f;
++        int el = tm->Elapsed(); int lim = 200;
++        dt = (float)mn7A(el, lim) * 0.001f;
+-    if (0.003 > ((Rn7A *)(s + 0x128))->Uniform())
++    if (0.003f > ((Rn7A *)(s + 0x128))->Uniform())
+=== gm1638 007DA0A0 MATCH
+=== gm1639 005945B0 MATCH
+-        ((A446*)&D.begin)->FUN_0040ebc0((void*)"Effects\\config.fx",(void*)"",&tmp);
++        ((A446*)&D.begin)->FUN_0040ebc0((void*)"Effects\\config.fx",(void*)DAT_00a9f339,&tmp);
+=== gm1639 00698DE0 MATCH
+-                                                                                                    r_2218 = (*(L12Bldg* volatile*)&result);
++                                                                                                    r_2218 = result;
+=== gm1641 0054C880 MATCH
+-        void* q = t->x360;
++        VDq* q = (VDq*)t->x360;
+-        if (q)
+-            { int o = (*(int**)((char*)q + 4))[1]; q = (char*)q + o + 4; }
++        VBq* qb = q;
+-        sys->Init(q);
++        sys->Init(qb);
+=== gm1641 006B04F0 MATCH
+-    V3_9 mn;
+-    mn.x = 1.0f;
+-    mn.y = 1.0f;
+-    mn.z = 1.0f;
+-    V3_9 mx;
+-    mx.x = 0.0f;
+-    mx.z = 0.0f;
+-    p->GetBBox(&mn, &mx);
+-    mx.y = 0.0f;
+-    mn.x = mn.x - d;
+-    mn.y = -d;
+-    mn.z = mn.z - d;
+-    mx.x = mx.x + d;
+-    mx.y = d + 1.7014117e+38f;
+-    mx.z = mx.z + d;
+-    Query(&mn, &mx, 0);
++    struct { V3_9 mn; V3_9 mx; } bx;
++    bx.mn.x = 1.0f;
++    bx.mn.y = 1.0f;
++    bx.mn.z = 1.0f;
++    bx.mx.x = 0.0f;
++    bx.mx.y = 0.0f;
++    bx.mx.z = 0.0f;
++    p->GetBBox(&bx.mn, &bx.mx);
++    bx.mn.x = bx.mn.x - d;
++    bx.mn.y = -d;
++    bx.mn.z = bx.mn.z - d;
++    bx.mx.x = bx.mx.x + d;
++    bx.mx.y = d + 1.7014117e+38f;
++    bx.mx.z = bx.mx.z + d;
++    Query(&bx.mn, &bx.mx, 0);
+=== gm1643 00489E10 MATCH
++    int i = 0;
+-    for (int i = 0; i < n; i++)
++    for (; i < n; i++)
+=== gm1643 004DF680 MATCH
+-                sa = a.Size_009186F5();
+-                sb = b.Size_009186F5();
++                sb = a.Size_009186F5();
++                sa = b.Size_009186F5();
+=== gm1643 0055EA20 MATCH
+-            speed = speed - dt * 0.001f * p->f1c;
++            speed = speed - p->f1c * (dt * 0.001f);
+-            speed = speed + dt * 0.001f * p->f1c;
++            speed = speed + p->f1c * (dt * 0.001f);
+=== gm1643 007ABB80 MATCH
+=== gm1644 004BEDD0 MATCH
++                int i = 0;
+-                for (int i = 0; i < n; i++)
++                for (; i < n; i++)
+=== gm1644 00522590 MATCH
+=== gm1644 00777D60 MATCH
++    int result = 0;
+-    int result = 0;
+=== gm1645 00449070 MATCH (no body: packet False dec True)
+=== gm1645 005D8150 MATCH
+=== gm1645 006B9900 MATCH
+-    for (long i = 0; i < count; i++) {
++    long i;
++    if (count > 0) { i = 0; do {
+-    }
++    } while (++i < count); }
+=== gm1646 00583480 MATCH
+-        xy.Set((float)(p->W() * 0.5), (float)(p->H() * 0.5));
++        xy.Set(p->W() * 0.5, p->H() * 0.5);
+=== gm1646 00671140 MATCH
+-    char al;
++    uint id;
+-        A.s.FUN_004089b0((p2 ? (SStr*)(p2 + 4) : 0), 0, -1, &al);
++        A.s.FUN_004089b0((p2 ? (SStr*)(p2 + 4) : 0), 0, -1, (char*)&id);
+-            uint id = FUN_0090fe93(a_6);
++            id = FUN_0090fe93(a_6);
+-            B.s.FUN_004089b0(a_91, 0, a_227, &al);
++            B.s.FUN_004089b0(a_91, 0, a_227, (char*)&id);
+-                        uint* r = DAT_00b46930.FUN_0066ecf0(a_26);
++                        uint* r = DAT_00b46930.FUN_0066ecf0(&id);
+-                    a_26 = ((&id));
+=== gm1646 006C1430 MATCH
+-                                Node6C1* c_689 = *(Node6C1* volatile*)&map.head;
+-                                c_689->parent = 0;
+-                                Node6C1* *ps_left = &map.head->left;
+-                                *ps_left = map.head;
++                                map.head->left = map.head;
++                                map.head->parent = 0;
+=== gm1646 0079D8D0 MATCH
+-            {
+-            }
+=== gm1647 00615840 MATCH
+-                if (M - after)
+-                {
+-                    memset(last, (unsigned char)xc, M - after);
+-                }
++                { char *d = last; for (unsigned n = M - after; n != 0; --n) *d++ = xc; }
+=== gm1647 006ADDA0 MATCH
++        *(&e4) = 1.2f;
++        *(&e8) = 0.5f;
+-        *(&e4) = 1.2f;
+-        *(&e8) = 0.5f;
++            PropF(pr, 0x29233e8f, (&e4));
++            PropF2(pr, 0x29233e94, (&e8));
+-            PropF(pr, 0x29233e8f, (&e4));
+-            PropF2(pr, 0x29233e94, (&e8));
+=== gm1647 006FC6E0 MATCH
+-    *out = cv.FUN_005f4250((float)(int)r) * 0.01f;
++    float fv = cv.FUN_005f4250((float)(int)r);
++    *out = fv * 0.01f;
+=== gm1666 00588190 MATCH (no body: packet False dec True)

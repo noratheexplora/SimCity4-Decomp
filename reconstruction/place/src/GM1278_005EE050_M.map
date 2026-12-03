@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4PropOccupant/GM1278_005EE050_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1278_I0EE0@@6B@ .rdata$00AA4550
+S ??_7G1278_PropEE0@@6BG1278_DEE0@@@ .rdata$00AA47D0
+S ??_7G1278_PropEE0@@6BG1278_CEE0@@@ .rdata$00AA47E8
+S ??_7G1278_PropEE0@@6BG1278_BEE0@@@ .rdata$00AA484C
+S ??_7G1278_PropEE0@@6BG1278_AEE0@@@ .rdata$00AA4868
+S ??_7G1278_PropEE0@@6BG1278_I1EE0@@@ .rdata$00AA48F0
+S ??_7G1278_PropEE0@@6BG1278_I0EE0@@@ .rdata$00AA4900
+R ??_7G1278_I1EE0@@6B@

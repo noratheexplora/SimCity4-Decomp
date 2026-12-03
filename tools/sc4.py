@@ -1,0 +1,1157 @@
+"""sc4: the contributor command line for the SimCity 4 decompilation.
+
+    ./sc4 doctor [--json]               what is installed and what is missing
+    ./sc4 setup [--game FOLDER]         everything: Python, the target exe and icons from your SimCity 4
+                                        install, Docker, compilers, STLport, scaffold, build tree
+    ./sc4 next [--queue Q] [--seed N]   pick a function to work on and prepare its folder
+               [--batch N] [--lane L] [--from FILE] [--full]   several functions at once / full packets
+    ./sc4 asm <VA> [--from A] [--to B]  the original assembly of a function (or part of it)
+    ./sc4 bytes <ADDR> [N] [--dwords]   raw bytes of the original exe (jump tables, constants)
+    ./sc4 queues                        the queues `next` picks from, with sizes
+    ./sc4 packet <VA> [VA ...]          packet + start file for any function (a caller, a sibling)
+    ./sc4 note <VA> "<text>"            leave what you learned for the next contributor (shown in packets)
+    ./sc4 release <VA> [VA ...]         give back a function `next` reserved that you will not work on
+    ./sc4 check <file.cpp> [--json]     compile in the container and grade every function in the file
+    ./sc4 submit <file.cpp> <VA> [VA ...] [--author NAME] [--model MODEL] [--fixes-bug WHAT] [--merge]
+                                        file a match (or an improved near miss) under submissions/
+    ./sc4 status                        headline progress numbers
+    ./sc4 readme                        regenerate README.md and its charts
+    ./sc4 integrate [--dry-run]         integrator only: merge submissions into the build
+
+On Windows use `sc4.cmd`. Every command that agents use also takes --json and
+then prints one JSON object with a "next" hint. Exit codes: 0 ok, 1 check
+failed (DIFF / not ready), 2 usage, 3 compile or binding error, 5 input
+missing (run `./sc4 doctor`), 6 nothing to do.
+"""
+import csv
+import hashlib
+import json
+import os
+import random
+import re
+import shutil
+import struct
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.join(ROOT, 'tools')
+WORK = os.path.join(ROOT, 'work')
+LOCAL = os.path.join(ROOT, '.local')            # per-contributor scratch, gitignored
+SUBM = os.path.join(ROOT, 'submissions')
+PY = sys.executable
+REF_SHA = 'ac4b612d44dd3f39a31993bf03cae43d1118ed09ab00e85e5839e7b29d98c0d1'
+sys.path.insert(0, TOOLS)
+
+OK, FAILED, USAGE, BUILD_ERR, MISSING, NOTHING = 0, 1, 2, 3, 5, 6
+
+
+def out(obj, as_json, text):
+    if as_json:
+        print(json.dumps(obj, indent=1))
+    else:
+        print(text)
+
+
+def run(args, **kw):
+    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, errors='replace', **kw)
+
+
+def bash():
+    """sh on Windows hosts lives in Git for Windows; elsewhere it is on PATH."""
+    for p in (shutil.which('sh'), r'C:\Program Files\Git\bin\sh.exe'):
+        if p and os.path.exists(p):
+            return p
+    return 'sh'
+
+
+# ----------------------------------------------------------------- data
+def fndb():
+    with open(os.path.join(WORK, 'fndb.tsv'), encoding='utf-8', errors='replace') as f:
+        return {r['va'].upper().zfill(8): r for r in csv.DictReader(f, delimiter='\t')}
+
+
+def va_list(path):
+    try:
+        return {l.split()[0].upper().zfill(8) for l in open(path) if l.strip() and not l.startswith('#')}
+    except OSError:
+        return set()
+
+
+def submitted():
+    s = set()
+    for sub in ('match', 'improved'):
+        d = os.path.join(SUBM, sub)
+        if os.path.isdir(d):
+            for f in os.listdir(d):
+                m = re.match(r'([0-9A-Fa-f]{8})', f)
+                if m:
+                    s.add(m.group(1).upper())
+    return s
+
+
+# ----------------------------------------------------------------- queues
+# Each queue is one kind of work. `next` picks a queue at random, weighted by
+# how much work it holds, then a random function among the easiest few in it,
+# so contributors working at the same time rarely pick the same function.
+QUEUES = [
+    # name, statuses, min size, max size, description
+    ('near-small', ('near',), 1, 149, 'near misses under 150 B: a few instructions differ'),
+    ('near-medium', ('near',), 150, 700, 'near misses of 150-700 B'),
+    ('near-large', ('near',), 701, 10 ** 9, 'near misses over 700 B'),
+    ('draft', ('draft',), 1, 2000, 'drafts: right instruction sequence, wrong registers/operands'),
+    ('rough-small', ('rough',), 1, 300, 'rough functions under 300 B: write from the assembly'),
+]
+POOL = 40          # random choice among the easiest POOL functions of a queue
+
+
+_IMG = None
+
+
+def is_fragment(va, size):
+    """Catch-block bodies and other fragments that end by returning a continuation
+    address (`mov eax, imm32; ret` back into the parent) cannot be matched alone."""
+    global _IMG
+    if _IMG is None:
+        from gen_scaffold import load_pe
+        try:
+            _IMG = load_pe(os.path.join(WORK, 'reference.exe'))
+        except OSError:
+            _IMG = {}
+    a = int(va, 16)
+    for base, _, blob in _IMG.values():
+        if base <= a < base + len(blob):
+            code = blob[a - base:a - base + size]
+            if code[:1] == b'\xb8' and code[5:6] == b'\xc3' and abs(int.from_bytes(code[1:5], 'little') - a) < 0x1000:
+                return True                  # catch block: `mov eax, continuation; ret` (+ a jump table after it)
+            if b'\x0f\x31' in code and has_rdtsc(code, a):
+                return True                   # rdtsc: cl 13.10 has no intrinsic; parked (docs/STATE.md)
+            if size > 24:
+                return False
+            if code[:2] == b'\xff\x25':       # import thunk (jmp [IAT]): made by the linker, not from C
+                return True
+            for i in range(len(code) - 5):
+                if code[i] == 0xB8 and code[i + 5] == 0xC3:
+                    target = int.from_bytes(code[i + 1:i + 5], 'little')
+                    if abs(target - a) < 0x1000:      # returns a continuation address next to itself
+                        return True
+            return False
+    return False
+
+
+PARKED = {'007479B0', '0081EA30'}     # inline-asm functions parked by the owner (docs/STATE.md)
+
+
+def has_rdtsc(code, a):
+    """True when the code really contains rdtsc (not just the bytes 0f 31 inside an operand)."""
+    try:
+        import capstone
+    except ImportError:
+        return True
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    return any(i.mnemonic == 'rdtsc' for i in md.disasm(code, a))
+
+
+def queue_rows(db, exclude):
+    rows = {q[0]: [] for q in QUEUES}
+    for va, r in db.items():
+        if r.get('region') != 'game' or r.get('kind') != 'code' or va in exclude:
+            continue
+        try:
+            size, score = int(r['size'] or 0), float(r['score'] or 999)
+        except ValueError:
+            continue
+        if r.get('best_size'):
+            bs = int(r['best_size'] or 0)
+            if r['status'] in ('near', 'draft') and not 0.85 * size <= bs <= 1.15 * size:
+                continue        # compile artifacts that only look close
+        if va in PARKED or (r['status'] in ('rough', 'draft', 'near') and is_fragment(va, size)):
+            continue
+        for name, sts, lo, hi, _ in QUEUES:
+            if r['status'] in sts and lo <= size <= hi:
+                rows[name].append((score, size, va))
+    for name in rows:
+        rows[name].sort()
+    return rows
+
+
+def excluded():
+    ex = va_list(os.path.join(WORK, 'gx', 'mmx.txt')) | va_list(os.path.join(WORK, 'gx', 'hold.txt'))
+    ex |= submitted()
+    ex |= va_list(os.path.join(LOCAL, 'issued.txt'))
+    return ex
+
+
+def cmd_note(a):
+    """Leave what you learned about a function for the next contributor (what you tried, what
+    is left, a wrong best draft, an unusual frame): filed under submissions/notes/, recorded in
+    work/fndb.tsv at integration, and shown in every later packet under "tried before"."""
+    pos = [x for x in a if not x.startswith('--')]
+    author = a[a.index('--author') + 1] if '--author' in a else 'anonymous'
+    if '--author' in a:
+        pos = [x for x in pos if x != author]
+    if len(pos) < 2:
+        print('usage: ./sc4 note <VA> "<what you found or tried>" [--author NAME]')
+        return USAGE
+    va, text = pos[0].upper().replace('0X', '').zfill(8), ' '.join(pos[1:]).replace('\n', ' ').strip()
+    if va not in fndb():
+        print('%s is not a function start' % va)
+        return USAGE
+    if len(text) < 10:
+        print('the note is empty or too short: say what you tried and what is left')
+        return USAGE
+    d = os.path.join(SUBM, 'notes')
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, '%s_%s.txt' % (va, __import__('time').strftime('%Y%m%d%H%M%S')))
+    open(p, 'w', encoding='utf-8', newline='\n').write('%s\t%s\t%s\n' % (va, author, text))
+    rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+    out({'note': rel, 'next': 'commit it with your submissions'}, '--json' in a, 'Noted in %s' % rel)
+    return OK
+
+
+def cmd_packet(a):
+    """Prepare .local/work/<VA>/ for any function (a caller, a sibling) without taking it from the queues."""
+    vas = [x.upper().replace('0X', '').zfill(8) for x in a if not x.startswith('--')]
+    if not vas:
+        print('usage: ./sc4 packet <VA> [VA ...]')
+        return USAGE
+    db = fndb()
+    for va in vas:
+        r = db.get(va)
+        if not r:
+            print('%s: not a function start in work/fndb.tsv' % va)
+            continue
+        wd = os.path.join(LOCAL, 'work', va)
+        os.makedirs(wd, exist_ok=True)
+        start = os.path.join(wd, '%s.cpp' % va)
+        best = r.get('best_file') or ''
+        if best and os.path.exists(os.path.join(ROOT, best)) and not os.path.exists(start):
+            shutil.copyfile(os.path.join(ROOT, best), start)
+        run([PY, os.path.join(TOOLS, 'pkt.py'), va, '--out', wd] + ([] if '--full' in a else ['--slim']))
+        print('%s (%s, %s B): packet .local/work/%s/%s.txt%s' % (
+            va, r['status'], r['size'], va, va, ', start file .local/work/%s/%s.cpp' % (va, va) if os.path.exists(start) else ''))
+    return OK
+
+
+def cmd_queues(a):
+    rows = queue_rows(fndb(), excluded())
+    as_json = '--json' in a
+    data = [{'queue': n, 'functions': len(rows[n]), 'bytes': sum(s for _, s, _ in rows[n]), 'about': d}
+            for n, _, _, _, d in QUEUES]
+    out({'queues': data}, as_json, '\n'.join('%-12s %5d functions %8d B  %s' % (
+        d['queue'], d['functions'], d['bytes'], d['about']) for d in data))
+    return OK
+
+
+def lane_info():
+    """VA -> (lane, primary diff kind, diff lines) from the lane tables in work/burn/lane_*.tsv."""
+    info = {}
+    for p in sorted(__import__('glob').glob(os.path.join(WORK, 'burn', 'lane_*.tsv'))):
+        lane = os.path.basename(p)[5:-4]
+        with open(p, encoding='utf-8', errors='replace') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                info.setdefault(r['va'].upper(), (lane, r.get('primary', ''), r.get('diff_lines', '')))
+    return info
+
+
+def prepare(va, r, slim, packet=True):
+    """Make .local/work/<VA>/ with the start file and the packet; record the VA as issued."""
+    wd = os.path.join(LOCAL, 'work', va)
+    os.makedirs(wd, exist_ok=True)
+    start = os.path.join(wd, '%s.cpp' % va)
+    best = r.get('best_file') or ''
+    if best and os.path.exists(os.path.join(ROOT, best)) and not os.path.exists(start):
+        shutil.copyfile(os.path.join(ROOT, best), start)
+    p = run([PY, os.path.join(TOOLS, 'pkt.py'), va, '--out', wd] + (['--slim'] if slim else [])) if packet else None
+    with open(os.path.join(LOCAL, 'issued.txt'), 'a') as f:
+        f.write(va + '\n')
+    rel = lambda p_: os.path.relpath(p_, ROOT).replace(os.sep, '/')
+    return {'va': va, 'size': int(r['size'] or 0), 'status': r['status'], 'name': r.get('name', ''),
+            'packet': rel(os.path.join(wd, va + '.txt')), 'start_file': rel(start) if os.path.exists(start) else None,
+            'packet_error': (p.stdout + p.stderr)[-400:] if p and p.returncode else None}
+
+
+def cmd_next(a):
+    """Pick a function (or, with --batch N, N functions) and prepare .local/work/<VA>/.
+    --full       full packets (whole original assembly, source block, Ghidra); by default near misses get a
+                 short packet: the diff with context, the start-file line range, and ./sc4 asm for the listing
+    --batch N    deal N functions at once; writes an index .local/batch_<time>.txt to work through
+    --lane L     only functions of lane L (work/burn/lane_L.tsv: spill, sched, cond, small, stl, mix, regframe),
+                 easiest first; with --batch the index groups them by diff kind
+    --from FILE  deal from a list of VAs (first column), in order, skipping ones already dealt"""
+    as_json = '--json' in a
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
+    slim, nb = '--full' not in a, int(opt('--batch', 1))
+    db = fndb()
+    ex = excluded()
+    rows = queue_rows(db, ex)
+    rnd = random.Random(int(opt('--seed')) if opt('--seed') else None)
+    li = lane_info() if (opt('--lane') or nb > 1) else {}
+    if opt('--from'):
+        cand = [v for v in va_list_ordered(opt('--from')) if v in db and v not in ex][:nb]
+        name = 'list ' + opt('--from')
+    elif opt('--lane'):
+        lane = opt('--lane')
+        allq = {va: (sc, sz) for n in rows for sc, sz, va in rows[n]}
+        pool = sorted((allq[v][0], int(li[v][2] or 99), v) for v in allq if li.get(v, ('',))[0] == lane)
+        if not pool:
+            out({'next': 'lane %s is empty or unknown' % lane}, as_json, 'Lane %s has nothing left.' % lane)
+            return NOTHING
+        cand = [v for _, _, v in pool[:max(POOL, nb)]]
+        rnd.shuffle(cand)
+        cand = sorted(cand[:nb], key=lambda v: (li[v][1], int(db[v]['size'] or 0)))
+        name = 'lane ' + lane
+    else:
+        if '--queue' in a:
+            name = opt('--queue')
+            if name not in rows:
+                print('unknown queue %s; see ./sc4 queues' % name)
+                return USAGE
+        else:
+            names = [n for n in rows if rows[n]]
+            if not names:
+                out({'next': 'nothing left to deal'}, as_json, 'Nothing left in any queue.')
+                return NOTHING
+            name = rnd.choices(names, weights=[len(rows[n]) for n in names])[0]
+        pool = [va for _, _, va in rows[name][:max(POOL, nb)]]
+        cand = rnd.sample(pool, min(nb, len(pool)))
+    if not cand:
+        out({'queue': name, 'next': 'nothing left to deal here, try another queue'}, as_json, '%s is empty.' % name)
+        return NOTHING
+    infos = [prepare(va, db[va], slim, packet=len(cand) == 1) for va in cand]
+    if len(cand) > 1:       # all packets in one parallel run
+        run([PY, os.path.join(TOOLS, 'pkt.py')] + cand + ['--out', os.path.join('.local', 'work', '{VA}'), '--jobs', '6']
+            + (['--slim'] if slim else []))
+    for i in infos:
+        i['queue'] = name
+        if i['va'] in li:
+            i['lane'], i['kind'], i['diff_lines'] = li[i['va']]
+    chk = lambda i: './sc4 check %s, edit until every function you keep is MATCH, then ./sc4 submit %s %s' % (
+        i['start_file'], i['start_file'], i['va'])
+    if nb == 1:
+        info = dict(infos[0], next=chk(infos[0]))
+        out(info, as_json, '\n'.join([
+            'Function %s (%s, %d B, %s) from %s' % (info['va'], info['name'][:60], info['size'], info['status'], name),
+            'Packet:     %s' % info['packet'],
+            'Start file: %s' % (info['start_file'] or '(no draft yet: write one from the packet)'),
+            'Then:       ' + info['next']]))
+        return OK
+    idx = os.path.join(LOCAL, 'batch_%s.txt' % __import__('time').strftime('%m%d%H%M%S'))
+    with open(idx, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('# batch from %s: %d functions. Work them in order; one packet at a time.\n' % (name, len(infos)))
+        f.write('# va\tsize\tstatus\tkind\tdiff_lines\ttried\tpacket\tstart_file\n')
+        for i in infos:
+            tried = len([t for t in (db[i['va']].get('tried') or '').split(' | ') if t.strip()])
+            f.write('%s\t%d\t%s\t%s\t%s\t%d\t%s\t%s\n' % (i['va'], i['size'], i['status'], i.get('kind', '-'),
+                                                       i.get('diff_lines', '-'), tried, i['packet'], i['start_file']))
+    r_ = os.path.relpath(idx, ROOT).replace(os.sep, '/')
+    out({'batch': r_, 'functions': infos, 'next': 'work through %s in order' % r_}, as_json,
+        open(idx, encoding='utf-8').read() + 'Index: %s' % r_)
+    return OK
+
+
+def va_list_ordered(path):
+    vs = []
+    for l in open(os.path.join(ROOT, path) if not os.path.isabs(path) else path, encoding='utf-8', errors='replace'):
+        v = l.split('\t')[0].strip().upper()
+        if re.fullmatch(r'[0-9A-F]{8}', v):
+            vs.append(v)
+    return vs
+
+
+def strip_comments(text):
+    """C/C++ source without // and /* */ comments (string literals kept), for the banned-word checks."""
+    return re.sub(r'//[^\n]*|/\*.*?\*/|("(?:\\.|[^"\\])*")', lambda m: m.group(1) or ' ', text, flags=re.S)
+
+
+def cmd_bytes(a):
+    """Raw bytes of the original exe at an address (jump tables, constants): ./sc4 bytes <ADDR> [N] [--dwords]"""
+    pos = [x for x in a if not x.startswith('--')]
+    if not pos:
+        print('usage: ./sc4 bytes <ADDR> [N, default 64] [--dwords]')
+        return USAGE
+    try:
+        addr = int(pos[0].replace('0x', '').replace('0X', ''), 16)
+        n = int(pos[1], 0) if len(pos) > 1 else 64
+    except ValueError:
+        print('usage: ./sc4 bytes <ADDR> [N, default 64] [--dwords]  (ADDR in hex)')
+        return USAGE
+    sys.path.insert(0, TOOLS)
+    from gen_scaffold import load_pe
+    ref = os.path.join(WORK, 'reference.exe')
+    if not os.path.exists(ref):
+        print('work/reference.exe is missing: run ./sc4 doctor')
+        return MISSING
+    for base, _, blob in load_pe(ref).values():
+        if base <= addr < base + len(blob):
+            data = blob[addr - base:addr - base + n]
+            if '--dwords' in a:
+                for i in range(0, len(data) - 3, 4):
+                    print('%08X  %08X' % (addr + i, struct.unpack_from('<I', data, i)[0]))
+            else:
+                for i in range(0, len(data), 16):
+                    print('%08X  %s' % (addr + i, ' '.join('%02x' % b for b in data[i:i + 16])))
+            return OK
+    print('%08X is not inside the image' % addr)
+    return USAGE
+
+
+def cmd_asm(a):
+    """The original assembly of a function: ./sc4 asm <VA> [--from ADDR] [--to ADDR] [--bytes] (--bytes adds the instruction bytes)"""
+    pos = [x for x in a if not x.startswith('--')]
+    opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
+    if not pos:
+        print('usage: ./sc4 asm <VA> [--from ADDR] [--to ADDR]')
+        return USAGE
+    va = pos[0].upper().replace('0X', '').zfill(8)
+    r = fndb().get(va)
+    if not r:
+        print('%s is not a function start' % va)
+        return USAGE
+    sys.path.insert(0, TOOLS)
+    import pkt
+    lo = int(opt('--from'), 16) if opt('--from') else 0
+    hi = int(opt('--to'), 16) if opt('--to') else 1 << 32
+    for l in pkt.original_asm(va, int(r["size"] or 0), hexbytes="--bytes" in a).splitlines():
+        try:
+            ad = int(l[:8], 16)
+        except ValueError:
+            ad = lo
+        if lo <= ad <= hi:
+            print(l)
+    return OK
+
+
+# ----------------------------------------------------------------- check
+LINE = re.compile(r'(MATCH|DIFF|TAKEN|SHORT|WRONG|DUPLICATE|UNPLACED|EXTRA)\s+([0-9A-F]{8})\s+(\d+)\s+diffs\s+(\d+)\s+(\S+)')
+
+
+def grade(path):
+    """Compile `path` in the container and grade each function: list of dicts."""
+    import fndb as F
+    import var as V
+    p = run([PY, os.path.join(TOOLS, 'var.py'), 'status', path])
+    text = p.stdout + p.stderr
+    res = []
+    for line in p.stdout.splitlines():
+        m = LINE.match(line)
+        if not m:
+            continue
+        verdict, va, size, sym = m.group(1), m.group(2), int(m.group(3)), m.group(5)
+        d = {'va': va, 'size': size, 'verdict': verdict, 'symbol': sym}
+        if verdict == 'DIFF':
+            obj = os.path.join(WORK, os.path.splitext(os.path.basename(path))[0] + '.obj')
+            ms = V.measures(obj, re.escape(sym) + '$', int(va, 16)) if os.path.exists(obj) else None
+            if ms:
+                d.update(strict=ms['strict'], rel=round(ms['rel'], 3), shape=round(ms['shape_rel'], 3),
+                         grade=F.status_of(ms['strict'], ms['rel'], ms['shape_rel']))
+                if ms['strict'] == 0:
+                    # the normalized lines hide jump targets and long constants: show the bytes
+                    bd = V.byte_diffs(obj, re.escape(sym) + '$', int(va, 16), limit=8) or []
+                    d['byte_diffs'] = ['%08X original: %s | ours: %s' % (int(va, 16) + o, x, y) for o, x, y in bd]
+        res.append(d)
+    errors = [l for l in text.splitlines() if re.search(r'\berror\b|cannot (open|stat|find)|No such file|not find the path', l)
+              or l.startswith(('WRONG', 'EXTRA', 'TAKEN'))]
+    if not res and not errors:
+        errors = [l for l in text.splitlines() if l.strip()][-8:] or ['no output from the checker: run ./sc4 doctor']
+    return res, errors, text
+
+
+def cmd_check(a):
+    files = [x for x in a if not x.startswith('--')]
+    if not files:
+        return USAGE
+    as_json = '--json' in a
+    db = fndb()
+    res, errors, text = grade(files[0])
+    for d in res:
+        was = db.get(d['va'], {})
+        d['was'] = was.get('status', '?')
+        if was.get('rel'):
+            d['was_rel'] = float(was['rel'])
+    # a function already integrated (status covered) is context here, not something to submit
+    for d in res:
+        if d['was'] == 'covered' and d['verdict'] in ('MATCH', 'TAKEN'):
+            d['verdict'] = 'INTEGRATED'
+    integ = [d['va'] for d in res if d['verdict'] == 'INTEGRATED']
+    matched = [d['va'] for d in res if d['verdict'] == 'MATCH']
+    code = OK if res and len(matched) + len(integ) == len(res) and not errors else (
+        BUILD_ERR if errors or not res else FAILED)
+    if matched:
+        hint = './sc4 submit %s %s%s' % (files[0], ' '.join(matched), ' --merge' if integ else '')
+        if integ:
+            hint += '  (try it without --merge first; --merge if submit says it needs the integrated code in this file)'
+    else:
+        hint = 'keep editing; read docs/agent-guide.md for the matching levers'
+    lines = []
+    for d in res:
+        if d['verdict'] == 'DIFF' and 'rel' in d:
+            lines.append('%s %5d B DIFF  rel %.3f shape %.3f -> %s (was %s%s)' % (
+                d['va'], d['size'], d['rel'], d['shape'], d['grade'], d['was'],
+                ', rel %.3f' % d['was_rel'] if 'was_rel' in d else ''))
+            if d.get('byte_diffs'):
+                lines.append('   rel 0 but the bytes differ (jump targets or constants):')
+                lines += ['   ' + x for x in d['byte_diffs']]
+        elif d['verdict'] == 'INTEGRATED':
+            lines.append('%s %5d B already integrated (context in this file; do not list it in submit)' % (
+                d['va'], d['size']))
+        else:
+            lines.append('%s %5d B %s (was %s)' % (d['va'], d['size'], d['verdict'], d['was']))
+    if not res:
+        lines.append(text[-1500:])
+        # compiled, but no symbol bound to a VA: list what the object holds so an `// @place VA <mangled>`
+        # line (template instances, operators) can be written without guessing the name
+        obj = os.path.join(WORK, os.path.splitext(os.path.basename(files[0]))[0] + '.obj')
+        try:
+            from objmatch import load_obj
+            syms = sorted({n for s in load_obj(obj) if s['chars'] & 0x20 for _, n in s['syms']})
+        except Exception:
+            syms = []
+        if syms:
+            hint = ('no function was bound to a VA; bind one with a line `// @place <VA> <mangled name>` '
+                    '(docs/agent-guide.md); copy the name, do not build it by hand. Functions in the object: '
+                    + ' '.join(syms[:300]) + (' ... (%d more)' % (len(syms) - 300) if len(syms) > 300 else ''))
+    lines += errors[:10] + ['next: ' + hint]
+    out({'file': files[0], 'functions': res, 'errors': errors[:20], 'next': hint}, as_json, '\n'.join(lines))
+    return code
+
+
+# ----------------------------------------------------------------- submit
+def integrated_source_of(va):
+    """reconstruction/src path that owns VA (decompiled.txt), or None."""
+    for l in open(os.path.join(ROOT, 'reconstruction', 'decompiled.txt'), encoding='utf-8', errors='replace'):
+        if l.startswith(va):
+            m = re.search(r'\s(src/\S+)\s*$', l)
+            if m:
+                return m.group(1)
+    return None
+
+
+def submit_merge(src, vas, meta, as_json):
+    """A match that needs a function already integrated in its file (a callee whose body must be
+    visible, a file-static helper's caller): file the whole source under submissions/merge/; the
+    integrator merges it into that source (tools/tumerge.py)."""
+    res, errors, _ = grade(src)
+    by = {d['va']: d for d in res}
+    if not all(by.get(v, {}).get('verdict') == 'MATCH' for v in vas):
+        out({'error': 'not all listed functions match', 'functions': [by.get(v) for v in vas]}, as_json,
+            'Not all listed functions MATCH in the file.')
+        return FAILED
+    owners = sorted({integrated_source_of(d['va']) for d in res if d['verdict'] == 'TAKEN'} - {None})
+    if len(owners) != 1:
+        out({'error': 'cannot tell which integrated source to merge into', 'owners': owners}, as_json,
+            'A merge needs the TAKEN functions in the file to come from one integrated source; found: %s'
+            % (', '.join(owners) or 'none'))
+        return FAILED
+    os.makedirs(os.path.join(SUBM, 'merge'), exist_ok=True)
+    dst = 'submissions/merge/%s.cpp' % vas[0]
+    shutil.copyfile(os.path.join(ROOT, src) if not os.path.isabs(src) else src, os.path.join(ROOT, dst))
+    with open(os.path.join(ROOT, dst), 'a', newline='\n') as f:
+        f.write(meta + '// merge-into: %s\n// merge-vas: %s\n' % (owners[0], ' '.join(vas)))
+    hint = 'git add %s && git commit, then open a pull request' % dst
+    out({'submitted': dst, 'kind': 'merge', 'into': owners[0], 'vas': vas, 'next': hint}, as_json,
+        'Filed %s (merge into %s: %s)\nnext: %s' % (dst, owners[0], ' '.join(vas), hint))
+    return OK
+
+
+def cmd_submit(a):
+    """File your work under submissions/ for a pull request. List the VAs of the functions you
+    worked on (not ones that are already integrated; those are dropped).
+      all listed VAs MATCH   -> submissions/match/<VA>.cpp, a match-only copy, after the
+                                integrator's own pre-check
+      better rel than the current best draft (or a best draft that uses volatile/asm)
+                             -> submissions/improved/<VA>.cpp
+      --fixes-bug "<what>"   the recorded best draft is wrong code: your correct version is
+                                filed as an improvement even with a higher rel
+      --cleaner "<what>"     same rel as the best draft, but cleaner source (real types and
+                                classes, no generator junk): filed as an improvement
+      --merge                the match needs a function that is already integrated in the same
+                                file (a callee whose body must be visible, the caller of a
+                                file-static helper): the whole file goes to submissions/merge/
+                                and the integrator merges it into that source
+    --author and --model are recorded with the submission."""
+    opts = {}
+    pos = []
+    i = 0
+    while i < len(a):
+        if a[i] in ('--author', '--model', '--fixes-bug', '--cleaner'):
+            if i + 1 >= len(a) or a[i + 1].startswith('--'):
+                print('%s needs a value, e.g. %s "<what>" (./sc4 submit --help)' % (a[i], a[i]))
+                return USAGE
+            opts[a[i]] = a[i + 1]
+            i += 2
+        elif a[i] in ('--json', '--merge'):
+            opts[a[i]] = True
+            i += 1
+        else:
+            pos.append(a[i])
+            i += 1
+    if len(pos) < 2:
+        print('usage: ./sc4 submit <file.cpp> <VA> [VA ...] [--author NAME] [--model MODEL]')
+        return USAGE
+    src, vas = pos[0], [v.upper().replace('0X', '').zfill(8) for v in pos[1:]]
+    as_json = '--json' in opts
+    db = fndb()
+    dropped = [v for v in vas if db.get(v, {}).get('status') == 'covered']
+    vas = [v for v in vas if v not in dropped]
+    if dropped:
+        print('left out (already integrated): %s' % ' '.join(dropped))
+    if not vas:
+        out({'error': 'every listed function is already integrated'}, as_json,
+            'Every listed function is already integrated: nothing to submit.')
+        return FAILED
+    body = open(os.path.join(ROOT, src) if not os.path.isabs(src) else src, encoding='utf-8', errors='replace').read()
+    code = strip_comments(body)
+    banned = [w for w in ('__asm', '_emit', 'volatile') if re.search(r'\b%s\b' % w, code)]
+    if banned:
+        out({'error': 'forbidden construct', 'found': banned, 'next': 'remove them (AGENTS.md hard rules)'}, as_json,
+            'Not accepted: the file uses %s (AGENTS.md, hard rules).' % ', '.join(banned))
+        return FAILED
+    res, errors, _ = grade(src)
+    by = {d['va']: d for d in res}
+    missing = [v for v in vas if v not in by]
+    if missing:
+        out({'error': 'not compiled from this file', 'vas': missing}, as_json,
+            'Not in the file (or not compiled): %s' % ' '.join(missing))
+        return FAILED
+    meta = '// submitted: %s%s\n' % (opts.get('--author', 'anonymous'),
+                                     ('; model ' + opts['--model']) if '--model' in opts else '')
+    if opts.get('--fixes-bug'):
+        meta += '// fixes-bug: %s\n' % opts['--fixes-bug'].replace('\n', ' ')
+    if all(by[v]['verdict'] == 'MATCH' for v in vas):
+        os.makedirs(os.path.join(SUBM, 'match'), exist_ok=True)
+        dst = 'submissions/match/%s.cpp' % vas[0]
+        p = run([PY, os.path.join(TOOLS, 'keep.py'), '--no-list', src, dst] + vas)
+        ready = p.stdout.startswith('READY')
+        if not ready and opts.get('--merge'):
+            os.remove(os.path.join(ROOT, dst)) if os.path.exists(os.path.join(ROOT, dst)) else None
+            return submit_merge(src, vas, meta, as_json)
+        if not ready:
+            os.remove(os.path.join(ROOT, dst)) if os.path.exists(os.path.join(ROOT, dst)) else None
+            hint = ('if it matches only next to a function that is already integrated (TAKEN in check), '
+                    'submit with --merge' if 'MISSING' in p.stdout else '')
+            out({'error': 'not ready', 'detail': p.stdout[-800:], 'next': hint}, as_json,
+                p.stdout + ('\nnext: ' + hint if hint else ''))
+            return FAILED
+        # the integrator's own pre-check (no extra out-of-line code, no name clash with
+        # an integrated source): catches files that match alone but cannot be merged
+        try:
+            import intq2
+            why = intq2.precheck(intq2.Item('%s:SUBCHECK_%s.cpp' % (dst, vas[0])))
+        except Exception as e:      # pragma: no cover - report, do not block on a tool problem
+            why, warn = None, 'integration pre-check could not run: %s' % e
+            print(warn)
+        if why:
+            os.remove(os.path.join(ROOT, dst))
+            hint = 'fix it, e.g. make out-of-line helpers plain __forceinline or macros, then submit again'
+            out({'error': 'would not integrate', 'detail': why, 'next': hint}, as_json,
+                'Matches, but would not integrate: %s\nnext: %s' % (why, hint))
+            return FAILED
+        with open(os.path.join(ROOT, dst), 'a', newline='\n') as f:
+            f.write(meta)           # trailing comment: cannot change the code
+        kind = 'match'
+    else:
+        # baseline: the current best draft graded now (a recorded score can be stale, e.g.
+        # when shared headers changed); a best draft that relies on volatile/asm does not count
+        base = {}
+        for bf in {db.get(v, {}).get('best_file') for v in vas} - {None, ''}:
+            if not os.path.exists(os.path.join(ROOT, bf)):
+                continue
+            btext = open(os.path.join(ROOT, bf), encoding='utf-8', errors='replace').read()
+            if re.search(r'\b(__asm|_emit|volatile)\b', strip_comments(btext)):
+                continue
+            for d in grade(bf)[0]:
+                if 'rel' in d:
+                    base[d['va']] = d['rel']
+        better = []
+        for v in vas:
+            d = by[v]
+            if d['verdict'] == 'MATCH':
+                better.append(v)
+            elif 'rel' in d and d['rel'] < base.get(v, 1.0) - 1e-6:
+                better.append(v)
+        if not better and opts.get('--fixes-bug'):
+            better = [v for v in vas if 'rel' in by[v]]      # correct code beats a wrong best draft
+        if not better and opts.get('--cleaner'):
+            # same score, cleaner source (real types, no junk): closer to the original source
+            better = [v for v in vas if 'rel' in by[v] and by[v]['rel'] <= base.get(v, 1.0) + 1e-6]
+        if not better and any(d['verdict'] == 'DUPLICATE' for d in res):
+            msg = ('check reports DUPLICATE: two functions in this file land on the same address (often a '
+                   'compiler-made deleting destructor next to your own). Call the destructor fully qualified '
+                   '(this->X::~X()) or drop the extra definition, then submit again.')
+            out({'error': 'duplicate', 'functions': res, 'next': msg}, as_json, msg)
+            return FAILED
+        if not better:
+            out({'error': 'no improvement', 'functions': [by[v] for v in vas],
+                 'next': 'if the current best draft is wrong code, submit with --fixes-bug "<what is wrong>"'}, as_json,
+                'Nothing improved on the current best draft (compare rel with ./sc4 check).\n'
+                'If the best draft is wrong code (and yours is correct), use --fixes-bug "<what is wrong>";\n'
+                'if yours scores the same but is cleaner source, use --cleaner "<what is cleaner>".')
+            return FAILED
+        meta += '// improves: %s\n' % ' '.join(better)
+        if opts.get('--cleaner'):
+            meta += '// cleaner: %s\n' % opts['--cleaner'].replace('\n', ' ')
+        os.makedirs(os.path.join(SUBM, 'improved'), exist_ok=True)
+        dst = 'submissions/improved/%s.cpp' % vas[0]
+        shutil.copyfile(os.path.join(ROOT, src) if not os.path.isabs(src) else src, os.path.join(ROOT, dst))
+        with open(os.path.join(ROOT, dst), 'a', newline='\n') as f:
+            f.write(meta)
+        vas, kind = better, 'improved'
+    hint = 'git add %s && git commit -m "%s %s" and open a pull request (one or many submissions per PR)' % (
+        dst, kind, ' '.join(vas))
+    out({'submitted': dst, 'kind': kind, 'vas': vas, 'next': hint}, as_json,
+        'Filed %s (%s: %s)\nnext: %s' % (dst, kind, ' '.join(vas), hint))
+    return OK
+
+
+# ----------------------------------------------------------------- doctor / setup
+def checks():
+    c = []
+
+    def add(name, ok, fix, required=True):
+        c.append({'check': name, 'ok': bool(ok), 'required': required, 'fix': '' if ok else fix})
+
+    add('python environment (venv/, made by uv)', os.path.exists(os.path.join(ROOT, 'venv')), './sc4 setup creates it')
+    try:
+        import capstone  # noqa: F401
+        cap = True
+    except ImportError:
+        cap = False
+    add('capstone (python)', cap, './sc4 setup (installs requirements.txt with uv)')
+    st = docker_state()
+    add('docker', st != 'missing', './sc4 setup offers to install it (one Y/N question)')
+    if st != 'missing':
+        add('docker engine running in Windows-container mode', st == 'ok',
+            './sc4 setup offers to fix it (one Y/N question): ' + DOCKER_FIX.get(st, ''))
+    dk = st == 'ok'
+    if dk:
+        img = run(['docker', 'image', 'inspect', 'icl-vs2003:latest'])
+        add('build image icl-vs2003:latest', img.returncode == 0,
+            'cd buildenv && docker build -t icl-vs2003:latest .  (needs the two compiler zips)')
+    ref = os.path.join(WORK, 'reference.exe')
+    sha = hashlib.sha256(open(ref, 'rb').read()).hexdigest() if os.path.exists(ref) else None
+    add('work/reference.exe (target, SHA-256 %s...)' % REF_SHA[:12], sha == REF_SHA,
+        './sc4 setup derives it from your SimCity 4 install (Steam 1.1.641; --game <folder> to point at it)')
+    for p, what, fix in TOOLCHAIN:
+        add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)), fix)
+    for p, what in [('buildroot/ThirdParty/stlport453', 'STLport 4.5.3 objects'),
+                    ('buildroot/ThirdParty/STLport-4.6.0/lib/stlport_vc7_static.lib', 'STLport 4.6.0 static library')]:
+        add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)),
+            './sc4 setup builds it in the container (tools/build_stlport.py)')
+    for p, what in [('reconstruction/scaffold/res', 'icons from the original exe')]:
+        add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)),
+            './sc4 setup extracts them from work/reference.exe')
+    add('reconstruction/scaffold/text (generated)', os.path.isdir(os.path.join(ROOT, 'reconstruction', 'scaffold', 'text')),
+        './sc4 setup regenerates it from work/reference.exe')
+    add('buildroot/SC4000Projects/Ep1 (build tree, synced)',
+        os.path.exists(os.path.join(ROOT, 'buildroot', 'SC4000Projects', 'Ep1', 'flags.rsp')),
+        './sc4 setup (runs tools/sync.py)')
+    add('ext/win (Ghidra pseudocode for packets)', os.path.isdir(os.path.join(ROOT, 'ext', 'win')),
+        'optional: copy ext/ from an existing machine; packets then lack pseudocode', required=False)
+    add('external/ (community RE data)', os.path.isdir(os.path.join(ROOT, 'external')),
+        'optional: see docs/external_sources.md', required=False)
+    return c
+
+
+def cmd_doctor(a):
+    c = checks()
+    bad = [x for x in c if not x['ok'] and x['required']]
+    hint = 'all set: ./sc4 next' if not bad else 'fix the items marked MISSING (docs/setup.md)'
+    out({'checks': c, 'ready': not bad, 'next': hint}, '--json' in a,
+        '\n'.join('%-8s %s%s' % ('ok' if x['ok'] else ('MISSING' if x['required'] else 'optional'),
+                                 x['check'], '' if x['ok'] else '\n         -> ' + x['fix']) for x in c)
+        + '\n' + hint)
+    return OK if not bad else MISSING
+
+
+# ----------------------------------------------------------------- the installed game
+GAME_EXE = 'SimCity 4.exe'
+STEAM_APP_DIR = 'SimCity 4 Deluxe'
+
+
+def steam_libraries():
+    """Steam library folders on this machine (registry + steamapps/libraryfolders.vdf)."""
+    roots = []
+    try:
+        import winreg
+        for hive, key, value in ((winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam', 'SteamPath'),
+                                 (winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\WOW6432Node\Valve\Steam', 'InstallPath'),
+                                 (winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\Valve\Steam', 'InstallPath')):
+            try:
+                with winreg.OpenKey(hive, key) as k:
+                    roots.append(os.path.normpath(winreg.QueryValueEx(k, value)[0]))
+            except OSError:
+                pass
+    except ImportError:
+        pass
+    libs = []
+    for r in roots:
+        libs.append(r)
+        vdf = os.path.join(r, 'steamapps', 'libraryfolders.vdf')
+        if os.path.exists(vdf):
+            for m in re.finditer(r'"path"\s+"([^"]+)"', open(vdf, encoding='utf-8', errors='replace').read()):
+                libs.append(os.path.normpath(m.group(1).replace('\\\\', '\\')))
+    seen, out = set(), []
+    for p in libs:
+        if p.lower() not in seen:
+            seen.add(p.lower())
+            out.append(p)
+    return out
+
+
+def game_exe(path):
+    """The SimCity 4 executable for a folder the user named (install folder, Apps, or the exe)."""
+    path = os.path.expandvars(os.path.expanduser(path.strip().strip('"')))
+    for c in (path, os.path.join(path, 'Apps', GAME_EXE), os.path.join(path, GAME_EXE)):
+        if os.path.isfile(c) and c.lower().endswith('.exe'):
+            return c
+    return None
+
+
+def gog_installs():
+    """SimCity 4 install folders GOG Galaxy / the GOG installer registered."""
+    out = []
+    try:
+        import winreg
+        for base in (r'SOFTWARE\WOW6432Node\GOG.com\Games', r'SOFTWARE\GOG.com\Games'):
+            try:
+                root = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, base)
+            except OSError:
+                continue
+            with root:
+                for i in range(winreg.QueryInfoKey(root)[0]):
+                    try:
+                        with winreg.OpenKey(root, winreg.EnumKey(root, i)) as k:
+                            name = winreg.QueryValueEx(k, 'gameName')[0]
+                            if 'simcity 4' in name.lower():
+                                out.append(os.path.normpath(winreg.QueryValueEx(k, 'path')[0]))
+                    except OSError:
+                        pass
+    except ImportError:
+        pass
+    return out
+
+
+def find_game():
+    """Install folders that hold the game, best first."""
+    cands = [os.path.join(lib, 'steamapps', 'common', STEAM_APP_DIR) for lib in steam_libraries()]
+    cands += gog_installs()
+    pf = os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)')
+    cands += [os.path.join(pf, 'Steam', 'steamapps', 'common', STEAM_APP_DIR),
+              r'C:\GOG Games\SimCity 4 Deluxe Edition', os.path.join(pf, 'GOG Galaxy', 'Games', 'SimCity 4 Deluxe Edition'),
+              os.path.join(pf, 'Maxis', 'SimCity 4 Deluxe'), os.path.join(pf, 'Maxis', 'SimCity 4')]
+    return [c for c in dict.fromkeys(cands) if game_exe(c)]
+
+
+def derive_from_game(a):
+    """work/reference.exe and the icons, from the user's installed game. Returns True when both exist."""
+    import make_reference
+    ref = os.path.join(WORK, 'reference.exe')
+    have = os.path.exists(ref) and hashlib.sha256(open(ref, 'rb').read()).hexdigest() == REF_SHA
+    if not have:
+        found = find_game()
+        default = found[0] if found else ''
+        if '--game' in a:
+            answer = a[a.index('--game') + 1]
+        elif sys.stdin.isatty():
+            print('sc4 needs your SimCity 4 install (version 1.1.641: Steam, GOG or a patched disc install)')
+            print('to derive the target executable.')
+            try:
+                answer = input('SimCity 4 folder%s: ' % (' [%s]' % default if default else '')).strip() or default
+            except EOFError:
+                answer = default
+        else:
+            answer = default
+            if answer:
+                print('using the SimCity 4 install found at %s (pass --game <folder> to choose another)' % answer)
+        exe = game_exe(answer) if answer else None
+        if not exe:
+            print('No %s found%s. Run ./sc4 setup --game "<SimCity 4 folder>".' % (GAME_EXE, ' in ' + answer if answer else ''))
+            return False
+        try:
+            blob = open(exe, 'rb').read()
+            data, how = make_reference.to_reference(blob)     # Steam: unwrap; GOG/retail: as is
+        except (ValueError, struct.error) as e:
+            print('%s: %s' % (exe, e))
+            return False
+        if hashlib.sha256(data).hexdigest() != REF_SHA:
+            ver = make_reference.file_version(blob) or 'unknown'
+            print('%s (file version %s; %s)\n'
+                  'does not match the executable this project rebuilds: SimCity 4 1.1.641 (SHA-256 %s...).\n'
+                  'Update the game to 1.1.641 or point --game at another copy (Steam, GOG or a patched disc install).'
+                  % (exe, ver, how, REF_SHA[:12]))
+            return False
+        open(ref, 'wb').write(data)
+        print('wrote work/reference.exe from %s (%s; SHA-256 verified)' % (exe, how))
+    res = os.path.join(ROOT, 'reconstruction', 'scaffold', 'res')
+    if not all(os.path.exists(os.path.join(res, 'icon_%d.ico' % i)) for i in (1000, 1001, 1002)):
+        import extract_icons
+        os.makedirs(res, exist_ok=True)
+        for rid, ico in extract_icons.icons(ref):
+            open(os.path.join(res, 'icon_%d.ico' % rid), 'wb').write(ico)
+        print('extracted the icons into reconstruction/scaffold/res')
+    return True
+
+
+# ----------------------------------------------------------------- toolchain zips (in git)
+TOOLCHAIN = [
+    ('buildenv/icl60_ia32.zip', 'Intel C++ 6.0, in git', 'git pull / restore it (git checkout -- buildenv)'),
+    ('buildenv/vs2003_vc71.zip', 'VS .NET 2003 C++, in git', 'git pull / restore it (git checkout -- buildenv)'),
+    ('buildenv/vc6.zip', 'Visual C++ 6, in git', 'git pull / restore it (git checkout -- buildenv)'),
+    ('buildroot/ThirdParty/VC6', 'Visual C++ 6 for the Miles code', './sc4 setup unpacks buildenv/vc6.zip'),
+]
+
+
+def unpack_vc6():
+    dst = os.path.join(ROOT, 'buildroot', 'ThirdParty')
+    z = os.path.join(ROOT, 'buildenv', 'vc6.zip')
+    if os.path.isdir(os.path.join(dst, 'VC6')) or not os.path.exists(z):
+        return
+    import zipfile
+    print('unpacking buildenv/vc6.zip into buildroot/ThirdParty/VC6 ...')
+    with zipfile.ZipFile(z) as f:
+        f.extractall(dst)
+
+
+# ----------------------------------------------------------------- docker
+DESKTOP_CLI = os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'Docker', 'Docker', 'DockerCli.exe')
+DOCKER_FIX = {'linux': 'Docker Desktop is in Linux-container mode; switch it to Windows containers',
+              'down': 'the Docker engine is installed but not running or not reachable',
+              'missing': 'no Docker engine on this machine'}
+
+
+def docker_state():
+    """'ok' (engine up, Windows containers), 'linux', 'down' or 'missing'."""
+    if not shutil.which('docker'):
+        return 'missing'
+    r = run(['docker', 'info', '--format', '{{.OSType}}'], timeout=60)
+    os_type = r.stdout.strip()
+    if os_type == 'windows':
+        return 'ok'
+    if os_type == 'linux':
+        return 'linux'
+    return 'down'
+
+
+def offer_docker():
+    """Ask once, then set Docker up for Windows containers. Returns True if it is ready."""
+    st = docker_state()
+    if st == 'ok':
+        return True
+    desktop = os.path.exists(DESKTOP_CLI)
+    if st == 'linux' and desktop:
+        plan = ['switch Docker Desktop to Windows containers (DockerCli.exe -SwitchWindowsEngine)']
+    else:
+        plan = ['enable the Windows features Containers and Hyper-V',
+                'install the Docker engine (no Docker Desktop) and register it as a service',
+                'add you to the docker-users group',
+                'restart the computer if Windows needs it (setup resumes after you log in)',
+                'run hello-world as a test']
+    print('The build runs in a Windows container, and Docker is not ready (%s).' % DOCKER_FIX[st])
+    print('sc4 can set it up now. It will:')
+    for x in plan:
+        print('  - ' + x)
+    if not desktop or st != 'linux':
+        print('This needs administrator rights (Windows will ask) and may restart the computer.')
+    if not sys.stdin.isatty():
+        print('Not asking: no interactive terminal. Run ./sc4 setup yourself to answer.')
+        return False
+    try:
+        yes = input('Set up Docker for Windows containers now? [Y/n] ').strip().lower() in ('', 'y', 'yes')
+    except EOFError:
+        yes = False
+    if not yes:
+        print('Skipped. buildenv/Install-DockerWindowsContainers.ps1 does the same when you are ready.')
+        return False
+    if st == 'linux' and desktop:
+        subprocess.run([DESKTOP_CLI, '-SwitchWindowsEngine'])
+    else:
+        script = os.path.join(ROOT, 'buildenv', 'Install-DockerWindowsContainers.ps1')
+        # one elevated, unattended run: the user's single "y" covers its own confirmations
+        ps = ("$p = Start-Process powershell -Verb RunAs -Wait -PassThru -ArgumentList "
+              "'-NoProfile','-ExecutionPolicy','Bypass','-File','\"%s\"','-Unattended'; exit $p.ExitCode" % script)
+        r = subprocess.run(['powershell', '-NoProfile', '-Command', ps])
+        if r.returncode == 3010:
+            print('Windows needs a restart to finish; the installer resumes after you log in. Then run ./sc4 setup again.')
+            return False
+    st = docker_state()
+    print('Docker: ' + ('ready (Windows containers)' if st == 'ok' else 'still not ready (%s); open a new terminal and run ./sc4 doctor' % DOCKER_FIX[st]))
+    return st == 'ok'
+
+
+def cmd_setup(a):
+    # the project's Python environment: uv, pinned and checksummed, with its own Python (tools/bootstrap.ps1)
+    r = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                        os.path.join(TOOLS, 'bootstrap.ps1'), '-EnsureOnly'], cwd=ROOT)
+    if r.returncode:
+        print('setting up the Python environment failed (see above)')
+        return MISSING
+    derive_from_game(a)
+    offer_docker()
+    unpack_vc6()
+    c = {x['check'].split(' (')[0]: x['ok'] for x in checks()}
+    if c.get('docker') and not c.get('build image icl-vs2003:latest') and \
+            os.path.exists(os.path.join(ROOT, 'buildenv', 'vs2003_vc71.zip')):
+        print('building the build image (a few minutes) ...')
+        subprocess.run(['docker', 'build', '-t', 'icl-vs2003:latest', '.'], cwd=os.path.join(ROOT, 'buildenv'))
+    if os.path.exists(os.path.join(WORK, 'reference.exe')) and \
+            not os.path.isdir(os.path.join(ROOT, 'reconstruction', 'scaffold', 'text')):
+        print('generating the scaffold ...')
+        R = os.path.join(ROOT, 'reconstruction')
+        subprocess.run([PY, os.path.join(TOOLS, 'gen_scaffold.py'), os.path.join(WORK, 'reference.exe'),
+                        os.path.join(WORK, 'functions_all.tsv'), os.path.join(R, 'scaffold'),
+                        os.path.join(R, 'decompiled.txt'), os.path.join(R, 'place', 'libs', 'ranges.txt')], cwd=ROOT)
+    if docker_state() == 'ok':
+        subprocess.run([bash(), 'tools/cbox.sh', 'ensure'], cwd=ROOT)
+        tp = os.path.join(ROOT, 'buildroot', 'ThirdParty')
+        if not os.path.isdir(os.path.join(tp, 'stlport453')) or                 not os.path.exists(os.path.join(tp, 'STLport-4.6.0', 'lib', 'stlport_vc7_static.lib')):
+            print('building STLport 4.6.0 and 4.5.3 in the container ...')
+            subprocess.run([PY, os.path.join(TOOLS, 'build_stlport.py')], cwd=ROOT)
+    print('copying reconstruction/ into buildroot/ (the first time takes a few minutes) ...')
+    subprocess.run([PY, os.path.join(TOOLS, 'sync.py')], cwd=ROOT)
+    return cmd_doctor(a)
+
+
+# ----------------------------------------------------------------- status / readme
+def cmd_status(a):
+    p = run([PY, os.path.join(WORK, 'gx', 'gstat.py')])
+    print(p.stdout.strip() or p.stderr.strip())
+    return OK
+
+
+def cmd_readme(a):
+    p = run([PY, os.path.join(TOOLS, 'mkreadme.py')] + a)
+    print((p.stdout + p.stderr).strip())
+    return OK if p.returncode == 0 else FAILED
+
+
+# ----------------------------------------------------------------- integrate (integrator)
+def cmd_integrate(a):
+    """Merge submissions: matches through intq2 (byte-identical build), improved
+    near misses into dec/ as candidates; then regrade, restage dec drafts and
+    regenerate the README. One integrator at a time."""
+    dry = '--dry-run' in a
+    md, imp = os.path.join(SUBM, 'match'), os.path.join(SUBM, 'improved')
+    matches = sorted(f for f in os.listdir(md) if f.endswith(('.cpp', '.c'))) if os.path.isdir(md) else []
+    improved = sorted(f for f in os.listdir(imp) if f.endswith(('.cpp', '.c'))) if os.path.isdir(imp) else []
+    # contributors' notes go into work/fndb.tsv ("tried"), which every packet shows
+    nd = os.path.join(SUBM, 'notes')
+    for f in (sorted(os.listdir(nd)) if os.path.isdir(nd) and not dry else []):
+        if f.endswith('.txt'):
+            for line in open(os.path.join(nd, f), encoding='utf-8', errors='replace'):
+                w = line.rstrip('\n').split('\t', 2)
+                if len(w) == 3:
+                    run([PY, os.path.join(TOOLS, 'fndb.py'), 'record', w[0], '--note', '%s: %s' % (w[1], w[2])])
+            os.remove(os.path.join(nd, f))
+    mg = os.path.join(SUBM, 'merge')
+    merges = sorted(f for f in os.listdir(mg) if f.endswith(('.cpp', '.c'))) if os.path.isdir(mg) else []
+    print('%d matches, %d merges, %d improved near misses waiting' % (len(matches), len(merges), len(improved)))
+    if dry or not (matches or improved or merges):
+        return OK if (matches or improved or merges) else NOTHING
+    if os.path.exists(os.path.join(WORK, '.intq2.lock')):
+        print('an integration is running (work/.intq2.lock); try later')
+        return FAILED
+    stamp = __import__('time').strftime('%m%d%H%M')
+    # improved near misses: copy into dec/ (the next regrade takes the better one as best_file)
+    db_now = fndb()
+    for f in improved:
+        dst = os.path.join(ROOT, 'dec', 'sub%s_%s_nm.cpp' % (stamp, f[:8]))
+        shutil.move(os.path.join(imp, f), dst)
+        body = open(dst, encoding='utf-8', errors='replace').read()
+        bug = re.findall(r'^// fixes-bug: (.*)$', body, re.M)
+        # an accepted improvement replaces the recorded best draft for its VAs even when its rel is
+        # not lower (wrong code, volatile, cleaner source): fndb build skips the superseded draft
+        imp_vas = (re.findall(r'^// improves: (.*)$', body, re.M) or [f[:8]])[0].split()
+        with open(os.path.join(WORK, 'gx', 'superseded.tsv'), 'a', newline='\n') as sf:
+            for v in imp_vas:
+                old_best = db_now.get(v, {}).get('best_file', '')
+                if old_best and old_best != 'dec/' + os.path.basename(dst):
+                    sf.write('%s\t%s\t%s\n' % (v, old_best, 'dec/' + os.path.basename(dst)))
+        if bug:     # tell later contributors that the recorded best draft is wrong code
+            run([PY, os.path.join(TOOLS, 'fndb.py'), 'record', f[:8], '--note',
+                 'best draft is wrong code (%s); correct version: dec/%s' % (bug[0], os.path.basename(dst))])
+    # merges: build the combined source with tools/tumerge.py; it goes through intq2 as a
+    # replacement of the integrated file ("dec/x:!Name.cpp", added after uniqify/namefix,
+    # which would drop the "!"); one that does not verify stays for a manual merge
+    merge_lines, manual = [], []
+    for f in merges:
+        text = open(os.path.join(mg, f), encoding='utf-8', errors='replace').read()
+        into = re.findall(r'^// merge-into: (\S+)', text, re.M)
+        out_file = 'dec/mg%s_%s_m.cpp' % (stamp, os.path.splitext(f)[0])
+        r = run([PY, os.path.join(TOOLS, 'tumerge.py'), os.path.basename(into[0]) if into else '?',
+                 'submissions/merge/' + f, '--out', out_file]) if into else None
+        if r is not None and re.search(r'^READY', r.stdout, re.M):
+            merge_lines.append('%s:!%s' % (out_file, os.path.basename(into[0])))
+            os.makedirs(os.path.join(ROOT, 'dec'), exist_ok=True)
+            shutil.move(os.path.join(mg, f), os.path.join(ROOT, 'dec', 'sub%s_%s_merge_src.cpp' % (stamp, f[:8])))
+        else:
+            manual.append((f, (r.stdout + r.stderr)[-300:] if r else 'no merge-into line'))
+    for f, why in manual:
+        print('needs a manual merge: submissions/merge/%s\n  %s' % (f, why.strip().replace('\n', '\n  ')))
+    if matches or merge_lines:
+        name = 'sub' + stamp
+        q = os.path.join(WORK, 'gx', 'q_%s.txt' % name)
+        staged = []
+        for f in matches:
+            d = 'dec/sub%s_%s_m.cpp' % (stamp, os.path.splitext(f)[0])
+            shutil.move(os.path.join(md, f), os.path.join(ROOT, d))
+            staged.append(d)
+        open(q, 'w', newline='\n').write(''.join(s + '\n' for s in staged))
+        if staged:
+            for step in ([PY, 'work/gx/uniqify.py', 'work/gx/q_%s.txt' % name, '--jobs', '6'],
+                         [PY, 'work/burn/namefix.py', 'work/gx/q_%s.txt' % name]):
+                print(run(step).stdout[-300:])
+        if merge_lines:
+            with open(q, 'a', newline='\n') as fq:
+                fq.write(''.join(l + '\n' for l in merge_lines))
+        print('integrating (one build per batch; this takes a while) ...')
+        subprocess.run([bash(), 'work/burn/job.sh', name], cwd=ROOT)
+        res = open(os.path.join(WORK, 'burn', 'jobs.log')).read().splitlines()[-1]
+        print(res)
+        if 'CMP-IDENTICAL' not in res:
+            print('build not identical: stop and investigate (work/gx/intq2_%s.log)' % name)
+            return BUILD_ERR
+    if improved:
+        # grade the new dec/ drafts first: fndb build only reads scan results
+        print(run([PY, os.path.join(TOOLS, 'fndb.py'), 'scan', '--new', '--jobs', '4']).stdout[-300:])
+    subprocess.run([bash(), 'work/burn/regrade.sh'], cwd=ROOT)
+    subprocess.run([PY, os.path.join(TOOLS, 'git_dec.py')], cwd=ROOT)
+    cmd_readme([])
+    print('done: review `git status`, then commit')
+    return OK
+
+
+def cmd_release(a):
+    """Give back functions that `next` reserved for you but you will not work on."""
+    vas = {x.upper().replace('0X', '').zfill(8) for x in a if not x.startswith('--')}
+    if not vas:
+        print('usage: ./sc4 release <VA> [VA ...]')
+        return USAGE
+    p = os.path.join(LOCAL, 'issued.txt')
+    lines = open(p).read().splitlines() if os.path.exists(p) else []
+    keep = [l for l in lines if l.strip().upper()[:8] not in vas]
+    with open(p, 'w') as f:
+        f.write(''.join(l + '\n' for l in keep))
+    out({'released': sorted(vas), 'next': './sc4 next'}, '--json' in a,
+        'Released %d (back in the queues).' % (len(lines) - len(keep)))
+    return OK
+
+
+COMMANDS = {'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+            'note': cmd_note, 'release': cmd_release,
+            'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
+            'integrate': cmd_integrate}
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+        print(__doc__)
+        sys.exit(USAGE)
+    if any(x in ('-h', '--help') for x in sys.argv[2:]):
+        cmd = sys.argv[1]
+        print('\n'.join(l for l in __doc__.splitlines() if l.strip().startswith('./sc4 ' + cmd)) or __doc__)
+        if COMMANDS[cmd].__doc__:
+            print(COMMANDS[cmd].__doc__)
+        sys.exit(OK)
+    os.chdir(ROOT)
+    sys.stdout.reconfigure(line_buffering=True)     # progress lines in order with child output
+    sys.exit(COMMANDS[sys.argv[1]](sys.argv[2:]))

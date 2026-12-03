@@ -1,0 +1,19 @@
+004F6A00	168	dec/prmb_004F6A00.c	0.118	0.328	regalloc		src/game/cSC4AudioScapeManager/GM186_004F57B0_M.cpp
+004B9E40	169	dec/prmb_004B9E40.c	0.118	0.465	regalloc		src/game/_unsorted/GM230_005988D0_M.cpp
+005E2FC0	172	dec/vc_005E2FC0.cpp	0.125	0.389	regalloc		src/o1/cRZUnknownList/RZUnknownList.cpp
+00600F30	185	dec/gx_005FFD80_nm.c	0.117	0.462	regalloc	F0456	src/game/_unsorted/GM167_005C6230_M.cpp
+00707E60	187	dec/prmb_00707E60.c	0.108	0.415	regalloc		src/game/std/GM265_004DE9D0_M.cpp
+0053D600	189	dec/prmb_0053D600.cpp	0.123	0.361	regalloc		src/game/_unsorted/GM185_00506280_M.cpp
+00668BA0	196	dec/prmb_00668BA0.c	0.105	0.175	regalloc		src/game/cSC4App/GM140_004493B0_M.cpp
+00461A10	200	dec/gm267_00461A10.cpp	0.117	0.521	regalloc		src/game/std/GM272_0045BB20_M.cpp
+00622460	215	dec/gx_0061FE60_nm.c	0.106	0.354	regalloc		src/game/std/GM270_006A2840_M.cpp
+006D6920	220	dec/prmb_006D6920.cpp	0.120	0.337	regalloc		src/game/std/GM267_00691500_M.cpp
+006D6ED0	245	dec/prmb_006D6ED0.c	0.109	0.459	regalloc		src/game/std/GM267_007C61A0_M.cpp
+006C26D0	264	dec/vc_006C26D0.cpp	0.103	0.381	regalloc		src/game/cRZHTTPClient/GM183_00817ED0_M.cpp
+00794AA0	336	dec/vc_00794AA0.cpp	0.120	0.187	regalloc		src/game/cGZWinLuaScriptViewBreakpoints/LuaDbg86_n.cpp
+0047EAF0	108	dec/prmb_0047EAF0.c	0.126	0.241	regalloc	F0311	src/game/gnu_cxx/GM129_0041A920_M.cpp
+0069E490	108	dec/prmb_0069E490.c	0.126	0.218	regalloc	F0311	src/game/_unsorted/GM253_00510DE0_M.cpp
+004B2E70	191	dec/prmb_004B2E70.cpp	0.127	0.310	regalloc	F0338	src/game/std/GM130_006FCB40_M.cpp
+006F2970	171	dec/prmb_006F2970.cpp	0.134	0.307	regalloc	F0338	src/game/std/GM130_006FCB40_M.cpp
+007C5750	141	dec/d28_007C3D50_nm.cpp	0.127	0.400	regalloc		src/game/cSC4NetworkTool/GM66_00631200_M.cpp
+0064F920	113	dec/d27_0064AB70_nm.cpp	0.152	0.261	regalloc		src/game/cSC4NetworkTool/GM66_00631200_M.cpp

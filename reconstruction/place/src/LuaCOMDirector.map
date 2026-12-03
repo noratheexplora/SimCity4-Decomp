@@ -1,0 +1,10 @@
+# COMDATs of src/game/cRZCOMDllDirector/LuaCOMDirector.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z .text$00460F50
+S ?AddRef@cRZCOMDllDirector@@W3AEIXZ .text$00460F60
+S ?Release@cRZCOMDllDirector@@W3AEIXZ .text$00460F70
+S ??_7cSCLuaCOMDirector@@6BcIGZFrameworkHooks@@@ .rdata$00AC3F64
+S ??_7cSCLuaCOMDirector@@6BcIGZCOMDllDirector@@@ .rdata$00AC3F90
+S ?sDirector@?1??GetLuaCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcSCLuaCOMDirector@@A .bss$00B54298
+S ?$S1@?1??GetLuaCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B542E4
+R ??_GcSCLuaCOMDirector@@UAEPAXI@Z
+R _$E2

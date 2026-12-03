@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1517_0074C050_M.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$hashtable@U?$pair@$$CBKUA_C050@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUA_C050@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUA_C050@@@_STL@@@2@@_STL@@QAEXXZ .text$0074C050
+K ?clear@?$hashtable@U?$pair@$$CBKUA_C050@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUA_C050@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUA_C050@@@_STL@@@2@@_STL@@QAEXXZ
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

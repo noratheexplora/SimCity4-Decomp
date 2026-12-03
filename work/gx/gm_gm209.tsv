@@ -1,0 +1,11 @@
+va	size	file	strict	rel	mac_name	mac_addr
+005E9E40	30	dec/d27_005E5830_nm.cpp	9	0.391	cSC4ViewLevelOccupantFilter::IsOccupantIncluded	00079dbe
+007FC480	40	dec/d28_007F8340_nm.cpp	9	0.333	cS3DModelInstanceAnimatedSprite::SetPosition	osc
+0060A7D0	53	dec/gm106_0060A7D0.cpp	10	0.312	cSC4NetworkLayoutCustomView::QueryInterface	osc
+007AA2A0	53	dec/gm106_007AA2A0.cpp	10	0.312	cSC4RegionalTerrainMap::QueryInterface	osc
+00801750	54	dec/d28_007FF250_nm.cpp	12	0.353	cS3DModelInstance::Draw	0009f85a
+0040E000	78	dec/d26_0040E000_nm.cpp	12	0.162	operator<	0071a630
+007A0FA0	61	dec/d28_0079FB20_nm.cpp	13	0.333	cSC4WinMapView::OnDesirabilityModeButtonSelected	00280dac
+006DC360	103	dec/d28_006DADB0_nm.cpp	13	0.173	std::deque<cSC4PlumbingSimulator::QueuePoint,std::allocator<cSC4PlumbingSimulator::QueuePoint>>::push_back	0061d8fc
+0081FB80	128	dec/d28_0081DCB0_nm.cpp	13	0.160	cRZNetStreamSocket::Accept	osc
+0058FF20	80	dec/d27_58FE70_nm.cpp	15	0.211	std::vector<cRZAutoRefCount<cSC4ParticlesDescription>,std::allocator<cRZAutoRefCount<cSC4ParticlesDescription>>>::resize	osc

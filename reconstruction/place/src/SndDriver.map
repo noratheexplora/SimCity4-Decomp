@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZSndSysMac/SndDriver.cpp placed at their original addresses (tools/check.py)
+S ?push_back@?$vector@UsDevRec@@V?$allocator@UsDevRec@@@_STL@@@_STL@@QAEXABUsDevRec@@@Z .text$0087540B
+S ??_C@_0BC@LJAIEJJF@Sound?3?5?$CFu?0?53D?3?5?$CFu?$AA@ .rdata$00AC288C
+R ?_M_insert_overflow@?$vector@UsDevRec@@V?$allocator@UsDevRec@@@_STL@@@_STL@@IAEXPAUsDevRec@@ABU3@ABU__false_type@2@I_N@Z

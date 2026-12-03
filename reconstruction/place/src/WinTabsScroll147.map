@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZWinScrollbar2/WinTabsScroll147.cpp placed at their original addresses (tools/check.py)
+S ?kMinPadP@@3HB .rdata$00AE3A80
+N ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

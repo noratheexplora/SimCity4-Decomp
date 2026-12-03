@@ -1,0 +1,62 @@
+# COMDATs of src/o1/std/GZWinListBoxSort.cpp placed at their original addresses (tools/check.py)
+S ??RcLBCmp70@@QBE_NABUcLBItem@@0@Z .text$009C8F4C
+S ??$__median@UcLBItem@@UcLBCmp70@@@_STL@@YAABUcLBItem@@ABU1@00UcLBCmp70@@@Z .text$009C9314
+S ??0?$_List_base@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@ABV?$allocator@UcLBItem@@@1@@Z .text$009C9DDB
+K ??0?$_List_base@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@ABV?$allocator@UcLBItem@@@1@@Z
+S ??0?$_Vector_base@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@IABV?$allocator@UcLBItem@@@1@@Z .text$009C9DF6
+K ??0?$_Vector_base@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@IABV?$allocator@UcLBItem@@@1@@Z
+S ?erase@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@2@U32@0@Z .text$009CA01B
+K ?erase@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@2@U32@0@Z
+S ??$__uninitialized_fill_n@PAUcLBItem@@IU1@@_STL@@YAPAUcLBItem@@PAU1@IABU1@ABU__false_type@0@@Z .text$009CA172
+K ??$__uninitialized_fill_n@PAUcLBItem@@IU1@@_STL@@YAPAUcLBItem@@PAU1@IABU1@ABU__false_type@0@@Z
+S ??1?$vector@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@XZ .text$009CA6FB
+S ??$__unguarded_linear_insert@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@U1@UcLBCmp70@@@Z .text$009CA788
+S ??$__push_heap@PAUcLBItem@@HU1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@HHU1@UcLBCmp70@@@Z .text$009CA7D6
+K ??$__push_heap@PAUcLBItem@@HU1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@HHU1@UcLBCmp70@@@Z
+S ??$__copy_backward@PAUcLBItem@@PAU1@H@_STL@@YAPAUcLBItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009CA851
+S ??$__copy@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@PAUcLBItem@@H@_STL@@YAPAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@0PAU1@ABUinput_iterator_tag@0@PAH@Z .text$009CAB02
+S ??$__copy@PAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@H@_STL@@YA?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@PAUcLBItem@@0U10@ABUrandom_access_iterator_tag@0@PAH@Z .text$009CAB28
+S ??$__unguarded_insertion_sort_aux@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@00UcLBCmp70@@@Z .text$009CAB5F
+S ??$__copy_backward_ptrs@PAUcLBItem@@PAU1@@_STL@@YAPAUcLBItem@@PAU1@00ABU__false_type@0@@Z .text$009CAC1D
+S ??$__copy_aux@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@PAUcLBItem@@@_STL@@YAPAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@0PAU1@ABU__false_type@0@@Z .text$009CACD6
+S ??$__copy_aux@PAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@@_STL@@YA?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@PAUcLBItem@@0U10@ABU__false_type@0@@Z .text$009CACFC
+S ??$__unguarded_partition@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAPAUcLBItem@@PAU1@0U1@UcLBCmp70@@@Z .text$009CAD23
+S ??$__unguarded_insertion_sort@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z .text$009CAD83
+S ??$__make_heap@PAUcLBItem@@UcLBCmp70@@U1@H@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@0PAH@Z .text$009CADE4
+S ??$__pop_heap_aux@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@00UcLBCmp70@@@Z .text$009CAE39
+S ??$copy@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@PAUcLBItem@@@_STL@@YAPAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@0PAU1@@Z .text$009CAE62
+S ??$copy@PAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@@_STL@@YA?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@PAUcLBItem@@0U10@@Z .text$009CAE86
+S ??$make_heap@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z .text$009CAEAB
+S ??$copy_backward@PAUcLBItem@@PAU1@@_STL@@YAPAUcLBItem@@PAU1@00@Z .text$009CAEC4
+S ??$pop_heap@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z .text$009CAEDF
+S ??$__linear_insert@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0U1@UcLBCmp70@@@Z .text$009CAEF6
+S ??$sort_heap@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z .text$009CAF61
+S ??$__insertion_sort@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z .text$009CAFA2
+S ??$__partial_sort@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@000UcLBCmp70@@@Z .text$009CAFD8
+S ??$__final_insertion_sort@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z .text$009CB03B
+S ??$partial_sort@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@00UcLBCmp70@@@Z .text$009CB082
+S ??$__introsort_loop@PAUcLBItem@@U1@HUcLBCmp70@@@_STL@@YAXPAUcLBItem@@00HUcLBCmp70@@@Z .text$009CB09D
+S ??$sort@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z .text$009CB124
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?allocate@?$allocator@UcLBItem@@@_STL@@QAEPAUcLBItem@@IPBX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ?_M_compare@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@SAHPBD000@Z
+R ?_M_create_node@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@IAEPAU?$_List_node@UcLBItem@@@2@ABUcLBItem@@@Z
+R ?insert@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@2@U32@ABUcLBItem@@@Z
+R ?push_front@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXABUcLBItem@@@Z
+R ?push_back@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXABUcLBItem@@@Z
+R ?erase@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@2@U32@@Z
+R ?pop_front@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXXZ
+R ?pop_back@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXXZ
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ??$?MDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ??$_Destroy@PAUcLBItem@@@_STL@@YAXPAUcLBItem@@0@Z
+R ?_M_clear@?$vector@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@IAEXXZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$vector@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@I@Z
+R ??$swap@UcLBItem@@@_STL@@YAXAAUcLBItem@@0@Z
+R ??$__adjust_heap@PAUcLBItem@@HU1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@HHU1@UcLBCmp70@@@Z
+R ??$__pop_heap@PAUcLBItem@@U1@UcLBCmp70@@H@_STL@@YAXPAUcLBItem@@00U1@UcLBCmp70@@PAH@Z

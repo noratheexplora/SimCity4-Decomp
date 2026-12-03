@@ -1,0 +1,3 @@
+# COMDATs of src/game/cPortLot/GM1526_006E96E0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f75c28f .rdata$00AB2764
+R __real@4f800000

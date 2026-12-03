@@ -1,0 +1,43 @@
+# COMDATs of src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp placed at their original addresses (tools/check.py)
+S ?_M_create_node@?$list@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@IAEPAU?$_List_node@V?$cRefX@VcIGZWin@@@@@2@ABV?$cRefX@VcIGZWin@@@@@Z .text$009CCB01
+S ?clear@?$_List_base@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAEXXZ .text$009CCB22
+S ?insert@?$list@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRefX@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRefX@VcIGZWin@@@@@_STL@@@2@U32@ABV?$cRefX@VcIGZWin@@@@@Z .text$009CCF46
+S ??1?$_List_base@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAE@XZ .text$009CCF6B
+S ?push_back@?$list@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAEXABV?$cRefX@VcIGZWin@@@@@Z .text$009CCF82
+S ?QueryInterface@cGZWinDnDMgr@@W3AE_NIPAPAX@Z .text$009CD01A
+S ?AddRef@cGZWinDnDMgr@@W3AEIXZ .text$009CD022
+S ?Release@cGZWinDnDMgr@@W3AEIXZ .text$009CD02A
+S ?QueryInterface@cGZWinDnDMgr@@W7AE_NIPAPAX@Z .text$009CD032
+S ?AddRef@cGZWinDnDMgr@@W7AEIXZ .text$009CD03A
+S ?Release@cGZWinDnDMgr@@W7AEIXZ .text$009CD042
+S ?QueryInterface@cGZWinDnDMgr@@WM@AE_NIPAPAX@Z .text$009CD04A
+S ?AddRef@cGZWinDnDMgr@@WM@AEIXZ .text$009CD052
+S ?Release@cGZWinDnDMgr@@WM@AEIXZ .text$009CD05A
+S ??_EcGZWinDnDMgr@@WM@AEPAXI@Z .text$009CD062
+S ?QueryInterface@cGZWinDnDMgr@@WCE@AE_NIPAPAX@Z .text$009CD06A
+S ?AddRef@cGZWinDnDMgr@@WCE@AEIXZ .text$009CD072
+S ?Release@cGZWinDnDMgr@@WCE@AEIXZ .text$009CD07A
+S ??_EcGZWinDnDMgr@@WCE@AEPAXI@Z .text$009CD082
+S ?Init@cGZWinDnDMgr@@W7AE_NXZ .text$009CD08A
+S ?Init@cGZWinDnDMgr@@WCE@AE_NXZ .text$009CD092
+S ?Shutdown@cGZWinDnDMgr@@W7AE_NXZ .text$009CD09A
+S ?Shutdown@cGZWinDnDMgr@@WCE@AE_NXZ .text$009CD0A2
+S ??_GcGZWinDnDMgr@@UAEPAXI@Z .text$009CD196
+S ??_7cIGZWinMessageFilter@@6B@ .rdata$00A86864
+S ??_7cIGZWinDnDMgr@@6B@ .rdata$00AE1D24
+S ??_7cGZWinDnDMgr@@6BcGZWin@@@ .rdata$00AE1D60
+S ??_7cGZWinDnDMgr@@6BcRZUnknown@@@ .rdata$00AE1FBC
+S ??_7cGZWinDnDMgr@@6BcIGZSystemService@@@ .rdata$00AE1FD4
+S ??_7cGZWinDnDMgr@@6BcIGZWinMessageFilter@@@ .rdata$00AE2008
+S ??_7cGZWinDnDMgr@@6BcIGZWinDnDMgr@@@ .rdata$00AE2018
+N ?AddRef@cRZSystemService@@UAEIXZ ?AddRef@cRZSystemService@@UAEIXZ$F
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_G?$cRefX@VcIGZWin@@@@QAEPAXI@Z
+R ?erase@?$list@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRefX@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRefX@VcIGZWin@@@@@_STL@@@2@U32@@Z
+R ??0?$_List_base@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRefX@VcIGZWin@@@@@1@@Z
+R ??$find@U?$_List_iterator@V?$cRefX@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@V?$cRefX@VcIGZWin@@@@@_STL@@YA?AU?$_List_iterator@V?$cRefX@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRefX@VcIGZWin@@@@@_STL@@@0@U10@0ABV?$cRefX@VcIGZWin@@@@@Z

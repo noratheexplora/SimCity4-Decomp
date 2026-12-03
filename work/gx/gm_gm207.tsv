@@ -1,0 +1,11 @@
+va	size	file	strict	rel	mac_name	mac_addr
+0080FB60	199	dec/gx_0080D580_nm.c	86	0.518	cSC4MadCowPlayerWin::CreateSurface	osc
+006B02E0	204	dec/gx_006AFDA0_nm.c	86	0.754	cSC4FloraSimulator::GetElevationIndex	0008a380
+006CFF30	209	dec/gx_006CF2F0_nm.c	86	0.614	cSC4NeighborsSimulator::GetConnectionsOfType	osc
+006D0100	209	dec/gx_006CF2F0_nm.c	86	0.614	cSC4NeighborsSimulator::GetConnectionsToCity	osc
+006D0760	209	dec/gx_006CF2F0_nm.c	86	0.614	cSC4NeighborsSimulator::FindDeals	osc
+006F3330	213	dec/gx_006F0E90_nm.c	86	0.457	std::vector<std::list<PropSlot,std::allocator<PropSlot>>,std::allocator<std::list<PropSlot,std::allocator<PropSlot>>>>::_M_fill_assign	osc
+0052DB50	230	dec/gx_0052A830_nm.c	86	0.573	cSC4CitySituationManager::sGetTargetName	0049e1b4
+007E8A90	248	dec/gxr2_007DDEC0_nm.c	86	0.494	cSC4View3DWin::UpdateAlertBorder	00521ee4
+006CD010	259	dec/gx_006C9C80_nm.c	86	0.632	cSC4LotDeveloper::PickFloraTypeForLot	000f2efa
+00593D00	266	dec/gx_00590EA0_nm.c	86	0.623	cSC4EffectsManager::DoEffectsTick	00406c12

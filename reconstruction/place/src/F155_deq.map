@@ -1,0 +1,34 @@
+# COMDATs of src/o1/std/F155_deq.cpp placed at their original addresses (tools/check.py)
+S ?_M_pop_back_aux@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXXZ .text$009747EB
+K ?_M_pop_back_aux@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXXZ
+S ?_M_pop_front_aux@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXXZ .text$00974817
+K ?_M_pop_front_aux@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXXZ
+S ??$__find@U?$_Deque_iterator@Uf155K12@@U?$_Nonconst_traits@Uf155K12@@@_STL@@@_STL@@Uf155K12@@@_STL@@YA?AU?$_Deque_iterator@Uf155K12@@U?$_Nonconst_traits@Uf155K12@@@_STL@@@0@U10@0ABUf155K12@@ABUrandom_access_iterator_tag@0@@Z .text$00974842
+K ??$__find@U?$_Deque_iterator@Uf155K12@@U?$_Nonconst_traits@Uf155K12@@@_STL@@@_STL@@Uf155K12@@@_STL@@YA?AU?$_Deque_iterator@Uf155K12@@U?$_Nonconst_traits@Uf155K12@@@_STL@@@0@U10@0ABUf155K12@@ABUrandom_access_iterator_tag@0@@Z
+S ?clear@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@QAEXXZ .text$00974A78
+K ?clear@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@QAEXXZ
+S ?_M_reallocate_map@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXI_N@Z .text$00974AEB
+K ?_M_reallocate_map@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXI_N@Z
+S ?_M_push_back_aux_v@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXABUcGZPersistResourceKey@@@Z .text$00974E17
+K ?_M_push_back_aux_v@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXABUcGZPersistResourceKey@@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ?_M_subtract@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QBEHABU12@@Z
+R ?_M_subtract@?$_Deque_iterator_base@Uf155K12@@@_STL@@QBEHABU12@@Z
+R ??0?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAE@XZ
+R ??$_Construct@UcGZPersistResourceKey@@U1@@_STL@@YAXPAUcGZPersistResourceKey@@ABU1@@Z
+R ??0?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@QAE@XZ
+R ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ
+R ?_M_decrement@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ
+R ?_M_increment@?$_Deque_iterator_base@Uf155K12@@@_STL@@QAEXXZ
+R ?_M_advance@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXH@Z
+R ??$__copy_backward@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??H?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@QBE?AU01@H@Z
+R ??A?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@QBEAAUcGZPersistResourceKey@@H@Z
+R ??$__copy_backward_aux@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@00ABU__false_type@0@@Z
+R ??$__copy_aux@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@00ABU__false_type@0@@Z
+R ?_M_reserve_map_at_back@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXI@Z
+R ??$copy_backward@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@00@Z
+R ??$copy@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@00@Z

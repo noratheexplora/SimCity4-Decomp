@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cGZResManCOMDirector/GZResManCOMDirector.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F6EE
+S ??_7cClass00436EB4@@6B@ .rdata$00AD8B14
+S ??_7cClass42E411C2@@6B@ .rdata$00AD8B44
+S ??_7cGZResManCOMDirector@@6BcIGZFrameworkHooks@@@ .rdata$00AD8B74
+S ??_7cGZResManCOMDirector@@6BcIGZCOMDllDirector@@@ .rdata$00AD8BA0
+S ?sDirector@?1??GetGZResManCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4VcGZResManCOMDirector@@A .bss$00B63690
+S ?$S1@?1??GetGZResManCOMDirector@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B636DC
+R ??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcGZResManCOMDirector@@UAEPAXI@Z

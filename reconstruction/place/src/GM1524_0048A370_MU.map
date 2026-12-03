@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1524_0048A370_MU.cpp placed at their original addresses (tools/check.py)
+R ?clear@?$hashtable@PAUAut48A_0048A370@@PAU1@UH48A_0048A370@@U?$_Identity@PAUAut48A_0048A370@@@_STL@@U?$equal_to@PAUAut48A_0048A370@@@4@V?$allocator@PAUAut48A_0048A370@@@4@@_STL@@QAEXXZ
+R ?begin@?$hashtable@PAUAut48A_0048A370@@PAU1@UH48A_0048A370@@U?$_Identity@PAUAut48A_0048A370@@@_STL@@U?$equal_to@PAUAut48A_0048A370@@@4@V?$allocator@PAUAut48A_0048A370@@@4@@_STL@@QBE?AU?$_Ht_iterator@PAUAut48A_0048A370@@U?$_Const_traits@PAUAut48A_0048A370@@@_STL@@PAU1@UH48A_0048A370@@U?$_Identity@PAUAut48A_0048A370@@@3@U?$equal_to@PAUAut48A_0048A370@@@3@V?$allocator@PAUAut48A_0048A370@@@3@@2@XZ

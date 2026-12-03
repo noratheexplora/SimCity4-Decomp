@@ -1,0 +1,28 @@
+# COMDATs of src/game/cSC4AdvisorUtility/PRM_00421030_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BJ@CHOOFFMD@g_recycling_center_count?$AA@ .rdata$00A83C6C
+S ??_C@_0BO@BKKDDAP@g_water_treatment_plant_count?$AA@ .rdata$00A83C88
+S ??_C@_0CB@BAJMOFON@g_waste_to_energy_building_count@ .rdata$00A83CA8
+S ??_C@_0BE@KAKLHBIB@g_incinerator_count?$AA@ .rdata$00A83CCC
+S ??_C@_0BH@CHCBODB@l_water_building_age_h?$AA@ .rdata$00A83CE0
+S ??_C@_0BM@KIBKGHEK@l_water_building_funding_pl?$AA@ .rdata$00A83CF8
+S ??_C@_0CG@OFELOLFK@g_water_pollution_pump_shutdown_@ .rdata$00A83D14
+S ??_C@_0BL@JJIMIAIH@g_unwatered_building_count?$AA@ .rdata$00A83D3C
+S ??_C@_0BJ@INCNOIBA@g_watered_building_count?$AA@ .rdata$00A83D58
+S ??_C@_0BJ@LMMBGAJA@g_water_burst_pipe_count?$AA@ .rdata$00A83D74
+S ??_C@_0BO@DEOFMOE@g_water_distressed_pipe_count?$AA@ .rdata$00A83D90
+S ??_C@_0BD@LBOENOD@g_water_pipe_count?$AA@ .rdata$00A83DB0
+S ??_C@_0BF@GEKMADHJ@g_water_source_count?$AA@ .rdata$00A83DC4
+S ??_C@_0BE@BMBOHDKF@l_power_plant_age_h?$AA@ .rdata$00A83DDC
+S ??_C@_0BJ@NAFMMENP@l_power_plant_funding_pl?$AA@ .rdata$00A83DF0
+S ??_C@_0BD@FNJJGMFI@g_power_pole_count?$AA@ .rdata$00A83E0C
+S ??_C@_0BJ@KDAPGHEC@g_aged_power_plant_count?$AA@ .rdata$00A83E20
+S ??_C@_0BL@FGGJAKFD@g_power_plant_count_fusion?$AA@ .rdata$00A83E3C
+S ??_C@_0BK@MDDPAELP@g_power_plant_count_waste?$AA@ .rdata$00A83E58
+S ??_C@_0BM@JDAPEDDH@g_power_plant_count_nuclear?$AA@ .rdata$00A83E74
+S ??_C@_0BK@PAIKFKAM@g_power_plant_count_solar?$AA@ .rdata$00A83E90
+S ??_C@_0BJ@JFNKIBLH@g_power_plant_count_wind?$AA@ .rdata$00A83EAC
+S ??_C@_0BI@IIIPINHL@g_power_plant_count_oil?$AA@ .rdata$00A83EC8
+S ??_C@_0BI@IOHCPKLC@g_power_plant_count_gas?$AA@ .rdata$00A83EE0
+S ??_C@_0BJ@OGFECCBM@g_power_plant_count_coal?$AA@ .rdata$00A83EF8
+S ??_C@_0BE@MABDIHHC@g_power_plant_count?$AA@ .rdata$00A83F14
+R __real@42c80000

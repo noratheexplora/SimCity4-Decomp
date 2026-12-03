@@ -1,0 +1,5 @@
+007AD8D0	0	IMPROVED	8	5	arg_temp,inline_temp,scope,scope,local_copy,scope,inline_temp,arg_temp,arg_temp,inline_temp,hoist,guard,arg_temp,local_copy,ptr_store,ptr_store,hoist,inline_temp,scope,scope,hoist,scope,hoist,scope,arg_temp,local_copy,inline_temp,scope,arg_temp,param_type,hoist,ptr_store,hoist,swap	order:1
+0048A7E0	0	SAME	2	2		order:1
+007A77E0	0	IMPROVED	2	1	callconv	order:1
+007AD8D0	1	SAME	5	5		other:3
+007A77E0	1	SAME	1	1		const:1

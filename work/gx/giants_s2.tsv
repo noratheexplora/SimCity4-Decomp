@@ -1,0 +1,23 @@
+va	size	last_error
+007898A0	6265	C2040 'unaff_EDI' : 'undefined ********       ' differs in levels of indirection from 
+007EDEB0	4902	C2067 cast to array type is illegal
+0044D810	4433	C2109 subscript requires array or pointer type
+0044EED0	3986	C2065 'HANDLE' : undeclared identifier
+00452360	3805	C2065 'BOOL' : undeclared identifier
+00A675E0	3405	C2065 'int3' : undeclared identifier
+00547EF0	3284	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00540AC0	2992	C2440 'type cast' : cannot convert from 'float' to 'int *'
+004365C0	2920	C2143 syntax error : missing '{' before '__fastcall'
+005C11B0	2643	C2440 'type cast' : cannot convert from 'undefined1 *' to 'float'
+004F44C0	2537	C2040 'unaff_EBP' : 'int ** ' differs in levels of indirection from 'uint'
+00A283E0	2384	C2065 'int3' : undeclared identifier
+00541AE0	2286	C2143 syntax error : missing '{' before '__fastcall'
+005372F0	2188	C2297 '*' : illegal, right operand has type 'uint *'
+00566000	2181	C2040 'unaff_EBX' : 'undefined ** ' differs in levels of indirection from 'uint'
+0059C280	2023	C2440 'type cast' : cannot convert from 'float' to 'int *'
+004AC5B0	1961	C2065 '_puStack_d8' : undeclared identifier
+0062EEB0	1884	C2440 'type cast' : cannot convert from 'float' to 'code (__cdecl *)'
+004AD290	1804	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00655850	1723	C2440 'type cast' : cannot convert from 'float' to 'int ** '
+00616F60	1626	C2440 'type cast' : cannot convert from 'float' to 'float *'
+0086A260	1523	C2100 illegal indirection

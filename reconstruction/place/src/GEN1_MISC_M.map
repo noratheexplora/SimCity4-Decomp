@@ -1,0 +1,28 @@
+# COMDATs of src/icl/_unsorted/GEN1_MISC_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04A@?4gif?$AA@ .rdata$00AED350
+S ??_C@_0BC@A@FrANK?5G?4?5Barchard?$AA@ .rdata$00AED358
+S ??_C@_04A@1?420?$AA@ .rdata$00AED36C
+S ??_C@_03A@GIF?$AA@ .rdata$00AED374
+S ??_C@_0P@A@Compuserve?5GIF?$AA@ .rdata$00AED378
+S ??_C@_04A@?4tga?$AA@ .rdata$00AED388
+S ??_C@_04A@?4vda?$AA@ .rdata$00AED390
+S ??_C@_04A@?4icb?$AA@ .rdata$00AED398
+S ??_C@_04A@?4vst?$AA@ .rdata$00AED3A0
+S ??_C@_04A@1?438?$AA@ .rdata$00AED3A8
+S ??_C@_03A@TGA?$AA@ .rdata$00AED3B0
+S ??_C@_05A@Targa?$AA@ .rdata$00AED3B4
+S ??_C@_04A@?4bmp?$AA@ .rdata$00AED3BC
+S ??_C@_04A@1?427?$AA@ .rdata$00AED3C4
+S ??_C@_03A@BMP?$AA@ .rdata$00AED3CC
+S ??_C@_0M@A@Windows?5BMP?$AA@ .rdata$00AED3D0
+S ??_C@_04A@?4png?$AA@ .rdata$00AED3FC
+S ??_C@_09A@Kaz?5Okuda?$AA@ .rdata$00AED404
+S ??_C@_04A@1?410?$AA@ .rdata$00AED410
+S ??_C@_03A@PNG?$AA@ .rdata$00AED418
+S ??_C@_0BK@A@Portable?5Network?5Graphics?$AA@ .rdata$00AED41C
+S ??_C@_04A@?4fsh?$AA@ .rdata$00AED4F8
+S ??_C@_0L@A@F?5Barchard?$AA@ .rdata$00AED500
+S ??_C@_04A@?$CF?42f?$AA@ .rdata$00AED50C
+S ??_C@_03A@FSH?$AA@ .rdata$00AED514
+S ??_C@_0O@A@PC?5Shape?5File?$AA@ .rdata$00AED518
+R ??_C@_00A@?$AA@

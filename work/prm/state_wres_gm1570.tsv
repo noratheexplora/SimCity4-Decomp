@@ -1,0 +1,11 @@
+005276A0	0	SAME	6	6		order:1
+00448170	0	SAME	3	3		branch:3
+006F91C0	0	IMPROVED	14	1	local_copy,param_slot	stack:3,offset:2,branch:1
+007C9220	0	IMPROVED	16	3	swap	order:1
+007754B0	0	SAME	2	2		order:1
+00579600	0	SAME	5	5		regcopy:1
+00547530	0	IMPROVED	17	4	pad,local_copy,vslot,volatile	regcopy:1
+006B8FB0	0	SAME	2	2		branch:2
+006F91C0	1	SAME	1	1		stack:1
+00547530	1	SAME	4	4		stack:2,regcopy:1,offset:1
+007C9220	1	SAME	3	3		other:1,regcopy:1,call:1

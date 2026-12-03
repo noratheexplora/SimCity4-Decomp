@@ -1,0 +1,10 @@
+# COMDATs of src/game/_unsorted/GM1535_008126D0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0M@LFOKAMOH@PC?5Type?3?5L8?$AA@ .rdata$00ABF5BC
+S ??_C@_03NJAJGAJJ@VMS?$AA@ .rdata$00ABF5C8
+S ??_C@_08OEJIHGLI@MultiNet?$AA@ .rdata$00ABF5CC
+S ??_C@_04LPMMAGEE@UNIX?$AA@ .rdata$00ABF5D8
+S ??_C@_0BE@NEMJJNHD@WINDOWS?5NT?5Type?3?5L8?$AA@ .rdata$00ABF5E0
+S ??_C@_0L@MKBJOBHN@Windows_NT?$AA@ .rdata$00ABF5F4
+R ??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD000U?$_Eq_traits@V?$char_traits@D@_STL@@@0@@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z

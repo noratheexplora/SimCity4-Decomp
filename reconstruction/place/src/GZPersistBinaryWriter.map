@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZPersistBinaryWriter/GZPersistBinaryWriter.cpp placed at their original addresses (tools/check.py)
+S ?back@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAEAAV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@XZ .text$00892041
+S ?_M_decrement@?$_Deque_iterator_base@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@QAEXXZ .text$009730A9
+S ??_7cGZPersistBinaryWriter@@6B@ .rdata$00ADA210
+R ??0cIGZUnknown@@QAE@XZ
+R ??_GcGZPersistBinaryWriter@@UAEPAXI@Z

@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cRZFastCompression3/RZFastCompression3EH.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?CompressData@cRZFastCompression3@@UAE_NPBXIPAEAAI@Z .text$00A6FEE2
+S __ehhandler$?DecompressData@cRZFastCompression3@@UAE_NPBEIPAXAAI@Z .text$00A6FEEC
+S __ehhandler$?GetLengthOfCompressedData@cRZFastCompression3@@UAEIPBE@Z .text$00A6FEF6
+S __ehhandler$?GetLengthOfDecompressedData@cRZFastCompression3@@UAEIPBE@Z .text$00A6FF00
+S .xdata$x .rdata$00B04670
+L .xdata$x
+S .xdata$x .rdata$00B046C0
+L .xdata$x
+S .xdata$x .rdata$00B04710
+L .xdata$x
+S .xdata$x .rdata$00B04760
+L .xdata$x

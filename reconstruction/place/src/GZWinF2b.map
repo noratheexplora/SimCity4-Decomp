@@ -1,0 +1,19 @@
+# COMDATs of src/o1/cGZWinF2/GZWinF2b.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXXZ .text$009D1E2A
+S ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@@Z .text$009D1F03
+K ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@@Z
+S ??0?$_List_base@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE@ABV?$cPoolAllocF@H@1@@Z .text$009D1F2B
+S ??1?$_List_base@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE@XZ .text$009D1F4C
+S ?_M_create_node@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z .text$009D1F8B
+K ?_M_create_node@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+S ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@0@Z .text$009D291C
+K ?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@0@Z
+S ?insert@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z .text$009D2950
+K ?insert@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
+S ?push_back@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXABH@Z .text$009D31A2
+K ?push_back@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXABH@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R __real@4f800000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ?erase@?$vector@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAEPAPAUcItemF2@@PAPAU3@@Z

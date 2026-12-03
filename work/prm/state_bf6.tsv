@@ -1,0 +1,7 @@
+0075FEE0	0	IMPROVED	8	4	swap,inplace_update	order:1
+0041F830	0	IMPROVED	38	10	swap,swap,swap,swap,swap,swap,swap,switch,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,undead,swap,swap,swap,swap	other:6,branch:4,pushpop:4
+00464C20	0	SAME	6	6		stack:3,other:2,branch:1
+007F1320	0	IMPROVED	38	1	swap,ret_type,local_copy	order:1
+0041F830	1	SAME	10	10		branch:6,regcopy:1,call:1,offset:1,stack:1
+0075FEE0	1	IMPROVED	4	3	scope,swap	other:2,branch:1,stack:1
+007F1320	1	SAME	1	1		stack:1

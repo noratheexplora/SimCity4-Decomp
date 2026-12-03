@@ -1,0 +1,10 @@
+# COMDATs of src/game/cGZAlphaBlt/AlphaGS_alphaqi.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZAlphaBlt@@W3AE_NIPAPAX@Z .text$00988C10
+S ??_EcGZAlphaBlt@@W3AEPAXI@Z .text$00988C20
+S ??_GcGZAlphaBlt@@UAEPAXI@Z .text$00988C30
+S ??_7cIGZAlphaBlt@@6B@ .rdata$00ADA668
+S ??_7cGZAlphaBlt@@6B@ .rdata$00ADA6F0
+S ??_7cGZAlphaBlt@@6BcRZUnknown@@@ .rdata$00ADA770
+S ??_7cGZAlphaBlt@@6BcIGZSystemService@@@ .rdata$00ADA788
+R ?AddRef@cGZAlphaBlt@@W3AEIXZ
+R ?Release@cGZAlphaBlt@@W3AEIXZ

@@ -1,0 +1,6 @@
+004B2970	0	IMPROVED	18	1	swap	order:1
+004E3A10	0	IMPROVED	66	4	scope,cmp_const	order:1
+004B28C0	0	IMPROVED	18	1	swap	order:1
+004E3A10	1	SAME	5	5		stack:2,regcopy:1
+004B2970	1	SAME	1	1		stack:1
+004B28C0	1	SAME	1	1		stack:1

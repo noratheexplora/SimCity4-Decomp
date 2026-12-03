@@ -1,0 +1,6 @@
+# COMDATs of src/game/cS3DModelInstanceBasic/GM1524_00801CF0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7C801_00801CF0@@6BVB801_00801CF0@@@ .rdata$00ABD468
+S ??_7C801_00801CF0@@6B0@@ .rdata$00ABD4B4
+S ??_8C801_00801CF0@@7B@ .rdata$00ABD4C8
+R ??_7VB801_00801CF0@@6B@
+R ?a@C801_00801CF0@@$4PPPPPPPM@A@AEXXZ

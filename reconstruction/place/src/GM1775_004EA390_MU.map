@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4AudioAmbienceManager/GM1775_004EA390_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7G14j_I2_004EA390@@6B@ .rdata$00A9368C
+R ??_7G14j_I1_004EA390@@6B@
+R ??_7G14j_I3_004EA390@@6B@
+R ?_M_fill_insert@?$list@JU?$GAl14_004EA390@J@@@_STL@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@_STL@@@2@IABJ@Z
+R ??_7G14j_Mgr_004EA390@@6BG14j_I3_004EA390@@@
+R ??_7G14j_Mgr_004EA390@@6BG14j_I2_004EA390@@@
+R ??_7G14j_Mgr_004EA390@@6BG14j_I1_004EA390@@@
+R ??_7G14j_Mgr_004EA390@@6BG14j_I0_004EA390@@@

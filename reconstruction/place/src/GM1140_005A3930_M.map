@@ -1,0 +1,8 @@
+# COMDATs of src/game/_unsorted/GM1140_005A3930_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04HKCCIOCO@zoom?$AA@ .rdata$00A9F5D8
+S ??_C@_06JJLAMBGK@target?$AA@ .rdata$00AA03D8
+S ??_C@_0DC@HKEMMHBO@argument?5out?5of?5range?3?5expecting@ .rdata$00AA05C0
+S ??_C@_08OHGOKOGA@rotation?$AA@ .rdata$00AA09E8
+S ??_C@_0N@BJMKIFJG@attachRadius?$AA@ .rdata$00AA09F4
+S ??_C@_05FECFKABJ@slave?$AA@ .rdata$00AA0A04
+R ??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4GlyphTextureManager/GM1256_005D8030_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1256_C5D8030@@6B@ .rdata$00AA2A3C
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??_7gm1256_RZS_5D8030@@6B@

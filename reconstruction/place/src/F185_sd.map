@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZPersistResourceManager/F185_sd.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcIGZPersistCacheStrategy@@V?$allocator@PAVcIGZPersistCacheStrategy@@@_STL@@@_STL@@QAEXXZ
+R ?clear@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXXZ

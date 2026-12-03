@@ -1,0 +1,27 @@
+# COMDATs of src/o1/std/GZWinBSTL.cpp placed at their original addresses (tools/check.py)
+S ??4?$list@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$009CB959
+K ??4?$list@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+S ??$fill@PAV?$list@HV?$allocator@H@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@HV?$allocator@H@_STL@@@0@0ABV10@@Z .text$009CB9C1
+K ??$fill@PAV?$list@HV?$allocator@H@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@HV?$allocator@H@_STL@@@0@0ABV10@@Z
+S ??$__uninitialized_fill_n@PAV?$list@HV?$allocator@H@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z .text$009CBA0D
+K ??$__uninitialized_fill_n@PAV?$list@HV?$allocator@H@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+S ??$__copy_backward@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009CBA35
+K ??$__copy_backward@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+S ??$__uninitialized_copy@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z .text$009CBA81
+K ??$__uninitialized_copy@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+S ??$__copy_backward_ptrs@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z .text$009CBAAA
+K ??$__copy_backward_ptrs@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+S ??$uninitialized_fill_n@PAV?$list@HV?$allocator@H@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@IABV10@@Z .text$009CBAC7
+K ??$uninitialized_fill_n@PAV?$list@HV?$allocator@H@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@IABV10@@Z
+S ?_M_fill_insert@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$list@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEXPAV?$list@HV?$allocator@H@_STL@@@2@IABV32@@Z .text$009CBD26
+K ?_M_fill_insert@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$list@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEXPAV?$list@HV?$allocator@H@_STL@@@2@IABV32@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?erase@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@0@Z
+R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
+R ??$insert@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@1@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@1@1@Z
+R ??0?$list@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$__copy@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy_ptrs@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@V?$allocator@V?$list@HV?$allocator@H@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$list@HV?$allocator@H@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z

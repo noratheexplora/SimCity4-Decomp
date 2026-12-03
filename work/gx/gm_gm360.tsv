@@ -1,0 +1,20 @@
+00806990	209	dec/gx_00802C00_nm.c	0.116	0.379	regalloc		src/game/_unsorted/GM342_006B5780_M.cpp
+007ADE50	228	dec/gx_007ABCD0_nm.c	0.280	0.656	regalloc		src/game/_unsorted/GM342_006B5780_M.cpp
+006267D0	135	dec/prmb_006267D0.c	0.118	0.447	regalloc		src/game/_unsorted/GM43_00626750_M.cpp
+007D3B10	171	dec/prmb_007D3B10.cpp	0.304	0.911	regalloc		src/game/_unsorted/GM43_00626750_M.cpp
+008115A0	74	dec/d28_0080EB30_nm.cpp	0.119	0.627	regalloc		src/game/_unsorted/GM125_006A2640_M.cpp
+0048CAE0	86	dec/d26_0048C960_nm.cpp	0.194	0.806	regalloc		src/game/_unsorted/GM125_006A2640_M.cpp
+0053F940	256	dec/prmb_0053F940.cpp	0.119	0.426	regalloc	F0370	src/game/_unsorted/GM198_00802C00_M.cpp
+00639070	252	dec/prmb_00639070.cpp	0.186	0.423	regalloc	F0370	src/game/_unsorted/GM198_00802C00_M.cpp
+005F3EF0	336	dec/vc2_005F3EF0.cpp	0.121	0.473	regalloc	F0269	src/game/std/GM278_00733450_M.cpp
+004477B0	329	dec/prmb_004477B0.c	0.147	0.333	regalloc	F0269	src/game/std/GM278_0076D150_M.cpp
+00521B70	54	dec/gx_005215A0_nm.c	0.122	0.317	regalloc		src/game/_unsorted/GM38_00804DC0_M.cpp
+007C0C40	98	dec/d28_007BE210_nm.cpp	0.205	0.256			src/game/_unsorted/GM38_00804DC0_M.cpp
+00647E40	29	dec/vc4_00647E40.cpp	0.120	0.440	regalloc		src/o1/cGZClipboardManagerClipboard/GZClipboardManager.cpp
+004BC980	48	dec/vc_004BC980.cpp	0.118	0.588	regalloc		src/game/cSC4PedestrianManager/GM93_00544860_M.cpp
+007CF4C0	49	dec/vc4_007CF4C0.cpp	0.111	0.500	regalloc		src/o1/std/PersistBinReader139.cpp
+007C0790	63	dec/vc_007C0790.cpp	0.122	0.317	regalloc		src/game/cSC4CarjackedVehicle/GM76_00524440_M.cpp
+00762ED0	77	dec/vc4_00762ED0.cpp	0.115	0.308	regalloc		src/game/_unsorted/LuaDbg86_l.cpp
+005AFF90	84	dec/d27_5AF940_nm.cpp	0.111	0.683	regalloc	F0404	src/game/std/GM267_006BBC10_M.cpp
+0064F710	89	dec/prmb_0064F710.cpp	0.121	0.226	regalloc		src/game/cSC4ShakeDescription/GM14_007C63A0_M.cpp
+00804150	103	dec/vc_00804150.cpp	0.121	0.363	regalloc		src/game/cSC4DisasterInstanceVolcano/GM112_0057FE50_M.cpp

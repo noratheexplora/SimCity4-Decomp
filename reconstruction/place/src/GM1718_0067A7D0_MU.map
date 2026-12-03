@@ -1,0 +1,7 @@
+# COMDATs of src/game/nSCRes/GM1718_0067A7D0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0CI@OBIFPDCC@Expecting?5at?5least?5?$CFd?5arguments?5@ .rdata$00AAEC50
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z

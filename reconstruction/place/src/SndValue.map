@@ -1,0 +1,43 @@
+# COMDATs of src/o1/cHitTrackPlayer/SndValue.cpp placed at their original addresses (tools/check.py)
+S ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ .text$009378CD
+S ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z .text$009378D3
+S ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z .text$00937EC2
+S ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z .text$00937EF1
+S ?GetType@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ .text$0093AAAF
+S ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEPAVcSndValue@@PAX@Z .text$0093BB22
+S ?GetType@?$tSndValue@_N$0MLKJAIOB@@@UBEIXZ .text$00940BBF
+S ??_G?$tSndValue@I$0OLGBOEPH@@@UAEPAXI@Z .text$00940BC5
+S ?Assign@?$tSndValue@_N$0MLKJAIOB@@@UAE_NABVcSndValue@@@Z .text$00940C15
+S ?CloneInto@?$tSndValue@_N$0MLKJAIOB@@@UBEPAVcSndValue@@PAX@Z .text$00940C44
+S ?GetType@?$tSndValue@H$0MCGEHBC@@@UBEIXZ .text$00940DA2
+S ?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ .text$00940DA8
+S ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ .text$00940DAC
+S ?CloneInto@?$tSndValue@H$0MCGEHBC@@@UBEPAVcSndValue@@PAX@Z .text$00940DE8
+S ??_7cSndValue@@6B@ .rdata$00AD251C
+S ??_7?$tSndValue@I$0OLGBOEPH@@@6B@ .rdata$00AD25FC
+S ??_7?$tSndValue@M$0KLMHIHAI@@@6B@ .rdata$00AD2BA4
+S ??_7?$tSndValue@_N$0MLKJAIOB@@@6B@ .rdata$00AD4444
+S ??_7?$tSndValue@H$0MCGEHBC@@@6B@ .rdata$00AD4468
+R ??_GcSndValue@@UAEPAXI@Z
+R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
+R ?Compare2@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ?CopyFrom@?$tSndValue@M$0KLMHIHAI@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@M$0KLMHIHAI@@@UAE_NABVcSndValue@@@Z
+R ?GetSize@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?Compare@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
+R ?CopyFrom@?$tSndValue@_N$0MLKJAIOB@@@UAE_NPBVcSndValue@@@Z
+R ?GetSize@?$tSndValue@_N$0MLKJAIOB@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@_N$0MLKJAIOB@@@UBEIXZ
+R ?Compare@?$tSndValue@_N$0MLKJAIOB@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@_N$0MLKJAIOB@@@UBEHABVcSndValue@@@Z
+R ?CopyFrom@?$tSndValue@H$0MCGEHBC@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@H$0MCGEHBC@@@UAE_NABVcSndValue@@@Z
+R ?GetSize@?$tSndValue@H$0MCGEHBC@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@H$0MCGEHBC@@@UBEIXZ
+R ?Compare@?$tSndValue@H$0MCGEHBC@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@H$0MCGEHBC@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@M$0KLMHIHAI@@@UAEPAXI@Z
+R ??_G?$tSndValue@_N$0MLKJAIOB@@@UAEPAXI@Z
+R ??_G?$tSndValue@H$0MCGEHBC@@@UAEPAXI@Z

@@ -1,0 +1,375 @@
+//@@block 006CF180
+typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned int uint32_t; typedef int int32_t;
+typedef int code(...); typedef double float10;
+int FUN_006c7280(...);
+void __fastcall FUN_006c7320(int param_1, int _edx, int *param_2);
+void __fastcall FUN_006c77d0(int *param_1, int _edx, int *param_2);
+int  FUN_006c7860(undefined4 param_1, int *param_2);
+undefined4 __fastcall FUN_006c7a70(int param_1, int _edx, undefined4 *param_2, int param_3);
+undefined4 __fastcall FUN_006c7c50(int *param_1, int _edx, undefined4 param_2, int param_3, int param_4, int param_5, int param_6);
+int * __fastcall FUN_006c7e50(int *param_1, int _edx, int *param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8, int param_9, int param_10);
+int FUN_006c8080(...);
+int FUN_006c8650(...);
+int FUN_006c8810(...);
+int FUN_006c8c50(...);
+int FUN_006c8df0(...);
+void __fastcall FUN_006c90a0(int param_1, int _edx, int *param_2);
+void  FUN_006c9a40(int *param_1);
+void __fastcall FUN_006ca8a0(int *param_1, int _edx, int *param_2, int *param_3);
+undefined4 __fastcall FUN_006cae30(int param_1, int _edx, int *param_2, undefined4 param_3);
+int FUN_006cb260(...);
+void  FUN_006cb940(int *param_1);
+void __fastcall FUN_006cbd60(int param_1, int _edx, int param_2);
+void __fastcall FUN_006cbe50(int param_1, int _edx, int param_2);
+int FUN_006cce30(...);
+void __fastcall FUN_006ccef0(int *param_1, int _edx, undefined4 param_2, int *param_3, int param_4, undefined4 param_5);
+void __fastcall FUN_006cd2b0(int *param_1, int _edx, undefined4 param_2, int *param_3);
+int FUN_006cd770(...);
+undefined4  FUN_006cdef0();
+undefined4 __fastcall FUN_006cdf00(int *param_1, int _edx, uint param_2, int *param_3);
+bool __fastcall FUN_006cdf80(int *param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4);
+undefined4  FUN_006cdff0();
+int FUN_006ce000(...);
+int __fastcall FUN_006ce060(int param_1);
+undefined4  FUN_006ce080();
+void __fastcall FUN_006ce090(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
+void __fastcall FUN_006ce0b0(int param_1, int _edx, undefined4 *param_2, undefined4 *param_3);
+void __fastcall FUN_006ce0d0(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
+undefined8 __fastcall FUN_006ce110(int param_1);
+void  FUN_006ce120(int *param_1);
+void  FUN_006ce160(int *param_1);
+void  FUN_006ce1a0(int *param_1);
+void  FUN_006ce1e0(int *param_1);
+bool __fastcall FUN_006ce200(int param_1, int _edx, uint param_2);
+bool __fastcall FUN_006ce220(int param_1, int _edx, uint param_2);
+int FUN_006ce260(...);
+int __fastcall FUN_006ce2c0(int param_1);
+bool __fastcall FUN_006ce400(int param_1, int _edx, int *param_2);
+void __fastcall FUN_006ce610(int *param_1);
+undefined4 __fastcall FUN_006ce640(int *param_1);
+bool  FUN_006ce6a0(int param_1, int param_2);
+int __fastcall FUN_006ce770(int *param_1);
+undefined4  FUN_006cede0(undefined4 param_1, undefined4 param_2, undefined4 param_3);
+undefined4  FUN_006cf030(undefined4 param_1, undefined4 param_2);
+bool __fastcall FUN_006cf080(int param_1, int _edx, int *param_2);
+undefined4 __fastcall FUN_006cf180(int param_1);
+void __fastcall FUN_006cf250(int param_1, int _edx, undefined4 param_2);
+int FUN_006cf270(...);
+int FUN_006cf2f0(...);
+undefined4 __fastcall FUN_006cf330(int param_1);
+void __fastcall FUN_006cf360(int *param_1);
+int FUN_006cf3e0(...);
+int FUN_006cf660(...);
+int * __fastcall FUN_006cf6b0(int param_1, int _edx, int param_2, int param_3, int param_4);
+int * __fastcall FUN_006cf720(int param_1, int _edx, int param_2, int param_3);
+longlong __fastcall FUN_006cf860(int param_1);
+longlong __fastcall FUN_006cf8d0(int param_1);
+int FUN_006cf940(...);
+void __fastcall FUN_006cf9c0(int *param_1);
+undefined4 __fastcall FUN_006cfa50(int *param_1, int _edx, uint param_2, char param_3);
+int FUN_006cfac0(...);
+bool __fastcall FUN_006cfb60(int param_1, int _edx, int *param_2);
+int FUN_006cfca0(...);
+void __fastcall FUN_006cfd30(int *param_1, int _edx, int *param_2);
+void __fastcall FUN_006cfd70(int param_1);
+void __fastcall FUN_006cff00(int param_1, int _edx, undefined4 *param_2);
+int FUN_006cff30(...);
+int FUN_006d0010(...);
+int FUN_006d0100(...);
+int FUN_006d0760(...);
+int FUN_006d0840(...);
+int FUN_006d0930(...);
+int FUN_006d09d0(...);
+int FUN_006d19f0(...);
+int FUN_00411870(...);
+int FUN_00411b00(...);
+int FUN_00411d70(...);
+int FUN_00411f80(...);
+int FUN_0041c000(...);
+int FUN_00420fd0(...);
+int FUN_00421660(...);
+int FUN_00421760(...);
+int FUN_00442e40(...);
+int FUN_0045d650(...);
+int FUN_00473ec0(...);
+int FUN_004a86f0(...);
+int FUN_004b0390(...);
+int FUN_004b2400(...);
+int FUN_004f20c0(...);
+int FUN_005650a0(...);
+int FUN_005ca770(...);
+int FUN_005d99a0(...);
+int FUN_005e55e0(...);
+int FUN_005e5620(...);
+int FUN_005f98c0(...);
+int FUN_005fd990(...);
+int FUN_005ff100(...);
+int FUN_005ff150(...);
+int FUN_0068b960(...);
+int FUN_0068bf50(...);
+int FUN_0068bf80(...);
+int FUN_006c0800(...);
+int FUN_006c6010(...);
+int FUN_006c6080(...);
+int FUN_006c60c0(...);
+int FUN_006c6530(...);
+int FUN_006c6860(...);
+int FUN_006c6a30(...);
+int FUN_006c6a90(...);
+int FUN_006c6d70(...);
+int FUN_006c6e90(...);
+int FUN_006c6ed0(...);
+int FUN_006c6f50(...);
+int FUN_006c6fd0(...);
+int FUN_006c7020(...);
+int FUN_006c7080(...);
+int FUN_006c7100(...);
+int FUN_006c71c0(...);
+int FUN_006c8a20(...);
+int FUN_006c8e10(...);
+int FUN_006c9780(...);
+int FUN_006c98c0(...);
+int FUN_006cd010(...);
+int FUN_006cd3a0(...);
+int FUN_006ce820(...);
+int FUN_006ce920(...);
+int FUN_006cf5c0(...);
+int FUN_006d17b0(...);
+int FUN_006da8d0(...);
+int FUN_006db440(...);
+int FUN_00745980(...);
+int FUN_007d0410(...);
+int FUN_00809580(...);
+int FUN_00829bc0(...);
+int FUN_008793ec(...);
+int FUN_008eba60(...);
+int FUN_0090cf54(...);
+int FUN_0090cf63(...);
+int FUN_0091307c(...);
+int FUN_009136b1(...);
+int FUN_009b2c1c(...);
+int FUN_009eef04(...);
+extern undefined DAT_00000004;
+extern undefined DAT_00b207dc;
+extern undefined DAT_00b20d58;
+extern undefined DAT_00b43c94;
+extern undefined DAT_00b43cec;
+extern undefined DAT_00b43d08;
+extern undefined DAT_00b43d5c;
+extern undefined DAT_00b43d8c;
+extern undefined DAT_00b49ae9;
+extern undefined DAT_00b49aec;
+extern undefined DAT_00b49b08;
+extern undefined PTR_FUN_00ab1b70;
+extern undefined PTR_FUN_00ab1b88;
+extern undefined PTR_FUN_00ab1b98;
+extern undefined PTR_FUN_00ab1d58;
+extern undefined PTR_FUN_00ab1dbc;
+extern undefined PTR_FUN_00ab1dd8;
+extern undefined PTR_FUN_00ab1eb8;
+extern undefined PTR_FUN_00ab1ed0;
+extern undefined PTR_FUN_00ab1ee0;
+extern undefined PTR_PTR_00a80784;
+extern undefined PTR_PTR_00a81174;
+extern undefined PTR_PTR_00ab1cb0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+struct gm1304_J_6CF180 {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+  virtual void v10(); virtual int *Find(int a, int b);
+};
+struct gm1304_I_6CF180 {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+  virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+  virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+  virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+  virtual gm1304_J_6CF180 *Get();
+};
+extern gm1304_I_6CF180 *gm1304_g_b43c94;
+struct gm1304_T_6CF180 { char pad[0x30]; int a, b; int Fn(); };
+#pragma code_seg(".text$006CF180")
+int gm1304_T_6CF180::Fn()
+{
+  gm1304_J_6CF180 *j = gm1304_g_b43c94->Get();
+  if (j) {
+    int *r = j->Find(a, b);
+    if (r)
+      return *r;
+  }
+  return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4UndergroundNetworkTool/GM1256_00657FD0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1256_T_657FD0@@6Bgm1256_P4_657FD0@@@ .rdata$00AAA93C
+S ??_7gm1256_T_657FD0@@6Bgm1256_P0_657FD0@@@ .rdata$00AAA950
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

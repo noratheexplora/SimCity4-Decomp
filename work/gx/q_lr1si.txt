@@ -1,0 +1,10 @@
+dec/lr1_si00_ku.cpp:LR1_SI00_KU.cpp
+dec/lr1_si01_ku.cpp:LR1_SI01_KU.cpp
+dec/lr1_si02_ku.cpp:LR1_SI02_KU.cpp
+dec/lr1_si03_ku.cpp:LR1_SI03_KU.cpp
+dec/lr1_si04_ku.cpp:LR1_SI04_KU.cpp
+dec/lr1_si05_ku.cpp:LR1_SI05_KU.cpp
+dec/lr1_si06_ku.cpp:LR1_SI06_KU.cpp
+dec/lr1_si07_ku.cpp:LR1_SI07_KU.cpp
+dec/lr1_si08_ku.cpp:LR1_SI08_KU.cpp
+dec/lr1_sv00_k.cpp:LR1_SV00_K.cpp

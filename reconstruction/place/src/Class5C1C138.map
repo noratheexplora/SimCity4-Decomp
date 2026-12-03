@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cFreshCellPlayer/Class5C1C138.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BH@HHDGIIFB@0123456789abcdefABCDEF?$AA@ .rdata$00AD27BC
+N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
+N ?FromChar@cRZString@@UAEXPBD@Z ?FromChar@cRZString@@UAEXPBD@Z$F
+N ?Read@cRZFile@@UAE_NPAXI@Z ?Read@cRZFile@@UAE_NPAXI@Z$F
+N ?Length@cRZFile@@UAEHXZ ?Length@cRZFile@@UAEHXZ$F
+N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
+N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

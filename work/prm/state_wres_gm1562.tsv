@@ -1,0 +1,11 @@
+004C1110	0	SAME	63	63		other:25
+007ADC20	0	SAME	34	34		order:1
+006BA840	0	SAME	25	25		other:9,stack:2
+0065EFA0	0	IMPROVED	68	44	pad,pad	other:3,branch:1
+006EB5F0	0	SAME	17	17		stack:1,other:1,float:1
+0075D050	0	SAME	48	48		branch:6,stack:3,other:2,offset:1
+004B3580	0	SAME	18	18		other:5,branch:2,const:1
+0051A530	0	IMPROVED	74	58	ret_type,swap	stack:4,branch:3,offset:1,pushpop:1,other:1
+006BBEF0	0	SAME	79	79		other:6,stack:6,regcopy:4,branch:2,const:2,offset:1
+0051A530	1	SAME	58	58		other:5,stack:3,branch:3,pushpop:2,offset:1
+0065EFA0	1	SAME	43	43		float:4,other:3,branch:1,stack:1

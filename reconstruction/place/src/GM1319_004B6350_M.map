@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1319_004B6350_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$list@UE1319b@@V?$allocator@UE1319b@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UE1319b@@U?$_Nonconst_traits@UE1319b@@@_STL@@@2@U32@0@Z .text$004B6350
+K ?erase@?$list@UE1319b@@V?$allocator@UE1319b@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UE1319b@@U?$_Nonconst_traits@UE1319b@@@_STL@@@2@U32@0@Z
+R ??_7Y1319b@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z

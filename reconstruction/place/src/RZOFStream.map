@@ -1,0 +1,7 @@
+# COMDATs of src/o1/cRZOFStream/RZOFStream.cpp placed at their original addresses (tools/check.py)
+R ?fill@?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@QBEDXZ
+R ?clear@?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@QAEXH@Z
+R ?flush@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEAAV12@XZ
+R ??$_M_init@DV?$char_traits@D@_STL@@@_STL@@YA_NAAV?$basic_ostream@DV?$char_traits@D@_STL@@@0@@Z
+R ??0sentry@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAE@AAV12@@Z
+R ?_M_put_nowiden@?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAEXPBD@Z

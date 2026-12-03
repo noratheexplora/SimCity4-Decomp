@@ -1,0 +1,5 @@
+0082FFD0	0	IMPROVED	291	219	local_copy,volatile,flip_cmp,inplace_update,swap,invert_if,local_copy,param_type,swap,flit,invert_if,swap	stack:35,other:31,float:21,call:12,pushpop:11,branch:8,offset:6,const:3
+0082A2F0	0	IMPROVED	225	25	swap,type_local,swap,inplace_update,local_copy,swap	other:27,stack:5,branch:4,const:4,regcopy:1
+00826EC0	0	MATCH	12	0	local_copy,param_slot_block,ret_type,swap	order:1
+0082A2F0	1	IMPROVED	25	21	swap	other:11,const:4,stack:2
+0082FFD0	1	SAME	219	219		stack:64,other:36,float:34,pushpop:20,offset:20,branch:15,regcopy:6,const:3,call:1

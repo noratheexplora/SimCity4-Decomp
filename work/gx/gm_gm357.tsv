@@ -1,0 +1,20 @@
+0066EB30	205	dec/gx_0066A4E0_nm.c	0.111	0.259	regalloc		src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+00475D20	241	dec/vc_00475D20.cpp	0.160	0.509	regalloc		src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+006A9D70	371	dec/vc4_006A9D70.cpp	0.164	0.282			src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+0080DEB0	266	dec/vc_0080DEB0.cpp	0.257	0.446			src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+007A75D0	325	dec/vc_007A75D0.cpp	0.270	0.278			src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+00696130	264	dec/vc_00696130.cpp	0.337	0.526			src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+005EB970	68	dec/gx_005E9CA0_nm.c	0.116	0.302	regalloc		src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+0063E400	245	dec/gx_0063D3E0_nm.c	0.245	0.585			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+004862F0	244	dec/gx_0047EBB0_nm.c	0.311	0.568			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+0062C2F0	175	dec/gx_00628390_nm.c	0.333	0.648			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+005BB810	313	dec/vc4_005BB810.cpp	0.337	0.687			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+0082A1C0	238	dec/gx_008271C0_nm.c	0.462	0.723			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+005D3800	200	dec/vc4_005D3800.cpp	0.119	0.608	regalloc		src/game/cSC4Advisor/SC4Advisor.cpp
+00734680	315	dec/vc_00734680.cpp	0.148	0.559	regalloc		src/game/cSC4Advisor/SC4Advisor.cpp
+008104F0	136	dec/vc_008104F0.cpp	0.149	0.275			src/game/cSC4Advisor/SC4Advisor.cpp
+0040E180	223	dec/vc_0040E180.cpp	0.506	0.440			src/game/cSC4Advisor/SC4Advisor.cpp
+006F88B0	184	dec/vc_006F88B0.cpp	0.123	0.565	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+00650630	289	dec/vc2_00650630.cpp	0.148	0.284	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+00439E50	173	dec/vc_00439E50.cpp	0.170	0.277	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+00635FA0	83	dec/gxr2_00628BD0_nm.c	0.662	0.809			src/game/cSC424HourClock/SC424HourClock.cpp

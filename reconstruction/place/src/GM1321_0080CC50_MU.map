@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4OrdinanceSimple/GM1321_0080CC50_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7U331_0080CC50@@6B@ .rdata$00ABE900
+R ??_7X331_0080CC50@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??_7C331_0080CC50@@6BJ331b_0080CC50@@@
+R ??_7C331_0080CC50@@6BJ331a_0080CC50@@@
+R ??_7C331_0080CC50@@6BX331_0080CC50@@@
+R ??_7C331_0080CC50@@6BU331_0080CC50@@@

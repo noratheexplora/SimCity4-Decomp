@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4ViewInputControlZone/GM1743_004DAE80_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1224_Zone_004DAE80@@6Bgm1224_MT_004DAE80@@@ .rdata$00A92C94
+S ??_7gm1224_Zone_004DAE80@@6Bgm1224_VIC_004DAE80@@@ .rdata$00A92CA8
+R ??_7gm1224_MT_004DAE80@@6B@
+R ?_M_erase@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@AAEXPAU?$_Rb_tree_node@H@2@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?clear@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAEXXZ
+R ??0?$_Rb_tree_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??_7gm1224_RZS_004DAE80@@6B@

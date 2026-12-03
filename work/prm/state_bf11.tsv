@@ -1,0 +1,20 @@
+00793ED0	0	IMPROVED	12	4	swap,qi_tail,swap,swap	order:1
+0068BE10	0	IMPROVED	10	5	swap	const:3,other:2,branch:2,pushpop:1
+0070FD90	0	IMPROVED	8	3	local_copy	branch:2,offset:1,pushpop:1,other:1,const:1
+006F9340	0	SAME	4	4		float:4
+00697FE0	0	SAME	2	2		branch:2
+00797BC0	0	IMPROVED	12	6	swap	order:1
+00483A20	0	IMPROVED	26	13	local_copy,local_copy,swap,split_cond,swap,scope,swap	order:1
+00602540	0	IMPROVED	9	2	swap,undead	other:4,branch:2,offset:1,const:1,pushpop:1
+005E96E0	0	IMPROVED	2	1	split_var	order:1
+00676110	0	SAME	2	2		branch:2
+004A2F80	0	SAME	2	2		branch:2
+00741890	0	SAME	8	8		const:4,other:2
+0042F8E0	0	MATCH	10	0	local_copy,neg_else,flip_cmp,member_reread2	regcopy:1,other:1
+0068BE10	1	SAME	5	5		const:2,other:1
+00797BC0	1	SAME	6	6		other:3,stack:1,call:1,const:1
+0070FD90	1	SAME	3	3		const:1,offset:1,other:1
+00793ED0	1	SAME	4	4		branch:3,stack:1
+00483A20	1	SAME	13	13		offset:1
+00602540	1	SAME	2	2		other:1,const:1
+005E96E0	1	SAME	1	1		stack:1

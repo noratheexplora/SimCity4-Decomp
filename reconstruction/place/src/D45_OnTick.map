@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZFramework/D45_OnTick.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAPAVcIGZSystemService@@IPAV1@@_STL@@YAPAPAVcIGZSystemService@@PAPAV1@IABQAV1@@Z
+R ??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PAPAVcIGZSystemService@@PAV1@V?$allocator@PAVcIGZSystemService@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZSystemService@@@1@PAPAVcIGZSystemService@@@Z
+R ??_G?$cRZAutoRefCount@VcIGZSystemService@@@@QAEPAXI@Z
+R ??0?$_Vector_base@PAVcIGZSystemService@@V?$allocator@PAVcIGZSystemService@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZSystemService@@@1@@Z
+R ??0?$vector@PAVcIGZSystemService@@V?$allocator@PAVcIGZSystemService@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZSystemService@@@1@@Z
+R ?erase@?$vector@PAVcIGZSystemService@@V?$allocator@PAVcIGZSystemService@@@_STL@@@_STL@@QAEPAPAVcIGZSystemService@@PAPAV3@0@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$vector@PAVcIGZSystemService@@V?$allocator@PAVcIGZSystemService@@@_STL@@@_STL@@QAEXABQAVcIGZSystemService@@@Z

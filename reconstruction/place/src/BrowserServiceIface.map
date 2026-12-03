@@ -1,0 +1,18 @@
+# COMDATs of src/o1/cGZWWWSystem/BrowserServiceIface.cpp placed at their original addresses (tools/check.py)
+S ??0?$_List_base@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE@ABV?$allocator@UsElem@@@1@@Z .text$008F6D78
+S ?erase@?$list@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsElem@@U?$_Nonconst_traits@UsElem@@@_STL@@@2@U32@@Z .text$008F7451
+S ?clear@?$_List_base@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAEXXZ .text$008F747B
+S ??1?$_List_base@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE@XZ .text$008F7FBA
+S ?_M_create_node@?$list@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@IAEPAU?$_List_node@UsElem@@@2@ABUsElem@@@Z .text$008F7FD1
+S ?insert@?$list@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsElem@@U?$_Nonconst_traits@UsElem@@@_STL@@@2@U32@ABUsElem@@@Z .text$008F86CD
+S ?push_back@?$list@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAEXABUsElem@@@Z .text$008F8A7A
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?erase@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcHtmlCell@@U?$_Nonconst_traits@PAVcHtmlCell@@@_STL@@@2@U32@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?clear@?$_List_base@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@_STL@@@_STL@@QAEXXZ
+R ??$find@U?$_List_iterator@PAVcIGZWin@@U?$_Nonconst_traits@PAVcIGZWin@@@_STL@@@_STL@@PAVcIGZWin@@@_STL@@YA?AU?$_List_iterator@PAVcIGZWin@@U?$_Nonconst_traits@PAVcIGZWin@@@_STL@@@0@U10@0ABQAVcIGZWin@@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

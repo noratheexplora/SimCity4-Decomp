@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ViewInputControlTorch/GM1287_005805C0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7S324f@@6BB324@@@ .rdata$00A9EB30
+S ??_7S324f@@6BcSC4ViewInputControl324@@@ .rdata$00A9EB40
+R ??_7B324@@6B@

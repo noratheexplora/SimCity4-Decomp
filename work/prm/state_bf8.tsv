@@ -1,0 +1,5 @@
+0048CC90	0	MATCH	4	0	inline_local_n	offset:1,other:1
+0066B440	0	MATCH	2	0	ptr_store	order:1
+005FC9B0	0	IMPROVED	17	1	local_copy,param_slot,dup_tail	regcopy:1
+0049C9B0	0	SAME	4	4		stack:2,float:2
+005FC9B0	1	SAME	1	1		stack:1

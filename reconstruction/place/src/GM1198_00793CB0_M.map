@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4WinAdviceList/GM1198_00793CB0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7I_793@@6B@ .rdata$00AB5620
+S ??_7W_793@@6BI_793@@@ .rdata$00AB5880
+S ??_7W_793@@6BcGZWin_793@@@ .rdata$00AB58B0

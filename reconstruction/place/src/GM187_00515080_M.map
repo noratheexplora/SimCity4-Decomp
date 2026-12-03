@@ -1,0 +1,3 @@
+# COMDATs of src/game/tControllerTime/GM187_00515080_M.cpp placed at their original addresses (tools/check.py)
+S __real@41c00000 .rdata$00A93624
+R __real@00000000

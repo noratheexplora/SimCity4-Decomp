@@ -1,0 +1,36 @@
+# COMDATs of src/o1/cKeyedTrack/F188_pm114.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cKeyedTrack@@W3AE_NIPAPAX@Z .text$009403B7
+S ?AddRef@cKeyedTrack@@W3AEIXZ .text$009403BF
+S ?Release@cKeyedTrack@@W3AEIXZ .text$009403C7
+S ?QueryInterface@cKeyedTrack@@W7AE_NIPAPAX@Z .text$009403CF
+S ?AddRef@cKeyedTrack@@W7AEIXZ .text$009403D7
+S ?Release@cKeyedTrack@@W7AEIXZ .text$009403DF
+S ?QueryInterface@cKeyedTrack@@WM@AE_NIPAPAX@Z .text$009403E7
+S ?AddRef@cKeyedTrack@@WM@AEIXZ .text$009403EF
+S ?Release@cKeyedTrack@@WM@AEIXZ .text$009403F7
+S ?QueryInterface@cKeyedTrack@@WBA@AE_NIPAPAX@Z .text$009403FF
+S ?AddRef@cKeyedTrack@@WBA@AEIXZ .text$00940407
+S ?Release@cKeyedTrack@@WBA@AEIXZ .text$0094040F
+S ?QueryInterface@cKeyedTrack@@WBE@AE_NIPAPAX@Z .text$00940417
+S ?AddRef@cKeyedTrack@@WBE@AEIXZ .text$0094041F
+S ?Release@cKeyedTrack@@WBE@AEIXZ .text$00940427
+S ?QueryInterface@cKeyedTrack@@WBI@AE_NIPAPAX@Z .text$0094042F
+S ?AddRef@cKeyedTrack@@WBI@AEIXZ .text$00940437
+S ?Release@cKeyedTrack@@WBI@AEIXZ .text$0094043F
+S ?QueryInterface@cKeyedTrack@@WBM@AE_NIPAPAX@Z .text$00940447
+S ?AddRef@cKeyedTrack@@WBM@AEIXZ .text$0094044F
+S ?Release@cKeyedTrack@@WBM@AEIXZ .text$00940457
+S ?QueryInterface@cKeyedTrack@@WBAE@AE_NIPAPAX@Z .text$0094045F
+S ?AddRef@cKeyedTrack@@WBAE@AEIXZ .text$0094046A
+S ?Release@cKeyedTrack@@WBAE@AEIXZ .text$00940475
+S ??_7cKeyedTrack@@6BcIE9D00A9A@@@ .rdata$00AD4110
+S ??_7cKeyedTrack@@6BcIDD583E2D@@@ .rdata$00AD4128
+S ??_7cKeyedTrack@@6BcI5B34F0AF@@@ .rdata$00AD4148
+S ??_7cKeyedTrack@@6BcIAA11A64F@@@ .rdata$00AD4158
+S ??_7cKeyedTrack@@6BcI206077D2@@@ .rdata$00AD4168
+S ??_7cKeyedTrack@@6BcI306077D2@@@ .rdata$00AD4200
+S ??_7cKeyedTrack@@6BcIPropertyStore@@@ .rdata$00AD4244
+S ??_7cKeyedTrack@@6BcITrack@@@ .rdata$00AD4268
+S ??_7cKeyedTrack@@6B@ .rdata$00AD42FC
+R ??_7cIKeyed2@@6B@
+R ??_GcKeyedTrack@@UAEPAXI@Z

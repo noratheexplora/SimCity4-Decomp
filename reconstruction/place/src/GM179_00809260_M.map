@@ -1,0 +1,3 @@
+# COMDATs of src/game/cS3DTextureBindingFactory/GM179_00809260_M.cpp placed at their original addresses (tools/check.py)
+S __real@35800000 .rdata$00ABD7FC
+R __real@4f800000

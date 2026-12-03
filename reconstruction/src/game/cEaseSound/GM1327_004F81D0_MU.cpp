@@ -1,0 +1,24 @@
+//@@block 004F81D0
+extern int DAT_00b21af0_004F81D0;
+struct G153_004F81D0_004F81D0 {
+    struct Z4_004F81D0 { int a, b, c, d; Z4_004F81D0() : a(0), b(0), c(0), d(0) {} };
+    int f0_004F81D0, f4_004F81D0, f8_004F81D0, fc_004F81D0, f10, f14; Z4_004F81D0 f18; int f28, f2c, f30, f34;
+    char f38;
+    G153_004F81D0_004F81D0();
+};
+#pragma code_seg(".text$004F81D0")
+G153_004F81D0_004F81D0::G153_004F81D0_004F81D0()
+    : f0_004F81D0(DAT_00b21af0_004F81D0), f4_004F81D0(DAT_00b21af0_004F81D0), f8_004F81D0(DAT_00b21af0_004F81D0), fc_004F81D0(DAT_00b21af0_004F81D0), f10(DAT_00b21af0_004F81D0), f14(DAT_00b21af0_004F81D0)
+{
+    f28 = DAT_00b21af0_004F81D0;
+    f2c = DAT_00b21af0_004F81D0;
+    f30 = DAT_00b21af0_004F81D0;
+    f34 = 0;
+    f38 = 0;
+}
+#pragma code_seg()
+
+
+
+
+

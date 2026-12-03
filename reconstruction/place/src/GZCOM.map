@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cGZCOM/GZCOM.cpp placed at their original addresses (tools/check.py)
+S ??1cRZString@@UAE@XZ .text$00414250
+S ??_GcGZCOMLibrary@@UAEPAXI@Z .text$0087BA2E
+S ?insert@?$set@VcGZCOMLibrary@@U?$less@VcGZCOMLibrary@@@_STL@@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@VcGZCOMLibrary@@U?$_Const_traits@VcGZCOMLibrary@@@_STL@@@_STL@@_N@2@ABVcGZCOMLibrary@@@Z .text$0087C05E
+S ?erase@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@2@@Z .text$00927CF8
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_7cGZCOMLibrary@@6B@ .rdata$00AC33A0
+R ??$_Construct@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@0@ABU10@@Z
+R ?_M_find@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@ABI@Z
+R ?_M_find@?$_Rb_tree@VcGZCOMLibrary@@V1@U?$_Identity@VcGZCOMLibrary@@@_STL@@U?$less@VcGZCOMLibrary@@@3@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@ABEPAU?$_Rb_tree_node@VcGZCOMLibrary@@@2@ABVcGZCOMLibrary@@@Z
+R ??_GcRZString@@UAEPAXI@Z
+R ??1cGZCOMLibrary@@UAE@XZ
+R ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@2@@Z
+R ?insert_unique@?$_Rb_tree@VcGZCOMLibrary@@V1@U?$_Identity@VcGZCOMLibrary@@@_STL@@U?$less@VcGZCOMLibrary@@@3@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@VcGZCOMLibrary@@U?$_Nonconst_traits@VcGZCOMLibrary@@@_STL@@@_STL@@_N@2@ABVcGZCOMLibrary@@@Z

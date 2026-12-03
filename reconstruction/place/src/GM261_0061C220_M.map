@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM261_0061C220_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@US76_91_0061C220@@V?$allocator@US76_91_0061C220@@@_STL@@@_STL@@IAEXPAUS76_91_0061C220@@ABU3@ABU__false_type@2@I_N@Z .text$0061C220
+K ?_M_insert_overflow@?$vector@US76_91_0061C220@@V?$allocator@US76_91_0061C220@@@_STL@@@_STL@@IAEXPAUS76_91_0061C220@@ABU3@ABU__false_type@2@I_N@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PAUS76_91_0061C220@@PAU1@@_STL@@YAPAUS76_91_0061C220@@PAU1@00ABU__false_type@0@@Z

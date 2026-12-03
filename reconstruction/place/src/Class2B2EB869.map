@@ -1,0 +1,23 @@
+# COMDATs of src/o1/cClass2B2E/Class2B2EB869.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cClass2B2E@@W3AE_NIPAPAX@Z .text$009359B5
+S ?Release@cClass2B2E@@W3AEIXZ .text$009359C5
+S ?QueryInterface@cClass2B2E@@W7AE_NIPAPAX@Z .text$009359CD
+S ?AddRef@cClass2B2E@@W7AEIXZ .text$009359D5
+S ?Release@cClass2B2E@@W7AEIXZ .text$009359DD
+S ??_GcClassSib@@UAEPAXI@Z .text$00935B45
+S ??_GcClass2B2E@@UAEPAXI@Z .text$00935D31
+S ??_7cIFace1@@6B@ .rdata$00AD222C
+S ??_7cIFace2@@6B@ .rdata$00AD223C
+S ??_7cClassSib@@6BcIFace2@@@ .rdata$00AD224C
+S ??_7cClassSib@@6BcIFace1@@@ .rdata$00AD225C
+S ??_7cClassSib@@6BcIPrim5@@@ .rdata$00AD226C
+S ??_7cClass2B2E@@6BcIFace2@@@ .rdata$00AD2280
+S ??_7cClass2B2E@@6BcIFace1@@@ .rdata$00AD2290
+S ??_7cClass2B2E@@6BcIPrim5@@@ .rdata$00AD22A0
+R ?AddRef@cClass2B2E@@W3AEIXZ
+R ?QueryInterface@cClassSib@@W3AE_NIPAPAX@Z
+R ?AddRef@cClassSib@@W3AEIXZ
+R ?Release@cClassSib@@W3AEIXZ
+R ?QueryInterface@cClassSib@@W7AE_NIPAPAX@Z
+R ?AddRef@cClassSib@@W7AEIXZ
+R ?Release@cClassSib@@W7AEIXZ

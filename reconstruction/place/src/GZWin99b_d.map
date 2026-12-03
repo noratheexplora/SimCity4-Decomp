@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cGZWinIMEServer/GZWin99b_d.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ?_M_throw_length_error@?$_String_base@GV?$allocator@G@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy_ptrs@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ??$__copy_aux@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ??0?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@@Z
+R ??$__uninitialized_copy@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@XZ
+R ??$uninitialized_copy@PAGPAG@_STL@@YAPAGPAG00@Z
+R ?reserve@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEXI@Z
+R ?push_back@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEXG@Z
+R ??$_Destroy@PAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@@_STL@@YAXPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@0@0@Z

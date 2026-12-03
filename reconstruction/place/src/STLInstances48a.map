@@ -1,0 +1,10 @@
+# COMDATs of src/o1/std/STLInstances48a.cpp placed at their original addresses (tools/check.py)
+S ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z .text$00937B78
+K ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+S ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@QAEXXZ .text$00937D09
+K ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@QAEXXZ
+S ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@QAE@XZ .text$00937E67
+K ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@QAE@XZ
+R ?allocate@?$allocator@U?$_Rb_tree_node@I@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@I@2@IPBX@Z
+R ??$__distance@U?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@0@0ABUinput_iterator_tag@0@@Z
+R ??0?$_Rb_tree_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z

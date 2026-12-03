@@ -1,0 +1,1296 @@
+VA	file	orig_bytes	our_bytes	status	note
+0088D8F0	dec/d1_pixproc_nm.cpp	217	197	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088D9D0	dec/d1_pixproc_nm.cpp	200	184	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088DAE0	dec/d1_pixproc_nm.cpp	239	212	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E0B0	dec/d1_pixproc_nm.cpp	197	190	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E250	dec/d1_pixproc_nm.cpp	239	216	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E340	dec/d1_pixproc_nm.cpp	224	191	ROUGH	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E420	dec/d1_pixproc_nm.cpp	204	203	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E5C0	dec/d1_pixproc_nm.cpp	199	178	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E690	dec/d1_pixproc_nm.cpp	215	195	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E770	dec/d1_pixproc_nm.cpp	199	194	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E840	dec/d1_pixproc_nm.cpp	185	185	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E900	dec/d1_pixproc_nm.cpp	239	216	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088E9F0	dec/d1_pixproc_nm.cpp	224	191	ROUGH	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088ECB0	dec/d1_pixproc_nm.cpp	218	218	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+0088F040	dec/d1_pixproc_nm.cpp	231	228	NEAR	pixel converter, loop scaffold shared by macro; alignment nops/regs differ
+00885A00	dec/d1_dx7_draw_nm.cpp	972	1072	NEAR	DrawElements: per-case shared tails; ptr kept in own slot instead of count's param slot
+0088F8D0	-	1264	0	SKIP	FillFormats: heavy inlined STL vector insert/sort
+0087B9A1	dec/d1_gzcom_nm.cpp	113	117	NEAR	placement-new null check and member init order differ
+0087B881	dec/d1_gzcom_nm.cpp	59	55	NEAR	vptr store / member dtor order
+0087957A	dec/d1_fwrun.cpp	67	67	MATCH	cGZFramework::sRun
+0087C870	dec/d1_gl_nm.cpp	433	425	NEAR	GL LoadTextureLevel; reg alloc only
+0087CFC0	dec/d1_gl_nm.cpp	150	153	NEAR	TexStageCoord: import ptr CSE and test order
+0087DAB0	dec/d1_gl_nm.cpp	70	62	NEAR	GetViewport: rect held in ebx in original
+0087DCA0	dec/d1_gl_nm.cpp	468	448	NEAR	SwapVertexColors(count,type,idx): std::sort/unique inline instead of out-of-line 0x47EB60/0x87DB80
+0089C267	dec/d1_t2k1_nm.cpp	768	796	NEAR	sfnt name-string lookup
+0089AFD4	dec/d1_t2k2_nm.cpp	250	240	NEAR	cmap fmt4 lookup; regs/block order
+0089B0CE	dec/d1_t2k2_nm.cpp	95	84	NEAR	cmap fmt6 lookup
+0089CBC4	dec/d1_t2k2_nm.cpp	268	249	NEAR	cmap fmt2 lookup
+0089CCD0	dec/d1_t2k2_nm.cpp	123	106	NEAR	cmap dispatcher
+0089CD4B	dec/d1_t2k2_nm.cpp	595	591	NEAR	New_cmap, only reg alloc differs (50 diff lines)
+0089D56A	dec/d1_t2k2_nm.cpp	111	111	MATCH	sfnt_LoadCmap matches only together with static New_cmap in same file (not separable)
+0089C590	dec/d1_t2k3_nm.cpp	604	620	NEAR	sfnt glyph loader; 89B853 callee has eax/ecx args in orig
+0089A594	dec/d1_t2kmem.cpp	158	158	MATCH	tsi_NewMemhandler
+0089A92B	dec/d1_t2k4_nm.cpp	58	58	NEAR	PRIVATE_Refill; reg choice edx/ecx
+0089AA77	dec/d1_t2k4_nm.cpp	201	199	NEAR	ReadSegment; edi count reload
+0089AF4E	dec/d1_t2k4_nm.cpp	134	128	NEAR	SetScaleRec; initial loop test hoisting
+0089D662	dec/d1_t2k5_nm.cpp	559	555	NEAR	New_sfntClass; 100 diff lines (store order)
+0089D610	dec/d1_t2kdigit.cpp	82	82	MATCH	sfnt_IsDigitGlyph
+0089DA33	dec/d1_t2k6_nm.cpp	185	189	NEAR	ScaleShortArray (eax record arg in orig)
+0089DBEB	dec/d1_t2k6_nm.cpp	175	166	NEAR	TransformRect (esi/edi reg args in orig)
+0089F538	dec/d1_t2k6_nm.cpp	139	122	NEAR	T2K_HasChar
+0089F6B3	dec/d1_t2k6_nm.cpp	64	68	NEAR	ParseInt (ecx arg in orig)
+0089F6F3	dec/d1_t2k6_nm.cpp	211	212	NEAR	ParseFixed (eax arg in orig)
+00890B8D	dec/d1_fs1_nm.cpp	429	431	NEAR	cGZFileSystem::PlugInDirectory; ebx zero-reg and lea order
+00890FC4	-	1369	0	SKIP	ValidateCDPath: long string/CD-search logic, not attempted
+008993BB	dec/d1_gamma.cpp	344	344	MATCH	cLayout1AA4::Update gamma/contrast table (stand-in members, inline EraseAll trick)
+008982E1	dec/d1_font.cpp	107	107	MATCH	cFontX::Close (stand-in class, raw vtable padding)
+00898C6B	dec/d1_font.cpp	110	110	MATCH	cFontX::ReadAll
+00899CA7	dec/d1_font.cpp	131	131	MATCH	cFontX::CanDraw
+0089632D	dec/d1_font_nm.cpp	156	168	NEAR	GrowMatrix loop shape
+00899D2A	dec/d1_font_nm.cpp	87	91	NEAR	DrawText ebx zero-reg
+00899F71	dec/d1_font_nm.cpp	131	124	NEAR	TextWidth; NextCharLenA has an extra ecx arg, loop inversion
+00899FF4	dec/d1_font_nm.cpp	165	174	NEAR	Layout2 trim loop
+008962D7	dec/d1_font_nm.cpp	86	95	NEAR	MakeBorderMask; esi/ebx reg args in orig
+0089854E	dec/d1_font2_nm.cpp	273	273	NEAR	cFontX::SetScale; check.py reports only 2 trailing orig lines (likely identical, size artifact)
+00897722	dec/d1_ctor08.cpp	38	38	MATCH	cClass08CDA30B ctor (base class zeroing f4, vtable placed at 0xAC55B4)
+00897AB1	dec/d1_font2_nm.cpp	299	299	NEAR	cFontX::SetSize; same trailing-chunk artifact as SetScale (probably exact)
+008806C0	dec/d1_qi_nm.cpp	67	53	ROUGH	QI of class with +0x40 interface; orig duplicates AddRef tail and loads iid before out
+008754C7	-	614	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00877177	-	1038	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00877AD4	-	650	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00877D7A	-	711	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00878041	-	257	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00878E5D	-	810	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0087FA00	-	451	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0087FC90	-	856	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00880F50	-	784	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00881260	-	1004	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00881650	-	787	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00883950	-	1377	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00884BA0	-	833	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00887A10	dec/d1_dx7_cd_nm.cpp	621	617	NEAR	DX7 CreateDevice, mini model; only reg allocation (esi/edi/ebp) and viewport store order differ
+00888820	-	524	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00888A30	-	990	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00889450	-	344	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00889E00	-	556	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0088E4F0	dec/d1_pixproc_nm.cpp	205	219	NEAR	pixel converter, same scaffold; alignment nops/regs differ
+0088ED90	dec/d1_pixproc_nm.cpp	236	222	NEAR	pixel converter, same scaffold; alignment nops/regs differ
+0088EE80	dec/d1_pixproc_nm.cpp	216	202	NEAR	pixel converter, same scaffold; alignment nops/regs differ
+0088F130	-	214	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0088FDC0	-	287	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0088FF4E	-	563	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089231F	-	885	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00892EA0	-	364	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00893021	-	53	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00894060	-	45	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+008940A7	-	38	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00894864	-	470	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00894ADF	-	744	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00895564	-	626	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+008957D6	-	391	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00895A1C	-	947	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089645A	-	446	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00896A2D	-	255	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00897748	-	724	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089801E	-	668	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089838C	-	450	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089883F	-	178	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089893F	-	166	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00898A5A	-	529	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00898CD9	-	473	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00898EB2	-	270	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00898FDC	-	991	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089955C	-	265	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00899665	-	802	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00899AAB	-	287	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00899BCA	-	221	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+00899D81	-	496	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089A099	-	706	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089A35B	-	541	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089B853	-	2476	0	SKIP	not attempted: giant (>2 KB)
+0089DC9A	-	1371	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089EFD1	-	618	0	SKIP	not attempted: unknown class/helpers or heavy inlined STL/asm
+0089D891	dec/d1_t2k7_nm.cpp	75	82	NEAR	New_BitSet; reg args (eax/edi) in orig
+0089D9D9	dec/d1_t2k7_nm.cpp	90	96	NEAR	T2K_UpdateRes; esi reg arg in orig
+0089DAEC	dec/d1_t2k7_nm.cpp	95	102	NEAR	T2K_SetMatrix; eax/ecx reg args in orig
+00917D1A	d5_a_nm.cpp	354	359	NEAR	locals/regs slightly differ
+0091977C	d5_a_nm.cpp	375	398	NEAR	ebx npos/loop reg
+0091B738	d5_b_nm.cpp	655	667	NEAR	mkdir tree; list/string temps
+0091BD88	d5_b_nm.cpp	523	517	NEAR	cDirIt::Enumerate
+0091BF93	d5_b_nm.cpp	721	701	NEAR	remove dir tree
+0091D168		1972		SKIP	1972 B cRZIniFile::SetString: STL map insert/erase heavy, not started
+0091DB73		480		SKIP	cRZIniFile::Load: decoded, needs map equal_range/insert instances; not written
+009209A5	d5_thrpair.cpp	119	119	MATCH	SetThreadName
+00921621		423		SKIP	ini key lookup with vector scans and vcalls; not written
+00921D27	d5_thrpair.cpp	34	34	MATCH	pair ctor
+00921F7A	d5_thrpair.cpp	33	33	MATCH	create_node
+009220E2		74		SKIP	STL map find-or-insert internals (register-arg _M_insert), STL
+009225EE		65		SKIP	not attempted (time)
+0092281D		78		SKIP	STL wstring::erase instance
+009231EA		52		SKIP	STL wstring fill ctor instance
+00923444		215		SKIP	cWin::GetText clipboard text (EH + register-arg helpers + code pages); 0x923537/9235D0/923661 are parts of it
+00923537		153		SKIP	part of GetText 0x923444
+009235D0		117		SKIP	part of GetText 0x923444
+00923661		255		SKIP	part of GetText 0x923444
+00923D58		149		SKIP	not attempted (time)
+00927E28	d5_s_nm.cpp	86	84	NEAR	list erase-all + set walk; reg swap
+00928699		1125		SKIP	MakeDateString 1125 B: format switch with ~20 literals; not written
+00928C55		904		SKIP	MakeFormattedMoneyString 904 B; not written
+0092901A	d5_d_nm.cpp	863	885	NEAR	MakeMoneyString
+00929379	d5_d_nm.cpp	656	626	NEAR	MakeNumberString
+00929AD5		189		SKIP	vcall chain on unknown classes (decoded roughly); not written
+0092A337		319		SKIP	STL _Rb_tree insert_unique instance
+0092A5ED	d5_holder.cpp	215	215	MATCH	MatchText (also in d5_q_nm.cpp)
+0092AB69		99		SKIP	STL map operator[] instance
+0092AC06		51		SKIP	STL vector copy ctor
+0092ADE0		33		SKIP	STL create_node
+0092AF7C	d5_q_nm.cpp	89	89	NEAR	store/lea scheduling
+0092B60B		34		SKIP	STLport basic_ios dtor (iostream; not allowed)
+0092B9C3		43		SKIP	ostream wrapper dtor (iostream)
+0092BCB9		34		SKIP	null ostream dtor
+0092BDD2		160		SKIP	basic_filebuf ctor (iostream)
+0092CC14		145		SKIP	basic_ios init (iostream)
+0092CCA5		97		SKIP	basic_ios init (iostream)
+0092CD06		69		SKIP	ofstream ctor (iostream)
+0092CD4B		65		SKIP	ifstream ctor (iostream)
+0092CE49		50		SKIP	ofstream dtor thunk (iostream)
+0092DA97		51		SKIP	STL deque pop_front_aux instance
+0092E216		102		SKIP	STL deque push_back_aux instance
+0092E298	d5_qm.cpp	51	51	MATCH	cQM158 dtor (in _nm file with its ctor)
+0092E4D0		136		SKIP	part of other function (not extractable)
+0092E714	d5_i_nm.cpp	73	73	NEAR	vptr store/p20 order
+0092FEF3		116		SKIP	EH funclet tail of cGZMessageServer dtor, not standalone
+009313B0		1083		SKIP	/O2 span rasterizer, 1083 B fixed point; not started
+009317F0		1267		SKIP	/O2 span rasterizer 1267 B; not started
+00931CF0		509		SKIP	/O2 pixel buffer blit with by-value 8-byte structs; read, not written
+00932450		538		SKIP	/O2 span code; not started
+00932700		477		SKIP	/O2 FillPolygon; not started
+00933BA6	d5_propdesc.cpp	81	81	MATCH	F99Fmt (in _nm file with others; see d5_e_nm)
+009342C9		682		SKIP	not started
+009358EC	d5_p_nm.cpp	101	101	NEAR	vptr store scheduling
+00936135	d5_predir.cpp	65	65	MATCH	PreAppShutdown (also in d5_r_nm.cpp)
+00936176	d5_clone.cpp	37	37	MATCH	cFwPtr Init
+0093657D	d5_r_nm.cpp	394	396	NEAR	LoadResourceSpec
+00937159	d5_g_nm.cpp	637	616	NEAR	SndConfig slot4 map loops
+0093756A	d5_g_nm.cpp	581	576	NEAR	SndConfig load
+009382B5		319		SKIP	STL map<int,int> insert_unique instance
+0093880A	d5_k_nm.cpp	405	353	ROUGH	frame/param-slot reuse; ref in arg slot
+00938D8E	d5_l_nm.cpp	312	316	NEAR	TRAX/ENTP chunk parse
+009392C7	d5_o_nm.cpp	63	63	NEAR	Next: al/ecx register assignment
+009393D4		93		SKIP	COM director factory dispatch; not written
+00939431		158		SKIP	vector/map copy helper; not written
+00939623	d5_propdesc.cpp	72	72	MATCH	ctor
+0093966B		37		SKIP	deleting dtor of prop desc base; not written
+00939690	d5_propdesc.cpp	72	72	MATCH	ctor
+009396D8	d5_propdesc.cpp	55	55	MATCH	prop map ctor
+00939750	d5_e_nm.cpp	66	66	NEAR	store order of vptrs/zero
+00939796		52		SKIP	not attempted (time)
+009397F8	d5_i_nm.cpp	401	404	NEAR	cSndMgr dtor
+009399CB		688		SKIP	not attempted (time)
+00939D62	d5_clone.cpp	63	63	MATCH	clone
+00939EA4	d5_i_nm.cpp	253	253	NEAR	one lea scheduled differently
+00939FBD	d5_clone.cpp	63	63	MATCH	clone
+00939FFC		57		SKIP	cKeyedImpl assign (decoded); not written
+0093A588		611		SKIP	not started
+0093C229		7142		SKIP	7142 B cSndTrack::Interpret giant; not started
+0093E0FC		74		SKIP	not extractable (no disassembly listed)
+0093EAA1	d5_u_nm.cpp	404	398	NEAR	Slot07 property bag bind
+0093FA5B	d5_j_nm.cpp	737	740	NEAR	message switch
+00941930		3186		SKIP	3186 B; not started
+009425A2	d5_n_nm.cpp	713	713	NEAR	same size; done-block placed earlier by cl
+0094286B		1253		SKIP	1253 B cCmdF101::S4; not started
+00942D87	d5_m_nm.cpp	413	408	NEAR	option parse
+00943112	d5_trackassign.cpp	497	497	MATCH	cKeyedTrack::Assign
+00943376		275		SKIP	STL vector<AutoRef>::operator= instance
+00943489		46		SKIP	STL uninitialized_copy instance
+00943554		39		SKIP	STL list insert-range instance
+0094357B		57		SKIP	STL list insert-range instance
+009435B4		119		SKIP	STL list<RefHandle>::operator= instance (STLport version differs; sweep found no match)
+0094365F		39		SKIP	STL list insert-range instance
+00943686		57		SKIP	STL list insert-range instance
+009436BF		113		SKIP	record assign helper of 0x943112 (not written)
+00943730		119		SKIP	STL list::operator= instance
+009437DB		46		SKIP	STL list::erase instance
+00943DBC		716		SKIP	not started
+009446E4	d5_propdesc.cpp	38	38	MATCH	Destroy
+009447F1		45		SKIP	not extractable
+00946039		2006		SKIP	2006 B parser; not started
+0094680F		618		SKIP	618 B FP init of a sound source; decoded, not written
+00946C2C		954		SKIP	954 B; not started
+0094C00A		45		SKIP	not extractable
+00954212		3761		SKIP	3761 B factory function; not started
+
+00991DA0	d7_win991_nm.cpp	89	89	NEAR	register/store order, frame
+00991E00	d7_win991_nm.cpp	67	65	NEAR	register/store order, frame
+00991EC0	d7_win991_nm.cpp	542	477	ROUGH	register/store order, frame
+009922D0	d7_g22_nm.cpp	2296	1612	ROUGH	ROUGH: draw dispatch args are placeholders; loops compacted
+00993340	d7_g1_nm.cpp	575	458	ROUGH	vcall chain transcription; frame/regs differ
+0099425F	d7_g1_nm.cpp	659	638	NEAR	vcall chain transcription; frame/regs differ
+00994554	d7_g1_nm.cpp	952	933	NEAR	vcall chain transcription; frame/regs differ
+00994B5B	d7_g1_nm.cpp	413	408	NEAR	vcall chain transcription; frame/regs differ
+0099556F	d7_g1_nm.cpp	762	736	NEAR	vcall chain transcription; frame/regs differ
+00996453	d7_g2_nm.cpp	411	411	NEAR	vptr/reg order; structure complete
+009969DD	d7_g2_nm.cpp	798	734	NEAR	vptr/reg order; structure complete
+009973AA	d7_g2_nm.cpp	562	566	NEAR	vptr/reg order; structure complete
+00997A30	d7_g2_nm.cpp	293	283	NEAR	vptr/reg order; structure complete
+00997DD1	d7_g23_nm.cpp	2179	2004	NEAR	ROUGH->NEAR: factory by id; setter details approximated
+009995E7	d7_g3_nm.cpp	587	544	NEAR	cWinA152 methods; regs/block order
+0099A0AF	d7_g3_nm.cpp	455	442	NEAR	cWinA152 methods; regs/block order
+0099A3A7	d7_g3_nm.cpp	466	466	NEAR	cWinA152 methods; regs/block order
+0099A96E	d7_g4_nm.cpp	784	780	NEAR	WinN methods; reg alloc / block order
+0099AC7E	d7_g4_nm.cpp	752	731	NEAR	WinN methods; reg alloc / block order
+0099B0EB	d7_g4_nm.cpp	410	401	NEAR	WinN methods; reg alloc / block order
+0099B285	d7_g5_nm.cpp	512	511	NEAR	vcall transcription; reg alloc
+0099C026	d7_g5_nm.cpp	443	443	NEAR	vcall transcription; reg alloc
+0099C498	d7_g5_nm.cpp	608	618	NEAR	vcall transcription; reg alloc
+0099E62D	d7_g6_nm.cpp	1027	998	NEAR	cGZWin methods; STL list ops approximated
+0099EA70	d7_g6_nm.cpp	552	557	NEAR	cGZWin methods; STL list ops approximated
+0099EF11	d7_g27_nm.cpp	3423	1258	ROUGH	ROUGH: only palette, fill, icon 6 and part of icon 5 decoded
+009A3FA7	d7_g7_nm.cpp	547	501	NEAR	string temps; EH-less dtors approximated
+009A451A	d7_g7_nm.cpp	549	500	NEAR	string temps; EH-less dtors approximated
+009A4B2E	d7_g21_nm.cpp	908	714	ROUGH	ROUGH: string temps / list ops placeholders
+009A4EBA	d7_g24_nm.cpp	2241	2132	NEAR	string/list helpers approximated
+009A7E52	d7_g20_nm.cpp	876	851	NEAR	text-run loop approximate
+009A85B6	d7_g8_nm.cpp	550	576	NEAR	approximate control flow
+009A9A89	d7_g8_nm.cpp	81	86	NEAR	approximate control flow
+009A9ADA	d7_g8_nm.cpp	163	166	NEAR	approximate control flow
+009A9F6A	d7_g19_nm.cpp	1143	1069	NEAR	selection logic block order
+009AC519	d7_g9_nm.cpp	552	537	NEAR	pool/entry construction simplified
+009ACB56	d7_g9_nm.cpp	260	257	NEAR	pool/entry construction simplified
+009ACED6	d7_g12_nm.cpp	786	718	NEAR	STL/iterator approximated; reg alloc
+009AD1E8	d7_g12_nm.cpp	810	708	ROUGH	STL/iterator approximated; reg alloc
+009AD512	d7_g10_nm.cpp	370	383	NEAR	grid move helpers; reg alloc / loop shape
+009AD9DB	d7_g10_nm.cpp	407	357	ROUGH	grid move helpers; reg alloc / loop shape
+009ADB72	d7_g10_nm.cpp	407	357	ROUGH	grid move helpers; reg alloc / loop shape
+009ADE44	d7_g18_nm.cpp	1086	1039	NEAR	mode switch; loop shapes
+009AE8CB	d7_g12_nm.cpp	667	703	NEAR	STL/iterator approximated; reg alloc
+009AEB66	d7_g11_nm.cpp	337	334	NEAR	wildcard resolution / float loops
+009AECB7	d7_g11_nm.cpp	428	427	NEAR	wildcard resolution / float loops
+009AEE63	d7_g11_nm.cpp	659	644	NEAR	wildcard resolution / float loops
+009AF168	d7_g26_nm.cpp	2813	1709	ROUGH	ROUGH: message blocks approximated; 40% short
+009B0C08	d7_g14_nm.cpp	918	864	NEAR	goto-shaped block order; reg alloc
+009B31E1	d7_g16_nm.cpp	854	901	NEAR	RotBlit is a register-arg static helper in orig (cdecl here); text draw branches
+009B4ECC	d7_g17_nm.cpp	962	952	NEAR	slot reuse of rect locals approximated
+009B5B16	d7_g16_nm.cpp	885	788	ROUGH	RotBlit is a register-arg static helper in orig (cdecl here); text draw branches
+009B5FB1	d7_g13_nm.cpp	620	617	NEAR	pie chart drawing; float/reg alloc
+009B6AE5	d7_g25_nm.cpp	2304	2178	NEAR	mode 0 decoded; 3D mode approximate (treat as ROUGH structure)
+009B7DE9	d7_g13_nm.cpp	806	722	ROUGH	pie chart drawing; float/reg alloc
+0094680F	d5_v_nm.cpp	618	617	NEAR	cSndSource::Start, 28 diff lines (supersedes earlier SKIP line)
+008B3890	dec/d3_dbgwin_nm.cpp	319	327	NEAR	list<cRZString> via 8B37C0 + splice; own LS list; remaining: register allocation, inlined FreeNode2
+008B4840	dec/d3_dbgwin_nm.cpp	310	308	NEAR	refresh breakpoint marks; register choice
+008B5320	dec/d3_dbgwin.cpp	150	150	MATCH	matches (secondary-base DoMessage)
+008B42C0	dec/d3_dbgwin_nm.cpp	277	269	NEAR	Obj15::Fn8B42C0 breakpoint find/create; instruction order
+008B39D0	dec/d3_dbgwin_nm.cpp	552	616	ROUGH	breakpoint list into listbox; string copy ctor inlined by cl (orig calls RangeInit 0x408420)
+008B3C00	dec/d3_dbgwin_nm.cpp	509	523	NEAR	stack-frame list (L21); std::string temp via assign(begin,end); block order
+008B4980	dec/d3_dbgwin_nm.cpp	540	545	NEAR	call-stack listbox fill; string copy ctor path
+008B3E00	dec/d3_dbgwin_nm.cpp	1030	1044	NEAR	locals/upvalues into L23; second loop temp-string path differs from orig
+008B45C0	dec/d3_dbgwin_nm.cpp	339	359	NEAR	Obj22 build + push_back; inlined RangeInit vs call
+008B4720	dec/d3_dbgwin_nm.cpp	273	285	NEAR	reload window state via mgr->v20; schedule order
+008B4BA0	dec/d3_dbgwin_nm.cpp	694	715	NEAR	variables listbox fill (4 columns); string copy path
+008B5250	dec/d3_dbgwin.cpp	197	197	MATCH	matches
+008B53C0	dec/d3_dbgwin.cpp	157	157	MATCH	matches
+008B5460	dec/d3_dbgwin_nm.cpp	405	430	NEAR	select current line; register allocation
+008B5600	dec/d3_dbgwin_nm.cpp	635	643	NEAR	DoMessage switch (0x2bab105e, 3, 0x8ba2bc62, 0x9a1552d3); structure right
+008B5880	dec/d3_dbgwin_nm.cpp	221	223	NEAR	select stack level; edi/ebp swap
+008B5A40	dec/d3_luareg_nm.cpp	298	251	ROUGH	registry unregister: hashtable lookup, Lua table clear; -16% (alignment nops + spills)
+008B6A00	dec/d3_luareg_nm.cpp	553	511	NEAR	registry register: grow vector, free list, hashtable, Lua closure setup
+008B6480	dec/d3_luareg_nm.cpp	161	161	NEAR	cSCLuaClass2BD13FB4 ctor: same size, store scheduling differs
+008B5B70	dec/d3_luacall_nm.cpp	763	778	NEAR	Lua C function trampoline (upvalue 1..3), args -> cVar, results back; ~15 B over
+008BD4B0	dec/d3_luathr_nm.cpp	325	329	NEAR	coroutine.destroy; block order of success/error paths
+008BD6A0	dec/d3_luathr.cpp	525	525	MATCH	matches (coroutine library registration)
+008BCD50	dec/d3_luathr_nm.cpp	387	372	NEAR	cLuaThreads::Create; hash_map operator[] inlined vs call
+008EA090	dec/d3_rast.cpp	92	92	MATCH	matches (RastDispatch jump table with tail calls)
+008E06E0	dec/d3_quad_nm.cpp	178	180	NEAR	ring-buffer quad record; ecx reload around 0x8DFE70 (callee-preserved ecx in orig)
+008E0FE0	dec/d3_quad_nm.cpp	121	144	ROUGH	SubmitQuad; orig relies on 0x8DFE70 preserving ecx (same-TU callee knowledge); +19%
+008DC960	dec/d3_dx7ctor_nm.cpp	599	599	NEAR	cDX7Thing ctor: same size, store scheduling differs
+008DC740	dec/d3_dx7clear_nm.cpp	480	483	NEAR	DX7 surface clear; calls 0x8DA9A0 (register convention in orig, here stack)
+008DCD80	dec/d3_dx7init_nm.cpp	1163	1087	NEAR	cWinDrv77 init: projection floats, vector resizes inlined; -6.5%
+008D9020	dec/d3_pieblit_nm.cpp	829	802	NEAR	stretch blit via cIGZPieCanvas-like iface (QI fast path + per-pixel path); -3%
+008E1A70	dec/d3_wndproc_nm.cpp	1071	1047	NEAR	window proc switch (cWndTarget); -2%
+008B9360	-	772	0	SKIP	not attempted (string-heavy default aux fn, ran out of time)
+008D1A30	-	1085	0	SKIP	not attempted: pixel loop with 6 stack args, large
+008D2320	-	1134	0	SKIP	not attempted: __chkstk 0x107c frame, 1.1 KB
+008D6824	-	766	0	SKIP	not attempted: playlist/INI parser with goto-shaped flow, 5 sStrB temporaries (ebp frame)
+008D6CF0	-	6765	0	SKIP	SKIP giant 6.7 KB
+008D8BC0	-	1107	0	SKIP	not attempted: pie canvas blit, 9 stack args
+008D9550	-	797	0	SKIP	not attempted: 9-slice border draw through 0x8D8BC0
+008D9E30	-	709	0	SKIP	SKIP register argument (eax) pixel blit: needs static helper convention with its callers in one TU
+008DA100	-	613	0	SKIP	SKIP register argument (eax) pixel blit (as 0x8D9E30)
+008DD620	-	81	0	SKIP	SKIP hand-written asm fixed-point helper using ebp/esi as implicit arguments
+008DE2E0	-	158	0	SKIP	SKIP SEH + MMX capability probe (pminsw under __try), asm
+008E0100	-	1232	0	SKIP	not attempted: 1.2 KB cDX7Obj flush loop
+008E07A0	-	2100	0	SKIP	not attempted: 2.1 KB rasterizer
+008E1F00	-	1382	0	SKIP	not attempted: 1.4 KB
+008E2470	-	488	0	SKIP	SKIP register argument (ebx = this) driver version lookup via FindFirstFile/GetFileVersionInfo
+008E2660	-	2467	0	SKIP	not attempted: 2.5 KB display enumeration/DX probe
+008EA740	-	186	0	SKIP	SKIP outputs in registers (edx/esi/edi/ebx)
+008EA800	-	331	0	SKIP	SKIP calls register-convention helpers 0x8EA4E0/0x8EA740
+008EA950	-	1182	0	SKIP	not attempted: 1.2 KB, 14 stack args
+008EB340	-	443	0	SKIP	SKIP register-convention helper 0x8EAE90 (eax/ecx/edx)
+008EB500	-	760	0	SKIP	not attempted: 760 B
+008EBE30	-	535	0	SKIP	not attempted: 535 B
+008EFFF0	-	10952	0	SKIP	SKIP giant 10.9 KB
+009B83CD	dec/d8_pie_nm.cpp	936	892	NEAR	17 diff lines
+009B8872	dec/d8_pie_nm.cpp	917	815	ROUGH	28 diff lines
+009B8C07	dec/d8_pie_nm.cpp	891	857	NEAR	17 diff lines
+009B9226	dec/d8_pie_nm.cpp	190	196	NEAR	30 diff lines; outside the g8 list
+009B946F	dec/d8_pie_nm.cpp	190	196	NEAR	30 diff lines; outside the g8 list
+009BCBC5	dec/d8_te_nm.cpp	73	75	NEAR	21 diff lines; outside the g8 list
+009BCC0E	dec/d8_te_nm.cpp	73	75	NEAR	21 diff lines; outside the g8 list
+009BCE3D	dec/d8_te_nm.cpp	454	409	NEAR	33 diff lines; outside the g8 list
+009BD278	dec/d8_te_nm.cpp	129	135	NEAR	38 diff lines; outside the g8 list
+009BD2F9	dec/d8_te_nm.cpp	129	135	NEAR	38 diff lines; outside the g8 list
+009BD610	dec/d8_te_nm.cpp	94	84	ROUGH	35 diff lines; outside the g8 list
+009BD89D	dec/d8_te_nm.cpp	250	263	NEAR	38 diff lines; outside the g8 list
+009BDB00	dec/d8_te_nm.cpp	131	132	NEAR	32 diff lines; outside the g8 list
+009BDB83	dec/d8_te_nm.cpp	334	358	NEAR	23 diff lines; outside the g8 list
+009BDFC7	dec/d8_te_nm.cpp	66	68	NEAR	24 diff lines; outside the g8 list
+009BE111	dec/d8_te_nm.cpp	104	102	NEAR	29 diff lines; outside the g8 list
+009BE179	dec/d8_te_nm.cpp	192	188	NEAR	19 diff lines; outside the g8 list
+009BE239	dec/d8_te_nm.cpp	162	166	NEAR	27 diff lines; outside the g8 list
+009BE302	dec/d8_te_nm.cpp	373	383	NEAR	20 diff lines; outside the g8 list
+009BE477	dec/d8_te_nm.cpp	413	387	NEAR	26 diff lines; outside the g8 list
+009BE614	dec/d8_te_nm.cpp	186	180	NEAR	26 diff lines; outside the g8 list
+009BE6CE	dec/d8_te_nm.cpp	225	196	ROUGH	30 diff lines; outside the g8 list
+009BE7AF	dec/d8_te_nm.cpp	179	178	NEAR	26 diff lines; outside the g8 list
+009BE862	dec/d8_te_nm.cpp	227	227	NEAR	6 diff lines; outside the g8 list
+009BE96A	dec/d8_te_nm.cpp	53	53	NEAR	7 diff lines; outside the g8 list
+009BE9CE	dec/d8_te_ok.cpp	31	31	MATCH	dec.sh MATCH (stand-in class names); outside the g8 list
+009BE9ED	dec/d8_te_ok.cpp	32	32	MATCH	dec.sh MATCH (stand-in class names); outside the g8 list
+009BEA28	-	1850	0	SKIP	text edit GZPaint 1.8 KB, not attempted
+009BFF6E	dec/d8_m1_nm.cpp	471	471	NEAR	17 diff lines
+009C0A95	-	2938	0	SKIP	text edit GZOnKeyDown 2.9 KB giant switch, not attempted
+009C2BA6	dec/d8_m1_nm.cpp	326	312	NEAR	24 diff lines
+009C40F4	dec/d8_m1_nm.cpp	590	576	NEAR	27 diff lines
+009C4342	dec/d8_m2_nm.cpp	507	471	NEAR	24 diff lines
+009C4ED7	dec/d8_m2_nm.cpp	412	399	NEAR	23 diff lines
+009C55F3	dec/d8_m3_nm.cpp	848	785	NEAR	30 diff lines
+009C6B03	dec/d8_m4_nm.cpp	1041	944	NEAR	24 diff lines
+009C7E26	dec/d8_m5_nm.cpp	476	481	NEAR	19 diff lines
+009C9623	dec/d8_listbox_ok.cpp	326	326	MATCH	dec.sh MATCH (stand-in class names)
+009C9769	dec/d8_listbox_ok.cpp	340	340	MATCH	dec.sh MATCH (stand-in class names)
+009CA19A	-	1334	0	SKIP	list box GZPaint 1.3 KB, not attempted
+009D0888	-	987	0	SKIP	cGZWinF2 setup 987 B, not attempted
+009D0CB1	-	724	0	SKIP	cGZWinF2 item layout 724 B, decoded partly, not drafted
+009D1031	dec/d8_m7_nm.cpp	809	720	ROUGH	33 diff lines
+009D141A	dec/d8_misc_ok.cpp	165	165	MATCH	dec.sh MATCH (stand-in class names)
+009D14BF	dec/d8_m7_nm.cpp	497	491	NEAR	28 diff lines
+009D17A8	-	1643	0	SKIP	cGZWinF2::DrawItem 1.6 KB, not attempted
+009D2577	-	933	0	SKIP	cGZWinF2 mouse move 933 B, not attempted
+009D390D	dec/d8_misc_ok.cpp	73	73	MATCH	dec.sh MATCH (stand-in class names)
+009D3F21	dec/d8_misc_ok.cpp	53	53	MATCH	dec.sh MATCH (stand-in class names)
+009D4A81	dec/d8_m7_nm.cpp	431	393	NEAR	29 diff lines
+009D4C69	dec/d8_m7_nm.cpp	563	546	NEAR	17 diff lines
+009D4F8D	-	1296	0	SKIP	cGZWinItems::Layout 1.3 KB, not attempted
+009D549D	dec/d8_m7_nm.cpp	834	764	NEAR	24 diff lines
+009D76CE	dec/d8_misc_ok.cpp	45	45	MATCH	dec.sh MATCH (stand-in class names)
+009D7858	-	778	0	SKIP	tab window T12 778 B, not attempted
+009D86D9	-	2737	0	SKIP	cRW152::GZPaint 2.7 KB giant, not attempted
+009DA106	-	1135	0	SKIP	cGZWinLabel::Layout 1.1 KB, not attempted
+009DAB04	dec/d8_m6_nm.cpp	166	164	NEAR	17 diff lines
+009DAE05	dec/d8_svc_ok.cpp	51	51	MATCH	dec.sh MATCH (stand-in class names)
+009DAE38	dec/d8_svc_ok.cpp	49	49	MATCH	dec.sh MATCH (stand-in class names)
+009DAE81	dec/d8_svc_ok.cpp	30	30	MATCH	dec.sh MATCH (stand-in class names); outside the g8 list
+009DAE9F	dec/d8_t1_nm.cpp	105	105	NEAR	8 diff lines
+009DBDA3	-	740	0	SKIP	740 B, not attempted
+009DC172	dec/d8_svc_ok.cpp	171	171	MATCH	dec.sh MATCH (stand-in class names)
+009DC5E8	dec/d8_t1_nm.cpp	299	299	NEAR	7 diff lines
+009DC810	-	427	0	SKIP	node_alloc::_S_chunk_alloc compiled -Od (different register rotation than pragma optimize off)
+009DCD50	-	87	0	SKIP	-Od STLport copy; tried one variant: same shape, registers differ (rotating regs, sub ecx,1)
+009DCE00	-	99	0	SKIP	-Od STLport copy with tag temporaries, see 9DCD50
+009DCFF0	-	100	0	SKIP	-Od STLport string range init, see 9DCD50
+009DD2B0	-	492	0	SKIP	-Od string append with EH funclets (9DD2B0..9DD650 one function), see 9DCD50
+009DD49C	-	70	0	SKIP	catch funclet of 9DD2B0
+009DD4E2	-	225	0	SKIP	continuation block of 9DD2B0
+009DD5C3	-	43	0	SKIP	catch funclet of 9DD2B0
+009DD5EE	-	87	0	SKIP	continuation block of 9DD2B0
+009DD650	-	142	0	SKIP	-Od string assign(first,last), see 9DCD50
+009DD8D0	dec/d8_t1_nm.cpp	63	59	NEAR	25 diff lines
+009DDA40	-	179	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DDB00	-	179	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DDBF0	-	251	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DDD20	-	474	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DE140	-	251	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DE460	-	84	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DE4C0	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DE4F0	-	245	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DE780	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DE7B0	-	244	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DEA40	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DEA70	-	245	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DED10	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DED40	-	251	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DEE90	-	489	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DF2B0	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DF2E0	-	251	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DF600	-	84	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DF660	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DF690	-	245	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DF920	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DF950	-	244	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DFBE0	-	47	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DFC10	-	245	0	SKIP	STLport 4.6.2 num_get/num_put instance (/O2): needs template instantiation route, not drafted
+009DFF00	dec/d8_t1_nm.cpp	224	208	NEAR	37 diff lines
+009DFFE0	-	32	0	SKIP	put_integer with ostreambuf_iterator temporaries and -Od copy helper
+00956C46	-	2629	0	SKIP	giant (>3 KB class); window property script interpreter, left for a later pass
+009586B0	-	4857	0	SKIP	giant; window property script, not attempted
+0095A250	-	3537	0	SKIP	giant; window property script, not attempted
+009647FB	-	5382	0	SKIP	giant; not attempted
+0096BFCD	-	52	0	SKIP	EH catch-funclet fragment of a covered function, not a function start
+0096E54C	-	134	0	SKIP	EH funclet fragment (tail of a covered function), not a function start
+0096E5D2	-	69	0	SKIP	EH funclet fragment, not a function start
+0096E67F	-	117	0	SKIP	EH funclet fragment, not a function start
+0096F2AB	-	146	0	SKIP	STLport rb-tree _M_insert (later 4.6.x with the extra hint arg): needs hand-written template member + @place
+0096F5CD	-	71	0	SKIP	STLport multimap insert_equal wrapper for 0x96F2AB; same reason
+00981404	-	319	0	SKIP	STLport std::set<uint> insert_unique with hint; needs hand-written member + @place
+0097AD40	-	294	0	SKIP	callback registered as CN_DBSDF; parses a config line with string temps; not decoded
+0097AE9E	-	640	0	SKIP	cDirFiles::Init(id, path, allowOpen): %DataDirectory%/%Language% substitution, string-temp heavy
+0097B569	-	141	0	SKIP	STLport tree insert_unique (map<key,RecData>); same reason as 0x96F2AB
+0097B670	-	419	0	SKIP	STLport tree insert_unique with hint; same reason
+0097B813	-	460	0	SKIP	cDirFiles::V28 directory scan; map-node helpers 0x97AC41/0x97A6AC unknown
+0097B9DF	-	417	0	SKIP	cDirFiles::V29 (file added/removed notification); same helpers
+0097BB9D	-	122	0	SKIP	map operator[] helper of cDirFiles (find-or-insert); same helpers
+0097BC17	-	597	0	SKIP	cDirFiles::OpenRecordInternal; needs the record object model + list/map helpers
+00985690	-	1636	0	SKIP	surface line drawing (3 Bresenham variants x 3 pixel formats), not attempted
+00985D40	-	2349	0	SKIP	lookup-table initialiser for the dither/fade tables at 0xB636E8.., not attempted
+0098F110	-	2760	0	SKIP	big texture upload/tiling routine, not attempted
+00990210	-	693	0	SKIP	driver registration helper (splits "dll, ID" strings, sscanf %X); string-temp heavy
+009904D0	-	936	0	SKIP	GZGraphic2.ini driver-list loader; string-temp heavy, fully read but not drafted
+00990880	-	1183	0	SKIP	cGfxSys::Init (driver selection); not drafted
+00969BF2	d6_wprop1_nm.cpp	486	502	NEAR	early-return block and register order
+0096C893	d6_adpcm_nm.cpp	397	435	NEAR	original keeps the filter state on the x87 stack across the loop (hand-scheduled FP), cl spills it
+0096E8F5	d6_pooldel_nm.cpp	38	38	MATCH	
+0096F6E9	d6_pooldel_nm.cpp	38	38	MATCH	
+00971CC7	d6_dbpf_nm.cpp	795	792	NEAR	register/slot order
+00972233	d6_dbpf_nm.cpp	783	783	NEAR	push order of CopyDatabaseRecords args
+0096F3ED	d6_dbpf_nm.cpp	167	152	NEAR	
+0096FA6B	d6_dbpf_nm.cpp	164	162	NEAR	
+00977487	d6_bmpconv_nm.cpp	260	247	NEAR	
+0097758B	d6_bmpconv_nm.cpp	257	246	NEAR	
+009776FD	d6_bmpconv_nm.cpp	174	171	NEAR	
+009777AB	d6_bmpconv_nm.cpp	171	144	ROUGH	
+00977856	d6_bmpconv_nm.cpp	162	146	NEAR	
+0097822A	d6_bmpconv_nm.cpp	545	516	NEAR	
+0097844B	d6_bmpconv_nm.cpp	575	525	NEAR	
+0097868A	d6_bmpconv_nm.cpp	258	254	NEAR	
+0097878C	d6_bmpconv_nm.cpp	733	705	NEAR	
+00978A69	d6_bmpconv_nm.cpp	972	822	ROUGH	
+00978E35	d6_bmpconv_nm.cpp	696	664	NEAR	
+00977ADC	d6_surfio_nm.cpp	951	944	NEAR	
+00977E93	d6_surfio_nm.cpp	474	478	NEAR	
+009796FC	d6_dirfiles_nm.cpp	72	72	MATCH	
+0097989F	d6_dirfiles_nm.cpp	73	75	NEAR	
+0097A926	d6_dirfiles_nm.cpp	601	561	NEAR	
+009916E0	d6_gfxsys_nm.cpp	111	118	NEAR	
+00991750	d6_gfxsys_nm.cpp	85	64	ROUGH	
+00991440	d6_gfxsys_nm.cpp	380	364	NEAR	
+00990FF0	d6_gfxsys_nm.cpp	960	952	NEAR	
+00991BA0	d6_gfxfill_nm.cpp	95	95	MATCH	
+00991C00	d6_gfxfill_nm.cpp	397	387	NEAR	
+00986A50	d6_blend_nm.cpp	1070	1062	NEAR	
+00986E80	d6_blend_nm.cpp	914	830	NEAR	
+00987E60	d6_blend_nm.cpp	1034	989	NEAR	
+008F2CA0	-	1525	0	SKIP	SKIP rasterizer line clip + 64-bit math, not attempted
+008F714A	-	75	0	SKIP	SKIP compiler-generated vector deleting dtor of a 0x18-byte element type, class unknown
+008F7A50	dec/d4_cookie_nm.cpp	1062	1013	ROUGH	semantics partly guessed (which Set-Cookie directives skip storing); 5% short
+008F815F	dec/d4_cb_nm.cpp	478	462	NEAR	register allocation
+008F84EA	dec/d4_cb_nm.cpp	483	476	NEAR	register allocation
+008F8C5A	-	932	0	SKIP	SKIP cB service message handler (needs sElem/list model of dec/f166_jar_nm.cpp), time budget
+008F8FFE	-	988	0	SKIP	SKIP cB service request handler (cache lookup), time budget
+008F94F9	-	1233	0	SKIP	SKIP cB::s14 cache maintenance, time budget
+008FA054	-	679	0	SKIP	SKIP cJar::AddCookie, semantics of the 0x94-byte record not decoded
+008FB168	dec/d4_net_nm.cpp	434	412	NEAR	branch layout, 5% short
+008FB3F5	dec/d4_net_nm.cpp	496	500	NEAR	register allocation
+008FB7FE	-	955	0	SKIP	SKIP cHWTop layout/event method (955 B), time budget
+008FBC38	dec/d4_net_nm.cpp	361	361	NEAR	one vptr store scheduled before lea ecx (same size)
+008FBDE4	dec/d4_net_nm.cpp	399	395	NEAR	register allocation
+008FBFE5	dec/d4_net_nm.cpp	224	215	NEAR	branch layout, 4% short
+008FC0F6	dec/d4_net_nm.cpp	455	460	NEAR	register allocation
+008FC4F6	dec/d4_hashres_nm.cpp	189	185	NEAR	this saved at [ebp-4], old_n spilled in the original
+008FD76C	-	556	0	SKIP	SKIP cNetCache::Store (556 B, many unknown helpers), time budget
+008FDB0D	dec/d4_net_nm.cpp	556	466	ROUGH	16% short: the original builds the cache path and key differently (semantics partly guessed)
+008FF066	dec/d4_hashres_nm.cpp	189	185	NEAR	as cCacheTab::resize
+008FF7FD	dec/d4_endtag.cpp	49	49	MATCH	cHtmlParserView::EndTagX
+008FF8AB	dec/d4_html_nm.cpp	454	456	NEAR	frame 0x40 vs 0x3c and ecx/edx swap in the tag-cache scan
+008FFAC2	dec/d4_html_nm.cpp	314	280	ROUGH	size cached in ebx where original reloads; 11% short
+008FFBFC	dec/d4_net_nm.cpp	305	283	NEAR	7% short; temp/holder lifetimes
+008FFF91	dec/d4_html_nm.cpp	423	384	NEAR	loop/branch layout, 9% short
+00901222	-	6918	0	SKIP	SKIP giant 6.9 KB
+00902D4F	-	10635	0	SKIP	SKIP giant 10.6 KB
+009056DA	dec/d4_html_nm.cpp	683	660	NEAR	name/value cRZString slot layout and null-checked string conversions
+00905AC5	dec/d4_html_nm.cpp	555	557	NEAR	member-init store order
+00905CF0	dec/d4_html_nm.cpp	439	431	NEAR	S.size()/string refs reloaded vs cached; 8 B short
+009064B0	dec/d4_html.cpp	277	277	MATCH	cHtmlParserView::Process
+009065FD	dec/d4_html.cpp	166	166	MATCH	cHtmlParserView::TokenEx
+0090689F	dec/d4_html.cpp	230	230	MATCH	cHtmlParserView::StateB
+00906F3C	dec/d4_html.cpp	505	505	MATCH	cHtmlParserView::CellTag
+00907135	dec/d4_html.cpp	328	328	MATCH	cHtmlParserView::AddChild2
+0090727D	dec/d4_html.cpp	598	598	MATCH	cHtmlParserView::FontLike
+00907CCA	dec/d4_html_nm.cpp	161	161	NEAR	this/state register swap (esi/edi)
+00907D6B	dec/d4_html.cpp	215	215	MATCH	cHtmlParserView::StateC
+00907E42	dec/d4_html_nm.cpp	608	611	NEAR	register allocation and cURL2 frame slots
+00908B04	dec/d4_misc_nm.cpp	418	465	ROUGH	original tail-merges the three fallback paths, ours duplicates them (11% big)
+00908CA6	dec/d4_misc_nm.cpp	599	575	NEAR	entity loop temp lifetimes (4% short)
+00909FF2	-	548	0	SKIP	SKIP cHtmlCtx line layout with cSubCtx temporaries, unknown classes
+0090A24D	dec/d4_misc_nm.cpp	258	258	NEAR	register allocation (same size)
+0090BF3C	dec/d4_dither_nm.cpp	664	639	NEAR	register allocation in the diffusion loop
+0090C443	dec/d4_misc_nm.cpp	300	293	NEAR	register allocation / cdq-idiv shape
+0090D494	dec/d4_pool_nm.cpp	327	321	NEAR	this and tree pointers kept in address-taken locals in the original
+0090D5DB	dec/d4_pool_nm.cpp	208	203	NEAR	this kept in edi and tree pointer in locals in the original
+0090D6AB	dec/d4_pool_nm.cpp	327	321	NEAR	as cPoolA::Alloc
+0090D7F2	dec/d4_pool_nm.cpp	208	203	NEAR	as cPoolA::Free
+0090D8E0	dec/d4_pool.cpp	60	60	MATCH	PoolAlloc
+0090D91C	dec/d4_pool.cpp	59	59	MATCH	PoolFree
+00910BD3	dec/d4_misc_nm.cpp	581	548	NEAR	loop shape differs (6% short)
+0091479D	dec/d4_misc_nm.cpp	659	664	NEAR	string temp lifetimes and tail merging
+00914C70	dec/d4_misc_nm.cpp	420	430	NEAR	register allocation
+009167C5	dec/d4_var_nm.cpp	1746	1783	NEAR	switch/jump-table layout, 2% big
+00916EAA	dec/d4_var_nm.cpp	1015	977	NEAR	jump-table layout; PtrToStr helper takes its argument in eax in the original
+0089F83B	dec/d2_t1ok.cpp	38	38	MATCH	static (ecx) in its own file with an anchor; callers live in d2_t1a_nm.cpp
+0089F861	dec/d2_t1ok.cpp	53	53	MATCH	static (ecx), returns short
+0089F896	dec/d2_t1ok.cpp	31	31	MATCH	static (al)
+0089F8B5	dec/d2_t1a_nm.cpp	496	510	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+0089FAF7	dec/d2_t1a_nm.cpp	99	99	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+0089FB5A	dec/d2_t1a_nm.cpp	91	90	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+0089FBB5	dec/d2_t1a_nm.cpp	157	162	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+0089FC52	dec/d2_t1a_nm.cpp	89	94	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+0089FCAB	dec/d2_t1a_nm.cpp	35	39	ROUGH	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+0089FCCE	-	3492	0	SKIP	Type 1 charstring interpreter built with /GL (register conventions of its helpers come from LTCG)
+008A0B02	dec/d2_t1a_nm.cpp	388	338	ROUGH	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A0CB3	dec/d2_t1a_nm.cpp	125	134	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A0D8A	dec/d2_t1a_nm.cpp	123	132	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A0E05	dec/d2_t1a_nm.cpp	270	260	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A0F8F	dec/d2_t1a_nm.cpp	728	738	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A1267	dec/d2_t1a_nm.cpp	52	54	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A129B	dec/d2_t1a_nm.cpp	241	244	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A13A2	dec/d2_t1a_nm.cpp	184	215	ROUGH	whole function from 0x8A138C (22 byte head belongs to it); hash name-match callback
+008A145A	dec/d2_t1a_nm.cpp	986	999	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A1834	dec/d2_t1a_nm.cpp	195	200	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A28F8	dec/d2_t1b_nm.cpp	834	833	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A3343	dec/d2_t1b_nm.cpp	679	661	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A35EA	dec/d2_t1b_nm.cpp	394	388	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A3774	dec/d2_t1b_nm.cpp	743	815	NEAR	register arg (cache in esi); transcribed with goto-free loops, register allocation and spills differ
+008A3A5B	dec/d2_t1b_nm.cpp	248	256	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A3B53	dec/d2_t1b_nm.cpp	688	640	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A3E03	dec/d2_t1b_nm.cpp	311	292	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A3F3A	dec/d2_t1b_nm.cpp	252	250	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A489C	dec/d2_t1b_nm.cpp	8541	0	SKIP	Type 1 hint driver, giant; only a stand-in anchor exists in d2_t1b_nm.cpp; its statics 008A3774/3A5B/3B53/3E03/3F3A are drafted
+008A69F9	dec/d2_t1b_nm.cpp	764	837	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A6CF5	dec/d2_tthint_nm.cpp	785	793	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A707C	dec/d2_tthint_nm.cpp	683	625	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A7327	dec/d2_tthint_nm.cpp	542	535	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A7FA4	dec/d2_sbitrec.cpp	1185	1185	MATCH	static (stream in esi); callers FindSbit/LoadSbit are in d2_sbit_nm.cpp
+008A8445	dec/d2_sbitrec.cpp	755	755	MATCH	static (stream in esi, record in ebx)
+008A8A8C	dec/d2_sbit_nm.cpp	592	565	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A8CDC	dec/d2_sbit_nm.cpp	1360	1349	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A922C	dec/d2_sbit_nm.cpp	306	325	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A935E	dec/d2_sbit_nm.cpp	158	148	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A93FC	dec/d2_sbit_nm.cpp	249	253	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A94F5	dec/d2_sbit_nm.cpp	455	445	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A96BC	dec/d2_sbit_nm.cpp	975	937	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A9A8B	dec/d2_scan_nm.cpp	247	233	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A9BD4	dec/d2_scan_nm.cpp	511	518	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008A9DD3	dec/d2_scan_nm.cpp	1036	1008	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AA1DF	dec/d2_scan_nm.cpp	307	341	ROUGH	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AA312	dec/d2_scan_nm.cpp	454	474	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AA4D8	dec/d2_scan_nm.cpp	263	258	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AA5DF	dec/d2_scan_nm.cpp	311	307	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AA716	dec/d2_scan_nm.cpp	474	480	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AA8F0	dec/d2_scan_nm.cpp	590	609	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AAB3E	dec/d2_scan_nm.cpp	2285	2073	NEAR	scan-convert render (gray and mono paths plus dropout control); size 9% low
+008AC012	dec/d2_tt2_nm.cpp	600	598	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AC6B8	dec/d2_tt2_nm.cpp	570	602	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008AD0E6	dec/d2_tt2_nm.cpp	557	545	ROUGH	calls register-argument helpers 8AB4DD/8AB800/8AB6E6/8ABC6F declared plain, semantics guessed in the middle
+008ADB27	dec/d2_tt2_nm.cpp	495	494	NEAR	helper 8AD9B0 takes registers in the original (declared plain here)
+008AF28C	dec/d2_dbg1_nm.cpp	299	311	MATCH	MATCH; dec.sh says TAKEN (reconstruction/src/game/cGZWinLuaScriptView/LuaDebugWin5.cpp supplies 0x8AF280); fdiff against the original is MATCH; starts 12 bytes before the list VA
+008AF3CC	dec/d2_dbg1_nm.cpp	299	311	MATCH	MATCH; dec.sh says TAKEN (same file); fdiff MATCH; starts 12 bytes before the list VA
+008AF50C	dec/d2_dbg1_nm.cpp	299	311	MATCH	MATCH; dec.sh says TAKEN (same file); fdiff MATCH; starts 12 bytes before the list VA
+008B0320	dec/d2_dbg2_nm.cpp	126	133	NEAR	destructor of the breakpoint-manager object, tree member cleared by hand
+008B0860	dec/d2_dbg2_nm.cpp	372	329	ROUGH	service registration; string literal contents unknown
+008B0A90	dec/d2_dbg2_nm.cpp	419	387	ROUGH	modal dialog creation; string literal contents unknown
+008B1BF0	dec/d2_dbg2_nm.cpp	264	228	ROUGH	virtual Shutdown of the debugger window
+008B1E00	dec/d2_dbg2_nm.cpp	206	218	NEAR	logic transcribed from the disassembly; remaining differences are register allocation and instruction order
+008B2380	dec/d2_dbg2_nm.cpp	444	296	ROUGH	std::set iteration/erase written with STLport iterators instead of the inlined tree code
+008B2540	-	865	0	SKIP	debugger text formatter with x87 and cRZString internals, not attempted
+008B2960	dec/d2_dbg2_nm.cpp	345	397	ROUGH	middle part guessed; calls members of the debug window via inferred slots
+008B2AC0	dec/d2_dbg2_nm.cpp	166	166	NEAR	constructor; only instruction scheduling of the stores differs
+008B2C80	dec/d2_dbg2_nm.cpp	492	207	ROUGH	logic approximate (fills a listbox from text); original is 492 B
+008B2E70	dec/d2_dbg2_nm.cpp	572	735	ROUGH	listbox creation as a straight sequence of virtual calls; string literal contents unknown
+008B32B0	dec/d2_dbg2_nm.cpp	665	563	ROUGH	breakpoint creation; tail (set insert, 6C0030/412040 helpers) not transcribed
+008B3550	dec/d2_dbg2_nm.cpp	503	460	ROUGH	logic approximate (breakpoint list refresh); string temps simplified
+00907CCA	dec/d4_html_nm.cpp	161	161	NEAR	only add-vs-lea differs (this must stay live after HtmlAssign)
+00907E42	dec/d4_html.cpp	608	608	MATCH	cHtmlParserView::BodyTag (declare col per block; if/else for the null-checked base conversion)
+008F84EA	dec/d4_req.cpp	483	483	MATCH	cBackend::Request (cRZString path, unsigned len, store order)
+008F815F	dec/d4_reply.cpp	478	478	MATCH	cBackend::OnReply (declare list-iterator out first, found before erase, null-checked cRZString->string conversion)
+008FC0F6	dec/d4_net_nm.cpp	455	464	NEAR	early vptr load into esi and ctor-return use of the service ref
+00880340	dec/d9_tiny1.cpp	18	18	MATCH	stdcall double wrapper, /O2 (no flags line)
+00894144	dec/d9_tiny3.cpp	27	27	MATCH	thiscall init: stdcall(&byte) then member +4 thiscall, return this
+008BC520	dec/d9_tiny2.cpp	30	30	MATCH	cdecl 3-arg forwarder adding &char local
+00896254	dec/d9_tiny5_nm.cpp	26	30	NEAR	needs eax-convention static + caller
+00873C00	dec/d9_tiny4_nm.cpp	15	13	NEAR	Miles older compiler: ushort load as xor+mov ax
+00871090	dec/d9_mss_nm.cpp	58	59	NEAR	Miles bit reader
+00871240	dec/d9_mss_nm.cpp	74	68	NEAR	Miles bit reader mask table
+008723A0	dec/d9_mss_nm.cpp	87	86	NEAR	big-endian read sign-extend; reg alloc ebx/edi
+00873520	dec/d9_mss_nm.cpp	67	66	NEAR	driver table scan; schedule differs
+008708D0	dec/d9_mss2_nm.cpp	83	95	ROUGH	id allocator; loop shape
+00870600	dec/d9_mss2_nm.cpp	175	175	NEAR	same size, 21 diff lines
+00872540	dec/d9_mss2_nm.cpp	135	291	ROUGH	cl7.1 unrolls float add loop; orig plain
+008727D0	dec/d9_mss3_nm.cpp	117	114	NEAR	load order and store order only
+00873B80	dec/d9_mss3_nm.cpp	125	125	NEAR	stream start; 34 diff lines
+00875299	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008752A1	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008752A9	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008752B1	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875AB2	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875AC2	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875ACA	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875AD2	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875ADA	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875AE2	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875AEA	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875AF2	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875AFA	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875B02	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875B0A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875F66	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00875F6E	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087782A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00877832	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087783A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00877842	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087784A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00877852	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087785A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00877862	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087786A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00877872	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087787A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00877882	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087788A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00877892	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087789A	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008781F4	-	5	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878B81	-	6	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C08	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C10	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C18	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C20	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C28	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C30	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C38	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C40	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C48	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C50	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C58	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C63	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878C6E	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878CE5	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00878E55	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B263	-	4	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B267	-	15	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B29C	-	4	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B2A0	-	15	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B306	-	4	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B30A	-	15	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B8BC	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B8C4	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B8CC	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B8D4	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B8DC	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+0087B8E4	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00891577	-	5	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00892AD2	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00892ADA	-	17	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00894F7D	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00894F85	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00895260	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00895F2E	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008AE960	-	5	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008AE970	-	5	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008AEB00	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008AEDC0	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008AEDD0	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008AFA20	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B03A0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B03B0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B03C0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B03E0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B03F0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B0400	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B10C0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B2B70	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B2B80	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B2B90	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B2BA0	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B2BB0	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B2BC0	-	11	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B6280	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B6290	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B8E10	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B92C0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B92D0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B92E0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+008B92F0	-	8	0	SKIP	compiler-generated adjustor thunk (sub ecx,N; jmp) / EH funclet / catch stub: no standalone source
+00995BF4	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00993AD4	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00993ADC	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995C1C	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995C24	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995C2C	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994A09	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994A31	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099454C	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00996084	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099608C	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00996094	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099609C	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960A4	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00997D43	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00997D4B	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009DAE69	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995C04	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00993AE4	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00993AEC	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994EEB	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994EF3	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994EFB	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995C34	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994A11	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994A19	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994A21	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FFC	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995004	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F03	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995C14	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960AC	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960B4	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960BC	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960C4	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009DAE79	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009DAE71	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009DC21D	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00993AF4	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00993AFC	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994A29	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00993B04	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00997D53	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00997D5B	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00997D63	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960CC	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960D7	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009960E2	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00999FEB	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F79	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F6E	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009BFB91	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009BFF47	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F37	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00999FF6	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099A001	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099A00C	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099A017	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F2C	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F0B	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F16	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F21	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F42	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F4D	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F63	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F58	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FE7	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FDC	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F8F	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F84	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994F9A	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FA5	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FBB	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FC6	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FD1	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099500C	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995017	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995022	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00995038	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099502D	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099A022	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099A02D	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+0099A038	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009936A8	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009936B8	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009936C3	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+0099373B	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00993759	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00993764	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+0099376F	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+0099377A	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+0099378C	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+0099379E	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009937A9	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009937B4	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00993894	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+0099389C	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00993E98	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00994D07	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995E53	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995E58	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995E5D	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995E62	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995EE9	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995F88	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995F8D	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00995FF4	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00998EA5	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009C5943	dec/d14_thk1.cpp	11	11	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009CC32F	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009CFF04	dec/d14_thk1.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009D470C	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009D4718	dec/d14_thk1.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009916B0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009916A0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009919D0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009919E0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00991E80	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009916D0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009916C0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00991A00	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+009919F0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00991A10	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00991A20	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00991A30	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00991D90	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00994FB0	dec/d14_thk2.cpp	11	11	MATCH	adjustor/forwarding thunk (sub-ecx via MI vtable thunk + @place hint)
+00990D20	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00990DD0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00990DE0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009918F0	dec/d14_thk2.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009936B0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00993EA0	dec/d14_thk2.cpp	8	8	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+00998EA0	dec/d14_thk2.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009DC720	dec/d14_thk2.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+009DC760	dec/d14_thk2.cpp	5	5	MATCH	adjustor/forwarding thunk (this+N wrapper member)
+0090E2A7	dec/d12_tiny.cpp	33	33	MATCH	u16 char_traits move: cdecl static, memmove(n*2)
+009185A3	dec/d12_tiny.cpp	33	33	MATCH	u16 char_traits copy
+0092CF67	dec/d12_tiny.cpp	30	30	MATCH	holder ctor out-of-line, virtual dtor class, cs ptr member
+00918EBA	dec/d12_str.cpp	40	40	MATCH	explicit template<> basic_string copy ctor with _String_base(get_allocator) init
+0090E3BF	dec/d12_str2.cpp	55	55	MATCH	#define private public + derived struct member; erase(first,last) calling declared move
+00918A86	dec/d12_str2.cpp	49	49	MATCH	_M_range_initialize as derived-struct member, BlockAlloc declared member
+00919114	dec/d12_str3.cpp	105	105	MATCH	assign(first,last) via derived struct, traits copy/erase/append declared
+0092281D	dec/d12_str3.cpp	78	78	MATCH	erase(pos,n) with std::min
+009231EA	dec/d12_str3.cpp	52	52	MATCH	string fill ctor: BlockAlloc(a3,n+1) then local st=_M_start before UFillN
+00939FFC	dec/d12_str3.cpp	57	57	MATCH	plain field copy AssignFrom
+009385D6	dec/d12_cls.cpp	29	29	MATCH	member ctor with sStrB ctor decl; a4(0) in init list
+00939237	dec/d12_cls.cpp	29	29	MATCH	ctor, member with declared ctor
+009393BD	dec/d12_cls.cpp	23	23	MATCH	dtor: Release() then member dtor tail jmp
+0092DA97	dec/d12_deq.cpp	51	51	MATCH	deque<8B> _M_pop_back_aux via DqIt model
+0092E216	dec/d12_deq.cpp	102	102	MATCH	deque<8B> _M_push_back_aux
+0094CA22	dec/d12_tree.cpp	86	86	MATCH	rb-tree find with thiscall comparator member at +8
+009437DB	dec/d12_list.cpp	46	46	MATCH	list::erase(iter) hidden retptr; locals prev/next/data
+009435B4	dec/d12_list2.cpp	119	119	MATCH	list<T>::operator= via explicit instantiation + @place, forceinline T::operator= with &o != this
+009DD800	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DD920	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DD940	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DD960	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DD980	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DD9A0	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DD9C0	dec/d14_fac.cpp	31	31	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DD9E0	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DDA00	dec/d14_fac.cpp	30	30	MATCH	deleting dtor of locale-facet family (stand-in classes, hint)
+009DCDB0	dec/d14_tiny2.cpp	8	8	MATCH	this passed as cdecl arg (push ecx/call/pop ecx)
+009DDA20	dec/d14_tiny2.cpp	20	20	MATCH	global refcount dec + Release tail jmp
+009DFFE0	-	32	0	SKIP	fragment of a large float formatter (not a function start); needs parent
+009939A6	-	6	0	SKIP	EH catch funclet (mov eax,resume; ret) of parent at 0x9938xx; needs the parent function
+009DCD50	-	87	0	SKIP	/Od-built STL copy helper (no flags route for /Od)
+009DCE00	-	99	0	SKIP	/Od-built STL copy helper (no flags route for /Od)
+00993CE7	dec/d14_tick_nm.cpp	319	319	NEAR	flag-in-memory ([ebp-1]) store order and re-test; IUPtr init order
+0092BCB9	dec/d12_strm.cpp	34	34	MATCH	raw-address vptr store + BaseDtor + delete (SDel style of RZNullStreams.cpp)
+0092B600	dec/d12_strm.cpp	11	11	MATCH	basic_ios dtor: raw vptr, tail call base
+0092B60B	dec/d12_strm.cpp	34	34	MATCH	basic_ios SDel
+0094C851	dec/d12_strm.cpp	29	29	MATCH	SDel with raw vptr
+0092BBC3	dec/d12_strm.cpp	27	27	MATCH	virtual-base dtor as __fastcall(char*p): read off=vptr[1], p+=4, store at p+(off-4)
+0092BD37	dec/d12_strm.cpp	27	27	MATCH	same with p+=8
+0092BD18	dec/d12_strm.cpp	31	31	MATCH	SDel from this+8 subobject: o=this-8, call fastcall dtor, delete o
+00939727	dec/d12_strm.cpp	41	41	MATCH	SDel two raw vptrs (+0 and +0x18) + member Dtor + delete
+009397CF	dec/d12_strm.cpp	41	41	MATCH	same, other vtables
+0092AC06	dec/d12_pair.cpp	51	51	MATCH	copy ctor of {int,str,str} calling declared str copy(pos=0,n=-1)
+009006DA	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009006E2	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009006EA	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00901222	-	6918	0	SKIP	giant, not attempted in this pass
+00902D4F	-	10635	0	SKIP	giant, not attempted in this pass
+00909FF2	-	548	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0090DDFD	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009143CB	-	474	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00916E97	-	19	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0091B585	-	325	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0091CBB3	-	535	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0091D168	-	1972	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0091D91C	-	599	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0091DB73	-	480	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00920B92	-	8	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+00920B9A	-	17	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00920BD7	-	8	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+00920BDF	-	17	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00920CEA	-	15	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+00920CF9	-	28	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00920D39	-	8	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+00920D41	-	17	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00920E19	-	30	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+00921621	-	423	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00921A53	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00921A5B	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00921A63	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00921FC2	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00921FCA	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00921FD2	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00921FF3	-	149	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009220E2	-	74	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009225EE	-	65	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00923068	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00923070	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00923078	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00923080	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00923088	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00923090	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00923098	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009230A0	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092343C	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00923444	-	215	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092351B	-	28	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+00923537	-	153	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009235D0	-	117	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00923645	-	28	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+00923661	-	255	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00923D58	-	149	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00928699	-	1125	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00928C55	-	904	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092973B	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009297A8	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00929A29	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00929A39	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00929A41	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00929AD5	-	189	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092A337	-	319	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092AB69	-	99	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092ADE0	-	33	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092AE58	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092AE60	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092AE68	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092AE70	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092AE78	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092AE80	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092AF74	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092B9C3	-	43	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092BDD2	-	160	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092BE72	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092BFAD	-	29	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092CC14	-	145	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092CCA5	-	97	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092CD06	-	69	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092CD4B	-	65	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092CE49	-	50	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092E2CB	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092E2D3	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092E2DB	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0092E4C4	-	12	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+0092E4D0	-	136	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0092FEE7	-	12	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+0092FEF3	-	116	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009313B0	-	1083	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009317F0	-	1267	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00931CF0	-	509	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00932700	-	477	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00932A45	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00933C77	-	108	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009342C9	-	682	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0093471A	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00934732	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0093473A	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009361CF	-	6	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+009382B5	-	319	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009387BD	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009387C5	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0093966B	-	37	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0093970F	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00939717	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0093971F	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00939796	-	52	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009397CA	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009399AB	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009399B3	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009399BB	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009399C3	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009399CB	-	688	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00939D5A	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0093A588	-	611	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0093C229	-	7142	0	SKIP	giant, not attempted in this pass
+0093E0DF	-	29	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+0093E0FC	-	74	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0093E57A	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0093E5CA	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094034B	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00940350	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00940480	-	11	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00940542	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094054A	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00940593	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00941794	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00941930	-	3186	0	SKIP	giant, not attempted in this pass
+0094286B	-	1253	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00943376	-	275	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00943489	dec/d12_stl_nm.cpp	46	38	NEAR	uninitialized_copy<cAutoRefI>: STL _Construct/copy-ctor not inlined (call vs inline), forceinline made _Construct itself a call
+00943554	dec/d12_list2_nm.cpp	39	30	ROUGH	list insert variants: STLport variant differs (zeroed tag local, out-of-line create_node)
+0094357B	dec/d12_list2_nm.cpp	57	48	ROUGH	list insert variants: STLport variant differs (zeroed tag local, out-of-line create_node)
+0094365F	-	39	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00943686	-	57	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009436BF	-	113	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00943730	-	119	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00943DBC	-	716	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+009447D4	-	29	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+009447F1	-	45	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00945785	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+00946039	-	2006	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+00946C2C	-	954	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0094A432	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094A972	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094AEA9	-	5	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094BFED	-	29	0	SKIP	catch funclet of an EH parent (returns resume address / jumps back into parent frame), not sourceable standalone
+0094C00A	-	45	0	SKIP	not attempted / tail fragment of an EH parent function or class model too large
+0094C4B8	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094C4C0	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094C4C8	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094C4D0	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+0094C4D8	-	8	0	SKIP	this-adjusting thunk (sub/add ecx,N; jmp target) of a multiple-inheritance vtable: needs the full virtual list of the class so the compiler emits it
+009DCD50	dec/d14_od_nm.cpp	87	87	NEAR	/Od frame-slot order (pragma optimize allocates by use count)
+009DCE00	dec/d14_od_nm.cpp	99	99	NEAR	/Od frame-slot order
+009DCFF0	dec/d14_od_nm.cpp	100	82	ROUGH	/Od: this spilled to [ebp-0x18], 2 tag copies, reloads; slot order
+009DD650	dec/d14_od_nm.cpp	142	144	NEAR	/Od string::assign(first,last); slot order
+008DDFB0	dec/d10_tiny.cpp	6	6	MATCH	void(*pfn)(void); body pfn() -> jmp [pfn] tail call
+008DDFC0	dec/d10_tiny.cpp	6	6	MATCH	same: jmp [0xb5ca90]
+008DDFD0	dec/d10_tiny.cpp	6	6	MATCH	same: jmp [0xb16100]
+008DDFE0	dec/d10_tiny.cpp	6	6	MATCH	same: jmp [0xb5ca94]
+008DA9A0	dec/d10_clear_nm.cpp	51	51	MATCH	static helper w/ register args (param order dst,h,w,stride,value gives eax=h/ecx=dst/edi=w) in same file as caller 8DC740
+008DC740	dec/d10_clear_nm.cpp	480	474	NEAR	(x|y)==0 condition; flags in ebx/reg alloc differs; hoisted x,y locals made it worse
+008DC560	dec/d10_cam2.cpp	349	349	MATCH	4x4 transpose, 8 stores per loop iteration written out with i+k indices; cl unrolled shape reproduced
+008DB8D0	dec/d10_cam_nm.cpp	341	341	NEAR	u32->double locals a,b,c,d; frame 0x44 vs 0x24 and fild/test scheduling
+008D0A60	dec/d10_tint_nm.cpp	244	244	NEAR	4444 tint blit; params mutated in place; reg alloc/spills differ (orig keeps 3 consts in stack)
+008D0B60	dec/d10_tint_nm.cpp	255	255	NEAR	1555 tint blit; same
+008D0C60	dec/d10_tint_nm.cpp	417	418	NEAR	DXT1 tint; u32 w,h for shr; src kept in reg instead of stack slot
+008D0E10	dec/d10_tint_nm.cpp	442	443	NEAR	DXT3 tint; orig does dead double store of dst colours after branches
+008D1030	dec/d10_dxtdec_nm.cpp	523	499	ROUGH	DXT1->8888 decode, calls static __stdcall 8D0FD0 helper; u16 c0/c1 locals; orig spills more
+008D1240	dec/d10_dxt3b_nm.cpp	997	935	ROUGH	DXT3->1555 decode; palette idioms match (xor/mov bx), row addressing strength-reduction differs
+008D1630	dec/d10_dxt3c_nm.cpp	1015	954	ROUGH	DXT3->4444 decode; same as 8D1240
+008D1A30	dec/d10_dxt3d_nm.cpp	1085	1021	ROUGH	DXT3->8888 decode
+008D2140	dec/d10_dxt1d_nm.cpp	468	448	NEAR	DXT1->4444; static WriteBlock16 helper regs reproduced by copying F170 helper into the file; orig keeps dst/pitch copies in extra spills
+008D2790	dec/d10_fmtbits_nm.cpp	516	520	NEAR	two-level switch; goto shares the 5,6,5,0 block with kind 14; orig doesn't merge identical blocks 9/10 or 8 / kind10
+009DC810	dec/d14_od_nm.cpp	427	427	NEAR	STLport node_alloc::_S_chunk_alloc (/Od); size equal, inner-loop slots i/p/mfl order differ
+008E3170	dec/d11_clip_nm.cpp	3516	3406	NEAR	ClipPoly modes 0/4: S-H clipper 6 planes macro-expanded; volatile args lever cut diffs 31->21
+008E3F30	dec/d11_clipgray_nm.cpp	4063	3870	NEAR	clipper variant mode 1: gray-byte colour lerp
+008E4F10	dec/d11_cliprgba_nm.cpp	5454	5198	NEAR	clipper variant mode 2: ARGB per-channel lerp via globals
+008E6460	dec/d11_clipalpha_nm.cpp	4081	3934	NEAR	clipper variant mode 3: alpha-only lerp
+008E7460	dec/d11_clipga_nm.cpp	4513	4414	NEAR	clipper variant mode 5: gray + alpha lerp
+008E8610	dec/d11_clipdual_nm.cpp	6783	6270	NEAR	clipper variant mode 6: two ARGB colours
+008EA740	dec/d11_texfmt_nm.cpp	186	186	NEAR	static format lookup (register out-params), 4 diff lines
+008EA800	dec/d11_texconv.cpp	331	331	MATCH	TexConvertRect: switch(fmt) 7/8->8D1030, 9->8D1A30, else lookup+indirect blit; needs static helper FmtLookup in same file
+008EA950	dec/d11_blit_nm.cpp	1182	1092	ROUGH	StretchBlit: 64-bit fixed-point scaling, clip, 5 blit variants merged, source address math missing
+008EB340	dec/d11_surf_nm.cpp	443	412	NEAR	GrabRect: COM surface readback
+008EB500	dec/d11_surf_nm.cpp	760	701	NEAR	UploadRect: sub-rect copy + dirty-tile marking
+008EBE30		535		SKIP	deque<12B> pop_front/push + ring lookup with inlined STLport (helpers 8EB920..8EBD70 unknown); not attempted
+008EFFF0		10952		SKIP	pixel-pipeline JIT: render-state word -> ~430 calls to cAsm emitters (8EE510, 8EE9D0, ...), 3250 asm lines; too large for a draft
+008F2CA0		1525		SKIP	line-setup with 1/32 subpixel coords, 64-bit divides (alldiv/allmul/allshr), 4-way dispatch to 8F2AC0/2B40/2B90/2C10; not attempted
+008F6C47	dec/d11_misc_nm.cpp	143	135	NEAR	event lookup in ring list under lock; frame-slot placement differs
+008F714A		75		SKIP	vector deleting destructor thunk of a secondary base (this-4, elem 0x18, dtor 8181E0); needs class model with real vtable
+008F8A32		8		SKIP	adjustor thunk (sub ecx,4; jmp 8F687D) in vtable 0xACCE48; needs whole 49-slot class
+008F8A3A		8		SKIP	adjustor thunk sub ecx,4 -> 8F68C6
+008F8A42		8		SKIP	adjustor thunk sub ecx,8 -> 8F687D
+008F8A4A		8		SKIP	adjustor thunk sub ecx,8 -> 8F68C6
+008F8A52		8		SKIP	adjustor thunk sub ecx,4 -> 8F68F1
+008F8A5A		8		SKIP	adjustor thunk sub ecx,4 -> 8F692A
+008F8A62		8		SKIP	adjustor thunk sub ecx,0xc -> 8F687D
+008F8A6A		8		SKIP	adjustor thunk sub ecx,0xc -> 8F68C6
+008F8A72		8		SKIP	adjustor thunk sub ecx,0xc -> 8F8C3E
+008F8C5A		932		SKIP	cBackend message handler with big inlined-dtor frame; needs d4 class model; not attempted
+008F8FFE		988		SKIP	as 008F8C5A
+008F94F9		1233		SKIP	as 008F8C5A
+008F9A92	dec/d11_misc_nm.cpp	202	193	NEAR	cache expiry scan over 0x94-byte entries
+008FA054		679		SKIP	not attempted (cURL/cRZString heavy)
+008FA9A1		6		SKIP	EH catch funclet (mov eax,handler; ret)
+008FB729		5		SKIP	plain jmp thunk to 0x94C47C
+008FB72E		5		SKIP	plain jmp thunk to 0x99B7A3
+008FB745		11		SKIP	adjustor thunk sub ecx,0xd8 -> 8FA40C (243-slot vtable 0xACCF68)
+008FB750		11		SKIP	adjustor thunk sub ecx,0xdc -> 8FA40C
+008FB75B		11		SKIP	adjustor thunk sub ecx,0xdc -> 8FB729
+008FB766		11		SKIP	adjustor thunk sub ecx,0xdc -> 8FB72E
+008FB7FE	dec/d11_scrollview_nm.cpp	955	972	NEAR	scroll view key handler
+008FD76C		556		SKIP	cache store with many string temporaries and inlined dtors; not attempted
+009D0CB1	dec/d14_f2item_nm.cpp	724	698	NEAR	cGZWinF2 item draw: 16 diff lines; entry-address arithmetic, rect copy regs, GetRGB locals
+008DFEC0	dec/d10_vcache_nm.cpp	444	420	NEAR	vertex cache lookup; slot ptr kept in reg vs orig stack slot, src computed after LRU update
+008DC160	-	416	0	SKIP	viewport setter: params reused as float temps, clip-plane stores not traced
+008D9BE0	-	591	0	SKIP	scanline flood fill with inlined std::list spans
+008D9E30	-	709	0	SKIP	flood fill variant (inlined list)
+008DA100	-	613	0	SKIP	flood fill variant (inlined list)
+008DF870	-	565	0	SKIP	texture upload with inlined memcpy, 10 stack args
+008D8BC0	-	1107	0	SKIP	rect blit with virtual calls and idiv wrap; not attempted
+008DCBF0	-	8	0	SKIP	MI adjustor thunks (sub ecx,N; jmp): need full 104-slot vtable model, dec.sh does not check thunks otherwise
+0096BA22	dec/d13_tiny.cpp	5	5	MATCH	derived Release tail-jmp to base Release (qualified base call)
+0097DD20	dec/d13_tiny.cpp	5	5	MATCH	override tail-jmp to base (0x97545B)
+0096DF2C	dec/d13_tiny.cpp	8	8	MATCH	add ecx,4; jmp: member call on non-virtual subobject at +4 (needs binding cImpl4::AddRef=0x9756CF)
+0096DF34	dec/d13_tiny.cpp	8	8	MATCH	same, Release 0x9756F6
+00984241	dec/d13_tiny.cpp	8	8	MATCH	add ecx,4; jmp 0x93878E one-arg forward
+0097BFA4	dec/d13_tiny.cpp	8	8	MATCH	add ecx,0x30; jmp 0x94909A one-arg forward
+0096E963	dec/d13_tiny_nm.cpp	8	8	ROUGH	vtable adjustor thunk sub ecx,4; needs full class+ctor; source cast gives lea/neg/sbb null-check form
+0096EB22	dec/d13_tiny_nm.cpp	8	8	ROUGH	vtable adjustor thunk sub ecx,4 (Release)
+00988C70	dec/d13_tiny_nm.cpp	8	14	ROUGH	adjustor thunk sub ecx,0x1c; downcast null-check form
+0098968A	-	31	0	SKIP	not a function start: tail of covered 0x989680 (TAKEN, 41 B stdcall 6-arg wrapper)
+0096F5CD	dec/d13_tree.cpp	71	71	MATCH	STLport insert_equal; callee returns void and ret ptr reloaded
+0097B569	dec/d13_tree.cpp	141	141	MATCH	insert_unique -> pair; local THeader *h = header fixes regs; Insert returns ret; res merged tail
+0097B670	dec/d13_tree_nm.cpp	419	374	NEAR	insert_unique(hint); register assignment (ebx=0) differs, loose 148
+0097BB9D	dec/d13_map.cpp	122	122	MATCH	map::operator[]; manual temp dtor via non-dtor raw sub member; by-value iterator with user copy ctor
+0096FA30	dec/d13_dbseg_nm.cpp	59	62	NEAR	GetRecordCompressed: compare emitted before unlock
+0097BC17	dec/d13_dirfiles_nm.cpp	597	594	NEAR	OpenRecordInternal loose 4
+0097B813	dec/d13_dirfiles_nm.cpp	460	445	NEAR	V28 loose 64
+0097B9DF	dec/d13_dirfiles_nm.cpp	417	425	NEAR	V29 loose 64
+0096B1B1	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096B53E	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096BFBB	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096BFCD	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096C5A4	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096E538	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096E54C	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096E5D2	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0096E67F	-	0	0	SKIP	EH catch-funclet fragment of a parent function (parent is covered or a near miss), not a function start
+0097AD40	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+0097AE9E	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+00954212	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+00956C46	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+009586B0	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+0095A250	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+009647FB	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+00985690	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+00985D40	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+0098F110	-	0	0	SKIP	not attempted: giant/complex (CN_DBSDF parser, cDirFiles dtor slot 4, interpreters etc.)
+009D17A8	dec/d15_f2draw_nm.cpp	1643	1638	NEAR	complete structure; slot packing + size() load order differ
+009D4F8D	dec/d15_items_layout_nm.cpp	1296	1313	NEAR	complete structure incl FP angle switch; item-loop regalloc differs
+009CA19A	dec/d15_lbpaint_nm.cpp	1334	1322	NEAR	complete; slots/regs of a few temps differ
+009BEA28	dec/d15_tepaint_nm.cpp	1850	1835	NEAR	complete; slot packing differs
+009C0A95	dec/d15_tekeydown_nm.cpp	2938	2811	ROUGH	all cases present; block order/tail merging and key reg differ
+009D0888	dec/d16_setup.cpp	987	987	MATCH	cGZWinF2 Setup0888
+009D2577	dec/d16_mouse_nm.cpp	933	923	NEAR	complete; reg alloc differs
+009D7858	dec/d16_tabq_nm.cpp	778	827	NEAR	complete; reg alloc
+009DBDA3	dec/d16_modal.cpp	740	740	MATCH	DoModalWin
+009DA106	dec/d16_label_nm.cpp	1135	1117	NEAR	strict 14; tail merge of centering formulas
+009D86D9	dec/d16_gzpaint_nm.cpp	2737	2635	NEAR	complete; no-CSE of area loads, slots
+008754C7	dec/d17_dsinit_nm.cpp	614	-	NEAR	rough draft DSound init
+00877177	dec/d17_strfill_nm.cpp	1038	1002	NEAR	streaming DSound ring buffer refill, complete flow
+00877AD4	dec/d17_splay_nm.cpp	650	447	NEAR	sound Play(a,b,c); load/log branch simplified; macro vtable fillers P8 trick
+00877D7A	dec/d17_screate_nm.cpp	711	650	NEAR	sound buffer create, flow complete
+00878E5D	dec/d17_screate_nm.cpp	810	738	NEAR	Create3D variant of 877D7A (src->vslot 0x3c mistaken for this->Rst3c)
+00878041	dec/d17_slookup_nm.cpp	257	238	NEAR	named resource lookup+bind, flow complete
+0087FA00	dec/d17_glinfo_nm.cpp	451	366	NEAR	GL vendor/version into vector<char>, /O2 no flags line; sub at this+0xc embedded (modelled as pointer)
+0087FC90	dec/d17_glwin_nm.cpp	856	876	NEAR	GL driver CreateWindow/ChangeDisplaySettings, flow complete, /O2
+00880F50	dec/d17_thunk1_nm.cpp	784	678	NEAR	script-binding thunk, two switches
+00881260	dec/d17_thunk2_nm.cpp	1004	839	NEAR	script-binding thunk 2 (call target with arg container)
+00881650	dec/d17_meta_nm.cpp	787	764	NEAR	script metamethod modes 1/2/3, approximate
+00883950	dec/d17_ddcap_nm.cpp	1377	1272	NEAR	DDraw backbuffer region copy w/ pixel converters, approximate
+00884BA0	dec/d17_ddlost_nm.cpp	833	736	NEAR	DDraw device lost/restore
+00888820	dec/d17_verinfo_nm.cpp	524	545	NEAR	driver DLL version lookup (FindFirstFile/GetFileVersionInfo), std::string for vector<char>
+00888A30	dec/d17_ddinit_nm.cpp	990	545	NEAR	DDraw init + register class; device-id log lines heavily simplified (orig prints 15 fields)
+00889450	dec/d17_submit_nm.cpp	344	341	NEAR	dev submit wrapper, approximate vertex table
+00889E00	dec/d17_bltlist_nm.cpp	556	567	NEAR	queued blit index patching, approximate
+0088F8D0	dec/d17_pick8_nm.cpp	1264	353	NEAR	8-slot best entry picker w/ inlined vector<0x28> ops; very approximate (ours too small)
+0088FDC0	dec/d17_tsc_nm.cpp	287	257	NEAR	CPU freq via QPC/rdtsc; rdtsc/cpuid asm stood in by d17Tsc()
+0088FF4E	dec/d17_tsc_nm.cpp	563	450	NEAR	timer calibration table setup; rdtsc stand-in
+00890FC4	dec/d17_resolve_nm.cpp	1369	852	NEAR	path-string resolver w/ cRZString temps; two modes, approximate
+0089231F	dec/d17_curload_nm.cpp	885	997	NEAR	cursor file -> surface, approximate
+00892EA0	dec/d17_cpuspeed_nm.cpp	364	493	NEAR	cpu speed record, /Od SEH try/finally, struct return
+00894864	dec/d17_dircount_nm.cpp	470	441	NEAR	directory entry counter with path string building
+00894ADF	dec/d17_findbest_nm.cpp	744	600	NEAR	token-ranked list search, approximate
+00895564	dec/d17_catreg_nm.cpp	626	515	NEAR	catalog register path, approximate (service call stubbed)
+008957D6	dec/d17_resreg_nm.cpp	391	331	NEAR	resource register into catalog map/list
+00895A1C	dec/d17_resmake_nm.cpp	947	819	NEAR	get-or-create catalog resource, approximate
+0089645A	dec/d17_keymap.cpp	446	446	MATCH	key remap
+00896A2D	dec/d17_fittext_nm.cpp	255	271	NEAR	fit text to width + ellipsis
+00897748	dec/d17_glyphput_nm.cpp	724	723	NEAR	glyph blit into font page; size within 1 byte, locals/args reuse differ (orig mutates arg slots)
+0089801E	dec/d17_ctltext_nm.cpp	668	661	NEAR	control text fetch w/ probe macros
+0089838C	dec/d17_gradcache_nm.cpp	450	445	NEAR	gradient table cache, close size; reg/slot diffs
+00898A5A	dec/d17_keycodes_nm.cpp	529	539	NEAR	command id -> key codes switch + all-bound check
+00898CD9	dec/d17_ctlcreate_nm.cpp	473	470	NEAR	native control create chain
+00898EB2	dec/d17_idlookup_nm.cpp	270	264	NEAR	id lookup w/ local+global map; close, slot/reg diffs (orig reuses param slot [ebp+8] for the map pointer)
+00898FDC	dec/d17_glyphload_nm.cpp	991	439	NEAR	glyph load/measure: only outline (rough, ~45% of bytes); needs redo
+00899AAB	dec/d17_fontinit_nm.cpp	287	295	NEAR	font object ctor, FP init order differs
+0089955C	dec/d17_fontinit_nm.cpp	265	259	NEAR	font load/refresh
+00899665	dec/d17_thai_nm.cpp	802	684	NEAR	Thai shaping (SARA AM expansion + mark remap via 89645A); second pass approximate
+00899D81	dec/d17_wrapfit_nm.cpp	496	538	NEAR	line-break fit with shaping; approximate
+0089A099	dec/d17_drawtext_nm.cpp	706	671	NEAR	draw shaped string quad list + flush; page renderer vcalls take extra this arg (not modelled)
+0089A35B	dec/d17_textblock_nm.cpp	541	502	NEAR	wrapped text block draw/align
+00898FDC	dec/d17_glyphload_nm.cpp	991	726	NEAR	glyph load v2: full branch structure (lookup/default/render/rect/draw/blank)
+008B2540	dec/d18_dbgfmt_nm.cpp	865	0	DRAFT	debugger text formatter, console vcalls + string split; full flow draft
+008B9360	dec/d18_auxstr_nm.cpp	772	0	DRAFT	aux string builder, switch 1..5 + object format; rough
+008D6824	dec/d18_pls_nm.cpp	766	748	DRAFT	cGZPlayList::ParsePLSFormat full flow; uses f5_pl class model
+008D8BC0	dec/d18_tileblit_nm.cpp	1107	836	DRAFT	tile blit: 1x1 path, QI 0xAB300B2B fast path, per-tile clip loop; flow approximate (cdecl 7 args)
+008D9550	dec/d18_nine_nm.cpp	797	577	DRAFT	nine-slice frame draw via 8D8BC0 + canvas slot 0x74; geometry approximate
+008D9BE0	dec/d18_fill_nm.cpp	591	445	DRAFT	flood fill worker (16/24/32 bpp sibling of Fill8 0x8D9990); static register-arg; node inlining differs
+008D9E30	dec/d18_fill_nm.cpp	709	562	DRAFT	flood fill worker (16/24/32 bpp sibling of Fill8 0x8D9990); static register-arg; node inlining differs
+008DA100	dec/d18_fill_nm.cpp	613	437	DRAFT	flood fill worker (16/24/32 bpp sibling of Fill8 0x8D9990); static register-arg; node inlining differs
+008DC160	dec/d18_setview_nm.cpp	416	337	DRAFT	cWinDrv77 viewport setter (fov-derived near/far, clip globals, plane floats); plane order approximate
+008DF870	dec/d18_texsub_nm.cpp	565	448	DRAFT	cTexTable DXT sub-region upload (block copy) / forward to Upload; memcpy inline loop
+008E0100	dec/d18_triflush_nm.cpp	1232	960	DRAFT	cTriQueue::Flush ring (0x58 B tris) classify/mip/cache/clear rows/raster; MMX emms omitted
+008E1F00	dec/d18_dirtyflush_nm.cpp	1382	763	DRAFT	cWinDrv77 dirty-cell RLE flush + 16/24/32 blit dispatch; vector push_back not inlined like orig
+008EBE30	-	535	0	SKIP	LRU cache insert: hash_map eviction + deque<12B> pop/push; STL models needed
+008F714A	dec/d18_vecdel.cpp	75	75	MATCH	vector/scalar deleting dtor stub as __fastcall free function (this ecx, flags stack, stdcall VecDtor 41D3C0): MATCH first compile
+008F8C5A	dec/d18_notify_nm.cpp	932	901	DRAFT	cBackend net request/notify using D4_reply model (sElemC, sListC, vcall); flow approximate
+008F8FFE	dec/d18_request_nm.cpp	988	888	DRAFT	cBackend net request/notify using D4_reply model (sElemC, sListC, vcall); flow approximate
+008F94F9	dec/d18_cookie_nm.cpp	1233	1160	DRAFT	cookie Set-Cookie parser into sEntry94 (split on ';', keyword compare); flow near-complete
+008FA054	dec/d18_cookieadd_nm.cpp	679	676	DRAFT	cB::AddEntry cookie add (domain validation, replace, expiry trim); size within 3 B
+008FD76C	dec/d18_ncadd_nm.cpp	556	486	DRAFT	cNetCache::AddFile: drop old entry, copy file into cache dir, register entry; hash node ctor inlined differently
+00909FF2	dec/d18_rowlayout_nm.cpp	548	492	DRAFT	html table row Layout (cells measured / placed modes), f197 model; standalone fn (caller 90A448)
+0091DB73	dec/d18_inisec_nm.cpp	480	441	DRAFT	INI section index scan: lines -> [section] headers into two maps; stream vcalls; flow approximate
+00921621	dec/d18_inikey_nm.cpp	423	376	DRAFT	ini key dispatcher: typed lookup else strip prefA/prefB; flow approximate
+00921FF3	dec/d18_rbtree.cpp	149	149	MATCH	STLport-style rb-tree _M_insert / insert_unique with iterator returned by value (hidden retptr)
+009220E2	dec/d18_rbtree.cpp	74	74	MATCH	STLport-style rb-tree _M_insert / insert_unique with iterator returned by value (hidden retptr)
+00923444	dec/d18_clip_nm.cpp	215	835	DRAFT	head piece of EH parent (clipboard text Pull, parent spans 0x923444-0x92375D with funclets); whole parent drafted, ours 835 B includes all pieces
+009235D0	-	117	0	SKIP	fragment of 00923444
+009225EE	-	65	0	SKIP	register-arg static helper (ebx sink, edi wstring) called from the clipboard functions
+00923D58	-	149	0	SKIP	register-arg (esi) static helper with 7 callers elsewhere; convert+Write
+00928699	dec/d18_keybuild_nm.cpp	1125	751	DRAFT	localisation key builder: numeric suffix + type/variant switch of sprintf formats; no string dtors, format strings approximate
+00928C55	dec/d18_fmtfloat_nm.cpp	904	491	DRAFT	float format-spec substitution (printf-like spec parse, trim zeros, sink put); low fidelity
+0092B9C3	-	0	0	SKIP	STLport iostream internal (virtual-base ctor/dtor); not modelable without iostream
+0092BDD2	-	0	0	SKIP	STLport iostream internal (virtual-base ctor/dtor); not modelable without iostream
+0092CC14	-	0	0	SKIP	STLport iostream internal (virtual-base ctor/dtor); not modelable without iostream
+0092CCA5	-	0	0	SKIP	STLport iostream internal (virtual-base ctor/dtor); not modelable without iostream
+0092CD06	-	0	0	SKIP	STLport iostream internal (virtual-base ctor/dtor); not modelable without iostream
+0092CD4B	-	0	0	SKIP	STLport iostream internal (virtual-base ctor/dtor); not modelable without iostream
+0092CE49	-	0	0	SKIP	STLport iostream internal (virtual-base ctor/dtor); not modelable without iostream
+0092A337	dec/d18_rbhint_nm.cpp	319	285	DRAFT	rb-tree hinted insert_unique (unsigned key); hand-written STLport shape
+00929AD5	dec/d18_bind_nm.cpp	189	184	DRAFT	attach/bind handler pair + QI 0x2B999D2B; flow complete
+0092AB69	dec/d18_mapidx_nm.cpp	99	103	DRAFT	map<unsigned,string>::operator[] lower_bound + hinted insert; layout of pair approximate
+00931CF0	dec/d18_surfconv_nm.cpp	509	412	DRAFT	surface pixel-format convert via temp surface from graphics service; vcall layout approximate
+00932700	dec/d18_polyprep_nm.cpp	477	364	DRAFT	polygon prep: rotate to extreme vertex, build (x-.5,y-.5,key) records, call stage 932450
+009313B0	-	1083	0	SKIP	pixel-format converter masks/shifts + loops; deferred
+009317F0	-	1267	0	SKIP	pixel-format converter sibling; deferred
+00939796	dec/d18_qi939796.cpp	52	52	MATCH	QueryInterface of class with secondary interface at +0x18 (2 IIDs) else base tail-call; MATCH first compile
+009382B5	dec/d18_rbhint2_nm.cpp	319	285	DRAFT	hinted insert_unique, signed-int key twin of 92A337
+009399CB	-	688	0	SKIP	GZ service/message registration init with GUID tables; deferred
+0094357B	dec/d18_listins.cpp	57	57	NEAR	std::list range insert(pos,first,last,tag); size equal, only edi-push/early-je placement differs (cl hoists push edi before the je in orig); for/do-while/local-copy variants no change
+00943686	dec/d18_listins.cpp	57	57	NEAR	std::list range insert(pos,first,last,tag); size equal, only edi-push/early-je placement differs (cl hoists push edi before the je in orig); for/do-while/local-copy variants no change
+00943376	dec/d18_refvec_nm.cpp	275	241	DRAFT	vector<smart ptr>::operator= (realloc / assign+destroy / assign+uninit copy)
+009436BF	dec/d18_recassign.cpp	113	113	MATCH	record operator= (scalars + ref members, member-list assign); MATCH first compile
+00943730	dec/d18_reflist_nm.cpp	119	103	DRAFT	list<smart ptr>::operator=; orig keeps iterators in stack objects for Erase/Insert calls
+0096F2AB	dec/d18_rbtree2.cpp	146	146	MATCH	rb-tree _M_insert with value-member comparator (0x662810); same shape as 921FF3; MATCH first compile
+00990210	dec/d18_drvreg_nm.cpp	693	296	DRAFT	graphics driver ini callback (split 'dll, ID', sscanf %X, file exists -> service AddPath, QI + map insert); string temps simplified, low fidelity
+009904D0	-	936	0	SKIP	GZGraphic2.ini driver table init; deferred
+00990880	-	1183	0	SKIP	GZGraphic2.ini current-driver selection; deferred
+009342C9	-	682	0	SKIP	log object attribute parse (filterLevel/logLevel) with string temps
+0093A588	-	611	0	SKIP	debug source-file/offset text dump (SOURCEFILE %s {line,offset})
+0094286B	-	1253	0	SKIP	XML serializer of typed values (<AnyUint32 .. > etc, sprintf per type)
+00943DBC	-	716	0	SKIP	string-list deserializer (comma/space split, pointer-set chunk decode) via QI 0xC56B8F08
+00946C2C	-	954	0	SKIP	not examined further (large, string/stream heavy)
+009317F0	dec/d18_pixconv_nm.cpp	1267	1010	DRAFT	table-driven pixel format converter: 3x3 (src,dst bytes 2/3/4) loops via macro; stride/arg order from disasm
+009313B0	dec/d18_pixtbl_nm.cpp	1083	265	DRAFT	pixel converter table builder: masks/scale/shift formula, rolled loops (orig unrolled x4); high-bit helper 9312A0
+009342C9	dec/d18_logcfg_nm.cpp	682	585	DRAFT	logger config: filterLevel/logLevel colon lists name=level applied via logger slots; flow approximate
+0093A588	dec/d18_dbgmap_nm.cpp	611	531	DRAFT	debug side-file reader (SOURCEFILE / {line,offset} lines via fgets+sscanf, callbacks slots 0x10/0x2C); flow complete
+0094286B	dec/d18_xmlany_nm.cpp	1253	680	DRAFT	XML 'Any<Type>' value writer (type-id switch, sprintf tags, stream Write slot 0x44); fidelity low
+00932450	dec/d18_polyscan_nm.cpp	538	312	DRAFT	polygon scanline stage (left/right edge walk, 16.16 x, span vector append); flow approximate, edge re-init conditions guessed
+009393D4	dec/d18_mapput_nm.cpp	93	83	DRAFT	string-keyed map put (find: replace smart ref; else insert)
+00939431	dec/d18_mapput_nm.cpp	158	120	DRAFT	map insert of (key, string copy) returning value slot
+00943DBC	dec/d18_setload_nm.cpp	716	551	DRAFT	uint set loader from blob: 3 layouts (text list with a-b ranges / count+array), QI 0xC56B8F08 size; flow approximate

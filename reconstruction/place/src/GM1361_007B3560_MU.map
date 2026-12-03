@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4RegionSignpostAnimatorWinProc/GM1361_007B3560_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1261_D_X_007B3560@@6Bgm1261_D_I_007B3560@@@ .rdata$00AB95F0
+S ??_7gm1261_D_X_007B3560@@6Bgm1261_D_RC_007B3560@@@ .rdata$00AB9604
+R ??_7gm1261_D_I_007B3560@@6B@
+R ??_Egm1261_D_X_007B3560@@W3AEPAXI@Z

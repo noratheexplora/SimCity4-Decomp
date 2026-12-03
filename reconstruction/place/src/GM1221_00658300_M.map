@@ -1,0 +1,16 @@
+# COMDATs of src/game/_unsorted/GM1221_00658300_M.cpp placed at their original addresses (tools/check.py)
+S ??_7D2_658300@@6BIC_658300@@@ .rdata$00AAAB14
+S ??_7D2_658300@@6BI8_658300@@@ .rdata$00AAAB24
+S ??_7D2_658300@@6BcRZRefCount_658300@@@ .rdata$00AAAB3C
+R ??_7I8_658300@@6B@
+R ??_7IC_658300@@6B@
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_7D1_658300@@6BIC_658300@@@
+R ??_7D1_658300@@6BI8_658300@@@
+R ??_7D1_658300@@6BcRZRefCount_658300@@@
+R ?AddRef@D2_658300@@W7AEIXZ
+R ?Release@D2_658300@@W7AEIXZ
+R ?QueryInterface@D2_658300@@W3AE_NIPAPAX@Z
+R ?AddRef@D2_658300@@WM@AEIXZ
+R ?Release@D2_658300@@WM@AEIXZ

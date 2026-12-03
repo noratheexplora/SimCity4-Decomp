@@ -1,0 +1,11 @@
+007A5610	0	SAME	1	1		offset:1
+007EB8A0	0	SAME	2	2		other:1,stack:1
+00775B50	0	SAME	1	1		stack:1
+0079EFD0	0	SAME	4	4		branch:4
+004CADE0	0	SAME	3	3		regcopy:1
+00665E80	0	SAME	2	2		order:1
+00699D20	0	SAME	2	2		branch:2
+0047FA80	0	IMPROVED	4	2	arg_temp,swap,neg_else,swap	order:1
+00439450	0	MATCH	3	0	ret_join	pushpop:1,const:1,other:1
+00705750	0	SAME	4	4		order:1
+0047FA80	1	SAME	2	2		order:1

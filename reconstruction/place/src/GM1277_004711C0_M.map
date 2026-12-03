@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4FireOccupant/GM1277_004711C0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1277_I4711@@6B@ .rdata$00A88308
+S ??_7gm1277_F4711@@6Bgm1277_D4711@@@ .rdata$00A88344
+S ??_7gm1277_F4711@@6Bgm1277_C4711@@@ .rdata$00A88358
+S ??_7gm1277_F4711@@6Bgm1277_B4711@@@ .rdata$00A883BC
+S ??_7gm1277_F4711@@6Bgm1277_A4711@@@ .rdata$00A883D8
+S ??_7gm1277_F4711@@6B@ .rdata$00A88460

@@ -1,0 +1,16 @@
+0067D7D0	66	dec/gx_0067A7D0_nm.c	0.116	0.302	regalloc	F0007	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+0067D880	66	dec/gx_0067A7D0_nm.c	0.116	0.302	regalloc	F0007	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+0082B7D0	80	dec/vc_0082B7D0.cpp	0.154	0.231	regalloc	F0007	src/game/cSC4WinCatalogView/F152_g79af.cpp
+00701A10	79	dec/prmb_00701A10.c	0.156	0.244	regalloc	F0007	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+005817A0	73	dec/vc_005817A0.cpp	0.160	0.200	regalloc	F0007	src/game/cSC4WinCatalogView/F152_g79af.cpp
+005BE740	73	dec/vc_005BE740.cpp	0.160	0.200	regalloc	F0007	src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+0060AA50	73	dec/vc_0060AA50.cpp	0.160	0.200	regalloc	F0007	src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+004ADC90	82	dec/vc_004ADC90.cpp	0.174	0.348	regalloc	F0007	src/game/cSC4WinCatalogView/F152_g79af.cpp
+004F0570	82	dec/vc_004F0570.cpp	0.174	0.348	regalloc	F0007	src/game/cSC4WinCatalogView/F152_g79af.cpp
+005E9280	75	dec/vc_005E9280.cpp	0.182	0.318	regalloc	F0007	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+00581D10	68	dec/vc_00581D10.cpp	0.190	0.286	regalloc	F0007	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+005BCBB0	61	dec/vc_005BCBB0.cpp	0.200	0.250	regalloc	F0007	src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+00797EC0	84	dec/vc_00797EC0.cpp	0.200	0.289	regalloc	F0007	src/game/cSC4WinCatalogView/F152_g79af.cpp
+007B5300	69	dec/vc_007B5300.cpp	0.209	0.256	regalloc	F0007	src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+00580F80	65	dec/gx_0057F310_nm.c	0.429	0.238	regalloc	F0007	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+0060AC80	65	dec/gx_006094B0_nm.c	0.429	0.238	regalloc	F0007	src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp

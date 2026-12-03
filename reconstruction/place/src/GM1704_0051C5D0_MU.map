@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/GM1704_0051C5D0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BC@OGIIEM@persist_offscreen?$AA@ .rdata$00A962A0
+S ??_C@_0M@KCPPBFJF@follow_rail?$AA@ .rdata$00A962B4
+S ??_C@_0N@PAECHFNN@follow_roads?$AA@ .rdata$00A962C0
+S ??_C@_0BB@FPBCNDMI@destroy_automata?$AA@ .rdata$00A962D0
+S ??_C@_0M@NMJNHOEI@ground_only?$AA@ .rdata$00A962E4
+S ??_C@_09OGDMPJBP@transient?$AA@ .rdata$00A962F0
+S ??_C@_0L@PBBFGOCD@ignore_lot?$AA@ .rdata$00A962FC
+S ??_C@_0P@POIMKOOJ@use_lot_center?$AA@ .rdata$00A96308
+S ??_C@_0P@FGCGIBFO@use_lot_facing?$AA@ .rdata$00A96318

@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM280_005E1390_M.cpp placed at their original addresses (tools/check.py)
+S ??$__copy_backward@PAUE280_005E1390@@PAU1@H@_STL@@YAPAUE280_005E1390@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$005E1390
+K ??$__copy_backward@PAUE280_005E1390@@PAU1@H@_STL@@YAPAUE280_005E1390@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

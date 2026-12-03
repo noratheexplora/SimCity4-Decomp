@@ -1,0 +1,20 @@
+005818E0	47	dec/d26_005812C0_nm.cpp	0.278	0.444			src/o1/cGZDate/GZDate.cpp
+00668530	56	dec/vc4_00668530.cpp	0.319	0.660	regalloc		src/o1/cRZWinKeyAccelerator/GZWinKeyAccelerator.cpp
+004E2A00	61	dec/vc_004E2A00.cpp	0.277	0.319			src/game/_unsorted/GM260_004E2960_M.cpp
+004AE190	61	dec/vc2_004AE190.cpp	0.300	0.400			src/game/cSC4BuildingDevelopmentSimulator/GM102_006958B0_M.cpp
+007246E0	72	dec/vc4_007246E0.cpp	0.322	0.831			src/game/cSC4TrafficSimulator/GM154_0070FC70_M.cpp
+0048ACF0	75	dec/gx_00486BA0_nm.c	0.310	0.494		F0175	src/game/std/M28_00709520.cpp
+0046F860	78	dec/d26_0046AEC0_nm.cpp	0.288	0.753			src/game/cSC4AdvisorSystem/GM175_00418C80_M.cpp
+00599750	84	dec/gx_00590EA0_nm.c	0.304	0.652			src/game/cSC4DispatchVehicleView/GM162_0046D2B0_M.cpp
+005FDDC0	87	dec/gx_005FD690_nm.c	0.287	0.816			src/game/std/GM267_0060D310_M.cpp
+005C7D30	94	dec/gx_005C3F60_nm.c	0.278	0.417			src/game/std/GM270_004B63A0_M.cpp
+00588700	96	dec/d26_00588680_nm.cpp	0.310	0.738			src/game/cSC4AutomataScriptSystem/GM246_00521620_M.cpp
+004C75F0	100	dec/vc_004C75F0.cpp	0.281	0.656	regalloc		src/game/cSC4ViewInputControlQuery/GM152_004C3E70_M.cpp
+005C7E50	107	dec/d27_005C0150_nm.cpp	0.278	0.567			src/game/std/GM342_00805850_M.cpp
+00794060	125	dec/vc_00794060.cpp	0.276	0.483			src/game/_unsorted/GM307_004C5620_M.cpp
+0081E640	128	dec/vc4_0081E640.cpp	0.308	0.744			src/game/cSC4Pedestrian/GM306_005457C0_M.cpp
+00690A30	164	dec/vc_00690A30.cpp	0.316	0.626			src/game/_unsorted/GM147_006A9FD0_M.cpp
+00808FD0	228	dec/gx_008089A0_nm.c	0.287	0.575			src/game/_unsorted/GM204_00808F00_M.cpp
+00464AD0	241	dec/vc2_00464AD0.cpp	0.298	0.380			src/game/_unsorted/GM253_00465DD0_M.cpp
+00734000	36	dec/d28_0072D440_nm.cpp	0.333	0.619	regalloc	F0217	src/game/cGZCanvasW32Stub/AlphaGS_canvas.cpp
+00683CA0	39	dec/vc2_00683CA0.cpp	0.524	0.714		F0217	src/game/cGZCanvasW32Stub/AlphaGS_canvas.cpp

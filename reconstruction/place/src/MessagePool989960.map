@@ -1,0 +1,8 @@
+# COMDATs of src/game/cMouseMessage/MessagePool989960.cpp placed at their original addresses (tools/check.py)
+S ??_GcCanvasMessage@@UAEPAXI@Z .text$00989B00
+S ??_GcMouseMessage@@UAEPAXI@Z .text$00989B20
+S ??_GcKeyMessage@@UAEPAXI@Z .text$00989B40
+S ??_7cCanvasMessage@@6B@ .rdata$00ADA82C
+S ??_7cMouseMessage@@6B@ .rdata$00ADA858
+S ??_7cKeyMessage@@6B@ .rdata$00ADA890
+R ??0cIGZUnknown@@QAE@XZ

@@ -1,0 +1,7 @@
+# COMDATs of src/o1/_unsorted/DB97f_fact.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@f104FactDerived@@WBA@AE_NIPAPAX@Z .text$0097E234
+S ??_7f104FactSecond@@6B@ .rdata$00AD9818
+S ??_7f104FactDerived@@6Bf104FactSecond@@@ .rdata$00AD9828
+S ??_7f104FactDerived@@6Bf104FactPrimary@@@ .rdata$00AD9838
+R ?AddRef@f104FactDerived@@WBA@AEIXZ
+R ?Release@f104FactDerived@@WBA@AEIXZ

@@ -1,0 +1,18 @@
+# COMDATs of src/o1/cGZCheatCodeManager/GZCheatCodeManager.cpp placed at their original addresses (tools/check.py)
+S ??$__find@U?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@_STL@@UsKey2@@@_STL@@YA?AU?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@0@U10@0ABUsKey2@@ABUinput_iterator_tag@0@@Z .text$00920C78
+S ??$find@U?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@_STL@@UsKey2@@@_STL@@YA?AU?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@0@U10@0ABUsKey2@@@Z .text$00920E37
+S ?erase@?$list@UsCheat@@V?$allocator@UsCheat@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsCheat@@U?$_Nonconst_traits@UsCheat@@@_STL@@@2@U32@@Z .text$009217C8
+R ?allocate@?$allocator@U?$_Rb_tree_node@I@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@I@2@IPBX@Z
+R ?erase@?$list@UsKey2@@V?$allocator@UsKey2@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsKey2@@U?$_Nonconst_traits@UsKey2@@@_STL@@@2@U32@@Z
+R ??$__distance@U?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@0@0ABUinput_iterator_tag@0@@Z
+R ?_M_find@?$_Rb_tree@IIU?$_Identity@I@_STL@@UsLessU@@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z
+R ?push_back@?$list@UsKey2@@V?$allocator@UsKey2@@@_STL@@@_STL@@QAEXABUsKey2@@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?insert@?$set@IUsLessU@@V?$allocator@I@_STL@@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@_STL@@_N@2@ABI@Z
+R ?erase@?$set@IUsLessU@@V?$allocator@I@_STL@@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@2@0@Z
+R ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UsLessU@@V?$allocator@I@2@@_STL@@QAEIABI@Z
+R ?erase@?$vector@UsRec@@V?$allocator@UsRec@@@_STL@@@_STL@@QAEPAUsRec@@PAU3@0@Z
+R ?push_back@?$vector@UsRec@@V?$allocator@UsRec@@@_STL@@@_STL@@QAEXABUsRec@@@Z
+R ?push_back@?$list@UsCheat@@V?$allocator@UsCheat@@@_STL@@@_STL@@QAEXABUsCheat@@@Z

@@ -1,0 +1,14 @@
+struct R32 { virtual void v0(); virtual void AddRef(); };
+struct P32 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+ virtual void Op24(int*); };
+void __cdecl F5811F0(P32*, int*);
+struct S32 { R32 *p; char flag; S32 *F48EF20(R32 *q, char b); };
+struct A32 {
+  int pad[24];
+  int f60, f64, f68, f6c, f70; char b74, b75, b76; int f78, f7c, f80;
+  void F5BADA0(A32*);
+  A32 *F5BAE40(A32 *o);
+};
+#pragma code_seg(".text$005AB760")
+void F5AB760(P32 *p, int *q) { p->Op24(q); F5811F0(p, q + 1); }
+#pragma code_seg()

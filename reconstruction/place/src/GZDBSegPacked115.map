@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cGZDBSegmentPackedFile/GZDBSegPacked115.cpp placed at their original addresses (tools/check.py)
+S ?GetPath@cGZDBSegmentPackedFile@@W3BEXAAVcIGZString@@@Z .text$005D2680
+S ?SetPath@cGZDBSegmentPackedFile@@W3AE_NABVcIGZString@@@Z .text$005D2690
+S ?QueryInterface@cGZDBSegmentPackedFile@@W3AE_NIPAPAX@Z .text$00970163
+S ?AddRef@cGZDBSegmentPackedFile@@W3AEIXZ .text$0097016B
+S ?Release@cGZDBSegmentPackedFile@@W3AEIXZ .text$00970173
+S ?Shutdown@cGZDBSegmentPackedFile@@W3AE_NXZ .text$00970183
+S ??_EcGZDBSegmentPackedFile@@W3AEPAXI@Z .text$0097018B
+S ??_GcGZDBSegmentPackedFile@@UAEPAXI@Z .text$009710D6
+S ??_7cGZDBSegmentPackedFile@@6BcGZPersistDBSegment@@@ .rdata$00AD8728
+S ??_7cGZDBSegmentPackedFile@@6BcIGZDBSegmentPackedFile@@@ .rdata$00AD87D0
+R ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?Init@cGZDBSegmentPackedFile@@W3AE_NXZ

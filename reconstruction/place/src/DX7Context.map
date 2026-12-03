@@ -1,0 +1,11 @@
+# COMDATs of src/game/cDXContext/DX7Context.cpp placed at their original addresses (tools/check.py)
+S ?Release@cDXContext@nSGLDX7@@W3AEIXZ .text$005BE410
+S ?AddRef@cDXContext@nSGLDX7@@W3AEIXZ .text$005BE420
+S ??_EcDXContext@nSGLDX7@@W3AEPAXI@Z .text$0088C530
+S ??_GcDXContext@nSGLDX7@@UAEPAXI@Z .text$0088C660
+S ??_C@_0BD@HPJEMCDA@DirectDrawCreateEx?$AA@ .rdata$00AC4C20
+S ??_C@_09KDGFPKMD@DDRAW?4DLL?$AA@ .rdata$00AC4C34
+S ??_7cIDXContext@nSGLDX7@@6B@ .rdata$00AC5030
+S ??_7cDXContext@nSGLDX7@@6BcIDXContext@1@@ .rdata$00AC5060
+S ??_7cDXContext@nSGLDX7@@6BcRZRefCount@@@ .rdata$00AC5090
+R ??0cIGZUnknown@@QAE@XZ

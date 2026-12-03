@@ -1,0 +1,8 @@
+0056F800	623	dec/prms_0056F800.cpp	0.129	0.451	regalloc		
+006345B0	620	dec/gx_0062F760_nm.c	0.104	0.600	regalloc		
+0047DDF0	618	dec/prms_0047DDF0.cpp	0.127	0.695	regalloc		
+0060DCE0	618	dec/prms_0060DCE0.c	0.139	0.586	regalloc		
+006DC050	618	dec/prms_006DC050.cpp	0.133	0.319			
+006374B0	613	dec/vc_006374B0.cpp	0.101	0.451	regalloc		
+0063DDF0	613	dec/vc4_0063DDF0.cpp	0.128	0.308	regalloc		
+0052E910	612	dec/vc_0052E910.cpp	0.132	0.517	regalloc		

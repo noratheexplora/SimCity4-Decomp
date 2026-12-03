@@ -1,0 +1,20 @@
+0059D830	177	dec/d27_59D6C0_nm.cpp	0.376	0.645		F0205	src/game/nSCRes/GM214_00679080_M.cpp
+0059DA40	177	dec/d27_59D6C0_nm.cpp	0.376	0.645		F0205	src/game/nSCRes/GM214_00679080_M.cpp
+0059FA50	639	dec/prmb_0059FA50.c	0.382	0.563	regalloc		src/game/nSC4UI/GM263_0078E750_M.cpp
+005D8D60	752	dec/gx_005D8080_nm.c	0.423	0.730			src/game/nSC4UI/GM263_0078E750_M.cpp
+004FB2B0	111	dec/gx_004F8130_nm.c	0.416	0.752			src/game/cSC4Helicopter/GM344_005395F0_M.cpp
+00534360	93	dec/gx_00530200_nm.c	0.593	0.870			src/game/cSC4Helicopter/GM344_005395F0_M.cpp
+00464D70	28	dec/d26_00464180_nm.cpp	0.385	0.692			src/game/_unsorted/GM187_0051C880_M.cpp
+006E9050	28	dec/vc4_006E9050.cpp	0.385	0.385	regalloc		src/game/_unsorted/GM109_0081FB50_M.cpp
+00816AC0	44	dec/d28_00811F00_nm.cpp	0.391	0.391			src/o1/cVecA/F140_resize.cpp
+005E1B90	48	dec/gx_005E17C0_nm.c	0.417	0.833	regalloc		src/game/cTexTable/DX7TexTable2.cpp
+004E8300	65	dec/d26_004E6210_nm.cpp	0.388	0.510			src/game/cSC4TipOfTheDayWinProc/PRM_0078CD50_M.cpp
+005428B0	65	dec/vc4_005428B0.cpp	0.422	0.600			src/game/cSC4PathInfo/GM117_0053D060_M.cpp
+004DE690	76	dec/vc_004DE690.cpp	0.381	0.381			src/game/_unsorted/GXM_004DE540.CPP
+007169C0	76	dec/d28_00713D60_nm.cpp	0.400	0.700			src/game/std/GM19_00465710_M.cpp
+00650760	216	dec/vc2_00650760.cpp	0.400	0.677			src/game/cTexMgr/DX7TexMgr.cpp
+004198B0	243	dec/vc_004198B0.cpp	0.383	0.813			src/game/cSC4RiotPolice/GM224_00546E20_M.cpp
+005D5150	281	dec/vc_005D5150.cpp	0.419	0.456			src/game/cSC4LineItem/GM329_006A9B60_M.cpp
+005C4240	322	dec/vc_005C4240.cpp	0.409	0.532	regalloc		src/game/cGZToolCommandSystemSupport/GM171_005C4680_M.cpp
+007FBFC0	94	dec/d28_007F8340_nm.cpp	0.450	0.700		F0605	src/game/cDX7View/DX7View2.cpp
+007FCDC0	94	dec/d28_007F8340_nm.cpp	0.450	0.700		F0605	src/game/cDX7View/DX7View2.cpp

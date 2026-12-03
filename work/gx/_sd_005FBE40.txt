@@ -1,0 +1,82 @@
+--- 005FBE40 full-line diff
+== strict: size 255
+@@ 005FBE4A
+  mov    ebx, dword ptr [esp + 0x10]
+- push   ebp
+@@ 005FBE54
+  push   esi
+- mov    esi, dword ptr [esp + 0x10]
++ mov    esi, dword ptr [esp + 0xc]
+@@ 005FBE63
+  push   edi
++ mov    edi, dword ptr [esp + 0x10]
+@@ 005FBE7C
+  jne    J
+- mov    edi, dword ptr [esp + 0x18]
+- mov    ecx, dword ptr [edi + 4]
+- cmp    ecx, ecx
++ mov    edi, dword ptr [esp + 0x14]
+@@ 005FBE90
+  mov    eax, dword ptr [edi]
+- je     J
+- mov    ebp, ecx
+- sub    ebp, ecx
+- push   ebp
+- push   ecx
+- push   eax
+- call   R
+- add    esp, 0xc
+- add    eax, ebp
+@@ 005FBEE5
+  cmp    ecx, dword ptr [edi + 8]
+- mov    dword ptr [esp + 0x14], eax
++ mov    dword ptr [esp + 0x10], eax
+@@ 005FBF0D
+  pop    esi
+- pop    ebp
+@@ 005FBF1C
+  pop    ebx
+- ret    
++ ret    0xc
+@@ 005FBF35
+  push   eax
+- lea    edx, [esp + 0x20]
++ lea    edx, [esp + 0x1c]
+@@ 005FBF49
+  mov    ecx, edi
++ mov    byte ptr [esp + 0x28], 0
+@@ 005FBF58
+  pop    esi
+- pop    ebp
+@@ 005FBF67
+  pop    ebx
+- ret    
+- mov    eax, dword ptr [esi]
++ ret    0xc
++ mov    eax, dword ptr [edi]
++ push   ebp
+@@ 005FBF76
+  push   ebx
+- mov    ecx, esi
++ mov    ecx, edi
+@@ 005FC043
+  jle    J
++ pop    ebp
+@@ 005FC04D
+  pop    esi
+- pop    ebp
+@@ 005FC05C
+  pop    ebx
+- ret    
++ ret    0xc
++ pop    ebp
+@@ 005FC06B
+  pop    esi
+- pop    ebp
+@@ 005FC07A
+  pop    ebx
+- ret    
++ ret    0xc
+== loose (stack offsets masked): size 255, distance 33
+hint: stack slot: 4 line(s) +4 bytes from yours, e.g. `mov    esi, dword ptr [esp + 0x10]` vs yours `mov    esi, dword ptr [esp + 0xc]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: own signature: the original ends `ret`, yours `ret    0xc`: `ret N` means a callee-pop convention (stdcall or thiscall) with N/4 stack argument words (thiscall: `this` comes in ecx, not counted); plain `ret` is cdecl or a no-stack-argument 

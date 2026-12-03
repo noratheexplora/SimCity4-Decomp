@@ -1,0 +1,14 @@
+005E9B50	0	SAME	4	4		order:1
+00587F30	0	IMPROVED	6	3	swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,flit,swap,swap,swap,swap,swap,swap,swap,ptr_store,swap,swap,swap,swap,local_copy	order:1
+00689940	0	IMPROVED	10	3	arg_temp,inline_temp,local_copy,inplace_update	order:1
+004DA7A0	0	IMPROVED	10	8	local_copy,volatile	order:1
+007246E0	0	MATCH	25	0	alias_link,hoist,scope,pad,local_copy,inline_local_n	offset:1
+005D4A20	0	IMPROVED	16	2	block_temp,decl_form,swap	order:1
+0049CE20	0	IMPROVED	9	6	local_copy,flip_cmp,volatile,callconv,inline_local_n	regcopy:1
+0068BE70	0	IMPROVED	10	5	swap	const:3,other:2,branch:2,pushpop:1
+00587F30	1	SAME	3	3		other:1
+005D4A20	1	SAME	2	2		other:1,stack:1
+00689940	1	SAME	3	3		stack:3
+004DA7A0	1	IMPROVED	8	5	swap,param_slot,arg_temp,type_local,param_type,type_local	stack:2
+0068BE70	1	SAME	5	5		const:2,other:1
+0049CE20	1	SAME	6	6		stack:3,other:1

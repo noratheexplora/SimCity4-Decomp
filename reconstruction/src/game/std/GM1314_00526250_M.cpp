@@ -1,0 +1,18 @@
+//@@block 00526250
+#include <hash_map>
+struct K1314_00526250 { unsigned short a, b; K1314_00526250(const K1314_00526250 &o) : a(o.a), b(o.b) {} };
+inline bool operator==(const K1314_00526250 &x, const K1314_00526250 &y) { return x.a == y.a && x.b == y.b; }
+struct H1314_00526250 { size_t operator()(const K1314_00526250 &k) const { return ((unsigned)k.b << 16) | k.a; } };
+struct I1314_00526250 { virtual void q0(); virtual void AddRef(); virtual void Release(); };
+struct P1314_00526250 {
+    I1314_00526250 *p;
+    P1314_00526250(const P1314_00526250 &o) : p(o.p) { if (p) p->AddRef(); }
+    ~P1314_00526250() { if (p) p->Release(); }
+};
+template <int N> struct A1314_00526250 {
+    std::hash_map<K1314_00526250, P1314_00526250, H1314_00526250> m;
+    bool Add(const K1314_00526250 &k, const P1314_00526250 &v) { return m.insert(std::pair<const K1314_00526250, P1314_00526250>(k, v)).second; }
+};
+template struct A1314_00526250<0>;
+// @place 00526250 ?insert_unique_noresize@?$hashtable@U?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@_STL@@UK1314_00526250@@UH1314_00526250@@U?$_Select1st@U?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@_STL@@@2@U?$equal_to@UK1314_00526250@@@2@V?$allocator@U?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@_STL@@@2@UK1314_00526250@@UH1314_00526250@@U?$_Select1st@U?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@_STL@@@2@U?$equal_to@UK1314_00526250@@@2@V?$allocator@U?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUK1314_00526250@@UP1314_00526250@@@2@@Z
+

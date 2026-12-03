@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSCLua/SCLua.cpp placed at their original addresses (tools/check.py)
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??0?$_List_base@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZUnknown@@@1@@Z
+R ??1?$_List_base@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@_STL@@@_STL@@QAE@XZ

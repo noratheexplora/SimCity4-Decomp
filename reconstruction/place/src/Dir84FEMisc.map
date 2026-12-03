@@ -1,0 +1,13 @@
+# COMDATs of src/game/cRZUnknown/Dir84FEMisc.cpp placed at their original addresses (tools/check.py)
+S ?Release@cClassA73B81F0@@W7AEIXZ .text$006581F0
+S ?Release@cClassA73B81F0@@WM@AEIXZ .text$00658210
+S ?QueryInterface@cClassA73B81F0@@W3AE_NIPAPAX@Z .text$00662700
+S ??_GcClassA73B81F0@@UAEPAXI@Z .text$00662710
+S ?AddRef@cClassA73B81F0@@W7AEIXZ .text$007637A0
+S ?AddRef@cClassA73B81F0@@WM@AEIXZ .text$007637D0
+S ??_7cIGZUnknownWithOne662730@@6B@ .rdata$00AAB098
+S ??_7cIGZUnknownWithOne662731@@6B@ .rdata$00AAB0A8
+S ??_7cClassA73B81F0@@6BcIGZUnknownWithOne662731@@@ .rdata$00AAB0B8
+S ??_7cClassA73B81F0@@6BcIGZUnknownWithOne662730@@@ .rdata$00AAB0C8
+S ??_7cClassA73B81F0@@6BcRZRefCount@@@ .rdata$00AAB0D8
+R ??0cIGZUnknown@@QAE@XZ

@@ -1,0 +1,7 @@
+0052AD00	0	IMPROVED	193	181	switch,inplace_update,swap,split_var,swap,ret_join,swap,ret_join,inline_local_n,swap,ret_join,local_copy	other:17,pushpop:4,stack:4,branch:3,regcopy:2,const:1
+00483DC0	0	IMPROVED	348	218	inline_local_n,swap,arg_temp,flip_cmp,cmp_const,undead,flip_cmp,arg_temp,swap,swap,flit,flip_cmp,dup_tail,ptr_store,swap,wrap,member_zero,arg_temp,swap,flip_cmp,vslot,type_local,swap,pad,flip_cmp,vslot,swap,flip_cmp	branch:14,float:11,stack:10,pushpop:4,other:4,call:4,offset:3
+004DFE90	0	IMPROVED	179	168	ret_type,local_copy,split_var,vptr_first,param_slot	stack:3,const:3,branch:2,offset:1
+0081ACF0	0	SAME	177	177		other:9,branch:7,stack:6,const:6,offset:3,regcopy:1,pushpop:1
+004DFE90	1	SAME	168	168		stack:4,const:3,branch:2,offset:1
+00483DC0	1	IMPROVED	218	208	vslot,scope,vslot,undead,pad,block_temp,hoist,undead,swap,swap	stack:14,other:11,branch:9,float:7,offset:6,pushpop:5,const:4,call:3,regcopy:3
+0052AD00	1	IMPROVED	181	178	scope,single_exit,flit,swap,scope,ret_join,scope,local_copy,ret_join,swap,ret_join,swap,ret_join,inplace_update,ret_join,swap,ret_join,local_copy	other:16,stack:7,branch:6,pushpop:4,regcopy:2,call:1,const:1

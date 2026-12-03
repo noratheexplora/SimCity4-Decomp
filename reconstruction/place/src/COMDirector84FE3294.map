@@ -1,0 +1,37 @@
+# COMDATs of src/game/cSC4ResourceLibCOMDirector/COMDirector84FE3294.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7C6D0
+S ??_7cWin671E972A@@6BcWin687C20Secondary@@@ .rdata$00AAB7B4
+S ??_7cWin671E972A@@6BcWin687C20Primary@@@ .rdata$00AAB7D8
+S ??_7cWin490E01A7@@6BcWin687C20Secondary@@@ .rdata$00AABA34
+S ??_7cWin490E01A7@@6BcWin687C20Primary@@@ .rdata$00AABA58
+S ??_7cWinC71E972F@@6BcWin687C20Secondary@@@ .rdata$00AABCB4
+S ??_7cWinC71E972F@@6BcWin687C20Primary@@@ .rdata$00AABCD8
+S ??_7cWin471E9733@@6BcWin687C20Secondary@@@ .rdata$00AABF34
+S ??_7cWin471E9733@@6BcWin687C20Primary@@@ .rdata$00AABF58
+S ??_7cWin47C35AFC@@6BcWin687C20Secondary@@@ .rdata$00AAC1B4
+S ??_7cWin47C35AFC@@6BcWin687C20Primary@@@ .rdata$00AAC1D8
+S ??_7cWin471E9737@@6BcWin687C20Secondary@@@ .rdata$00AAC434
+S ??_7cWin471E9737@@6BcWin687C20Primary@@@ .rdata$00AAC458
+S ??_7cWinC71E973C@@6BcWin687C20Secondary@@@ .rdata$00AAC6B4
+S ??_7cWinC71E973C@@6BcWin687C20Primary@@@ .rdata$00AAC6D8
+S ??_7cWinC71E9740@@6BcWin687C20Secondary@@@ .rdata$00AAC934
+S ??_7cWinC71E9740@@6BcWin687C20Primary@@@ .rdata$00AAC958
+S ??_7cWin871E9744@@6BcWin687C20Secondary@@@ .rdata$00AACBB4
+S ??_7cWin871E9744@@6BcWin687C20Primary@@@ .rdata$00AACBD8
+S ??_7cCOMDirector84FE3294@@6BcIGZFrameworkHooks@@@ .rdata$00AAD39C
+S ??_7cCOMDirector84FE3294@@6BcIGZCOMDllDirector@@@ .rdata$00AAD3C8
+S ?sDirector@?1??GetCOMDirector84FE3294@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector84FE3294@@A .bss$00B468A0
+S ?$S1@?1??GetCOMDirector84FE3294@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B468EC
+R ??_GcWin671E972A@@UAEPAXI@Z
+R ??_GcWin490E01A7@@UAEPAXI@Z
+R ??_GcWinC71E972F@@UAEPAXI@Z
+R ??_GcWin471E9733@@UAEPAXI@Z
+R ??_GcWin471E9737@@UAEPAXI@Z
+R ??_GcWinC71E973C@@UAEPAXI@Z
+R ??_GcWinC71E9740@@UAEPAXI@Z
+R ??_GcWin871E9744@@UAEPAXI@Z
+R ??_GcWin47C35AFC@@UAEPAXI@Z
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirector84FE3294@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM267_00691500_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_fill_assign@?$vector@NV?$allocator@N@_STL@@@_STL@@QAEXIABN@Z .text$00691500
+K ?_M_fill_assign@?$vector@NV?$allocator@N@_STL@@@_STL@@QAEXIABN@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@NV?$allocator@N@_STL@@@_STL@@QAE@IABNABV?$allocator@N@1@@Z
+R __real@0000000000000000

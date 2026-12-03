@@ -1,0 +1,20 @@
+00640D40	193	dec/vc2_00640D40.cpp	0.348	0.621			src/game/std/GM279_00694A50_M.cpp
+006A8230	200	dec/vc4_006A8230.cpp	0.441	0.608			src/game/std/GM279_00694A50_M.cpp
+0060E3C0	182	dec/vc4_0060E3C0.cpp	0.350	0.681		F0198	src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+005402D0	198	dec/vc4_005402D0.cpp	0.403	0.691		F0198	src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+0058F0F0	77	dec/d27_58EE80_nm.cpp	0.357	0.429			src/o1/std/GZWinListBoxSort.cpp
+00727F20	104	dec/gx_00726BF0_nm.c	0.368	0.439			src/o1/std/GZWinListBoxSort.cpp
+00424E30	54	dec/vc_00424E30.cpp	0.345	0.660	regalloc		src/game/cSC4Automaton/GM336_00509A50_M.cpp
+004FB570	60	dec/d26_004FB2B0_nm.cpp	0.333	0.590	regalloc		src/game/cSC4Automaton/GM24_004FDF90_M.cpp
+007D04B0	71	dec/gx_007CE870_nm.c	0.333	0.774			src/game/cSTETerrainView3D/GM281_0075AFD0_M.cpp
+006AA040	89	dec/gxr2_006A31F0_nm.c	0.342	0.553			src/game/cSC4OrdinanceSimulator/GM148_0080DAE0_M.cpp
+004A7770	139	dec/d26_004A6C80_nm.cpp	0.333	0.568			src/game/_unsorted/GM316_006B3C70_M.cpp
+004DFB40	149	dec/prmb_004DFB40.c	0.333	0.259	regalloc		src/game/_unsorted/GM190_0051B2A0_M.cpp
+005C5F90	158	dec/d27_005C0150_nm.cpp	0.338	0.815			src/game/std/GM270_0081D050_M.cpp
+006AD320	265	dec/vc2_006AD320.cpp	0.337	0.521			src/game/cSC4PoliceSimulator/GM200_006E0610_M.cpp
+00678D80	603	dec/vc2_00678D80.cpp	0.398	0.640			src/game/std/GM263_006712E0_M.cpp
+0072C370	653	dec/vc4_0072C370.cpp	0.448	0.709			src/game/std/GM263_006712E0_M.cpp
+004DD140	659	dec/vc4_004DD140.cpp	0.455	0.708			src/game/std/GM263_006712E0_M.cpp
+006C7C50	501	dec/d27_006C7280_nm.cpp	0.420	0.757			src/game/std/SGLJitDeque.cpp
+00668AB0	183	dec/vc_00668AB0.cpp	0.483	0.600			src/game/std/SGLJitDeque.cpp
+006C7100	192	dec/gx_006C5F20_nm.c	0.596	0.877	regalloc		src/game/std/SGLJitDeque.cpp

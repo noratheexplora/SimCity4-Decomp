@@ -1,0 +1,6 @@
+dec/vc6_f161_m3_m.c:VC6_F161_M3_M.c
+dec/vc6_d9_mss_nm_mu.cpp:VC6_D9_MSS_NM_MU.cpp
+dec/vc6_f161_m7_mu.cpp:VC6_F161_M7_MU.cpp
+dec/vc6_f19_mss_nm_mu.cpp:VC6_F19_MSS_NM_MU.cpp
+dec/vc6_gm443_008728D0_mu.cpp:VC6_GM443_008728D0_MU.cpp
+dec/vc6_gm443_00872EE0_mu.cpp:VC6_GM443_00872EE0_MU.cpp

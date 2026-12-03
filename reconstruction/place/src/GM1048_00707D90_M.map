@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4TractDeveloper/GM1048_00707D90_M.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7D260
+L _$E2
+S ?s@?1??FUN_00707d90@@YAPAUCL707@@XZ@4U2@A .bss$00B4AFF0
+S ?$S1@?1??FUN_00707d90@@YAPAUCL707@@XZ@4IA .bss$00B4B094

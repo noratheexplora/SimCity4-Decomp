@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZSCImageConv/GZSCImageConv.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZSCImageConv@@WBI@AE_NIPAPAX@Z .text$0097817B
+S ??_GcGZSCImageConv@@UAEPAXI@Z .text$009781D3
+S ??_7cIGZConvHolder@@6B@ .rdata$00AD8EA4
+S ??_7cGZSCImageConv@@6BcIGZConvHolder@@@ .rdata$00AD8F10
+S ??_7cGZSCImageConv@@6BcGZPersistResourceImpl@@@ .rdata$00AD8F28
+R ??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@PAE@Z
+R ??0?$_Vector_base@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ??0?$vector@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ?AddRef@cGZSCImageConv@@WBI@AEIXZ
+R ?Release@cGZSCImageConv@@WBI@AEIXZ

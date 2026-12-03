@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/GM1149_00523C80_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08JKPNBBAF@automata?$AA@ .rdata$00A9633C
+S ??_C@_0BK@EFIODAEN@get_source_building_count?$AA@ .rdata$00A96FB0
+S ??_C@_0BI@MFAJOOGJ@detach_controller_group?$AA@ .rdata$00A96FCC
+S ??_C@_0BC@EAOOEFBC@detach_controller?$AA@ .rdata$00A96FE4
+S ??_C@_0BI@LHCLHJIJ@attach_controller_group?$AA@ .rdata$00A96FF8
+S ??_C@_0BC@DEODHGML@attach_controller?$AA@ .rdata$00A97010
+S ??_C@_0BC@JKBPPDJN@create_controller?$AA@ .rdata$00A97024
+S ??_C@_0BB@JCFNNAFJ@create_automaton?$AA@ .rdata$00A97038

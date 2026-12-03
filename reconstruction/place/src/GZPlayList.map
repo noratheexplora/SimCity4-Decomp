@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZPlayListEntry/GZPlayList.cpp placed at their original addresses (tools/check.py)
+S ??$_Destroy@PAVcGZPlayListEntry@@@_STL@@YAXPAVcGZPlayListEntry@@0@Z .text$008D51E3
+S ??1?$vector@VcGZPlayListEntry@@V?$allocator@VcGZPlayListEntry@@@_STL@@@_STL@@QAE@XZ .text$008D51FC
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

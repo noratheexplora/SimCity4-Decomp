@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cHitSem/D12_cls.cpp placed at their original addresses (tools/check.py)
+S ??_7cPropDescBaseD5@@6B@ .rdata$00AD265C
+S ??_7cPropMapImplD5@@6B@ .rdata$00AD27D4
+S ??_7f151CC12_1@@6B@ .rdata$00AD27D4

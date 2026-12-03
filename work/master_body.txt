@@ -1,0 +1,250 @@
+// ?? 00460090 push esi
+// ?? 00460091 push edi
+// ?? 00460092 mov edi, ecx
+// ?? 00460094 call 0x90e18d
+// ?? 00460099 mov dword ptr [edi], 0xa87e70
+// ?? 0046009F mov dword ptr [edi + 4], 0xa87e44
+// ?? 004600A6 call 0x87b212
+// ?? 004600AB mov esi, eax
+// ?? 004600AD test esi, esi
+// ?? 004600AF je 0x4601e4
+// ?? 004600B5 push ebx
+// ?? 004600B6 push ebp
+// ?? 004600B7 call 0x90ddf1
+// ?? 004600BC mov ebx, eax
+director = GetDirector466400();
+framework->AddDirector(director);
+director->OnStart(com);
+director = GetDirector466440();
+framework->AddDirector(director);
+director->OnStart(com);
+framework->AddDirector(GetDirector896012());
+director = GetDirector825C40();
+framework->AddDirector(director);
+director->OnStart(com);
+framework->AddDirector(GetDirector9898E0());
+framework->AddDirector(GetDirector975363());
+director = GetDirector975037();
+framework->AddDirector(director);
+director->OnStart(com);
+framework->AddDirector(GetDirector998E48());
+director = GetDirector90ADE3();
+framework->AddDirector(director);
+director->OnStart(com);
+director = GetDirector664B60();
+framework->AddDirector(director);
+director->OnStart(com);
+director = GetDirector9444CF();
+framework->AddDirector(director);
+director->OnStart(com);
+director = GetDirector94B053();
+framework->AddDirector(director);
+director->OnStart(com);
+director = GetDirector514C30();
+framework->AddDirector(director);
+director->OnStart(com);
+director = GetDirector880180();
+framework->AddDirector(director);
+director->OnStart(com);
+// ?? 004601E2 pop ebp
+// ?? 004601E3 pop ebx
+AddCls(GetClassID92D055(), Create92EBB7);
+AddCls(GetClassID92D02D(), Create92EA44);
+AddCls(GetClassID91328C(), Create9135E8);
+AddCls(GetClassID8AE770(), Create8B10D0);
+AddCls(GetClassID8AE920(), Create8AFD80);
+AddCls(GetClassID8AE9A0(), Create8B3780);
+AddCls(GetClassID8AEAB0(), Create8AFFB0);
+AddCls(GetClassID8AEAC0(), Create8B0040);
+AddCls(GetClassID8AEAF0(), Create8B00D0);
+AddCls(GetClassID7C9F90(), Create7CB070);
+AddCls(GetClassID7FF010(), Create800320);
+AddCls(GetClassID7CCBF0(), Create7CCC00);
+AddCls(GetClassID4483E0(), Create448FF0);
+AddCls(GetClassID48EA60(), Create4929B0);
+AddCls(GetClassID8005E0(), Create8005B0);
+AddCls(GetClassID804080(), Create804050);
+AddCls(GetClassID5D4AB0(), Create5D52E0);
+AddCls(GetClassID5EC930(), Create5ECE10);
+AddCls(GetClassID53CF90(), Create53D130);
+AddCls(GetClassID73CD40(), Create73E950);
+AddCls(GetClassID7405D0(), Create74D580);
+AddCls(GetClassID7523E0(), Create757470);
+AddCls(GetClassID445A30(), Create445C80);
+AddCls(GetClassID45A360(), Create45A560);
+AddCls(GetClassID4ABA60(), Create4AD9A0);
+AddCls(GetClassID466490(), Create466E40);
+AddCls(GetClassID610530(), Create613750);
+AddCls(GetClassID4695A0(), Create46A7B0);
+AddCls(GetClassID4A1D20(), Create4A28E0);
+AddCls(GetClassID4DC1A0(), Create4DD3E0);
+AddCls(GetClassID489650(), Create48A520);
+AddCls(GetClassID6F0D70(), Create6F3600);
+AddCls(GetClassID6F0E00(), Create6F1500);
+AddCls(GetClassID60C720(), Create60F4F0);
+AddCls(GetClassID6B3790(), Create6B7870);
+AddCls(GetClassID6BF180(), Create6C2FC0);
+AddCls(GetClassID6BF380(), Create6C0EB0);
+AddCls(GetClassID729EB0(), Create734AF0);
+AddCls(GetClassID6C3B00(), Create6C8DF0);
+AddCls(GetClassID7045A0(), Create70CAA0);
+AddCls(GetClassID475650(), Create476BB0);
+AddCls(GetClassID4B3AB0(), Create4B42E0);
+AddCls(GetClassID6B8B10(), Create6B98E0);
+AddCls(GetClassID68AFD0(), Create68B520);
+AddCls(GetClassID700E80(), Create7019F0);
+AddCls(GetClassID6D5050(), Create6D5AE0);
+AddCls(GetClassID45D300(), Create45D420);
+AddCls(GetClassID595840(), Create59F860);
+AddCls(GetClassID58D830(), Create5919B0);
+AddCls(GetClassID5A4D50(), Create5A5110);
+AddCls(GetClassID5A3B30(), Create5A3BD0);
+AddCls(GetClassID7CE130(), Create7D1030);
+AddCls(GetClassID809120(), Create80A680);
+AddCls(GetClassID800BF0(), Create800E30);
+AddCls(0x49B9E601, Create45F730);
+AddCls(0x49B9E602, Create45F730);
+AddCls(0x49B9E603, Create45F780);
+AddCls(0x49B9E604, Create45FFF0);
+AddCls(0x49B9E605, Create45F7D0);
+AddCls(0x49B9E606, Create460040);
+AddCls(0x49B9E607, Create45F820);
+AddCls(0x49B9E608, Create45F870);
+AddCls(0x49B9E609, Create45F8C0);
+AddCls(0x49B9E60A, Create45F910);
+AddCls(0x49B9E60B, Create45F960);
+AddCls(GetClassID4A05B0(), Create4A18A0);
+AddCls(GetClassID5E8970(), Create5E9330);
+AddCls(GetClassID4587C0(), Create458F40);
+AddCls(GetClassID648F40(), Create6489B0);
+AddCls(GetClassID653D90(), Create653560);
+AddCls(GetClassID648040(), Create648440);
+AddCls(GetClassID652A70(), Create652CB0);
+AddCls(GetClassID46FDC0(), Create4715E0);
+AddCls(GetClassID649260(), Create64AB70);
+AddCls(GetClassID64DD50(), Create64E340);
+AddCls(GetClassID619040(), Create61C480);
+AddCls(GetClassID604E50(), Create61E820);
+AddCls(GetClassID604BB0(), Create605450);
+AddCls(GetClassID6472D0(), Create6477F0);
+AddCls(GetClassID5F1A10(), Create5F2060);
+AddCls(GetClassID5EE0E0(), Create5EEF50);
+AddCls(GetClassID5ED5A0(), Create5EF180);
+AddCls(GetClassID5F02B0(), Create5F0560);
+AddCls(GetClassID5EFE40(), Create5F0490);
+AddCls(GetClassID5EF950(), Create5EFC80);
+AddCls(GetClassID472900(), Create472C30);
+AddCls(GetClassID5D04A0(), Create5D0BC0);
+AddCls(GetClassID5D6130(), Create5D64C0);
+AddCls(GetClassID5E0620(), Create5E0820);
+AddCls(GetClassID5E2990(), Create5E3330);
+AddCls(GetClassID477100(), Create4776B0);
+AddCls(GetClassID5F5940(), Create5F5CE0);
+AddCls(GetClassID5F8430(), Create5F84D0);
+AddCls(GetClassID5E95B0(), Create5EA130);
+AddCls(GetClassID466480(), Create5EA160);
+AddCls(GetClassID5E9730(), Create5EA190);
+AddCls(GetClassID5E9760(), Create5EA330);
+AddCls(GetClassID79FEA0(), Create7A0420);
+AddCls(GetClassID5E9770(), Create5EB970);
+AddCls(GetClassID4666F0(), Create5EA240);
+AddCls(GetClassID5EA120(), Create5EA1C0);
+AddCls(GetClassID5E9780(), Create5EA200);
+AddCls(GetClassID5EB8F0(), Create5EBBD0);
+AddCls(GetClassID6577D0(), Create658370);
+AddCls(GetClassID6577E0(), Create658390);
+AddCls(GetClassID60A7C0(), Create60AAA0);
+AddCls(GetClassID702030(), Create704340);
+AddCls(GetClassID7255B0(), Create729310);
+AddCls(GetClassID6AFBD0(), Create6B2940);
+AddCls(GetClassID68D1A0(), Create68D6E0);
+AddCls(GetClassID694240(), Create694970);
+AddCls(GetClassID695280(), Create69A7A0);
+AddCls(GetClassID69EA40(), Create69EF70);
+AddCls(GetClassID69F1A0(), Create6A05C0);
+AddCls(GetClassID6A2300(), Create6A6F30);
+AddCls(GetClassID6A96B0(), Create6AB000);
+AddCls(GetClassID6A97C0(), Create6AB7A0);
+AddCls(GetClassID6ACEC0(), Create6ADB80);
+AddCls(GetClassID6AE380(), Create6AEAD0);
+AddCls(GetClassID6B8960(), Create6B8AD0);
+AddCls(GetClassID6BD4B0(), Create6BDEF0);
+AddCls(GetClassID6CDEF0(), Create6D38D0);
+AddCls(GetClassID6CDFF0(), Create6D4B90);
+AddCls(GetClassID6CE080(), Create6CF940);
+AddCls(GetClassID80E230(), Create80E890);
+AddCls(GetClassID6DA3B0(), Create6DC9A0);
+AddCls(GetClassID6E0050(), Create6E2720);
+AddCls(GetClassID6E2CC0(), Create6E5F00);
+AddCls(GetClassID6EABB0(), Create6F00D0);
+AddCls(GetClassID6F6E50(), Create700E60);
+AddCls(GetClassID70D7D0(), Create721580);
+AddCls(GetClassID69D6B0(), Create69E800);
+AddCls(GetClassID42E300(), Create42F6B0);
+AddCls(GetClassID6DF750(), Create6E0030);
+AddCls(GetClassID6AC540(), Create6ACEA0);
+AddCls(GetClassID5773A0(), Create578B70);
+AddCls(GetClassID5790B0(), Create579AE0);
+AddCls(GetClassID579180(), Create57BB60);
+AddCls(GetClassID575600(), Create575670);
+AddCls(GetClassID575620(), Create5763F0);
+AddCls(GetClassID57C010(), Create57C0E0);
+AddCls(GetClassID57C030(), Create57D000);
+AddCls(GetClassID57F2F0(), Create57FE00);
+AddCls(GetClassID57F350(), Create57FF00);
+AddCls(GetClassID57D1D0(), Create57DAA0);
+AddCls(GetClassID57D1F0(), Create57DFA0);
+AddCls(GetClassID576E00(), Create577200);
+AddCls(GetClassID57EA90(), Create57EDF0);
+AddCls(GetClassID407A90(), Create408A50);
+AddCls(GetClassID40D380(), Create4100D0);
+AddCls(GetClassID418630(), Create41B220);
+AddCls(GetClassID40CE00(), Create40D270);
+AddCls(GetClassID43EB90(), Create43EBD0);
+AddCls(GetClassID424AE0(), Create4250C0);
+AddCls(GetClassID420D40(), Create420E60);
+AddCls(GetClassID42F6D0(), Create42FB10);
+AddCls(GetClassID415B80(), Create415B90);
+AddCls(GetClassID420D30(), Create420DD0);
+AddCls(GetClassID41B7F0(), Create41C170);
+AddCls(GetClassID4138D0(), Create413980);
+AddCls(GetClassID411800(), Create4121A0);
+AddCls(GetClassID413D30(), Create413D40);
+AddCls(GetClassID40D4B0(), Create410DD0);
+AddCls(GetClassID413680(), Create4136B0);
+AddCls(GetClassID423000(), Create423DD0);
+AddCls(GetClassID43F640(), Create43F760);
+AddCls(GetClassID424AF0(), Create42A9F0);
+AddCls(GetClassID433D40(), Create434620);
+AddCls(GetClassID43D220(), Create43DFA0);
+AddCls(GetClassID80CA20(), Create80CDC0);
+AddCls(GetClassID80BCB0(), Create80BD70);
+AddCls(GetClassID80BDB0(), Create80BDC0);
+AddCls(GetClassID80BE00(), Create80BE10);
+AddCls(GetClassID80BE80(), Create80BF30);
+AddCls(GetClassID80BF80(), Create80C0A0);
+AddCls(GetClassID80C110(), Create80C2C0);
+AddCls(GetClassID80C340(), Create80C360);
+AddCls(GetClassID80C530(), Create80C540);
+AddCls(GetClassID80C580(), Create80C600);
+AddCls(GetClassID80C650(), Create80C660);
+AddCls(GetClassID80C6A0(), Create80C6B0);
+AddCls(GetClassID80C6F0(), Create80C700);
+AddCls(GetClassID80C740(), Create80C850);
+AddCls(GetClassID80C8D0(), Create80C8E0);
+AddCls(GetClassID80EA20(), Create80EA30);
+AddCls(GetClassID80EA70(), Create80EB30);
+AddCls(GetClassID80EB80(), Create80ED10);
+AddCls(GetClassID80EDA0(), Create80EDB0);
+AddCls(GetClassID80EDF0(), Create80EE00);
+AddCls(GetClassID80EE40(), Create80EE60);
+// ?? 00460F35 mov eax, edi
+// ?? 00460F37 pop edi
+// ?? 00460F38 pop esi
+// ?? 00460F39 ret 
+// ?? 00460F3A int3 
+// ?? 00460F3B int3 
+// ?? 00460F3C int3 
+// ?? 00460F3D int3 
+// ?? 00460F3E int3 
+// ?? 00460F3F int3 

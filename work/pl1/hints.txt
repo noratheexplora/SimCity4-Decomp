@@ -1,0 +1,54 @@
+# Addresses for library functions that are ambiguous by bytes (tools/place.py -P):
+# "<section label> <VA>". Roots like these anchor the rest of their library.
+_luaopen_string 008C2470   # lstrlib root (w21)
+_luaopen_table 008BFAA0    # ltablib root (its pattern also matches luaopen_string at 0x8C2470)
+# IJG jpeg 6a (tools/place.py -P): empty METHODDEF stubs folded by ICF into one ret at 0xA38380, plus
+# statics/aliases that look alike once relocated bytes are masked (EA edit: jpeg_mem_init returns 10000000 at 0xA45F80)
+_null_method 00A38380
+_emit_dac 00A38380
+_start_pass_downsample 00A38380
+_start_pass_dcolor 00A38380
+_finish_pass_1_quant 00A38380
+_finish_pass2 00A38380
+_write_scan_header 00A38860
+_start_pass_2_quant 00A4D9B0
+_jpeg_mem_init 00A45F80
+_jpeg_get_small 00A45E20
+_jpeg_free_small 00A45E30
+_jpeg_get_large 00A45E20
+_jpeg_free_large 00A45E30
+_jpeg_abort 00A37280
+# pl1 (work/pl1/hintgen.py): byte-ambiguous library code, address chosen by relocation targets agreeing with placed definitions / reconstruction bindings
+_memmove 009EEB70   # m206_memmove.obj 829 B; scores 9EEB70:3 9F19B0:-3
+_memcpy 009F19B0   # m212_memcpy.obj 829 B; scores 9F19B0:3 9EEB70:-3
+_fwrite 009F30BD   # m265_fwrite.obj 76 B; scores 9F30BD:6 9F131A:2
+_fread 009F131A   # m274_fread.obj 76 B; scores 9F131A:9 9F30BD:-1
+__lock_file 009F287B   # m293__file.obj 47 B; scores 9F287B:7 9F28CD:1
+__lock_file2 009F28AA   # m293__file.obj 35 B; scores 9F28AA:3 9F28FC:-3
+__unlock_file 009F28CD   # m293__file.obj 47 B; scores 9F28CD:7 9F287B:1
+__unlock_file2 009F28FC   # m293__file.obj 35 B; scores 9F28FC:3 9F28AA:-3
+__fptrap 00A02E40   # m332_crt0fp.obj 9 B; scores A02E40:2
+__lockexit 009F1DDA   # m333_crt0dat.obj 9 B; scores 9F1DDA:2 9F1DE3:-2
+__unlockexit 009F1DE3   # m333_crt0dat.obj 9 B; scores 9F1DE3:2 9F1DDA:-2
+__write 009FF9EB   # m524_write.obj 171 B; scores 9FF9EB:18 9FDC93:14 9FD92C:14
+__read 009FDC93   # m529_read.obj 171 B; scores 9FDC93:18 9FF9EB:14 9FD92C:14
+__lseek 009FD92C   # m535_lseek.obj 171 B; scores 9FD92C:18 9FF9EB:14 9FDC93:14
+_atan2 009F5B10   # m59_87ctriga.obj 20 B; scores 9F5B10:8
+?__CxxRestoreUnhandledExceptionFilter@@YAXXZ 009F87F6   # m639_unhandld.obj 13 B; scores 9F87F6:1
+_remove 009F3507   # m665_unlink.obj 42 B; scores 9F3507:4 9F51EA:2
+_toupper 009F0CB6   # m704_toupper.obj 34 B; scores 9F0CB6:8 9F0543:4
+_tolower 009F0543   # m705_tolower.obj 34 B; scores 9F0543:11 9F0CB6:1
+?do_toupper@?$ctype@G@_STL@@MBEGG@Z 009EB3F0   # ctype.obj 24 B; scores 9EB3F0:2 9EB450:-2
+?do_toupper@?$ctype@G@_STL@@MBEPBGPAGPBG@Z 009EB410   # ctype.obj 50 B; scores 9EB410:2 9EB470:-2
+?do_tolower@?$ctype@G@_STL@@MBEGG@Z 009EB450   # ctype.obj 24 B; scores 9EB450:2 9EB3F0:-2
+?do_tolower@?$ctype@G@_STL@@MBEPBGPAGPBG@Z 009EB470   # ctype.obj 50 B; scores 9EB470:2 9EB410:-2
+?do_scan_is@?$ctype@G@_STL@@MBEPBGW4mask@ctype_base@2@PBG1@Z 009EB850   # ctype.obj 37 B; scores 9EB850:4 9EB880:0
+?do_scan_not@?$ctype@G@_STL@@MBEPBGW4mask@ctype_base@2@PBG1@Z 009EB880   # ctype.obj 37 B; scores 9EB880:4 9EB850:0
+??1__Named_exception@_STL@@UAE@XZ 009DC790   # dll_main.obj 28 B; scores 9DC790:4 9DC7F0:-4 9DC7D0:-4 9DC7B0:-4
+??1logic_error@_STL@@UAE@XZ 009DC7B0   # dll_main.obj 28 B; scores 9DC7B0:2 9DC7F0:-2 9DC7D0:-2 9DC790:-4
+?__stl_throw_out_of_range@_STL@@YAXPBD@Z 009DD0A0   # dll_main.obj 142 B; scores 9DD0A0:6 9DD1D0:0
+?__stl_throw_length_error@_STL@@YAXPBD@Z 009DD1D0   # dll_main.obj 142 B; scores 9DD1D0:6 9DD0A0:0
+_png_chunk_error 00A12570   # pngerror.obj 48 B; scores A12570:2 A125A0:-2
+_png_chunk_warning 00A125A0   # pngerror.obj 48 B; scores A125A0:2 A12570:-2
+_png_write_oFFs 00A2F810   # pngwutil.obj 96 B; scores A2F810:10 A2FA30:6
+_png_write_pHYs 00A2FA30   # pngwutil.obj 96 B; scores A2FA30:10 A2F810:6

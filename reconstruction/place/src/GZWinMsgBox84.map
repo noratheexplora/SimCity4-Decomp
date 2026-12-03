@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZWinMsgBox/GZWinMsgBox84.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06FMBNCPDL@Cancel?$AA@ .rdata$00AAD96C
+S ??_C@_02GIPFHKNO@OK?$AA@ .rdata$00ABFF54
+S ??_C@_05BGKIEECB@Abort?$AA@ .rdata$00AE28A4
+S ??_C@_06KMEJCCGM@Ignore?$AA@ .rdata$00AE28AC
+S ??_C@_02JINPPBEP@No?$AA@ .rdata$00AE28B4
+S ??_C@_05BDHMEGNH@Retry?$AA@ .rdata$00AE28B8
+S ??_C@_03CCLAEDDF@Yes?$AA@ .rdata$00AE28C0
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

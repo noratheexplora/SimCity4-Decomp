@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4EffectsManager/MB_00590A60_UL_MUUU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@U?$ARef59_00590A60_00590A60_00590A60@UPooled59_00590A60_00590A60_00590A60@@@@V?$allocator@U?$ARef59_00590A60_00590A60_00590A60@UPooled59_00590A60_00590A60_00590A60@@@@@_STL@@@_STL@@IAEXPAU?$ARef59_00590A60_00590A60_00590A60@UPooled59_00590A60_00590A60_00590A60@@@@ABU3@ABU__false_type@2@I_N@Z

@@ -1,0 +1,9 @@
+0053F000	0	IMPROVED	32	30	wrap,wrap,local_copy	other:4,branch:3,regcopy:1,stack:1,const:1
+0078C3F0	0	SAME	39	39		other:4,const:1,offset:1,regcopy:1
+00474DE0	0	IMPROVED	57	45	loop_form,local_copy,member_zero,swap,scope,local_copy,local_copy	other:4,stack:3,const:3,branch:2,regcopy:1
+00511990	0	IMPROVED	48	42	loop_form,inline_local_n,swap,flip_cmp,member_reread2,local_copy,flip_cmp,local_copy,swap,swap,swap,swap,local_copy	other:10,regcopy:3,branch:2,const:2,stack:2,offset:1
+007438C0	0	IMPROVED	32	21	swap	order:1
+0053F000	1	SAME	30	30		other:3,stack:3,regcopy:1,const:1
+00511990	1	SAME	42	42		branch:7,other:6,regcopy:2,const:1
+00474DE0	1	SAME	45	45		stack:7,other:3,const:2,branch:1
+007438C0	1	SAME	21	21		branch:6,offset:1

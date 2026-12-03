@@ -1,0 +1,5 @@
+# COMDATs of src/game/cGZDrawContext/GM1503_0082D5A0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4070000000000000 .rdata$00AA20C8
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
+R __real@3fe0000000000000

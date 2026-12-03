@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4TrafficNetworkMap/GM946_004AEE70_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00A8FDF4
+L __real@4b400000

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4TutorialSystem/GM783_0043F870_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04KNNLNNGO@quit?$AA@ .rdata$00A8620C
+S ??_C@_04CNBNFAL@step?$AA@ .rdata$00A8621C
+S ??_C@_04EMMDIJJL@save?$AA@ .rdata$00A86224
+S ??_C@_05CFMALAOA@reset?$AA@ .rdata$00A8622C
+R ??_C@_04CJGEDOF@next?$AA@

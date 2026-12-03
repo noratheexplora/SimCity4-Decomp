@@ -1,0 +1,481 @@
+va	size	diff_lines	primary	tags	stl	best_file
+00647E10	13	5	size_inline_structure	lines-3,ours_missing,calls-1,stlhint	low:std::hash_map<unsigned int,cSC4NetworkCe	dec/prmb_00647E10.c
+005FA520	17	5	size_inline_structure	lines-5,ours_missing,calls-2		dec/prmb_005FA520.cpp
+00660E60	23	6	size_inline_structure	lines-6,ours_missing		dec/prmb_00660E60.c
+0045DD10	58	4	size_inline_structure	lines-4,ours_missing,calls-1		dec/prmb_0045DD10.cpp
+006A9A00	62	3	x87_float	lines-1		dec/gm1588_006A9A00.cpp
+0079A430	75	6	size_inline_structure	lines-6,ours_missing,calls-1		dec/if_0079A430_0.cpp
+004BBAA0	79	6	x87_float			dec/prmb_004BBAA0.cpp
+006F9340	80	4	x87_float			dec/bf_006F9340.cpp
+0080CA50	82	2	x87_float	lines-2		dec/gm1175_0080CA50.cpp
+004593B0	84	4	x87_float	lines-4		dec/gm1589_004593B0.cpp
+00797BC0	92	6	size_inline_structure	lines-6,ours_missing,calls-1		dec/gm1243_00797BC0.cpp
+005EFEF0	112	5	size_inline_structure	lines-1,ours_missing,calls+1,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1225_005EFEF0.cpp
+005F0340	112	5	size_inline_structure	lines-1,ours_missing,calls+1,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1225_005F0340.cpp
+005965B0	115	6	x87_float	stlhint	low:std::vector<int>{mac} | std::vector<cRZS	dec/gm1521_005965B0.cpp
+00717D30	206	5	x87_float	lines-1		dec/gm1653_00717D30.cpp
+007E9390	207	6	size_inline_structure	lines-6,ours_missing,calls-2		dec/gm1184_007E9390.cpp
+00494A30	241	1	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::vector<DeferredOccupantOperation_3B	dec/gm1671_00494A30.cpp
+007C9220	256	3	size_inline_structure	lines+3,ours_extra,calls+1		dec/prmo_007C9220_75cdc961.cpp
+0051A7D0	289	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	high:std::list<int>{callee}	dec/gm1652_0051A7D0.cpp
+0050EF50	321	5	condition_codegen	lines-1,ours_missing,stlhint	high:std::vector<unsigned int>{callee}	dec/gm1612_0050EF50.cpp
+00759750	322	4	small_missing_extra	lines+2,ours_extra,stlhint	low:std::vector<cSTETerrainView3D::cCellQuad	dec/prmb_00759750.cpp
+00587F30	324	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::vector<float>{callee,mac}	dec/co_00587F30_1.cpp
+00464C20	329	5	small_missing_extra	lines-1,ours_missing,stlhint	high:std::vector<double>{callee}	dec/gm1577_00464C20.cpp
+006A0440	342	4	sched_order_only	stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/gm1201_006A0440.cpp
+0086B610	344	2	sched_order_only			dec/ff1_0086B610.cpp
+005276A0	347	2	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1134_005276A0.cpp
+00707FB0	350	5	small_missing_extra	lines+1,ours_extra,stlhint	high:std::set<unsigned int>{callee} | std::se	dec/asb_00707FB0.cpp
+00804400	353	2	sched_order_only			dec/gm1160_00804400.cpp
+00467530	355	2	sched_order_only			dec/co_00467530_18.cpp
+0073B8A0	359	6	sched_order+reg			dec/gm1652_0073B8A0.cpp
+00761A00	363	4	constant+order	stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/bf_00761A00.cpp
+00670300	366	4	sched_order_only	stlhint	high:std::string{callee}	dec/gm1133_00670300.cpp
+004A2A70	371	4	sched_order+reg	stlhint	low:std::hash_map<unsigned long,cGZPersistRe	dec/gm1566_004A2A70.cpp
+005EF5D0	371	4	sched_order_only	stlhint	med:std::vector<float>{mac}	dec/gm1132_005EF5D0.cpp
+005FB360	371	2	sched_order+reg			dec/gm1369_005FB360.cpp
+006FC860	376	6	sched_order+reg	stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/gm1185_006FC860.cpp
+00641D30	384	2	sched_order+reg	stlhint	med:std::vector<Node_647C_00647CC0*>{callee,	dec/gm1141_00641D30.cpp
+006CAE30	388	0	branch_target_only	jumptarget,stlhint	low:std::deque<cISC4BuildingOccupant*>{membe	dec/bf_006CAE30.cpp
+0082F440	389	4	constant_operand			dec/gm1501_0082F440.cpp
+004B82F0	393	2	sched_order_only			dec/gm1641_004B82F0.cpp
+00550F40	395	4	condition_codegen	ours_equal_n		dec/gm1574_00550F40.cpp
+00486BA0	398	6	sched_order+reg	regdriven		dec/gm1167_00486BA0.cpp
+00742150	22	8	spill_copy_mov	lines+4,ours_extra,reg_or_mem_copy		dec/gm60_00742150.cpp
+007E65E0	25	8	condition_codegen	lines-2,ours_missing,stlhint	low:std::vector<cISC4ViewInputControl*>{mac}	dec/d28_007E4730_nm.cpp
+00442320	26	7	size_inline_structure	lines-7,ours_missing		dec/prmb_00442320.cpp
+00604D60	26	7	size_inline_structure	lines+1,ours_extra,calls+2		dec/vc_00604D60.cpp
+00604D90	26	7	size_inline_structure	lines+1,ours_extra,calls+2		dec/vc_00604D90.cpp
+00624130	26	8	condition_codegen	lines-2,ours_missing		dec/d27_006232F0_nm.cpp
+00515200	28	8	small_missing_extra	ours_equal_n		dec/prmb_00515200.c
+005C2910	28	8	sched_order+reg	stlhint,regdriven	high:std::string{self}	dec/gm365_005C2910.cpp
+00869700	36	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/d28_00866E20_nm.cpp
+0043FDB0	37	7	small_missing_extra	lines-1,ours_missing		dec/prmb_0043FDB0.cpp
+0082C1C0	38	8	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/gm425_0082C1C0.cpp
+00830690	38	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1560_00830690.cpp
+00826AA0	40	7	condition_codegen	lines-3,ours_missing		dec/prmb_00826AA0.cpp
+00664720	42	7	arith_form_multi	lines-5,ours_missing		dec/ff1_00665510.c
+0067CD20	43	8	small_missing_extra	lines-2,ours_missing		dec/gxr2_0067BE90_nm.c
+00801720	44	7	condition_codegen	lines-5,ours_missing		dec/prmb_00801720.cpp
+0086C8A0	46	8	sched_order+reg	regdriven		dec/d28_0086AB60_nm.cpp
+004AE190	61	8	x87_float			dec/gm1596_004AE190.cpp
+00738840	62	7	small_missing_extra	lines-1,ours_missing		dec/prmb_00738840.cpp
+0068BC10	64	7	size_inline_structure	lines-1,fp_involved,ours_missing,calls-1		dec/prmb_0068BC10.cpp
+00868370	64	8	arith_form_multi	lines-2,ours_missing		dec/d28_00866E20_nm.cpp
+005C0C40	66	8	small_missing_extra	ours_equal_n		dec/prmb_005C0C40.cpp
+0079A1E0	66	8	size_inline_structure	lines-4,ours_missing,calls-1		dec/prmb_0079A1E0.cpp
+0086F940	66	7	size_inline_structure	lines-7,ours_missing,calls-1		dec/prmb_0086F940.c
+004AE0F0	67	9	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1312_004AE0F0.cpp
+0079D6B0	67	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,regdriven		dec/if_0079D6B0_1.cpp
+004BE950	68	7	condition_codegen	lines-3,ours_missing		dec/prmb_004BE950.cpp
+00778B50	68	8	condition_codegen	lines-2,ours_missing,stlhint	high:std::string{callee}	dec/prmb_00778B50.cpp
+00521550	69	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00521550.cpp
+005833A0	69	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_005833A0.cpp
+005C0CD0	70	11	size_inline_structure	lines-9,ours_missing		dec/prmb_005C0CD0.cpp
+0066B1D0	71	8	regalloc_only			dec/gm88_0066B1D0.cpp
+0086C810	72	7	genuine_other	lines-5,ours_missing		dec/prmb_0086C810.cpp
+00772EE0	75	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00772EE0.cpp
+00447EE0	76	8	arith_form_multi	lines-4,ours_missing		dec/gm73_00447EE0.cpp
+006EAFD0	76	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_006EAFD0.cpp
+006EB020	76	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_006EB020.cpp
+00567C90	77	7	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/gm1345_00567C90.cpp
+004E16F0	80	7	condition_codegen	lines-5,ours_missing		dec/prmb_004E16F0.cpp
+0055CA90	82	9	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:std::vector<tAutomataState*>{mac}	dec/prmb_0055CA90.cpp
+0063C0F0	84	10	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_0063C0F0.cpp
+00695F10	84	11	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1220_00695F10.cpp
+005D26C0	86	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1338_005D26C0.cpp
+00741830	86	7	condition_codegen	lines-1,ours_missing		dec/prmb_00741830.cpp
+007418F0	86	9	condition_codegen	lines-1,ours_missing		dec/prmb_007418F0.cpp
+00741F90	87	9	arith_form_multi	lines+3,ours_extra		dec/prmb_00741F90.cpp
+00473E60	88	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1085_00473E60.cpp
+0053D280	88	10	small_missing_extra	ours_equal_n		dec/if_0053D280_1.cpp
+0070DFF0	88	9	genuine_other	lines-1,ours_missing		dec/prmb_0070DFF0.cpp
+0046A5D0	89	10	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_0046A5D0.cpp
+0079BA40	89	9	condition_codegen	lines+1,ours_extra		dec/prmb_0079BA40.cpp
+0086F0E0	89	10	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_0086F0E0.cpp
+00507E00	90	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1525_00507E00.cpp
+0057FEA0	90	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_0057FEA0_0.cpp
+004AE030	91	8	regalloc+frame	regdriven		dec/gm1525_004AE030.cpp
+0057CB30	91	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	med:std::list<cSC4DisasterInstancePipeBurst:	dec/prmb_0057CB30.cpp
+0064F570	92	7	condition_codegen	lines-3,ours_missing,stlhint	low:std::vector<SC4Point<unsigned int>>{mac}	dec/prmb_0064F570.cpp
+0073CDE0	92	7	condition_codegen	lines-3,ours_missing,stlhint	low:uninitialized copy/fill/destroy	dec/prmb_0073CDE0.cpp
+005D2110	93	10	small_missing_extra	lines+2,ours_extra,regdriven		dec/vc2_005D2110.cpp
+008049C0	93	9	mov+jump_layout	lines+1,ours_extra		dec/prmb_008049C0.cpp
+0086E630	93	7	arith_form_multi	lines+5,ours_extra		dec/prmb_0086E630.cpp
+004DE630	94	7	size_inline_structure	lines-3,ours_missing,calls-1		dec/prmb_004DE630.cpp
+00819650	94	8	constant_operand	jumptarget,stlhint	high:std::string{callee}	dec/gm1560_00819650.cpp
+004899F0	95	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_004899F0.cpp
+0068B960	95	8	arith_form_multi	lines-4,ours_missing		dec/gm409_0068B960.cpp
+00763880	95	8	small_missing_extra	lines-2,ours_missing		dec/fs_00763880_1.cpp
+00763FD0	95	8	small_missing_extra	lines-2,ours_missing		dec/prmb_00763FD0.cpp
+006E94C0	96	10	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_006E94C0.cpp
+00742F60	96	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:std::vector<unsigned long>{mac} | std::v	dec/prmb_00742F60.cpp
+00419840	97	12	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	high:std::vector<E1547_5A46_s004BFF30>{callee	dec/gm1522_00419840.cpp
+0046AE00	97	12	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	med:std::vector<E1547_5A46_s004BFF30>{callee	dec/gm1522_0046AE00.cpp
+004C8D40	97	8	regalloc_only			dec/gm222_004C8D40.cpp
+00530A80	97	10	condition_codegen	lines+2,ours_extra,stlhint	med:std::deque<SwitchSeg_00434E30>{callee,va	dec/prmb_00530A80.cpp
+00596190	97	7	small_missing_extra	lines-1,ours_missing		dec/gm349_00596190.cpp
+005BDD00	97	10	small_missing_extra	ours_equal_n,stlhint	med:std::string{callee,fake-names}	dec/gm1220_005BDD00.cpp
+00736720	97	7	small_missing_extra	lines+1,ours_extra,stlhint	low:std::vector<cSTEOverlayManager::cDecal>{	dec/gm1319_00736720.cpp
+007E3B70	97	7	small_missing_extra	lines-1,ours_missing		dec/gm349_007E3B70.cpp
+004B5CA0	98	9	arith_form_multi	lines-3,ours_missing		dec/prmb_004B5CA0.cpp
+0068BDA0	98	8	size_inline_structure	lines-8,ours_missing		dec/prmb_0068BDA0.cpp
+0068BEE0	98	8	size_inline_structure	lines-8,ours_missing		dec/prmb_0068BEE0.cpp
+00624F00	99	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	med:std::vector<unsigned char>{mac,member} |	dec/gm136_00624F00.cpp
+006AC3F0	99	10	small_missing_extra	ours_equal_n,stlhint	high:std::string{callee}	dec/prmb_006AC3F0.cpp
+006E08D0	99	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_006E08D0.cpp
+0080B020	99	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_0080B020.cpp
+00829A20	99	9	small_missing_extra	lines-1,ours_missing		dec/prmb_00829A20.cpp
+0082BB40	99	12	size_inline_structure	lines+2,ours_extra,calls-1		dec/prmb_0082BB40.cpp
+0043FE10	100	7	arith_form_multi	lines+1,ours_extra		dec/prmb_0043FE10.cpp
+004731D0	100	11	small_missing_extra	lines+1,ours_extra		dec/gm1355_004731D0.cpp
+005FD920	100	8	regalloc_only			dec/gm1554_005FD920.cpp
+008050E0	100	11	mov+jump_layout	lines-1,ours_missing		dec/prmb_008050E0.cpp
+0044D330	101	10	small_missing_extra	lines+2,ours_extra,stlhint	high:std::string{self}	dec/prmb_0044D330.cpp
+00464530	101	11	small_missing_extra	lines-1,ours_missing		dec/prmb_00464530.cpp
+004C92A0	101	9	x87_float	lines+1		dec/lf_004C92A0_0.cpp
+006AD6B0	101	10	spill_copy_mov	ours_equal_n,stk_spill,jumptarget		dec/prmb_006AD6B0.cpp
+0075A8F0	101	11	condition_codegen	lines-3,ours_missing,stlhint	med:std::list<S274_00758700>{callee,fake-nam	dec/prmb_0075A8F0.cpp
+0086B2D0	101	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_0086B2D0.cpp
+004980A0	102	9	arith_form_multi	lines-3,ours_missing,stlhint	med:std::string{callee,fake-names}	dec/prmb_004980A0.cpp
+005184E0	102	11	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/if_005184E0_1.cpp
+0058A8C0	102	11	arith_form_multi	lines-5,ours_missing,stlhint	med:std::vector<S24_0058A3B0>{callee,fake-na	dec/prmb_0058A8C0.cpp
+005B7170	102	7	condition_codegen	lines-3,ours_missing		dec/gm1389_005B7170.cpp
+005916C0	104	10	small_missing_extra	ours_equal_n,stlhint	high:std::string{callee}	dec/prmb_005916C0.cpp
+00727F20	104	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1523_00727F20.cpp
+0080FA40	104	7	spill_copy_mov	lines-5,ours_missing,stk_spill		dec/if_0080FA40_0.cpp
+005BE430	106	7	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy		dec/prmb_005BE430.cpp
+005DB350	106	8	condition_codegen	ours_equal_n		dec/gm1236_005DB350.cpp
+0075FB40	106	10	size_inline_structure	lines-6,ours_missing,stlhint	low:std::vector<cSTEWaterRipple::tShore>{mem	dec/if_0075FB40_0.cpp
+0080B3B0	106	7	mov+jump_layout	lines-5,ours_missing		dec/prmb_0080B3B0.cpp
+0082BBF0	106	8	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm335_0082BBF0.cpp
+004A7700	107	9	spill_copy_mov	lines-9,ours_missing,reg_or_mem_copy		dec/prmb_004A7700.cpp
+005AFC90	107	10	condition_codegen	lines-2,ours_missing		dec/prmb_005AFC90.cpp
+007AA3C0	107	7	mov+jump_layout	lines+1,ours_extra		dec/prmb_007AA3C0.cpp
+00473BF0	108	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_00473BF0.cpp
+007054E0	108	7	small_missing_extra	lines+1,ours_extra		dec/prmb_007054E0.cpp
+00811DA0	108	8	sched_order+reg	regdriven		dec/gm292_00811DA0.cpp
+00544580	109	11	size_inline_structure	lines-5,ours_missing,calls-1		dec/prmb_00544580.cpp
+005EC850	111	8	constant_operand			dec/gm1389_005EC850.cpp
+0064F9A0	111	8	small_missing_extra	lines+2,ours_extra,stlhint	med:std::vector<G8_00613770>{callee,fake-nam	dec/prmb_0064F9A0.cpp
+00676770	111	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::hash_set<int>{callee} | std::hash_s	dec/bf_00676770.cpp
+00577920	112	12	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_00577920.cpp
+006833F0	112	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_006833F0.cpp
+00633E50	113	9	condition_codegen	lines-3,ours_missing,stlhint	high:std::hash_set<unsigned long>{callee,mac}	dec/bf_00633E50.cpp
+004F9B90	114	8	condition_codegen	lines-4,ours_missing		dec/prmb_004F9B90.cpp
+0050D490	114	8	mov+jump_layout	ours_equal_n,jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/vc2_0050D490.cpp
+0057FF60	114	10	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/prmb_0057FF60.cpp
+00581380	114	9	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00581380.cpp
+0061AF90	114	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_0061AF90.cpp
+00627080	116	10	sched_order_only	jumptarget		dec/prmb_00627080.cpp
+00729F90	116	9	spill_copy_mov	lines+7,ours_extra,stk_spill		dec/prmb_00729F90.cpp
+005215A0	117	9	condition_codegen	lines-1,ours_missing		dec/prmb_005215A0.cpp
+005A4AD0	117	10	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/gm1389_005A4AD0.cpp
+00679330	117	12	spill_copy_mov	lines+4,ours_extra,stk_spill,stlhint	med:std::hash_set<E6CC_006CCEF0*,H6CC_006CCE	dec/prmb_00679330.cpp
+007E3550	117	11	small_missing_extra	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_007E3550.cpp
+007E35D0	117	11	small_missing_extra	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmo_007E35D0_30fd7586.cpp
+0067FD80	118	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_0067FD80.cpp
+0067FE00	118	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_0067FE00.cpp
+004F5520	119	12	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_004F5520.cpp
+0057BA70	119	9	arith_form_multi	lines-3,ours_missing		dec/prmb_0057BA70.cpp
+008024F0	119	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_008024F0.cpp
+008656C0	120	8	sched_order_only			dec/prmb_008656C0.cpp
+004A4AD0	121	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	med:std::hash_map<G257K2,int,G257H4A4>{calle	dec/prmb_004A4AD0.cpp
+00472AB0	122	9	small_missing_extra	lines-3,ours_missing		dec/vc_00472AB0.cpp
+005D7D50	122	7	spill_copy_mov	lines+3,ours_extra,stk_spill		dec/prmb_005D7D50.cpp
+005F2670	122	11	small_missing_extra	lines-1,fp_involved,ours_missing		dec/prmb_005F2670.cpp
+006F7FF0	122	10	small_missing_extra	ours_equal_n,regdriven		dec/prmb_006F7FF0.cpp
+007943B0	122	8	regalloc_only			dec/gm163_007943B0.cpp
+00812190	122	11	mov+jump_layout	lines+3,ours_extra		dec/fs_00812190_1.cpp
+00615730	123	8	sched_order_only			dec/prmb_00615730.cpp
+00680AA0	123	9	spill_copy_mov	lines-1,ours_missing,pushpop,reg_or_mem_copy,regdriven		dec/prmb_00680AA0.cpp
+00743460	123	7	condition_codegen	lines-5,ours_missing		dec/prmb_00743460.cpp
+0082AEA0	123	8	size_inline_structure	lines-2,ours_missing,calls-1		dec/prmb_0082AEA0.cpp
+006FD070	124	12	condition_codegen	ours_equal_n,stlhint	med:std::list<cSC4ResidentialSimulator::tOrd	dec/prmb_006FD070.cpp
+0078D720	125	10	sched_order+reg	regdriven		dec/gm1555_0078D720.cpp
+0047FA00	127	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/gm1605_0047FA00.cpp
+005D0C60	127	12	size_inline_structure	lines+8,ours_extra,stlhint	high:std::list<int>{callee} | std::vector<std	dec/prmb_005D0C60.cpp
+00642150	127	10	sched_order+reg	jumptarget,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm1085_00642150.cpp
+005C2010	128	10	spill_copy_mov	lines-2,ours_missing,stk_spill,regdriven		dec/prmb_005C2010.cpp
+0072AAC0	128	9	x87_float	lines+1		dec/ff1_0072AAC0.cpp
+0058E1D0	129	8	small_missing_extra	lines-2,ours_missing		dec/gm372_0058E1D0.cpp
+0049CF90	131	8	sched_order_only			dec/prmb_0049CF90.cpp
+005FE9E0	131	9	arith_form_multi	lines-3,ours_missing		dec/prmb_005FE9E0.c
+004F2230	132	12	size_inline_structure	lines-6,ours_missing		dec/prmb_004F2230.cpp
+008283C0	132	9	spill_copy_mov	lines+3,ours_extra,stk_spill		dec/prmb_008283C0.cpp
+004F1F90	133	10	block_layout	jumptarget		dec/gm145_004F1F90.cpp
+00445E80	134	8	x87_float			dec/lf_00445E80_0.cpp
+004765C0	134	10	condition_codegen	lines-4,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/if_004765C0_0.cpp
+006E9BD0	134	8	small_missing_extra	lines+2,ours_extra,stlhint	low:std::vector<cPortGrowthRule>{mac}	dec/if_006E9BD0_0.cpp
+0042FD30	135	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_0042FD30.cpp
+00862390	135	7	small_missing_extra	lines+1,ours_extra		dec/ac2_00862390.cpp
+00454B20	136	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_00454B20.cpp
+0049E050	136	11	x87_float	lines-9		dec/prmb_0049E050.cpp
+0058D4D0	136	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0058D4D0.cpp
+005C23E0	136	12	size_inline_structure	lines-6,ours_missing		dec/prmb_005C23E0.cpp
+0042EBA0	137	7	small_missing_extra	lines-1,ours_missing,stlhint	low:std::vector<cRZAutoRefCount<cISC4MySim>>	dec/prmb_0042EBA0.cpp
+00744F90	137	12	x87_float			dec/if_00744F90_1.cpp
+004BC870	138	12	sched_order+reg			dec/prmb_004BC870.cpp
+00615040	138	7	genuine_other	lines+3,ours_extra		dec/prmb_00615040.cpp
+00811E70	138	8	small_missing_extra	ours_equal_n		dec/gm1085_00811E70.cpp
+00707F20	140	12	condition_codegen	lines-4,ours_missing,stlhint	low:std::sort	dec/prmb_00707F20.cpp
+0043B200	142	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/gm1605_0043B200.cpp
+0043F330	143	12	spill_copy_mov	lines+4,ours_extra,stk_spill		dec/prmb_0043F330.cpp
+0060D820	143	8	sched_order_only	stlhint	high:std::hash_set<int>{callee}	dec/bf_0060D820.cpp
+00440220	144	12	condition_codegen	lines+2,ours_extra		dec/prmb_00440220.cpp
+00477560	145	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm1267_00477560.cpp
+0047AA50	145	11	arith_form_multi	lines-1,ours_missing		dec/gm321_0047AA50.cpp
+0060D270	146	12	condition_codegen	ours_equal_n,stlhint	high:std::hash_set<unsigned long>{self}	dec/gm1560_0060D270.cpp
+00616E20	146	9	small_missing_extra	lines-1,ours_missing,stlhint	med:std::hash_map<unsigned int,int,G265H>{ca	dec/prmb_00616E20.cpp
+00616EC0	146	9	small_missing_extra	lines-1,ours_missing,stlhint	med:std::hash_map<unsigned int,int,G265H>{ca	dec/prmb_00616EC0.cpp
+00727E80	146	10	sched_order+reg	stlhint,regdriven	med:algorithm @00614430	dec/gm1069_00727E80.cpp
+00808BD0	146	9	spill_copy_mov	lines+3,ours_extra,reg_or_mem_copy		dec/prmb_00808BD0.cpp
+0085F6E0	147	7	small_missing_extra	lines-1,ours_missing		dec/ac2_0085F6E0.cpp
+00861510	147	7	small_missing_extra	lines-1,ours_missing		dec/ac2_00861510.cpp
+004A86F0	148	12	mov+jump_layout	lines+2,ours_extra		dec/gm193_004A86F0.cpp
+004A8790	148	10	small_missing_extra	ours_equal_n,jumptarget		dec/gm1606_004A8790.cpp
+006FCD70	148	10	condition_codegen	lines+2,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_006FCD70.cpp
+0072AB40	148	7	size_inline_structure	lines-5,ours_missing,calls-1		dec/prmb_0072AB40.cpp
+005E04A0	149	8	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned long>{self}	dec/co_005E04A0_1.cpp
+005EBA70	150	10	mov+jump_layout	ours_equal_n,jumptarget,stlhint,regdriven	med:std::vector<cRZString>{mac}	dec/gm1526_005EBA70.cpp
+007FBE90	150	9	x87_float	lines+1		dec/prmb_007FBE90.cpp
+004F9AF0	151	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1391_004F9AF0.cpp
+00525F10	151	8	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned long>{self}	dec/co_00525F10_1.cpp
+007AA920	151	8	small_missing_extra	lines-2,ours_missing		dec/prmb_007AA920.cpp
+0080EA90	151	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_0080EA90_0.cpp
+005D2550	153	10	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/prmb_005D2550.cpp
+006B15F0	153	10	condition_codegen	lines-2,ours_missing		dec/gm1606_006B15F0.cpp
+006BCF20	153	10	small_missing_extra	ours_equal_n,jumptarget,regdriven		dec/if_006BCF20_0.cpp
+0059E780	154	7	condition_codegen	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/prmb_0059E780.cpp
+00747720	154	8	sched_order+reg	stlhint	low:std::vector<cSTESurfaceWater::tWaterInfo	dec/gm193_00747720.cpp
+007B6CF0	154	7	small_missing_extra	lines+1,ours_extra,stlhint	low:std::vector<cRZString>{mac}	dec/prmb_007B6CF0.cpp
+00818140	155	10	size_inline_structure	lines-8,ours_missing,stlhint	med:std::vector<std::pair<std::string,std::s	dec/if_00818140_0.cpp
+00829980	155	10	spill_copy_mov	lines-4,ours_missing,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned long>{self}	dec/co_00829980_1.cpp
+0082CF40	156	11	spill_copy_mov	lines+5,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0082CF40.cpp
+00435030	157	11	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1400_00435030.cpp
+004C8550	157	8	small_missing_extra	ours_equal_n		dec/prmb_004C8550.cpp
+007E96E0	158	10	condition_codegen	ours_equal_n,stlhint,regdriven	low:std::vector<cISC4ViewInputControl*>{mac}	dec/gm195_007E96E0.cpp
+00557320	159	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_00557320_1.cpp
+005D4880	159	9	small_missing_extra	lines+1,ours_extra		dec/gm1517_005D4880.cpp
+005FF6D0	159	10	small_missing_extra	ours_equal_n,stlhint	med:std::vector<cSCPropertyHolder::PropertyD	dec/gm1598_005FF6D0.cpp
+00612780	159	12	sched_order+reg	jumptarget,stlhint	low:std::list<cISC4Occupant*>{mac}	dec/gm1400_00612780.cpp
+00751540	160	10	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/if_00751540_1.cpp
+00763CB0	160	10	size_inline_structure	lines-4,ours_missing,calls-1		dec/prmb_00763CB0.cpp
+007FC0A0	162	10	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_007FC0A0.cpp
+006EAE20	164	7	spill_copy_mov	lines-5,ours_missing,stk_spill		dec/if_006EAE20_0.cpp
+006FCCC0	164	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm1606_006FCCC0.cpp
+00517D40	165	11	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1294_00517D40.cpp
+00593AE0	166	8	regalloc+frame	stlhint,regdriven	low:std::vector<cSC4EffectDescription>{mac}	dec/gm163_00593AE0_near.cpp
+005E9630	166	10	genuine_other	lines-6,ours_missing		dec/gm220_005E9630.cpp
+005F10B0	166	10	small_missing_extra	lines-2,ours_missing		dec/prmb_005F10B0.cpp
+004178F0	167	12	regalloc_only			dec/gm866_004178F0.cpp
+00440370	167	12	regalloc_only			dec/gm866_00440370.cpp
+004C3EE0	167	9	x87_float	lines+1		dec/lf_004C3EE0_0.cpp
+005EC190	167	12	arith_form_multi	ours_equal_n,jumptarget,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1611_005EC190.cpp
+00676060	167	8	small_missing_extra	ours_equal_n,jumptarget		dec/if_00676060_0.cpp
+006DF8C0	167	11	spill_copy_mov	lines+7,ours_extra,stk_spill		dec/co_006DF8C0_1.cpp
+00758B10	167	8	condition_codegen	lines+4,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_00758B10.cpp
+0079A940	167	8	condition_codegen	lines+2,ours_extra		dec/if_0079A940_0.cpp
+0048AC40	169	12	genuine_other	lines-2,ours_missing		dec/prmb_0048AC40.cpp
+00612E00	169	12	genuine_other	lines-2,ours_missing		dec/prmb_00612E00.cpp
+006662F0	169	8	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::vector<Pair>{callee}	dec/prmb_006662F0.cpp
+006DFC70	170	10	sched_order+reg	jumptarget		dec/prmb_006DFC70.cpp
+00755DD0	170	10	constant+order			dec/gm1516_00755DD0.cpp
+0053A360	171	12	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_0053A360.cpp
+006BAE30	171	9	condition_codegen	lines-1,ours_missing		dec/if_006BAE30_0.cpp
+005EE360	172	10	spill_copy_mov	lines-4,ours_missing,stk_spill		dec/prmb_005EE360.cpp
+0069FC40	172	11	small_missing_extra	lines-1,ours_missing,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/gm235_0069FC40.cpp
+00742000	172	12	block_layout	jumptarget		dec/gm231_00742000.cpp
+0076EE90	172	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_0076EE90.cpp
+00663AC0	174	11	condition_codegen	lines+3,ours_extra,stlhint	med:std::string{callee,fake-names}	dec/gm1297_00663AC0.cpp
+0051C7D0	175	8	frame_layout	regdriven		dec/gm198_0051C7D0.cpp
+0076A430	175	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1680_0076A430.cpp
+007C32A0	176	12	genuine_other	lines-4,ours_missing		dec/prmb_007C32A0.cpp
+005DC220	177	12	size_inline_structure	lines-10,ours_missing,calls-2		dec/gm1341_005DC220.cpp
+005DC2E0	177	12	size_inline_structure	lines-10,ours_missing,calls-2		dec/gm1341_005DC2E0.cpp
+006E9620	177	9	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:std::vector<cPortGrowthRule>{mac}	dec/lf_006E9620_0.cpp
+0081E020	178	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::map<RegKey_8F10_00548F10,RegEff_8F1	dec/gm1294_0081E020.cpp
+00524AB0	179	9	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/if_00524AB0_0.cpp
+005A2400	179	10	sched_order+reg	stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/prmb_005A2400.cpp
+0068B400	180	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm388_0068B400.cpp
+00692F30	180	12	small_missing_extra	ours_equal_n,stlhint,regdriven	med:std::string{callee,fake-names}	dec/prmb_00692F30.cpp
+005FFCC0	181	12	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<float>{callee,mac}	dec/gm1527_005FFCC0.cpp
+005260C0	182	7	condition_codegen	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1208_005260C0.cpp
+00474F70	183	9	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_00474F70.cpp
+00475030	183	9	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_00475030.cpp
+004A0290	183	12	mov+jump_layout	ours_equal_n,jumptarget,stlhint	med:std::vector<PNode4A0_004A01C0*>{callee,v	dec/if_004A0290_1.cpp
+0058BF30	183	7	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/if_0058BF30_0.cpp
+00804BC0	183	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00804BC0.cpp
+005E6020	184	10	sched_order_only			dec/prmb_005E6020.cpp
+00583CE0	185	10	sched_order_only			dec/prmb_00583CE0.cpp
+0058E3E0	186	8	sched_order_only			dec/prmb_0058E3E0.cpp
+00601930	186	7	condition_codegen	lines+3,ours_extra,stlhint	med:std::map<cRZString,long,G1519Less_006001	dec/prmb_00601930.cpp
+007012A0	186	8	sched_order+reg	stlhint	low:std::vector<cPortGrowthRule>{mac}	dec/gm1298_007012A0.cpp
+00612EB0	190	8	mov+jump_layout	ours_equal_n,jumptarget		dec/if_00612EB0_0.cpp
+00612F70	190	8	mov+jump_layout	ours_equal_n,jumptarget		dec/if_00612F70_0.cpp
+0052C020	191	12	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint,regdriven	low:std::hash_set<cISC4Automaton*,cISC4Autom	dec/prmb_0052C020.cpp
+005500D0	191	10	condition_codegen	lines-2,ours_missing		dec/prmb_005500D0.cpp
+00618440	191	8	sched_order_only	stlhint	med:std::hash_set<unsigned long,H616>{callee	dec/gm988_00618440.cpp
+00618500	191	8	sched_order_only	stlhint	med:std::hash_set<unsigned long,H616>{callee	dec/gm988_00618500.cpp
+0081CC10	191	11	small_missing_extra	lines-3,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0081CC10.cpp
+00620F00	192	9	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_00620F00.cpp
+0083DFB0	192	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_0083DFB0.cpp
+00568C10	193	7	condition_codegen	lines-3,ours_missing		dec/gm1204_00568C10.cpp
+0080F0E0	194	12	sched_order+reg	jumptarget		dec/prmb_0080F0E0.cpp
+006683B0	195	7	condition_codegen	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1680_006683B0.cpp
+00831200	195	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_00831200.cpp
+00847E40	195	10	mov+jump_layout	ours_equal_n,jumptarget		dec/prmb_00847E40.cpp
+004BDFD0	196	12	spill_copy_mov	lines-6,ours_missing,reg_or_mem_copy		dec/mb_004BDFD0_m.cpp
+007E6600	198	10	genuine_other	lines-2,ours_missing,stlhint	low:std::vector<cISC4ViewInputControl*>{mac}	dec/if_007E6600_1.cpp
+0057C390	199	12	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/prmb_0057C390.cpp
+00620AD0	199	12	small_missing_extra	lines-4,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_00620AD0.cpp
+00811CD0	199	11	genuine_other	lines-1,ours_missing		dec/prmb_00811CD0.cpp
+005FBF50	200	8	spill_copy_mov	lines-4,ours_missing,stk_spill,stlhint	high:std::string{callee}	dec/fs_005FBF50_1.cpp
+006AE170	200	8	sched_order+reg	jumptarget,regdriven		dec/bf_006AE170.cpp
+00583C10	201	8	sched_order+reg	regdriven		dec/gm1660_00583C10.cpp
+00526180	203	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1227_00526180.cpp
+007A6EE0	204	8	frame_layout	regdriven		dec/gm1660_007A6EE0.cpp
+007BE5D0	204	8	sched_order+reg			dec/gm1210_007BE5D0.cpp
+004C8F20	206	8	sched_order+reg	regdriven		dec/prmb_004C8F20.cpp
+0086EAF0	207	11	spill_copy_mov	lines+5,ours_extra,stk_spill		dec/if_0086EAF0_0.cpp
+0059BF10	208	11	x87_float	lines+1		dec/prmb_0059BF10.cpp
+005DB3C0	208	10	sched_order+reg	jumptarget,stlhint,regdriven	low:std::list<cISC4Occupant*,cGZAllocatorSer	dec/gm170_005DB3C0.cpp
+005D2DD0	209	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::map<unsigned int,int>{callee}	dec/if_005D2DD0_0.cpp
+006CFF30	209	12	sched_order+reg	jumptarget,regdriven		dec/bf_006CFF30.cpp
+006D0100	209	12	sched_order+reg	jumptarget,regdriven		dec/bf_006D0100.cpp
+006D0760	209	12	sched_order+reg	jumptarget,regdriven		dec/bf_006D0760.cpp
+00806990	209	8	size_inline_structure	lines-6,ours_missing,calls-1,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00806990.cpp
+005F4D10	211	11	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm189_005F4D10.cpp
+006205C0	211	12	small_missing_extra	ours_equal_n,stlhint	med:inlined _M_insert (insert / operator[]) 	dec/prmb_006205C0.cpp
+0069E720	211	9	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1528_0069E720.cpp
+00728B60	211	12	small_missing_extra	ours_equal_n		dec/prmb_00728B60.cpp
+00474A50	212	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	med:std::map<unsigned long,cISC4Demand_00497	dec/gm1680_00474A50.cpp
+0067DFD0	212	11	genuine_other	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/gm1666_0067DFD0.cpp
+004D7D70	214	12	spill_copy_mov	lines-6,ours_missing,stk_spill		dec/prmb_004D7D70.cpp
+007D4340	215	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/gm1514_007D4340.cpp
+00417600	216	12	size_inline_structure	lines-2,ours_missing,calls+1		dec/prmb_00417600.cpp
+007F9080	216	8	frame_layout	regdriven		dec/gm229_007F9080.cpp
+0040A5D0	217	12	sched_order+reg	jumptarget,regdriven		dec/prmb_0040A5D0.cpp
+004E6D20	218	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	med:std::vector<unsigned long>{mac}	dec/prmb_004E6D20.cpp
+00662840	219	7	small_missing_extra	lines-5,ours_missing,stlhint	high:std::map<RegKey_8F10_00548F10,RegEff_8F1	dec/gm1669_00662840.cpp
+0040A6B0	221	12	sched_order+reg	jumptarget,regdriven		dec/prmb_0040A6B0.cpp
+0050E3F0	221	7	condition_codegen	lines-7,ours_missing		dec/gm1192_0050E3F0.cpp
+00608D20	221	12	sched_order_only	stlhint	med:std::vector<cSC4NetworkModelInfo>{member	dec/gm168_00608D20.cpp
+0045FCE0	222	10	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/if_0045FCE0_0.cpp
+00470BC0	224	8	sched_order_only			dec/gm1669_00470BC0.cpp
+005A20C0	227	10	sched_order+reg	stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/gm1664_005A20C0.cpp
+007E7130	229	10	condition_codegen	ours_equal_n,jumptarget		dec/gm1664_007E7130.cpp
+005FF770	233	8	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	med:std::vector<cSCPropertyHolder::PropertyD	dec/gm1659_005FF770.cpp
+006196A0	233	7	small_missing_extra	lines+1,ours_extra		dec/gm1655_006196A0.cpp
+007B6D90	233	11	arith_form_multi	lines-3,ours_missing,stlhint	low:std::vector<cRZSize>{mac}	dec/prmb_007B6D90.cpp
+00565480	234	10	sched_order_only	stlhint	med:std::list<cIGZMessageTarget2*>{mac}	dec/gm1301_00565480.cpp
+0059A730	234	12	small_missing_extra	lines-2,ours_missing,stlhint	med:std::string{callee,fake-names}	dec/prmb_0059A730.cpp
+007103B0	234	12	condition_codegen	lines+2,ours_extra		dec/gm1669_007103B0.cpp
+00536560	235	8	sched_order_only			dec/co_00536560_3.cpp
+006358C0	235	8	sched_order_only	jumptarget,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm1602_006358C0.cpp
+004B0840	238	8	sched_order+reg	jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1658_004B0840.cpp
+005F8300	244	8	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1283_005F8300.cpp
+00583B10	245	12	block_layout	jumptarget		dec/gm1373_00583B10.cpp
+00603710	246	10	regalloc_only			dec/gm234_00603710.cpp
+00515770	248	10	spill_copy_mov	lines-4,ours_missing,stk_spill,stlhint	low:std::vector<unsigned long>{mac}	dec/prmb_00515770.cpp
+004C4930	252	8	x87_float	jumptarget		dec/gm1192_004C4930.cpp
+0080B730	252	8	frame_layout	regdriven		dec/gm1312_0080B730.cpp
+004559E0	253	10	spill_copy_mov	ours_equal_n,stk_spill		dec/gm1607_004559E0.cpp
+0070FB70	255	11	arith_form_multi	lines-5,ours_missing		dec/gm1666_0070FB70.cpp
+00737F00	257	11	genuine_other	lines-1,ours_missing,stlhint	low:std::vector<cSTEOverlayManager::cDecal>{	dec/prmb_00737F00.cpp
+007641F0	257	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1655_007641F0.cpp
+00650140	258	10	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_00650140.cpp
+0041A990	259	12	small_missing_extra	lines-2,ours_missing,stlhint	high:std::map<long,std::set<cISC4Advisor*>>{m	dec/gm1669_0041A990.cpp
+00509290	264	10	sched_order_only			dec/gm1004_00509290.cpp
+005FBE40	264	7	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1611_005FBE40.cpp
+0052FE50	268	10	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/gm1664_0052FE50.cpp
+0077E440	268	12	small_missing_extra	lines-2,ours_missing,stlhint	high:std::vector<S252_0077C420>{callee,fake-n	dec/prmb_0077E440.cpp
+0043DFD0	270	12	size_inline_structure	lines-4,ours_missing,calls-2		dec/gm1669_0043DFD0.cpp
+004E46B0	271	10	small_missing_extra	lines-2,ours_missing,stlhint,regdriven	med:uninitialized copy/fill/destroy @0045917	dec/prmb_004E46B0.cpp
+0064DFC0	274	8	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1657_0064DFC0.cpp
+00472790	278	10	sched_order+reg	jumptarget,stlhint	med:std::vector<FirePoint>{mac} | std::vecto	dec/prmb_00472790.cpp
+007AE7B0	279	7	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::vector<E12_00624D60>{callee,fake-na	dec/if_007AE7B0_1.cpp
+00679F20	280	8	genuine_other	lines-6,ours_missing,stlhint	med:std::vector<cRZString>{mac}	dec/prmb_00679F20.cpp
+006F6FC0	280	12	sched_order+reg	regdriven		dec/gm1668_006F6FC0.cpp
+005336C0	281	10	block_layout	jumptarget		dec/gm1664_005336C0.cpp
+005D5150	281	11	size_inline_structure	lines-3,ours_missing,calls-1		dec/lf_005D5150_0.cpp
+004081D0	283	9	condition_codegen	lines+1,ours_extra,stlhint	med:length/range check throw (allocate n>max	dec/gm1192_004081D0.cpp
+006DAE30	285	7	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/prmb_006DAE30.cpp
+007D3C60	285	12	sched_order_only			dec/gm1668_007D3C60.cpp
+00585B00	286	8	sched_order+reg			dec/prmb_00585B00.cpp
+00474C50	287	8	condition_codegen	lines-2,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1605_00474C50.cpp
+007AD7A0	290	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	med:uninitialized copy/fill/destroy @00623FA	dec/gm1661_007AD7A0.cpp
+00648A90	291	12	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::vector<unsigned long>{callee}	dec/gm989_00648A90.cpp
+00653640	291	12	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::vector<unsigned long>{callee}	dec/gm989_00653640.cpp
+00760EE0	292	8	sched_order_only	jumptarget,stlhint	med:std::vector<sVF_V3F_C4UB_T2F>{mac} | std	dec/gm1657_00760EE0.cpp
+00711BA0	293	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<cSC4TrafficSimulator::Transi	dec/gm1661_00711BA0.cpp
+0050CE60	294	7	mov+jump_layout	lines-5,ours_missing,stlhint	high:std::set<unsigned long>{callee,mac}	dec/gm1623_0050CE60.cpp
+005F4300	294	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	med:std::vector<G36D_005F4430>{self,fake-nam	dec/gm1661_005F4300.cpp
+00760480	294	7	small_missing_extra	lines+1,ours_extra,stlhint	med:algorithm @006240D0; inlined allocate (R	dec/gm1655_00760480.cpp
+004892B0	295	11	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_004892B0.cpp
+0044D570	297	8	regalloc_only	stlhint	med:std::string{callee,fake-names}	dec/gm1668_0044D570.cpp
+00856630	297	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm9998_00856630.cpp
+007EA5B0	298	12	sched_order+reg	jumptarget,stlhint,regdriven	high:std::hash_set<int>{callee} | std::hash_m	dec/bf_007EA5B0.cpp
+00545690	304	12	small_missing_extra	lines-4,fp_involved,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1605_00545690.cpp
+00483C80	308	8	sched_order+reg	stlhint	high:std::string{callee}	dec/gm1442_00483C80.cpp
+0059CA70	308	8	sched_order+reg	stlhint,regdriven	high:std::vector<float>{callee,mac} | std::ve	dec/prmb_0059CA70.cpp
+005F3C30	308	12	size_inline_structure	lines-12,ours_missing,calls-1,stlhint	med:std::vector<E_005F3C30>{self,fake-names}	dec/co_005F3C30_1.cpp
+007DC9F0	308	7	small_missing_extra	lines+1,ours_extra,stlhint	low:std::vector<SC4Point<int>>{mac} | std::v	dec/if_007DC9F0_1.cpp
+00687AE0	309	8	sched_order+reg			dec/gm1657_00687AE0.cpp
+0044C170	310	12	arith_form_multi	lines-2,ours_missing,eh		dec/prmb_0044C170.cpp
+004E8990	311	7	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:std::list<long>{member,fake-names}	dec/prmb_004E8990.cpp
+0062A480	311	10	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm1487_0062A480.cpp
+007B9280	314	8	size_inline_structure	lines-6,ours_missing,calls-1,stlhint	high:std::string{callee}	dec/gm1177_007B9280.cpp
+0042E500	315	8	condition_codegen	lines-2,ours_missing		dec/gm1201_0042E500.cpp
+005B7030	316	11	small_missing_extra	lines-1,ours_missing		dec/gm1006_005B7030.cpp
+00575750	317	11	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_00575750.cpp
+007A54D0	319	8	sched_order+reg	jumptarget,stlhint	med:hashtable bucket sizing @0079FA90	dec/gm1657_007A54D0.cpp
+004085D0	322	12	sched_order_only	stlhint	med:std::vector<std::pair<const char*,cADVSt	dec/gm1362_004085D0.cpp
+005704D0	322	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1655_005704D0.cpp
+005DA930	322	10	frame_layout	stlhint,regdriven	low:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/gm1534_005DA930.cpp
+00475E20	323	10	genuine_other	lines-6,ours_missing		dec/gm1189_00475E20.cpp
+0051D3C0	324	10	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1189_0051D3C0.cpp
+00475950	326	10	sched_order_only	jumptarget		dec/gm1189_00475950.cpp
+00607190	326	12	mov+jump_layout	ours_equal_n,jumptarget,stlhint	med:std::list<cISC4NetworkOccupant*>{mac} | 	dec/gm1668_00607190.cpp
+00643580	326	11	condition_codegen	lines-1,ours_missing,stlhint	high:std::string{callee,fake-names} | std::li	dec/if_00643580_0.cpp
+005631C0	328	11	size_inline_structure	lines-7,ours_missing,calls-1		dec/if_005631C0_0.cpp
+004CAAE0	332	10	condition_codegen	ours_equal_n		dec/mb_004CAAE0_m.cpp
+005E0050	332	12	small_missing_extra	ours_equal_n		dec/gm1203_005E0050.cpp
+006BA470	332	10	sched_order+reg	regdriven		dec/prmb_006BA470.cpp
+006D5990	332	10	size_inline_structure	ours_equal_n,calls-1,jumptarget,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/fs_006D5990_1.cpp
+00562AC0	333	11	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	high:std::string{callee} | std::vector<cGZPer	dec/gm1435_00562AC0.cpp
+007E59B0	333	11	condition_codegen	lines-1,ours_missing		dec/prmb_007E59B0.cpp
+004BC670	338	10	spill_copy_mov	ours_equal_n,stk_spill,regdriven		dec/gm1663_004BC670.cpp
+004F2910	340	12	sched_order+reg	stlhint	low:std::vector<cSC4AudioPreferencesWinProc:	dec/gm801_004F2910.cpp
+006597E0	342	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	med:std::list<cSC4UndergroundOccupant*>{mac}	dec/gm1655_006597E0.cpp
+0082E740	342	10	sched_order+reg	stlhint,regdriven	high:std::vector<unsigned int>{callee} | std:	dec/gm1503_0082E740.cpp
+006A2680	343	12	mov+jump_layout	ours_equal_n,jumptarget		dec/gm1314_006A2680.cpp
+005D5FC0	344	8	sched_order+reg			dec/prmb_005D5FC0.cpp
+00497B90	345	9	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/bf_00497B90.cpp
+00493D60	346	10	regalloc_only			dec/gm1683_00493D60.cpp
+005BFAC0	351	10	small_missing_extra	lines-6,ours_missing		dec/prmb_005BFAC0.cpp
+004405F0	353	9	small_missing_extra	lines-1,ours_missing		dec/mb_004405F0_m.cpp
+00702F10	356	10	small_missing_extra	ours_equal_n		dec/prmb_00702F10.cpp
+00734B90	356	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00734B90.cpp
+007C27A0	358	8	condition_codegen	ours_equal_n		dec/gm1656_007C27A0.cpp
+00515290	363	12	sched_order+reg			dec/gm1535_00515290.cpp
+006E1F80	363	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/prmb_006E1F80.cpp
+007BAD30	364	10	genuine_other	lines-8,ours_missing,stlhint	high:std::list<cRZString>{callee,mac} | std::	dec/gm1181_007BAD30.cpp
+0057B640	365	8	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::set<unsigned int,sLessU>{callee} | 	dec/gm1656_0057B640.cpp
+0072EC60	365	9	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1661_0072EC60.cpp
+00557680	367	12	regalloc_only			dec/gm1457_00557680.cpp
+006C8E10	367	8	frame_layout	regdriven		dec/prmb_006C8E10.cpp
+004AFCE0	368	8	mov+jump_layout	ours_equal_n,jumptarget,stlhint	low:std::hash_map<unsigned long,std::vector<	dec/prmb_004AFCE0.cpp
+004BB410	371	7	small_missing_extra	lines-1,ours_missing		dec/gm1216_004BB410.cpp
+0049F240	374	8	sched_order+reg	jumptarget,stlhint	high:std::list<int>{callee}	dec/gm1656_0049F240.cpp
+0065F2C0	374	10	mov+jump_layout	lines-2,ours_missing,stlhint	med:std::set<int,Less_F640_0065F640>{callee,	dec/gm1535_0065F2C0.cpp
+007CE900	374	8	regalloc_only			dec/gm1665_007CE900.cpp
+006A3C50	382	8	frame_layout	stlhint,regdriven	high:std::map<unsigned long,float>{callee,mac	dec/gm784_006A3C50.cpp
+00530AF0	383	8	sched_order+reg	stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/gm1656_00530AF0.cpp
+004EFCC0	389	12	condition_codegen	lines-4,ours_missing,stlhint	med:std::list<cIGZWin*>{mac}	dec/gm1667_004EFCC0.cpp
+008113E0	392	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1676_008113E0.cpp
+004BBAF0	395	8	spill_copy_mov	ours_equal_n,stk_spill		dec/if_004BBAF0_1.cpp
+0045A850	396	8	condition_codegen	lines-2,ours_missing,stlhint	high:std::list<RetainedRecordData>{callee} | 	dec/if_0045A850_0.cpp
+00664FA0	396	7	small_missing_extra	lines-1,ours_missing		dec/mb_00664FA0_m.cpp
+0067A960	397	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/gm1661_0067A960.cpp
+0079AA70	399	9	condition_codegen	lines-5,ours_missing,stlhint	low:std::vector<cISC4CatalogItem*>{mac}	dec/gm1660_0079AA70.cpp

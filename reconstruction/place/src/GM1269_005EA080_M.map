@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4OccupantFilter/GM1269_005EA080_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1269_5ea080@@6Bgm1269_5ea080_B@@@ .rdata$00AA42B0
+S ??_7gm1269_5ea080@@6Bgm1269_5ea080_A@@@ .rdata$00AA42C8
+R ??_7gm1269_5ea080_B@@6B@

@@ -1,0 +1,40 @@
+--- 0075DA90 full-line diff
+== strict: size 342
+(semantic view: 2 register/stack-slot-only hunks hidden, 20 register-only lines removed in
+@@ 0075DAE0
+  ~ 4 register-only lines removed
+  fld    dword ptr [R]
+- fld    dword ptr [ebp + edi*4]
++ movzx  eax, al
+@@ 0075DAF4
+  ~ 6 register-only lines removed
+  lea    ecx, [edi + edi*8]
++ mov    dword ptr [esp + 0x14], eax
++ fld    dword ptr [ebp + ecx*4]
+@@ 0075DB30
+  fstp   dword ptr [R]
+- movzx  edx, al
+@@ 0075DB3A
+  xor    ecx, ecx
+- mov    dword ptr [esp + 0x14], edx
+@@ 0075DB49
+  mov    edx, 0x84
+- mov    edi, edi
++ lea    ebx, [ebx]
+@@ 0075DB76
+  add    eax, edi
+- fld    dword ptr [ebp + eax*4]
+@@ 0075DB80
+  ~ 2 register-only lines removed
+  lea    ecx, [eax + eax*8]
++ fld    dword ptr [ebp + ecx*4]
+@@ 0075DC20
+  add    eax, edi
+- fld    dword ptr [ebp + eax*4]
+@@ 0075DC2A
+  ~ 2 register-only lines removed
+  lea    ecx, [eax + eax*8]
++ fld    dword ptr [ebp + ecx*4]
+== loose (stack offsets masked): size 342, distance 32
+hint: member offset: 1 line(s) where the original is -68 bytes from yours, e.g. `mov    ebp, dword ptr [esi + 0x48]` vs yours `mov    ebp, dword ptr [esi + 0x8c]`: a member or padding before it is too long by 68
+hint: member offset: 1 line(s) where the original is +68 bytes from yours, e.g. `mov    ebx, dword ptr [esi + 0x8c]` vs yours `mov    ebx, dword ptr [esi + 0x48]`: a member or padding before it is short by 68

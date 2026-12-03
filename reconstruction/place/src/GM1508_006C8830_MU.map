@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4LotDeveloper/GM1508_006C8830_MU.cpp placed at their original addresses (tools/check.py)
+R ??H?$_Deque_iterator@PAUcISC4BuildingOccupant_006C8830@@U?$_Nonconst_traits@PAUcISC4BuildingOccupant_006C8830@@@_STL@@@_STL@@QBE?AU01@H@Z
+R ??$find@U?$_Deque_iterator@PAUcISC4BuildingOccupant_006C8830@@U?$_Nonconst_traits@PAUcISC4BuildingOccupant_006C8830@@@_STL@@@_STL@@PAUcISC4BuildingOccupant_006C8830@@@_STL@@YA?AU?$_Deque_iterator@PAUcISC4BuildingOccupant_006C8830@@U?$_Nonconst_traits@PAUcISC4BuildingOccupant_006C8830@@@_STL@@@0@U10@0ABQAUcISC4BuildingOccupant_006C8830@@@Z
+R ?erase@?$deque@PAUcISC4BuildingOccupant_006C8830@@V?$allocator@PAUcISC4BuildingOccupant_006C8830@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAUcISC4BuildingOccupant_006C8830@@U?$_Nonconst_traits@PAUcISC4BuildingOccupant_006C8830@@@_STL@@@2@U32@@Z

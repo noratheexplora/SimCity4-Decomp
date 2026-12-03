@@ -1,0 +1,33 @@
+# COMDATs of src/game/_unsorted/GM1361_00584A80_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7G1291_00584A80_00584A80@@6BcIB2_1291_00584A80_00584A80@@@ .rdata$00A9EF58
+S ??_7G1291_00584A80_00584A80@@6BcRZUnknown@@@ .rdata$00A9EF68
+S ??_7G1291_00584A80_00584A80@@6BcIB0b_1291_00584A80_00584A80@@@ .rdata$00A9EF80
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??_7cIB0b_1291_00584A80_00584A80@@6B@
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??$__copy_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__copy_aux@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?_M_insert_overflow@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEXPAPAXABQAXABU__true_type@2@I_N@Z
+R ?reserve@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXI@Z
+R ?_M_fill_insert@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXPAPAXIABQAX@Z
+R ?_M_initialize_buckets@?$hashtable@U?$pair@$$CBKV?$vector@PAVcISC4NetworkOccupant_00584A80@@V?$allocator@PAVcISC4NetworkOccupant_00584A80@@@_STL@@@_STL@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKV?$vector@PAVcISC4NetworkOccupant_00584A80@@V?$allocator@PAVcISC4NetworkOccupant_00584A80@@@_STL@@@_STL@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$vector@PAVcISC4NetworkOccupant_00584A80@@V?$allocator@PAVcISC4NetworkOccupant_00584A80@@@_STL@@@_STL@@@_STL@@@2@@_STL@@AAEXI@Z
+R __real@3f800000
+R __real@40800000
+R ?QueryInterface@G1291_00584A80_00584A80@@W3AE_NIPAPAX@Z
+R ??_EG1291_00584A80_00584A80@@W3AEPAXI@Z
+R ?QueryInterface@G1291_00584A80_00584A80@@WM@AE_NIPAPAX@Z
+R ?AddRef@G1291_00584A80_00584A80@@W7AEIXZ
+R ?Release@G1291_00584A80_00584A80@@W7AEIXZ

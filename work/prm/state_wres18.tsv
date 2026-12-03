@@ -1,0 +1,11 @@
+00822A10	0	SAME	133	133		other:32,offset:6,const:6,regcopy:1,stack:1,branch:1
+0053FB80	0	IMPROVED	120	68	scope,pad,pad,arg_temp,member_zero,swap,swap,pad,pad,pad,pad,swap,swap,pad,pad,pad,swap,undead,swap,field_type,pad,swap,pad,pad,pad,pad,pad,swap,swap,pad,pad,pad,pad,swap,local_copy,pad,swap,pad,pad,pad,pad,pad,pad,wrap,pad,pad,pad,pad,swap,pad,pad,pad,pad,pad,pad,pad,pad,pad,pad,param_slot_block,pad,swap,pad,flip_cmp,pad	other:9,stack:8,regcopy:3,branch:2,const:1,offset:1
+0076F260	0	IMPROVED	66	29	member_reread2,arg_temp,local_copy,swap,callconv,inline_temp,flip_cmp,local_copy,local_copy	stack:3,branch:2,other:2,offset:2,regcopy:1
+00526A20	0	IMPROVED	110	93	arg_temp,vslot,swap,member_reread2,swap,pad,vslot,vslot,local_copy,pad,type_local,vslot,pad,vslot,switch,swap,pad,vslot,pad,swap,vslot,vslot,vslot,vslot,vslot,swap	other:6,regcopy:3,float:2,offset:1,branch:1,stack:1
+00456BA0	0	IMPROVED	248	215	local_size,block_temp,scope,arg_temp,scope,pad,inline_temp,swap	stack:13,regcopy:7,other:4
+004C2660	0	IMPROVED	289	274	vslot,hoist,decl_form,vslot,switch,swap,switch,undead,volatile,inplace_update	stack:34,other:17,offset:6,float:4,call:2,branch:1,const:1
+0053FB80	1	SAME	68	68		stack:8,other:6,branch:2
+00526A20	1	IMPROVED	93	92	pad,swap	other:6,call:6,float:3,stack:3,branch:3,offset:1,regcopy:1
+0076F260	1	SAME	29	29		other:5,offset:4,stack:1,branch:1
+00456BA0	1	IMPROVED	215	209	local_copy,swap,hoist,local_size,arg_temp,hoist,hoist,scope,swap	stack:13,regcopy:7,other:5
+004C2660	1	SAME	267	267		stack:33,other:16,offset:7,float:5,call:3,branch:2,const:1

@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cRW152/F152_scroll.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cRW152@@WNI@AE_NIPAPAX@Z .text$009D8057
+S ??_7cIGZScroll152@@6B@ .rdata$00AE4020
+S ??_7cRW152@@6BcIGZScroll152@@@ .rdata$00AE4088
+S ??_7cRW152@@6BcGZWin@@@ .rdata$00AE40F0
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cRW152@@WNI@AEIXZ
+R ?Release@cRW152@@WNI@AEIXZ
+R ?Slot008@cRW152@@WNI@AEXXZ
+R ??_GcRW152@@UAEPAXI@Z

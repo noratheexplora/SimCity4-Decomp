@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM265_0054DB50_M.cpp placed at their original addresses (tools/check.py)
+S ??$__copy@PAUS265J_0054DB50@@PAU1@H@_STL@@YAPAUS265J_0054DB50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$0054DB50
+K ??$__copy@PAUS265J_0054DB50@@PAU1@H@_STL@@YAPAUS265J_0054DB50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

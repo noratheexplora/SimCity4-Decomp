@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM270_004DE6E0_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_erase@?$_Rb_tree@UB28_004DE6E0@@U1@U?$_Identity@UB28_004DE6E0@@@_STL@@U?$less@UB28_004DE6E0@@@3@V?$allocator@UB28_004DE6E0@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UB28_004DE6E0@@@2@@Z .text$004DE6E0
+K ?_M_erase@?$_Rb_tree@UB28_004DE6E0@@U1@U?$_Identity@UB28_004DE6E0@@@_STL@@U?$less@UB28_004DE6E0@@@3@V?$allocator@UB28_004DE6E0@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UB28_004DE6E0@@@2@@Z

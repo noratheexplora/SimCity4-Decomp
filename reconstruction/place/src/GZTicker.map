@@ -1,0 +1,19 @@
+# COMDATs of src/o1/cGZWinTextTicker/GZTicker.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZTicker@@W3AE_NIPAPAX@Z .text$009D6600
+S ??_EcGZTicker@@W3AEPAXI@Z .text$009D6618
+S ??_7cIGZTicker@@6B@ .rdata$00AE37B4
+S ??_7cGZTicker@@6BcGZWin@@@ .rdata$00AE37E8
+S ??_7cGZTicker@@6BcIGZTicker@@@ .rdata$00AE3A44
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?erase@?$list@PAVcAccelItemF@@V?$allocator@PAVcAccelItemF@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcAccelItemF@@U?$_Nonconst_traits@PAVcAccelItemF@@@_STL@@@2@U32@@Z
+R ?pop_front@?$list@PAVcAccelItemF@@V?$allocator@PAVcAccelItemF@@@_STL@@@_STL@@QAEXXZ
+R ??0?$_List_base@PAVcAccelItemF@@V?$allocator@PAVcAccelItemF@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcAccelItemF@@@1@@Z
+R ??1?$_List_base@PAVcAccelItemF@@V?$allocator@PAVcAccelItemF@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$list@PAVcAccelItemF@@V?$allocator@PAVcAccelItemF@@@_STL@@@_STL@@QAEXABQAVcAccelItemF@@@Z
+R ?AddRef@cGZTicker@@W3AEIXZ
+R ?Release@cGZTicker@@W3AEIXZ
+R ??_GcGZTicker@@UAEPAXI@Z

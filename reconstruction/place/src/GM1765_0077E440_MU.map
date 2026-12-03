@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4SubBudgetWindow/GM1765_0077E440_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z

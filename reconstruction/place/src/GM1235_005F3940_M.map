@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM1235_005F3940_M.cpp placed at their original addresses (tools/check.py)
+S ??4?$vector@UV271_005F3940@@V?$allocator@UV271_005F3940@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$005F3940
+K ??4?$vector@UV271_005F3940@@V?$allocator@UV271_005F3940@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PBUV271_005F3940@@PAU1@@_STL@@YAPAUV271_005F3940@@PBU1@0PAU1@ABU__false_type@0@@Z
+R ??$__copy@PBUV271_005F3940@@PAU1@H@_STL@@YAPAUV271_005F3940@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__destroy_aux@PAUV271_005F3940@@@_STL@@YAXPAUV271_005F3940@@0ABU__false_type@0@@Z

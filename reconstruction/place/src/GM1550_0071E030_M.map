@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1550_0071E030_M.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@UE_0071E030@@V?$allocator@UE_0071E030@@@_STL@@@_STL@@QAEXXZ .text$0071E030
+K ?clear@?$_List_base@UE_0071E030@@V?$allocator@UE_0071E030@@@_STL@@@_STL@@QAEXXZ

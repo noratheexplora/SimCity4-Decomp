@@ -1,0 +1,36 @@
+# COMDATs of src/o1/cHTMLDocument/HtmlParser35b.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06NLLAFN@CIRCLE?$AA@ .rdata$00ACD5E0
+S ??_C@_09BOBBMBCL@ParseAREA?$AA@ .rdata$00ACD998
+S ??_C@_04KCHJIPFN@AREA?$AA@ .rdata$00ACD9A4
+S ??_C@_04NAEABNPL@POLY?$AA@ .rdata$00ACD9AC
+S ??_C@_04HLMPJHIP@RECT?$AA@ .rdata$00ACD9B4
+S ??_C@_07MGCPDNLD@DEFAULT?$AA@ .rdata$00ACD9BC
+S ??_C@_05GOLOJNCF@SHAPE?$AA@ .rdata$00ACD9C4
+S ??_C@_04OACIHLOL@HREF?$AA@ .rdata$00ACD9CC
+S ??_C@_05ENDGNACA@WIDTH?$AA@ .rdata$00ACD9D4
+S ??_C@_04EMFHLKGI@SIZE?$AA@ .rdata$00ACD9DC
+S ??_C@_08PBBAJMLE@ParseIMG?$AA@ .rdata$00ACD9EC
+S ??_C@_03PPNNPAAF@IMG?$AA@ .rdata$00ACD9F8
+S ??_C@_06LJJMJONE@HEIGHT?$AA@ .rdata$00ACD9FC
+S ??_C@_03FKEEPDEP@ALT?$AA@ .rdata$00ACDA04
+S ??_C@_03LDGPGGLH@SRC?$AA@ .rdata$00ACDA08
+S ??_C@_05DMCAHJJE@TITLE?$AA@ .rdata$00ACDA0C
+S ??_C@_03CFAPFCDD@REV?$AA@ .rdata$00ACDA14
+S ??_C@_09LMLIKEL@ParseMETA?$AA@ .rdata$00ACDA18
+S ??_C@_04LHKDMEDN@META?$AA@ .rdata$00ACDA24
+S ??_C@_0L@KJGBOFMC@HTTP?9EQUIV?$AA@ .rdata$00ACDA2C
+S ??_C@_07HPFEHCIK@CONTENT?$AA@ .rdata$00ACDA38
+S ??_C@_04IPKHEEB@NAME?$AA@ .rdata$00ACDA40
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@II@Z
+R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_05OKAJNMKE@ALIGN?$AA@
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z
+R ?push_back@?$vector@PAVcHtmlItem@@V?$allocator@PAVcHtmlItem@@@_STL@@@_STL@@QAEXABQAVcHtmlItem@@@Z

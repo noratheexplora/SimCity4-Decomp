@@ -1,0 +1,23 @@
+va	size	last_error
+00480D10	5975	C2100 illegal indirection
+00A64DA0	4944	C2440 'type cast' : cannot convert from 'double' to 'undefined4 *'
+00412530	4418	C2440 'type cast' : cannot convert from 'float' to 'int *'
+00757650	4045	C2105 '--' needs l-value
+006E7FD0	3652	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0041C1A0	3533	C2440 'type cast' : cannot convert from 'float' to 'int *'
+004D4FD0	3226	C2050 switch expression not integral
+004D4140	3118	C2440 'type cast' : cannot convert from 'float' to 'char *'
+00571880	2779	C2440 'type cast' : cannot convert from 'float *' to 'float'
+0066D240	2715	C2040 'unaff_EBX' : 'undefined ** ' differs in levels of indirection from 'uint'
+00414290	2509	C2440 'type cast' : cannot convert from 'int *' to 'float'
+005399D0	2437	C2064 term does not evaluate to a function taking 23241240 arguments
+00501C30	2284	C2065 'NAN' : undeclared identifier
+007A2F60	2202	C2100 illegal indirection
+004B1110	2179	C2440 'type cast' : cannot convert from 'float' to 'undefined1 *'
+006A3ED0	2077	C2109 subscript requires array or pointer type
+0063EA50	1948	C2143 syntax error : missing ';' before '}'
+0073C0D0	1897	C2440 'type cast' : cannot convert from 'float' to 'float *'
+0062DF30	1778	C2440 'type cast' : cannot convert from 'float' to 'int *'
+004220A0	1729	C2100 illegal indirection
+007B4B80	1616	C2069 cast of 'void' term to non-'void'
+00546F30	1530	C2064 term does not evaluate to a function taking 18457112 arguments

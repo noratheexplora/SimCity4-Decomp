@@ -1,0 +1,32 @@
+# COMDATs of src/o1/std/GZDBDirFilesMap.cpp placed at their original addresses (tools/check.py)
+S ??0?$_Rb_tree_base@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@1@@Z .text$00979A01
+K ??0?$_Rb_tree_base@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@1@@Z
+S ?_M_lower_bound@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@ABUtKey@@@Z .text$00979A17
+K ?_M_lower_bound@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@ABUtKey@@@Z
+S ??0tRecData@@QAE@XZ .text$00979E59
+K ??0tRecData@@QAE@XZ
+S ??1tRecData@@QAE@XZ .text$0097A1E5
+S ??_G?$pair@$$CBUtKey@@UtRecData@@@_STL@@QAEPAXI@Z .text$0097A68D
+K ??_G?$pair@$$CBUtKey@@UtRecData@@@_STL@@QAEPAXI@Z
+S ??0tRecData@@QAE@ABU0@@Z .text$0097AB7F
+S ??0?$pair@$$CBUtKey@@UtRecData@@@_STL@@QAE@ABU01@@Z .text$0097AC18
+K ??0?$pair@$$CBUtKey@@UtRecData@@@_STL@@QAE@ABU01@@Z
+S ??0?$pair@$$CBUtKey@@UtRecData@@@_STL@@QAE@ABUtKey@@ABUtRecData@@@Z .text$0097AC41
+K ??0?$pair@$$CBUtKey@@UtRecData@@@_STL@@QAE@ABUtKey@@ABUtRecData@@@Z
+S ?_M_create_node@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@ABU?$pair@$$CBUtKey@@UtRecData@@@2@@Z .text$0097AE7D
+K ?_M_create_node@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@ABU?$pair@$$CBUtKey@@UtRecData@@@2@@Z
+S ?_M_insert@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUtKey@@UtRecData@@@2@0@Z .text$0097B33C
+K ?_M_insert@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUtKey@@UtRecData@@@2@0@Z
+R ??$__distance@U?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@0@0ABUinput_iterator_tag@0@@Z
+R ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@0@0@Z
+R ??0?$_List_base@PAVtRecObj@@V?$allocator@PAVtRecObj@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVtRecObj@@@1@@Z
+R ??1?$_List_base@PAVtRecObj@@V?$allocator@PAVtRecObj@@@_STL@@@_STL@@QAE@XZ
+R ??0?$_Rb_tree_base@U?$pair@$$CBIVcRZString@@@_STL@@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@1@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$pair@$$CBIVcRZString@@@_STL@@QAE@ABIABVcRZString@@@Z
+R ??_G?$pair@$$CBIVcRZString@@@_STL@@QAEPAXI@Z
+R ??0?$list@PAVtRecObj@@V?$allocator@PAVtRecObj@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?insert_equal@?$_Rb_tree@IU?$pair@$$CBIVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@2@ABU?$pair@$$CBIVcRZString@@@2@@Z
+R ??1?$_Rb_tree@IU?$pair@$$CBIVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@QAE@XZ

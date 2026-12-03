@@ -1,0 +1,28 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+00588390	45	dec/d26_gen4_nm.cpp	12	0.261			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+0058B300	45	dec/d26_gen4_nm.cpp	12	0.261			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+005A6450	45	dec/d27_5A6310_nm.cpp	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+005AB660	45	dec/d27_5AB2F0_nm.cpp	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+006B4A20	45	dec/d27_006AE390_nm.cpp	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+007D51D0	45	dec/gx_007D0FD0_nm.c	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+007DE110	45	dec/gx_007DDC50_nm.c	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+007DE140	45	dec/d28_007DE140_nm.cpp	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+008046B0	45	dec/d28_008026C0_nm.cpp	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+00641680	48	dec/gx_00641680_nm.c	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+00736320	48	dec/d28_00736250_nm.cpp	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+00756690	48	dec/d28_00756690_nm.cpp	14	0.304			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+005DB250	45	dec/gx_005D9E70_nm.c	15	0.333			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+0064D2A0	45	dec/gx_0064A870_nm.c	15	0.333			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+0076C9F0	45	dec/gx_00769D20_nm.c	15	0.333			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+007AEDA0	48	dec/gx_007ABCD0_nm.c	15	0.333			F0019	src/game/cSC4AudioSoundManager/CLN2_00_M.cpp
+007E1C30	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkMinPedZoom::cRegkMinPedZoom	osc	F0009	src/game/_unsorted/RGK_007DEFA0_M.cpp
+007E1D10	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkCursorType::cRegkCursorType	osc	F0009	src/game/_unsorted/RGK_007DEFA0_M.cpp
+007E1DF0	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkDepthOffset::cRegkDepthOffset	osc	F0009	src/game/_unsorted/RGK_007E1A70_M.cpp
+007E1ED0	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkDebugTexture::cRegkDebugTexture	osc	F0009	src/game/_unsorted/RGK_007DEFA0_M.cpp
+007E1FB0	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkDirtyRectMergeFrames::cRegkDirtyRectMergeFrames	osc	F0009	src/game/_unsorted/RGK_007DEFA0_M.cpp
+007E2090	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkSoundDetail::cRegkSoundDetail	osc	F0009	src/game/_unsorted/RGK_007E1A70_M.cpp
+007E2170	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkBuildingVariety::cRegkBuildingVariety	osc	F0009	src/game/_unsorted/RGK_007E1A70_M.cpp
+007E2250	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkBuildingLoaderSpeed::cRegkBuildingLoaderSpeed	osc	F0009	src/game/_unsorted/RGK_007DEFA0_M.cpp
+007E2330	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkModelLODOffset::cRegkModelLODOffset	osc	F0009	src/game/_unsorted/RGK_007DEFA0_M.cpp
+007E2410	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkStringTextureCacheSize::cRegkStringTextureCacheSize	osc	F0009	src/game/_unsorted/RGK_007DEFA0_M.cpp
+007E2870	221	dec/d28_007E1290_nm.cpp	100	0.862	cSC4RenderProperties::cProperties::cRegkParticleDamping::cRegkParticleDamping	osc	F0009	src/game/_unsorted/RGK_007E1370_M.cpp

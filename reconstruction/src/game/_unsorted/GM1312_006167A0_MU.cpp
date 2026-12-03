@@ -1,0 +1,18 @@
+//@@block 006167A0
+struct G56O_006167A0_006167A0 { ~G56O_006167A0_006167A0(); };
+extern G56O_006167A0_006167A0 *DAT_00b45240_006167A0;
+struct G56C_006167A0_006167A0 { bool F006167A0(); };
+#pragma code_seg(".text$006167A0")
+bool G56C_006167A0_006167A0::F006167A0()
+{
+    delete DAT_00b45240_006167A0;
+    DAT_00b45240_006167A0 = 0;
+    return true;
+}
+#pragma code_seg()
+
+
+
+
+
+

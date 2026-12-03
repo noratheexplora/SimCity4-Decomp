@@ -1,0 +1,635 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>SC4 Decomp Progress</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; an address-map strip up top, then one section per binary region, then the worker log. */
+:root{
+  --bg:#f2f3ef; --surface:#fbfbf8; --ink:#1d2622; --muted:#5c6862; --rule:#d5d9d2;
+  --accent:#2f6b5a;
+  --s-covered:#2f6b5a; --s-match:#5fa58c; --s-near:#c98b2b; --s-draft:#e0b45e; --s-rough:#eed7a2;
+  --s-deferred:#c9b9b3; --s-giant:#a98f86; --s-thunk:#b9c3bd; --s-none:#e3e5e0;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark; --bg:#151b18; --surface:#1c2420; --ink:#e3e8e4; --muted:#9aa6a0; --rule:#2f3934;
+  --accent:#7cc4a8; --s-covered:#4f9c83; --s-match:#86c9b0; --s-near:#d39a3e; --s-draft:#b8914a; --s-rough:#6e5f3f;
+  --s-deferred:#5c4f4b; --s-giant:#7d6760; --s-thunk:#46524c; --s-none:#2a332e;}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#151b18; --surface:#1c2420; --ink:#e3e8e4; --muted:#9aa6a0; --rule:#2f3934;
+  --accent:#7cc4a8; --s-covered:#4f9c83; --s-match:#86c9b0; --s-near:#d39a3e; --s-draft:#b8914a; --s-rough:#6e5f3f;
+  --s-deferred:#5c4f4b; --s-giant:#7d6760; --s-thunk:#46524c; --s-none:#2a332e;}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto;padding-block:40px 64px;display:grid;gap:48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:34px;font-weight:600}
+h2{font-size:24px;font-weight:600}
+h3{font-size:17px;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono,td.n,th.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+header{display:grid;gap:10px}
+.lede{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--surface);padding:16px 18px;display:grid;gap:4px;align-content:start}
+.kpi b{font:600 30px var(--f-display);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+section{display:grid;gap:16px}
+.map{display:grid;gap:14px}
+.region{display:grid;gap:6px}
+.region .lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.region .lab .mono{color:var(--muted)}
+.bar{display:flex;height:26px;border:1px solid var(--rule);background:var(--s-none);overflow:hidden}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;display:inline-block;border:1px solid var(--rule)}
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.total td{font-weight:600}
+.sw{display:inline-block;width:10px;height:10px;margin-right:8px;border:1px solid var(--rule);vertical-align:middle}
+.pill{display:inline-block;font:500 11px var(--f-mono);padding:1px 7px;border:1px solid var(--rule);border-radius:3px;white-space:nowrap}
+.pill.ok{border-color:var(--s-covered);color:var(--accent)}
+.pill.run{border-color:var(--s-near);color:var(--s-near)}
+.note{font-size:13px;color:var(--muted)}
+ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">SimCity 4 matching decompilation · status at 22 Nov 2026</div>
+  <h1>SC4 Decomp Progress</h1>
+  <p class="lede">Byte-identical rebuild of <span class="mono">SimCity 4.exe</span> (1.1.641). Code is either <em>integrated</em> (rebuilt from C++ in the identical build), <em>drafted</em> (compiling C++ in <span class="mono">dec/</span> that binds at the right address but does not match yet), or still carried as original machine code.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>63.71%</b><span>of game bytes near or better (near, exact match or integrated; 2,851,950 of 4,476,712 B, graded 22 Nov evening), up from 51.61% on 19 Nov. Since 22 Nov morning the focus is turning near misses into exact matches</span></div>
+  <div class="kpi"><b>30.28%</b><span>of game bytes integrated or exact matches, confirmed byte-identical with cmp (1,355,715 B by fndb, 22 Nov evening; +17.4 KB today), up from 24.84% on 15 Nov; every queue through q_d206 and the 22 Nov permuter queues confirmed with cmp</span></div>
+  <div class="kpi"><b>593</b><span>near/draft functions (130,616 B) proven functionally equivalent to the original by tools/equiv.py, counted separately and not in the metric; 87 functions (24,621 B) whose current best is no longer proven keep their last proven version (work/eq/ledger.tsv)</span></div>
+  <div class="kpi"><b>843</b><span>near, draft and rough functions (104 KB) turned into exact matches overnight, 14 Nov 00:40–08:30, by 127 Opus lists that mostly copied the construct of an already-matched sibling</span></div>
+  <div class="kpi"><b>99%</b><span>of function bytes in the executable now have an attempt on file; only 26 game functions (18 KB) have none, after a scripted pass drafted 657 of the 683 that had none</span></div>
+  <div class="kpi"><b>10.21%</b><span>of game bytes still rough (457,122 B); near 33.42% and draft 25.27% are the remaining pools</span></div>
+  <div class="kpi"><b>31.25%</b><span>of all function bytes in the executable integrated from source or placed from libraries (tools/fwcov.py over 0x407000–0xA7FA2D)</span></div>
+  <div class="kpi"><b>61.84%</b><span>of framework bytes integrated (919,469 bytes, tools/fwcov.py); 64.73% counting proven functional equivalence when that was last measured</span></div>
+  <div class="kpi"><b>11,697</b><span>Windows functions paired with named Mac functions (about 98% precision in held-out tests)</span></div>
+</div>
+
+<section>
+  <h2>18&ndash;22 Nov: toward 70% near-or-better</h2>
+  <p>On 18 Nov the user set a goal of 90% integrated game code at under 30 tokens per byte. Zero-token tooling (permuter moves, lint auto-fixes, allocation search, generator rewrites) could not move drafts at that scale, so on 19 Nov the goal became <strong>70% of game bytes near or better</strong> (near, exact match or integrated), best effort on tokens, with a look at worker transcripts after each wave. Near-or-better went from <strong>51.61% to 63.72%</strong> (2,852,512 of 4,476,712 B, graded 22 Nov 07:30). Reaching 70% needs about 281 KB more; the interim target is 65% (57 KB). Worker lists since 19 Nov used 27.3M tokens; across the whole gain, permuter work included, that is <strong>about 51 tokens per byte</strong>, and about 78 since the 62.46% grading on 21 Nov morning. Every integration batch (q_d79&ndash;q_d186) was confirmed byte-identical with cmp.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Work</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Technique lists on permuter-saturated near misses (gm1390&ndash;1402), lessons turned into lint rules, an auto-fixer and permuter v6</td><td>53 of 83 hard near misses matched; prm6 over 2,196 near: 32 more matches</td></tr>
+    <tr><td>Agent waves on drafts and rough, sorted by semantic share (gm1405&ndash;1427)</td><td>55 promoted, 64 KB, 4.66M tokens: 73 tokens per byte and rising</td></tr>
+    <tr><td><strong>Fix, then permute.</strong> Workers correct real behaviour (often scoring worse at first); prm6 and the allocation search then recover registers and frame</td><td>prm6 improved 159 of 190 worker leftovers (about 25% on untouched drafts); 22 crossed to near at no token cost. Now run after every wave</td></tr>
+    <tr><td><strong>Genuine-diff triage</strong> (<span class="mono">regions.py --quiet</span>): pick drafts whose differences are 1&ndash;3 real-code regions, not register or order differences</td><td>Best selection so far: first wave 14 of 24 promoted (5 exact) at 55 tokens per byte. Exhausted once real-code bytes exceed about 38% of the function</td></tr>
+    <tr><td>Equivalence prover pointers (<span class="mono">tools/equiv.py</span>) in packets</td><td>Find real bugs reliably, but the fixes shift the frame, so no faster promotion on their own</td></tr>
+    <tr><td><strong>Export bug fixed</strong> (20 Nov evening): the step that copies permuter bests into the database took the first file it found, so an old <span class="mono">.c</span> best hid a newer <span class="mono">.cpp</span> one</td><td>1,616 hidden bests re-exported: <strong>+174 functions near, +1.58 points</strong> at no token cost</td></tr>
+    <tr><td>Clean-start pass: strip permuter hacks (volatile, padding) from 235 drafts and permute again without the hack moves</td><td>76 run; 26 better than the hacked version, 16 equal, none crossed to near. 42 clean copies kept as worker starting points</td></tr>
+    <tr><td>Per-function lean lists on untried large drafts, rel 0.20&ndash;0.30 (gm1481&ndash;1485)</td><td>Workers alone: 2 near. With a permuter pass on their bug fixes: 9 near, about 6 KB for 620K tokens (about 100 per byte). Nothing above rel 0.27</td></tr>
+    <tr><td><strong>Batch fix-then-permute</strong> (gm1486&ndash;1492): one worker takes 17&ndash;25 small and mid drafts, fixes real behaviour bugs in all of them per round and rewrites raw Ghidra bodies; prm6 then runs on every file it touched</td><td>6 exact matches (all integrated byte-identical) and about 25 near, about 21 KB for 1.29M tokens: <strong>about 61 tokens per byte</strong>, 49 for gm1486&ndash;1490. Untried drafts pay better than ones tried before</td></tr>
+    <tr><td><strong>Rewrite from the original</strong> (gm1493&ndash;1510): workers read the original's disassembly (<span class="mono">work/gx/origdis.py</span>) and write plain C++ instead of patching raw Ghidra drafts</td><td>Matches even from rel 0.45&ndash;0.87: 3&ndash;6 exact per 24-function list. Clean rewrites of permuter-hacked drafts, big functions (1.5&ndash;3 KB) and the MMX/sound part of 0x823000&ndash;0x870000 did not pay</td></tr>
+    <tr><td><strong>Small and tiny batch rewrites</strong> (gm1511&ndash;1531): 40&ndash;60 functions of 48&ndash;250 B per worker, three regrades, real STLport containers and explicit instantiations placed at the original address</td><td>9&ndash;38 exact matches per list (gm1529: 38 of 59). With the permuter passes: 60.73% &rarr; 62.46% for 5.77M tokens, <strong>about 75 tokens per byte</strong></td></tr>
+    <tr><td>Pipeline (21 Nov): matches integrate serially behind a lock (<span class="mono">work/gx/intser.sh</span>), each worker's changed files go to the permuter (<span class="mono">work/gx/after.py</span>) while the next list runs</td><td>Integration is now the slowest stage (20&ndash;60 min per queue); 10 matches failed placement and wait as TODOs</td></tr>
+    <tr><td><strong>Matched-sibling templates</strong> (gm1542&ndash;1548, <span class="mono">work/gx/propagate.py</span>): draft and rough functions whose original code resembles a function we already match get that function's source as a template</td><td>gm1542: 33 exact of 42 at <strong>about 16 tokens per byte</strong>, the cheapest list of the goal. Later lists at similarity 0.70&ndash;0.75 cost about 100&ndash;150 per byte; at 0.70 the supply is used up</td></tr>
+    <tr><td>Looser siblings, mnemonic similarity 0.60&ndash;0.70 (gm1549&ndash;1552, 35 functions)</td><td>18 exact and 9 near, 5.2 KB for 382K tokens: <strong>about 74 tokens per byte</strong> (54&ndash;98 per list). Winning moves: real STLport containers, dropping volatile and padding hacks, user copy constructors, the right argument count</td></tr>
+    <tr><td>Siblings at similarity 0.50&ndash;0.60 (gm1553&ndash;1555, 36 functions)</td><td>11 exact and 3 near, 2.8 KB for 412K tokens: <strong>about 148 tokens per byte</strong> (131&ndash;185). Workers lost turns on register-argument and order-only functions; later prompts skip those at once</td></tr>
+    <tr><td>All lists gm1428&ndash;1446</td><td>Agents 39 functions, 22.6 KB, 2.9M tokens (128 per byte); with permuter follow-up on their leftovers 38.1 KB (about 76 per byte)</td></tr>
+  </tbody></table></div>
+  <h3>What drives worker cost</h3>
+  <p>The token figure logged per worker is its final context, about 190K. The tokens actually processed are the sum over all turns, because every turn re-reads the whole context: 4&ndash;15M per list. A worker's own output is small (about 64K of gm1434's 193K). The rest is the 33.6K-token starting context (general-purpose agent with every tool, plus prompts) and tool results that stay in the context: diffs, packets, greps. The first fixes (diffs that print only real-code regions and only what changed, one function at a time, packets without diff bodies) cut lists from 170&ndash;330K to 115&ndash;200K.</p>
+  <h3>Now (22 Nov, night)</h3>
+  <ul>
+    <li><span class="pill run">running</span> Sibling lists at similarity 0.50&ndash;0.60 with a skip-first triage: gm1556&ndash;1558 (38 functions); 2 more lists remain at this tier.</li>
+    <li><span class="pill run">running</span> Serial integration (q_d171&ndash;q_d175 queued, 21 matches), each confirmed with cmp; permuter passes on every worker's changed files; the daily second permuter round over 91 pools.</li>
+    <li><span class="pill run">next</span> If the 0.50 tier stays above about 150 tokens per byte, switch technique; the supply left is about 1.15 MB of drafts and 456 KB of rough.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Address map by bytes</h2>
+  <p class="note">Each bar is one region of the executable, scaled to its own size. Sizes come from fndb for the framework and from the Ghidra function table elsewhere.</p>
+  <div class="map" id="map"></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section>
+  <h2>Framework <span class="mono" style="font-size:16px;color:var(--muted)">0x870000–0x9E0000</span></h2>
+  <p>The Gonzo/Rizzo framework (GZCOM, cRZ*, windows, fonts, sound, STLport) plus the Miles and T2K libraries. This region had its own 60% goal, reached earlier; the current goal is on game bytes. Every real function now has at least a draft; what remains without one is exception-handling funclets, adjustor thunks and a few misaligned table entries.</p>
+  <div class="tw"><table id="fw"></table></div>
+  <ul>
+    <li>Game strategies tried here, 4 Nov. Opus patching large functions worked: gm442, gm444 and gm445 moved 10 of 11 functions, and the last two moved 15.3 of 15.3 KB at about 25 raw tokens per byte. Relatives (gm439, gm440) moved only 4 of 35, stalling on pixel converters; tiny lists (gm441) moved 1 of 16, as they are mostly driver code; near misses (gm443) 1 of 20. The permuter improved 237 of 330 functions and matched 5.</li>
+    <li>60% reached after the near-miss passes (d35–d37): 20 functions (3.2 KB) matched and integrated. Opus near-miss runs (d38–d41) then added 50 more functions (8.0 KB).</li>
+    <li>Opus on drafts (d45–d49): 18 of 35 drafts matched outright (5.4 KB), including functions 60–75 instructions off. Drafts now return more bytes per token than the remaining near misses, which are the hard residue (d42–d44: 5 of 24).</li>
+    <li>Rough-to-draft passes (d30–d34) plus a sweep that flipped every rough/draft/near file's optimisation flag moved rough from 639 functions to 504. Not all of this range is /O1: 151 flipped copies now score better than the original file. The remaining 504 rough functions are tagged: register-allocation residue, old compiler (Miles/T2K) and register-argument helpers are separated from the structural ones.</li>
+    <li>The 44 matches still waiting are blocked: 8 <span class="mono">num_get</span> instances come with non-matching siblings from the same template, and most of the rest only match next to a non-matching register-argument helper.</li>
+    <li>Five files match alone but change the rebuilt executable (read-only data grows by 8 bytes): <span class="mono">d9_tiny3</span>, <span class="mono">d19_ws</span>, <span class="mono">f153_seh1/2</span>, <span class="mono">f181_exc</span>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Game code <span class="mono" style="font-size:16px;color:var(--muted)">0x407000–0x870000</span></h2>
+  <p>SimCity 4 itself, built with cl 7.1 <span class="mono">/O2</span>. The first Ghidra pass converted pseudocode to C++, integrated 2,374 functions and drafted 6,540 more; it set aside 9,334 functions (2.97 MB) because of Ghidra artifacts, compile errors or size. A second, script-only pass (<span class="mono">work/gx/gx.py</span>) now drafts those as C: Ghidra's CONCAT/SUB/ZEXT become macros, register and stack artifacts become locals, partial accesses become casts, calls go through unprototyped pointers of the callee's convention, undeclared names are declared automatically, and a statement that still won't compile is commented out as <span class="mono">/* GX-TODO */</span> ("partial"). Sonnet workers fixed the 89 giants it could not compile.</p>
+  <div class="tw"><table id="game"></table></div>
+  <p class="note">Game table and game bar are from the fndb grading of 20 Nov; the other regions from 12 Nov. fndb counts integrated entries in its own function table (10,826), which differs from <span class="mono">tools/fwcov.py</span> in the figures at the top (10,777); the cause of the difference has not been checked. Unattempted entries (scaffold) show as "Nothing yet".</p>
+  <p class="note">The new drafts compile and bind at their address but are crude: Ghidra's C with <span class="mono">uint</span> types and <span class="mono">FUN_xxxxxxxx</span> names, a starting point for a typing and naming pass, not near-matches. Of the 89 giants, 67 got real drafts; one worker's 22 compile only with many statements and conditions stubbed, so treat those as placeholders. Files: <span class="mono">dec/gx_*</span>, <span class="mono">dec/gxr*_*</span>, <span class="mono">dec/gs1_*</span> to <span class="mono">gs4_*</span>; results in <span class="mono">work/gx/results.tsv</span>.</p>
+  <h3>How functions are graded</h3>
+  <p>Each entry in the function table (one start address to the next) gets one grade from its <em>best attempt</em>: every source file in <span class="mono">dec/</span> that defines it is compiled, and the result is compared with the original bytes (<span class="mono">tools/var.py</span> measures, <span class="mono">tools/fndb.py</span> grades). The grades are checked in this order:</p>
+  <div class="tw"><table>
+    <tr><th>Grade</th><th>Condition</th><th>What it means</th></tr>
+    <tr><td>covered</td><td>integrated source or a library placement binds the address</td><td>in the build</td></tr>
+    <tr><td>match</td><td>an attempt compiles byte-identical (after relocation)</td><td>exact, waiting to be integrated</td></tr>
+    <tr><td>near</td><td><span class="mono">rel &le; 0.15</span>, or <span class="mono">strict &le; 8</span> lines for tiny functions</td><td>at most about 15% of full instruction lines differ: registers, operands and order are mostly right</td></tr>
+    <tr><td>draft</td><td><span class="mono">shape &le; 0.10</span> (lowest over all attempts)</td><td>the instruction sequence is right to within about 10% of mnemonics; registers, stack slots or operands are not</td></tr>
+    <tr><td>rough</td><td>attempted, but neither of the above; or the attempt does not compile or cannot be measured</td><td>the code's structure still differs</td></tr>
+    <tr><td>scaffold</td><td>no attempt yet</td><td>still the original bytes in the build; not counted as rough</td></tr>
+    <tr><td>skip</td><td>the draft pass set it aside</td><td></td></tr>
+  </table></div>
+  <p><strong>The measures.</strong> Both sides are disassembled, one instruction per line. Jump targets become <span class="mono">J</span> and relocated or absolute addresses become <span class="mono">R</span>, so code that differs only by where it sits compares equal; trailing padding is dropped.</p>
+  <ul>
+    <li><strong>strict</strong>: how many lines must be deleted or inserted to turn one listing into the other, comparing whole lines (mnemonic, registers, operands). A changed line counts twice, once on each side. <strong>rel</strong> = strict / (original lines + our lines), so 0 is identical and 1 is nothing in common. Uses <span class="mono">difflib</span> alignment; unchanged by the 5 Nov rule change.</li>
+    <li><strong>shape</strong>: the same, on mnemonics only (<span class="mono">mov</span>, <span class="mono">call</span>, <span class="mono">jne</span>&hellip;), divided the same way. Since 5 Nov it uses an exact alignment (longest common subsequence) and leaves out jump tables, which are data the disassembler reads as instructions.</li>
+    <li><strong>core</strong>: shape without <span class="mono">mov</span>, <span class="mono">push</span>, <span class="mono">pop</span> and <span class="mono">xchg</span>. A rough function with core &le; 0.10 is flagged <em>regalloc</em>: what is left is mostly register allocation, which source changes rarely reach.</li>
+  </ul>
+  <p><strong>The rough share</strong> is the bytes of game entries (0x407000&ndash;0x870000) graded rough, over all game bytes. It counts attempts, not integrated code: a function can leave rough as a draft long before it matches. An entry's size is the distance to the next start, so wrong starts in the function table distort both its grade and its weight, which is why the table is being audited.</p>
+  <h3>13 Nov: promoting drafts</h3>
+  <p>The user resumed with the focus on promoting drafts to near at the lowest token cost per byte, evolving both tooling and agents as results come in. So far near, exact or integrated game code went from 1,973.0 to <strong>2,018.9 KB (+45.9 KB)</strong>, and the draft pool shrank by the same amount. Most of the gain cost no tokens. Every integration (q_d20&ndash;q_d21) was confirmed byte-identical.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Change</th><th>Result</th></tr></thead><tbody>
+    <tr><td><strong>Grading fix</strong> in <span class="mono">tools/var.py</span>: a relocated displacement was masked only when printed in hex, so our <span class="mono">[4]</span> or <span class="mono">[eax*4]</span> never equalled the original's <span class="mono">[R]</span> or <span class="mono">[eax*4 + R]</span>. Now exactly the relocated field is masked, on both sides (found from an agent's report)</td><td>11.6 KB of drafts to near with no tokens; on a 300-function sample 47 scored better and none worse</td></tr>
+    <tr><td>Strict permuter on drafts it had never seen, then on 248 large drafts just above the line, with two new moves taken from agent fixes: float literal width (<span class="mono">0.25</span> or <span class="mono">0.25f</span>) and <span class="mono">volatile</span> on a local pointer</td><td>107 of 124 and 164 of 248 improved; 5 exact matches integrated</td></tr>
+    <tr><td>Lean packets with a <strong>semantic diff</strong> (<span class="mono">work/gx/semdiff.py</span>): no separate original listing; register-only hunks and lines hidden; each diff opens with a RESIDUE checklist of instructions present on one side only</td><td>Packets half the size. Sonnet A/B on matched lists: 6 near for 58K tokens against 3 for 90K with the standard packet</td></tr>
+    <tr><td><strong>Model choice.</strong> Sonnet workers on drafts above rel 0.157 stopped after one round (about 4 tool calls) and promoted almost nothing, whatever the prompt said. Opus on the same 8 drafts ran all 5 rounds and promoted 3 (4.0 KB)</td><td>Opus lists of 7&ndash;8 large drafts at rel 0.15&ndash;0.165 that the permuter had already worked: 20 of 39 functions to near or exact, 20.4 KB for 604K tokens, about 30 raw tokens per byte (Sonnet today: about 179). They also found 6 real behaviour bugs in drafts, kept even though they score worse</td></tr>
+  </tbody></table></div>
+  <p><strong>Later on 13 Nov.</strong> Near, exact or integrated game code reached <strong>2,161.1 KB, +188 KB for the day</strong> (drafts 1,910.6 to 1,722.5 KB). About 60% came from the permuter at no token cost; Opus lists did most of the rest. About 25 more exact matches were integrated, every batch byte-identical.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Change</th><th>Result</th></tr></thead><tbody>
+    <tr><td><strong>The docker exec leak is fixed.</strong> Every <span class="mono">docker exec</span> left a dead process on the host until reboot, about 20,000 an hour while the permuter ran. A job server now runs inside the build container (<span class="mono">tools/cserve.ps1</span>). The permuter, batch grading and single-file compiles hand it job files through a shared folder (<span class="mono">tools/cjob.py</span>) and issue no exec at all.</td><td>40 jobs through the server leaked no host processes; 40 execs leaked 44. Reboots for the leak should no longer be needed.</td></tr>
+    <tr><td><strong>Faster compiles.</strong> <span class="mono">tools/cbox.sh</span> stopped checking the container on every compile, and then the job server removed the exec overhead entirely.</td><td>A single-file compile went from 20 s to 8.6 s, then to about 2 s. The permuter doubled to 175 variants/s at 4 jobs.</td></tr>
+    <tr><td><strong>Faster regrades.</strong> <span class="mono">fndb build</span> now caches each object's measures by modification time.</td><td>A regrade takes about 2 minutes instead of 15&ndash;34.</td></tr>
+    <tr><td><strong>Transcript analysis</strong> of 37 worker transcripts (<span class="mono">work/gx/txstats.py</span>)</td><td>The cost is turns, not packet size: Opus workers take 60&ndash;190 turns, and each one re-reads the whole context (3.5&ndash;24M tokens per worker). Most turns gather information: grep 10, sed 7, Read 5, script edits 4, trial compiles 3.6, original listings 2.3 per worker. Workers now edit only with the Edit tool.</td></tr>
+    <tr><td><strong>Packet pilot</strong> on matched lists at rel 0.167&ndash;0.169</td><td>Opus with the standard packet: 765 B for 145K tokens (190 raw per byte). Opus with the whole source file and 3 lines of hunk context: 3,543 B for 161K (45 per byte). Sonnet with the same packet: 1,159 B for 70K (60 per byte, at half the price). Whole-file packets are now the default. At rel 0.17 and above, both models fail: what is left there is register allocation, which only the permuter reaches.</td></tr>
+    <tr><td>C drafts in agent lists</td><td>Opus converts C drafts to C++ cheaply (gm1115: 7 of 10 promoted), so near lists now include C drafts and the renderer range.</td></tr>
+    <tr><td>8 Opus workers at once (one wave, user's choice)</td><td>About 13 KB for 1.17M tokens. The lists reached into rel 0.167&ndash;0.18, where yields drop, so the wave cost three times as much per byte as lists at rel &le; 0.166.</td></tr>
+  </tbody></table></div>
+  <p>The pace is now set by how fast the permuter refills the band at rel &le; 0.169. Agent capacity is larger than that supply, three workers at a time by the user's limit. With the leak gone, the permuter can run at more jobs.</p>
+  <p>Not adopted: cutting switch jump tables from rel as shape already does. That would have moved 27 drafts (18.5 KB) to near, but the user chose to keep rel's definition. Next: a wave of 8 Opus workers at once on large drafts at rel 0.15&ndash;0.18 (user's choice for this wave), with the permuter refilling the band.</p>
+  <h3>12 Nov evening: three more hours, then paused</h3>
+  <p>The user asked for three more hours of work, at most two agents at a time, and then a pause. Game rough went from 13.41% to <strong>12.28%</strong> (598.5 KB to 549.7 KB). Near, exact or integrated game code went from 1,951.4 to 1,973.0 KB. Seven lists (gm1077&ndash;gm1083) used 0.83M raw tokens; most of the rough drop came from the shape permuter at no token cost. Every integration (q_d16&ndash;q_d19) was confirmed byte-identical.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Work</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Shape permuter, first round, on 1,040 rough functions (renderer range and near-line)</td><td>903 improved; rough 13.41% to 12.45% with no tokens. The second round (120 s per function) finished after the pause: 330 of 903 improved again (1 exact match over both rounds, 6 hours in all), but none crossed a grade line, so a regrade left rough at 12.28%. All results are in <span class="mono">dec/</span>.</td></tr>
+    <tr><td>Fresh rough lists, 100&ndash;400 B (gm1077, gm1078)</td><td>19 of 36 left rough, with 2 exact matches; about 45 raw tokens per byte</td></tr>
+    <tr><td>Draft-to-near lists from re-triage, semantic share &ge; 0.6 (gm1079, gm1080)</td><td>2 of 32 reached near. The semantic draft pool is exhausted: the remaining candidates sit at shape 0.15&ndash;0.31</td></tr>
+    <tr><td>Second attempts on mid-shape rough (gm1081, gm1082; new <span class="mono">REDEAL=1</span> dealing)</td><td>4 of 32 left rough for about 340K tokens. Not worth repeating</td></tr>
+    <tr><td>Last fresh pool, float-heavy (gm1083)</td><td>1 exact match and 5 more out of rough for 92K tokens</td></tr>
+    <tr><td>Integration to-do list</td><td>Cleared. gm1068: duplicated float constants bound to their original addresses. gm1014: the original has two copies of operator new/delete, now bound to the second. gm992: a stray data definition from a Ghidra preamble shifted every later address (637 one-byte differences); <span class="mono">intq2</span> now warns about such definitions. gm1063: a library already supplies the function.</td></tr>
+  </tbody></table></div>
+  <p>Supply is now the limit. Outside the renderer range, nearly all dealable rough functions have had an attempt. What is left is near-line register allocation (permuter work), held register-argument functions, or second attempts that cost 4&ndash;5 times as much per byte.</p>
+  <h3>Resumed 12 Nov, two agents at a time</h3>
+  <p>The user resumed the work with at most two agents running at once. Waves gm1051&ndash;gm1071 (21 lists, 3.45M raw tokens) took the game rough share from 14.65% to 13.41% and added 36.5 KB near, exact or integrated. Small rough functions (128&ndash;256 B) turned out as cheap per byte as larger ones, usually 15&ndash;19 of 20 per list leaving rough with several exact matches each; the semantic draft pool from triage gave 8 and 7 of 16. Every integration batch (q_d9&ndash;q_d13) was confirmed byte-identical.</p>
+  <ul>
+    <li><strong>Why some exact matches could not be integrated.</strong> The project build has no <span class="mono">/Gy</span>, so a <span class="mono">static</span> helper is emitted as plain code even when fully inlined; dropping <span class="mono">static</span> fixed six held matches. Duplicated float constants (12582912.0f exists at three addresses) are bound by writing the constant as <span class="mono">extern const float DAT_&lt;address&gt;</span>. Both rules are now in the worker prompts.</li>
+    <li><strong>The 8-byte aligned frame</strong> that stalled four workers was measured with controlled compiles: cl 7.1 aligns the frame when a local whose address is taken is exactly 8 bytes, of any type. The checker hint and prompts now say so (<span class="mono">work/prm/aligntest*.py</span>).</li>
+    <li><strong>Next supply.</strong> Outside 0x823000&ndash;0x870000 the dealable rough functions are used up; what is left is near the line (permuter work) or held (register-argument functions C++ cannot express). The dealer had always skipped 0x823000&ndash;0x870000 (renderer pixel code, EA sound library, cRZURL: 696 rough functions, 212 KB); a pilot list from it is running.</li>
+  </ul>
+  <h3>The 1 MB draft push (11 Nov)</h3>
+  <p>The user asked for 1 MB of drafts to be promoted at as few tokens per byte as realistically possible, using agents first, tracking their cost, tuning the batching, and after each wave reading the transcripts for anything a tool could do instead. Partway through, the user also asked for two rough-to-draft lists to run alongside. The push was paused at the user's request after waves gm946&ndash;gm1050 (102 lists).</p>
+  <div class="tw"><table>
+    <thead><tr><th>Measure (game code)</th><th>Start of push</th><th>Now</th></tr></thead><tbody>
+    <tr><td>Near, exact or integrated</td><td class="n">1,702.7 KB</td><td class="n"><strong>1,914.9 KB (+212 KB)</strong></td></tr>
+    <tr><td>Rough</td><td class="n">1,162.6 KB (25.97%)</td><td class="n"><strong>653.9 KB (14.65%)</strong></td></tr>
+    <tr><td>Drafts</td><td class="n">1,568.1 KB</td><td class="n">1,847.5 KB (rough lists fed it faster than it emptied)</td></tr>
+    <tr><td>Integrated functions</td><td class="n">11,018</td><td class="n">11,122, every batch confirmed byte-identical with cmp and a full-placement check</td></tr>
+  </tbody></table></div>
+  <p>So the push reached about a fifth of the 1 MB target for draft promotion, while the rough share fell by more than 500 KB. Tokens: 35 draft-to-near lists 6.84M raw, 67 rough-to-draft lists 14.55M raw; the permuter and script fixes cost none.</p>
+  <div class="tw"><table>
+    <thead><tr><th>What was tried</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Draft-to-near lists, by closeness (rel)</td><td>about 100&ndash;240 raw tokens per promoted byte; big functions just above the line are the exception (one 15 KB function at 11)</td></tr>
+    <tr><td><strong>Triage by semantic share</strong> (<span class="mono">work/gx/neartri.py</span>: how much of the diff is left once registers and stack slots are ignored)</td><td>share &ge; 0.6 promoted 38% of functions against 12% below it, even at rel 0.45&ndash;0.65; lists sorted by it cost about 40&ndash;70 raw/B. But only about 150 KB of drafts qualify; 1.35 MB are register and stack bound</td></tr>
+    <tr><td>Permuter moves <span class="mono">scope</span>/<span class="mono">hoist</span> (a local's block decides its stack slot), <span class="mono">undead</span></td><td>scope/hoist improved 19% of stalled drafts (283 of 2,233 in the full pass) and raised many over the triage line; undead barely helped</td></tr>
+    <tr><td><strong>Float idioms decoded once</strong> (<span class="mono">work/gx/floatpat.py</span>, <span class="mono">floatfix.py</span>, and a recipes section in every worker prompt)</td><td>mechanical fixes moved 522 functions closer (1.9 KB promoted outright); with the recipes, float-heavy rough lists went from 4 of 9 functions out of rough to 12&ndash;13 of 14&ndash;16</td></tr>
+    <tr><td>Rough-to-draft lists, including Ghidra C seeds rewritten as C++ and small functions</td><td>about 35 raw tokens per byte out of rough, 70&ndash;100% of each list moved, many straight to near or exact</td></tr>
+    <tr><td>Shape permuter on 807 rough functions just above the line</td><td>634 improved, then 237 more; with the rough lists this took the rough share from 21.0% to 14.65%</td></tr>
+  </tbody></table></div>
+  <p><strong>Bugs found and fixed on the way.</strong> The permuter's local-copy move also copied structs by value, so member writes landed in the copy; fixed and 445 sources repaired. Big functions' diffs were cut at 400 lines (now written to a file). Packets truncated a function's listing at an inner chunk start (14 functions). The Windows to Mac map called the arc-cosine routine at 0x9F0090 <span class="mono">cos</span>. Tooling added for workers: a <span class="mono">// KEEP-WORSE</span> marker to keep a behaviour fix that scores worse at first, checker hints for call signatures and stack alignment, and cl 7.1's stack-slot rules in the prompts. Open items are in <span class="mono">work/gx/integration_todo.tsv</span> (helpers that are real functions in the original, duplicate constants) and <span class="mono">work/gx/behaviour_issues.tsv</span>.</p>
+  <h3>Drafts to near misses (6 Nov)</h3>
+  <p>The user asked for drafts to be promoted to near misses, first about 200 KB, then another 400 KB, with tokens per byte kept low. The project aims at exact matches, bugs of the original included, so the original's code is the specification. A near-mode was added to the dealer and grader (<span class="mono">STATUS=draft</span>: full-line diffs, the version with the lowest rel kept) with its own worker prompt (<span class="mono">work/gx/PROMPT_neard.md</span>).</p>
+  <div class="tw"><table>
+    <thead><tr><th>What was tried</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Sonnet against Opus on the same drafts</td><td>Opus 35&ndash;47 raw tokens per promoted byte, Sonnet 62&ndash;424: Opus for every list</td></tr>
+    <tr><td>Strict permuter first (free), on about 2,600 drafts</td><td>about 40% of drafts near the line promoted, falling to under 10% at rel 0.30&ndash;0.41</td></tr>
+    <tr><td>List size about 3,000 instructions against 1,500</td><td>about half the cost per byte</td></tr>
+    <tr><td>Lower effort; a fewer-turns prompt; a leaner packet</td><td>all 3&ndash;20&times; worse per byte, so dropped</td></tr>
+    <tr><td>Script converter (<span class="mono">work/gx/vconv.py</span>) on drafts: fastcall stand-ins to thiscall, Ghidra vtable calls to real ones</td><td>about 30 KB promoted, no tokens</td></tr>
+    <tr><td>Checker hints in packets (<span class="mono">work/gx/nearlint.py</span>): offsets, frame size, argument counts</td><td>no measurable gain</td></tr>
+    <tr><td>New permuter moves (padding, calling convention, parameter slot) and a diff-guided layout fixer</td><td>little: 1&ndash;7 of 60 stalled drafts improved, none promoted. Number-only diff lines are about 2% of what is left; register choice dominates</td></tr>
+    <tr><td><strong>Generated vtable types</strong> (<span class="mono">work/gx/vtypes.py</span>, from OpenSC4's ABI tables) in the draft's preamble</td><td><strong>about 2&ndash;3&times; cheaper</strong>: 69 raw tokens per byte over 113 functions, against 170 for controls from the same pool</td></tr>
+  </tbody></table></div>
+  <p><strong>Permuter bug found and repaired.</strong> The permuter's <span class="mono">local_copy</span> move replaced written occurrences as well as reads, so <span class="mono">n = l;</span> could become <span class="mono">c_17 = l;</span>: loops that never advance, kept because the bytes scored closer. Workers kept reporting such drafts. The move now substitutes reads only (unit-tested), and <span class="mono">work/prm/uncopy.py</span> undid 12,500 written copies in 6,467 sources (exact-match files untouched; backups in <span class="mono">work/backup_uncopy/</span>). About 88 KB fell back a grade, which is why the rough share rose above 25% again. A second generator bug, <span class="mono">typedef unsigned bool</span> for byte types (4 bytes under cl 7.1), was fixed in 431 drafts. Drafts that still behave unlike the original are listed in <span class="mono">work/gx/behaviour_issues.tsv</span>.</p>
+  <p><strong>Where it stands.</strong> The 200 KB push and the first part of the 400 KB push together promoted about 292 KB measured after the repair; the 400 KB push is at about +131 KB (near, match and integrated together). Duplication was measured too (<span class="mono">work/gx/dupmeasure.py</span>): identical-code duplicates are 1.2% of open game code, shared 16-instruction fragments 7.9%, and half of what workers wrote was declarations, which is what the generated types address. At 69&ndash;90 raw tokens per byte the remaining 269 KB would cost about 19&ndash;24M raw tokens, so the near misses are now being permuted toward exact matches instead.</p>
+  <p><strong>Faster integration.</strong> One-file builds took 2&ndash;3 minutes because every build re-placed all ~7,600 source objects. Placement is now incremental (<span class="mono">tools/sync.py</span>, <span class="mono">tools/placecache.py</span>, <span class="mono">ep1/build.bat</span>): a no-change build went from 87 s to 61 s, most of the rest being the link. As a check, <span class="mono">tools/intq2.py</span> rebuilds with every object placed from scratch after every 10th successful build and at the end of each run, and stops if that disagrees.</p>
+  <h3>Goal: rough at 25% of game bytes (5 Nov)</h3>
+  <p>The 50% goal was reached at 49.02%. Reaching 25% means rewriting functions the earlier method skipped, so the band widened on two sides: functions already near the line, which rewriting from the original turns out to clear reliably, and float code. Since this goal began, 150 worker lists have moved 654 KB by their own grades, about 70 million weighted tokens in all. Permuter batches add to that for free.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Band, Opus rewrites at about 1,500 instructions per list</th><th class="n">Lists</th><th class="n">Functions moved</th><th class="n">Bytes moved</th><th class="n">Raw/B moved</th><th class="n">Weighted/B moved</th></tr></thead><tbody>
+    <tr><td>Shape 0.10–0.15, 256 B–2 KB</td><td class="n">34</td><td class="n">232 of 247</td><td class="n">159 KB (95%)</td><td class="n">27.9</td><td class="n">97</td></tr>
+    <tr><td>Shape 0.15–0.30, 256 B–2 KB</td><td class="n">45</td><td class="n">236 of 264</td><td class="n">198 KB (90%)</td><td class="n">28.9</td><td class="n">100</td></tr>
+    <tr><td>Moderate float (12–25% x87), 1–4 KB</td><td class="n">9</td><td class="n">20 of 26</td><td class="n">42 KB (79%)</td><td class="n">28.8</td><td class="n">99</td></tr>
+    <tr><td>Shape 0.30 and up, 512–1024 B</td><td class="n">27</td><td class="n">144 of 171</td><td class="n">115 KB (84%)</td><td class="n">31.9</td><td class="n">113</td></tr>
+    <tr><td>Smaller functions, mostly 256–512 B, near the line and some at 0.30+</td><td class="n">21</td><td class="n">203 of 232</td><td class="n">86 KB (88%)</td><td class="n">35.0</td><td class="n">126</td></tr>
+    <tr><td>Heavy float (over 25% x87)</td><td class="n">2</td><td class="n">0 of 4</td><td class="n">0 of 13.8 KB</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+  </tbody></table></div>
+  <p class="note">Bands are grouped by list after the fact, and functions differ, so treat costs as a guide. Costs rise as the easier functions run out and functions shrink: late lists ran at about 37 raw and 132 weighted per byte. Heavy float is paused, needing a new technique. The grading tool keeps whichever version scores lowest, right or wrong, so one case needed a manual fix: 005B1DC0 kept a version with an invented parameter because it scored 0.00, and the correct source (0.01) was restored by hand. One draft built on invented code (00473830, a fragment of another function) was removed from grading. Workers now have a rule against both.</p>
+  <p class="note">Worker-reported limits on these drafts: helpers taking arguments in odd registers (<span class="mono">esi</span>, <span class="mono">edi</span>, <span class="mono">al</span>) are approximated, dropped or passed on the stack, and this is the most repeated caveat; <span class="mono">volatile</span> appears in about 150 lists' sources; a few functions use guessed alignment or padding. None of these can match exactly as written.</p>
+  <h3>Goal: rough below 50% of game bytes (4 Nov)</h3>
+  <p>Counting bytes rewards large functions, and rewriting one from the original code works better than patching a Ghidra draft. So the main method is now one Opus worker per large function, starting from a short packet. <em>Draft</em> here means shape 0.10 or lower. Shape compares instruction mnemonics only, so a draft does not have its registers or operands checked. <span class="mono">volatile</span> is allowed for now and will be revisited.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Route</th><th class="n">Moved out of rough</th><th class="n">Raw tokens per byte moved</th></tr></thead><tbody>
+    <tr><td>Sonnet, several functions per list</td><td class="n">varies</td><td class="n">54–140</td></tr>
+    <tr><td>Opus, several functions per list</td><td class="n">stalls near shape 0.4</td><td class="n">30–120</td></tr>
+    <tr><td>Opus, one function, older packet (20 lists)</td><td class="n">94% of bytes</td><td class="n">23</td></tr>
+    <tr><td>Opus, one function, short packet, about 4 KB (gm516, 521, 523, 525)</td><td class="n">15.6 of 15.6 KB</td><td class="n">22</td></tr>
+    <tr><td>Sonnet, one function, short packet, about 4 KB (gm517, 519, 520, 522, 524)</td><td class="n">4.0 of 19.2 KB</td><td class="n">95</td></tr>
+    <tr><td>Haiku, one function, short packet (gm518)</td><td class="n">0 of 1</td><td class="n">n/a</td></tr>
+  </tbody></table></div>
+  <p class="note">The route rows cover different functions, so treat them as a guide, not a controlled comparison. The Opus and Sonnet 4 KB rows are the closest to like for like. The recent non-float lists finished so far (gm529–gm534, gm536) all reached draft or near at about 20–29 per byte. Float-heavy lists ended just above the line (gm526 0.102, gm527 0.134, gm528 0.143), which is why they are now passed over; including them and the Sonnet failures, gm516–gm532 averaged about 55.</p>
+  <p><strong>Packet tooling.</strong> <span class="mono">work/gx/compactdis.py</span> cut a 4 KB function's packet from about 75 KB to about 20 KB: addresses only at branch targets, plus strings, float constants, jump tables and a table of called functions with their conventions and Mac names. It now also decodes sparse switch index tables, after gm534 reached 0.02 only by finding a missed case in one. Other fixes from these waves: a padding macro that cannot collide, for what was the commonest compile error; a rewrite now replaces the whole file; seeds start from the lowest-shape attempt; MMX and SSE routines are filtered out of dealing.</p>
+  <p><strong>Shape permuter.</strong> The source permuter can aim at mnemonics alone, for no tokens. It is weakening: median shape cut per 60 s run has fallen to about 22–29%, and batch f so far improves 35% of functions, with total distance down about 13%.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Batch</th><th class="n">Promoted</th><th class="n">Run time</th></tr></thead><tbody>
+    <tr><td>Pilot, 60 functions</td><td class="n">22.4 KB (37 functions)</td><td class="n">n/a</td></tr>
+    <tr><td>a</td><td class="n">51 KB</td><td class="n">64 min</td></tr>
+    <tr><td>b</td><td class="n">54 KB, 6 exact</td><td class="n">104 min</td></tr>
+    <tr><td>c</td><td class="n">16 KB</td><td class="n">77 min</td></tr>
+    <tr><td>d</td><td class="n">20 KB</td><td class="n">102 min</td></tr>
+    <tr><td>e</td><td class="n">15 KB</td><td class="n">89 min</td></tr>
+    <tr><td>f, 1,200 functions at shape up to 0.16</td><td class="n">64.9 KB (99 functions)</td><td class="n">several hours, including a usage-limit pause</td></tr>
+    <tr><td>g, 35 worker rewrites at 0.10–0.30, 120 s each</td><td class="n">37.6 KB (17 functions)</td><td class="n">10 min</td></tr>
+    <tr><td>h, 19 worker rewrites at 0.10–0.30, 120 s each</td><td class="n">12.6 KB (10 functions)</td><td class="n">6 min</td></tr>
+    <tr><td>i, 1,800 functions at 0.10–0.20</td><td class="n">145 KB (208 functions, 8 exact)</td><td class="n">3.8 h</td></tr>
+    <tr><td>j, 51 worker rewrites</td><td class="n">20.5 KB (26 functions)</td><td class="n">14 min</td></tr>
+    <tr><td>k, 1,500 functions at 0.10–0.30</td><td class="n">90 KB (136 functions, 8 exact)</td><td class="n">under 3.5 h</td></tr>
+  </tbody></table></div>
+  <p><strong>Result.</strong> Rough fell from 72.1% to 49.02% of game bytes. Lists gm516–gm663 moved 391 KB by their own grades at 34 raw and 101 weighted tokens per byte moved; the permuter batches moved about 294 KB, and earlier lists and other passes the rest. Only 3 new functions were integrated at the end of this run, so the rise is in attempts, not in the executable's integrated code.</p>
+  <p class="note">Limits of this result: draft does not check registers or operands. At least 21 recent lists use <span class="mono">volatile</span>, accepted for now and owed a return visit. Several workers approximate helpers that take non-standard register arguments, which cannot match as written. Some rewrites use a stub for <span class="mono">rdtsc</span> or <span class="mono">cpuid</span>.</p>
+  <h3>Cutting tokens per byte (4–5 Nov)</h3>
+  <p>Worker cost fits about 85,000 weighted units per worker plus 125 per instruction, so giving one worker several functions shares the fixed part. Dealing to an instruction budget, not a function count, was the clearest saving. Rewrites that stop just above the line then go to the permuter, which moved 17 of 35 (37.6 KB) and 10 of 19 (12.6 KB) for no tokens.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Arm, Opus unless noted, 1–2 KB functions</th><th class="n">Lists</th><th class="n">Bytes moved</th><th class="n">Raw/B moved</th><th class="n">Weighted/B moved</th></tr></thead><tbody>
+    <tr><td>One function per worker (gm590–gm634)</td><td class="n">45</td><td class="n">91%</td><td class="n">41.0</td><td class="n">96</td></tr>
+    <tr><td>Budget 1,500 instructions, default effort</td><td class="n">3</td><td class="n">100%</td><td class="n">22.8</td><td class="n">68</td></tr>
+    <tr><td>Budget 1,500, low effort</td><td class="n">2</td><td class="n">74%</td><td class="n">30.7</td><td class="n">78</td></tr>
+    <tr><td>Budget 3,000, default effort</td><td class="n">2</td><td class="n">85%</td><td class="n">20.5</td><td class="n">79</td></tr>
+    <tr><td>Budget 1,500, short-reasoning prompt</td><td class="n">2</td><td class="n">75%</td><td class="n">29.0</td><td class="n">82</td></tr>
+    <tr><td>Budget 1,500, lean agent</td><td class="n">4</td><td class="n">81%</td><td class="n">22.1</td><td class="n">86</td></tr>
+    <tr><td>Budget 3,000, lean agent</td><td class="n">3</td><td class="n">81%</td><td class="n">21.3</td><td class="n">95</td></tr>
+    <tr><td>Budget 1,500, medium effort</td><td class="n">3</td><td class="n">92%</td><td class="n">26.8</td><td class="n">98</td></tr>
+    <tr><td>Budget 1,500, high effort</td><td class="n">2</td><td class="n">87%</td><td class="n">32.3</td><td class="n">124</td></tr>
+  </tbody></table></div>
+  <p class="note">These are small samples with different functions, and one stubborn function can double a list's cost. The budget's advantage over single functions looks real; the order among effort settings does not. Past workers that reasoned least did best, but controlled lists gave no sign that less reasoning saves anything, so that pattern probably reflects harder functions. The lean agent cuts first-turn context from 32,000 to 5,800 tokens, but those tokens are cached at about 5% of the rate, so the saving is small. Weighted units favour no single model across price tiers: Sonnet patching close functions (gm541, gm546) moved 11.5 KB at 33 raw and 130 weighted, in its own units. On rewrites from further out it stalled (gm552).</p>
+  <h3>Grading rule change (applied 5 Nov)</h3>
+  <p>Workers exposed four places where the grader compares the wrong thing. All four were fixed on 5 Nov at the user's request. <strong>Before: 33.66%. After: 31.07%.</strong> Of the 116 KB fall, about 91 KB (2.0 points) is the rule change and about 25 KB is gm818–gm821. 134 functions left rough because of the rules and 3 fell back into it (1.4 KB). Shape and core changed; the strict line difference, which decides near, did not. The rebuild stayed byte-identical with the corrected function table.</p>
+  <ul>
+    <li><strong>Jump tables</strong> no longer count as instructions. gm559 was 0.123 and is now 0.008.</li>
+    <li><strong>Exact alignment replaces <span class="mono">difflib</span></strong>, which misaligned long runs of repeated mnemonics (gm594: 0.42 against a full-line 0.13, now 0.095). The permuter now scores the same way.</li>
+    <li><strong>Two entries that held two functions were split</strong>: 00667320 and 00830690 are now their own entries, and 00666D00 and 008302E0 can be dealt again. The two new entries (1.2 KB) show as scaffold, so they are not in the rough figure.</li>
+    <li><strong>20 false function starts removed</strong>, all mid-instruction and apparently ASCII text misread as addresses (00786690 went from 0.357 to 0.028 once 00786F62 was gone). Not fixed: up to 34 more that look suspicious but are unverified, and at least one other kind (006C8562) that is not yet detected.</li>
+  </ul>
+  <h3>Function-start audit (5 Nov)</h3>
+  <p>Removing the false starts above merged some real, unlisted functions into their neighbours, so a worker audited every game entry against the original code (<span class="mono">work/starts/audit.tsv</span>). It found switch-case labels and catch handlers listed as functions, real functions missing (0081FB80 hid 0081FBD0; 53 six-byte switch stubs were graded "match" only because they are trivial), and entries holding many functions (008660B0 held 26). 12 real starts were restored first, then the high-confidence rows applied: 95 removed and 93 added. The rebuild stayed byte-identical after each change.</p>
+  <ul>
+    <li><strong>Not applied:</strong> 69 rows that touch integrated or named code (<span class="mono">work/starts/skipped_integrated.tsv</span>), which need source changes, and 19 medium-confidence removes of catch handlers. A worker later hit one of those (00680EA0 runs into its handler), which suggests they are real; that function is set aside until then.</li>
+    <li><strong>Effect on the figure:</strong> new entries have no attempt, so they count as scaffold, not rough. Scaffold rose from 50 KB to 70 KB, so about 20 KB of the fall to 29.41% was bookkeeping.</li>
+  </ul>
+  <h3>Stop condition reached (5 Nov evening)</h3>
+  <p>The user set a stop at 40 raw tokens per byte moved out of rough, over the last 20 lists. It was reached after gm850–gm854 (40.9). The lists still work, with most moving 75–95% of their functions, but the cheap rough functions are used up.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Last lists</th><th class="n">Raw per byte</th><th class="n">Weighted per byte</th></tr></thead><tbody>
+    <tr><td>60 (gm792–gm854)</td><td class="n">34.4</td><td class="n">130</td></tr>
+    <tr><td>40</td><td class="n">35.6</td><td class="n">140</td></tr>
+    <tr><td>20</td><td class="n">40.9</td><td class="n">171</td></tr>
+    <tr><td>10</td><td class="n">44.6</td><td class="n">191</td></tr>
+  </tbody></table></div>
+  <p>What is left of the 1.24 MB: 391 KB tagged as mostly register allocation (median shape 0.14), 232 KB just above the line at 0.10–0.15, 357 KB of float-heavy code (median 0.33), and 332 KB in functions of 1–4 KB. At the latest rate, 116 KB more would cost at least 26M weighted tokens. Worker lists were stopped and the alternatives put to the user.</p>
+  <h3>After the stop: permuter, then on to 25%</h3>
+  <p>The free shape permuter ran over 724 rough functions near the line (30 s each, 120 s more for the 138 that improved): 1 exact match and 212 improvements, which took rough from 27.60% to 26.76% (about 37 KB) for no tokens. The user then chose to continue to 25%. A Sonnet trial list (gm857) moved 1.1 of 3.7 KB at about 140 raw tokens per byte, against about 40 for Opus on the same band, so every other list stayed on Opus. The 0.10–0.15 band ran out at 128 B and up, so later lists came from shape 0.15–0.30 and from 256–512 B functions further out. These usually take the whole list to draft, and the last 10 lists (gm875–gm884) cost 38.0 raw and 150 weighted per byte, below the 44.6 just before the stop.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Point</th><th class="n">Game rough</th></tr></thead><tbody>
+    <tr><td>Stop condition reached (after gm854)</td><td class="n">27.60%</td></tr>
+    <tr><td>Shape permuter, 724 functions</td><td class="n">26.76%</td></tr>
+    <tr><td>gm855–gm864</td><td class="n">26.16%</td></tr>
+    <tr><td>gm865–gm889</td><td class="n">24.39%</td></tr>
+    <tr><td>Integration q332 (29 matches) and last list gm886</td><td class="n">23.82%</td></tr>
+  </tbody></table></div>
+  <h3>Match pass (31 Oct)</h3>
+  <p>The first 433 lists (gm1–gm433) were each up to 40 functions. Until 1 Nov the lists were ordered by score; from gm238 they are dealt as <strong>families</strong> instead (below). Typical fixes in the ordinary lists: real classes with dummy-virtual padding instead of function-pointer calls, member functions for <span class="mono">ret N</span> stubs, return types that reproduce <span class="mono">movzx</span>, statement order for scheduling.</p>
+  <h3>Family dealing (1 Nov)</h3>
+  <p><span class="mono">work/gx/cluster.py</span> groups unmatched functions whose instructions are identical or at least 90% alike, and finds the nearest function already integrated. <span class="mono">mkgm.py N 1 30 fam</span> deals whole families, so a worker solves one member and generates the rest. Costs are weighted input tokens per match.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lists</th><th class="n">Matched</th><th class="n">Per match</th></tr></thead><tbody>
+    <tr><td>Ordinary rough lists (gm193–gm201)</td><td class="n">135/270 (50%)</td><td class="n">196k</td></tr>
+    <tr><td>Largest families with a relative (gm242–gm249, gm251)</td><td class="n">212/217 (98%)</td><td class="n">13k</td></tr>
+    <tr><td>Small families with a relative (gm252–gm256)</td><td class="n">124/148 (84%)</td><td class="n">29k</td></tr>
+    <tr><td>Tried-before functions, no shared family (gm262, gm273)</td><td class="n">9/58 (16%)</td><td class="n">about 150k</td></tr>
+    <tr><td>Fresh families, mostly no relative (gm275–gm278)</td><td class="n">78/105 (74%)</td><td class="n">about 29k</td></tr>
+    <tr><td>Renderer families with no relative (gm240, gm241)</td><td class="n">0/40</td><td class="n">n/a</td></tr>
+  </tbody></table></div>
+  <p class="note">The early lists are the easiest families, so these rates will fall. Past workers matched about 80% of functions that had a relative and 49% of those without; lists were chosen to favour relatives, so that is not a clean comparison.</p>
+  <h3>Batch-turn workers and what each source yields (3 Nov)</h3>
+  <p>Most of a worker's cost was re-reading context on each turn, so a batch-turn worker gets one packet, writes every function into one file and has it all graded at once: about 6–13 turns against about 70. Relatives come from a new matcher (<span class="mono">work/sim/relatives.tsv</span>, recall 79% against 52%), refreshed after each integration. Tokens here are raw per exact match, not the weighted figures in the family table above.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Source</th><th class="n">Functions</th><th class="n">Promoted</th><th class="n">Exact</th><th class="n">Raw per exact</th><th class="n">Left</th></tr></thead><tbody>
+    <tr><td>Relatives, first run (gm357–gm390)</td><td class="n">649</td><td class="n">466 (72%)</td><td class="n">200 (31%)</td><td class="n">29k (gm362–gm366)</td><td class="n">used up</td></tr>
+    <tr><td>Relatives running out (gm391–gm397)</td><td class="n">88</td><td class="n">34 (39%)</td><td class="n">0</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+    <tr><td>Fresh relatives after integrating (gm398–gm402)</td><td class="n">86</td><td class="n">66 (77%)</td><td class="n">29 (34%)</td><td class="n">26k</td><td class="n">what new matches create</td></tr>
+    <tr><td>No relative, under 60 B (gm405, gm406)</td><td class="n">37</td><td class="n">25 (68%)</td><td class="n">19 (51%)</td><td class="n">7k</td><td class="n">nearly used up</td></tr>
+    <tr><td>No relative, 70–115 B (gm407–gm411)</td><td class="n">95</td><td class="n">34 (36%)</td><td class="n">14 (15%)</td><td class="n">about 29k</td><td class="n">about 50</td></tr>
+    <tr><td>No relative, about 276 B (gm403)</td><td class="n">18</td><td class="n">0</td><td class="n">0</td><td class="n">n/a</td><td class="n">about 1,900</td></tr>
+    <tr><td>Second pass, unseen relatives (gm414–gm416)</td><td class="n">51</td><td class="n">27 (53%)</td><td class="n">4 (8%)</td><td class="n">92k</td><td class="n">7</td></tr>
+    <tr><td>Near misses, score up to 2 (gm418–gm424)</td><td class="n">140</td><td class="n">n/a</td><td class="n">12 (9%)</td><td class="n">37k</td><td class="n">67 close, about 400 further</td></tr>
+    <tr><td>Drafts, score up to 12 (gm425)</td><td class="n">20</td><td class="n">3 to near</td><td class="n">0</td><td class="n">n/a</td><td class="n">82</td></tr>
+    <tr><td>Seed lists, one solved shape carried across similar functions (gm426–gm433)</td><td class="n">103</td><td class="n">36 (35%)</td><td class="n">11 (11%)</td><td class="n">65k</td><td class="n">about 200</td></tr>
+  </tbody></table></div>
+  <p class="note">Relatives decide results, not size: gm398–gm402 and gm393–gm394 hold similar bytes per list. With no relative, size decides. All 11 exact seed-list matches came from one list (gm428: 11 of 11, 66k); the other seven mostly stalled on a shared shape: list copy constructors, a float range check, hash iterators. Lists are capped at 5,000 B because a worker stubbed 10 functions of a 6,683 B list; those went back in the pool. Functions no worker can write in standard C (register inputs, fragments, rdtsc) are held out in <span class="mono">work/gx/hold.txt</span>. 73 entries that hold two functions are listed by <span class="mono">work/gx/multichunk.py</span>; the 49 rough ones are held out too, as the grader compares only the first function.</p>
+  <h3>Real STL templates</h3>
+  <p>Much of the game code is STLport instantiations. Hand-written models often could not reproduce the compiler's order, but <span class="mono">template class std::vector&lt;S&gt;;</span> with a stand-in element of the right size and a <span class="mono">// @place</span> hint frequently matches at once. An Opus worker found this on 52 registry-key constructors (<span class="mono">rgk</span>). It then solved vector, deque, map, hash_map and copy chains, though not everything: the tree hint-insert family needed a hand model, and Mac names on merged template code are often wrong.</p>
+  <h3>Source permuter</h3>
+  <p><span class="mono">work/prm/prm.py</span> mutates a near miss (statement-level moves, no C++ parser) and compiles variants in batches at 0.03–0.13 s each, against about 3 s through <span class="mono">dec.sh</span>. It costs no tokens and runs at low priority beside workers in the same container, at about 110–225 variants/s. Report: <span class="mono">work/prm/REPORT.md</span>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Pass</th><th class="n">Functions</th><th class="n">Integrated</th><th class="n">Improved</th><th class="n">Same</th><th class="n">Not run or failed</th></tr></thead><tbody>
+    <tr><td>Pilot: unsolved near misses, 30 s each (also part of the game pass list)</td><td class="n">120</td><td class="n">8</td><td class="n">52</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+    <tr><td>Game near misses</td><td class="n">712</td><td class="n">50 (of 52 matched)</td><td class="n">190</td><td class="n">454</td><td class="n">16</td></tr>
+    <tr><td>Framework near misses, 60 s each</td><td class="n">317</td><td class="n">10</td><td class="n">72</td><td class="n">150</td><td class="n">85</td></tr>
+    <tr><td>Rerun of skipped and errored functions after the extraction fix, 60 s each</td><td class="n">93</td><td class="n">2 (of 3 matched)</td><td class="n">12</td><td class="n">60</td><td class="n">18</td></tr>
+    <tr><td>New game near misses, 3 Nov, 30 s each</td><td class="n">481</td><td class="n">15</td><td class="n">120</td><td class="n">324</td><td class="n">22</td></tr>
+  </tbody></table></div>
+  <p class="note">The extraction fix keeps the whole file around a function inside an open namespace or calling a helper defined earlier. Functions that exist only as <span class="mono">@place</span> templates have no body to mutate. The 262 improved versions from the first two passes are in fndb as <span class="mono">dec/prmb_*</span>, so workers start from them; the 12 from the rerun go in at the next rescan.</p>
+  <p class="note"> A second round on the same functions gained nothing in a 13-function test.</p>
+  <p class="note">One classification everywhere (1 Nov): game and library functions are now graded the way the framework always was. <span class="mono">fndb</span> scans every attempt file in <span class="mono">dec/</span> (first-pass drafts, conversion drafts and worker near misses), keeps the best attempt per function and grades it by var.py strict distance: <em>near</em> = at most about 15% of instruction lines differ, <em>draft</em> = the instruction sequence is right but registers, slots or operands are not, <em>rough</em> = anything further off. Earlier game figures (draft / partial / deferred) came from a one-off score of the first drafts and are not comparable. Most game drafts are rough by this measure: the conversion drafts compile and bind but are far from the original code.</p>
+  <p>Three generators produce matched source in bulk: <span class="mono">tools/mkthunks.py</span> (1,545 adjustor and forwarding thunks), <span class="mono">work/gx/mkvtd.py</span> (all 365 vtordisp thunks) and <span class="mono">work/gx/mkpat.py</span> (172 factories, scalar deleting destructors, Release methods, global-address getters and setters). <span class="mono">work/gx/extract.py</span> pulled 215 drafts that were already exact. Later additions: <span class="mono">mkpat.py --pass2</span> (47 inlined destructors and factories with arguments) and <span class="mono">work/gx/mkclone.py</span> (136 functions identical, apart from relocations, to already-matched ones).</p>
+  <ul>
+    <li>Integration is the bottleneck: each batch is one full build, and a failing file costs about six bisect builds.</li>
+    <li>Two causes of failures were found and fixed. The converter declared unknown names as C tentative definitions, which add a <span class="mono">.bss</span> variable and shift all data. Extracted files that bundle an unaligned exception-handling funclet also fail. Since both fixes, batches of 60 build IDENTICAL on the first try.</li>
+    <li>Levers found along the way and now in the brief: a callee compiled in the same file keeps registers live across the call (solved 15 socket functions at once); try/catch destructors match with default flags; float constants as literals; statement-order permutation sweeps with var.py; free helper functions are rejected at integration, so use macros or struct members.</li>
+    <li>Bound helper names must be unique across integrated files; reused names failed with BINDING CONFLICT. <span class="mono">work/uniqnames.py</span> now suffixes every class name with its address before each run, and integration runs come out clean.</li>
+    <li>A crash mid-restore (a worker's build held a placement map open) left the tree half restored. It was recovered from the snapshot, and intq2 now retries locked deletes.</li>
+  </ul>
+  <h3>First Ghidra pass by worker</h3>
+  <div class="tw"><table id="gw"></table></div>
+</section>
+
+<section>
+  <h2>Libraries and runtime <span class="mono" style="font-size:16px;color:var(--muted)">0x9E0000 and up</span></h2>
+  <p>C runtime, Lua 5.0, libpng, zlib, jpeg and similar, plus the Intel-compiled EA block. fndb counts 1,223 functions (287,862 bytes) as integrated or placed from a library, 131 exact matches waiting, and grades the rest the same way as the other regions (table below).</p>
+  <div class="tw"><table id="lib"></table></div>
+  <h3>Library survey (31 Oct)</h3>
+  <p>Most of what is missing here is not library code. The Intel-compiled block at 0xA05382–0xA640C0 holds about 160–190 KB of EA game code and 53 KB of EA's Gimex image handlers. The "CRT tail" at 0xA640C0 is a software renderer plus about 1,860 static-init thunks. Neither can be plugged in; they need ordinary decompilation with <span class="mono">// flags: icl</span>. Full report: <span class="mono">work/lib1_report.md</span>.</p>
+  <ul>
+    <li><span class="pill ok">done</span> IJG jpeg is version 6a (Intel C++ 6.0 <span class="mono">/O2 /MT</span>, <span class="mono">boolean</span> as <span class="mono">int</span>). It is now built and placed, together with libircmt, libpng with <span class="mono">PNG_USER_MEM_SUPPORTED</span>, and Intel <span class="mono">.data1</span> statics: +116 KB, build IDENTICAL, libraries and runtime 23.3% → 41.3%.</li>
+    <li>93 Intel-compiled EA functions matched as source with <span class="mono">// flags: icl</span>: graphics-driver dispatch, the GIF reader and writer, Gimex about/is/open shims, and RefPack compression taken unchanged from EA's Command &amp; Conquer Generals source release (same <span class="mono">gimex.h</span> layouts). The Gimex handler block went from 2.5% to about 25%.</li>
+    <li>libcmt: 108 functions (14.9 KB) match the container's runtime but are blocked by placement rules. Lua 5.0 is 97.9% placed. libircmt adds 1.9 KB as is.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Functional-equivalence classifier</h2>
+  <p>A second yardstick next to byte identity: <span class="mono">tools/equiv.py</span> proves that a compiled function does the same work as the original (same calls, stores, branches and return value) when only register allocation, stack-slot layout or the order of independent instructions differ. It never guesses: anything it can't show is "not proven". The final goal stays byte identity; the classifier measures how far off a function is and tells a worker where the first real difference is.</p>
+  <div class="tw"><table>
+    <tr><th>Status (not yet byte-identical)</th><th class="n">Proven equivalent</th><th class="n">Bytes</th></tr>
+    <tr><td>Near miss</td><td class="n">133</td><td class="n">27,990</td></tr>
+    <tr><td>Draft</td><td class="n">47</td><td class="n">10,664</td></tr>
+    <tr><td>Rough draft</td><td class="n">17</td><td class="n">2,378</td></tr>
+    <tr class="total"><td>Total</td><td class="n">197</td><td class="n">41,032</td></tr>
+  </table></div>
+  <p class="note">Proven equivalent functions live in <span class="mono">work/equiv_proven.tsv</span>, outside the byte-identical build; <span class="mono">tools/eqcov.py</span> counts coverage. Soundness: no false "equivalent" is acceptable, so every prover change is followed by a self-test (360 of 400 originals prove equal to themselves) and a mutation test (of 870 broken copies, the 16 accepted were all traced to changes that don't alter behaviour). One real soundness bug was found and fixed during the goal (callee register liveness through nested calls); every earlier proof was re-checked and 3 were dropped.</p>
+  <h3 style="margin-top:24px">The 75% equivalence goal</h3>
+  <div class="tw"><table>
+    <tr><th>Runs</th><th class="n">Batches</th><th class="n">Byte-identical</th><th class="n">Proven equivalent</th><th class="n">Weighted Opus tokens</th></tr>
+    <tr><td>d50–d53, unproven near misses</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="n">1.9M</td></tr>
+    <tr><td>d54–d61, rough drafts</td><td class="n">8</td><td class="n">8</td><td class="n">1</td><td class="n">6.0M</td></tr>
+    <tr><td>d62–d80, drafts</td><td class="n">19</td><td class="n">14</td><td class="n">26</td><td class="n">10.8M</td></tr>
+  </table></div>
+  <p class="note">From 63.57% at the start of the goal to 64.58%. Rough drafts gave almost no proofs, so the work moved to drafts as planned. Workers also fixed dozens of real bugs in drafts (wrong signatures, swapped fields, missing calls, a double destructor, an infinite loop). The prover gained sound rules for callee argument counts, loop-join aliases, bool results in <span class="mono">al</span>, bit-operation chains and frame-shift alignment. The main blockers now are locals whose address is taken laid out differently, x87 values kept on the FP stack, and register-argument statics. At the current rate, the remaining 155 KB would take far more spend than so far.</p>
+</section>
+
+<section>
+  <h2>Windows to Mac symbol map</h2>
+  <p>The Mac build ships with symbols (53,798 named functions, 4,168 vtables); the Windows build has none and no RTTI. <span class="mono">work/gx/winmac.py</span> pairs Windows functions with Mac ones and writes <span class="mono">work/gx/winmac.tsv</span>; drafts get a <span class="mono">/* mac: Class::Method */</span> line above each mapped function.</p>
+  <div class="tw"><table>
+    <tr><th>Evidence</th><th class="n">Pairs</th><th>How</th></tr>
+    <tr><td>Unique strings</td><td class="n">489</td><td>a string literal used by exactly one function in each build</td></tr>
+    <tr><td>Vtables</td><td class="n">2,593</td><td>Windows vtables matched to Mac <span class="mono">__ZTV</span> tables through already-paired slots; the other slots named by position</td></tr>
+    <tr><td>Constants</td><td class="n">884</td><td>an ID-like immediate (GUIDs, hashes) used by exactly one function in each build</td></tr>
+    <tr><td>Call graphs</td><td class="n">1,908</td><td>callee sequences of paired functions aligned; one unknown on each side pairs</td></tr>
+    <tr><td>Fingerprints</td><td class="n">5,823</td><td>best-scoring partner among a pair's unknown callees and callers and same-class neighbours by address; score from size, parameter count, return kind, instruction mix, mapped callees and callers, shared constants; accepted only above a threshold with a margin</td></tr>
+    <tr class="total"><td>Total</td><td class="n">11,697</td><td>7,715 game, 3,629 framework, 353 library</td></tr>
+  </table></div>
+  <p class="note">Spot checks against framework functions with known names mostly agree on the method; most "disagreements" are names we had invented (ours <span class="mono">cJar::Save</span>, Mac <span class="mono">cRZCookieManager::WriteCookieDataFile</span>). Accuracy check: hiding 30% of the string pairs and re-running everything else recovered 75% of them, 98.5% correctly (three seeds: 122/124, 106/108, 98/99). The check covers functions that have strings, so harder areas may do somewhat worse. 4,291 of the new draft functions now carry their Mac name.</p>
+</section>
+
+<section>
+  <h2>14&ndash;15 Nov: tools for cheaper matches</h2>
+  <p class="note">Agent lists on remaining near misses cost 70&ndash;350 tokens per byte, against a goal of 30. The work moved to zero-token tools, with agents used for research lists that each found a rule a tool or prompt can reuse.</p>
+  <ul>
+    <li><b>Integration:</b> q_d47 (645), q_d52 (334), q_d57 (61), each confirmed byte-identical with cmp. The link's source-placement include files hit their limit (6) and silently failed 37 matches; raised to 12 and all 37 integrated.</li>
+    <li><b>New tools:</b> <span class="mono">autoclone.py</span> (zero-token sibling cloning), <span class="mono">uniqify.py</span> (unique names before integration, fewer bisects), <span class="mono">floatconst.py</span> (exact float constants), <span class="mono">vtlen.py</span> (vtable length and existing claims), <span class="mono">satri.py</span>/<span class="mono">featscan.py</span> (triage).</li>
+    <li><b>Permuter moves from research rules:</b> qi_tail, param_type, member_ref, wrap (T1), init_body (T2), ptr_store, member_ctor (T3/T4). Each of qi_tail, wrap and ptr_store matched functions on its own; full runs found 1&ndash;8 matches per pool, since most pools were already worked over.</li>
+    <li><b>Research rules</b> (in all worker prompts): vtable store order, the constructor add-esp rule, QueryInterface tail, x87 float code, register copies, branch layout, callee-saved pushes, STL inlining (no global switch; per-function recipe), vtable claim sizes, string traits, custom register conventions.</li>
+    <li><b>Findings:</b> large drafts often grade well only because of behaviour bugs, so they cost more to finish than their grade suggests; propagation is nearly exhausted (60 siblings left after the 15 Nov rescan).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>14 Nov overnight: near, draft and rough to exact match</h2>
+  <p class="note">127 Opus lists (gm1222&ndash;gm1351), three at a time, 14.35M tokens: 843 functions and 104 KB became exact matches, about 17k tokens per match. Integration q_d40 (66 functions) and q_d43 (282) were confirmed byte-identical with cmp; q_d47 (682 functions) is integrating in batches of 20, and 306 more matches wait in q_d48.</p>
+  <div class="tw"><table>
+    <tr><th>Pool</th><th>Lists</th><th>Typical result</th><th>Tokens per list</th></tr>
+    <tr><td>Real C++ rewrite of near misses (STLport containers, real classes)</td><td>gm1222&ndash;1230, 1265, 1267</td><td>3&ndash;8 of 8</td><td>66&ndash;130k</td></tr>
+    <tr><td>Propagation, identical or same-mnemonic siblings of matched functions</td><td>gm1228, 1231</td><td>11/12, 14/16</td><td>61&ndash;70k</td></tr>
+    <tr><td>Propagation, near siblings at similarity &ge;0.85, then &ge;0.75, then &ge;0.65</td><td>about 60 lists</td><td>usually 9&ndash;12 of 12</td><td>50&ndash;150k</td></tr>
+    <tr><td>Propagation, draft siblings</td><td>about 25 lists</td><td>12/12 early, 5&ndash;11/12 later</td><td>70&ndash;190k</td></tr>
+    <tr><td>Propagation, rough siblings</td><td>8 lists</td><td>12/12, 11/12, 9/12, 3/10</td><td>47&ndash;140k</td></tr>
+    <tr><td>Constructor and destructor pool (666 functions found by shape)</td><td>gm1285&ndash;1301, 1321&ndash;1324, 1350</td><td>10/10 early, 4&ndash;5/10 on the larger ones</td><td>75&ndash;260k</td></tr>
+    <tr><td>Research lists on one shared blocker</td><td>gm1261, 1317/18, 1333/34, 1342</td><td>10/12, 6/6, 4/4, 4/4</td><td>22&ndash;113k</td></tr>
+  </table></div>
+  <h3 style="margin-top:24px">Rules found and added to the worker prompts</h3>
+  <ul>
+    <li><b>Propagation</b> (<span class="mono">work/gx/propagate.py</span>): every matched function is a template; unmatched functions whose original instruction sequence is similar get its source as a starting point. Each batch of new matches creates new siblings, so the scan is rerun after every 200 or so matches.</li>
+    <li><b>Vtable store order</b>: with plain <span class="mono">int</span> members cl 7.1 places the vtable store after the member stores; members that have their own inline constructor keep it right after the base constructor call, as in the original.</li>
+    <li><b>QueryInterface</b>: each case only stores the out pointer and breaks, with one <span class="mono">AddRef(); return true;</span> after the switch; the compiler copies that tail into each case with its own registers.</li>
+    <li><b>Three zeroed pointer fields</b> are an inlined <span class="mono">std::vector</span>; real STLport containers fix most store orders.</li>
+    <li><b>String binding</b>: a <span class="mono">basic_string</span> with its own traits type keeps the range-init helper from binding to the game copy at 0x408420; this unblocked 4 functions that already compiled to identical bytes.</li>
+    <li><b>Custom register conventions</b>: a <span class="mono">static __declspec(noinline)</span> helper in the same file as its callers gets the original's register convention; every caller then has to live in that file.</li>
+    <li><b>Integration</b>: <span class="mono">destatic.py</span> now turns Ghidra's junk <span class="mono">uint X;</span> globals into extern declarations (6 files had failed q_d43 on them); a ready filter keeps files with a WRONG binding out of the queue; unique struct names avoid link collisions.</li>
+  </ul>
+  <p class="note">Work the night uncovered: a list of near drafts that compile but behave differently from the original (dead code after a return, missing Release or store) in <span class="mono">work/gx/behaviour_issues.tsv</span>; they are not integrated, because integration needs an exact match. Stopped at 03:55 by the 5-hour usage limit and resumed at 04:40.</p>
+</section>
+
+<section>
+  <h2>Worker runs this session</h2>
+  <p class="note">Sonnet unless marked Opus. The token column is the worker's final context size as reported on completion, not its consumption (d38 read 44.6M cached tokens over 255 turns); real per-run usage is now recorded in <span class="mono">work/worker_usage.tsv</span>.</p>
+  <h3 style="margin-top:24px">Sonnet vs Opus on near misses</h3>
+  <div class="tw"><table>
+    <tr><th>Runs</th><th>Turns</th><th>Avg context</th><th>Matched</th><th>Bytes</th><th>Match rate</th><th>Cost per match*</th></tr>
+    <tr><td>Sonnet d35–d37</td><td>428</td><td>140k</td><td>19</td><td>3,208</td><td>14%</td><td>0.42M Sonnet units</td></tr>
+    <tr><td>Opus d38–d39 (long)</td><td>474</td><td>171k</td><td>40</td><td>6,851</td><td>43%</td><td>0.15M Opus units</td></tr>
+    <tr><td>Opus d40–d41 (short batches, packets)</td><td>139</td><td>77k</td><td>10</td><td>1,138</td><td>62%</td><td>0.12M Opus units</td></tr>
+    <tr><td>Opus d42–d44 (hardest near misses)</td><td>235</td><td>72k</td><td>5</td><td>771</td><td>21%</td><td>0.38M Opus units</td></tr>
+    <tr><td>Opus d45–d49 (closest drafts)</td><td>473</td><td>89k</td><td>18</td><td>5,415</td><td>51%</td><td>0.25M Opus units</td></tr>
+  </table></div>
+  <p class="note">* Input-token equivalents: input + 1.25× cache writes + cache reads at the model's discount (0.1× Sonnet, 0.05× Opus) + 5× output, in each model's own price units. Opus won at every difficulty level; short sessions with per-function packets cut the cost per turn by about a third.</p>
+  <div class="tw"><table id="runs"></table></div>
+</section>
+
+<section>
+  <h2>In progress and next</h2>
+  <ul>
+    <li><span class="pill ok">done</span> Game matches integrated: 197 of 199 match-only files (1,214 functions, 29,983 bytes). 2 files changed the rebuilt executable and 17 failed their recheck after extraction; those 62 matches are still waiting.</li>
+    <li><span class="pill ok">done</span> Tools: mnemonic diff (<span class="mono">var.py diff --mnem</span>), triage flags in fndb, reference length taken from the original's real function end.</li>
+    <li><span class="pill ok">done</span> First near-miss pass: 20 matches, framework past 60%.</li>
+    <li><span class="pill ok">done</span> Spend reduction: per-function packets (<span class="mono">tools/pkt.py</span>), a one-page near-miss brief, <span class="mono">tools/keep.py</span>, real usage from transcripts (<span class="mono">tools/txstats.py</span>), a lean <span class="mono">decomp-near</span> worker type.</li>
+    <li><span class="pill ok">done</span> Functional-equivalence classifier (<span class="mono">tools/equiv.py</span>, <span class="mono">keep.py --equiv</span>), with self and mutation tests and a result cache.</li>
+    <li><span class="pill ok">done</span> Unproven near misses (d50–d53), rough drafts (d54–d61) and drafts (d62–d80) worked toward equivalence; near misses re-scanned with the improved prover.</li>
+    <li><span class="pill ok">done</span> Framework equivalence waves through d83 (Opus): 64.73% byte-identical or proven equivalent; paused for whole-executable coverage, 153 KB short of the 75% goal.</li>
+    <li><span class="pill ok">done</span> Second Ghidra round: 9,334 deferred and giant game functions and 2,981 library functions converted to compiling C drafts by script; Sonnet workers fixed the 89 giants.</li>
+    <li><span class="pill ok">done</span> Windows to Mac symbol map: 11,697 pairs from strings, constants, vtables, call graphs and fingerprints, about 98% precise in held-out tests.</li>
+    <li><span class="pill ok">done</span> Game match pass: 45 Sonnet workers plus three generators; 2,691 matched functions queued behind 2,725 integrated.</li>
+    <li><span class="pill ok">done</span> Library survey; jpeg 6a identified and shown to place (87 KB).</li>
+    <li><span class="pill ok">done</span> Library patches applied (jpeg 6a, libircmt, png user-mem, .data1): libraries and runtime at 41.3%.</li>
+    <li><span class="pill ok">done</span> OpenSC4 (GPL-3.0 Rust engine for the same binary, addresses match ours) used as reference data: 6,935 more function names, per-function calling conventions, all 864 vtables. A vtable-driven lifter (<span class="mono">mkvpc.py</span>) matched 152 constructors and destructors.</li>
+    <li><span class="pill ok">done</span> 50% of game functions integrated, build byte-identical; now 10,054.</li>
+    <li><span class="pill ok">done</span> Permuter passes over game and framework near misses: 60 more functions integrated for no tokens.</li>
+    <li><span class="pill ok">done</span> Extraction fix and permuter rerun on 93 skipped functions; 262 improved versions added to fndb.</li>
+    <li><span class="pill ok">done</span> Correction, 2 Nov: "IDENTICAL" reports from about 31 Oct 21:00 to 2 Nov were unreliable, because the check compared the previous executable after a failed build. The check is fixed, the causes were repaired (duplicate symbols, misplaced exception handlers, constants overriding each other's addresses, section order), and the executable now matches the original by SHA-256 at 10,121 game functions. A clean rebuild of all 6,898 sources from scratch produced the same hash.</li>
+    <li><span class="pill ok">done</span> Converter (<span class="mono">work/gx/vconv.py</span>): turned Ghidra's raw vtable calls into real virtual calls in rough drafts for no tokens. 2,838 functions came closer, 285 promoted by its own scoring; not yet in fndb.</li>
+    <li><span class="pill ok">done</span> Permuter over 2,488 regalloc-tagged rough functions: 2,206 improved, 10 matched, not yet in fndb or integrated.</li>
+    <li><span class="pill ok">done</span> Rough-to-draft workers gm285–gm297: about 70% promoted outside the renderer, none in renderer pixel blenders.</li>
+    <li><span class="pill ok">done</span> Semantic decompilation plan: <span class="mono">work/SEMANTIC_PLAN.md</span>.</li>
+    <li><span class="pill ok">done</span> Rough-to-draft workers gm305–gm331, lists with an integrated relative: 503 attempted, 368 promoted to draft, near or exact (73%), 95 of them exact (19%). About 50k weighted tokens per promotion and 200k per exact match; lists with no relative cost about 100k+ per promotion. Closeness predicts promotion (81% at shape 0.10–0.15, 52% at 0.25–0.35); size matters little.</li>
+    <li><span class="pill ok">done</span> Converter pass 2 (fastcall stand-ins, vtable held in a local): 1,121 closer versions, 30 promoted by its own scoring, not yet in fndb. Permuter on 384 new game near misses: 11 matched, 145 improved. Framework near misses already tried: a sample of 30 at 120 s gave 0 matches, so no full rerun.</li>
+    <li><span class="pill ok">done</span> Memory exhaustion on 2 Nov traced by a controlled test: each <span class="mono">docker exec</span> leaves one dead process in the kernel until reboot, about 230 KB of commit each (336,000 of them, 78 GB). Compilers, shells and other Docker commands do not leak, and restarting the container or Docker does not free them. The machine was rebooted. <span class="mono">work/leakwatch.py</span> now tracks it, with a reboot planned at 80% memory.</li>
+    <li><span class="pill ok">done</span> <span class="mono">fndb.py scan</span> rewritten around batch compiles and shared check processes (<span class="mono">tools/scanb.py</span>): 0.08 s per file against about 6.6 s, one <span class="mono">docker exec</span> per batch. Validated on 120 files: 113 identical and 7 explained differences.</li>
+    <li><span class="pill ok">done</span> Permuter pattern study (<span class="mono">work/prm/PATTERNS.md</span>): new moves improved 12 of 50 saturated near misses against 0 of 50 for the old ones, but only 1 of 80 tested became an exact match through a new move. 96% of worker improvements change 6 or more lines, which small moves cannot reproduce.</li>
+    <li><span class="pill ok">done</span> Class-batching pilot (shared per-class headers): cut short by the outage at about 284k and 546k weighted tokens per promotion, against about 50k for current lists. The retest from finished headers promoted 3 of 11 and 0 of 12, so class batching was dropped.</li>
+    <li><span class="pill ok">done</span> Batch-turn waves through gm433 and five more integrations, 3 Nov: 204, 60, 28, 19 and 11 files, each confirmed byte-identical. One file was rejected, and one duplicate name was renamed and requeued.</li>
+    <li><span class="pill ok">done</span> Framework retry: 19 of 25 files integrated, 2 rejected, 4 not processed because the run was stopped safely after nearly two hours (<span class="mono">work/q306_left.txt</span>).</li>
+    <li><span class="pill ok">done</span> Integration q313, 4 Nov: 15 files, confirmed byte-identical.</li>
+    <li><span class="pill ok">done</span> The machine rebooted during a usage-limit pause on 4 Nov, which cleared the <span class="mono">docker exec</span> leak. Memory commit is now about 25%; the next reboot is still planned at 80%.</li>
+    <li><span class="pill ok">done</span> Rough below 50% of game bytes: 49.02%. Integration q314, 5 Nov: 3 exact matches, confirmed byte-identical with cmp.</li>
+    <li><span class="pill ok">done</span> Integrations q314–q316, 5 Nov: 38 more functions, each run confirmed byte-identical with cmp. Game code 16.28% by bytes.</li>
+    <li><span class="pill ok">done</span> Waves gm822–gm854, 5 Nov: rough from 31.07% to 27.60%. Integrations through q326 and 16 permuter matches from 622 near misses, each confirmed byte-identical with cmp.</li>
+    <li><span class="pill ok">done</span> Function-start audit applied (above).</li>
+    <li><span class="pill ok">done</span> Shape permuter on 724 rough functions near the draft line (<span class="mono">work/prm/rough_n.tsv</span>): 27.60% to 26.76% for no tokens.</li>
+    <li><span class="pill ok">done</span> Goal reached: game rough at 23.82% of bytes after waves gm855–gm889 and integrations q332–q333 (31 matches, cmp identical); 25.97% after the 6 Nov repair.</li>
+    <li><span class="pill ok">done</span> Drafts to near misses, 6 Nov (above): pilots gm890–gm940, permuter runs over about 2,600 drafts, the converter on every draft, generated vtable types. Integrations q334–q339: 55 of 61 matches in, each run confirmed byte-identical with cmp.</li>
+    <li><span class="pill ok">done</span> Permuter bug fixed and 6,467 sources repaired; <span class="mono">unsigned bool</span> typedefs fixed in 431 drafts.</li>
+    <li><span class="pill ok">done</span> Incremental source placement in the build, with a periodic full-placement check in <span class="mono">intq2.py</span>.</li>
+    <li><span class="pill ok">done</span> 1 MB draft push, 11 Nov (above): 102 lists, +212 KB near or better, game rough 25.97% to 14.65%; integrations q_d1&ndash;q_d8, each confirmed byte-identical. Paused at the user's request.</li>
+    <li><span class="pill ok">running</span> 14 Nov (above): propagation and constructor lists, three Opus agents at a time; q_d47 (682 functions) integrating, 306 matches queued in q_d48. Next: rebuild fndb and rerun propagation once q_d47 is in.</li>
+    <li><span class="pill ok">done</span> 13 Nov (above): draft promotion with semantic-diff packets, Opus workers on large near-line drafts and a grading fix; +188 KB near, exact or integrated; docker exec leak fixed with an in-container job server; compiles 20 s to about 2 s.</li>
+    <li><span class="pill ok">done</span> 12 Nov evening (above): rough 12.28%, integration to-do list cleared, all batches byte-identical, permuter finished and regraded. Paused at the user's request; nothing running.</li>
+    <li><span class="pill ok">done</span> Resumed 12 Nov with two agents at a time (above): gm1051&ndash;gm1071, rough 13.41%, integrations q_d9&ndash;q_d13 confirmed byte-identical; static-helper and duplicate-constant integration fixes; frame-alignment rule measured.</li>
+    <li><span class="pill ok">done</span> Permuter on 865 near misses (317 KB) toward exact matches, 7 Nov: 31 matched (and 118 more improved), all 31 integrated in one batch in 16 minutes, confirmed byte-identical with cmp; the first full-placement check at the end of the run agreed (IDENTICAL).</li>
+    <li>Memory commit is about 60% (reboot planned at 80%); permuter batches add most of it.</li>
+    <li>Open: the <span class="mono">volatile</span> sources, and the near and draft functions that have never been tried for exact matches (gm570 and gm611 differ by only 4 and 2 lines). Float-heavy functions remain the weakest group (retry candidates 007F9F50, 00757650, 004AA6D0).</li>
+    <li>Later candidates: batch compile in <span class="mono">var.py</span> and a calling-convention pass on the auto-converted drafts. 419 functions (148 KB) use MMX or SSE and many look hand-written <span class="mono">__asm</span>, which the no-asm rule excludes, so part of the executable may stay out of reach.</li>
+  </ul>
+</section>
+</main>
+
+<script>
+const S={covered:'Integrated',match:'Exact match, not integrated',near:'Near miss',draft:'Draft',rough:'Rough draft',deferred:'Deferred',giant:'Giant, not attempted',thunk:'Thunk',none:'Nothing yet'};
+const fmt=n=>n.toLocaleString('en-US');
+const regions=[
+  {name:'Game code',range:'0x407000–0x870000',parts:[['covered',1186994],['match',33877],['near',1272779],['draft',1422751],['rough',517943],['none',42368]]},
+  {name:'Framework',range:'0x870000–0x9E0000',parts:[['covered',919487],['match',4694],['near',135808],['draft',160360],['rough',262925],['none',3712]]},
+  {name:'Libraries and runtime',range:'below 0x407000, 0x9E0000+',parts:[['covered',287862],['match',2008],['near',15248],['draft',23339],['rough',287456],['none',25303]]}
+];
+const map=document.getElementById('map');
+for(const r of regions){
+  const tot=r.parts.reduce((a,p)=>a+p[1],0), cov=r.parts.find(p=>p[0]==='covered')[1];
+  const d=document.createElement('div');d.className='region';
+  d.innerHTML=`<div class="lab"><strong>${r.name}</strong><span class="mono">${r.range} · ${fmt(tot)} B · ${(100*cov/tot).toFixed(1)}% integrated</span></div>`;
+  const bar=document.createElement('div');bar.className='bar';
+  for(const [k,v] of r.parts){const i=document.createElement('i');i.style.width=(100*v/tot)+'%';i.style.background=`var(--s-${k})`;i.title=`${S[k]}: ${fmt(v)} B`;bar.appendChild(i);}
+  d.appendChild(bar);map.appendChild(d);
+}
+document.getElementById('legend').innerHTML=Object.keys(S).map(k=>`<span><i style="background:var(--s-${k})"></i>${S[k]}</span>`).join('');
+
+function table(id,head,rows,total){
+  const h='<tr>'+head.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('')+'</tr>';
+  const b=rows.map(r=>'<tr>'+r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')+'</tr>').join('');
+  const t=total?'<tr class="total">'+total.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')+'</tr>':'';
+  document.getElementById(id).innerHTML='<thead>'+h+'</thead><tbody>'+b+t+'</tbody>';
+}
+const sw=k=>`<span class="sw" style="background:var(--s-${k})"></span>`;
+function statusTable(id,rows){
+  const tf=rows.reduce((a,r)=>a+r[1],0), tb=rows.reduce((a,r)=>a+r[2],0);
+  table(id,['Status','Functions','Bytes','Share of bytes'],
+    rows.map(([k,f,b,lab])=>[sw(k)+(lab||S[k]),fmt(f),fmt(b),(100*b/tb).toFixed(1)+'%']),
+    ['Total',fmt(tf),fmt(tb),'100%']);
+}
+statusTable('fw',[['covered',10933,919487],['match',45,4694],['near',363,135808],['draft',308,160360],['rough',378,262925],['none',58,3712,'No attempt (funclets, thunks, misaligned entries)']]);
+statusTable('game',[['covered',12966,1186994],['match',179,33877,'Exact match, not yet integrated'],['near',2697,1272779],['draft',2322,1422751],['rough',1536,517943],['none',129,42368,'No attempt yet (scaffold)']]);
+statusTable('lib',[['covered',1223,287862],['match',131,2008,'Exact match, not yet integrated'],['near',741,15248],['draft',330,23339],['rough',1168,287456],['none',142,25303,'No compiling attempt']]);
+table('gw',['Worker','Range','Exact match','Draft','Deferred','Giant','Thunk'],[
+  ['d26','<span class="mono">0x407000–0x58B8B0</span>',458,1873,'3,109',108,607],
+  ['d27','<span class="mono">0x58B920–0x6D7050</span>',390,1908,'2,897',72,888],
+  ['d28','<span class="mono">0x6D7070–0x86FF80</span>',428,2561,'3,051',98,15]],
+  ['Total','6,156 each','1,276','6,342','9,057',278,'1,510']);
+table('runs',['Run','Job','Tokens','Integrated','Outcome'],[
+  ['d15','Framework giants',fmt(518449),'—','Giant drafts'],
+  ['d16','Window family',fmt(422556),'1,727 B','2 match, 1 near'],
+  ['d17','Breadth, no-draft list',fmt(382994),'446 B','42 drafts'],
+  ['d18','Breadth, no-draft list',fmt(481365),'609 B','6 match, 43 drafts'],
+  ['d19','Split stranded matches',fmt(103221),'518 B','7 of 29 survived'],
+  ['d20','Framework giants (8)',fmt(443920),'—','All drafted, incl. 11 KB JIT'],
+  ['d21','Framework giants (5)',fmt(350242),'—','All drafted'],
+  ['d22','Framework giants (9)',fmt(444358),'—','All drafted'],
+  ['d23','Last no-draft, low half',fmt(208376),'—','43 handled, 1 match'],
+  ['d24','Last no-draft, high half',fmt(331269),'78 B','82 handled, 13 match'],
+  ['d25','STLport num_get/num_put',fmt(192884),'—','8 match, 13 near'],
+  ['d26','Ghidra pass, game g1',fmt(275450),'integrated','458 match, 1,873 drafts'],
+  ['d27','Ghidra pass, game g2',fmt(377925),'integrated','390 match, 1,908 drafts'],
+  ['d28','Ghidra pass, game g3',fmt(108184),'integrated','428 match, 2,561 drafts'],
+  ['d29','Split stranded matches',fmt(71533),'1,341 B','21 functions integrated'],
+  ['d30','Rough to draft (framework)',fmt(283380),'—','12 of 45 moved; tool ideas'],
+  ['d31','Rough to draft',fmt(235014),'436 B','3 match, 7 draft, 1 near of 19'],
+  ['d32','Rough to draft',fmt(185473),'67 B','1 match, 1 near of 13; flags lever'],
+  ['d33','Rough to draft',fmt(191981),'—','4 draft, 2 near of 24'],
+  ['d34','Rough to draft',fmt(189240),'—','3 draft, 1 near of 21'],
+  ['d35','Near misses',fmt(243715),'739 B','4 match of ~55 tried'],
+  ['d36','Near misses',fmt(200740),'499 B','5 match of ~35 tried'],
+  ['d37','Near misses',fmt(221244),'1,970 B','10 match of ~45 tried'],
+  ['d38','Near misses (Opus)',fmt(302907),'4,379 B','23 match of 45 tried'],
+  ['d39','Near misses (Opus)',fmt(264969),'2,472 B','17 match of 47 tried'],
+  ['d40','Short batch (Opus)',fmt(117012),'653 B','7 match, 8 tried'],
+  ['d41','Short batch (Opus)',fmt(116353),'485 B','3 match, 8 tried'],
+  ['d42','Near misses (Opus)',fmt(100133),'99 B','1 match of 8'],
+  ['d43','Near misses (Opus)',fmt(113179),'132 B','1 match of 8, 6 closer'],
+  ['d44','Near misses (Opus)',fmt(115866),'540 B','3 match of 8'],
+  ['d45','Drafts (Opus)',fmt(119459),'1,588 B','6 match of 7'],
+  ['d46','Drafts (Opus)',fmt(139942),'924 B','3 match of 7, 2 to near'],
+  ['d47','Drafts (Opus)',fmt(155220),'1,319 B','3 match of 7, 2 to near'],
+  ['d48','Drafts (Opus)',fmt(137934),'301 B','2 match of 7, 2 proven equivalent'],
+  ['d49','Drafts (Opus)',fmt(163195),'1,283 B','4 match of 7, 3 closer'],
+  ['d50–d53','Unproven near misses (Opus, 4 runs)','—','~600 B','3 match, 5 equivalent'],
+  ['d54–d61','Rough drafts to equivalence (Opus, 8 runs)','—','~3.4 KB','8 match, 1 equivalent'],
+  ['d62–d80','Drafts to equivalence (Opus, 19 runs)','—','~4.5 KB','14 match, 26 equivalent']],
+  ['gm1–gm169','Game drafts to matches (169 Sonnet runs)',fmt(23930154),'~5,800 functions','about 3,500 hand matches'],
+  ['vtd, pat, cln, vpc','Thunk, pattern, clone and vtable generators',fmt(1100000),'integrated','365 + 219 + 317 + 152 match'],
+  ['gen1, gen2, skt','Generals source, Gimex, socket lever',fmt(610600),'integrated','62 icl + 15 socket'],
+  ['lib1','Library survey, jpeg 6a test',fmt(446510),'—','jpeg 6a places 87 KB'],
+  ['Total (d15–d49)','',fmt(8309682),'','']);
+</script>
+
+</body></html>

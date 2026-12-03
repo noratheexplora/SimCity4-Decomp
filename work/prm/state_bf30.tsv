@@ -1,0 +1,6 @@
+00673CF0	0	DIFF	0	0		order:1
+006BE3B0	0	DIFF	0	0		order:1
+005F9F10	0	IMPROVED	34000	13026	swap,swap,swap,swap,commute2,swap,swap	order:1
+006EBF60	0	IMPROVED	129016	98048	local_copy,split_var,arg_temp,swap,hoist,wrap,split_var,swap,inline_temp,swap	other:1
+006EBF60	1	SAME	98048	98048		stack:8,pushpop:1,regcopy:1,call:1,other:1
+005F9F10	1	SAME	13026	13026		stack:3,other:2

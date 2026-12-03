@@ -1,0 +1,20 @@
+00432900	83	dec/prmb_00432900.cpp	0.129	0.322	regalloc		src/game/std/LuaDebugService10.cpp
+00700490	125	dec/vc_00700490.cpp	0.205	0.452	regalloc		src/game/std/LuaDebugService10.cpp
+0080D780	177	dec/vc_0080D780.cpp	0.129	0.239	regalloc		src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+0057D6B0	97	dec/prmb_0057D6B0.c	0.167	0.231	regalloc		src/game/cSC4AdvisorCityPlanning/SC4AdvisorCityPlanning.cpp
+0066F620	120	dec/gx_0066EC00_nm.c	0.130	0.174	regalloc		src/game/cSC4Automaton/GM258_00511900_M.cpp
+004B6EF0	100	dec/gx_004B3EB0_nm.c	0.173	0.387	regalloc		src/game/cSC4Automaton/GM258_00511900_M.cpp
+004F9D20	80	dec/vc_004F9D20.cpp	0.132	0.368	regalloc	F0358	src/game/cSC4AudioSoundManager/GM134_004F9000_M.cpp
+004F9990	85	dec/vc_004F9990.cpp	0.175	0.400	regalloc	F0358	src/game/cSC4AudioSoundManager/GM134_004F9000_M.cpp
+006271C0	89	dec/gx_006241D0_nm.c	0.135	0.189	regalloc	F0482	src/game/std/TexSlotSTL143.cpp
+00631260	89	dec/gx_0062F760_nm.c	0.158	0.184	regalloc	F0482	src/game/std/TexSlotSTL143.cpp
+005EE360	172	dec/prmb_005EE360.c	0.139	0.408	regalloc	F0422	src/o1/cGZWinIMEServer/D37_WinCIme.cpp
+005BC9D0	112	dec/prmb_005BC9D0.c	0.152	0.212	regalloc	F0422	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00518A40	113	dec/prmb_00518A40.c	0.140	0.224	regalloc		src/game/_unsorted/LuaStateStatics.cpp
+007605B0	123	dec/prmb_007605B0.cpp	0.233	0.508	regalloc		src/game/_unsorted/LuaStateStatics.cpp
+006206A0	202	dec/prmb_006206A0.cpp	0.140	0.221	regalloc	F0124	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+005C5EC0	201	dec/vc_005C5EC0.cpp	0.200	0.463	regalloc	F0124	src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+00778C10	169	dec/gx_00777EB0_nm.c	0.140	0.200	regalloc		src/game/_unsorted/GM153_006CF080_M.cpp
+0066E900	142	dec/prmb_0066E900.c	0.161	0.174	regalloc		src/game/_unsorted/GM153_006CF080_M.cpp
+0046C5A0	95	dec/prmb_0046C5A0.c	0.143	0.185	regalloc	F0046	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+005D8030	69	dec/gx_005D49A0_nm.c	0.240	0.200	regalloc	F0046	src/game/std/LuaExtensions.cpp

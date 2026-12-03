@@ -1,0 +1,7 @@
+# COMDATs of src/o1/std/VecStrInsert87.cpp placed at their original addresses (tools/check.py)
+S ?insert@?$vector@UsStrV@@V?$allocator@UsStrV@@@_STL@@@_STL@@QAEPAUsStrV@@PAU3@ABU3@@Z .text$00914AC9
+K ?insert@?$vector@UsStrV@@V?$allocator@UsStrV@@@_STL@@@_STL@@QAEPAUsStrV@@PAU3@ABU3@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$_Construct@UsStrV@@U1@@_STL@@YAXPAUsStrV@@ABU1@@Z
+R ??$__copy_backward_ptrs@PAUsStrV@@PAU1@@_STL@@YAPAUsStrV@@PAU1@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UsStrV@@V?$allocator@UsStrV@@@_STL@@@_STL@@IAEXPAUsStrV@@ABU3@ABU__false_type@2@I_N@Z

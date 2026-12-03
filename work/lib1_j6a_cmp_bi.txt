@@ -1,0 +1,421 @@
+jcapimin.obj .text 0 nosize  
+jcapimin.obj .text1 0 nosize  
+jcapimin.obj _jpeg_CreateCompress 192 diff167 A48260 [1, 2, 3, 4, 7, 9]
+jcapimin.obj _jpeg_destroy_compress 16 diff1 A45E20 [3]
+jcapimin.obj _jpeg_abort_compress 16 diff1 A45E20 [3]
+jcapimin.obj _jpeg_suppress_tables 176 diff155 A37480 [0, 1, 2, 3, 7, 9]
+jcapimin.obj _jpeg_finish_compress 272 diff253 A49030 [0, 1, 2, 3, 4, 5]
+jcapimin.obj _jpeg_write_marker 96 diff82 A45F20 [0, 1, 2, 3, 4, 5]
+jcapimin.obj _jpeg_write_tables 96 diff70 A45F20 [1, 2, 3, 4, 5, 6]
+jcapistd.obj .text 0 nosize  
+jcapistd.obj .text1 0 nosize  
+jcapistd.obj _jpeg_start_compress 128 diff102 A44D90 [11, 12, 13, 14, 15, 17]
+jcapistd.obj _jpeg_write_scanlines 192 diff166 A3DF80 [1, 2, 3, 4, 5, 6]
+jcapistd.obj _jpeg_write_raw_data 224 diff204 A46CA0 [0, 1, 2, 3, 4, 5]
+jccoefct.obj .text 0 nosize  
+jccoefct.obj .text1 0 nosize  
+jccoefct.obj _start_iMCU_row 80 EXACT A48790 []
+jccoefct.obj _start_pass_coef 176 EXACT A487E0 []
+jccoefct.obj _compress_data 688 EXACT A48890 []
+jccoefct.obj _compress_first_pass 816 EXACT A48B40 []
+jccoefct.obj _compress_output 448 EXACT A48E70 []
+jccoefct.obj _jinit_c_coef_controller 272 EXACT A49030 []
+jccolor.obj .text 0 nosize  
+jccolor.obj .text1 0 nosize  
+jccolor.obj _rgb_ycc_start 240 EXACT A4A060 []
+jccolor.obj _rgb_ycc_convert 304 EXACT A4A150 []
+jccolor.obj _rgb_gray_convert 176 EXACT A4A280 []
+jccolor.obj _cmyk_ycck_convert 368 EXACT A4A330 []
+jccolor.obj _grayscale_convert 256 EXACT A4A4A0 []
+jccolor.obj _null_convert 320 EXACT A4A5A0 []
+jccolor.obj _null_method 16 EXACT A38380 []
+jccolor.obj _jinit_color_converter 640 EXACT A4A6E0 []
+jcdctmgr.obj .text 0 nosize  
+jcdctmgr.obj .text1 0 nosize  
+jcdctmgr.obj _start_pass_fdctmgr 1056 EXACT A46D80 []
+jcdctmgr.obj _forward_DCT 448 EXACT A471A0 []
+jcdctmgr.obj _forward_DCT_float 928 EXACT A47360 []
+jcdctmgr.obj _jinit_forward_dct 160 EXACT A47700 []
+jchuff.obj .text 0 nosize  
+jchuff.obj .text1 0 nosize  
+jchuff.obj _start_pass_huff 576 EXACT A477A0 []
+jchuff.obj _jpeg_make_c_derived_tbl 512 EXACT A479E0 []
+jchuff.obj _dump_buffer 48 EXACT A47BE0 []
+jchuff.obj _emit_bits 208 EXACT A47C10 []
+jchuff.obj _flush_bits 48 EXACT A47CE0 []
+jchuff.obj _encode_one_block 432 EXACT A47D10 []
+jchuff.obj _emit_restart 144 EXACT A47EC0 []
+jchuff.obj _encode_mcu_huff 368 EXACT A47F50 []
+jchuff.obj _finish_pass_huff 176 EXACT A480C0 []
+jchuff.obj _htest_one_block 240 EXACT A48170 []
+jchuff.obj _encode_mcu_gather 192 EXACT A48260 []
+jchuff.obj _jpeg_gen_optimal_table 752 EXACT A48320 []
+jchuff.obj _finish_pass_gather 288 EXACT A48610 []
+jchuff.obj _jinit_huff_encoder 96 EXACT A48730 []
+jcinit.obj .text 0 nosize  
+jcinit.obj .text1 0 nosize  
+jcinit.obj _jinit_compress_master 208 EXACT A38A70 []
+jcmainct.obj .text 0 nosize  
+jcmainct.obj .text1 0 nosize  
+jcmainct.obj _start_pass_main 80 EXACT A49140 []
+jcmainct.obj _process_data_simple_main 192 EXACT A49190 []
+jcmainct.obj _jinit_c_main_controller 160 EXACT A49250 []
+jcmarker.obj .text 0 nosize  
+jcmarker.obj .text1 0 nosize  
+jcmarker.obj _emit_byte 64 EXACT A38090 []
+jcmarker.obj _emit_marker 32 diff20 A45FA0 [2, 5, 6, 7, 8, 9]
+jcmarker.obj _emit_2bytes 48 EXACT A380F0 []
+jcmarker.obj _emit_dqt 320 EXACT A38120 []
+jcmarker.obj _emit_dht 288 EXACT A38260 []
+jcmarker.obj _emit_dac 16 EXACT A38380 []
+jcmarker.obj _emit_dri 48 EXACT A38390 []
+jcmarker.obj _emit_sof 208 EXACT A383C0 []
+jcmarker.obj _emit_sos 256 EXACT A38490 []
+jcmarker.obj _emit_jfif_app0 144 diff81 A3A860 [0, 2, 5, 6, 7, 8]
+jcmarker.obj _emit_adobe_app14 144 diff84 A3A860 [5, 6, 7, 8, 10, 11]
+jcmarker.obj _write_any_marker 96 EXACT A386B0 []
+jcmarker.obj _write_file_header 64 EXACT A38710 []
+jcmarker.obj _write_frame_header 272 diff240 A52D90 [0, 1, 2, 3, 4, 5]
+jcmarker.obj _write_scan_header 240 EXACT A38860 []
+jcmarker.obj _write_file_trailer 32 EXACT A38950 []
+jcmarker.obj _write_tables_only 144 diff115 A3A860 [1, 2, 3, 4, 5, 6]
+jcmarker.obj _jinit_marker_writer 112 EXACT A38A00 []
+jcmaster.obj .text 0 nosize  
+jcmaster.obj .text1 0 nosize  
+jcmaster.obj _initial_setup 528 EXACT A46040 []
+jcmaster.obj _validate_script 1312 EXACT A46250 []
+jcmaster.obj _select_scan_parameters 256 EXACT A46770 []
+jcmaster.obj _per_scan_setup 464 EXACT A46870 []
+jcmaster.obj _prepare_for_pass 448 EXACT A46A40 []
+jcmaster.obj _pass_startup 48 EXACT A46C00 []
+jcmaster.obj _finish_pass_master 112 EXACT A46C30 []
+jcmaster.obj _jinit_c_master_control 224 EXACT A46CA0 []
+jcomapi.obj .text 0 nosize  
+jcomapi.obj .text1 0 nosize  
+jcomapi.obj _jpeg_abort 48 EXACT A37280 []
+jcomapi.obj _jpeg_destroy 32 EXACT A372B0 []
+jcomapi.obj _jpeg_alloc_quant_table 32 diff22 A3B090 [5, 6, 7, 8, 10, 11]
+jcomapi.obj _jpeg_alloc_huff_table 32 diff22 A52EA0 [1, 5, 6, 7, 8, 9]
+jcparam.obj .text 0 nosize  
+jcparam.obj .text1 0 nosize  
+jcparam.obj _jpeg_add_quant_table 240 diff219 A4A060 [4, 5, 6, 7, 8, 9]
+jcparam.obj _jpeg_set_linear_quality 64 diff20 A53110 [2, 4, 10, 12, 14, 15]
+jcparam.obj _jpeg_quality_scaling 64 diff53 A3AA40 [1, 4, 5, 6, 7, 8]
+jcparam.obj _jpeg_set_quality 32 diff17 A372B0 [0, 1, 2, 3, 4, 9]
+jcparam.obj _add_huff_table 96 diff77 A386B0 [2, 4, 6, 8, 12, 15]
+jcparam.obj _std_huff_tables 96 diff40 A48730 [0, 2, 5, 6, 7, 8]
+jcparam.obj _jpeg_set_defaults 464 diff416 A46870 [0, 1, 2, 3, 4, 6]
+jcparam.obj _jpeg_default_colorspace 128 diff95 A54580 [0, 1, 2, 3, 5, 7]
+jcparam.obj _jpeg_set_colorspace 848 diff816 A52230 [0, 1, 2, 3, 4, 5]
+jcparam.obj _fill_a_scan 64 diff49 A3AA40 [1, 4, 5, 6, 7, 8]
+jcparam.obj _fill_scans 240 diff214 A4E400 [6, 8, 10, 14, 18, 19]
+jcparam.obj _fill_dc_scans 192 diff165 A3D080 [12, 15, 16, 17, 18, 19]
+jcparam.obj _jpeg_simple_progression 416 diff342 A3ADC0 [0, 1, 2, 3, 4, 5]
+jcphuff.obj .text 0 nosize  
+jcphuff.obj .text1 0 nosize  
+jcphuff.obj _start_pass_phuff 672 EXACT A492F0 []
+jcphuff.obj _dump_buffer 64 EXACT A49590 []
+jcphuff.obj _emit_bits 192 EXACT A495D0 []
+jcphuff.obj _flush_bits 32 EXACT A49690 []
+jcphuff.obj _emit_symbol 64 EXACT A496B0 []
+jcphuff.obj _emit_buffered_bits 80 EXACT A496F0 []
+jcphuff.obj _emit_eobrun 112 EXACT A49740 []
+jcphuff.obj _emit_restart 160 EXACT A497B0 []
+jcphuff.obj _encode_mcu_DC_first 288 EXACT A49850 []
+jcphuff.obj _encode_mcu_AC_first 464 EXACT A49970 []
+jcphuff.obj _encode_mcu_DC_refine 192 EXACT A49B40 []
+jcphuff.obj _encode_mcu_AC_refine 704 EXACT A49C00 []
+jcphuff.obj _finish_pass_phuff 64 EXACT A49EC0 []
+jcphuff.obj _finish_pass_gather_phuff 288 EXACT A49F00 []
+jcphuff.obj _jinit_phuff_encoder 64 EXACT A4A020 []
+jcprepct.obj .text 0 nosize  
+jcprepct.obj .text1 0 nosize  
+jcprepct.obj _start_pass_prep 80 EXACT A4B520 []
+jcprepct.obj _expand_bottom_edge 96 EXACT A4B570 []
+jcprepct.obj _pre_process_data 448 diff402 A4C880 [6, 8, 10, 12, 14, 16]
+jcprepct.obj _pre_process_context 512 EXACT A4B790 []
+jcprepct.obj _create_context_buffer 400 EXACT A4B990 []
+jcprepct.obj _jinit_c_prep_controller 208 EXACT A4BB20 []
+jcsample.obj .text 0 nosize  
+jcsample.obj .text1 0 nosize  
+jcsample.obj _start_pass_downsample 16 EXACT A38380 []
+jcsample.obj _expand_right_edge 128 EXACT A4A960 []
+jcsample.obj _sep_downsample 112 EXACT A4A9E0 []
+jcsample.obj _int_downsample 400 EXACT A4AA50 []
+jcsample.obj _fullsize_downsample 80 EXACT A4ABE0 []
+jcsample.obj _h2v1_downsample 336 EXACT A4AC30 []
+jcsample.obj _h2v2_downsample 432 EXACT A4AD80 []
+jcsample.obj _h2v2_smooth_downsample 672 EXACT A4AF30 []
+jcsample.obj _fullsize_smooth_downsample 400 diff370 A4AA50 [6, 8, 10, 12, 14, 16]
+jcsample.obj _jinit_downsampler 448 EXACT A4B360 []
+jctrans.obj .text 0 nosize  
+jctrans.obj .text1 0 nosize  
+jctrans.obj _jpeg_write_coefficients 96 diff77 A48730 [0, 2, 6, 7, 8, 9]
+jctrans.obj _jpeg_copy_critical_parameters 544 diff515 A40D90 [6, 8, 10, 11, 12, 13]
+jctrans.obj _transencode_master_selection 128 diff91 A44D90 [0, 1, 2, 3, 4, 5]
+jctrans.obj _start_iMCU_row 80 EXACT A48790 []
+jctrans.obj _start_pass_coef 64 diff47 A38090 [0, 6, 7, 11, 12, 13]
+jctrans.obj _compress_output 784 nosize  
+jctrans.obj _transencode_coef_controller 176 diff145 A487E0 [4, 8, 12, 13, 14, 15]
+jdapimin.obj .text 0 nosize  
+jdapimin.obj .text1 0 nosize  
+jdapimin.obj _jpeg_CreateDecompress 240 diff206 A4A060 [1, 2, 3, 4, 5, 6]
+jdapimin.obj _jpeg_destroy_decompress 16 diff1 A45E20 [3]
+jdapimin.obj _jpeg_abort_decompress 16 diff1 A45E20 [3]
+jdapimin.obj _jpeg_set_marker_processor 96 diff79 A48730 [0, 1, 2, 3, 4, 5]
+jdapimin.obj _default_decompress_parms 480 diff446 A50560 [2, 3, 4, 5, 6, 7]
+jdapimin.obj _jpeg_read_header 112 diff94 A46C30 [0, 1, 3, 7, 8, 9]
+jdapimin.obj _jpeg_consume_input 160 diff128 A47700 [1, 6, 7, 8, 9, 10]
+jdapimin.obj _jpeg_input_complete 64 diff48 A3B170 [0, 2, 6, 7, 8, 9]
+jdapimin.obj _jpeg_has_multiple_scans 64 diff48 A3B170 [0, 2, 6, 7, 8, 9]
+jdapimin.obj _jpeg_finish_decompress 192 diff176 A4EB40 [0, 2, 6, 7, 8, 9]
+jdapistd.obj .text 0 nosize  
+jdapistd.obj .text1 0 nosize  
+jdapistd.obj _jpeg_start_decompress 240 diff213 A38860 [1, 2, 3, 4, 5, 6]
+jdapistd.obj _output_pass_setup 240 diff213 A38860 [0, 1, 2, 3, 4, 5]
+jdapistd.obj _jpeg_read_scanlines 144 diff138 A3A860 [1, 2, 3, 4, 5, 6]
+jdapistd.obj _jpeg_read_raw_data 192 diff166 A3B0B0 [0, 1, 2, 4, 8, 9]
+jdapistd.obj _jpeg_start_output 112 diff89 A46C30 [0, 1, 3, 7, 8, 9]
+jdapistd.obj _jpeg_finish_output 160 diff139 A47700 [0, 1, 2, 3, 4, 5]
+jdatadst.obj .text 0 nosize  
+jdatadst.obj .text1 0 nosize  
+jdatadst.obj _init_destination 48 diff35 A3B9E0 [2, 6, 7, 8, 9, 10]
+jdatadst.obj _empty_output_buffer 80 diff58 A500B0 [1, 7, 8, 9, 10, 11]
+jdatadst.obj _term_destination 112 diff82 A46C30 [2, 3, 4, 5, 6, 7]
+jdatadst.obj _jpeg_stdio_dest 64 diff43 A38090 [0, 1, 3, 6, 7, 11]
+jdatasrc.obj .text 0 nosize  
+jdatasrc.obj .text1 0 nosize  
+jdatasrc.obj _init_source 16 diff11 A45F90 [5, 6, 7, 8, 9, 10]
+jdatasrc.obj _fill_input_buffer 128 diff109 A4FA20 [0, 1, 3, 7, 8, 9]
+jdatasrc.obj _skip_input_data 96 diff72 A4B570 [3, 7, 11, 13, 14, 15]
+jdatasrc.obj _term_source 16 EXACT A38380 []
+jdatasrc.obj _jpeg_stdio_src 112 diff84 A44C80 [0, 1, 2, 3, 4, 5]
+jdcoefct.obj .text 0 nosize  
+jdcoefct.obj .text1 0 nosize  
+jdcoefct.obj _start_iMCU_row 80 EXACT A50040 []
+jdcoefct.obj _start_input_pass 32 EXACT A50090 []
+jdcoefct.obj _start_output_pass 80 EXACT A500B0 []
+jdcoefct.obj _decompress_onepass 624 EXACT A50100 []
+jdcoefct.obj _dummy_consume_data 16 EXACT A50370 []
+jdcoefct.obj _consume_data 480 EXACT A50380 []
+jdcoefct.obj _decompress_data 480 EXACT A50560 []
+jdcoefct.obj _smoothing_ok 368 EXACT A50740 []
+jdcoefct.obj _decompress_smooth_data 2496 EXACT A508B0 []
+jdcoefct.obj _jinit_d_coef_controller 336 diff283 A3A8F0 [2, 3, 4, 5, 6, 7]
+jdcolor.obj .text 0 nosize  
+jdcolor.obj .text1 0 nosize  
+jdcolor.obj _build_ycc_rgb_table 192 EXACT A4DC40 []
+jdcolor.obj _ycc_rgb_convert 304 EXACT A4DD00 []
+jdcolor.obj _null_convert 304 EXACT A4DE30 []
+jdcolor.obj _grayscale_convert 48 EXACT A4DF60 []
+jdcolor.obj _ycck_cmyk_convert 320 EXACT A4DF90 []
+jdcolor.obj _start_pass_dcolor 16 EXACT A38380 []
+jdcolor.obj _jinit_color_deconverter 496 EXACT A4E0D0 []
+jddctmgr.obj .text 0 nosize  
+jddctmgr.obj .text1 0 nosize  
+jddctmgr.obj _start_pass 992 EXACT A4EE50 []
+jddctmgr.obj _jinit_inverse_dct 144 EXACT A4F230 []
+jdhuff.obj .text 0 nosize  
+jdhuff.obj .text1 0 nosize  
+jdhuff.obj _start_pass_huff_decoder 480 EXACT A4F2C0 []
+jdhuff.obj _jpeg_make_d_derived_tbl 800 EXACT A4F4A0 []
+jdhuff.obj _jpeg_fill_bit_buffer 352 EXACT A4F7C0 []
+jdhuff.obj _jpeg_huff_decode 256 diff229 A4E2E0 [4, 5, 6, 7, 8, 9]
+jdhuff.obj _process_restart 128 EXACT A4FA20 []
+jdhuff.obj _decode_mcu 1360 EXACT A4FAA0 []
+jdhuff.obj _jinit_huff_decoder 80 EXACT A4FFF0 []
+jdinput.obj .text 0 nosize  
+jdinput.obj .text1 0 nosize  
+jdinput.obj _initial_setup 576 EXACT A3AB80 []
+jdinput.obj _per_scan_setup 416 EXACT A3ADC0 []
+jdinput.obj _latch_quant_tables 240 EXACT A3AF60 []
+jdinput.obj _start_input_pass 64 EXACT A3B050 []
+jdinput.obj _finish_input_pass 32 EXACT A3B090 []
+jdinput.obj _consume_markers 192 EXACT A3B0B0 []
+jdinput.obj _reset_input_controller 64 EXACT A3B170 []
+jdinput.obj _jinit_input_controller 80 EXACT A3B1B0 []
+jdmainct.obj .text 0 nosize  
+jdmainct.obj .text1 0 nosize  
+jdmainct.obj _alloc_funny_pointers 224 EXACT A513C0 []
+jdmainct.obj _make_funny_pointers 720 EXACT A514A0 []
+jdmainct.obj _set_wraparound_pointers 304 EXACT A51770 []
+jdmainct.obj _set_bottom_pointers 320 EXACT A518A0 []
+jdmainct.obj _start_pass_main 112 EXACT A519E0 []
+jdmainct.obj _process_data_simple_main 112 EXACT A51A50 []
+jdmainct.obj _process_data_context_main 336 EXACT A51AC0 []
+jdmainct.obj _process_data_crank_post 48 EXACT A51C10 []
+jdmainct.obj _jinit_d_main_controller 224 EXACT A51C40 []
+jdmarker.obj .text 0 nosize  
+jdmarker.obj .text1 0 nosize  
+jdmarker.obj _get_soi 432 EXACT A38B40 []
+jdmarker.obj _get_sof 928 EXACT A38CF0 []
+jdmarker.obj _get_sos 976 EXACT A39090 []
+jdmarker.obj _get_app0 704 EXACT A39460 []
+jdmarker.obj _get_app14 496 EXACT A39720 []
+jdmarker.obj _get_dac 448 EXACT A39910 []
+jdmarker.obj _get_dht 944 EXACT A39AD0 []
+jdmarker.obj _get_dqt 816 EXACT A39E80 []
+jdmarker.obj _get_dri 256 diff238 A4A4A0 [6, 8, 10, 12, 13, 14]
+jdmarker.obj _skip_variable 176 diff163 A379D0 [6, 8, 12, 13, 15, 16]
+jdmarker.obj _next_marker 336 EXACT A3A360 []
+jdmarker.obj _first_marker 192 EXACT A3A4B0 []
+jdmarker.obj _read_markers 752 EXACT A3A570 []
+jdmarker.obj _read_restart_marker 144 EXACT A3A860 []
+jdmarker.obj _jpeg_resync_to_restart 336 EXACT A3A8F0 []
+jdmarker.obj _reset_marker_reader 64 EXACT A3AA40 []
+jdmarker.obj _jinit_marker_reader 256 EXACT A3AA80 []
+jdmaster.obj .text 0 nosize  
+jdmaster.obj .text1 0 nosize  
+jdmaster.obj _use_merged_upsample 160 EXACT A3B200 []
+jdmaster.obj _jpeg_calc_output_dimensions 640 EXACT A3B2A0 []
+jdmaster.obj _prepare_range_limit_table 256 EXACT A3B520 []
+jdmaster.obj _master_selection 576 EXACT A3B620 []
+jdmaster.obj _prepare_for_output_pass 384 EXACT A3B860 []
+jdmaster.obj _finish_output_pass 48 EXACT A3B9E0 []
+jdmaster.obj _jpeg_new_colormap 112 diff95 A46C30 [0, 1, 3, 7, 8, 13]
+jdmaster.obj _jinit_master_decompress 64 EXACT A3BA10 []
+jdmerge.obj .text 0 nosize  
+jdmerge.obj .text1 0 nosize  
+jdmerge.obj _build_ycc_rgb_table 192 EXACT A52F60 []
+jdmerge.obj _start_pass_merged_upsample 32 EXACT A53020 []
+jdmerge.obj _merged_2v_upsample 208 EXACT A53040 []
+jdmerge.obj _merged_1v_upsample 64 EXACT A53110 []
+jdmerge.obj _h2v1_merged_upsample 384 EXACT A53150 []
+jdmerge.obj _h2v2_merged_upsample 528 EXACT A532D0 []
+jdmerge.obj _jinit_merged_upsampler 128 EXACT A534E0 []
+jdphuff.obj .text 0 nosize  
+jdphuff.obj .text1 0 nosize  
+jdphuff.obj _start_pass_phuff_decoder 864 EXACT A53560 []
+jdphuff.obj _process_restart 128 diff30 A4FA20 [57, 83, 97, 98, 99, 103]
+jdphuff.obj _decode_mcu_DC_first 688 EXACT A53940 []
+jdphuff.obj _decode_mcu_AC_first 688 EXACT A53BF0 []
+jdphuff.obj _decode_mcu_DC_refine 288 EXACT A53EA0 []
+jdphuff.obj _decode_mcu_AC_refine 1472 EXACT A53FC0 []
+jdphuff.obj _jinit_phuff_decoder 128 EXACT A54580 []
+jdpostct.obj .text 0 nosize  
+jdpostct.obj .text1 0 nosize  
+jdpostct.obj _start_pass_dpost 192 EXACT A4EB40 []
+jdpostct.obj _post_process_1pass 128 EXACT A4EC00 []
+jdpostct.obj _post_process_prepass 160 EXACT A4EC80 []
+jdpostct.obj _post_process_2pass 160 EXACT A4ED20 []
+jdpostct.obj _jinit_d_post_controller 144 EXACT A4EDC0 []
+jdsample.obj .text 0 nosize  
+jdsample.obj .text1 0 nosize  
+jdsample.obj _start_pass_upsample 32 EXACT A4E2C0 []
+jdsample.obj _sep_upsample 256 EXACT A4E2E0 []
+jdsample.obj _fullsize_upsample 16 EXACT A4E3E0 []
+jdsample.obj _noop_upsample 16 EXACT A4E3F0 []
+jdsample.obj _int_upsample 240 EXACT A4E400 []
+jdsample.obj _h2v1_upsample 112 EXACT A4E4F0 []
+jdsample.obj _h2v2_upsample 160 EXACT A4E560 []
+jdsample.obj _h2v1_fancy_upsample 368 EXACT A4E600 []
+jdsample.obj _h2v2_fancy_upsample 336 EXACT A4E770 []
+jdsample.obj _jinit_upsampler 640 EXACT A4E8C0 []
+jdtrans.obj .text 0 nosize  
+jdtrans.obj .text1 0 nosize  
+jdtrans.obj _jpeg_read_coefficients 192 diff167 A48260 [0, 1, 2, 3, 4, 5]
+jdtrans.obj _transdecode_master_selection 192 diff157 A3B0B0 [0, 1, 2, 3, 4, 5]
+jerror.obj .text 0 nosize  
+jerror.obj .text1 0 nosize  
+jerror.obj _error_exit 32 diff14 A4E2C0 [1, 5, 6, 7, 8, 9]
+jerror.obj _output_message 64 diff40 A3AA40 [0, 1, 2, 3, 4, 5]
+jerror.obj _emit_message 64 diff47 A496B0 [0, 6, 10, 11, 12, 13]
+jerror.obj _format_message 192 diff159 A495D0 [5, 9, 13, 14, 15, 16]
+jerror.obj _reset_error_mgr 32 diff12 A3B090 [1, 5, 6, 7, 8, 9]
+jerror.obj _jpeg_std_error 80 diff48 A3B1B0 [0, 1, 2, 3, 4, 5]
+jfdctflt.obj .text 0 nosize  
+jfdctflt.obj .text1 0 nosize  
+jfdctflt.obj _jpeg_fdct_float 512 EXACT A55EF0 []
+jfdctfst.obj .text 0 nosize  
+jfdctfst.obj .text1 0 nosize  
+jfdctfst.obj _jpeg_fdct_ifast 496 EXACT A55D00 []
+jfdctint.obj .text 0 nosize  
+jfdctint.obj .text1 0 nosize  
+jfdctint.obj _jpeg_fdct_islow 768 EXACT A560F0 []
+jidctflt.obj .text 0 nosize  
+jidctflt.obj .text1 0 nosize  
+jidctflt.obj _jpeg_idct_float 1936 EXACT A56FE0 []
+jidctfst.obj .text 0 nosize  
+jidctfst.obj .text1 0 nosize  
+jidctfst.obj _jpeg_idct_ifast 1312 EXACT A56AC0 []
+jidctint.obj .text 0 nosize  
+jidctint.obj .text1 0 nosize  
+jidctint.obj _jpeg_idct_islow 1664 EXACT A57770 []
+jidctred.obj .text 0 nosize  
+jidctred.obj .text1 0 nosize  
+jidctred.obj _jpeg_idct_4x4 1040 EXACT A563F0 []
+jidctred.obj _jpeg_idct_2x2 640 EXACT A56800 []
+jidctred.obj _jpeg_idct_1x1 64 EXACT A56A80 []
+jmemmgr.obj .text 0 nosize  
+jmemmgr.obj .text1 0 nosize  
+jmemmgr.obj _out_of_memory 32 EXACT A37310 []
+jmemmgr.obj _alloc_small 336 EXACT A37330 []
+jmemmgr.obj _alloc_large 176 EXACT A37480 []
+jmemmgr.obj _alloc_sarray 256 EXACT A37530 []
+jmemmgr.obj _alloc_barray 256 EXACT A37630 []
+jmemmgr.obj _request_virt_sarray 112 EXACT A37730 []
+jmemmgr.obj _request_virt_barray 112 EXACT A377A0 []
+jmemmgr.obj _realize_virt_arrays 448 diff406 A4C880 [6, 8, 10, 12, 13, 14]
+jmemmgr.obj _do_sarray_io 176 EXACT A379D0 []
+jmemmgr.obj _do_barray_io 176 EXACT A37A80 []
+jmemmgr.obj _access_virt_sarray 352 EXACT A37B30 []
+jmemmgr.obj _access_virt_barray 352 EXACT A37C90 []
+jmemmgr.obj _free_pool 288 EXACT A37DF0 []
+jmemmgr.obj _self_destruct 64 EXACT A37F10 []
+jmemmgr.obj _jinit_memory_mgr 320 EXACT A37F50 []
+jmemnobs.obj .text 0 nosize  
+jmemnobs.obj .text1 0 nosize  
+jmemnobs.obj _jpeg_get_small 16 EXACT A45E20 []
+jmemnobs.obj _jpeg_free_small 16 EXACT A45E20 []
+jmemnobs.obj _jpeg_get_large 16 EXACT A45E20 []
+jmemnobs.obj _jpeg_free_large 16 EXACT A45E20 []
+jmemnobs.obj _jpeg_mem_available 16 diff8 A38380 [0, 1, 2, 3, 4, 5]
+jmemnobs.obj _jpeg_open_backing_store 32 diff1 A52EA0 [9]
+jmemnobs.obj _jpeg_mem_init 16 EXACT A50370 []
+jmemnobs.obj _jpeg_mem_term 16 EXACT A38380 []
+jquant1.obj .text 0 nosize  
+jquant1.obj .text1 0 nosize  
+jquant1.obj _select_ncolors 336 EXACT A51D20 []
+jquant1.obj _output_value 48 EXACT A51E70 []
+jquant1.obj _largest_input_value 32 diff25 A3B090 [3, 5, 6, 7, 8, 9]
+jquant1.obj _create_colormap 464 EXACT A51EC0 []
+jquant1.obj _create_colorindex 416 EXACT A52090 []
+jquant1.obj _make_odither_array 848 EXACT A52230 []
+jquant1.obj _create_odither_tables 352 EXACT A52580 []
+jquant1.obj _color_quantize 288 EXACT A526E0 []
+jquant1.obj _color_quantize3 176 EXACT A52800 []
+jquant1.obj _quantize_ord_dither 384 EXACT A528B0 []
+jquant1.obj _quantize3_ord_dither 288 EXACT A52A30 []
+jquant1.obj _quantize_fs_dither 480 EXACT A52B50 []
+jquant1.obj _alloc_fs_workspace 96 EXACT A52D30 []
+jquant1.obj _start_pass_1_quant 272 EXACT A52D90 []
+jquant1.obj _finish_pass_1_quant 16 EXACT A38380 []
+jquant1.obj _new_color_map_1_quant 32 EXACT A52EA0 []
+jquant1.obj _jinit_1pass_quantizer 160 EXACT A52EC0 []
+jquant2.obj .text 0 nosize  
+jquant2.obj .text1 0 nosize  
+jquant2.obj _prescan_quantize 176 EXACT A4BBF0 []
+jquant2.obj _find_biggest_color_pop 80 EXACT A4BCA0 []
+jquant2.obj _find_biggest_volume 64 diff55 A3B170 [0, 1, 2, 3, 6, 7]
+jquant2.obj _update_box 2896 EXACT A4BD30 []
+jquant2.obj _median_cut 448 EXACT A4C880 []
+jquant2.obj _compute_color 416 EXACT A4CA40 []
+jquant2.obj _select_colors 176 EXACT A4CBE0 []
+jquant2.obj _find_nearby_colors 800 EXACT A4CC90 []
+jquant2.obj _find_best_colors 640 EXACT A4CFB0 []
+jquant2.obj _fill_inverse_cmap 272 EXACT A4D230 []
+jquant2.obj _pass2_no_dither 224 EXACT A4D340 []
+jquant2.obj _pass2_fs_dither 768 diff730 A560F0 [6, 8, 10, 11, 12, 13]
+jquant2.obj _init_error_limit 608 EXACT A4D720 []
+jquant2.obj _finish_pass1 48 EXACT A4D980 []
+jquant2.obj _finish_pass2 16 EXACT A38380 []
+jquant2.obj _start_pass_2_quant 320 EXACT A4D9B0 []
+jquant2.obj _new_color_map_2_quant 32 EXACT A4DAF0 []
+jquant2.obj _jinit_2pass_quantizer 304 EXACT A4DB10 []
+jutils.obj .text 0 nosize  
+jutils.obj .text1 0 nosize  
+jutils.obj _jdiv_round_up 16 EXACT A45F90 []
+jutils.obj _jround_up 32 EXACT A45FA0 []
+jutils.obj _jcopy_sample_rows 80 diff75 A4B520 [2, 3, 4, 5, 7, 9]
+jutils.obj _jcopy_block_row 32 EXACT A46010 []
+jutils.obj _jzero_far 16 diff16 A38380 [0, 1, 2, 3, 4, 5]

@@ -1,0 +1,31 @@
+va	size	file	strict	rel	mac_name	mac_addr
+005EDD80	48	dec/d27_005ED0C0_nm.cpp	13	0.565	cSC4PropOccupantAutomataController::operator.new	osc
+006193A0	48	dec/d27_00619050_nm.cpp	13	0.565	cSC4NetworkOccupant::GetOwner	osc
+006487D0	48	dec/d27_00648040_nm.cpp	13	0.565	cSC4PipeOccupant::operator new	osc
+00653010	48	dec/d27_00652E00_nm.cpp	13	0.371	cSC4SubwayOccupant::Write	osc
+006E2FC0	48	dec/gxr2_006D2A20_nm.c	13	0.619	cSC4PollutionSimulator::IsGarbageAccumulated	osc
+0086D7D0	48	dec/gx_0086BE90_nm.c	13	0.619	SNDPLATFORM_lowpass	osc
+004AE0F0	80	dec/gx_004AA6D0_nm.c	13	0.213	cSC4TrafficNetworkMap::GetTileInfoByNetwork	osc
+007DDBE0	80	dec/d28_007D73E0_nm.cpp	13	0.213	cSC4PathView::ClearPaths	osc
+0081FB80	128	dec/d28_0081DCB0_nm.cpp	13	0.160	cRZNetStreamSocket::Accept	osc
+007A7120	32	dec/d28_0079FB20_nm.cpp	14	0.583	cSC4WinMiniMap::SetZoneColor	osc
+004E82D0	48	dec/gx_004E3A10_nm.c	14	0.467	cSC4AudioAmbienceManager::QueryInterface	osc
+00577250	48	dec/gx_005744A0_nm.c	14	0.368	cSC4DisasterManagerEffect::AttractDisasterEffect	osc
+0068BF50	48	dec/gx_00688370_nm.c	14	0.389	LimitTimer::Start	osc
+00472C30	64	dec/gx_00471070_nm.c	14	0.583	GZCOM_CreatecSC4FloraOccupant	osc
+005D64C0	64	dec/gx_005D49A0_nm.c	14	0.389	GZCOM_CreatecSC4FoundationOccupant	osc
+005EEF50	64	dec/gx_005ECB10_nm.c	14	0.583	GZCOM_CreatecSC4PropOccupant	osc
+005F84D0	64	dec/gx_005F42E0_nm.c	14	0.583	GZCOM_CreatecSC4TextDecalOccupant	osc
+006F72C0	64	dec/d28_006F2270_nm.cpp	14	0.304	cSC4ResidentialSimulator::GetEQGrids	osc
+0082C020	64	dec/d28_0082ABF0_nm.cpp	14	0.538	cGZDrawContext::Point	osc
+004A2D70	96	dec/d26_004A2670_nm.cpp	14	0.206	cSC4PropManager::GetPropKeyFromType	osc
+005F2D40	144	dec/d27_005F02B0_nm.cpp	14	0.119	SC4QuadGrid::SetQuadrantFlagsForElement	osc
+005E8BA0	32	dec/gx_005E7A90_nm.c	15	0.789	cSC4Occupant::ClearFlag	osc
+00466EC0	48	dec/d26_00466920_nm.cpp	15	0.517	cSC4RealisticOccupantFilter::~cSC4RealisticOccupantFilter	osc
+004DA850	48	dec/gx_004D8DD0_nm.c	15	0.455	cSC4ViewInputControlZone::FindCellInList (wrapper)	osc
+00424DA0	64	dec/gx_00420870_nm.c	15	0.517	cSC4MySim::CommandWouldTrigger	osc
+0080EBA0	64	dec/d28_0080EB30_nm.cpp	15	0.455	cSC4OrdinanceTrashPresort::Shutdown	osc
+0058FF20	80	dec/d27_58FE70_nm.cpp	15	0.211	std::vector<cRZAutoRefCount<cSC4ParticlesDescription>,std::allocator<cRZAutoRefCount<cSC4ParticlesDescription>>>::resize	osc
+00691030	32	dec/d27_0068FD10_nm.cpp	16	0.800	icf::cSC4BudgetSimulator::FundingPercentageChanged	osc
+00542880	48	dec/d26_00540160_nm.cpp	16	0.571	cSC4PathInfo::NewPath	osc
+007E9850	48	dec/d28_007E6600_nm.cpp	16	0.471	std::list<cRZAutoRefCount<cISC4Advice>,std::allocator<cRZAutoRefCount<cISC4Advice>>>::pop_front	osc

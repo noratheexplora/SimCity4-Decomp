@@ -1,0 +1,99 @@
+00864D10	0	SAME	4	4		
+008646C0	0	IMPROVED	32	28	split_counter,hoist,swap,type_local,param_slot	
+00864420	0	SAME	38	38		
+00865C20	0	DIFF	3	0	callconv,swap	
+00867AB0	0	DIFF	2	0	field_type,inline_local_n	
+008656C0	0	SAME	2	2		
+00864D60	0	DIFF	21	0	swap,swap,swap,callconv	
+00867C50	0	IMPROVED	8	3	swap	
+008689C0	0	SAME	9	9		
+00867D90	0	IMPROVED	28	11	callconv,swap,invert_if,callconv	
+008683B0	0	SAME	19	19		
+008689F0	0	IMPROVED	10	8	swap	
+00869360	0	DIFF	6	0	swap	
+00868C20	0	IMPROVED	48	38	type_local,local_copy,swap,type_local	
+008691B0	0	SAME	4	4		
+008695D0	0	IMPROVED	16	14	local_copy,decl_form,param_type,swap	
+00869880	0	IMPROVED	37	15	hoist,inline_temp,local_copy,inplace_update,local_copy,commute2	
+008698D0	0	IMPROVED	116	34	inplace_update,loop_form,local_copy,pad,local_copy,dup_tail,ternary,inplace_update	
+0086A980	0	DIFF	8	0	neg_else	
+0086A110	0	IMPROVED	44	10	callconv,swap,undead,callconv,swap,scope,swap,undead,inplace_update,swap,callconv,swap	
+0086A890	0	IMPROVED	27	2	field_type,wrap,swap,callconv,callconv	
+0086AB30	0	IMPROVED	33	9	neg_else,swap,commute2	
+0086AB60	0	IMPROVED	32	14	swap,neg_else,undead,neg_else_cont,scope,swap,callconv,dup_tail	
+0086AED0	0	IMPROVED	50	40	swap,decl_form,cmp_const,swap,swap,swap,param_slot_block,cmp_const	
+0086AFE0	0	IMPROVED	23	5	cmp_const,type_local,flip_cmp,type_local,swap	
+0086B240	0	SAME	9	9		
+0086B470	0	DIFF	1	0	init_body,init_body	
+0086B2A0	0	IMPROVED	12	7	decl_form,swap,param_type,undead	
+0086B2D0	0	IMPROVED	18	16	swap	
+0086BE20	0	DIFF	17	0	wrap,wrap,pad,swap	
+0086B770	0	IMPROVED	57	42	local_copy,swap,swap,swap,callconv,swap,decl_form,cmp_const,param_type,volatile,field_type,callconv	
+0086BB40	0	IMPROVED	61	25	swap,swap,swap,arg_temp,volatile,swap,swap,swap,swap,inline_temp,local_copy,flip_cmp	
+0086BE90	0	IMPROVED	30	24	scope,swap,swap	
+0086C9E0	0	DIFF	3	0	undead,swap	
+0086C310	0	IMPROVED	48	29	early_return_join,hoist,undead,split_cond	
+0086C390	0	IMPROVED	28	13	scope,hoist,swap,scope,neg_else,commute2,param_slot,swap	
+0086CA20	0	IMPROVED	14	12	ret_join,swap,guard,swap	
+0086CA60	0	IMPROVED	20	10	inline_local_n,pad	
+0086D140	0	DIFF	4	0	neg_else	
+0086CD00	0	IMPROVED	42	22	local_copy	
+0086D0D0	0	SAME	4	4		
+0086D5A0	0	SAME	4	4		
+0086D610	0	SAME	4	4		
+0086D7A0	0	SAME	5	5		
+0086D7D0	0	IMPROVED	5	4	callconv	
+0086D840	0	IMPROVED	5	4	param_type	
+0086D8D0	0	IMPROVED	51	39	type_local,param_slot,init_split,swap	
+0086D940	0	SAME	5	5		
+0086D970	0	IMPROVED	20	9	scope,swap,local_copy,local_copy,pad,inline_temp,param_type,pad,undead	
+0086DC00	0	IMPROVED	9	1	local_copy,pad,callconv,member_reread2	
+0086E240	0	SAME	4	4		
+0086E280	0	IMPROVED	64	26	param_type,cmp_const,commute2,volatile,flip_cmp,ret_type,cmp_const,local_copy,arg_temp,commute2,arg_temp,commute2	
+0086E390	0	IMPROVED	4	2	decl_form,swap	
+0086E430	0	IMPROVED	60	53	commute2,hoist,swap,wrap,wrap	
+0086E5D0	0	SAME	2	2		
+0086E630	0	IMPROVED	13	9	commute2,inline_local_n,swap,field_type,wrap,swap	
+0086E740	0	IMPROVED	11	10	cmp_const,local_copy,cmp_const	
+0086E800	0	IMPROVED	25	22	callconv,swap,pad,pad	
+0086E840	0	IMPROVED	19	11	type_local,ret_join,swap,type_local,type_local,local_copy	
+0086F620	0	IMPROVED	169	101	callconv,flip_cmp,callconv,arg_temp,callconv,commute2,local_copy,loop_form,callconv,local_copy,ptr_store,callconv,swap,local_copy,swap,param_slot,commute2,swap,commute2,callconv,invert_if,swap	
+0086FDC0	0	IMPROVED	83	30	inline_temp,param_type,arg_temp,inline_temp,invert_if,type_local,callconv	
+008646C0	1	SAME	28	28		
+00867C50	1	SAME	3	3		
+00867D90	1	SAME	11	11		
+008689F0	1	SAME	8	8		
+00868C20	1	IMPROVED	38	28	decl_form,scope,commute2,swap,swap,param_slot,commute2,local_copy,swap,neg_else,neg_else_cont,swap,swap	
+008695D0	1	SAME	14	14		
+008698D0	1	SAME	34	34		
+00869880	1	IMPROVED	15	14	hoist,swap,hoist	
+0086A110	1	IMPROVED	10	5	inplace_update,ptr_store,arg_temp,swap,swap,scope,callconv	
+0086A890	1	SAME	2	2		
+0086AB30	1	SAME	9	9		
+0086AB60	1	SAME	14	14		
+0086AED0	1	SAME	40	40		
+0086AFE0	1	SAME	5	5		
+0086B2A0	1	SAME	7	7		
+0086B2D0	1	SAME	16	16		
+0086B770	1	IMPROVED	42	41	swap,swap,arg_temp,inline_local_n,volatile	
+0086BB40	1	SAME	25	25		
+0086BE90	1	IMPROVED	24	23	pad,wrap,wrap,commute2,swap,flip_cmp,swap,cond_form	
+0086C390	1	SAME	13	13		
+0086C310	1	IMPROVED	29	27	scope,inplace_update,flip_cmp,inline_local_n,swap,commute2,inplace_update	
+0086CA20	1	SAME	12	12		
+0086CA60	1	SAME	10	10		
+0086CD00	1	SAME	22	22		
+0086D7D0	1	SAME	4	4		
+0086D8D0	1	IMPROVED	39	27	inplace_update,param_slot,swap,swap	
+0086D840	1	SAME	4	4		
+0086D970	1	IMPROVED	9	8	swap,arg_temp,volatile	
+0086E280	1	SAME	26	26		
+0086DC00	1	SAME	1	1		
+0086E390	1	SAME	2	2		
+0086E630	1	SAME	9	9		
+0086E430	1	IMPROVED	53	52	swap,swap,swap,swap,ret_join,swap,swap	
+0086E740	1	SAME	10	10		
+0086E800	1	SAME	22	22		
+0086E840	1	IMPROVED	11	10	inline_temp,param_slot_block,param_type	
+0086F620	1	IMPROVED	101	81	swap,callconv,callconv,local_copy,inplace_update,local_copy,swap	
+0086FDC0	1	SAME	30	30		

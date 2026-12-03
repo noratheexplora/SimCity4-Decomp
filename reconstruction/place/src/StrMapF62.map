@@ -1,0 +1,13 @@
+# COMDATs of src/o1/std/StrMapF62.cpp placed at their original addresses (tools/check.py)
+S ??RLQF62@@QBE_NABVcRZString@@0@Z .text$0094C990
+S ?_M_insert@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@I@_STL@@$00@@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@I@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVcRZString@@I@2@0@Z .text$0095768B
+S ?_M_insert@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@I@_STL@@$01@@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@I@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVcRZString@@I@2@0@Z .text$009577A8
+S ?_M_insert@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@I@_STL@@$02@@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@I@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVcRZString@@I@2@0@Z .text$0095783D
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$pair@$$CBVcRZString@@I@_STL@@QAE@ABVcRZString@@ABI@Z
+R ??0?$pair@$$CBVcRZString@@I@_STL@@QAE@ABU01@@Z
+R ?_M_create_node@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@I@_STL@@$00@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@ABU?$pair@$$CBVcRZString@@I@2@@Z
+R ?_M_create_node@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@I@_STL@@$01@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@ABU?$pair@$$CBVcRZString@@I@2@@Z
+R ?_M_create_node@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@I@_STL@@$02@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@ABU?$pair@$$CBVcRZString@@I@2@@Z

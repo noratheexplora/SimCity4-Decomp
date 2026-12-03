@@ -1,0 +1,38 @@
+--- 007AC830 full-line diff
+== strict: size 649
+(semantic view: 15 register/stack-slot-only hunks hidden, 40 register-only lines removed i
+@@ 007AC943
+  ~ 2 register-only lines removed
+  fld    dword ptr [R]
++ fdivrp st(2)
++ fxch   st(1)
+@@ 007AC94D
+  fmul   dword ptr [R]
+- fdivrp st(2)
+@@ 007AC998
+  fabs   
+- fxch   st(1)
+- fxch   st(1)
+@@ 007AC9C0
+  ~ 6 register-only lines removed
+  mov    byte ptr [esi + 0x1fc], bl
+- mov    ecx, dword ptr [esi + 0x180]
+- mov    eax, dword ptr [esi + 0x188]
+- mov    edx, dword ptr [esi + 0x184]
+- mov    ecx, dword ptr [esi + 0x18c]
++ lea    ecx, [esi + 0x180]
++ mov    edx, dword ptr [ecx]
++ mov    eax, dword ptr [ecx + 4]
++ mov    edx, dword ptr [ecx + 8]
+@@ 007AC9E8
+  fcom   dword ptr [esi + 0x178]
++ mov    eax, dword ptr [ecx + 0xc]
++ mov    dword ptr [esp + 0x24], eax
+@@ 007AC9ED
+  mov    dword ptr [esp + 0x20], edx
+- mov    dword ptr [esp + 0x18], ecx
+hint: stack slot: 8 line(s) +4 bytes from yours, e.g. `mov    dword ptr [esp + 0x1c], ebp` vs yours `mov    dword ptr [esp + 0x18], ebp`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: stack slot: 4 line(s) +8 bytes from yours, e.g. `fstp   dword ptr [esp + 0x1c]` vs yours `fstp   dword ptr [esp + 0x14]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: stack slot: 2 line(s) -12 bytes from yours, e.g. `fild   dword ptr [esp + 0x14]` vs yours `fild   dword ptr [esp + 0x20]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: stack slot: 2 line(s) -4 bytes from yours, e.g. `lea    eax, [esp + 0x24]` vs yours `lea    eax, [esp + 0x28]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: frame size: original `sub    esp, 0x1c`, yours `sub    esp, 0x20`

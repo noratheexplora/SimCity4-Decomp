@@ -1,0 +1,37 @@
+# COMDATs of src/o1/std/GZWinGridSort.cpp placed at their original addresses (tools/check.py)
+S ?_M_allocate_buffer@?$_Temporary_buffer@PAHH@_STL@@AAEXXZ .text$009A75CF
+K ?_M_allocate_buffer@?$_Temporary_buffer@PAHH@_STL@@AAEXXZ
+S ??0?$_Temporary_buffer@PAHH@_STL@@QAE@PAH0@Z .text$009A8A38
+K ??0?$_Temporary_buffer@PAHH@_STL@@QAE@PAH0@Z
+S ??$__unguarded_linear_insert@PAHHUSortCmp@@@_STL@@YAXPAHHUSortCmp@@@Z .text$009A8BA4
+K ??$__unguarded_linear_insert@PAHHUSortCmp@@@_STL@@YAXPAHHUSortCmp@@@Z
+S ??$__lower_bound@PAHHUSortCmp@@H@_STL@@YAPAHPAH0ABHUSortCmp@@0@Z .text$009A8BD4
+K ??$__lower_bound@PAHHUSortCmp@@H@_STL@@YAPAHPAH0ABHUSortCmp@@0@Z
+S ??$__upper_bound@PAHHUSortCmp@@H@_STL@@YAPAHPAH0ABHUSortCmp@@0@Z .text$009A8C1E
+K ??$__upper_bound@PAHHUSortCmp@@H@_STL@@YAPAHPAH0ABHUSortCmp@@0@Z
+S ??$__rotate@PAHHH@_STL@@YAPAHPAH0000@Z .text$009A8C68
+K ??$__rotate@PAHHH@_STL@@YAPAHPAH0000@Z
+S ??$__merge_sort_loop@PAHPAHHUSortCmp@@@_STL@@YAXPAH00HUSortCmp@@@Z .text$009A9D95
+K ??$__merge_sort_loop@PAHPAHHUSortCmp@@@_STL@@YAXPAH00HUSortCmp@@@Z
+S ??$__insertion_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z .text$009AAD74
+K ??$__insertion_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z
+S ??$__chunk_insertion_sort@PAHHUSortCmp@@@_STL@@YAXPAH0HUSortCmp@@@Z .text$009AB01D
+K ??$__chunk_insertion_sort@PAHHUSortCmp@@@_STL@@YAXPAH0HUSortCmp@@@Z
+S ??$__inplace_stable_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z .text$009AB08B
+K ??$__inplace_stable_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z
+S ??$__merge_sort_with_buffer@PAHPAHHUSortCmp@@@_STL@@YAXPAH000USortCmp@@@Z .text$009AB10E
+K ??$__merge_sort_with_buffer@PAHPAHHUSortCmp@@@_STL@@YAXPAH000USortCmp@@@Z
+S ??$__stable_sort_adaptive@PAHPAHHUSortCmp@@@_STL@@YAXPAH00HUSortCmp@@@Z .text$009AB37E
+K ??$__stable_sort_adaptive@PAHPAHHUSortCmp@@@_STL@@YAXPAH00HUSortCmp@@@Z
+S ??$__stable_sort_aux@PAHHHUSortCmp@@@_STL@@YAXPAH000USortCmp@@@Z .text$009AB613
+K ??$__stable_sort_aux@PAHHHUSortCmp@@@_STL@@YAXPAH000USortCmp@@@Z
+S ??$stable_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z .text$009AB7E6
+K ??$stable_sort@PAHUSortCmp@@@_STL@@YAXPAH0USortCmp@@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$__gcd@H@_STL@@YAHHH@Z
+R ??$swap_ranges@PAHPAH@_STL@@YAPAHPAH00@Z
+R ??$merge@PAHPAHPAHUSortCmp@@@_STL@@YAPAHPAH0000USortCmp@@@Z
+R ??$__linear_insert@PAHHUSortCmp@@@_STL@@YAXPAH0HUSortCmp@@@Z
+R ??$__merge_without_buffer@PAHHUSortCmp@@@_STL@@YAXPAH00HHUSortCmp@@@Z
+R ??$__merge_adaptive@PAHHPAHUSortCmp@@@_STL@@YAXPAH00HH0HUSortCmp@@@Z

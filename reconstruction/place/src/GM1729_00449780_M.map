@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1729_00449780_M.cpp placed at their original addresses (tools/check.py)
+S ??$__find@U?$_List_iterator@UK449@@U?$_Nonconst_traits@UK449@@@_STL@@@_STL@@UK449@@@_STL@@YA?AU?$_List_iterator@UK449@@U?$_Nonconst_traits@UK449@@@_STL@@@0@U10@0ABUK449@@ABUinput_iterator_tag@0@@Z .text$00449780
+K ??$__find@U?$_List_iterator@UK449@@U?$_Nonconst_traits@UK449@@@_STL@@@_STL@@UK449@@@_STL@@YA?AU?$_List_iterator@UK449@@U?$_Nonconst_traits@UK449@@@_STL@@@0@U10@0ABUK449@@ABUinput_iterator_tag@0@@Z

@@ -1,0 +1,10 @@
+OK    mb_00413D30_mu -> src/game/_unsorted/MB_00413D30_MU.cpp (== 1 matched, 0 different)
+FAIL  mb_00418630_mu: DIFFERENT (file sizes 7524352 / 7524352)
+OK    mb_0041FD10_mu -> src/game/cSC4AdvisorUIAdvisorWinProc/MB_0041FD10_MU.cpp (== 1 matched, 0 different)
+OK    mb_00424AE0_mu -> src/game/_unsorted/MB_00424AE0_MU.cpp (== 1 matched, 0 different)
+OK    mb_00424AF0_mu -> src/game/_unsorted/MB_00424AF0_MU.cpp (== 1 matched, 0 different)
+OK    mb_0042EAE0_m -> src/game/cSC4MySimAgentSimulator/MB_0042EAE0_M.cpp (== 1 matched, 0 different)
+OK    mb_00430F70_mu -> src/game/cSC4MySimBalloonWinProc/MB_00430F70_MU.cpp (== 1 matched, 0 different)
+OK    mb_00431370_mku -> src/game/cSC4MySimDispatch/MB_00431370_MKU.cpp (== 1 matched, 0 different)
+FAIL  mb_0044960A_m: DIFFERENT (file sizes 7524352 / 7524352)
+CMP-DIFFERENT

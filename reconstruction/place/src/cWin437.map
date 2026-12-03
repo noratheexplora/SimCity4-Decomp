@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4MySimInputControlChangeHouse/cWin437.cpp placed at their original addresses (tools/check.py)
+S ?v22@?$cWinT@$00@@UAE_NXZ .text$00438810
+S ?v22@?$cWinT@$01@@UAE_NXZ .text$00438810
+S ?v22@?$cWinT@$02@@UAE_NXZ .text$00438810
+S ?v03@?$cWinT@$00@@UAEXXZ .text$00439F80
+S ?v03@?$cWinT@$01@@UAEXXZ .text$00439F80
+S ?v03@?$cWinT@$02@@UAEXXZ .text$00439F80
+S ?v14@?$cWinT@$00@@UAE_NHH@Z .text$00439FA0
+S ?v14@?$cWinT@$01@@UAE_NHH@Z .text$00439FA0
+S ?v14@?$cWinT@$02@@UAE_NHH@Z .text$00439FA0
+S ??_7?$cWinT@$00@@6B@ .rdata$00A85800
+S ??_7?$cWinT@$01@@6B@ .rdata$00A858D0
+S ??_7?$cWinT@$02@@6B@ .rdata$00A85A20

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4GlyphTextureManager/GM1295_005D8CA0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7GTM_B0@@6B@ .rdata$00AA2A24
+S ??_7cSC4GlyphTextureManager@@6BGTM_B20@@@ .rdata$00AA2A78
+S ??_7cSC4GlyphTextureManager@@6BRSS_4@@@ .rdata$00AA2A88
+S ??_7cSC4GlyphTextureManager@@6BRSS_0@@@ .rdata$00AA2AA0
+S ??_7cSC4GlyphTextureManager@@6BGTM_B0@@@ .rdata$00AA2AD4
+R ??_7GTM_B20@@6B@

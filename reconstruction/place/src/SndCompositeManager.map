@@ -1,0 +1,48 @@
+# COMDATs of src/o1/std/SndCompositeManager.cpp placed at their original addresses (tools/check.py)
+S ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@Z .text$009491A5
+S ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@@Z .text$009491D2
+S ?clear@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@_STL@@QAEXXZ .text$00949279
+S ?clear@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@@_STL@@QAEXXZ .text$009492A2
+S ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@@Z .text$009492F0
+S ??1?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@_STL@@QAE@XZ .text$00949370
+S ??1?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@2@@_STL@@QAE@XZ .text$00949387
+S ?clear@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@@_STL@@QAEXXZ .text$0094939E
+S ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@2@@Z .text$009493C7
+S ??1?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@@_STL@@QAE@XZ .text$0094958E
+S ?clear@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ .text$009495A5
+S ??1?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAE@XZ .text$00949873
+S ?QueryInterface@cClassBDDA72DD@@W3AE_NIPAPAX@Z .text$00949B83
+S ?Release@cClassBDDA72DD@@W3AEIXZ .text$00949B8B
+S ?QueryInterface@cClassBDDA72DD@@W7AE_NIPAPAX@Z .text$00949B93
+S ?AddRef@cClassBDDA72DD@@W7AEIXZ .text$00949B9B
+S ?Release@cClassBDDA72DD@@W7AEIXZ .text$00949BA3
+S ??_GcClassBDDA72DD@@UAEPAXI@Z .text$00949BAB
+S ?AddRef@cClassBDDA72DD@@W3AEIXZ .text$009D2D79
+S ??_7cIBDDA72DDTarget@@6B@ .rdata$00A943C0
+S ??_7cIDC1CF595@@6B@ .rdata$00AD4AA0
+S ??_7cClassBDDA72DD@@6BcIBDDA72DDTarget@@@ .rdata$00AD4C4C
+S ??_7cClassBDDA72DD@@6BcIDC1CF595@@@ .rdata$00AD4C60
+S ??_7cClassBDDA72DD@@6BcIDDDA72F1@@@ .rdata$00AD4CF4
+R ??0cIGZUnknown@@QAE@XZ
+R ??4?$cRZAutoRefCountW3@VcIService913C9E@@@@QAEAAV0@PAVcIService913C9E@@@Z
+R ??4?$cRZAutoRefCountW3@VcIDC1CF595@@@@QAEAAV0@ABV0@@Z
+R ??4?$cRZAutoRefCountW3@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??_G?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@QAEPAXI@Z
+R ?erase@?$list@PAVcIBDDA72DDCell@@V?$allocator@PAVcIBDDA72DDCell@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcIBDDA72DDCell@@U?$_Nonconst_traits@PAVcIBDDA72DDCell@@@_STL@@@2@U32@@Z
+R ??_G?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@QAEPAXI@Z
+R ??0?$_List_base@PAVcIBDDA72DDCell@@V?$allocator@PAVcIBDDA72DDCell@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIBDDA72DDCell@@@1@@Z
+R ??1?$_List_base@PAVcIBDDA72DDCell@@V?$allocator@PAVcIBDDA72DDCell@@@_STL@@@_STL@@QAE@XZ
+R ?_M_find@?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@2@ABI@Z
+R ?_M_find@?$_Rb_tree@IU?$pair@$$CBI_N@_STL@@U?$_Select1st@U?$pair@$$CBI_N@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBI_N@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBI_N@_STL@@@2@ABI@Z
+R ??1?$_Rb_tree@IU?$pair@$$CBI_N@_STL@@U?$_Select1st@U?$pair@$$CBI_N@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBI_N@_STL@@@2@@_STL@@QAE@XZ
+R ?push_back@?$list@PAVcIBDDA72DDCell@@V?$allocator@PAVcIBDDA72DDCell@@@_STL@@@_STL@@QAEXABQAVcIBDDA72DDCell@@@Z
+R ??0?$map@I_NU?$less@I@_STL@@V?$allocator@U?$pair@$$CBI_N@_STL@@@2@@_STL@@QAE@XZ
+R ??0?$map@HPAVcIBDDA72DDCell@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@3@@_STL@@QAE@XZ
+R ??0?$map@HPAVcIBDDA72DDInner@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@3@@_STL@@QAE@XZ
+R ??0?$map@IV?$cRZAutoRefCountW3@VcIDC1CF595@@@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@3@@_STL@@QAE@XZ
+R ??A?$map@IV?$cRZAutoRefCountW3@VcIDC1CF595@@@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIDC1CF595@@@@@_STL@@@3@@_STL@@QAEAAV?$cRZAutoRefCountW3@VcIDC1CF595@@@@ABI@Z
+R ??0?$map@IV?$cRZAutoRefCountW3@VcIGZUnknown@@@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@3@@_STL@@QAE@XZ
+R ??A?$map@IV?$cRZAutoRefCountW3@VcIGZUnknown@@@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCountW3@VcIGZUnknown@@@@@_STL@@@3@@_STL@@QAEAAV?$cRZAutoRefCountW3@VcIGZUnknown@@@@ABI@Z
+R ??A?$map@I_NU?$less@I@_STL@@V?$allocator@U?$pair@$$CBI_N@_STL@@@2@@_STL@@QAEAA_NABI@Z
+R ??A?$map@HPAVcIBDDA72DDCell@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@3@@_STL@@QAEAAPAVcIBDDA72DDCell@@ABH@Z
+R ??A?$map@HPAVcIBDDA72DDInner@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDInner@@@_STL@@@3@@_STL@@QAEAAPAVcIBDDA72DDInner@@ABH@Z

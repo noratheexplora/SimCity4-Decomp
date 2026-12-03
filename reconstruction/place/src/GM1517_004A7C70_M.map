@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1517_004A7C70_M.cpp placed at their original addresses (tools/check.py)
+S ??$__make_heap@PAUE16_7C70@@P6A_NABU1@0@ZU1@H@_STL@@YAXPAUE16_7C70@@0P6A_NABU1@1@Z0PAH@Z .text$004A7C70
+K ??$__make_heap@PAUE16_7C70@@P6A_NABU1@0@ZU1@H@_STL@@YAXPAUE16_7C70@@0P6A_NABU1@1@Z0PAH@Z
+R ??$__adjust_heap@PAUE16_7C70@@HU1@P6A_NABU1@0@Z@_STL@@YAXPAUE16_7C70@@HHU1@P6A_NABU1@2@Z@Z

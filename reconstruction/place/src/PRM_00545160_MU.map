@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4Pedestrian/PRM_00545160_MU.cpp placed at their original addresses (tools/check.py)
+S __real@41a00000 .rdata$00A9A3F4
+S __real@3f800000 .data$00B0A00C
+L __real@3f800000

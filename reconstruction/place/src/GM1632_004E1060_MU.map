@@ -1,0 +1,4 @@
+# COMDATs of src/game/cWinSC4App/GM1632_004E1060_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05BGIJDFHP@intro?$AA@ .rdata$00A93184
+S ??_C@_09OFCKDEJO@WinSC4App?$AA@ .rdata$00A9318C
+R ??_C@_03MCADLMAF@off?$AA@

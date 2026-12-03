@@ -1,0 +1,24 @@
+# COMDATs of src/game/cGDriver/DX7DriverCtor.cpp placed at their original addresses (tools/check.py)
+S ?AddRef@cGDriver@nSGLDX7@@W3AEIXZ .text$00886390
+S ?Release@cGDriver@nSGLDX7@@W3AEIXZ .text$008863A0
+S ?AddRef@cGDriver@nSGLDX7@@W7AEIXZ .text$008863B0
+S ?Release@cGDriver@nSGLDX7@@W7AEIXZ .text$008863C0
+S ?AddRef@cGDriver@nSGLDX7@@WM@AEIXZ .text$008863D0
+S ?Release@cGDriver@nSGLDX7@@WM@AEIXZ .text$008863E0
+S ??_EcGDriver@nSGLDX7@@WBA@AEPAXI@Z .text$008863F0
+S ?Release@cGDriver@nSGLDX7@@WBA@AEIXZ .text$00886400
+S ?AddRef@cGDriver@nSGLDX7@@WBA@AEIXZ .text$00886410
+S ?QueryInterface@cGDriver@nSGLDX7@@W3AE_NIPAPAX@Z .text$00886420
+S ?QueryInterface@cGDriver@nSGLDX7@@W7AE_NIPAPAX@Z .text$00886430
+S ?QueryInterface@cGDriver@nSGLDX7@@WM@AE_NIPAPAX@Z .text$00886440
+S ??_GcGDriver@nSGLDX7@@UAEPAXI@Z .text$00886730
+S ??_7cIGZGBufferRegionExtension@nSGLDX7@@6B@ .rdata$00AC34CC
+S ??_7cIGZGSnapshotExtension@nSGLGL@@6B@ .rdata$00AC34F8
+S ??_7cIGZGLightingExtension@nSGLGL@@6B@ .rdata$00AC3508
+S ??_7cIGZGDriver@nSGLGL@@6B@ .rdata$00AC3538
+S ??_7cGDriver@nSGLDX7@@6BcIGZGDriver@nSGLGL@@@ .rdata$00AC4660
+S ??_7cGDriver@nSGLDX7@@6BcIGZGLightingExtension@nSGLGL@@@ .rdata$00AC47AC
+S ??_7cGDriver@nSGLDX7@@6BcIGZGSnapshotExtension@nSGLGL@@@ .rdata$00AC47DC
+S ??_7cGDriver@nSGLDX7@@6BcIGZGBufferRegionExtension@1@@ .rdata$00AC47EC
+S ??_7cGDriver@nSGLDX7@@6BcRZRefCount@@@ .rdata$00AC4820
+R ??0cIGZUnknown@@QAE@XZ

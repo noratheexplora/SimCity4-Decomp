@@ -1,0 +1,7 @@
+# COMDATs of src/o1/std/ListU32_107.cpp placed at their original addresses (tools/check.py)
+S ??4?$list@IU?$A@I$0EN@@@@_STL@@QAEAAV01@ABV01@@Z .text$00941838
+K ??4?$list@IU?$A@I$0EN@@@@_STL@@QAEAAV01@ABV01@@Z
+S ?erase@?$list@IU?$A@I$0EN@@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@0@Z .text$009418A0
+R ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z

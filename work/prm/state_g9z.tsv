@@ -1,0 +1,6 @@
+0060DF50	0	SAME	74	74		order:1
+004B2D10	0	IMPROVED	24	10	arg_temp,swap,local_size,swap,pad,pad,local_size,swap,pad,swap,pad,pad,pad,pad,local_size	order:1
+006E9980	0	IMPROVED	78	8	wrap,scope,arg_temp,arg_temp,arg_temp,wrap,swap,swap	order:1
+007BB320	0	SAME	78	78		order:1
+006E9980	1	SAME	8	8		order:1
+004B2D10	1	SAME	10	10		order:1

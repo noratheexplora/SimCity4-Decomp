@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cFreshCellPlayer/GimexImage.cpp placed at their original addresses (tools/check.py)
+S ??_GcClass2A316C02@@UAEPAXI@Z .text$0090CA10
+S ??_GcClassCA316C55@@UAEPAXI@Z .text$0090CA95
+S ??_7cClass2A316C02@@6B@ .rdata$00ACE57C
+S ??_7cClassCA316C55@@6B@ .rdata$00ACE5B0
+R ??0cIGZUnknown@@QAE@XZ

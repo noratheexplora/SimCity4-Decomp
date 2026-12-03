@@ -1,0 +1,9 @@
+# COMDATs of src/game/cWinA152/F152_g79c5.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cWinA152@@WNI@AE_NIPAPAX@Z .text$0079C580
+S ??_GcWinG79C560@@UAEPAXI@Z .text$0079C590
+S ??_7cWinG79C560@@6BcIGZWinA152@@@ .rdata$00AB72D8
+S ??_7cWinG79C560@@6BcGZWin@@@ .rdata$00AB7358
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+R ?AddRef@cWinA152@@WNI@AEIXZ
+R ?Release@cWinA152@@WNI@AEIXZ
+R ?Slot008@cWinA152@@WNI@AEXXZ

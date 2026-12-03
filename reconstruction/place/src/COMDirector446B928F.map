@@ -1,0 +1,10 @@
+# COMDATs of src/game/cGZGraphicWin32COMDirector/COMDirector446B928F.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F7B0
+S ??_7cCOMDirector446B928F@@6BcIGZFrameworkHooks@@@ .rdata$00ADA8C8
+S ??_7cCOMDirector446B928F@@6BcIGZCOMDllDirector@@@ .rdata$00ADA8F8
+S ?sDirector@?1??GetCOMDirector446B928F@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector446B928F@@A .bss$00BABF40
+S ?$S1@?1??GetCOMDirector446B928F@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00BABF8C
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirector446B928F@@UAEPAXI@Z

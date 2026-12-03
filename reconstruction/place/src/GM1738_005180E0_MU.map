@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4AutomataController/GM1738_005180E0_MU.cpp placed at their original addresses (tools/check.py)
+R ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
+R ?push_back@?$list@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

@@ -1,0 +1,15 @@
+00501080	0	SAME	78106	78106		stack:7,float:7,branch:6,offset:5,other:2,const:1
+004ED3F0	0	SAME	24008	24008		other:5,stack:5,branch:4,const:3,regcopy:1
+005572D0	0	SAME	9004	9004		regcopy:2,const:1
+004FC910	0	IMPROVED	196044	154037	type_local,flip_cmp,swap,commute2,commute2,commute2,neg_else,swap,commute2,flip_cmp,commute2,swap,commute2,swap,flip_cmp,flip_cmp,swap,commute2,field_type,flip_cmp,commute2,flip_cmp,flip_cmp,flip_cmp,swap,flip_cmp,flip_cmp,commute2,flip_cmp,commute2,flip_cmp,flip_cmp,commute2,swap	float:41,offset:23,stack:20,call:18,pushpop:3,regcopy:1
+00582090	0	IMPROVED	112099	110099	pad,swap,swap	stack:7,float:6,branch:3,other:1,const:1
+00632AD0	0	SAME	33034	33034		float:3,branch:2,stack:2
+00567310	0	IMPROVED	360089	278085	local_copy,inline_local_n,undead,swap,swap,swap,swap,swap,swap,flit,flit,swap,swap,swap,swap,swap,swap,swap	float:70,offset:50,call:40,branch:6,stack:5,pushpop:3,regcopy:1,other:1
+0065EFA0	0	SAME	43037	43037		other:3,float:2,branch:1,stack:1
+007FC1C0	0	SAME	16010	16010		offset:7,float:5,stack:4
+007FCFB0	0	SAME	16010	16010		offset:7,float:5,stack:4
+00695430	0	IMPROVED	14014	9006	hoist,field_type,flip_cmp,inline_local_n,type_local,swap	branch:6,offset:2,other:1,stack:1
+00582090	1	SAME	110099	110099		stack:7,float:6,branch:3,other:1,const:1
+004FC910	1	IMPROVED	154037	143041	neg_else,flip_cmp,swap,commute2,commute2,commute2,flip_cmp,local_copy,swap,commute2,swap,flip_cmp,flip_cmp,flip_cmp,swap,swap,swap,swap,commute2,swap,flip_cmp,commute2,swap,commute2,flip_cmp,commute2,swap,type_local,swap,ret_type,swap,swap,swap,swap,swap,flip_cmp,swap,flip_cmp,commute2,cond_form,member_reread2,flip_cmp,cond_form,flip_cmp,commute2,flip_cmp,swap,commute2,cond_form,swap,commute2,swap,commute2,swap	float:44,offset:24,stack:18,call:18,pushpop:3,branch:2,regcopy:1
+00695430	1	IMPROVED	9006	6006	local_copy	offset:4,stack:1
+00567310	1	IMPROVED	278085	272085	swap,swap,swap,swap,swap,swap,swap,swap,swap	float:64,offset:47,stack:44,call:39,branch:8,regcopy:2

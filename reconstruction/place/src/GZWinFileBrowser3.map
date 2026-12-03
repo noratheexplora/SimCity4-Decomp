@@ -1,0 +1,28 @@
+# COMDATs of src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinFileBrowser@@W3AE_NIPAPAX@Z .text$0047AA30
+S ?Release@cGZWinFileBrowser@@W3AEIXZ .text$0047AA40
+S ?AddRef@cGZWinFileBrowser@@W3AEIXZ .text$005F8F80
+S ?erase@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@0@Z .text$009A305A
+S ??_EcGZWinFileBrowser@@W3AEPAXI@Z .text$009A3232
+S ??_GcGZWinFileBrowser@@UAEPAXI@Z .text$009A35DD
+S ??_7cGZWinFileBrowser@@6BcGZWin@@@ .rdata$00ADCF30
+S ??_7cGZWinFileBrowser@@6BcIGZWinFileBrowser@@@ .rdata$00ADD190
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$_M_allocate_and_copy@PBI@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEPAIIPBI0@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??$__copy_ptrs@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+R ??$_Destroy@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@YAXPAV?$vector@IV?$allocator@I@_STL@@@0@0@Z

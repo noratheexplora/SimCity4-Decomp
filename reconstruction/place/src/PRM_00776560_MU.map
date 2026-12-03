@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4PickSimWinProc/PRM_00776560_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7B8_00776560_00776560@@6B@
+R ??_7BC_00776560_00776560@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??_7S_00776560_00776560@@6BBC_00776560_00776560@@@
+R ??_7S_00776560_00776560@@6BB8_00776560_00776560@@@
+R ??_7S_00776560_00776560@@6BRZU_00776560_00776560@@@

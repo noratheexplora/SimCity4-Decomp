@@ -1,0 +1,9 @@
+00818490	0	IMPROVED	29	13	callconv,hoist,flip_cmp,local_copy	regcopy:1
+006E6DA0	0	SAME	6	6		order:1
+005A0BD0	0	SAME	6	6		order:1
+005A0480	0	SAME	6	6		order:1
+007ADAC0	0	MATCH	4	0	inline_local_n	other:2
+00578BA0	0	SAME	6	6		call:2,stack:1,const:1
+0040AC10	0	SAME	4	4		order:1
+004AE200	0	SAME	2	2		order:1
+00818490	1	IMPROVED	13	10	swap	stack:2,regcopy:1

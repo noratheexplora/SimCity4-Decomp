@@ -1,0 +1,6 @@
+0040F710	753	dec/vc_0040F710.cpp	0.282	0.439	regalloc		
+00646D00	753	dec/vc4_00646D00.cpp	0.164	0.401	regalloc		
+006C0080	752	dec/prms_006C0080.cpp	0.215	0.387	regalloc		
+00680030	748	dec/prms_00680030.cpp	0.163	0.597	regalloc		
+00691E20	746	dec/prms_00691E20.cpp	0.207	0.553			
+006A8420	746	dec/prms_006A8420.cpp	0.159	0.695	regalloc		

@@ -1,0 +1,66 @@
+# COMDATs of src/o1/cRZDiskRadioStation/SndObject206077D2b.cpp placed at their original addresses (tools/check.py)
+S ?AsPPVoid@?$cRZAutoRefCount@VcISndObject28@@@@QAEPAPAXXZ .text$00874DA3
+S ?QueryInterface@cClass206077D2@@W3AE_NIPAPAX@Z .text$0093F9A1
+S ?AddRef@cClass206077D2@@W3AEIXZ .text$0093F9A9
+S ?Release@cClass206077D2@@W3AEIXZ .text$0093F9B1
+S ?QueryInterface@cClass206077D2@@W7AE_NIPAPAX@Z .text$0093F9B9
+S ?AddRef@cClass206077D2@@W7AEIXZ .text$0093F9C1
+S ?Release@cClass206077D2@@W7AEIXZ .text$0093F9C9
+S ?QueryInterface@cClass206077D2@@WM@AE_NIPAPAX@Z .text$0093F9D1
+S ?AddRef@cClass206077D2@@WM@AEIXZ .text$0093F9D9
+S ?Release@cClass206077D2@@WM@AEIXZ .text$0093F9E1
+S ?QueryInterface@cClass206077D2@@WBA@AE_NIPAPAX@Z .text$0093F9E9
+S ?AddRef@cClass206077D2@@WBA@AEIXZ .text$0093F9F1
+S ?Release@cClass206077D2@@WBA@AEIXZ .text$0093F9F9
+S ?QueryInterface@cClass206077D2@@WBE@AE_NIPAPAX@Z .text$0093FA01
+S ?AddRef@cClass206077D2@@WBE@AEIXZ .text$0093FA09
+S ?Release@cClass206077D2@@WBE@AEIXZ .text$0093FA11
+S ??_GcClass206077D2@@UAEPAXI@Z .text$0093FDF6
+S ??_7cI09D002D2@@6B@ .rdata$00AC2BDC
+S __real@47c35000 .rdata$00AD3F18
+S ??_7cClass206077D2@@6BcI09D002D2@@@ .rdata$00AD3F1C
+S ??_7cClass206077D2@@6BcIAA11A64F@@@ .rdata$00AD3F30
+S ??_7cClass206077D2@@6BcIPropertyStore@@@ .rdata$00AD3F40
+S ??_7cClass206077D2@@6BcI5B34F0AF@@@ .rdata$00AD3F64
+S ??_7cClass206077D2@@6BcI306077D2@@@ .rdata$00AD3F78
+S ??_7cClass206077D2@@6BcI206077D2@@@ .rdata$00AD3FC0
+R ??_7cSndValue@@6B@
+R ??_GcSndValue@@UAEPAXI@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??4?$cRZAutoRefCount@VcISndPlayer@@@@QAEAAV0@PAVcISndPlayer@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISndPlayer@@@@QAEPAPAXXZ
+R ??4?$cRZAutoRefCount@VcISndObject28@@@@QAEAAV0@PAVcISndObject28@@@Z
+R ??4?$cRZAutoRefCountL@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??0?$cRZAutoRefCount@VcIPropMap@@@@QAE@PAVcIPropMap@@@Z
+R ??_7cI206077D2@@6B@
+R ??_7cI306077D2@@6B@
+R ??_7cI5B34F0AF@@6B@
+R ??_7cIPropertyStore@@6B@
+R ??_7cIAA11A64F@@6B@
+R __real@00000000
+R ??_7?$tSndValue@I$0OLGBOEPH@@@6B@
+R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z
+R ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@I$0OLGBOEPH@@@UAEPAXI@Z
+R ??_7?$tSndValue@M$0KLMHIHAI@@@6B@
+R ?CopyFrom@?$tSndValue@M$0KLMHIHAI@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@M$0KLMHIHAI@@@UAE_NABVcSndValue@@@Z
+R ?GetType@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?GetSize@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
+R ?Compare@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@M$0KLMHIHAI@@@UAEPAXI@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
+R ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEPAVcSndValue@@PAX@Z
+R ??0?$_List_base@V?$cRZAutoRefCount@VcIPropMap@@@@V?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@1@@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@VcIPropMap@@@@V?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIPropMap@@@@@Z
+R ??1?$_List_base@V?$cRZAutoRefCount@VcIPropMap@@@@V?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@_STL@@@_STL@@QAE@XZ

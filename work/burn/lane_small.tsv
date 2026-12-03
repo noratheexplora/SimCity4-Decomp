@@ -1,0 +1,337 @@
+va	size	diff_lines	primary	tags	stl	best_file
+00823F00	6	3	small_missing_extra	lines+1,ours_extra		dec/prmb_00823F00.c
+00823F06	6	2	small_missing_extra	ours_equal_n		dec/prmb_00823F06.c
+00823F12	6	2	small_missing_extra	ours_equal_n		dec/prmb_00823F12.c
+00823F1E	6	2	small_missing_extra	ours_equal_n		dec/if_00823F1E_0.c
+00823F30	6	2	small_missing_extra	ours_equal_n		dec/prmb_00823F30.c
+00823F66	6	2	small_missing_extra	ours_equal_n		dec/prmb_00823F66.c
+005059A0	11	3	small_missing_extra	lines-1,ours_missing		dec/ff1_005004A0.c
+00703D40	11	3	small_missing_extra	lines-1,ours_missing		dec/gx_00703850_nm.c
+005B9F40	14	1	small_missing_extra	lines-1,ours_missing,stlhint	high:std::list<int>{callee}	dec/ff1_005BA2F0.c
+005CE3AD	15	5	small_missing_extra	lines-3,ours_missing		dec/ff1_005CD570.c
+005CE39C	17	4	small_missing_extra	lines-2,ours_missing		dec/d27_005C8510_nm.cpp
+007E3B50	17	2	small_missing_extra	ours_equal_n		dec/d28_007E1290_nm.cpp
+00864D10	18	0	identical_binding			dec/gm422_00864D10.cpp
+005D80C0	20	2	small_missing_extra	ours_equal_n		dec/prmb_005D80C0.cpp
+005FCFD0	20	2	small_missing_extra	lines-2,ours_missing		dec/prmb_005FCFD0.c
+00777BB0	20	2	small_missing_extra	lines-2,ours_missing		dec/prmb_00777BB0.c
+00793150	20	5	small_missing_extra	lines-1,ours_missing		dec/gx_0078D140_nm.c
+005FA540	23	4	small_missing_extra	ours_equal_n,stlhint	high:std::string{callee}	dec/gm41_e.cpp
+0055B3F0	24	2	small_missing_extra	lines-2,ours_missing		dec/fs_0055B3F0_1.cpp
+00493700	25	4	small_missing_extra	lines-2,ours_missing,stlhint	high:std::hash_map<int,std::locale>{callee}	dec/prmb_00493700.cpp
+004D8650	25	4	small_missing_extra	ours_equal_n,stlhint	high:std::string{self}	dec/gm16_004D8650.cpp
+004F2210	25	3	small_missing_extra	lines-1,ours_missing		dec/gm1338_004F2210.cpp
+0069E5B0	25	3	small_missing_extra	lines-1,ours_missing,stlhint	high:std::hash_map<int,std::locale>{callee}	dec/prmb_0069E5B0.cpp
+00676380	26	6	small_missing_extra	lines+2,ours_extra,stlhint	high:std::string{callee}	dec/d27_0066EE80_nm.cpp
+006FA240	27	4	small_missing_extra	ours_equal_n		dec/gm40_006FA240.cpp
+006FA260	27	4	small_missing_extra	ours_equal_n		dec/gm39_006FA260.cpp
+005403B0	28	2	small_missing_extra	ours_equal_n		dec/d26_00540160_nm.cpp
+00869360	29	6	small_missing_extra	lines-2,ours_missing,regdriven		dec/prmb_00869360.cpp
+004D9720	31	4	small_missing_extra	ours_equal_n		dec/gm17_004D9720.cpp
+008695D0	31	3	small_missing_extra	lines-1,ours_missing		dec/gm22_008695D0.cpp
+0086EAD0	31	5	small_missing_extra	lines-1,ours_missing		dec/d28_0086DA80_nm.cpp
+006ACAC0	33	2	small_missing_extra	ours_equal_n		dec/prmb_006ACAC0.cpp
+00825D70	33	2	small_missing_extra	ours_equal_n		dec/gm422_00825D70.cpp
+0045F250	34	1	small_missing_extra	lines+1,ours_extra		dec/prmb_0045F250.cpp
+005573C0	34	2	small_missing_extra	ours_equal_n		dec/vc_005573C0.cpp
+0086E390	35	3	small_missing_extra	lines-1,ours_missing		dec/gm44_0086E390.cpp
+00613920	36	1	small_missing_extra	lines+1,ours_extra,stlhint	low:std::vector<cSC4NetworkConstructionCrew*	dec/ac2_00613920.cpp
+006D6000	36	3	small_missing_extra	lines+1,ours_extra		dec/prmb_006D6000.cpp
+00734000	36	1	small_missing_extra	lines+1,ours_extra		dec/ac2_00734000.cpp
+007B35C0	36	5	small_missing_extra	lines+3,ours_extra		dec/prmb_007B35C0.cpp
+006E2E70	37	6	small_missing_extra	ours_equal_n,regdriven		dec/d28_006E17E0_nm.cpp
+006E2EA0	37	6	small_missing_extra	ours_equal_n,regdriven		dec/d28_006E17E0_nm.cpp
+0086B2A0	37	6	small_missing_extra	lines-2,ours_missing		dec/gm22_0086B2A0.cpp
+0086E210	37	4	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_0086E210.cpp
+005FF120	38	2	small_missing_extra	ours_equal_n		dec/gx_005FD690_nm.c
+00740820	40	5	small_missing_extra	lines+1,ours_extra		dec/prmb_00740820.cpp
+0079A0B0	40	6	small_missing_extra	ours_equal_n,regdriven		dec/prmb_0079A0B0.cpp
+00826880	40	2	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_00826880.cpp
+0086C390	43	1	small_missing_extra	lines+1,ours_extra		dec/gm182_0086C390.cpp
+0055F900	45	4	constant_operand	stlhint	low:std::deque<Look_558_00558FA0_s0055F900>{	dec/co_0055F900_1.cpp
+005A4DF0	45	6	small_missing_extra	lines-4,ours_missing,stlhint	high:std::string{callee}	dec/if_005A4DF0_1.cpp
+0086D940	48	5	small_missing_extra	lines-1,ours_missing		dec/prmb_0086D940.cpp
+005E8A60	49	2	small_missing_extra	ours_equal_n		dec/prmb_005E8A60.c
+005E8AA0	49	2	small_missing_extra	ours_equal_n		dec/prmb_005E8AA0.c
+0086AB60	50	3	small_missing_extra	lines+1,ours_extra		dec/prmb_0086AB60.cpp
+005D1DB0	52	6	small_missing_extra	lines-2,ours_missing		dec/gm187_005D1DB0.cpp
+00449780	56	4	small_missing_extra	lines-4,ours_missing,stlhint	low:std::find	dec/gm1531_00449780.cpp
+004DA680	56	4	small_missing_extra	lines-4,ours_missing		dec/gm1531_004DA680.cpp
+0086E6F0	58	5	small_missing_extra	lines-5,ours_missing		dec/if_0086E6F0_0.cpp
+004A9110	61	6	small_missing_extra	lines+2,ours_extra,stlhint	low:std::list<cRZAutoRefCount<cISC4NeighborD	dec/prmb_004A9110.cpp
+00610B40	61	6	small_missing_extra	ours_equal_n,jumptarget		dec/gm133_00610B40.cpp
+00556380	62	6	constant_operand	stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1560_00556380.cpp
+006160D0	63	1	small_missing_extra	lines-1,ours_missing		dec/gm1560_006160D0.cpp
+0070FD90	64	2	small_missing_extra	lines-2,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1583_0070FD90.cpp
+00739450	64	6	small_missing_extra	ours_equal_n		dec/prmb_00739450.cpp
+00865C20	67	4	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_00865C20.cpp
+0044AA00	69	4	small_missing_extra	lines-4,ours_missing,stlhint	high:std::string{self}	dec/prmb_0044AA00.cpp
+004BA0D0	69	4	small_missing_extra	ours_equal_n		dec/prmb_004BA0D0.cpp
+005572D0	69	2	small_missing_extra	ours_equal_n		dec/prmb_005572D0.cpp
+005E5620	73	3	small_missing_extra	lines+1,ours_extra		dec/prmb_005E5620.cpp
+00800EC0	73	3	small_missing_extra	lines+1,ours_extra		dec/prmb_00800EC0.cpp
+005407D0	74	5	small_missing_extra	lines-1,ours_missing,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/prmb_005407D0.cpp
+00602540	74	2	small_missing_extra	lines-2,ours_missing		dec/gm1584_00602540.cpp
+00525A50	79	3	small_missing_extra	lines+1,ours_extra		dec/gm1207_00525A50.cpp
+007B6380	79	5	small_missing_extra	lines-1,ours_missing		dec/gm69_007B6380.cpp
+00509440	81	5	small_missing_extra	lines+1,ours_extra		dec/gm335_00509440.cpp
+00676450	81	5	small_missing_extra	lines-5,ours_missing		dec/gm1074_00676450.cpp
+00510240	82	6	small_missing_extra	ours_equal_n		dec/gm1525_00510240.cpp
+007A77E0	83	1	small_missing_extra	lines-1,ours_missing		dec/prmb_007A77E0.cpp
+004F9990	85	2	small_missing_extra	lines+2,ours_extra		dec/gm1586_004F9990.cpp
+0070E050	88	5	small_missing_extra	lines+3,ours_extra		dec/prmb_0070E050.cpp
+0062E630	89	4	small_missing_extra	ours_equal_n		dec/fs_0062E630_1.cpp
+004F21B0	90	2	small_missing_extra	ours_equal_n		dec/gm1171_004F21B0.cpp
+004C8CE0	92	2	small_missing_extra	lines-2,ours_missing		dec/fs_004C8CE0_1.cpp
+0050EBB0	93	5	small_missing_extra	lines+3,ours_extra,stlhint	low:std::vector<cIS3DModelInstanceAnimated*>	dec/prmb_0050EBB0.cpp
+00437C90	94	6	small_missing_extra	ours_equal_n		dec/gm1327_00437C90.cpp
+004F2140	98	2	small_missing_extra	ours_equal_n		dec/gm1167_004F2140.cpp
+00420030	101	5	small_missing_extra	lines+1,ours_extra		dec/ac2_00420030.cpp
+006005D0	103	5	small_missing_extra	lines+1,ours_extra,stlhint	high:std::string{callee}	dec/prmb_006005D0.cpp
+005F99B0	110	6	small_missing_extra	lines-4,ours_missing,stlhint	high:std::string{self}	dec/prmb_005F99B0.cpp
+00417730	117	4	small_missing_extra	ours_equal_n		dec/prmb_00417730.cpp
+007AD8D0	136	5	small_missing_extra	lines+1,ours_extra,stlhint	med:algorithm @00614430; std::sort @007AA9C0	dec/fs_007AD8D0_1.cpp
+006CF9C0	138	1	small_missing_extra	lines-1,ours_missing		dec/gm1184_006CF9C0.cpp
+006437A0	144	6	small_missing_extra	lines-2,ours_missing,stlhint	high:std::string{callee}	dec/gm1059_006437A0.cpp
+007C6E30	144	3	small_missing_extra	lines-1,ours_missing		dec/gm1168_007C6E30.cpp
+00867AB0	151	2	small_missing_extra	ours_equal_n		dec/gm1154_00867AB0.cpp
+006E2570	153	3	small_missing_extra	lines-1,ours_missing		dec/vc2_006E2570.cpp
+0060CEE0	158	3	small_missing_extra	lines-1,ours_missing		dec/gm1165_0060CEE0.cpp
+00476E40	159	5	small_missing_extra	lines-1,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1676_00476E40.cpp
+006061B0	160	4	small_missing_extra	ours_equal_n		dec/gm1176_006061B0.cpp
+0086BB40	160	5	small_missing_extra	lines+1,ours_extra		dec/gm1190_0086BB40.cpp
+00596E70	164	6	small_missing_extra	lines+4,ours_extra		dec/prmb_00596E70.cpp
+004DA7A0	175	5	small_missing_extra	lines+3,ours_extra		dec/prmb_004DA7A0.cpp
+007C2B40	178	6	small_missing_extra	lines+2,ours_extra		dec/gm1198_007C2B40.cpp
+005D22F0	185	6	small_missing_extra	lines-2,ours_missing		dec/gm1194_005D22F0.cpp
+007A6FB0	206	4	small_missing_extra	ours_equal_n		dec/gm1594_007A6FB0.cpp
+00758620	213	6	small_missing_extra	lines+2,ours_extra,stlhint	high:std::vector<SX007573F0_007573F0>{callee,	dec/prmb_00758620.cpp
+0055B150	230	3	small_missing_extra	lines+1,fp_involved,ours_extra		dec/prmb_0055B150.cpp
+004BAD30	237	6	constant+order			dec/gm1655_004BAD30.cpp
+0058BFF0	239	2	constant_operand	stlhint	high:std::string{callee} | std::vector<float>	dec/gm1358_0058BFF0.cpp
+0072FE80	244	3	small_missing_extra	lines+1,ours_extra		dec/mb_0072FE80_m.cpp
+00797430	250	6	small_missing_extra	ours_equal_n,stlhint	low:std::vector<cIGZBuffer*>{mac}	dec/gm1654_00797430.cpp
+008099F0	264	6	constant+order	stlhint	high:std::hash_set<int>{callee}	dec/prmb_008099F0.cpp
+0067F0D0	268	3	small_missing_extra	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1497_0067F0D0.cpp
+008337C0	271	4	small_missing_extra	ours_equal_n		dec/gm1164_008337C0.cpp
+0053E870	275	6	small_missing_extra	lines-4,ours_missing,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1560_0053E870.cpp
+004629B0	294	3	small_missing_extra	lines-1,ours_missing,stlhint	high:std::vector<unsigned int>{callee}	dec/gm1480_004629B0.cpp
+0045BBF0	298	3	small_missing_extra	lines+1,ours_extra,stlhint,regdriven	med:std::vector<G272S1_0045BB20>{callee,fake	dec/gm1646_0045BBF0.cpp
+006383A0	305	6	small_missing_extra	lines+2,ours_extra,stlhint	low:std::vector<cSC4NetworkTool::tDraggedSte	dec/gm1654_006383A0.cpp
+00695430	311	6	small_missing_extra	lines+2,ours_extra		dec/prmb_00695430.cpp
+00759750	322	4	small_missing_extra	lines+2,ours_extra,stlhint	low:std::vector<cSTETerrainView3D::cCellQuad	dec/prmb_00759750.cpp
+00464C20	329	5	small_missing_extra	lines-1,ours_missing,stlhint	high:std::vector<double>{callee}	dec/gm1577_00464C20.cpp
+00707FB0	350	5	small_missing_extra	lines+1,ours_extra,stlhint	high:std::set<unsigned int>{callee} | std::se	dec/asb_00707FB0.cpp
+00761A00	363	4	constant+order	stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/bf_00761A00.cpp
+0082F440	389	4	constant_operand			dec/gm1501_0082F440.cpp
+00778630	469	4	small_missing_extra	ours_equal_n,jumptarget,stlhint	high:std::string{callee}	dec/prmb_00778630.cpp
+00748C90	507	5	small_missing_extra	lines+3,ours_extra,stlhint	low:std::hash_set<int>{mac} | std::map<int,f	dec/gm1578_00748C90.cpp
+004AEC70	508	6	small_missing_extra	ours_equal_n,regdriven		dec/mb_004AEC70_m.cpp
+00432F50	674	6	small_missing_extra	ours_equal_n,stlhint	low:std::deque<cSC4MySimDispatch::cLocation>	dec/gm1690_00432F50.cpp
+00546220	775	1	small_missing_extra	lines-1,fp_involved,ours_missing		dec/gm1353_00546220.cpp
+00558510	953	1	small_missing_extra	lines-1,fp_involved,ours_missing		dec/gm1689_00558510.cpp
+00550B60	977	1	small_missing_extra	lines-1,fp_involved,ours_missing		dec/gm1675_00550B60.cpp
+0075C420	1442	6	small_missing_extra	ours_equal_n,stlhint	low:std::vector<cSTETerrainView3D::cCellQuad	dec/co_0075C420_1.cpp
+00515200	28	8	small_missing_extra	ours_equal_n		dec/prmb_00515200.c
+0043FDB0	37	7	small_missing_extra	lines-1,ours_missing		dec/prmb_0043FDB0.cpp
+0067CD20	43	8	small_missing_extra	lines-2,ours_missing		dec/gxr2_0067BE90_nm.c
+00738840	62	7	small_missing_extra	lines-1,ours_missing		dec/prmb_00738840.cpp
+005C0C40	66	8	small_missing_extra	ours_equal_n		dec/prmb_005C0C40.cpp
+0063C0F0	84	10	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_0063C0F0.cpp
+0053D280	88	10	small_missing_extra	ours_equal_n		dec/if_0053D280_1.cpp
+0086F0E0	89	10	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_0086F0E0.cpp
+005D2110	93	10	small_missing_extra	lines+2,ours_extra,regdriven		dec/vc2_005D2110.cpp
+00819650	94	8	constant_operand	jumptarget,stlhint	high:std::string{callee}	dec/gm1560_00819650.cpp
+00763880	95	8	small_missing_extra	lines-2,ours_missing		dec/fs_00763880_1.cpp
+00763FD0	95	8	small_missing_extra	lines-2,ours_missing		dec/prmb_00763FD0.cpp
+006E94C0	96	10	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_006E94C0.cpp
+00596190	97	7	small_missing_extra	lines-1,ours_missing		dec/gm349_00596190.cpp
+005BDD00	97	10	small_missing_extra	ours_equal_n,stlhint	med:std::string{callee,fake-names}	dec/gm1220_005BDD00.cpp
+00736720	97	7	small_missing_extra	lines+1,ours_extra,stlhint	low:std::vector<cSTEOverlayManager::cDecal>{	dec/gm1319_00736720.cpp
+007E3B70	97	7	small_missing_extra	lines-1,ours_missing		dec/gm349_007E3B70.cpp
+006AC3F0	99	10	small_missing_extra	ours_equal_n,stlhint	high:std::string{callee}	dec/prmb_006AC3F0.cpp
+00829A20	99	9	small_missing_extra	lines-1,ours_missing		dec/prmb_00829A20.cpp
+004731D0	100	11	small_missing_extra	lines+1,ours_extra		dec/gm1355_004731D0.cpp
+0044D330	101	10	small_missing_extra	lines+2,ours_extra,stlhint	high:std::string{self}	dec/prmb_0044D330.cpp
+00464530	101	11	small_missing_extra	lines-1,ours_missing		dec/prmb_00464530.cpp
+005916C0	104	10	small_missing_extra	ours_equal_n,stlhint	high:std::string{callee}	dec/prmb_005916C0.cpp
+007054E0	108	7	small_missing_extra	lines+1,ours_extra		dec/prmb_007054E0.cpp
+005EC850	111	8	constant_operand			dec/gm1389_005EC850.cpp
+0064F9A0	111	8	small_missing_extra	lines+2,ours_extra,stlhint	med:std::vector<G8_00613770>{callee,fake-nam	dec/prmb_0064F9A0.cpp
+007E3550	117	11	small_missing_extra	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_007E3550.cpp
+007E35D0	117	11	small_missing_extra	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmo_007E35D0_30fd7586.cpp
+00680C40	118	14	small_missing_extra	ours_equal_n,jumptarget,stlhint	high:std::string{self}	dec/prmb_00680C40.cpp
+00472AB0	122	9	small_missing_extra	lines-3,ours_missing		dec/vc_00472AB0.cpp
+00576280	122	14	small_missing_extra	lines+2,ours_extra,stlhint	low:std::vector<cISC4AutomataController*>{ma	dec/prmb_00576280.cpp
+005F2670	122	11	small_missing_extra	lines-1,fp_involved,ours_missing		dec/prmb_005F2670.cpp
+006F7FF0	122	10	small_missing_extra	ours_equal_n,regdriven		dec/prmb_006F7FF0.cpp
+0057B980	124	15	small_missing_extra	lines-3,ours_missing		dec/prmb_0057B980.cpp
+0058E1D0	129	8	small_missing_extra	lines-2,ours_missing		dec/gm372_0058E1D0.cpp
+006E9BD0	134	8	small_missing_extra	lines+2,ours_extra,stlhint	low:std::vector<cPortGrowthRule>{mac}	dec/if_006E9BD0_0.cpp
+00862390	135	7	small_missing_extra	lines+1,ours_extra		dec/ac2_00862390.cpp
+0042EBA0	137	7	small_missing_extra	lines-1,ours_missing,stlhint	low:std::vector<cRZAutoRefCount<cISC4MySim>>	dec/prmb_0042EBA0.cpp
+00827F30	137	15	small_missing_extra	lines+3,ours_extra		dec/prmb_00827F30.cpp
+00811E70	138	8	small_missing_extra	ours_equal_n		dec/gm1085_00811E70.cpp
+0072BA50	143	13	small_missing_extra	lines-1,ours_missing,stlhint	med:std::hash_set<Auto_48A_0048A8B0_0048A8B0	dec/gm1560_0072BA50.cpp
+00477560	145	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm1267_00477560.cpp
+005E8F70	146	16	small_missing_extra	lines-4,ours_missing		dec/prmb_005E8F70.cpp
+00616E20	146	9	small_missing_extra	lines-1,ours_missing,stlhint	med:std::hash_map<unsigned int,int,G265H>{ca	dec/prmb_00616E20.cpp
+00616EC0	146	9	small_missing_extra	lines-1,ours_missing,stlhint	med:std::hash_map<unsigned int,int,G265H>{ca	dec/prmb_00616EC0.cpp
+0085F6E0	147	7	small_missing_extra	lines-1,ours_missing		dec/ac2_0085F6E0.cpp
+00861510	147	7	small_missing_extra	lines-1,ours_missing		dec/ac2_00861510.cpp
+004A8790	148	10	small_missing_extra	ours_equal_n,jumptarget		dec/gm1606_004A8790.cpp
+00828450	148	15	small_missing_extra	lines-1,ours_missing		dec/prmb_00828450.cpp
+007AA920	151	8	small_missing_extra	lines-2,ours_missing		dec/prmb_007AA920.cpp
+006BCF20	153	10	small_missing_extra	ours_equal_n,jumptarget,regdriven		dec/if_006BCF20_0.cpp
+007B6CF0	154	7	small_missing_extra	lines+1,ours_extra,stlhint	low:std::vector<cRZString>{mac}	dec/prmb_007B6CF0.cpp
+004C8550	157	8	small_missing_extra	ours_equal_n		dec/prmb_004C8550.cpp
+005D4880	159	9	small_missing_extra	lines+1,ours_extra		dec/gm1517_005D4880.cpp
+005FF6D0	159	10	small_missing_extra	ours_equal_n,stlhint	med:std::vector<cSCPropertyHolder::PropertyD	dec/gm1598_005FF6D0.cpp
+007B5CA0	163	16	small_missing_extra	lines+2,ours_extra		dec/prmb_007B5CA0.cpp
+006FCCC0	164	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm1606_006FCCC0.cpp
+0054AA30	166	17	small_missing_extra	lines-3,ours_missing,stlhint	low:std::vector<cIS3DModelInstanceAnimated*>	dec/prmb_0054AA30.cpp
+005F10B0	166	10	small_missing_extra	lines-2,ours_missing		dec/prmb_005F10B0.cpp
+00676060	167	8	small_missing_extra	ours_equal_n,jumptarget		dec/if_00676060_0.cpp
+00442A80	169	14	small_missing_extra	ours_equal_n,jumptarget,stlhint	high:std::string{callee,self}	dec/prmb_00442A80.cpp
+00755DD0	170	10	constant+order			dec/gm1516_00755DD0.cpp
+0069FC40	172	11	small_missing_extra	lines-1,ours_missing,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/gm235_0069FC40.cpp
+005CE4D0	174	17	small_missing_extra	lines+1,ours_extra,stlhint	med:uninitialized copy/fill/destroy @00637E2	dec/prmb_005CE4D0.cpp
+0068B400	180	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm388_0068B400.cpp
+00692F30	180	12	small_missing_extra	ours_equal_n,stlhint,regdriven	med:std::string{callee,fake-names}	dec/prmb_00692F30.cpp
+007E54C0	185	13	small_missing_extra	lines+3,ours_extra,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/if_007E54C0_1.cpp
+00586640	186	14	small_missing_extra	ours_equal_n,jumptarget		dec/gm905_00586640.cpp
+00681CE0	187	20	small_missing_extra	lines-2,ours_missing,stlhint,regdriven	high:std::string{callee} | std::map<cRZString	dec/gm1298_00681CE0.cpp
+006951A0	189	14	small_missing_extra	lines+2,ours_extra,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/prmb_006951A0.cpp
+0081CC10	191	11	small_missing_extra	lines-3,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0081CC10.cpp
+0086E740	192	15	small_missing_extra	lines-3,ours_missing		dec/prmb_0086E740.cpp
+00620AD0	199	12	small_missing_extra	lines-4,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_00620AD0.cpp
+004F8DD0	208	13	small_missing_extra	lines+1,ours_extra,stlhint,regdriven	low:std::hash_map<unsigned long,tSound*>{mac	dec/gm1528_004F8DD0.cpp
+006205C0	211	12	small_missing_extra	ours_equal_n,stlhint	med:inlined _M_insert (insert / operator[]) 	dec/prmb_006205C0.cpp
+00728B60	211	12	small_missing_extra	ours_equal_n		dec/prmb_00728B60.cpp
+004712E0	212	20	constant_operand	jumptarget,stlhint	high:std::vector<E_E3F0_s004712E0>{self,va-su	dec/co_004712E0_1.cpp
+00662840	219	7	small_missing_extra	lines-5,ours_missing,stlhint	high:std::map<RegKey_8F10_00548F10,RegEff_8F1	dec/gm1669_00662840.cpp
+0076F160	220	20	small_missing_extra	lines-4,ours_missing,stlhint	med:std::list<cRZAutoRefCount<cISC4Advice>>{	dec/prmb_0076F160.cpp
+007BC820	225	16	small_missing_extra	ours_equal_n,jumptarget,stlhint	high:std::string{callee} | std::vector<cRZStr	dec/prmb_007BC820.cpp
+00693EC0	229	25	small_missing_extra	lines+1,framesz+8,ours_extra,stlhint,regdriven	med:std::vector<gm1308_E694>{self,fake-names	dec/prmb_00693EC0.cpp
+0059F890	230	19	small_missing_extra	lines+3,ours_extra,stlhint	med:std::string{callee,fake-names}	dec/if_0059F890_1.cpp
+0059FE50	230	19	small_missing_extra	lines+3,ours_extra,stlhint	med:std::string{callee,fake-names}	dec/if_0059FE50_1.cpp
+0059FF40	230	19	small_missing_extra	lines+3,ours_extra,stlhint	med:std::string{callee,fake-names}	dec/if_0059FF40_1.cpp
+005A0030	230	19	small_missing_extra	lines+3,ours_extra,stlhint	med:std::string{callee,fake-names}	dec/if_005A0030_1.cpp
+00562FD0	231	13	small_missing_extra	lines-1,ours_missing		dec/vc2_00562FD0.cpp
+00517060	233	27	small_missing_extra	lines-1,ours_missing		dec/prmb_00517060.cpp
+006196A0	233	7	small_missing_extra	lines+1,ours_extra		dec/gm1655_006196A0.cpp
+0059A730	234	12	small_missing_extra	lines-2,ours_missing,stlhint	med:std::string{callee,fake-names}	dec/prmb_0059A730.cpp
+007D4A80	244	18	small_missing_extra	lines-2,ours_missing,stlhint,regdriven	low:std::vector<unsigned char,cRZFastSTLAllo	dec/prmb_007D4A80.cpp
+0073BB20	245	20	small_missing_extra	lines+2,ours_extra,stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_0073BB20_1.cpp
+0046F120	246	15	small_missing_extra	lines-1,ours_missing,stlhint,regdriven	med:std::multimap<unsigned char,cSC4Dispatch	dec/gm1311_0046F120.cpp
+004E0970	246	13	small_missing_extra	lines-1,ours_missing		dec/prmb_004E0970.cpp
+00425A80	248	26	small_missing_extra	lines+2,ours_extra,regdriven		dec/prmb_00425A80.cpp
+005EBE80	255	30	small_missing_extra	lines+2,ours_extra,regdriven		dec/gm9998_005EBE80.cpp
+0041A990	259	12	small_missing_extra	lines-2,ours_missing,stlhint	high:std::map<long,std::set<cISC4Advisor*>>{m	dec/gm1669_0041A990.cpp
+004BE9A0	259	22	small_missing_extra	lines-2,ours_missing,regdriven		dec/prmb_004BE9A0.cpp
+00637A80	262	20	small_missing_extra	lines+2,ours_extra,stlhint	med:std::vector<cSC4NetworkTool::tSolvedCell	dec/gm1105_00637A80.cpp
+006C26D0	264	27	small_missing_extra	lines+1,ours_extra,regdriven		dec/gm1108_006C26D0.cpp
+0077E440	268	12	small_missing_extra	lines-2,ours_missing,stlhint	high:std::vector<S252_0077C420>{callee,fake-n	dec/prmb_0077E440.cpp
+00520AC0	270	18	small_missing_extra	ours_equal_n,stlhint,regdriven	high:std::string{callee,fake-names} | std::ha	dec/prmb_00520AC0.cpp
+004E46B0	271	10	small_missing_extra	lines-2,ours_missing,stlhint,regdriven	med:uninitialized copy/fill/destroy @0045917	dec/prmb_004E46B0.cpp
+008058D0	273	26	small_missing_extra	lines+2,framesz+8,ours_extra,stlhint,regdriven	high:std::string{callee}	dec/gm1490_008058D0.cpp
+006E1C90	274	14	small_missing_extra	lines+4,ours_extra,stlhint	med:std::list<cISC4Occupant*,cGZAllocatorSer	dec/gm1605_006E1C90.cpp
+00439540	275	18	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_00439540.cpp
+007567C0	276	15	small_missing_extra	lines-1,ours_missing		dec/gm1682_007567C0.cpp
+005A4820	283	26	small_missing_extra	lines-2,ours_missing		dec/gm1115_005A4820.cpp
+00615970	283	13	small_missing_extra	lines-1,ours_missing,stlhint	med:uninitialized copy/fill/destroy @00623FA	dec/gm1314_00615970.cpp
+00691D00	283	20	small_missing_extra	lines+6,framesz+8,ours_extra,stlhint,regdriven	high:std::map<unsigned int,int>{callee} | std	dec/gm1327_00691D00.cpp
+0086CA60	285	34	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_0086CA60.cpp
+004EA270	286	29	small_missing_extra	lines+1,ours_extra		dec/prmb_004EA270.cpp
+005AA5D0	291	14	constant_operand			dec/gm287_005AA5D0.cpp
+0051CBF0	293	16	small_missing_extra	lines-4,ours_missing,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1612_0051CBF0.cpp
+00760480	294	7	small_missing_extra	lines+1,ours_extra,stlhint	med:algorithm @006240D0; inlined allocate (R	dec/gm1655_00760480.cpp
+004641B0	296	29	small_missing_extra	lines+1,ours_extra,stlhint	high:std::vector<float>{callee,mac-self}	dec/prmb_004641B0.cpp
+00856630	297	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm9998_00856630.cpp
+00431900	300	15	small_missing_extra	lines-1,fp_involved,ours_missing,regdriven		dec/gm995_00431900.cpp
+00545690	304	12	small_missing_extra	lines-4,fp_involved,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1605_00545690.cpp
+007DC9F0	308	7	small_missing_extra	lines+1,ours_extra,stlhint	low:std::vector<SC4Point<int>>{mac} | std::v	dec/if_007DC9F0_1.cpp
+006A8AE0	313	19	small_missing_extra	lines+1,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1014_006A8AE0.cpp
+0073C840	314	21	small_missing_extra	lines+1,ours_extra		dec/prmb_0073C840.cpp
+005B7030	316	11	small_missing_extra	lines-1,ours_missing		dec/gm1006_005B7030.cpp
+00714AA0	316	28	small_missing_extra	lines-4,ours_missing		dec/gm1456_00714AA0.cpp
+00687CA0	322	16	small_missing_extra	lines-2,ours_missing,regdriven		dec/prmb_00687CA0.cpp
+00611EB0	325	19	small_missing_extra	lines+1,ours_extra,stlhint	med:std::vector<cISC4NetworkOccupant*>{mac,m	dec/gm1683_00611EB0.cpp
+00638990	326	31	small_missing_extra	lines+5,ours_extra,regdriven		dec/gm1458_00638990.cpp
+0058B180	328	36	constant_operand	stlhint	med:uninitialized copy/fill/destroy @005894C	dec/ac2_0058B180.cpp
+006E1240	328	21	small_missing_extra	lines-1,fp_involved,ours_missing,regdriven		dec/gm1094_006E1240.cpp
+006C5210	330	20	small_missing_extra	ours_equal_n,stlhint	low:std::deque<cISC4BuildingOccupant*>{membe	dec/prmb_006C5210.cpp
+005E0050	332	12	small_missing_extra	ours_equal_n		dec/gm1203_005E0050.cpp
+00419D60	333	20	constant+order	stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00419D60.cpp
+0070DA40	337	21	small_missing_extra	lines-3,ours_missing,regdriven		dec/gm1043_0070DA40.cpp
+00602D00	348	22	constant+order	framesz-8,jumptarget,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/gm1489_00602D00.cpp
+0080F340	349	18	small_missing_extra	lines+2,ours_extra		dec/prmb_0080F340.cpp
+0080F4A0	349	18	small_missing_extra	lines+2,ours_extra		dec/prmb_0080F4A0.cpp
+005BFAC0	351	10	small_missing_extra	lines-6,ours_missing		dec/prmb_005BFAC0.cpp
+00744760	351	16	small_missing_extra	ours_equal_n,jumptarget,stlhint	low:std::vector<cSTESurfaceWater::tWaterInfo	dec/prmb_00744760.cpp
+004405F0	353	9	small_missing_extra	lines-1,ours_missing		dec/mb_004405F0_m.cpp
+005BB6A0	355	26	small_missing_extra	lines-4,ours_missing,stlhint,regdriven	med:std::find @004696C0	dec/prmb_005BB6A0.cpp
+00702F10	356	10	small_missing_extra	ours_equal_n		dec/prmb_00702F10.cpp
+005628F0	359	14	small_missing_extra	fp_involved,ours_equal_n,stlhint	low:std::deque<cSC4TrafficAutomaton::tPathNo	dec/prmb_005628F0.cpp
+004BB410	371	7	small_missing_extra	lines-1,ours_missing		dec/gm1216_004BB410.cpp
+004AE6D0	377	16	small_missing_extra	ours_equal_n,jumptarget,stlhint	low:std::hash_map<unsigned long,std::vector<	dec/prmb_004AE6D0.cpp
+00554D20	381	18	small_missing_extra	lines-2,ours_missing,stlhint	high:std::deque<SwitchSeg_00434E30>{callee,va	dec/prmb_00554D20.cpp
+00442430	390	15	small_missing_extra	lines+1,ours_extra		dec/if_00442430_3.cpp
+006A80A0	391	16	small_missing_extra	lines+2,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_006A80A0.cpp
+00664FA0	396	7	small_missing_extra	lines-1,ours_missing		dec/mb_00664FA0_m.cpp
+004D32D0	404	11	small_missing_extra	lines-3,ours_missing,regdriven		dec/if_004D32D0_0.cpp
+0073BF10	415	21	small_missing_extra	lines-3,ours_missing		dec/if_0073BF10_1.cpp
+00778810	423	7	small_missing_extra	lines+1,ours_extra,stlhint	med:length/range check throw (allocate n>max	dec/prmb_00778810.cpp
+004AF7C0	424	9	small_missing_extra	lines-3,ours_missing		dec/mb_004AF7C0_m.cpp
+004B44F0	426	40	small_missing_extra	ours_equal_n,jumptarget,stlhint,regdriven	high:std::hash_map<int,std::locale>{callee} |	dec/gm1438_004B44F0.cpp
+00551480	430	42	small_missing_extra	lines-2,framesz+4,ours_missing		dec/prmb_00551480.cpp
+0048E2B0	432	10	constant+order	stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/prmb_0048E2B0.cpp
+00659500	442	27	small_missing_extra	lines+1,ours_extra,stlhint	low:inlined allocate (RZSTLAlloc)	dec/if_00659500_0.cpp
+00735F40	442	21	small_missing_extra	lines+1,ours_extra		dec/prmb_00735F40.cpp
+00557A20	450	9	small_missing_extra	lines+1,fp_involved,ours_extra		dec/gm1166_00557A20.cpp
+0064A870	455	10	small_missing_extra	ours_equal_n,jumptarget		dec/gm1662_0064A870.cpp
+0069E820	456	30	small_missing_extra	lines-2,framesz+108,ours_missing,stlhint,regdriven	high:std::hash_set<unsigned long>{callee,mac}	dec/gm1613_0069E820.cpp
+007D6690	466	24	small_missing_extra	lines+2,fp_involved,ours_extra,regdriven		dec/if_007D6690_3.cpp
+0077A960	468	20	small_missing_extra	lines+2,ours_extra		dec/if_0077A960_0.cpp
+005CFA60	477	14	small_missing_extra	lines-2,ours_missing,stlhint	med:std::vector<cSC4RenderProperty<int>>{mac	dec/prmb_005CFA60.cpp
+00513A60	478	34	small_missing_extra	ours_equal_n,jumptarget,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1616_00513A60.cpp
+0065A200	485	20	small_missing_extra	lines-2,ours_missing,regdriven		dec/prmb_0065A200.cpp
+006A1DE0	487	47	small_missing_extra	lines+5,ours_extra,stlhint,regdriven	low:std::vector<std::vector<unsigned char>>{	dec/prmb_006A1DE0.cpp
+00779660	493	52	small_missing_extra	lines-2,framesz-16,ours_missing,stlhint,regdriven	low:std::vector<cSC4MySim::cBalloonInfo>{mem	dec/prmb_00779660.cpp
+005D9120	498	11	small_missing_extra	lines-5,ours_missing,stlhint	high:std::string{callee}	dec/prmb_005D9120.cpp
+0070E870	511	22	small_missing_extra	framesz-8,ours_equal_n		dec/gm1596_0070E870.cpp
+00738390	512	21	small_missing_extra	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_00738390_0.cpp
+006F8070	536	8	small_missing_extra	ours_equal_n,jumptarget		dec/gm1665_006F8070.cpp
+005FA8E0	559	49	small_missing_extra	lines-3,framesz-260,ours_missing,stlhint,regdriven	high:std::string{callee}	dec/prmb_005FA8E0.cpp
+005527E0	566	32	small_missing_extra	lines-2,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_005527E0.cpp
+007A6290	566	20	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_007A6290.cpp
+00623020	579	28	small_missing_extra	ours_equal_n,stlhint,regdriven	high:std::vector<G259T_00621790>{callee,fake-	dec/gm1610_00623020.cpp
+004C0430	590	27	small_missing_extra	lines-3,ours_missing,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/prmb_004C0430.cpp
+0053F100	597	29	small_missing_extra	lines-1,ours_missing,stlhint	high:std::hash_set<int>{callee} | std::hash_m	dec/prmb_0053F100.cpp
+00486080	614	20	small_missing_extra	ours_equal_n,jumptarget		dec/if_00486080_0.cpp
+004C0090	614	18	small_missing_extra	ours_equal_n,jumptarget,stlhint	high:std::vector<ARefG42_0042F4A0>{callee,fak	dec/prmb_004C0090.cpp
+006CB260	621	28	small_missing_extra	ours_equal_n,jumptarget,stlhint,regdriven	high:std::vector<cRZAutoRefCount<cIGZMessageT	dec/prmb_006CB260.cpp
+007724C0	660	16	constant+order	regdriven		dec/gm803_007724C0.cpp
+007D47E0	660	16	small_missing_extra	lines-2,ours_missing,stlhint,regdriven	low:std::vector<SC4DrawContext::cStageInfo>{	dec/gm972_007D47E0.cpp
+004E5670	673	33	small_missing_extra	lines+1,ours_extra,stlhint,regdriven	high:std::vector<bool>{callee,mac} | std::vec	dec/gm1390_004E5670.cpp
+00701BB0	682	51	small_missing_extra	lines+1,ours_extra,stlhint,regdriven	low:std::vector<unsigned char>{mac}	dec/if_00701BB0_0.cpp
+00485710	717	18	small_missing_extra	ours_equal_n,jumptarget		dec/prmb_00485710.cpp
+006C0080	752	54	small_missing_extra	ours_equal_n,jumptarget,stlhint,regdriven	low:std::vector<std::map<unsigned long,unsig	dec/prmb_006C0080.cpp
+0050AC00	777	28	small_missing_extra	ours_equal_n,jumptarget,stlhint	low:std::vector<tAutomataState*>{mac} | std:	dec/gm756_0050AC00.cpp
+00636360	801	50	small_missing_extra	lines+2,ours_extra,regdriven		dec/prmb_00636360.cpp
+0077B960	811	27	small_missing_extra	lines+1,ours_extra,stlhint,regdriven	med:std::vector<cSC4MySim::cBalloonInfo>{mem	dec/prmb_0077B960.cpp
+00500D50	816	66	small_missing_extra	fp_involved,ours_equal_n,jumptarget,regdriven		dec/gm1425_00500D50.cpp
+00812390	825	43	small_missing_extra	lines-3,ours_missing,stlhint	high:std::string{callee}	dec/cln2_00812390.cpp
+0073DFF0	852	72	small_missing_extra	lines-2,ours_missing,stlhint	med:std::set<int,Less_F640_0065F640>{callee,	dec/prmb_0073DFF0.cpp
+006D42B0	898	8	small_missing_extra	ours_equal_n,stlhint	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/prmb_006D42B0.cpp
+005D00F0	937	55	small_missing_extra	lines-1,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1406_005D00F0.cpp
+00429890	1017	27	small_missing_extra	lines-3,ours_missing,stlhint	med:std::vector<cSC4MySim::cBalloonInfo>{mac	dec/prmb_00429890.cpp
+00472380	1032	56	small_missing_extra	lines-2,fp_involved,ours_missing,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1421_00472380.cpp
+0061CC00	1065	79	small_missing_extra	lines-1,ours_missing,stlhint	low:std::vector<cSC4NetworkOccupant::tAddOnP	dec/prmb_0061CC00.cpp
+007EAEB0	1135	50	small_missing_extra	ours_equal_n,regdriven		dec/prmb_007EAEB0.cpp
+00665510	1148	22	small_missing_extra	lines-4,ours_missing		dec/prmb_00665510.cpp
+00564BE0	1202	83	small_missing_extra	lines-1,ours_missing,stlhint,regdriven	low:std::vector<unsigned long>{mac}	dec/lf_00564BE0_0.cpp
+00818680	1355	80	small_missing_extra	ours_equal_n,stlhint,regdriven	high:std::string{callee}	dec/prmb_00818680.cpp
+00594A30	1479	19	small_missing_extra	lines+3,fp_involved,ours_extra,stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1211_00594A30.cpp
+00521C70	1530	9	small_missing_extra	lines+1,ours_extra,stlhint	high:std::string{callee,fake-names} | std::ha	dec/gm1380_00521C70.cpp
+006F4E90	1760	26	small_missing_extra	lines-2,ours_missing,stlhint	high:std::hash_map<int,std::locale>{callee} |	dec/prmb_006F4E90.cpp

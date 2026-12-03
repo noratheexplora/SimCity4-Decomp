@@ -1,0 +1,24 @@
+# COMDATs of src/game/std/SGLJitDeque.cpp placed at their original addresses (tools/check.py)
+S ?_M_destroy_nodes@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXPAPAUs12@@0@Z .text$006DA8D0
+S ?_M_initialize_map@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXI@Z .text$008EB800
+S ??$__destroy@U?$_Deque_iterator@Us12@@U?$_Nonconst_traits@Us12@@@_STL@@@_STL@@Us12@@@_STL@@YAXU?$_Deque_iterator@Us12@@U?$_Nonconst_traits@Us12@@@_STL@@@0@0PAUs12@@@Z .text$008EBB10
+S ??1?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@QAE@XZ .text$008EBCD0
+S ?_M_push_back_aux_v@?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXABUs12@@@Z .text$008EBD70
+S ?_M_advance@?$_Deque_iterator_base@UsInst@@@_STL@@QAEXH@Z .text$008EC1E0
+S ?_M_initialize_map@?$_Deque_base@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXI@Z .text$008EC270
+S ??$__copy_backward@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$008EC340
+S ??$__copy@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$008EC440
+S ??H?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@QBE?AU01@H@Z .text$008EC550
+S ?_M_reallocate_map@?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXI_N@Z .text$008EC5B0
+S ?_M_reallocate_map@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXI_N@Z .text$008EC5B0
+S ??$__destroy@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@UsInst@@@_STL@@YAXU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@0PAUsInst@@@Z .text$008EC6F0
+S ??$__copy_backward_aux@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABU__false_type@0@@Z .text$008EC750
+S ??$__copy_aux@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABU__false_type@0@@Z .text$008EC7D0
+S ??$copy_backward@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00@Z .text$008EC850
+S ??$copy@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00@Z .text$008EC8D0
+S ??1?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@QAE@XZ .text$008EC950
+S ?erase@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@2@U32@@Z .text$008EC9F0
+S ?_M_push_back_aux_v@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXABUsInst@@@Z .text$008ECC20
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_destroy_nodes@?$_Deque_base@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXPAPAUsInst@@0@Z

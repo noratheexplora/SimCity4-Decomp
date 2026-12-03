@@ -1,0 +1,23 @@
+va	size	last_error
+004D12A0	5305	C2050 switch expression not integral
+0078FFC0	5009	C2069 cast of 'void' term to non-'void'
+005603F0	4279	C2440 'type cast' : cannot convert from 'float ******     ' to 'float'
+0076D3D0	4166	C2100 illegal indirection
+00812DE0	3607	C2067 cast to array type is illegal
+00468410	3550	C2109 subscript requires array or pointer type
+00736BF0	3197	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0059A820	3120	C2440 'type cast' : cannot convert from 'float' to 'float *'
+006278A0	2763	C2040 'unaff_ESI' : 'int *****    ' differs in levels of indirection from 'uint'
+00720430	2721	C2109 subscript requires array or pointer type
+004C5E20	2506	C2440 'type cast' : cannot convert from 'float' to 'int *'
+006D38F0	2486	C2040 'unaff_EBP' : 'int ******     ' differs in levels of indirection from 'uint'
+00503CB0	2261	C2440 'type cast' : cannot convert from 'double' to 'int *'
+004CCF60	2239	C2040 'unaff_EBP' : 'undefined ** ' differs in levels of indirection from 'uint'
+00549A50	2113	C2440 'type cast' : cannot convert from 'int *' to 'float'
+00607F30	2108	C2143 syntax error : missing ';' before '}'
+00538860	1942	C2440 'type cast' : cannot convert from 'double' to 'int *'
+00629210	1921	C2069 cast of 'void' term to non-'void'
+006F4E90	1760	C2440 'type cast' : cannot convert from 'double' to 'int *'
+00759A80	1757	C2297 '*' : illegal, right operand has type 'uint *'
+005B6600	1594	C2297 '*' : illegal, right operand has type 'uint *'
+006C27E0	1588	C2440 'type cast' : cannot convert from 'double' to 'int *'

@@ -1,0 +1,11 @@
+va	size	file	strict	rel	mac_name	mac_addr
+006488A0	44	dec/gm106_006488A0.cpp	17	0.810	cSC4PipeOccupant::GetTint	osc
+0068FEF0	82	dec/d27_0068FD10_nm.cpp	17	0.630	cSC4BudgetSimulator::GetMonthlyPaymentForLoan	osc
+007C52F0	121	dec/d28_007C3D50_nm.cpp	17	0.183	cSC43DRender::FindViewObject	osc
+00553830	40	dec/d26_0054EA30_nm.cpp	19	0.704	std::list<cRZAutoRefCount<cISC4NeighborConnection>,cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection>>>::_M_insert_dispatch<std::_List_iterator<cRZAutoRefCount<cISC4NeighborConnection>>>	osc
+004B9DE0	60	dec/gx_004B7E00_nm.c	19	0.422	icf::cSC4MySimInputControlDispatch::QueryInterface	osc
+0067B920	104	dec/gx_0067A7D0_nm.c	21	0.288	(anonymous_namespace)::EvalTerm	0041cd1e
+004D3260	109	dec/gx_004CBC70_nm.c	21	0.288	cSC4ViewInputControlQuery::GetBuildingWealth	0020ea48
+0067BB20	116	dec/gx_0067A7D0_nm.c	21	0.273	(anonymous_namespace)::ParseExpression	0041cf0c
+0067C590	70	dec/gx_0067A7D0_nm.c	22	0.440	WriteEntry	0023b89a
+00676170	96	dec/gx_00672480_nm.c	23	0.354	nSCRes::cVersionCommand::Parse	0077613c

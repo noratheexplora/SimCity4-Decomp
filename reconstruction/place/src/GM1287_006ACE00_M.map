@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4FirePlaneDispatchSource/GM1287_006ACE00_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G325S_006ACE00@@6BB2_006ACE00@@@ .rdata$00AB0FE0
+S ??_7G325S_006ACE00@@6BB1_006ACE00@@@ .rdata$00AB0FF8
+S ??_7G325S_006ACE00@@6BI0_006ACE00@@@ .rdata$00AB1008
+R ??_7B1_006ACE00@@6B@
+R ??_7B2_006ACE00@@6B@

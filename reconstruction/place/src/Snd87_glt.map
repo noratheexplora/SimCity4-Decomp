@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/Snd87_glt.cpp placed at their original addresses (tools/check.py)
+S ??$__find@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD@_STL@@YAPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PAV10@0ABQBDABUrandom_access_iterator_tag@0@@Z .text$0087E350
+K ??$__find@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD@_STL@@YAPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PAV10@0ABQBDABUrandom_access_iterator_tag@0@@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z

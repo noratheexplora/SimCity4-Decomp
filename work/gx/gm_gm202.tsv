@@ -1,0 +1,11 @@
+va	size	file	strict	rel	mac_name	mac_addr
+006FAFF0	304	dec/gx_006FA070_nm.c	82	0.380	cSC4ResidentialSimulator::DoMonthlyStrikeCheck	0017b0ec
+0043B710	323	dec/gx_0043B100_nm.c	82	0.406	cSC4MySimPool::EnumKeysCallback	0054e524
+0086B9B0	386	dec/gx_008688A0_nm.c	82	0.353	_MIX_create	00595054
+00752520	26	dec/gx_00751BC0_nm.c	83	0.892	cSTETerrainView3D::InitWaterVertices	osc
+00568F30	151	dec/gx_00566CF0_nm.c	83	0.686	cSC4WatercraftManager::CreateAutomaton	003871f2
+0065FF60	171	dec/gx_0065F2C0_nm.c	83	0.565	cSC4VertexHtConstraintSatisfier::InsertSlopeConstraint	0014b5ac
+00619C90	179	dec/gx_00615F80_nm.c	83	0.516	cSC4EdgeConnectionStore::Read	00134dde
+007ECCE0	184	dec/gx_007E9FA0_nm.c	83	0.615	cSC4View3DWin::AssertGlobalEffectTrigger	0052266a
+0055BE90	197	dec/gx_0055AD00_nm.c	83	0.522	cSC4Vehicle::HandleNetworkOccupantRemoved	000a0edc
+004C8470	217	dec/gxr_004C7CE0_nm.c	83	0.722	cSC4ViewInputControlQuery::SetOrGetRecyclingPercent	osc

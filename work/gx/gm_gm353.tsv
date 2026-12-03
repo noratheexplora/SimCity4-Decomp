@@ -1,0 +1,20 @@
+0085F050	116	dec/d28_0085B0A0_nm.cpp	0.186	0.651	regalloc	F0036	src/game/_unsorted/GM43_00847A50_M.cpp
+00860260	116	dec/d28_0085FA60_nm.cpp	0.186	0.651	regalloc	F0036	src/game/_unsorted/GM43_00847A50_M.cpp
+008637B0	113	dec/d28_00862DC0_nm.cpp	0.190	0.643	regalloc	F0036	src/game/_unsorted/GM43_00847A50_M.cpp
+00861E70	108	dec/d28_0085FA60_nm.cpp	0.195	0.634	regalloc	F0036	src/game/_unsorted/GM43_00847A50_M.cpp
+00862690	104	dec/d28_0085FA60_nm.cpp	0.231	0.564		F0036	src/game/_unsorted/GM43_00847A50_M.cpp
+00681700	171	dec/prmb_00681700.c	0.276	0.346	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004DE7F0	180	dec/gx_004DCC70_nm.c	0.219	0.188	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0057CF40	80	dec/gx_00579C10_nm.c	0.156	0.378	regalloc		src/o1/cRZRadio/RZRadio122.cpp
+00686510	147	dec/gx_00684280_nm.c	0.118	0.277	regalloc		src/game/std/GM187_00705D10_M.cpp
+005D2D50	119	dec/vc4_005D2D50.cpp	0.262	0.524			src/game/cSC4Pedestrian/GM306_005457C0_M.cpp
+00811BB0	88	dec/prmb_00811BB0.c	0.153	0.451	regalloc		src/o1/cStmRawC/SndStreamClasses.cpp
+0063E980	68	dec/vc4_0063E980.cpp	0.111	0.407	regalloc		src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+005FD190	70	dec/vc2_005FD190.cpp	0.153	0.288	regalloc		src/game/_unsorted/GM113_00603680_M.cpp
+007D0CC0	211	dec/prmb_007D0CC0.c	0.254	0.258	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004E7290	945	dec/gx_004E3A10_nm.c	0.605	0.493			
+00448340	152	dec/gx_00448130_nm.c	0.375	0.375			src/game/_unsorted/GM312_004B3A30_M.cpp
+0060E480	143	dec/vc_0060E480.cpp	0.111	0.333	regalloc		src/game/_unsorted/GM312_004B3A30_M.cpp
+006E1F80	363	dec/vc4_006E1F80.cpp	0.359	0.359			
+00847AA0	90	dec/prmb_00847AA0.cpp	0.130	0.391	regalloc		src/game/_unsorted/GM43_00847A50_M.cpp
+00660810	166	dec/prmb_00660810.c	0.193	0.286	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp

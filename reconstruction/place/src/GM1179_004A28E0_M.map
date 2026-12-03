@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4PropManager/GM1179_004A28E0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G4AD_004A28E0@@6BG4A2_004A28E0@@@ .rdata$00A8F900
+S ??_7G4AD_004A28E0@@6BG4A1_004A28E0@@@ .rdata$00A8F918
+S ??_7G4AD_004A28E0@@6BG4A0_004A28E0@@@ .rdata$00A8F928
+R ??_7G4A1_004A28E0@@6B@
+R ??_7G4A2_004A28E0@@6B@

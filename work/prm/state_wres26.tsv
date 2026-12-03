@@ -1,0 +1,10 @@
+006B1EA0	0	IMPROVED	208	156	wrap,inplace_update,commute,inline_temp	branch:16,stack:11,float:8,other:7,pushpop:3,regcopy:2,offset:1
+0070FEF0	0	IMPROVED	210	111	ret_type,flip_cmp,swap,cond_form,swap,flip_cmp,swap,scope,swap,swap	branch:12,other:9,stack:8,const:5,regcopy:2
+00756D20	0	IMPROVED	203	126	hoist,swap,swap,init_split,inplace_update,inplace_update,swap,swap,swap,swap,switch,swap,switch,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap	other:22,stack:7,branch:5,const:3,offset:2,regcopy:2
+0065AB50	0	IMPROVED	68	32	swap,swap,swap,type_local,swap,swap	other:18,const:2,stack:2
+0063DDF0	0	IMPROVED	102	75	arg_temp,flip_cmp,swap,ret_var	branch:11,pushpop:5,other:4,const:2,stack:2,call:1,offset:1
+0070FEF0	1	IMPROVED	111	106	swap,swap	branch:12,other:9,const:5,stack:5
+00756D20	1	SAME	126	126		other:20,stack:18,branch:5,const:3,offset:2,regcopy:2,float:2
+0065AB50	1	IMPROVED	32	30	local_copy,cond_form,local_copy,swap,swap,swap,swap	other:19,const:3,branch:2,stack:2
+006B1EA0	1	IMPROVED	156	137	split_cond,early_return_join,flip_cmp,swap	stack:12,other:6,branch:5,regcopy:3,pushpop:3,offset:1
+0063DDF0	1	IMPROVED	75	66	inline_temp,flip_cmp,local_copy,swap,swap,member_reread2,local_copy,member_reread2,swap,local_copy,inplace_update,swap	branch:10,other:4,stack:3,pushpop:2,const:2,call:1,offset:1

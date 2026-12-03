@@ -1,0 +1,5 @@
+# COMDATs of src/game/cWinBMPView/GM1739_007C0120_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7B3_7C0120_007C0120@@6B@ .rdata$00ABA6C0
+S ??_7C_7C0120_007C0120@@6B@ .rdata$00ABA700
+S ??_7C_7C0120_007C0120@@6BY0_7C0120_007C0120@@@ .rdata$00ABA740
+S ??_7C_7C0120_007C0120@@6BX0_7C0120_007C0120@@@ .rdata$00ABA770

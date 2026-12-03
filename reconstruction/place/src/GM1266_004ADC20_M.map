@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4ToxicOccupant/GM1266_004ADC20_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1266I_004ADC20@@6B@ .rdata$00A8FC6C
+S ??_7cSC4ToxicOccupant_004ADC20@@6BG1266B3_004ADC20@@@ .rdata$00A8FC88
+S ??_7cSC4ToxicOccupant_004ADC20@@6BG1266B2_004ADC20@@@ .rdata$00A8FCA0
+S ??_7cSC4ToxicOccupant_004ADC20@@6BG1266B1_004ADC20@@@ .rdata$00A8FD04
+S ??_7cSC4ToxicOccupant_004ADC20@@6BG1266B0_004ADC20@@@ .rdata$00A8FD20
+S ??_7cSC4ToxicOccupant_004ADC20@@6B@ .rdata$00A8FDA8

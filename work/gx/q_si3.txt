@@ -1,0 +1,6 @@
+dec/si3_lr1_sv00_k.cpp:SI3_LR1_SV00_K.cpp
+dec/si3_ctor00_kuu.cpp:SI3_CTOR00_KUU.cpp
+dec/si3_ctor01_kuu.cpp:SI3_CTOR01_KUU.cpp
+dec/si3_flt00_kuu.cpp:SI3_FLT00_KUU.cpp
+dec/si3_flt01_kuu.cpp:SI3_FLT01_KUU.cpp
+dec/si3_flt02_kuu.cpp:SI3_FLT02_KUU.cpp

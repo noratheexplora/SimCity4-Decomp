@@ -1,0 +1,9 @@
+dec/ac_00804FD0_m.cpp:AC_00804FD0_M.cpp
+dec/ac_00805690_m.cpp:AC_00805690_M.cpp
+dec/ac_006D8940_m.cpp:AC_006D8940_M.cpp
+dec/ac_008059F0_m.cpp:AC_008059F0_M.cpp
+dec/ac_00806AD0_m.cpp:AC_00806AD0_M.cpp
+dec/ac_00803310_m.cpp:AC_00803310_M.cpp
+dec/ac_00806230_m.cpp:AC_00806230_M.cpp
+dec/ac_00829920_m.cpp:AC_00829920_M.cpp
+dec/ac_00669470_m.cpp:AC_00669470_M.cpp

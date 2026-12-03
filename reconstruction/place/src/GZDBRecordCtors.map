@@ -1,0 +1,59 @@
+# COMDATs of src/o1/cGZDBReadRecordRAM/GZDBRecordCtors.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z .text$0096E7AB
+S ?AddRef@cGZPersistDBSerialRecordBase@@W3AEIXZ .text$0096E7B3
+S ?Release@cGZPersistDBSerialRecordBase@@W3AEIXZ .text$0096E7BB
+S ?SetSize@cGZDBReadRecordRAM@@W3AE_NI@Z .text$0096E7C3
+S ?QueryInterface@cGZPersistDBSerialRecordBase@@WBM@AE_NIPAPAX@Z .text$0096E7D3
+S ?AddRef@cGZPersistDBSerialRecordBase@@WBM@AEIXZ .text$0096E7DB
+S ?Release@cGZPersistDBSerialRecordBase@@WBM@AEIXZ .text$0096E7E3
+S ?QueryInterface@cGZPersistDBSerialRecordBase@@WCM@AE_NIPAPAX@Z .text$0096E7F3
+S ?AddRef@cGZPersistDBSerialRecordBase@@WCM@AEIXZ .text$0096E7FB
+S ?Release@cGZPersistDBSerialRecordBase@@WCM@AEIXZ .text$0096E803
+S ?GetError@cGZPersistDBSerialRecordBase@@WBA@BE_NXZ .text$0096E80B
+S ?GetFieldVoid@cGZDBReadRecordPackedFile@@W3AE_NPAXI@Z .text$0096E81B
+S ?SetFieldVoid@cGZDBReadRecordPackedFile@@W3AE_NPBXI@Z .text$0096E823
+S ?GetSize@cGZDBReadRecordRAM@@W3AEIXZ .text$0096E82B
+S ?GetPosition@cGZDBReadRecordRAM@@W3AEIXZ .text$0096E833
+S ?SeekAbsolute@cGZDBReadRecordRAM@@W3AE_NI@Z .text$0096E83B
+S ?SeekRelative@cGZDBReadRecordPackedFile@@W3AE_NH@Z .text$0096E843
+S ??_EcGZDBReadRecordPackedFile@@W3AEPAXI@Z .text$0096E84B
+S ??_EcGZDBReadRecordPackedFile@@WBM@AEPAXI@Z .text$0096E853
+S ??_EcGZDBReadRecordPackedFile@@WCM@AEPAXI@Z .text$0096E85B
+S ?GetFieldVoid@cGZDBReadRecordRAM@@W3AE_NPAXI@Z .text$0096E863
+S ?SetFieldVoid@cGZDBReadRecordRAM@@W3AE_NPBXI@Z .text$0096E86B
+S ?SeekRelative@cGZDBReadRecordRAM@@W3AE_NH@Z .text$0096E873
+S ??_EcGZDBReadRecordRAM@@W3AEPAXI@Z .text$0096E87B
+S ??_EcGZDBReadRecordRAM@@WBM@AEPAXI@Z .text$0096E883
+S ??_EcGZDBReadRecordRAM@@WCM@AEPAXI@Z .text$0096E88B
+S ?GetPosition@cGZDBWriteRecordPackedFile@@W3AEIXZ .text$0096F3AD
+S ?SeekAbsolute@cGZDBWriteRecordPackedFile@@W3AE_NI@Z .text$0096F3B5
+S ?SeekRelative@cGZDBWriteRecordPackedFile@@W3AE_NH@Z .text$0096F3BD
+S ??_EcGZDBWriteRecordPackedFile@@W3AEPAXI@Z .text$0096F3C5
+S ??_EcGZDBWriteRecordPackedFile@@WBM@AEPAXI@Z .text$0096F3CD
+S ??_EcGZDBWriteRecordPackedFile@@WCM@AEPAXI@Z .text$0096F3D5
+S ?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ .text$0096F3DD
+S ?GetFieldVoid@cGZDBWriteRecordPackedFile@@W3AE_NPAXI@Z .text$0096F3E5
+S ?SetFieldVoid@cGZDBWriteRecordPackedFile@@W3AE_NPBXI@Z .text$00971981
+S ?SetSize@cGZDBWriteRecordPackedFile@@W3AE_NI@Z .text$00971989
+S ??_7cGZDBReadRecordPackedFile@@6BcRZIStreamBase@@@ .rdata$00AD7FE8
+S ??_7cGZDBReadRecordPackedFile@@6BcRZOStreamBase@@@ .rdata$00AD8048
+S ??_7cGZDBReadRecordPackedFile@@6BcGZPersistDBRecordBase@@@ .rdata$00AD80A8
+S ??_7cGZDBReadRecordPackedFile@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD80E8
+S ??_7cGZDBReadRecordRAM@@6BcRZIStreamBase@@@ .rdata$00AD81E8
+S ??_7cGZDBReadRecordRAM@@6BcRZOStreamBase@@@ .rdata$00AD8248
+S ??_7cGZDBReadRecordRAM@@6BcGZPersistDBRecordBase@@@ .rdata$00AD82A8
+S ??_7cGZDBReadRecordRAM@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD82E8
+S ??_7cGZDBWriteRecordPackedFile@@6BcRZIStreamBase@@@ .rdata$00AD8528
+S ??_7cGZDBWriteRecordPackedFile@@6BcRZOStreamBase@@@ .rdata$00AD8588
+S ??_7cGZDBWriteRecordPackedFile@@6BcGZPersistDBRecordBase@@@ .rdata$00AD85E8
+S ??_7cGZDBWriteRecordPackedFile@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD8628
+R ?GetSize@cGZDBReadRecordPackedFile@@W3AEIXZ
+R ?SetSize@cGZDBReadRecordPackedFile@@W3AE_NI@Z
+R ?GetPosition@cGZDBReadRecordPackedFile@@W3AEIXZ
+R ?SeekAbsolute@cGZDBReadRecordPackedFile@@W3AE_NI@Z
+R ??_GcGZDBReadRecordPackedFile@@UAEPAXI@Z
+R ??_GcGZDBReadRecordRAM@@UAEPAXI@Z
+R ??0?$_STLP_alloc_proxy@PAEEV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@PAE@Z
+R ??0?$_Vector_base@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ??0?$vector@EV?$allocator@E@_STL@@@_STL@@QAE@ABV?$allocator@E@1@@Z
+R ??_GcGZDBWriteRecordPackedFile@@UAEPAXI@Z

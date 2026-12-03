@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1540_006C68C0_M.cpp placed at their original addresses (tools/check.py)
+S ??$random_shuffle@U?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@0@0@Z .text$006C68C0
+K ??$random_shuffle@U?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@0@0@Z
+R ?_M_advance@?$_Deque_iterator_base@PAUOcc68@@@_STL@@QAEXH@Z
+R ??H?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@_STL@@QBE?AU01@H@Z

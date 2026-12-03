@@ -1,0 +1,156 @@
+typedef unsigned int uint; typedef unsigned unsigned char byte; typedef unsigned short ushort;
+typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_0076B500; typedef long long longlong;
+typedef unsigned int uint32_t; typedef int int32_t;
+typedef int code(...); typedef double float10_0076B500;
+int FUN_0076a4f0_0076B500(...);
+undefined4 __fastcall FUN_0076a700_0076B500(int param_1, int _edx, int param_2);
+void __fastcall FUN_0076a7e0_0076B500(int param_1);
+int FUN_0076a840_0076B500(...);
+int FUN_0076a9d0_0076B500(...);
+int FUN_0076ab30_0076B500(...);
+int __fastcall FUN_0076b500_0076B500(int *param_1);
+undefined4 __fastcall FUN_0076b540_0076B500(int param_1, int _edx, int *param_2, int *param_3);
+undefined4  FUN_0076b5d0_0076B500(undefined4 param_1, undefined4 param_2, int *param_3, undefined4 param_4);
+int FUN_0076b5f0_0076B500(...);
+undefined4 __fastcall FUN_0076b620_0076B500(int param_1);
+int __fastcall FUN_0076b640_0076B500(int param_1);
+void  FUN_0076b660_0076B500(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7);
+undefined1 __fastcall FUN_0076b6a0_0076B500(int param_1);
+undefined4 __fastcall FUN_0076b840_0076B500(undefined4 param_1, int _edx, byte param_2);
+void __fastcall FUN_0076b860_0076B500(int param_1, int _edx, char param_2);
+int FUN_0076b8b0_0076B500(...);
+void  FUN_0076b9b0_0076B500(int param_1);
+void __fastcall FUN_0076b9f0_0076B500(int *param_1);
+void __fastcall FUN_0076ba40_0076B500(int *param_1, int _edx, int *param_2, int param_3, int param_4, uint *param_5, int param_6);
+int * __fastcall FUN_0076bb10_0076B500(int *param_1, int _edx, int *param_2, int param_3, uint *param_4);
+int FUN_0076bd20_0076B500(...);
+int FUN_0076bd80_0076B500(...);
+int FUN_0076bdf0_0076B500(...);
+int FUN_0076c910_0076B500(...);
+int FUN_0076c9c0_0076B500(...);
+int FUN_0076c9f0_0076B500(...);
+int FUN_0076ca20_0076B500(...);
+undefined4 __fastcall FUN_0076cc80_0076B500(int param_1, int _edx, int *param_2);
+int  FUN_0076ccc0_0076B500(int param_1, int param_2, int param_3);
+void  FUN_0076cd70_0076B500(undefined4 *param_1, undefined4 *param_2, undefined4 *param_3);
+undefined4 *  FUN_0076ce00_0076B500(undefined4 *param_1, int param_2, undefined4 *param_3);
+int FUN_0076ceb0_0076B500(...);
+int FUN_0076cfe0_0076B500(...);
+void  FUN_0076d070_0076B500();
+int FUN_0076d080_0076B500(...);
+int FUN_0076d150_0076B500(...);
+int FUN_0076d290_0076B500(...);
+int FUN_0076d2b0_0076B500(...);
+int FUN_0076d2f0_0076B500(...);
+int FUN_0076d370_0076B500(...);
+void __fastcall FUN_0076e4b0_0076B500(int param_1, int _edx, int param_2);
+int FUN_0076e6b0_0076B500(...);
+void __fastcall FUN_0076e7b0_0076B500(int param_1);
+void __fastcall FUN_0076e8e0_0076B500(int param_1);
+void  FUN_0076e9b0_0076B500(int param_1);
+int FUN_0076e9f0_0076B500(...);
+void __fastcall FUN_0076ef40_0076B500(int param_1, int _edx, int *param_2);
+int FUN_0076efb0_0076B500(...);
+int FUN_0076f010_0076B500(...);
+int FUN_0076f0f0_0076B500(...);
+void  FUN_0076f100_0076B500();
+void  FUN_0076f110_0076B500();
+int FUN_0076f120_0076B500(...);
+void  FUN_0076f130_0076B500();
+void  FUN_0076f140_0076B500();
+int FUN_0076f150_0076B500(...);
+int FUN_0076f160_0076B500(...);
+int FUN_0076f240_0076B500(...);
+int FUN_0076f260_0076B500(...);
+int FUN_004089b0_0076B500(...);
+int FUN_00408a70_0076B500(...);
+int FUN_0040d5e0_0076B500(...);
+int FUN_0040e050_0076B500(...);
+int FUN_0040eb00_0076B500(...);
+int FUN_00424e70_0076B500(...);
+int FUN_004302a0_0076B500(...);
+int FUN_004302b0_0076B500(...);
+int FUN_0046c300_0076B500(...);
+int FUN_00473ec0_0076B500(...);
+int FUN_00524970_0076B500(...);
+int FUN_005d17c0_0076B500(...);
+int FUN_005e5620_0076B500(...);
+int FUN_00602b70_0076B500(...);
+int FUN_00602be0_0076B500(...);
+int FUN_00603580_0076B500(...);
+int FUN_006809e0_0076B500(...);
+int FUN_0068c180_0076B500(...);
+int FUN_0076a430_0076B500(...);
+int FUN_0076a530_0076B500(...);
+int FUN_0076a880_0076B500(...);
+int FUN_0076b110_0076B500(...);
+int FUN_0076b750_0076B500(...);
+int FUN_0076be70_0076B500(...);
+int FUN_0076d3d0_0076B500(...);
+int FUN_0076e420_0076B500(...);
+int FUN_0076e710_0076B500(...);
+int FUN_0076e760_0076B500(...);
+int FUN_007723f0_0076B500(...);
+int FUN_008793ec_0076B500(...);
+int FUN_0090cf54_0076B500(...);
+int FUN_0090cf63_0076B500(...);
+int FUN_0090d990_0076B500(...);
+int FUN_0090da1e_0076B500(...);
+int FUN_00913c46_0076B500(...);
+int FUN_009457c6_0076B500(...);
+int FUN_00986670_0076B500(...);
+int FUN_009afcfe_0076B500(...);
+int FUN_009afe1c_0076B500(...);
+int FUN_009afe37_0076B500(...);
+int FUN_009aff08_0076B500(...);
+int FUN_009ba988_0076B500(...);
+int FUN_009baa36_0076B500(...);
+extern undefined DAT_00ab5010_0076B500;
+extern undefined DAT_00ab5024_0076B500;
+extern undefined DAT_00ab5038_0076B500;
+extern undefined DAT_00ab504c_0076B500;
+extern undefined DAT_00b43ccc_0076B500;
+extern undefined DAT_00b43cec_0076B500;
+extern undefined PTR_FUN_00a80810_0076B500;
+extern undefined PTR_FUN_00ab4b34_0076B500;
+extern undefined PTR_FUN_00ab4b64_0076B500;
+extern undefined PTR_FUN_00ab4b98_0076B500;
+extern undefined PTR_FUN_00ab4c28_0076B500;
+extern undefined PTR_FUN_00ab4d08_0076B500;
+extern undefined PTR_FUN_00ab4fe0_0076B500;
+extern undefined PTR_FUN_00ab4ff4_0076B500;
+extern undefined PTR_FUN_00ab50ec_0076B500;
+extern undefined PTR_FUN_00ab5104_0076B500;
+extern undefined PTR_FUN_00ab5114_0076B500;
+extern undefined PTR_PTR_00a81174_0076B500;
+extern undefined PTR_PTR_00a83524_0076B500;
+
+//@@block 0076B500
+void __cdecl G1326_Del_76B500_0076B500(void *p);
+struct G1326Q_76B500_0076B500 { virtual void v0_0076B500(); virtual void v1_0076B500(); virtual void Rel(); };
+struct G1326RP_76B500_0076B500 { G1326Q_76B500_0076B500 *p; __forceinline ~G1326RP_76B500_0076B500() { if (p) p->Rel(); } };
+struct G1326RC_76B500_0076B500 {
+    virtual void v0_0076B500(); virtual void v1_0076B500(); virtual void v2_0076B500(); virtual void v3(); virtual void v4(); virtual void v5_0076B500();
+    virtual void V18_0076B500();
+    G1326RP_76B500_0076B500 r4;
+    int f8;
+    unsigned cnt;
+    ~G1326RC_76B500_0076B500() {}
+    int Release();
+};
+#pragma code_seg(".text$0076B500")
+int G1326RC_76B500_0076B500::Release()
+{
+    if (cnt > 1) return --cnt;
+    V18_0076B500();
+    this->G1326RC_76B500_0076B500::~G1326RC_76B500_0076B500();
+    G1326_Del_76B500_0076B500(this);
+    return 0;
+}
+#pragma code_seg()
+
+
+
+
+

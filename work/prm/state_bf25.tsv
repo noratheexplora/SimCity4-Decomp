@@ -1,0 +1,7 @@
+004CAF80	0	SAME	2000	2000		order:1
+007B51D0	0	IMPROVED	12000	4000	arg_temp,scope,wrap,local_size,block_temp	order:1
+006CD770	0	IMPROVED	50004	14004	scope,hoist,invert_if,switch,swap	order:1
+0059E8D0	0	IMPROVED	66000	8004	local_copy,local_copy,local_copy	order:1
+007B51D0	1	SAME	4000	4000		order:1
+006CD770	1	IMPROVED	14004	12004	swap	order:1
+0059E8D0	1	SAME	8004	8004		stack:2

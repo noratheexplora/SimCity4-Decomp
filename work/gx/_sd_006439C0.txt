@@ -1,0 +1,75 @@
+--- 006439C0 full-line diff
+== strict: size 440
+@@ 006439D4
+  fld    dword ptr [eax + 4]
++ fsub   dword ptr [esp + 0x64]
+@@ 006439D9
+  mov    edx, dword ptr [eax + 8]
+- mov    eax, dword ptr [esp + 0x60]
+- fld    dword ptr [eax + 4]
+@@ 006439E8
+  mov    dword ptr [esp + 0x20], ecx
+- fxch   st(1)
+- mov    dword ptr [esp + 0x38], ecx
++ mov    ecx, dword ptr [esp + 0x60]
++ fstp   dword ptr [esp + 0x24]
++ mov    dword ptr [esp + 0x28], edx
++ mov    edx, dword ptr [ecx]
++ fld    dword ptr [ecx + 4]
+@@ 006439F7
+  fsub   dword ptr [esp + 0x64]
+- mov    ecx, dword ptr [eax]
+- mov    dword ptr [esp + 0x2c], ecx
+- mov    dword ptr [esp + 0x28], edx
+- fstp   dword ptr [esp + 0x24]
++ mov    dword ptr [esp + 0x2c], edx
++ mov    edx, dword ptr [eax + 8]
++ mov    eax, dword ptr [eax]
++ fstp   dword ptr [esp + 0x30]
++ mov    dword ptr [esp + 0x38], eax
++ mov    eax, dword ptr [esp + 0x58]
++ fild   dword ptr [eax + 0xc]
+@@ 00643A10
+  mov    dword ptr [esp + 0x40], edx
+- mov    edx, dword ptr [eax + 8]
+- fsub   dword ptr [esp + 0x64]
+- mov    eax, dword ptr [esp + 0x58]
++ mov    edx, dword ptr [ecx + 8]
+@@ 00643A24
+  mov    dword ptr [esp + 0x34], edx
+- mov    dword ptr [esp + 0x44], ecx
+- mov    ecx, dword ptr [eax + 0xc]
+- fstp   dword ptr [esp + 0x30]
++ mov    edx, dword ptr [ecx]
++ fstp   dword ptr [esp + 0x3c]
+@@ 00643A38
+  fld    dword ptr [esp + 0x2c]
+- mov    dword ptr [esp + 0x4c], edx
++ mov    ecx, dword ptr [ecx + 8]
+@@ 00643A42
+  fld    dword ptr [esp + 0x20]
++ mov    dword ptr [esp + 0x44], edx
+@@ 00643A4C
+  fucompp 
+- mov    dword ptr [esp + 0x3c], ecx
++ mov    dword ptr [esp + 0x4c], ecx
+@@ 00643B73
+  mov    ecx, esi
+- call   dword ptr [eax + 0x7c]
++ call   dword ptr [eax + 0x60]
+@@ 00643BA0
+  mov    ecx, esi
+- call   dword ptr [eax + 0x7c]
++ call   dword ptr [eax + 0x60]
+@@ 00643BCD
+  mov    ecx, esi
+- call   dword ptr [eax + 0x7c]
++ call   dword ptr [eax + 0x60]
+@@ 00643BFA
+  mov    ecx, esi
+- call   dword ptr [eax + 0x7c]
++ call   dword ptr [eax + 0x60]
+== loose (stack offsets masked): size 440, distance 35
+hint: vtable slot: 4 call(s) where the original uses offset +28 bytes (+7 slots) from yours, e.g. `call   dword ptr [eax + 0x7c]` vs yours `call   dword ptr [eax + 0x60]`: the dummy-virtual struct before that method is short
+hint: stack slot: 1 line(s) -12 bytes from yours, e.g. `fstp   dword ptr [esp + 0x24]` vs yours `fstp   dword ptr [esp + 0x30]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: stack slot: 1 line(s) -16 bytes from yours, e.g. `mov    dword ptr [esp + 0x3c], ecx` vs yours `mov    dword ptr [esp + 0x4c], ecx`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)

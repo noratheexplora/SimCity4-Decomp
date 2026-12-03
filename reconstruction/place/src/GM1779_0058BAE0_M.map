@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM1779_0058BAE0_M.cpp placed at their original addresses (tools/check.py)
+S ??$_M_range_insert@PAUE16@@@?$vector@UE16@@V?$allocator@UE16@@@_STL@@@_STL@@QAEXPAUE16@@00ABUforward_iterator_tag@1@@Z .text$0058BAE0
+K ??$_M_range_insert@PAUE16@@@?$vector@UE16@@V?$allocator@UE16@@@_STL@@@_STL@@QAEXPAUE16@@00ABUforward_iterator_tag@1@@Z
+R ??$__copy_backward@PAUE16@@PAU1@H@_STL@@YAPAUE16@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUE16@@PAU1@H@_STL@@YAPAUE16@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUE16@@PAU1@@_STL@@YAPAUE16@@PAU1@00ABU__false_type@0@@Z
+R ?_M_clear@?$vector@UE16@@V?$allocator@UE16@@@_STL@@@_STL@@IAEXXZ

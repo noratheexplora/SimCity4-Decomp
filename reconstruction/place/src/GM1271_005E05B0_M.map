@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4LotBaseTextureOccupant/GM1271_005E05B0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1271_I5E0@@6B@ .rdata$00AA2CA4
+S ??_7G1271_L5E0@@6BG1271_D5E0@@@ .rdata$00AA2CFC
+S ??_7G1271_L5E0@@6BG1271_C5E0@@@ .rdata$00AA2D10
+S ??_7G1271_L5E0@@6BG1271_B5E0@@@ .rdata$00AA2D74
+S ??_7G1271_L5E0@@6BG1271_A5E0@@@ .rdata$00AA2D90
+S ??_7G1271_L5E0@@6B@ .rdata$00AA2E18

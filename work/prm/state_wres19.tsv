@@ -1,0 +1,6 @@
+00453240	0	IMPROVED	489	392	local_size,flip_cmp,local_size,local_size,pad,pad	branch:21,stack:13,other:8,const:7,call:4,pushpop:2
+006ECC50	0	IMPROVED	157	136	split_var,swap,swap,swap,swap,swap,swap,swap,local_copy,local_copy,swap,swap,scope	branch:6,stack:4,offset:3,other:3,const:1
+00451260	0	IMPROVED	350	273	swap,neg_else	other:21,stack:12,branch:9,regcopy:5,const:3
+006ECC50	1	IMPROVED	136	130	swap,early_return_join,block_temp,swap,swap	stack:5,other:1
+00451260	1	IMPROVED	273	272	flip_cmp,flip_cmp,neg_else_cont,neg_else,undead	other:21,stack:12,branch:10,regcopy:4,const:3,offset:1
+00453240	1	IMPROVED	392	382	pad,ternary,flip_cmp,local_size,flip_cmp,swap	branch:23,stack:13,other:12,const:7,pushpop:4,call:4,regcopy:1

@@ -1,0 +1,10 @@
+_null_method 00A38380
+_write_scan_header 00A38860
+_start_pass_downsample 00A38380
+_start_pass_dcolor 00A38380
+_finish_pass_1_quant 00A38380
+_finish_pass2 00A38380
+_start_pass_2_quant 00A4D9B0
+_emit_dac 00A38380
+_jpeg_mem_init 00A50370
+_jpeg_abort 00A37280

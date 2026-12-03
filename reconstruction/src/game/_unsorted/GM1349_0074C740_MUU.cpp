@@ -1,0 +1,52 @@
+//@@block 0074C740
+void __cdecl Free_74C740_0074C740_0074C740(void *p);
+struct B1_74C740_0074C740_0074C740 { virtual void a0_0074C740_0074C740(); };
+struct B2_74C740_0074C740_0074C740 { virtual void b0_0074C740_0074C740(); };
+struct B3_74C740_0074C740_0074C740 { virtual void c0_0074C740_0074C740(); };
+struct VecP_74C740_0074C740_0074C740 { void *p; void *e; void *c; ~VecP_74C740_0074C740_0074C740() { if (p) Free_74C740_0074C740_0074C740(p); } };
+struct M190_74C740_0074C740_0074C740 { char d[0x20]; ~M190_74C740_0074C740_0074C740(); };
+struct M1B0_74C740_0074C740_0074C740 { char d[0x24]; ~M1B0_74C740_0074C740_0074C740(); };
+struct Hdr_74C740_0074C740_0074C740 { int color; Hdr_74C740_0074C740_0074C740 *par; Hdr_74C740_0074C740_0074C740 *left; Hdr_74C740_0074C740_0074C740 *right; };
+struct Map_74C740_0074C740_0074C740 {
+    Hdr_74C740_0074C740_0074C740 *h;
+    int cnt;
+    void Erase_743990_0074C740_0074C740(Hdr_74C740_0074C740_0074C740 *n);
+    ~Map_74C740_0074C740_0074C740()
+    {
+        if (cnt != 0) {
+            Erase_743990_0074C740_0074C740(h->par);
+            h->left = h;
+            h->par = 0;
+            h->right = h;
+            cnt = 0;
+        }
+        if (h) Free_74C740_0074C740_0074C740(h);
+    }
+};
+struct Ter_74C740_0074C740_0074C740 : B1_74C740_0074C740_0074C740, B2_74C740_0074C740_0074C740, B3_74C740_0074C740_0074C740 {
+    bool init;
+    char pad0[0x10c - 0xd];
+    VecP_74C740_0074C740_0074C740 v10c;
+    VecP_74C740_0074C740_0074C740 v118;
+    VecP_74C740_0074C740_0074C740 v124;
+    char pad1[0x190 - 0x130];
+    M190_74C740_0074C740_0074C740 m190;
+    M1B0_74C740_0074C740_0074C740 m1b0;
+    Map_74C740_0074C740_0074C740 m1d4;
+    void Shutdown_7435C0_0074C740_0074C740();
+    ~Ter_74C740_0074C740_0074C740();
+};
+#pragma code_seg(".text$0074C740")
+Ter_74C740_0074C740_0074C740::~Ter_74C740_0074C740_0074C740()
+{
+    if (init) Shutdown_7435C0_0074C740_0074C740();
+}
+#pragma code_seg()
+
+
+
+
+
+
+
+

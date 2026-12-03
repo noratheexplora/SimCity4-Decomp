@@ -1,0 +1,8 @@
+# COMDATs of src/o1/std/HtmlParserView4.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_fill_n@PAUsTag16@@IU1@@_STL@@YAPAUsTag16@@PAU1@IABU1@ABU__false_type@0@@Z .text$008FDEA2
+K ??$__uninitialized_fill_n@PAUsTag16@@IU1@@_STL@@YAPAUsTag16@@PAU1@IABU1@ABU__false_type@0@@Z
+S ??$__copy@PAUsTag16@@PAU1@H@_STL@@YAPAUsTag16@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$008FE833
+S ?erase@?$vector@UsTag16@@V?$allocator@UsTag16@@@_STL@@@_STL@@QAEPAUsTag16@@PAU3@0@Z .text$008FF040
+S ??$__copy_ptrs@PAUsTag16@@PAU1@@_STL@@YAPAUsTag16@@PAU1@00ABU__false_type@0@@Z .text$00920E61
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$_Construct@UsTag16@@U1@@_STL@@YAXPAUsTag16@@ABU1@@Z

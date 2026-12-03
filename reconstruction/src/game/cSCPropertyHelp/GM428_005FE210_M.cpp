@@ -1,0 +1,32 @@
+#define D1(n) virtual void n();
+#define D2(n) D1(n##x) D1(n##y)
+#define D4(n) D2(n##x) D2(n##y)
+#define D8(n) D4(n##x) D4(n##y)
+#define D16(n) D8(n##x) D8(n##y)
+#define D32(n) D16(n##x) D16(n##y)
+struct Obj_005FE210 { D8(a) D2(b) D1(c) virtual void X(int); };
+struct Sub_005FE210 { virtual void f(); char pad[16]; void Ctor(); };
+struct Node_005FE210 { virtual void v0(); Sub_005FE210 s; int val; virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual Obj_005FE210 *Get(); };
+struct Blk_005FE210 { int a, b; Node_005FE210 *freelist; int count; };
+struct Pool_005FE210 { int a; Blk_005FE210 *blk; Node_005FE210 *Alloc(); };
+extern Pool_005FE210 g;
+struct A_005FE210 { D8(a) D1(b) virtual Node_005FE210 *Find(int); D4(c) D1(d) virtual void Add(Node_005FE210 *, int); };
+#pragma code_seg(".text$005FE210")
+void F005FE210(A_005FE210 *a, int key, int val)
+{
+    Node_005FE210 *n = a->Find(key);
+    if (!n) {
+        n = g.blk->freelist;
+        if (!n) n = g.Alloc();
+        g.blk->freelist = *(Node_005FE210 **)n;
+        g.blk->count++;
+        *(unsigned *)n = 0xaa6c54;
+        n->s.Ctor();
+        *(unsigned *)n = 0xaa6988;
+        *(unsigned *)&n->s = 0xaa6788;
+        n->val = key;
+        a->Add(n, 0);
+    }
+    n->Get()->X(val);
+}
+#pragma code_seg()

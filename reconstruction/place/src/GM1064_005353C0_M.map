@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4Helicopter/GM1064_005353C0_M.cpp placed at their original addresses (tools/check.py)
+S __real@3e99999a .rdata$00A97D74
+S __real@42c80000 .rdata$00A98E8C
+L __real@42c80000
+S __real@c3160000 .rdata$00A98F6C
+R __real@3dcccccd
+R __real@3f000000

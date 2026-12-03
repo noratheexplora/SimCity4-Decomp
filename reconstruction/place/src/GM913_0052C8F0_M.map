@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4CitySituationManager/GM913_0052C8F0_M.cpp placed at their original addresses (tools/check.py)
+S __real@3f800000 .rdata$00A97C30
+L __real@3f800000
+R __real@3a83126f

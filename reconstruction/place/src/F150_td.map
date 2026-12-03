@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cHTMLDocument/F150_td.cpp placed at their original addresses (tools/check.py)
+S ??_C@_02PPBOCKIA@TD?$AA@ .rdata$00ACDC80
+S ??_C@_07OJPKKJII@ParseTD?$AA@ .rdata$00ACE028
+S ??_C@_06KIHNPIEN@NOWRAP?$AA@ .rdata$00ACE030
+S ??_C@_07BCPALAF@BGCOLOR?$AA@ .rdata$00ACE038
+S ??_C@_08MNBINDCD@BASELINE?$AA@ .rdata$00ACE040
+S ??_C@_06IGKCHOPE@VALIGN?$AA@ .rdata$00ACE04C
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_05OKAJNMKE@ALIGN?$AA@
+R ??_C@_05ENDGNACA@WIDTH?$AA@
+R ??_C@_06PIOEPGCD@BOTTOM?$AA@
+R ??_C@_06CCJDJBJL@MIDDLE?$AA@
+R ??_C@_03FLKJCPLP@TOP?$AA@

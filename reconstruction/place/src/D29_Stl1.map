@@ -1,0 +1,8 @@
+# COMDATs of src/o1/std/D29_Stl1.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@U?$S@$08@@U?$A@U?$S@$08@@$00@@@_STL@@IAEXPAU?$S@$08@@ABU3@ABU__false_type@2@I_N@Z .text$00897F04
+K ?_M_insert_overflow@?$vector@U?$S@$08@@U?$A@U?$S@$08@@$00@@@_STL@@IAEXPAU?$S@$08@@ABU3@ABU__false_type@2@I_N@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?allocate@?$allocator@U?$S@$08@@@_STL@@QAEPAU?$S@$08@@IPBX@Z
+R ??$_Construct@U?$S@$08@@U1@@_STL@@YAXPAU?$S@$08@@ABU1@@Z
+R ??$__uninitialized_fill_n@PAU?$S@$08@@IU1@@_STL@@YAPAU?$S@$08@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAU?$S@$08@@PAU1@@_STL@@YAPAU?$S@$08@@PAU1@00ABU__false_type@0@@Z

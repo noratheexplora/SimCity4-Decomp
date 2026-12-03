@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PoliceSimulator/GM139_006E0AC0_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB2324
+L __real@4b400000
+R __real@4f800000

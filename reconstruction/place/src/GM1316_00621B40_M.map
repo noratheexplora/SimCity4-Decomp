@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1316_00621B40_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UE1316_00621B40@@U?$A1316_00621B40@UE1316_00621B40@@@@@_STL@@IAEXPAUE1316_00621B40@@ABU3@ABU__false_type@2@I_N@Z .text$00621B40
+K ?_M_insert_overflow@?$vector@UE1316_00621B40@@U?$A1316_00621B40@UE1316_00621B40@@@@@_STL@@IAEXPAUE1316_00621B40@@ABU3@ABU__false_type@2@I_N@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_fill_n@PAUE1316_00621B40@@IU1@@_STL@@YAPAUE1316_00621B40@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUE1316_00621B40@@PAU1@@_STL@@YAPAUE1316_00621B40@@PAU1@00ABU__false_type@0@@Z

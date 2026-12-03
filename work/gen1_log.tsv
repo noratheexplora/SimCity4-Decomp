@@ -1,0 +1,59 @@
+va	size	status	file	note
+00A053A0	96	match	dec/gen1_jp2_m.cpp	stricmp; do-while form matches (for(;;) variant mis-aligns loop)
+00A057A0	112	match	dec/gen1_jp2_m.cpp	JP2_open-style GINSTANCE alloc; set *out before ok=true (statement order picks regs)
+00A05C90	96	match	dec/gen1_jp2_m.cpp	JP2_is; ggetm(buf,4)==0xff4fff51 -> 100
+00A05EC0	48	match	dec/gen1_jp2_m.cpp	JP2_read wrapper; int return
+00A05E30	144	match	dec/gen1_jp2_m.cpp	JP2_close; free returns bool, function returns int
+00A05AC0	432	near	dec/gen1_jp2.cpp	JP2_about: all 14 bitfields must be assigned explicitly (reproduces mov dl,0xff;or;and;or). Residual: base reg ebp vs ebx and SearchPathA state handling
+00A05EF0	96	match	dec/gen1_gif_m.cpp	giflib hash insert (while loop form)
+00A05F50	80	match	dec/gen1_gif_m.cpp	giflib hash lookup
+00A05FA0	272	near	dec/gen1_gif.cpp	EGifOpenFileHandle (cdecl): residual reg h=ebp vs esi, return-0 tail merging differs
+00A060B0	112	match	dec/gen1_gif_m.cpp	EGifPutNetscapeBlock
+00A06540	112	match	dec/gen1_gif_m.cpp	EGifPutExtension
+00A065B0	64	match	dec/gen1_gif_m.cpp	EGifPutGraphicsControlExtension (packed 4-byte struct)
+00A06660	48	match	dec/gen1_gif_m.cpp	EGifPutWord (two byte stores)
+00A065F0	112	match	dec/gen1_gif_m.cpp	EGifCloseFile
+00A06120	384	near	dec/gen1_gif.cpp	EGifPutScreenDesc: residual epilogue duplication / (res-1)*16 lea form
+00A06A60	128	match	dec/gen1_gif_m.cpp	EGifBufferedOutput (Buf[++Buf[0]], write len Buf[0]+1)
+00A06950	272	match	dec/gen1_gif_m.cpp	EGifCompressOutput (>=8, code<=0xfff)
+00A067B0	416	match	dec/gen1_gif_m.cpp	EGifCompressLine; crnt=(crnt==0x1001)?line[i++]:crnt gives right block layout
+00A064B0	144	near	dec/gen1_gif.cpp	EGifPutLine: epilogue placement differs (fail block inline in original)
+00A066F0	192	match	dec/gen1_gif_m.cpp	EGifSetupCompress
+00A06AE0	176	match	dec/gen1_gif_m.cpp	GIF_wopen (4 stdarg stdcall)
+00A06FB0	48	match	dec/gen1_gif_m.cpp	GIF_wclose
+00A07580	48	match	dec/gen1_gif_m.cpp	DGifGetWord
+00A07280	96	match	dec/gen1_gif_m.cpp	DGifGetRecordType (switch)
+00A074D0	96	match	dec/gen1_gif_m.cpp	DGifGetExtensionNext (n > 0 form)
+00A07490	64	match	dec/gen1_gif_m.cpp	DGifGetExtension
+00A075B0	96	match	dec/gen1_gif_m.cpp	DGifGetCodeNext
+00A07610	160	match	dec/gen1_gif_m.cpp	DGifSetupDecompress (Prefix loop i<4095)
+00A07A80	64	match	dec/gen1_gif_m.cpp	DGifGetPrefixChar
+00A07B70	112	match	dec/gen1_gif_m.cpp	DGifBufferedInput
+00A07AC0	176	match	dec/gen1_gif_m.cpp	DGifDecompressInput
+00A07CD0	96	match	dec/gen1_gif_m.cpp	GIFSkipImage (64-bit tell/seek)
+00A07180	256	match	dec/gen1_gif_m.cpp	DGifGetScreenDesc (|| on first two words)
+00A072E0	320	match	dec/gen1_gif_m.cpp	DGifGetImageDesc
+00A0CC20	48	match	dec/gen1_misc_m.cpp	count run of ones in mask
+00A0CD40	80	match	dec/gen1_misc_m.cpp	BMP_is
+00A0CD90	112	match	dec/gen1_misc_m.cpp	BMP_open
+00A09D10	112	match	dec/gen1_misc_m.cpp	TGA_open
+00A10240	112	match	dec/gen1_misc_m.cpp	JPG_open (JPEG sig)
+00A0DD00	96	match	dec/gen1_misc_m.cpp	PNG_wopen
+00A0EAB0	96	match	dec/gen1_misc_m.cpp	JPG_wopen
+00A101D0	112	match	dec/gen1_misc_m.cpp	JPG_is
+00A0F6F0	48	near	dec/gen1_misc.cpp	greyscale test: 48 bytes but schedule/regs differ (ebp end ptr in original)
+00A0B1D0	160	near	dec/gen1_misc.cpp	run-length scan, unrolled x5 in original; plain loop not unrolled the same
+00A0FD30	112	near	dec/gen1_misc.cpp	RGBA->inverted; register alloc differs
+00A0E490	96	near	dec/gen1_misc.cpp	PNG_is: tail return-0 sharing differs (96 B reached with r variable, not byte equal)
+00A10AC0	112	match	dec/gen1_misc_m.cpp	SHP_is
+00A0CC50	240	match	dec/gen1_misc_m.cpp	BMP_about (GABOUT, all bitfields assigned)
+00A09AC0	288	match	dec/gen1_misc_m.cpp	TGA_about
+00A0E3A0	240	match	dec/gen1_misc_m.cpp	PNG_about
+00A08050	272	match	dec/gen1_misc_m.cpp	GIF_about (statement order g,f,d,m,t)
+00A10970	336	match	dec/gen1_misc_m.cpp	SC4RH_Shape_about
+00A0EF50	352	near	dec/gen1_misc.cpp	JPG(ijl)_about: bitfield clear tail differs (and dl,0 vs xor/and 1)
+00A59B20	64	match	dec/gen1_ref_m.cpp	REF_is, Generals refdecode.cpp unmodified
+00A59B60	576	match	dec/gen1_ref_m.cpp	REF_decode, Generals refdecode.cpp unmodified
+00A59DA0	64	match	dec/gen1_ref_m.cpp	matchlen, Generals refencode.cpp unmodified
+00A59DE0	1440	match	dec/gen1_ref_m.cpp	refcompress, Generals refencode.cpp (galloc/gfree are stdcall app functions 90CD3D/90CD4A)
+00A5A380	128	match	dec/gen1_ref_m.cpp	REF_encode, Generals refencode.cpp unmodified

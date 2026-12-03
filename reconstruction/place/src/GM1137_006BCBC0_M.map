@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4LandfillZone/GM1137_006BCBC0_M.cpp placed at their original addresses (tools/check.py)
+S __real@3e800000 .rdata$00AB15CC
+L __real@3e800000

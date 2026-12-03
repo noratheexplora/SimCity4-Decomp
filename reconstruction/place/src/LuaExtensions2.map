@@ -1,0 +1,9 @@
+# COMDATs of src/game/cTablePropertyReader/LuaExtensions2.cpp placed at their original addresses (tools/check.py)
+S __real@0000000000000000 .rdata$00A80990
+S __real@427ea5b7 .rdata$00A80AA4
+S __real@4f800000 .rdata$00A80AA8
+S __real@3ff0000000000000 .rdata$00A80AB0
+S __real@4059000000000000 .rdata$00A80AC0
+S __real@4000000000000000 .rdata$00A80AC8
+S __real@bff0000000000000 .rdata$00A80AD0
+R ?AsPPVoid@?$cRZAutoRefCount@VcSC4RewardAdvisorI@@@@QAEPAPAXXZ

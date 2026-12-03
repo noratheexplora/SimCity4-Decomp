@@ -1,0 +1,7 @@
+# COMDATs of src/o1/cHitMan/Class3BC9_124.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08OGAFAFIF@?$CFs?5?$CFld?5?$CI?$AA@ .rdata$00AD2B34
+S ??_C@_02BMJICGCB@rt?$AA@ .rdata$00AD2B40
+N ?Copy@cRZString@@UAEXABVcIGZString@@@Z ?Copy@cRZString@@UAEXABVcIGZString@@@Z$F
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

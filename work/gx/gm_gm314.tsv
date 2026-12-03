@@ -1,0 +1,20 @@
+0063C470	82	dec/d27_006384E0_nm.cpp	0.138	0.379	regalloc		src/game/cDevState/DX7DevState2.cpp
+00818D20	115	dec/prmb_00818D20.cpp	0.143	0.265	regalloc		src/game/cDevState/DX7DevState2.cpp
+00574970	111	dec/gx_005744A0_nm.c	0.161	0.452	regalloc		src/game/cDevState/DX7DevState2.cpp
+004DE600	34	dec/vc_004DE600.cpp	0.294	0.765			src/game/cDevState/DX7DevState2.cpp
+0059DCF0	139	dec/gm301_0059D9B0.cpp	0.146	0.537	regalloc	F0083	src/game/std/GM7_40E960_M.cpp
+0059DF50	139	dec/gm301_0059D9B0.cpp	0.146	0.537	regalloc	F0083	src/game/_unsorted/GM36_0041BE50_M.cpp
+0059E260	139	dec/gm301_0059D9B0.cpp	0.146	0.537	regalloc	F0083	src/game/cSC4DispatchVehicleView/GM35_E_M.cpp
+0059EB50	139	dec/gm301_0059D9B0.cpp	0.146	0.537	regalloc	F0083	src/game/_unsorted/GM37_006225D0_M.cpp
+007A7930	51	dec/gm108_007A7930.cpp	0.188	0.312	regalloc	F0088	src/game/cSC4LotConfiguration/GM8_004777B0_M.cpp
+00776BF0	51	dec/gx_00772A70_nm.c	0.312	0.526		F0088	src/game/cSC4LotConfiguration/GM8_004777B0_M.cpp
+007B23A0	51	dec/gx_007AFAA0_nm.c	0.312	0.526		F0088	src/game/cSC4ToolTipManager/CLN_02_M.cpp
+0082B850	51	dec/gx_008271C0_nm.c	0.312	0.526		F0088	src/game/cSC4LotConfiguration/GM8_004777B0_M.cpp
+005E2F40	124	dec/prmb_005E2F40.c	0.238	0.333	regalloc	F0106	src/game/cSC4WinCatalogView/F152_g79af.cpp
+004ADC20	105	dec/prmb_004ADC20.c	0.255	0.373	regalloc	F0106	src/game/cSC4WinCatalogView/F152_g79af.cpp
+005D6440	115	dec/prmb_005D6440.c	0.298	0.368	regalloc	F0106	src/game/cSC4WinCatalogView/F152_g79af.cpp
+0064A270	111	dec/gx_006484B0_nm.c	0.464	0.357	regalloc	F0106	src/o1/cRZSystemService/RZSystemService2.cpp
+00524360	71	dec/prmb_00524360.c	0.297	0.471	regalloc	F0113	src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+005244C0	71	dec/prmb_005244C0.c	0.297	0.471	regalloc	F0113	src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+00533BA0	71	dec/prmb_00533BA0.c	0.297	0.471	regalloc	F0113	src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp
+0053CBB0	71	dec/prmb_0053CBB0.c	0.297	0.471	regalloc	F0113	src/game/cSC4AnimationCoordinator/VPC_LINE1K_M.cpp

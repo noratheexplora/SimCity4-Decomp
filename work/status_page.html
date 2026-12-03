@@ -1,0 +1,221 @@
+<title>SC4 Decomp Progress</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; headline numbers, three region bars, what is left, equivalence, tokens. */
+:root{
+  --bg:#f1f3ef; --surface:#fafbf8; --ink:#1c2521; --muted:#5b6761; --rule:#d3d8d0; --accent:#2c6a58;
+  --t-covered:#2c6a58; --t-match:#63a88f; --t-near:#c98a2a; --t-draft:#e2b65f; --t-rough:#efd9a6;
+  --t-scaffold:#c7b8b2; --t-skip:#b6c0ba;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#141a17; --surface:#1b231f; --ink:#e2e8e4; --muted:#98a59f; --rule:#2e3833; --accent:#7cc4a8;
+  --t-covered:#4f9c83; --t-match:#86c9b0; --t-near:#d39a3e; --t-draft:#b38c47; --t-rough:#6c5d3e; --t-scaffold:#5c4f4b; --t-skip:#46524c;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#141a17; --surface:#1b231f; --ink:#e2e8e4; --muted:#98a59f; --rule:#2e3833; --accent:#7cc4a8;
+  --t-covered:#4f9c83; --t-match:#86c9b0; --t-near:#d39a3e; --t-draft:#b38c47; --t-rough:#6c5d3e; --t-scaffold:#5c4f4b; --t-skip:#46524c;}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1000px;margin:0 auto;padding-block:36px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:34px;font-weight:600} h2{font-size:24px;font-weight:600} h3{font-size:18px;font-weight:600}
+p{margin:0;max-width:70ch}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .mono{font-family:var(--f-mono)}
+header,section{display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--surface);padding:16px 18px;display:grid;gap:4px;align-content:start;min-width:0}
+.kpi b{font:600 30px var(--f-display);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.regions{display:grid;gap:28px}
+.region{display:grid;gap:10px;min-width:0}
+.rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rh .mono{font-size:12px}
+.rh2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rh2 .big{font:600 26px var(--f-display);font-variant-numeric:tabular-nums}
+.rh2 span{color:var(--muted);font-size:13px}
+.bar{display:flex;height:30px;border:1px solid var(--rule);overflow:hidden;background:var(--surface)}
+.bar i{display:block;height:100%}
+.t-covered{background:var(--t-covered)} .t-match{background:var(--t-match)} .t-near{background:var(--t-near)}
+.t-draft{background:var(--t-draft)} .t-rough{background:var(--t-rough)} .t-scaffold{background:var(--t-scaffold)} .t-skip{background:var(--t-skip)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:11px;height:11px;margin-right:8px;border:1px solid var(--rule);vertical-align:-1px}
+.legend .sw{margin-right:0}
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:11px}
+tr:last-child td{border-bottom:0}
+tr.total td{font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:74ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.grid2>*{min-width:0}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">SimCity 4 matching decompilation &middot; status at 28 Nov 2026, 12:55</div>
+  <h1>SC4 Decomp Progress</h1>
+  <p class="muted">Byte-identical rebuild of <span class="mono">SimCity 4.exe</span> 1.1.641 from C++ built with cl 7.1. Every integration is confirmed with <span class="mono">cmp</span> against the original executable. Grades come from <span class="mono">tools/fndb.py</span>, which compiles every attempt in <span class="mono">dec/</span> and keeps each function's best.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>36.60%</b><span>of game code integrated or exact (1,600.1 of 4,371.7 KB)</span></div>
+  <div class="kpi"><b>585.7 KB</b><span>more game code to integrate to reach the 50% goal</span></div>
+  <div class="kpi"><b>65.08%</b><span>of game code near or better (near, exact or integrated)</span></div>
+  <div class="kpi"><b>349M</b><span>worker tokens used so far (final context per run, all models)</span></div>
+</div>
+
+<section>
+  <h2>Code by tier</h2>
+  <p>Each bar is one part of the executable, scaled to its own size. Hover a segment for its size.</p>
+  <div class="legend">
+    <span><i class="sw t-covered"></i>Integrated</span><span><i class="sw t-match"></i>Exact, not yet integrated</span>
+    <span><i class="sw t-near"></i>Near</span><span><i class="sw t-draft"></i>Draft</span><span><i class="sw t-rough"></i>Rough</span>
+    <span><i class="sw t-scaffold"></i>No attempt</span><span><i class="sw t-skip"></i>Set aside</span>
+  </div>
+  <div class="regions">
+<article class="region">
+  <div class="rh"><h3>Game code</h3><span class="mono muted">0x407000–0x870000, cl 7.1 /O2</span></div>
+  <div class="rh2"><b class="big">36.60%</b><span>integrated or exact &middot; 1,600.1 of 4,371.7 KB</span></div>
+  <div class="bar" role="img" aria-label="Game code tiers"><i class="t-covered" style="width:36.316%" title="Integrated: 1,587.6 KB (36.32%)"></i><i class="t-match" style="width:0.286%" title="Exact match, not yet integrated: 12.5 KB (0.29%)"></i><i class="t-near" style="width:28.481%" title="Near: 1,245.1 KB (28.48%)"></i><i class="t-draft" style="width:25.095%" title="Draft: 1,097.1 KB (25.09%)"></i><i class="t-rough" style="width:8.959%" title="Rough: 391.7 KB (8.96%)"></i><i class="t-scaffold" style="width:0.863%" title="No attempt: 37.7 KB (0.86%)"></i></div>
+  <div class="tw"><table><thead><tr><th>Tier</th><th class="n">Functions</th><th class="n">KB</th><th class="n">Share</th></tr></thead><tbody><tr><td><span class="sw t-covered"></span>Integrated</td><td class="n">15,105</td><td class="n">1,587.6</td><td class="n">36.32%</td></tr><tr><td><span class="sw t-match"></span>Exact match, not yet integrated</td><td class="n">71</td><td class="n">12.5</td><td class="n">0.29%</td></tr><tr><td><span class="sw t-near"></span>Near</td><td class="n">2,130</td><td class="n">1,245.1</td><td class="n">28.48%</td></tr><tr><td><span class="sw t-draft"></span>Draft</td><td class="n">1,348</td><td class="n">1,097.1</td><td class="n">25.09%</td></tr><tr><td><span class="sw t-rough"></span>Rough</td><td class="n">1,067</td><td class="n">391.7</td><td class="n">8.96%</td></tr><tr><td><span class="sw t-scaffold"></span>No attempt</td><td class="n">100</td><td class="n">37.7</td><td class="n">0.86%</td></tr></tbody></table></div>
+</article>
+<article class="region">
+  <div class="rh"><h3>Framework</h3><span class="mono muted">Gonzo/Rizzo, GZCOM, STLport</span></div>
+  <div class="rh2"><b class="big">62.72%</b><span>integrated or exact &middot; 910.7 of 1,452.1 KB</span></div>
+  <div class="bar" role="img" aria-label="Framework tiers"><i class="t-covered" style="width:62.405%" title="Integrated: 906.2 KB (62.40%)"></i><i class="t-match" style="width:0.313%" title="Exact match, not yet integrated: 4.5 KB (0.31%)"></i><i class="t-near" style="width:9.392%" title="Near: 136.4 KB (9.39%)"></i><i class="t-draft" style="width:11.199%" title="Draft: 162.6 KB (11.20%)"></i><i class="t-rough" style="width:16.437%" title="Rough: 238.7 KB (16.44%)"></i><i class="t-scaffold" style="width:0.077%" title="No attempt: 1.1 KB (0.08%)"></i><i class="t-skip" style="width:0.177%" title="Set aside: 2.6 KB (0.18%)"></i></div>
+  <div class="tw"><table><thead><tr><th>Tier</th><th class="n">Functions</th><th class="n">KB</th><th class="n">Share</th></tr></thead><tbody><tr><td><span class="sw t-covered"></span>Integrated</td><td class="n">10,990</td><td class="n">906.2</td><td class="n">62.40%</td></tr><tr><td><span class="sw t-match"></span>Exact match, not yet integrated</td><td class="n">32</td><td class="n">4.5</td><td class="n">0.31%</td></tr><tr><td><span class="sw t-near"></span>Near</td><td class="n">329</td><td class="n">136.4</td><td class="n">9.39%</td></tr><tr><td><span class="sw t-draft"></span>Draft</td><td class="n">320</td><td class="n">162.6</td><td class="n">11.20%</td></tr><tr><td><span class="sw t-rough"></span>Rough</td><td class="n">354</td><td class="n">238.7</td><td class="n">16.44%</td></tr><tr><td><span class="sw t-scaffold"></span>No attempt</td><td class="n">6</td><td class="n">1.1</td><td class="n">0.08%</td></tr><tr><td><span class="sw t-skip"></span>Set aside</td><td class="n">54</td><td class="n">2.6</td><td class="n">0.18%</td></tr></tbody></table></div>
+</article>
+<article class="region">
+  <div class="rh"><h3>Libraries and runtime</h3><span class="mono muted">CRT, Miles, T2K, DirectX helpers</span></div>
+  <div class="rh2"><b class="big">53.78%</b><span>integrated or exact &middot; 336.8 of 626.2 KB</span></div>
+  <div class="bar" role="img" aria-label="Libraries and runtime tiers"><i class="t-covered" style="width:53.538%" title="Integrated: 335.2 KB (53.54%)"></i><i class="t-match" style="width:0.245%" title="Exact match, not yet integrated: 1.5 KB (0.24%)"></i><i class="t-near" style="width:0.981%" title="Near: 6.1 KB (0.98%)"></i><i class="t-draft" style="width:0.379%" title="Draft: 2.4 KB (0.38%)"></i><i class="t-rough" style="width:41.638%" title="Rough: 260.7 KB (41.64%)"></i><i class="t-scaffold" style="width:3.219%" title="No attempt: 20.2 KB (3.22%)"></i></div>
+  <div class="tw"><table><thead><tr><th>Tier</th><th class="n">Functions</th><th class="n">KB</th><th class="n">Share</th></tr></thead><tbody><tr><td><span class="sw t-covered"></span>Integrated</td><td class="n">2,404</td><td class="n">335.2</td><td class="n">53.54%</td></tr><tr><td><span class="sw t-match"></span>Exact match, not yet integrated</td><td class="n">87</td><td class="n">1.5</td><td class="n">0.24%</td></tr><tr><td><span class="sw t-near"></span>Near</td><td class="n">360</td><td class="n">6.1</td><td class="n">0.98%</td></tr><tr><td><span class="sw t-draft"></span>Draft</td><td class="n">5</td><td class="n">2.4</td><td class="n">0.38%</td></tr><tr><td><span class="sw t-rough"></span>Rough</td><td class="n">770</td><td class="n">260.7</td><td class="n">41.64%</td></tr><tr><td><span class="sw t-scaffold"></span>No attempt</td><td class="n">111</td><td class="n">20.2</td><td class="n">3.22%</td></tr></tbody></table></div>
+</article>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Tier</th><th>What it means</th></tr></thead><tbody>
+    <tr><td><span class="sw t-covered"></span>Integrated</td><td>Built from source (or placed from a library) in the byte-identical executable</td></tr>
+    <tr><td><span class="sw t-match"></span>Exact</td><td>An attempt compiles to the original bytes; waiting for integration (some are blocked by a binding or placement problem)</td></tr>
+    <tr><td><span class="sw t-near"></span>Near</td><td><span class="mono">rel &le; 0.15</span>: at most about 15% of instruction lines differ (or <span class="mono">strict &le; 8</span> lines for tiny functions)</td></tr>
+    <tr><td><span class="sw t-draft"></span>Draft</td><td><span class="mono">shape &le; 0.10</span>: mnemonics within about 10%, registers and operands not yet right</td></tr>
+    <tr><td><span class="sw t-rough"></span>Rough</td><td>Attempted, structure still differs, or the attempt does not compile</td></tr>
+    <tr><td><span class="sw t-scaffold"></span>No attempt</td><td>Still the original bytes in the build</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>What is left, by function size</h2>
+  <p>Open code (near, draft, rough, no attempt) in KB, with the function count under each figure. Size is the distance from one function start to the next.</p>
+<h3>Game code</h3><div class="tw"><table class="left"><thead><tr><th>Tier</th><th class="n">under 100 B</th><th class="n">100–300 B</th><th class="n">300 B–1 KB</th><th class="n">1–3 KB</th><th class="n">over 3 KB</th><th class="n">Total KB</th></tr></thead><tbody><tr><td><span class="sw t-near"></span>Near</td><td class="n">6.7<small>105 fns</small></td><td class="n">119.4<small>605 fns</small></td><td class="n">584.7<small>1108 fns</small></td><td class="n">420.3<small>287 fns</small></td><td class="n">114.1<small>25 fns</small></td><td class="n"><b>1,245.1</b><small>2130 fns</small></td></tr><tr><td><span class="sw t-draft"></span>Draft</td><td class="n">4.4<small>63 fns</small></td><td class="n">70.9<small>370 fns</small></td><td class="n">307.8<small>578 fns</small></td><td class="n">441.2<small>275 fns</small></td><td class="n">272.8<small>62 fns</small></td><td class="n"><b>1,097.1</b><small>1348 fns</small></td></tr><tr><td><span class="sw t-rough"></span>Rough</td><td class="n">5.9<small>114 fns</small></td><td class="n">112.9<small>584 fns</small></td><td class="n">123.9<small>287 fns</small></td><td class="n">119.5<small>74 fns</small></td><td class="n">29.5<small>8 fns</small></td><td class="n"><b>391.7</b><small>1067 fns</small></td></tr><tr><td><span class="sw t-scaffold"></span>No attempt</td><td class="n">2.4<small>57 fns</small></td><td class="n">3.4<small>20 fns</small></td><td class="n">6.1<small>11 fns</small></td><td class="n">17.3<small>10 fns</small></td><td class="n">8.6<small>2 fns</small></td><td class="n"><b>37.7</b><small>100 fns</small></td></tr></tbody></table></div>
+<h3>Framework</h3><div class="tw"><table class="left"><thead><tr><th>Tier</th><th class="n">under 100 B</th><th class="n">100–300 B</th><th class="n">300 B–1 KB</th><th class="n">1–3 KB</th><th class="n">over 3 KB</th><th class="n">Total KB</th></tr></thead><tbody><tr><td><span class="sw t-near"></span>Near</td><td class="n">3.5<small>56 fns</small></td><td class="n">27.0<small>145 fns</small></td><td class="n">48.9<small>106 fns</small></td><td class="n">22.9<small>16 fns</small></td><td class="n">34.1<small>6 fns</small></td><td class="n"><b>136.4</b><small>329 fns</small></td></tr><tr><td><span class="sw t-draft"></span>Draft</td><td class="n">2.1<small>28 fns</small></td><td class="n">22.1<small>114 fns</small></td><td class="n">80.5<small>150 fns</small></td><td class="n">38.1<small>24 fns</small></td><td class="n">19.8<small>4 fns</small></td><td class="n"><b>162.6</b><small>320 fns</small></td></tr><tr><td><span class="sw t-rough"></span>Rough</td><td class="n">2.6<small>38 fns</small></td><td class="n">18.9<small>98 fns</small></td><td class="n">99.2<small>172 fns</small></td><td class="n">53.1<small>34 fns</small></td><td class="n">64.9<small>12 fns</small></td><td class="n"><b>238.7</b><small>354 fns</small></td></tr><tr><td><span class="sw t-scaffold"></span>No attempt</td><td class="n">0.1<small>2 fns</small></td><td class="n">1.1<small>4 fns</small></td><td class="n">–<small></small></td><td class="n">–<small></small></td><td class="n">–<small></small></td><td class="n"><b>1.1</b><small>6 fns</small></td></tr></tbody></table></div>
+<h3>Libraries and runtime</h3><div class="tw"><table class="left"><thead><tr><th>Tier</th><th class="n">under 100 B</th><th class="n">100–300 B</th><th class="n">300 B–1 KB</th><th class="n">1–3 KB</th><th class="n">over 3 KB</th><th class="n">Total KB</th></tr></thead><tbody><tr><td><span class="sw t-near"></span>Near</td><td class="n">5.3<small>357 fns</small></td><td class="n">0.2<small>1 fns</small></td><td class="n">0.7<small>2 fns</small></td><td class="n">–<small></small></td><td class="n">–<small></small></td><td class="n"><b>6.1</b><small>360 fns</small></td></tr><tr><td><span class="sw t-draft"></span>Draft</td><td class="n">–<small></small></td><td class="n">0.4<small>2 fns</small></td><td class="n">2.0<small>3 fns</small></td><td class="n">–<small></small></td><td class="n">–<small></small></td><td class="n"><b>2.4</b><small>5 fns</small></td></tr><tr><td><span class="sw t-rough"></span>Rough</td><td class="n">17.6<small>443 fns</small></td><td class="n">26.6<small>150 fns</small></td><td class="n">64.5<small>122 fns</small></td><td class="n">66.7<small>37 fns</small></td><td class="n">85.3<small>18 fns</small></td><td class="n"><b>260.7</b><small>770 fns</small></td></tr><tr><td><span class="sw t-scaffold"></span>No attempt</td><td class="n">2.1<small>81 fns</small></td><td class="n">2.0<small>12 fns</small></td><td class="n">8.3<small>14 fns</small></td><td class="n">4.4<small>3 fns</small></td><td class="n">3.3<small>1 fns</small></td><td class="n"><b>20.2</b><small>111 fns</small></td></tr></tbody></table></div>
+  <p class="note">In game code, most open near bytes sit in functions of 300 B to 3 KB. Library near and draft entries are mostly tiny CRT and thunk functions. Library rough code is largely the Miles sound and T2K font code, built with an older compiler.</p>
+</section>
+
+<section>
+  <h2>Functional equivalence</h2>
+  <p><span class="mono">tools/equiv.py</span> proves that a function computes the same thing as the original even when the bytes differ (register choice, order). This is tracked apart from the grades and does not count toward them. The ledger (<span class="mono">work/eq/ledger.tsv</span>) keeps the last proven version of every function whose current best is no longer proven.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Ledger state</th><th class="n">Functions</th><th class="n">KB</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td>Equivalent</td><td class="n">593</td><td class="n">127.6</td><td>Current best proven equivalent</td></tr>
+    <tr><td>Broken</td><td class="n">88</td><td class="n">24.1</td><td>Current best not proven; an earlier proven version is kept</td></tr>
+    <tr><td>Stale</td><td class="n">17</td><td class="n">2.8</td><td>Proof older than the current file</td></tr>
+    <tr><td>Done</td><td class="n">581</td><td class="n">138.0</td><td>Integrated or exact since the proof</td></tr>
+    <tr><td>No proof</td><td class="n">3,965</td><td class="n">2,411.0</td><td>Not proven either way (prover limits or not yet run)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>Tokens</h2>
+  <div class="grid2">
+    <div class="tw"><table>
+      <thead><tr><th>Model</th><th class="n">Tokens used</th></tr></thead><tbody>
+      <tr><td>Opus</td><td class="n">211M</td></tr>
+      <tr><td>Sonnet</td><td class="n">133M</td></tr>
+      <tr><td>Haiku</td><td class="n">3M</td></tr>
+      <tr><td>Fable (counts double)</td><td class="n">1.30M</td></tr>
+      <tr class="total"><td>All workers</td><td class="n">349M</td></tr>
+    </tbody></table></div>
+    <p class="note">These figures are each worker's final context size, the number every rate on this page uses. Tokens actually processed are much higher, because every turn re-reads the whole context: <span class="mono">work/worker_usage.tsv</span> records 1.23B input-equivalent tokens for the runs it covers (since 30 Oct). The orchestrating session is not counted.</p>
+  </div>
+  <h3>Estimated tokens to finish</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th class="n">Exact &rarr; in</th><th class="n">Near &rarr; exact</th><th class="n">Draft &rarr; exact</th><th class="n">Rough &rarr; exact</th><th class="n">Unattempted</th><th class="n">Total</th></tr></thead>
+    <tbody><tr><td>Game code</td><td class="n">0.0M</td><td class="n">94M</td><td class="n">157M</td><td class="n">70M</td><td class="n">8M</td><td class="n"><b>330M</b></td></tr>
+<tr><td>Framework</td><td class="n">0.0M</td><td class="n">10M</td><td class="n">23M</td><td class="n">43M</td><td class="n">0.2M</td><td class="n"><b>77M</b></td></tr>
+<tr><td>Libraries and runtime</td><td class="n">0.0M</td><td class="n">0.5M</td><td class="n">0.3M</td><td class="n">47M</td><td class="n">4M</td><td class="n"><b>52M</b></td></tr><tr class="total"><td>Everything</td><td></td><td></td><td></td><td></td><td></td><td class="n">458M</td></tr></tbody>
+  </table></div>
+  <p class="note">Rates in worker tokens per integrated byte, counting permuter and script matches as free: near to exact about 74 (measured 22&ndash;23 Nov, including Fable at double weight), draft to exact about 140 (draft lists on 23 Nov cost about three times near lists per match), rough about 175 (rough to draft about 35 historically, then the draft rate), unattempted about 200. Exact matches only need integration. These are rough guides: rates rise as the easier functions are used up, and new tools have repeatedly cut them. The 50% game goal alone, taken from the near pool, would be about 44M tokens at today's rate.</p>
+</section>
+
+<section>
+  <h2>27&ndash;28 Nov: game-copy bindings and medium-size near misses</h2>
+  <p>Game code integrated went from <b>34.88% to 36.60%</b> (+75.1 KB, <b>+269 functions</b>, every queue CMP-identical). The cheapest-path analysis showed a worker costs about the same whatever it is given, so the rate depends on function size: lists averaging over 150 B came in at 60&ndash;110 tokens per byte, tiny functions at 200&ndash;440. Two tooling fixes came first. Six STLport helpers the original compiles twice (a game-code copy and a library copy) now bind to their game copies through <code>place/gamecopies.txt</code>, with <code>tools/check.py</code> accepting those bindings in game sources (re-pointing the names in symbols.txt instead broke later builds through the alias files, and was reverted). Five matched files only needed a clashing global or type renamed. Together these integrated 11 blocked files, including a 734-byte one. Then 25 Opus workers took near misses of 150&ndash;700 B, tier by tier from 4 to 19 diff lines, and matched about 295 functions (78.2 KB) for 6.8M worker tokens: <b>87 tokens per matched byte</b>, under the 100 target, ranging from 51 to 148 per list. A pool that had not excluded the MMX blenders in <code>work/gx/mmx.txt</code> wasted one worker (75K tokens) before it was fixed. About 668 clean near misses of this size (276 KB) remain, each tier needing more lines fixed than the last.</p>
+</section>
+
+<section>
+  <h2>26 Nov: build fixes and a 31-worker wave</h2>
+  <p>Game code integrated went from <b>33.27% to 34.88%</b> (+70.5 KB, <b>+587 functions</b>, every queue CMP-identical). Two build changes came first: <code>/D_STLP_NO_FORCE_INSTANTIATE</code> in the shared flags (one source opts back out), and two header fixes (cIGZUnknown novtable as an opt-in, an inline cRZString substring constructor). A rescan after them turned 3 near misses into matches and lost none. Then 31 Opus workers took near-miss lanes (scheduling, small, register/frame, STL, spill, conditional, mixed) and matched about 613 of 930 functions for about 8.4M worker tokens, about 121 tokens per integrated byte (the near-miss rate above was 74 on 22&ndash;23 Nov; the easier near misses are being used up). The main queue integrated 414 of 423: 7 failed (data range overlaps, a duplicate COMDAT, a relocation-masked difference in thunks) and 2 were skipped (helpers emitted into .text). The other 89 matched files then all integrated. Rules the workers learned are in <code>work/burn/RULES_1126.md</code>.</p>
+</section>
+
+<section>
+  <h2>25 Nov: lanes by cause</h2>
+  <p>Game code integrated went from <b>32.28% to 33.01%</b> (+32.9 KB, about 150 functions, every queue CMP-identical). Instead of one long near-miss list, today's workers each took one <i>cause</i>: a near-miss survey sorted all 3,070 near functions by what keeps them from matching, and each lane went after one cause with recipes the earlier workers wrote down. 21 agents used about 5.0M tokens (Fable counted double), 0.9M of it tooling.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Lane</th><th class="n">Matched</th><th class="n">KB</th><th>Notes</th></tr></thead><tbody>
+    <tr><td><b>x87 float recipes on near functions</b> (Opus)</td><td class="n">35 of 75</td><td class="n">10.7</td><td>32 of the 50 closest at about 60 tokens per byte, the cheapest paid lane so far; the next 25 (larger) gave 3</td></tr>
+    <tr><td>x87 float recipes on rough drafts (Fable, then Opus)</td><td class="n">19 of 88</td><td class="n">4.1</td><td>Fable found the cause (inlined by-value vector operators keep temporaries in memory) and wrote recipes FP1&ndash;FP11; they match reliably up to about 400 B. Four later workers added about 40 more rules</td></tr>
+    <tr><td><b>STL hints</b> (Sonnet, functions with few earlier attempts)</td><td class="n">26 of 60</td><td class="n">5.4</td><td>Real std:: containers from the new hint annotator (10,988 functions hinted). Blocker: our STLport 4.6.0 headers inline a few members the shipped version calls out of line</td></tr>
+    <tr><td>First drafts for functions with none</td><td class="n">13 of 52</td><td class="n">4.3</td><td>Sonnet</td></tr>
+    <tr><td>Clones and siblings</td><td class="n">21 of 27</td><td class="n">&ndash;</td><td>Six-way and five-way copy families matched from one solution</td></tr>
+    <tr><td>Stack frame size</td><td class="n">11 of 40</td><td class="n">1.4</td><td>Causes are mostly mechanical; a generator built from them fixed the frame on 34 more of 259 but matched none (the rest is stack slot order)</td></tr>
+    <tr><td>Wrong vtable slots</td><td class="n">4 of 51</td><td class="n">1.7</td><td>Slot fixed on 31 more; most also have other differences</td></tr>
+    <tr><td>try/catch functions</td><td class="n">3 of 12</td><td class="n">1.5</td><td>Plain try/catch with real containers; any float use adds the <span class="mono">wait</span> instructions</td></tr>
+    <tr><td>Zero-token: VC6 sweep on the Miles range, permuter</td><td class="n">24</td><td class="n">2.6</td><td>VC6 compiler flags for 0x864000&ndash;0x870000</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>Library placement:</b> a new placement and the STLport 4.5.3 objects the game actually shipped placed 17.9 KB more library code; static initialisers integrated.</li>
+    <li><b>Function boundaries:</b> 34 fragments merged into their functions, 9 split points added.</li>
+    <li><b>Integration tool:</b> a float constant the original keeps in several copies was linked to the wrong copy; <span class="mono">check.py</span> now binds a per-address alias, and the two blocked matches went in.</li>
+    <li><b>Still open:</b> a temporary the original keeps in an unused parameter's stack slot (8 functions across 5 workers), stack slot order, and the x87 register-stack spill choice in functions over about 450 B.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Since the 50% goal (23&ndash;24 Nov)</h2>
+  <p>Game code integrated or exact went from <b>30.68% to 32.28%</b> (+71 KB). The integration queue has been worked through (97 more functions integrated tonight, every queue CMP-identical; 7 set aside with data-placement or build differences). 77 worker lists used about 6.3M tokens (Fable counted double) and seven tooling agents another 1.0M: <b>about 108 tokens per byte</b> overall, up from 85 at the halfway check. The easy near misses are used up; what is left needs more work per byte.</p>
+  <figure style="margin:0;display:grid;gap:8px">
+    <img src="sc4_map.png" alt="Map of the executable: each pixel is 16 bytes, colored by status (green integrated, aqua exact, blue near, yellow draft, red rough, gray no attempt), in three panels for game code, framework and libraries." style="width:100%;max-width:1024px;image-rendering:pixelated;border:1px solid var(--rule)">
+    <figcaption class="note">The whole executable, one pixel per 16 bytes and one row per 16 KB, in three panels (game code, framework, libraries). Green integrated, aqua exact but not yet integrated, blue near, yellow draft, red rough, gray no attempt. The red band at the end of game code is the renderer and sound range (0x850000&ndash;0x870000); the red stripes in the libraries are mostly EA&rsquo;s Gimex image library (0x9FF000&ndash;0xA62000, built with Intel C++ 6.0; its libpng and zlib parts are already placed), then hand-written MMX assembly at 0xA64000 and compiler-generated startup routines for game globals at the end.</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <thead><tr><th>Lane</th><th>Result</th></tr></thead><tbody>
+    <tr><td><b>Real byte diff in the brief</b> (Opus): each brief ends with the real diff, which shows what the strict score hides (call and constant order, branch targets, relocated addresses)</td><td>Best paid lane: about 22K tokens per match while the pool lasted (4&ndash;5 of 9), then 1&ndash;3 of 9 on what earlier lists had failed; about 30K per match on the router's &ldquo;1&ndash;2 lines&rdquo; bucket</td></tr>
+    <tr><td><b>Fable on functions Opus failed on</b> (counted double)</td><td>20 new exact of 64 functions Opus had failed on, about 60K Opus-equivalent tokens per match: dearer, but reaches functions Opus did not, and its fixes become cookbook rules</td></tr>
+    <tr><td>Opus on large near misses (1&ndash;8 KB)</td><td>7 exact, about 6.3 KB; the pool of suitable large functions is small</td></tr>
+    <tr><td>Container families with matched siblings as templates</td><td>Paid only where the helper is a real STL container; generic helpers 0 of 60</td></tr>
+    <tr><td>Zero-token: jump-target permuter, alternate starts, router-selected permuter pools, sibling transfer</td><td>11 of 139, 8 of 240, 6 of 116 exact; the tie-break is now the daily default. Today's regrade found 78 more exact matches in worker output</td></tr>
+    <tr><td>Tools adopted from another decomp project: ranked cookbook (now 31 rules) and toy-compile lab, diff classifier/router, shape generators</td><td>Cookbook and router steer every list; generators made 41 thunks; call-order, literal-width and new permuter moves found only a handful</td></tr>
+    <tr><td>Fixes to the pipeline itself</td><td>Grading bug (x.c and x.cpp shared one object: 123 functions rough&rarr;near, 8 hidden matches); integration lock timeouts that silently dropped queues (now one serial chain plus long-wait followers); a 104-item backlog cleared (172 integrated, every queue CMP-identical)</td></tr>
+  </tbody></table></div>
+  <h3>Reflection</h3>
+  <ul>
+    <li>The real byte diff was the biggest single gain: the strict score hid whole classes of difference, and briefs that show the real diff more than doubled the match rate on near misses.</li>
+    <li>Yield falls quickly as each pool empties: the brief that gave 5 of 9 on fresh near misses gives 1&ndash;3 of 9 on functions earlier lists failed on. The overall rate (108 tokens per byte) is now set by this hard tail.</li>
+    <li>Fable solved two causes that had beaten every Opus list (a hash lookup's redundant re-test; a spurious vtable store on string temporaries). Still open: callee-saved push/pop placement, a stack temporary's address reused instead of recomputed, a vector end pointer loaded through a second register.</li>
+    <li>At this rate the remaining 798 KB to 50% would take on the order of 80&ndash;90M tokens; getting there cheaply needs zero-token tooling for the open causes, or a cheaper lane for drafts (25% of game code).</li>
+  </ul>
+  <ul>
+    <li>Daily permuter round 1 ran on 24 Nov; by 25 Nov every listed pool had finished both rounds (5 more matches harvested).</li><li>Lab pilot on the open causes: the recomputed tag address is solved (2 matches); register order is now a rule (esi, edi, ebx, ebp by use count, ties to first use); dead-parameter slots and push/pop placement remain open.</li>
+  </ul>
+</section>
+</main>

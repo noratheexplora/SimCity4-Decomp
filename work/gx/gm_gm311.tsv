@@ -1,0 +1,19 @@
+00685780	90	dec/gm141_00685780.cpp	0.108	0.189	regalloc		src/game/cGDriver/GLDriver.cpp
+00408420	92	dec/prmb_00408420.cpp	0.139	0.190	regalloc		src/game/cGDriver/GLDriver.cpp
+0054E690	88	dec/prmb_0054E690.c	0.143	0.257	regalloc		src/game/cGDriver/GLDriver.cpp
+0082B460	66	dec/vc_0082B460.cpp	0.154	0.385	regalloc		src/game/cGDriver/GLDriver.cpp
+0079A9F0	117	dec/gx_007980D0_nm.c	0.165	0.429	regalloc		src/game/cGDriver/GLDriver.cpp
+0073FE20	71	dec/gm267_0073FE20.cpp	0.176	0.471	regalloc		src/game/cGDriver/GLDriver.cpp
+005B0930	149	dec/vc_005B0930.cpp	0.200	0.413	regalloc		src/game/cGDriver/GLDriver.cpp
+005D2FE0	114	dec/prmb_005D2FE0.cpp	0.104	0.208	regalloc	F0058	src/game/std/GM125_006A2E60_M.cpp
+00672260	114	dec/prmb_00672260.cpp	0.104	0.188	regalloc	F0058	src/game/std/GM126_006A2ED0_M.cpp
+006722E0	114	dec/prmb_006722E0.cpp	0.104	0.188	regalloc	F0058	src/game/std/GM125_006A2E60_M.cpp
+0070C3F0	114	dec/prmb_0070C3F0.cpp	0.104	0.188	regalloc	F0058	src/game/std/GM126_006A2ED0_M.cpp
+00734580	114	dec/prmb_00734580.cpp	0.104	0.188	regalloc	F0058	src/game/std/GM126_006A2ED0_M.cpp
+00734600	114	dec/prmb_00734600.cpp	0.104	0.188	regalloc	F0058	src/game/std/GM126_006A2ED0_M.cpp
+0085D6F0	140	dec/d28_0085B0A0_nm.cpp	0.196	0.647		F0011	src/game/_unsorted/GM43_00847A50_M.cpp
+0083C760	158	dec/d28_0083A770_nm.cpp	0.238	0.676		F0011	src/game/_unsorted/GM43_00847A50_M.cpp
+00853720	158	dec/d28_0084AB70_nm.cpp	0.238	0.676		F0011	src/game/_unsorted/GM43_00847A50_M.cpp
+0085BB20	144	dec/d28_0085B0A0_nm.cpp	0.248	0.651		F0011	src/game/_unsorted/GM43_00847A50_M.cpp
+00833730	132	dec/d28_00831470_nm.cpp	0.294	0.745		F0011	src/game/_unsorted/GM43_00847A50_M.cpp
+0085B280	130	dec/d28_0085B0A0_nm.cpp	0.294	0.745		F0011	src/game/_unsorted/GM43_00847A50_M.cpp

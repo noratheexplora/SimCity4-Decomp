@@ -1,0 +1,4 @@
+# COMDATs of src/game/nSCRes/GM1263_0067BC00_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AAEBE8
+L __real@4b400000
+S ??_C@_0M@LDHNJJGJ@Bad?5integer?$AA@ .rdata$00AAEDB0

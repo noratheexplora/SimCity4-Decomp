@@ -1,0 +1,5 @@
+004320D0	0	SAME	2	2		branch:2
+0051C030	0	SAME	2	2		branch:2
+0056CFE0	0	SAME	2	2		regcopy:1,other:1
+00494A30	0	IMPROVED	21	2	swap	stack:1
+00494A30	1	SAME	2	2		order:1

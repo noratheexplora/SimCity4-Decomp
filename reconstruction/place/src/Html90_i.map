@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cHTMLHR/Html90_i.cpp placed at their original addresses (tools/check.py)
+S ?h2@?1??Slot5@cHtmlItem05@@UAEXPAUcHtmlCtx@@@Z@4HA .bss$00B62534
+S ?h1@?1??Slot5@cHtmlItem05@@UAEXPAUcHtmlCtx@@@Z@4HA .bss$00B62538
+S ?$S1@?1??Slot5@cHtmlItem05@@UAEXPAUcHtmlCtx@@@Z@4IA .bss$00B6253C

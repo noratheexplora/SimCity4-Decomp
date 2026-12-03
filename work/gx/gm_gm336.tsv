@@ -1,0 +1,20 @@
+006B1070	283	dec/gxr2_006A31F0_nm.c	0.232	0.718			src/game/_unsorted/GM137_0048A080_M.cpp
+00509A50	85	dec/vc_00509A50.cpp	0.284	0.588	regalloc	F0364	src/game/cSC4Automaton/GM147_00509BD0_M.cpp
+00509AB0	85	dec/vc_00509AB0.cpp	0.284	0.588	regalloc	F0364	src/game/cSC4Automaton/GM147_00509BD0_M.cpp
+00698F50	101	dec/vc_00698F50.cpp	0.284	0.463	regalloc	F0533	src/o1/cGZPersistResourceManager/GZPersistResourceManager.cpp
+00698FC0	101	dec/vc_00698FC0.cpp	0.284	0.463	regalloc	F0533	src/o1/cGZPersistResourceManager/GZPersistResourceManager.cpp
+00751540	160	dec/d28_00750C30_nm.cpp	0.292	0.562	regalloc		src/game/gnu_cxx/PRM_004A3470_M.cpp
+0063C890	143	dec/gx_00636AB0_nm.c	0.311	0.533	regalloc		src/game/gnu_cxx/PRM_004A3470_M.cpp
+0053DCF0	59	dec/gm123_0053DCF0.cpp	0.321	0.639		F0365	src/o1/std/F155_hi.cpp
+0050BBE0	60	dec/d26_00509070_nm.cpp	0.396	0.660		F0365	
+00546990	113	dec/gx_00544240_nm.c	0.324	0.529		F0384	src/game/_unsorted/GM114_00603890_M.cpp
+00562C10	113	dec/d26_00562C10_nm.cpp	0.420	0.507		F0384	src/game/_unsorted/GM114_00603890_M.cpp
+00474D70	37	dec/d26_00473BB0_nm.cpp	0.290	0.500	regalloc		src/game/_unsorted/GM53_006385D0_M.cpp
+00505300	39	dec/d26_005000B0_nm.cpp	0.280	0.520			src/game/cSC4CitySituationManager/GM7_527580_M.cpp
+005F90D0	50	dec/vc_005F90D0.cpp	0.294	0.353	regalloc		src/game/_unsorted/GM102_00801860_M.cpp
+005D1FB0	56	dec/vc_005D1FB0.cpp	0.282	0.282			src/game/_unsorted/GM98_005D1AB0_M.cpp
+0043FB60	56	dec/vc_0043FB60.cpp	0.290	0.733			src/game/_unsorted/GM100_0082BFE0_M.cpp
+00847830	71	dec/d28_00842880_nm.cpp	0.289	0.579			src/game/_unsorted/GM42_00827960_M.cpp
+006F2220	76	dec/gx_006F0E90_nm.c	0.276	0.483	regalloc		src/game/_unsorted/GM129_005F5080_M.cpp
+0081CD40	81	dec/gx_00819200_nm.c	0.275	0.562	regalloc		src/game/cSC4FireProtectionSimulator/CLN2_03_M.cpp
+0049FC70	87	dec/prmb_0049FC70.cpp	0.323	0.569	regalloc		src/game/std/GM213_006BDF10_M.cpp

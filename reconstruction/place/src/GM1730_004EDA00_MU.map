@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4AudioEmanationModel3DEffects/GM1730_004EDA00_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08HAELCBJP@3DEffect?$AA@ .rdata$00A940C4
+S ??_7M_004EDA00_004EDA00@@6BIB_004EDA00_004EDA00@@@ .rdata$00A940D0
+S ??_7M_004EDA00_004EDA00@@6BIA_004EDA00_004EDA00@@@ .rdata$00A940E4
+R ??_7IB_004EDA00_004EDA00@@6B@

@@ -1,0 +1,20 @@
+006600D0	87	dec/prmb_006600D0.cpp	0.167	0.433	regalloc		src/game/_unsorted/GM61_00474310_M.cpp
+0053D280	88	dec/gx_005348C0_nm.c	0.171	0.571			src/game/SC4GeometryUtilities/GM22_005D7660_M.cpp
+005B03F0	94	dec/prmb_005B03F0.cpp	0.159	0.710	regalloc	F0405	src/game/_unsorted/GM257_005AFD60_M.cpp
+00576420	98	dec/prmb_00576420.c	0.152	0.385	regalloc		src/game/_unsorted/GM256_0051B310_M.cpp
+007C3F10	102	dec/gx_007C3400_nm.c	0.160	0.755	regalloc		src/game/_unsorted/GM266_0072A750_M.cpp
+005188C0	103	dec/prmb_005188C0.cpp	0.128	0.298	regalloc		src/game/_unsorted/GM112_004B27E0_M.cpp
+0051CD20	104	dec/prmb_0051CD20.cpp	0.156	0.356	regalloc		src/game/cSC4TrafficSimulator/GM326_00711B50_M.cpp
+004F8820	106	dec/vc_004F8820.cpp	0.134	0.164	regalloc		src/game/_unsorted/GM312_004B3A30_M.cpp
+0051FF00	106	dec/prmb_0051FF00.cpp	0.140	0.442	regalloc		src/game/std/Snd87_stl.cpp
+004F6DF0	106	dec/prmb_004F6DF0.cpp	0.143	0.238	regalloc		src/game/std/DX7Lights.cpp
+00804600	124	dec/prmb_00804600.c	0.156	0.266	regalloc		src/game/cSC4FloraSimulator/CLN3_01_M.cpp
+0069D0A0	129	dec/prmb_0069D0A0.cpp	0.129	0.228	regalloc		src/game/_unsorted/GM336_00698FC0_M.cpp
+007DDAA0	136	dec/prmb_007DDAA0.cpp	0.140	0.302	regalloc		src/game/std/GM273_006266E0_M.cpp
+005E0860	138	dec/prmb_005E0860.c	0.157	0.229	regalloc	F0199	src/game/_unsorted/GM319_00472D30_M.cpp
+00458B10	142	dec/vc_00458B10.cpp	0.131	0.180	regalloc		src/game/cSC4FoundationOccupant/GM143_005D62D0_M.cpp
+004ABF90	161	dec/prmb_004ABF90.c	0.143	0.453	regalloc		src/game/std/GM175_006721C0_M.cpp
+0072A110	164	dec/vc2_0072A110.cpp	0.154	0.506	regalloc		src/game/cSC4AnimationCoordinator/GM222_00446070_M.cpp
+005A4B50	206	dec/prmb_005A4B50.c	0.141	0.377	regalloc		src/game/_unsorted/GM178_005A3E00_M.cpp
+00725010	209	dec/prmb_00725010.cpp	0.164	0.295	regalloc		src/game/cSC4PathFinder/GM145_006D7730_M.cpp
+0051FF70	212	dec/vc4_0051FF70.cpp	0.128	0.402	regalloc		src/game/_unsorted/GM312_0069E500_M.cpp

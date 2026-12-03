@@ -1,0 +1,280 @@
+struct R120_006BFD20 {
+    virtual void vR120_0_006BFD20();
+    virtual void vR120_4_006BFD20();
+    virtual void vR120_8_006BFD20();
+    virtual void vR120_c_006BFD20();
+    virtual void vR120_10_006BFD20();
+    virtual void vR120_14_006BFD20();
+    virtual void vR120_18_006BFD20();
+    virtual void vR120_1c_006BFD20();
+    virtual void vR120_20_006BFD20();
+    virtual void vR120_24_006BFD20();
+    virtual void vR120_28_006BFD20();
+    virtual void vR120_2c_006BFD20();
+    virtual void vR120_30_006BFD20();
+    virtual void vR120_34_006BFD20();
+    virtual void vR120_38_006BFD20();
+    virtual void vR120_3c_006BFD20();
+    virtual void vR120_40_006BFD20();
+    virtual void vR120_44_006BFD20();
+    virtual void vR120_48_006BFD20();
+    virtual void vR120_4c_006BFD20();
+    virtual void vR120_50_006BFD20();
+    virtual void vR120_54_006BFD20();
+    virtual void vR120_58_006BFD20();
+    virtual void vR120_5c_006BFD20();
+    virtual void vR120_60_006BFD20();
+    virtual void vR120_64_006BFD20();
+    virtual void vR120_68_006BFD20();
+    virtual void vR120_6c_006BFD20();
+    virtual void vR120_70_006BFD20();
+    virtual void vR120_74_006BFD20();
+    virtual void vR120_78_006BFD20();
+    virtual void vR120_7c_006BFD20();
+    virtual void vR120_80_006BFD20();
+    virtual void vR120_84_006BFD20();
+    virtual void vR120_88_006BFD20();
+    virtual void vR120_8c_006BFD20();
+    virtual void vR120_90_006BFD20();
+    virtual void vR120_94_006BFD20();
+    virtual void vR120_98_006BFD20();
+    virtual void vR120_9c_006BFD20();
+    virtual void vR120_a0_006BFD20();
+    virtual void vR120_a4_006BFD20();
+    virtual void vR120_a8_006BFD20();
+    virtual void vR120_ac_006BFD20();
+    virtual void vR120_b0_006BFD20();
+    virtual void vR120_b4_006BFD20();
+    virtual void vR120_b8_006BFD20();
+    virtual void vR120_bc_006BFD20();
+    virtual void vR120_c0_006BFD20();
+    virtual void vR120_c4_006BFD20();
+    virtual void vR120_c8_006BFD20();
+    virtual void vR120_cc_006BFD20();
+    virtual void vR120_d0_006BFD20();
+    virtual void vR120_d4_006BFD20();
+    virtual void vR120_d8_006BFD20();
+    virtual void vR120_dc_006BFD20();
+    virtual void vR120_e0_006BFD20();
+    virtual void vR120_e4_006BFD20();
+    virtual void vR120_e8_006BFD20();
+    virtual void vR120_ec_006BFD20();
+    virtual void vR120_f0_006BFD20();
+    virtual void vR120_f4_006BFD20();
+    virtual void vR120_f8_006BFD20();
+    virtual void vR120_fc_006BFD20();
+    virtual void vR120_100_006BFD20();
+    virtual void vR120_104_006BFD20();
+    virtual void vR120_108_006BFD20();
+    virtual void vR120_10c_006BFD20();
+    virtual void vR120_110_006BFD20();
+    virtual void vR120_114_006BFD20();
+    virtual void vR120_118_006BFD20();
+    virtual void vR120_11c_006BFD20();
+    virtual unsigned Count();
+};
+struct P14_006BFD20 {
+    virtual void vP14_0_006BFD20();
+    virtual void vP14_4_006BFD20();
+    virtual void vP14_8_006BFD20();
+    virtual void vP14_c_006BFD20();
+    virtual void vP14_10_006BFD20();
+    virtual R120_006BFD20 *Get();
+};
+struct Z18_006BFD20 {
+    virtual void vZ18_0_006BFD20();
+    virtual void vZ18_4_006BFD20();
+    virtual void vZ18_8_006BFD20();
+    virtual void vZ18_c_006BFD20();
+    virtual void vZ18_10_006BFD20();
+    virtual void vZ18_14_006BFD20();
+    virtual void vZ18_18_006BFD20();
+    virtual void vZ18_1c_006BFD20();
+    virtual void vZ18_20_006BFD20();
+    virtual P14_006BFD20 *Find(unsigned id);
+};
+struct Y0C_006BFD20 {
+    virtual void vY0C_0_006BFD20();
+    virtual void vY0C_4_006BFD20();
+    virtual void vY0C_8_006BFD20();
+    virtual void vY0C_c_006BFD20();
+    virtual void vY0C_10_006BFD20();
+    virtual void vY0C_14_006BFD20();
+    virtual Z18_006BFD20 *Get();
+};
+struct Occ6B_006BFD20 {
+    virtual void vOcc6B_0_006BFD20();
+    virtual void vOcc6B_4_006BFD20();
+    virtual void vOcc6B_8_006BFD20();
+    virtual Y0C_006BFD20 *Get();
+};
+struct XA_006BFD20 {
+    virtual void vXA_0_006BFD20();
+    virtual void vXA_4_006BFD20();
+    virtual void vXA_8_006BFD20();
+    virtual void vXA_c_006BFD20();
+    virtual void vXA_10_006BFD20();
+    virtual void vXA_14_006BFD20();
+    virtual void vXA_18_006BFD20();
+    virtual void vXA_1c_006BFD20();
+    virtual void vXA_20_006BFD20();
+    virtual void vXA_24_006BFD20();
+    virtual void vXA_28_006BFD20();
+    virtual void vXA_2c_006BFD20();
+    virtual void vXA_30_006BFD20();
+    virtual void vXA_34_006BFD20();
+    virtual void vXA_38_006BFD20();
+    virtual void vXA_3c_006BFD20();
+    virtual void vXA_40_006BFD20();
+    virtual void vXA_44_006BFD20();
+    virtual void vXA_48_006BFD20();
+    virtual unsigned char Level();
+};
+struct YB_006BFD20 {
+    virtual void vYB_0_006BFD20();
+    virtual void vYB_4_006BFD20();
+    virtual void vYB_8_006BFD20();
+    virtual void vYB_c_006BFD20();
+    virtual void vYB_10_006BFD20();
+    virtual void vYB_14_006BFD20();
+    virtual void vYB_18_006BFD20();
+    virtual void vYB_1c_006BFD20();
+    virtual void vYB_20_006BFD20();
+    virtual void vYB_24_006BFD20();
+    virtual void vYB_28_006BFD20();
+    virtual unsigned char Level();
+};
+struct Pair6B_006BFD20 { int a, b; };
+struct Svc6B_006BFD20 {
+    virtual void vSvc6B_0_006BFD20();
+    virtual void vSvc6B_4_006BFD20();
+    virtual void vSvc6B_8_006BFD20();
+    virtual void vSvc6B_c_006BFD20();
+    virtual void vSvc6B_10_006BFD20();
+    virtual void vSvc6B_14_006BFD20();
+    virtual void vSvc6B_18_006BFD20();
+    virtual void vSvc6B_1c_006BFD20();
+    virtual void vSvc6B_20_006BFD20();
+    virtual void vSvc6B_24_006BFD20();
+    virtual void vSvc6B_28_006BFD20();
+    virtual void vSvc6B_2c_006BFD20();
+    virtual void vSvc6B_30_006BFD20();
+    virtual void vSvc6B_34_006BFD20();
+    virtual void vSvc6B_38_006BFD20();
+    virtual void vSvc6B_3c_006BFD20();
+    virtual void vSvc6B_40_006BFD20();
+    virtual void vSvc6B_44_006BFD20();
+    virtual void vSvc6B_48_006BFD20();
+    virtual void vSvc6B_4c_006BFD20();
+    virtual void vSvc6B_50_006BFD20();
+    virtual void vSvc6B_54_006BFD20();
+    virtual void vSvc6B_58_006BFD20();
+    virtual void vSvc6B_5c_006BFD20();
+    virtual void vSvc6B_60_006BFD20();
+    virtual void vSvc6B_64_006BFD20();
+    virtual void vSvc6B_68_006BFD20();
+    virtual void vSvc6B_6c_006BFD20();
+    virtual void vSvc6B_70_006BFD20();
+    virtual void vSvc6B_74_006BFD20();
+    virtual void vSvc6B_78_006BFD20();
+    virtual void vSvc6B_7c_006BFD20();
+    virtual void vSvc6B_80_006BFD20();
+    virtual XA_006BFD20 *Lookup(int a, int b);
+    virtual void vSvc6B_88_006BFD20();
+    virtual void vSvc6B_8c_006BFD20();
+    virtual void vSvc6B_90_006BFD20();
+    virtual void vSvc6B_94_006BFD20();
+    virtual void vSvc6B_98_006BFD20();
+    virtual Pair6B_006BFD20 *Key(int id);
+};
+extern Svc6B_006BFD20 *g_b43d68_006BFD20;
+struct C6B_006BFD20 {
+    virtual void vC6B_0_006BFD20();
+    virtual void vC6B_4_006BFD20();
+    virtual void vC6B_8_006BFD20();
+    virtual void vC6B_c_006BFD20();
+    virtual void vC6B_10_006BFD20();
+    virtual void vC6B_14_006BFD20();
+    virtual void vC6B_18_006BFD20();
+    virtual void vC6B_1c_006BFD20();
+    virtual void vC6B_20_006BFD20();
+    virtual YB_006BFD20 *Y24_006BFD20();
+    virtual void vC6B_28_006BFD20();
+    virtual void vC6B_2c_006BFD20();
+    virtual void vC6B_30_006BFD20();
+    virtual void vC6B_34_006BFD20();
+    virtual void vC6B_38_006BFD20();
+    virtual void vC6B_3c_006BFD20();
+    virtual void vC6B_40_006BFD20();
+    virtual void vC6B_44_006BFD20();
+    virtual void vC6B_48_006BFD20();
+    virtual void vC6B_4c_006BFD20();
+    virtual void vC6B_50_006BFD20();
+    virtual void vC6B_54_006BFD20();
+    virtual void vC6B_58_006BFD20();
+    virtual void vC6B_5c_006BFD20();
+    virtual void vC6B_60_006BFD20();
+    virtual void vC6B_64_006BFD20();
+    virtual void vC6B_68_006BFD20();
+    virtual void vC6B_6c_006BFD20();
+    virtual void vC6B_70_006BFD20();
+    virtual void vC6B_74_006BFD20();
+    virtual void vC6B_78_006BFD20();
+    virtual void vC6B_7c_006BFD20();
+    virtual void vC6B_80_006BFD20();
+    virtual int Kind_006BFD20();
+    virtual void vC6B_88_006BFD20();
+    virtual void vC6B_8c_006BFD20();
+    virtual void vC6B_90_006BFD20();
+    virtual void vC6B_94_006BFD20();
+    virtual void vC6B_98_006BFD20();
+    virtual void vC6B_9c_006BFD20();
+    virtual void vC6B_a0_006BFD20();
+    virtual void vC6B_a4_006BFD20();
+    virtual void vC6B_a8_006BFD20();
+    virtual void vC6B_ac_006BFD20();
+    virtual void vC6B_b0_006BFD20();
+    virtual void vC6B_b4_006BFD20();
+    virtual int Id_006BFD20(int);
+    virtual void vC6B_bc_006BFD20();
+    virtual Occ6B_006BFD20 *GetOcc_006BFD20();
+    char pad[0x79 - 4];
+    unsigned char f79;
+    void Update();
+};
+#pragma code_seg(".text$006BFD20")
+void C6B_006BFD20::Update()
+{
+    int t = Kind_006BFD20();
+    if (t >= 3 && t <= 4) {
+        int id = Id_006BFD20(0);
+        if (id) {
+            Svc6B_006BFD20 *s = g_b43d68_006BFD20;
+            Occ6B_006BFD20 *occ = GetOcc_006BFD20();
+            Pair6B_006BFD20 *p = s->Key(id);
+            if (p->a) {
+                XA_006BFD20 *x = s->Lookup(p->a, p->b);
+                YB_006BFD20 *y = Y24_006BFD20();
+                if (!x || !y)
+                    goto clear;
+                if (y->Level() <= x->Level())
+                    goto clear;
+            }
+            bool ok = true;
+            if (occ) {
+                Z18_006BFD20 *z = occ->Get()->Get();
+                P14_006BFD20 *a = z->Find(0x27812852);
+                if (a && a->Get()->Count() > 0)
+                    ok = false;
+                a = z->Find(0x27812854);
+                if (!a || !a->Get()->Count() || !ok)
+                    goto clear;
+            }
+            f79 |= 8;
+            return;
+        }
+    }
+clear:
+    f79 &= ~8;
+}
+#pragma code_seg()

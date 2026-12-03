@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4TileRule/GM1718_00622870_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_07PECCAOBC@notrans?$AA@ .rdata$00AA833C
+S ??_C@_06EPADOJLJ@noflip?$AA@ .rdata$00AA8344
+R ?_M_insert_overflow@?$vector@UNE_00622870@@V?$allocator@UNE_00622870@@@_STL@@@_STL@@IAEXPAUNE_00622870@@ABU3@ABU__false_type@2@I_N@Z

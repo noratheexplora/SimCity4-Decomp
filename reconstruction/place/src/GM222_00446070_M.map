@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4AnimationCoordinator/GM222_00446070_M.cpp placed at their original addresses (tools/check.py)
+S __real@3b800000 .rdata$00A8661C
+S __real@4b400000 .rdata$00A86620
+L __real@4b400000
+R __real@3f000000

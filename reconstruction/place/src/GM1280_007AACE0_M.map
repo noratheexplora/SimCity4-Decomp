@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4RegionalTerrainMap/GM1280_007AACE0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1280I_007AACE0@@6B@ .rdata$00AB3BE8
+R ??_7cSC4RegionalTerrainMap_007AACE0@@6BG1280I_007AACE0@@@
+R ??_7cSC4RegionalTerrainMap_007AACE0@@6BcRZRefCount_007AACE0@@@

@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4AudioAmbienceLayer/GM1743_004E6C10_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0FK@HGLJHBFD@Error?3?5cSC4AudioAmbienceLayer?3?3_@ .rdata$00A93330
+R ?clear@?$hashtable@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@@2@@_STL@@QAEXXZ
+R ?begin@?$hashtable@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKPAUFlt990_004E6C10@@@_STL@@@2@@2@XZ

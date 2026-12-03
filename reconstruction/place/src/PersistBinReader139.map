@@ -1,0 +1,44 @@
+# COMDATs of src/o1/std/PersistBinReader139.cpp placed at their original addresses (tools/check.py)
+S ?_M_increment@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ .text$00981AB6
+S ?_M_decrement@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ .text$0098294B
+K ?_M_decrement@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ
+S ?_M_create_nodes@?$_Deque_base@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXPAPAUcResInfo139@@0@Z .text$0098296C
+K ?_M_create_nodes@?$_Deque_base@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXPAPAUcResInfo139@@0@Z
+S ??0?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAE@ABV01@@Z .text$00982B59
+K ??0?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAE@ABV01@@Z
+S ??0cResInfo139@@QAE@ABU0@@Z .text$0098319B
+K ??0cResInfo139@@QAE@ABU0@@Z
+S ??1cResInfo139@@QAE@XZ .text$009831F0
+S ?_M_push_back_aux_v@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXABUcResInfo139@@@Z .text$00983349
+K ?_M_push_back_aux_v@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXABUcResInfo139@@@Z
+S ??$__destroy_aux@U?$_Deque_iterator@UcResInfo139@@U?$_Nonconst_traits@UcResInfo139@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@UcResInfo139@@U?$_Nonconst_traits@UcResInfo139@@@_STL@@@0@0ABU__false_type@0@@Z .text$009833AB
+S ?push_back@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAEXABUcResInfo139@@@Z .text$00983940
+K ?push_back@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAEXABUcResInfo139@@@Z
+S ?_M_pop_back_aux@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXXZ .text$00983972
+K ?_M_pop_back_aux@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXXZ
+S ??$__destroy@U?$_Deque_iterator@UcResInfo139@@U?$_Nonconst_traits@UcResInfo139@@@_STL@@@_STL@@UcResInfo139@@@_STL@@YAXU?$_Deque_iterator@UcResInfo139@@U?$_Nonconst_traits@UcResInfo139@@@_STL@@@0@0PAUcResInfo139@@@Z .text$009839A3
+S ?pop_back@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAEXXZ .text$009839D0
+K ?pop_back@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAEXXZ
+S ??$_Destroy@U?$_Deque_iterator@UcResInfo139@@U?$_Nonconst_traits@UcResInfo139@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@UcResInfo139@@U?$_Nonconst_traits@UcResInfo139@@@_STL@@@0@0@Z .text$009839EA
+S ??1?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAE@XZ .text$00983A13
+S ??_GcGZPersistBinaryReader@@UAEPAXI@Z .text$00983D74
+S ??_7cGZPersistBinaryReader@@6B@ .rdata$00ADA340
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$cRZAutoRefCount@VcIGZIStream@@@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcIGZIStream@@@@QAE@ABV0@@Z
+R ??0?$cRZAutoRefCount@VcIGZPersistResource2@@@@QAE@ABV0@@Z
+R ??0?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@QAE@ABV0@@Z
+R ??1?$_Deque_base@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAE@XZ
+R ??0?$_Vector_base@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAE@IABV?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@1@@Z
+R ??0?$_Vector_base@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@@_STL@@QAE@IABV?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@1@@Z
+R ??0?$_Deque_base@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAE@ABV?$allocator@UcResInfo139@@@1@I@Z
+R ??$__uninitialized_copy@PBV?$cRZAutoRefCount@VcIGZPersistResource2@@@@PAV1@@_STL@@YAPAV?$cRZAutoRefCount@VcIGZPersistResource2@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PBV?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@PAV1@@_STL@@YAPAV?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+R ??0?$vector@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?_M_reserve_map_at_back@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXI@Z
+R ??$_Destroy@PAV?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@YAXPAV?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@0@Z
+R ??1?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@@_STL@@QAE@XZ

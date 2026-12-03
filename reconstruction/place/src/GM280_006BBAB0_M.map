@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4LandfillZone/GM280_006BBAB0_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$vector@UE280_006BBAB0@@V?$allocator@UE280_006BBAB0@@@_STL@@@_STL@@QAE@ABV01@@Z .text$006BBAB0
+K ??0?$vector@UE280_006BBAB0@@V?$allocator@UE280_006BBAB0@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PBUE280_006BBAB0@@PAU1@@_STL@@YAPAUE280_006BBAB0@@PBU1@0PAU1@ABU__false_type@0@@Z

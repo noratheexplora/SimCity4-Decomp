@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/CLN_00K_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G14EM_00489A50_00411840@@6B@ .rdata$00A8EC1C
+S ??_7G14EM_00734FB0_00411840@@6B@ .rdata$00AB3894
+S ??_7G14EM_007350F0_00411840@@6B@ .rdata$00AB38A4
+S ??_7G14EM_00774550_00411840@@6B@ .rdata$00AB51E4

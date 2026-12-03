@@ -1,0 +1,21 @@
+--- 00473E60 full-line diff
+== strict: size 85
+(semantic view: 2 register/stack-slot-only hunks hidden, 6 register-only lines removed in 
+@@ 00473EBF
+  ~ 2 register-only lines removed
+  lea    esp, [esp]
+- mov    eax, esi
+- mov    esi, dword ptr [esi]
+@@ 00473EDD
+  call   ebx
++ mov    esi, dword ptr [esi]
+@@ 00473F0F
+  pop    ebx
+- ret    0xc
++ ret    
+@@ 00473F2D
+  pop    ebx
+- ret    0xc
++ ret    
+== loose (stack offsets masked): size 85, distance 13
+hint: own signature: the original ends `ret    0xc`, yours `ret`: `ret N` means a callee-pop convention (stdcall or thiscall) with N/4 stack argument words (thiscall: `this` comes in ecx, not counted); plain `ret` is cdecl or a no-stack-argument 

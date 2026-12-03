@@ -1,0 +1,19 @@
+004ED8A0	87	dec/prmb_004ED8A0.c	0.216	0.333	regalloc	F0195	src/game/cSC4Lot/GM121_006C0550_M.cpp
+004ED9A0	87	dec/prmb_004ED9A0.c	0.216	0.333	regalloc	F0195	src/game/cSC4Lot/GM121_006C0550_M.cpp
+004EDA00	87	dec/prmb_004EDA00.c	0.346	0.346	regalloc	F0195	src/game/cSC4Lot/GM121_006C0550_M.cpp
+005185C0	87	dec/prmb_005185C0.c	0.221	0.299	regalloc	F0199	src/game/_unsorted/GM271_005BDE30_M.cpp
+006F22D0	87	dec/prmb_006F22D0.c	0.221	0.299	regalloc	F0199	src/game/_unsorted/GM271_005BDE30_M.cpp
+0075AF70	87	dec/prmb_0075AF70.c	0.221	0.299	regalloc	F0199	src/game/_unsorted/GM271_005BDE30_M.cpp
+005F5AE0	76	dec/d27_005F4460_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+005F5B30	76	dec/d27_005F4460_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+007FE090	76	dec/d28_007FCFB0_nm.cpp	0.231	0.231		F0218	src/game/cSC4AutomataManager/M26_00505040.cpp
+004C9430	63	dec/gx_004C8760_nm.c	0.265	0.388	regalloc	F0191	src/o1/cGZWinTextEdit/GZWinTextEdit.cpp
+0075AEC0	63	dec/gx_00758990_nm.c	0.265	0.388	regalloc	F0191	src/o1/cGZWinTextEdit/GZWinTextEdit.cpp
+006FCC10	62	dec/gx_006FA070_nm.c	0.280	0.400	regalloc	F0191	src/o1/cGZGraph/GZWinPie2.cpp
+00693EC0	229	dec/gx_00692110_nm.c	0.364	0.503		F0100	src/game/_unsorted/GM243_007385C0_M.cpp
+004712E0	212	dec/gx_00471070_nm.c	0.396	0.547		F0100	
+00711CD0	210	dec/d28_0070EF90_nm.cpp	0.396	0.547		F0100	
+005D88A0	88	dec/prmb_005D88A0.c	0.101	0.333	regalloc	F0433	src/game/std/GM270_00670470_M.cpp
+00662B80	82	dec/prmb_00662B80.c	0.175	0.406	regalloc	F0433	src/game/std/GM270_004B63A0_M.cpp
+00602B70	107	dec/gx_00602590_nm.c	0.101	0.159	regalloc	F0219	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00602B00	107	dec/gx_00602590_nm.c	0.127	0.155	regalloc	F0219	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp

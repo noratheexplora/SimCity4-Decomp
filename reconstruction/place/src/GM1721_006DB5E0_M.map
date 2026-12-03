@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1721_006DB5E0_M.cpp placed at their original addresses (tools/check.py)
+S ?push_front@?$list@UWaterProducerInfo@cSC4PlumbingSimulator@@V?$allocator@UWaterProducerInfo@cSC4PlumbingSimulator@@@_STL@@@_STL@@QAEXABUWaterProducerInfo@cSC4PlumbingSimulator@@@Z .text$006DB5E0
+K ?push_front@?$list@UWaterProducerInfo@cSC4PlumbingSimulator@@V?$allocator@UWaterProducerInfo@cSC4PlumbingSimulator@@@_STL@@@_STL@@QAEXABUWaterProducerInfo@cSC4PlumbingSimulator@@@Z

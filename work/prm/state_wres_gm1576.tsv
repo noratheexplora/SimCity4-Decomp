@@ -1,0 +1,11 @@
+005CBD90	0	SAME	5	5		stack:1
+004B84B0	0	SAME	6	6		order:1
+005BB390	0	SAME	2	2		branch:2
+006991A0	0	SAME	5	5		stack:1
+005290F0	0	IMPROVED	4	3	swap,swap	order:1
+006EB1C0	0	SAME	2	2		branch:2
+004CAC50	0	SAME	5	5		regcopy:1
+005180E0	0	SAME	4	4		stack:4
+004728B0	0	SAME	2	2		regcopy:1,offset:1
+005965B0	0	SAME	6	6		stack:2,float:1,other:1
+005290F0	1	IMPROVED	3	2	swap,local_copy,scope,block_temp,hoist,swap	offset:1

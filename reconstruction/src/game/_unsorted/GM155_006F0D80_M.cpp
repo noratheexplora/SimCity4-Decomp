@@ -1,0 +1,19 @@
+struct G155_006F0D80 {
+    virtual void v0(); virtual void AddRef();
+    bool QI(unsigned id, void **out);
+};
+#pragma code_seg(".text$006F0D80")
+bool G155_006F0D80::QI(unsigned id, void **out)
+{
+    switch (id) {
+    case 0xe4fda3d4:
+        *out = this ? (char*)this + 8 : 0; AddRef(); return true;
+    case 0x452294aa:
+        *out = this ? (char*)this + 4 : 0; AddRef(); return true;
+    case 1:
+    case 0xe9a1f4b6:
+        *out = this; AddRef(); return true;
+    }
+    return false;
+}
+#pragma code_seg()

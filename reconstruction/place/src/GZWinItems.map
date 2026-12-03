@@ -1,0 +1,22 @@
+# COMDATs of src/o1/cGZWinItems/GZWinItems.cpp placed at their original addresses (tools/check.py)
+S ?allocate@?$allocator@UcItemI@@@_STL@@QAEPAUcItemI@@IPBX@Z .text$009D45BC
+S ??$__uninitialized_copy@PAUcItemI@@PAU1@@_STL@@YAPAUcItemI@@PAU1@00ABU__false_type@0@@Z .text$009D5874
+S ??$__uninitialized_fill_n@PAUcItemI@@IU1@@_STL@@YAPAUcItemI@@PAU1@IABU1@ABU__false_type@0@@Z .text$009D589D
+S ??$_Destroy@PAUcItemI@@@_STL@@YAXPAUcItemI@@0@Z .text$009D590A
+S ??$__copy@PAUcItemI@@PAU1@H@_STL@@YAPAUcItemI@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009D5923
+S ??1?$vector@UcItemI@@V?$allocator@UcItemI@@@_STL@@@_STL@@QAE@XZ .text$009D5955
+S ??$__copy_ptrs@PAUcItemI@@PAU1@@_STL@@YAPAUcItemI@@PAU1@00ABU__false_type@0@@Z .text$009D5973
+S ?QueryInterface@cGZWinItems@@WNI@AE_NIPAPAX@Z .text$009D5ADB
+S ?SetArea@cGZWinItems@@WNI@AEXHHHH@Z .text$009D5AE6
+S ?erase@?$vector@UcItemI@@V?$allocator@UcItemI@@@_STL@@@_STL@@QAEPAUcItemI@@PAU3@0@Z .text$009D5B56
+S ?_M_insert_overflow@?$vector@UcItemI@@V?$allocator@UcItemI@@@_STL@@@_STL@@IAEXPAUcItemI@@ABU3@ABU__false_type@2@I_N@Z .text$009D5B89
+S ??_GcGZWinItems@@UAEPAXI@Z .text$009D5C46
+S ?push_back@?$vector@UcItemI@@V?$allocator@UcItemI@@@_STL@@@_STL@@QAEXABUcItemI@@@Z .text$009D5C7E
+S ??_7cGZWinItems@@6BcIGZItemsI@@@ .rdata$00AE3420
+S ??_7cGZWinItems@@6BcGZWin@@@ .rdata$00AE3508
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?_M_clear@?$vector@UcItemI@@V?$allocator@UcItemI@@@_STL@@@_STL@@IAEXXZ
+R ?AddRef@cGZWinItems@@WNI@AEIXZ
+R ?Release@cGZWinItems@@WNI@AEIXZ

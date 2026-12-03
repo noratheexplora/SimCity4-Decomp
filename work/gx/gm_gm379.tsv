@@ -1,0 +1,17 @@
+00507CD0	120	dec/prmb_00507CD0.cpp	0.118	0.196	regalloc		src/game/_unsorted/GM113_00562C90_M.cpp
+007EF7A0	120	dec/prmb_007EF7A0.cpp	0.122	0.195	regalloc		src/game/cSC4NewsTickerWinProc/GXM_00772E90.CPP
+00443970	122	dec/vc_00443970.cpp	0.111	0.222	regalloc		src/game/cSC4AudioSoundManager/GM323_004F9D20_M.cpp
+007C57E0	131	dec/prmb_007C57E0.cpp	0.116	0.305	regalloc		src/game/_unsorted/GM261_00624020_M.cpp
+005B1CD0	142	dec/prmb_005B1CD0.cpp	0.111	0.290	regalloc		src/game/std/GM149_0073AE60_M.cpp
+0043F330	143	dec/prmb_0043F330.cpp	0.111	0.279	regalloc		src/game/cSC4BuildingDevelopmentSimulator/GM127_00695FD0_M.cpp
+0049E1B0	146	dec/d26_0049E1B0_nm.cpp	0.111	0.383	regalloc	F0161	src/game/cSC4AnimationCoordinator/GM222_00446070_M.cpp
+007E4730	196	dec/vc4_007E4730.cpp	0.109	0.261	regalloc		src/game/cSC4SubwayOccupantFilter/GM173_00653CC0_M.cpp
+0064A170	245	dec/vc_0064A170.cpp	0.111	0.350	regalloc		src/game/cSC4UndergroundNetworkTool/GM312_00657980_M.cpp
+004892B0	295	dec/prmb_004892B0.c	0.115	0.358	regalloc		src/game/_unsorted/GM141_00499D40_M.cpp
+0049ECF0	389	dec/vc4_0049ECF0.cpp	0.116	0.413	regalloc		src/game/cSC4Advice/SC4Advice.cpp
+006DCDA0	312	dec/vc2_006DCDA0.cpp	0.141	0.394	regalloc		src/game/cSC4PropManager/GM194_004A3990_M.cpp
+006C9480	345	dec/vc_006C9480.cpp	0.147	0.547	regalloc		src/game/cSC4PropManager/GM194_004A3990_M.cpp
+00701A60	334	dec/prmb_00701A60.c	0.179	0.702	regalloc		src/game/cSC4PropManager/GM194_004A3990_M.cpp
+00492780	311	dec/vc_00492780.cpp	0.190	0.532			src/game/cSC4PropManager/GM194_004A3990_M.cpp
+00493D60	346	dec/prmb_00493D60.c	0.211	0.607	regalloc		src/game/cSC4PropManager/GM194_004A3990_M.cpp
+0064FFE0	347	dec/vc_0064FFE0.cpp	0.251	0.543	regalloc		src/game/cSC4PropManager/GM194_004A3990_M.cpp

@@ -1,0 +1,48 @@
+va	size	score_before	score_after	status_after	file	cause	fix
+00890A32	347	2	0	match	dec/d39_fsdatadir.cpp	pointer local hoisted lea ebx before string temps	pass dataDir directly, no pointer local
+009AEB66	337	2	2	near	dec/d32_g11.cpp	store of entry ptr to dead param slot scheduled before push 0 (orig after)	tried separate stmt, volatile, ptr local, block local, bool/byte arg, zero local: no change
+009ACC5A	233	2	2	near	dec/f172_nm1.cpp	load order: orig loads value (cx) before p (eax) for p->w26=value	tried direct, ptr local, volatile pp, raw offset, *(int16_t*)&value: no change
+009ACD43	236	2	2	near	dec/f172_nm1.cpp	same as 9ACC5A	same family, not retried
+00980F87	180	2	2	near	dec/f15_propfile_nm.cpp	push eax scheduled before mov ecx,esi at WriteAll call	tried direct cast arg, drop good, self ptr: no change
+00981052	123	2	2	near	dec/f15_propfile_nm.cpp	format store scheduled before cmp fmt,[g] (orig after)	tried fmt compare, comma, ptr-local store, global local: no change
+009BE862	227	2	0	match	dec/d39_temousedown.cpp	orig jae goes to Start() so mov ecx,edi hoisted above jae	write t->Start() in both else branches (nested if + else Start; cl cross-jumps them)
+009BE96A	53	2	2	near	dec/d8_te_nm.cpp	pop esi scheduled before cmp/jb/or (orig after)	tried ternary, early returns, size() helper, real member: no change
+008ED480	162	2	2	gave-up	dec/f144_jx.cpp	[base+index] SIB operand order (known unsolved 0x8ED280 family)	not retried
+008ED530	162	2	2	gave-up	dec/f144_jx.cpp	same	not retried
+008ED990	162	2	2	gave-up	dec/f144_jx.cpp	same	not retried
+00995F92	98	2	2	near	dec/f176_misc1_nm.cpp	xor ebx,ebx (zero reg) scheduled after ImmGetContext call (orig between push and call)	tried no-init r, named zero, r=0 placements, early-return forms: no change
+00943686	57	2	2	near	dec/d18_listins.cpp	lazy push edi placed differently around mov ebx,ecx/je (same in sibling 94357B)	tried for/while/do forms, pos direct: no change
+0090F430	47	2	0	match	dec/d39_cstrfromchar.cpp	ternary arg: push esi before lea ecx	two branched assign calls (cl cross-jumps the tail)
+009BD2F9	129	3	3	near	dec/f173_sh.cpp	empty-rect branch: orig loads vptr from cached s before GetArea and reloads this=[ebx+0x100] after	tried scrollB direct, ref local, s/scrollB mixes: worse
+00875AA0	12	3	3	gave-up	dec/f19_snd2_nm.cpp	orig has push ebp/mov ebp,esp frame around a tail jmp (siblings frameless)	unknown frame trigger; not tried further
+00875F76	137	4	4	near	dec/f19_snd2_nm.cpp	push edi/xor edi (zero) scheduled between volatile base-vptr stores (orig after all four)	tried ptr-local zero store, ptr volatile store, volatile array: no change
+0099A70F	245	4	0	match	dec/d39_obj99a70f.cpp	second null test placed after first fail block	for(;;){ if(!a) break; if(!b) break; ... } return false; (break to shared fail after loop)
+00890377	227	4	4	gave-up	dec/f4_timer_nm.cpp	inline cpuid/rdtsc (brief: needs asm, skip)	not attempted
+009C3CDE	93	4	0	match	dec/d39_scrollval.cpp	fild range scheduled after page load	float r=(float)(max-min); float p=(float)page; then r*p/(float)(cnt-1) (also matched sibling 009C3C20)
+009C3BBF	97	5	2	near	dec/d39_scroll_nm.cpp	divide by int range gave fidiv; count load scheduled before fild	float fr=(float)range local fixes fidiv; remaining mov eax,[cnt] vs fild order
+009C3C7D	97	5	2	near	dec/d39_scroll_nm.cpp	same as 9C3BBF	same
+00974E7A	46	4	4	near	dec/f26_keylist_nm.cpp	vptr store scheduled after deque-ctor arg setup (orig first)	tried zero members in 2nd base, volatile member, deque wrapper: no change/worse
+0092BBDE	26	4	0	match	dec/d39_streamctor.cpp	+0xC zero store hoisted	{ uint32_t *p=&fc; *p=0; } after vptr store
+0092BC14	26	4	0	match	dec/d39_streamctor.cpp	same	same
+0092A112	80	5	4	near	dec/f158_mapb_nm.cpp	orig reuses RbDecrement cdecl arg slot as by-value iterator (mov ecx,esp; mov [ecx],eax)	no copy ctor gives pop/push (4); explicit temp, operator--, wrappers: no exact
+009C34A3	384	6	6	gave-up	dec/f14_slider_nm.cpp	movsd/push interleave and add [ebp-x] order scheduling	not attempted (pure scheduling)
+008D2CFD	354	6	6	gave-up	dec/f201_idle_nm.cpp	callee-saved push order (edi early, ebx lazy) differs	not attempted
+009C7803	289	6	6	near	dec/f141_optgrp_nm.cpp	orig loads objectA (ecx) before member6C/vtable; ours reverse	tried img local, draw local, zero local: worse
+009C45F0	191	6	0	match	dec/d39_scrollsetimage.cpp	rect store arithmetic order (lea vs add)	__forceinline SetXYWH(rect,x,y,w,h) helper (right=x+w, bottom=y+h)
+0089632D	156	6	0	match	dec/d39_growmatrix.cpp	ret 0xc = __stdcall; i=0 store before the h>0 test	__stdcall + i=0 at declaration, d declared inside the if
+00967DD4	123	6	3	near	dec/d39_sndaddtarget_nm.cpp	ref temp built before list selection; busy branch needs jne/lea/jmp/lea/jmp shape	if/else push_back calls per branch (6->3); reversed cond, goto, list ptr: no better
+008B2AC0	166	6	2	near	dec/d39_dbgwin_nm.cpp	xor ebx (zero) hoisted above vptr stores; push 0x4c and bps.head store scheduled	ptr-local stores for bps.head=0 and =h fixed push/add esp (6->2); xor ebx unchanged by ptr/volatile vptr stores
+0092E714	73	6	0	match	dec/d39_qm158ctor.cpp	lock ptr+lock member constructed before vptr stores = they belong to a base	third base LockHolderD5{p20; init24; ctor p20(&init24)}; IfD5 methods pure (WRONG otherwise)
+0087B9A1	113	2	0	match	dec/d39_comember.cpp	lock ptr/lock built before SysSvc base = a base class; lazy push edi followed	bases tBaseD1, LockHolderD1{lockPtr(&lock)}, SysSvcR1 (real 2-vptr base with ctor) in that order; layout puts non-poly LockHolder after poly bases
+0090CD8C	39	6	0	match	dec/d39_gimexwrite.cpp	n copied to an address-taken local placed in the dead param slot	int len = n after the n<0 test; pass &len
+00896254	26	6	6	gave-up	dec/zf_d9_tiny5_nm.cpp	register-arg (eax) static helper; needs caller 0x899FF4 Layout2 (near miss) in same TU	not attempted
+00890D3A	350	7	11	near	dec/d39_splitapp_nm.cpp	string temps without dtor vptr store; dir/name array slots swapped; missing lea reload of appDir temp	sStrT/sStrS structs (ctors 0x408480/0x408B90) via AsRZ(): loose 7->1, strict 11 (slot swap of name/dir arrays, decl order no effect)
+009322D0	369	7	7	gave-up	dec/w7_near_ellipse.cpp	/O2 x87 stack (fld st0 dup) and loop alignment nops	not attempted (x87 stack residue)
+008ACDAE	226	7	7	near	dec/f6_f6_vMS2_0.cpp	project() arg dy pushed before dx computed (orig); ours spills or computes both first	tried inline args, one named arg, v=v- form: worse
+00928FDD	61	7	7	gave-up	dec/f158_lang_nm.cpp	Fn923D58 appears to take esi (=&currencySymbol) as register arg: static helper must share the TU	not attempted
+0090E98C	182	7	0	match	dec/d39_splittoken.cpp	token temp dtor has no vptr store	token as sTokS{V0; std::string; rc} with ctor bound to 0x408BE0, return *(cRZString*)&token
+009059FC	201	7	7	near	dec/f178_pv_a_nm.cpp	orig loads ins-result bool (dword [ebp-4]) into ebx before pair-temp dtor, node read later from ret slot	tried bool local, scoped pair temp, assign-copy: worse/no change
+008BEC80	192	8	0	match	dec/d39_luatag_nm.cpp	spilled int tag must reuse the dead L param slot	lua_State *L = L0; at top (param copied, slot dead); MERGE into reconstruction/src/game/nsGZLua5CompatWithLua4/LuaTagCompat.cpp (static eax helper TagEventName)
+008BEFE0	280	14	0	match	dec/d39_luatag_nm.cpp	spilled local must use dead L slot	lua_State *L = L0; same file/merge as 8BEC80
+008BF100	92	-	0	match	dec/d39_luatag_nm.cpp	empty if(tag==0) kept as test/jne-next in orig	if (tag == 0) tag = 0; (bonus, same file)
+00894060	45	8	0	match	dec/d39_strallocb.cpp	callee 0x407E50 pops its arg (stdcall); a0 load register	declare F407E50 __stdcall; copy a0 into a local before the call

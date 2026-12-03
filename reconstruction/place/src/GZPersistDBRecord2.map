@@ -1,0 +1,24 @@
+# COMDATs of src/o1/cGZPersistDBSerialRecord/GZPersistDBRecord2.cpp placed at their original addresses (tools/check.py)
+S ??_7cIGZPersistDBSerialRecord@@6B@ .rdata$00AD8D88
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??_7cGZPersistDBRecord@@6B@
+R ??_GcGZPersistDBRecord@@UAEPAXI@Z
+R ??_7cGZPersistDBSerialRecord@@6BcRZOStream@@@
+R ??_7cGZPersistDBSerialRecord@@6BcRZIStream@@@
+R ??_7cGZPersistDBSerialRecord@@6BcIGZPersistDBSerialRecord@@@
+R ??_7cGZPersistDBSerialRecord@@6BcGZPersistDBRecord@@@
+R ?QueryInterface@cGZPersistDBSerialRecord@@WBM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecord@@WBM@AEIXZ
+R ?Release@cGZPersistDBSerialRecord@@WBM@AEIXZ
+R ??_EcGZPersistDBSerialRecord@@WBM@AEPAXI@Z
+R ?QueryInterface@cGZPersistDBSerialRecord@@WCM@AE_NIPAPAX@Z
+R ?AddRef@cGZPersistDBSerialRecord@@WCM@AEIXZ
+R ?Release@cGZPersistDBSerialRecord@@WCM@AEIXZ
+R ??_EcGZPersistDBSerialRecord@@WCM@AEPAXI@Z
+R ??_GcGZPersistDBSerialRecord@@UAEPAXI@Z
+R ??1cGZPersistDBSerialRecord@@UAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

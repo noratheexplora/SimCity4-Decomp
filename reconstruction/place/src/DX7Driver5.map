@@ -1,0 +1,2 @@
+# COMDATs of src/game/cGDriver/DX7Driver5.cpp placed at their original addresses (tools/check.py)
+S __real@47400000 .rdata$00AC4474

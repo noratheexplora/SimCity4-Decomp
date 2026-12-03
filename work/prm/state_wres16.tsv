@@ -1,0 +1,12 @@
+005DC790	0	IMPROVED	32	8	inline_local_n	other:2
+005CD710	0	IMPROVED	265	129	flip_cmp,local_size,inplace_update,decl_form,pad,split_var,inline_temp,local_size,dup_tail,field_type,callconv,dup_tail,swap	other:17,float:7,stack:1
+007AEDD0	0	IMPROVED	425	229	scope,inline_local_n,inline_local_n,local_copy,flip_cmp,split_var,callconv,split_var	stack:10,other:7,offset:7,const:5,regcopy:3,call:2,branch:2,pushpop:1
+0056F510	0	IMPROVED	63	26	init_split,fabs_cast,ret_type,init_split,split_var,local_size,local_size,local_copy,init_split,init_split,member_reread2	float:11,regcopy:2,stack:2
+0052C190	0	IMPROVED	99	93	flip_cmp,split_var,member_zero	branch:12,stack:4,other:4,offset:1,regcopy:1,call:1
+004FBE70	0	IMPROVED	56	50	swap,local_copy,inline_local_n,swap,local_copy,scope,swap	stack:5,pushpop:4,regcopy:2,branch:2,other:1
+005DC790	1	SAME	8	8		order:1
+0056F510	1	SAME	26	26		stack:3,regcopy:2,other:1
+007AEDD0	1	SAME	223	223		stack:9,offset:7,other:5,branch:5,const:5,regcopy:3,call:2,pushpop:1
+005CD710	1	IMPROVED	129	126	swap,swap	other:20,float:13,stack:11,branch:1
+004FBE70	1	SAME	50	50		stack:6,pushpop:4,regcopy:2,branch:2,other:1,const:1
+0052C190	1	SAME	84	84		stack:13,branch:11,other:4,regcopy:1,offset:1,const:1,call:1

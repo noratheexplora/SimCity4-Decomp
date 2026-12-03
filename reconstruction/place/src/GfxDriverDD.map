@@ -1,0 +1,87 @@
+# COMDATs of src/game/cGfxDriverDD/GfxDriverDD.cpp placed at their original addresses (tools/check.py)
+S ??$fill_n@PAMHH@_STL@@YAPAMPAMHABH@Z .text$00581F20
+S ?AddRef@cGfxDriverBase@@W3AEIXZ .text$005C2290
+S ?Release@cGfxDriverBase@@W3AEIXZ .text$005C22A0
+S ?AddRef@cGfxDriverBase@@WBM@AEIXZ .text$005C22D0
+S ?Release@cGfxDriverBase@@WBM@AEIXZ .text$005C22E0
+S ?QueryInterface@cGfxDriverDD@@W3AE_NIPAPAX@Z .text$0098B070
+S ?AddRef@cGfxDriverDD@@W3AEIXZ .text$0098B080
+S ?Release@cGfxDriverDD@@W3AEIXZ .text$0098B090
+S ??_EcGfxDriverDD@@W3AEPAXI@Z .text$0098B0A0
+S ?QueryInterface@cGfxDriverDD@@WCE@AE_NIPAPAX@Z .text$0098B110
+S ?AddRef@cGfxDriverDD@@WCE@AEIXZ .text$0098B120
+S ?Release@cGfxDriverDD@@WCE@AEIXZ .text$0098B130
+S ?QueryInterface@cGfxDriverDD@@WCI@AE_NIPAPAX@Z .text$0098B140
+S ?AddRef@cGfxDriverDD@@WCI@AEIXZ .text$0098B150
+S ?Release@cGfxDriverDD@@WCI@AEIXZ .text$0098B160
+S ?QueryInterface@cGfxDriverDD@@WCM@AE_NIPAPAX@Z .text$0098B170
+S ?AddRef@cGfxDriverDD@@WCM@AEIXZ .text$0098B180
+S ?Release@cGfxDriverDD@@WCM@AEIXZ .text$0098B190
+S ?QueryInterface@cGfxDriverDD@@WBHA@AE_NIPAPAX@Z .text$0098B1A0
+S ?AddRef@cGfxDriverDD@@WBHA@AEIXZ .text$0098B1B0
+S ?Release@cGfxDriverDD@@WBHA@AEIXZ .text$0098B1C0
+S ?a32@cGfxDriverDD@@WBFE@AE_NXZ .text$0098B1D0
+S ?b08@cGfxDriverDD@@WBFA@AEXH@Z .text$0098B1E0
+S ?b09@cGfxDriverDD@@WBFA@AEXXZ .text$0098B1F0
+S ?QueryInterface@cGfxDriverDD@@WBHE@AE_NIPAPAX@Z .text$0098B200
+S ?AddRef@cGfxDriverDD@@WBHE@AEIXZ .text$0098B210
+S ?Release@cGfxDriverDD@@WBHE@AEIXZ .text$0098B220
+S ??_GcGfxDriverDD@@UAEPAXI@Z .text$0098B230
+S ?QueryInterface@cGfxDriverBase@@W3AE_NIPAPAX@Z .text$00990020
+S ??_EcGfxDriverBase@@W3AEPAXI@Z .text$00990030
+S ?QueryInterface@cGfxDriverBase@@WBM@AE_NIPAPAX@Z .text$00990040
+S ?QueryInterface@cGfxDriverBase@@WCA@AE_NIPAPAX@Z .text$00990050
+S ?AddRef@cGfxDriverBase@@WCA@AEIXZ .text$00990060
+S ?Release@cGfxDriverBase@@WCA@AEIXZ .text$00990070
+S ?QueryInterface@cGfxDriverBase@@WCE@AE_NIPAPAX@Z .text$00990080
+S ?AddRef@cGfxDriverBase@@WCE@AEIXZ .text$00990090
+S ?Release@cGfxDriverBase@@WCE@AEIXZ .text$009900A0
+S ?QueryInterface@cGfxDriverBase@@WCI@AE_NIPAPAX@Z .text$009900B0
+S ?AddRef@cGfxDriverBase@@WCI@AEIXZ .text$009900C0
+S ?Release@cGfxDriverBase@@WCI@AEIXZ .text$009900D0
+S ?QueryInterface@cGfxDriverBase@@WCM@AE_NIPAPAX@Z .text$009900E0
+S ?AddRef@cGfxDriverBase@@WCM@AEIXZ .text$009900F0
+S ?Release@cGfxDriverBase@@WCM@AEIXZ .text$00990100
+S ??_GcGfxDriverBase@@UAEPAXI@Z .text$009901F0
+S ??_7cIGfxD@@6B@ .rdata$00A8298C
+S ??_7cGfxDriverDD@@6BcIGfxG@@@ .rdata$00ADA93C
+S ??_7cGfxDriverDD@@6BcIGfxF@@@ .rdata$00ADA958
+S ??_7cGfxDriverDD@@6BcIGfxE@@@ .rdata$00ADA9A8
+S ??_7cGfxDriverDD@@6BcIGfxD@@@ .rdata$00ADA9B8
+S ??_7cGfxDriverDD@@6BcIGfxC@@@ .rdata$00ADA9C8
+S ??_7cGfxDriverDD@@6BcIGfxB@@@ .rdata$00ADA9F8
+S ??_7cGfxDriverDD@@6BcIGfxA@@@ .rdata$00ADAA58
+S ??_7cGfxDriverDD@@6BcRZUnknown@@@ .rdata$00ADAB6C
+S ??_7cGfxDriverDD@@6BcIGZSystemService@@@ .rdata$00ADAB84
+S ??_7cIGfxF@@6B@ .rdata$00ADAC00
+S ??_7cIGfxG@@6B@ .rdata$00ADAC50
+S ??_7cIGfxA@@6B@ .rdata$00ADAE18
+S ??_7cIGfxB@@6B@ .rdata$00ADAF30
+S ??_7cGfxMsgTarget@@6B@ .rdata$00ADAF90
+S ??_7cGfxDriverBase@@6BcIGfxE@@@ .rdata$00ADAFA0
+S ??_7cGfxDriverBase@@6BcIGfxD@@@ .rdata$00ADAFB0
+S ??_7cGfxDriverBase@@6BcIGfxC@@@ .rdata$00ADAFC0
+S ??_7cGfxDriverBase@@6BcIGfxB@@@ .rdata$00ADAFF0
+S ??_7cGfxDriverBase@@6BcIGfxA@@@ .rdata$00ADB050
+S ??_7cGfxDriverBase@@6BcRZUnknown@@@ .rdata$00ADB164
+S ??_7cGfxDriverBase@@6BcIGZSystemService@@@ .rdata$00ADB17C
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cIGfxC@@6B@
+R ??_7cIGfxE@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAVcGfxModeList@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAVcGfxModeList@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAVcGfxModeList@@@_STL@@@2@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAVcGfxModeList@@@_STL@@@2@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ?QueryInterface@cGfxDriverDD@@WBM@AE_NIPAPAX@Z
+R ?AddRef@cGfxDriverDD@@WBM@AEIXZ
+R ?Release@cGfxDriverDD@@WBM@AEIXZ
+R ?QueryInterface@cGfxDriverDD@@WCA@AE_NIPAPAX@Z
+R ?AddRef@cGfxDriverDD@@WCA@AEIXZ
+R ?Release@cGfxDriverDD@@WCA@AEIXZ

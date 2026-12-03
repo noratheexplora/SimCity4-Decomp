@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cFreshCellPlayer/SndCellPlayer.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cClassBDD9D7A5@@W3AE_NIPAPAX@Z .text$009459A7
+S ?Release@cClassBDD9D7A5@@W3AEIXZ .text$009459AF
+S ??_EcClassBDD9D7A5@@W3AEPAXI@Z .text$009459B7
+S ??_GcClassBDD9D7A5@@UAEPAXI@Z .text$00945CD2
+S ??1cClassBDD9D7A5@@UAE@XZ .text$00945CEE
+S ??_7cIGZUnknown@@6B@ .rdata$00AD4830
+L ??_7cIGZUnknown@@6B@
+S ??_7cClassBDD9D7A5@@6BcBDD9D7A5Base@@@ .rdata$00AD487C
+S ??_7cClassBDD9D7A5@@6BcI5DD9D787@@@ .rdata$00AD48A0
+R ??0cIGZUnknown@@QAE@XZ
+R ??4?$cRZAutoRefCount@VcIBDD9D7A5Voice@@@@QAEAAV0@PAVcIBDD9D7A5Voice@@@Z
+R ??4?$cRZAutoRefCount@VcIBDD9D7A5Sound@@@@QAEAAV0@PAVcIBDD9D7A5Sound@@@Z
+R ?AddRef@cClassBDD9D7A5@@W3AEIXZ

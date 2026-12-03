@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cHitTrackPlayer/F182_trkupd.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?Update@cSndTrack@@UAE_NI@Z .text$00A6F14E
+S ??_C@_0DN@CGGPKIAI@Too?5many?5instructions?5executed?5w@ .rdata$00AD3C80
+S ??_C@_0CO@JFCEFFED@Unknown?5exception?5while?5executin@ .rdata$00AD3CC0
+S .xdata$x~1 .rdata$00B030AC
+R ?erase@?$list@V?$cRZAutoRefCount@VcI206077D2@@@@V?$allocator@V?$cRZAutoRefCount@VcI206077D2@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcI206077D2@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcI206077D2@@@@@_STL@@@2@U32@@Z

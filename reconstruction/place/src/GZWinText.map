@@ -1,0 +1,12 @@
+# COMDATs of src/o1/cGZWinText/GZWinText.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinText@@WNI@AE_NIPAPAX@Z .text$007BE700
+S ?AddRef@cGZWinText@@WNI@AEIXZ .text$007BE710
+S ?Release@cGZWinText@@WNI@AEIXZ .text$007BE720
+S ?SetCaption@cGZWinText@@WNI@AEAAVcIGZString@@ABV2@@Z .text$007BE730
+S ??0cFontColor@@QAE@XZ .text$008FE5AC
+S ??_GcGZWinText@@UAEPAXI@Z .text$009C1BBD
+S ??_7cIGZWinText@@6B@ .rdata$00ADFE40
+S ??_7cGZWinText@@6BcGZWin@@@ .rdata$00ADFEB8
+S ??_7cGZWinText@@6BcIGZWinText@@@ .rdata$00AE0118
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??0cIGZUnknown@@QAE@XZ

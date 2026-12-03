@@ -1,0 +1,8 @@
+# COMDATs of src/icl/_unsorted/GEN2_IJL_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_09A@ijl15?4dll?$AA@ .rdata$00AED444
+S ??_C@_09A@ijl11?4dll?$AA@ .rdata$00AED450
+S ??_C@_09A@ijl10?4dll?$AA@ .rdata$00AED45C
+S ??_C@_07A@ijlInit?$AA@ .rdata$00AED468
+S ??_C@_07A@ijlRead?$AA@ .rdata$00AED470
+S ??_C@_08A@ijlWrite?$AA@ .rdata$00AED478
+S ??_C@_07A@ijlFree?$AA@ .rdata$00AED484

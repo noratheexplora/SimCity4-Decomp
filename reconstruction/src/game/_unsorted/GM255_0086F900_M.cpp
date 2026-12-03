@@ -1,0 +1,15 @@
+extern int DAT_00b528a4, DAT_00b52928, DAT_00b528a8, DAT_00b5292c, DAT_00b528ac, DAT_00b52930;
+void G255F_0086EA00();
+void G255F_008734B0();
+void G255F_008733F0();
+#pragma code_seg(".text$0086F900")
+void G255I_0086F900()
+{
+	DAT_00b528a4 = (int)G255F_0086EA00;
+	DAT_00b52928 = 0x2c;
+	DAT_00b528a8 = (int)G255F_008734B0;
+	DAT_00b5292c = 0x30;
+	DAT_00b528ac = (int)G255F_008733F0;
+	DAT_00b52930 = 0x34;
+}
+#pragma code_seg()

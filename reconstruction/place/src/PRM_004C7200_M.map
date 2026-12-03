@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/PRM_004C7200_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00A90978
+L __real@4b400000
+R __real@3c23d70a
+R __real@42c80000

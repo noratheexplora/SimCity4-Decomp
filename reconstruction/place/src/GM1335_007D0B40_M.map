@@ -1,0 +1,17 @@
+# COMDATs of src/game/std/GM1335_007D0B40_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_fill_insert@?$vector@UE_007D0B40@@V?$allocator@UE_007D0B40@@@_STL@@@_STL@@QAEXPAUE_007D0B40@@IABU3@@Z .text$007D0B40
+K ?_M_fill_insert@?$vector@UE_007D0B40@@V?$allocator@UE_007D0B40@@@_STL@@@_STL@@QAEXPAUE_007D0B40@@IABU3@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy_ptrs@PBJPAJ@_STL@@YAPAJPBJ0PAJABU__true_type@0@@Z
+R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
+R ??$__copy_aux@PBJPAJ@_STL@@YAPAJPBJ0PAJABU__true_type@0@@Z
+R ??$_M_allocate_and_copy@PBI@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEPAIIPBI0@Z
+R ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??$__destroy_aux@PAUY_007D0B40@@@_STL@@YAXPAUY_007D0B40@@0ABU__false_type@0@@Z
+R ??0?$vector@UY_007D0B40@@V?$allocator@UY_007D0B40@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$__uninitialized_fill_n@PAUE_007D0B40@@IU1@@_STL@@YAPAUE_007D0B40@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$fill@PAUE_007D0B40@@U1@@_STL@@YAXPAUE_007D0B40@@0ABU1@@Z
+R ??$__copy_backward@PAUE_007D0B40@@PAU1@H@_STL@@YAPAUE_007D0B40@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUE_007D0B40@@PAU1@@_STL@@YAPAUE_007D0B40@@PAU1@00ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UE_007D0B40@@V?$allocator@UE_007D0B40@@@_STL@@@_STL@@IAEXPAUE_007D0B40@@ABU3@ABU__false_type@2@I_N@Z

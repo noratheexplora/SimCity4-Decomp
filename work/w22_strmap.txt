@@ -1,0 +1,675 @@
+00408C70  %s = function () return (%s); end ; class_id ; command ; effects ; event ; frequ | cSC4Advice::Init x9 ; cSC4AutomataScriptSystem::ImportGeneratorTemplates x1 ; cSC4EffectsManager::Init x1
+00409300  ***_NOT_IN_TEXT_DATABASE_***  ; =text@%08X= %s =adv@%08X= ; ga_fire_coverage | cSC4Advice::refresh_text x2 ; cSC4AdvisorSafety::update_occupant_variables x1 ; cSC4TutorialTask::Init x1
+0040AE50  game.advice_info() | LUAExtension_advice_info x1
+0040AF90  The subject for camera jump is unknown... ; game.LUAExtension_camera_jump() | LUAExtension_camera_jump x2
+0040B1F0  'zoom_level' was not specified or valid range of zooms. ; game.LUAExtension_came | LUAExtension_camera_zoom x2
+0040B330  Ordinance Description #%08x | LUAExtension_ordinance_description x1
+0040B470  Ordinance Name #%08x | LUAExtension_ordinance_name x1
+0040B5B0  'eventGUID' was not specified or was not a valid number. ; LUAExtension_trigger_ | LUAExtension_trigger_event x2
+0040B760  'buildingGUID' was not specified or was not a valid number. ; LUAExtension_unloc | LUAExtension_unlock_reward_building x2
+0040B8D0  _combine_guids ; _dofile_from_resource ; advice_info ; advice_subject ; building | cLUAExtensionsCollector::cLUAExtensionsCollector x37 ; cSC4AutomataScriptSystem::InitScripts x1 ; cSC4AutomataScriptSystem::ImportGeneratorTemplates x1
+0040CAB0  tool_button ; tool_plop_building ; tool_plop_flora ; tool_plop_network ; tool_pl | cLUAExtensionsCollectorUI::cLUAExtensionsCollectorUI x9
+0040FA10  advisor_gender ; advisor_type | cSC4Advisor::load_heads x2
+00410100  advice_type ; caption ; class_id | cSC4Advisor::Init x2 ; cGZLegacyControl::ControlVocabularyGZWinCommon x1 ; unscript_IGZWin x1
+00411BC0  g_landmarks_funding_p ; g_num_buildings ; g_num_parks ; g_num_recreation ; g_par | cSC4AdvisorCityPlanning::update_occupant_variables x5
+00412530  g_c_demand_extrap ; g_city_c_population ; g_city_co2_population ; g_city_co3_pop | cSC4AdvisorCityPlanning::update_variables x82
+00413A10  g_bond_payments_monthly ; g_borrowed ; g_borrowing_limit ; g_expense_monthly ; g | cSC4AdvisorFinance::update_variables x21
+00414290  g_education_coverage_p ; g_health_coverage_p ; g_num_clinics ; g_num_colleges ;  | cSC4AdvisorHQ::update_occupant_variables x27
+00415480  g_education_funding_p ; g_health_capacity ; g_health_funding_p ; g_num_treated_p | cSC4AdvisorHQ::update_variables x13
+00416030  g_fire_coverage_p ; g_fire_funding_p ; g_fire_station_count ; g_jail_capacity ;  | cSC4AdvisorSafety::update_occupant_variables x15
+004166B0  g_arrest_count ; g_crime_commited_count ; g_criminal_count ; g_fire_strike_chanc | cSC4AdvisorSafety::update_variables x12
+004169E0  g_disasters_damage_building_count ; g_disasters_damage_cost ; g_disasters_fire_c | cSC4AdvisorSafety::DoMessage x18 ; cSC4AdvisorTraffic::update_variables x1
+00417AF0  %%UNKNOWN TOKEN --%s--%% ; %+.0f ; _dasd_ | gAdviceDetokenizerFunction x3
+00419520  %s_subject | cSC4AdvisorSystem::SetLocalValue x1
+0041A4F0  _on_reload ; advisors\ | cSC4AdvisorSystem::reload_data x1
+0041AAC0  g_date ; g_day ; g_month ; g_year ; g_year_count ; guids ; print ; refresh ; rel | cSC4AdvisorSystem::DoMessage x8
+0041B080  %08x%08x | cSC4AdvisorSystem::DoLink x1
+0041B3A0  ADVICE_POPUP_PRIORITIES_BY_SKILL_LEVEL ; medium ; tuning_constants | cSC4AdvisorSystem::init_advice_popup_priority_thresholds x3 ; cSC4WinRegionScreen::ProcessCommand x1 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x1
+0041B8D0  g_airport_count ; g_avenue_tile_count ; g_bus_station_count ; g_dirtroad_tile_co | cSC4AdvisorTraffic::update_occupant_variables x36
+0041C1A0  g_avenue_congestion_tile_count ; g_bridge_congestion_tile_count ; g_elevated_con | cSC4AdvisorTraffic::update_variables x45 ; cSC4AdvisorSafety::DoMessage x1
+0041D250  g_car_zot_count | cSC4AdvisorTraffic::DoMessage x1
+0041E4B0   FACE="StocletITC TT" SIZE=3><B> ; </B></FONT> ; </B></FONT></BLINK> ; </I></FON | cSC4MySimWinProc::updateBodyTextCtrl x28 ; __static_initialization_and_destruction_0 x28 ; cSC4AdvisorUIAdvisorWinProc::updateBodyTextCtrl x28
+00421030  g_aged_power_plant_count ; g_incinerator_count ; g_power_plant_count ; g_power_p | cSC4AdvisorUtility::update_occupant_variables x26
+004217C0  nd_type | cSC4AdviceNeghborDeal::Init x1
+00421AB0  g_nd_can_buy_power ; g_nd_can_buy_water ; g_nd_can_export_garbage ; g_nd_can_imp | cSC4AdvisorUtility::update_neighbor_deal_variables x15
+004220A0  g_available_landfill_capacity ; g_garbage_exported ; g_garbage_imported ; g_garb | cSC4AdvisorUtility::update_variables x33 ; cSC4AdvisorUtility::DoMessage x1
+00422770  g_power_strike | cSC4AdvisorUtility::DoMessage x1 ; cSC4AdvisorUtility::update_variables x1
+00423280  success_image | cSC4CitySituationAdvice::GetSuccessImageId x1
+004232A0  reward_unlocked_image | cSC4CitySituationAdvice::GetRewardUnlockedImageId x1
+004232C0  success_mood | cSC4CitySituationAdvice::GetSuccessMood x1
+004232E0  failure_image | cSC4CitySituationAdvice::GetFailureImageId x1
+00423300  failure_mood | cSC4CitySituationAdvice::GetFailureMood x1
+004239D0  always_create_target ; automata_list ; create_target ; target_list ; target_sequ | cSC4CitySituationAdvice::Init x6 ; cSC4CitySituationManager::InitScriptRefs x1
+00423E20  active_radius ; condition ; coverage_cells ; coverage_cells_max ; coverage_cells | cSC4CitySituationAdvice::UpdateSituationFields x35 ; cSC4RewardAdvice::GetTrigger x1
+00424450  progress_text | cSC4CitySituationAdvice::GetProgressText x1
+00424750  title | cSC4CitySituationAdvice::GetTextTitle x1 ; cSC4Advice::Init x1
+00424760  &nbsp;<BR>&nbsp; ; message | cSC4CitySituationAdvice::GetTextMessage x1
+004249D0  success_text | cSC4CitySituationAdvice::GetSuccessText x1
+004249E0  failure_text | cSC4CitySituationAdvice::GetFailureText x1
+004249F0  reward_progress_text | cSC4CitySituationAdvice::GetRewardProgressText x1
+00424A00  reward_unlocked_text | cSC4CitySituationAdvice::GetRewardUnlockedText x1
+004258F0  mysim_get_idle_animation_offset | cSC4MySim::PickIdleOffset x1
+00427030  MySimGhost | cSC4MySim::StartGhostEffect x1
+00427770  destination_subject ; last_trip_type ; trip_any_disaster_nearby ; trip_at_locati | cSC4MySim::UpdateTripVariables x35 ; cSC4MyStreetSim::update_trip_variables x22 ; cSC4MyStreetSim::AttachAutomaton x11
+00428900  my_sim_died | cSC4MySim::Die x1
+00428970  tuning_constants | cSC4MySim::InitFromTuning x1 ; cSC4AdvisorSystem::init_advice_popup_priority_thresholds x1
+00429080  generation ; home_location ; is_male ; job_location ; last_local_disaster ; reti | cSC4MySim::UpdateQuickVariables x9 ; cSC4MyStreetSim::AttachAutomaton x2 ; cSC4AutomataScriptSystem::ImportBehaviorTable x1
+00429830  mysim | cSC4MySim::ActivateLuaContext x1
+0042AA40  delta_eq ; delta_hq ; desirability ; employed ; home_building ; home_condition ; | cSC4MySim::UpdateVariables x30
+0042C0E0  mysims | cSC4MySim::init_balloons x1
+0042D000  %s %d | cSC4MySim::GetPersonalName x1 ; cSC4MissingPluginPacksDialog::DoDialog x1 ; cSC4NewRegionDialog::GZOnAttach x1
+0042EC30  get_count ; get_sim | cSC4MySimAgentSimulator::Init x2
+0042EFA0  dispatch ; newhouse ; newjob ; print | cSC4MySimAgentSimulator::DoMessage x3
+0042FE60  balloon_icon0 ; balloon_message ; balloon_sound ; balloon_sound_chance ; balloon | cSC4MySimBalloonAdvice::Init x6
+00437D10  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0043A0B0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0043BC40  %s%sUserData ; %s%sUserData%d ; %s_%x ; *.pub ; Export ; FamilyDescription ; Fam | cSC4MySimPool::Import x17
+0043D6C0  trip_any_disaster_nearby ; trip_crime ; trip_distress1_p ; trip_distress2_p ; tr | cSC4MyStreetSim::update_trip_variables x22 ; cSC4MySim::UpdateTripVariables x22
+0043E0E0  state ; trip_approaching_location ; trip_at_location ; trip_at_transit_switch ;  | cSC4MyStreetSim::AttachAutomaton x14 ; cSC4MySim::UpdateTripVariables x11 ; cSC4MySim::UpdateQuickVariables x2
+0043EC30  condition | cSC4RewardAdvice::GetTrigger x1 ; cSC4CitySituationAdvice::UpdateSituationFields x1
+0043F870  reset | cSC4AutomataManager::DoMessage x1 ; (anonymous_namespace)::cParticleForceCommand::Parse x1 ; cSC4TutorialSystem::DoMessage x1
+00441360  ***_NOT_IN_TEXT_DATABASE_***  | cSC4TutorialTask::Init x1 ; cSC4Advice::refresh_text x1
+00443410  basic_string ; legacy ; winflag_enabled ; winflag_visible | cSC4TutorialUIWinProc::DoSpecialDocumentProcessing x3 ; cGZLegacyControl::ControlVocabularyGZWinCommon x2 ; unscript_IGZWin x2
+00444160  sc4://action/next_tutorial | cSC4TutorialUIWinProc::DoWinProcMessage x1
+00445CC0  magnify ; pause ; resume | cSC424HourClock::DoMessage x3 ; cRZWinKeyAcceleratorRes::SerialRead x1 ; cGZWinCommandSystemSupport::ConvertKeyStringToValue x1
+00449EA0  Plugins | cSC4App::PreFrameWorkInit x1 ; cSC4App::GetUserPluginDirectory x1 ; cGZFileSystem::cGZFileSystem x1
+00449F00  Regions | cSC4Nation::ResetTutorialCities x1 ; cSC4App::GetRegionsDirectory x1 ; cSC4Nation::CopyNewUserRegions x1
+00449F60  MySim | cGZMiscCommandSystemSupport::DoMessage x1 ; cSC4App::GetMySimDirectory x1
+00449FC0  Albums | cSC4App::GetAlbumDirectory x1
+0044A020  HTTPCache | cSC4App::GetHTTPCacheDirectory x1
+0044A0E0  Exception Reports | cSC4App::GetExceptionReportsDirectory x1
+0044A140  Scripts ; TestScripts | cGZWinLuaScriptConsole::RetrieveScriptDirectory x2 ; cSC4App::GetTestScriptDirectory x2 ; cGZMiscCommandSystemSupport::DoMessage x1
+0044BA80  CustomResolution ; enabled | cSC4App::IsStartupResolutionOK x2 ; cSC4App::ReadCommandLine x1 ; cSC4App::PostFrameWorkInit x1
+0044C320  HKEY_LOCAL_MACHINE\SOFTWARE\Maxis\SimCity 4\Install Dir ; SimCity 4 ; SimCity 4  | cSC4App::Init x1
+0044D810  CustomCursors ; Font Aliases ; Font Styles ; FontStyle.ini ; color ; color16 ; c | cSC4App::SetupWinCtrlMgr x9 ; cSC4App::ReadCommandLine x1
+0044EAF0  Admin ; Enabled ; false | cSC4App::AddDynamicLibraryByPath x1 ; cGZWinProcShowProperties::onInit x1 ; cSC4App::AddCodePlugins x1
+0044EED0  %ux%ux%u ; AutoZoomChange ; CPUCount ; CPUPriority ; ExceptionHandling ; UserDir | cSC4App::ReadCommandLine x12 ; cSC4App::PostFrameWorkInit x1 ; cSC4App::IsStartupResolutionOK x1
+0044FE70  Directories ; PlugIn | cSC4App::FindAndPossiblyFixIniFiles x2 ; cGZFileSystem::PlugInDirectory x2 ; cGZFileSystem::DataDirectory x1
+00451260  Admin ; Enabled ; false | cSC4App::AddDynamicLibraryByPath x1 ; cGZWinProcShowProperties::onInit x1 ; cSC4App::AddCodePlugins x1
+00451FD0  *.dat ; *.str* | cSC4App::FindAndRegisterAllAvailableLanguages x2 ; cSC4App::SetupResources x1 ; cGZPersistDBSegmentMultiPackedFiles::cGZPersistDBSegmentMultiPackedFiles x1
+00452360  AllowMultipleInstances ; DebugLevel ; GZLog ; GZShutdownLog ; Plugins ; RZSTD_OU | cSC4App::PreFrameWorkInit x14 ; cSC4App::GetUserPluginDirectory x1 ; cGZFileSystem::cGZFileSystem x1
+00453240  -LuaScript: ; LuaScript ; NetCommandGenerator ; enabled | cSC4App::PostFrameWorkInit x4 ; cSC4App::ReadCommandLine x1 ; cSC4App::IsStartupResolutionOK x1
+00453A30  Fonts ; Gulim.ttc ; arial mt ; basic_string ; cordiaupc ; courier ld ; hg-gothic | cSC4App::SetupFontSet x12
+00455060  Settings ; Terrain Load/Save Location | cSC4App::DoMessage x2
+00455AE0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+00456860  SavedCity | cSC4App::DoLoadCityUI x1
+00456AE0  CN_DBSDF | cSC4App::RegisterDBSegmentDirectoryFilesCallback x1 ; cGZDBSegmentDirectoryFiles::Open x1 ; cGZDBSegmentDirectoryFiles::Init x1
+00456BA0  %DataDirectory% ; %Language% ; English ; ga_fire_coverage | cSC4App::CreateDBSegmentCallback x1 ; cGZDBSegmentDirectoryFiles::Init x1 ; cSC4AdvisorSafety::update_occupant_variables x1
+004572B0  *.dat ; basic_string | cSC4App::FindAndRegisterAllAvailableLanguages x1 ; cSC4App::SetupResources x1 ; cGZPersistDBSegmentMultiPackedFiles::cGZPersistDBSegmentMultiPackedFiles x1
+00458100  BEGIN_GROUP ; END_GROUP | cSC4App::RegisterDBSegmentCallback x2
+004584A0  DBSegmentDirectoryFiles ; DBSegments ; Resources.ini ; packedexemplars ; packedt | cSC4App::LoadRegistry x5 ; cHitIniFile::InitDBSegments x2
+0045BD20  GetCityEstablished ; GetCityName ; GetCitySize ; GetMayorName ; SetCityEstablish | cSC4City::Init x7
+0046FBF0  Features | cSC4FeatureManager::StaticInit x1
+00471900  fire_occupant | cSC4FireOccupant::SetTarget x1
+004748F0  __root__ | cSC4GameDataRegistry::cSC4GameDataRegistry x1
+00475330   [%p]   | cDumpSubTreeVisitor::sVisit x1
+004766F0  cSC4HistoryWarehouse | cSC4HistoryWarehouse::Init x1
+0047CB70  Help System | cSC4WinLotConfigurationEditor::DoShowHelpUI x1
+0047CF90  +%.1f | cSC4WinLotConfigurationEditor::DrawLotConfigurationObject x1
+0047DDF0  Set Slope of Displayed Lot ; Slope is outside min/max values for this lot ; Slop | cSC4WinLotConfigurationEditor::DoSet3DViewSlopeUI x3
+0047E650  Set path ID for connection | cSC4WinLotConfigurationEditor::DoSetNetworkNodePathUI x1
+0047ED90  Are you sure ; Are you sure you want to delete the selected item? ; No can do ;  | cSC4WinLotConfigurationChooser::DoRequestDeleteLotConfiguration x5 ; cSC4WinLotConfigurationChooser::DoRequestEditLotConfiguration x1 ; cSC4WinNetworkLotChooser::DoRequestEditLotConfiguration x1
+0047EFF0  Exemplar ; Lot Templates | cSC4WinLotConfigurationEditor::GetDefaultPath x2 ; cSC4WinNetworkLotEditor::GetDefaultPath x1
+0047F0B0  Lot Editor --  | cSC4WinLotConfigurationEditor::SetTitle x1
+0047F480  building ; flora ; foundation ; lot texture ; network ; unknown | cSC4WinLotConfigurationEditor::GetLotConfigurationObjectName x5
+0047F6C0  <Building> | cSC4WinLotConfigurationEditor::GetBuildingName x1
+0047F750  , ... ; <Family> | cSC4WinLotConfigurationEditor::GetBuildingFamilyName x2 ; cSC4WinLotConfigurationEditor::GetPropFamilyName x2
+0047F950  <Flora> | cSC4WinLotConfigurationEditor::GetFloraFamilyName x1 ; cSC4WinLotConfigurationEditor::DoSelectFloraFamiliesUI x1
+0047FA00  <Prop> | cSC4WinLotConfigurationEditor::GetPropName x1
+0047FA80  , ... ; <Family> | cSC4WinLotConfigurationEditor::GetBuildingFamilyName x2 ; cSC4WinLotConfigurationEditor::GetPropFamilyName x2
+0047FF30  Algorithmic ; Custom ; Generic ; Unknown implementation type | cSC4WinLotConfigurationEditor::GetFoundationNameAndImplementationType x4 ; cGZWinProcSpy::initInterfaceList x1
+00480170  Are you sure you want to delete this %s? | cSC4WinLotConfigurationEditor::DeleteLotConfigurationObject x1
+004805B0  Help... (F1) ; Set Fence Type... | cSC4WinLotConfigurationEditor::DoFenceMenu x1
+00480770  <unnamed> | cSC4WinLotConfigurationEditor::DoSetLotNameUI x1
+00480D10   Landfill ; Agriculture ; Airport ; Heavy Industrial ; High Density Commercial ; | cSC4WinLotConfigurationEditor::DoSetLotCompatibilitiesUI x26 ; cSC4ViewInputControlQuery::DescribeCell x4 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x4
+004827D0  0x%08x ; Bldg:  ; Family:  | cSC4WinLotConfigurationEditor::DoSelectBuildingFamiliesUI x2
+00482DC0  0x%08x ; <Flora> | cSC4WinLotConfigurationEditor::GetFloraFamilyName x1 ; cSC4WinLotConfigurationEditor::DoSelectFloraFamiliesUI x1
+00483B20  New Lot | cSC4WinLotConfigurationEditor::CreateNewLotConfiguration x1
+00483C80  This lot has components that have changed since the last edit. | cSC4WinLotConfigurationEditor::ReadLotConfigurationExemplar x1
+00483DC0  %d: %s | cSC4WinLotConfigurationEditor::DoHitTest x1
+004852A0  Error saving lot configuration. ; Lot configuration saved. | cSC4WinLotConfigurationEditor::Save x2
+00485445  The file you selected was somehow invalid. ; Unknown error in file selection. ;  | cSC4WinLotConfigurationEditor::SaveAs x3 ; cGZWinLuaScriptConsole::GetOpenFilePath x1
+004859E0  %08x: Pixel: (%d,%d) World: (%.1f,%.1f) | cSC4WinLotConfigurationEditor::DoEditMouseMove x1
+00485B00  Help... (F1) ; Save (Control-S) ; Save As... (Control-Shift-S) ; Save a Copy As. | cSC4WinLotConfigurationEditor::DoOutsideAreaMenu x3 ; cSC4WinLotConfigurationEditor::DoEditAreaMenu x3 ; cSC4WinNetworkLotEditor::DoEditAreaMenu x3
+004865D0  Do you want to save this lot configuration? | cSC4WinLotConfigurationEditor::Close x1
+00486930  Are you sure you want to remove the lot foundation? ; Delete Lot Foundation ; He | cSC4WinLotConfigurationEditor::DoLotFoundationMenu x3 ; cSC4WinLotConfigurationEditor::DoEditAreaMenu x1
+00486D30  No can do ; The lot you are trying to edit is already open for editing. ; Unable | cSC4WinLotConfigurationChooser::DoRequestEditLotConfiguration x3 ; cSC4WinNetworkLotChooser::DoRequestEditLotConfiguration x3 ; cSC4WinLotConfigurationChooser::DoRequestDeleteLotConfiguration x1
+00486F20  BuildingFamilies ; FamilyNames.ini ; FloraFamilies ; PropFamilies | cSC4WinLotConfigurationEditor::StaticInit x4
+004871B0  Add New Building... (B) ; Add New Flora... (F) ; Add New Lot Texture... (T) ; Ad | cSC4WinLotConfigurationEditor::DoEditAreaMenu x20 ; cSC4WinNetworkLotEditor::DoEditAreaMenu x9 ; cSC4WinLotConfigurationEditor::DoOutsideAreaMenu x3
+00487B30  %08lx: %s ; Change Maximal Edges [%08lx]... ; Change Minimal Edges [%08lx]... ;  | cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu x38
+004892B0  Arial | cGZFontSys::Init x1 ; cSC4WinLotConfigurationEditor::Init x1
+0048C510  %s %d | cSC4MySim::GetPersonalName x1 ; cSC4MissingPluginPacksDialog::DoDialog x1 ; cSC4NewRegionDialog::GZOnAttach x1
+00494DA0  IgnoreMissingModelDataBugs ; backgroundLoader | cSC4ModelMaker::DoPostCityInit x2
+00497CF0  Downloads | cSC4ImportCityDialog::GZOnAttach x1 ; cSC4Nation::StaticInit x1 ; cSC4Nation::LoadRegions x1
+00498160  Downloads | cSC4ImportCityDialog::GZOnAttach x1 ; cSC4Nation::StaticInit x1 ; cSC4Nation::LoadRegions x1
+004985A0  Regions | cSC4Nation::ResetTutorialCities x1 ; cSC4App::GetRegionsDirectory x1 ; cSC4Nation::CopyNewUserRegions x1
+00498CF0  %s-%08x.sc4 ; *.sc4 ; Regions ; Tutorial-City ; basic_string ; region.ini | cSC4Nation::ResetTutorialCities x4 ; cSC4App::GetRegionsDirectory x1 ; cSC4Nation::CopyNewUserRegions x1
+0049A530  0x%08x ; 0x%08x - %s | cSC4WinNetworkLotChooser::SetupLotConfigurationList x1
+0049ACD0  No can do ; The lot you are trying to edit is already open for editing. ; Unable | cSC4WinLotConfigurationChooser::DoRequestEditLotConfiguration x3 ; cSC4WinNetworkLotChooser::DoRequestEditLotConfiguration x3 ; cSC4WinLotConfigurationChooser::DoRequestDeleteLotConfiguration x1
+0049AEF0  Exemplar ; Networks | cSC4WinNetworkLotEditor::GetDefaultPath x2 ; cSC4WinLotConfigurationEditor::GetDefaultPath x1
+0049B070  %d:%d ; High Wealth ; Low Wealth ; Medium Wealth ; No Wealth ; basic_string | cSC4WinNetworkLotEditor::DoNetworkCompatibilitiesUI x5 ; cSC4WinLotConfigurationEditor::DoSetLotCompatibilitiesUI x3
+0049BDD0  Add New Flora... (F) ; Add New Prop... (P) ; Go To 3D View (G) ; Help... (F1) ;  | cSC4WinNetworkLotEditor::DoEditAreaMenu x10 ; cSC4WinLotConfigurationEditor::DoEditAreaMenu x9 ; cSC4WinLotConfigurationEditor::DoOutsideAreaMenu x3
+0049CD90  obliterate_finale | cSC4ObliterateCity::StartSmokeScreenFormingState x1
+0049D5A0  sparkles_on_demolish | cSC4ObliterateCity::DoIsolatedRemoval x1
+004A1360  ga_fire_coverage ; lammability | cSC4AdvisorSafety::update_occupant_variables x1
+004A4380  TextDecal | cSC4PropManager::Init x1
+004A67B0  %s (%d) | cSC4Region::CreateRegion x1
+004B7720  default_regions ; maxisland ; order ; region_dir ; task_count ; task_first ; tut | cSC4TutorialRegistry::Init x9
+004BB160  _button_trigger ; _trigger | cSC4ViewInputControlEffect::SetEffectGroupID x2 ; cSC4ViewInputControlEffect::SetEffectName x2 ; cSC4ViewInputControlEffect::PlayTriggerEffect x1
+004BB360  _trigger | cSC4ViewInputControlEffect::PlayTriggerEffect x1 ; cSC4ViewInputControlEffect::SetEffectGroupID x1 ; cSC4ViewInputControlEffect::SetEffectName x1
+004BB590  _active ; _button ; _button_trigger ; _control ; _inactive ; _single ; _trigger | cSC4ViewInputControlEffect::SetEffectName x7 ; cSC4ViewInputControlEffect::SetEffectGroupID x2 ; cSC4ViewInputControlEffect::PlayTriggerEffect x1
+004BEEF0  0x%08x ; Lot Plop | cSC4ViewInputControlPlaceLot::DoUserLotConfigurationTypePick x1
+004BF2F0  0x%08x ; Building Selection | cSC4ViewInputControlPlaceLot::DoUserBuildingTypePick x1
+004C0680  PlopMode_Education_Inactive ; PlopMode_Education_Plop ; PlopMode_Fire_Inactive ; | cSC4ViewInputControlPlaceLot::GetBuildingPreviewModel x8
+004C1740  placement_effects_1x1 ; placement_effects_2x2 ; placement_effects_3x3 ; placemen | cSC4ViewInputControlPlaceLot::PlaceLot x4
+004C2090  selection_blue ; selection_red | cSC4ViewInputControlPlaceLot::SetConstraintFeedback x2
+004C2660  Lot_Direction_Arrow | cSC4ViewInputControlPlaceLot::SetVisualUserFeedback x1
+004C6A60  -> %s  ; SimNation | WriteConnectionInfo x2
+004C8FF0  %d/%d | cSC4SubBudgetWindow::updateIndividualBudget x1 ; cSC4ViewInputControlQuery::SetOrGetRCIBuildingCurrentOccupancy x1
+004C9520  Garbage ; Radiation ; Water | cSC4ViewInputControlQuery::WriteDesirabilityEquation x3
+004CCF60  Water consumed: %d | cSC4ViewInputControlQuery::DescribeBuilding x1
+004CDF80  all buildings too big ; historical ; just built recently ; lot not ready ; monop | OutcomeString x28
+004CE320       .  ; %s%33s  | cSC4ViewInputControlQuery::WriteOutcomeStats x2
+004CE440   %dx%d ; Aggregate ; Build new ; Co$$$ ; Cs$$$ ; Refurbish ; Subdivide ; fussy ; | cSC4ViewInputControlQuery::WriteBuildInfo x13 ; cSC4ViewInputControlQuery::DescribePopulation x2
+004CE8A0   %s: %.0f ;  %s: cap(%.0f) vol(%.0f) cong(%.1f) ; Airport ; Jobs %d:%d:%d ; Land | cSC4ViewInputControlQuery::DescribeCell x15 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x8 ; cSC4WinLotConfigurationEditor::DoSetLotCompatibilitiesUI x4
+004CF2B0  %s %.0f%% (%.0f%%),  ; Co$$$ ; Cs$$$ | cSC4ViewInputControlQuery::DescribePopulation x3 ; cSC4ViewInputControlQuery::WriteBuildInfo x2
+004CFB30  %s: %d | cSC4ViewInputControlQuery::GetNetworkOccupantTrafficInfo x1 ; cSC4ViewInputControlQuery::CalculateTripVolumeFromTrafficPaths x1 ; cSC4ViewInputControlQuery::CalculateTripVolumeFromTrafficPaths x1
+004CFD20  %s: %d | cSC4ViewInputControlQuery::GetNetworkOccupantTrafficInfo x1 ; cSC4ViewInputControlQuery::CalculateTripVolumeFromTrafficPaths x1 ; cSC4ViewInputControlQuery::CalculateTripVolumeFromTrafficPaths x1
+004D07C0  %s: %d | cSC4ViewInputControlQuery::GetNetworkOccupantTrafficInfo x1 ; cSC4ViewInputControlQuery::CalculateTripVolumeFromTrafficPaths x1 ; cSC4ViewInputControlQuery::CalculateTripVolumeFromTrafficPaths x1
+004D12A0   abandoned ;  distressed1 ;  distressed2 ;  scorched1 ;  scorched2 ;  unpowered  | cSC4ViewInputControlQuery::WriteDetailedDebugInfo x50 ; cSC4ViewInputControlQuery::DescribeCell x8 ; AppendNetworkName x5
+004D4140   EQ: %f HQ: %f ; %s_%08x ; , traffic cap(%.0f) vol(%d) cong(%f) ; : no lot ; Que | cSC4ViewInputControlQuery::DescribePick x8 ; __static_initialization_and_destruction_0 x1 ; cSCResKeyInputView::setFileName x1
+004D7160  Terrain | cSC4ViewInputControlQuery::DoMessage x1
+004DA1B0  building_footprint_notok ; building_footprint_ok | cSC4ViewInputControlPlaceLot::SetVisualUserFeedback x2 ; cSC4ViewInputControlTollBooth::OnMouseMove x2
+004DA6C0  local_tile_outline | cSC4ViewInputControlZone::Init x1 ; cSC4ViewInputControlNetworkIntxTool::Init x1 ; cSC4ViewInputControlNetworkTool::Init x1
+004DB0D0  coverage ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+004E1060  WinSC4App ; intro | cWinSC4App::Init x2
+004E7A90  Noname_0x%08x | cSC4AudioAmbienceLayer::_ReadTuningValues x1
+004ED8A0  2D SC4K | cSC4AudioEmanationModel2D::cSC4AudioEmanationModel2D x1
+004ED9A0  3D SC4K | cSC4AudioEmanationModel3D::cSC4AudioEmanationModel3D x1
+004EDA00  3DEffect | cSC4AudioEmanationModel3DEffects::cSC4AudioEmanationModel3DEffects x1
+004F0740  Fires | cSC4AudioEventHandlerDisasterFire::Init x1
+004F7300  nameless | cSC4AudioScapeManager::InsertInstance x1
+00501080  jetbomb | cSC4Airplane::TranslatePlayerDriveCommands x1 ; cSC4Airplane::Init x1
+005017C0  aircraftindicate ; fx_00_fireplaneprop ; fx_00_fireplanepropstill ; fx_00_planep | cSC4Airplane::Init x8 ; cSC4Helicopter::Init x1 ; cSC4Airplane::TranslatePlayerDriveCommands x1
+0050DD30  reset | cSC4AutomataManager::DoMessage x1 ; (anonymous_namespace)::cParticleForceCommand::Parse x1 ; cSC4TutorialSystem::DoMessage x1
+0050EC10  attach_anim ; fade_out ; play_anim ; play_sfx ; push_state ; remove | cSC4Automaton::RegisterInGameDataRegistry x6
+0050F0A0  State: %d   | cSC4Automaton::GetDebugExtraText x1
+00511A90   (Emergency!) ;  (avoid lots) ;  (avoid roads) ;  (collide) ;  (idle) ;  (ignore | cSC4Automaton::GetDebugFlagsText x19
+0051AD20  Could not create a attractor list entry for occupant 0x%x! ; Couldn't create aut | cSC4AutomataControllerManager::AddControllerFromTemplate x2
+0051BDF0  Couldn't create a controller template for controller type %d! | cSC4AutomataController::CreateTemplateInstance x1
+0051C5D0  destroy_automata ; follow_rail ; follow_roads ; ground_only ; ignore_lot ; persi | cSC4AutomataScriptSystem::ImportLotFlags x9
+0051CB40  calendar | cSC4AutomataScriptSystem::ImportCalendarField x1
+0051CD20  ignore_states | cSC4AutomataScriptSystem::ImportIgnoreStateList x1
+0051DC20  AccelPerSecond ; AccelRate ; BankRate ; ClimbRate ; DecaySpeedPerSec ; DecelPerS | cSC4AutomataScriptSystem::ImportPlayerDriveParams x35 ; cSC4AutomataScriptSystem::ImportWatercraftParams x2
+0051E1E0  AileronChangeRate ; AileronMax ; ElevatorChangeRate ; ElevatorMax ; FlapsChangeR | cSC4AutomataScriptSystem::ImportAirplaneParams x16
+0051E4A0  BankChangeRate ; BankMax ; BankMultiplier ; DragFactor ; MaxSpeed ; PitchChangeR | cSC4AutomataScriptSystem::ImportHelicopterParams x11
+0051E6B0  AICrashSpeedAnimateCollisionThreshold ; AICrashSpeedInanimateCollisionThreshold  | cSC4AutomataScriptSystem::ImportWatercraftParams x39 ; cSC4AutomataScriptSystem::ImportPlayerDriveParams x2
+0051F010  time_of_day | cSC4AutomataScriptSystem::ImportTimeOfDayCurve x1
+0051F2A0  deactivate_trigger ; effect_trigger | cSC4AutomataScriptSystem::ImportEffectTriggerList x2
+00520BD0  Couldn't create occupant group named "%s" | cSC4AutomataScriptSystem::CreateOccupantGroup x1
+00520DF0  _parent ; anims ; basic_string ; class_id ; controllers ; group_id ; models ; pe | cSC4AutomataScriptSystem::ImportSingleOccupantGroup x6 ; cSC4AutomataScriptSystem::ImportBehaviorTable x2
+00521800  controller ; hard_transition ; one_shot ; override | cSC4AutomataScriptSystem::ImportKeyEffectsTable x4
+00521C70  WatercraftDriveParams ; airplane ; basic_string ; csi_image ; helicopter ; key_e | cSC4AutomataScriptSystem::ImportAutomataGroups x8
+00522860  acceleration ; anims ; avoid_lots ; avoid_roads ; behavior ; deceleration ; dela | cSC4AutomataScriptSystem::ImportBehaviorTable x20 ; cSC4AutomataScriptSystem::ImportSingleOccupantGroup x2 ; cSC4Advice::Init x1
+00522F30  automata ; basic_string ; count ; delay ; event ; exclusive_radius ; group_count | cSC4AutomataScriptSystem::ImportGeneratorTemplates x10 ; cSC4AutomataScriptSystem::ImportAttractorTemplates x2 ; cSC4AutomataScriptSystem::ImportBehaviorTable x1
+00523500  automata ; basic_string ; delay ; exclusive_radius ; ignore_states ; lifetime ;  | cSC4AutomataScriptSystem::ImportAttractorTemplates x2 ; cSC4AutomataScriptSystem::ImportGeneratorTemplates x2 ; cSC4AutomataScriptSystem::ImportBehaviorTable x1
+00523B10  Error code %d executing automata _config.lua script! | cSC4AutomataScriptSystem::ExecuteScripts x1
+00523C80  attach_controller ; attach_controller_group ; automata ; create_automaton ; crea | cSC4AutomataScriptSystem::Init x8 ; (anonymous_namespace)::cParticleForceCommand::Parse x1 ; cSC4AutomataScriptSystem::ImportAutomataGroupNameList x1
+00525800  base_citysituation_advice | cSC4CitySituationManager::InitScriptRefs x1
+0052CC50  &nbsp;<BR>&nbsp;<BR> ; sc4:// | cSC4CitySituationManager::SetupDialog x1
+0052DC40  activate_situation ; cur_target_index ; get_active_auto ; get_current_target ; g | cSC4CitySituationManager::Init x10 ; __static_initialization_and_destruction_0 x3
+00530AF0  automata_pullover | cSC4EmergencyVehicle::ShowEmergencyLights x1
+00532290   [at station] ;  [done] ;  [en route] ;  [handling event] ;  [no resources] ;  [ | cSC4EmergencyVehicle::GetDebugExtraText x8
+005399D0  helicoptermissle ; ufolaser | cSC4Helicopter::Init x2 ; cSC4Helicopter::TranslatePlayerDriveCommands x2
+0053A360  riot_police_repulsor | cSC4Helicopter::SetDispatchState x1 ; cSC4RiotPolice::Init x1
+0053A410  aircraftindicate ; copter_spotlight ; fx_00_helipad ; fx_00_rotor ; fx_00_search | cSC4Helicopter::Init x12 ; cSC4Helicopter::TranslatePlayerDriveCommands x2 ; cSC4Airplane::Init x1
+00547630  riot_police_repulsor | cSC4Helicopter::SetDispatchState x1 ; cSC4RiotPolice::Init x1
+0054C880  fx_00_tankshot ; tankshot | cSC4Tank::Init x2
+00553CF0  edge: %d-%d ; layer: %d  lifespan: %d  %s %s %s ; route: %d, %d | cSC4TrafficAutomaton::GetDebugExtraText x3
+005603F0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+00562AC0   model:0x%8x 0x%8x 0x%8x | cSC4Vehicle::GetDebugExtraText x1
+0056DE40  SMLmushroomcloud ; boat_grounding ; boat_splash ; tugropeconnection ; tugropethr | cSC4Watercraft::Init x6
+0056E5C0  whalefire | cSC4Watercraft::TranslatePlayerDriveCommands x1
+0056EFE0  LargeWake ; LargeWash ; MEDWake ; MEDWash ; SMLWake ; SMLWash | cSC4Watercraft::StartRegularEffects x6 ; cSC4Watercraft::StopRegularEffects x6
+0056F1E0  LargeWake ; LargeWash ; MEDWake ; MEDWash ; SMLWake ; SMLWash | cSC4Watercraft::StartRegularEffects x6 ; cSC4Watercraft::StopRegularEffects x6
+00570DF0  coverage ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+005759B0  QuakerShaker | cSC4DisasterInstanceEarthquake::DoMouseDownUpdate x1
+00575C40  Quaker | cSC4DisasterInstanceEarthquake::StartDeformation x1
+00576BB0  QuakeStart | cSC4DisasterInstanceEarthquake::Init x1
+005796E0  fire_flora_scorch | cSC4DisasterInstanceFire::ToastOccupant x1
+0057C5B0  burst_pipe_aboveground ; burst_pipe_underground | cSC4DisasterInstancePipeBurst::CreateLeakEffectForPipe x2
+0057CB90  pipe_explodes | cSC4DisasterInstancePipeBurst::BurstPipe x1
+0057DC20  Riot%d | cSC4DisasterInstanceRiot::UpdateRiotEffects x1
+0057EC80  ToxicSpill | cSC4DisasterManagerToxic::Init x1
+0057F4F0  volcano_control | cSC4DisasterInstanceVolcano::StartDeformation x1
+005806D0  torch_active ; torch_inactive | cSC4ViewInputControlTorch::ActivateTorch x2 ; cSC4ViewInputControlTorch::InitTorchEffect x1
+005808B0  torch_active | cSC4ViewInputControlTorch::ActivateTorch x1
+00580A30  torch_inactive | cSC4ViewInputControlTorch::ActivateTorch x1 ; cSC4ViewInputControlTorch::InitTorchEffect x1
+005840E0  default_dynparticle_slave | cSC4DynamicParticleEffect::AttachSlaveEffect x1
+005843B0  %s_collide | cSC4DynamicParticleEffect::SetDescription x1
+00584890  _collide | cSC4DynamicParticleEffect::ApplyEffect x1
+00585190  _slave | cSC4ModelBasedParticlesEffect::CreateParticle x1 ; cSC4ModelBasedParticlesEffect::HandOffParticleToChainSystem x1 ; cSC4DynamicParticleEffect::Start x1
+00592A10  No such effect ; clearMaps ; pothole ; showMaps ; softStop | cSC4EffectsManager::DoEffectCheat x5 ; cSC4NetworkLotManager::DoRoadDamageChange x1 ; (anonymous_namespace)::cTestEffectCommand::Parse x1
+00593E10  atmospheric_effects ; water_effects | cSC4EffectsManager::DoRenderPropertiesChanged x2
+005945B0  Effects\config.fx ; main.fx ; packedeffects | cSC4EffectsManager::LoadAllEffects x2
+00594A30  create_effect ; effects | cSC4EffectsManager::Init x2 ; cSC4Advice::Init x1
+00596630  Unknown render property ; Wrong number of arguments | (anonymous_namespace)::cPropertyCommand::Parse x1 ; (anonymous_namespace)::cRenderPropCommand::Parse x1 ; (anonymous_namespace)::cOptionGroupPropertyCommand::Parse x1
+00596750  No ID specified! | (anonymous_namespace)::cEffectGroupIDCommand::Parse x1
+00596810  Can't nest resource blocks ; Wrong number of arguments | (anonymous_namespace)::cEffectsResourceCommand::Parse x1
+00597140  aboveHeight ; belowHeight ; cityWindySide ; heightRange ; killOutsideCity ; lake | (anonymous_namespace)::cParticleSourceCommand::Parse x17 ; (anonymous_namespace)::cParticleCollisionCommand::Parse x1 ; (anonymous_namespace)::cDynamicParticleEffectCommand::RegisterCommands x1
+005979B0  delay ; preferDir ; preferSea ; strength | (anonymous_namespace)::cParticleRandomWalkCommand::Parse x2
+00597BF0  argument out of range: expecting [%g..%g], got %g | (anonymous_namespace)::ParseRangedFloat x1
+00597CD0  preroll | (anonymous_namespace)::cParticleLifeCommand::Parse x1
+00597DB0  areaScale ; delay ; retrigger ; scale ; single ; sustain ; trigger ; volumeScale | (anonymous_namespace)::ParseRateCurveCommands x3 ; (anonymous_namespace)::cParticleEmitCommand::Parse x3
+00597FB0  Not enough arguments ; Not in particles block ; windBank | (anonymous_namespace)::cParticleAlignmentCommand::Parse x1
+00598120  Not in particles block ; bounce ; death ; deathByWater ; destroyBuildings ; effe | (anonymous_namespace)::cParticleCollisionCommand::Parse x7 ; cSC4EffectsParser::RegisterCommands x1 ; (anonymous_namespace)::cParticleSourceCommand::Parse x1
+00598320  killHeight ; scout ; vertical | (anonymous_namespace)::cParticleTerrainRepelCommand::Parse x2
+005984D0  Not in dynamic particle block ; angular | (anonymous_namespace)::cDynamicParticleFrictionCommand::Parse x1
+005985C0  single ; static ; sustain | (anonymous_namespace)::cDecalLifeCommand::Parse x1
+005989D0  -prob only valid inside a select group ; Can't specify LOD in a select ; emitSca | cSC4EffectsParser::ParseDescRecOptions x13 ; (anonymous_namespace)::cDecalTextureCommand::Parse x1 ; (anonymous_namespace)::cParticleRotateCommand::Parse x1
+005999CB  argument out of range: expecting [%g..%g], got %g | (anonymous_namespace)::ParseRangedFloat x1
+00599B19  argument out of range: expecting [%g..%g], got %g | (anonymous_namespace)::ParseRangedFloat x1
+00599B60  offset | cSC4EffectsParser::ParseDescRecOptions x1 ; (anonymous_namespace)::cDecalTextureCommand::Parse x1 ; (anonymous_namespace)::cParticleRotateCommand::Parse x1
+00599CA1  argument out of range: expecting [%g..%g], got %g | (anonymous_namespace)::ParseRangedFloat x1
+00599CE0  cityScale | (anonymous_namespace)::cDecalSizeCommand::Parse x1
+00599E09  argument out of range: expecting [%g..%g], got %g | (anonymous_namespace)::ParseRangedFloat x1
+0059A019  argument out of range: expecting [%g..%g], got %g | (anonymous_namespace)::ParseRangedFloat x1
+0059A2A0  parallax ; sideSwipe | (anonymous_namespace)::cCameraParamsCommand::Parse x2
+0059A820  alphaAttractor ; attractor ; automata ; explosion ; explosionFront ; global_wind | (anonymous_namespace)::cParticleForceCommand::Parse x15 ; (anonymous_namespace)::cParticleWarpCommand::Parse x1 ; cSC4AutomataManager::DoMessage x1
+0059B680  alpha ; screw ; wiggle ; wiggleDir ; wiggleVerts | (anonymous_namespace)::cParticleWarpCommand::Parse x4 ; (anonymous_namespace)::cParticleForceCommand::Parse x1
+0059BA88  argument out of range: expecting [%g..%g], got %g | (anonymous_namespace)::ParseRangedFloat x1
+0059C060  argument out of range: expecting [%g..%g], got %g ; basic_string | (anonymous_namespace)::ParseRangedFloat x1
+0059C280  Expecting float or vector3 for second -dir argument ; areaScale ; delay ; inject | (anonymous_namespace)::cParticleEmitCommand::Parse x6 ; (anonymous_namespace)::ParseRateCurveCommands x3 ; (anonymous_namespace)::cParticleEffectCommand::RegisterCommands x1
+0059CA70  inject | (anonymous_namespace)::cParticleEffectCommand::RegisterCommands x1 ; (anonymous_namespace)::cParticleRateCommand::Parse x1 ; (anonymous_namespace)::cParticleEmitCommand::Parse x1
+0059CE40  argument out of range: expecting [%g..%g], got %g ; basic_string | (anonymous_namespace)::ParseRangedFloat x1
+0059D1D0  No such effect ; scale ; sourceScale ; speed ; target ; trans | (anonymous_namespace)::cTestEffectCommand::Parse x4 ; cSC4EffectsManager::DoEffectCheat x1 ; (anonymous_namespace)::cGroupCameraCommand::Parse x1
+0059DD80  Expecting ':' ; No name specified! ; Unknown particle definition: %s ; coverage  | cSC4AdvisorSafety::update_occupant_variables x1
+0059DFE0  Expecting ':' ; No name specified! ; Unknown shake definition: %s | (anonymous_namespace)::cShakeEffectCommand::Parse x1
+0059E2F0  Expecting ':' ; Unknown light definition: %s | (anonymous_namespace)::cLightEffectCommand::Parse x1
+0059E600  hardStart ; noOverlap | (anonymous_namespace)::cSequenceEffectCommand::Parse x2
+005A0120  Not in effects block ; Unknown particle definition: %s ; shells | (anonymous_namespace)::cGroupParticlesCommand::Parse x1
+005A0480  Not in effects block ; Unknown decal definition: %s | (anonymous_namespace)::cGroupDecalCommand::Parse x1
+005A05F0  Not in effects block ; noEpicenter ; noEpicentre ; unknown shake definition: %s | (anonymous_namespace)::cGroupShakeCommand::Parse x3
+005A08E0  Not in effects block ; epicenter ; epicentre ; unknown light definition: %s | (anonymous_namespace)::cGroupFlashCommand::Parse x3 ; (anonymous_namespace)::cGroupTintCommand::Parse x1
+005A0A90  Not in effects block ; unknown light definition: %s | (anonymous_namespace)::cGroupFlashCommand::Parse x1 ; (anonymous_namespace)::cGroupTintCommand::Parse x1
+005A0BD0  Not in effects block ; Unknown visual effect: %s | (anonymous_namespace)::cGroupGroupCommand::Parse x1
+005A0D40  Can't nest effects! (Perhaps you meant visualEffect?) ; applyCursor ; argument o | (anonymous_namespace)::cGroupEffectCommand::Parse x11 ; (anonymous_namespace)::ParseRangedInt x1
+005A10B0  No such texture: '%s' ; hflip ; vflip | (anonymous_namespace)::cParticleTextureCommand::Parse x3 ; (anonymous_namespace)::cDecalTextureCommand::Parse x1
+005A1220  light ; noCull ; sortOffset | (anonymous_namespace)::ParseDrawOptions x3 ; cSC4EffectsParser::RegisterCommands x1 ; (anonymous_namespace)::cDecalTextureCommand::Parse x1
+005A1340  No such model: '%s' ; Not in particles block ; applyAlpha ; applyLighting ; fake | (anonymous_namespace)::cParticleModelCommand::Parse x9 ; (anonymous_namespace)::cDynamicParticleModelCommand::Parse x1
+005A1C50  No such model: '%s' ; Not in dynamic particle block | (anonymous_namespace)::cDynamicParticleModelCommand::Parse x1 ; (anonymous_namespace)::cParticleModelCommand::Parse x1
+005A1E80  No such texture: '%s' ; light ; offset ; repeat ; water | (anonymous_namespace)::cDecalTextureCommand::Parse x5 ; (anonymous_namespace)::cParticleTextureCommand::Parse x1 ; cSC4EffectsParser::RegisterCommands x1
+005A2810  No such description: '%s' | cSC4EffectsParser::AddDescription x1
+005A2A50  Need at least -name for anonymous soundEffect ; Not in effects block ; Unknown s | (anonymous_namespace)::cGroupSoundCommand::Parse x4
+005A2CF0  No such brush: '%s' ; Not in effects block ; apply ; argument out of range: expe | (anonymous_namespace)::cGroupBrushCommand::Parse x6 ; cSTETerrainView3D::HandleCheatCommand x1 ; (anonymous_namespace)::ParseRangedInt x1
+005A30B0  Need some options for anonymous scrubber effect ; Not in effects block ; argumen | (anonymous_namespace)::cGroupScrubberCommand::Parse x16 ; (anonymous_namespace)::ParseRangedInt x1
+005A3710  Need at least -name or -group for anonymous attractor effect ; Not in effects bl | (anonymous_namespace)::cGroupAttractorCommand::Parse x2
+005A3930  Not in effects block ; argument out of range: expecting [%d..%d], got %d ; attac | (anonymous_namespace)::cGroupCameraCommand::Parse x4 ; (anonymous_namespace)::ParseRangedInt x1 ; (anonymous_namespace)::cTestEffectCommand::Parse x1
+005A51E0  basic_string ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+005A9150  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+005AD890  camera_collision | cSC4ModelBasedParticlesEffect::ApplyFakePerspective x1
+005AEC90  %s_death ; %s_slave | cSC4ModelBasedParticlesEffect::SetDescription x2
+005AEF20  _slave | cSC4ModelBasedParticlesEffect::CreateParticle x1 ; cSC4ModelBasedParticlesEffect::HandOffParticleToChainSystem x1 ; cSC4DynamicParticleEffect::Start x1
+005AF060  _slave | cSC4ModelBasedParticlesEffect::CreateParticle x1 ; cSC4ModelBasedParticlesEffect::HandOffParticleToChainSystem x1 ; cSC4DynamicParticleEffect::Start x1
+005AF390  _death | cSC4ModelBasedParticlesEffect::DestroyParticle x1
+005B7C90  %s_terrain ; %s_water | cSC4ParticlesEffect::SetDescription x2
+005B8DC0  _terrain ; _water | cSC4ParticlesEffect::ApplyTerrainForces x2
+005C11B0  background ; bgcolor ; charspacing ; color ; gamma ; italic ; linespacing ; shad | CreateFontStyleFromSpecification x15 ; cHTMLDocument::ParseSPAN x1 ; FT_GZFont_GetStyleFlags x1
+005C3FE0  GZWinClickButton ; GZWinCreateWindow ; GZWinDestroyWindow ; GZWinEnableUserInput | cGZWinCommandSystemSupport::Init x14
+005C45A0  Demolish ; GetViewTarget ; PlaceLot ; PlaceNetwork ; PlaceNetworkIntersection ;  | cGZToolCommandSystemSupport::Init x7
+005C4740  GZWinEnableUserInput 0 ; GZWinEnableUserInput 1 ; GZWinGenerateInputEvent cursor | cGZToolCommandSystemSupport::ImplementGUIDragOperation x5
+005C48E0  Assert ; CancelWaitForMessage2 ; CreateException ; CreateGZLog ; ExecuteCheat ;  | cGZMiscCommandSystemSupport::Init x35 ; cSC4App::PreFrameWorkInit x1 ; cSC4App::Init x1
+005C5380  Avenue ; Explode ; Highway ; LightRail ; North ; PowerLine ; South ; Street ; Su | cGZToolCommandSystemSupport::DoMessage x9 ; AppendNetworkName x6 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x4
+005C66B0  0123456789 ; break ; cancel ; capslock ; delete ; enter ; insert ; numlock ; num | cGZWinCommandSystemSupport::ConvertKeyStringToValue x16 ; cRZWinKeyAcceleratorRes::SerialRead x16 ; cSC424HourClock::DoMessage x1
+005C7180  Modal ; NoDestroy ; cursor ; cursorKey ; cursorMove ; cursorWheel ; keyboard ; m | cGZWinCommandSystemSupport::DoMessage x9
+005C8B30  %u/%u/%u ; %u:%.2u:%.2u ; 0x%08x 0x%08x 0x%08x ; 24HourClock ; Album ; Animation | cGZMiscCommandSystemSupport::DoMessage x23 ; cRZLanguageUtility::MakeTimeString x1 ; cSC4WinAnimationRecorder::cSC4WinAnimationRecorder x1
+005CB7C0  large_dust | cSC4ConstructionOccupant::CreateDustClouds x1
+005CBC10  large_dust ; medium_dust ; small_dust | cSC4ConstructionOccupant::CreateDustClouds x3
+005CEC20  welding_sparks | cSC4ConstructionOccupant::CreateSparks x1
+005DC400   (%u) ; City -  ; on_count | SC4CreateSavePathForCity x2
+005EA610  Aircraft ; Automaton ; BBox: ; Building ; Cell: ; CellRect: ; Construction ; Flo | cSC4StringSpecificationOccupantFilter::BuildSpecification x23 ; cSC4FloraSimulator::Init x1 ; cGZToolCommandSystemSupport::DoMessage x1
+005F00B0  %s_%d | cSC4PropOccupantAutomataController::RestartController x1
+005FA8E0  Fonts | cSC4App::SetupFontSet x1
+005FB340  local_grid | cSC4LocalGridHelper::Init x1
+005FB850  `tostring' must return a string to `print' ; tostring | SCLuaHelp::LUAExtension_print x2
+005FBA20  --#%[^#]s ; current_resource_group_id_ca636e36 ; package | SCLuaHelp::LoadPackageScripts x3 ; SCLuaHelp::LUAExtension_dofile_from_resource x1
+005FC020  current_resource_group_id_ca636e36 | SCLuaHelp::LoadPackageScripts x1 ; SCLuaHelp::LUAExtension_dofile_from_resource x1
+005FC510  *.lua ; basic_string | SCLuaHelp::UpdateResourcesFromDirectory x1
+00600640  &amp; ; &quot; | cSCStringDetokenizer::MakeHTMLClean x2
+00600D30  Mayor ; Population ; Region | cSCStringDetokenizerDefault::Init x3 ; __static_initialization_and_destruction_0 x2 ; cGZMiscCommandSystemSupport::DoMessage x1
+00605940  road_construction_dust | cSC4NetworkConstructionCrew::CreateConstructionParticles x1
+006072E0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0060ACD0  coverage ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0060DF50  pothole ; pothole_rail | cSC4NetworkLotManager::DoRoadDamageChange x2 ; cSC4EffectsManager::DoEffectCheat x1
+00612EB0   %lx , %lx , %lx , %lx , %d , %d , %d , %lx | (anonymous_namespace)::AddShadowRemapEntryCallback x1 ; (anonymous_namespace)::AddTextureRemapEntryCallback x1
+00612F70   %lx , %lx , %lx , %lx , %d , %d , %d , %lx | (anonymous_namespace)::AddShadowRemapEntryCallback x1 ; (anonymous_namespace)::AddTextureRemapEntryCallback x1
+00613030   %64[^, ] , %lx , %lx , %lx , %d , %d | (anonymous_namespace)::AddShadowRemapByEdgesEntryCallback x1
+006130E0   %lx , %lx , %lx , %lx | (anonymous_namespace)::AddPathRemapEntryCallback x1
+00613140  Shadow edge remapping ; Shadow remapping ; Texture remapping ; UK path remapping | cSC4NetworkManager::Reload x4
+00622870  noflip ; notrans | cSC4TileRule::Read x2
+00623020  #Transmogrify ; ga_fire_coverage | cSC4TileEvaluator::AddRulesFromResource x1 ; cSC4AdvisorSafety::update_occupant_variables x1
+00623310  AvenueBridgeExemplars ; DirtRoadBridgeExemplars ; GroundHighwayBridgeExemplars ; | cSC4NetworkTool::ReloadNetworkTypeInfo x13
+006253D0  RuleOverrides | cSC4NetworkTool::ReloadRules x1
+006278A0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0062BF60  ## Missing failure reason string ## | cSC4NetworkTool::GetFailureReasonString x1
+0062D450  ## Intersection query string missing ## | cSC4NetworkTool::QueryUserForPotentialIntersections x1
+006307A0  coverage ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0063B830  ET: Final ; ET: Initial ; ET: Post-solve | cSC4NetworkTool::PlaceNetwork x3
+0063D1E0   %i , %i , %d , %i , %i , %d | (anonymous_namespace)::AddRuleOverrides x1
+0063D630  AllowedOverrides | SC4NetworkLoadOverrideMatrix x1
+0063E240  Avenue ; DirtRoad ; GroundHighway ; Highway ; LightRail ; Monorail ; OneWayRoad  | AppendNetworkName x10 ; cGZToolCommandSystemSupport::DoMessage x6 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x5
+0063E340  IntersectionSolutions | cSC4NetworkTool::ReadMultiTypeIntersectionSolutions x1
+0063EA50  height ; length ; piece ; pylon | (anonymous_namespace)::cBridgeSpecializationParser::ParseBridgeSpecialization x3
+0063F1F0  Bad map tag ; Expected network name ; Too many network checks in one rule ; chec | (anonymous_namespace)::ReadIntersectionEntries x6
+0063F7A0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+00640320   %d , %d ; , %i , %i , 0x%x ; AutoPathBase ; AutoPlace ; AutoTileBase ; CellLayo | (anonymous_namespace)::ReadIntersectionEntries x23
+006416B0  AddTypes ; RotationRing | (anonymous_namespace)::ReadIntersectionOrderingEntries x2
+00641A50  HighwayIntersectionInfo_ ; Ordering | (anonymous_namespace)::ReadIntersectionRule x2
+00643330  length ; section | (anonymous_namespace)::cBridgeSpecializationParser::Parse x1 ; (anonymous_namespace)::cBridgeSpecializationParser::ParseBridge x1
+00643580  bridge ; section | (anonymous_namespace)::cBridgeSpecializationParser::Parse x2 ; (anonymous_namespace)::cBridgeSpecializationParser::ParseBridge x1
+0064AA40  powerpolezap | cSC4PowerPoleOccupant::SetDistressed x1
+0064F880  PowerPoles | cSC4PowerLineTool::ReadPowerPoleInfos x1
+006608C0   %d,%d | cSC4VertexHtConstraintSatisfier::DumpConstraints x1
+00660CA0  local_tile_outline | cSC4ViewInputControlZone::Init x1 ; cSC4ViewInputControlNetworkIntxTool::Init x1 ; cSC4ViewInputControlNetworkTool::Init x1
+00661260  ## Intersection placement string missing ## | cSC4ViewInputControlNetworkIntxTool::OnMouseMove x1
+00662160  local_tile_outline | cSC4ViewInputControlZone::Init x1 ; cSC4ViewInputControlNetworkIntxTool::Init x1 ; cSC4ViewInputControlNetworkTool::Init x1
+00662660  Color: R:%d G:%d B:%d | cSC24BitRGBColorCustomizer::GetPropertyValueString x1
+00665E80  Pick color | cGZWinColorPicker2::PickColor x1
+00666140  %08lx | cGZWinProcSpyMessages::CapturedMessage x1 ; cGZWinProcShowProperties::onInit x1 ; cSCColorSequenceEntryView::RefreshGridRow x1
+006663A0  Color ; Delete ; Position ; Refresh ; Value | cSCColorSequenceEntryView::Init x4 ; cSCHappinessCurveEntryView::Init x1 ; cSCGeneralResponseCurveEntryView::Init x1
+00666D00  Add Value ; Cancel ; Remove Value | cSCEditValueDlg::Init x2
+00669E20  (none) ; Add New Property ; Assign Cohort ; Assigned Cohort Properties ; Cohort  | cSCExemplarResourceView::Init x11
+0066A4E0  Do you want to save the current resource? ; Save it or lose it? | cSCExemplarResourceView::PromptToSave x2
+0066A590  Cohort property | cSCExemplarResourceView::editProperty x1
+0066A7C0  G:%08X T:%08X I:%08X ; Missing Res Key: G:%08X T:%08X I:%08X | cSCPropertyView::getFilenameFromKey x2 ; cSCExemplarResourceView::showFileName x2
+0066AB50  (0x%08X, 0x%08X) | cSCExemplarResourceView::updateView x1
+0066AE50  Unable to Save | cSCExemplarResourceView::saveResource x1
+0066BE40  (%d,%.2f)  | cSCHappinessCurveEntryView::GetPropertyValueString x1
+0066BF90  (%.2f,%.2f)  | cSCGeneralResponseCurveEntryView::GetPropertyValueString x1
+0066C5F0  Bar Value ; Bar Value: ; Delete ; Weight ; Weight: | cSCHappinessCurveEntryView::Init x5 ; cSCGeneralResponseCurveEntryView::Init x1 ; cSCColorSequenceEntryView::Init x1
+0066D240  Add/Update ; Delete ; Input ; Input: ; Output ; Output: ; Previous | cSCGeneralResponseCurveEntryView::Init x7 ; cSCHappinessCurveEntryView::Init x1 ; cSCColorSequenceEntryView::Init x1
+0066E180  Invalid String Res key: G:%08X T:%08X I:%08X | cSCPropertyView::getStringResource x1
+0066E210  Invalid Exemplar Res Key: G:%08X T:%08X I:%08X ; Missing Debug Name Exemplar Res | cSCPropertyView::getDebugNameResource x2
+0066E3E0  0x%08X | cSCPropertyView::GetPropertyNameStr x1 ; cSCResourceCatalogView::updateKeyList x1 ; cSCResKeyInputView::Init x1
+0066EE80  FLOAT32 ; SINT16 ; SINT32 ; SINT64 ; SINT8 ; STRING ; UINT16 ; UINT32 ; UINT8 | getVariantType x9
+0066F360  G:%08X T:%08X I:%08X ; Missing Res Key: G:%08X T:%08X I:%08X | cSCPropertyView::getFilenameFromKey x2 ; cSCExemplarResourceView::showFileName x2
+00673CF0  Aliases ; ExemplarFilters ; Properties ; ResKeyTableEditorDefaults ; Sys\Ingred. | cSCPropertyView::processINI x5
+00674140  , False ; , True ; 0x%%02X ; 0x%%04X ; 0x%%08X ; <empty list> ; False ; Unk. ptr | cSCPropertyView::GetPropertyValueStr x8 ; WriteEntry x1
+006751F0  <help> ; Cancel ; Property ID | cSCPropertyView::Init x2
+00676030  unimplemented | nSCRes::cListCommandsCommand::Parse x1
+00676110  Not inside a block! | nSCRes::cEndBlockCommand::Parse x1
+00676170  wrong number of arguments | nSCRes::cVersionCommand::Parse x1 ; nSCRes::cCreateCommand::Parse x1 ; nSCRes::cTraceCommand::Parse x1
+00676BE0  Found enddef without matching define | nSCRes::cEndDefCommand::Parse x1
+006771C0  wrong number of arguments | nSCRes::cVersionCommand::Parse x1 ; nSCRes::cCreateCommand::Parse x1 ; nSCRes::cTraceCommand::Parse x1
+00677510  alpha ; not enough arguments ; scale | nSCRes::cSetCommand::Parse x1
+00677B10  Expected (one) namespace name | nSCRes::cNamespaceCommand::Parse x1
+00677B90  Unknown variable: '%s' ; basic_string | nSCRes::cCommandParser::SubstituteVariables x1
+00678000  Unknown parameter: '%s' ; basic_string | nSCRes::cCommandParser::cMacroDefinition::SubstituteParams x1
+00678780  Can't nest definitions! | nSCRes::cDefineCommand::Parse x1
+00679080  Nested definitions not allowed ; define | nSCRes::cCommandParser::cMacroDefinition::AddCommand x2 ; nSCRes::cCommandParser::RegisterCommands x1 ; cGZUIScriptService::TestSetup x1
+00679120  Unexpected switch: %s ; Unknown command '%s' ; enddef | nSCRes::cCommandParser::ParseCommandArguments x3 ; nSCRes::cCommandParser::RegisterCommands x1
+00679650  Wrong number of arguments ; wrong number of arguments | nSCRes::cVersionCommand::Parse x1 ; nSCRes::cCreateCommand::Parse x1 ; nSCRes::cTraceCommand::Parse x1
+0067983C  %s in definition %s:%d ; Unknown definition: '%s' | nSCRes::cCreateCommand::Parse x1
+006798D0  %d %d ; Wrong number of arguments | nSCRes::cArrayCreateCommand::Parse x1
+0067A320  Missing end bracket ; Missing end quote | nSCRes::SplitIntoArguments x2 ; nSCRes::CountArguments x2
+0067A660  Expecting at least %d arguments | nSCRes::FindNonSwitchIndices x1
+0067A7D0  Expecting at least %d arguments for -%s | nSCRes::FindSwitchArgumentIndices x1
+0067AAF0  Unknown enum '%s' | nSCRes::ParseEnum x1
+0067ABC0  Expected '%c' | (anonymous_namespace)::EvalCharConst x1
+0067AC60  Bad numerical expression ; Unknown function '%s' ; atan2 ; dacos ; dasin ; datan | (anonymous_namespace)::EvalSignedNumber x8
+0067B3B0  Missing end bracket ; Missing end quote ; basic_string | nSCRes::SplitIntoArguments x2 ; nSCRes::CountArguments x2
+0067BB20  Garbage at end of expression ; empty expression | (anonymous_namespace)::ParseExpression x2
+0067BBA0  Bad real number | nSCRes::ParseFloat x1
+0067BC00  Bad integer | nSCRes::ParseInt x1
+0067BC70  Bad unsigned integer | nSCRes::ParseUint x1
+0067BDE0  Wrong number of color components | nSCRes::ParseColorAlpha x1 ; nSCRes::ParseColor x1
+0067BE90  Wrong number of color components | nSCRes::ParseColorAlpha x1 ; nSCRes::ParseColor x1
+0067BF90  Too many components for a Vector2 | nSCRes::ParseVector2 x1
+0067C060  Too many components for a Vector3 | nSCRes::ParseVector3 x1
+0067CDD0  %08x%08x, ; 0x%02x ; 0x%02x, ; 0x%04x ; 0x%04x, ; 0x%08x ; 0x%08x%08x ; 0x%08x,  | WriteEntry x30 ; cSCPropertyView::GetPropertyValueStr x1
+0067DFD0  Key:{ | InterpretEntry x1
+0067E3E0   '%s' ;  Exemplar Cohort  ; (Other) ; (Unknown) | cSCResExemplarCohort::DebugInstanceTag x4 ; cSCResExemplar::DebugInstanceTag x3
+0067E5B0   '%s' ;  Exemplar  ; (Other) ; (Unknown) | cSCResExemplar::DebugInstanceTag x4 ; cSCResExemplarCohort::DebugInstanceTag x3
+0067E780  Float32 ; Sint16 ; Sint32 ; Sint64 ; Sint8 ; String ; Uint16 ; Uint32 ; Uint64 ; | InterpretEntry x10
+00680EA0  "%s" takes a single argument | nSCRes::cFileParser::DoParseFile x1
+006813ED  Not ready to parse ; Successfully parsed %d lines | nSCRes::cFileParser::ParseFiles x2
+006823D0  %s_%08x | cSCResKeyInputView::setFileName x1 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x1 ; cSC4ViewInputControlQuery::DescribePick x1
+00682730  00000000_something with a long name ; 0x%08X ; File: ; Group: ; Instance: ; Name | cSCResKeyInputView::Init x7 ; cSCPropertyView::GetPropertyNameStr x1 ; cSCResourceCatalogView::updateKeyList x1
+00684F10  Add Key ; Debug Name ; Delete Selected Key ; Edit Selected Key ; ResKey ; ResKey | cSCResKeyTableEntryView::Init x8
+00685AE0  0x%08X | cSCPropertyView::GetPropertyNameStr x1 ; cSCResourceCatalogView::updateKeyList x1 ; cSCResKeyInputView::Init x1
+006866E0   Cohort ; basic_string | cSCResourceCatalogView::registerTypesFromIni x1
+00686B90  ExemplarCategories ; Ingred.ini | cSCResourceCatalogView::registerTypes x2
+00686D30  <none> ; Add New Resource ; Cancel ; Filename: ; Instances: ; Remove Selected Re | cSCResourceCatalogView::Init x6
+0068E6B0  add_transient_effect ; cSC4AuraSimulator ; end_strike | cSC4AuraSimulator::Init x3
+00692FF0  budget ; cSC4BudgetSimulator ; deposit_funds ; total_funds | cSC4BudgetSimulator::Init x4
+0069B910  Building ; Building %s has a bad wealth property. ; ga_fire_coverage | cSC4BuildingDevelopmentSimulator::LoadBuildingProperties x2 ; cSC4StringSpecificationOccupantFilter::BuildSpecification x1 ; cSC4AdvisorSafety::update_occupant_variables x1
+0069D240  PlaceBuilding ; cSC4BuildingDevelopmentSimulator | cSC4BuildingDevelopmentSimulator::Init x2
+0069DC10  cSC4CivicBuildingSimulator ; civic ; get_landmark_count | cSC4CivicBuildingSimulator::Init x3
+0069EF90  cSC4CommercialSimulator | cSC4CommercialSimulator::Init x1
+006A15B0  cSC4CrimeSimulator | cSC4CrimeSimulator::Init x1
+006A8C20  cSC4DemandSimulator | cSC4DemandSimulator::Init x1
+006AF540  cSC4FlammabilitySimulator | cSC4FlammabilitySimulator::Init x1
+006B2960  PlaceFlora ; cSC4FloraSimulator | cSC4FloraSimulator::Init x2
+006B2F70  blast ; preserve ; propogation | cSC4FloraSimulator::DoMessage x3
+006B8510  cSC4GrowthDeveloper | cSC4GrowthDeveloper::Init x1
+006B9D70  cSC4LandfillDeveloper | cSC4LandfillDeveloper::Init x1
+006BB1D0  flock_of_seagulls | cSC4LandfillZone::InitZoneEffects x1
+006BE3B0  cSC4LandValueSimulator | cSC4LandValueSimulator::Init x1
+006CB9A0  cSC4LotDeveloper | cSC4LotDeveloper::Init x1
+006D38F0  cSC4NeighborsSimulator | cSC4NeighborsSimulator::Init x1
+006D5B00  cSC4ParkManager | cSC4ParkManager::Init x1
+006DF0D0  cSC4PlumbingSimulator | cSC4PlumbingSimulator::Init x1
+006E7130  cSC4PollutionSimulator | cSC4PollutionSimulator::Init x1
+006EA950  cSC4PortDeveloper | cSC4PortDeveloper::Init x1
+006F03B0  cSC4PowerSimulator | cSC4PowerSimulator::Init x1
+006F1F30  cSC4PropDeveloper | cSC4PropDeveloper::Init x1
+006F4080  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+006F6BC0  cSC4ProtectionSimulator | cSC4ProtectionSimulator::ProtectionInit x1
+006FA450  buzzards ; coverage ; on_count | cSC4ResidentialSimulator::DoPopulationChange x1
+006FE0F0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+006FEADD  cSC4ResidentialSimulator | cSC4ResidentialSimulator::Init x1
+00703250  GetSimulationDate | cSC4Simulator::Init x1
+00703540  day of month ; day of week ; day of year ; month ; number | cSC4Simulator::DoMessage x5 ; cGZLua5DebugInfo::ConvertToString x1
+00707865  cSC4TractDeveloper | cSC4TractDeveloper::Init x1
+00716AE0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0071C250  coverage ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0071E7E0  cSC4TrafficSimulator | cSC4TrafficSimulator::Init x1
+00721990  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+00726BF0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+00729900  cSC4WeatherSimulator | cSC4WeatherSimulator::Init x1
+007352A0  %d decals, %d shadows | cSTEOverlayManager::GetStatsString x1
+0073FE70  cSTESurfaceWater | cSTESurfaceWater::Init x1
+0074C800  Beach ; HighCliff ; LowCliff ; MiscTextures ; basic_string | cSTETerrain::ReadMiscTexturesForTerrainTypes x4
+0074DC30  DepositRate ; DepositRateUnderSea ; EnableSimulation ; ErosionFactor ; HydrErosi | cSTETerrain::ReadTerrainIniFile x29
+0074FEA0  ApplyTerrainBrush ; GetAltitude ; GetCellAltitude ; GetSeaLevel ; SetAltitude ;  | cSTETerrain::Init x8
+00757650  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0075A770  level ; unlevel | cSTETerrainView3D::HandleCheatCommand x2 ; (anonymous_namespace)::cGroupBrushCommand::Parse x1
+0075EF10  lava_meets_water | cSTEVolcanoLava::AddSteamEffect x1
+00764D50  %d%s%d | cSC4BudgetUIWinProc::PrintPercentageString x1
+0076E9F0  mysims_ui ; pop_select_car_dialog ; pop_select_pedestrian_dialog | cSC4MySimWinProc::Init x3
+0076FDB0  (Automata needs a name!) | cSC4MySimWinProc::DisplayVehicleIcons x1
+00770740   FACE="StocletITC TT" SIZE=3><B> ; </B></FONT> ; </B></FONT></BLINK> ; </I></FON | cSC4MySimWinProc::updateBodyTextCtrl x28 ; __static_initialization_and_destruction_0 x28 ; cSC4AdvisorUIAdvisorWinProc::updateBodyTextCtrl x28
+007731A0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+00778630  %s %d | cSC4MySim::GetPersonalName x1 ; cSC4MissingPluginPacksDialog::DoDialog x1 ; cSC4NewRegionDialog::GZOnAttach x1
+00779060  Downloads ; basic_string | cSC4ImportCityDialog::GZOnAttach x1 ; cSC4Nation::StaticInit x1 ; cSC4Nation::LoadRegions x1
+00781C90  basic_string ; coverage ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+00785740  %2.0f%% ; %d/%d ; Error: No name ; coverage | cSC4SubBudgetWindow::updateIndividualBudget x3 ; cSC4ViewInputControlQuery::SetOrGetRCIBuildingCurrentOccupancy x1
+00786F62  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+007898A0  ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+0078CA40  sc4://0x%08x_0x%08x_0x%08x.html | cSC4TipOfTheDayWinProc::GoToNextTip x1
+0078D140  action ; advice | cSC4HTMLLinkHandler::DoURL x2
+00793400  item=%d ; sc4://action/close? ; sc4://action/toggle? | cSC4WinAdviceList::DoMessage x3
+00793810  </A></TD></TR> ; </SPAN></A> ; </TABLE></FONT></BODY></HTML> ; </TD><TD WIDTH="% | cSC4WinAdviceList::RebuildHTML x6
+00794BF0  %u x %u | cSC4WinResizableOutline::GZPaint x1
+00795180  <unknown> ; gx.exe | cSC4WinAnimationRecorder::GetGXDirectory x2 ; cGZLua5DebugInfo::ConvertToString x1 ; cGZLua5DebugInfo::ConvertToString x1
+007954F0  Animation Recorder ; Delete bitmaps when finished ; GX Directory ; Output Direct | cSC4WinAnimationRecorder::ReadPreferences x4 ; cSC4WinAnimationRecorder::WritePreferences x4
+00795A00  Animation Recorder ; Delete bitmaps when finished ; GX Directory ; Output Direct | cSC4WinAnimationRecorder::ReadPreferences x4 ; cSC4WinAnimationRecorder::WritePreferences x4
+00795E50  %s%s %03d_%03d.bmp ; %s%s %03d_%03d.jpg ; %s%s %03d_%03d.png | cSC4WinAnimationRecorder::WriteOutputBitmaps x3
+00796380  Animation | cGZMiscCommandSystemSupport::DoMessage x1 ; cSC4WinAnimationRecorder::cSC4WinAnimationRecorder x1
+00796630  Arial MT ; Close ; Name: ; Output: ; Rate (ms): ; Start ; Time (s): | cSC4WinAnimationRecorder::Init x6 ; cSC4WinAnimationRecorder::Stop x1 ; cGZWinTestService::Init x1
+00797200  Animation Recorder ; Animation write failed. | cSC4WinAnimationRecorder::WriteOutFinalBitmaps x1
+00797290  Animation Recorder ; Start ; Would you like to write out the animation frames? | cSC4WinAnimationRecorder::Stop x2 ; cSC4WinAnimationRecorder::Init x1 ; cGZWinTestService::Init x1
+007977D0  Animation Recorder ; Screencapture cIGZGDriver extension not present. | cSC4WinAnimationRecorder::Start x1
+0079D8D0  *.bmp ; *.gif ; *.jpeg ; *.jpg ; *.png ; *.tga | cSC4WinLoadHeightField::Init x6 ; cSC4WinSnapshotAlbum::album_directory_has_album_entries x1 ; cSC4WinSnapshotAlbum::DeleteAlbum x1
+007AEA00  New City | cSC4WinRegionScreen::GetOrCreateRegionalCity x1
+007AEDD0  Region bitmap size is incorrect -- %dx%d, should be %dx%d ; Region generation er | cSC4WinRegionScreen::MakeWholeRegion x2
+007AF720  empty ; large ; medium ; small | cSC4WinRegionScreen::ProcessCommand x3 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x1 ; cSC4AdvisorSystem::init_advice_popup_priority_thresholds x1
+007B1900  Cancel ; LoadCity ; LoadRegion ; QuitGame ; RegionBitmapLoad ; ScrollDown ; Scro | cSC4WinRegionScreen::Init x14
+007B4150  ga_fire_coverage ; lammability | cSC4AdvisorSafety::update_occupant_variables x1
+007B7230  (%u/%u) | cSC4WinSnapshotAlbum::set_image_count_text x1
+007B8330  %I64d ; %u,%u,%u,%u | cSC4WinSnapshotTaker::GetGraphicInfoForCurrentCity x2
+007B8C70  .jpeg | cSC4WinSnapshotAlbum::cSC4WinSnapshotAlbum x1 ; HTTPMessage::GetFileExtensionForMIMETypes x1
+007C2D50  SPS:%.1f BST:%u BRT:%u VCT:%u PrVDT:%u TeDT:%u PoVDT:%u ToDT:%u | cSC43DRender::GetStatsString1 x1
+007C6830  coverage ; ga_fire_coverage | cSC4AdvisorSafety::update_occupant_variables x1
+007CE260  %s = %d ; %s = %g ; %s = %s ; ------- ; Atmospheric effects  current: %3d recomm | cSC4ConfigRuleManager::LogOptions x17 ; cSC4ConfigRuleManager::LogConfigInfo x3
+007CEF40  %s = %g ; %s = %s ; ----- ; ------- ; Flags ; Log generated on %s, %02d:%02d ; N | cSC4ConfigRuleManager::LogConfigInfo x8 ; cSC4ConfigRuleManager::LogOptions x3 ; cSC4ConfigRuleManager::ApplyRules x1
+007CF780  Release ; Unknown | cSC4ConfigRuleManager::GatherInformation x2 ; cSC4ViewInputControlQuery::DescribeCell x1 ; cSC4ViewInputControlQuery::WriteDetailedDebugInfo x1
+007CFE10  %s, %s ; Graphics Options.sgr ; Graphics Rules.sgr ; prefsFirstTime | cSC4ConfigRuleManager::ParseConfigFile x4
+007D10B0    option %d = %d ; ----- ; Rules ; applying %s | cSC4ConfigRuleManager::ApplyRules x4 ; cSC4ConfigRuleManager::LogConfigInfo x1
+007D13C0  RenderCloudsAndFog ; RenderDecals ; RenderShadows ; UseSecondStage ; standard ha | cSC4ConfigRuleManager::SetFallbackRules x7
+007D18E0  -config-log.txt ; writeLog | cSC4ConfigRuleManager::SetOptionsFromConfiguration x2
+007D20E0  PlopMode_Education_Existing ; PlopMode_Fire_Existing ; PlopMode_Health_Existing  | cSC4CoverageRadiusEffectHelper::RecalcCoverage x4
+007DEED0  kForceSoftwareDriver | cSC4RenderProperties::cProperties::cRegkForceSoftwareDriver::cRegkForceSoftwareDriver x1
+007DEFA0  kRenderDynamicView | cSC4RenderProperties::cProperties::cRegkRenderDynamicView::cRegkRenderDynamicView x1
+007DF080  kRenderStaticView | cSC4RenderProperties::cProperties::cRegkRenderStaticView::cRegkRenderStaticView x1
+007DF160  kRenderWaterEffects | cSC4RenderProperties::cProperties::cRegkRenderWaterEffects::cRegkRenderWaterEffects x1
+007DF240  kRenderCloudsAndFog | cSC4RenderProperties::cProperties::cRegkRenderCloudsAndFog::cRegkRenderCloudsAndFog x1
+007DF320  kForcePointSampling | cSC4RenderProperties::cProperties::cRegkForcePointSampling::cRegkForcePointSampling x1
+007DF400  kForceBilinear | cSC4RenderProperties::cProperties::cRegkForceBilinear::cRegkForceBilinear x1
+007DF4E0  kForceNoAlphaBlend | cSC4RenderProperties::cProperties::cRegkForceNoAlphaBlend::cRegkForceNoAlphaBlend x1
+007DF5C0  kForceNoAlphaTest | cSC4RenderProperties::cProperties::cRegkForceNoAlphaTest::cRegkForceNoAlphaTest x1
+007DF6A0  kRenderShadows | cSC4RenderProperties::cProperties::cRegkRenderShadows::cRegkRenderShadows x1
+007DF780  kRenderDecals | cSC4RenderProperties::cProperties::cRegkRenderDecals::cRegkRenderDecals x1
+007DF860  kUseSecondStage | cSC4RenderProperties::cProperties::cRegkUseSecondStage::cRegkUseSecondStage x1
+007DF940  kForceDebugTexture | cSC4RenderProperties::cProperties::cRegkForceDebugTexture::cRegkForceDebugTexture x1
+007DFA20  kRenderParticleEffects | cSC4RenderProperties::cProperties::cRegkRenderParticleEffects::cRegkRenderParticleEffects x1
+007DFB00  kRenderFloraShadows | cSC4RenderProperties::cProperties::cRegkRenderFloraShadows::cRegkRenderFloraShadows x1
+007DFBE0  kRenderTerrain | cSC4RenderProperties::cProperties::cRegkRenderTerrain::cRegkRenderTerrain x1
+007DFCC0  kShowUpdateRegions | cSC4RenderProperties::cProperties::cRegkShowUpdateRegions::cRegkShowUpdateRegions x1
+007DFDA0  kUseCursorEffects | cSC4RenderProperties::cProperties::cRegkUseCursorEffects::cRegkUseCursorEffects x1
+007DFE80  kDrawLotTextures | cSC4RenderProperties::cProperties::cRegkDrawLotTextures::cRegkDrawLotTextures x1
+007DFF60  kDrawLotFoundations | cSC4RenderProperties::cProperties::cRegkDrawLotFoundations::cRegkDrawLotFoundations x1
+007E0040  kDrawLotWalls | cSC4RenderProperties::cProperties::cRegkDrawLotWalls::cRegkDrawLotWalls x1
+007E0120  kForceTextureRepeat | cSC4RenderProperties::cProperties::cRegkForceTextureRepeat::cRegkForceTextureRepeat x1
+007E0200  kUseScreenShake | cSC4RenderProperties::cProperties::cRegkUseScreenShake::cRegkUseScreenShake x1
+007E02E0  kRenderUI | cSC4RenderProperties::cProperties::cRegkRenderUI::cRegkRenderUI x1
+007E03C0  kUseUpdateRectClipping | cSC4RenderProperties::cProperties::cRegkUseUpdateRectClipping::cRegkUseUpdateRectClipping x1
+007E04A0  kUseVertexBuffers | cSC4RenderProperties::cProperties::cRegkUseVertexBuffers::cRegkUseVertexBuffers x1
+007E0580  kShowBoundingBoxes | cSC4RenderProperties::cProperties::cRegkShowBoundingBoxes::cRegkShowBoundingBoxes x1
+007E0660  kUseOverlayCulling | cSC4RenderProperties::cProperties::cRegkUseOverlayCulling::cRegkUseOverlayCulling x1
+007E0740  kRenderSnapshot | cSC4RenderProperties::cProperties::cRegkRenderSnapshot::cRegkRenderSnapshot x1
+007E0820  kNoAddSigned | cSC4RenderProperties::cProperties::cRegkNoAddSigned::cRegkNoAddSigned x1
+007E0900  kNoPartialBackingStoreCopies | cSC4RenderProperties::cProperties::cRegkNoPartialBackingStoreCopies::cRegkNoPartialBackingStoreCopies x1
+007E09E0  kUseScreenFlash | cSC4RenderProperties::cProperties::cRegkUseScreenFlash::cRegkUseScreenFlash x1
+007E0AC0  kRenderAutomata | cSC4RenderProperties::cProperties::cRegkRenderAutomata::cRegkRenderAutomata x1
+007E0BA0  kPreferOpaque | cSC4RenderProperties::cProperties::cRegkPreferOpaque::cRegkPreferOpaque x1
+007E0C80  kDisplayAlertBorders | cSC4RenderProperties::cProperties::cRegkDisplayAlertBorders::cRegkDisplayAlertBorders x1
+007E0D60  kDrawLotOpaqueTextures | cSC4RenderProperties::cProperties::cRegkDrawLotOpaqueTextures::cRegkDrawLotOpaqueTextures x1
+007E0E40  kUseViewCleanup | cSC4RenderProperties::cProperties::cRegkUseViewCleanup::cRegkUseViewCleanup x1
+007E0F20  kDoAutoZoomAndRotationChanges | cSC4RenderProperties::cProperties::cRegkDoAutoZoomAndRotationChanges::cRegkDoAutoZoomAndRotationChanges x1
+007E1000  kViewOffsetY | cSC4RenderProperties::cProperties::cRegkViewOffsetY::cRegkViewOffsetY x1
+007E10D0  kViewOffsetX | cSC4RenderProperties::cProperties::cRegkViewOffsetX::cRegkViewOffsetX x1
+007E11B0  kTextureBits | cSC4RenderProperties::cProperties::cRegkTextureBits::cRegkTextureBits x1
+007E1290  kLODOffset | cSC4RenderProperties::cProperties::cRegkLODOffset::cRegkLODOffset x1
+007E1370  kShadowDebug | cSC4RenderProperties::cProperties::cRegkShadowDebug::cRegkShadowDebug x1
+007E1450  kMaxParticlesTarget | cSC4RenderProperties::cProperties::cRegkMaxParticlesTarget::cRegkMaxParticlesTarget x1
+007E1530  kParticleLODOffset | cSC4RenderProperties::cProperties::cRegkParticleLODOffset::cRegkParticleLODOffset x1
+007E1610  kEffectPriorityLevel | cSC4RenderProperties::cProperties::cRegkEffectPriorityLevel::cRegkEffectPriorityLevel x1
+007E16F0  kBackingStoreMaxZoomAll | cSC4RenderProperties::cProperties::cRegkBackingStoreMaxZoomAll::cRegkBackingStoreMaxZoomAll x1
+007E17D0  kBackingStoreMaxZoomBuildingsProps | cSC4RenderProperties::cProperties::cRegkBackingStoreMaxZoomBuildingsProps::cRegkBackingStoreMaxZoomBuildingsProps x1
+007E18B0  kBackingStoreMaxZoomTerrain | cSC4RenderProperties::cProperties::cRegkBackingStoreMaxZoomTerrain::cRegkBackingStoreMaxZoomTerrain x1
+007E1990  kBackingStoreMaxZoomFlora | cSC4RenderProperties::cProperties::cRegkBackingStoreMaxZoomFlora::cRegkBackingStoreMaxZoomFlora x1
+007E1A70  kShadowQuality | cSC4RenderProperties::cProperties::cRegkShadowQuality::cRegkShadowQuality x1
+007E1B50  kMinVehicleZoom | cSC4RenderProperties::cProperties::cRegkMinVehicleZoom::cRegkMinVehicleZoom x1
+007E1C30  kMinPedZoom | cSC4RenderProperties::cProperties::cRegkMinPedZoom::cRegkMinPedZoom x1
+007E1D10  kCursorType | cSC4RenderProperties::cProperties::cRegkCursorType::cRegkCursorType x1
+007E1DF0  kDepthOffset | cSC4RenderProperties::cProperties::cRegkDepthOffset::cRegkDepthOffset x1
+007E1ED0  kDebugTexture | cSC4RenderProperties::cProperties::cRegkDebugTexture::cRegkDebugTexture x1
+007E1FB0  kDirtyRectMergeFrames | cSC4RenderProperties::cProperties::cRegkDirtyRectMergeFrames::cRegkDirtyRectMergeFrames x1
+007E2090  kSoundDetail | cSC4RenderProperties::cProperties::cRegkSoundDetail::cRegkSoundDetail x1
+007E2170  kBuildingVariety | cSC4RenderProperties::cProperties::cRegkBuildingVariety::cRegkBuildingVariety x1
+007E2250  kBuildingLoaderSpeed | cSC4RenderProperties::cProperties::cRegkBuildingLoaderSpeed::cRegkBuildingLoaderSpeed x1
+007E2330  kModelLODOffset | cSC4RenderProperties::cProperties::cRegkModelLODOffset::cRegkModelLODOffset x1
+007E2410  kStringTextureCacheSize | cSC4RenderProperties::cProperties::cRegkStringTextureCacheSize::cRegkStringTextureCacheSize x1
+007E24F0  kParticleEffectsLOD | cSC4RenderProperties::cProperties::cRegkParticleEffectsLOD::cRegkParticleEffectsLOD x1
+007E25D0  kSplatTextureScale | cSC4RenderProperties::cProperties::cRegkSplatTextureScale::cRegkSplatTextureScale x1
+007E26B0  kTexBindMaxFree | cSC4RenderProperties::cProperties::cRegkTexBindMaxFree::cRegkTexBindMaxFree x1
+007E2790  kParticleDensity | cSC4RenderProperties::cProperties::cRegkParticleDensity::cRegkParticleDensity x1
+007E2870  kParticleDamping | cSC4RenderProperties::cProperties::cRegkParticleDamping::cRegkParticleDamping x1
+007E2950  kParticleScale | cSC4RenderProperties::cProperties::cRegkParticleScale::cRegkParticleScale x1
+007E2A30  kLightingUpdateDelta | cSC4RenderProperties::cProperties::cRegkLightingUpdateDelta::cRegkLightingUpdateDelta x1
+007E2B10  kShadowModelThreshold | cSC4RenderProperties::cProperties::cRegkShadowModelThreshold::cRegkShadowModelThreshold x1
+007E2BF0  kDemolishModelThreshold | cSC4RenderProperties::cProperties::cRegkDemolishModelThreshold::cRegkDemolishModelThreshold x1
+007E2CD0  kRenderModelThreshold | cSC4RenderProperties::cProperties::cRegkRenderModelThreshold::cRegkRenderModelThreshold x1
+007E2DB0  kRenderModelThresholdScroll | cSC4RenderProperties::cProperties::cRegkRenderModelThresholdScroll::cRegkRenderModelThresholdScroll x1
+007E2E90  kParticleSizeThreshold | cSC4RenderProperties::cProperties::cRegkParticleSizeThreshold::cRegkParticleSizeThreshold x1
+007E2F70  kMaxVehiclePct | cSC4RenderProperties::cProperties::cRegkMaxVehiclePct::cRegkMaxVehiclePct x1
+007E3050  kMaxPedPct | cSC4RenderProperties::cProperties::cRegkMaxPedPct::cRegkMaxPedPct x1
+007E3130  kOpaqueUIAlphaValue | cSC4RenderProperties::cProperties::cRegkOpaqueUIAlphaValue::cRegkOpaqueUIAlphaValue x1
+007E4250  Unknown render property | (anonymous_namespace)::cPropertyCommand::Parse x1 ; (anonymous_namespace)::cRenderPropCommand::Parse x1 ; (anonymous_namespace)::cOptionGroupPropertyCommand::Parse x1
+007E4490  Unknown render property | (anonymous_namespace)::cPropertyCommand::Parse x1 ; (anonymous_namespace)::cRenderPropCommand::Parse x1 ; (anonymous_namespace)::cOptionGroupPropertyCommand::Parse x1
+007E4550  on_count ; partial | (anonymous_namespace)::cRuleCommand::Parse x1
+007E9900  cSC4View3DWin | cSC4View3DWin::Init x1
+007EB970  %02.2d:%02.2d | cSC4View3DWin::UpdateMissionStatusPanel x1
+007EF820  Render Properties ; RenderProp | cSC4View3DWin::ReadTunableValues x2 ; cSC4View3DWin::Init x1
+007F0840  RecordedAnimations | cSC4View3DWin::AddWinAnimationRecorder x1
+007F1640  Background2D ; Background2D.* ; Background3D | cSC4View3DWin::AddBackgroundImageToRenderer x3
+007F3510  Cheat code usage: renderprop <property name> [0|1] [true|false] | cSC4View3DWin::ProcessCheatCode x1
+00800C50  Nothing to report | cS3DMaterialManager::GetStatsString x1
+0080E760  cSC4OrdinanceSimulator | cSC4OrdinanceSimulator::Init x1
+008177B0  Accept ; Accept-Charset ; Accept-Encoding ; Accept-Language ; Allow ; Alternates | HTTPMessage::RemoveHeaderEntry x45 ; HTTPMessage::GetMessageHeaderEntryCopy x45 ; cRZCookieManager::ParseCookieText x1
+00817BD0  DELETE ; OPTIONS ; PATCH ; TRACE ; UNLINK | cRZHTTPClient::MethodToString x5 ; cRZHTTPClient::StringToMethod x5 ; cRZHTTPClient::AddNewJob x3
+00817D00  DELETE ; OPTIONS ; PATCH ; TRACE ; UNLINK | cRZHTTPClient::MethodToString x5 ; cRZHTTPClient::StringToMethod x5 ; cRZHTTPClient::AddNewJob x3
+00817DF0  Monday | cRZHTTPClient::WeekdayStringToInteger x1 ; cRZLanguageUtility::GetDayName x1
+00818490  %s%s%s%s ; %s%s%s%s%s ; %s%s%s%s%s%s | cRZHTTPClient::GetDateTypeFromString x3
+00818680  %s%s%s%s%s%s%s ; %s%s%s%s%s%s%s%s | cRZHTTPClient::ParseDateTimeString x2
+0081B160   http:// | cRZHTTPClient::BuildHeaderFromHeaderArray x1
+0081BA80  basic_string ; chunked ; close | cRZHTTPClient::WorkerThreadFunction x2
+0081EF00  HTTP/ ; content-length:  | cRZNetCommandGenerator::ReadCommandInput x2
+0081FC00  (WSAEINTR): Interrupted system call | cRZSocketError::GetErrorString x1
+0081FC06  (WSAEBADF): Bad file number | cRZSocketError::GetErrorString x1
+0081FC0C  (WSAEACCES): Permission denied | cRZSocketError::GetErrorString x1
+0081FC12  (WSAEFAULT): Invalid parameter passed, or address is bad. | cRZSocketError::GetErrorString x1
+0081FC18  (WSAEINVAL): Invalid parameter passed | cRZSocketError::GetErrorString x1
+0081FC1E  (WSAEMFILE): Too many open files | cRZSocketError::GetErrorString x1
+0081FC24  (WSAEWOULDBLOCK): Operation would block | cRZSocketError::GetErrorString x1
+0081FC2A  (WSAEINPROGRESS): Operation is now in progress | cRZSocketError::GetErrorString x1
+0081FC30  (WSAEALREADY): Operation is already in progress | cRZSocketError::GetErrorString x1
+0081FC36  (WSAENOTSOCK): Socket operation on non-socket | cRZSocketError::GetErrorString x1
+0081FC3C  (WSAEDESTADDRREQ): Destination address required | cRZSocketError::GetErrorString x1
+0081FC42  (WSAEMSGSIZE): Message is too long | cRZSocketError::GetErrorString x1
+0081FC4E  (WSAENOPROTOOPT): The requested protocol is not available | cRZSocketError::GetErrorString x1
+0081FC54  (WSAEPROTONOSUPPORT): The requested protocol is not supported | cRZSocketError::GetErrorString x1
+0081FC60  (WSAEOPNOTSUPP): The specified operation is not supported | cRZSocketError::GetErrorString x1
+0081FC72  (WSAEADDRINUSE): The specified address is already in use | cRZSocketError::GetErrorString x1
+0081FC78  (WSAEADDRNOTAVAIL): The requested address is unassignable | cRZSocketError::GetErrorString x1
+0081FC7E  (WSAENETDOWN): The network appears to be down | cRZSocketError::GetErrorString x1
+0081FC84  (WSAENETUNREACH): The network is unreachable | cRZSocketError::GetErrorString x1
+0081FC8A  (WSAENETRESET): The network dropped the connection on reset | cRZSocketError::GetErrorString x1
+0081FC90  (WSAECONNABORTED): Software caused a connection abort ; (WSAECONNRESET): Connect | cRZSocketError::GetErrorString x2
+0081FCC9  (WSAENOBUFS): Out of buffer space | cRZSocketError::GetErrorString x1
+0081FCCF  (WSAEISCONN): Socket is already connected | cRZSocketError::GetErrorString x1
+0081FCD5  (WSAENOTCONN): Socket is not presently connected | cRZSocketError::GetErrorString x1
+0081FCDB  (WSAESHUTDOWN): Can't send data because socket is shut down | cRZSocketError::GetErrorString x1
+0081FCE1  (WSAETOOMANYREFS): Too many references, unable to splice | cRZSocketError::GetErrorString x1
+0081FCE7  (WSAETIMEDOUT): The connection timed out | cRZSocketError::GetErrorString x1
+0081FCED  (WSAECONNREFUSED): The connection was refused | cRZSocketError::GetErrorString x1
+0081FCF3  (WSAELOOP): Too many symbolic link levels | cRZSocketError::GetErrorString x1
+0081FCF9  (WSAENAMETOOLONG): File name is too long | cRZSocketError::GetErrorString x1
+0081FCFF  (WSAEHOSTDOWN): The host appears to be down | cRZSocketError::GetErrorString x1
+0081FD05  (WSAEHOSTUNREACH): The host is unreachable | cRZSocketError::GetErrorString x1
+0081FD0B  (WSAENOTEMPTY): The directory is not empty | cRZSocketError::GetErrorString x1
+0081FD11  (WSAEPROCLIM): There are too many processes | cRZSocketError::GetErrorString x1
+0081FD17  (WSAEUSERS): There are too many users | cRZSocketError::GetErrorString x1
+0081FD1D  (WSAEDQUOT): The disk quota is exceeded | cRZSocketError::GetErrorString x1
+0081FD23  (WSAESTALE): Bad NFS file handle | cRZSocketError::GetErrorString x1
+0081FD29  (WSAEREMOTE): There are too many levels of remote in the path | cRZSocketError::GetErrorString x1
+0081FD2F  (WSASYSNOTREADY): Network sub-system is not ready or unusable | cRZSocketError::GetErrorString x1
+0081FD35  (WSAVERNOTSUPPORTED): The requested version is not supported | cRZSocketError::GetErrorString x1
+0081FD3B  (WSAEDISCO): Disconnect ; (WSANOTINITIALISED): Socket system is not initialized | cRZSocketError::GetErrorString x2
+0081FD58  (WSAHOST_NOT_FOUND): The host was not found | cRZSocketError::GetErrorString x1
+0081FD5E  (WSATRY_AGAIN): Non-authoritative host not found | cRZSocketError::GetErrorString x1
+0081FD64  (WSANO_RECOVERY): Non-recoverable error | cRZSocketError::GetErrorString x1
+0081FD70  (?]: Unknown error or no error ; Winsock error %d %s | cRZSocketError::GetErrorString x1
+00822180  https ; mailto ; mailto: ; news. ; nntp. | cRZURL::ParseScheme x5
+00822D50  localhost | cRZURL::ParseURLFILE x1 ; cRZVersion::GetHostName x1

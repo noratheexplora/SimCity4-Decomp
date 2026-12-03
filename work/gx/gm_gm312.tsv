@@ -1,0 +1,20 @@
+004B8220	124	dec/prmb_004B8220.cpp	0.108	0.436	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+00657980	168	dec/prmb_00657980.c	0.135	0.340	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+005F0210	156	dec/gx_005EFCC0_nm.c	0.158	0.316	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+004DFA40	241	dec/gx_004DCC70_nm.c	0.254	0.183	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+0061E1A9	335	dec/gx_0061B510_nm.c	0.439	0.409	regalloc		src/game/cSC424HourClock/SC424HourClock.cpp
+00474580	230	dec/prmb_00474580.c	0.118	0.500	regalloc		src/game/cSC4Advisor/SC4Advisor.cpp
+006A3020	296	dec/gx_0069F260_nm.c	0.125	0.538	regalloc		src/game/cSC4Advisor/SC4Advisor.cpp
+006AA9C0	184	dec/vc_006AA9C0.cpp	0.195	0.662	regalloc		src/game/cSC4Advisor/SC4Advisor.cpp
+0082BC90	151	dec/prmb_0082BC90.c	0.210	0.465	regalloc		src/game/cSC4Advisor/SC4Advisor.cpp
+0075E9B0	174	dec/d28_0075BA90_nm.cpp	0.429	0.714			src/game/cSC4Advisor/SC4Advisor.cpp
+006F2B60	138	dec/gx_006F0E90_nm.c	0.118	0.206	regalloc		src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+004B3A30	115	dec/gx_004AFE50_nm.c	0.121	0.364	regalloc		src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+00647AE0	56	dec/gx_00646260_nm.c	0.122	0.268	regalloc		src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+0069E500	107	dec/vc_0069E500.cpp	0.125	0.312	regalloc		src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+005846D0	96	dec/gx_005812F0_nm.c	0.200	0.418	regalloc		src/game/cSC4CreditsWinProc/VPC_LINE3K_M.cpp
+004E0EE0	251	dec/gx_004E0A70_nm.c	0.146	0.208	regalloc		src/game/cSCStringDetokenizer/GM9_M_M.cpp
+0057DAC0	139	dec/gx_0057CF90_nm.c	0.147	0.200	regalloc		src/game/cSCStringDetokenizer/GM9_M_M.cpp
+00565480	234	dec/gxr_00564A60_nm.c	0.159	0.178	regalloc		src/game/cSCStringDetokenizer/GM9_M_M.cpp
+005F8300	244	dec/gxr_005F42E0_nm.c	0.204	0.426	regalloc		src/game/cSCStringDetokenizer/GM9_M_M.cpp
+0046F120	246	dec/prmb_0046F120.c	0.275	0.194	regalloc		src/game/cSCStringDetokenizer/GM9_M_M.cpp

@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4AudioPreferencesWinProc/GM1751_004F1F90_MU.cpp placed at their original addresses (tools/check.py)
+S __real@ba83126f .rdata$00A94260
+R __real@4f800000

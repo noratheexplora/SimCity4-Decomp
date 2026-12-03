@@ -1,0 +1,20 @@
+0064FA60	135	dec/prmb_0064FA60.cpp	0.180	0.360	regalloc		src/game/std/GM268_006240D0_M.cpp
+00804B20	154	dec/d28_008026C0_nm.cpp	0.535	0.778			src/game/std/GM268_006240D0_M.cpp
+0068BD50	70	dec/vc_0068BD50.cpp	0.180	0.460	regalloc		src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
+00677261	42	dec/gx_00676F00_nm.c	0.250	0.500	regalloc		src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
+006C0900	58	dec/d27_006BCF20_nm.cpp	0.185	0.407	regalloc	F0550	src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
+006CFD30	58	dec/d27_006C7280_nm.cpp	0.185	0.407	regalloc	F0550	src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
+00769E90	58	dec/gx_00769D20_nm.c	0.185	0.333	regalloc		src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+00800B20	86	dec/prmb_00800B20.c	0.200	0.579	regalloc		src/game/cGZToolCommandSystemSupport/VPC_LINE2K_M.cpp
+005A4E70	356	dec/gx_005A0BD0_nm.c	0.194	0.692	regalloc	F0167	src/game/std/GM278_0076D150_M.cpp
+004473F0	350	dec/gx_00443BD0_nm.c	0.232	0.664		F0167	
+004EF120	72	dec/prmb_004EF120.cpp	0.194	0.393	regalloc		src/game/_unsorted/GM134_00652BD0_M.cpp
+0076C910	163	dec/vc_0076C910.cpp	0.288	0.346			src/game/_unsorted/GM134_00652BD0_M.cpp
+005649D0	69	dec/prmb_005649D0.c	0.200	0.300	regalloc		src/game/cSC4WinCatalogView/F152_g79af.cpp
+005BC310	133	dec/prmb_005BC310.c	0.209	0.214	regalloc		src/game/cSC4WinCatalogView/F152_g79af.cpp
+005B0F80	82	dec/prmb_005B0F80.cpp	0.200	0.323	regalloc		src/game/_unsorted/GM251_005F3220_M.cpp
+00578760	103	dec/d26_00578390_nm.cpp	0.209	0.604	regalloc		src/game/_unsorted/GM251_005F3220_M.cpp
+0067CBC0	69	dec/prmb_0067CBC0.c	0.200	0.316	regalloc	F0514	src/o1/cGZWinIMEServer/D37_WinCIme.cpp
+0067CC50	69	dec/prmb_0067CC50.c	0.200	0.316	regalloc	F0514	src/o1/cGZWinIMEServer/D37_WinCIme.cpp
+00683E20	86	dec/vc_00683E20.cpp	0.209	0.302	regalloc		src/o1/cPairF83/D38_PairF83.cpp
+00793F30	78	dec/vc_00793F30.cpp	0.220	0.317	regalloc		src/o1/cPairF83/D38_PairF83.cpp

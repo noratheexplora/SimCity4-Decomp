@@ -1,0 +1,4 @@
+# Store every file byte-for-byte. Sources are compiled into a byte-identical
+# executable and several tools hash or diff files, so git must never rewrite
+# line endings.
+* -text

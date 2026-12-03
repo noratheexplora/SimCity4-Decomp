@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cGZWinF2/GZWinF2c.cpp placed at their original addresses (tools/check.py)
+R ?allocate@?$allocator@UcRecF2@@@_STL@@QAEPAUcRecF2@@IPBX@Z
+R ??$fill@PAUcRecF2@@U1@@_STL@@YAXPAUcRecF2@@0ABU1@@Z
+R ??$__copy@PAUcRecF2@@PAU1@H@_STL@@YAPAUcRecF2@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$_Construct@UcRecF2@@U1@@_STL@@YAXPAUcRecF2@@ABU1@@Z
+R ??$__uninitialized_fill_n@PAUcRecF2@@IU1@@_STL@@YAPAUcRecF2@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__copy_backward@PAUcRecF2@@PAU1@H@_STL@@YAPAUcRecF2@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy_ptrs@PAUcRecF2@@PAU1@@_STL@@YAPAUcRecF2@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUcRecF2@@PAU1@@_STL@@YAPAUcRecF2@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_backward_ptrs@PAUcRecF2@@PAU1@@_STL@@YAPAUcRecF2@@PAU1@00ABU__false_type@0@@Z
+R ??$uninitialized_fill_n@PAUcRecF2@@IU1@@_STL@@YAPAUcRecF2@@PAU1@IABU1@@Z
+R ?erase@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@QAEPAUcRecF2@@PAU3@0@Z
+R ?_M_insert_overflow@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@IAEXPAUcRecF2@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_fill_insert@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@QAEXPAUcRecF2@@IABU3@@Z
+R ?resize@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@QAEXI@Z

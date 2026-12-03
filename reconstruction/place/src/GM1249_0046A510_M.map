@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4DispatchManager/GM1249_0046A510_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1249_C0046A510@@6Bgm1249_0046A510_I2@@@ .rdata$00A880E0
+S ??_7gm1249_C0046A510@@6Bgm1249_0046A510_I1@@@ .rdata$00A880F8
+S ??_7gm1249_C0046A510@@6Bgm1249_0046A510_I0@@@ .rdata$00A88108
+R ??_7gm1249_0046A510_I1@@6B@
+R ??_7gm1249_0046A510_I2@@6B@

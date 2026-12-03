@@ -1,0 +1,35 @@
+# COMDATs of src/game/cDDraw/BackBufferDib.cpp placed at their original addresses (tools/check.py)
+S ?v9@cDib@@UAEHXZ .text$004E13E0
+S ?Realize@cDDraw@@UAE_N_N@Z .text$005DEB40
+S ?v13@cDib@@UAE_NXZ .text$00648EF0
+S ?Init@cDib@@UAE_NXZ .text$00648F00
+S ?v18@cDib@@UAEXH@Z .text$00648F10
+S ?v9@cDDraw@@UAEHXZ .text$00808620
+S ?IsOpen@cDDraw@@UAEHXZ .text$0082C210
+S ?v14@cDib@@UAEHXZ .text$008CD450
+S ?DrawAll@cDib@@UAE_NXZ .text$008F4080
+S ??_EcDib@@W3AEPAXI@Z .text$008F40A0
+S ?Reset@cDDraw@@UAEXXZ .text$008F4170
+S ?v13@cDDraw@@UAE_NXZ .text$008F4180
+S ?DrawAll@cDDraw@@UAE_NXZ .text$008F4190
+S ??_EcDDraw@@W3AEPAXI@Z .text$008F41B0
+S ??_GcDib@@UAEPAXI@Z .text$008F4230
+S ??_GcDDraw@@UAEPAXI@Z .text$008F4250
+S ?v14@cDDraw@@UAEHXZ .text$00A6CAB0
+S ??_7cBackBufIf@@6B@ .rdata$00ACC9D0
+S ??_7cDib@@6BcRZRefCount@@@ .rdata$00ACCA2C
+S ??_7cDib@@6BcBackBufIf@@@ .rdata$00ACCA40
+S ??_7cDDraw@@6BcRZRefCount@@@ .rdata$00ACCA9C
+S ??_7cDDraw@@6BcBackBufIf@@@ .rdata$00ACCAB0
+R ?AddRef@cDib@@UAEIXZ
+R ?Release@cDib@@UAEIXZ
+R ?Reset@cDib@@UAEXXZ
+R ?v16@cDib@@UAEXXZ
+R ?v17@cDib@@UAEHXZ
+R ?v20@cDib@@UAE_NXZ
+R ?Release@cDib@@W3AEIXZ
+R ?AddRef@cDib@@W3AEIXZ
+R ?AddRef@cDDraw@@UAEIXZ
+R ?Release@cDDraw@@UAEIXZ
+R ?Release@cDDraw@@W3AEIXZ
+R ?AddRef@cDDraw@@W3AEIXZ

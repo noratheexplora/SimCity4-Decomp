@@ -1,0 +1,18 @@
+# COMDATs of src/o1/cGZDBSegmentPackedFile/GZDBSeg119b.cpp placed at their original addresses (tools/check.py)
+S ??_7cIGZDBSegmentPackedFile@@6B@ .rdata$00AD8488
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_7cGZDBSegmentPackedFile@@6BcGZPersistDBSegment@@@
+R ??_7cGZDBSegmentPackedFile@@6BcIGZDBSegmentPackedFile@@@
+R ?QueryInterface@cGZDBSegmentPackedFile@@W3AE_NIPAPAX@Z
+R ?AddRef@cGZDBSegmentPackedFile@@W3AEIXZ
+R ?Release@cGZDBSegmentPackedFile@@W3AEIXZ
+R ?Init@cGZDBSegmentPackedFile@@W3AE_NXZ
+R ?Shutdown@cGZDBSegmentPackedFile@@W3AE_NXZ
+R ?GetPath@cGZDBSegmentPackedFile@@W3BEXAAVcIGZString@@@Z
+R ?SetPath@cGZDBSegmentPackedFile@@W3AE_NABVcIGZString@@@Z
+R ??_EcGZDBSegmentPackedFile@@W3AEPAXI@Z
+R ??_GcGZDBSegmentPackedFile@@UAEPAXI@Z

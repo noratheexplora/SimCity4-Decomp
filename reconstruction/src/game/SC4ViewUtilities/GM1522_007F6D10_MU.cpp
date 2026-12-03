@@ -1,0 +1,157 @@
+//@@block 007F6D10
+typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
+typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_007F6D10; typedef long long longlong;
+typedef unsigned int uint32_t; typedef int int32_t;
+typedef int code(...); typedef double float10_007F6D10;
+int FUN_007efe60_007F6D10(...);
+int  FUN_007efee0_007F6D10(int param_1, int param_2, int param_3);
+int  FUN_007eff10_007F6D10(int param_1, int param_2, int param_3);
+int *  FUN_007f06b0_007F6D10(undefined4 param_1, undefined4 param_2, undefined4 param_3, int param_4, int param_5);
+int  FUN_007f09b0_007F6D10(int param_1, int param_2, int param_3);
+int  FUN_007f0a10_007F6D10(int param_1, int param_2, int param_3);
+int FUN_007f0a70_007F6D10(...);
+undefined4 __fastcall FUN_007f0fe0_007F6D10(int param_1);
+void __fastcall FUN_007f0ff0_007F6D10(int *param_1, int _edx, undefined4 param_2);
+int __fastcall FUN_007f1010_007F6D10(int param_1);
+void __fastcall FUN_007f1020_007F6D10(int param_1, int _edx, undefined4 param_2);
+void __fastcall FUN_007f1040_007F6D10(int param_1, int _edx, undefined4 param_2);
+undefined4 __fastcall FUN_007f1060_007F6D10(int param_1);
+undefined4 __fastcall FUN_007f1080_007F6D10(int param_1);
+void  FUN_007f10a0_007F6D10();
+void  FUN_007f10b0_007F6D10();
+void  FUN_007f10c0_007F6D10();
+void  FUN_007f10d0_007F6D10();
+void  FUN_007f10e0_007F6D10();
+void  FUN_007f10f0_007F6D10();
+void  FUN_007f1100_007F6D10();
+void  FUN_007f1110_007F6D10();
+void  FUN_007f1120_007F6D10();
+int FUN_007f1130_007F6D10(...);
+int FUN_007f1140_007F6D10(...);
+int FUN_007f39d0_007F6D10(...);
+int FUN_007f3c10_007F6D10(...);
+int FUN_007f3e30_007F6D10(...);
+int FUN_007f5cf0_007F6D10(...);
+int FUN_007f5f00_007F6D10(...);
+int FUN_007f6010_007F6D10(...);
+void __fastcall FUN_007f6410_007F6D10(int param_1);
+int FUN_007f64f0_007F6D10(...);
+float10_007F6D10  FUN_007f6550_007F6D10(float param_1, float param_2, float param_3, float param_4);
+float10_007F6D10  FUN_007f65b0_007F6D10(float param_1, float param_2, float param_3, float param_4);
+void __fastcall FUN_007f6620_007F6D10(int param_1, int _edx, float *param_2);
+void __fastcall FUN_007f66a0_007F6D10(int param_1, int _edx, undefined4 *param_2, undefined4 *param_3);
+void __fastcall FUN_007f66c0_007F6D10(int param_1, int _edx, float *param_2);
+void __fastcall FUN_007f6710_007F6D10(int param_1, int _edx, float *param_2);
+void  FUN_007f6ab0_007F6D10(float *param_1, float *param_2, float *param_3);
+void  FUN_007f6b50_007F6D10(undefined4 param_1, undefined4 param_2, undefined4 param_3);
+void __fastcall FUN_007f6ba0_007F6D10(int param_1, int _edx, undefined4 param_2, undefined4 *param_3);
+void  FUN_007f6cc0_007F6D10(float *param_1, uint param_2);
+void  FUN_007f6d10_007F6D10(undefined4 *param_1, uint param_2);
+float10_007F6D10  FUN_007f6d70_007F6D10(undefined4 param_1, uint param_2);
+float10_007F6D10  FUN_007f6db0_007F6D10(undefined4 param_1, uint param_2);
+int FUN_007f7710_007F6D10(...);
+void __fastcall FUN_007f7750_007F6D10(int param_1, int _edx, uint *param_2, uint *param_3);
+int FUN_007f7780_007F6D10(...);
+void __fastcall FUN_007f77d0_007F6D10(int param_1, int _edx, float *param_2);
+float10_007F6D10 __fastcall FUN_007f78a0_007F6D10(int param_1, int _edx, float *param_2);
+void __fastcall FUN_007f7920_007F6D10(int param_1, int _edx, float *param_2);
+int FUN_007f79b0_007F6D10(...);
+void __fastcall FUN_007f7a00_007F6D10(int param_1, int _edx, undefined4 *param_2, undefined4 *param_3);
+void __fastcall FUN_007f7a40_007F6D10(int param_1, int _edx, float *param_2, float *param_3, int *param_4, int *param_5);
+void __fastcall FUN_007f7f60_007F6D10(int param_1, int _edx, char param_2, undefined4 *param_3, undefined4 *param_4);
+void  FUN_007f8170_007F6D10(float *param_1, float *param_2);
+void __fastcall FUN_007f8290_007F6D10(int param_1, int _edx, undefined4 *param_2, undefined4 *param_3, undefined4 *param_4, undefined4 *param_5);
+int FUN_007f82f0_007F6D10(...);
+int FUN_007f8300_007F6D10(...);
+int FUN_004089b0_007F6D10(...);
+int FUN_0041bfd0_007F6D10(...);
+int FUN_0046f820_007F6D10(...);
+int FUN_0046f9d0_007F6D10(...);
+int FUN_00473ec0_007F6D10(...);
+int FUN_0049a050_007F6D10(...);
+int FUN_005d6ba0_007F6D10(...);
+int FUN_005d7360_007F6D10(...);
+int FUN_005d79d0_007F6D10(...);
+int FUN_005e55e0_007F6D10(...);
+int FUN_005e5620_007F6D10(...);
+int FUN_005f98c0_007F6D10(...);
+int FUN_00602120_007F6D10(...);
+int FUN_006620a0_007F6D10(...);
+int FUN_006c6e90_007F6D10(...);
+int FUN_0078dd40_007F6D10(...);
+int FUN_0078ef30_007F6D10(...);
+int FUN_0079b500_007F6D10(...);
+int FUN_007d1cf0_007F6D10(...);
+int FUN_007d26f0_007F6D10(...);
+int FUN_007de030_007F6D10(...);
+int FUN_007de0a0_007F6D10(...);
+int FUN_007de170_007F6D10(...);
+int FUN_007de1b0_007F6D10(...);
+int FUN_007de810_007F6D10(...);
+int FUN_007de8b0_007F6D10(...);
+int FUN_007de960_007F6D10(...);
+int FUN_007e3650_007F6D10(...);
+int FUN_007e5630_007F6D10(...);
+int FUN_007e56d0_007F6D10(...);
+int FUN_007e56e0_007F6D10(...);
+int FUN_007e8e40_007F6D10(...);
+int FUN_007eaeb0_007F6D10(...);
+int FUN_007ede50_007F6D10(...);
+int FUN_007eff40_007F6D10(...);
+int FUN_007f6160_007F6D10(...);
+int FUN_007f78e0_007F6D10(...);
+int FUN_00829bc0_007F6D10(...);
+int FUN_0088fedf_007F6D10(...);
+int FUN_008eba60_007F6D10(...);
+int FUN_0090cf54_007F6D10(...);
+int FUN_0090cf63_007F6D10(...);
+int FUN_00913603_007F6D10(...);
+int FUN_00913628_007F6D10(...);
+int FUN_0099d938_007F6D10(...);
+int FUN_0099e1a2_007F6D10(...);
+int FUN_009eef04_007F6D10(...);
+int FUN_00a6d837_007F6D10(...);
+extern undefined DAT_00abc014_007F6D10;
+extern undefined DAT_00abc018_007F6D10;
+extern undefined DAT_00abc01c_007F6D10;
+extern undefined DAT_00abc020_007F6D10;
+extern undefined DAT_00abc044_007F6D10;
+extern undefined DAT_00abc054_007F6D10;
+extern undefined DAT_00abc058_007F6D10;
+extern undefined DAT_00abc070_007F6D10;
+extern undefined DAT_00abcfc4_007F6D10;
+extern undefined DAT_00abcfd8_007F6D10;
+extern undefined DAT_00b0e27c_007F6D10;
+extern undefined DAT_00b43c94_007F6D10;
+extern undefined DAT_00b43cc4_007F6D10;
+extern undefined DAT_00b43d90_007F6D10;
+extern undefined DAT_00b43ddc_007F6D10;
+extern undefined DAT_00b4e658_007F6D10;
+extern undefined PTR_FUN_00a80810_007F6D10;
+extern undefined PTR_FUN_00abcbc0_007F6D10;
+extern undefined PTR_FUN_00abce1c_007F6D10;
+extern undefined PTR_FUN_00abce2c_007F6D10;
+extern undefined PTR_FUN_00abce40_007F6D10;
+extern undefined PTR_PTR_00a81174_007F6D10;
+extern undefined PTR_PTR_00a86864_007F6D10;
+extern undefined PTR_PTR_00abc9c0_007F6D10;
+
+#pragma code_seg(".text$007F6D10")
+struct V3_7F6D10_007F6D10 { float x, y, z; };
+void FUN_007f6d10_007F6D10(V3_7F6D10_007F6D10 *v, int edge)
+{
+    v->y = 0.0f;
+    switch (edge % 4)
+    {
+    case 0: v->x = 0.0f; v->z = -1.0f; break;
+    case 1: v->x = 1.0f; v->z = 0.0f; break;
+    case 2: v->x = 0.0f; v->z = 1.0f; break;
+    case 3: v->x = -1.0f; v->z = 0.0f; break;
+    }
+}
+#pragma code_seg()
+
+
+
+

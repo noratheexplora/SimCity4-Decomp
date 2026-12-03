@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM375_00640D40_M.cpp placed at their original addresses (tools/check.py)
+S ??A?$map@JUX_00640D40@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJUX_00640D40@@@_STL@@@3@@_STL@@QAEAAUX_00640D40@@ABJ@Z .text$00640D40
+K ??A?$map@JUX_00640D40@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJUX_00640D40@@@_STL@@@3@@_STL@@QAEAAUX_00640D40@@ABJ@Z
+R ??0?$vector@UP_00640D40@@V?$allocator@UP_00640D40@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@UQ_00640D40@@V?$allocator@UQ_00640D40@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJUX_00640D40@@@_STL@@U?$_Select1st@U?$pair@$$CBJUX_00640D40@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUX_00640D40@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJUX_00640D40@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJUX_00640D40@@@_STL@@@2@@2@U32@ABU?$pair@$$CBJUX_00640D40@@@2@@Z

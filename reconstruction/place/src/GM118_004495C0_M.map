@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4App/GM118_004495C0_M.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?F@G118_S_004495C0@@QAEXXZ .text$00A6EEA0
+S .xdata$x~1 .rdata$00B01CE0

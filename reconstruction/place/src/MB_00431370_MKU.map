@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4MySimDispatch/MB_00431370_MKU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00A85798
+L __real@3d800000
+S __real@4b400000 .rdata$00A8579C
+L __real@4b400000
+R __real@3f000000

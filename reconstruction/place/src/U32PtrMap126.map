@@ -1,0 +1,6 @@
+# COMDATs of src/o1/std/U32PtrMap126.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_Rb_tree@IU?$pair@$$CBIPAUcMpValF126@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@@_STL@@QAEXXZ .text$009DBAF8
+K ?clear@?$_Rb_tree@IU?$pair@$$CBIPAUcMpValF126@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@@_STL@@QAEXXZ
+S ??1?$_Rb_tree@IU?$pair@$$CBIPAUcMpValF126@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@@_STL@@QAE@XZ .text$009DBC16
+K ??1?$_Rb_tree@IU?$pair@$$CBIPAUcMpValF126@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@@_STL@@QAE@XZ
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIPAUcMpValF126@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIPAUcMpValF126@@@_STL@@@2@@Z

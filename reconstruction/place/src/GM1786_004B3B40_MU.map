@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/GM1786_004B3B40_MU.cpp placed at their original addresses (tools/check.py)
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_G?$vector@HV?$allocator@H@_STL@@@_STL@@QAEPAXI@Z
+R ??$_Destroy@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@YAXPAV?$vector@HV?$allocator@H@_STL@@@0@0@Z

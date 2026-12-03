@@ -1,0 +1,10 @@
+004712E0	0	SKIP	None	None		
+0068C270	0	SAME	2	2		order:1
+00527920	0	SKIP	None	None		
+006B4710	0	SAME	2	2		order:1
+0044D440	0	MATCH	2	0	inline_temp	order:1
+00750960	0	MATCH	7	0	local_copy,scope	stack:2,float:1
+004B1090	0	MATCH	2	0	hoist,ret_type,loop_form,guard,guard,scope,hoist	order:1
+0049C5E0	0	SAME	11	11		const:1
+00687AE0	0	IMPROVED	30	8	decl_form,hoist,swap,arg_temp,arg_temp	order:1
+00687AE0	1	SAME	8	8		order:1

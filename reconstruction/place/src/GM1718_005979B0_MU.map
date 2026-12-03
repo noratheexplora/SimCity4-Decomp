@@ -1,0 +1,8 @@
+# COMDATs of src/game/anonymous_namespace/GM1718_005979B0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05EKJCMADO@delay?$AA@ .rdata$00A9628C
+S ??_C@_08KFCDPDHF@strength?$AA@ .rdata$00A96DC0
+S ??_C@_04MFGFOEFE@turn?$AA@ .rdata$00A96DCC
+S ??_C@_04PNOAOIAG@wait?$AA@ .rdata$00A9F474
+S ??_C@_09NBFGCHLF@preferDir?$AA@ .rdata$00A9FFF4
+S ??_C@_09HEGNPAGF@preferSea?$AA@ .rdata$00AA0000
+R __real@00000000

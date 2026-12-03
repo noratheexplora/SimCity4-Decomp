@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4ParkManager/GM1292_006D57D0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7D6D@@6BB2_6D@@@ .rdata$00AB2084
+S ??_7D6D@@6BB1_6D@@@ .rdata$00AB209C
+S ??_7D6D@@6BB0_6D@@@ .rdata$00AB20AC
+R ??_7B1_6D@@6B@
+R ??_7B2_6D@@6B@

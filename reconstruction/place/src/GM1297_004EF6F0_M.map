@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4AudioEventHandler/GM1297_004EF6F0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7B3_4EFr@@6B@ .rdata$00A94018
+S ??_7C_4EFr@@6BB3_4EFr@@@ .rdata$00A94130
+S ??_7C_4EFr@@6BB2_4EFr@@@ .rdata$00A94144
+S ??_7C_4EFr@@6BB1_4EFr@@@ .rdata$00A94154
+S ??_7C_4EFr@@6BI0_4EFr@@@ .rdata$00A94164
+R ??_7B1_4EFr@@6B@
+R ??_7B2_4EFr@@6B@
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4AudioAmbienceLayer/GM1771_004E76E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7T_4E7_004E76E0@@6B@ .rdata$00A934A8
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_GT_4E7_004E76E0@@UAEPAXI@Z

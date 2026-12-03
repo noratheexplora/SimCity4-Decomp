@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/GM1303_007A9770_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1303_I1@@6B@ .rdata$00AB889C
+R ??_7G1303_I2@@6B@
+R ??_7G1303_O@@6BG1303_I2@@@
+R ??_7G1303_O@@6BG1303_I1@@@
+R ??_7G1303_O@@6BG1303_W@@@

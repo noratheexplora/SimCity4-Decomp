@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4FireOccupant/GM1533_00471A70_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@PAUcSC4Flame_00471A70@@V?$allocator@PAUcSC4Flame_00471A70@@@_STL@@@_STL@@IAEXPAPAUcSC4Flame_00471A70@@ABQAU3@ABU__true_type@2@I_N@Z

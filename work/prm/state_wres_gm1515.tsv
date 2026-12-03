@@ -1,0 +1,30 @@
+006B02E0	0	MATCH	10	0	decl_form,inline_local_n,dup_tail,guard,split_var	order:1
+007C55C0	0	SAME	8	8		stack:2,branch:1,other:1
+00740750	0	SAME	58	58		other:8,stack:5,const:5
+00434E30	0	SAME	6	6		order:1
+005F2C70	0	SAME	43	43		stack:3,other:2
+0067A250	0	IMPROVED	50	23	ptr_store,split_var,local_size,ptr_store,wrap,flip_cmp,swap,swap,ptr_store,type_local,swap,swap,swap,inline_temp	offset:2,other:2,stack:1,regcopy:1
+006AE170	0	SAME	8	8		order:1
+0080A5B0	0	SAME	4	4		order:1
+007CBD70	0	IMPROVED	36	24	setter_byval,scope,scope,setter_byval	stack:6,float:3,other:3
+006823D0	0	IMPROVED	47	29	callconv,hoist,hoist,pad,hoist,arg_temp,block_temp,pad	pushpop:2,other:1,stack:1,const:1
+00620AD0	0	IMPROVED	22	12	wrap,swap,wrap	offset:8,other:2,const:2
+00725DB0	0	IMPROVED	103	74	local_copy,swap,inline_temp,swap,guard,field_type,swap,swap,local_copy,swap,cmp_const,swap,swap,swap,swap,swap,swap,swap,swap,swap,inline_local_n,swap,inplace_update,inplace_update	branch:4,regcopy:1
+005F3100	0	IMPROVED	74	41	loop_form,incr,flip_cmp,swap,local_copy,swap,param_type,volatile	stack:1,regcopy:1,pushpop:1,other:1
+00665DB0	0	IMPROVED	44	42	ret_type,field_type,dup_tail,swap	other:6,const:5,regcopy:2,stack:1
+005FA810	0	SAME	23	23		stack:4,branch:1
+006C7100	0	IMPROVED	45	37	local_copy,scope,hoist,swap	other:1
+006F9670	0	SAME	25	25		other:4,pushpop:4,const:1,stack:1,branch:1
+006F9730	0	SAME	25	25		pushpop:4,other:2,stack:1,const:1,branch:1
+005F36F0	0	IMPROVED	69	36	local_copy,local_copy,loop_form,swap,inplace_update,param_type,swap	stack:1,regcopy:1,other:1
+004D3880	0	IMPROVED	5	1	local_copy,invert_if,inplace_update,callconv,guard,split_cond	other:2,const:1
+00620AD0	1	SAME	12	12		offset:8,other:2,const:2
+0067A250	1	IMPROVED	21	19	flip_cmp,swap,flip_cmp,swap,wrap,flip_cmp,swap,swap,wrap,flip_cmp,local_copy,wrap,flip_cmp,inline_local_n,swap,arg_temp,flip_cmp,swap,wrap,flip_cmp,swap,flip_cmp,local_copy,flip_cmp,swap,flip_cmp,inline_local_n,swap,arg_temp,local_copy	offset:3,stack:1,regcopy:1
+007CBD70	1	IMPROVED	24	18	local_copy,volatile	stack:6,float:3,other:3
+006823D0	1	IMPROVED	29	25	local_copy,hoist,incr,block_temp,local_copy	branch:3,pushpop:1,const:1,regcopy:1,other:1
+00725DB0	1	IMPROVED	74	66	local_copy,commute,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap	offset:5,regcopy:2,other:2,const:2,stack:1
+00665DB0	1	SAME	42	42		other:6,const:5,regcopy:2,stack:1
+006C7100	1	SAME	37	37		other:1
+005F3100	1	IMPROVED	41	39	cmp_const,cmp_const,local_copy,local_copy,cond_form	branch:4,stack:2,regcopy:1
+005F36F0	1	SAME	36	36		branch:3,stack:2,regcopy:1
+004D3880	1	SAME	1	1		other:1

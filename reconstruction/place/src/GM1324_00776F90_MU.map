@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4ProgressScreen/GM1324_00776F90_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4ProgressScreen776_00776F90@@6BcIGZWin776_00776F90@@@ .rdata$00AB52D4
+S ??_7cSC4ProgressScreen776_00776F90@@6BcRZRefCount@@@ .rdata$00AB52E4
+R ??_7cIGZWin776_00776F90@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??_EcSC4ProgressScreen776_00776F90@@W3AEPAXI@Z

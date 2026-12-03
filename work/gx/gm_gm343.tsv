@@ -1,0 +1,19 @@
+005A17F0	289	dec/prmb_005A17F0.cpp	0.152	0.392	regalloc		src/game/anonymous_namespace/GM329_0059B570_M.cpp
+0049DC80	34	dec/gx_0049CA70_nm.c	0.200	0.440	regalloc	F0103	src/o1/cGZWinGen/Win99_b.cpp
+00809890	118	dec/gx_008089A0_nm.c	0.194	0.419	regalloc		src/game/cSC4WinLotConfigurationEditor/GM327_004838C0_M.cpp
+005F5B30	76	dec/d27_005F4460_nm.cpp	0.231	0.231		F0213	src/game/cSC4AutomataManager/M26_00505040.cpp
+007FE090	76	dec/d28_007FCFB0_nm.cpp	0.231	0.231		F0213	src/game/cSC4AutomataManager/M26_00505040.cpp
+0050D510	107	dec/d26_0050BD40_nm.cpp	0.253	0.680	regalloc	F0357	src/game/cSC4WinMapView/GM324_0079FB20_M.cpp
+00706B60	92	dec/prmb_00706B60.c	0.296	0.516	regalloc	F0357	src/game/cSC4WinMapView/GM324_0079FB20_M.cpp
+005F3040	82	dec/prmb_005F3040.cpp	0.242	0.273	regalloc	F0440	src/game/cSC4WinMapView/GM324_0079FB20_M.cpp
+0050C330	120	dec/prmb_0050C330.cpp	0.253	0.280	regalloc		src/game/cSC4TrafficSimulator/GM326_00711B50_M.cpp
+0045C530	85	dec/d26_004588F0_nm.cpp	0.364	0.818		F0279	src/game/cSC4WinMapView/GM324_0079FB20_M.cpp
+00616550	85	dec/d27_006130E0_nm.cpp	0.364	0.818		F0279	src/game/cSC4WinMapView/GM324_0079FB20_M.cpp
+0063D630	108	dec/vc_0063D630.cpp	0.345	0.636			src/game/cSC4HistoryWarehouse/GM324_00476900_M.cpp
+00494970	177	dec/vc2_00494970.cpp	0.369	0.462			src/game/cSC4CitySituationManager/GM195_0052BF00_M.cpp
+00675B00	374	dec/vc2_00675B00.cpp	0.368	0.377	regalloc		src/game/cSCStandardTypeEntryView/GM225_00687960_M.cpp
+00751BC0	101	dec/prmb_00751BC0.c	0.393	0.429	regalloc		src/o1/cGZClipboardManagerClipboard/GZClipboardManager.cpp
+0082AEA0	123	dec/vc_0082AEA0.cpp	0.386	0.636			src/game/cSC4AutomataAttractor/GM89_00514F60_M.cpp
+00776560	148	dec/prmb_00776560.c	0.412	0.153	regalloc	F0422	src/game/cSCStringDetokenizer/GM9_M_M.cpp
+0069B850	181	dec/gx_0069AB40_nm.c	0.425	0.825			src/game/cSC4TutorialUIWinProc/GM154_00441E50_M.cpp
+004C38D0	194	dec/vc_004C38D0.cpp	0.414	0.649			src/game/cSC4AdviceSubject/Subject28.cpp

@@ -1,0 +1,16 @@
+# COMDATs of src/o1/std/SetAllocC124.cpp placed at their original addresses (tools/check.py)
+S ?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z .text$0093B6CE
+K ?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
+S ??0?$_Rb_tree_base@IU?$cAllocC@I@@@_STL@@QAE@ABU?$cAllocC@I@@@Z .text$0093BB06
+K ??0?$_Rb_tree_base@IU?$cAllocC@I@@@_STL@@QAE@ABU?$cAllocC@I@@@Z
+S ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z .text$0093BB39
+K ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+S ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@@Z .text$0093C064
+K ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@@Z
+S ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAE@XZ .text$0093DE67
+K ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAE@XZ
+S ??0?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAE@ABV01@@Z .text$0093E773
+K ??0?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAE@ABV01@@Z
+R ??$__distance@U?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@0@0ABUinput_iterator_tag@0@@Z
+R ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAEXXZ
+R ?_M_copy@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@AAEPAU?$_Rb_tree_node@I@2@PAU32@0@Z

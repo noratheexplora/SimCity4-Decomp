@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/GM1786_005A4820_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_fill_insert@?$vector@URP5A4@@V?$allocator@URP5A4@@@_STL@@@_STL@@QAEXPAURP5A4@@IABU3@@Z .text$005A4820
+K ?_M_fill_insert@?$vector@URP5A4@@V?$allocator@URP5A4@@@_STL@@@_STL@@QAEXPAURP5A4@@IABU3@@Z
+R ??$fill@PAURP5A4@@U1@@_STL@@YAXPAURP5A4@@0ABU1@@Z
+R ??$__copy_backward@PAURP5A4@@PAU1@H@_STL@@YAPAURP5A4@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAURP5A4@@PAU1@@_STL@@YAPAURP5A4@@PAU1@00ABU__false_type@0@@Z
+R ??$uninitialized_fill_n@PAURP5A4@@IU1@@_STL@@YAPAURP5A4@@PAU1@IABU1@@Z
+R ?_M_insert_overflow@?$vector@URP5A4@@V?$allocator@URP5A4@@@_STL@@@_STL@@IAEXPAURP5A4@@ABU3@ABU__false_type@2@I_N@Z

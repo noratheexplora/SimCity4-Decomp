@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/GM267_006BBC10_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_fill_n@PAUGh267_006BBC10@@IU1@@_STL@@YAPAUGh267_006BBC10@@PAU1@IABU1@ABU__false_type@0@@Z .text$006BB120
+S ??$__uninitialized_copy@PAUGh267_006BBC10@@PAU1@@_STL@@YAPAUGh267_006BBC10@@PAU1@00ABU__false_type@0@@Z .text$006BB5C0
+S ?_M_insert_overflow@?$vector@UGh267_006BBC10@@V?$allocator@UGh267_006BBC10@@@_STL@@@_STL@@IAEXPAUGh267_006BBC10@@ABU3@ABU__false_type@2@I_N@Z .text$006BBC10
+K ?_M_insert_overflow@?$vector@UGh267_006BBC10@@V?$allocator@UGh267_006BBC10@@@_STL@@@_STL@@IAEXPAUGh267_006BBC10@@ABU3@ABU__false_type@2@I_N@Z
+S ??_7Gh267_006BBC10@@6B@ .rdata$00AB15DC
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??_GGh267_006BBC10@@UAEPAXI@Z

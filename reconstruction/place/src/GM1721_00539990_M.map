@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1721_00539990_M.cpp placed at their original addresses (tools/check.py)
+S ?push_back@?$list@UG283E_00539990@@V?$allocator@UG283E_00539990@@@_STL@@@_STL@@QAEXABUG283E_00539990@@@Z .text$00539990
+K ?push_back@?$list@UG283E_00539990@@V?$allocator@UG283E_00539990@@@_STL@@@_STL@@QAEXABUG283E_00539990@@@Z

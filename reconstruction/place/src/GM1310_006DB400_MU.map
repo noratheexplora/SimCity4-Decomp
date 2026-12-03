@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1310_006DB400_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/o1eh/cRZWinList/RZWinListSlot3.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?Slot3@cRZWinList@@UAE_NABVcIGZString@@IPAPAX@Z .text$00A6F1D8
+S ??_7cRZString@@6B@ .rdata$00A80810
+S .xdata$x .rdata$00B031FC
+L .xdata$x
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

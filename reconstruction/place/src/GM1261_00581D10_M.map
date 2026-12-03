@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4CameraEffect/GM1261_00581D10_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1261_H_X@@6Bgm1261_H_RC@@@ .rdata$00A9EE24
+S ??_7gm1261_H_X@@6Bgm1261_H_I1@@@ .rdata$00A9EE38
+S ??_7gm1261_H_X@@6Bgm1261_H_I0@@@ .rdata$00A9EE48
+R ??_Egm1261_H_X@@W7AEPAXI@Z

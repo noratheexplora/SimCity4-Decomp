@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cQM158D5/D5_qm.cpp placed at their original addresses (tools/check.py)
+S ??_7cQM158D5@@6BSvcBD5@@@ .rdata$00AD1B34
+S ??_7cQM158D5@@6BSvcAD5@@@ .rdata$00AD1B4C
+S ??_7cQM158D5@@6B@ .rdata$00AD1B80
+R ??_GcQM158D5@@UAEPAXI@Z

@@ -1,0 +1,20 @@
+0079B6B0	119	dec/gx_007980D0_nm.c	0.200	0.175	regalloc	F0356	src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00686290	119	dec/vc_00686290.cpp	0.222	0.500			src/game/_unsorted/GM251_007B3220_M.cpp
+005BCC80	120	dec/vc_005BCC80.cpp	0.205	0.542	regalloc	F0423	src/game/cSC4CameraControl/GM136_007CC5B0_M.cpp
+0059F980	126	dec/prmb_0059F980.cpp	0.188	0.354	regalloc		src/game/cGZLua5Thread/SCLuaWrapper.cpp
+007C51D0	131	dec/gx_007C3400_nm.c	0.188	0.750	regalloc		src/game/cSCPropertyView/GM146_00675170_M.cpp
+004ED210	131	dec/vc_004ED210.cpp	0.210	0.645	regalloc		src/game/cSC4WinSnapshotAlbum/GM133_007B6510_M.cpp
+00812300	132	dec/vc_00812300.cpp	0.176	0.271	regalloc		src/game/cGZCanvasW32Stub/AlphaGS_canvas.cpp
+005FDEF0	134	dec/prmb_005FDEF0.cpp	0.182	0.455	regalloc		src/game/_unsorted/GM123_006492D0_M.cpp
+004C6A60	134	dec/vc_004C6A60.cpp	0.214	0.333	regalloc		src/game/cSL94/LuaDbg86_c.cpp
+005D1CE0	145	dec/vc_005D1CE0.cpp	0.184	0.376	regalloc		src/game/cSC43DRender/GM198_007C3350_M.cpp
+005E8510	146	dec/vc_005E8510.cpp	0.216	0.472			src/game/cSC4AdvisorSystem/GM196_00418D10_M.cpp
+005D2550	153	dec/vc_005D2550.cpp	0.213	0.573			src/o1/cGZWWWSystem/BrowserService2.cpp
+00581490	155	dec/vc_00581490.cpp	0.220	0.254			src/game/cSC4NetworkToolUI/GM163_00645240_M.cpp
+004393A0	167	dec/prmb_004393A0.cpp	0.179	0.491	regalloc		src/game/_unsorted/GM141_004D7680_M.cpp
+00668480	168	dec/prmb_00668480.c	0.186	0.559	regalloc		src/game/cSC4PowerSimulator/GM213_006EB420_M.cpp
+00645180	180	dec/prmb_00645180.cpp	0.178	0.402	regalloc		src/game/cSC4TrafficNetworkMap/GM269_004AE460_M.cpp
+004A8CF0	188	dec/prmb_004A8CF0.c	0.200	0.545	regalloc	F0332	src/game/cSC4LotConfigurationManager/GXM_00489660.c
+0049F940	196	dec/prmb_0049F940.c	0.205	0.578	regalloc		src/game/std/GM272_004658B0_M.cpp
+00816CC0	197	dec/prmb_00816CC0.c	0.204	0.426	regalloc		src/game/cSC4ProgressScreen/GM144_00777760_M.cpp
+00426760	198	dec/prmb_00426760.cpp	0.210	0.509	regalloc		src/game/cSC4PropManager/GM116_004A2690_M.cpp

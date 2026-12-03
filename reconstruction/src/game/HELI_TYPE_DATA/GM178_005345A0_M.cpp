@@ -1,0 +1,70 @@
+struct G178_H_005345A0 {
+	int f00;
+	int f04;
+	int f08;
+	int f0C;
+	int f10;
+	int f14;
+	int f18;
+	int f1C;
+	int f20;
+	int f24;
+	int f28;
+	int f2C;
+	int f30;
+	int f34;
+	int f38;
+	int f3C;
+	int f40;
+	int f44;
+	int f48;
+	int f4C;
+	int f50;
+	int f54;
+	int f58;
+	int f5C;
+	int f60;
+	int f64;
+	int f68;
+	int f6C;
+	int f70;
+	int f74;
+	int f78;
+	G178_H_005345A0(const G178_H_005345A0 &o);
+};
+#pragma code_seg(".text$005345A0")
+G178_H_005345A0::G178_H_005345A0(const G178_H_005345A0 &o)
+{
+	f00 = 0;
+	f04 = o.f04;
+	f08 = o.f08;
+	f0C = o.f0C;
+	f10 = o.f10;
+	f14 = o.f14;
+	f18 = o.f18;
+	f1C = o.f1C;
+	f20 = o.f20;
+	f24 = o.f24;
+	f28 = o.f28;
+	f2C = o.f2C;
+	f30 = o.f30;
+	f34 = o.f34;
+	f38 = o.f38;
+	f3C = o.f3C;
+	f40 = o.f40;
+	f44 = o.f44;
+	f48 = o.f48;
+	f4C = o.f4C;
+	f50 = o.f50;
+	f54 = o.f54;
+	f58 = o.f58;
+	f5C = o.f5C;
+	f60 = o.f60;
+	f64 = o.f64;
+	f68 = o.f68;
+	f6C = o.f6C;
+	f70 = o.f70;
+	f74 = o.f74;
+	f78 = o.f78;
+}
+#pragma code_seg()

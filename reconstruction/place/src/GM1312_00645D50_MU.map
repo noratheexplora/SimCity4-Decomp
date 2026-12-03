@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4NetworkToolUI/GM1312_00645D50_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7A_645D50_00645D50@@6B@ .rdata$00AA90C0
+S ??_7cSC4NetworkToolUI_645D50_00645D50@@6BcRZRefCount_645D50_00645D50@@@ .rdata$00AA9104
+S ??_7cSC4NetworkToolUI_645D50_00645D50@@6BC_645D50_00645D50@@@ .rdata$00AA9118
+S ??_7cSC4NetworkToolUI_645D50_00645D50@@6BB_645D50_00645D50@@@ .rdata$00AA9128
+S ??_7cSC4NetworkToolUI_645D50_00645D50@@6BA_645D50_00645D50@@@ .rdata$00AA9140
+R ??_7B_645D50_00645D50@@6B@
+R ??_7C_645D50_00645D50@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ

@@ -1,0 +1,9 @@
+006F2FF0	0	SKIP	None	None		
+0081B7A0	0	IMPROVED	135	37	callconv,callconv,local_copy,callconv,swap	other:3,regcopy:2,const:2,offset:2,branch:1,stack:1
+0073DFF0	0	IMPROVED	148	75	member_reread2,swap,split_var,local_size,scope,param_slot	other:8,offset:7,stack:3,branch:2
+006FD970	0	IMPROVED	347	316	swap,flip_cmp,hoist,inline_temp,swap,hoist,swap,inplace_update,incr,split_var,flip_cmp,swap,split_var,swap,swap,local_copy,swap,local_copy,ret_type,local_copy,float_cmp,split_var	stack:13,other:5,float:4,regcopy:3,const:1,call:1
+0049B070	0	IMPROVED	681	654	release_null,release_null,swap,local_size,local_size,local_copy	other:32,stack:18,const:10,offset:7,branch:6,regcopy:4,pushpop:2,call:2
+0073DFF0	1	IMPROVED	75	72	decl_form,arg_temp,local_copy,split_var,member_reread2,split_var,param_slot,swap,member_reread2	stack:1,regcopy:1,other:1
+0081B7A0	1	SAME	37	37		other:7,branch:4,regcopy:1,stack:1
+006FD970	1	IMPROVED	316	309	callconv,field_type,swap,swap,swap,local_copy,flip_cmp,split_var	stack:17,other:8,branch:4,float:4,regcopy:3,const:1,call:1
+0049B070	1	IMPROVED	654	631	swap,release_null,scope,local_copy,local_copy	other:32,stack:18,const:11,offset:8,branch:7,regcopy:4,pushpop:2,call:2

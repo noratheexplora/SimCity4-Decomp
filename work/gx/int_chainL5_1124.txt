@@ -1,0 +1,149 @@
+Counter({'renamed': 4})
+== work/gx/q_prm_1124a.txt
+OK    prm_0046BF00_mu -> src/game/cSC4DispatchVehicleView/PRM_0046BF00_MU.cpp (== 1 matched, 0 different)
+OK    prm_0063C720_mu -> src/game/_unsorted/PRM_0063C720_MU.cpp (== 1 matched, 0 different)
+OK    prm_006C9480_mu -> src/game/cSC4LotDeveloper/PRM_006C9480_MU.cpp (== 1 matched, 0 different)
+OK    prm_00776560_mu -> src/game/cSC4PickSimWinProc/PRM_00776560_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'kept': 9})
+dec/gm1684_004622D0_m.cpp kept original (DIFF  004622D0  197 ?Ovf@G259V_004622D0_004622D0@@QAEXPAFABF)
+dec/gm1684_004DA6C0_m.cpp kept original (TAKEN 004DA6C0  220 ?Init@Zone_4DA_004DA6C0@@QAE_NXZ (a libr)
+dec/gm1684_00513810_m.cpp kept original (DIFF  00513810  243 ??4G204V_00513810_00513810@@QAEAAU0@AAU0)
+dec/gm1684_00639070_m.cpp kept original (TAKEN 00639070  252 ?Insert@V639070_00639070@@QAEPAUE639070_)
+dec/gm1684_00676CC0_m.cpp kept original (DIFF  00676CC0  213 ?Ovf@G259V_00676CC0_00676CC0@@QAEXPAMABM)
+dec/gm1684_00697EF0_m.cpp kept original (DIFF  00697EF0  223 ?F697EF0_00697EF0@@YGHPAV?$vector@KV?$al)
+dec/gm1684_00699D20_m.cpp kept original (DIFF  00699D20  200 ?FUN_00699d20_00699D20@@YGHPAUHS_699_006)
+dec/gm1684_00747EC0_m.cpp kept original (TAKEN 00747EC0  291 ?ReadBrushWholeProperties_00747EC0@@YADP)
+dec/gm1684_007F5F00_m.cpp kept original (DIFF  007F5F00  261 ?Assign@V32_007F5F00@@QAEAAU1@ABU1@@Z)
+dec/gm1684_004622D0_m.cpp:GM1684_004622D0_M.cpp
+dec/gm1684_00513810_m.cpp:GM1684_00513810_M.cpp
+dec/gm1684_00676CC0_m.cpp:GM1684_00676CC0_M.cpp
+dec/gm1684_00697EF0_m.cpp:GM1684_00697EF0_M.cpp
+dec/gm1684_00699D20_m.cpp:GM1684_00699D20_M.cpp
+dec/gm1684_007F5F00_m.cpp:GM1684_007F5F00_M.cpp
+== work/gx/q_d299.txt
+CMP-IDENTICAL
+destatic: kept original dec/gm1683_007BD200_m.cpp (DIFF  007BD200  456 ?GoToAlbum@Alb854@@QAE_NPBDI_N@Z)
+Counter({'kept': 9})
+dec/gm1683_00493D60_m.cpp kept original (DIFF  00493D60  346 ?F@T16_00493D60@@QAEXPAUP16_00493D60@@HH)
+dec/gm1683_0058C6E0_m.cpp kept original (TAKEN 0058C6E0  503 ?FUN_0058c6e0_0058C6E0@@YIXPAI@Z (a libr)
+dec/gm1683_00611EB0_m.cpp kept original (DIFF  00611EB0  325 ?Shutdown@NM_00611EB0@@QAE_NXZ)
+dec/gm1683_00675DF0_m.cpp kept original (DIFF  00675DF0  348 ?createButton@BView_00675DF0@@QAEPAUBWin)
+dec/gm1683_006AE830_m.cpp kept original (DIFF  006AE830  264 ?Load@O@@QAE_NPAUSt_006AE830@@@Z)
+dec/gm1683_006BB3B0_m.cpp kept original (DIFF  006BB3B0  438 ?AddZot@Zone_006BB3B0@@QAEXXZ)
+dec/gm1683_006F0EC0_m.cpp kept original (DIFF  006F0EC0  366 ?Tick@S@@QAEXI@Z)
+dec/gm1683_007BD200_m.cpp kept original (DIFF  007BD200  456 ?GoToAlbum@Alb854_007BD200@@QAE_NPBDI_N@)
+dec/gm1683_00818210_m.cpp kept original (DIFF  00818210  475 ?Init@T818_00818210@@QAEPAU1@XZ)
+dec/gm1683_00493D60_m.cpp:GM1683_00493D60_M.cpp
+dec/gm1683_00611EB0_m.cpp:GM1683_00611EB0_M.cpp
+dec/gm1683_00675DF0_m.cpp:GM1683_00675DF0_M.cpp
+dec/gm1683_006AE830_m.cpp:GM1683_006AE830_M.cpp
+dec/gm1683_006BB3B0_m.cpp:GM1683_006BB3B0_M.cpp
+dec/gm1683_006F0EC0_m.cpp:GM1683_006F0EC0_M.cpp
+dec/gm1683_007BD200_m.cpp:GM1683_007BD200_M.cpp
+dec/gm1683_00818210_m.cpp:GM1683_00818210_M.cpp
+== work/gx/q_d300.txt
+CMP-IDENTICAL
+destatic: kept original dec/gm1685_006E1570_m.cpp (DIFF  006E1570  359 ?FUN_006e1570@PS@@QAEXPAUOcc@@@Z)
+Counter({'kept': 7, 'renamed': 1})
+dec/gm1685_0047B1F0_m.cpp kept original (DIFF  0047B1F0  163 ?F@G206C_X_0047B1F0@@SA_NPAHPAUG206C_O_0)
+dec/gm1685_005C5EC0_m.cpp kept original (DIFF  005C5EC0  197 ?Erase@M323_005C5EC0@@QAEXPAUN323_005C5E)
+dec/gm1685_006BF0D0_m.cpp kept original (DIFF  006BF0D0  174 ?DoMessage@G177_S_006BF0D0_006BF0D0@@QAE)
+dec/gm1685_006CCE30_m.cpp kept original (NOT READY dec/gm1685_006CCE30_mu.cpp ('0', '1'))
+dec/gm1685_006E1570_m.cpp kept original (DIFF  006E1570  359 ?FUN_006e1570@PS_006E1570@@QAEXPAUOcc_00)
+dec/gm1685_006F94F0_m.cpp kept original (DIFF  006F94F0  141 ?F@G183_C_006F94F0_006F94F0@@SG_NPAUG183)
+dec/gm1685_0080EBE0_m.cpp kept original (DIFF  0080EBE0  144 ?F0080EBE0@G170A_Obj_0080EBE0@@QAE_JXZ)
+dec/gm1685_0047B1F0_m.cpp:GM1685_0047B1F0_M.cpp
+dec/gm1685_005C5EC0_m.cpp:GM1685_005C5EC0_M.cpp
+dec/gm1685_006BF0D0_m.cpp:GM1685_006BF0D0_M.cpp
+dec/gm1685_006E1570_m.cpp:GM1685_006E1570_M.cpp
+dec/gm1685_006F94F0_m.cpp:GM1685_006F94F0_M.cpp
+dec/gm1685_0080EBE0_m.cpp:GM1685_0080EBE0_M.cpp
+== work/gx/q_d301.txt
+OK    gm1685_005EB850_mu -> src/game/_unsorted/GM1685_005EB850_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+destatic: kept original dec/mb_00607C30_m.cpp (TAKEN 00607C30  356 ?DoAnimationTick@cSC4NetworkConstructionCrew@@QAEXH@Z (a lib)
+Counter({'kept': 69, 'renamed': 9})
+dec/mb_004202E0_m.cpp kept original (TAKEN 004202E0    8 ?m00420030_004202E0@?$sga004202E0D_00420)
+dec/mb_004209D0_m.cpp kept original (TAKEN 004209D0  402 ?DoPaint@W@@QAEXXZ (a library or another)
+dec/mb_0042DC90_m.cpp kept original (TAKEN 0042DC90  349 ?Sim@This836k_0042DC90@@QAEXXZ (a librar)
+dec/mb_0046BF00_m.cpp kept original (TAKEN 0046BF00  109 ?FlashIndicator@g1344_DV_46B_0046BF00@@Q)
+dec/mb_004748F0_m.cpp kept original (TAKEN 004748F0  316 ?FUN_004748f0_004748F0@@YIPAIPAI@Z (a li)
+dec/mb_00494970_m.cpp kept original (TAKEN 00494970  177 ?F_00494970@T@@QAEXPAUObj_00494970@@HPAX)
+dec/mb_004B2D10_m.cpp kept original (TAKEN 004B2D10  204 ?F@TS_004B2D10_004B2D10@@QAE_NHPAUO_004B)
+dec/mb_004CADE0_m.cpp kept original (TAKEN 004CADE0  410 ?F_004CADE0_004CADE0@@YADHHDHH@Z (a libr)
+dec/mb_004DA6C0_m.cpp kept original (TAKEN 004DA6C0  220 ?Init@Zone_4DA_004DA6C0@@QAE_NXZ (a libr)
+dec/mb_004FC910_m.cpp kept original (TAKEN 004FC910  900 ?Load@Air_E_004FC910@@QAEXXZ (a library )
+dec/mb_0058C6E0_m.cpp kept original (TAKEN 0058C6E0  503 ?FUN_0058c6e0_0058C6E0@@YIXPAI@Z (a libr)
+dec/mb_0059F3B0_m.cpp kept original (TAKEN 0059F3B0    8 ?SG_VTD_0059F3B0_0059F3B0@@YIXPAD@Z (a l)
+dec/mb_0059F3C0_m.cpp kept original (TAKEN 0059F3C0   14 ?SG_VTD_0059F3C0_0059F3C0@@YIXPAD@Z (a l)
+dec/mb_0059F3D0_m.cpp kept original (TAKEN 0059F3D0   14 ?SG_VTD_0059F3D0_0059F3D0@@YIXPAD@Z (a l)
+dec/mb_0059F410_m.cpp kept original (TAKEN 0059F410   14 ?SG_VTD_0059F410_0059F410@@YIXPAD@Z (a l)
+dec/mb_0059F420_m.cpp kept original (TAKEN 0059F420   14 ?SG_VTD_0059F420_0059F420@@YIXPAD@Z (a l)
+dec/mb_0059F460_m.cpp kept original (TAKEN 0059F460   14 ?SG_VTD_0059F460_0059F460@@YIXPAD@Z (a l)
+dec/mb_0059F470_m.cpp kept original (TAKEN 0059F470    8 ?SG_VTD_0059F470_0059F470@@YIXPAD@Z (a l)
+dec/mb_0059F490_m.cpp kept original (TAKEN 0059F490    8 ?SG_VTD_0059F490_0059F490@@YIXPAD@Z (a l)
+dec/mb_0059F4A0_m.cpp kept original (TAKEN 0059F4A0    8 ?SG_VTD_0059F4A0_0059F4A0@@YIXPAD@Z (a l)
+dec/mb_005B3CF0_m.cpp kept original (TAKEN 005B3CF0  168 ?F@T15_005B3CF0@@QAEXM@Z (a library or a)
+dec/mb_005D0550_m.cpp kept original (TAKEN 005D0550    8 ?SG_VTD_005D0550_005D0550@@YIXPAD@Z (a l)
+dec/mb_005EB850_m.cpp kept original (TAKEN 005EB850  150 ??0F850_005EB850@@QAE@PAX@Z (a library o)
+dec/mb_005EFA00_m.cpp kept original (TAKEN 005EFA00    8 ?SG_VTD_005EFA00_005EFA00@@YIXPAD@Z (a l)
+dec/mb_005F1B10_m.cpp kept original (TAKEN 005F1B10    8 ?SG_VTD_005F1B10_005F1B10@@YIXPAD@Z (a l)
+dec/mb_005F5A00_m.cpp kept original (TAKEN 005F5A00    8 ?SG_VTD_005F5A00_005F5A00@@YIXPAD@Z (a l)
+dec/mb_005F5A40_m.cpp kept original (TAKEN 005F5A40   14 ?SG_VTD_005F5A40_005F5A40@@YIXPAD@Z (a l)
+dec/mb_005F5A50_m.cpp kept original (TAKEN 005F5A50   14 ?SG_VTD_005F5A50_005F5A50@@YIXPAD@Z (a l)
+dec/mb_005F5A90_m.cpp kept original (TAKEN 005F5A90    8 ?SG_VTD_005F5A90_005F5A90@@YIXPAD@Z (a l)
+dec/mb_005F5AE0_m.cpp kept original (TAKEN 005F5AE0    8 ?SG_VTD_005F5AE0_005F5AE0@@YIXPAD@Z (a l)
+dec/mb_005F5B30_m.cpp kept original (TAKEN 005F5B30    8 ?SG_VTD_005F5B30_005F5B30@@YIXPAD@Z (a l)
+dec/mb_005F5B80_m.cpp kept original (TAKEN 005F5B80    8 ?SG_VTD_005F5B80_005F5B80@@YIXPAD@Z (a l)
+dec/mb_005F5C20_m.cpp kept original (TAKEN 005F5C20    8 ?SG_VTD_005F5C20_005F5C20@@YIXPAD@Z (a l)
+dec/mb_00607C30_m.cpp kept original (TAKEN 00607C30  356 ?DoAnimationTick@cSC4NetworkConstruction)
+dec/mb_00639070_m.cpp kept original (TAKEN 00639070  252 ?Insert@V639070_00639070@@QAEPAUE639070_)
+dec/mb_0063C720_m.cpp kept original (TAKEN 0063C720  116 ??0gm1290_D_63C_0063C720@@QAE@PAUgm1290_)
+dec/mb_00656C80_m.cpp kept original (TAKEN 00656C80  514 ?DoMessage@UCO_00656C80@@UAE_NPAUMsg_006)
+dec/mb_00664690_m.cpp kept original (TAKEN 00664690    8 ?m006759B0_00664690@?$sga00664690D_00664)
+dec/mb_006646A0_m.cpp kept original (TAKEN 006646A0    8 ?m00664660_006646A0@?$sga006646A0D_00664)
+dec/mb_006646B0_m.cpp kept original (TAKEN 006646B0    8 ?m00664670_006646B0@?$sga006646B0D_00664)
+dec/mb_00678A00_m.cpp kept original (TAKEN 00678A00    8 ?SG_VTD_00678A00_00678A00@@YIXPAD@Z (a l)
+dec/mb_00678A10_m.cpp kept original (TAKEN 00678A10    8 ?SG_VTD_00678A10_00678A10@@YIXPAD@Z (a l)
+dec/mb_00678A20_m.cpp kept original (TAKEN 00678A20    8 ?SG_VTD_00678A20_00678A20@@YIXPAD@Z (a l)
+dec/mb_00678A80_m.cpp kept original (TAKEN 00678A80    8 ?SG_VTD_00678A80_00678A80@@YIXPAD@Z (a l)
+dec/mb_00678A90_m.cpp kept original (TAKEN 00678A90    8 ?SG_VTD_00678A90_00678A90@@YIXPAD@Z (a l)
+dec/mb_00679450_m.cpp kept original (TAKEN 00679450  209 ?Parse@G232_00679450_00679450@@QAEXPBD@Z)
+dec/mb_00692210_m.cpp kept original (TAKEN 00692210  755 ?FUN_00692210_00692210@@YIXPAD@Z (a libr)
+dec/mb_006AD430_m.cpp kept original (TAKEN 006AD430  249 ?Calc@Sim_6ad_006AD430@@QAE?AUF_6ad_006A)
+dec/mb_006C9480_m.cpp kept original (TAKEN 006C9480  345 ?F@T13_006C9480@@QAEPAUOb13b_006C9480@@I)
+dec/mb_006CCE30_m.cpp kept original (NOT READY dec/mb_006CCE30_mu.cpp ('0', '1'))
+dec/mb_006FEAC0_m.cpp kept original (TAKEN 006FEAC0    8 ?m006F7DD0_006FEAC0@?$sga006FEAC0D_006FE)
+dec/mb_00747EC0_m.cpp kept original (TAKEN 00747EC0  291 ?ReadBrushWholeProperties_00747EC0@@YADP)
+dec/mb_0075FEE0_m.cpp kept original (TAKEN 0075FEE0  384 ?PrepareRippleForDisplay@WaterRipple75_0)
+dec/mb_00776560_m.cpp kept original (TAKEN 00776560  148 ??0S_00776560_00776560@@QAE@H@Z (a libra)
+dec/mb_00778CD0_m.cpp kept original (TAKEN 00778CD0  172 ?F@G174_OK_00778CD0_00778CD0@@QAEXXZ (a )
+dec/mb_007D0580_m.cpp kept original (TAKEN 007D0580  176 ??0T383f_007D0580@@QAE@ABU0@@Z (a librar)
+dec/mb_007E4F50_m.cpp kept original (TAKEN 007E4F50    8 ?SG_VTD_007E4F50_007E4F50@@YIXPAD@Z (a l)
+dec/mb_007E4F60_m.cpp kept original (TAKEN 007E4F60   11 ?SG_VTD_007E4F60_007E4F60@@YIXPAD@Z (a l)
+dec/mb_007E4F70_m.cpp kept original (TAKEN 007E4F70   11 ?SG_VTD_007E4F70_007E4F70@@YIXPAD@Z (a l)
+dec/mb_007E4FC0_m.cpp kept original (TAKEN 007E4FC0   11 ?SG_VTD_007E4FC0_007E4FC0@@YIXPAD@Z (a l)
+dec/mb_007E4FD0_m.cpp kept original (TAKEN 007E4FD0   11 ?SG_VTD_007E4FD0_007E4FD0@@YIXPAD@Z (a l)
+dec/mb_007E9900_m.cpp kept original (TAKEN 007E9900 1195 ?Init@G3W_007E9900@@QAEDXZ (a library or)
+dec/mb_007F1140_m.cpp kept original (TAKEN 007F1140  479 ?FUN_007f1140_007F1140@@YIXPAI@Z (a libr)
+dec/mb_007FE090_m.cpp kept original (TAKEN 007FE090    8 ?SG_VTD_007FE090_007FE090@@YIXPAD@Z (a l)
+dec/mb_007FE0F0_m.cpp kept original (TAKEN 007FE0F0    8 ?SG_VTD_007FE0F0_007FE0F0@@YIXPAD@Z (a l)
+dec/mb_007FE190_m.cpp kept original (TAKEN 007FE190    8 ?SG_VTD_007FE190_007FE190@@YIXPAD@Z (a l)
+dec/mb_008007F0_m.cpp kept original (TAKEN 008007F0    8 ?m008005F0_008007F0@?$sga008007F0D_00800)
+dec/mb_00800800_m.cpp kept original (TAKEN 00800800    8 ?m00800810_00800800@?$sga00800800D_00800)
+dec/mb_00806220_m.cpp kept original (TAKEN 00806220    8 ?m00806A70_00806220@?$sga00806220D_00806)
+== work/gx/q_mb3_1124.txt
+OK    mb_0041D650_mu -> src/game/_unsorted/MB_0041D650_MU.cpp (== 1 matched, 0 different)
+OK    mb_004402B0_mu -> src/game/cSC4TutorialTask/MB_004402B0_MU.cpp (== 1 matched, 0 different)
+OK    mb_004DCF60_mu -> src/game/cSC4ZoneManager/MB_004DCF60_MU.cpp (== 1 matched, 0 different)
+OK    mb_0050D870_mu -> src/game/cSC4Automaton/MB_0050D870_MU.cpp (== 1 matched, 0 different)
+OK    mb_0059EBE0_mu -> src/game/anonymous_namespace/MB_0059EBE0_MU.cpp (== 1 matched, 0 different)
+OK    mb_0060CBB0_mu -> src/game/_unsorted/MB_0060CBB0_MU.cpp (== 1 matched, 0 different)
+OK    mb_0064FBF0_mu -> src/game/cSC4PowerLineTool/MB_0064FBF0_MU.cpp (== 1 matched, 0 different)
+OK    mb_006BB1D0_mu -> src/game/cSC4LandfillZone/MB_006BB1D0_MU.cpp (== 1 matched, 0 different)
+OK    mb_007B2770_mu -> src/game/cSC4TiledScrollingCanvas/MB_007B2770_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

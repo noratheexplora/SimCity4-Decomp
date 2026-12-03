@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cLBVec184/F184_lbvec.cpp placed at their original addresses (tools/check.py)
+R ?allocate@?$allocator@UcLBItem@@@_STL@@QAEPAUcLBItem@@IPBX@Z
+R ??$__uninitialized_fill_n@PAUcLBItem@@IU1@@_STL@@YAPAUcLBItem@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??0?$_Vector_base@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@IABV?$allocator@UcLBItem@@@1@@Z
+R ??$uninitialized_fill_n@PAUcLBItem@@IU1@@_STL@@YAPAUcLBItem@@PAU1@IABU1@@Z

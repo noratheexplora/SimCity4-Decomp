@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4DisasterInstanceEarthquake/GM727_00575C40_M.cpp placed at their original addresses (tools/check.py)
+S __real@40400000 .rdata$00A85074
+S __real@41000000 .rdata$00A9E054
+L __real@41000000
+S ??_C@_06KHLOGCLA@Quaker?$AA@ .rdata$00A9E120

@@ -1,0 +1,23 @@
+# COMDATs of src/o1/cTabWin2_152/F152_tabs.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cTabStrip152@@W3AE_NIPAPAX@Z .text$009D77BA
+S ??_EcTabStrip152@@W3AEPAXI@Z .text$009D77C2
+S ?QueryInterface@cTabWin2_152@@W3AE_NIPAPAX@Z .text$009D7848
+S ??_EcTabWin2_152@@W3AEPAXI@Z .text$009D7850
+S ??_7cIGZTabsA152@@6B@ .rdata$00AE3A84
+S ??_7cIGZTabsB152@@6B@ .rdata$00AE3AB8
+S ??_7cTabStrip152@@6BcIGZTabsA152@@@ .rdata$00AE3AF4
+S ??_7cTabStrip152@@6BcGZWin@@@ .rdata$00AE3B28
+S ??_7cTabWin2_152@@6BcGZWin@@@ .rdata$00AE3D88
+S ??_7cTabWin2_152@@6BcIGZTabsB152@@@ .rdata$00AE3FE4
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cTabStrip152@@W3AEIXZ
+R ?Release@cTabStrip152@@W3AEIXZ
+R ??_GcTabStrip152@@UAEPAXI@Z
+R ?AddRef@cTabWin2_152@@W3AEIXZ
+R ?Release@cTabWin2_152@@W3AEIXZ
+R ??_GcTabWin2_152@@UAEPAXI@Z

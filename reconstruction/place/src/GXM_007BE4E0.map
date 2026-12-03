@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4WinSplashScreen/GXM_007BE4E0.CPP placed at their original addresses (tools/check.py)
+S ??_7cWinG7BE4E0_007BE4E0@@6BcIGZWinK_007BE4E0@@@ .rdata$00AB9EA4
+S ??_7cWinG7BE4E0_007BE4E0@@6BcGZWin_007BE4E0@@@ .rdata$00AB9EB8
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_GcWinG7BE4E0_007BE4E0@@UAEPAXI@Z
+R ?QueryInterface@cWinG7BE4E0_007BE4E0@@WNI@AE_NIPAPAX@Z
+R ?AddRef@cWinG7BE4E0_007BE4E0@@WNI@AEIXZ
+R ?Release@cWinG7BE4E0_007BE4E0@@WNI@AEIXZ

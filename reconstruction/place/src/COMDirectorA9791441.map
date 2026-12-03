@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4AutomataCOMDirector/COMDirectorA9791441.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7B430
+S ??_7cCOMDirectorA9791441@@6BcIGZFrameworkHooks@@@ .rdata$00A95CC8
+S ??_7cCOMDirectorA9791441@@6BcIGZCOMDllDirector@@@ .rdata$00A95CF8
+S ?sDirector@?1??GetCOMDirectorA9791441@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorA9791441@@A .bss$00B22778
+S ?$S1@?1??GetCOMDirectorA9791441@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B227C4
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirectorA9791441@@UAEPAXI@Z

@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1514_00709570_M.cpp placed at their original addresses (tools/check.py)
+S ??$_M_insert_dispatch@U?$_List_iterator@UE_9570@@U?$_Const_traits@UE_9570@@@_STL@@@_STL@@@?$list@UE_9570@@V?$allocator@UE_9570@@@_STL@@@_STL@@QAEXU?$_List_iterator@UE_9570@@U?$_Nonconst_traits@UE_9570@@@_STL@@@1@U?$_List_iterator@UE_9570@@U?$_Const_traits@UE_9570@@@_STL@@@1@1ABU__false_type@1@@Z .text$00709570
+K ??$_M_insert_dispatch@U?$_List_iterator@UE_9570@@U?$_Const_traits@UE_9570@@@_STL@@@_STL@@@?$list@UE_9570@@V?$allocator@UE_9570@@@_STL@@@_STL@@QAEXU?$_List_iterator@UE_9570@@U?$_Nonconst_traits@UE_9570@@@_STL@@@1@U?$_List_iterator@UE_9570@@U?$_Const_traits@UE_9570@@@_STL@@@1@1ABU__false_type@1@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

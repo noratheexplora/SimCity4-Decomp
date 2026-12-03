@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cHitMan/D41_SndMgrCtor.cpp placed at their original addresses (tools/check.py)
+S ??_7IfSD5@@6B@ .rdata$00AD2540
+S ??_7cSndMgrD5@@6B@ .rdata$00AD2968
+S ??_7cSndMgrD5@@6BSvcBD5@@@ .rdata$00AD2A24
+S ??_7cSndMgrD5@@6BSvcAD5@@@ .rdata$00AD2A40
+R ??_GcSndMgrD5@@UAEPAXI@Z

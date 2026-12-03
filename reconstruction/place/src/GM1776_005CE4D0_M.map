@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/GM1776_005CE4D0_M.cpp placed at their original addresses (tools/check.py)
+S ?reserve@?$vector@UE_E4D0@@V?$allocator@UE_E4D0@@@_STL@@@_STL@@QAEXI@Z .text$005CE4D0
+K ?reserve@?$vector@UE_E4D0@@V?$allocator@UE_E4D0@@@_STL@@@_STL@@QAEXI@Z
+R ??$__uninitialized_copy@PAUE_E4D0@@PAU1@@_STL@@YAPAUE_E4D0@@PAU1@00ABU__false_type@0@@Z

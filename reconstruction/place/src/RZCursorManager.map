@@ -1,0 +1,24 @@
+# COMDATs of src/o1/cRZCursorManager/RZCursorManager.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZCursorManager@@UAEPAXI@Z .text$008921CA
+S ??_GcSysCursor@@UAEPAXI@Z .text$0089276C
+S ??_7cRZCursorManager@@6B@ .rdata$00AC5290
+S ??_7cSysCursor@@6B@ .rdata$00AC5310
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?_M_decrement@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXXZ
+R ??1?$_Deque_base@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAE@XZ
+R ?_M_pop_back_aux@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXXZ
+R ?pop_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXXZ
+R ??0?$_Deque_base@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZPersistDBSegment@@@1@I@Z
+R ?back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEAAPAVcIGZPersistDBSegment@@XZ
+R ?_M_reallocate_map@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXI_N@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_7cCursorObj@@6B@
+R ??_GcCursorObj@@UAEPAXI@Z
+R ?_M_reserve_map_at_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXI@Z
+R ?_M_push_back_aux_v@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXABQAVcIGZPersistDBSegment@@@Z
+R ?push_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXABQAVcIGZPersistDBSegment@@@Z

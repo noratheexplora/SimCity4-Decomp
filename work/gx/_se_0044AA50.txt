@@ -1,0 +1,42 @@
+--- 0044AA50 full-line diff
+== strict: size 385
+(semantic view: 2 register/stack-slot-only hunks hidden, 34 register-only lines removed in
+@@ 0044AC94
+  ~ 4 register-only lines removed
+  jle    J
++ mov    byte ptr [ebx], al
+@@ 0044ACA3
+  ~ 2 register-only lines removed
+  inc    ebx
+- mov    byte ptr [eax], cl
+@@ 0044ACC6
+  ~ 4 register-only lines removed
+  jle    J
+- sub    ecx, eax
+- mov    bl, byte ptr [ecx + eax]
++ mov    cl, byte ptr [eax]
++ inc    ebx
+@@ 0044ACE4
+  dec    edi
++ mov    dword ptr [esp + 0x1c], eax
+@@ 0044ACE9
+  ~ 6 register-only lines removed
+  jne    J
++ mov    ecx, edx
++ jle    J
+@@ 0044ACFD
+  ~ 6 register-only lines removed
+  mov    edi, eax
+- jle    J
+- sub    edx, eax
+- mov    edi, edi
+- mov    al, byte ptr [edx + edi]
++ mov    dl, byte ptr [ecx]
++ inc    ecx
+@@ 0044AD4D
+  mov    eax, dword ptr [esp + 0x20]
+- mov    dword ptr [esi + 4], edi
+@@ 0044AD66
+  pop    ebp
++ mov    dword ptr [esi + 4], ebx
+== loose (stack offsets masked): size 385, distance 51

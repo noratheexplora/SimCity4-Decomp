@@ -1,0 +1,11 @@
+compared: 10567 unmatched, 15708 integrated
+after exact tiers: 1071 functions in a family; 112 have an integrated twin
+fuzzy candidates: 157470 pairs
+families: 716, holding 2974 functions (651922 B) of 10567; largest [619, 76, 72, 30, 28, 27, 27, 16]
+  regs    733 functions   118878 B
+  mnem    338 functions    65009 B
+  fuzzy  1903 functions   468035 B
+with an integrated relative: 756 (79607 B); of those in a family or not, by kind: [('fuzzy', 644), ('regs', 62), ('mnem', 50)]
+reachable by reuse (family or relative): 3228 functions, 678286 B; 586 seeds needed (families with no relative)
+backtest no relative   attempted  985 matched  424 (43%)
+backtest has relative  attempted 1445 matched 1061 (73%)

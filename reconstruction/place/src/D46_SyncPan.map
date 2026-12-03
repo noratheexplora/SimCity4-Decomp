@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cHitTrackPlayer/D46_SyncPan.cpp placed at their original addresses (tools/check.py)
+S __real@3ff0f38f92d97963 .rdata$00AD2B80
+R ??_7cSndValue@@6B@
+R ??_GcSndValue@@UAEPAXI@Z
+R ??_7?$tSndValue@I$0OLGBOEPH@@@6B@
+R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
+R ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z
+R ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
+R ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ?Compare2@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
+R ??_G?$tSndValue@I$0OLGBOEPH@@@UAEPAXI@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z

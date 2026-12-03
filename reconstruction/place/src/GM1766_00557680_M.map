@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4Train/GM1766_00557680_M.cpp placed at their original addresses (tools/check.py)
+S __real@3fb99999a0000000 .rdata$00A9C7E8
+S __real@3d4ccccd .rdata$00A9C7F0
+L __real@3d4ccccd
+R __real@00000000

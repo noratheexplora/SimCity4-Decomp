@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4EffectsManager/GM1365_0058DD30_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40c90fdb .rdata$00A9F0B8
+L __real@40c90fdb
+S __real@3b340b41 .rdata$00A9F18C
+R __real@41000000
+R __real@3fe0000000000000
+R __real@4f800000

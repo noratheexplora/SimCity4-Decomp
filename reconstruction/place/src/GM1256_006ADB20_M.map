@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4FireProtectionSimulator/GM1256_006ADB20_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1256_S_6ADB20@@6Bgm1256_D_6ADB20@@@ .rdata$00AB10D0
+S ??_7gm1256_S_6ADB20@@6Bgm1256_C_6ADB20@@@ .rdata$00AB10E8
+S ??_7gm1256_S_6ADB20@@6Bgm1256_B_6ADB20@@@ .rdata$00AB1118
+S ??_7gm1256_S_6ADB20@@6Bgm1256_A_6ADB20@@@ .rdata$00AB1160

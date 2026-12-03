@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/GM120_004177F0_M.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$??1G120_004177F0@@QAE@XZ .text$00A6EE60
+S .xdata$x~1 .rdata$00B01BA0

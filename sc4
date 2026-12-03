@@ -1,0 +1,7 @@
+#!/bin/sh
+# Contributor command line: ./sc4 <command> (see ./sc4 with no arguments).
+# The first run sets up the project's own Python with uv (tools/bootstrap.ps1);
+# nothing needs to be installed beforehand.
+R=$(cd "$(dirname "$0")" && pwd)
+[ -x "$R/venv/Scripts/python.exe" ] && exec "$R/venv/Scripts/python.exe" "$R/tools/sc4.py" "$@"
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$R/tools/bootstrap.ps1")" "$@"

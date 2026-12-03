@@ -1,0 +1,4 @@
+007AA110	0	MATCH	44	0	dup_tail	order:1
+006596C0	0	MATCH	48	0	early_return_join	order:1
+005D22F0	0	IMPROVED	30	8	scope,scope,arg_temp,swap,member_reread2	pushpop:4,branch:2,other:2
+005D22F0	1	SAME	6	6		branch:2,pushpop:1,other:1

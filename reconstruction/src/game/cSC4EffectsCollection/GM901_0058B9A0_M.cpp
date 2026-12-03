@@ -1,0 +1,31 @@
+//@@block 0058B9A0
+struct A58 { void C50(void *s); void C180(void *s); void Asg(unsigned a, unsigned b, void *c); };
+#pragma code_seg(".text$0058B9A0")
+char *FUN_0058b9a0(char *a, char *b, char *c)
+{
+    int n = (b - a) / 0x38;
+    if (0 < n) {
+        char *r = c;
+        int k = n;
+        do {
+            *(unsigned *)r = *(unsigned *)a;
+            *(unsigned *)(r + 4) = *(unsigned *)(a + 4);
+            ((A58 *)(r + 8))->C50(a + 8);
+            ((A58 *)(r + 0x14))->C180(a + 0x14);
+            *(unsigned *)(r + 0x20) = *(unsigned *)(a + 0x20);
+            *(unsigned *)(r + 0x24) = *(unsigned *)(a + 0x24);
+            *(unsigned *)(r + 0x28) = *(unsigned *)(a + 0x28);
+            unsigned *s = (unsigned *)(a + 0x2c);
+            if ((char *)s != r + 0x2c)
+                ((A58 *)(r + 0x2c))->Asg(s[0], s[1], &c);
+            a += 0x38; r += 0x38;
+        } while (--k != 0);
+        return r;
+    }
+    return c;
+}
+#pragma code_seg()
+
+
+
+

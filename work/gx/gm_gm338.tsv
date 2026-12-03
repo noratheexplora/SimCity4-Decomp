@@ -1,0 +1,19 @@
+00658220	39	dec/gx_00653D60_nm.c	0.333	0.733	regalloc	F0494	src/o1/cGZApp/GZApp2.cpp
+00663FE0	38	dec/gx_00663030_nm.c	0.385	0.692	regalloc	F0494	src/o1/cGZApp/GZApp2.cpp
+006ACA00	182	dec/gx_006A96C0_nm.c	0.333	0.587		F0540	src/game/cSC4ProtectionSimulator/GM200_006F5620_M.cpp
+006DFA00	182	dec/gx_006DB4A0_nm.c	0.333	0.587		F0540	src/game/cSC4ProtectionSimulator/GM200_006F5620_M.cpp
+0067E140	266	dec/gx_0067DDC0_nm.c	0.369	0.651		F0517	src/game/cGZWinLuaScriptConsole/D55_DbgWin.cpp
+0067F0D0	268	dec/gx_0067DDC0_nm.c	0.584	0.785		F0517	src/game/cGZWinLuaScriptConsole/D55_DbgWin.cpp
+00498080	26	dec/d26_004974C0_nm.cpp	0.333	0.810	regalloc		src/game/std/PRM_00408C20_M.cpp
+0068CC20	39	dec/gx_00688370_nm.c	0.349	0.674			src/o1/cGZPersistBinaryResource/P_f60_binres.cpp
+0048EEF0	44	dec/d26_0048C960_nm.cpp	0.333	0.905			src/game/_unsorted/GM190_00473080_M.cpp
+005D9690	48	dec/gxr2_005C2D10_nm.c	0.333	0.600			src/game/cSC4TractDeveloper/CLN3_00_M.cpp
+0051D970	52	dec/gxr2_0050F2C0_nm.c	0.333	0.444			src/game/_unsorted/GM103_0051CF60_M.cpp
+00825C90	68	dec/d28_008243B8_nm.cpp	0.344	0.541			src/game/_unsorted/DX7PixelTables.cpp
+0049C860	69	dec/prmb_0049C860.cpp	0.333	0.641	regalloc	F0322	src/game/cSC4FloraBlockingOccupantFilter/GM95_0049C820_M.cpp
+0078D980	89	dec/vc_0078D980.cpp	0.359	0.462	regalloc		src/game/cSC4WinAdviceList/GM60_00793100_M.cpp
+007C3D50	92	dec/prmb_007C3D50.c	0.333	0.538	regalloc	F0213	src/game/nSGLDX7/DX7Misc2.cpp
+00442760	130	dec/gx_00440420_nm.c	0.349	0.674	regalloc		src/game/cSC4MissingPluginPackOccupantFilter/GM194_0048C420_M.cpp
+00679BD0	174	dec/gx_00676F00_nm.c	0.364	0.720			src/game/HTTPMessage/GM144_00819170_M.cpp
+00707950	271	dec/vc_00707950.cpp	0.351	0.707			src/game/_unsorted/GM224_005EA490_M.cpp
+00672480	491	dec/gx_00672480_nm.c	0.368	0.754			src/game/_unsorted/GM279_0066F8E0_M.cpp

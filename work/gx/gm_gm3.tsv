@@ -1,0 +1,26 @@
+va	size	file	strict	rel	mac_name	mac_addr
+006E17D0	16	dec/d28_006E0220_nm.cpp	1	0.333	cSC4FireProtectionSimulator::CanHandleDispatchType	002369be
+007019E0	16	dec/d28_006FEAA0_nm.cpp	1	0.333	cSC4SeaportDeveloper::GetNumSeaports	00625f12
+00762470	16	dec/d28_007605B0_nm.cpp	1	0.333	cSC4WinCalloutBox::AddRef	002dd2e8
+00793FD0	16	dec/d28_0078CF80_nm.cpp	1	0.333	cSC4WinAdviceList::ClearList	0040150c
+007BE540	16	dec/d28_007BE210_nm.cpp	1	0.333	__ZThn228_N19cSC4WinSplashScreen14QueryInterfaceEmPPv	006b5e1c
+007E56D0	16	dec/d28_007E4730_nm.cpp	1	0.333	cSC4View3DWin::AddRef	0051c166
+004A4520	16	dec/gx_004A3770_nm.c	1	0.200	cSC4Region::SetDirectoryName	001ee20a
+00701990	16	dec/gx_007009A0_nm.c	1	0.333	__ZThn4_N20cSC4SeaportDeveloper8ShutdownEv	00625d14
+00797CB0	16	dec/gx_00793CB0_nm.c	1	0.333	__ZThn236_N14cSC4WinAuraBar14QueryInterfaceEmPPv	0077c5ee
+007FEE90	16	dec/gx_007FC1C0_nm.c	1	0.333	__ZThn4_N31cS3DModelInstanceAnimatedSprite4DrawEP14SC4DrawContextb	0067858c
+005F4800	32	dec/d27_005F4460_nm.cpp	1	0.043	cSC4ScriptServiceResourceFactory::Release	002407c4
+0076A370	32	dec/d28_00762BD0_nm.cpp	1	0.043	cSC4LegendDialogWinProc::Release	006cd63c
+0080CA30	32	dec/gxr2_007F8340_nm.c	1	0.059	cSC4OrdinanceFreeClinics::~cSC4OrdinanceFreeClinics	00827e34
+004C1360	48	dec/gx_004BE0C0_nm.c	1	0.037	cSC4ViewInputControlPlaceLot::ChangeLotConfiguration	002d767a
+00682020	48	dec/gx_006819E0_nm.c	1	0.040	cSCResFilterFixedGroupAndTypeId::cSCResFilterFixedGroupAndTypeId	0017493e
+004BDB00	80	dec/d26_004BA7D0_nm.cpp	1	0.016	cSC4ViewInputControlLevelTerrain::ComputeAndMarkSelectedArea	002d0854
+00421760	96	dec/d26_00421660_nm.cpp	1	0.017	ilist<cRZAutoRefCount<cISC4NeighborDeal>>::~ilist	00608496
+00581F10	16	dec/d26_005812C0_nm.cpp	1	0.067		
+006DC700	16	dec/d28_006DADB0_nm.cpp	1	0.333		
+006E50A0	16	dec/d28_006E3190_nm.cpp	1	0.333		
+006EFAA0	16	dec/d28_006EFA10_nm.cpp	1	0.333		
+006FEAA0	16	dec/d28_006FEAA0_nm.cpp	1	0.333		
+00703DF0	16	dec/d28_007024A0_nm.cpp	1	0.333		
+0070C8A0	16	dec/d28_00709570_nm.cpp	1	0.333		
+00728E70	16	dec/d28_00728A40_nm.cpp	1	0.333		

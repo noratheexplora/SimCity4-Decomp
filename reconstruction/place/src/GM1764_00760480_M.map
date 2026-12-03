@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1764_00760480_M.cpp placed at their original addresses (tools/check.py)
+S ??4?$vector@UT24_760480@@V?$allocator@UT24_760480@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$00760480
+K ??4?$vector@UT24_760480@@V?$allocator@UT24_760480@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PBUT24_760480@@PAU1@@_STL@@YAPAUT24_760480@@PBU1@0PAU1@ABU__false_type@0@@Z
+R ??$__copy@PBUT24_760480@@PAU1@H@_STL@@YAPAUT24_760480@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z

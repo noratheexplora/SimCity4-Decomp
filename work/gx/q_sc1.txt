@@ -1,0 +1,4 @@
+dec/sc1_943730_k.cpp
+dec/sc1_94357B_ku.cpp:SC1_94357B_KU.cpp
+dec/sc1_9EC5E0_ku.cpp:SC1_9EC5E0_KU.cpp
+dec/sc1_9ECAC0_k.cpp

@@ -1,0 +1,40 @@
+# COMDATs of src/game/cSC4Advisor/SC4Advisor.cpp placed at their original addresses (tools/check.py)
+S ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIH@_STL@@@2@@Z .text$0040D9D0
+S ?_M_find@?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@2@ABV?$cAdvRef@VcISC4Advice@@@@@Z .text$0040DE90
+S ?_M_erase@?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@2@@Z .text$0040E050
+S ?erase@?$map@V?$cAdvRef@VcISC4Advice@@@@HUcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@_STL@@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@2@@2@@Z .text$0040E440
+S ??1?$vector@UsAdviceEntry@@V?$allocator@UsAdviceEntry@@@_STL@@@_STL@@QAE@XZ .text$0040F170
+S ?QueryInterface@cSC4Advisor@@W7AE_NIPAPAX@Z .text$0040F370
+S ?QueryInterface@cSC4Advisor@@WM@AE_NIPAPAX@Z .text$0040F380
+S ?QueryInterface@cSC4Advisor@@WBA@AE_NIPAPAX@Z .text$0040F390
+S ??4cTextRef@@UAEAAVcIGZString@@ABV1@@Z .text$0040FE90
+S ??_GcSC4Advisor@@UAEPAXI@Z .text$0040FFD0
+S ??_GcSC4AdvisorBase@@UAEPAXI@Z .text$00410030
+S ??_GcTextRef@@UAEPAXI@Z .text$00440F00
+S ?AddRef@cSC4Advisor@@WBA@AEIXZ .text$0057DB80
+S ?Release@cSC4Advisor@@WBA@AEIXZ .text$0057DB90
+S ?clear@?$_List_base@U?$pair@HV?$cAdvRef@VcIGZUnknown@@@@@_STL@@V?$allocator@U?$pair@HV?$cAdvRef@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ .text$00584210
+S ??_7cIGZSerializable@@6B@ .rdata$00A80784
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_7cISC4Advisor@@6B@ .rdata$00A81120
+S ??_7cIGZMessageTarget@@6B@ .rdata$00A81174
+S ??_7cSC4Advisor@@6BcIGZMessageTarget@@@ .rdata$00A81184
+S ??_7cSC4Advisor@@6BcIGZSerializable@@@ .rdata$00A81194
+S ??_7cSC4Advisor@@6BcISC4Advisor@@@ .rdata$00A811B0
+S ??_7cSC4Advisor@@6BcRZUnknown@@@ .rdata$00A81204
+S ??_7cSC4AdvisorBase@@6BcIGZMessageTarget@@@ .rdata$00A81250
+S ??_7cSC4AdvisorBase@@6BcIGZSerializable@@@ .rdata$00A81260
+S ??_7cSC4AdvisorBase@@6BcISC4Advisor@@@ .rdata$00A81278
+S ??_7cSC4AdvisorBase@@6BcRZUnknown@@@ .rdata$00A812CC
+S ??_7cTextRef@@6B@ .rdata$00A812F8
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?AddRef@cSC4Advisor@@UAEIXZ
+R ?Release@cSC4Advisor@@UAEIXZ
+R ?AddRef@cSC4Advisor@@W7AEIXZ
+R ?Release@cSC4Advisor@@W7AEIXZ
+R ?AddRef@cSC4Advisor@@WM@AEIXZ
+R ?Release@cSC4Advisor@@WM@AEIXZ

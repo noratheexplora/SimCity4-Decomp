@@ -1,0 +1,32 @@
+00600640	0	SAME	106	106		other:17,call:7,stack:4,branch:2,regcopy:1,const:1
+0052C4E0	0	IMPROVED	228	225	wrap,hoist,member_ref,local_size,local_size,param_type	other:26,stack:8,pushpop:5,branch:5,regcopy:4,call:2,offset:2,const:2
+00726510	0	SAME	108	108		branch:17,other:14,offset:10,stack:9,regcopy:1,const:1
+005423D0	0	IMPROVED	129	128	pad,local_copy,neg_else,swap	stack:10,branch:7,other:7,const:3,offset:2
+0050D6A0	0	SAME	118	118		other:13,offset:6,stack:6,branch:5,call:2,const:2,regcopy:2
+0072B180	0	SAME	135	135		branch:14,stack:8,other:5,offset:3,regcopy:3,pushpop:1,call:1
+0048B860	0	IMPROVED	107	106	float_cmp,swap,flip_cmp,swap	other:10,branch:9,stack:6,const:2,regcopy:2,call:2
+0069D920	0	SAME	36	36		other:9,branch:3,stack:2,regcopy:2,const:2
+0047C2D0	0	IMPROVED	49	47	swap	other:4,const:2,stack:1
+0075B790	0	SAME	173	173		stack:16,other:11,branch:7,regcopy:2,offset:2,pushpop:1,const:1,call:1
+0049A1F0	0	IMPROVED	49	47	local_copy	other:4,const:2,stack:1
+006BAEE0	0	SAME	144	144		other:27,stack:8,branch:5,const:2
+00728220	0	SAME	116	116		other:15,stack:8,branch:7,offset:3,regcopy:1
+006340D0	0	IMPROVED	237	231	local_size,local_size,pad,scope,swap,pad,pad,local_copy	other:13,stack:8,const:6,branch:5,offset:2,pushpop:2,call:1
+0072DB60	0	SAME	311	311		stack:15,branch:13,other:12,pushpop:4,regcopy:1,offset:1,const:1
+0068B630	0	IMPROVED	195	181	hoist,flip_cmp,swap,flip_cmp,flip_cmp,callconv,flip_cmp,swap,inplace_update,swap,pad,ptr_store,flit,flip_cmp,type_local	stack:6,branch:4,float:4,other:3,offset:3,regcopy:2,pushpop:1,call:1,const:1
+005DAC40	0	IMPROVED	81	50	arg_temp,inplace_update	other:3,regcopy:1,const:1
+0075B460	0	IMPROVED	197	192	flip_cmp,neg_else,swap,pad,flip_cmp,flip_cmp,flip_cmp,flip_cmp,type_local,flip_cmp,swap,neg_else,flip_cmp,ptr_store,flip_cmp,flip_cmp,flip_cmp,flip_cmp,inline_local_n,flip_cmp,arg_temp,pad,local_copy,inplace_update	stack:11,other:11,branch:6,offset:2,regcopy:1
+006F85F0	0	IMPROVED	66	34	swap,arg_temp,swap,local_copy,block_temp,hoist,inline_temp,local_copy,decl_form	stack:8,float:6,other:2
+0072D200	0	SAME	157	157		other:20,branch:12,stack:8,pushpop:6,call:6,const:4,regcopy:1
+005BBA40	0	IMPROVED	117	107	inplace_update,swap,swap,hoist,swap,flip_cmp,inplace_update,flip_cmp,swap,local_copy	other:5,branch:4,offset:4,stack:3,const:3
+0047C2D0	1	SAME	47	47		other:3,const:2
+0048B860	1	IMPROVED	106	104	swap,neg_else,swap,flip_cmp,float_cmp,swap,swap	other:10,branch:7,stack:7,const:2,regcopy:2,call:2
+005423D0	1	SAME	128	128		stack:10,other:8,branch:7,const:3,offset:2
+0052C4E0	1	IMPROVED	225	224	local_size,swap,param_type	other:24,stack:7,pushpop:5,branch:5,regcopy:4,call:2,offset:2,const:2
+006340D0	1	IMPROVED	222	204	ptr_store,param_slot_block,local_copy,arg_temp,cond_form,pad,flip_cmp,pad,local_size,pad,pad,pad,pad,swap,pad,pad,pad,pad,local_size,local_size,local_copy,local_size,pad,local_size,pad,pad,pad,pad,pad,pad,pad,pad,swap,local_size,pad,pad,pad,pad,scope,pad	other:13,offset:10,stack:8,const:6,branch:4,call:2,pushpop:2,regcopy:1
+0049A1F0	1	SAME	47	47		other:2,const:2,regcopy:1
+0068B630	1	SAME	181	181		offset:6,branch:4,stack:4,float:3,other:2,pushpop:1,regcopy:1,call:1,const:1
+0075B460	1	IMPROVED	192	189	swap,u64_merge,ptr_store,flip_cmp,flip_cmp,flip_cmp,inline_local_n,pad,local_copy,ptr_store,type_local,inline_local_n,swap,inline_temp,local_size,flip_cmp,ptr_store,flip_cmp,pad,swap,pad,split_var	other:14,stack:11,branch:5,offset:3,regcopy:1
+005DAC40	1	SAME	55	55		other:4,stack:3,branch:2,regcopy:1,const:1
+006F85F0	1	SAME	34	34		stack:7,float:6,other:2,offset:1
+005BBA40	1	IMPROVED	106	105	swap,arg_temp,flip_cmp,swap,swap,swap,block_temp,swap	stack:6,offset:5,other:4,branch:4,const:3

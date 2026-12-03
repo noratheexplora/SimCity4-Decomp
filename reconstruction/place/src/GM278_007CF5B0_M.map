@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM278_007CF5B0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_copy@PBUS36_007CF5B0@@PAU1@@_STL@@YAPAUS36_007CF5B0@@PBU1@0PAU1@ABU__false_type@0@@Z .text$007CF560
+S ??0?$vector@US36_007CF5B0@@V?$allocator@US36_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z .text$007CF5B0
+K ??0?$vector@US36_007CF5B0@@V?$allocator@US36_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@UPA_007CF5B0@@V?$allocator@UPA_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@UPB_007CF5B0@@V?$allocator@UPB_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z

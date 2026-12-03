@@ -1,0 +1,24 @@
+006C6CA0	0	SAME	14	14		order:1
+00446C90	0	SAME	4	4		order:1
+00486440	0	SAME	2	2		order:1
+00486490	0	SAME	2	2		order:1
+004864E0	0	SAME	2	2		order:1
+0065B6B0	0	SAME	2	2		order:1
+00818C50	0	SAME	2	2		order:1
+004545D0	0	MATCH	10	0	pad,single_exit,early_return_join,arg_temp	order:1
+00505240	0	SAME	12	12		stack:4,other:2,float:2
+0058DE30	0	IMPROVED	33	17	param_slot_block,hoist,swap,local_copy,local_copy,volatile,arg_temp,inplace_update,local_size	stack:4,other:3,const:2,pushpop:2
+0081E6D0	0	SAME	17	17		other:5,const:5,stack:4,regcopy:3
+008115A0	0	SAME	15	15		branch:2,regcopy:1
+00718A30	0	SAME	14	14		order:1
+00760740	0	SAME	14	14		order:1
+006E0B30	0	IMPROVED	10	7	local_copy,swap,local_copy	order:1
+005407D0	0	IMPROVED	7	5	ptr_store,local_copy	other:1
+00602540	0	IMPROVED	9	2	swap,split_var	other:4,branch:2,offset:1,const:1,pushpop:1
+00477B10	0	MATCH	21	0	flip_cmp,loop_form,local_copy,field_type,guard,early_return_join,neg_else,invert_if,flip_cmp,swap,scope,inline_temp,flip_cmp,scope,flip_cmp,invert_if	offset:1,regcopy:1,other:1
+00821320	0	IMPROVED	7	3	local_copy,wrap	regcopy:1
+00602540	1	SAME	2	2		other:1,const:1
+0058DE30	1	SAME	17	17		other:5,stack:4
+006E0B30	1	IMPROVED	7	4	scope,local_copy,hoist,local_copy,volatile,swap	stack:3
+005407D0	1	SAME	5	5		other:1
+00821320	1	SAME	3	3		regcopy:1

@@ -1,0 +1,20 @@
+0056F7C0	61	dec/d26_0056F740_nm.cpp	0.250	0.459	regalloc		src/o1/cHtmlContainer/HtmlContainer.cpp
+004DE560	66	dec/prmb_004DE560.cpp	0.226	0.362	regalloc		src/game/cSC4AudioScapeManager/GM127_004F58B0_M.cpp
+00726730	73	dec/d28_00720040_nm.cpp	0.250	0.594			src/game/_unsorted/GM181_006337B0_M.cpp
+00472CD0	83	dec/vc_00472CD0.cpp	0.254	0.390	regalloc		src/game/_unsorted/GM102_00469630_M.cpp
+00431F10	86	dec/d26_00431D00_nm.cpp	0.242	0.667	regalloc		src/game/std/GM251_00713E90_M.CPP
+0072AC60	90	dec/gx_00726BF0_nm.c	0.247	0.859			src/o1/std/GZWinGridSet.cpp
+007AA430	92	dec/prmb_007AA430.cpp	0.233	0.452	regalloc		src/game/cSTETerrain/M28_00744DE0.cpp
+006AC3F0	99	dec/d27_006A9EF0_nm.cpp	0.235	0.408			src/game/_unsorted/GM279_00778BA0_M.cpp
+004F5900	100	dec/vc2_004F5900.cpp	0.260	0.514			src/game/cSC4PowerPoleOccupant/GM182_0064DAE0_M.cpp
+005D0C60	127	dec/vc_005D0C60.cpp	0.231	0.373			src/o1/cGZWinCtrlMgr/Win99_t.cpp
+006157B0	135	dec/vc4_006157B0.cpp	0.250	0.361	regalloc		src/game/std/GM278_007D0150_M.cpp
+00678FF0	136	dec/gx_00676F00_nm.c	0.262	0.714			src/game/cSC4TractDeveloper/GM343_00706B60_M.cpp
+00657D00	148	dec/gxr2_0063CBE0_nm.c	0.230	0.508			src/game/cSC43DRender/GM107_007C3B60_M.cpp
+0058BF30	183	dec/d27_58B920_nm.cpp	0.274	0.565			src/game/_unsorted/GM165_00588FD0_M.cpp
+007DC200	184	dec/prmb_007DC200.c	0.257	0.522	regalloc		src/game/SC4PathInfoView/GM80_00542EE0_M.cpp
+00701830	190	dec/vc_00701830.cpp	0.231	0.373			src/game/cSC4SeaportDeveloper/GM214_00700FE0_M.cpp
+005DB5D0	191	dec/vc4_005DB5D0.cpp	0.246	0.519	regalloc		src/game/_unsorted/GM174_005DB190_M.cpp
+007E4180	197	dec/vc4_007E4180.cpp	0.270	0.632	regalloc		src/game/anonymous_namespace/GM219_007E4250_M.cpp
+004707D0	220	dec/d26_0046F8D0_nm.cpp	0.246	0.967			src/game/cSTEOverlayManager/M28_00736280.cpp
+006E9770	220	dec/prmb_006E9770.c	0.256	0.457	regalloc		src/game/cSC4PortDeveloper/PRM_006E9590_M.cpp

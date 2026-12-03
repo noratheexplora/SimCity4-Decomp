@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PropDeveloper/SUB11302232_006F2480_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00AB298C
+L __real@3d800000
+R __real@4f800000

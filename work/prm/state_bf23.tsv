@@ -1,0 +1,10 @@
+006CFF30	0	SAME	12002	12002		order:1
+006AE170	0	SAME	8002	8002		order:1
+006E4270	0	SAME	2002	2002		order:1
+006D0100	0	SAME	12002	12002		order:1
+004B2D10	0	IMPROVED	10000	9004	decl_form,arg_temp,hoist,swap,swap,scope,swap,local_copy	order:1
+006D0760	0	SAME	12002	12002		order:1
+004892B0	0	SAME	11012	11012		regcopy:2,offset:2,other:1
+004865D0	0	SAME	8002	8002		order:1
+0053A360	0	SAME	12012	12012		regcopy:1,stack:1
+004B2D10	1	IMPROVED	9004	1004	undead,block_temp,scope,flip_cmp,scope,pad,swap	stack:5

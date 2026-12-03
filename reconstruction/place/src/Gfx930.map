@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/Gfx930.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_copy@PAUcSpan@@PAU1@@_STL@@YAPAUcSpan@@PAU1@00ABU__false_type@0@@Z .text$00931FF0
+S ??$__uninitialized_fill_n@PAUcSpan@@IU1@@_STL@@YAPAUcSpan@@PAU1@IABU1@ABU__false_type@0@@Z .text$00932030
+S ?_M_insert_overflow@?$vector@UcSpan@@V?$allocator@UcSpan@@@_STL@@@_STL@@IAEXPAUcSpan@@ABU3@ABU__false_type@2@I_N@Z .text$00932180
+S __real@40f0000000000000 .rdata$00A8CEB0
+S __real@3fe0000000000000 .rdata$00A92D28

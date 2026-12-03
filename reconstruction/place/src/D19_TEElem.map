@@ -1,0 +1,12 @@
+# COMDATs of src/o1/cTEElem/D19_TEElem.cpp placed at their original addresses (tools/check.py)
+R ??4cMsgStr@@QAEAAV0@ABV0@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??1?$vector@UcTEElem@@V?$allocator@UcTEElem@@@_STL@@@_STL@@QAE@XZ
+R ??_7cGZWinTextEdit@@6BcIGZWinTextEditY@@@
+R ??_7cGZWinTextEdit@@6BcGZWin@@@
+R ?QueryInterface@cGZWinTextEdit@@WNI@AE_NIPAPAX@Z
+R ?AddRef@cGZWinTextEdit@@WNI@AEIXZ
+R ?Release@cGZWinTextEdit@@WNI@AEIXZ
+R ??_GcGZWinTextEdit@@UAEPAXI@Z

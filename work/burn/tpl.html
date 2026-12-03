@@ -1,0 +1,118 @@
+<title>SC4 Decomp Burndown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column, two stacked charts sharing a date axis, each with its own y scale */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #1b2330; --muted: #5d6879; --faint: #e3e7ee;
+  --line: #2f6fd6; --area: rgba(47,111,214,.12); --bar: #9db8e6; --goal: #b4570e;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --panel: #1a2029; --fg: #e5e9f0; --muted: #98a3b4; --faint: #2a3240;
+  --line: #6fa0f0; --area: rgba(111,160,240,.16); --bar: #3c5a8c; --goal: #e59a5a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --panel: #1a2029; --fg: #e5e9f0; --muted: #98a3b4; --faint: #2a3240;
+  --line: #6fa0f0; --area: rgba(111,160,240,.16); --bar: #3c5a8c; --goal: #e59a5a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 40px; }
+main { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 24px; font-weight: 600; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--faint); border-radius: 8px; padding: 12px 14px; }
+.stat .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.stat .v { font-family: var(--mono); font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat .s { color: var(--muted); font-size: 13px; font-family: var(--mono); }
+section.chart { background: var(--panel); border: 1px solid var(--faint); border-radius: 8px; padding: 14px 14px 8px; position: relative; }
+section.chart h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+section.chart p { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--faint); border-radius: 6px;
+  padding: 6px 9px; font-family: var(--mono); font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; }
+.note { color: var(--muted); font-size: 13px; max-width: 70ch; }
+details { background: var(--panel); border: 1px solid var(--faint); border-radius: 8px; padding: 10px 14px; }
+summary { cursor: pointer; font-weight: 500; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 8px; }
+td, th { padding: 3px 12px 3px 0; text-align: right; } th { color: var(--muted); font-weight: 500; } td:first-child, th:first-child { text-align: left; }
+</style>
+<main>
+  <header>
+    <h1>SC4 decomp burndown</h1>
+    <p class="sub">Game code still to integrate, by day. Data as of {{STAMP}}.</p>
+  </header>
+  <div class="stats" id="stats"></div>
+  <section class="chart" id="cb"><h2>Bytes remaining</h2><p>Game-code bytes not yet integrated. Bars show bytes integrated that day.</p></section>
+  <section class="chart" id="cn"><h2>Functions remaining</h2><p>Game functions not yet integrated. Bars show functions integrated that day.</p></section>
+  <p class="note">Dates come from the last-modified time of each function's integrated source file in <code>reconstruction/src</code>. A file edited after integration moves all its functions to the edit date, so some days are inflated. 1 Nov, for example, includes a bulk rewrite of many sources. The first point counts 322 game functions placed without a source file (libraries and scaffold).</p>
+  <details><summary>Daily table</summary><div class="tw"><table id="tbl"></table></div></details>
+</main>
+<script>
+const D = /*DATA*/[];
+const NT = D[0].nl + D[0].nc, BT = D[0].bl + D[0].bc, last = D[D.length - 1];
+const fmt = n => n.toLocaleString('en-US');
+const kb = b => (b / 1024).toLocaleString('en-US', {maximumFractionDigits: 1}) + ' KB';
+const mb = b => (b / 1048576).toFixed(2) + ' MB';
+const day = s => new Date(s + 'T00:00:00');
+const lbl = s => day(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+const st = document.getElementById('stats');
+[['Bytes integrated', (100 * last.bc / BT).toFixed(2) + '%', mb(last.bc) + ' of ' + mb(BT)],
+ ['Bytes remaining', mb(last.bl), 'need ' + kb(Math.max(0, BT / 2 - last.bc)) + ' for 50%'],
+ ['Functions integrated', (100 * last.nc / NT).toFixed(1) + '%', fmt(last.nc) + ' of ' + fmt(NT)],
+ ['Functions remaining', fmt(last.nl), 'avg ' + fmt(Math.round((last.nc - D[0].nc) / ((day(last.d) - day(D[0].d)) / 864e5))) + ' / day']
+].forEach(([k, v, s]) => st.insertAdjacentHTML('beforeend', `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`));
+
+function chart(id, leftKey, dayKey, total, yfmt, tipfmt) {
+  const sec = document.getElementById(id), W = 900, H = 300, m = {l: 64, r: 14, t: 12, b: 28};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const t0 = +day(D[0].d), t1 = +day(last.d);
+  const x = s => m.l + (+day(s) - t0) / (t1 - t0) * iw;
+  const y = v => m.t + ih - v / total * ih;
+  const dmax = Math.max(...D.slice(1).map(r => r[dayKey]));
+  const yb = v => m.t + ih - v / dmax * ih * 0.35;
+  const ns = 'http://www.w3.org/2000/svg';
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = total * i / 4, yy = y(v);
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="var(--faint)"/>`;
+    g += `<text x="${m.l - 8}" y="${yy + 4}" text-anchor="end">${yfmt(v)}</text>`; }
+  for (let t = t0; t <= t1; t += 7 * 864e5) { const s = new Date(t).toISOString().slice(0, 10), xx = x(s);
+    g += `<text x="${xx}" y="${H - 8}" text-anchor="middle">${lbl(s)}</text>`; }
+  const bw = Math.max(3, iw / ((t1 - t0) / 864e5) - 4);
+  D.slice(1).forEach(r => { g += `<rect x="${x(r.d) - bw / 2}" y="${yb(r[dayKey])}" width="${bw}" height="${m.t + ih - yb(r[dayKey])}" rx="2" fill="var(--bar)"/>`; });
+  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(total / 2)}" y2="${y(total / 2)}" stroke="var(--goal)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  g += `<text x="${W - m.r}" y="${y(total / 2) - 6}" text-anchor="end" style="fill:var(--goal)">50% integrated</text>`;
+  let p = `M${x(D[0].d)},${y(D[0][leftKey])}`;
+  for (let i = 1; i < D.length; i++) p += `H${x(D[i].d)}V${y(D[i][leftKey])}`;
+  g += `<path d="${p}V${m.t + ih}H${x(D[0].d)}Z" fill="var(--area)"/>`;
+  g += `<path d="${p}" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>`;
+  g += `<circle cx="${x(last.d)}" cy="${y(last[leftKey])}" r="4.5" fill="var(--line)" stroke="var(--panel)" stroke-width="2"/>`;
+  g += `<line id="${id}x" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" stroke="var(--muted)" stroke-dasharray="2 3" visibility="hidden"/>`;
+  g += `<rect id="${id}h" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  sec.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${sec.querySelector('h2').textContent} by day">${g}</svg>
+    <div class="legend"><span><i style="background:var(--line)"></i>remaining</span><span><i style="background:var(--bar)"></i>integrated that day</span><span><i style="background:var(--goal)"></i>50% line</span></div>`);
+  const svg = sec.querySelector('svg'), cross = document.getElementById(id + 'x'), tip = document.createElement('div');
+  tip.className = 'tip'; tip.hidden = true; sec.appendChild(tip);
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    let best = D[0]; for (const d of D) if (Math.abs(x(d.d) - sx) < Math.abs(x(best.d) - sx)) best = d;
+    const xx = x(best.d); cross.setAttribute('x1', xx); cross.setAttribute('x2', xx); cross.setAttribute('visibility', 'visible');
+    tip.innerHTML = (best.base ? 'Before 21 Oct (no source file)' : lbl(best.d)) + '<br>' + tipfmt(best);
+    tip.hidden = false;
+    const sr = sec.getBoundingClientRect(), px = xx * r.width / W + r.left - sr.left;
+    tip.style.top = (r.top - sr.top + 18) + 'px';
+    tip.style.left = Math.min(px + 12, sec.clientWidth - tip.offsetWidth - 8) + 'px';
+  };
+  svg.addEventListener('pointermove', move);
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); });
+}
+chart('cb', 'bl', 'bd', BT, v => (v / 1048576).toFixed(1) + ' MB',
+  r => `remaining ${mb(r.bl)}<br>that day +${kb(r.bd)}<br>integrated ${(100 * r.bc / BT).toFixed(2)}%`);
+chart('cn', 'nl', 'nd', NT, v => fmt(Math.round(v)),
+  r => `remaining ${fmt(r.nl)}<br>that day +${fmt(r.nd)}<br>integrated ${fmt(r.nc)}`);
+document.getElementById('tbl').innerHTML = '<tr><th>Date</th><th>Fns that day</th><th>Bytes that day</th><th>Fns left</th><th>Bytes left</th><th>Integrated</th></tr>' +
+  D.map(r => `<tr><td>${r.base ? 'before 21 Oct' : r.d}</td><td>${fmt(r.nd)}</td><td>${fmt(r.bd)}</td><td>${fmt(r.nl)}</td><td>${fmt(r.bl)}</td><td>${(100 * r.bc / BT).toFixed(2)}%</td></tr>`).join('');
+</script>

@@ -1,0 +1,13 @@
+# COMDATs of src/game/std/GM1245_00525FB0_M.cpp placed at their original addresses (tools/check.py)
+S ?insert_unique_noresize@?$hashtable@UAP_00525FB0@@U1@UH_00525FB0@@U?$_Identity@UAP_00525FB0@@@_STL@@U?$equal_to@UAP_00525FB0@@@4@V?$allocator@UAP_00525FB0@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@UAP_00525FB0@@U?$_Nonconst_traits@UAP_00525FB0@@@_STL@@U1@UH_00525FB0@@U?$_Identity@UAP_00525FB0@@@3@U?$equal_to@UAP_00525FB0@@@3@V?$allocator@UAP_00525FB0@@@3@@_STL@@_N@2@ABUAP_00525FB0@@@Z .text$00525FB0
+K ?insert_unique_noresize@?$hashtable@UAP_00525FB0@@U1@UH_00525FB0@@U?$_Identity@UAP_00525FB0@@@_STL@@U?$equal_to@UAP_00525FB0@@@4@V?$allocator@UAP_00525FB0@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@UAP_00525FB0@@U?$_Nonconst_traits@UAP_00525FB0@@@_STL@@U1@UH_00525FB0@@U?$_Identity@UAP_00525FB0@@@3@U?$equal_to@UAP_00525FB0@@@3@V?$allocator@UAP_00525FB0@@@3@@_STL@@_N@2@ABUAP_00525FB0@@@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB

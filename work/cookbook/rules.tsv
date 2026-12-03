@@ -1,0 +1,32 @@
+id	title	symptom_keywords	evidence	status	lab
+R01	Real STLport containers instead of hand-written node/pointer code	hand-rolled hash-bucket scan / list walk / `finish != eos ? store : Ovf()` with volatile copies; extra or missing reloads, merged tests.	17	confirmed	
+R02	Remove generator junk: volatile re-reads, c_NN / x_s1 duplicate copies, `_pad_prm` padding	one extra `mov` (reload) shifting every later branch target; frame too big; extra stack copies.	16	confirmed	
+R03	Declare and initialise locals in the original's store/load order	`xor reg,reg` / an init store before vs after a call; two loads in swapped order.	12	confirmed	T1
+R04	Real parameter / member / return types	`test al,al` vs `test eax,eax`; `fild` vs `fld`; `mov dword [..], 0x41800000` vs `fld/fstp`; push of a converted temp.	12	confirmed	
+R05	Float constant spelling: literal vs extern const, f-suffix	`fld K; fmul [var]` vs `fld [var]; fmul K`; a `__real@` bound at the wrong copy; qword constant whose value is (double)float.	12	confirmed	T5/T9
+R06	Statement / call / constant order hidden by strict grading	strict 0-2 but keep.py DIFF; property calls or `push imm` constants in a different order; stores scheduled around a call.	11	confirmed	
+R07	Load once into a local vs re-read the member at each use	an extra / missing load of the same member; `mov ecx,eax` copy before a thiscall.	11	confirmed	
+R08	Block layout: shared tail, one result variable, goto, inverted early return	strict 0, one or two jumps land on a different block (tail duplicated vs shared).	9	confirmed	
+R09	Operand order of comparisons and commutative arithmetic follows the source	`cmp a,b` vs `cmp b,a` (+ inverse jcc); fadd/fmul operand order; sqrt sum order.	8	confirmed	T2,T8
+R10	Signature: argument count / order / convention	missing/extra push, pushes swapped, `add esp` after a stdcall, sret pointer argument.	7	confirmed	
+R11	Object size / struct layout / vtable slot order	`push 0x2c` alloc size; member offsets off by 4; wrong vtable slot.	7	confirmed	
+R12	Inline helpers the original had: smart-pointer assign, string Set, Release helper	a register copy or merged test that hand-expanded code does not reproduce.	5	confirmed	
+R13	Zeroed / constant members via a sub-struct with an inline constructor	member init stores out of source order around the base ctor / vptr store; `or -1` stores scheduled oddly.	5	confirmed	
+R14	Stack order of address-taken locals: wrap them in one struct	two locals at swapped `[esp+N]` slots.	4	confirmed	T7/T7b/T7c
+R15	Virtual-base / base-subobject casts through real types	lea operand order of the vbase adjustment; `add reg,-N`; missing null test before adjust.	4	confirmed	
+R16	Float copied through integer registers: one-member struct	`mov ecx,[a]; mov [b],ecx` (orig) vs `fld/fstp`, or fld from a stack copy.	3	confirmed	T3
+R17	Dead-parameter slot reuse	a "local" stored above the return address / in an argument slot.	3	confirmed	
+R18	Precedence and inverted-condition bugs: the original is the spec	a jcc sense or a block that differs only in condition structure.	3	confirmed	
+R19	Loop shape: rolled fixed-count loop / do-while / memset vs byte loop		2	plausible	
+R20	Game allocator pair for inlined string/containers	call to operator new/delete where the original calls 0090CF54/0090CF63.	1	confirmed	
+R21	`||` chain of equality tests vs switch	original `sub eax,K` steps where ours has `cmp eax,K` (or the reverse).	1	confirmed	T6
+R22	Second identical string literal at another address: extern		1	confirmed	
+R23	Two arrays that are really one contiguous array	a dead float store the compiler drops. Fix: `float mn[6]` and pass `mn, mn+3` (00491040). Status: plausible.	1	plausible	
+R24	`x += y` vs `x = y + x` on floats		1	refined	T4,T4b,T4c,T4d
+R25	Same-TU callee register knowledge	`mov edx,eax; push edx` around a callee (WSAGetLastError family). Fix: define the callee in the same TU (00821400; needs TU merge with src/game/cRZNetSocket/SKT_0081FED0_M.cpp). 	1	plausible	
+R26	One-int struct value type for an `xor eax,eax; mov [..],eax` init		0	confirmed	T10
+R27	8-byte address-taken local aligns the frame	`and esp,-8` present/absent. Fix: give that local the original's size, or make it 8 bytes (double, 2 ints, char[8]). Status: confirmed (work/prm/aligntest*.py),	0	confirmed	
+R28	Shrink-wrapped callee-saved push/pop (late push / early pop)	push pop prologue epilogue shrink	1	open	
+R29	File-scope iterator struct keeps the found-node re-test after hash find	find test je hash bucket	2	confirmed	
+R30	novtable interface bases for inline cRZString temporaries	vptr vtable store novtable cRZString	1	confirmed	
+R31	Init-list vs body split inside a sub-struct ctor sets store order	ctor store order init list	2	confirmed	

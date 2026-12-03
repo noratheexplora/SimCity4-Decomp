@@ -1,0 +1,4 @@
+# COMDATs of src/o1/NetworkFileCache/NetCache2.cpp placed at their original addresses (tools/check.py)
+S ??_7cRZString@@6B@ .rdata$00A80810
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

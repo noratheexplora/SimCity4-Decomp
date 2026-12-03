@@ -1,0 +1,10 @@
+00714E60	0	IMPROVED	256	211	flip_cmp,inline_local_n,swap,invert_if,swap,swap,flip_cmp,invert_if,swap,split_var,swap	other:21,stack:7,regcopy:6,branch:6,pushpop:2,offset:2
+005C11B0	0	IMPROVED	403	225	scope,callconv,swap,inline_temp,ret_type,swap,swap,split_var,swap,callconv,arg_temp,callconv	other:10,branch:4,stack:2,regcopy:1
+00785740	0	IMPROVED	554	348	hoist,local_copy,inplace_update,callconv,flit,inline_local_n,callconv,switch,wrap,type_local,callconv,inplace_update,wrap,swap,swap,wrap,split_var,local_copy,wrap,swap,split_var,swap,callconv	other:12,stack:8,offset:5,pushpop:3,branch:3,call:2,const:2,regcopy:1
+007F9F50	0	IMPROVED	464	457	inline_local_n	float:70,stack:34,offset:16,other:8,regcopy:1,branch:1
+0051B520	0	IMPROVED	185	177	local_copy,wrap,ptr_store,local_size,local_size,pad,local_size,pad,swap,pad,local_size,local_copy,type_local,hoist,local_size,pad,local_size,pad,pad,pad,pad,pad	stack:14,offset:8,const:5,other:4,regcopy:2
+005C11B0	1	IMPROVED	222	220	hoist,flip_cmp,swap,flip_cmp	other:10,stack:8,branch:5,pushpop:1,call:1,regcopy:1
+007F9F50	1	IMPROVED	457	456	volatile,swap	float:65,stack:34,offset:16,other:8,regcopy:1,branch:1
+00714E60	1	IMPROVED	211	210	flip_cmp,flip_cmp,swap,volatile	other:19,regcopy:6,branch:6,stack:6,offset:3,pushpop:2,const:1
+00785740	1	IMPROVED	348	340	flit,flit,swap,switch,local_copy,split_cond,swap	stack:10,other:7,offset:4,pushpop:3,call:2,const:2,regcopy:2,float:1,branch:1
+0051B520	1	IMPROVED	177	174	local_size,inline_temp,pad,swap,local_size,local_copy	stack:15,offset:8,other:5,const:4,regcopy:3

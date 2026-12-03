@@ -1,0 +1,16 @@
+0060DF50	0	SAME	74	74		order:1
+007BB320	0	SAME	78	78		order:1
+005E0A00	0	SAME	38	38		other:3,branch:2,stack:1
+005A30B0	0	IMPROVED	222	177	swap,arg_temp,volatile,local_copy,callconv	order:1
+0081FA60	0	IMPROVED	26	24	arg_temp,type_local,callconv	order:1
+00644710	0	IMPROVED	95	76	scope,pad,type_local,split_counter,flip_cmp,inline_local_n,flip_cmp,pad,param_type,flip_cmp,pad,pad,local_copy,swap,pad,pad,pad,pad	other:28,offset:4,stack:3,regcopy:1,branch:1
+00647E60	0	IMPROVED	50	33	local_copy,inline_local_n,local_copy,inline_temp,hoist,swap	stack:7,other:3,branch:2
+0056F800	0	SAME	107	107		other:6,branch:5,regcopy:2,const:2,stack:2
+00740690	0	IMPROVED	39	20	swap,neg_else,flip_cmp,scope,guard,swap,inplace_update	branch:3,other:3,offset:1,regcopy:1,stack:1
+00665130	0	IMPROVED	34	33	swap	offset:1,regcopy:1
+0081FA60	1	IMPROVED	24	7	inline_local_n,hoist,swap,callconv	pushpop:4
+005A30B0	1	IMPROVED	177	171	inline_temp,swap,swap,swap	pushpop:4,const:4,stack:2,offset:1
+00644710	1	SAME	76	76		other:33,offset:14,branch:3,stack:2
+00647E60	1	SAME	33	33		stack:5,other:1,branch:1
+00665130	1	SAME	33	33		offset:1,regcopy:1,other:1
+00740690	1	SAME	20	20		branch:4,other:4,stack:2,offset:1,regcopy:1

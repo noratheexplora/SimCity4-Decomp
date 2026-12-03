@@ -1,0 +1,40 @@
+Counter({'kept': 6})
+dec/gm1680_004402B0_m.cpp kept original (TAKEN 004402B0  177 ?F@G224F_S_004402B0@@SGXJJ@Z (a library )
+dec/gm1680_00474A50_m.cpp kept original (DIFF  00474A50  212 ?Add@Reg4A50_00474A50@@QAEPAUcEntry4A50_)
+dec/gm1680_0050D870_m.cpp kept original (TAKEN 0050D870  152 ?F@C50_0050D870@@QAEXXZ (a library or an)
+dec/gm1680_0059EBE0_m.cpp kept original (TAKEN 0059EBE0  195 ?Reset@Sec_59E_0059EBE0@@QAEXXZ (a libra)
+dec/gm1680_006683B0_m.cpp kept original (DIFF  006683B0  204 ?Add@Mgr_006683B0@@QAE_NPAUObj_006683B0@)
+dec/gm1680_0076A430_m.cpp kept original (DIFF  0076A430  173 ?EndDialog@G203O_0076A430_0076A430@@QAEX)
+dec/gm1680_00474A50_m.cpp:GM1680_00474A50_M.cpp
+dec/gm1680_006683B0_m.cpp:GM1680_006683B0_M.cpp
+dec/gm1680_0076A430_m.cpp:GM1680_0076A430_M.cpp
+== work/gx/q_d296.txt
+CMP-IDENTICAL
+Counter({'kept': 5})
+dec/gm1682_004DCF60_m.cpp kept original (TAKEN 004DCF60  240 ?Set@G225_004DCF60_004DCF60@@QAEXH@Z (a )
+dec/gm1682_0060CBB0_m.cpp kept original (TAKEN 0060CBB0  379 ?G297F_0060CBB0@@YGHHH@Z (a library or a)
+dec/gm1682_006335E0_m.cpp kept original (DIFF  006335E0  477 ?MarkExtendingDiagonalEdges@NetTool_0063)
+dec/gm1682_006BB1D0_m.cpp kept original (TAKEN 006BB1D0  471 ?InitZoneEffects@Zone_006BB1D0@@QAEXXZ ()
+dec/gm1682_007B2770_m.cpp kept original (TAKEN 007B2770  311 ?Render@G14m_Canvas_007B2770@@QAE_NPAUG1)
+dec/gm1682_006335E0_m.cpp:GM1682_006335E0_M.cpp
+== work/gx/q_d297.txt
+CMP-IDENTICAL
+Counter({'kept': 9})
+dec/gm1681_0041D650_m.cpp kept original (TAKEN 0041D650  190 ?F@C5_0041D650@@QAEXXZ (a library or ano)
+dec/gm1681_0043F5A0_m.cpp kept original (DIFF  0043F5A0  151 ??0X_43F_0043F5A0@@QAE@XZ)
+dec/gm1681_005017C0_m.cpp kept original (DIFF  005017C0 1130 ?Init@Plane_005017C0@@QAEEXZ)
+dec/gm1681_00503B50_m.cpp kept original (DIFF  00503B50  327 ?F00503B50@C@@QAEEPAMH@Z)
+dec/gm1681_005E2FC0_m.cpp kept original (DIFF  005E2FC0  172 ?FUN_005e2fc0_005E2FC0@@YA_NPAUL@@HPAPAU)
+dec/gm1681_0064FBF0_m.cpp kept original (TAKEN 0064FBF0  267 ?F361_0064FBF0_0064FBF0@@YG_NHHPAPAUO361)
+dec/gm1681_0066DF60_m.cpp kept original (DIFF  0066DF60  465 ?FUN_0066df60_0066DF60@@YAXHHPAUW@@HHH@Z)
+dec/gm1681_006F9BF0_m.cpp kept original (DIFF  006F9BF0  469 ?F@S6F9_006F9BF0@@QAEXPAUArr_006F9BF0@@H)
+dec/gm1681_00761B70_m.cpp kept original (DIFF  00761B70  382 ?Detect@WR873_00761B70@@QAEXXZ)
+dec/gm1681_0043F5A0_m.cpp:GM1681_0043F5A0_M.cpp
+dec/gm1681_005017C0_m.cpp:GM1681_005017C0_M.cpp
+dec/gm1681_00503B50_m.cpp:GM1681_00503B50_M.cpp
+dec/gm1681_005E2FC0_m.cpp:GM1681_005E2FC0_M.cpp
+dec/gm1681_0066DF60_m.cpp:GM1681_0066DF60_M.cpp
+dec/gm1681_006F9BF0_m.cpp:GM1681_006F9BF0_M.cpp
+dec/gm1681_00761B70_m.cpp:GM1681_00761B70_M.cpp
+== work/gx/q_d298.txt
+CMP-IDENTICAL

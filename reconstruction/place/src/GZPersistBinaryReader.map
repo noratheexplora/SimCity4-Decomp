@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cGZPersistBinaryReader/GZPersistBinaryReader.cpp placed at their original addresses (tools/check.py)
+S ??0cGZPersistTypeInfo@@QAE@ABU0@@Z .text$00981D78
+S ?back@?$deque@UcResourceInfo@cGZPersistBinaryReader@@V?$allocator@UcResourceInfo@cGZPersistBinaryReader@@@_STL@@@_STL@@QAEAAUcResourceInfo@cGZPersistBinaryReader@@XZ .text$00982BB6
+R ??0?$cRZAutoRefCount@VcIGZString@@@@QAE@ABV0@@Z
+R ?_M_decrement@?$_Deque_iterator_base@UcResourceInfo@cGZPersistBinaryReader@@@_STL@@QAEXXZ

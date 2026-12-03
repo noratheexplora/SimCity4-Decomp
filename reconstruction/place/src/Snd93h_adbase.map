@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cAdBase/Snd93h_adbase.cpp placed at their original addresses (tools/check.py)
+S ??_GcAdBase@@UAEPAXI@Z .text$0093577B
+S ??_7cAdBase@@6B@ .rdata$00AD21B8
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

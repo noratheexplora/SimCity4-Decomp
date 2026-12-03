@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/GM322_006D6920_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_fill_assign@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXIABK@Z .text$006D6920
+K ?_M_fill_assign@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXIABK@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@IABKABV?$allocator@K@1@@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@I@Z
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ

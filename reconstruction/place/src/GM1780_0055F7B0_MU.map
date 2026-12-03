@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4Vehicle/GM1780_0055F7B0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3c23d70a .data$00B0A0B4
+L __real@3c23d70a
+S __real@44fa0000 .data$00B0A0B8
+R __real@00000000
+R __real@4f800000
+R __real@40a00000
+R __real@40000000

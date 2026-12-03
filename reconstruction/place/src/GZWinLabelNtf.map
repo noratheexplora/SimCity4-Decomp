@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cGZWinLabel/GZWinLabelNtf.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinLabel@@WNI@AE_NIPAPAX@Z .text$009D9A38
+S ??_GcGZWinLabel@@UAEPAXI@Z .text$009D9CD3
+S ??_7cIGZLabelB@@6B@ .rdata$00AE4368
+S ??_7cGZWinLabel@@6BcIGZLabelB@@@ .rdata$00AE4380
+S ??_7cGZWinLabel@@6BcGZWin@@@ .rdata$00AE4398
+S ?msg@?4??NtfTimerCb@@YAXXZ@4UcNtfMsg@@A .bss$00BAC0D4
+S ?$S1@?4??NtfTimerCb@@YAXXZ@4IA .bss$00BAC0E4
+N ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AddRef@cGZWinLabel@@WNI@AEIXZ
+R ?Release@cGZWinLabel@@WNI@AEIXZ

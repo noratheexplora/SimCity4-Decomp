@@ -1,0 +1,3 @@
+dec/gc1_004EE300_mu.cpp:GC1_004EE300_MU.cpp
+dec/gc1_005D9050_mu.cpp:GC1_005D9050_MU.cpp
+dec/gc1_00506F50_m.cpp:GC1_00506F50_M.cpp

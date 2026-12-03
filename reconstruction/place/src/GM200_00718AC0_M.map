@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4TrafficSimulator/GM200_00718AC0_M.cpp placed at their original addresses (tools/check.py)
+S __real@41c80000 .rdata$00AB32C0
+R __real@42c80000

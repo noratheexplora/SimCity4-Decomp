@@ -1,0 +1,7 @@
+007306C0	0	IMPROVED	113	78	type_local,flip_cmp,split_cond,local_copy	branch:4,stack:3,regcopy:2
+0042A700	0	IMPROVED	102	43	local_copy,neg_else,swap,pad,volatile,invert_if,local_copy,swap,invert_if,local_copy,volatile,vslot,scope	branch:9,other:4,call:3,regcopy:2,pushpop:1,offset:1
+007CE260	0	IMPROVED	359	345	swap	regcopy:20,branch:15,other:7,call:3,offset:3,stack:3
+007C7370	0	SAME	205	205		stack:7,other:4,regcopy:3,branch:3,offset:2
+007306C0	1	SAME	78	78		stack:8,other:5,branch:4,regcopy:1
+0042A700	1	IMPROVED	43	35	local_copy,local_copy,incr,swap	branch:4,stack:2,offset:1
+007CE260	1	SAME	345	345		regcopy:20,branch:10,other:6,call:2,offset:2,stack:1

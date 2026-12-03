@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4PathInfo/GM1602_0053F000_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?begin@?$hashtable@U?$pair@$$CBKUJV_0053F000@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUJV_0053F000@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUJV_0053F000@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUJV_0053F000@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUJV_0053F000@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUJV_0053F000@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUJV_0053F000@@@_STL@@@2@@2@XZ
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z

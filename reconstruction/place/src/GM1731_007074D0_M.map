@@ -1,0 +1,13 @@
+# COMDATs of src/game/std/GM1731_007074D0_M.cpp placed at their original addresses (tools/check.py)
+S ?insert_unique@?$_Rb_tree@UK7074D0@@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Select1st@U?$pair@$$CBUK7074D0@@H@_STL@@@3@UL7074D0@@V?$allocator@U?$pair@$$CBUK7074D0@@H@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUK7074D0@@H@_STL@@@2@@2@U32@ABU?$pair@$$CBUK7074D0@@H@2@@Z .text$00706040
+S ??A?$map@UK7074D0@@HUL7074D0@@V?$allocator@U?$pair@$$CBUK7074D0@@H@_STL@@@_STL@@@_STL@@QAEAAHABUK7074D0@@@Z .text$007074D0
+K ??A?$map@UK7074D0@@HUL7074D0@@V?$allocator@U?$pair@$$CBUK7074D0@@H@_STL@@@_STL@@@_STL@@QAEAAHABUK7074D0@@@Z
+R ??RL7074D0@@QBE_NABUK7074D0@@0@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??E?$_Rb_tree_iterator@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUK7074D0@@H@_STL@@@2@@_STL@@QAEAAU01@XZ
+R ??F?$_Rb_tree_iterator@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUK7074D0@@H@_STL@@@2@@_STL@@QAEAAU01@XZ
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_lower_bound@?$_Rb_tree@UK7074D0@@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Select1st@U?$pair@$$CBUK7074D0@@H@_STL@@@3@UL7074D0@@V?$allocator@U?$pair@$$CBUK7074D0@@H@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUK7074D0@@H@_STL@@@2@ABUK7074D0@@@Z
+R ?_M_insert@?$_Rb_tree@UK7074D0@@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Select1st@U?$pair@$$CBUK7074D0@@H@_STL@@@3@UL7074D0@@V?$allocator@U?$pair@$$CBUK7074D0@@H@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUK7074D0@@H@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUK7074D0@@H@2@0@Z
+R ?insert_unique@?$_Rb_tree@UK7074D0@@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Select1st@U?$pair@$$CBUK7074D0@@H@_STL@@@3@UL7074D0@@V?$allocator@U?$pair@$$CBUK7074D0@@H@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBUK7074D0@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUK7074D0@@H@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUK7074D0@@H@2@@Z

@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cRZSchedulerService/RZSchedulerService.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cRZSchedulerService@@W3AE_NIPAPAX@Z .text$00930472
+S ?QueryInterface@cRZSchedulerService@@W7AE_NIPAPAX@Z .text$0093047A
+S ??_EcRZSchedulerService@@W7AEPAXI@Z .text$00930482
+S ??_GcRZSchedulerService@@UAEPAXI@Z .text$0093048A
+S ?AddRef@cRZSchedulerService@@W3AEIXZ .text$009305CC
+S ?Release@cRZSchedulerService@@W3AEIXZ .text$009305D4
+S ?AddRef@cRZSchedulerService@@W7AEIXZ .text$009305E4
+S ?Release@cRZSchedulerService@@W7AEIXZ .text$009305EC
+S ??_7cRZSchedulerService@@6BcRZUnknown@@@ .rdata$00AD1D54
+S ??_7cRZSchedulerService@@6BcIGZSystemService@@@ .rdata$00AD1D6C
+S ??_7cRZSchedulerService@@6B@ .rdata$00AD1DA0
+S ??_7cIGZSchedulerService@@6B@ .rdata$00AD1DB0
+R ??0cIGZUnknown@@QAE@XZ

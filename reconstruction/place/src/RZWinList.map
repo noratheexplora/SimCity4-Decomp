@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cRZWinList/RZWinList.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZWinList@@UAEPAXI@Z .text$0094A47C
+S ??_7cRZWinList@@6B@ .rdata$00AD4EC0
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$_List_base@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZWin@@@1@@Z
+R ??1?$_List_base@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@_STL@@@_STL@@QAE@XZ

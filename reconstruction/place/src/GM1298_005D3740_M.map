@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4DBSegment/GM1298_005D3740_M.cpp placed at their original addresses (tools/check.py)
+S ??_7I0_3740@@6B@ .rdata$00AA239C
+S ??_7cSC4DBSegment_3740@@6BI2_3740@@@ .rdata$00AA24F0
+S ??_7cSC4DBSegment_3740@@6BI1_3740@@@ .rdata$00AA2598
+S ??_7cSC4DBSegment_3740@@6B@ .rdata$00AA2654

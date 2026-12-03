@@ -1,0 +1,8 @@
+006EBF60	0	IMPROVED	138	100	param_slot_block,swap,split_cond,block_temp,inline_temp,local_copy,wrap,swap,scope,swap,swap,swap,split_var	offset:6,other:3,stack:2,regcopy:1
+004CE440	0	IMPROVED	109	39	switch,hoist,swap	other:15,const:2
+007394B0	0	IMPROVED	401	218	pad,swap,swap,swap,swap,swap,swap,swap,swap,swap,inline_local_n,swap,swap,inplace_update,swap,swap,swap,swap,swap,swap,swap	float:20,stack:5,offset:4
+00618030	0	IMPROVED	152	135	flip_cmp,swap,setter_byval	pushpop:4,call:4,regcopy:2,branch:2,stack:1,other:1
+00618030	1	IMPROVED	135	133	local_copy,flip_cmp,local_copy	stack:12,other:5,pushpop:4,branch:4,call:4,regcopy:2
+004CE440	1	IMPROVED	39	38	flip_cmp,swap,swap,scope,swap,inplace_update	other:15,branch:2,offset:1,const:1
+006EBF60	1	SAME	100	100		stack:3,other:1
+007394B0	1	IMPROVED	218	178	swap,swap,swap,swap,ptr_store,swap,swap,swap,inline_local_n,swap,swap,swap,swap,swap,swap,inline_local_n	float:14,stack:2,offset:2

@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cRZMessage2Standard/RZMessage2Standard.cpp placed at their original addresses (tools/check.py)
+S ??_GcRZMessage2Standard@@UAEPAXI@Z .text$009134BA
+S ??_7cRZMessage2Standard@@6B@ .rdata$00ACEC00
+R ??4?$cRZAutoRefCount@VcIGZString@@@@QAEAAV0@PAVcIGZString@@@Z
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??4?$cRZAutoRefCount@VcIGZSerializable@@@@QAEAAV0@PAVcIGZSerializable@@@Z

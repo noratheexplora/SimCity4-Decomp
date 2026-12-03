@@ -1,0 +1,19 @@
+00690030	93	dec/vc_00690030.cpp	0.315	0.534	regalloc		src/game/cSC4AudioAmbienceLayer/GM88_004E4C40_M.cpp
+00581740	95	dec/gx_005812F0_nm.c	0.288	0.315	regalloc		src/game/_unsorted/GM115_007FD0C0_M.cpp
+00621C30	96	dec/prmb_00621C30.c	0.294	0.164	regalloc	F0225	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+00829A20	99	dec/vc_00829A20.cpp	0.286	0.457	regalloc		src/game/cDD/GDriverDD4.cpp
+005C0E30	113	dec/vc_005C0E30.cpp	0.275	0.582	regalloc		src/o1/cGZPersistCacheStrategyBasic/GZPersistCacheStrategyBasic.cpp
+0064CFA0	123	dec/prmb_0064CFA0.c	0.311	0.362	regalloc		src/game/_unsorted/GM59_0070BD30_M.cpp
+00761590	149	dec/prmb_00761590.c	0.321	0.605	regalloc		src/o1/cGZUIScriptService/ClassFA3562FB2.cpp
+00556DB0	154	dec/prmb_00556DB0.c	0.294	0.441	regalloc		src/o1/cGZWinGrid/GZWinGrid.cpp
+005FA810	194	dec/gxs_005FA810_nm.c	0.305	0.525			src/game/_unsorted/GM133_00514520_M.cpp
+00728970	206	dec/gx_00726BF0_nm.c	0.315	0.607			src/game/cSC4TractDeveloper/GXM_00704320.c
+0050DB90	215	dec/gx_00509C40_nm.c	0.307	0.622			src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+005F2F50	225	dec/prmb_005F2F50.c	0.289	0.602	regalloc		src/game/cTexMgr/DX7TexMgr.cpp
+00675C90	239	dec/prmb_00675C90.c	0.325	0.551	regalloc		src/game/cGZToolCommandSystemSupport/GM171_005C4680_M.cpp
+0050D910	277	dec/vc_0050D910.cpp	0.319	0.571	regalloc		src/game/cSC4Automaton/GM194_00509B10_M.cpp
+0078F3C0	391	dec/prmb_0078F3C0.c	0.310	0.638	regalloc		src/game/cGZWinLuaScriptView/F157_b.cpp
+0041DB50	167	dec/prmb_0041DB50.c	0.333	0.358	regalloc		src/game/_unsorted/GM45_004788D0_M.cpp
+00755DD0	170	dec/d28_00750C30_nm.cpp	0.422	0.978			src/game/_unsorted/GM45_004788D0_M.cpp
+00601B80	127	dec/gx_005FFD80_nm.c	0.333	0.840			src/game/_unsorted/GM91_005DA8C0_M.cpp
+0069E670	144	dec/prmb_0069E670.c	0.341	0.438	regalloc		src/game/_unsorted/GM91_005DA8C0_M.cpp

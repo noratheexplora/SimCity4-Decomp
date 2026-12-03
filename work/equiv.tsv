@@ -1,0 +1,342 @@
+va	status	size	result	best_file	reason
+008EA740	near	186	NOPROOF	dec/d11_texconv.cpp	memory effects differ: orig mvar(21) vs ours st(mvar(21), [arg12]=[(36*var(19,) + 0xacc810)]4) @ orig 0x8EA7AB / ours +0x6B
+0096FA30	near	59	NOPROOF	dec/d13_dbseg_nm.cpp	different memory reads: orig only -, ours only eax(call(0x96f290)) @ orig 0x96FA30 / ours +0x0
+0097BC17	near	597	NOPROOF	dec/d13_dirfiles_nm.cpp	branch conditions differ: orig call(0x424380) vs ours call(0x424380) (they differ inside: orig (FRAME + -0x58) vs ours eax(call(0x408b90))) @ orig 0x97BCF1 / ours +0xDA
+009DA106	near	1135	NOPROOF	dec/d16_label_nm.cpp	different memory reads: orig var(5210,) vs ours (ecx0 + 0x104) @ orig 0x9DA4A2 / ours +0x393
+008F94F9	near	1233	NOPROOF	dec/d18_cookie_nm.cpp	locals whose address is taken have a different layout
+0094357B	near	57	EQUIV	dec/d18_listins.cpp	
+00943686	near	57	EQUIV	dec/d18_listins.cpp	
+008D6824	near	766	NOPROOF	dec/d18_pls_nm.cpp	orig: flags not known here [je 0x8d6b1b] @ orig 0x8D6B0D / ours +0x2DA
+00897AB1	near	299	NOPROOF	dec/d1_font2_nm.cpp	x87 stack differs at a join @ orig 0x897B19 / ours +0x68
+0089854E	near	273	NOPROOF	dec/d1_font2_nm.cpp	x87 stack differs at a join @ orig 0x898609 / ours +0xBB
+00899F71	near	131	NOPROOF	dec/d1_font_nm.cpp	branch conditions differ: orig not(ltu(fout(call(..), (.. + 0x8)), (fout(.., ..) + 2*fout(.., ..)))) vs ours ltu(fout(call(0x899bca), (FRAME + 0x4)), (fout(call(..), (.. + 0x4)) + 2*fout(call(..), (.. + 0x8)))) @ orig 0x899F83 / ours +0x12
+0088ECB0	near	218	EQUIV	dec/d1_pixproc_nm.cpp	
+0088F040	near	231	EQUIV	dec/d1_pixproc_nm.cpp	
+0089CD4B	near	595	NOPROOF	dec/d1_t2k2_nm.cpp	branch conditions differ: orig var(6684,) vs ours 0 @ orig 0x89CE55 / ours +0x10A
+00941930	near	3186	NOPROOF	dec/d21_proploader_nm.cpp	different memory reads: orig [fout(call(0x578390), (FRAME + 0x4))]4 vs ours fout(call(0x578390), (FRAME + 0x4)) @ orig 0x941930 / ours +0x0
+0093C229	near	7142	NOPROOF	dec/d21_trkinterp_nm.cpp	orig: switch table [jmp dword ptr [ecx*4 + 0x93dc8b]] @ orig 0x93C24C / ours +0x23
+00954212	near	3761	NOPROOF	dec/d22_954212_nm.cpp	branch conditions differ: orig (-1*ext(eax(call(..)), 0)) vs ours (-1*ext(eax(call(..)), 0)) (they differ inside: orig call([[..]4]4) vs ours call([[..]4]4)) @ orig 0x954212 / ours +0x0
+00916E97	near	19	NOPROOF	dec/d24_misc.cpp	different memory reads: orig ([eax0]4 + 0x6c) vs ours arg4 @ orig 0x916E97 / ours +0x0
+009DDA40	near	179	NOPROOF	dec/d25_numget.cpp	function not in object
+009DDB00	near	179	NOPROOF	dec/d25_numget.cpp	function not in object
+009DDBF0	near	251	NOPROOF	dec/d25_numget.cpp	function not in object
+009DE140	near	251	NOPROOF	dec/d25_numget.cpp	function not in object
+009DE460	near	84	NOPROOF	dec/d25_numget.cpp	function not in object
+009DE4F0	near	245	NOPROOF	dec/d25_numget.cpp	function not in object
+009DE7B0	near	244	NOPROOF	dec/d25_numget.cpp	function not in object
+009DEA70	near	245	NOPROOF	dec/d25_numget.cpp	function not in object
+009DED40	near	251	NOPROOF	dec/d25_numget.cpp	function not in object
+009DF2E0	near	251	NOPROOF	dec/d25_numget.cpp	function not in object
+009DF600	near	84	NOPROOF	dec/d25_numget.cpp	function not in object
+009DF690	near	245	NOPROOF	dec/d25_numget.cpp	function not in object
+009DF950	near	244	NOPROOF	dec/d25_numget.cpp	function not in object
+009DFC10	near	245	NOPROOF	dec/d25_numget.cpp	function not in object
+008B2AC0	near	166	EQUIV	dec/d2_dbg2_nm.cpp	
+0089F6B3	near	64	EQUIV	dec/d2_t1a_nm.cpp	
+0089F6F3	near	211	NOPROOF	dec/d2_t1a_nm.cpp	different memory reads: orig only -, ours only eax0 @ orig 0x89F6F3 / ours +0x0
+0089FB5A	near	91	NOPROOF	dec/d2_t1a_nm.cpp	different memory reads: orig only -, ours only junk(6763, 'n') @ orig 0x89FB68 / ours +0xE
+0089FBB5	near	157	NOPROOF	dec/d2_t1a_nm.cpp	branch conditions differ: orig call(0x89faa5) vs ours call(0x89faa5) (they differ inside: orig 0xac721c vs ours (-1*[(.. + 0x8)]4 + var(6769,))) @ orig 0x89FBDE / ours +0x2C
+0089FCAB	near	35	NOPROOF	dec/d2_t1a_nm.cpp	different memory reads: orig (eax0 + 0x38) vs ours (arg4 + 0x30) @ orig 0x89FCAB / ours +0x0
+008A28F8	near	834	NOPROOF	dec/d2_t1b_nm.cpp	memory differs at a join: orig sx(([(.. + 0x38)]2 + [(.. + 0x38)]2)) vs ours (sx([(.. + 0x38)]2) + sx([(.. + 0x38)]2)) @ orig 0x8A29E5 / ours +0xEC
+008ADB27	near	495	NOPROOF	dec/d2_tt2_nm.cpp	memory differs at a join: orig call(0x8ad9b0) vs ours call(0x8ad9b0) (they differ inside: orig call(0x8ad9b0) vs ours call(0x8ad9b0)) @ orig 0x8ADB6F / ours +0x48
+00922A66	near	148	NOPROOF	dec/d30_clip_nm.cpp	ours: ebx not restored at return @ orig 0x922ACB / ours +0x65
+0092314F	near	155	NOPROOF	dec/d30_clip_nm.cpp	branch conditions differ: orig (-1*fout(call(0x48c9f0), (FRAME + 0x4)) + -0x1) vs ours (-1*fout(call(0x48c9f0), (FRAME + 0x4)) + -0x1) (they differ inside: orig call(0x48c9f0) vs ours call(0x48c9f0)) @ orig 0x92314F / ours +0x0
+00923367	near	117	EQUIV	dec/d30_clip_nm.cpp	
+0089B0CE	near	95	NOPROOF	dec/d30_cmap_nm.cpp	branch conditions differ: orig (ext(arg4, 0) + -1*ext(ins(ins(.., 1, ..), 0, [..]1), 0)) vs ours (ext(arg4, 0) + -1*ext(ins(ins(.., 1, ..), 0, [..]1), 0)) (they differ inside: orig [([..]4 + 0x4)]4 vs ours edx0) @ orig 0x89B0CE / ours +0x0
+0098B2A0	near	411	NOPROOF	dec/d30_dd_nm.cpp	different memory reads: orig ([(ecx0 + 0xe4)]4 + 0x4c) vs ours ([([..]4 + 0x4c)]4 + 0x10) @ orig 0x98B3CC / ours +0x134
+0098F0A0	near	103	NOPROOF	dec/d30_dd_nm.cpp	control flow differs (br vs ret) @ orig 0x98F0F6 / ours +0x62
+009C93D7	near	214	NOPROOF	dec/d30_lb_nm.cpp	different memory reads: orig only ecx0, ours only - @ orig 0x9C93F6 / ours +0x1F
+009C64B7	near	1013	NOPROOF	dec/d30_lineinput_nm.cpp	memory differs at a join: orig mvar(8230) vs ours st(mvar(8230), [var(8223,)]=[(ecx0 + 0xe0)]4) @ orig 0x9C66B5 / ours +0x131
+009C69E0	near	158	NOPROOF	dec/d30_lineinput_nm.cpp	branch conditions differ: orig fout(call(0x44abe0), (FRAME + -0x14)) vs ours (-1*fout(call([..]4), (FRAME + -0x14))) @ orig 0x9C69FC / ours +0x1C
+0090A24D	near	258	NOPROOF	dec/d30_misc_nm.cpp	branch conditions differ: orig ([(ecx0 + 0x2c)]4 + [(ecx0 + 0x28)]4) vs ours ([(ecx0 + 0x2c)]4 + [(ecx0 + 0x28)]4) (they differ inside: orig var(8258,) vs ours var(8259,)) @ orig 0x90A2CF / ours +0x82
+0090B49C	near	341	NOPROOF	dec/d30_pix_nm.cpp	orig: variable-index access to a local [test byte ptr [edi + 3], 0x80] @ orig 0x90B523 / ours +0x87
+009C3BBF	near	97	EQUIV	dec/d30_scroll_nm.cpp	
+009C3C7D	near	97	EQUIV	dec/d30_scroll_nm.cpp	
+0096C152	near	115	NOPROOF	dec/d30_utm_nm.cpp	memory effects differ: orig 0x90ffb1 vs ours 0x9f1870 @ orig 0x96C152 / ours +0x0
+0096C1E1	near	264	EQUIV	dec/d30_utm_nm.cpp	
+00991DA0	near	89	NOPROOF	dec/d30_win991_nm.cpp	memory effects differ: orig 0x8272e0 vs ours 0x995cc2 @ orig 0x991DA0 / ours +0x0
+00883550	near	164	EQUIV	dec/d31_883550.cpp	
+0089671F	near	233	EQUIV	dec/d31_89671f.cpp	
+00967DD4	near	123	NOPROOF	dec/d31_967dd4.cpp	different memory reads: orig ([var(8823,)]4 + 0x8) vs ours ([var(8823,)]4 + 0x8) (they differ inside: orig (ecx0 + 0x74) vs ours junk(8826, 'n')) @ orig 0x967E3B / ours +0x64
+009AEB66	near	337	EQUIV	dec/d32_g11.cpp	
+008B42C0	near	277	NOPROOF	dec/d34_008B42C0.cpp	different memory reads: orig ([var(9395,)]4 + 0x4) vs ours ([var(9395,)]4 + 0x4) (they differ inside: orig cmem(call(0x8b1f30)) vs ours st(st(cmem(..), [eax(..)]=[..]4), [(eax(..) + 0x4)]=[(.. + 0x4)]4)) @ orig 0x8B4350 / ours +0x90
+008B4720	near	273	NOPROOF	dec/d34_008B42C0.cpp	memory differs at a join: orig mvar(9441) vs ours st(st(mvar(9441), [(var(9428,) + 0x4)]=[(.. + 0x4)]4), [var(9428,)]=var(9427,)) @ orig 0x8B4812 / ours +0xF5
+008B5600	near	635	NOPROOF	dec/d34_008B42C0.cpp	call target sym('?Fn8B0260@cDbgWinD3@@QAEXH@Z') not resolved [call 0x8b5810] @ orig 0x8B5717 / ours +0x1F4
+008DC960	near	599	NOPROOF	dec/d3_dx7ctor_nm.cpp	memory effects differ: orig cmem(call(0x90ffb1)) vs ours st(st(st(cmem(..), [(.. + 0x40c)]=0), [(ecx0 + 0x3b0)]=0xffffffff), [(ecx0 + 0x408)]=0) @ orig 0x8DC960 / ours +0x0
+00905AC5	near	555	NOPROOF	dec/d4_html_nm.cpp	branch conditions differ: orig (-1*[0xb624a0]1) vs ours (-1*[0xb624a0]1) (they differ inside: orig cmem(call(0x578390)) vs ours cmem(call(0x578390))) @ orig 0x905AC5 / ours +0x0
+00905CF0	near	439	NOPROOF	dec/d4_html_nm.cpp	call target sym('?Skip90A947@@YAIPAVcRZString@@I@Z') not resolved [call 0x905dfc] @ orig 0x905DF2 / ours +0xFF
+00907CCA	near	161	EQUIV	dec/d4_html_nm.cpp	
+008FBC38	near	361	EQUIV	dec/d4_net_nm.cpp	
+008FBDE4	near	399	NOPROOF	dec/d4_net_nm.cpp	memory differs at a join: orig call(0x90cf63) vs ours call(0x90cf63) (they differ inside: orig 0xa80810 vs ours fout(call([..]4), (FRAME + -0x1c))) @ orig 0x8FBE76 / ours +0x8B
+008FC0F6	near	455	NOPROOF	dec/d4_net_nm.cpp	different memory reads: orig ([ecx0]4 + 0x128) vs ours ([ecx0]4 + 0x128) (they differ inside: orig mvar(9831) vs ours cmem(call(0x408480))) @ orig 0x8FC1DD / ours +0xE7
+00937159	near	637	NOPROOF	dec/d5_g_nm.cpp	branch conditions differ: orig call([([..]4 + 0x18)]4) vs ours call([([..]4 + 0x18)]4) (they differ inside: orig [0xb633a0]4 vs ours sym('?gKeyB633A0@@3PBDB')) @ orig 0x937159 / ours +0x0
+00938D8E	near	312	NOPROOF	dec/d5_l_nm.cpp	branch conditions differ: orig eax(call(0x5e55e0)) vs ours (-1*eax(call(0x5e55e0))) @ orig 0x938DF8 / ours +0x6E
+0092AF7C	near	89	EQUIV	dec/d5_q_nm.cpp	
+0093657D	near	394	NOPROOF	dec/d5_r_nm.cpp	branch conditions differ: orig call(0x424380) vs ours call(0x424380) (they differ inside: orig (FRAME + -0x48) vs ours eax(call(0x408b90))) @ orig 0x936604 / ours +0x87
+0093EAA1	near	404	NOPROOF	dec/d5_u_nm.cpp	different memory reads: orig call(0x94909a) vs ours call(0x94909a) (they differ inside: orig [(ecx0 + 0xa0)]4 vs ours junk(9889, 'n')) @ orig 0x93EAE1 / ours +0x3C
+00972233	near	783	EQUIV	dec/d6_dbpf_nm.cpp	
+0097989F	near	73	NOPROOF	dec/d6_dirfiles_nm.cpp	control flow differs (br vs ret) @ orig 0x9798C9 / ours +0x43
+00977E93	near	474	NOPROOF	dec/d6_surfio_nm.cpp	ret 12 vs ret 0 @ orig 0x978067 / ours +0x1DA
+009973AA	near	562	NOPROOF	dec/d7_g2_nm.cpp	branch conditions differ: orig (-1*fout(call(0x997392), (FRAME + -0x10))) vs ours fout(call(0x5447b0), (FRAME + -0x8)) @ orig 0x9973BD / ours +0x13
+0099C026	near	443	NOPROOF	dec/d7_g5_nm.cpp	different memory reads: orig only (ecx0 + 0x64), ours only - @ orig 0x99C1A0 / ours +0x17B
+009BFF6E	near	471	EQUIV	dec/d8_m1_nm.cpp	
+009C7E26	near	476	NOPROOF	dec/d8_m5_nm.cpp	branch conditions differ: orig call([[[..]4]4]4) vs ours call([[[..]4]4]4) (they differ inside: orig call([[..]4]4) vs ours call([[..]4]4)) @ orig 0x9C7F2A / ours +0x109
+009BE96A	near	53	EQUIV	dec/d8_te_nm.cpp	
+00870600	near	175	NOPROOF	dec/d9_mss2_nm.cpp	different memory reads: orig only (80*arg4 + [0xb52a78]4 + 0x4c), ours only - @ orig 0x870600 / ours +0x0
+008727D0	near	117	NOPROOF	dec/d9_mss3_nm.cpp	memory effects differ: orig (16*shr((eax(..) + 0xf), 4)) vs ours and((eax(call(..)) + 0xf), 0xfffffff0) @ orig 0x8727D0 / ours +0x0
+00873C00	near	15	NOPROOF	dec/d9_tiny4_nm.cpp	different memory reads: orig (2*arg4 + 0xb11b68) vs ours (2*arg4 + sym('?T@@3PAGA')) @ orig 0x873C00 / ours +0x0
+009408A5	near	206	EQUIV	dec/f101_ser_nm.cpp	
+009A0FEE	near	373	NOPROOF	dec/f103_a6.cpp	different memory reads: orig [var(15063,)]4 vs ours ([[var(15063,)]4]4 + 0x70) @ orig 0x9A10DD / ours +0xF3
+009A0ACC	near	687	NOPROOF	dec/f103_d4.cpp	orig: flags not known here [jne 0x9a0d6c] @ orig 0x9A0B7F / ours +0xAF
+009A0A17	near	173	EQUIV	dec/f103_g1.cpp	
+009A5AAB	near	195	EQUIV	dec/f103_nm.cpp	
+0089F538	near	139	EQUIV	dec/f108_api_nm.cpp	
+0089C859	near	129	NOPROOF	dec/f108_misc2_nm.cpp	orig: stack not balanced at return @ orig 0x89C8C2 / ours +0x69
+0089AA77	near	201	NOPROOF	dec/f108_strm_nm.cpp	orig: stack not balanced at return @ orig 0x89AB3D / ours +0xC3
+0090962B	near	121	EQUIV	dec/f109_run_nm.cpp	
+009BCBC5	near	73	NOPROOF	dec/f10_tedit_nm.cpp	different memory reads: orig only (ecx0 + 0x1d4), ours only - @ orig 0x9BCBD6 / ours +0x11
+009BCC0E	near	73	NOPROOF	dec/f10_tedit_nm.cpp	different memory reads: orig only (ecx0 + 0x1d8), ours only - @ orig 0x9BCC1F / ours +0x11
+0097621F	near	2127	NOPROOF	dec/f110_variant_nm.cpp	orig: switch table [jmp dword ptr [ecx*4 + 0x9769f6]] @ orig 0x976283 / ours +0x64
+0098A9A0	near	187	NOPROOF	dec/f111_col.cpp	different memory reads: orig only (and((FRAME + -0x24), 0xfffffff0) + 0x10), ours only - @ orig 0x98A9D9 / ours +0x39
+0098A700	near	358	NOPROOF	dec/f111_col_nm.cpp	branch conditions differ: orig [0xab7e10]4 vs ours [0xab7e10]8 @ orig 0x98A78E / ours +0x8E
+0098A8A0	near	254	NOPROOF	dec/f111_col_nm.cpp	orig: stack not balanced at return @ orig 0x98A912 / ours +0x72
+0098AA90	near	211	NOPROOF	dec/f111_col_nm.cpp	x87 stack not empty at return @ orig 0x98AAA8 / ours +0x18
+009409E0	near	479	EQUIV	dec/f113_a1.cpp	
+0089CF9E	near	1484	NOPROOF	dec/f114_sfdel2_nm.cpp	timeout (30s)
+0089D662	near	559	NOPROOF	dec/f114_sfdel2_nm.cpp	memory differs at a join: orig 0x8a1267 vs ours sym('?Func_8A1267@@YAGPAXG@Z') @ orig 0x89D803 / ours +0x1A1
+008DEA60	near	177	EQUIV	dec/f116_freeentry_nm.cpp	
+0098BAF0	near	463	EQUIV	dec/f118_canvas_nm.cpp	
+0098C6F0	near	177	EQUIV	dec/f118_canvas_nm.cpp	
+00971991	near	196	EQUIV	dec/f119_a.cpp	
+00972761	near	372	NOPROOF	dec/f119_c.cpp	memory differs at a join: orig 0x41d490 vs ours 0x972761 @ orig 0x9727D2 / ours +0x71
+009704BD	near	335	NOPROOF	dec/f119_nm.cpp	branch conditions differ: orig (-1*eax(call(0x96eea9))) vs ours eax(call(0x96eea9)) @ orig 0x970519 / ours +0x5C
+009D9F56	near	264	NOPROOF	dec/f120_ntf_nm.cpp	stack depth differs between arrivals at a join @ orig 0x9DA041 / ours +0xEB
+009DA84F	near	191	EQUIV	dec/f120_wm_pump_nm.cpp	
+009A32AB	near	97	NOPROOF	dec/f121_fbnm.cpp	different memory reads: orig [(ecx0 + 0x158)]4 vs ours ([([..]4 + 0x8)]4 + 0x14) @ orig 0x9A32B9 / ours +0xC
+009AC866	near	250	NOPROOF	dec/f121_nm.cpp	branch conditions differ: orig call(0x9a9bd7) vs ours call(0x9a9bd7) (they differ inside: orig call(0x9a9bd7) vs ours call(0x9a9bd7)) @ orig 0x9AC887 / ours +0x1E
+008D319B	near	408	NOPROOF	dec/f122_radio_nm.cpp	return value differs: orig 1 vs ours ext(var(25758,), 3) @ orig 0x8D3325 / ours +0x189
+008D4687	near	451	NOPROOF	dec/f122_radio_nm.cpp	branch conditions differ: orig fout(call(0x424380), (FRAME + -0x48)) vs ours (-1*fout(call(0x424380), (FRAME + -0x5c))) @ orig 0x8D4742 / ours +0xB4
+008896B0	near	194	NOPROOF	dec/f123_dev.cpp	different memory reads: orig ([[(.. + 0x8)]4]4 + 0x8) vs ours ([[(.. + 0x8)]4]4 + 0x8) (they differ inside: orig M0() vs ours st(M0(), [(ecx0 + 0xc)]=arg4)) @ orig 0x8896D4 / ours +0x24
+0088A1F0	near	63	EQUIV	dec/f123_dev.cpp	
+00882A00	near	189	EQUIV	dec/f123_gd.cpp	
+00882E50	near	187	EQUIV	dec/f123_gd.cpp	
+0088B570	near	66	EQUIV	dec/f123_gd.cpp	
+0088A900	near	267	EQUIV	dec/f123_tex.cpp	
+00938EC6	near	337	NOPROOF	dec/f124_hex_nm.cpp	different memory reads: orig only -, ours only (fout(call(0x408be0), (FRAME + -0x1c)) + 0x1c) @ orig 0x938EC6 / ours +0x0
+0096FCE8	near	250	NOPROOF	dec/f125_pf_nm.cpp	memory differs at a join: orig 0x41d490 vs ours 0x96ef83 @ orig 0x96FD58 / ours +0x70
+009701FD	near	561	NOPROOF	dec/f125_pf_nm.cpp	memory differs at a join: orig call(0x96f5cd) vs ours call(0x96f5cd) (they differ inside: orig call(0x96f5cd) vs ours call(0x96f5cd)) @ orig 0x97041B / ours +0x21E
+009D5990	near	331	EQUIV	dec/f126_it2.cpp	
+009D354F	near	631	EQUIV	dec/f126_l.cpp	
+009089B0	near	340	NOPROOF	dec/f128_html1_nm.cpp	branch conditions differ: orig eax(call(0x90a947)) vs ours 0 @ orig 0x908AC0 / ours +0x110
+0096966C	near	164	NOPROOF	dec/f129_nm_msg.cpp	memory differs at a join: orig st(cmem(call(0x968d5f)), [(ecx0 + 0x80)]=([(.. + 0x80)]4 + -0x1)) vs ours cmem(call(0x40d4c0)) @ orig 0x9696EB / ours +0x82
+009A3B67	near	346	NOPROOF	dec/f130_fb4_nm.cpp	different memory reads: orig only (arg4 + 0x8), ours only - @ orig 0x9A3B8E / ours +0x29
+009A1163	near	1938	NOPROOF	dec/f130_fb7_nm.cpp	different memory reads: orig [var(27625,)]4 vs ours ([[var(27625,)]4]4 + 0x1c) @ orig 0x9A14B5 / ours +0x356
+009ABC95	near	567	NOPROOF	dec/f130_gr1_nm.cpp	memory effects differ: orig st(st(st(cmem(..), [(.. + 0x29c)]=0), [(ecx0 + 0x2a4)]=0), [(ecx0 + 0x2a0)]=0) vs ours cmem(call(0x9f1870)) @ orig 0x9ABC95 / ours +0x0
+00897FED	near	49	EQUIV	dec/f131_ctx_nm.cpp	
+008A1A4A	near	299	EQUIV	dec/f132_chk_nm.cpp	
+008A2180	near	1553	NOPROOF	dec/f132_dxy_nm.cpp	memory differs at a join: orig junk(29991, 'o') vs ours junk(29992, 'n') @ orig 0x8A2788 / ours +0x60A
+0097A7DB	near	331	NOPROOF	dec/f135_dirf_nm.cpp	different memory reads: orig ([([..]4 + 0x8)]4 + 0x148) vs ours var(29994,) @ orig 0x97A82F / ours +0x51
+0095DB1A	near	1736	NOPROOF	dec/f137_dump.cpp	branch conditions differ: orig (-1*fout(call(0x95bc92), (FRAME + -0x24))) vs ours fout(call(0x95bc92), (FRAME + -0x24)) @ orig 0x95DB8D / ours +0x73
+0096017E	near	2115	NOPROOF	dec/f137_dump.cpp	branch conditions differ: orig (-1*ext(eax(call(..)), 0)) vs ours ext(eax(call(0x95bad7)), 0) @ orig 0x96017E / ours +0x0
+00965F73	near	1050	NOPROOF	dec/f137_dump.cpp	memory differs at a join: orig call(0x963688) vs ours call(0x963688) (they differ inside: orig call(0x963688) vs ours call(0x963688)) @ orig 0x966346 / ours +0x3D2
+00944D45	near	421	NOPROOF	dec/f138_ba53_nm.cpp	return value differs: orig junk(30804, 'o') vs ours junk(30806, 'n') @ orig 0x944EE4 / ours +0x192
+00947220	near	761	NOPROOF	dec/f138_leaf_nm.cpp	different memory reads: orig ([(ecx0 + 0x1c)]4 + 0x28) vs ours ([(ecx0 + 0x1c)]4 + 0x28) (they differ inside: orig and(sar(eax(..), 8), 0xff) vs ours zx(ext(eax(..), 1))) @ orig 0x947220 / ours +0x0
+00947F58	near	877	NOPROOF	dec/f138_leaf_nm.cpp	branch conditions differ: orig call(0x48c9f0) vs ours call(0x48c9f0) (they differ inside: orig slot(-24, 4, 0) vs ours slot(-20, 4, 0)) @ orig 0x947FA3 / ours +0x4B
+00948719	near	661	NOPROOF	dec/f138_leaf_nm.cpp	different memory reads: orig ([ecx0]4 + 0x58) vs ours div((2*[(.. + 0x54)]4 + 0x1)) @ orig 0x948719 / ours +0x0
+009C7D0A	near	245	NOPROOF	dec/f141_og2_nm.cpp	branch conditions differ: orig (-1*fout(call(0x7b2480), (FRAME + -0x10))) vs ours (-1*fout(call(0x7b2480), (FRAME + -0x10))) (they differ inside: orig call(0x7b2480) vs ours call(0x7b2480)) @ orig 0x9C7D39 / ours +0x2F
+009C7803	near	289	EQUIV	dec/f141_optgrp_nm.cpp	
+009C1E6D	near	284	NOPROOF	dec/f141_text_nm.cpp	orig: switch table [jmp dword ptr [eax*4 + 0x9c1f74]] @ orig 0x9C1E91 / ours +0x24
+0087A812	near	252	NOPROOF	dec/f142_fw.cpp	memory differs at a join: orig 0x473ec0 vs ours 0x87a90e @ orig 0x87A904 / ours +0xF0
+00880570	near	164	NOPROOF	dec/f143_lua_nm.cpp	return value differs: orig arg4 vs ours var(30946,) @ orig 0x8805F9 / ours +0x75
+00889280	near	458	NOPROOF	dec/f143_vconv_nm.cpp	orig: segment-relative access (SEH/TLS) [mov eax, dword ptr fs:[0]] @ orig 0x889280 / ours +0x0
+008ED280	near	162	EQUIV	dec/f144_jx.cpp	
+008ED480	near	162	EQUIV	dec/f144_jx.cpp	
+008ED530	near	162	EQUIV	dec/f144_jx.cpp	
+008ED990	near	162	EQUIV	dec/f144_jx.cpp	
+008E05D0	near	258	NOPROOF	dec/f144_tri.cpp	branch conditions differ: orig (-1*and([(.. + 0x25c)]1, 1)) vs ours and([(ecx0 + 0x25c)]1, 1) @ orig 0x8E05E1 / ours +0x11
+008F9E2B	near	455	NOPROOF	dec/f145_jar_nm.cpp	branch conditions differ: orig call(0x919e96) vs ours call(0x919e96) (they differ inside: orig ecx0 vs ours edi0) @ orig 0x8F9E2B / ours +0x0
+00934A6E	near	358	NOPROOF	dec/f146_nm_log3.cpp	memory differs at a join: orig call(0x90cf63) vs ours call(0x90cf63) (they differ inside: orig fout(call(0x414250), (FRAME + -0x3c)) vs ours 0xa80810) @ orig 0x934BCE / ours +0x167
+009D74F5	near	198	EQUIV	dec/f147_t1_nm.cpp	
+009D8343	near	224	EQUIV	dec/f147_t1_nm.cpp	
+009DC087	near	36	NOPROOF	dec/f147_wm_nm.cpp	return value differs: orig junk(32071, 'o') vs ours var(32067,) @ orig 0x9DC0A8 / ours +0x1E
+009613EE	near	6833	NOPROOF	dec/f148_dump_nm.cpp	different memory reads: orig ([ebx0]4 + 0x38) vs ours ([ebx0]4 + 0x38) (they differ inside: orig slot(-20, 4, 0) vs ours slot(-16, 4, 0)) @ orig 0x9613EE / ours +0x0
+0096CD17	near	1866	EQUIV	dec/f149_utmdec_nm.cpp	
+0096D51B	near	697	NOPROOF	dec/f149_utmdec_nm.cpp	memory differs at a join: orig call(0x96cb60) vs ours call(0x96cb60) (they differ inside: orig var(32151,) vs ours var(32144,)) @ orig 0x96D6E5 / ours +0x1C9
+009C34A3	near	384	NOPROOF	dec/f14_slider_nm.cpp	different memory reads: orig [(ecx0 + 0x6c)]4 vs ours ([[(.. + 0x6c)]4]4 + 0x98) @ orig 0x9C35DB / ours +0x138
+009C4840	near	128	NOPROOF	dec/f14_spinner_nm.cpp	return value differs: orig junk(32347, 'o') vs ours junk(32349, 'n') @ orig 0x9C48AA / ours +0x5F
+009C4BFE	near	215	NOPROOF	dec/f14_spinner_nm.cpp	memory differs at a join: orig call([([..]4 + 0x1c)]4) vs ours call([([..]4 + 0x1c)]4) (they differ inside: orig call([(.. + 0x1c)]4) vs ours call([(.. + 0x1c)]4)) @ orig 0x9C4C4D / ours +0x59
+009C54A2	near	337	EQUIV	dec/f14_spinner_nm.cpp	
+008ADF69	near	205	NOPROOF	dec/f156_delta_nm.cpp	return value differs: orig var(32759,) vs ours junk(32766, 'n') @ orig 0x8AE032 / ours +0xC3
+008BD170	near	198	EQUIV	dec/f157_lr_nm.cpp	
+008B4EC0	near	150	NOPROOF	dec/f157_map_nm.cpp	different memory reads: orig only -, ours only eax(call(0x6c0030)) @ orig 0x8B4EC0 / ours +0x0
+00927C2A	near	37	EQUIV	dec/f158_lang_nm.cpp	
+00928FDD	near	61	NOPROOF	dec/f158_lang_nm.cpp	call target sym('?Assign@sBStr158@@QAEAAU1@PBUsTmpStr158@@@Z') not resolved [call 0x928fff] @ orig 0x928FDD / ours +0x0
+0092A112	near	80	EQUIV	dec/f158_mapb_nm.cpp	
+008944B2	near	211	EQUIV	dec/f159_find_nm.cpp	
+00980AC9	near	80	NOPROOF	dec/f15_propfile_nm.cpp	different memory reads: orig only -, ours only ([var(34085,)]4 + 0x4) @ orig 0x980ADC / ours +0x11
+00980F87	near	180	EQUIV	dec/f15_propfile_nm.cpp	
+00981052	near	123	NOPROOF	dec/f15_propfile_nm.cpp	branch conditions differ: orig (-1*[0xb17a74]4 + arg8) vs ours (-1*arg8 + [0xb17a74]4) @ orig 0x981065 / ours +0x13
+009A01BF	near	161	NOPROOF	dec/f160_flay2_nm.cpp	different memory reads: orig only (ecx0 + 0x1e8), ours only - @ orig 0x9A0218 / ours +0x64
+009A473F	near	1007	NOPROOF	dec/f160_s98_nm.cpp	different memory reads: orig [(ecx0 + 0x158)]4 vs ours ([[var(34343,)]4]4 + 0x104) @ orig 0x9A4810 / ours +0xD4
+008702C0	near	63	NOPROOF	dec/f161_m1.c	branch conditions differ: orig (-1*and(ins(eax0, 0, fcmp(False, .., ..)), 0x4100)) vs ours (-1*and(ext(ins(.., 0, ..), 1), 0x41)) @ orig 0x8702E8 / ours +0x28
+00870500	near	35	NOPROOF	dec/f161_m2.c	control flow differs (tail vs ret) @ orig 0x870519 / ours +0x18
+008728D0	near	20	EQUIV	dec/f161_m3.c	
+00871030	near	31	EQUIV	dec/f161_m4.c	
+008715F0	near	61	NOPROOF	dec/f161_m4.c	memory effects differ: orig fp('fsub', fp('fmul', fp('cvt', [..]4), fp('fadd', fp('cvt', ..), fp('cvt', ..))), fp('fmul', fp('fadd', fp('cvt', ..), fp('cvt', ..)), fp('cvt', [..]4))) vs ours fp('fmul', fp('fadd', fp('cvt', [..]4), fp('cvt', [..]4)), fp('cvt', [0xac2784]4)) @ orig 0x87162C / ours +0x43
+00872EE0	near	74	EQUIV	dec/f161_m5.c	
+008733F0	near	76	EQUIV	dec/f161_m5.c	
+00873570	near	12	EQUIV	dec/f161_m5.c	
+00873C50	near	38	EQUIV	dec/f161_m5.c	
+00873070	near	118	EQUIV	dec/f161_m7.cpp	
+00873280	near	119	EQUIV	dec/f161_m7.cpp	
+009CF241	near	156	EQUIV	dec/f163_combo_nm.cpp	
+009CF6EC	near	86	EQUIV	dec/f163_combo_nm.cpp	
+009C07E1	near	437	NOPROOF	dec/f163_te_nm.cpp	memory differs at a join: orig call(0x9c068d) vs ours call(0x9c068d) (they differ inside: orig call(0x9c068d) vs ours call(0x9c068d)) @ orig 0x9C093B / ours +0x14E
+00945404	near	118	NOPROOF	dec/f165_ba53_nm.cpp	branch conditions differ: orig 0x944a77 vs ours 0x94c05e @ orig 0x945404 / ours +0x0
+00942F24	near	376	EQUIV	dec/f165_h12_nm.cpp	
+008F4530	near	669	NOPROOF	dec/f166_dib_nm.cpp	orig: partly overlapping local access at -20 @ orig 0x8F46C2 / ours +0x182
+008F833D	near	429	EQUIV	dec/f166_req_nm.cpp	
+008FAEA0	near	129	NOPROOF	dec/f166_win_nm.cpp	different memory reads: orig only (ecx0 + 0xcc), ours only - @ orig 0x8FAEF9 / ours +0x59
+008FAF21	near	129	NOPROOF	dec/f166_win_nm.cpp	different memory reads: orig only (ecx0 + 0xd0), ours only - @ orig 0x8FAF7A / ours +0x59
+008AE57B	near	498	EQUIV	dec/f167_tab_nm.cpp	
+0094CE28	near	799	NOPROOF	dec/f168_t_lab3.cpp	branch conditions differ: orig ext(eax(call(0x94c675)), 0) vs ours (-1*ext(eax(call(..)), 0)) @ orig 0x94CE57 / ours +0x2F
+009885D0	near	777	NOPROOF	dec/f169_ck_nm.cpp	different memory reads: orig fout(call([(.. + 0x3c)]4), (FRAME + 0x10)) vs ours (fout(call([..]4), (FRAME + 0xc)) + 0x8) @ orig 0x98862C / ours +0x5C
+0099EE91	near	128	NOPROOF	dec/f171_fb1_nm.cpp	different memory reads: orig only var(35954,), ours only - @ orig 0x99EF01 / ours +0x70
+009ACC5A	near	233	EQUIV	dec/f172_nm1.cpp	
+009ACD43	near	236	EQUIV	dec/f172_nm1.cpp	
+009B14E4	near	93	NOPROOF	dec/f173_btn_nm.cpp	orig: stack not balanced at return @ orig 0x9B151E / ours +0x3A
+009BD278	near	129	NOPROOF	dec/f173_img_nm.cpp	different memory reads: orig ([[(.. + 0xfc)]4]4 + 0x44) vs ours [(ecx0 + 0xfc)]4 @ orig 0x9BD2D1 / ours +0x59
+009BE111	near	104	EQUIV	dec/f173_img_nm.cpp	
+009BD2F9	near	129	NOPROOF	dec/f173_sh.cpp	different memory reads: orig [(ecx0 + 0x100)]4 vs ours ([[(.. + 0x100)]4]4 + 0x44) @ orig 0x9BD352 / ours +0x59
+009BFB9C	near	265	EQUIV	dec/f173_te_nm.cpp	
+008A1986	near	196	EQUIV	dec/f174_chk_nm.cpp	
+0089AF4E	near	134	NOPROOF	dec/f174_strm_nm.cpp	branch conditions differ: orig (-1*and(ext(junk(37603, 'o'), 0), 1)) vs ours and(or(ext(var(37601,), 0), ext(var(37602,), 0)), 1) @ orig 0x89AF6B / ours +0x15
+008D3F8E	near	409	NOPROOF	dec/f175_slot26_nm.cpp	different memory reads: orig (ecx0 + 0x9c) vs ours ecx0 @ orig 0x8D405D / ours +0xDC
+0099E344	near	100	NOPROOF	dec/f176_gzwin_nm.cpp	return value differs: orig junk(37614, 'o') vs ours (-1*ext(junk(37615, 'n'), 3)) @ orig 0x99E371 / ours +0x2E
+00995F92	near	98	EQUIV	dec/f176_misc1_nm.cpp	
+009059FC	near	201	NOPROOF	dec/f178_pv_a_nm.cpp	call target sym('??1sPairTmp@@QAE@XZ') not resolved [call 0x905a8c] @ orig 0x905A58 / ours +0x5C
+009075FD	near	939	NOPROOF	dec/f178_span_nm.cpp	branch conditions differ: orig not(eq((eax(..) + 0x1))) vs ours eq((eax(call(..)) + 0x1)) @ orig 0x907652 / ours +0x55
+0096B8C2	near	87	NOPROOF	dec/f179_getname_nm.cpp	orig: partly overlapping local access at 4 @ orig 0x96B8C2 / ours +0x0
+0094A4D8	near	232	NOPROOF	dec/f17_wavestream_nm.cpp	orig: segment-relative access (SEH/TLS) [mov dword ptr fs:[0], ecx] @ orig 0x94A4D8 / ours +0x0
+0094A5ED	near	557	NOPROOF	dec/f17_wavestream_nm.cpp	branch conditions differ: orig not(ltu(0, [(.. + 0x10bc)]4)) vs ours eq([(ecx0 + 0x10bc)]4) @ orig 0x94A5ED / ours +0x0
+0094AC88	near	545	NOPROOF	dec/f17_wavestream_nm.cpp	branch conditions differ: orig (-1*ext(eax(call(..)), 0)) vs ours (-1*ext(eax(call(..)), 0)) (they differ inside: orig cmem(call(0x91c31f)) vs ours st(cmem(call(..)), [(ebp0 + -0x28)]=sym('??_7cIGZString@@6B@'))) @ orig 0x94AC88 / ours +0x0
+009ACA52	near	260	EQUIV	dec/f180_grid93_nm.cpp	
+009DCAC0	near	46	NOPROOF	dec/f181_exc_nm.cpp	function not in object
+009384C1	near	102	EQUIV	dec/f182_snd937b_nm.cpp	
+00938B6E	near	131	NOPROOF	dec/f182_snd937b_nm.cpp	locals whose address is taken have a different layout
+009C993A	near	223	NOPROOF	dec/f184_lbext11_nm.cpp	different memory reads: orig only -, ours only ([var(38614,)]4 + 0xc) @ orig 0x9C99C4 / ours +0x87
+009BDB83	near	334	EQUIV	dec/f186_te_nm.cpp	
+00920415	near	182	NOPROOF	dec/f191_crashx_nm.cpp	memory differs at a join: orig cmem(call(0xa6d837)) vs ours mvar(39072) @ orig 0x9204C5 / ours +0x9E
+00928021	near	151	NOPROOF	dec/f191_lang_nm.cpp	orig: esi not restored at return @ orig 0x9280B2 / ours +0x91
+0092CE7B	near	123	NOPROOF	dec/f191_ofs_nm.cpp	orig: stack not balanced at return @ orig 0x92CEDB / ours +0x60
+0092CEF6	near	113	EQUIV	dec/f191_ofs_nm.cpp	
+009495CE	near	319	NOPROOF	dec/f192_o.cpp	call target sym('?_M_insert@?$_Rb_tree@IU?$pair@$$CBIU?$S@$01@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIU?$S@$01@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIU?$S@$01@@@2@0@Z') not resolved [call 0x9496d0] @ orig 0x9495FD / ours +0xF8
+0089E2DA	near	3319	NOPROOF	dec/f199_mg3.cpp	orig: partly overlapping local access at 8 @ orig 0x89E3DA / ours +0x100
+008A407D	near	1649	NOPROOF	dec/f199_t1app_nm.cpp	timeout (30s)
+00870470	near	144	NOPROOF	dec/f19_mss_nm.cpp	different memory reads: orig only -, ours only sym('?gMssB50A7F@@3EA') @ orig 0x8704BC / ours +0x4C
+008706E0	near	79	NOPROOF	dec/f19_mss_nm.cpp	orig: stack not balanced at return @ orig 0x870710 / ours +0x2F
+00870730	near	58	EQUIV	dec/f19_mss_nm.cpp	
+00875AA0	near	12	EQUIV	dec/f19_snd2_nm.cpp	
+00875F76	near	137	EQUIV	dec/f19_snd2_nm.cpp	
+00874F7C	near	197	NOPROOF	dec/f19_snd_nm.cpp	different memory reads: orig only -, ours only (var(46769,) + 0x60) @ orig 0x874F9D / ours +0x5F
+008D2CFD	near	354	NOPROOF	dec/f201_idle_nm.cpp	different memory reads: orig only -, ours only ecx0 @ orig 0x8D2D7C / ours +0x129
+0090A448	near	953	NOPROOF	dec/f202_q1.cpp	different memory reads: orig ([(ecx0 + 0x7c)]4 + 4*fout(call(0x7ebd30), (FRAME + 0x4))) vs ours (4*fout(call(0x7ebd30), (FRAME + 0x4)) + [(ecx0 + 0x7c)]4) @ orig 0x90A741 / ours +0x2F9
+0097D345	near	355	NOPROOF	dec/f205_conv2_nm.cpp	different memory reads: orig ([[(.. + 0x1c)]4]4 + 0x10) vs ours [(ecx0 + 0x1c)]4 @ orig 0x97D345 / ours +0x0
+009CC999	near	360	NOPROOF	dec/f205_dnd_nm.cpp	different memory reads: orig ([(ecx0 + 0x24)]4 + 0xd4) vs ours ([fout(call(..), (.. + -0xc))]4 + 0x24) @ orig 0x9CCA1A / ours +0x81
+00888E10	near	306	EQUIV	dec/f20_drvnm.cpp	
+00974E7A	near	46	NOPROOF	dec/f26_keylist_nm.cpp	memory effects differ: orig 0xaada64 vs ours sym('??_7cGZPersistResourceKeyList@@6B@') @ orig 0x974E7A / ours +0x0
+00918D35	near	203	EQUIV	dec/f27_ftime_nm.cpp	
+0091A035	near	369	NOPROOF	dec/f27_setattr_nm.cpp	branch conditions differ: orig (-1*and(ext(var(48118,), 0), 8)) vs ours (-1*and(ext(var(48118,), 0), 0x18)) @ orig 0x91A0C3 / ours +0x95
+009C7A8A	near	159	EQUIV	dec/f28_optgrp_nm.cpp	
+009C7B29	near	143	EQUIV	dec/f28_optgrp_nm.cpp	
+009A6FD7	near	417	NOPROOF	dec/f32_grid1_nm.cpp	different memory reads: orig ([eax(call(..))]4 + 0x44) vs ours ([[(.. + 0x26c)]4]4 + 0x44) @ orig 0x9A704A / ours +0x73
+009ACE2F	near	167	EQUIV	dec/f32_grid1_nm.cpp	
+008F3640	near	346	EQUIV	dec/f33_dib_nm.cpp	
+008FA9A7	near	77	EQUIV	dec/f33_hw2_nm.cpp	
+008FA9F4	near	180	NOPROOF	dec/f33_hw2_nm.cpp	different memory reads: orig only ([ecx0]4 + 0x170), ours only - @ orig 0x8FAA25 / ours +0x32
+008A0F13	near	124	NOPROOF	dec/f34_t1str_nm.cpp	branch conditions differ: orig call(0x89faa5) vs ours call(0x89faa5) (they differ inside: orig 0xac7234 vs ours 0) @ orig 0x8A0F1E / ours +0xE
+00999C15	near	302	NOPROOF	dec/f36_c_nm.cpp	orig: ebx not restored at return @ orig 0x999D3A / ours +0x129
+00999D43	near	374	EQUIV	dec/f36_d_nm.cpp	
+0099DA5A	near	273	NOPROOF	dec/f36_q_nm.cpp	orig: partly overlapping local access at 4 @ orig 0x99DA9E / ours +0x49
+0094C0AF	near	45	EQUIV	dec/f37_class5A35_nm.cpp	
+0088B510	near	84	EQUIV	dec/f41_idx_nm.cpp	
+00876504	near	255	EQUIV	dec/f42_sv_nm.cpp	
+00876A11	near	105	EQUIV	dec/f42_sv_nm.cpp	
+00876A7B	near	167	NOPROOF	dec/f42_sv_nm.cpp	different memory reads: orig only (ecx0 + 0x80), ours only - @ orig 0x876AD1 / ours +0x52
+009CB57C	near	646	EQUIV	dec/f43_winb_nm.cpp	
+009AC269	near	128	EQUIV	dec/f46_g8_nm.cpp	
+009AC2E9	near	128	EQUIV	dec/f46_g8_nm.cpp	
+008ED7B0	near	170	EQUIV	dec/f49_jitC_nm.cpp	
+008EDAD0	near	151	EQUIV	dec/f49_jitC_nm.cpp	
+008EDB70	near	151	EQUIV	dec/f49_jitC_nm.cpp	
+008EDC10	near	151	EQUIV	dec/f49_jitC_nm.cpp	
+008EFEC0	near	176	EQUIV	dec/f49_jitH_nm.cpp	
+008EDF70	near	176	EQUIV	dec/f49_jitJ_nm.cpp	
+008EE0A0	near	185	EQUIV	dec/f49_jitM_nm.cpp	
+00890D3A	near	350	NOPROOF	dec/f4_filesys_nm.cpp	branch conditions differ: orig call(0x424380) vs ours call(0x424380) (they differ inside: orig (FRAME + -0x44) vs ours eax(call(0x408b90))) @ orig 0x890DCC / ours +0x92
+00890377	near	227	NOPROOF	dec/f4_timer_nm.cpp	orig: instruction not modelled [cpuid ] @ orig 0x89039D / ours +0x26
+009DB8A4	near	179	EQUIV	dec/f50_wm2_nm.cpp	
+009DC2D1	near	272	NOPROOF	dec/f50_wm2_nm.cpp	different memory reads: orig ([ecx0]4 + 0x60) vs ours [var(59899,)]4 @ orig 0x9DC33D / ours +0x67
+009A8D6D	near	425	NOPROOF	dec/f52_g_nm3.cpp	call target sym('?Toggle@cBitFlags@@QAEXI@Z') not resolved [call 0x9a8ebe] @ orig 0x9A8EAE / ours +0x141
+009A82C6	near	308	EQUIV	dec/f52_g_nm5.cpp	
+009D436D	near	231	EQUIV	dec/f53_items_nm.cpp	
+008F736E	near	227	EQUIV	dec/f56_bsvc_nm.cpp	
+008F9BED	near	299	NOPROOF	dec/f56_bsvc_nm.cpp	memory differs at a join: orig 0x818210 vs ours 0x9c19c8 @ orig 0x8F9CD4 / ours +0xE7
+008FB771	near	141	EQUIV	dec/f56_win_nm.cpp	
+0096BD94	near	83	NOPROOF	dec/f57_stmx_nm.cpp	memory effects differ: orig 0x90ffb1 vs ours 0x9f1870 @ orig 0x96BD94 / ours +0x0
+008D66C9	near	347	NOPROOF	dec/f5_pl_nm.cpp	branch conditions differ: orig (-1*fout(call(0x414250), (FRAME + -0x74))) vs ours fout(call(0x91c947), (FRAME + -0x34)) @ orig 0x8D6770 / ours +0xA7
+008D6196	near	154	EQUIV	dec/f5_plpath_nm.cpp	
+00882690	near	206	NOPROOF	dec/f61_strip_nm.cpp	memory effects differ: orig junk(62610, 'o') vs ours junk(62612, 'n') @ orig 0x882733 / ours +0xA3
+0099701E	near	202	NOPROOF	dec/f68_f_nm.cpp	different memory reads: orig only -, ours only ([var(62625,)]4 + 0x20) @ orig 0x997077 / ours +0x5A
+0099412D	near	306	NOPROOF	dec/f68_j_nm.cpp	different memory reads: orig ([[(.. + 0x2c0)]4]4 + 0xf0) vs ours [(ecx0 + 0x2c0)]4 @ orig 0x994168 / ours +0x3B
+008ACDAE	near	226	NOPROOF	dec/f6_f6_vMS2_0.cpp	orig: ebx not restored at return @ orig 0x8ACE8B / ours +0xE2
+009C94AD	near	374	NOPROOF	dec/f70_lbmouse_nm.cpp	branch conditions differ: orig call([([..]4 + 0xf4)]4) vs ours call([([..]4 + 0xf4)]4) (they differ inside: orig call([(.. + 0xf4)]4) vs ours call([(.. + 0xf4)]4)) @ orig 0x9C950C / ours +0x5F
+00993EA8	near	349	EQUIV	dec/f75_k_nm.cpp	
+009959CD	near	257	NOPROOF	dec/f75_s_nm.cpp	branch conditions differ: orig (-1*var(62941,)) vs ours (-1*var(62946,)) @ orig 0x995A77 / ours +0xAA
+009999BA	near	324	EQUIV	dec/f75_u_nm.cpp	
+009CE9C0	near	139	EQUIV	dec/f76_combo_nm.cpp	
+009CF122	near	217	NOPROOF	dec/f76_combo_nm.cpp	memory differs at a join: orig ([(arg8 + 0x8)]4 + -1*[arg8]4) vs ours ([(arg8 + 0x8)]4 + -1*[arg8]4) (they differ inside: orig mvar(63753) vs ours st(st(mvar(63753), [(.. + 0x40)]=[..]4), [(ecx0 + 0x3c)]=[arg8]4)) @ orig 0x9CF1AF / ours +0x8D
+009CD92E	near	122	EQUIV	dec/f76_msgbox_nm.cpp	
+009CDC6D	near	53	NOPROOF	dec/f76_msgbox_nm.cpp	different memory reads: orig ecx0 vs ours (sym('??_7cGZWinMsgBox@@6BcGZWin@@@') + 0x14) @ orig 0x9CDC6D / ours +0x0
+0097CA19	near	111	EQUIV	dec/f79_conv2_nm.cpp	
+0097CB63	near	412	NOPROOF	dec/f79_conv2_nm.cpp	different memory reads: orig (junk(64188, 'o') + -0x2) vs ours (junk(64192, 'n') + -0x1) @ orig 0x97CC7D / ours +0x118
+0097D0C5	near	346	NOPROOF	dec/f79_conv2_nm.cpp	orig: ebx not restored at return @ orig 0x97D219 / ours +0x154
+009BE302	near	373	EQUIV	dec/f82_te_nm.cpp	
+0092A2A6	near	145	NOPROOF	dec/f83_b_nm.cpp	different memory reads: orig only junk(64525, 'o'), ours only - @ orig 0x92A2C5 / ours +0x1F
+009CF3C8	near	804	NOPROOF	dec/f84_combo_nm.cpp	different memory reads: orig ([ecx0]4 + 0x170) vs ours ([ecx0]4 + 0x16c) @ orig 0x9CF409 / ours +0x3F
+009C027E	near	280	NOPROOF	dec/f84_te1_nm.cpp	different memory reads: orig ([(var(64609,) + -0xd8)]4 + 0x170) vs ours ([(var(64609,) + -0xd8)]4 + 0x16c) @ orig 0x9C0343 / ours +0xC4
+009C0396	near	280	NOPROOF	dec/f84_te1_nm.cpp	different memory reads: orig ([(var(64673,) + -0xd8)]4 + 0x170) vs ours ([(var(64673,) + -0xd8)]4 + 0x16c) @ orig 0x9C045B / ours +0xC4
+0097DDAB	near	1066	NOPROOF	dec/f85_conv3_nm.cpp	orig: partly overlapping local access at -16 @ orig 0x97DDDC / ours +0x31
+00977A06	near	214	EQUIV	dec/f85_fact1_nm.cpp	
+008B8DD0	near	50	EQUIV	dec/f86_e_nm.cpp	
+0091AC34	near	109	EQUIV	dec/f87_filetest_nm.cpp	
+0091A497	near	495	NOPROOF	dec/f87_tmpname_nm.cpp	orig: ebx not restored at return @ orig 0x91A60B / ours +0x174
+009B45CE	near	843	NOPROOF	dec/f88_nm.cpp	memory differs at a join: orig call([([..]4 + 0xac)]4) vs ours call([([..]4 + 0xac)]4) (they differ inside: orig junk(65111, 'o') vs ours junk(65113, 'n')) @ orig 0x9B4768 / ours +0x18A
+009B4AB8	near	326	NOPROOF	dec/f88_nm.cpp	x87 stack not empty at return @ orig 0x9B4BF3 / ours +0x141
+009B8210	near	190	EQUIV	dec/f88_nm.cpp	
+00923760	near	687	NOPROOF	dec/f89_clip_nm.cpp	different memory reads: orig ([var(66433,)]4 + 0x18) vs ours ([var(66433,)]4 + 0x18) (they differ inside: orig var(66430,) vs ours var(66445,)) @ orig 0x9238C2 / ours +0x162
+00923AE5	near	280	NOPROOF	dec/f89_setdata_nm.cpp	different memory reads: orig ([var(66478,)]4 + 0x8) vs ours ([var(66478,)]4 + 0x8) (they differ inside: orig mvar(66485) vs ours st(mvar(66485), [(ecx0 + 0x14)]=([..]4 + 0x1))) @ orig 0x923BD2 / ours +0xED
+00878D11	near	142	EQUIV	dec/f91_svc_nm.cpp	
+009C04FE	near	399	NOPROOF	dec/f94_te2_nm.cpp	memory differs at a join: orig call([([..]4 + 0x240)]4) vs ours call([([..]4 + 0x240)]4) (they differ inside: orig and(ecx0, (-1*b2i(..))) vs ours (var(66549,) + 0xd8)) @ orig 0x9C0676 / ours +0x172
+0091AA3B	near	275	NOPROOF	dec/f95_fileops_nm.cpp	branch conditions differ: orig (-1*fout(call(0x9198f3), (FRAME + -0x34))) vs ours fout(call(0x9198f3), (FRAME + -0x34)) @ orig 0x91AA51 / ours +0x16
+0091917D	near	300	NOPROOF	dec/f95_pathutil_nm.cpp	memory differs at a join: orig 0x498080 vs ours 0x408c40 @ orig 0x9191E0 / ours +0x63
+0087856A	near	402	NOPROOF	dec/f96_sv_nm.cpp	call target sym('?M66D8@SV4@@QAE_NPAUsDSDesc@@@Z') not resolved [call 0x8786f3] @ orig 0x8786CE / ours +0x182
+00932F76	near	89	NOPROOF	dec/f99_qfs_nm.cpp	memory differs at a join: orig call(0x932f06) vs ours call(0x932f06) (they differ inside: orig call(0x932f06) vs ours call(0x932f06)) @ orig 0x932F8A / ours +0x15
+009795CC	near	50	EQUIV	dec/h13_rdfam_nm.cpp	
+009795FE	near	50	EQUIV	dec/h13_rdfam_nm.cpp	
+009AAB01	near	197	EQUIV	dec/h8_aab.cpp	
+009ABB63	near	42	EQUIV	dec/h8_bb63.cpp	
+00913F1A	near	231	NOPROOF	dec/t_cmd.cpp	branch conditions differ: orig call(0x44aa00) vs ours call(0x44aa00) (they differ inside: orig 0 vs ours var(67064,)) @ orig 0x913FA2 / ours +0x86
+00936B57	near	117	EQUIV	dec/w10_config_nm.cpp	
+00936E6D	near	748	NOPROOF	dec/w10_config_nm.cpp	branch conditions differ: orig (-1*fout(call(0x90e98c), (FRAME + -0x28))) vs ours fout(call(0x90e98c), (FRAME + -0x28)) @ orig 0x936E6D / ours +0x0
+009C251E	near	118	EQUIV	dec/w15_anm.cpp	
+0098AE50	near	175	EQUIV	dec/w16_dx_nm.cpp	
+0096F9AB	near	133	EQUIV	dec/w17_segment_nm.cpp	
+009192A9	near	314	NOPROOF	dec/w3_v4.cpp	different memory reads: orig only (ecx0 + 0x64), ours only - @ orig 0x919304 / ours +0x58
+00912513	near	117	EQUIV	dec/w6_apppath.cpp	
+00917E7C	near	516	NOPROOF	dec/w6_pathcombine.cpp	frame-derived value at a join @ orig 0x917EAE / ours +0x32
+009322D0	near	369	NOPROOF	dec/w7_near_ellipse.cpp	orig: esp is not a known frame address [push ebx] @ orig 0x9322D0 / ours +0x0
+0090CD65	near	39	NOPROOF	dec/w8_nm_misc.cpp	return value differs: orig junk(68765, 'o') vs ours junk(68766, 'n') @ orig 0x90CD88 / ours +0x1F
+008DE2E0	near	158	NOPROOF	dec/zf_d24_fixed.cpp	orig: segment-relative access (SEH/TLS) [mov eax, dword ptr fs:[0]] @ orig 0x8DE2E0 / ours +0x0
+00896254	near	26	NOPROOF	dec/zf_d9_tiny5_nm.cpp	branch conditions differ: orig (-1*eax0 + 0x20) vs ours (ecx0 + -0x20) @ orig 0x896254 / ours +0x0
+0088BD70	near	51	EQUIV	dec/zf_f41_ctx_nm.cpp	

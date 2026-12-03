@@ -1,0 +1,53 @@
+# COMDATs of src/game/cGDriver/GLDriver.cpp placed at their original addresses (tools/check.py)
+S ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z .text$00407FA0
+L ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+S ?AddRef@cGDriver@nSGLGL@@W3AEIXZ .text$0041A1F0
+S ?AddRef@cGDriver@nSGLGL@@W7AEIXZ .text$0041A220
+S ?AddRef@cGDriver@nSGLGL@@WBA@AEIXZ .text$0041A260
+S ?AddRef@cGDriver@nSGLGL@@WBE@AEIXZ .text$0041A290
+S ??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD000U?$_Eq_traits@V?$char_traits@D@_STL@@@0@@Z .text$004426C0
+S ??1?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAE@XZ .text$004638B0
+S ?QueryInterface@cGDriver@nSGLGL@@W3AE_NIPAPAX@Z .text$0087E0B0
+S ?Release@cGDriver@nSGLGL@@W3AEIXZ .text$0087E0C0
+S ?QueryInterface@cGDriver@nSGLGL@@W7AE_NIPAPAX@Z .text$0087E0D0
+S ?Release@cGDriver@nSGLGL@@W7AEIXZ .text$0087E0E0
+S ?QueryInterface@cGDriver@nSGLGL@@WM@AE_NIPAPAX@Z .text$0087E0F0
+S ?AddRef@cGDriver@nSGLGL@@WM@AEIXZ .text$0087E100
+S ?Release@cGDriver@nSGLGL@@WM@AEIXZ .text$0087E110
+S ?QueryInterface@cGDriver@nSGLGL@@WBA@AE_NIPAPAX@Z .text$0087E120
+S ?Release@cGDriver@nSGLGL@@WBA@AEIXZ .text$0087E130
+S ??_EcGDriver@nSGLGL@@WBE@AEPAXI@Z .text$0087E140
+S ?Release@cGDriver@nSGLGL@@WBE@AEIXZ .text$0087E150
+S ??_GcGDriver@nSGLGL@@UAEPAXI@Z .text$0087E200
+S ??_C@_04PCOOHDAD@ATI?5?$AA@ .rdata$00AC34A4
+S ??_7cIGZGDriverWindowHook@nSGLGL@@6B@ .rdata$00AC3684
+S ??_C@_07MPJPGECB@geforce?$AA@ .rdata$00AC36A0
+S ??_C@_06HPOHCGME@nvidia?$AA@ .rdata$00AC36A8
+S ??_7cGDriver@nSGLGL@@6BcIGZGDriverWindowHook@1@@ .rdata$00AC36B0
+S ??_7cGDriver@nSGLGL@@6BcIGZGDriver@1@@ .rdata$00AC36D0
+S ??_7cGDriver@nSGLGL@@6BcIGZGLightingExtension@1@@ .rdata$00AC381C
+S ??_7cGDriver@nSGLGL@@6BcIGZGSnapshotExtension@1@@ .rdata$00AC384C
+S ??_7cGDriver@nSGLGL@@6BcIGZGBufferRegionExtension@1@@ .rdata$00AC385C
+S ??_7cGDriver@nSGLGL@@6BcRZRefCount@@@ .rdata$00AC388C
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R __real@4f800000
+R __real@00000000
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R __real@41f0000000000000
+R __real@0000000000000000
+R __real@3ff0000000000000
+R __real@bff0000000000000
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??_7cIGZGBufferRegionExtension@nSGLGL@@6B@
+R ??_7cIGZGSnapshotExtension@nSGLGL@@6B@
+R ??_7cIGZGLightingExtension@nSGLGL@@6B@
+R ??_7cIGZGDriver@nSGLGL@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??_G?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??$_Destroy@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@YAXPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z

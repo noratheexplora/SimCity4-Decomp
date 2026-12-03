@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4PowerPoleOccupant/GM1744_00649A00_MU.cpp placed at their original addresses (tools/check.py)
+S __real@42700000 .rdata$00AA9B10
+L __real@42700000

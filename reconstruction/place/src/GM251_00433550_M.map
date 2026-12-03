@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM251_00433550_M.CPP placed at their original addresses (tools/check.py)
+S ??$__destroy_aux@U?$_Deque_iterator@UG251E_00433550@@U?$_Nonconst_traits@UG251E_00433550@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@UG251E_00433550@@U?$_Nonconst_traits@UG251E_00433550@@@_STL@@@0@0ABU__false_type@0@@Z .text$00431ED0
+S ??1?$deque@UG251E_00433550@@V?$allocator@UG251E_00433550@@@_STL@@@_STL@@QAE@XZ .text$00433550
+K ??1?$deque@UG251E_00433550@@V?$allocator@UG251E_00433550@@@_STL@@@_STL@@QAE@XZ
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_destroy_nodes@?$_Deque_base@UG251E_00433550@@V?$allocator@UG251E_00433550@@@_STL@@@_STL@@IAEXPAPAUG251E_00433550@@0@Z

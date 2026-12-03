@@ -1,0 +1,180 @@
+// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
+struct cSC4NetworkOccupant_00aa7f78_VT_0061C5F0 {        // vtable 00aa7f78, 25 slots (OpenSC4 ABI tables)
+    virtual int slot0_0061C5F0(int, int);   // +0x0
+    virtual int slot1_0061C5F0();   // +0x4
+    virtual int slot2_0061C5F0();   // +0x8
+    virtual int HasProperty_0061C5F0(int);   // +0xc
+    virtual int GetPropertyList_0061C5F0(int);   // +0x10
+    virtual int GetProperty_0061C5F0(int, int, int);   // +0x14
+    virtual int GetProperty_6_0061C5F0(int, int, int);   // +0x18
+    virtual int GetProperty_7_0061C5F0(int, int);   // +0x1c
+    virtual int GetProperty_8_0061C5F0(int, int);   // +0x20
+    virtual int GetProperty_9_0061C5F0(int);   // +0x24
+    virtual int AddProperty_0061C5F0(int, int, int, int);   // +0x28
+    virtual int AddProperty_11_0061C5F0(int, int, int);   // +0x2c
+    virtual int AddProperty_12_0061C5F0(int, int, int);   // +0x30
+    virtual int AddProperty_13_0061C5F0(int, int, int);   // +0x34
+    virtual int AddProperty_14_0061C5F0(int, int, int);   // +0x38
+    virtual int AddProperty_15_0061C5F0(int, int);   // +0x3c
+    virtual int CopyAddProperty_0061C5F0(int, int);   // +0x40
+    virtual int RemoveProperty_0061C5F0(int, int);   // +0x44
+    virtual int RemoveAllProperties_0061C5F0(int);   // +0x48
+    virtual int EnumProperties_0061C5F0(int, int, int);   // +0x4c
+    virtual int EnumProperties_20_0061C5F0(int, int);   // +0x50
+    virtual int CompactProperties_0061C5F0();   // +0x54
+    virtual int slot22_0061C5F0(int);   // +0x58
+    virtual int slot23_0061C5F0(int);   // +0x5c
+    virtual int slot24_0061C5F0(int);   // +0x60
+};
+struct cSC4NetworkOccupant_00aa7fdc_VT_0061C5F0 {        // vtable 00aa7fdc, 6 slots (OpenSC4 ABI tables)
+    virtual int slot0_0061C5F0(int, int);   // +0x0
+    virtual int slot1_0061C5F0();   // +0x4
+    virtual int slot2_0061C5F0();   // +0x8
+    virtual int Write(int);   // +0xc
+    virtual int Read(int);   // +0x10
+    virtual int GetGZCLSID();   // +0x14
+};
+struct cSC4NetworkOccupant_00aa7ff8_VT_0061C5F0 {        // vtable 00aa7ff8, 34 slots (OpenSC4 ABI tables)
+    virtual int slot0_0061C5F0(int, int);   // +0x0
+    virtual int slot1_0061C5F0();   // +0x4
+    virtual int slot2_0061C5F0();   // +0x8
+    virtual int Init();   // +0xc
+    virtual int slot4_0061C5F0();   // +0x10
+    virtual int IsInitialized();   // +0x14
+    virtual int AsIGZPersistDBSegment_0061C5F0();   // +0x18
+    virtual int GetTractCountZ_0061C5F0();   // +0x1c
+    virtual int GetPosition_0061C5F0();   // +0x20
+    virtual int DebugDumpEdgeTypes_0061C5F0(int);   // +0x24
+    virtual int GetBoundingBox_0061C5F0(int, int);   // +0x28
+    virtual int GetBoundingCityCells_0061C5F0(int);   // +0x2c
+    virtual int SetRemovalFlags_0061C5F0(int);   // +0x30
+    virtual int UnsetRemovalFlags_0061C5F0(int);   // +0x34
+    virtual int CanRemove_0061C5F0(int);   // +0x38
+    virtual int slot15_0061C5F0(int, int);   // +0x3c
+    virtual int GetHighlight_0061C5F0();   // +0x40
+    virtual int SetHighlight_0061C5F0(int, int);   // +0x44
+    virtual int SetVisibility_0061C5F0(int, int);   // +0x48
+    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0061C5F0();   // +0x4c
+    virtual int GetOrCreatePlaceableObject_0061C5F0();   // +0x50
+    virtual int SetPlaceableObject_0061C5F0(int);   // +0x54
+    virtual int IsOccupantGroup_0061C5F0(int);   // +0x58
+    virtual int AddOccupantGroup_0061C5F0(int);   // +0x5c
+    virtual int GetOccupantGroups_0061C5F0(int);   // +0x60
+    virtual int GetOccupantManagerBBox_0061C5F0(int);   // +0x64
+    virtual int SetOccupantManagerBBox_0061C5F0(int);   // +0x68
+    virtual int CanHandleOccupant_0061C5F0(int);   // +0x6c
+    virtual int DebugDumpEdgeTypes_28_0061C5F0(int);   // +0x70
+    virtual int SetFlag(int);   // +0x74
+    virtual int SetAllFlags_0061C5F0(int);   // +0x78
+    virtual int ClearFlag_0061C5F0(int);   // +0x7c
+    virtual int IsFlagSet_0061C5F0(int);   // +0x80
+    virtual int GetFlags_0061C5F0();   // +0x84
+};
+struct cISC4NetworkOccupant_VT_0061C5F0 {        // interface of cSC4NetworkOccupant, 81 slots (OpenSC4 ABI tables)
+    virtual int QueryInterface(int, int);   // +0x0
+    virtual int AddRef();   // +0x4
+    virtual int Release();   // +0x8
+    virtual int slot3_0061C5F0(int);   // +0xc
+    virtual int Shutdown();   // +0x10
+    virtual int IsManagedGlobally_0061C5F0();   // +0x14
+    virtual int CheckForRetrofit_0061C5F0();   // +0x18
+    virtual int SetRetrofitFlag_bool__0061C5F0(int);   // +0x1c
+    virtual int HasAllNetworkFlags_uint32_mask__0061C5F0(int);   // +0x20
+    virtual int HasAnyNetworkFlag_0061C5F0(int);   // +0x24
+    virtual int SetNetworkFlag_uint32__0061C5F0(int);   // +0x28
+    virtual int ClearNetworkFlag_uint32__0061C5F0(int);   // +0x2c
+    virtual int GetNetworkFlag_0061C5F0();   // +0x30
+    virtual int GetConnectionNodeEdgeTypes_uint32__a__uint32__b__0061C5F0(int, int);   // +0x34
+    virtual int slot14_0061C5F0(int, int);   // +0x38
+    virtual int slot15_0061C5F0();   // +0x3c
+    virtual int slot16_0061C5F0(int);   // +0x40
+    virtual int IsImmovable_0061C5F0();   // +0x44
+    virtual int SetImmovable_bool__0061C5F0(int);   // +0x48
+    virtual int IsUsable_0061C5F0();   // +0x4c
+    virtual int SetUsable_bool__0061C5F0(int);   // +0x50
+    virtual int IsPlaced_0061C5F0();   // +0x54
+    virtual int slot22_0061C5F0();   // +0x58
+    virtual int PieceId_0061C5F0();   // +0x5c
+    virtual int slot24_0061C5F0();   // +0x60
+    virtual int slot25_0061C5F0();   // +0x64
+    virtual int GetOrientation();   // +0x68
+    virtual int slot27_0061C5F0(int);   // +0x6c
+    virtual int slot28_0061C5F0();   // +0x70
+    virtual int slot29_0061C5F0(int);   // +0x74
+    virtual int SetQuadDraw_0061C5F0(int, int);   // +0x78
+    virtual int slot31_0061C5F0(int, int, int, int);   // +0x7c
+    virtual int OnMouseExit_0061C5F0();   // +0x80
+    virtual int GetModelInstances_0061C5F0(int, int, int, int, int);   // +0x84
+    virtual int slot34_0061C5F0(int);   // +0x88
+    virtual int slot35_0061C5F0(int);   // +0x8c
+    virtual int slot36_0061C5F0(int);   // +0x90
+    virtual int slot37_0061C5F0(int, int);   // +0x94
+    virtual int GetEdgeMaskForType_uint8_type__0061C5F0(int);   // +0x98
+    virtual int slot39_0061C5F0(int, int, int);   // +0x9c
+    virtual int slot40_0061C5F0();   // +0xa0
+    virtual int slot41_0061C5F0(int);   // +0xa4
+    virtual int slot42_0061C5F0(int);   // +0xa8
+    virtual int slot43_0061C5F0();   // +0xac
+    virtual int slot44_0061C5F0(int);   // +0xb0
+    virtual int slot45_0061C5F0();   // +0xb4
+    virtual int slot46_0061C5F0();   // +0xb8
+    virtual int slot47_0061C5F0(int, int);   // +0xbc
+    virtual int operator___0061C5F0();   // +0xc0
+    virtual int GetPathInfo_0061C5F0();   // +0xc4
+    virtual int ReleasePathInfo_0061C5F0();   // +0xc8
+    virtual int slot51_0061C5F0(int);   // +0xcc
+    virtual int GetBuildingDevelopmentSimulator_0061C5F0();   // +0xd0
+    virtual int slot53_0061C5F0(int, int, int);   // +0xd4
+    virtual int slot54_0061C5F0(int, int, int);   // +0xd8
+    virtual int slot55_0061C5F0();   // +0xdc
+    virtual int slot56_0061C5F0(int, int);   // +0xe0
+    virtual int slot57_0061C5F0(int, int, int);   // +0xe4
+    virtual int slot58_0061C5F0(int, int);   // +0xe8
+    virtual int slot59_0061C5F0(int, int);   // +0xec
+    virtual int slot60_0061C5F0();   // +0xf0
+    virtual int SetLit_0061C5F0(int);   // +0xf4
+    virtual int CanBeLit_0061C5F0();   // +0xf8
+    virtual int slot63_0061C5F0();   // +0xfc
+    virtual int slot64_0061C5F0(int, int);   // +0x100
+    virtual int DebugDumpEdgeTypes_0061C5F0(int);   // +0x104
+    virtual int slot66_0061C5F0(int);   // +0x108
+    virtual int GetPassageCeiling_float___0061C5F0(int);   // +0x10c
+    virtual int SetPassageCeiling_float__0061C5F0(int);   // +0x110
+    virtual int slot69_0061C5F0();   // +0x114
+    virtual int SetOneWayDirections_0061C5F0(int);   // +0x118
+    virtual int GetIntersectionAnchorCell_uint32__x__uint32__z__0061C5F0(int, int);   // +0x11c
+    virtual int slot72_0061C5F0(int, int);   // +0x120
+    virtual int slot73_0061C5F0();   // +0x124
+    virtual int slot74_0061C5F0(int);   // +0x128
+    virtual int slot75_0061C5F0(int);   // +0x12c
+    virtual int DrawOneWayArrow_0061C5F0(int, int, int, int);   // +0x130
+    virtual int slot77_0061C5F0(int, int);   // +0x134
+    virtual int slot78_0061C5F0(int);   // +0x138
+    virtual int UpdateLighting_0061C5F0(int);   // +0x13c
+    virtual int slot80_0061C5F0(int, int);   // +0x140
+};
+// ---- end generated types ----
+//@@block 0061C5F0
+struct G179_Ob_0061C5F0_0061C5F0 { void Rel(); };
+#include <hash_map>
+typedef std::hash_map<unsigned long, G179_Ob_0061C5F0_0061C5F0*> G179_M_0061C5F0;
+struct G179_A_0061C5F0_0061C5F0 { char pad[0x14]; int f14; };
+extern int DAT_00b0b374_0061C5F0;
+extern G179_M_0061C5F0 DAT_00b45278_0061C5F0;
+void __stdcall G179_F_0061C5F0_0061C5F0(G179_A_0061C5F0_0061C5F0* a);
+#pragma code_seg(".text$0061C5F0")
+void __stdcall G179_F_0061C5F0_0061C5F0(G179_A_0061C5F0_0061C5F0* a)
+{
+    DAT_00b0b374_0061C5F0 = a->f14;
+    for (G179_M_0061C5F0::iterator it = DAT_00b45278_0061C5F0.begin(); it != DAT_00b45278_0061C5F0.end(); ++it)
+    {
+        if ((*it).second)
+        {
+            (*it).second->Rel();
+            (*it).second = 0;
+        }
+    }
+    DAT_00b45278_0061C5F0.clear();
+}
+#pragma code_seg()
+

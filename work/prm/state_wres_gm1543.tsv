@@ -1,0 +1,11 @@
+0066ECF0	0	SKIP	None	None		
+00615FE0	0	SKIP	None	None		
+004634A0	0	SKIP	None	None		
+0069FA80	0	SAME	20	20		other:14,offset:6
+0050DB90	0	SAME	4	4		order:1
+0041DB50	0	SAME	38	38		other:2
+00413730	0	SAME	22	22		stack:3,branch:3,regcopy:1,offset:1
+0047B420	0	MATCH	10	0	pad,pad,pad,ret_type,pad,pad,pad,pad,pad,ret_type,member_reread2,member_reread2,pad,pad,pad,pad,pad	offset:1,other:1
+00461C10	0	IMPROVED	32	7	local_copy,local_copy	order:1
+006036D0	0	SAME	9	9		stack:1
+00461C10	1	SAME	70	70		other:9,pushpop:2,stack:2,call:1

@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1756_00526180_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$hashtable@UK526@@U1@UH526@@U?$_Identity@UK526@@@_STL@@UE526@@V?$allocator@UK526@@@4@@_STL@@QAEIABUK526@@@Z .text$00526180
+K ?erase@?$hashtable@UK526@@U1@UH526@@U?$_Identity@UK526@@@_STL@@UE526@@V?$allocator@UK526@@@4@@_STL@@QAEIABUK526@@@Z

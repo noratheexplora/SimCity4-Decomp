@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSCStandardTypeEntryView/GM1247_0066B6B0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G6B6X@@6B@ .rdata$00AADEB0
+S ??_7G6B6X@@6BG6B6S@@@ .rdata$00AADEC0
+S ??_7G6B6X@@6BG6B6P@@@ .rdata$00AADEE8
+R ??_7G6B6W@@6BG6B6S@@@
+R ??_7G6B6W@@6BG6B6P@@@
+R ??_GG6B6X@@UAEPAXI@Z

@@ -1,0 +1,17 @@
+004C8FF0	170	dec/gx_004C8760_nm.c	0.333	0.667			src/game/cSC4ViewInputControlQuery/GM367_004C9200_M.cpp
+004C9120	215	dec/gx_004C8760_nm.c	0.458	0.763			src/game/cSC4ViewInputControlQuery/GM367_004C9200_M.cpp
+005FAE50	159	dec/gxs_005FA810_nm.c	0.506	0.718			src/game/cSC4ViewInputControlQuery/GM367_004C9200_M.cpp
+0065E6A0	98	dec/gxr2_006596C0_nm.c	0.630	0.808			src/game/_unsorted/GM357_00635FA0_M.cpp
+0067FD80	118	dec/prmb_0067FD80.c	0.123	0.315	regalloc	F0485	src/game/_unsorted/GM378_004B62A0_M.cpp
+0067FE00	118	dec/prmb_0067FE00.c	0.123	0.315	regalloc	F0485	src/game/_unsorted/GM378_004B62A0_M.cpp
+00466CD0	279	dec/prmb_00466CD0.cpp	0.124	0.347	regalloc		src/game/cSC4ViewInputControlTerrainScrubber/GM363_004D8BC0_M.cpp
+0049C9B0	181	dec/prmb_0049C9B0.cpp	0.149	0.393	regalloc		src/game/cSC4ViewInputControlTerrainScrubber/GM363_004D8BC0_M.cpp
+0065F2C0	374	dec/prmb_0065F2C0.c	0.111	0.394	regalloc		src/game/_unsorted/GM382_0065F440_M.cpp
+006C9FB0	425	dec/vc2_006C9FB0.cpp	0.156	0.515	regalloc		src/game/cSC4FloraSimulator/GM381_006B2620_M.cpp
+00659500	442	dec/vc_00659500.cpp	0.207	0.542	regalloc		src/game/cSC4FloraSimulator/GM381_006B2620_M.cpp
+006392F0	405	dec/vc_006392F0.cpp	0.218	0.500			src/game/cSC4FloraSimulator/GM381_006B2620_M.cpp
+0057B170	472	dec/vc4_0057B170.cpp	0.259	0.619			src/game/cSC4FloraSimulator/GM381_006B2620_M.cpp
+006D0A40	402	dec/vc4_006D0A40.cpp	0.597	0.717	regalloc		src/game/cSC4FloraSimulator/GM381_006B2620_M.cpp
+00639170	375	dec/prmb_00639170.c	0.128	0.392	regalloc		src/game/_unsorted/GM382_004A9720_M.cpp
+0072FCA0	362	dec/prmb_0072FCA0.c	0.164	0.616	regalloc		src/game/_unsorted/GM382_004A9720_M.cpp
+004B2640	405	dec/gx_004AFE50_nm.c	0.386	0.769			src/game/_unsorted/GM382_004A9720_M.cpp

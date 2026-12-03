@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSCColorSequenceEntryView/SUB12022227_006663A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05PDOBBJNA@Color?$AA@ .rdata$00AAD918
+S ??_C@_08GCJNLIKG@Position?$AA@ .rdata$00AAD928
+S ??_C@_07POIENIBA@Refresh?$AA@ .rdata$00AAD934
+S ??_C@_06JBKGCNBB@Delete?$AA@ .rdata$00AAD93C
+S ??_C@_03LDFMNCOE@Add?$AA@ .rdata$00AAD944
+R ??_C@_05LPIJGKJ@Value?$AA@

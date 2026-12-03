@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4LotRetainingWallOccupant/GM943_005E2CE0_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AA2F18
+L __real@4b400000
+R __real@3dcccccd

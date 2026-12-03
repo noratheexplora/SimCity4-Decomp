@@ -1,0 +1,41 @@
+#pragma code_seg(".text$009CC050")
+bool cGZWinB::SetPointsImpl(int32_t n, const cPoint2 *pts, bool autosize, bool shrink)
+{
+	int32_t split = 0;
+	delete points;
+	pointCount = n;
+	points = new cPoint2[n];
+	style |= 0x10;
+	rect.left = 0x7FFFFFFF;
+	rect.top = 0x7FFFFFFF;
+	rect.right = 0x80000000;
+	rect.bottom = 0x80000000;
+	int32_t k = 0;
+	for (n = 0; n < pointCount; n++)
+	{
+		if (pts[n].y < pts[k].y || (pts[n].y == pts[k].y && pts[n].x < pts[k].x))
+		{
+			split = n;
+			k = n;
+		}
+		if (pts[n].x < rect.left)
+			rect.left = pts[n].x;
+		if (pts[n].y < rect.top)
+			rect.top = pts[n].y;
+		if (pts[n].x > rect.right)
+			rect.right = pts[n].x;
+		if (pts[n].y > rect.bottom)
+			rect.bottom = pts[n].y;
+	}
+	for (n = split; n < pointCount; n++)
+		points[n - split] = pts[n];
+	for (n = 0; n < split; n++)
+		points[pointCount - split + n] = pts[n];
+	if (autosize)
+		AutoSize(shrink);
+	ResetItems();
+	BuildItems();
+	InvalidateSelf();
+	return true;
+}
+

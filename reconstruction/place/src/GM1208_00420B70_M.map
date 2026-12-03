@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4AdvisorUIImageWinProc/GM1208_00420B70_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4AdvisorUIImageWinProc@@6BIB_00420B70@@@ .rdata$00A83AB0
+S ??_7cSC4AdvisorUIImageWinProc@@6BIA_00420B70@@@ .rdata$00A83AC0
+R ??_7IB_00420B70@@6B@

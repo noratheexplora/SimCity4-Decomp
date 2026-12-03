@@ -1,0 +1,16 @@
+006B3570	0	IMPROVED	94	72	inline_local_n,member_reread2,local_size,decl_form,block_temp,pad	order:1
+006D6380	0	SAME	29	29		pushpop:3,regcopy:1,const:1,other:1,stack:1
+006C91F0	0	SAME	122	122		float:3,call:1,const:1,stack:1
+0050FEB0	0	SAME	44	44		pushpop:3,branch:2,regcopy:1,stack:1,other:1
+004F2A70	0	IMPROVED	52	38	cond_form,local_copy,scope,split_var	pushpop:2,regcopy:2,stack:2
+0053F000	0	SAME	30	30		other:3,stack:3,regcopy:1,const:1
+00490820	0	SAME	64	64		other:5,pushpop:1,stack:1,branch:1
+0073CB60	0	IMPROVED	55	49	setter_byval,member_ref,wrap,param_type,swap,swap	stack:10,float:7,offset:3,other:3
+005179C0	0	IMPROVED	32	29	ret_type,flit,swap,cond_form,inline_local_n,block_temp,swap	order:1
+006DB2B0	0	IMPROVED	100	48	swap,vslot,swap,flip_cmp,swap,pad	order:1
+005004A0	0	SAME	58	58		float:17,stack:4,branch:1
+0073CB60	1	SAME	49	49		stack:8,offset:5,float:4,other:4
+004F2A70	1	SAME	38	38		other:5,stack:4,pushpop:3
+005179C0	1	SAME	29	29		stack:3,branch:2
+006B3570	1	SAME	72	72		order:1
+006DB2B0	1	IMPROVED	48	47	wrap,block_temp,swap,swap,flip_cmp,swap	branch:2

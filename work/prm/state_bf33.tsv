@@ -1,0 +1,6 @@
+006D42B0	0	IMPROVED	10002	8000	swap,type_local,swap	order:1
+007CB0B0	0	IMPROVED	43058	40067	swap,swap,swap,local_copy	branch:2,offset:1
+0075C420	0	IMPROVED	26109	6062	local_copy,volatile	regcopy:1,stack:1,other:1,branch:1
+007CB0B0	1	SAME	40067	40067		branch:2,other:1,call:1
+006D42B0	1	SAME	8000	8000		const:2
+0075C420	1	SAME	6062	6062		other:2,regcopy:1,stack:1

@@ -1,0 +1,8 @@
+# COMDATs of src/o1/std/F155_mapv.cpp placed at their original addresses (tools/check.py)
+S ?_M_erase@?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@QAEXPAU?$_Rb_tree_node@Uf155PV0@@@2@@Z .text$008FFA71
+K ?_M_erase@?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@QAEXPAU?$_Rb_tree_node@Uf155PV0@@@2@@Z
+S ?_M_erase@?$_Rb_tree@IUf155PV1@@U?$_Select1st@Uf155PV1@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV1@@@3@@_STL@@QAEXPAU?$_Rb_tree_node@Uf155PV1@@@2@@Z .text$00938C50
+K ?_M_erase@?$_Rb_tree@IUf155PV1@@U?$_Select1st@Uf155PV1@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV1@@@3@@_STL@@QAEXPAU?$_Rb_tree_node@Uf155PV1@@@2@@Z
+S ?CreateNode@?$f155MN@V?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@@@QAEPAU?$_Rb_tree_node@Uf155PV0@@@_STL@@ABUf155PV0@@@Z .text$009395DB
+K ?CreateNode@?$f155MN@V?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@@@QAEPAU?$_Rb_tree_node@Uf155PV0@@@_STL@@ABUf155PV0@@@Z
+R ??0?$vector@Uf155E0@@V?$allocator@Uf155E0@@@_STL@@@_STL@@QAE@ABV01@@Z

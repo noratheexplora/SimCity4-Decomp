@@ -1,0 +1,103 @@
+--- 00534AB0 full-line diff
+== strict: size 451
+@@ 00534AC4
+  fld    dword ptr [eax + 0x28]
+- add    eax, 0x28
+@@ 00534AD3
+  fstp   dword ptr [esp + 0xc]
+- fld    dword ptr [eax + 0xc]
++ fld    dword ptr [eax + 0x34]
+@@ 00534AE2
+  fstp   dword ptr [esp + 0x10]
+- fld    dword ptr [eax + 0x18]
++ fld    dword ptr [eax + 0x40]
+@@ 00534AF1
+  fstp   dword ptr [esp + 0x14]
+- fld    dword ptr [eax + 4]
++ fld    dword ptr [eax + 0x2c]
+@@ 00534AFB
+  fabs   
+- fld    dword ptr [eax + 0x10]
++ fld    dword ptr [eax + 0x38]
+@@ 00534B0A
+  fstp   dword ptr [esp + 0x1c]
+- fld    dword ptr [eax + 0x1c]
++ fld    dword ptr [eax + 0x44]
+@@ 00534B19
+  fstp   dword ptr [esp + 0x20]
+- fld    dword ptr [eax + 8]
++ fld    dword ptr [eax + 0x30]
+@@ 00534B28
+  fstp   dword ptr [esp]
+- fld    dword ptr [eax + 0x14]
++ fld    dword ptr [eax + 0x3c]
+@@ 00534B37
+  fstp   dword ptr [esp + 4]
+- fld    dword ptr [eax + 0x20]
++ fld    dword ptr [eax + 0x48]
+@@ 00534BCD
+  fstp   dword ptr [esp + 0x10]
+- fld    dword ptr [esp + 0x14]
+- fmul   st(1)
++ fmul   dword ptr [esp + 0x14]
+@@ 00534BDC
+  fstp   dword ptr [esp + 0x14]
+- fstp   st(0)
+@@ 00534C27
+  fstp   dword ptr [esp + 4]
+- fld    dword ptr [esp + 8]
+- fmul   st(1)
++ fmul   dword ptr [esp + 8]
+@@ 00534C36
+  fstp   dword ptr [esp + 8]
+- fstp   st(0)
+@@ 00534CBD
+  fld    dword ptr [ecx + 0x10c]
+- fchs   
+@@ 00534CC7
+  fmul   dword ptr [R]
+- fmul   dword ptr [R]
+- fld    st(3)
+- fmul   st(1)
+- faddp  st(4)
+- fld    st(1)
+- fmul   st(1)
++ fld    dword ptr [R]
++ fadd   st(1)
++ fst    dword ptr [esp + 0x28]
++ fmulp  st(4)
+@@ 00534CEA
+  fadd   st(0), st(0)
+- faddp  st(2)
+- fld    st(2)
+- fmul   st(1)
+- faddp  st(3)
+- fstp   st(0)
+- fld    dword ptr [esp]
++ fadd   dword ptr [R]
++ fmulp  st(1)
++ fld    dword ptr [esp + 0x28]
++ fmulp  st(2)
+@@ 00534D0D
+  mov    eax, dword ptr [esp + 0x30]
+- fadd   st(3)
++ fxch   st(2)
++ fadd   dword ptr [esp]
+@@ 00534D1C
+  fstp   dword ptr [eax]
+- fld    dword ptr [esp + 4]
+- fadd   st(1)
++ fxch   st(1)
++ fadd   dword ptr [esp + 4]
+@@ 00534D30
+  fstp   dword ptr [eax + 4]
+- fstp   st(0)
+- fld    dword ptr [esp + 8]
+- fadd   st(1)
++ fadd   dword ptr [esp + 8]
+@@ 00534D49
+  fstp   dword ptr [eax + 8]
+- fstp   st(0)
+- fstp   st(0)
+== loose (stack offsets masked): size 451, distance 57
+hint: member offset: 8 line(s) where the original is -40 bytes from yours, e.g. `fld    dword ptr [eax + 0xc]` vs yours `fld    dword ptr [eax + 0x34]`: a member or padding before it is too long by 40

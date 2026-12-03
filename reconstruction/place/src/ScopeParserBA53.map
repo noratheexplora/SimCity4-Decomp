@@ -1,0 +1,6 @@
+# COMDATs of src/o1/cGZScriptTerp/ScopeParserBA53.cpp placed at their original addresses (tools/check.py)
+S ??_GcClassBA2E7953@@UAEPAXI@Z .text$00944C2F
+S ??_7cClassBA2E7953@@6B@ .rdata$00AD4718
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

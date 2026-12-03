@@ -1,0 +1,631 @@
+00546220	775	dec/gm1353_00546220.cpp	-fxch st(N) | fmul st(N) | fstp dword ptr [R + N]
+00550B60	977	dec/gm1421_00550B60.cpp	-fxch st(N) | fmul st(N) | fstp dword ptr [R + N]
+005DD480	1470	dec/prmb_005DD480.cpp	-mov dword ptr [R + N], R | mov dword ptr [R + N], R
+005EB850	150	dec/prmb_005EB850.cpp	-mov dword ptr [R + N], R | mov dword ptr [R + N], R
+00665E80	472	dec/prmb_00665E80.cpp	-jmp J | -xor R, R
+0076B110	998	dec/prmb_0076B110.cpp	-jmp J | -xor R, R
+007ED720	1445	dec/prmb_007ED720.cpp	+xor R, R | cmp R, R | mov R, dword ptr [R + N]
+0041F830	1243	dec/gm1124_0041F830.cpp	+mov R, dword ptr [R + N] | -cmp R, R | -jmp J | -mov R, dword ptr [R + N] | cmp R, R
+0076AC30	1236	dec/gm1124_0076AC30.cpp	+cmp dword ptr [R], R | -cmp R, R | je J | mov R, dword ptr [R] | mov dword ptr [R + N], R
+007241B0	1201	dec/prmb_007241B0.cpp	-call dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | call R | pop R
+007E9900	1195	dec/prmb_007E9900.cpp	-mov byte ptr [R + N], N | -mov dword ptr [R + N], N | call R | call dword ptr [R + N] | mov R, dword ptr [R]
+00558510	953	dec/gm1421_00558510.cpp	+mov R, N | -fxch st(N) | -mov R, R | fmul st(N) | fstp dword ptr [R + N] | pop R
+005A0480	361	dec/prmb_005A0480.cpp	+pop R | -pop R | add R, N | je J | test R, R
+005A0BD0	361	dec/prmb_005A0BD0.cpp	+pop R | -pop R | add R, N | je J | test R, R
+00691050	162	dec/gm1153_00691050.cpp	+pop R | -pop R | add R, N | je J | test R, R
+007F1320	785	dec/prmb_007F1320.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R] | call dword ptr [R + N] | cmp R, R | mov dword ptr [R + N], R | push R
+00692210	755	dec/prmb_00692210.cpp	+mov dword ptr [R + N], R | mov R, dword ptr [R + N] | mov R, dword ptr [R]
+0042E020	727	dec/prmb_0042E020.cpp	+push N | -push N | mov R, dword ptr [R + N] | mov dword ptr [R + N], R
+004A2A70	371	dec/prmb_004A2A70.cpp	-je J | -test R, R
+005BB390	70	dec/gm1183_005BB390.cpp	-je J | -test R, R
+00699D20	248	dec/prmb_00699D20.cpp	-je J | -test R, R
+004708B0	667	dec/prmb_004708B0.cpp	+inc R | +mov R, byte ptr [R - N] | +mov byte ptr [R], R | -inc R | -mov R, byte ptr [R - N] | -mov byte ptr [R], R | dec R | mov R, dword ptr [R - N] | sub R, 
+006E6DA0	657	dec/gm1393_006E6DA0.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | +mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | -mov dword ptr [R + N], R | 
+004E05A0	655	dec/prmb_004E05A0.cpp	+add R, N | -lea R, [R + N] | jmp J
+004B2640	405	dec/gm1134_004B2640.cpp	+mov R, R | -lea R, [R + N] | push R
+005E92D0	94	dec/gm1169_005E92D0.cpp	+mov R, R | -lea R, [R + N] | push R
+007697F0	152	dec/gm1210_007697F0.cpp	+mov R, R | -lea R, [R + N] | push R
+007FD3D0	623	dec/prmb_007FD3D0.cpp	+fst dword ptr [R + N] | +fstp dword ptr [R + N] | -fst dword ptr [R + N] | -fstp dword ptr [R + N] | fstp dword ptr [R + N] | pop R
+004FC440	619	dec/prmb_004FC440.cpp	+mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | lea R, [R + N] | mov R, dword ptr [R] | mov dword ptr [R + N], R | mov dword ptr [R], R
+004CCCB0	612	dec/prmb_004CCCB0.cpp	+mov R, N | +sub R, N | +xor R, R | -mov R, R | -sub R, N | -xor R, R | je J | pop R | push R | sub R, N
+0052E910	612	dec/prmb_0052E910.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | call R | call dword ptr [R + N] | mov R, R |
+00718D20	609	dec/gm944_00718D20.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R], R | -mov R, dword ptr [R + N] | -mov dword ptr [R], R | lea R, [R + N]
+0079EFD0	593	dec/gm1128_0079EFD0.cpp	+cmp R, -N | +jg J | -jge J | -test R, R
+0079EB40	587	dec/gm1130_0079EB40.cpp	+cmp R, -N | +jg J | -jge J | -nop | -test R, R | mov R, dword ptr [R + N] | mov dword ptr [R + N], N
+00513810	245	dec/prmb_00513810.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | lea R, [R + N] | push R
+006F7BA0	338	dec/prmb_006F7BA0.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | lea R, [R + N] | push R
+007EAC70	574	dec/gm9998_007EAC70.cpp	+jmp J | +mov R, dword ptr [R + N] | +test R, R | -xor R, R | call dword ptr [R + N]
+00507CD0	120	dec/prmb_00507CD0.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | call dword ptr [R + N]
+0050F790	410	dec/prmb_0050F790.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | call dword ptr [R + N]
+00656C80	514	dec/prmb_00656C80.cpp	-mov dword ptr [R + N], N | cmp R, R | ja J
+00748C90	507	dec/gm1536_00748C90.cpp	+lea R, [R] | +mov R, R | +mov R, byte ptr [R + R*N + N] | +mov byte ptr [R], R | +or R, N | -or byte ptr [R + R*N + N], N | call dword ptr [R + N] | lea R, [R 
+004805B0	447	dec/gm1179_004805B0.cpp	+mov dword ptr [R + N], R | cmp R, R | je J
+00550090	53	dec/prmb_00550090.cpp	+mov dword ptr [R + N], R | cmp R, R | je J
+00705750	497	dec/prmb_00705750.cpp	+jmp J | -fstp dword ptr [R + N] | fadd dword ptr [R + N]
+00818490	488	dec/prmb_00818490.cpp	+cmp R, R | +mov R, dword ptr [R + N] | +mov R, dword ptr [R - N] | -cmp R, R | -mov R, R | -mov R, dword ptr [R + N] | add R, N | je J | mov R, R | mov R, dwor
+004DFCB0	480	dec/gm1130_004DFCB0.cpp	+cmp R, R | +setne R | pop R
+00449070	478	dec/prmb_00449070.c	+lea R, [R + N] | +mov R, N | +mov byte ptr [R + N], R | +mov dword ptr [R + N], R | +push N | +push R | +xor R, R | -add R, N | -lea R, [R + N] | -mov R, N | -
+0057C880	477	dec/prmb_0057C880.cpp	+mov R, dword ptr [R] | +mov dword ptr [R + N], R | -jmp J | -mov R, dword ptr [R] | -mov dword ptr [R + N], R | -xor R, R | call dword ptr [R + N] | mov R, R |
+0047EBB0	474	dec/gm1140_0047EBB0.cpp	+mov dword ptr [R + N], R | -mov dword ptr [R + N], R | cmp R, R | jne J
+00578BA0	470	dec/gm1154_00578BA0.cpp	+call R | +mov R, dword ptr [R + N] | -add R, N | -call dword ptr [R] | -mov R, dword ptr [R + N] | call R | call dword ptr [R + N] | lea R, [R + N] | mov R, dw
+00778630	469	dec/prmb_00778630.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | +mov dword ptr [R + N], R | -mov R, R | -mov R, dword ptr [R] | -mov dword ptr [R + N], N | call dword ptr [
+0078C590	464	dec/prmb_0078C590.cpp	-mov dword ptr [R + N], N | call R | mov dword ptr [R + N], R
+0047FA80	457	dec/gm1438_0047FA80.cpp	-cmp R, R | -je J
+007BD200	456	dec/prmb_007BD200.cpp	+mov R, dword ptr [R + N] | -lea R, [R + N] | inc dword ptr [R + N] | push R
+00545D60	442	dec/prmb_00545D60.cpp	+fmul st(N) | +fxch st(N) | -fld st(N) | -fmulp st(N) | fdivr dword ptr [R + N] | fxch st(N)
+007CBE40	437	dec/prmb_007CBE40.cpp	+fstp dword ptr [R + N] | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -fstp dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], 
+006D2870	426	dec/prmb_006D2870.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | +mov dword ptr [R], R | -mov dword ptr [R], R | mov R, dword ptr [R + N] | mov R, dword ptr [R] | mov dword 
+008203A0	104	dec/gm112_008203A0.cpp	+push R | -mov R, R | -push R | call R
+00820410	58	dec/gm62_00820410.cpp	+push R | -mov R, R | -push R | call R
+008212A0	127	dec/prmb_008212A0.cpp	+push R | -mov R, R | -push R | call R
+00821320	72	dec/prmb_00821320.cpp	+push R | -mov R, R | -push R | call R
+00821400	65	dec/gm1264_00821400.cpp	+push R | -mov R, R | -push R | call R
+005BE920	226	dec/prmb_005BE920.cpp	+jmp J | +xor R, R | -jmp J | -xor R, R
+0061B9A0	80	dec/prmb_0061B9A0.cpp	+jmp J | +xor R, R | -jmp J | -xor R, R
+006E0B80	116	dec/gm1521_006E0B80.cpp	+jmp J | +xor R, R | -jmp J | -xor R, R
+00434C40	421	dec/prmb_00434C40.cpp	+jb J | -jl J | cmp R, R
+0041D3C0	49	dec/prmb_0041D3C0.cpp	+mov R, dword ptr [R + N]
+006E3160	41	dec/prmb_006E3160.cpp	+mov R, dword ptr [R + N]
+00775B50	133	dec/gm1354_00775B50.cpp	+mov R, dword ptr [R + N]
+007A5610	197	dec/gm1348_007A5610.cpp	+mov R, dword ptr [R + N]
+00553CF0	415	dec/prmb_00553CF0.cpp	+mov R, dword ptr [R + N] | -mov R, R | movzx R, byte ptr [R + N]
+004A24D0	414	dec/prmb_004A24D0.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, R | mov dword ptr [R], R
+004CADE0	410	dec/prmb_004CADE0.cpp	+cmp R, R | +mov R, R | -cmp R, R | mov R, R
+004F6620	410	dec/prmb_004F6620.cpp	+mov dword ptr [R + N], R | dec R | mov R, R
+004209D0	402	dec/prmb_004209D0.cpp	+fmul dword ptr [R] | -fmul qword ptr [R] | mov R, dword ptr [R + N] | sub R, R
+0061C950	401	dec/prmb_0061C950.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | test R, R
+0041E320	398	dec/prmb_0041E320.cpp	+mov R, dword ptr [R + N] | -lea R, [R + N] | -mov dword ptr [R + N], R | cmp R, R | je J | push R
+0045A850	396	dec/prmb_0045A850.cpp	+mov R, dword ptr [R + N] | -jmp J | -mov R, R | -mov dword ptr [R + N], R | call dword ptr [R + N] | mov R, R
+00550F40	395	dec/prmb_00550F40.cpp	+cmp byte ptr [R + N], R | +movsx R, byte ptr [R + N] | -cmp R, byte ptr [R + N] | -mov R, dword ptr [R + N] | je J | mov R, byte ptr [R + N] | push R
+00454C10	389	dec/prmb_00454C10.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov byte ptr [R + N], R | add R, N | call R | mov R, dword ptr [R]
+0082F440	389	dec/gm1501_0082F440.cpp	+fadd dword ptr [R + N] | +fld dword ptr [R + N] | -fadd dword ptr [R + N] | -fld dword ptr [R + N] | fmul dword ptr [R] | fstp dword ptr [R + N]
+007AA110	385	dec/gm1141_007AA110.cpp	+inc R | -inc R | inc R
+0075FEE0	384	dec/prmb_0075FEE0.cpp	+jmp J | +lea R, [R] | +mov dword ptr [R], R
+004BAE20	218	dec/prmb_004BAE20.cpp	-mov byte ptr [R + N], N | mov R, N | pop R
+007FAE90	165	dec/gm1354_007FAE90.cpp	-mov byte ptr [R + N], N | mov R, N | pop R
+006E9F60	383	dec/prmb_006E9F60.cpp	+push R | -mov R, R | -push R | call R | mov R, dword ptr [R]
+006F91C0	376	dec/prmb_006F91C0.cpp	-mov dword ptr [R + N], N | call R | push R
+0055B480	374	dec/prmb_0055B480.cpp	+call R | +mov R, R | +push R | push R
+0059D060	367	dec/gm1560_0059D060.cpp	+add R, N | +mov R, dword ptr [R + N] | -add R, N | -mov R, dword ptr [R + N] | add R, N | mov R, dword ptr [R + N]
+004B19F0	365	dec/prmb_004B19F0.cpp	+push R | call R | push R
+004DA6C0	220	dec/prmb_004DA6C0.cpp	+mov R, dword ptr [R] | -mov R, R | test R, R
+005840E0	139	dec/gm1156_005840E0.cpp	+mov R, dword ptr [R] | -mov R, R | test R, R
+00698DE0	359	dec/prmb_00698DE0.cpp	+mov R, dword ptr [R + N] | call dword ptr [R + N] | mov R, dword ptr [R + N]
+006E1570	357	dec/prmb_006E1570.cpp	+cmp R, R | -cmp R, dword ptr [R] | -lea R, [R] | cmp dword ptr [R + N], R | je J
+00607C30	356	dec/prmb_00607C30.cpp	-mov dword ptr [R + N], N | call dword ptr [R + N] | mov R, dword ptr [R]
+00570AE0	353	dec/gm1494_00570AE0.cpp	+mov dword ptr [R], R | mov dword ptr [R], R
+00707FB0	350	dec/asb_00707FB0.cpp	+mov R, R | +movsx R, R | +nop | -lea R, [R] | -mov R, R | mov R, R | mov R, dword ptr [R + N]
+007ADAC0	348	dec/gm1437_007ADAC0.cpp	+lea R, [R + R] | +mov R, R | -add R, R | -mov R, R | call dword ptr [R + N] | mov R, R
+005276A0	347	dec/gm1134_005276A0.cpp	+lea R, [R] | -mov dword ptr [R + N], R | je J | mov R, dword ptr [R] | mov dword ptr [R + N], R
+004E1C20	343	dec/prmb_004E1C20.cpp	+mov dword ptr [R + N], N | +mov dword ptr [R + N], R | +push N | -mov dword ptr [R + N], R | -push N | lea R, [R + N] | mov R, R | mov dword ptr [R + N], N | m
+005125E0	342	dec/gm1362_005125E0c.cpp	+lea R, [R + N] | -lea R, [R + N] | mov byte ptr [R + N], R | mov dword ptr [R + N], R | push -N
+00675DF0	340	dec/gm1141_00675DF0.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | cmp R, R | je J | push R
+007E8F30	340	dec/prmb_007E8F30.cpp	+add R, R | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -add R, R | -mov dword ptr [R + N], R | mov R, dword ptr [R + N] | mov R, dword ptr [R] | mo
+0075D680	337	dec/gm1202_0075D680.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | add R, N | fld dword ptr [R] | fmul dword ptr [R] | mov R, dword ptr [R + N] | m
+004AE200	336	dec/gm1162_004AE200.cpp	+fstp qword ptr [R + N] | -fstp qword ptr [R + N] | add R, N | mov R, dword ptr [R + N]
+005E17C0	336	dec/gm1356_005E17C0.cpp	+mov byte ptr [R + N], R | +mov dword ptr [R + N], R | -mov byte ptr [R + N], N | -mov dword ptr [R + N], R | mov byte ptr [R + N], R | mov dword ptr [R + N], R
+007BA030	335	dec/gm1131_007BA030.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov byte ptr [R], R | call R | je J | lea R, [R + N] | mov R, dword ptr [R + N] | mov dword ptr [R + N]
+005B0450	334	dec/gm1163_005B0450.cpp	+add R, R | +mov R, dword ptr [R + N] | -add R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | add R, R | imul R, R, N | lea R, [R + N] | mov R, dword 
+00701A60	334	dec/prmb_00701A60.cpp	+lea R, [R + N] | -lea R, [R + N] | -lea R, [R] | -mov dword ptr [R + N], R | cmp R, R | jne J | mov R, dword ptr [R + N] | mov dword ptr [R + N], R | mov dword
+00671140	331	dec/prmb_00671140.cpp	+mov R, dword ptr [R + N] | -lea R, [R + N] | -mov dword ptr [R + N], R | call R | lea R, [R + N] | mov R, dword ptr [R + N] | mov R, dword ptr [R] | push R
+00464C20	329	dec/prmb_00464C20.cpp	+mov byte ptr [R + N], N | -mov byte ptr [R + N], R | -xor R, R | call R | lea R, [R + N] | mov dword ptr [R + N], R | push R
+0078C770	329	dec/prmb_0078C770.cpp	+mov R, dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R + N] | cmp R, dword ptr [R + N] | lea R, [R + R*N] | mov R, dword ptr [R + R*N + N]
+004ED2A0	327	dec/prmb_004ED2A0.cpp	+fld dword ptr [R] | +fmul dword ptr [R + N] | +push N | -fld dword ptr [R + N] | -fmul dword ptr [R] | call dword ptr [R + N] | mov R, R | mov R, dword ptr [R]
+0075EDC0	327	dec/gm1181_0075EDC0.cpp	+mov dword ptr [R + N], N | -mov dword ptr [R + N], R | -xor R, R | mov dword ptr [R], R | pop R
+00587F30	324	dec/prmb_00587F30.cpp	+mov R, dword ptr [R] | +mov dword ptr [R + N], R | -mov dword ptr [R + N], R | mov R, dword ptr [R + N] | mov dword ptr [R + N], R
+0083F420	324	dec/gm1191_0083F420.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | mov R, dword ptr [R + N] | xor R, R
+004B28C0	161	dec/gm1354_004B28C0.cpp	+mov byte ptr [R + N], N | call R | push R
+004B2970	161	dec/gm1354_004B2970.cpp	+mov byte ptr [R + N], N | call R | push R
+00759750	322	dec/prmb_00759750.cpp	+mov R, byte ptr [R] | +mov byte ptr [R], R | +or R, N | -or byte ptr [R + R*N + N], N | call R | lea R, [R + R*N + N] | mov R, R | mov R, dword ptr [R + N] | p
+0050EF50	321	dec/prmb_0050EF50.cpp	+cmp R, dword ptr [R + N] | -cmp R, R | -cmp dword ptr [R + N], R | -mov R, dword ptr [R + N] | je J | mov R, dword ptr [R + N] | push R
+004748F0	316	dec/prmb_004748F0.cpp	-mov dword ptr [R + N], R | mov dword ptr [R + N], R | push N
+00689940	310	dec/prmb_00689940.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -lea R, [R] | add R, R | call dword ptr [R + N] | mov dword ptr [R + N], R
+0043AA30	305	dec/gm1154_0043AA30.cpp	+mov R, dword ptr [R + N] | -lea R, [R] | -mov R, dword ptr [R + N] | call R | push R | sub R, N
+006383A0	305	dec/prmb_006383A0.cpp	+mov R, byte ptr [R + N] | +xor R, R | -mov R, dword ptr [R + N] | lea R, [R + R*N + N] | mov R, dword ptr [R + N] | mov R, dword ptr [R + R*N + N]
+005C5EC0	201	dec/gm1238_005C5EC0.cpp	+jbe J | -je J | test R, R
+005F8570	99	dec/gm1216_005F8570.cpp	+jbe J | -je J | test R, R
+00587010	299	dec/gm1499_00587010.cpp	+movsx R, byte ptr [R + R] | +xor R, R | -mov R, R | -movsx R, byte ptr [R + R] | je J | lea R, [R + R*N] | sub R, R | xor R, R
+00743A10	299	dec/gm1205_00743A10.cpp	+fild dword ptr [R + N] | +mov dword ptr [R + N], R | -fild dword ptr [R + N] | fmul dword ptr [R + N] | fsubp st(N) | jge J
+0045BBF0	298	dec/prmb_0045BBF0.cpp	+mov R, R | +movsx R, R | -mov R, R | mov R, R
+00615840	298	dec/prmb_00615840.cpp	+mov R, R | +movzx R, R | -mov R, R | mov R, R
+00741CB0	298	dec/prmb_00741CB0.cpp	+je J | +jp J | +shr R, N | -je J | -jnp J | -shr R, N | and R, N | mov R, R | test R, N
+00698490	295	dec/prmb_00698490.cpp	-lea R, [R] | -mov dword ptr [R + N], N | call dword ptr [R + N] | mov R, R
+007FB1E0	295	dec/gm1160_007FB1E0.cpp	+cmp R, R | +pop R | +push R | -mov byte ptr [R + N], N | -push R | dec R | jge J | mov R, N | mov R, byte ptr [R + N] | mov byte ptr [R + N], R | mov dword ptr
+004629B0	294	dec/gm1480_004629B0.cpp	+mov byte ptr [R + N], N | -mov byte ptr [R + N], R | -xor R, R | add R, R | call R | lea R, [R + N] | mov R, dword ptr [R + N] | mov dword ptr [R + N], R
+004702B0	114	dec/gm1224_004702B0.cpp	+je J | +lea R, [R] | +mov R, dword ptr [R + N] | -je J | -lea R, [R] | cmp R, R | lea R, [R + N] | mov R, dword ptr [R + N] | push R
+004BE8F0	84	dec/prmb_004BE8F0.cpp	+je J | +lea R, [R] | +mov R, dword ptr [R + N] | -je J | -lea R, [R] | cmp R, R | lea R, [R + N] | mov R, dword ptr [R + N] | push R
+0069F9D0	96	dec/prmb_0069F9D0.cpp	+je J | +lea R, [R] | +mov R, dword ptr [R + N] | -je J | -lea R, [R] | cmp R, R | lea R, [R + N] | mov R, dword ptr [R + N] | push R
+0054D8D0	293	dec/prmb_0054D8D0.cpp	+mov byte ptr [R + N], R | -faddp st(N) | -fld dword ptr [R + N] | -fmul dword ptr [R + N] | -mov byte ptr [R + N], R | fld dword ptr [R + N] | fmul dword ptr [
+0060A920	292	dec/gm1174_0060A920.cpp	+mov R, dword ptr [R + N] | +sub R, R | -mov R, R | -mov R, dword ptr [R + N] | -sub R, R | call R | jbe J | mov R, dword ptr [R + N] | mov dword ptr [R + N], R
+0051A7D0	289	dec/prmb_0051A7D0.cpp	+lea R, [R + N] | +mov dword ptr [R + N], N | -lea R, [R + N] | call R | mov R, R | push R | ret N
+00700200	289	dec/gm1005_00700200.cpp	+mov R, R | +mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | call R | mov R, dword ptr [R + N] | sub R, R
+00703420	288	dec/gm1146_00703420.cpp	-call R | -lea R, [R + N] | mov R, N | pop R
+007BA300	285	dec/prmb_007BA300.cpp	+mov R, dword ptr [R + N] | +push R | -mov R, R | -push R | lea R, [R + N] | mov R, dword ptr [R + N] | push R | sub R, R
+004E8AD0	284	dec/prmb_004E8AD0.c	+add R, N | +call R | +call dword ptr [R + N] | +call dword ptr [R] | +cmp byte ptr [R + N], R | +lea R, [R + N] | +mov R, N | +mov R, R | +mov R, dword ptr [R 
+004EC2B0	284	dec/gm1102_004EC2B0.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | cmp R, R
+006764B0	284	dec/prmb_006764B0.c	+add R, N | +add R, R | +div dword ptr [R + N] | +inc R | +je J | +lea R, [R + N] | +lea R, [R + R*N] | +lea R, [R] | +mov R, R | +mov R, dword ptr [R + N] | +m
+005D9AA0	125	dec/prmb_005D9AA0.cpp	+call dword ptr [R + N] | -call dword ptr [R + N] | mov R, dword ptr [R]
+00683F50	158	dec/gm1388_00683F50.cpp	+call dword ptr [R + N] | -call dword ptr [R + N] | mov R, dword ptr [R]
+005D7F00	279	dec/prmb_005D7F00.cpp	-mov byte ptr [R + N], N | mov R, dword ptr [R + N] | mov R, dword ptr [R]
+006596C0	277	dec/gm1142_006596C0.cpp	-mov R, dword ptr [R + N] | -mov byte ptr [R], N | call dword ptr [R + N] | mov R, N | pop R
+008337C0	271	dec/gm1164_008337C0.cpp	+imul R, dword ptr [R + N] | +mov R, R | -imul R, R | -mov R, dword ptr [R + N] | add R, N | mov R, dword ptr [R + N] | mov R, dword ptr [R] | shr R, N
+006478A0	270	dec/gm1170_006478A0.cpp	+mov R, R | +mov dword ptr [R + N], R | +sub R, R | -lea R, [R + N] | -mov dword ptr [R + N], R | -sub R, R | lea R, [R + N] | mov R, dword ptr [R + N] | mov dw
+005BD3C0	269	dec/prmb_005BD3C0.cpp	+jmp J | +xor R, R | -jmp J | -xor R, R | jmp J
+0048F380	268	dec/prmb_0048F380.cpp	+mov R, R | +mov R, dword ptr [R + N] | -mov R, R | -mov dword ptr [R + N], R | call dword ptr [R + N] | cmp R, N | mov R, dword ptr [R] | mov dword ptr [R + N]
+0065AF10	268	dec/prmb_0065AF10.cpp	+mov R, dword ptr [R + N] | +nop | -lea R, [R + R + N] | -mov R, dword ptr [R + N] | mov R, dword ptr [R]
+0067F0D0	268	dec/gm1497_0067F0D0.cpp	+add R, N | +push R | -add R, N | call R | lea R, [R + N] | test R, R
+0075DE60	267	dec/prmb_0075DE60.cpp	+call dword ptr [R + N] | -call dword ptr [R + N] | push N
+004A4210	137	dec/prmb_004A4210.cpp	-mov dword ptr [R + N], R | call R | mov R, R
+0069D0A0	129	dec/prmb_0069D0A0.cpp	-mov dword ptr [R + N], R | call R | mov R, R
+00476160	129	dec/gm1058_00476160.cpp	+cmp R, dword ptr [R] | -cmp R, R | -mov R, dword ptr [R] | je J | mov R, dword ptr [R + N] | xor R, R
+004761F0	136	dec/gm1170_004761F0.cpp	+cmp R, dword ptr [R] | -cmp R, R | -mov R, dword ptr [R] | je J | mov R, dword ptr [R + N] | xor R, R
+006AD320	265	dec/gm1172_006AD320.cpp	+fld dword ptr [R] | +fmul dword ptr [R] | -fld dword ptr [R] | -fmul dword ptr [R] | call dword ptr [R + N] | fadd dword ptr [R + N] | fld dword ptr [R + N] | 
+007D3D80	264	dec/prmb_007D3D80.cpp	+lea R, [R + N] | -lea R, [R + N] | -mov R, dword ptr [R - N] | -mov dword ptr [R], R | lea R, [R + N] | lea R, [R] | mov R, N | mov R, dword ptr [R - N]
+005180E0	263	dec/prmb_005180E0.cpp	+mov R, dword ptr [R + N] | -lea R, [R] | lea R, [R + N] | mov R, R | sub R, N
+005AAFE0	262	dec/prmb_005AAFE0.cpp	-fadd dword ptr [R + N] | -fld dword ptr [R + N] | -fmul dword ptr [R] | -fstp dword ptr [R + N] | -fsub dword ptr [R + N] | fstp dword ptr [R + N] | pop R
+00434360	261	dec/prmb_00434360.cpp	+mov R, dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R + N] | cmp R, -N | mov dword ptr [R + N], R
+00515660	261	dec/prmb_00515660.cpp	+jl J | -jb J | -jmp J | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | lea R, [R + N] | mov dword ptr [R + N], N
+0043AFF0	260	dec/gm1323_0043AFF0.cpp	+mov R, R | +mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | add R, N | cmp R, R | je J | mov R, dword ptr [R]
+007F5F00	257	dec/gm1141_007F5F00.cpp	+mov R, R | -lea R, [R + N] | mov R, dword ptr [R + N] | push R
+007C9220	256	dec/prmb_007C9220.cpp	+call dword ptr [R + N] | +mov R, R | +mov R, dword ptr [R] | call R | mov R, dword ptr [R]
+004B4AF0	255	dec/gm1560_004B4AF0.cpp	+add R, N | -add R, N | -mov dword ptr [R], N | mov R, R | pop R | ret N
+00545F20	254	dec/prmb_00545F20.cpp	-fst dword ptr [R + N] | fmul dword ptr [R] | fstp dword ptr [R + N]
+00564450	141	dec/gm1155_00564450.cpp	+mov R, dword ptr [R + N] | -mov R, R | test R, R
+0056CFE0	113	dec/gm1162_0056CFE0.cpp	+mov R, dword ptr [R + N] | -mov R, R | test R, R
+006EAED0	253	dec/gm1159_006EAED0.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | call dword ptr [R + N] | mov R, R | mov R, dword ptr [R + N] | m
+00639070	252	dec/gm1203_00639070.cpp	+mov R, dword ptr [R + N] | mov R, dword ptr [R - N] | mov dword ptr [R + N], R | mov dword ptr [R], R
+00547530	250	dec/prmb_00547530.cpp	+mov R, dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R] | mov R, R | mov R, dword ptr [R] | push R
+006AD430	249	dec/prmb_006AD430.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | pop R
+00740AB0	249	dec/prmb_00740AB0.cpp	+fld st(N) | +fstp dword ptr [R + N] | -fst dword ptr [R + N] | fld st(N) | fmul dword ptr [R] | fstp dword ptr [R + N]
+006BA6B0	248	dec/prmb_006BA6B0.cpp	+fild dword ptr [R + N] | +fstp dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | mov R, dword ptr [R] | push R | sub R, N | xor R, R
+005A27A0	68	dec/prmb_005A27A0.cpp	+mov dword ptr [R + N], R | -mov dword ptr [R + N], R | -mov dword ptr [R], R | mov R, dword ptr [R + N] | mov dword ptr [R + N], R | push R | xor R, R
+007D0580	176	dec/prmb_007D0580.cpp	+mov dword ptr [R + N], R | -mov dword ptr [R + N], R | -mov dword ptr [R], R | mov R, dword ptr [R + N] | mov dword ptr [R + N], R | push R | xor R, R
+0040AC10	241	dec/gm1239_0040AC10.cpp	+pop R | -pop R | je J | pop R | test R, R | xor R, R
+00434520	241	dec/prmb_00434520.cpp	+cmp R, R | +mov R, R | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -cmp R, R | -mov R, R | add R, N | cmp dword ptr [R], N | je J | jne J | lea R, 
+00494A30	241	dec/prmb_00494A30.cpp	-mov dword ptr [R + N], R | mov R, R
+0058BFF0	239	dec/gm1358_0058BFF0.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | mov R, dword ptr [R] | push R
+004852A0	238	dec/prmb_004852A0.cpp	-mov byte ptr [R], N | call dword ptr [R + N] | mov R, R
+0048DA50	77	dec/gm191_0048DA50.cpp	-lea R, [R + N] | push R
+005EA2F0	55	dec/gm419_005EA2F0.cpp	-lea R, [R + N] | push R
+0079FB90	53	dec/gm191_0079FB90.cpp	-lea R, [R + N] | push R
+007A12D0	53	dec/gm365_007A12D0.cpp	-lea R, [R + N] | push R
+004BAD30	237	dec/prmb_004BAD30.cpp	+mov R, byte ptr [R] | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, byte ptr [R] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | le
+005BD4D0	107	dec/prmb_005BD4D0.cpp	+jne J | +not R | -je J | shr R, N | test R, N
+005BEBA0	126	dec/prmb_005BEBA0.cpp	+jne J | +not R | -je J | shr R, N | test R, N
+006CF960	95	dec/gm1522_006CF960.cpp	-add R, N | call R
+006CF9C0	138	dec/gm1184_006CF9C0.cpp	-add R, N | call R
+00757560	233	dec/prmb_00757560.cpp	-mov R, R | -mov dword ptr [R + N], R | call dword ptr [R + N]
+006B04F0	232	dec/gm1301_006B04F0.cpp	-mov dword ptr [R + N], N | mov dword ptr [R + N], N
+007FC020	116	dec/gm1521_007FC020.cpp	+fstp dword ptr [R + N] | -fstp dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | fstp dword ptr [R] | fxch st(N)
+007FCE20	116	dec/gm1521_007FCE20.cpp	+fstp dword ptr [R + N] | -fstp dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | fstp dword ptr [R] | fxch st(N)
+0063C7A0	231	dec/gm1513_0063C7A0.cpp	+mov dword ptr [R + N], R | -lea R, [R] | lea R, [R + N] | mov R, R | mov dword ptr [R + N], R
+007FEEF0	231	dec/gm1301_007FEEF0.cpp	+mov dword ptr [R + N], R | +mov dword ptr [R], R | -mov dword ptr [R], R | lea R, [R + N] | mov R, R | mov dword ptr [R + N], R
+0055B150	230	dec/prmb_0055B150.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -fst dword ptr [R + N] | fmul dword ptr [R] | fstp dword ptr [R + N]
+005367C0	229	dec/prmb_005367C0.cpp	-fmul st(N) | -fxch st(N) | fmulp st(N)
+006155C0	229	dec/prmb_006155C0.cpp	+lea R, [R] | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -lea R, [R] | -mov R, R | je J | mov R, R | mov R, dword ptr [R + R*N] | mov byte ptr [R +
+00439450	228	dec/gm1300_00439450.cpp	-mov R, N | -pop R | -ret
+007754B0	227	dec/prmb_007754B0.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + R*N - N], R | -jle J | -jmp J | -mov dword ptr [R - N], R | -test R, R | mov R, dword ptr [R + N] | mov dword pt
+005EFEF0	112	dec/gm1225_005EFEF0.cpp	+call R | +ret | -jmp J | -lea R, [R + N] | -xor R, R | mov R, dword ptr [R + N] | mov dword ptr [R + N], R | pop R
+005F0340	112	dec/gm1225_005F0340.cpp	+call R | +ret | -jmp J | -lea R, [R + N] | -xor R, R | mov R, dword ptr [R + N] | mov dword ptr [R + N], R | pop R
+0049DBA0	221	dec/prmb_0049DBA0.cpp	+lea R, [R - N] | +mov R, N | -lea R, [R - N] | -mov R, dword ptr [R] | -mov dword ptr [R + N], R | inc R | lea R, [R + N] | mov dword ptr [R + N], R | mov dwor
+00557410	221	dec/gm1180_00557410.cpp	+mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | -mov dword ptr [R + N], R | lea R, [R + N] | mov R, dword ptr [R] | mov dword ptr [R + N], R | push 
+004E3840	218	dec/prmb_004E3840.cpp	+ja J | +mov R, byte ptr [R + N] | +test R, R | -cmp byte ptr [R + N], N | -jae J
+004E3A10	218	dec/prmb_004E3A10.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | +mov dword ptr [R + N], R | -mov R, R | -mov R, dword ptr [R] | call dword ptr [R + N] | je J | test R, R
+0052BC50	218	dec/gm1062_0052BC50.cpp	+mov R, dword ptr [R + N] | -mov R, R | call R | fstp dword ptr [R] | push R
+006A2C80	217	dec/gm1181_006A2C80.cpp	+cmp R, R | -cmp R, dword ptr [R + N] | je J
+00711A70	217	dec/prmb_00711A70.cpp	+lea R, [R + R*N] | +mov R, dword ptr [R + N] | -add R, R | -imul R, R, N | imul R | jae J | lea R, [R + N] | mov R, dword ptr [R + N] | push R | sar R, N
+00758620	213	dec/prmb_00758620.cpp	+and R, N | +lea R, [R + R*N + N] | +mov R, byte ptr [R] | +mov byte ptr [R], R | -and byte ptr [R + R*N + N], N | -lea R, [R + R*N + N] | add R, -N | call R | 
+00668FF0	212	dec/prmb_00668FF0.cpp	-mov dword ptr [R + N], R | call R | lea R, [R + N]
+00640E10	211	dec/prmb_00640E10.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | call R | cmp R, R
+0042F5D0	210	dec/prmb_0042F5D0.cpp	+mov dword ptr [R + R], R | -add R, R | -mov dword ptr [R], R | cmp R, R | je J | mov R, dword ptr [R + R] | mov R, dword ptr [R]
+00679450	209	dec/gm1353_00679450.cpp	-mov R, dword ptr [R + N] | call R | mov R, dword ptr [R + N]
+00424E30	54	dec/prmb_00424E30.cpp	+call dword ptr [R + N] | +mov R, dword ptr [R + N] | -call dword ptr [R + N] | -mov R, R | mov R, R | mov R, dword ptr [R + N] | push R
+0076E710	77	dec/prmb_0076E710.cpp	+call dword ptr [R + N] | +mov R, dword ptr [R + N] | -call dword ptr [R + N] | -mov R, R | mov R, R | mov R, dword ptr [R + N] | push R
+0076E760	77	dec/prmb_0076E760.cpp	+call dword ptr [R + N] | +mov R, dword ptr [R + N] | -call dword ptr [R + N] | -mov R, R | mov R, R | mov R, dword ptr [R + N] | push R
+0050B290	208	dec/gm1198_0050B290.cpp	+cmp R, R | +mov R, dword ptr [R + N] | -cmp R, R | -mov R, R | -mov R, dword ptr [R + N] | jne J | pop R | test R, R
+007E9390	207	dec/gm1184_007E9390.cpp	-call dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R] | call dword ptr [R + N] | pop R
+00717D30	206	dec/prmb_00717D30.cpp	+fld dword ptr [R] | +fstp st(N) | -fadd dword ptr [R + N] | -fld dword ptr [R] | -fstp dword ptr [R] | call R | fcomp dword ptr [R] | lea R, [R + N] | mov dwor
+007A6FB0	206	dec/prmb_007A6FB0.cpp	+add R, R | +sub R, R | -shl R, N | -sub R, R | push R | shl R, N | sub R, R
+0086CEF0	52	dec/prmb_0086CEF0.cpp	+mov R, byte ptr [R] | +movzx R, byte ptr [R] | +test R, R | -cmp byte ptr [R], N | -mov R, byte ptr [R] | -xor R, R | add R, N | call R | inc R | jbe J | mov R
+0086CF90	52	dec/gm60_0086CF90.cpp	+mov R, byte ptr [R] | +movzx R, byte ptr [R] | +test R, R | -cmp byte ptr [R], N | -mov R, byte ptr [R] | -xor R, R | add R, N | call R | inc R | jbe J | mov R
+0086D0D0	47	dec/gm191_0086D0D0.cpp	+mov R, byte ptr [R] | +movzx R, byte ptr [R] | +test R, R | -cmp byte ptr [R], N | -mov R, byte ptr [R] | -xor R, R | add R, N | call R | inc R | jbe J | mov R
+0086D100	54	dec/gm21_0086D0D0.cpp	+mov R, byte ptr [R] | +movzx R, byte ptr [R] | +test R, R | -cmp byte ptr [R], N | -mov R, byte ptr [R] | -xor R, R | add R, N | call R | inc R | jbe J | mov R
+00697B80	204	dec/gm1528_00697B80.cpp	+mov dword ptr [R + N], R | cmp R, R | jb J
+004DED20	198	dec/prmb_004DED20.cpp	+lea R, [R + N] | +mov R, R | +push R | -lea R, [R + N] | call R
+0048A7E0	197	dec/gm1560_0048A7E0.cpp	+call dword ptr [R + N] | +mov dword ptr [R + N], R | -call dword ptr [R + N] | -mov dword ptr [R + N], R | call dword ptr [R + N] | mov R, R | mov R, dword ptr
+005290F0	197	dec/prmb_005290F0.cpp	+add R, N | +mov R, dword ptr [R + N] | -lea R, [R + N] | -mov dword ptr [R + N], R | -mov dword ptr [R], R | call R | cmp R, R | mov dword ptr [R + N], R | pus
+006160D0	63	dec/gm1560_006160D0.cpp	-sar R, N | push R | sub R, R
+00804930	134	dec/gm1560_00804930.cpp	-sar R, N | push R | sub R, R
+007E4180	197	dec/prmb_007E4180.cpp	+mov dword ptr [R + N], R | -mov dword ptr [R + N], R | call R | cmp R, R | je J | push N | push R
+0079A510	196	dec/prmb_0079A510.cpp	+mov R, R | +mov R, dword ptr [R + N] | +push R | -mov R, R | -mov R, dword ptr [R + N] | -push R | cmp R, -N | cmp R, R | jne J | mov R, dword ptr [R + N] | pu
+007EB8A0	196	dec/gm1202_007EB8A0.cpp	+add R, N | +pop R | +ret N
+006991A0	195	dec/prmb_006991A0.cpp	+lea R, [R + N] | +mov R, dword ptr [R + N] | -lea R, [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | call dword ptr [R + N] | mov R, dword pt
+0068BE10	96	dec/prmb_0068BE10.cpp	+mov byte ptr [R], N | -mov R, N | -mov byte ptr [R], R | pop R
+0068BE70	98	dec/prmb_0068BE70.cpp	+mov byte ptr [R], N | -mov R, N | -mov byte ptr [R], R | pop R
+00764030	194	dec/gm1282_00764030.cpp	+lea R, [R + N] | +mov dword ptr [R + N], R | -lea R, [R + N] | -mov dword ptr [R], R | mov dword ptr [R + N], R | mov dword ptr [R], R | xor R, R
+0048CC90	193	dec/gm1147_0048CC90.cpp	+mov byte ptr [R + N], R | -mov byte ptr [R + N], R | call dword ptr [R + N] | cmp byte ptr [R + N], R | mov R, R | pop R
+0051C3D0	193	dec/gm1168_0051C3D0.cpp	+mov R, byte ptr [R + N] | +mov byte ptr [R + N], R | call dword ptr [R + N] | mov R, dword ptr [R + N]
+00703C50	193	dec/gm1168_00703C50.cpp	+lea R, [R + N] | +mov R, R | -lea R, [R + N] | call R | lea R, [R + N] | mov R, R | mov dword ptr [R + N], N | mov dword ptr [R], R
+004BC230	191	dec/prmb_004BC230.cpp	+mov R, R | +mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | imul R, dword ptr [R + N] | jne J | test R, R
+004D3880	190	dec/prmb_004D3880.cpp	-add R, N | mov R, dword ptr [R + N] | test R, R
+005838D0	190	dec/d26_00583750_nm.cpp	+inc byte ptr [R + N] | -inc R | -mov R, byte ptr [R + N] | -mov byte ptr [R + N], R | mov R, dword ptr [R + N]
+00701830	190	dec/gm1169_00701830.cpp	+fcom qword ptr [R] | -fcom dword ptr [R] | fild qword ptr [R + N] | fnstsw R
+004F2140	98	dec/gm1167_004F2140.cpp	+ret N | -ret | pop R
+004F21B0	90	dec/gm1171_004F21B0.cpp	+ret N | -ret | pop R
+00777BD0	188	dec/prmb_00777BD0.cpp	+mov R, dword ptr [R + N] | call dword ptr [R + N] | pop R
+0054D4A0	187	dec/prmb_0054D4A0.cpp	+add R, N | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -add R, N | add R, N | dec R | fild dword ptr [R + N] | fmul dword ptr [R + N] | fstp dword 
+0074FB60	187	dec/prmb_0074FB60.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | call dword ptr [R + N] | jne J | mov dword ptr [R + N], R | pop R
+00608E00	93	dec/prmb_00608E00.cpp	-mov R, dword ptr [R + N] | -mov dword ptr [R], R | mov R, dword ptr [R] | mov dword ptr [R + N], R
+00608E60	93	dec/prmb_00608E60.cpp	-mov R, dword ptr [R + N] | -mov dword ptr [R], R | mov R, dword ptr [R] | mov dword ptr [R + N], R
+0057C7C0	185	dec/gm1050_0057C7C0.cpp	+mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | lea R, [R + N] | mov R, R | mov R, dword ptr [R] | mov dword ptr [R + N], R | push R
+005D22F0	185	dec/gm1194_005D22F0.cpp	+je J | -jne J | -pop R | -ret N | push R | test R, R
+005EA550	184	dec/prmb_005EA550.cpp	+add R, N | +lea R, [R + N] | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -lea R, [R + N] | call dword ptr [R + N] | cmp R, R | jb J | mov R, dword 
+00793ED0	92	dec/gm1561_00793ED0.cpp	-call dword ptr [R + N] | -mov R, N | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | -mov dword ptr [R], R | -ret N | mov R, dword ptr [R + N]
+00797BC0	92	dec/gm1243_00797BC0.cpp	-call dword ptr [R + N] | -mov R, N | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | -mov dword ptr [R], R | -ret N | mov R, dword ptr [R + N]
+005FC9B0	183	dec/prmb_005FC9B0.cpp	+mov R, N | +mov R, dword ptr [R + N] | +pop R | -mov R, N | -pop R | call dword ptr [R + N] | je J | mov R, R | mov R, dword ptr [R] | pop R | push N | test R,
+007E4910	183	dec/gm1195_007E4910.cpp	+lea R, [R + R*N] | +mov R, dword ptr [R + N] | +mov R, dword ptr [R] | +mov dword ptr [R + N], R | -lea R, [R + R*N] | -mov R, dword ptr [R] | lea R, [R + R*N]
+004DCD90	182	dec/gm1196_004DCD90.cpp	+mov R, R | -mov R, R | cmp R, R | je J | jge J | test R, R
+0049C9B0	181	dec/gm1170_0049C9B0.cpp	+fld dword ptr [R] | +fmul dword ptr [R + N] | -fld dword ptr [R + N] | -fmul dword ptr [R] | add R, N | call R
+005F9800	181	dec/gm1135_005F9800.cpp	+xor R, R | -jmp J | -xor R, R | add R, N | mov R, R | test R, R
+00672360	181	dec/gm1196_00672360.cpp	+pop R | -pop R | add R, N | je J | mov dword ptr [R + N], R
+00668060	179	dec/gm1171_00668060.cpp	+cmp R, R | +mov R, dword ptr [R + N] | -cmp R, R | -mov R, dword ptr [R] | je J | mov R, dword ptr [R + N] | push R
+00448170	178	dec/gm1450_00448170.cpp	-jmp J | -jne J | -test R, R | jne J
+007C2B40	178	dec/gm1198_007C2B40.cpp	+mov R, byte ptr [R + N] | +mov byte ptr [R + N], R | +or R, N | -or byte ptr [R + N], N | pop R
+00494970	177	dec/prmb_00494970.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov dword ptr [R + N], R | mov R, R | mov R, dword ptr [R]
+004DA7A0	175	dec/prmb_004DA7A0.cpp	+mov R, dword ptr [R + N] | +test R, R | -mov R, dword ptr [R + N] | -test R, R | mov R, dword ptr [R + N] | mov R, dword ptr [R] | setne R
+005B96E0	175	dec/prmb_005B96E0.cpp	+jne J | +not R | -je J | -mov R, dword ptr [R + N] | -mov dword ptr [R], R | fcomp qword ptr [R] | fld dword ptr [R + N] | fnstsw R | shr R, N | test R, N
+0047D790	174	dec/gm1200_0047D790.cpp	+mov R, byte ptr [R - N] | +sub R, N | -mov R, byte ptr [R - N] | -sub R, N | mov R, byte ptr [R - N] | mov R, dword ptr [R - N] | mov R, dword ptr [R] | mov by
+0050B660	174	dec/prmb_0050B660.cpp	+cmp R, dword ptr [R + N] | +je J | -cmp R, R | -je J | mov R, dword ptr [R + N]
+0051D120	174	dec/gm1297_0051D120.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | call dword ptr [R + N] | lea R, [R + N] | push R
+006BF0D0	174	dec/gm1152_006BF0D0.cpp	+jne J | -jmp J | cmp R, R
+0072CAE0	174	dec/prmb_0072CAE0.cpp	+call dword ptr [R + N] | -call dword ptr [R + N] | mov R, R | mov R, dword ptr [R] | test R, R
+0079AE90	174	dec/prmb_0079AE90.cpp	+mov R, dword ptr [R] | -mov R, dword ptr [R] | call dword ptr [R + N] | or dword ptr [R + N], N
+0060CF80	173	dec/prmb_0060CF80.cpp	-mov R, R | -mov R, dword ptr [R] | -mov dword ptr [R + N], R | add R, R | call R | lea R, [R + N] | mov R, R | push R
+00778CD0	172	dec/prmb_00778CD0.cpp	-mov dword ptr [R + N], N | call dword ptr [R] | mov R, R
+00681700	171	dec/gm1347_00681700.cpp	+mov R, R | +mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | lea R, [R + N] | mov dword ptr [R + N], R | mov dword ptr [R], R | push R
+00579600	169	dec/gm1185_00579600.cpp	+cmp dword ptr [R], R | +mov R, dword ptr [R + N] | -cmp dword ptr [R], R | -mov R, R | -mov R, dword ptr [R + N] | je J | mov R, dword ptr [R]
+0059CC20	169	dec/prmb_0059CC20.cpp	+lea R, [R + R*N] | +mov R, dword ptr [R + N] | +push R | -lea R, [R + R*N] | -push R | call R | lea R, [R + R*N] | mov R, dword ptr [R]
+005B3CF0	168	dec/prmb_005B3CF0.cpp	+lea R, [R] | +mov R, R | -fadd dword ptr [R] | -mov R, R | fadd st(N) | fstp dword ptr [R + N] | lea R, [R + N] | push R
+0058B580	167	dec/prmb_0058B580.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | +push R | -mov R, dword ptr [R + N] | -push R | call R | lea R, [R + N] | mov R, dword ptr [R + N] | pus
+0047B1F0	165	dec/gm1153_0047B1F0.cpp	+mov R, dword ptr [R + N] | -mov R, R | mov dword ptr [R + N], R | mov dword ptr [R], R
+007C6D80	165	dec/prmb_007C6D80.cpp	+mov R, dword ptr [R + N] | -lea R, [R] | -mov R, R | je J | push R
+00596E70	164	dec/prmb_00596E70.cpp	+add R, N | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -lea R, [R + N] | je J | jmp J | lea R, [R + N] | mov R, dword ptr [R] | push R | test R, R
+007010E0	164	dec/prmb_007010E0.cpp	+je J | +mov R, N | +xor R, R | -jne J | -mov R, N | -xor R, R | pop R | test R, R
+00669470	163	dec/gm1046_00669470.cpp	+mov R, dword ptr [R + N] | +push R | +test R, R | -push R | -test R, R | call dword ptr [R + N] | je J | mov R, dword ptr [R]
+0080EBE0	163	dec/gm1175_0080EBE0.cpp	+mov R, dword ptr [R + N] | -mov R, R | cmp R, R | mov R, dword ptr [R]
+006061B0	160	dec/gm1176_006061B0.cpp	+xor R, R | -mov R, R | -xor R, R | call dword ptr [R + N] | jmp J | mov R, dword ptr [R]
+006A7F90	160	dec/gm1190_006A7F90.cpp	+lea R, [R + N] | +mov R, dword ptr [R + N] | +push R | -lea R, [R + N] | -push R | call R | jle J | jmp J | push R
+0086BB40	160	dec/gm1190_0086BB40.cpp	+lea R, [R] | +mov R, dword ptr [R] | +movzx R, byte ptr [R] | -mov R, byte ptr [R] | -xor R, R | cmp R, R | inc R | mov R, dword ptr [R*N + R]
+00476E40	159	dec/prmb_00476E40.cpp	+lea R, [R + N] | +mov R, dword ptr [R] | -add R, N | -lea R, [R + N] | -mov R, dword ptr [R + N] | call R | cmp R, dword ptr [R] | mov dword ptr [R + N], R | m
+0060CEE0	158	dec/gm1165_0060CEE0.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | -sub R, R | mov dword ptr [R + N], R
+005BD910	157	dec/prmb_005BD910.cpp	+mov R, dword ptr [R + N] | -mov byte ptr [R + N], N | -pop R | -ret N
+0072C2D0	157	dec/gm1177_0072C2D0.cpp	+inc R | +mov dword ptr [R + N], R | cmp R, R | inc R | jl J
+006F94F0	154	dec/gm1146_006F94F0.cpp	+cmp R, R | -cmp R, dword ptr [R + N] | jne J
+00427540	153	dec/prmb_00427540.cpp	+cmp dword ptr [R], R | +je J | +mov R, dword ptr [R] | -cmp R, R | -je J | mov R, dword ptr [R + N] | mov R, dword ptr [R]
+004B84B0	152	dec/prmb_004B84B0.cpp	+pop R | -pop R | je J | test R, R
+00867AB0	151	dec/gm1154_00867AB0.cpp	+movsx R, byte ptr [R + N] | -mov R, byte ptr [R + N] | je J | test R, N
+004422A0	116	dec/prmb_004422A0.c	+add R, N | -mov R, R | call R | pop R | push R
+005573C0	34	dec/vc_005573C0.cpp	+add R, N | -mov R, R | call R | pop R | push R
+00864EC0	150	dec/gm1166_00864EC0.cpp	+cmp dword ptr [R], R | -cmp R, R | -mov R, dword ptr [R] | call R | je J | mov byte ptr [R], R
+0052F870	149	dec/prmb_0052F870.cpp	+lea R, [R + N] | +mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | call dword ptr [R + N] | lea R, [R + N] | mov R, R | mov R, dword ptr [R] 
+0058E340	147	dec/gm1388_0058E340.cpp	+lea R, [R + N] | +push R | -lea R, [R + N] | -mov R, R | -push R | mov R, R | mov R, dword ptr [R] | push R
+004B8790	146	dec/prmb_004B8790.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | +test R, R | -test R, R | je J | mov R, R
+0061D840	145	dec/prmb_0061D840.cpp	+fchs | -fchs | fld dword ptr [R + N] | fstp dword ptr [R] | pop R
+00676DB0	145	dec/prmb_00676DB0.cpp	-add dword ptr [R + N], N | -call dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R] | pop R
+006437A0	144	dec/gm1059_006437A0.cpp	+mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | -nop | cmp R, R | je J | lea R, [R + N] | mov dword ptr [R + N], R | push R
+007C6E30	144	dec/gm1168_007C6E30.cpp	+and dword ptr [R + N], N | -add R, N | -and byte ptr [R + N], N | call R | mov R, dword ptr [R] | mov dword ptr [R + N], R
+0072BA50	143	dec/prmb_0072BA50.c	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | mov R, R | sub R, R
+005C0CD0	59	dec/prmb_005C0CD0.cpp	+xor R, R | -mov R, N | -xor R, R | pop R
+00826950	83	dec/prmb_00826950.cpp	+xor R, R | -mov R, N | -xor R, R | pop R
+006E31C0	142	dec/prmb_006E31C0.cpp	+mov R, dword ptr [R + N] | mov R, dword ptr [R] | push R
+00443B40	141	dec/prmb_00443B40.cpp	+mov R, dword ptr [R + N] | +push R | -mov R, dword ptr [R + N] | -push R | call dword ptr [R + N] | mov R, R | push R
+007C2220	141	dec/prmb_007C2220.cpp	-mov R, R | -mov dword ptr [R + N], R | je J | mov R, R | mov R, dword ptr [R + N] | mov dword ptr [R + N], R | test R, R
+00448730	140	dec/gm1156_00448730.cpp	+mov R, R | +mov R, dword ptr [R + N]
+005F9000	138	dec/gm1169_005F9000.cpp	+xor R, R | -mov dword ptr [R + N], R | -xor R, R | call R | mov R, dword ptr [R] | push N | push R
+0056CF50	136	dec/prmb_0056CF50.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R + R*N] | -mov R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R + R*N] | div R | je J | mov R, R | mov R,
+007AD8D0	136	dec/prmb_007AD8D0.cpp	+mov R, R | +mov R, dword ptr [R + N] | +sub R, R | -mov R, R | -sub R, dword ptr [R + N] | add R, R | mov R, N | mov R, dword ptr [R + N] | shl R, R | sub R, R
+00607890	135	dec/gm1519_00607890.cpp	+mov R, R | +mov R, dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | call dword ptr [R + N] | mov R, dword ptr [R] | push
+00794260	134	dec/gm1157_00794260.cpp	+mov byte ptr [R + N], R | -mov byte ptr [R + N], N | mov R, R | mov dword ptr [R + N], N
+0081F5E0	134	dec/gm1050_0081F5E0.cpp	+movzx R, byte ptr [R + N] | -movzx R, byte ptr [R + N] | mov word ptr [R + N], R | movzx R, byte ptr [R]
+004B5D80	133	dec/prmb_004B5D80.cpp	+mov R, dword ptr [R] | mov R, dword ptr [R] | mov dword ptr [R], R
+004DC110	133	dec/gm156_004DC110.cpp	+push N | -mov R, N | -push R | -xor R, R | call R | jne J | lea R, [R + N] | ret N
+006E4270	133	dec/prmb_006E4270.cpp	+ret | -lea R, [R + N] | -ret N | mov R, dword ptr [R + N] | mov dword ptr [R], R | pop R
+007CC200	133	dec/prmb_007CC200.cpp	+mov dword ptr [R + N], R | -lea R, [R] | add R, N | mov R, R | mov dword ptr [R + N], R
+00476490	132	dec/gm1057_00476490.cpp	+cmp R, dword ptr [R] | +lea R, [R + N] | -cmp R, R | -mov R, dword ptr [R] | call R | je J | mov R, dword ptr [R + N] | xor R, R
+005F37E0	132	dec/prmb_005F37E0.c	+je J | -jbe J | mov R, dword ptr [R + N]
+006763C0	132	dec/gm1158_006763C0.cpp	-jmp J | -mov R, dword ptr [R + N] | mov R, dword ptr [R + N]
+00812300	132	dec/prmb_00812300.cpp	+jmp J | +mov dword ptr [R + N], N | -jmp J | -mov dword ptr [R + N], N
+004F5A20	131	dec/prmb_004F5A20.cpp	+jmp J | +lea R, [R] | +xor R, R | -lea R, [R] | -mov R, R | call R | mov R, dword ptr [R + N] | push R
+00567DF0	131	dec/prmb_00567DF0.cpp	+fld dword ptr [R + N] | +fucompp | +test R, N | -fcomp dword ptr [R + N] | -test R, N | call dword ptr [R + N] | fnstsw R | jp J
+00505190	43	dec/prmb_00505190.cpp	-add R, -N | cmp R, N | movzx R, byte ptr [R - N]
+00614380	86	dec/prmb_00614380.cpp	-add R, -N | cmp R, N | movzx R, byte ptr [R - N]
+0058A670	129	dec/gm1061_0058A670.cpp	+je J | +jmp J | +lea R, [R + N] | -jmp J | -jne J | -lea R, [R + N] | add R, N | cmp R, R | mov R, dword ptr [R + N]
+005C0EB0	129	dec/gm1226_005C0EB0.cpp	+mov dword ptr [R + N], R | +mov dword ptr [R], R | -mov dword ptr [R + N], R | mov R, R | mov dword ptr [R + N], R | mov dword ptr [R], R | push N | xor R, R
+005D4A20	129	dec/gm1524_005D4A20.cpp	+cmp dword ptr [R], R | -cmp R, R | -mov R, dword ptr [R] | je J | mov dword ptr [R + N], R | push R | sub R, N | xor R, R
+00683640	129	dec/gm1173_00683640.cpp	+mov dword ptr [R], N | -mov dword ptr [R + N], N | -mov dword ptr [R], N | mov R, R | mov dword ptr [R + N], N | push R | shl R, N
+005D99A0	128	dec/prmb_005D99A0.cpp	-call dword ptr [R + N] | -je J | -mov R, dword ptr [R] | -test R, R
+006B0900	128	dec/prmb_006B0900.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov dword ptr [R + N], R | fild dword ptr [R + N] | movzx R, byte ptr [R + R] | pop R
+00795100	128	dec/prmb_00795100.cpp	+mov R, byte ptr [R - N] | -mov R, R | -mov R, byte ptr [R + R - N] | -sub R, R | cmp R, N
+0046D3A0	127	dec/prmb_0046D3A0.cpp	+mov R, dword ptr [R + N] | +test R, R | -mov R, byte ptr [R + N] | -test R, R | push R | sub R, N
+005759B0	127	dec/prmb_005759B0.cpp	+mov R, dword ptr [R + N] | -lea R, [R + N] | push R
+00601B80	127	dec/gm1291_00601B80.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | mov dword ptr [R], R | pop R
+006F4E10	127	dec/gm1520_006F4E10.cpp	+cmp R, R | +mov R, dword ptr [R + N] | -cmp dword ptr [R + N], R | jg J | mov byte ptr [R], R | mov dword ptr [R + N], R | xor R, R
+00483A20	126	dec/prmb_00483A20.cpp	+cmp dword ptr [R + N], R | +setne R | +test R, R | -cmp R, dword ptr [R + N] | je J | mov R, dword ptr [R + N] | mov R, dword ptr [R] | push R
+00494310	126	dec/gm1192_00494310.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov dword ptr [R + N], R | je J | mov R, R | mov R, dword ptr [R] | mov dword ptr [R + N], R | test R, 
+006156B0	126	dec/prmb_006156B0.cpp	+mov R, dword ptr [R] | -mov R, dword ptr [R] | -mov dword ptr [R + N], R | mov R, R | mov dword ptr [R + N], R
+00711590	126	dec/prmb_00711590.cpp	+mov R, byte ptr [R + N] | +xor R, R | -mov R, dword ptr [R + N] | -or R, R | -xor R, R | div R | movzx R, R | push R | sar R, N | sub R, R | xor R, R
+005AB510	125	dec/prmb_005AB510.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | call dword ptr [R + N] | mov R, dword ptr [R]
+0049CE20	123	dec/prmb_0049CE20.cpp	+lea R, [R + R*N] | +mov R, dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R + N] | add R, R | cmp R, R | mov R, R | mov R, dword ptr [R + N] | push R
+006D5200	123	dec/prmb_006D5200.cpp	-lea R, [R + N] | -mov dword ptr [R + N], R | call R | mov R, dword ptr [R + N] | mov dword ptr [R], R
+0086A980	30	dec/gm2_0086A980_nm.cpp	+lea R, [R]
+0086B1A0	92	dec/gm26_0086B1A0.cpp	+lea R, [R]
+006251F0	120	dec/prmb_006251F0.c	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -lea R, [R] | -mov R, R | -mov dword ptr [R + N], R | add R, N | jle J | mov R, R | mov R, dword ptr [R]
+004851B0	119	dec/prmb_004851B0.cpp	+mov R, dword ptr [R + N] | cmp R, N | fstp dword ptr [R + N] | mov R, byte ptr [R]
+004320D0	118	dec/gm1160_004320D0.cpp	+test R, N | -test byte ptr [R + N], N | jne J
+00417730	117	dec/prmb_00417730.cpp	+add R, N | +mov dword ptr [R + N], R | -lea R, [R + N] | -mov R, R | call R | cmp R, R | jae J | push R
+0053EB30	116	dec/gm1523_0053EB30.cpp	+je J | -je J | -mov dword ptr [R + N], R | cmp R, R | jge J | mov R, dword ptr [R + N] | test R, R
+005E1240	116	dec/prmb_005E1240.cpp	-mov R, dword ptr [R + N] | dec R
+006B8FB0	116	dec/gm1161_006B8FB0.cpp	-je J | -test R, R | call dword ptr [R + N]
+005965B0	115	dec/gm1521_005965B0.cpp	+fstp dword ptr [R] | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -fld dword ptr [R + N] | -fstp dword ptr [R + N] | -fstp dword ptr [R] | add R, N 
+005E8250	115	dec/gm1238_005E8250.cpp	+cmp dword ptr [R + N], -N | je J | mov dword ptr [R + N], R
+0082C2D0	115	dec/gm1200_0082C2D0.cpp	+fadd dword ptr [R + N] | +fld dword ptr [R] | -fadd dword ptr [R] | -fld dword ptr [R + N] | mov R, R | mov R, dword ptr [R] | mov dword ptr [R + N], R
+0056D060	113	dec/prmb_0056D060.cpp	+mov R, dword ptr [R + N] | -mov R, R | cmp R, dword ptr [R + N] | jne J | mov R, dword ptr [R + N] | test R, R
+005CBD90	113	dec/prmb_005CBD90.cpp	+mov R, dword ptr [R + N] | +sub R, R | -mov R, dword ptr [R + N] | -sub R, R | jge J | mov R, dword ptr [R + N] | sar R, N
+005E9B50	113	dec/prmb_005E9B50.cpp	+mov R, dword ptr [R + N] | +push R | -push R | add R, N | call R | mov R, R
+007E5220	113	dec/gm1162_007E5220.cpp	+mov R, dword ptr [R] | -mov R, dword ptr [R - N] | add R, N | mov R, dword ptr [R + N] | mov dword ptr [R], R
+00802620	113	dec/vc2_00802620.cpp	-lea R, [R + N] | mov dword ptr [R], R | pop R
+00449780	56	dec/gm1531_00449780.cpp	-mov R, dword ptr [R + N] | -mov dword ptr [R], R | -pop R | -ret | pop R
+004DA680	56	dec/gm1531_004DA680.cpp	-mov R, dword ptr [R + N] | -mov dword ptr [R], R | -pop R | -ret | pop R
+004CAC50	112	dec/gm91_004CAC50.cpp	+mov R, dword ptr [R + N] | +test R, R | -mov R, R | -mov R, dword ptr [R + N] | -test R, R | je J | mov R, dword ptr [R]
+005BC9D0	112	dec/gm1289_005BC9D0.cpp	+mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | mov R, R | mov R, dword ptr [R] | mov dword ptr [R + N], R | pop R
+00677F90	112	dec/prmb_00677F90.c	+add R, N | -mov R, R | add R, N | call dword ptr [R + N] | cmp R, R | push N
+006EB1C0	112	dec/prmb_006EB1C0.cpp	+cmp R, R | -test R, R | push R | xor R, R
+00420270	111	dec/prmb_00420270.cpp	+mov dword ptr [R + N], R | -mov dword ptr [R + N], R | -mov dword ptr [R], R | je J | mov R, R | mov R, dword ptr [R + N] | test R, R
+0075D540	111	dec/prmb_0075D540.cpp	+pop R | +ret N | +xor R, R | -pop R | -ret N | -xor R, R | pop R
+007780C0	111	dec/gm1549_007780C0.cpp	+jmp J | +xor R, R | -jmp J | -xor R, R | mov R, dword ptr [R] | mov dword ptr [R], R
+00424A40	110	dec/prmb_00424A40.cpp	+mov R, dword ptr [R + N] | mov R, dword ptr [R + N]
+0051BCE0	110	dec/gm1267_0051BCE0.cpp	+mov R, dword ptr [R + N] | -add R, N | -je J | -lea R, [R] | -mov R, dword ptr [R + N] | -test R, R | cmp dword ptr [R + N], R | div R | je J | mov R, dword pt
+005F99B0	110	dec/prmb_005F99B0.cpp	+mov R, dword ptr [R + N] | -lea R, [R + N] | -or R, R | -pop R | -ret N | mov dword ptr [R], R | push R
+006679F0	110	dec/gm1389_006679F0.cpp	+cmp R, R | +mov R, dword ptr [R + N] | -cmp R, dword ptr [R + N] | mov R, dword ptr [R + N]
+006D4680	110	dec/prmb_006D4680.cpp	-mov dword ptr [R], R | lea R, [R + N] | mov R, R
+00778130	110	dec/prmb_00778130.cpp	+jmp J | +pop R | +xor R, R | -jmp J | -pop R | -xor R, R | call dword ptr [R + N] | mov R, R | mov R, dword ptr [R]
+004FAC60	109	dec/gm1288_004FAC60.cpp	-mov R, R | -mov dword ptr [R + N], N | -mov dword ptr [R], N | -sub R, N | call R | mov R, R | push N | push R
+00756980	108	dec/prmb_00756980.cpp	+add R, N | -add R, N | mov R, N | mov R, dword ptr [R + N] | test R, R
+0050D510	107	dec/prmb_0050D510.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | cmp R, R | jne J | pop R | ret
+00586030	107	dec/prmb_00586030.cpp	+mov R, dword ptr [R + N] | -fst dword ptr [R + N] | -fstp dword ptr [R + N] | -lea R, [R + N] | call dword ptr [R + N] | fcomp dword ptr [R + N] | fsub dword p
+005FEDA0	107	dec/gm1330_005FEDA0.cpp	+mov R, R | +mov R, dword ptr [R + N] | +test R, R | -mov R, dword ptr [R + N] | -test R, R | je J
+00664540	106	dec/prmb_00664540.cpp	+mov R, N | +xor R, R | -lea R, [R] | -mov R, N | -xor R, R | call R | call dword ptr [R + N] | pop R | ret
+0086E8E0	106	dec/prmb_0086E8E0.c	+add R, N | +push N | -mov R, R | -mov R, dword ptr [R + N] | -push N | call R | je J | mov R, dword ptr [R + N] | mov R, dword ptr [R] | mov dword ptr [R + N],
+004A2F80	105	dec/gm113_004A2F80.cpp	+lea R, [R + N] | -je J | -lea R, [R + N] | -test R, R | mov R, dword ptr [R + N] | push R
+00697FE0	105	dec/gm1217_00697FE0.cpp	+pop R | +ret N | +setne R | -je J | cmp R, R
+0079C9D0	105	dec/prmb_0079C9D0.c	+mov R, dword ptr [R + N] | +ret N | -inc R | -mov R, R | -ret N | -sar R, N | cmp R, R | pop R | push R | sub R, R
+0074B570	104	dec/prmb_0074B570.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | +push R | -mov R, dword ptr [R + N] | -push R | call R | lea R, [R + R*N + N] | lea R, [R + R*N] | mov R
+006005D0	103	dec/prmb_006005D0.cpp	+add R, N | +mov R, dword ptr [R + N] | +test R, R | -lea R, [R + N] | -test R, R | je J | jmp J | mov R, R | mov R, dword ptr [R + N] | push R
+004C75F0	100	dec/prmb_004C75F0.cpp	+mov R, dword ptr [R + N] | -lea R, [R + N] | mov R, dword ptr [R] | push R
+0078D670	100	dec/prmb_0078D670.c	+add R, N | +call dword ptr [R + N] | +mov R, dword ptr [R + N] | +mov R, dword ptr [R] | +mov dword ptr [R + N], R | +push R | -call dword ptr [R + N] | -mov R
+004BC3B0	99	dec/prmb_004BC3B0.cpp	+mov dword ptr [R + N], R | -mov dword ptr [R + N], R | je J | lea R, [R + N] | mov R, dword ptr [R + N] | push N | push R
+004D9560	99	dec/prmb_004D9560.cpp	+pop R | -lea R, [R + N] | -mov R, R | -pop R | call R | je J | jmp J | test R, R
+005ABDC0	99	dec/gm1187_005ABDC0.cpp	+mov byte ptr [R], N | -mov byte ptr [R], N | -mov dword ptr [R + N], N | add R, N | call R | mov R, R | mov R, dword ptr [R + N] | mov dword ptr [R + N], R
+006625F0	99	dec/prmb_006625F0.cpp	+mov dword ptr [R + N], R | mov R, dword ptr [R + N] | mov dword ptr [R], R
+00793FF0	99	dec/gm1561_00793FF0.cpp	+call dword ptr [R + N] | +mov R, dword ptr [R + N] | -call dword ptr [R + N] | -mov R, R | mov R, R | mov R, dword ptr [R] | push N | push R
+0042F8E0	98	dec/prmb_0042F8E0.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | mov R, R | mov R, dword ptr [R + N] | sub R, N
+005E8A60	49	dec/prmb_005E8A60.c	+movsx R, byte ptr [R + N] | -mov R, byte ptr [R + N] | mov R, byte ptr [R + N] | push R
+005E8AA0	49	dec/prmb_005E8AA0.c	+movsx R, byte ptr [R + N] | -mov R, byte ptr [R + N] | mov R, byte ptr [R + N] | push R
+007515E0	97	dec/gm1189_007515E0.cpp	+mov dword ptr [R + N], N | -mov dword ptr [R + N], R | -xor R, R | call R | lea R, [R + N] | mov dword ptr [R + N], R | push R
+007BF7B0	97	dec/prmb_007BF7B0.c	+add R, N | +call R | +fld qword ptr [R + N] | +push R | -fabs | fcom qword ptr [R] | fld qword ptr [R + N] | fld qword ptr [R] | fstp st(N) | ret
+004FA7D0	96	dec/prmb_004FA7D0.cpp	+add R, N | +jmp J | +mov R, N | +mov R, byte ptr [R + N] | -mov R, N | -mov R, R | call R | je J | pop R | push R
+00516010	96	dec/prmb_00516010.cpp	+mov dword ptr [R + N], N | -mov dword ptr [R + N], N | cmp R, N | jbe J | mov R, dword ptr [R + N]
+007B6AD0	96	dec/gm1190_007B6AD0.cpp	+call dword ptr [R + N] | -call dword ptr [R + N] | -mov R, dword ptr [R] | mov R, R | mov R, dword ptr [R + N] | push R | sub R, R
+00695920	95	dec/prmb_00695920.cpp	+fild dword ptr [R + N] | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -fild dword ptr [R + N] | -mov R, R | -mov dword ptr [R + N], R | call dword p
+00437C90	94	dec/gm1327_00437C90.cpp	+add R, N | +mov R, dword ptr [R + N] | -lea R, [R + N] | -mov R, dword ptr [R + N] | mov R, dword ptr [R + N] | push R
+007FCDC0	94	dec/prmb_007FCDC0.cpp	+fld dword ptr [R + N] | +fmul dword ptr [R] | -fld dword ptr [R] | -fmul dword ptr [R + N] | faddp st(N)
+004C8290	93	dec/prmb_004C8290.cpp	+mov R, dword ptr [R + N] | +setne R | +test R, R | -mov R, R | add R, N | call dword ptr [R + N] | pop R | push R
+0050EBB0	93	dec/prmb_0050EBB0.cpp	+add R, N | +mov R, dword ptr [R + N] | +pop R | +push R | -mov R, R | jmp J | mov R, dword ptr [R] | pop R | ret
+00867CD0	93	dec/prmb_00867CD0.cpp	-mov dword ptr [R + N], R | lea R, [R + N] | push R
+0086AB60	50	dec/prmb_0086AB60.cpp	+nop
+0086C390	43	dec/gm182_0086C390.cpp	+nop
+004C8CE0	92	dec/prmb_004C8CE0.cpp	-add R, N | call R | ret
+005FD130	92	dec/prmb_005FD130.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | mov R, R | mov R, dword ptr [R + N] | push R | xor R, R
+005BE1E0	91	dec/gm1196_005BE1E0.cpp	+mov byte ptr [R], N | -mov byte ptr [R], N | -mov dword ptr [R + N], N | add R, N | call R | mov R, R | mov R, dword ptr [R + N] | mov dword ptr [R + N], N | m
+00477600	90	dec/prmb_00477600.cpp	+mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | fadd dword ptr [R] | fld dword ptr [R + N] | fstp dword ptr [R + N] | fsub d
+00676110	90	dec/prmb_00676110.cpp	+add R, N | +ja J | +lea R, [R + N] | -add R, N | -jne J | -lea R, [R + N] | call R | push R | test R, R
+008017B0	90	dec/prmb_008017B0.cpp	-cmp R, R | -je J | dec R | mov R, dword ptr [R + N]
+00804ED0	90	dec/gm1560_00804ED0.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | test R, R
+0051C030	89	dec/gm1340_0051C030.cpp	+cmp R, dword ptr [R + N] | -cmp R, R | je J
+0062E630	89	dec/gm1525_0062E630.cpp	+ret N | -ret | add R, N | fld dword ptr [R]
+00579AE0	88	dec/gm1258_00579AE0.cpp	+mov dword ptr [R], R | -mov R, R | -mov dword ptr [R], R | lea R, [R + N] | mov dword ptr [R], R
+0070E050	88	dec/prmb_0070E050.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | call dword ptr [R + N] | mov R, R
+0054DA50	87	dec/prmb_0054DA50.cpp	-fmul dword ptr [R] | fdiv st(N) | fstp dword ptr [R + N]
+005ED500	87	dec/prmb_005ED500.c	+test R, R | -je J | -lea R, [R + N] | -xor R, R | jmp J | pop R | test R, R
+005ED870	87	dec/gm423_005ED870.cpp	-mov dword ptr [R + N], N | mov R, dword ptr [R] | mov dword ptr [R + N], N
+0066B440	87	dec/prmb_0066B440.cpp	+mov R, dword ptr [R + N] | mov dword ptr [R + N], R | mov dword ptr [R], R
+005A62B0	86	dec/gm372_005A62B0.cpp	-je J | -jmp J | -pop R | -test R, R | -xor R, R
+00741890	86	dec/prmb_00741890.cpp	+lea R, [R + R*N] | +or byte ptr [R + N], N | -and byte ptr [R], N | -jmp J | -lea R, [R + R*N + N] | -or byte ptr [R], N | je J | lea R, [R + R*N]
+008025C0	86	dec/prmb_008025C0.c	-mov R, R | call R
+004C5690	85	dec/prmb_004C5690.cpp	+call dword ptr [R + N] | +mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -call dword ptr [R + N] | -mov R, dword ptr [R] | mov R, R | mov R, dword ptr [R +
+004F9990	85	dec/prmb_004F9990.cpp	+mov R, dword ptr [R + N] | +xor R, R | mov R, R | mov R, dword ptr [R] | test R, R
+004593B0	84	dec/prmb_004593B0.cpp	-call R | -fld dword ptr [R] | -fmul dword ptr [R + N] | -mov dword ptr [R + N], R | call R | fld dword ptr [R] | fmul dword ptr [R + N] | mov R, dword ptr [R +
+00432900	83	dec/prmb_00432900.cpp	-pop R | -ret N | mov dword ptr [R + N], R
+007A77E0	83	dec/prmb_007A77E0.cpp	-add R, N | mov byte ptr [R + N], R | mov dword ptr [R + N], R
+007B5D50	83	dec/gm1175_007B5D50.cpp	+mov dword ptr [R + N], R | -lea R, [R + N] | je J | mov R, dword ptr [R + N] | push R
+00510240	82	dec/gm1525_00510240.cpp	+add R, R | +mov R, dword ptr [R + N] | +test R, R | -add R, dword ptr [R + N] | -mov R, R | -test R, R | je J | mov R, dword ptr [R + N] | mov dword ptr [R + N
+00695F70	82	dec/prmb_00695F70.cpp	+mov R, dword ptr [R + N] | cmp R, R | je J
+00777EB0	82	dec/gm1204_00777EB0.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], N | -mov dword ptr [R + N], N | call dword ptr [R + N] | call dword ptr [R] | mov R, R | mov R, dword ptr [R
+0080CA50	82	dec/gm1175_0080CA50.cpp	-fxch st(N) | fabs | fsubp st(N)
+00509440	81	dec/gm335_00509440.cpp	+cmp R, R | +mov R, dword ptr [R + N] | +xor R, R | -cmp R, R | -mov R, dword ptr [R + N] | mov R, dword ptr [R + N] | pop R
+00676450	81	dec/gm1074_00676450.cpp	-lea R, [R] | -mov R, dword ptr [R + N] | -sar R, N | -sub R, R | div R | xor R, R
+007E5BB0	81	dec/prmb_007E5BB0.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | add R, N | je J | mov R, R | mov R, dword ptr [R + N]
+0069F500	80	dec/prmb_0069F500.cpp	+lea R, [R + N] | +lea R, [R] | +mov R, dword ptr [R + N] | -lea R, [R + N] | -mov R, R | jbe J | mov R, dword ptr [R + N] | push R
+006F9340	80	dec/prmb_006F9340.cpp	+fld dword ptr [R + N] | +fmul dword ptr [R] | +ret | -fld dword ptr [R] | -fmul dword ptr [R + N] | -ret N | fstp dword ptr [R] | pop R
+0082B7D0	80	dec/gm1560_0082B7D0.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | mov dword ptr [R], R | test R, R
+00417A00	37	dec/prmb_00417A00.cpp	+mov R, dword ptr [R + N] | -jmp J | -mov R, R | lea R, [R + N] | mov R, dword ptr [R + N] | push R
+00442850	42	dec/prmb_00442850.cpp	+mov R, dword ptr [R + N] | -jmp J | -mov R, R | lea R, [R + N] | mov R, dword ptr [R + N] | push R
+004BBAA0	79	dec/prmb_004BBAA0.cpp	+fild dword ptr [R] | +fmul dword ptr [R + N] | +fmul st(N) | -fld dword ptr [R + N] | -fmul dword ptr [R] | call R | call dword ptr [R + N] | fld dword ptr [R 
+00525A50	79	dec/gm1207_00525A50.cpp	+mov R, dword ptr [R + N] | +sub R, R | -sub R, dword ptr [R + N] | mov R, word ptr [R] | movzx R, R | or R, R | xor R, R
+0057DF50	79	dec/gm1074_0057DF50.cpp	+mov dword ptr [R + N], N | mov R, R | push R
+005E96E0	79	dec/prmb_005E96E0.cpp	-mov byte ptr [R + N], R | lea R, [R + N]
+007B6380	79	dec/gm69_007B6380.cpp	+movzx R, byte ptr [R + N] | +push R | -mov R, byte ptr [R + N] | -push R | -xor R, R | call dword ptr [R + N] | mov R, R | mov R, dword ptr [R]
+006C6A90	78	dec/gm1560_006C6A90.cpp	+push N | -mov R, dword ptr [R + N] | -push R | mov R, dword ptr [R + N] | sub R, N
+004F0480	77	dec/prmb_004F0480.cpp	+mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | call dword ptr [R + N] | lea R, [R + N] | mov R, R | mov R, dword ptr [R] | mov dword ptr [R
+0063C960	76	dec/gm1179_0063C960.cpp	+ja J | -jne J | test R, R
+006E3720	75	dec/prmb_006E3720.cpp	+mov R, dword ptr [R + N] | je J | test R, R
+0072C810	75	dec/prmb_0072C810.cpp	+push N | +push R | -push N | -push R | cmp R, R | je J | mov R, dword ptr [R] | push R
+0079A430	75	dec/prmb_0079A430.cpp	-call dword ptr [R + N] | -jmp J | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | -push R | mov R, N
+004176E0	74	dec/prmb_004176E0.cpp	+mov R, dword ptr [R] | +sub R, N | -lea R, [R + N] | -sub R, N | call R | mov R, dword ptr [R + N] | push N | push R
+005407D0	74	dec/prmb_005407D0.cpp	+mov dword ptr [R + N], R | -mov dword ptr [R + N], R | -xor R, R | mov R, R | mov byte ptr [R + N], R | pop R
+00602540	74	dec/prmb_00602540.cpp	-add R, -N | -mov R, dword ptr [R + N] | mov R, dword ptr [R + N] | mov R, dword ptr [R] | mov dword ptr [R], R
+006E2E70	37	dec/d28_006E17E0_nm.cpp	+call dword ptr [R + N] | +mov R, dword ptr [R] | +ret | -call dword ptr [R + N] | -mov R, dword ptr [R] | -ret N | add R, N | mov dword ptr [R], N | push R
+006E2EA0	37	dec/d28_006E17E0_nm.cpp	+call dword ptr [R + N] | +mov R, dword ptr [R] | +ret | -call dword ptr [R + N] | -mov R, dword ptr [R] | -ret N | add R, N | mov dword ptr [R], N | push R
+0080EEA0	74	dec/prmb_0080EEA0.cpp	-mov R, dword ptr [R + N] | -mov dword ptr [R], R | -xor R, R | mov R, dword ptr [R]
+005E5620	73	dec/prmb_005E5620.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | +sub R, N | -lea R, [R - N] | cmp R, N | movzx R, byte ptr [R - N] | push R
+00800EC0	73	dec/prmb_00800EC0.cpp	+cmp byte ptr [R + N], N | +movzx R, byte ptr [R + N] | -cmp R, N | -movzx R, byte ptr [R - N] | call dword ptr [R + N] | jae J | lea R, [R - N]
+00427410	36	dec/gm1282_00427410.cpp	+mov R, dword ptr [R + N] | +pop R | -mov R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | -pop R | cmp R, R | je J | lea R, [R + R*N] | mov R, dword 
+00427440	36	dec/gm1282_00427410.cpp	+mov R, dword ptr [R + N] | +pop R | -mov R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | -pop R | cmp R, R | je J | lea R, [R + R*N] | mov R, dword 
+004728B0	72	dec/prmb_004728B0.cpp	+mov R, dword ptr [R + N] | -mov R, R | cmp R, R | push R
+005C7D90	72	dec/prmb_005C7D90.cpp	+add R, N | -add R, N | add R, N
+005D1810	72	dec/prmb_005D1810.cpp	+mov R, dword ptr [R + N] | +mov byte ptr [R + N], N | -lea R, [R - N] | -mov byte ptr [R + N], R | je J | mov R, dword ptr [R + N] | neg R | pop R | xor R, R
+00613920	36	dec/gm1560_00613920.cpp	+add R, N | call R | push R
+00734000	36	dec/gm1560_00734000.cpp	+add R, N | call R | push R
+00676B30	72	dec/prmb_00676B30.cpp	-mov dword ptr [R + N], R | call dword ptr [R + N] | mov R, dword ptr [R]
+007246E0	72	dec/prmb_007246E0.cpp	+lea R, [R] | -mov R, dword ptr [R + N] | mov R, R | test R, R
+0079DBB0	72	dec/prmb_0079DBB0.cpp	+lea R, [R + N] | -lea R, [R + N] | -push R | call R | mov R, dword ptr [R + N] | push R
+00864480	71	dec/d28_00862DC0_nm.cpp	+lea R, [R + N] | +mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, dword ptr [R + N] | add R, dword ptr [R + N] | mov R, R | mov R, dword ptr [R] | p
+0086D190	71	dec/prmb_0086D190.cpp	+jmp J | +lea R, [R]
+00524660	70	dec/gm1332_00524660.cpp	-fmul dword ptr [R] | fld dword ptr [R + N] | fmul dword ptr [R]
+0073CEF0	70	dec/gm127_0073CEF0_nm.cpp	+mov dword ptr [R + N], N | mov R, dword ptr [R]
+0044AA00	69	dec/prmb_0044AA00.cpp	-or R, R | -pop R | -ret N
+004BA0D0	69	dec/prmb_004BA0D0.cpp	+ret | -ret N | pop R
+005572D0	69	dec/prmb_005572D0.c	+add R, N | +call dword ptr [R + N] | +fcomp qword ptr [R] | +mov R, dword ptr [R] | -call dword ptr [R + N] | -fcomp dword ptr [R] | -mov R, R | -mov R, dword 
+005781E0	69	dec/gm334_005781E0.cpp	+mov dword ptr [R + N], R | -lea R, [R + N] | -mov dword ptr [R], R | mov dword ptr [R + N], R | mov dword ptr [R], R | test R, R
+0086DC00	68	dec/prmb_0086DC00.cpp	+mov R, dword ptr [R + N] | mov dword ptr [R + N], R | pop R
+0044ABE0	67	dec/prmb_0044ABE0.c	+add R, N | +lea R, [R + R + N] | +mov dword ptr [R + N], N | +push R | -add R, R | -lea R, [R + N] | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], N | -m
+004773D0	67	dec/ff1_004773D0.cpp	-mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | fadd dword ptr [R] | fld dword ptr [R + N] | fstp dword ptr [R + N]
+007BFBE0	67	dec/prmb_007BFBE0.cpp	-mov R, N | fnstsw R | test R, N
+00865C20	67	dec/prmb_00865C20.cpp	+inc R | +nop | -add R, N | -inc R | mov R, dword ptr [R + R*N] | mov R, dword ptr [R] | push R
+00680A50	66	dec/prmb_00680A50.cpp	+jmp J | +lea R, [R] | +mov R, R | +mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, R | cmp R, R | je J | mov dword ptr [R], R | pop R
+00801DC0	65	dec/prmb_00801DC0.cpp	+mov R, R | +mov R, dword ptr [R + N] | -mov R, R | mov dword ptr [R + N], R
+0070FD90	64	dec/prmb_0070FD90.cpp	-mov dword ptr [R + N], R | -sub R, N | mov R, dword ptr [R] | mov dword ptr [R + N], R | sub R, N
+00739450	64	dec/prmb_00739450.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | +push N | -mov R, dword ptr [R] | -push R | -xor R, R | mov dword ptr [R], N | push R
+006C6530	63	dec/prmb_006C6530.cpp	+cmp R, R | -add R, N | -cmp R, R | jne J | mov R, dword ptr [R] | mov dword ptr [R], R
+0086CEB0	63	dec/gm65_0086CEB0.cpp	+movzx R, byte ptr [R] | -mov R, byte ptr [R] | -xor R, R | add R, N | call R | inc R
+0065EB50	62	dec/prmb_0065EB50.cpp	-mov R, N | -mov R, R | call R | mov dword ptr [R], R | pop R
+006A9A00	62	dec/vc_006A9A00.cpp	+cdq | -fild qword ptr [R + N] | -fld dword ptr [R] | -fmulp st(N) | -mov R, dword ptr [R + N] | call R | call dword ptr [R + N] | mov dword ptr [R + N], R
+004A9110	61	dec/prmb_004A9110.cpp	+lea R, [R + N] | +mov R, R | +pop R | +push R | -lea R, [R + N] | -nop | je J | lea R, [R + N] | pop R | push N | push R | ret
+00610B40	61	dec/gm133_00610B40.cpp	+add R, dword ptr [R + N] | +mov R, R | -add R, R | -mov R, dword ptr [R + N] | and R, R | pop R
+00491C90	60	dec/prmb_00491C90.c	+mov R, dword ptr [R - N] | +test R, R | -lea R, [R + N] | -mov R, dword ptr [R - N] | -test R, R | je J | mov R, N | mov dword ptr [R], R | push R | sub R, N
+00817A00	59	dec/prmb_00817A00.cpp	+mov R, dword ptr [R + N] | -jmp J | -mov R, R | lea R, [R + N] | push R
+0045DD10	58	dec/prmb_0045DD10.cpp	-call R | -jae J | -mov R, N | -mov R, R | mov dword ptr [R + N], R | pop R
+0086E6F0	58	dec/prmb_0086E6F0.cpp	-jge J | -pop R | -ret | -test R, R | -xor R, R | mov R, dword ptr [R + N]
+00507AC0	57	dec/prmb_00507AC0.cpp	+mov dword ptr [R + N], R | -mov R, R | -mov dword ptr [R + N], R | lea R, [R] | mov R, dword ptr [R + N] | mov R, dword ptr [R] | mov dword ptr [R], R
+007FF150	57	dec/prmb_007FF150.cpp	+mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | add R, N | mov R, dword ptr [R + N] | mov dword ptr [R + N], R | xor R, R
+00668530	56	dec/prmb_00668530.cpp	+cmp R, R | +mov R, dword ptr [R] | -cmp R, dword ptr [R] | -mov R, R | -mov dword ptr [R], R | call R | je J | mov R, R | mov R, dword ptr [R + N] | push R
+005EA440	55	dec/prmb_005EA440.cpp	-mov dword ptr [R], R | lea R, [R + N] | mov dword ptr [R + N], R
+004732E0	54	dec/prmb_004732E0.c	-mov R, R | pop R
+005BFC90	54	dec/prmb_005BFC90.cpp	+cmp R, N | +jbe J | -cmp R, N | -jb J | mov R, R | mov R, dword ptr [R + N]
+006FA240	27	dec/gm40_006FA240.cpp	+add R, N | +push R | -lea R, [R + N] | -push R | call R | push R
+006FA260	27	dec/gm39_006FA260.cpp	+add R, N | +push R | -lea R, [R + N] | -push R | call R | push R
+004DCC30	53	dec/gm319_004DCC30.cpp	+mov R, R | +mov dword ptr [R], R | -lea R, [R + N] | -mov dword ptr [R], R | call R
+0059F410	14	dec/gxs_0059D060_nm.c	-sub R, N | -sub R, dword ptr [R - N] | jmp J
+0059F460	14	dec/gxs_0059D060_nm.c	-sub R, N | -sub R, dword ptr [R - N] | jmp J
+005F5A40	14	dec/ff1_005D7420.c	-sub R, N | -sub R, dword ptr [R - N] | jmp J
+007E4FC0	11	dec/d28_007E4730_nm.cpp	-sub R, N | -sub R, dword ptr [R - N] | jmp J
+005E9950	53	dec/prmb_005E9950.cpp	+mov R, dword ptr [R + N] | -jmp J | -mov R, dword ptr [R + N] | cmp R, R | mov R, dword ptr [R + N]
+005D1DB0	52	dec/gm187_005D1DB0.cpp	+mov byte ptr [R + N], N | -mov R, N | -mov byte ptr [R + N], R | -xor R, R | je J | ret N | xor R, R
+00691410	52	dec/prmb_00691410.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov R, dword ptr [R + N] | call R | je J | lea R, [R + N] | mov R, N | push N | push R
+0043FD70	51	dec/prmb_0043FD70.cpp	+cmp R, N | +sub R, N | -dec R | je J | mov R, dword ptr [R + N]
+0058D900	51	dec/prmb_0058D900.cpp	+je J | +test R, N | -jp J | -test R, N | fnstsw R
+007F6D70	49	dec/prmb_007F6D70.cpp	+neg R | +pop R | -jg J | -pop R | -test R, R | and R, R | cdq | idiv R | imul R, R | mov R, R | neg R | sbb R, R
+00801F80	49	dec/gm1560_00801F80.cpp	+mov R, dword ptr [R] | -mov R, dword ptr [R + N] | mov R, R | test R, R
+005E1B90	48	dec/prmb_005E1B90.cpp	+lea R, [R] | +mov R, dword ptr [R] | -lea R, [R] | mov dword ptr [R + N], R | mov dword ptr [R], R
+0086AB30	48	dec/prmb_0086AB30.cpp	+mov R, dword ptr [R] | +mov dword ptr [R], R | +push R | -mov R, dword ptr [R] | -push R | and R, N | jle J | mov R, dword ptr [R + N] | xor R, R
+0086D940	48	dec/prmb_0086D940.cpp	+add R, R | +mov R, dword ptr [R + N] | -add R, R | -mov R, dword ptr [R + N] | lea R, [R + R*N] | mov R, N | mov R, R | mov R, dword ptr [R + N] | push R | shr
+005BFF50	47	dec/prmb_005BFF50.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R], R | -mov R, R | -mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | -mov dword ptr [R], R | add R, N | call 
+005C6030	47	dec/prmb_005C6030.c	+mov R, dword ptr [R + N] | -mov R, byte ptr [R] | -mov R, dword ptr [R + N] | -mov byte ptr [R + N], R | mov R, dword ptr [R] | push R
+007FFED0	21	dec/prmb_007FFED0.c	+jmp J | -call R | -lea R, [R + N] | je J | ret
+007FFEF0	26	dec/prmb_007FFEF0.c	+jmp J | -call R | -lea R, [R + N] | je J | ret
+005A4DF0	45	dec/prmb_005A4DF0.cpp	+mov R, dword ptr [R + N] | -add R, R | -lea R, [R + N] | -pop R | -push R | -sub R, R | call R | jmp J | mov R, R | pop R | push R
+0060C930	45	dec/gm1231_0060C930.cpp	-mov dword ptr [R + N], N | mov R, R | mov dword ptr [R + N], R
+0062BEF0	45	dec/d27_006232F0_nm.cpp	+lea R, [R + N] | -lea R, [R - N] | add R, N | cmp R, R
+004317F0	44	dec/try1.cpp	+mov R, R | +mov R, dword ptr [R + N] | +test R, R | -mov R, dword ptr [R + N] | -test R, R | je J | mov dword ptr [R], N
+0059F860	44	dec/prmb_0059F860.cpp	+add R, N | +jg J | -jne J | -mov R, R | -test R, R | call R | push N
+005CC3E0	43	dec/gm1308_005CC3E0.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | cmp R, dword ptr [R - N] | je J | mov R, dwo
+005FF220	43	dec/prmb_005FF220.cpp	-lea R, [R + N] | -mov dword ptr [R + N], R | -mov dword ptr [R], R | mov R, R | mov R, dword ptr [R + N] | mov dword ptr [R], R | pop R
+00664720	42	dec/prmb_00664720.c	-add R, N | -lea R, [R + N] | -mov R, R | -mov dword ptr [R], R | -pop R | -push R | call R | jmp J | mov dword ptr [R + N], R | mov dword ptr [R], R
+00431400	41	dec/prmb_00431400.cpp	+mov R, dword ptr [R + N] | -mov R, R | -mov R, dword ptr [R + N] | mov dword ptr [R + N], R | push R
+004FA6A0	41	dec/prmb_004FA6A0.cpp	+mov R, dword ptr [R + N] | mov R, dword ptr [R + N] | push R
+00510210	41	dec/prmb_00510210.cpp	+mov R, dword ptr [R + N] | +mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | push R
+006F7D70	41	dec/prmb_006F7D70.c	+mov R, dword ptr [R] | +mov dword ptr [R], R | -mov R, byte ptr [R + N] | -mov byte ptr [R + N], N | add R, N | call R | call dword ptr [R + N] | lea R, [R + N
+007E9300	41	dec/gx_007E5400_nm.c	-lea R, [R + N] | mov dword ptr [R + N], R
+0059F3B0	8	dec/gxs_0059D060_nm.c	-sub R, dword ptr [R - N] | jmp J
+0059F490	8	dec/gxs_0059D060_nm.c	-sub R, dword ptr [R - N] | jmp J
+00678A00	8	dec/gxs_00678A00_nm.c	-sub R, dword ptr [R - N] | jmp J
+00678A80	8	dec/gxs_00678A00_nm.c	-sub R, dword ptr [R - N] | jmp J
+007E4F50	8	dec/d28_007E4730_nm.cpp	-sub R, dword ptr [R - N] | jmp J
+005FCFD0	20	dec/prmb_005FCFD0.c	-add R, N | -mov dword ptr [R], R | mov dword ptr [R], R
+00777BB0	20	dec/prmb_00777BB0.c	-add R, N | -mov dword ptr [R], R | mov dword ptr [R], R
+00740820	40	dec/prmb_00740820.cpp	+lea R, [R + R*N + N] | +mov R, dword ptr [R + N] | +or byte ptr [R], N | -lea R, [R + R*N + N] | -or byte ptr [R + R*N + N], N | mov R, N | mov R, dword ptr [R
+0079A0B0	40	dec/prmb_0079A0B0.cpp	+add R, N | +call dword ptr [R + N] | +mov R, dword ptr [R + N] | -add R, N | -call dword ptr [R + N] | -mov R, dword ptr [R + N] | push N | push R | ret
+00826880	40	dec/prmb_00826880.cpp	+call R | -call dword ptr [R] | mov R, dword ptr [R + N] | mov byte ptr [R + N], N | mov dword ptr [R + N], R
+00505300	39	dec/prmb_00505300.cpp	+je J | +test R, R | -je J | -jmp J | -mov R, dword ptr [R + N] | -test R, R | fld dword ptr [R + N]
+00505210	38	dec/prmb_00505210.cpp	-mov R, N | call dword ptr [R + N] | ret
+005FF120	38	dec/gx_005FD690_nm.c	+add R, N | -lea R, [R + N] | call R | mov R, R | mov dword ptr [R], R | push R
+00626E80	38	dec/prmb_00626E80.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R + N] | lea R, [R + N]
+00801AA0	37	dec/d28_00801850_nm.cpp	+lea R, [R + N] | +mov R, R | +mov R, dword ptr [R] | -lea R, [R + N] | -mov R, dword ptr [R - N] | lea R, [R] | mov R, N | push R | sub R, N
+0086B2A0	37	dec/gm22_0086B2A0.cpp	+add R, dword ptr [R + N] | +mov R, dword ptr [R*N + R] | -add R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R + R*N] | -mov R, dword ptr [R] | mov R, d
+0086E210	37	dec/prmb_0086E210.cpp	+mov R, dword ptr [R + N] | +movzx R, word ptr [R + N] | -mov R, word ptr [R + N] | -xor R, R | cmp R, R | mov R, dword ptr [R + N]
+006D6000	36	dec/prmb_006D6000.cpp	+inc R | +shl R, N | -lea R, [R + R + N] | ret | setge R
+007B35C0	36	dec/prmb_007B35C0.cpp	+add R, N | +mov R, dword ptr [R + N] | +push R | -mov R, dword ptr [R + N] | jmp J | mov R, R | pop R | push R | test R, R
+00818ED0	35	dec/prmb_00818ED0.cpp	+mov R, dword ptr [R] | push R | test R, R
+0086E390	35	dec/gm44_0086E390.cpp	+add R, dword ptr [R + N] | -add R, R | -mov R, dword ptr [R + N] | mov R, dword ptr [R + N] | ret
+0045F250	34	dec/prmb_0045F250.cpp	+and R, N | mov R, dword ptr [R + N] | push R
+004DE600	34	dec/prmb_004DE600.cpp	+mov dword ptr [R], R | mov byte ptr [R + N], R | setne R
+00514C70	33	dec/gm48_00514C70.cpp	+fld dword ptr [R] | +fmul dword ptr [R + N] | -fld dword ptr [R + N] | -fmul dword ptr [R] | ret
+006ACAC0	33	dec/prmb_006ACAC0.cpp	+ret | -ret N | add R, N
+00825D70	33	dec/gm422_00825D70.cpp	+add R, N | -mov dword ptr [R + N], N | call dword ptr [R + N] | mov R, dword ptr [R] | xor R, R
+00664690	8	dec/ff1_0065ED80.c	-sub R, N | jmp J
+006FEAC0	8	dec/d28_006FEAA0_nm.cpp	-sub R, N | jmp J
+008007F0	8	dec/ff1_007FC4B0.c	-sub R, N | jmp J
+00806220	8	dec/gx_00802C00_nm.c	-sub R, N | jmp J
+004D9720	31	dec/gm17_004D9720.cpp	+add R, N | +push R | -lea R, [R + N] | -push R | call R | push N
+008695D0	31	dec/gm22_008695D0.cpp	+movzx R, byte ptr [R] | -mov R, byte ptr [R] | -xor R, R | cmp R, R | mov R, dword ptr [R + N]
+0086EAD0	31	dec/d28_0086DA80_nm.cpp	+mov R, byte ptr [R + R*N + R] | +mov R, dword ptr [R + N] | -mov R, byte ptr [R + R*N + R] | -mov R, dword ptr [R + N] | -xor R, R | lea R, [R + R*N] | ret
+00823F06	6	dec/prmb_00823F06.c	+ret | -jmp J
+00823F12	6	dec/prmb_00823F12.c	+ret | -jmp J
+00823F1E	6	dec/prmb_00823F1E.c	+ret | -jmp J
+00823F30	6	dec/prmb_00823F30.c	+ret | -jmp J
+00823F66	6	dec/prmb_00823F66.c	+ret | -jmp J
+00869360	29	dec/prmb_00869360.cpp	+mov R, dword ptr [R + R] | +mov dword ptr [R + R], R | -add R, R | -mov R, dword ptr [R + N] | -mov R, dword ptr [R + R] | -mov dword ptr [R + R], R | add R, N
+00464D70	28	dec/prmb_00464D70.cpp	+jbe J | +lea R, [R] | -jbe J | mov R, dword ptr [R + N] | test R, R
+005403B0	28	dec/d26_00540160_nm.cpp	+mov R, byte ptr [R + N] | -movzx R, byte ptr [R + N] | je J | test R, R
+007BFFA0	28	dec/prmb_007BFFA0.cpp	+mov R, R | +test R, R | -lea R, [R] | -mov R, R | -mov R, dword ptr [R + N] | -test R, R | cdq | idiv R | je J | jne J | mov R, R | test R, R
+0086C9E0	27	dec/prmb_0086C9E0.cpp	+lea R, [R + N] | +mov R, dword ptr [R] | -lea R, [R + N] | -mov R, dword ptr [R + N] | -mov R, dword ptr [R] | call dword ptr [R + N] | mov R, dword ptr [R + N
+00676380	26	dec/d27_0066EE80_nm.cpp	+add R, -N | +add R, N | +mov R, dword ptr [R - N] | +mov dword ptr [R - N], R | -add dword ptr [R - N], -N | -lea R, [R - N] | call R | pop R | push R
+008201A0	26	dec/gm1235_008201A0.cpp	-mov R, R | call R | push R
+0086B470	26	dec/prmb_0086B470.cpp	-mov dword ptr [R], R | mov R, dword ptr [R + N] | push R
+004580E0	25	dec/prmb_004580E0.cpp	+mov R, dword ptr [R + N] | +push R | -mov R, R | -mov dword ptr [R], R | -push R | lea R, [R + N] | mov R, dword ptr [R + N] | mov R, dword ptr [R] | push R
+00493700	25	dec/prmb_00493700.cpp	+setne R | -mov R, R | -setne R | -xor R, R | call R | ret N | test R, R
+004D8650	25	dec/gm16_004D8650.cpp	+lea R, [R + R] | +mov R, dword ptr [R + N] | -add R, R | -mov R, dword ptr [R + N] | lea R, [R + N] | mov R, dword ptr [R + N] | push R
+004F2210	25	dec/gm1338_004F2210.cpp	+mov R, dword ptr [R + N] | -mov dword ptr [R + N], R | -xor R, R | cmp R, R | mov R, R | mov R, dword ptr [R + N]
+0069E5B0	25	dec/prmb_0069E5B0.cpp	+movzx R, R | -mov R, R | -xor R, R | call R | ret N | setne R | test R, R
+006E0010	25	dec/prmb_006E0010.cpp	+mov R, dword ptr [R + N] | -lea R, [R + N] | -push R | call R | mov R, dword ptr [R + N]
+0055B3F0	24	dec/prmb_0055B3F0.cpp	-ret N | -xor R, R
+005FA540	23	dec/gm41_e.cpp	+lea R, [R + R] | +mov R, dword ptr [R + N] | -add R, R | -mov R, dword ptr [R + N] | mov R, dword ptr [R + N] | mov dword ptr [R + N], R
+004FB340	22	dec/d26_004FB2B0_nm.cpp	+mov R, dword ptr [R] | -mov R, R | -mov R, dword ptr [R] | ret
+005059A0	11	dec/ff1_005004A0.c	+mov R, dword ptr [R + N] | -add R, N | -mov R, dword ptr [R] | jmp J
+00703D40	11	dec/gx_00703850_nm.c	+mov R, dword ptr [R + N] | -add R, N | -mov R, dword ptr [R] | jmp J
+005D80A0	20	dec/prmb_005D80A0.cpp	+mov R, dword ptr [R + N] | +mov dword ptr [R + N], R | -mov dword ptr [R + N], R | mov dword ptr [R], R | movzx R, word ptr [R + N] | ret N
+005D80C0	20	dec/prmb_005D80C0.cpp	+mov R, dword ptr [R + N] | -movzx R, word ptr [R + N] | mov R, dword ptr [R + N] | mov dword ptr [R], R | movzx R, word ptr [R + N]
+00793150	20	dec/gx_0078D140_nm.c	+mov R, dword ptr [R] | +ret | -mov R, R | -mov R, dword ptr [R] | -ret N | je J | jmp J
+00418C10	19	dec/prmb_00418C10.cpp	+cmp R, R | +mov R, dword ptr [R + N] | -cmp R, R | -mov R, R | -mov R, dword ptr [R + N] | je J | mov R, dword ptr [R + N] | mov R, dword ptr [R - N]
+0081E770	19	dec/prmb_0081E770.c	+mov R, byte ptr [R + N] | +mov dword ptr [R], R | +movzx R, word ptr [R + N] | +xor R, R | -mov dword ptr [R], R | -movzx R, word ptr [R + N] | mov R, byte ptr
+007ECF45	18	dec/gx_007E9FA0_nm.c	-jmp J | -lea R, [R - N] | -xor R, R | call R | ret
+005CE39C	17	dec/d27_005C8510_nm.cpp	+ret | -mov R, R | -pop R | -ret N | call R | pop R | push R
+005FA520	17	dec/prmb_005FA520.cpp	-call R | -mov R, dword ptr [R + N] | -pop R | -push R | ret
+007E3B50	17	dec/d28_007E1290_nm.cpp	+ret | -ret N | mov dword ptr [R + N], R
+008018B0	17	dec/ff1_00801380.c	-lea R, [R + R - N] | jmp J | mov R, dword ptr [R + R - N]
+005CE3AD	15	dec/ff1_005CD570.c	+ret | -mov R, R | -pop R | -ret N | call R | or R, R
+005B9F40	14	dec/ff1_005BA2F0.c	-add R, N | jmp J | mov dword ptr [R], R
+00647E10	13	dec/gxs_00643E10_nm.c	+add R, N | +lea R, [R] | +push R | +ret | -lea R, [R + N] | -ret N | call R | push R
+004FADF0	11	dec/gm37_j.cpp	+je J | +jmp J | +test R, R | +xor R, R | add R, N | mov R, dword ptr [R]
+00680910	8	dec/gm36_l.cpp	+mov R, dword ptr [R + N] | -mov R, dword ptr [R] | add R, N | jmp J
+00823F00	6	dec/prmb_00823F00.c	+mov R, dword ptr [R + N] | +ret | -jmp J

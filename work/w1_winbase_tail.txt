@@ -1,0 +1,33 @@
+#pragma code_seg(".text$0099D2E7")
+cGZWinChildList::cGZWinChildList()
+	: lockCount(0)
+{
+}
+
+#pragma code_seg(".text$0099D938")
+cGZWin::cGZWin()
+	: refCount(0), id(0), areaAbsolute(0, 0, 0, 0), rect24(0, 0, 0, 0),
+	  childList(new cGZWinChildList), parent(NULL), notificationTarget(NULL),
+	  surface(NULL), member68(NULL), member6C(NULL), dirty(true), suppressPresent(false),
+	  cursor(NULL), keyAccelerator(NULL), iteratingFilters(false), fadeA(500), fadeB(500),
+	  keyEquivalent(0), unknownA0(0), unknownA4(0), area(0, 0, 0, 0), rectB8(0, 0, 0, 0),
+	  flags(0x8903), instanceID(0),
+	  fillColor(0)
+{
+	winMgr = RZGetWinMgr();
+	if (winMgr)
+	{
+		winMgr->RegisterWindow(this);
+		keyboard = winMgr->GetKeyboard();
+	}
+}
+
+#pragma code_seg(".text$0099E1A2")
+cGZWin::~cGZWin()
+{
+	ChildDeleteAll();
+	Shutdown();
+	winMgr->Unknown22(this);
+	winMgr->UnregisterWindow(this);
+	delete childList;
+}

@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ProtectionSimulator/GM1434_006F5EB0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB2A34
+L __real@4b400000

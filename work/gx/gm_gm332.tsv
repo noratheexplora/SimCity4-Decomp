@@ -1,0 +1,20 @@
+004BD230	73	dec/gx_004BB160_nm.c	0.189	0.297	regalloc	F0187	src/o1/cPropMapKeyed3B/D38_PropMap.cpp
+007146F0	73	dec/d28_00713D60_nm.cpp	0.219	0.594	regalloc		src/game/_unsorted/GM248_007DE140_M.cpp
+00491A30	76	dec/prmb_00491A30.c	0.176	0.412	regalloc		src/game/cSC4ModelMaker/GM131_004919F0_M.cpp
+0081DBC0	78	dec/prmb_0081DBC0.c	0.208	0.208	regalloc		src/game/std/GM285_006004B0_M.cpp
+004AE030	91	dec/prmb_004AE030.cpp	0.178	0.444	regalloc		src/game/cSC4PathFinder/GM171_006D5D80_M.cpp
+00546860	94	dec/prmb_00546860.c	0.209	0.524	regalloc		src/game/cSCLua/SCLua.cpp
+00610BB0	96	dec/prmb_00610BB0.c	0.213	0.492	regalloc		src/game/cSC4MySim/SC4MySim_mysim4.cpp
+00589D90	98	dec/prmb_00589D90.cpp	0.182	0.304	regalloc		src/game/cSTETerrainView3D/GM281_00752DE0_M.cpp
+005F8570	99	dec/vc_005F8570.cpp	0.194	0.194			src/game/std/CLN_00K_M.cpp
+0062EA20	100	dec/gx_00628390_nm.c	0.200	0.576			src/game/cSC4AudioEventHandler/GM80_004EF0C0_M.cpp
+0075A8F0	101	dec/prmb_0075A8F0.c	0.225	0.462	regalloc		src/o1/cHTMLDocument/Html8Fh_lay.cpp
+005BD670	102	dec/d27_005BAF30_nm.cpp	0.182	0.640	regalloc		src/game/_unsorted/GM186_005AFC10_M.cpp
+005F9790	104	dec/vc_005F9790.cpp	0.188	0.304	regalloc		src/game/_unsorted/GM301_005DA120_M.cpp
+008040E0	106	dec/vc_008040E0.cpp	0.200	0.224			src/game/cSCPropertyHolder/GM84_005FD9F0_M.cpp
+005C0DC0	106	dec/vc_005C0DC0.cpp	0.213	0.371			src/game/cSC43DRender/GM94_007C94C0_M.cpp
+0064F9A0	111	dec/d27_0064AB70_nm.cpp	0.178	0.311	regalloc		src/game/std/TexSlotSTL143.cpp
+007E5220	113	dec/gx_007E02E0_nm.c	0.213	0.426			src/game/std/GM87_0059BB10_M.cpp
+0078E610	114	dec/gxr2_00778390_nm.c	0.224	0.367			src/game/cSC4NetworkTool/GM200_00625580_M.cpp
+005BDD70	117	dec/prmb_005BDD70.cpp	0.189	0.314	regalloc		src/game/cISC4MySimPool/LuaDbgVec80.cpp
+005EFB20	118	dec/gx_005ECB10_nm.c	0.192	0.346	regalloc		src/o1/cGZWinBtn/GZWinBtn.cpp

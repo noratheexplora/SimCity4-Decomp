@@ -1,0 +1,7 @@
+# COMDATs of src/o1/std/Deque20F78.cpp placed at their original addresses (tools/check.py)
+S ?_M_create_nodes@?$_Deque_base@UGMTIF78@@V?$allocator@UGMTIF78@@@_STL@@@_STL@@IAEXPAPAUGMTIF78@@0@Z .text$0092EE99
+K ?_M_create_nodes@?$_Deque_base@UGMTIF78@@V?$allocator@UGMTIF78@@@_STL@@@_STL@@IAEXPAPAUGMTIF78@@0@Z
+S ?_M_pop_back_aux@?$deque@UGMTIF78@@V?$allocator@UGMTIF78@@@_STL@@@_STL@@IAEXXZ .text$0092F17F
+K ?_M_pop_back_aux@?$deque@UGMTIF78@@V?$allocator@UGMTIF78@@@_STL@@@_STL@@IAEXXZ
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z

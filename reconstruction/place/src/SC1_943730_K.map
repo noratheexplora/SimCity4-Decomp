@@ -1,0 +1,7 @@
+# COMDATs of src/o1/std/SC1_943730_K.cpp placed at their original addresses (tools/check.py)
+S ??4?$list@URefH12b@@V?$allocator@URefH12b@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$00943730
+K ??4?$list@URefH12b@@V?$allocator@URefH12b@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ?erase@?$list@URefH12b@@V?$allocator@URefH12b@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URefH12b@@U?$_Nonconst_traits@URefH12b@@@_STL@@@2@U32@0@Z
+R ??$insert@U?$_List_iterator@URefH12b@@U?$_Const_traits@URefH12b@@@_STL@@@_STL@@@?$list@URefH12b@@V?$allocator@URefH12b@@@_STL@@@_STL@@QAEXU?$_List_iterator@URefH12b@@U?$_Nonconst_traits@URefH12b@@@_STL@@@1@U?$_List_iterator@URefH12b@@U?$_Const_traits@URefH12b@@@_STL@@@1@1@Z

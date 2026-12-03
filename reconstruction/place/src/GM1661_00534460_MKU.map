@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4Helicopter/GM1661_00534460_MKU.cpp placed at their original addresses (tools/check.py)
+S __real@3f400000 .rdata$00A98F34
+L __real@3f400000
+R __real@43480000
+R __real@3f000000

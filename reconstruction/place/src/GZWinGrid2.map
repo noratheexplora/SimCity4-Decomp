@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cGZWinGrid/GZWinGrid2.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinGrid@@W3AE_NIPAPAX@Z .text$005F8F70
+S ?Release@cGZWinGrid@@W3AEIXZ .text$005F8F90
+S ??_EcGZWinGrid@@W3AEPAXI@Z .text$009ABECC
+S ??_GcGZWinGrid@@UAEPAXI@Z .text$009AC24D
+S ??_7cGZWinGrid@@6BcIGZWinGrid@@@ .rdata$00ADD578
+S ??_7cGZWinGrid@@6BcGZWin@@@ .rdata$00ADD7B0
+R __real@3f800000
+R __real@00000000
+R ?AddRef@cGZWinGrid@@W3AEIXZ

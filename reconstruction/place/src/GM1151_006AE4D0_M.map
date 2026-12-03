@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4FlammabilitySimulator/GM1151_006AE4D0_M.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB11D0
+L __real@4b400000

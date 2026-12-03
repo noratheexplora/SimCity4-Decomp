@@ -1,0 +1,5 @@
+# Only the prepared zips, scripts and licenses are needed in the build context.
+.git
+Install-DockerWindowsContainers.ps1
+icl_installer.zip
+VS2003.zip

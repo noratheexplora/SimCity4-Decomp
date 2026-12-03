@@ -1,0 +1,4 @@
+dec/prm_004C7200_m.cpp:PRM_004C7200_M.cpp
+dec/prm_004C7410_m.cpp:PRM_004C7410_M.cpp
+dec/prm_005BFCD0_m.cpp:PRM_005BFCD0_M.cpp
+dec/prm_005FB850_m.cpp:PRM_005FB850_M.cpp

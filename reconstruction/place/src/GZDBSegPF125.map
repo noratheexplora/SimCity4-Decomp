@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZDBSegmentPackedFile/GZDBSegPF125.cpp placed at their original addresses (tools/check.py)
+S ??0tIndexRec@@QAE@XZ .text$0096D8B9
+N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
+N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
+N ?SetLength@cRZFile@@UAE_NI@Z ?SetLength@cRZFile@@UAE_NI@Z$F
+N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@4f800000
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+007C9320	0	IMPROVED	53	50	swap,switch	other:16,stack:5,regcopy:2,offset:2,branch:2,pushpop:1,call:1
+004F63B0	0	IMPROVED	47	39	local_copy,scope,swap	stack:3
+00705040	0	MATCH	238	0	callconv,arg_temp,arg_temp,arg_temp,arg_temp	order:1
+007249D0	0	IMPROVED	66	36	wrap,flip_cmp,swap,swap,inline_local_n	pushpop:4,stack:2,other:2
+005FE070	0	IMPROVED	53	52	ternary,hoist,swap,ret_type,ptr_store,ret_type,ret_type,ret_type,ret_type,swap,swap,ret_type,ret_type,swap,ret_type,ret_type,swap,block_temp,split_var	stack:2,branch:2,other:2,pushpop:1
+005FE070	1	SAME	52	52		stack:3,branch:2,other:2,pushpop:1
+007C9320	1	SAME	50	50		branch:9,other:8,stack:6,regcopy:2,offset:2,pushpop:1,const:1,call:1
+007249D0	1	IMPROVED	36	23	local_copy,ret_type,flip_cmp,swap,ret_join,inline_temp,ret_join,ret_join,swap,local_copy	stack:2,other:2
+004F63B0	1	SAME	39	39		other:3,regcopy:1,stack:1

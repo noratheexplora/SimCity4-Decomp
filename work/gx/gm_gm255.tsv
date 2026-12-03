@@ -1,0 +1,30 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+0059BD10	83	dec/d27_59B4E0_nm.cpp	13	0.194			F0286	src/game/std/GM68_0063D700_M.cpp
+00622190	83	dec/d27_0061E860_nm.cpp	13	0.194			F0286	src/game/std/GM68_0063D700_M.cpp
+00676EA0	83	dec/d27_0066EE80_nm.cpp	13	0.194			F0286	src/game/std/GM68_0063D700_M.cpp
+004AE420	59	dec/d26_004AE420_nm.cpp	37	0.755			F0256	src/game/std/LuaExtensions.cpp
+0063BFA0	65	dec/d27_006384E0_nm.cpp	41	0.774			F0256	
+00624020	71	dec/d27_006232F0_nm.cpp	45	0.789			F0256	
+006915E0	262	dec/d27_0068FD10_nm.cpp	153	0.699			F0305	src/game/std/Snd87_stl.cpp
+006AAA80	262	dec/d27_006A9EF0_nm.cpp	153	0.699			F0305	src/game/std/Snd87_stl.cpp
+0061C220	278	dec/gx_0061B510_nm.c	157	0.680			F0305	src/game/std/DX7Lights.cpp
+00553720	91	dec/d26_0054EA30_nm.cpp	27	0.351			F0279	src/game/std/GM93_00432C20_M.cpp
+0055FAF0	93	dec/d26_0055B2C0_nm.cpp	27	0.351			F0279	src/game/std/GM93_00432C20_M.cpp
+0080FD50	94	dec/d28_0080EB30_nm.cpp	27	0.351			F0279	src/game/std/GM93_00432C20_M.cpp
+00463300	66	dec/gx_00461190_nm.c	35	0.593			F0243	src/game/_unsorted/GM127_00462130_M.cpp
+00464BD0	66	dec/gx_00463C00_nm.c	35	0.593			F0243	src/game/_unsorted/GM127_00462130_M.cpp
+0051FC30	75	dec/d26_0051EE10_nm.cpp	20	0.294			F0243	src/game/_unsorted/GM127_00462130_M.cpp
+004B8860	22	dec/d26_004B69D0_nm.cpp	12	0.857			F0261	src/game/_unsorted/GXM_00424C80.CPP
+00741950	30	dec/d28_00741180_nm.cpp	13	0.867			F0261	src/game/_unsorted/GXM_00424C80.CPP
+007CEED0	45	dec/gx_007CE870_nm.c	12	0.375			F0734	src/o1/std/PersistBinReader139.cpp
+007CF490	45	dec/gx_007CE870_nm.c	17	0.486			F0734	src/o1/std/PersistBinReader139.cpp
+0059BCC0	67	dec/d27_59B4E0_nm.cpp	13	0.236			F0522	src/game/cSC4AudioAmbienceLayer/CLN2_02_M.cpp
+006203A0	63	dec/d27_0061E860_nm.cpp	15	0.294			F0522	src/game/cSC4AudioAmbienceLayer/CLN2_02_M.cpp
+006584A0	45	dec/gx_00653D60_nm.c	15	0.455			F0347	src/game/cSC4DisasterInstanceEarthquake/GM75_00576B80_M.cpp
+00420100	46	dec/gx_0041B080_nm.c	18	0.474			F0347	src/game/cSC4DisasterInstanceEarthquake/GM75_00576B80_M.cpp
+0086F8C0	61	dec/gx_0086F8C0_nm.c	15	0.882			F0808	src/game/cRZString/GameMisc1.cpp
+0086F900	61	dec/gx_0086F8C0_nm.c	15	0.882			F0808	src/game/cRZString/GameMisc1.cpp
+00570D10	70	dec/d26_0056F740_nm.cpp	16	0.242			F0498	src/game/cSC4SubBudgetWindow/GM184_0077ACA0_M.cpp
+00588480	65	dec/gm63_00588480.cpp	6	0.100			F0498	
+006C5FE0	33	dec/d27_006C2080_nm.cpp	17	0.739			F0676	src/game/_unsorted/GM107_0082BF50_M.cpp
+0082BF20	36	dec/d28_0082ABF0_nm.cpp	20	0.833	cGZDrawContext::GetCanvasArea	osc	F0676	src/game/cSC4MySimDispatch/Misc_00431.cpp

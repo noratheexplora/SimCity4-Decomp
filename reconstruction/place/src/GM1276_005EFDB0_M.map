@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4PropOccupantAutomataController/GM1276_005EFDB0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1276_A0_5EFDB0@@6B@ .rdata$00AA44F4
+S ??_7gm1276_C5EFDB0@@6Bgm1276_P5_5EFDB0@@@ .rdata$00AA4B98
+S ??_7gm1276_C5EFDB0@@6Bgm1276_P4_5EFDB0@@@ .rdata$00AA4BB0
+S ??_7gm1276_C5EFDB0@@6Bgm1276_P3_5EFDB0@@@ .rdata$00AA4C14
+S ??_7gm1276_C5EFDB0@@6Bgm1276_P2_5EFDB0@@@ .rdata$00AA4C30
+S ??_7gm1276_C5EFDB0@@6Bgm1276_P1_5EFDB0@@@ .rdata$00AA4CB8
+S ??_7gm1276_C5EFDB0@@6Bgm1276_P0_5EFDB0@@@ .rdata$00AA4CC8
+S ??_7gm1276_C5EFDB0@@6B@ .rdata$00AA4D28
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??_7gm1276_RZT_5EFDB0@@6B@

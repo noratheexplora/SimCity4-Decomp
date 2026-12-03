@@ -1,0 +1,5 @@
+# COMDATs of src/game/cAsm/D66_JitB.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_reallocate_map@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXI_N@Z
+R ?_M_push_back_aux_v@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXABUsInst@@@Z

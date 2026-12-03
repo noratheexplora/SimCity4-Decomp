@@ -1,0 +1,3 @@
+# COMDATs of src/o1/cF99Disp/Snd93f_mapd.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$_Rb_tree@IU?$pair@$$CBIPAUcF99Handler@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcF99Handler@@@_STL@@@2@UcF99KeyLess@@V?$allocator@U?$pair@$$CBIPAUcF99Handler@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIPAUcF99Handler@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUcF99Handler@@@_STL@@@2@@2@@Z
+R ?_M_find@?$_Rb_tree@IU?$pair@$$CBIPAUcF99Handler@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcF99Handler@@@_STL@@@2@UcF99KeyLess@@V?$allocator@U?$pair@$$CBIPAUcF99Handler@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIPAUcF99Handler@@@_STL@@@2@ABI@Z

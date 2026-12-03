@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PropOccupantBurntBuilding/GM1657_005EDC60U.cpp placed at their original addresses (tools/check.py)
+R __real@3d800000
+R __real@3dcccccd
+N __real@3d800000 __real@3d800000$00A8E174

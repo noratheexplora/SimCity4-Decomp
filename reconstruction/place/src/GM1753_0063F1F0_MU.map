@@ -1,0 +1,8 @@
+# COMDATs of src/game/cParser/GM1753_0063F1F0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@ .rdata$00AA8CCC
+S ??_C@_0BG@BNAAHIFO@Expected?5network?5name?$AA@ .rdata$00AA8CF0
+S ??_C@_08EBGGHLAO@optional?$AA@ .rdata$00AA8D08
+S ??_C@_07JPKLGFKG@multiok?$AA@ .rdata$00AA8D14
+S ??_C@_05KJHPNPAA@check?$AA@ .rdata$00AA8D1C
+S ??_C@_0M@LIONMEOM@Bad?5map?5tag?$AA@ .rdata$00AA8D24
+R ??_7cRZString@@6B@

@@ -1,0 +1,20 @@
+00432D40	75	dec/gx_0042EFA0_nm.c	0.500	0.727	regalloc	F0262	src/game/std/GM267_0060D310_M.cpp
+006C6A90	78	dec/gx_006C5F20_nm.c	1.000	1.000		F0262	src/game/std/SGLJitDeque.cpp
+005320B0	109	dec/gx_00530200_nm.c	0.524	0.905	regalloc	F0111	src/game/std/SGLJitDeque.cpp
+00532040	109	dec/vc2_00532040.cpp	0.533	0.898	regalloc	F0111	src/game/std/SGLJitDeque.cpp
+0063C020	73	dec/d27_006384E0_nm.cpp	0.506	0.792			src/game/cS3DVector3/GM172_00454BB0_M.cpp
+00534670	84	dec/d26_00534670_nm.cpp	0.487	0.949			src/game/_unsorted/GM256_0056C940_M.cpp
+007504F0	203	dec/d28_00749FA0_nm.cpp	0.513	0.878			src/game/cSC4NetworkOccupant/GM221_00619550_M.cpp
+0061B3A0	135	dec/vc4_0061B3A0.cpp	0.526	0.882			src/game/SC4ViewUtilities/GM206_007F6AF0_M.cpp
+005F0F40	199	dec/gxr2_005DC400_nm.c	0.528	0.821			src/game/SC4ViewUtilities/GM206_007F6AF0_M.cpp
+0044B620	53	dec/d26_00447E60_nm.cpp	0.543	0.657			src/game/_unsorted/PRM_004E8490_M.cpp
+0048C060	149	dec/gx_0048C060_nm.c	0.534	0.726			src/game/_unsorted/GM103_00734D30_M.cpp
+00668F50	149	dec/gx_006663A0_nm.c	0.549	0.663			src/game/std/GM264_006AAF80_M.cpp
+00534E20	325	dec/vc_00534E20.cpp	0.538	0.659			src/game/cSC4Helicopter/GM227_00533FA0_M.cpp
+008048D0	230	dec/gx_00802C00_nm.c	0.603	0.658			src/game/_unsorted/GM299_00802D20_M.cpp
+00601690	665	dec/vc4_00601690.cpp	0.626	0.703		F0444	src/game/nSC4UI/GM263_0078E750_M.cpp
+006013F0	665	dec/vc4_006013F0.cpp	0.677	0.693		F0444	src/game/nSC4UI/GM263_0078E750_M.cpp
+006632B0	700	dec/gx_00663030_nm.c	0.706	0.710		F0104	src/game/std/GM263_006712E0_M.cpp
+006819E0	700	dec/gx_006819E0_nm.c	0.706	0.710		F0104	src/game/std/GM263_006712E0_M.cpp
+0081D440	700	dec/vc2_0081D440.cpp	0.745	0.696		F0104	src/game/std/GM263_006712E0_M.cpp
+004B7330	700	dec/vc2_004B7330.cpp	0.748	0.696		F0104	src/game/std/GM263_006712E0_M.cpp

@@ -1,0 +1,13 @@
+00434C40	0	SAME	2	2		order:1
+004DA6C0	0	SAME	2	2		regcopy:1,other:1
+00639070	0	SAME	2	2		other:2
+006061B0	0	IMPROVED	8	4	invert_if,swap	order:1
+00553CF0	0	SAME	2	2		regcopy:1,offset:1
+005D7F00	0	IMPROVED	2	1	swap	order:1
+007C2B40	0	SAME	6	6		const:2,other:2
+006A2C80	0	SAME	6	6		stack:1,branch:1
+00656C80	0	SAME	20	20		order:1
+007BD200	0	SAME	4	4		order:1
+0078C770	0	SAME	5	5		regcopy:1
+005D7F00	1	SAME	1	1		offset:1
+006061B0	1	SAME	4	4		regcopy:1,other:1

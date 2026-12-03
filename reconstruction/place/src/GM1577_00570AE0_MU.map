@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4Watercraft/GM1577_00570AE0_MU.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7B5D0
+L _$E2
+S ??_C@_0IF@HIPEFNKK@Tow?3?5?$CFd?0?5?$CIFT?0MT?$CJ?3?5?$CI?$CFd?0?$CFd?$CJ?0?5?$CIQ?0D?$CJ@ .rdata$00A9DE68
+S ?s@?1??GetDebugExtraText@cSC4Watercraft_00570AE0@@QAEPAVcRZString@@XZ@4V3@A .bss$00B22AA4
+S ?$S1@?1??GetDebugExtraText@cSC4Watercraft_00570AE0@@QAEPAVcRZString@@XZ@4IA .bss$00B22AB8
+N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

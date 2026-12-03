@@ -1,0 +1,31 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+004BFED0	81	dec/gx_004BE0C0_nm.c	40	0.645				src/game/std/GM256_0063D4D0_M.cpp
+005DB350	106	dec/gx_005D9E70_nm.c	55	0.632				src/game/_unsorted/GM137_005DB520_M.cpp
+0066ECF0	139	dec/gx_0066EC00_nm.c	64	0.653				src/game/std/GM264_006AAF80_M.cpp
+0082CF40	156	dec/d28_0082C350_nm.cpp	94	0.746				src/game/std/SpanListReserve.cpp
+0047D790	174	dec/d26_0047C1A0_nm.cpp	98	0.721				src/game/_unsorted/GM188_004789F0_M.cpp
+004610A0	57	dec/gm99_004610A0.cpp	10	0.185	__gnu_cxx::operator-	osc		src/game/std/GM181_004618A0_M.cpp
+00458BD0	86	dec/d26_004588F0_nm.cpp	10	0.167	cSC4PropOccupant::SetPosition	osc		src/game/_unsorted/GM63_005EDE00_M.cpp
+00793ED0	92	dec/gm129_00793ED0.cpp	12	0.194	cSC4WinAlertBorder::QueryInterface	osc		src/game/cSC4AdviceSubject/SC4AdviceSubject.cpp
+004C44E0	79	dec/gm86_004C44E0.cpp	16	0.267	cSC4TutorialUIWinProc::handleButtons	00086e60		src/game/_unsorted/F157_qi.cpp
+005D63A0	86	dec/d27_005D5F20_nm.cpp	16	0.296	cSC4FoundationOccupant::GetBoundingBox	osc		src/game/cSC4LotRetainingWallOccupant/GM105_005E2C30_M.cpp
+006F7A10	71	dec/d28_006F7A10_nm.cpp	22	0.344	cSC4ResidentialSimulator::GetCellHQ	osc		src/game/cSC4ResidentialSimulator/GM110_006F79C0_M.cpp
+005630C0	120	dec/gm141_005630C0.cpp	22	0.234	cSC4ViewInputControlPlayerDrive::PickNetworkOccupant	004b3c5a		src/game/cSC4ViewInputControlDispatch/GM142_004B9FF0_M.cpp
+006FADE0	99	dec/gm123_006FADE0.cpp	28	0.368	cSC4ResidentialSimulator::GetSchoolBuildings	osc		src/game/cSC4ResidentialSimulator/GM124_006FAE50_M.cpp
+0080FD10	64	dec/gm190_0080FD10.cpp	17	0.298				src/game/std/GM251_00433550_M.CPP
+00447210	260	dec/gx_00443BD0_nm.c	45	0.217				src/game/_unsorted/GM243_00694340_M.cpp
+0049A7F0	171	dec/gm196_0049A7F0.cpp	2	0.016	cSC4WinLotConfigurationChooser::GetSelectedLotConfigurationType	00317a5c		src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp
+00619F70	167	dec/gm137_00619F70.cpp	3	0.025	cSC4NetworkOccupant::ClearNetworkFlag	osc		src/game/_unsorted/GM134_00619EC0_M.cpp
+005FD310	83	dec/gm132_005FD310.cpp	4	0.065	cSCExemplarPropertyHolder::QueryInterface	000319f8		src/game/_unsorted/GM123_007723F0_M.cpp
+006266E0	101	dec/gm69_006266E0.cpp	4	0.054	std::deque<cISC4BuildingOccupant*,std::allocator<cISC4BuildingOccupant*>>::push_back	00650de2		src/game/std/GM209_006DC360_M.cpp
+0069F1B0	145	dec/gm160_0069F1B0.cpp	4	0.037	cSC4CrimeSimulator::QueryInterface	osc		src/game/cSC4PollutionSimulator/GM216_006E2CD0_M.cpp
+004F7D20	110	dec/gm167_004F7D20.cpp	5	0.056	cSC4AudioSoundManager::StartSound	002d37ba		src/game/cSC4AudioSoundManager/GM163_004F7CB0_M.cpp
+004A2670	25	dec/gm60_004A2670.cpp	6	0.333	cSC4PropManager::AddLotProp	osc		src/game/_unsorted/GM59_004A2120_M.cpp
+00577280	45	dec/gm97_g.cpp	7	0.171	cSC4DisasterManagerEffect::CancelAttract	osc		src/game/cSC4DisasterInstanceEffect/GM185_00577250_M.cpp
+0048EA30	36	dec/d26_0048C960_nm.cpp	2	0.071				src/game/_unsorted/GM34_0048EA00_M.cpp
+005B0A50	76	dec/d27_5AF940_nm.cpp	2	0.029				src/game/_unsorted/GM38_005C2930_M.cpp
+007B62F0	17	dec/gx_007B4B80_nm.c	3	0.200				src/game/cSC4AutomataControllerManager/GM35_B_M.cpp
+005573F0	21	dec/gm49_005573F0.cpp	3	0.231				src/game/_unsorted/GM42_0086E8C0_M.cpp
+004FB340	22	dec/d26_004FB2B0_nm.cpp	3	0.200				src/o1/cGZUIScriptService/ClassFA3562FB2.cpp
+00825D70	33	dec/d28_008243B8_nm.cpp	3	0.120				src/o1/cHitMan/Class3BC9Service.cpp
+005FA540	23	dec/gm41_e.cpp	4	0.333				src/o1/cRZTextOStream/D12_strm.cpp

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4OrdinanceSimple/GM1303_0080CD50_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1303_X_80CD50@@6Bgm1303_J3_80CD50@@@ .rdata$00ABE978
+S ??_7gm1303_X_80CD50@@6Bgm1303_C_80CD50@@@ .rdata$00ABE990
+S ??_7gm1303_X_80CD50@@6Bgm1303_J1_80CD50@@@ .rdata$00ABE9F4
+S ??_7gm1303_X_80CD50@@6Bgm1303_J0_80CD50@@@ .rdata$00ABEA10
+R ??_7gm1303_S_80CD50@@6B@

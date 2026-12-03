@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cGZWinSlider/GZWinSlider.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinSlider@@WNI@AE_NIPAPAX@Z .text$009C32F3
+S ??_GcGZWinSlider@@UAEPAXI@Z .text$009C32FE
+S __real@3f000000 .rdata$00A84D2C
+S ??_7cGZWinSlider@@6BcIGZWinSlider@@@ .rdata$00AE049C
+S ??_7cGZWinSlider@@6BcGZWin@@@ .rdata$00AE04D8
+S ??_7cIGZWinSlider@@6B@ .rdata$00AE074C
+R ??0cIGZUnknown@@QAE@XZ
+R ?AddRef@cGZWinSlider@@WNI@AEIXZ
+R ?Release@cGZWinSlider@@WNI@AEIXZ

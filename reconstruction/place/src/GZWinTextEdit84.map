@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cGZWinTextEdit/GZWinTextEdit84.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZWinTextEdit@@WNI@AE_NIPAPAX@Z .text$009BFB86
+S ??_GcGZWinTextEdit@@UAEPAXI@Z .text$009BFF52
+S ??_7cIGZWinTextEditY@@6B@ .rdata$00ADF900
+S ??_7cGZWinTextEdit@@6BcIGZWinTextEditY@@@ .rdata$00ADFA68
+S ??_7cGZWinTextEdit@@6BcGZWin@@@ .rdata$00ADFBD0
+R ??0cTEColor@@QAE@XZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?AddRef@cGZWinTextEdit@@WNI@AEIXZ
+R ?Release@cGZWinTextEdit@@WNI@AEIXZ

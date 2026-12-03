@@ -1,0 +1,20 @@
+007CD330	0	IMPROVED	85	49	member_zero,block_temp,scope	branch:10,stack:5,regcopy:2,offset:2,pushpop:2,call:1,other:1
+00731C80	0	IMPROVED	164	82	inplace_update,swap,cmp_const,flip_cmp,swap,wrap,cmp_const,flip_cmp,swap,swap,swap,wrap,swap	other:13,stack:9,branch:5,offset:3
+00565A10	0	IMPROVED	254	252	swap,swap,swap	branch:38,stack:11,const:6,other:5,offset:4,call:4,pushpop:3,regcopy:3
+004DA1B0	0	IMPROVED	183	66	scope,wrap,inplace_update,compound_float,swap,wrap,swap,compound_float,swap,ret_type,release_null,pad,compound_float,swap,swap,local_copy,flit,compound_float,local_copy	branch:20,stack:13,other:8,const:4,pushpop:3,call:3
+0052C190	0	IMPROVED	95	85	incr,local_copy,split_var,hoist,split_var	branch:14,stack:9,other:6,offset:1,call:1
+00511260	0	IMPROVED	64	56	swap,inline_local_n,swap,wrap,swap,swap,param_slot_block,member_zero,swap,hoist,swap,swap,inline_temp,member_ref,split_var	branch:3,regcopy:1,other:1,stack:1
+00522F30	0	IMPROVED	193	168	param_type,type_local,ret_type,swap,swap,local_copy,flip_cmp,local_copy	stack:3,other:3,offset:1
+00797CC0	0	IMPROVED	71	57	split_var,dup_tail,vslot,neg_else,inline_local_n,callconv,callconv,local_copy,swap,inline_temp,guard,pad,pad,pad,swap,swap,local_copy,vslot,swap,swap	offset:8,other:8,pushpop:2,stack:2,regcopy:1
+0051BB60	0	IMPROVED	41	33	split_var	stack:5,float:3,regcopy:2,offset:2,other:2,const:1
+00597DB0	0	IMPROVED	50	16	arg_temp,callconv,arg_temp,arg_temp	order:1
+007CD330	1	SAME	49	49		branch:10,stack:9,regcopy:2,offset:2,pushpop:2,call:1,other:1
+00731C80	1	IMPROVED	82	74	type_local,swap	branch:17,other:8,offset:6,stack:5,const:1,regcopy:1
+0052C190	1	IMPROVED	85	84	flip_cmp,member_reread2,vptr_first	stack:12,branch:11,other:4,regcopy:1,offset:1,const:1,call:1
+00565A10	1	SAME	252	252		branch:38,stack:11,call:6,const:6,other:5,offset:4,pushpop:3,regcopy:3
+00511260	1	SAME	56	56		stack:6,branch:3,regcopy:1
+004DA1B0	1	SAME	66	66		stack:7,other:5,regcopy:2,branch:2,call:2
+00797CC0	1	SAME	57	57		offset:12,other:12,stack:8,call:2,regcopy:1
+00522F30	1	IMPROVED	168	167	swap	stack:7,other:7,const:2,offset:1,regcopy:1
+0051BB60	1	SAME	33	33		stack:5,float:3,regcopy:2,offset:2,other:2,const:1
+00597DB0	1	SAME	16	16		pushpop:1,const:1

@@ -1,0 +1,4 @@
+# COMDATs of src/game/anonymous_namespace/GM1528_007E3DF0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7CmdA_7E3DF0_007E3DF0@@6B@ .rdata$00ABBEA0
+S ??_7CmdB_7E3DF0_007E3DF0@@6B@ .rdata$00ABBEBC
+S ??_7CmdC_7E3DF0_007E3DF0@@6B@ .rdata$00ABBEF8

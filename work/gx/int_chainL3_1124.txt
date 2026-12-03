@@ -1,0 +1,54 @@
+destatic dec/gm1677_00607C30_m.cpp -> dec/gm1677_00607C30_mk.cpp
+Counter({'kept': 5, 'renamed': 3})
+dec/gm1677_00546220_m.cpp kept original (DIFF  00546220  773 ?DoRiotLeaderTick@cSC4Pedestrian_0054622)
+dec/gm1677_005AD890_m.cpp kept original (DIFF  005AD890 1050 ?ApplyFakePerspective@C_5AD8_005AD890@@Q)
+dec/gm1677_005D7F00_m.cpp kept original (DIFF  005D7F00  279 ?Get@Cache981k_005D7F00@@QAEHPAUTex981k_)
+dec/gm1677_006F91C0_m.cpp kept original (C:\simcity4\try\gm1677_006F91C0_mu.cpp(601) : error C2039: ')
+dec/gm1677_007F1320_m.cpp kept original (DIFF  007F1320  789 ?FUN_007f1320@Win@@QAEDXZ)
+dec/gm1677_00546220_m.cpp:GM1677_00546220_M.cpp
+dec/gm1677_005AD890_m.cpp:GM1677_005AD890_M.cpp
+dec/gm1677_005D7F00_m.cpp:GM1677_005D7F00_M.cpp
+dec/gm1677_006F91C0_m.cpp:GM1677_006F91C0_M.cpp
+dec/gm1677_007F1320_m.cpp:GM1677_007F1320_M.cpp
+== work/gx/q_d293.txt
+OK    gm1677_004748F0_mu -> src/game/cSC4GameDataRegistry/GM1677_004748F0_MU.cpp (== 1 matched, 0 different)
+OK    gm1677_00607C30_mku -> src/game/cSC4NetworkConstructionCrew/GM1677_00607C30_MKU.cpp (== 1 matched, 0 different)
+OK    gm1677_00656C80_mu -> src/game/cSC4UndergroundConnectionOccupant/GM1677_00656C80_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+Counter({'kept': 5, 'renamed': 3})
+dec/gm1678_004852A0_m.cpp kept original (DIFF  004852A0  238 ?Save@cSC4WinLotConfigurationEditor_0048)
+dec/gm1678_00494A30_m.cpp kept original (DIFF  00494A30  237 ?DoOccupantChanged@MM20_00494A30@@QAEXPA)
+dec/gm1678_005FC9B0_m.cpp kept original (DIFF  005FC9B0  185 ?G195_005FC9B0_005FC9B0@@YA_NPAUG195L_00)
+dec/gm1678_006155C0_m.cpp kept original (DIFF  006155C0  229 ?Ins@Tbl_6155C0_006155C0@@QAEPAUR_6155C0)
+dec/gm1678_00697B80_m.cpp kept original (DIFF  00697B80  181 ?FUN_00697b80_00697B80@@YGIPAI0@Z)
+dec/gm1678_004852A0_m.cpp:GM1678_004852A0_M.cpp
+dec/gm1678_00494A30_m.cpp:GM1678_00494A30_M.cpp
+dec/gm1678_005FC9B0_m.cpp:GM1678_005FC9B0_M.cpp
+dec/gm1678_006155C0_m.cpp:GM1678_006155C0_M.cpp
+dec/gm1678_00697B80_m.cpp:GM1678_00697B80_M.cpp
+== work/gx/q_d294.txt
+OK    gm1678_004B2D10_mu -> src/game/_unsorted/GM1678_004B2D10_MU.cpp (== 1 matched, 0 different)
+OK    gm1678_00679450_mu -> src/game/nSCRes/GM1678_00679450_MU.cpp (== 1 matched, 0 different)
+OK    gm1678_006AD430_mu -> src/game/cSC4FireProtectionSimulator/GM1678_006AD430_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL
+destatic: kept original dec/gm1679_005FB360_m.cpp (DIFF  005FB360  371 ?SetPosition@G1002m_Grid@@QAEXPBUG1002m_V3@@@Z)
+Counter({'kept': 6, 'renamed': 2})
+dec/gm1679_004B28C0_m.cpp kept original (DIFF  004B28C0  166 ?F@S_4B28C0_004B28C0@@QAEPAFHH@Z)
+dec/gm1679_004B2970_m.cpp kept original (DIFF  004B2970  166 ?F@S_4B2970_004B2970@@QAEPAHHH@Z)
+dec/gm1679_005FB360_m.cpp kept original (DIFF  005FB360  371 ?SetPosition@G1002m_Grid_005FB360@@QAEXP)
+dec/gm1679_00611300_m.cpp kept original (DIFF  00611300  559 ?CreateConnectionNode@NM611_00611300@@QA)
+dec/gm1679_006F70E0_m.cpp kept original (DIFF  006F70E0  477 ?FUN_006f70e0_006F70E0@@YGXPAUG3F70E0_00)
+dec/gm1679_00778CD0_m.cpp kept original (DIFF  00778CD0  172 ?F@G174_OK_00778CD0_00778CD0@@QAEXXZ)
+dec/gm1679_004B28C0_m.cpp:GM1679_004B28C0_M.cpp
+dec/gm1679_004B2970_m.cpp:GM1679_004B2970_M.cpp
+dec/gm1679_005FB360_m.cpp:GM1679_005FB360_M.cpp
+dec/gm1679_00611300_m.cpp:GM1679_00611300_M.cpp
+dec/gm1679_006F70E0_m.cpp:GM1679_006F70E0_M.cpp
+dec/gm1679_00778CD0_m.cpp:GM1679_00778CD0_M.cpp
+== work/gx/q_d295.txt
+OK    gm1679_004FC910_mu -> src/game/cSC4Airplane/GM1679_004FC910_MU.cpp (== 1 matched, 0 different)
+OK    gm1679_007F1140_mu -> src/game/cSC4View3DWin/GM1679_007F1140_MU.cpp (== 1 matched, 0 different)
+FULLCHECK (end of run, every source object placed again): IDENTICAL
+CMP-IDENTICAL

@@ -1,0 +1,3 @@
+# COMDATs of src/game/cGfxDriverBase/GfxDriverDD2.cpp placed at their original addresses (tools/check.py)
+R __real@4f800000
+R __real@00000000

@@ -1,0 +1,165 @@
+# COMDATs of src/game/_unsorted/LR1_SI04_KU.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7CB20
+L _$E2
+S _$E5 .text$00A7CC80
+L _$E5
+S _$E8 .text$00A7CCA0
+L _$E8
+S _$E11 .text$00A7CCC0
+L _$E11
+S _$E14 .text$00A7CCE0
+L _$E14
+S _$E17 .text$00A7CD00
+L _$E17
+S _$E20 .text$00A7CD20
+L _$E20
+S _$E23 .text$00A7CD40
+L _$E23
+S _$E26 .text$00A7CD60
+L _$E26
+S _$E29 .text$00A7CD80
+L _$E29
+S _$E32 .text$00A7CDA0
+L _$E32
+S _$E35 .text$00A7CDC0
+L _$E35
+S _$E38 .text$00A7D1A0
+L _$E38
+S _$E41 .text$00A7D1C0
+L _$E41
+S _$E44 .text$00A7D710
+L _$E44
+S _$E47 .text$00A7D730
+L _$E47
+S _$E50 .text$00A7D750
+L _$E50
+S _$E53 .text$00A7D770
+L _$E53
+S _$E56 .text$00A7D790
+L _$E56
+S _$E59 .text$00A7D7B0
+L _$E59
+S _$E62 .text$00A7D7D0
+L _$E62
+S _$E65 .text$00A7D7F0
+L _$E65
+S _$E68 .text$00A7D810
+L _$E68
+S _$E71 .text$00A7D830
+L _$E71
+S _$E74 .text$00A7D850
+L _$E74
+S _$E77 .text$00A7D870
+L _$E77
+S _$E80 .text$00A7D890
+L _$E80
+S _$E83 .text$00A7D8B0
+L _$E83
+S _$E86 .text$00A7D8D0
+L _$E86
+S _$E89 .text$00A7D8F0
+L _$E89
+S _$E92 .text$00A7D910
+L _$E92
+S _$E95 .text$00A7D930
+L _$E95
+S _$E98 .text$00A7D950
+L _$E98
+S _$E101 .text$00A7D970
+L _$E101
+S _$E104 .text$00A7D990
+L _$E104
+S _$E107 .text$00A7D9B0
+L _$E107
+S _$E110 .text$00A7D9D0
+L _$E110
+S _$E113 .text$00A7D9F0
+L _$E113
+S _$E116 .text$00A7DA10
+L _$E116
+S _$E119 .text$00A7DA30
+L _$E119
+S ??_C@_07FHOHOHLG@include?$AA@ .rdata$00AAF4C8
+S ??_C@_08BNOCNDGB@sinclude?$AA@ .rdata$00AAF4D0
+S ??_C@_02HHAEMJFE@?2?1?$AA@ .rdata$00AAF4DC
+S ??_C@_0M@DJFOMMJ@garbage_out?$AA@ .rdata$00AB1624
+S ??_C@_0BA@IMDFFEGJ@garbage_attract?$AA@ .rdata$00AB1630
+S ?g_00B47A14_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47A14
+S ?g_00B47AC0_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47AC0
+S ?g_00B47ACC_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47ACC
+S ?g_00B47AD8_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47AD8
+S ?g_00B47AE4_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47AE4
+S ?g_00B47AF0_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47AF0
+S ?g_00B47AFC_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47AFC
+S ?g_00B47B08_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47B08
+S ?g_00B47B14_00A74440@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A .bss$00B47B14
+S ?g_00B47B20_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B47B20
+S ?g_00B47B34_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B47B34
+S ?g_00B47B48_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B47B48
+S ?g_00B490B8_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B490B8
+S ?g_00B490CC_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B490CC
+S ?g_00B4D5F8_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D5F8
+S ?g_00B4D60C_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D60C
+S ?g_00B4D620_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D620
+S ?g_00B4D634_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D634
+S ?g_00B4D648_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D648
+S ?g_00B4D65C_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D65C
+S ?g_00B4D670_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D670
+S ?g_00B4D684_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D684
+S ?g_00B4D698_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D698
+S ?g_00B4D6AC_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D6AC
+S ?g_00B4D6C0_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D6C0
+S ?g_00B4D6D4_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D6D4
+S ?g_00B4D6E8_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D6E8
+S ?g_00B4D6FC_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D6FC
+S ?g_00B4D710_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D710
+S ?g_00B4D724_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D724
+S ?g_00B4D738_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D738
+S ?g_00B4D74C_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D74C
+S ?g_00B4D760_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D760
+S ?g_00B4D774_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D774
+S ?g_00B4D788_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D788
+S ?g_00B4D79C_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D79C
+S ?g_00B4D7B0_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D7B0
+S ?g_00B4D7C4_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D7C4
+S ?g_00B4D7D8_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D7D8
+S ?g_00B4D7EC_00A74440@@3URZStr_00A80810_00A74440@@A .bss$00B4D7EC
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??_C@_01EPMOAMKG@$?$AA@
+R ??_C@_01JOAMLHOP@?9?$AA@
+R ??_C@_02EGFLAODH@?9?$CL?$AA@
+R ??_C@_01IPJKGB@?$CD?$AA@
+R ??_C@_04DNCNJDPH@?5?7?6?$AN?$AA@
+R ??_C@_02JKAODAKI@?8?$CC?$AA@
+R ??_C@_03DICCBPCF@?$FL?$CI?$HL?$AA@
+R ??_C@_03EKNBINEI@?$FN?$CJ?$HN?$AA@
+R ??_C@_0O@MBOMFJMG@tutorialtasks?$AA@
+R ??_C@_0BA@OLELJDIC@instruction_msg?$AA@
+R ??_C@_0O@GMDIPJJJ@try_again_msg?$AA@
+R ??_C@_0BD@DFEIDFLA@congratulation_msg?$AA@
+R ??_C@_0M@CMFKAEHM@task_action?$AA@
+R ??_C@_0P@GJJFLOIB@function_index?$AA@
+R ??_C@_06GLFOIENK@startX?$AA@
+R ??_C@_06FJGIOGFI@startZ?$AA@
+R ??_C@_04IOEKMEEP@endX?$AA@
+R ??_C@_04LMHMKGMN@endZ?$AA@
+R ??_C@_0P@NFBHIKCH@target_buttons?$AA@
+R ??_C@_0M@LEBCDGBB@target_guid?$AA@
+R ??_C@_09PBHCEPGC@extraData?$AA@
+R ??_C@_09HNCGLDJF@zoomLevel?$AA@
+R ??_C@_07PGIBDKHK@cameraX?$AA@
+R ??_C@_07MELHFIPI@cameraZ?$AA@
+R ??_C@_0M@BHJMBABJ@decal_color?$AA@
+R ??_C@_0BB@OFDKDMKK@selection_yellow?$AA@
+R ??_C@_0P@JOPJAHJH@window_offsetX?$AA@
+R ??_C@_0P@IHOCDGNG@window_offsetY?$AA@
+R ??_C@_0P@LBNFEJGI@no_edge_scroll?$AA@
+R ??_C@_03BFKAHOOJ@csi?$AA@

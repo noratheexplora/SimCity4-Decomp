@@ -1,0 +1,17 @@
+005FEF00	253	dec/prmb_005FEF00.c	0.152	0.520	regalloc		src/game/cSCExemplarPropertyHolder/GM220_005FEE10_M.cpp
+00683830	282	dec/vc4_00683830.cpp	0.147	0.485	regalloc		src/game/std/GM267_0050C3B0_M.cpp
+005BDF60	360	dec/prmb_005BDF60.c	0.140	0.343	regalloc	F0163	src/game/std/GM278_0076D150_M.cpp
+00454DA0	163	dec/vc_00454DA0.cpp	0.180	0.780	regalloc		src/game/cSC4App/SC4App1.cpp
+004A5030	227	dec/vc4_004A5030.cpp	0.191	0.660	regalloc		src/game/cSC4App/SC4App1.cpp
+004A5120	157	dec/vc_004A5120.cpp	0.196	0.392	regalloc		src/game/cSC4App/SC4App1.cpp
+005F9B50	150	dec/vc4_005F9B50.cpp	0.241	0.544			src/game/cSC4App/SC4App1.cpp
+005F9AB0	145	dec/vc4_005F9AB0.cpp	0.256	0.538	regalloc		src/game/cSC4App/SC4App1.cpp
+00688100	196	dec/vc_00688100.cpp	0.266	0.596	regalloc		src/game/cSC4App/SC4App1.cpp
+007EAB60	133	dec/vc4_007EAB60.cpp	0.270	0.579	regalloc		src/game/cSC4App/SC4App1.cpp
+00764D50	150	dec/vc4_00764D50.cpp	0.293	0.610	regalloc		src/game/cSC4App/SC4App1.cpp
+0044D570	297	dec/vc_0044D570.cpp	0.323	0.602			src/game/cSC4App/SC4App1.cpp
+0062CA40	136	dec/vc4_0062CA40.cpp	0.368	0.671			src/game/cSC4App/SC4App1.cpp
+004C9200	156	dec/vc4_004C9200.cpp	0.376	0.677			src/game/cSC4App/SC4App1.cpp
+0047D9C0	190	dec/vc4_0047D9C0.cpp	0.382	0.782	regalloc		src/game/cSC4App/SC4App1.cpp
+0063E340	181	dec/gx_0063D3E0_nm.c	0.432	0.727			src/game/cSC4App/SC4App1.cpp
+00440B50	132	dec/gx_00440420_nm.c	0.441	0.697			src/game/cSC4App/SC4App1.cpp

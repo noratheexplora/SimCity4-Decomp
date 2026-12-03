@@ -1,0 +1,4 @@
+# COMDATs of src/game/_unsorted/GM1518_0060E480_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7C60E480_0060E480@@6BB2_80_0060E480@@@ .rdata$00AA7930
+S ??_7C60E480_0060E480@@6BB1_80_0060E480@@@ .rdata$00AA7948
+S ??_7C60E480_0060E480@@6BB0_80_0060E480@@@ .rdata$00AA7958

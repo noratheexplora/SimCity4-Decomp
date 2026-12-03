@@ -1,0 +1,4 @@
+target	size	status	tier	template	file
+005A3890	153	near	fz0.88	00596F50	src/game/anonymous_namespace/PRM_00596F50_MU.cpp
+00598430	151	near	fz0.91	00596F50	src/game/anonymous_namespace/PRM_00596F50_MU.cpp
+005EC510	88	near	fz0.94	005EC4B0	src/game/_unsorted/PRM_005EC4B0_MU.cpp

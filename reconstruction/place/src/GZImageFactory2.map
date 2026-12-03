@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cGZImageFactory2/GZImageFactory2.cpp placed at their original addresses (tools/check.py)
+S ?AddRef@cGZImageFactory2@@WBA@AEIXZ .text$009780B0
+S ?Release@cGZImageFactory2@@WBA@AEIXZ .text$009780B8
+S ?QueryInterface@cGZImageFactory2@@WBA@AE_NIPAPAX@Z .text$0097DC0B
+S ??_GcGZImageFactory2@@UAEPAXI@Z .text$0097DC13
+S ??1cGZImageFactory2@@UAE@XZ .text$0097DC2F
+S ??_7cIGZImageLoader@@6B@ .rdata$00AD970C
+S ??_7cGZImageFactory2@@6BcIGZImageLoader@@@ .rdata$00AD9740
+S ??_7cGZImageFactory2@@6BcGZPersistResourceFactory@@@ .rdata$00AD9774

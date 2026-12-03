@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM268_007573F0_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$vector@USX007573F0_007573F0@@V?$allocator@USX007573F0_007573F0@@@_STL@@@_STL@@QAEPAUSX007573F0_007573F0@@PAU3@@Z .text$007573F0
+K ?erase@?$vector@USX007573F0_007573F0@@V?$allocator@USX007573F0_007573F0@@@_STL@@@_STL@@QAEPAUSX007573F0_007573F0@@PAU3@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy@PAUSX007573F0_007573F0@@PAU1@H@_STL@@YAPAUSX007573F0_007573F0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

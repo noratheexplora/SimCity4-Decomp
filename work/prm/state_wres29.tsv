@@ -1,0 +1,12 @@
+0044D570	0	IMPROVED	40	12	local_copy,local_size,inline_local_n	branch:2,offset:1,other:1
+007F7E50	0	IMPROVED	29	25	flip_cmp,swap,swap,swap,swap,swap	stack:4,float:3,other:2
+0080B530	0	IMPROVED	68	41	inplace_update,inplace_update	other:3,stack:3,pushpop:3,float:1
+007C50F0	0	IMPROVED	29	26	local_copy,inline_local_n,arg_temp	stack:5,branch:2,regcopy:1,other:1
+004641B0	0	IMPROVED	35	29	local_copy,arg_temp,flip_cmp	stack:3,other:1,regcopy:1
+005179C0	0	IMPROVED	32	27	swap,ret_type,scope,swap,ret_type,swap	order:1
+007F7E50	1	SAME	25	25		float:5,stack:4,other:2
+0080B530	1	SAME	41	41		float:7,stack:7,other:3
+0044D570	1	SAME	12	12		order:1
+007C50F0	1	SAME	26	26		stack:5,branch:2,regcopy:1,other:1,call:1
+004641B0	1	SAME	29	29		stack:3,other:1,regcopy:1
+005179C0	1	SAME	27	27		stack:3

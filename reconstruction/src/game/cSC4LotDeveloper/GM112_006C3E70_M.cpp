@@ -1,0 +1,85 @@
+struct G112_Obj_006C3E70 {
+    virtual void o0();
+    virtual void o1();
+    virtual void o2();
+    virtual void o3();
+    virtual void o4();
+    virtual void o5();
+    virtual void o6();
+    virtual void o7();
+    virtual void o8();
+    virtual void o9();
+    virtual void o10();
+    virtual void o11();
+    virtual void o12();
+    virtual void o13();
+    virtual void o14();
+    virtual void o15();
+    virtual void o16();
+    virtual void o17();
+    virtual void o18();
+    virtual void o19();
+    virtual void o20();
+    virtual void Get(int *a, int *b);
+};
+struct G112_006C3E70 {
+    virtual void t0();
+    virtual void t1();
+    virtual void t2();
+    virtual void t3();
+    virtual void t4();
+    virtual void t5();
+    virtual void t6();
+    virtual void t7();
+    virtual void t8();
+    virtual void t9();
+    virtual void t10();
+    virtual void t11();
+    virtual void t12();
+    virtual void t13();
+    virtual void t14();
+    virtual void t15();
+    virtual void t16();
+    virtual void t17();
+    virtual void t18();
+    virtual void t19();
+    virtual void t20();
+    virtual void t21();
+    virtual void t22();
+    virtual void t23();
+    virtual void t24();
+    virtual void t25();
+    virtual void t26();
+    virtual void t27();
+    virtual void t28();
+    virtual void t29();
+    virtual void t30();
+    virtual void t31();
+    virtual void t32();
+    virtual void t33();
+    virtual void t34();
+    virtual void t35();
+    virtual void t36();
+    virtual void t37();
+    virtual void t38();
+    virtual void t39();
+    virtual void t40();
+    virtual void t41();
+    virtual void t42();
+    virtual void t43();
+    virtual void t44();
+    virtual void t45();
+    virtual void t46();
+    virtual void t47();
+    virtual void t48();
+    virtual void Do(int k, int a, int b);
+    void F(G112_Obj_006C3E70 *o);
+};
+#pragma code_seg(".text$006C3E70")
+void G112_006C3E70::F(G112_Obj_006C3E70 *o)
+{
+    int a, b;
+    o->Get(&a, &b);
+    Do(2, a, b);
+}
+#pragma code_seg()

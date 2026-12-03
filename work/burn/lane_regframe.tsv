@@ -1,0 +1,140 @@
+va	size	diff_lines	primary	tags	stl	best_file
+00439380	20	4	regalloc_only			dec/gm60_00439380.cpp
+00811F00	33	2	regalloc_only			dec/vc_00811F00.cpp
+00811F90	33	2	regalloc_only			dec/vc_00811F90.cpp
+004B9D60	34	4	regalloc_only			dec/gm97_e.cpp
+00813D30	53	4	regalloc_only			dec/prmb_00813D30.cpp
+0051C9B0	57	2	regalloc_only			dec/gm1531_0051C9B0.cpp
+00695700	57	6	frame_layout	regdriven		dec/gm82_00695700.cpp
+005C0C90	59	4	regalloc_only			dec/vc_005C0C90.cpp
+00683730	63	6	regalloc_only	stlhint	med:algorithm @00506230	dec/prmb_00683730.cpp
+005051C0	68	4	regalloc_only			dec/gm1531_005051C0.cpp
+005EDA50	70	4	regalloc_only			dec/prmb_005EDA50.cpp
+004259E0	72	4	regalloc_only			dec/gm1282_00427410.cpp
+005247E0	75	2	frame_layout	regdriven		dec/gm1355_005247E0.cpp
+00524830	75	2	frame_layout	regdriven		dec/gm1355_00524830.cpp
+00486440	77	2	frame_layout	stlhint,regdriven	high:std::string{callee} | std::hash_map<unsi	dec/gm1529_00486440.cpp
+00486490	77	2	frame_layout	stlhint,regdriven	high:std::string{callee} | std::hash_map<unsi	dec/gm1529_00486490.cpp
+004864E0	77	2	frame_layout	stlhint,regdriven	high:std::string{callee} | std::hash_map<unsi	dec/gm1529_004864E0.cpp
+0069D740	81	2	frame_layout	regdriven		dec/gm1355_0069D740.cpp
+0081F6F0	86	4	regalloc_only			dec/gm1315_0081F6F0.cpp
+0042E460	90	2	frame_layout	stlhint,regdriven	low:std::vector<cRZAutoRefCount<cISC4MySim>>	dec/prmb_0042E460.cpp
+0064BBA0	90	4	regalloc_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0064BBA0.cpp
+0068BBB0	90	4	regalloc_only			dec/gm1525_0068BBB0.cpp
+005DF820	92	2	frame_layout	regdriven		dec/gm424_005DF820.cpp
+00475CC0	93	6	regalloc_only			dec/d26_00473BB0_nm.cpp
+00533B40	93	6	frame_layout	regdriven		dec/prmb_00533B40.cpp
+0078D670	100	2	regalloc_only			dec/prmb_0078D670.cpp
+00794760	100	2	frame_layout	regdriven		dec/gm420_00794760.cpp
+0051FF00	106	6	frame_layout	stlhint,regdriven	high:std::string{callee}	dec/prmb_0051FF00.cpp
+0048A3F0	109	2	frame_layout	stlhint,regdriven	high:std::map<unsigned int,int>{callee}	dec/gm1282_0048A3F0.cpp
+004FB2B0	111	4	regalloc_only			dec/gm1282_004FB2B0.cpp
+005D7B90	111	2	frame_layout	regdriven		dec/gm140_005D7B90.cpp
+00818CA0	115	4	frame_layout	stlhint,regdriven	med:std::string{callee,fake-names}	dec/gm1523_00818CA0.cpp
+0063F700	118	2	regalloc_only			dec/gm1520_0063F700.cpp
+00711590	126	2	frame_layout	stlhint,regdriven	low:std::hash_set<unsigned short>{mac}	dec/prmb_00711590.cpp
+00680B20	131	4	regalloc_only	stlhint	med:std::find @0044A4B0	dec/gm1519_00680B20.cpp
+00764BE0	133	2	regalloc_only	stlhint	med:std::vector<cISC4BudgetSimulator::LoanIn	dec/gm1158_00764BE0.cpp
+005FDEF0	134	4	frame_layout	stlhint,regdriven	med:std::vector<cSCPropertyHolder::PropertyD	dec/prmb_005FDEF0.cpp
+00740A20	139	2	regalloc_only			dec/gm1291_00740A20.cpp
+00743FA0	139	2	regalloc_only			dec/gm1156_00743FA0.cpp
+00744030	139	2	regalloc_only			dec/if_00744030_0.cpp
+006E06E0	156	4	regalloc_only			dec/gm197_006E06E0.cpp
+00544E80	161	2	frame_layout	regdriven		dec/prmb_00544E80.cpp
+007DE8B0	161	4	frame_layout	stlhint,regdriven	high:std::string{callee}	dec/co_007DE8B0_1.cpp
+0050B740	168	2	frame_layout	regdriven		dec/gm1527_0050B740.cpp
+0049CEA0	174	4	frame_layout	regdriven		dec/gm1297_0049CEA0.cpp
+007A1220	174	2	regalloc_only			dec/gm1516_007A1220.cpp
+004BEAB0	177	4	frame_layout	regdriven		dec/prmb_004BEAB0.cpp
+0059D830	177	2	frame_layout	stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/bf_0059D830.cpp
+0059D8F0	177	2	frame_layout	stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/bf_0059D8F0.cpp
+00621D30	178	2	frame_layout	stlhint,regdriven	med:std::vector<Q279_00621A40>{callee,fake-n	dec/gm1171_00621D30.cpp
+005EA550	184	4	frame_layout	stlhint,regdriven	high:std::hash_map<unsigned int,int>{callee} 	dec/prmb_005EA550.cpp
+004F8070	186	4	frame_layout	regdriven		dec/gm1516_004F8070.cpp
+00596AB0	187	6	regalloc_only	stlhint	high:std::vector<unsigned long>{data} | std::	dec/prmb_00596AB0.cpp
+00802130	189	6	regalloc_only			dec/d28_00801850_nm.cpp
+00713AB0	190	2	regalloc_only			dec/gm1151_00713AB0.cpp
+004A9150	194	2	regalloc_only			dec/prmb_004A9150.cpp
+007ADD80	194	2	regalloc_only			dec/prmb_007ADD80.cpp
+0044CD70	202	4	regalloc_only			dec/gm85_0044CD70.cpp
+006A1450	211	2	regalloc_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_006A1450.cpp
+005E7660	225	2	regalloc_only			dec/gm1692_005E7660.cpp
+00757300	236	2	regalloc_only	stlhint	low:std::vector<float>{mac}	dec/prmb_00757300.cpp
+005A16B0	238	6	regalloc_only	stlhint	high:std::string{callee} | std::vector<unsign	dec/gm1654_005A16B0.cpp
+00480310	239	4	frame_layout	stlhint,regdriven	med:std::vector<cSC4LotConfigurationObject_0	dec/gm399_00480310.cpp
+005D8BA0	241	4	frame_layout	regdriven		dec/gm1652_005D8BA0.cpp
+007B0E60	255	4	frame_layout	stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1268_007B0E60.cpp
+0074B2D0	258	2	regalloc_only	stlhint	high:std::hash_set<int>{callee} | std::vector	dec/bf_0074B2D0.cpp
+004AA0E0	276	4	frame_layout	regdriven		dec/gm1541_004AA0E0.cpp
+004DA880	297	2	frame_layout	regdriven		dec/gm1643_004DA880.cpp
+007B51D0	304	4	frame_layout	stlhint,regdriven	low:std::vector<E271_007B5E90>{self,fake-nam	dec/prmb_007B51D0.cpp
+0078F100	323	2	frame_layout	stlhint,regdriven	med:std::multimap<int,cISC4CatalogItem*>{mac	dec/prmb_0078F100.cpp
+0081EBD0	379	4	regalloc_only	stlhint	high:std::string{callee}	dec/gm1199_0081EBD0.cpp
+0070CFA0	388	6	frame_layout	stlhint,regdriven	high:std::map<int,int>{callee} | std::map<int	dec/gm1651_0070CFA0.cpp
+0080D950	398	4	frame_layout	regdriven		dec/gm1646_0080D950.cpp
+0065E260	419	6	regalloc_only	stlhint	med:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/gm1156_0065E260.cpp
+00779CA0	426	2	frame_layout	regdriven		dec/gm1139_00779CA0.cpp
+004985A0	431	2	frame_layout	stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_004985A0.cpp
+0047FA80	457	2	frame_layout	stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/prmb_0047FA80.cpp
+00665E80	472	2	frame_layout	stlhint,regdriven	high:std::string{callee}	dec/gm1565_00665E80.cpp
+004BD6B0	473	4	regalloc_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1130_004BD6B0.cpp
+004F3410	480	2	regalloc_only	stlhint	high:std::list<cRZString>{callee,mac} | std::	dec/gm1180_004F3410.cpp
+0078D330	492	4	frame_layout	stlhint,regdriven	high:std::string{callee}	dec/fs_0078D330_1.cpp
+005D6FF0	503	4	frame_layout	regdriven		dec/prmb_005D6FF0.cpp
+0047F480	576	2	frame_layout	stlhint,regdriven	high:std::string{callee}	dec/fs_0047F480_1.cpp
+0044FE70	644	2	frame_layout	stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0044FE70.cpp
+005A2A50	664	2	frame_layout	stlhint,regdriven	high:std::vector<unsigned long>{data} | std::	dec/gm1212_005A2A50.cpp
+0068C270	727	2	regalloc_only	stlhint	low:std::vector<std::vector<short>>{mac} | s	dec/gm1542_0068C270.cpp
+006B4710	727	2	regalloc_only	stlhint	low:std::vector<std::vector<unsigned short>>	dec/gm1542_006B4710.cpp
+006B12D0	786	6	regalloc_only	stlhint	high:std::vector<unsigned long>{callee,mac}	dec/gm1648_006B12D0.cpp
+005DD480	1470	2	regalloc_only	stlhint	med:std::vector<unsigned char>{mac}	dec/gm1674_005DD480.cpp
+00495F10	1653	6	regalloc_only			dec/gm1124_00495F10.cpp
+0066B1D0	71	8	regalloc_only			dec/gm88_0066B1D0.cpp
+004AE030	91	8	regalloc+frame	regdriven		dec/gm1525_004AE030.cpp
+004C8D40	97	8	regalloc_only			dec/gm222_004C8D40.cpp
+005FD920	100	8	regalloc_only			dec/gm1554_005FD920.cpp
+007943B0	122	8	regalloc_only			dec/gm163_007943B0.cpp
+00593AE0	166	8	regalloc+frame	stlhint,regdriven	low:std::vector<cSC4EffectDescription>{mac}	dec/gm163_00593AE0_near.cpp
+004178F0	167	12	regalloc_only			dec/gm866_004178F0.cpp
+00440370	167	12	regalloc_only			dec/gm866_00440370.cpp
+0051C7D0	175	8	frame_layout	regdriven		dec/gm198_0051C7D0.cpp
+007A6EE0	204	8	frame_layout	regdriven		dec/gm1660_007A6EE0.cpp
+007F9080	216	8	frame_layout	regdriven		dec/gm229_007F9080.cpp
+0049F7C0	221	22	frame_layout	regdriven		dec/gm1460_0049F7C0.cpp
+00603710	246	10	regalloc_only			dec/gm234_00603710.cpp
+0080B730	252	8	frame_layout	regdriven		dec/gm1312_0080B730.cpp
+005FCA70	256	24	frame_layout	framesz-8,stlhint,regdriven	high:std::string{callee}	dec/gm1533_005FCA70.cpp
+0061D540	277	16	regalloc_only			dec/gm1358_0061D540.cpp
+0044D570	297	8	regalloc_only	stlhint	med:std::string{callee,fake-names}	dec/gm1668_0044D570.cpp
+005A0A90	307	18	regalloc_only	stlhint	high:std::string{callee} | std::vector<unsign	dec/gm1534_005A0A90.cpp
+005DA930	322	10	frame_layout	stlhint,regdriven	low:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/gm1534_005DA930.cpp
+00493D60	346	10	regalloc_only			dec/gm1683_00493D60.cpp
+00557680	367	12	regalloc_only			dec/gm1457_00557680.cpp
+006C8E10	367	8	frame_layout	regdriven		dec/prmb_006C8E10.cpp
+007CE900	374	8	regalloc_only			dec/gm1665_007CE900.cpp
+006A3C50	382	8	frame_layout	stlhint,regdriven	high:std::map<unsigned long,float>{callee,mac	dec/gm784_006A3C50.cpp
+006A31F0	383	20	frame_layout	stlhint,regdriven	high:std::map<unsigned long,float>{callee}	dec/gm1017_006A31F0.cpp
+0065CD90	387	30	regalloc_only	stlhint	med:algorithm @006240D0	dec/gm1489_0065CD90.cpp
+00657590	407	14	regalloc_only			dec/prmb_00657590.cpp
+0070D8A0	413	20	frame_layout	regdriven		dec/gm998_0070D8A0.cpp
+00577AF0	428	8	regalloc_only	stlhint	low:std::map<unsigned long,cISC4Demand*>{mem	dec/gm798_00577AF0.cpp
+006C9AD0	428	28	frame_layout	regdriven		dec/gm398_006C9AD0.cpp
+004332F0	435	18	regalloc_only	stlhint	med:std::vector<cISC4NetworkOccupant*>{mac} 	dec/prmb_004332F0.cpp
+00681DA0	435	34	frame_layout	stlhint,regdriven	high:std::string{callee} | std::map<RegKey_8F	dec/prmb_00681DA0.cpp
+006272F0	442	38	frame_layout	framesz+20,regdriven		dec/gm9998_006272F0.cpp
+006CF3E0	480	12	regalloc_only			dec/gm1609_006CF3E0.cpp
+0061F5D0	495	12	regalloc_only			dec/gm917_0061F5D0.cpp
+006AB940	522	12	frame_layout	stlhint,regdriven	med:std::set<std::pair<Holder_A530_006AA530*	dec/gm1150_006AB940.cpp
+006AC1D0	532	48	frame_layout	framesz-8,stlhint,regdriven	high:std::string{callee} | std::map<unsigned 	dec/gm1371_006AC1D0.cpp
+006E9980	590	8	regalloc_only			dec/gm1649_006E9980.cpp
+00485B00	605	22	frame_layout	framesz+20,stlhint,regdriven	high:std::string{callee} | std::vector<cRZStr	dec/prmb_00485B00.cpp
+0073D4F0	715	22	frame_layout	regdriven		dec/if_0073D4F0_0.cpp
+00646D00	753	8	regalloc_only	stlhint	high:std::vector<Occ_4B34A0_004B34A0*>{callee	dec/bf_00646D00.cpp
+0057BB90	784	74	frame_layout	framesz+12,stlhint,regdriven	med:std::vector<unsigned long>{mac,member}	dec/gm1436_0057BB90.cpp
+007CC290	790	8	frame_layout	regdriven		dec/gm1651_007CC290.cpp
+0061A430	1043	12	regalloc_only			dec/gm1414_0061A430.cpp
+007A1390	1044	12	regalloc_only	stlhint	med:inlined erase(iterator) (_Rebalance_for_	dec/gm1458_007A1390.cpp
+00677510	1500	16	regalloc_only	stlhint	high:std::string{callee} | std::vector<int>{m	dec/gm1126_00677510.cpp
+00666D00	1568	10	regalloc_only			dec/gm563_00666D00.cpp
+00408C70	1665	12	frame_layout	stlhint,regdriven	high:std::string{callee} | std::list<int>{cal	dec/gm1125_00408C70.cpp
+00412530	4418	106	regalloc+frame	stlhint	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/gm1129_00412530.cpp

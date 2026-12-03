@@ -1,0 +1,11 @@
+entry      005F15DC
+timestamp  4C12BFB7
+e_lfanew   00000140
+import_rva 007047B0
+import_size 00000118
+iat_rva    00680000
+iat_size   00000670
+debug_rva  00680680
+debug_size 0000001C
+export_rva 007069B0
+export_size 0000007A

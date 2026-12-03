@@ -1,0 +1,47 @@
+# COMDATs of src/game/cSC4City/SC4City1.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@URetainedRecordData@@V?$allocator@URetainedRecordData@@@_STL@@@_STL@@QAEXXZ .text$00459EF0
+S ?QueryInterface@cSC4City@@W3AE_NIPAPAX@Z .text$0045A3B0
+S ?QueryInterface@cSC4City@@W7AE_NIPAPAX@Z .text$0045A3C0
+S ?QueryInterface@cSC4City@@WM@AE_NIPAPAX@Z .text$0045A3D0
+S ??_EcSC4City@@WM@AEPAXI@Z .text$0045A3E0
+S ?Write@cSC4City@@W3AE_NAAVcIGZOStream@@@Z .text$0045A3F0
+S ?Read@cSC4City@@W3AE_NAAVcIGZIStream@@@Z .text$0045A400
+S ?Release@cSC4City@@W3AEIXZ .text$0045A410
+S ?Release@cSC4City@@W7AEIXZ .text$0045A420
+S ?Release@cSC4City@@WM@AEIXZ .text$0045A430
+S ??_GcSC4City@@UAEPAXI@Z .text$0045A580
+S ?AddRef@cSC4City@@WM@AEIXZ .text$004EF7F0
+S ?AddRef@cSC4City@@W3AEIXZ .text$005183B0
+S ?AddRef@cSC4City@@W7AEIXZ .text$008B03D0
+S ??_7cRZString@@6B@ .rdata$00A80810
+S __real@3f000000 .rdata$00A84D2C
+S __real@c2b40000 .rdata$00A873A0
+S __real@42b40000 .rdata$00A873A4
+S __real@c3340000 .rdata$00A873A8
+S __real@43340000 .rdata$00A873AC
+S ??_7cSC4City@@6BcGZPersistResource@@@ .rdata$00A87590
+S ??_7cSC4City@@6BcIGZSerializable@@@ .rdata$00A875F4
+S ??_7cSC4City@@6BcIGZMessageTarget2@@@ .rdata$00A8760C
+S ??_7cSC4City@@6BcISC4City@@@ .rdata$00A87620
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?fill@_STL@@YAXPAD0ABD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ID@Z
+R ?resize@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXID@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z

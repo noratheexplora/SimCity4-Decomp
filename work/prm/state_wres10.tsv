@@ -1,0 +1,10 @@
+0057DD00	0	IMPROVED	150	126	inline_temp,param_type,arg_temp,swap,ret_type,swap,struct_ptr_order,swap,swap	other:8,branch:2,regcopy:1,stack:1,pushpop:1,call:1
+00797CC0	0	IMPROVED	96	72	vslot,split_var,scope,split_var,inline_local_n,vslot,local_copy	offset:4,other:3,stack:3,pushpop:2,regcopy:2
+004F27A0	0	IMPROVED	48	47	arg_temp,hoist,swap,swap	stack:2,other:2,pushpop:2
+00528360	0	IMPROVED	84	70	split_cond,block_temp,inline_temp,local_copy,member_ref,ret_join	pushpop:4,branch:3,stack:2,other:2,regcopy:1
+00484330	0	IMPROVED	97	59	neg_else,local_copy,invert_if	stack:7,other:6,offset:6,regcopy:3,branch:3,const:2
+0057DD00	1	IMPROVED	126	94	swap,single_exit,member_reread2,struct_ptr_order,loop_form,swap,swap,swap,neg_else,param_type,struct_ptr_order,callconv,local_copy,swap,struct_ptr_order,swap,struct_ptr_order,guard,pad,single_exit,struct_ptr_order,ret_type,decl_form	other:8,stack:3,branch:2,regcopy:1,pushpop:1,call:1
+00797CC0	1	SAME	57	57		offset:12,other:12,stack:8,call:2,regcopy:1
+004F27A0	1	SAME	47	47		stack:2,pushpop:2,other:1
+00528360	1	SAME	70	70		stack:6,branch:3,call:2,regcopy:1,pushpop:1,other:1
+00484330	1	IMPROVED	59	57	flip_cmp,flip_cmp,local_copy,flip_cmp,flip_cmp,flip_cmp,flip_cmp,volatile,flip_cmp,volatile	offset:6,stack:5,other:4,regcopy:3,branch:3,const:2

@@ -1,0 +1,12 @@
+0050CE60	0	IMPROVED	34	7	scope,ptr_store,swap	branch:2,const:1,regcopy:1
+00582090	0	IMPROVED	187	116	swap,split_var,swap,type_local,swap	stack:14,other:9,float:6,branch:3,const:1
+00606B50	0	IMPROVED	169	159	swap,swap,swap,swap,ptr_store,split_counter,flip_cmp,swap,member_reread2,volatile	stack:12,other:10,branch:4,float:4,const:3,offset:2
+006DB2B0	0	IMPROVED	48	47	hoist,swap,hoist,ret_join,swap,swap,neg_else	order:1
+006E1830	0	IMPROVED	118	34	scope,swap,arg_temp,split_var,flit,swap,local_copy,flit,swap,swap,type_local,swap,swap	stack:8,branch:2,call:2
+0041E000	0	IMPROVED	84	16	inplace_update,inplace_update,swap,local_copy	other:10,stack:8,branch:6,offset:3,regcopy:1
+00582090	1	IMPROVED	116	112	cond_form,param_slot,flip_cmp,swap	stack:7,float:6,branch:3,other:1,const:1
+0050CE60	1	SAME	7	7		stack:3,branch:2,other:1,const:1
+006DB2B0	1	SAME	47	47		stack:3,branch:1,other:1
+00606B50	1	IMPROVED	159	149	flip_cmp,param_slot_block,loop_form,scope,flip_cmp,swap,flip_cmp,cond_form,swap,swap,flip_cmp,param_slot_block,swap	stack:11,other:9,branch:6,float:4,const:3,offset:2
+006E1830	1	SAME	34	34		stack:8,branch:2,other:1,offset:1,regcopy:1,call:1
+0041E000	1	SAME	16	16		other:1,offset:1

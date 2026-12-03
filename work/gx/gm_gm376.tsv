@@ -1,0 +1,19 @@
+00407E50	59	dec/d26_00407E50_nm.cpp	0.391	0.391			src/game/_unsorted/GM45_0079C7C0_M.cpp
+00408170	96	dec/d26_00407E50_nm.cpp	0.469	0.531			src/game/_unsorted/GM45_0079C7C0_M.cpp
+008180C0	54	dec/gx_00814560_nm.c	0.412	0.647	regalloc	F0129	src/game/cSC4TrafficNetworkMap/GXM_004B0BE0.c
+00818100	52	dec/gx_00814560_nm.c	0.440	0.680		F0129	src/game/_unsorted/GXM_005B9F80.c
+00463350	332	dec/gx_00461190_nm.c	0.418	0.753	regalloc		src/game/std/GM299_005E0700_M.cpp
+00638E80	279	dec/vc4_00638E80.cpp	0.445	0.798			src/game/std/GM299_005E0700_M.cpp
+00698970	90	dec/vc4_00698970.cpp	0.385	0.509		F0470	src/game/cS3DTextureBindingFactory/GM121_00809FA0_M.cpp
+0058DBA0	167	dec/prmb_0058DBA0.cpp	0.407	0.638	regalloc		src/game/std/TexSlotSTL143.cpp
+004E96A0	353	dec/vc_004E96A0.cpp	0.402	0.678	regalloc		src/game/cSC4AudioSoundManager/GM223_004F82E0_M.cpp
+006A02E0	343	dec/vc2_006A02E0.cpp	0.458	0.769		F0171	src/game/std/GM271_005F53C0_M.cpp
+005B05A0	343	dec/gx_005AFAA0_nm.c	0.460	0.778		F0171	src/game/std/GM271_005F53C0_M.cpp
+00471620	393	dec/gx_00471070_nm.c	0.506	0.784		F0171	src/game/std/GM267_0073E7E0_M.cpp
+0052FB80	83	dec/prmb_0052FB80.cpp	0.429	0.750	regalloc	F0363	src/game/std/SGLJitDeque.cpp
+006C6A30	83	dec/prmb_006C6A30.cpp	0.440	0.750	regalloc	F0363	src/game/std/SGLJitDeque.cpp
+004F7F00	203	dec/gxr2_004E7A90_nm.c	0.472	0.824			src/game/cSC4AudioSoundManager/GM163_004F7CB0_M.cpp
+004F8130	155	dec/vc_004F8130.cpp	0.483	0.775			src/game/cSC4AudioSoundManager/GM163_004F7CB0_M.cpp
+007B35C0	36	dec/vc_007B35C0.cpp	0.429	0.636			src/game/_unsorted/GM187_0053CB80_M.cpp
+0067B990	173	dec/vc4_0067B990.cpp	0.457	0.576			src/game/anonymous_namespace/GM161_0067BA40_M.cpp
+00562F00	193	dec/vc_00562F00.cpp	0.431	0.597			src/game/cSC4AudioCOMDirector/COMDirectorFDB5CA17.cpp

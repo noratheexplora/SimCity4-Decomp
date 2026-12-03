@@ -1,0 +1,24 @@
+va	size	last_error
+005C8B30	7226	C2040 'unaff_EBX' : 'int ***  ' differs in levels of indirection from 'uint'
+00A61830	4464	C2297 '*' : illegal, right operand has type 'uint *'
+00791D70	4440	C2050 switch expression not integral
+0062A5C0	3882	C2100 illegal indirection
+00726BF0	3853	C2440 'type cast' : cannot convert from 'double' to 'float *'
+00435840	3404	C2109 subscript requires array or pointer type
+00650840	3345	C2440 'type cast' : cannot convert from 'int *' to 'float'
+004FE850	2974	C2297 '*' : illegal, right operand has type 'uint *'
+0061E8A0	2946	C2069 cast of 'void' term to non-'void'
+0065D810	2640	C2100 illegal indirection
+005CAD60	2633	C2440 'type cast' : cannot convert from 'float' to 'float ***  '
+0060ACD0	2381	C2440 'type cast' : cannot convert from 'float *' to 'float'
+005B8DC0	2321	C2440 'type cast' : cannot convert from 'float' to 'int *'
+0053AC50	2185	C2440 'type cast' : cannot convert from 'float' to 'int *'
+004F35F0	2182	C2050 switch expression not integral
+006307A0	1997	C2440 'type cast' : cannot convert from 'float' to 'float *'
+00537B80	1964	C2297 '*' : illegal, right operand has type 'uint *'
+004C1740	1853	C2440 'type cast' : cannot convert from 'float' to 'undefined ** '
+008308D0	1828	C2440 'type cast' : cannot convert from 'float' to 'uint *'
+00617980	1706	C2440 'type cast' : cannot convert from 'float' to 'float *'
+007B0470	1650	C2296 '+' : illegal, left operand has type 'code (__cdecl *)'
+0067F1E0	1520	C2040 'unaff_EBX' : 'undefined ***  ' differs in levels of indirection from 'uint'
+009ECAF0	1504	C2065 '_param_2' : undeclared identifier

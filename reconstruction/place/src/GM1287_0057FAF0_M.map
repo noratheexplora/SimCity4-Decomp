@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4DisasterInstanceVolcano/GM1287_0057FAF0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7B1_0057FAF0@@6B@ .rdata$00A9EA08
+S ??_7S_0057FAF0@@6BB2_0057FAF0@@@ .rdata$00A9EA2C
+S ??_7S_0057FAF0@@6BB1_0057FAF0@@@ .rdata$00A9EA3C
+S ??_7S_0057FAF0@@6BI0_0057FAF0@@@ .rdata$00A9EA60
+R ??_7B2_0057FAF0@@6B@

@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cGZGimexFactory/GimexCodec.cpp placed at their original addresses (tools/check.py)
+S ?AddRef@cClassA2FFB5D3@@W3AEIXZ .text$00875ABA
+S ?QueryInterface@cClassA2FFB5D3@@W3AE_NIPAPAX@Z .text$0090BC9B
+S ?Release@cClassA2FFB5D3@@W3AEIXZ .text$0090BCA3
+S ??_EcClassA2FFB5D3@@W3AEPAXI@Z .text$0090BCAB
+S ??1cClassA2FFB5D3@@UAE@XZ .text$0090BCB3
+S ??_GcClassA2FFB5D3@@UAEPAXI@Z .text$0090BCEB
+S ?AddRef@cClassA2FFB5D3@@UAEIXZ .text$00945942
+S ??_7cIGimexCodec@@6B@ .rdata$00ACE4B0
+S ??_7cClassA2FFB5D3@@6BcBase97564D@@@ .rdata$00ACE4FC
+S ??_7cClassA2FFB5D3@@6BcIGimexCodec@@@ .rdata$00ACE530
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z

@@ -1,0 +1,74 @@
+"""Rough-to-draft lists: python work/gx/mkpro.py <first_n> <count> [per=30] [maxbytes=10000]
+-> work/gx/gm_gm<N>.tsv: game functions graded rough, closest to the draft line first,
+family members kept together, each function dealt once (work/gx/pro_dealt.txt).
+Sizes 64-1024 B only; a list stops at per functions or maxbytes, since cost follows context."""
+import collections, csv, glob, os, re, sys
+first, count = int(sys.argv[1]), int(sys.argv[2])
+per = int(sys.argv[3]) if len(sys.argv) > 3 else 30
+maxb = int(sys.argv[4]) if len(sys.argv) > 4 else 10000
+DEALT = 'work/gx/pro_dealt.txt'
+dealt = set(open(DEALT).read().split()) if os.path.exists(DEALT) else set()
+for f in glob.glob('dec/*_m.cpp') + glob.glob('dec/*_m.c'):
+    dealt |= set(v.upper() for v in re.findall(r'(?:\.text\$|@place )([0-9A-Fa-f]{8})', open(f, errors='replace').read()))
+fin = set(l.split('\t')[0] for l in open('work/worker_ledger.tsv', errors='replace'))
+# a finished promotion list gives back the functions it never logged
+everlogged = set()
+for f in glob.glob('work/gx/gm_gm*.tsv'):
+    tag = os.path.basename(f)[3:-4]
+    n = re.match(r'gm(\d+)$', tag)
+    if n and int(n.group(1)) >= 285 and tag in fin and os.path.exists('work/%s_log.tsv' % tag):
+        logged = set(l.split('\t')[0].upper() for l in open('work/%s_log.tsv' % tag, errors='replace'))
+        everlogged |= logged
+        dealt -= set(l.split('\t')[0].upper() for l in open(f) if l.strip()) - logged
+dealt |= everlogged          # another list may have logged what this one gave back
+for f in glob.glob('work/gx/gm_gm*.tsv'):
+    tag = os.path.basename(f)[3:-4]
+    if tag not in fin:                 # list still in flight
+        dealt |= set(l.split('\t')[0].upper() for l in open(f) if l.strip())
+mmx = set(open('work/gx/mmx.txt').read().upper().split()) if os.path.exists('work/gx/mmx.txt') else set()
+hold = set(open('work/gx/hold.txt').read().upper().split()) if os.path.exists('work/gx/hold.txt') else set()
+fam = {}
+for r in csv.DictReader(open('work/gx/families.tsv', encoding='utf-8', errors='replace'), delimiter='\t'):
+    fam[(r.get('va') or '').upper().replace('0X', '').zfill(8)] = (r.get('family') or '', r.get('nearest_file') or '')
+rows = []
+for r in csv.DictReader(open('work/fndb.tsv', encoding='utf-8', errors='replace'), delimiter='\t'):
+    va = r['va'].upper().replace('0X', '').zfill(8)
+    if r['region'] != 'game' or r['status'] != 'rough' or va in dealt or va in mmx or va in hold:
+        continue
+    if 'usercall' in r['triage'] or 'regalloc' in r['triage'] or not r['best_file']:
+        continue
+    size = int(r['size'] or 0)
+    if not 64 <= size <= 1024:
+        continue
+    # renderer families with no integrated relative promote poorly (gm240, gm241, gm289)
+    if 0x823000 <= int(va, 16) < 0x870000 and not fam.get(va, ('', ''))[1]:
+        continue
+    rows.append((va, size, r['best_file'], float(r['shape'] or 1), float(r['rel'] or 1), r['triage']) + fam.get(va, ('', '')))
+by = collections.defaultdict(list)
+for x in rows:
+    by[x[6] or x[0]].append(x)
+groups = sorted(by.values(), key=lambda g: min(x[3] for x in g))
+print(len(rows), 'candidates;', len(groups), 'groups')
+n = first
+out = []
+cur = []
+curb = 0
+for g in groups:
+    for x in sorted(g, key=lambda y: y[3]):
+        if len(cur) >= per or curb + x[1] > maxb:
+            out.append(cur)
+            cur, curb = [], 0
+        if len(out) >= count:
+            break
+        cur.append(x)
+        curb += x[1]
+    if len(out) >= count:
+        break
+with open(DEALT, 'a') as d:
+    for k, c in enumerate(out):
+        name = 'work/gx/gm_gm%d.tsv' % (first + k)
+        with open(name, 'w', newline='\n') as w:
+            for x in c:
+                w.write('\t'.join(str(v) for v in (x[0], x[1], x[2], '%.3f' % x[3], '%.3f' % x[4], x[5], x[6], x[7])) + '\n')
+                d.write(x[0] + '\n')
+        print('gm%d: %d functions, %d B, shape %.2f-%.2f, sonnet' % (first + k, len(c), sum(x[1] for x in c), c[0][3], max(x[3] for x in c)))

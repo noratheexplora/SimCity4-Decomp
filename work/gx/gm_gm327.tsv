@@ -1,0 +1,20 @@
+006E0C50	86	dec/vc_006E0C50.cpp	0.143	0.365	regalloc		src/game/_unsorted/GM115_0082C480_M.cpp
+00425EA0	86	dec/vc_00425EA0.cpp	0.164	0.382	regalloc		src/o1/cGZDBSegmentPackedFile/GZDBSegmentPackedFile.cpp
+005460F0	90	dec/vc_005460F0.cpp	0.137	0.321	regalloc		src/game/cSC4WinSplashScreen/GXM_007BE570.CPP
+00663F80	91	dec/prmb_00663F80.cpp	0.140	0.256	regalloc	F0373	src/game/cWinDriver/SGLRastWin.cpp
+004838C0	92	dec/d26_0047C1A0_nm.cpp	0.127	0.236	regalloc		src/game/cSC4DisasterManagerToxic/GM78_0057F220_M.cpp
+00735480	93	dec/vc_00735480.cpp	0.143	0.270	regalloc		src/game/cSCPropertyView/GM148_0066DEE0_M.cpp
+004C3E10	93	dec/vc_004C3E10.cpp	0.159	0.333	regalloc		src/game/cSC4ViewInputControlQuery/GM189_004C8BC0_M.cpp
+007AC270	93	dec/vc_007AC270.cpp	0.167	0.306	regalloc		src/game/_unsorted/GM269_005BE6F0_M.cpp
+0043D590	94	dec/vc_0043D590.cpp	0.150	0.289	regalloc	F0012	src/game/cGZWinLuaScriptView/GZWinAC77.cpp
+005AC5B0	96	dec/d27_5ABC80_nm.cpp	0.156	0.406	regalloc		src/game/_unsorted/GM271_00499FB0_M.cpp
+004E25B0	98	dec/vc_004E25B0.cpp	0.160	0.160	regalloc		src/game/_unsorted/GM256_004E2620_M.cpp
+0081CCD0	101	dec/prmb_0081CCD0.c	0.130	0.288	regalloc		src/game/cSCResExemplar/GM62_0067CAC0_M.cpp
+00714000	101	dec/prmb_00714000.cpp	0.173	0.280	regalloc		src/game/cSTEOverlayManager/GM299_00735CB0_M.cpp
+0057BAF0	102	dec/vc_0057BAF0.cpp	0.136	0.284	regalloc		src/game/cSC4CitySituationManager/GM140_00524D80_M.cpp
+008266C0	102	dec/prmb_008266C0.cpp	0.150	0.275	regalloc		src/game/std/SGLJitDeque.cpp
+00553860	106	dec/prmb_00553860.c	0.132	0.283	regalloc		src/game/cDX7Thing136/F136_drvdtor.cpp
+00704AF0	111	dec/prmb_00704AF0.cpp	0.136	0.182	regalloc		src/game/cSC4ViewInputControlQuery/GM119_004C8710_M.cpp
+0069D1D0	112	dec/prmb_0069D1D0.c	0.143	0.457	regalloc		src/game/cSC4View3DWin/GM80_007E6320_M.cpp
+0043F6E0	114	dec/vc_0043F6E0.cpp	0.129	0.290	regalloc		src/game/_unsorted/Win99_g.cpp
+00812210	114	dec/vc_00812210.cpp	0.129	0.168	regalloc		src/game/cSC4MySimDispatch/GM195_00431A30_M.cpp

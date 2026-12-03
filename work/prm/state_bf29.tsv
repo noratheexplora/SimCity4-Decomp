@@ -1,0 +1,4 @@
+007055B0	0	IMPROVED	20004	16004	scope,swap	other:9,branch:8,stack:1
+004B2A20	0	IMPROVED	30000	25026	swap,swap	order:1
+007055B0	1	SAME	16004	16004		branch:8,other:8
+004B2A20	1	SAME	25026	25026		branch:3,stack:2,other:1,call:1

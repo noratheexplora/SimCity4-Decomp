@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/GM1542_00540160_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?reserve@?$vector@PAUNode_647C_00540160_00540160@@V?$allocator@PAUNode_647C_00540160_00540160@@@_STL@@@_STL@@QAEXI@Z
+R ?_M_fill_insert@?$vector@PAUNode_647C_00540160_00540160@@V?$allocator@PAUNode_647C_00540160_00540160@@@_STL@@@_STL@@QAEXPAPAUNode_647C_00540160_00540160@@IABQAU3@@Z

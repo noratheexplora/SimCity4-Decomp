@@ -1,0 +1,426 @@
+va	size	diff_lines	primary	tags	stl	best_file
+004580E0	25	5	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::list<cRZString>{callee,mac,self}	dec/prmb_004580E0.cpp
+00818ED0	35	3	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/prmb_00818ED0.cpp
+00626E80	38	2	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::vector<unsigned long>{callee}	dec/if_00626E80_0.cpp
+00442850	42	3	mov+jump_layout	lines-1,ours_missing,stlhint	high:std::string{callee,self}	dec/prmb_00442850.cpp
+00691410	52	4	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::list<cSC4BudgetSimulator::Bond>{mac	dec/if_00691410_1.cpp
+005EA440	55	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::vector<unsigned long>{callee}	dec/if_005EA440_0.cpp
+00668530	56	5	condition_codegen	lines-1,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/prmb_00668530.cpp
+005A27A0	68	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::string{callee}	dec/gm1589_005A27A0.cpp
+007B5D50	83	2	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1175_007B5D50.cpp
+004D9560	99	6	spill_copy_mov	lines-4,ours_missing,reg_or_mem_copy,stlhint	high:std::list<int>{callee}	dec/prmb_004D9560.cpp
+0074B570	104	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::deque<SwitchSeg_00434E30>{callee,va	dec/gm1589_0074B570.cpp
+007E5220	113	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::string{callee}	dec/gm1162_007E5220.cpp
+005E8250	115	1	condition_codegen	lines+1,ours_extra,stlhint	high:std::string{callee}	dec/gm1238_005E8250.cpp
+00601B80	127	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/gm1291_00601B80.cpp
+006B0900	128	3	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/if_006B0900_0.cpp
+00476160	129	3	condition_codegen	lines-1,ours_missing,stlhint	high:std::map<unsigned int,int>{callee}	dec/gm1058_00476160.cpp
+0069D0A0	129	1	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::hash_set<unsigned long>{data} | std	dec/prmb_0069D0A0.cpp
+00476490	132	5	condition_codegen	lines+1,ours_extra,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1057_00476490.cpp
+004A4210	137	1	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::hash_set<unsigned int>{data} | std:	dec/gm1589_004A4210.cpp
+0050F930	137	4	mov+jump_layout	ours_equal_n,jumptarget,stlhint	high:std::hash_map<unsigned int,int>{callee} 	dec/gm1613_0050F930.cpp
+00676DB0	145	3	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::vector<unsigned int>{callee}	dec/prmb_00676DB0.cpp
+007697F0	152	4	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1210_007697F0.cpp
+004B28C0	161	1	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::vector<sLuaReg>{callee}	dec/gm1354_004B28C0.cpp
+004B2970	161	1	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::vector<sLuaReg>{callee}	dec/gm1354_004B2970.cpp
+00681700	171	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	high:std::string{callee}	dec/gm1347_00681700.cpp
+005FC9B0	183	1	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/gm1671_005FC9B0.cpp
+006991A0	195	5	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1576_006991A0.cpp
+007EB8A0	196	2	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::hash_map<unsigned long,Inst4F0_004F	dec/gm1565_007EB8A0.cpp
+00697B80	204	1	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::hash_set<int>{callee} | std::hash_s	dec/gm1528_00697B80.cpp
+0047D6B0	212	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::string{callee}	dec/bf_0047D6B0.cpp
+00494A30	241	1	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::vector<DeferredOccupantOperation_3B	dec/gm1671_00494A30.cpp
+0051A7D0	289	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	high:std::list<int>{callee}	dec/gm1652_0051A7D0.cpp
+0050EF50	321	5	condition_codegen	lines-1,ours_missing,stlhint	high:std::vector<unsigned int>{callee}	dec/gm1612_0050EF50.cpp
+00587F30	324	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::vector<float>{callee,mac}	dec/co_00587F30_1.cpp
+005276A0	347	2	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1134_005276A0.cpp
+0061C950	401	3	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	high:std::hash_map<unsigned int,int>{callee} 	dec/gm1566_0061C950.cpp
+004805B0	447	3	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	high:std::vector<cRZString>{callee,mac} | std	dec/gm1179_004805B0.cpp
+007BD200	456	2	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::string{callee}	dec/gm1683_007BD200.cpp
+004DFCB0	480	4	condition_codegen	lines+2,ours_extra,stlhint	high:std::string{callee}	dec/gm1130_004DFCB0.cpp
+005017C0	1134	5	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::map<RegKey_8F10_00548F10,RegEff_8F1	dec/gm1681_005017C0.cpp
+007241B0	1201	5	size_inline_structure	lines-3,ours_missing,calls-1,stlhint	high:std::hash_set<unsigned long>{callee} | s	dec/prmb_007241B0.cpp
+00778B50	68	8	condition_codegen	lines-2,ours_missing,stlhint	high:std::string{callee}	dec/prmb_00778B50.cpp
+00497360	96	13	size_inline_structure	lines+7,ours_extra,stlhint	high:std::list<cRZString>{mac,mac-self}	dec/fs_00497360_1.cpp
+00419840	97	12	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	high:std::vector<E1547_5A46_s004BFF30>{callee	dec/gm1522_00419840.cpp
+0051C9F0	97	14	genuine_other	lines+4,ours_extra,stlhint	high:std::hash_map<std::string,cSC4OccupantGr	dec/prmb_0051C9F0.cpp
+00676770	111	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::hash_set<int>{callee} | std::hash_s	dec/bf_00676770.cpp
+00633E50	113	9	condition_codegen	lines-3,ours_missing,stlhint	high:std::hash_set<unsigned long>{callee,mac}	dec/bf_00633E50.cpp
+0067FD80	118	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_0067FD80.cpp
+0067FE00	118	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_0067FE00.cpp
+0047FA00	127	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/gm1605_0047FA00.cpp
+005D0C60	127	12	size_inline_structure	lines+8,ours_extra,stlhint	high:std::list<int>{callee} | std::vector<std	dec/prmb_005D0C60.cpp
+004765C0	134	10	condition_codegen	lines-4,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/if_004765C0_0.cpp
+00822F30	134	15	arith_form_multi	lines+1,ours_extra,stlhint	high:std::string{callee}	dec/prmb_00822F30.cpp
+0042FD30	135	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_0042FD30.cpp
+007DDAA0	136	13	spill_copy_mov	lines-7,ours_missing,stk_spill,stlhint	high:std::deque<sInst>{callee}	dec/prmb_007DDAA0.cpp
+0076CD70	137	15	genuine_other	lines+1,ours_extra,stlhint	high:std::string{callee}	dec/prmb_0076CD70.cpp
+0043B200	142	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/gm1605_0043B200.cpp
+0060D270	146	12	condition_codegen	ours_equal_n,stlhint	high:std::hash_set<unsigned long>{self}	dec/gm1560_0060D270.cpp
+005E04A0	149	8	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned long>{self}	dec/co_005E04A0_1.cpp
+00525F10	151	8	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned long>{self}	dec/co_00525F10_1.cpp
+0059E780	154	7	condition_codegen	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/prmb_0059E780.cpp
+00829980	155	10	spill_copy_mov	lines-4,ours_missing,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned long>{self}	dec/co_00829980_1.cpp
+00663670	157	15	condition_codegen	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/co_00663670_1.cpp
+005EC190	167	12	arith_form_multi	ours_equal_n,jumptarget,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1611_005EC190.cpp
+004F6A00	168	13	genuine_other	lines+3,ours_extra,stlhint	high:std::list<int>{callee}	dec/prmb_004F6A00.cpp
+006662F0	169	8	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::vector<Pair>{callee}	dec/prmb_006662F0.cpp
+0047F950	174	19	condition_codegen	lines-1,ours_missing,stlhint,regdriven	high:std::string{callee} | std::hash_map<unsi	dec/gm1402_0047F950.cpp
+006638F0	174	14	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::string{callee} | std::map<cRZString	dec/gm1479_006638F0.cpp
+005BD9B0	175	16	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	high:std::vector<ARefG42_0042F4A0>{callee,fak	dec/prmb_005BD9B0.cpp
+0081E020	178	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::map<RegKey_8F10_00548F10,RegEff_8F1	dec/gm1294_0081E020.cpp
+006639A0	179	16	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_006639A0.cpp
+005FFCC0	181	12	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<float>{callee,mac}	dec/gm1527_005FFCC0.cpp
+0058BF30	183	7	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/if_0058BF30_0.cpp
+00668AB0	183	15	size_inline_structure	lines-13,ours_missing,calls-1,stlhint	high:std::deque<s12>{callee,va-suffixed} | st	dec/co_00668AB0_1.cpp
+004B69D0	195	20	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	high:std::string{callee} | std::list<E6AA_004	dec/co_004B69D0_1.cpp
+005D9050	196	17	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::string{callee}	dec/prmb_005D9050.cpp
+00665CE0	198	21	size_inline_structure	lines-7,framesz+4,ours_missing,calls-1,stlhint	high:std::vector<unsigned int>{callee}	dec/gm1611_00665CE0.cpp
+005FBF50	200	8	spill_copy_mov	lines-4,ours_missing,stk_spill,stlhint	high:std::string{callee}	dec/fs_005FBF50_1.cpp
+0067BF90	200	13	x87_float	lines-3,stlhint	high:std::vector<cRZString>{callee,mac}	dec/gm9998_0067BF90.cpp
+006EC820	200	19	size_inline_structure	lines-7,ours_missing,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/prmb_006EC820.cpp
+005D2DD0	209	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::map<unsigned int,int>{callee}	dec/if_005D2DD0_0.cpp
+00529010	211	21	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	high:std::hash_map<unsigned int,int>{callee} 	dec/gm1613_00529010.cpp
+0050C8B0	212	18	size_inline_structure	lines-8,fp_involved,ours_missing,stlhint	high:std::hash_map<int,std::locale>{callee} |	dec/prmb_0050C8B0.cpp
+0067DFD0	212	11	genuine_other	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/gm1666_0067DFD0.cpp
+0051B9D0	215	14	condition_codegen	lines-4,ours_missing,stlhint	high:std::hash_map<unsigned int,int>{callee} 	dec/gm1613_0051B9D0.cpp
+004634A0	217	23	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::vector<double>{callee}	dec/gm1560_004634A0.cpp
+0059D700	219	22	condition_codegen	lines+4,ours_extra,stlhint	high:std::vector<double>{callee} | std::vecto	dec/gm1235_0059D700.cpp
+0052DB50	230	25	size_inline_structure	lines+9,ours_extra,calls+1,stlhint	high:std::string{callee}	dec/prmb_0052DB50.cpp
+0060D8B0	230	20	arith_form_multi	lines-4,ours_missing,stlhint	high:std::hash_set<unsigned short,H710>{calle	dec/if_0060D8B0_0.cpp
+004A2E90	234	22	condition_codegen	lines-8,ours_missing,stlhint	high:std::vector<unsigned long>{callee}	dec/gm1560_004A2E90.cpp
+0063E400	245	16	condition_codegen	lines-2,ours_missing,stlhint	high:std::vector<float>{callee}	dec/gm1629_0063E400.cpp
+007DDC50	253	25	mov+jump_layout	lines+1,ours_extra,stlhint	high:std::deque<s12>{callee,fake-names} | std	dec/gm1397_007DDC50.cpp
+004B66C0	256	22	spill_copy_mov	lines-2,framesz-4,ours_missing,stk_spill,stlhint	high:std::string{callee,fake-names} | std::li	dec/gm1447_004B66C0.cpp
+005E08F0	262	21	condition_codegen	lines-3,framesz+60,ours_missing,stlhint,regdriven	high:std::hash_map<unsigned int,int>{callee,m	dec/gm1613_005E08F0.cpp
+005FBE40	264	7	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1611_005FBE40.cpp
+00600C20	269	13	condition_codegen	lines+7,ours_extra,stlhint	high:std::string{callee} | std::map<cRZString	dec/gm1623_00600C20.cpp
+005FC210	278	32	condition_codegen	lines+4,ours_extra,stlhint,regdriven	high:std::vector<unsigned int>{callee}	dec/gm1612_005FC210.cpp
+0060CD30	278	21	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	high:std::vector<bool>{callee,mac} | std::has	dec/prmb_0060CD30.cpp
+0050D580	284	23	condition_codegen	lines-1,ours_missing,stlhint,regdriven	high:std::hash_set<int>{callee} | std::hash_m	dec/gm1600_0050D580.cpp
+00474C50	287	8	condition_codegen	lines-2,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1605_00474C50.cpp
+00474B30	288	31	condition_codegen	lines-3,framesz-4,ours_missing,stlhint,regdriven	high:std::map<unsigned int,int>{callee} | std	dec/prmb_00474B30.cpp
+007EBD70	289	25	size_inline_structure	lines+3,ours_extra,calls+1,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/if_007EBD70_0.cpp
+00648A90	291	12	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::vector<unsigned long>{callee}	dec/gm989_00648A90.cpp
+00653640	291	12	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::vector<unsigned long>{callee}	dec/gm989_00653640.cpp
+0053E740	293	20	spill_copy_mov	lines-16,ours_missing,stk_spill,stlhint	high:std::hash_set<int>{callee} | std::hash_m	dec/gm1600_0053E740.cpp
+00711BA0	293	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<cSC4TrafficSimulator::Transi	dec/gm1661_00711BA0.cpp
+0050CE60	294	7	mov+jump_layout	lines-5,ours_missing,stlhint	high:std::set<unsigned long>{callee,mac}	dec/gm1623_0050CE60.cpp
+0044EDA0	301	32	genuine_other	lines+2,ours_extra,stlhint	high:std::vector<sStrV>{self} | std::string{c	dec/vc2_0044EDA0.cpp
+00480460	303	14	mov+jump_layout	lines+2,ours_extra,stlhint	high:std::set<unsigned int>{callee} | std::se	dec/prmb_00480460.cpp
+00435170	308	22	spill_copy_mov	framesz+20,ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	high:std::map<int,int>{callee,member}	dec/prmb_00435170.cpp
+007BF670	309	23	condition_codegen	lines-1,ours_missing,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/prmb_007BF670.cpp
+005BB810	313	29	condition_codegen	lines+3,ours_extra,stlhint	high:std::vector<lua_State*>{callee}	dec/prmb_005BB810.cpp
+007B9280	314	8	size_inline_structure	lines-6,ours_missing,calls-1,stlhint	high:std::string{callee}	dec/gm1177_007B9280.cpp
+005FCE90	315	19	arith_form_multi	lines-1,ours_missing,stlhint	high:std::vector<cRZString>{callee,mac} | std	dec/prmb_005FCE90.cpp
+00673A70	319	29	condition_codegen	lines-5,ours_missing,stlhint	high:std::string{callee} | std::map<unsigned 	dec/prmb_00673A70.cpp
+004B06F0	321	31	condition_codegen	lines+1,ours_extra,stlhint,regdriven	high:std::hash_map<int,std::locale>{callee}	dec/prmb_004B06F0.cpp
+004F6B30	325	22	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::list<int>{callee} | std::list<cSC4A	dec/if_004F6B30_0.cpp
+0050E4D0	325	32	spill_copy_mov	lines+2,ours_extra,reg_or_mem_copy,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/prmb_0050E4D0.cpp
+00643580	326	11	condition_codegen	lines-1,ours_missing,stlhint	high:std::string{callee,fake-names} | std::li	dec/if_00643580_0.cpp
+00749AF0	326	16	spill_copy_mov	lines+2,ours_extra,reg_or_mem_copy,stlhint,regdriven	high:std::list<cSTETerrain::tVolcanicAshRegio	dec/if_00749AF0_1.cpp
+0055AAD0	327	20	genuine_other	lines-8,ours_missing,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1612_0055AAD0.cpp
+007BC910	327	29	genuine_other	lines+7,ours_extra,stlhint	high:std::string{callee} | std::list<cRZStrin	dec/if_007BC910_2.cpp
+007DE320	328	23	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	high:std::string{callee}	dec/prmb_007DE320.cpp
+007DE470	328	18	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::string{callee}	dec/prmb_007DE470.cpp
+006D5990	332	10	size_inline_structure	ours_equal_n,calls-1,jumptarget,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/fs_006D5990_1.cpp
+0048A690	333	26	condition_codegen	lines-2,ours_missing,stlhint	high:std::hash_map<unsigned int,int>{callee} 	dec/gm1613_0048A690.cpp
+005332C0	333	21	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint,regdriven	high:std::deque<Look_558_00558FA0>{callee,fak	dec/prmb_005332C0.cpp
+00562AC0	333	11	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	high:std::string{callee} | std::vector<cGZPer	dec/gm1435_00562AC0.cpp
+0046D420	335	18	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	high:std::string{callee}	dec/gm801_0046D420.cpp
+006690D0	338	34	condition_codegen	framesz+8,ours_equal_n,jumptarget,stlhint,regdriven	high:std::map<unsigned int,int>{callee} | std	dec/prmb_006690D0.cpp
+00497B90	345	9	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/bf_00497B90.cpp
+007BA420	349	26	condition_codegen	lines-6,framesz+4,ours_missing,stlhint	high:std::string{callee}	dec/prmb_007BA420.cpp
+005FCB70	363	34	spill_copy_mov	lines+2,framesz+8,ours_extra,stk_spill,stlhint,regdriven	high:std::list<cRZString>{callee,mac} | std::	dec/prmb_005FCB70.cpp
+006E1F80	363	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/prmb_006E1F80.cpp
+007BAD30	364	10	genuine_other	lines-8,ours_missing,stlhint	high:std::list<cRZString>{callee,mac} | std::	dec/gm1181_007BAD30.cpp
+0057B640	365	8	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	high:std::set<unsigned int,sLessU>{callee} | 	dec/gm1656_0057B640.cpp
+0078D140	368	32	condition_codegen	lines+2,ours_extra,stlhint,regdriven	high:std::string{callee}	dec/prmb_0078D140.cpp
+004E76E0	375	16	spill_copy_mov	lines-6,ours_missing,reg_or_mem_copy,stlhint	high:std::list<int>{callee} | std::vector<cIS	dec/prmb_004E76E0.cpp
+004EA390	377	18	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	high:std::list<long>{member,fake-names} | std	dec/gm1362_004EA390.cpp
+00590BC0	378	36	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1616_00590BC0.cpp
+00676830	379	24	condition_codegen	ours_equal_n,jumptarget,stlhint	high:std::string{callee}	dec/prmb_00676830.cpp
+0059E600	383	29	condition_codegen	lines-1,ours_missing,stlhint	high:std::string{callee} | std::vector<unsign	dec/gm1622_0059E600.cpp
+00761B70	383	13	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::deque<SwitchSeg_00434E30>{callee,va	dec/gm1681_00761B70.cpp
+00493A00	386	22	condition_codegen	ours_equal_n,stlhint,regdriven	high:std::vector<DeferredOccupantOperation_3B	dec/gm1438_00493A00.cpp
+00748130	386	15	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/if_00748130_0.cpp
+006BBD60	390	19	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::vector<S274_006BBB10>{callee,fake-n	dec/prmb_006BBD60.cpp
+0080C3A0	395	40	condition_codegen	ours_equal_n,jumptarget,stlhint	high:std::list<cRZAutoRefCount<cIGZMessage2>>	dec/prmb_0080C3A0.cpp
+0045A850	396	8	condition_codegen	lines-2,ours_missing,stlhint	high:std::list<RetainedRecordData>{callee} | 	dec/if_0045A850_0.cpp
+005546E0	397	24	condition_codegen	lines-2,ours_missing,stlhint	high:std::deque<SwitchSeg_00434E30>{callee,va	dec/if_005546E0_0.cpp
+0067A960	397	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/gm1661_0067A960.cpp
+00817600	399	41	condition_codegen	lines+5,ours_extra,stlhint	high:std::string{callee}	dec/prmb_00817600.cpp
+00442EF0	411	8	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1165_00442EF0.cpp
+00647E60	413	33	condition_codegen	lines+1,ours_extra,stlhint,regdriven	high:std::hash_set<int>{callee}	dec/gm1601_00647E60.cpp
+00464930	414	47	spill_copy_mov	lines-1,framesz+4,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<unsigned char>{callee}	dec/prmb_00464930.cpp
+00465C30	414	48	genuine_other	lines-2,framesz+4,ours_missing,stlhint,regdriven	high:std::vector<unsigned char>{callee} | std	dec/prmb_00465C30.cpp
+00465EE0	414	47	spill_copy_mov	lines-1,framesz+4,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<unsigned char>{callee} | std	dec/prmb_00465EE0.cpp
+004638F0	418	48	mov+jump_layout	framesz+4,ours_equal_n,jumptarget,stlhint,regdriven	high:std::vector<unsigned char>{callee}	dec/prmb_004638F0.cpp
+00463EA0	418	48	mov+jump_layout	framesz+4,ours_equal_n,jumptarget,stlhint,regdriven	high:std::vector<unsigned char>{callee}	dec/prmb_00463EA0.cpp
+00465480	418	28	mov+jump_layout	lines+2,ours_extra,stlhint	high:std::vector<unsigned char>{callee}	dec/lf_00465480_0.cpp
+00821890	418	45	condition_codegen	lines-7,ours_missing,stlhint	high:std::string{callee}	dec/prmb_00821890.cpp
+00633A60	421	19	arith_form_multi	lines+3,ours_extra,stlhint	high:std::hash_map<int,std::locale>{callee} |	dec/if_00633A60_2.cpp
+00715790	421	23	mov+jump_layout	lines-1,ours_missing,stlhint	high:std::hash_set<unsigned long>{callee} | s	dec/prmb_00715790.cpp
+00609040	424	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	high:std::vector<char>{callee}	dec/if_00609040_1.cpp
+00424450	425	25	spill_copy_mov	lines-1,framesz+52,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<cRZString>{callee,mac} | std	dec/prmb_00424450.cpp
+0048B860	426	31	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm1603_0048B860.cpp
+0081ED50	429	44	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	high:std::string{callee}	dec/if_0081ED50_0.cpp
+0041E000	433	26	arith_form_multi	lines+4,ours_extra,stlhint	high:std::map<cAdvRef<cISC4Advice>,int,cAdvic	dec/if_0041E000_0.cpp
+00448C70	433	37	size_inline_structure	lines-1,ours_missing,calls-1,stlhint	high:std::hash_map<unsigned int,int>{callee} 	dec/gm1613_00448C70.cpp
+00540610	433	12	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/gm1181_00540610.cpp
+007155D0	435	28	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	high:std::hash_set<unsigned short>{callee}	dec/prmb_007155D0.cpp
+00462D40	436	41	genuine_other	lines+5,ours_extra,stlhint	high:std::vector<unsigned long>{callee}	dec/gm1629_00462D40.cpp
+004645A0	436	41	genuine_other	lines+5,ours_extra,stlhint	high:std::vector<float>{callee} | std::vector	dec/prmb_004645A0.cpp
+00442C80	437	44	condition_codegen	ours_equal_n,stlhint	high:std::map<K279_00716A70,V279_00716A70>{ca	dec/prmb_00442C80.cpp
+00448E30	437	23	condition_codegen	lines-9,ours_missing,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm9998_00448E30.cpp
+00812BA0	437	16	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/prmb_00812BA0.cpp
+00818F00	440	39	condition_codegen	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/prmb_00818F00.cpp
+006C0640	444	37	x87_float	lines+1,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/prmb_006C0640.cpp
+006A05E0	445	22	arith_form_multi	lines+6,ours_extra,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1616_006A05E0.cpp
+00414040	450	52	genuine_other	lines-4,ours_missing,stlhint	high:std::vector<unsigned long>{self}	dec/prmb_00414040.cpp
+00699270	457	17	arith_form_multi	lines+11,ours_extra,stlhint	high:std::map<long,long>{callee} | std::list<	dec/gm1609_00699270.cpp
+00643330	466	36	condition_codegen	ours_equal_n,jumptarget,stlhint	high:std::string{callee,fake-names} | std::li	dec/if_00643330_3.cpp
+0057A540	467	47	genuine_other	lines-7,ours_missing,stlhint	high:std::set<unsigned long>{callee,mac} | st	dec/gm1488_0057A540.cpp
+00644530	471	23	size_inline_structure	lines-13,ours_missing,calls-1,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1616_00644530.cpp
+007E4550	474	33	condition_codegen	lines-7,ours_missing,stlhint	high:std::string{callee} | std::vector<unsign	dec/gm1622_007E4550.cpp
+005FA340	478	30	size_inline_structure	lines-6,ours_missing,calls+1,stlhint	high:std::string{callee}	dec/prmb_005FA340.cpp
+0080E4F0	484	37	condition_codegen	lines-3,ours_missing,stlhint	high:std::string{callee}	dec/prmb_0080E4F0.cpp
+0065ED80	486	51	genuine_other	lines+1,framesz+32,fp_involved,ours_extra,stlhint	high:std::hash_set<int>{callee}	dec/gm1614_0065ED80.cpp
+00440BE0	488	12	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	high:std::vector<unsigned int>{callee}	dec/prmb_00440BE0.cpp
+005E8320	488	32	condition_codegen	lines-6,ours_missing,stlhint	high:std::string{callee}	dec/if_005E8320_0.cpp
+0076F260	488	29	mov+jump_layout	lines-3,ours_missing,stlhint	high:std::map<cAdvRef<cISC4Advice>,int,cAdvic	dec/if_0076F260_0.cpp
+00640030	499	23	arith_form_multi	lines+1,ours_extra,stlhint	high:std::map<int,cSC4NetworkBridgeSpecializa	dec/if_00640030_1.cpp
+0072C8E0	504	40	condition_codegen	lines-4,ours_missing,stlhint	high:std::hash_set<int>{callee}	dec/gm1614_0072C8E0.cpp
+0052AB00	507	8	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1390_0052AB00.cpp
+0047F750	510	12	condition_codegen	lines-2,ours_missing,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/prmb_0047F750.cpp
+007C0EF0	512	16	condition_codegen	lines-6,ours_missing,stlhint	high:std::string{callee}	dec/prmo_007C0EF0_a8927977.cpp
+0048B1A0	519	51	genuine_other	lines+3,ours_extra,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1614_0048B1A0.cpp
+00529FD0	520	20	spill_copy_mov	lines-4,ours_missing,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm715_00529FD0.cpp
+005D43F0	520	13	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	high:std::map<unsigned int,int>{callee} | std	dec/prmb_005D43F0.cpp
+007153C0	523	27	condition_codegen	lines-3,ours_missing,stlhint	high:std::map<unsigned short,cSCPropertyHolde	dec/gm1625_007153C0.cpp
+00455330	528	18	size_inline_structure	lines-18,ours_missing,calls-3,stlhint	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/prmb_00455330.cpp
+0049ACD0	530	14	size_inline_structure	lines-2,ours_missing,calls-1,stlhint	high:std::set<unsigned int>{callee} | std::se	dec/if_0049ACD0_1.cpp
+00451A10	537	54	arith_form_multi	lines+8,ours_extra,stlhint,regdriven	high:std::string{callee}	dec/asb_00451A10.cpp
+0064CC20	539	12	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	high:std::hash_map<unsigned long,unsigned lon	dec/prmb_0064CC20.cpp
+00520BD0	540	41	condition_codegen	lines-1,ours_missing,stlhint	high:std::hash_map<unsigned int,int>{callee} 	dec/gm1613_00520BD0.cpp
+007BC120	549	28	condition_codegen	lines-2,ours_missing,stlhint	high:std::string{callee} | std::vector<cRZStr	dec/prmb_007BC120.cpp
+0057A310	550	29	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/gm1616_0057A310.cpp
+005A0120	550	50	genuine_other	lines-2,fp_involved,ours_missing,stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/gm1622_005A0120.cpp
+006520C0	552	55	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	high:std::vector<Pair>{callee}	dec/prmb_006520C0.cpp
+0072E080	553	37	condition_codegen	lines-1,ours_missing,stlhint	high:std::list<cRZAutoRefCount<cIGZMessage2>>	dec/prmb_0072E080.cpp
+005A1C50	555	36	spill_copy_mov	lines+4,framesz+88,ours_extra,stk_spill,stlhint,regdriven	high:std::vector<unsigned char>{callee} | std	dec/gm1616_005A1C50.cpp
+0069CA80	557	39	condition_codegen	lines-1,ours_missing,stlhint	high:std::map<cISC4BuildingDevelopmentSimulat	dec/prmb_0069CA80.cpp
+004A5400	565	46	condition_codegen	ours_equal_n,jumptarget,stlhint,regdriven	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/prmb_004A5400.cpp
+007F39D0	571	39	mov+jump_layout	lines-3,ours_missing,stlhint,regdriven	high:std::set<unsigned int>{callee,mac}	dec/mb_007F39D0_m.cpp
+0068E340	572	37	condition_codegen	lines+3,framesz+4,ours_extra,stlhint	high:std::map<unsigned long,cISC4Demand_00497	dec/prmb_0068E340.cpp
+00518B80	573	28	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	high:std::hash_set<int>{callee} | std::hash_m	dec/gm1614_00518B80.cpp
+004DF430	578	54	size_inline_structure	lines-16,ours_missing,calls-1,stlhint	high:std::string{callee}	dec/cln2_004DF430.cpp
+004F31C0	581	30	spill_copy_mov	lines+4,framesz-12,ours_extra,stk_spill,stlhint	high:std::string{callee}	dec/if_004F31C0_1.cpp
+004930F0	588	33	condition_codegen	lines-3,ours_missing,stlhint	high:std::vector<unsigned int>{callee}	dec/gm1617_004930F0.cpp
+0052A8B0	592	50	size_inline_structure	lines-16,ours_missing,calls-2,stlhint	high:std::vector<unsigned long>{callee,mac} |	dec/gm1614_0052A8B0.cpp
+00706BC0	592	19	arith_form_multi	lines+3,ours_extra,stlhint	high:std::list<cRZAutoRefCount<cIGZMessage2>>	dec/if_00706BC0_0.cpp
+004A58D0	593	45	arith_form_multi	lines+1,ours_extra,stlhint	high:std::string{callee,fake-names} | std::li	dec/prmb_004A58D0.cpp
+004E5110	605	49	genuine_other	lines-3,ours_missing,stlhint	high:std::vector<bool>{callee,mac} | std::vec	dec/if_004E5110_3.cpp
+0050E8B0	611	56	condition_codegen	lines-8,ours_missing,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1617_0050E8B0.cpp
+007AF4B0	618	47	condition_codegen	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/if_007AF4B0_2.cpp
+00527AC0	624	13	arith_form_multi	lines+3,ours_extra,stlhint	high:std::vector<ARefG42_0042F4A0>{callee,fak	dec/if_00527AC0_0.cpp
+0081E0E0	624	14	size_inline_structure	lines-8,ours_missing,calls-1,stlhint	high:std::string{callee,fake-names} | std::li	dec/if_0081E0E0_0.cpp
+00591730	629	26	condition_codegen	lines-8,ours_missing,stlhint	high:std::string{callee} | std::vector<cRZAut	dec/lf_00591730_0.cpp
+00706FC0	633	32	condition_codegen	lines+2,ours_extra,stlhint	high:std::vector<unsigned long>{callee,mac}	dec/prmb_00706FC0.cpp
+004E7010	635	44	spill_copy_mov	ours_equal_n,stk_spill,stlhint,regdriven	high:std::hash_map<unsigned long,unsigned lon	dec/prmb_004E7010.cpp
+007862B0	636	22	spill_copy_mov	ours_equal_n,stk_spill,stlhint	high:std::string{callee} | std::vector<cSC4My	dec/if_007862B0_0.cpp
+0081EF00	639	59	arith_form_multi	lines+1,ours_extra,stlhint,regdriven	high:std::string{callee}	dec/prmb_0081EF00.cpp
+004CF8A0	651	32	size_inline_structure	lines-6,ours_missing,calls-2,stlhint	high:std::string{callee}	dec/if_004CF8A0_0.cpp
+00814CC0	657	18	condition_codegen	ours_equal_n,jumptarget,stlhint,regdriven	high:std::string{callee}	dec/prmb_00814CC0.cpp
+004F7850	661	63	genuine_other	lines+1,fp_involved,ours_extra,stlhint	high:std::list<int>{callee}	dec/if_004F7850_0.cpp
+006BE110	665	47	genuine_other	lines-15,framesz-12,ours_missing,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/prmb_006BE110.cpp
+00451C30	669	23	size_inline_structure	lines-5,ours_missing,calls-1,stlhint	high:std::map<long,long>{callee}	dec/prmb_00451C30.cpp
+00796380	673	31	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	high:std::string{callee} | std::vector<cRZStr	dec/prmb_00796380.cpp
+0046C600	676	46	genuine_other	lines-12,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/if_0046C600_0.cpp
+0040F460	678	37	size_inline_structure	lines-17,ours_missing,calls-1,stlhint	high:std::map<cAdvRef<cISC4Advice>,int,cAdvic	dec/prmb_0040F460.cpp
+006DC3D0	679	33	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/if_006DC3D0_2.cpp
+006C7380	682	63	condition_codegen	lines-13,framesz-24,ours_missing,stlhint	high:std::deque<SwitchSeg_00434E30>{callee,va	dec/prmb_006C7380.cpp
+006A5A00	684	41	size_inline_structure	lines-3,fp_involved,ours_missing,calls-1,stlhint	high:std::map<unsigned long,float>{callee,mac	dec/if_006A5A00_0.cpp
+005C6E80	687	58	condition_codegen	lines-2,ours_missing,stlhint	high:std::string{callee}	dec/prmb_005C6E80.cpp
+006B2CB0	694	56	condition_codegen	lines-6,framesz+4,ours_missing,stlhint,regdriven	high:std::vector<unsigned long>{data,mac} | s	dec/if_006B2CB0_0.cpp
+006A5CB0	711	31	condition_codegen	lines-5,framesz+4,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/if_006A5CB0_0.cpp
+00750CF0	713	49	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	high:std::hash_set<int>{callee,member} | std:	dec/gm1435_00750CF0.cpp
+0052A380	720	33	size_inline_structure	lines-7,ours_missing,calls-2,stlhint	high:std::hash_set<int>{callee} | std::hash_s	dec/gm1614_0052A380.cpp
+004A7200	723	76	genuine_other	lines+2,ours_extra,stlhint	high:std::hash_set<int>{callee} | std::string	dec/gm1614_004A7200.cpp
+005900A0	726	20	arith_form_multi	lines+4,ours_extra,stlhint	high:std::vector<float>{callee} | std::hash_m	dec/if_005900A0_3.cpp
+0081B7A0	726	37	condition_codegen	lines-13,ours_missing,stlhint	high:std::string{callee}	dec/prmb_0081B7A0.cpp
+004B2A20	739	25	size_inline_structure	lines-7,ours_missing,calls-1,stlhint	high:std::vector<unsigned int>{callee}	dec/prmb_004B2A20.cpp
+00635CB0	746	33	condition_codegen	lines-3,ours_missing,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/if_00635CB0_1.cpp
+00691E20	746	33	x87_float	lines+1,stlhint	high:std::vector<double>{callee,mac} | std::v	dec/prmb_00691E20.cpp
+006A8420	746	32	condition_codegen	ours_equal_n,jumptarget,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/prmb_006A8420.cpp
+0040F710	753	41	genuine_other	lines-3,framesz+4,ours_missing,stlhint	high:std::map<cAdvRef<cISC4Advice>,int,cAdvic	dec/if_0040F710_1.cpp
+0063F400	755	47	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	high:std::vector<float>{callee,mac} | std::ve	dec/gm1619_0063F400.cpp
+0044B690	762	46	arith_form_multi	lines+4,framesz+8,ours_extra,stlhint	high:std::list<int>{callee}	dec/prmb_0044B690.cpp
+0074BAD0	769	42	condition_codegen	ours_equal_n,jumptarget,stlhint	high:std::deque<E_00713E60>{callee,fake-names	dec/prmb_0074BAD0.cpp
+004A67B0	774	45	genuine_other	lines-1,ours_missing,stlhint	high:std::string{callee}	dec/if_004A67B0_0.cpp
+006F1620	780	63	condition_codegen	lines+1,ours_extra,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1617_006F1620.cpp
+00574520	782	43	genuine_other	lines-11,ours_missing,stlhint	high:std::hash_set<int>{callee} | std::hash_m	dec/if_00574520_1.cpp
+006B0A80	786	52	genuine_other	lines-6,framesz+56,ours_missing,stlhint,regdriven	high:std::map<unsigned int,int>{callee}	dec/prmb_006B0A80.cpp
+0043B860	808	75	size_inline_structure	lines-1,ours_missing,calls-1,stlhint	high:std::string{callee} | std::vector<cISC4M	dec/prmb_0043B860.cpp
+006D01E0	823	60	genuine_other	lines-4,ours_missing,stlhint,regdriven	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/if_006D01E0_1.cpp
+00763450	827	41	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	high:std::list<cRZAutoRefCount<cIGZMessage2>>	dec/prmb_00763450.cpp
+007CFE10	829	54	spill_copy_mov	framesz+4,ours_equal_n,stk_spill,jumptarget,stlhint	high:std::string{callee} | std::vector<cRZStr	dec/if_007CFE10_2.cpp
+0041F2D0	830	75	size_inline_structure	lines-11,ours_missing,calls-1,stlhint	high:std::string{callee}	dec/prmb_0041F2D0.cpp
+006FC0C0	830	46	genuine_other	lines-2,fp_involved,ours_missing,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/if_006FC0C0_0.cpp
+00734030	833	49	condition_codegen	lines-1,ours_missing,stlhint,regdriven	high:std::vector<PNode4A0_004A01C0*>{callee,v	dec/gm1423_00734030.cpp
+006DA060	834	37	spill_copy_mov	lines+1,framesz+8,ours_extra,reg_or_mem_copy,stlhint,regdriven	high:std::hash_map<unsigned long,G1519TED_006	dec/gm1435_006DA060.cpp
+004239D0	840	40	condition_codegen	lines+4,framesz-12,ours_extra,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/prmb_004239D0.cpp
+00438B50	840	38	condition_codegen	lines-2,ours_missing,stlhint,regdriven	high:std::hash_set<unsigned short>{callee} | 	dec/gm1608_00438B50.cpp
+006299A0	841	50	arith_form_multi	lines-4,ours_missing,stlhint	high:std::vector<Pair>{callee}	dec/if_006299A0_0.cpp
+0057A7D0	848	64	condition_codegen	lines-2,ours_missing,stlhint	high:std::set<unsigned int>{callee,mac} | std	dec/prmb_0057A7D0.cpp
+00698610	852	54	condition_codegen	lines+4,ours_extra,stlhint	high:std::list<unsigned int>{callee} | std::l	dec/if_00698610_2.cpp
+007F3E50	853	16	mov+jump_layout	ours_equal_n,jumptarget,stlhint	high:std::map<long,long>{callee}	dec/mb_007F3E50_m.cpp
+007BA9D0	856	62	condition_codegen	framesz+20,ours_equal_n,jumptarget,stlhint,regdriven	high:std::string{callee} | std::list<cRZStrin	dec/if_007BA9D0_0.cpp
+0047CC30	857	62	condition_codegen	lines-6,ours_missing,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1617_0047CC30.cpp
+004C13E0	857	46	condition_codegen	lines-4,ours_missing,stlhint	high:std::hash_set<int>{callee} | std::hash_s	dec/prmb_004C13E0.cpp
+007757F0	863	60	condition_codegen	lines-2,framesz-32,ours_missing,stlhint,regdriven	high:std::string{callee} | std::vector<cISC4M	dec/if_007757F0_0.cpp
+0048BCF0	865	67	x87_float	lines-33,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/prmb_0048BCF0.cpp
+0070A9B0	868	60	condition_codegen	lines-14,ours_missing,stlhint,regdriven	high:std::map<unsigned int,int>{callee}	dec/mb_0070A9B0_m.cpp
+005A0D40	871	65	condition_codegen	lines+5,framesz+32,ours_extra,stlhint	high:std::string{callee} | std::vector<unsign	dec/if_005A0D40_0.cpp
+0057E3D0	877	42	spill_copy_mov	lines+6,ours_extra,stk_spill,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac} | 	dec/gm1626_0057E3D0.cpp
+005A1340	877	22	condition_codegen	lines+6,ours_extra,stlhint	high:std::vector<unsigned int>{callee,data} |	dec/prmb_005A1340.cpp
+0059F4E0	894	23	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy,stlhint	high:std::vector<cRZAutoRefCount<cIGZMessageT	dec/gm689_0059F4E0.cpp
+0045C1A0	897	59	condition_codegen	lines-3,framesz+192,ours_missing,stlhint,regdriven	high:std::map<long,long>{callee}	dec/prmb_0045C1A0.cpp
+007658A0	899	53	arith_form_multi	lines-1,framesz-4,ours_missing,stlhint,regdriven	high:std::vector<cISC4BudgetSimulator::LoanIn	dec/gm1458_007658A0.cpp
+006F2C60	902	17	condition_codegen	lines-5,ours_missing,stlhint	high:std::hash_set<int>{callee} | std::hash_m	dec/if_006F2C60_0.cpp
+006A4E70	917	20	genuine_other	lines-4,fp_involved,ours_missing,stlhint	high:std::map<unsigned long,cISC4Demand_00497	dec/mb_006A4E70_m.cpp
+005723D0	921	69	x87_float	lines-11,framesz+12,stlhint	high:std::vector<cRZAutoRefCount<cIGZMessageT	dec/lf_005723D0_2.cpp
+0059A2A0	926	67	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint,regdriven	high:std::vector<float>{callee,mac} | std::ve	dec/prmb_0059A2A0.cpp
+007EF820	929	33	size_inline_structure	lines+7,ours_extra,calls+1,stlhint	high:std::string{callee} | std::map<long,long	dec/prmb_007EF820.cpp
+0069CCE0	945	86	size_inline_structure	lines-38,ours_missing,calls-2,stlhint	high:std::list<cRZAutoRefCount<cIGZMessageTar	dec/if_0069CCE0_1.cpp
+005A2CF0	946	78	size_inline_structure	lines-10,ours_missing,calls-1,stlhint,regdriven	high:std::vector<unsigned long>{data} | std::	dec/gm1642_005A2CF0.cpp
+0050DFD0	947	66	condition_codegen	ours_equal_n,jumptarget,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/if_0050DFD0_0.cpp
+007097E0	948	77	condition_codegen	lines-9,framesz+4,ours_missing,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/mb_007097E0_m.cpp
+0069ACB0	952	85	spill_copy_mov	lines-1,framesz+16,ours_missing,stk_spill,stlhint,regdriven	high:std::map<unsigned int,std::set<__int64>>	dec/prmb_0069ACB0.cpp
+006DC9E0	952	62	condition_codegen	lines+16,ours_extra,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/prmb_006DC9E0.cpp
+004C3300	960	77	x87_float	lines+3,framesz+4,stlhint,regdriven	high:std::string{callee}	dec/prmb_004C3300.cpp
+0066CE10	970	9	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/gm1637_0066CE10.cpp
+00706500	980	64	x87_float	lines-4,stlhint	high:std::vector<bool>{callee,mac} | std::vec	dec/prmb_00706500.cpp
+0081A470	984	47	condition_codegen	lines-9,ours_missing,stlhint	high:std::string{callee} | std::list<cRZHTTPC	dec/prmb_0081A470.cpp
+0060FC30	994	101	genuine_other	lines+3,ours_extra,stlhint	high:std::hash_set<unsigned short>{callee,mac	dec/gm1412_0060FC30.cpp
+006C3100	999	98	condition_codegen	lines+4,ours_extra,stlhint	high:std::map<unsigned long,unsigned short>{c	dec/prmb_006C3100.cpp
+006E5B10	1004	47	arith_form_multi	lines-3,ours_missing,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/if_006E5B10_1.cpp
+0069A210	1012	65	condition_codegen	lines-3,ours_missing,stlhint,regdriven	high:std::map<unsigned short,char>{callee} | 	dec/prmb_0069A210.cpp
+004BEEF0	1014	15	genuine_other	lines+1,ours_extra,stlhint	high:std::string{callee} | std::hash_set<int>	dec/prmb_004BEEF0.cpp
+00480910	1021	35	condition_codegen	lines-3,ours_missing,stlhint	high:std::vector<unsigned int>{callee,mac}	dec/prmb_00480910.cpp
+005912B0	1029	28	spill_copy_mov	lines+2,ours_extra,reg_or_mem_copy,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/prmb_005912B0.cpp
+004F9D70	1033	93	size_inline_structure	lines-13,ours_missing,calls-2,stlhint	high:std::hash_map<unsigned long,unsigned lon	dec/if_004F9D70_2.cpp
+007C10F0	1033	59	size_inline_structure	lines-9,ours_missing,calls-1,stlhint	high:std::vector<unsigned long>{callee,mac} |	dec/prmb_007C10F0.cpp
+00600810	1037	91	arith_form_multi	lines+5,ours_extra,stlhint,regdriven	high:std::string{callee}	dec/prmb_00600810.cpp
+007B7A80	1052	12	condition_codegen	lines-2,ours_missing,stlhint	high:std::string{callee} | std::vector<cRZSiz	dec/gm1137_007B7A80.cpp
+005F9F10	1057	13	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	high:std::string{callee} | std::vector<cRZStr	dec/prmb_005F9F10.cpp
+00434760	1082	69	mov+jump_layout	lines-1,ours_missing,stlhint	high:std::deque<SwitchSeg_00434E30>{callee,va	dec/gm453_00434760.cpp
+006A8FF0	1117	35	condition_codegen	lines-1,ours_missing,stlhint,regdriven	high:std::vector<unsigned int>{callee} | std:	dec/prmb_006A8FF0.cpp
+0069D240	1129	79	genuine_other	lines-1,ours_missing,stlhint	high:std::map<cISC4BuildingDevelopmentSimulat	dec/if_0069D240_1.cpp
+00779060	1140	105	mov+jump_layout	lines+3,framesz+20,ours_extra,stlhint,regdriven	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/prmb_00779060.cpp
+00594120	1154	28	mov+jump_layout	ours_equal_n,jumptarget,stlhint,regdriven	high:std::map<long,long>{callee} | std::hash_	dec/prmb_00594120.cpp
+00700510	1159	77	condition_codegen	lines-1,ours_missing,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/if_00700510_0.cpp
+0063CBE0	1171	23	arith_form_multi	lines+1,ours_extra,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac} | 	dec/if_0063CBE0_0.cpp
+0048DCD0	1177	46	condition_codegen	lines-4,ours_missing,stlhint	high:std::vector<Pair>{callee}	dec/prmb_0048DCD0.cpp
+00793810	1180	77	size_inline_structure	lines+23,framesz+4,ours_extra,calls+2,stlhint	high:std::string{callee}	dec/prmb_00793810.cpp
+005FC510	1181	68	arith_form_multi	lines-2,framesz-20,ours_missing,stlhint,regdriven	high:std::list<cRZString>{callee,mac} | std::	dec/asb_005FC510.cpp
+006866E0	1198	107	size_inline_structure	lines+17,ours_extra,calls+1,stlhint	high:std::string{callee} | std::vector<cSCRes	dec/if_006866E0_1.cpp
+005CE770	1199	20	condition_codegen	lines-2,ours_missing,stlhint	high:std::vector<Node_647C_00647CC0*>{callee,	dec/prmb_005CE770.cpp
+007009A0	1207	78	condition_codegen	lines+2,ours_extra,stlhint,regdriven	high:std::vector<Node_647C_00647CC0*>{callee,	dec/gm1423_007009A0.cpp
+00670940	1220	21	spill_copy_mov	lines-5,framesz+4,ours_missing,stk_spill,stlhint	high:std::string{callee}	dec/gm1097_00670940.cpp
+0066EE80	1236	88	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/prmb_0066EE80.cpp
+007F41B0	1237	16	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/prmb_007F41B0.cpp
+00815D30	1245	46	size_inline_structure	lines-6,framesz-12,ours_missing,calls-1,stlhint	high:std::string{callee}	dec/prmb_00815D30.cpp
+0044CE40	1250	55	genuine_other	lines-25,framesz+76,ours_missing,stlhint	high:std::string{callee} | std::map<long,long	dec/if_0044CE40_0.cpp
+004783A0	1255	119	condition_codegen	lines-5,ours_missing,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac} | 	dec/if_004783A0_0.cpp
+00484850	1264	44	x87_float	lines-2,stlhint	high:std::vector<unsigned long>{callee,mac} |	dec/mb_00484850_m.cpp
+006B1EA0	1269	125	size_inline_structure	lines-1,ours_missing,calls-1,stlhint	high:std::map<unsigned int,int>{callee}	dec/cln_006B1EA0.cpp
+00708700	1276	58	condition_codegen	lines-4,ours_missing,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/mb_00708700_m.cpp
+006C35F0	1279	129	genuine_other	lines+1,ours_extra,stlhint	high:std::map<unsigned long,unsigned short>{c	dec/gm1471_006C35F0.cpp
+006F3B70	1284	78	x87_float	framesz+8,jumptarget,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/if_006F3B70_2.cpp
+007F53C0	1304	54	size_inline_structure	lines-4,framesz+76,ours_missing,calls-2,stlhint,regdriven	high:std::list<cRZAutoRefCount<cIGZMessage2>>	dec/if_007F53C0_1.cpp
+006ED1C0	1305	56	spill_copy_mov	lines+10,ours_extra,stk_spill,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/prmb_006ED1C0.cpp
+004A6CD0	1318	99	size_inline_structure	lines+15,ours_extra,calls+1,stlhint	high:std::string{callee}	dec/prmb_004A6CD0.cpp
+00520DF0	1319	75	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint,regdriven	high:std::hash_map<std::string,O_0120_0052012	dec/if_00520DF0_0.cpp
+00750FC0	1324	35	condition_codegen	lines-1,ours_missing,stlhint	high:std::hash_set<int>{callee} | std::hash_m	dec/if_00750FC0_0.cpp
+00519360	1340	67	genuine_other	lines+3,framesz-8,fp_involved,ours_extra,stlhint,regdriven	high:std::hash_set<int>{callee} | std::hash_m	dec/prmb_00519360.cpp
+006F3620	1352	112	size_inline_structure	lines-16,ours_missing,calls-1,stlhint	high:std::hash_map<unsigned int,int>{callee} 	dec/asb_006F3620.cpp
+00634820	1358	123	condition_codegen	lines+1,ours_extra,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/prmb_00634820.cpp
+006EFB70	1376	40	condition_codegen	lines-8,ours_missing,stlhint	high:std::list<unsigned int>{callee} | std::l	dec/prmb_006EFB70.cpp
+00729900	1381	95	condition_codegen	lines+5,ours_extra,stlhint	high:std::vector<std::vector<bool>>{callee,ma	dec/if_00729900_0.cpp
+004D07C0	1386	105	condition_codegen	lines+1,framesz+12,ours_extra,stlhint,regdriven	high:std::string{callee}	dec/if_004D07C0_0.cpp
+005710A0	1417	75	x87_float	lines-7,stlhint	high:std::vector<f155E0>{callee,fake-names} |	dec/if_005710A0_0.cpp
+0063B830	1418	81	condition_codegen	lines+3,ours_extra,stlhint,regdriven	high:std::list<unsigned int>{callee} | std::l	dec/prmb_0063B830.cpp
+00498750	1438	131	genuine_other	lines+1,framesz+8,ours_extra,stlhint	high:std::vector<cRZAutoRefCount<cIGZMessageT	dec/if_00498750_1.cpp
+00609FC0	1439	129	condition_codegen	lines-1,ours_missing,stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/if_00609FC0_1.cpp
+00694B00	1442	141	mov+jump_layout	lines-1,framesz+56,ours_missing,stlhint,regdriven	high:std::string{callee} | std::set<unsigned 	dec/lf_00694B00_0.cpp
+0052EB80	1455	39	size_inline_structure	lines-23,ours_missing,calls-5,stlhint	high:std::map<long,long>{callee}	dec/mb_0052EB80_m.cpp
+00494DA0	1463	60	genuine_other	lines+2,ours_extra,stlhint,regdriven	high:std::string{callee}	dec/if_00494DA0_2.cpp
+0041AAC0	1472	36	condition_codegen	lines-2,framesz-80,ours_missing,stlhint,regdriven	high:std::map<long,long>{callee}	dec/prmb_0041AAC0.cpp
+007F1640	1476	127	spill_copy_mov	lines+1,framesz+4,ours_extra,stk_spill,stlhint,regdriven	high:std::string{callee}	dec/prmb_007F1640.cpp
+004CC6E0	1480	94	size_inline_structure	lines-44,ours_missing,calls-2,stlhint	high:std::list<int>{callee} | std::list<cSC4V	dec/if_004CC6E0_0.cpp
+004832E0	1503	31	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac}	dec/prmb_004832E0.cpp
+006A7020	1503	87	size_inline_structure	lines-27,ours_missing,calls-2,stlhint	high:std::map<unsigned long,float>{callee,mac	dec/prmb_006A7020.cpp
+0070A3D0	1504	81	mov+jump_layout	lines+1,ours_extra,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac} | 	dec/fs_0070A3D0_1.cpp
+00708110	1516	94	condition_codegen	lines-6,framesz-4,ours_missing,stlhint,regdriven	high:std::vector<unsigned int>{callee} | std:	dec/if_00708110_0.cpp
+004CF2B0	1517	86	x87_float	lines-2,stlhint,regdriven	high:std::string{callee} | std::map<unsigned 	dec/lw_004CF2B0_1.cpp
+004827D0	1520	63	mov+jump_layout	lines+3,ours_extra,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac}	dec/prmb_004827D0.cpp
+006B2F70	1530	105	size_inline_structure	lines-15,fp_involved,ours_missing,calls-1,stlhint	high:std::vector<unsigned long>{callee,data,m	dec/prmb_006B2F70.cpp
+007D20E0	1532	99	condition_codegen	lines-11,framesz+12,ours_missing,stlhint,regdriven	high:std::hash_set<int>{callee}	dec/prmb_007D20E0.cpp
+006FBAB0	1537	86	x87_float	lines+6,framesz+76,stlhint,regdriven	high:std::vector<Pair>{callee} | std::vector<	dec/prmb_006FBAB0.cpp
+00523500	1546	106	size_inline_structure	lines-16,framesz+24,ours_missing,calls-1,stlhint	high:std::string{callee} | std::vector<W376f_	dec/if_00523500_0.cpp
+007ED0F0	1569	88	size_inline_structure	lines-8,ours_missing,calls-1,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/prmb_007ED0F0.cpp
+006FE0F0	1575	47	condition_codegen	lines-1,ours_missing,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/prmb_006FE0F0.cpp
+0070D130	1603	120	size_inline_structure	lines-22,framesz+16,ours_missing,calls-1,stlhint	high:std::vector<int>{callee} | std::list<cSC	dec/prmb_0070D130.cpp
+004B7720	1611	154	size_inline_structure	lines+8,framesz+48,ours_extra,calls+2,stlhint	high:std::string{callee} | std::map<SC4GlyphA	dec/prmb_004B7720.cpp
+0074FEA0	1611	78	size_inline_structure	lines-18,ours_missing,calls-1,stlhint	high:std::vector<Wt271_004FBD30>{callee,fake-	dec/prmb_0074FEA0.cpp
+00816EE0	1628	119	condition_codegen	lines-3,ours_missing,stlhint,regdriven	high:std::string{callee}	dec/gm1463_00816EE0.cpp
+0076FDB0	1639	83	genuine_other	lines+5,framesz+20,ours_extra,stlhint,regdriven	high:std::string{callee} | std::multimap<int,	dec/prmb_0076FDB0.cpp
+00720F00	1655	63	size_inline_structure	lines-3,ours_missing,calls-1,stlhint	high:std::vector<unsigned long>{callee,mac} |	dec/if_00720F00_0.cpp
+00719290	1656	147	genuine_other	lines-25,ours_missing,stlhint	high:std::vector<Node_647C_00647CC0*>{callee,	dec/prmb_00719290.cpp
+00766680	1663	48	spill_copy_mov	framesz+8,ours_equal_n,reg_or_mem_copy,stlhint	high:std::vector<cISC4BudgetSimulator::LoanIn	dec/prmb_00766680.cpp
+007DA7E0	1669	61	x87_float	lines+9,framesz+12,stlhint	high:std::vector<float>{callee,mac} | std::ve	dec/prmb_007DA7E0.cpp
+007CF780	1680	125	condition_codegen	lines+1,ours_extra,stlhint,regdriven	high:std::string{callee} | std::vector<cRZStr	dec/prmb_007CF780.cpp
+00723AF0	1714	98	genuine_other	lines-4,framesz+124,ours_missing,stlhint,regdriven	high:std::hash_map<unsigned int,int>{callee} 	dec/prmb_00723AF0.cpp
+0052DC40	1719	87	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	high:std::vector<E1547_5A46_s004BFF30>{callee	dec/prmb_0052DC40.cpp
+00522860	1733	136	genuine_other	lines+4,ours_extra,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac} | 	dec/if_00522860_0.cpp
+0070B640	1776	106	condition_codegen	lines+2,ours_extra,stlhint	high:std::map<unsigned int,int>{callee} | std	dec/mb_0070B640_m.cpp
+0072D440	1816	114	condition_codegen	lines-2,ours_missing,stlhint	high:std::list<int>{callee,mac}	dec/if_0072D440_1.cpp
+00767270	1823	131	genuine_other	lines-5,ours_missing,stlhint	high:std::vector<cISC4BudgetSimulator::Budget	dec/prmb_00767270.cpp
+004A5BE0	1858	121	size_inline_structure	lines+17,framesz+20,ours_extra,calls+1,stlhint	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/prmb_004A5BE0.cpp
+007EFF40	1892	158	condition_codegen	lines+6,ours_extra,stlhint,regdriven	high:std::map<unsigned int,int>{callee} | std	dec/prmb_007EFF40.cpp
+0071F830	1897	97	arith_form_multi	lines-5,ours_missing,stlhint,regdriven	high:std::hash_set<unsigned short>{callee,mac	dec/if_0071F830_1.cpp
+005922A0	1902	48	condition_codegen	lines-8,ours_missing,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/if_005922A0_1.cpp
+006D0E50	1934	32	genuine_other	lines+10,ours_extra,stlhint	high:std::list<int>{callee} | std::list<cRZAu	dec/gm1640_006D0E50.cpp
+0063EA50	1948	156	size_inline_structure	lines-2,fp_involved,ours_missing,calls+2,stlhint,regdriven	high:std::vector<float>{callee,mac} | std::ma	dec/prmb_0063EA50.cpp
+007BB5C0	1966	180	condition_codegen	lines-14,ours_missing,stlhint,regdriven	high:std::list<cRZString>{callee,mac} | std::	dec/gm1408_007BB5C0.cpp
+0066C5F0	1972	23	size_inline_structure	lines-7,ours_missing,calls-1,stlhint	high:std::map<short,float>{callee,mac,member}	dec/prmb_0066C5F0.cpp
+006751F0	1983	50	condition_codegen	lines-2,framesz-20,ours_missing,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/if_006751F0_0.cpp
+005C66B0	2000	118	condition_codegen	lines+44,ours_extra,stlhint	high:std::string{callee}	dec/prmb_005C66B0.cpp
+0074C800	2052	69	condition_codegen	lines+3,ours_extra,stlhint	high:std::string{callee}	dec/gm1474_0074C800.cpp
+006A6070	2150	154	x87_float	lines-20,stlhint	high:std::map<unsigned long,cISC4Demand_00497	dec/prmb_006A6070.cpp
+007B8330	2179	109	size_inline_structure	lines+13,ours_extra,calls+1,stlhint	high:std::string{callee}	dec/lf_007B8330_0.cpp
+00774690	2337	114	arith_form_multi	lines+2,framesz+4,ours_extra,stlhint	high:std::string{callee}	dec/prmb_00774690.cpp
+0077DAB0	2416	127	size_inline_structure	lines-15,ours_missing,calls-1,stlhint	high:std::string{callee} | std::vector<cSC4My	dec/mb_0077DAB0_m.cpp
+004CE8A0	2564	168	size_inline_structure	lines-4,fp_involved,ours_missing,calls-2,stlhint	high:std::string{callee}	dec/mb_004CE8A0_m.cpp
+0077ADA0	2566	114	size_inline_structure	lines-16,ours_missing,calls-1,stlhint	high:std::vector<unsigned int>{callee,mac} | 	dec/if_0077ADA0_3.cpp
+00640320	2589	141	size_inline_structure	lines-51,ours_missing,calls-4,stlhint	high:std::list<cRZString>{callee,mac} | std::	dec/if_00640320_0.cpp
+00455E20	2611	194	size_inline_structure	lines-8,ours_missing,calls-4,stlhint	high:std::string{callee} | std::list<cRZAutoR	dec/prmb_00455E20.cpp
+005C11B0	2643	220	size_inline_structure	lines-12,framesz-16,ours_missing,calls-1,stlhint	high:std::string{callee}	dec/prmb_005C11B0.cpp
+004C0680	2694	187	size_inline_structure	lines-5,framesz+16,ours_missing,calls+1,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/prmb_004C0680.cpp
+0066D240	2715	78	size_inline_structure	lines+2,framesz-20,ours_extra,calls+1,stlhint	high:std::vector<SS>{callee,fake-names} | std	dec/prmb_0066D240.cpp
+00686D30	2906	218	condition_codegen	lines-8,ours_missing,stlhint	high:std::map<unsigned long,cISC4Demand_00497	dec/prmb_00686D30.cpp
+004365C0	2920	252	size_inline_structure	lines-40,framesz+312,ours_missing,calls-1,stlhint	high:std::deque<SwitchSeg_00435540>{callee,va	dec/prmb_004365C0.cpp
+006B78B0	3156	92	spill_copy_mov	lines+4,ours_extra,stk_spill,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/prmb_006B78B0.cpp
+004F35F0	3204	251	condition_codegen	lines-7,ours_missing,stlhint	high:std::list<cRZString>{callee} | std::stri	dec/if_004F35F0_2.cpp
+00770740	3320	56	condition_codegen	lines+8,ours_extra,stlhint	high:std::string{callee}	dec/prmb_00770740.cpp
+007F4690	3361	37	size_inline_structure	lines+4,ours_extra,calls+2,stlhint	high:std::set<unsigned int>{callee,mac}	dec/mb_007F4690_m.cpp
+006EE960	3664	114	mov+jump_layout	lines-2,ours_missing,stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/mb_006EE960_m.cpp
+00674140	4004	337	size_inline_structure	lines-124,ours_missing,calls-22,stlhint	high:std::map<unsigned int,cRZString>{callee,	dec/if_00674140_0.cpp
+0071E7E0	4064	269	genuine_other	lines-59,ours_missing,stlhint	high:std::vector<signed char>{callee} | std::	dec/prmb_0071E7E0.cpp
+0044D810	4456	192	size_inline_structure	lines+7,ours_extra,calls+1,stlhint	high:std::string{callee} | std::vector<cSC4Re	dec/mb_0044D810_m.cpp
+00414290	4591	230	x87_float	lines-12,stlhint	high:std::vector<int>{data} | std::list<cISC4	dec/if_00414290_1.cpp
+007EDEB0	4940	425	condition_codegen	lines+3,framesz+36,ours_extra,stlhint	high:std::string{callee} | std::vector<unsign	dec/if_007EDEB0_0.cpp
+005C8B30	7226	647	size_inline_structure	lines-51,ours_missing,calls-9,stlhint	high:std::string{callee} | std::vector<cRZStr	dec/prmb_005C8B30.cpp
+00721990	7304	603	genuine_other	lines-9,ours_missing,stlhint	high:std::hash_set<unsigned long>{callee} | s	dec/gm1407_00721990.cpp
+00781C90	15016	1213	genuine_other	lines+1,ours_extra,stlhint	high:std::vector<Pair>{callee} | std::string{	dec/prmb_00781C90.cpp

@@ -1,0 +1,6 @@
+0071D440	0	IMPROVED	166	120	inline_local_n,split_cond,pad,release_null,flip_cmp,swap,scope,release_null,inline_local_n,inline_temp,inline_local_n,swap,flip_cmp,swap,swap,swap,local_copy,swap	offset:8,regcopy:7,stack:5,branch:4,other:2
+00642220	0	IMPROVED	465	452	block_temp,param_slot,ret_type,swap,decl_form,wrap,local_copy,local_copy,chain_store,swap	other:52,offset:33,stack:18,float:16,branch:12,const:9,regcopy:5,pushpop:3,call:3
+0076D3D0	0	IMPROVED	496	467	local_size,neg_else,param_type,volatile,local_size,ret_type,local_size,neg_else,pad,local_size,inline_local_n,callconv,local_size,u64_merge	other:22,stack:16,offset:14,branch:9,call:5,pushpop:4,const:1,regcopy:1
+0071D440	1	IMPROVED	120	109	invert_if,flip_cmp,swap,swap,undead,local_copy,split_var	stack:9,offset:8,regcopy:7,branch:4,other:4,call:2
+00642220	1	IMPROVED	452	446	swap,swap,swap	other:53,offset:30,stack:19,float:13,const:10,branch:10,regcopy:5,pushpop:3,call:3
+0076D3D0	1	IMPROVED	467	462	local_copy,swap	stack:19,other:17,offset:14,branch:7,call:5,pushpop:4,const:1

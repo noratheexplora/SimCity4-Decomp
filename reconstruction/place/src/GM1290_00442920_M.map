@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4TutorialUIWinProc/GM1290_00442920_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1290_TutWP@@6Bgm1290_I3_442@@@ .rdata$00A86368
+S ??_7gm1290_TutWP@@6Bgm1290_I2_442@@@ .rdata$00A86378
+S ??_7gm1290_TutWP@@6Bgm1290_Unk_442@@@ .rdata$00A8638C
+R ??_7gm1290_I2_442@@6B@
+R ??_7gm1290_I3_442@@6B@
+R ??_Ggm1290_TutWP@@UAEPAXI@Z

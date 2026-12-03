@@ -1,0 +1,19 @@
+005F95E0	137	dec/vc_005F95E0.cpp	0.325	0.475			src/game/SCLuaHelp/GM168_005FB7B0_M.cpp
+0066E870	144	dec/vc_0066E870.cpp	0.297	0.627	regalloc		src/game/cSC4DispatchVehicleView/GM35_E_M.cpp
+00676060	167	dec/d27_0066EE80_nm.cpp	0.311	0.616			src/game/cHitMan/GM224_00473F00_M.cpp
+00694990	192	dec/gx_00692110_nm.c	0.316	0.671			src/game/cSC4Lot/GM139_006C1DA0_M.cpp
+005F03B0	214	dec/vc_005F03B0.cpp	0.280	0.373	regalloc		src/game/cSC4SimFireCrew/GM158_00547BD0_M.cpp
+00626D30	321	dec/vc_00626D30.cpp	0.281	0.469			src/game/_unsorted/GM143_004DC230_M.cpp
+00551DE0	394	dec/vc_00551DE0.cpp	0.283	0.480	regalloc		src/game/cSC4PropOccupantTerrainDecal/GM192_005ED710_M.cpp
+005F8AE0	34	dec/d27_005F4460_nm.cpp	0.333	0.533			src/o1/cHitIniFile/SndConfig.cpp
+0049DAC0	48	dec/vc_0049DAC0.cpp	0.360	0.760	regalloc		src/game/cWinBMPView/GM53_007BFC80_M.cpp
+004F5970	58	dec/gxr2_004E7A90_nm.c	0.350	0.500			src/game/_unsorted/GM60_004F85F0_M.cpp
+0066B110	69	dec/gm90_0066B110.cpp	0.347	0.388			src/game/_unsorted/GM61_0057F310_M.cpp
+004E16F0	80	dec/gxr2_004D4FD0_nm.c	0.344	0.688			src/game/cSC4AudioAEMSEventSystem/GM80_004E1740_M.cpp
+007C0E70	117	dec/d28_007C0CB0_nm.cpp	0.356	0.644		F0585	src/game/std/GM268_0048C290_M.cpp
+005CE4D0	174	dec/d27_005C8510_nm.cpp	0.338	0.684			src/game/std/GM180_0050C4C0_M.cpp
+0068B400	180	dec/d27_00685D30_nm.cpp	0.351	0.728			src/game/cWinSC4App/GM82_004E0BB0_M.cpp
+0076B750	225	dec/vc_0076B750.cpp	0.364	0.483	regalloc		src/game/cSC4ViewInputControlNetworkTool/GM178_00661DC0_M.cpp
+004C4930	252	dec/vc_004C4930.cpp	0.358	0.647			src/game/cSC4ViewInputControlQuery/GM166_004C4890_M.cpp
+00515660	261	dec/gx_00514D90_nm.c	0.364	0.688			src/game/cSTETerrain/GM196_007448C0_M.cpp
+0047F0B0	327	dec/vc_0047F0B0.cpp	0.341	0.614			src/game/_unsorted/GM279_00670010_M.cpp

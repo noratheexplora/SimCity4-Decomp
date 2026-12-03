@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM1772_006A80A0_M.cpp placed at their original addresses (tools/check.py)
+S ??$sort_heap@PAHUCmp6A@@@_STL@@YAXPAH0UCmp6A@@@Z .text$006A80A0
+K ??$sort_heap@PAHUCmp6A@@@_STL@@YAXPAH0UCmp6A@@@Z
+R ?_M_erase@?$_Rb_tree@UK6A@@U1@U?$_Identity@UK6A@@@_STL@@UL6A@@V?$allocator@UK6A@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UK6A@@@2@@Z
+R ??0?$_Rb_tree@UK6A@@U1@U?$_Identity@UK6A@@@_STL@@UL6A@@V?$allocator@UK6A@@@3@@_STL@@QAE@ABV01@@Z
+R ??$__pop_heap@PAHHUCmp6A@@H@_STL@@YAXPAH00HUCmp6A@@0@Z

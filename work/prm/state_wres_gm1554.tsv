@@ -1,0 +1,14 @@
+0066BD70	0	MATCH	16	0	release_order,local_copy,release_order	order:1
+00819650	0	IMPROVED	31	30	type_local,pad,scope,pad,scope,arg_temp,pad,pad,pad,pad,param_type,pad,pad,decl_form,swap	other:6,offset:2,stack:2,call:2,branch:1,pushpop:1,regcopy:1
+00670E10	0	SAME	68	68		stack:6
+00493750	0	IMPROVED	30	14	arg_temp,decl_form,swap,swap	stack:3,pushpop:2,regcopy:2,other:1
+004F27A0	0	SAME	47	47		stack:2,pushpop:2,other:1
+007B0AF0	0	IMPROVED	36	30	flip_cmp,arg_temp,local_copy,arg_temp,ret_type,volatile	call:2
+0073C9A0	0	IMPROVED	28	26	local_copy	stack:2,pushpop:1,const:1,regcopy:1,call:1
+005FD920	0	SAME	8	8		order:1
+006823D0	0	IMPROVED	47	33	decl_form,pad,callconv,local_copy,local_size,pad,loop_form,hoist,pad,pad,pad,pad,pad,hoist,pad,pad,callconv,pad,pad,scope,pad,local_copy,field_type,hoist,pad,callconv,pad,pad,pad,callconv,pad,scope,block_temp,callconv,pad,pad,callconv,pad,pad,pad,pad,callconv,pad,pad,pad	pushpop:2,other:1,stack:1,const:1
+0073C9A0	1	SAME	26	26		stack:2,pushpop:1,const:1,regcopy:1,call:1
+00493750	1	SAME	14	14		stack:5,const:3
+00819650	1	SAME	30	30		offset:5,other:5,stack:3,branch:2,call:2,pushpop:1
+007B0AF0	1	SAME	30	30		call:2,pushpop:2,stack:2
+006823D0	1	IMPROVED	33	27	inline_temp,pad	offset:6,branch:3,const:1,stack:1

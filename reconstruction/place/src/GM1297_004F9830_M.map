@@ -1,0 +1,14 @@
+# COMDATs of src/game/_unsorted/GM1297_004F9830_M.cpp placed at their original addresses (tools/check.py)
+S ??_7B2_4F9r@@6B@ .rdata$00A943D0
+S ??_7C9r@@6BB3_4F9r@@@ .rdata$00A943F8
+S ??_7C9r@@6BB2_4F9r@@@ .rdata$00A94408
+S ??_7C9r@@6BB1_4F9r@@@ .rdata$00A94418
+S ??_7C9r@@6BI0_4F9r@@@ .rdata$00A94428
+R ??_7B1_4F9r@@6B@
+R ??_7B3_4F9r@@6B@
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

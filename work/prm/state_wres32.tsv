@@ -1,0 +1,18 @@
+006DC9E0	0	IMPROVED	110	68	local_copy,swap,swap,swap,swap,swap,swap,swap	other:16,stack:14,branch:2,const:2,regcopy:1,offset:1
+006416B0	0	IMPROVED	141	134	callconv	other:5,stack:3,offset:2,branch:2,regcopy:1
+0069B0B0	0	IMPROVED	264	185	inplace_update,local_copy,neg_else_cont,flip_cmp,pad,swap,flip_cmp,inplace_update,flip_cmp,swap,inline_local_n,local_copy	branch:24,stack:11,regcopy:7,other:7,const:2,offset:1
+0081B160	0	IMPROVED	317	250	local_copy,local_copy,local_copy,release_order,inline_local_n,ret_type,type_local	stack:2,regcopy:1
+00441360	0	IMPROVED	388	247	local_copy,incr,flip_cmp,volatile,param_slot,flip_cmp,cond_form,swap	branch:6,stack:5,other:2,const:1
+0048CF10	0	IMPROVED	276	190	local_size,cond_form,local_copy,local_size,swap,local_size,local_copy,local_copy	stack:54,other:18
+0052CC50	0	IMPROVED	572	517	hoist,swap,invert_if	stack:11,regcopy:5,branch:2,call:1,other:1
+00634D70	0	IMPROVED	232	198	swap,swap,flip_cmp,swap,flip_cmp,swap,swap,flip_cmp,swap,swap,swap,swap,swap	other:9,stack:7,regcopy:4,branch:4,offset:4,const:2
+006C1A30	0	IMPROVED	144	125	swap,chain_store,type_local,swap	branch:15,stack:10,other:6,pushpop:4,const:1
+006416B0	1	SAME	134	134		other:3,const:2,stack:2,offset:2,regcopy:1
+006DC9E0	1	IMPROVED	68	62	swap,swap,swap,swap,local_copy	stack:19,other:15,branch:5,const:4,pushpop:1,regcopy:1,call:1
+0081B160	1	IMPROVED	250	241	release_order,arg_temp,local_copy,swap,param_slot_block,inline_temp	stack:3,branch:3,regcopy:2,other:2
+0069B0B0	1	IMPROVED	185	184	neg_else,param_slot,inline_local_n,flip_cmp,local_copy,swap	regcopy:13,stack:10,other:9,branch:8,const:1
+00441360	1	IMPROVED	247	245	hoist,local_copy,swap,split_var	branch:19,stack:10,const:2,other:2
+0048CF10	1	IMPROVED	190	187	swap,local_size,pad,local_copy,local_size,pad,swap	stack:61,const:26,other:19,branch:6,call:2,pushpop:2,regcopy:1,float:1
+00634D70	1	IMPROVED	198	191	swap,local_copy,flip_cmp,swap	other:9,branch:8,stack:7,regcopy:5,offset:3,const:2
+0052CC50	1	IMPROVED	517	442	inline_local_n,scope,guard,hoist,type_local	stack:12,branch:7,regcopy:5,float:3,call:1,other:1
+006C1A30	1	SAME	125	125		branch:15,stack:10,other:6,pushpop:4,const:2

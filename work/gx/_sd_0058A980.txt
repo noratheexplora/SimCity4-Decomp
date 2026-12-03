@@ -1,0 +1,83 @@
+--- 0058A980 full-line diff
+== strict: size 385
+@@ 0058AA7F
+  call   R
+- mov    ebp, eax
+- test   ebp, ebp
+- mov    dword ptr [esp + 0x20], ebp
++ jmp    J
++ xor    eax, eax
++ test   eax, eax
++ mov    ecx, eax
++ mov    dword ptr [esp + 0x20], ecx
+@@ 0058AA93
+  je     J
+- mov    ecx, ebp
+@@ 0058AA9D
+  call   R
++ mov    ecx, dword ptr [esp + 0x20]
+@@ 0058AAB6
+  je     J
+- test   ebp, ebp
+- mov    dword ptr [esi], ebp
++ mov    dword ptr [esi], ecx
++ mov    ecx, dword ptr [esp + 0x20]
++ test   ecx, ecx
+@@ 0058AAC5
+  je     J
+- mov    ecx, ebp
+@@ 0058AACF
+  call   R
++ mov    ecx, dword ptr [esp + 0x20]
+@@ 0058AAD4
+  add    dword ptr [edi + 4], 4
+- jmp    J
+- mov    dword ptr [esp + 0x20], 0
+- mov    ebp, dword ptr [esp + 0x20]
+@@ 0058AB01
+  cmp    eax, 1
++ mov    dword ptr [esp + 0x18], eax
+@@ 0058AB06
+  mov    dword ptr [esp + 0x14], 1
+- mov    dword ptr [esp + 0x18], eax
+@@ 0058AB88
+  je     J
++ mov    edx, dword ptr [esp + 0x20]
++ mov    dword ptr [esi], edx
+@@ 0058AB92
+  test   ecx, ecx
+- mov    dword ptr [esi], ecx
+@@ 0058ABA6
+  mov    ecx, edi
++ call   R
++ mov    eax, dword ptr [esp + 0x18]
++ lea    ecx, [ebp + eax*4]
+@@ 0058ABAB
+  add    esi, 4
+- call   R
+- mov    edx, dword ptr [esp + 0x18]
+- lea    eax, [ebp + edx*4]
++ mov    dword ptr [edi + 8], ecx
++ mov    ecx, dword ptr [esp + 0x20]
+@@ 0058ABBF
+  mov    dword ptr [edi], ebp
+- mov    ebp, dword ptr [esp + 0x20]
+@@ 0058ABC9
+  mov    dword ptr [edi + 4], esi
+- mov    dword ptr [edi + 8], eax
+- test   ebp, ebp
++ test   ecx, ecx
+@@ 0058ABD8
+  je     J
+- mov    ecx, ebp
+@@ 0058ABE7
+  mov    edi, dword ptr [esp + 0x10]
+- mov    ecx, dword ptr [esp + 0x24]
+- mov    edx, dword ptr [edi + 0x38]
+- push   ecx
+- mov    ecx, dword ptr [edx + ebx*4]
++ mov    edx, dword ptr [esp + 0x24]
++ mov    eax, dword ptr [edi + 0x38]
++ mov    ecx, dword ptr [eax + ebx*4]
++ push   edx
+== loose (stack offsets masked): size 385, distance 46

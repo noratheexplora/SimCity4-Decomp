@@ -1,0 +1,6 @@
+005FF510	0	SAME	4000	4000		order:1
+005FFC00	0	SAME	4000	4000		order:1
+004CE440	0	IMPROVED	109060	37008	inline_local_n,swap,inplace_update,commute2,vptr_first,local_copy,commute2,inplace_update,vptr_first,swap,hoist,vptr_first	other:15,const:2
+0043EC30	0	IMPROVED	22000	20000	arg_temp,hoist,swap	order:1
+004CE440	1	IMPROVED	37008	35008	swap,vptr_first	other:16,const:1
+0043EC30	1	SAME	20000	20000		order:1

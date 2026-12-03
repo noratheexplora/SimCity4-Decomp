@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4PowerLineTool/GM1298_006503C0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4PowerLineTool_03C0@@6BIB_03C0@@@ .rdata$00AA9F20
+S ??_7cSC4PowerLineTool_03C0@@6BIA_03C0@@@ .rdata$00AA9F30
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

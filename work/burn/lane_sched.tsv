@@ -1,0 +1,483 @@
+va	size	diff_lines	primary	tags	stl	best_file
+00823EFA	6	0	branch_target_only	jumptarget		dec/gxs_00823EFA_nm.c
+00823F0C	6	0	branch_target_only	jumptarget		dec/gxs_00823EFA_nm.c
+00823F24	6	0	branch_target_only	jumptarget		dec/gxs_00823F24_nm.c
+005D8130	20	4	sched_order_only			dec/gm97_a.cpp
+00619520	20	2	sched_order_only			dec/gm1231_00619520.cpp
+0049DB80	22	2	sched_order_only			dec/prmb_0049DB80.cpp
+00464D70	28	2	sched_order_only			dec/prmb_00464D70.cpp
+008689C0	34	4	sched_order+reg			dec/gm24_008689C0.cpp
+0064F140	41	4	sched_order+reg			dec/gm1345_0064F140.cpp
+007FF250	41	2	sched_order_only			dec/d28_007FF250_nm.cpp
+0060C860	43	2	sched_order_only			dec/gm64_0060C860.cpp
+0086E690	43	2	sched_order_only			dec/d28_0086DA80_nm.cpp
+004DE5D0	44	2	sched_order_only			dec/vc_004DE5D0.cpp
+004622A0	47	2	sched_order_only			dec/d26_00461B90_nm.cpp
+00408050	51	2	sched_order_only	stlhint	high:std::string{self}	dec/d26_00407E50_nm.cpp
+00648000	52	4	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee}	dec/gm354_00648000.cpp
+00818100	52	6	sched_order_only	jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_00818100.cpp
+00621810	53	2	sched_order_only	stlhint	high:std::basic_string<unsigned short>{mac,ma	dec/gm10_00621810_nm.cpp
+004732E0	54	6	sched_order+reg	jumptarget,stlhint,regdriven	high:std::deque<cGZMessageServer2::GeneralMes	dec/prmb_004732E0.cpp
+006DB5E0	54	6	sched_order_only	jumptarget,stlhint	high:std::list<cSC4PlumbingSimulator::WaterPr	dec/gm124_006DB5E0.cpp
+008180C0	54	6	sched_order_only	jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_008180C0.cpp
+0051BCA0	55	4	sched_order+reg	stlhint	low:std::list<cISC4Automaton*>{mac}	dec/gm1339_0051BCA0.cpp
+0072A040	57	2	sched_order+reg			dec/prmb_0072A040.cpp
+00539990	59	6	sched_order+reg	jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1282_00539990.cpp
+00603000	62	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1250_00603000.cpp
+0044ABE0	67	4	sched_order_only	stlhint	high:std::string{callee}	dec/prmb_0044ABE0.cpp
+0086D840	67	6	sched_order+reg			dec/gm82_0086D840.cpp
+005EB970	68	2	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee}	dec/prmb_005EB970.cpp
+0063E980	68	4	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1531_0063E980.cpp
+005C7D90	72	2	sched_order_only	jumptarget,stlhint	high:std::string{callee}	dec/prmb_005C7D90.cpp
+00588C10	74	2	sched_order_only	stlhint	med:std::string{callee,fake-names}	dec/gm1355_00588C10.cpp
+007D6AB0	74	2	sched_order_only			dec/prmb_007D6AB0.cpp
+0072C810	75	6	sched_order_only	jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_0072C810.cpp
+0063C960	76	2	branch_polarity_layout	jumptarget,stlhint	high:std::hash_map<SC4Point<unsigned int>,cSC	dec/gm1179_0063C960.cpp
+006836E0	76	2	sched_order_only			dec/gm1215_006836E0.cpp
+00818C50	76	2	sched_order_only	stlhint	med:std::string{callee,fake-names}	dec/gm1529_00818C50.cpp
+0065B6B0	77	2	sched_order_only			dec/gm1529_0065B6B0.cpp
+00806040	77	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/d28_00805390_nm.cpp
+00446C90	79	4	sched_order_only	stlhint	low:uninitialized copy/fill/destroy	dec/gm1529_00446C90.cpp
+00678AB0	79	2	sched_order+reg			dec/gm1552_00678AB0.cpp
+006EB230	79	2	sched_order_only			dec/gm419_006EB230.cpp
+0061B9A0	80	4	sched_order_only	jumptarget		dec/prmb_0061B9A0.cpp
+0061DB00	80	2	sched_order_only			dec/gm1341_0061DB00.cpp
+0054EC60	82	2	sched_order_only			dec/gm423_0054EC60.cpp
+0046C2A0	83	2	sched_order_only			dec/gm1525_0046C2A0.cpp
+0046D170	83	2	sched_order_only			dec/gm284_0046D170.cpp
+0046FAB0	83	2	sched_order_only	stlhint	high:std::set<unsigned int,sLessU>{self} | st	dec/gm137_0046FAB0.cpp
+00474150	83	2	sched_order_only	stlhint	high:std::map<unsigned long,cSC4NetworkPrevie	dec/gm1345_00474150.cpp
+004ED6A0	83	2	sched_order_only			dec/vc2_004ED6A0.cpp
+00600370	83	2	sched_order_only			dec/gm284_00600370.cpp
+0066B710	83	2	sched_order_only	stlhint	high:std::map<short,float>{mac,mac-self}	dec/fs_0066B710_1.cpp
+0074FA40	83	2	sched_order_only	stlhint	high:std::map<unsigned long,cSTETerrain::tBru	dec/gm137_0074FA40.cpp
+0041DA00	85	4	sched_order_only	jumptarget,stlhint	med:std::list<cRZAutoRefCount<cISC4Advice>>{	dec/d26_0041D7F0_nm.cpp
+005E9220	85	4	sched_order_only			dec/gm1261_005E9220.cpp
+0049E150	86	2	sched_order_only			dec/lf_0049E150_1.cpp
+004ED8A0	87	4	sched_order_only	stlhint	high:std::string{callee}	dec/prmb_004ED8A0.cpp
+004ED9A0	87	4	sched_order_only	stlhint	high:std::string{callee}	dec/prmb_004ED9A0.cpp
+004EDA00	87	4	sched_order_only	stlhint	high:std::string{callee}	dec/prmb_004EDA00.cpp
+005E0550	87	2	sched_order+reg	stlhint	med:uninitialized copy/fill/destroy @00637E2	dec/gm1692_005E0550.cpp
+005ED500	87	2	sched_order_only	jumptarget		dec/gm1582_005ED500.cpp
+0082BD30	87	4	sched_order_only	jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm54_0082BD30.cpp
+00811BB0	88	2	sched_order_only			dec/gm1344_00811BB0.cpp
+00603580	89	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1692_00603580.cpp
+00490C10	90	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm420_00490C10.cpp
+005EC570	90	2	sched_order_only			dec/prmb_005EC570.cpp
+00676110	90	2	branch_polarity_layout	jumptarget,stlhint	low:std::vector<nSCRes::cBlockCommand*>{mac}	dec/bf_00676110.cpp
+005C87A0	91	2	sched_order_only	stlhint	high:std::vector<cRZString>{mac,mac-self}	dec/gm1285_005C87A0.cpp
+005F2DD0	92	2	sched_order_only			dec/gm1522_005F2DD0.cpp
+00602F10	93	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1256_00602F10.cpp
+00794430	93	4	sched_order_only			dec/f152_g7944_nm.cpp
+007B2340	93	6	sched_order+reg	regdriven		dec/gm1522_007B2340.cpp
+004F7C50	96	4	sched_order+reg			dec/gm1522_004F7C50.cpp
+00516010	96	2	sched_order_only	jumptarget,stlhint	low:std::vector<unsigned long>{mac}	dec/prmb_00516010.cpp
+007074D0	98	2	sched_order+reg			dec/gm1522_007074D0.cpp
+00740890	98	6	sched_order_only			dec/d28_0073C980_nm.cpp
+004BC3B0	99	4	sched_order+reg	jumptarget,stlhint	high:std::vector<Pair>{callee}	dec/prmb_004BC3B0.cpp
+004F19E0	99	2	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_004F19E0.cpp
+00459E80	100	2	sched_order_only	stlhint	high:std::vector<f155E0>{self,fake-names} | s	dec/prmb_00459E80.cpp
+004DE0C0	100	2	sched_order+reg			dec/gm137_004DE0C0.cpp
+0057D930	101	4	sched_order+reg	jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1215_0057D930.cpp
+00581F80	101	6	sched_order_only			dec/gm1544_00581F80.cpp
+00605CC0	101	2	sched_order_only	stlhint	med:std::vector<cSC4Automaton*>{mac} | std::	dec/gm420_00605CC0.cpp
+0086BBE0	101	2	sched_order_only			dec/prmb_0086BBE0.cpp
+005172D0	103	4	sched_order+reg	stlhint	low:inlined deallocate (RZSTLFree)	dec/if_005172D0_0.cpp
+0075CE60	103	4	sched_order+reg			dec/prmb_0075CE60.cpp
+004C3860	104	2	sched_order+reg			dec/gm124_004C3860.cpp
+0072A1C0	104	2	sched_order+reg			dec/gm1547_0072A1C0.cpp
+004FA1F0	105	2	sched_order_only			dec/gm1326_004FA1F0.cpp
+00778220	107	2	sched_order_only			dec/gm1288_00778220.cpp
+007B3B60	107	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1226_007B3B60.cpp
+0073CF40	108	2	sched_order_only	stlhint	low:uninitialized copy/fill/destroy	dec/gm1267_0073CF40.cpp
+00756080	108	4	sched_order_only			dec/gm149_00756080.cpp
+00756980	108	2	sched_order_only	jumptarget		dec/prmb_00756980.cpp
+004B0990	109	6	sched_order+reg			dec/gm1110_004B0990.cpp
+004E1BB0	110	2	sched_order_only	stlhint	med:std::list<cSC4AudioAEMSSoundBank*>{mac}	dec/gm140_004E1BB0.cpp
+00778130	110	6	sched_order_only	jumptarget		dec/prmb_00778130.cpp
+0064A270	111	2	sched_order_only			dec/gm1243_0064A270.cpp
+0075D540	111	2	sched_order_only	jumptarget		dec/if_0075D540_0.cpp
+00777FF0	111	4	sched_order_only			dec/gm1341_00777FF0.cpp
+007780C0	111	4	sched_order_only	jumptarget		dec/gm1549_007780C0.cpp
+004C5200	113	2	sched_order_only			dec/co_004C5200_1.cpp
+005C0E30	113	2	sched_order_only			dec/gm1290_005C0E30.cpp
+00605A40	114	2	sched_order_only	stlhint	med:std::list<cISC4NetworkOccupant*>{mac}	dec/gm142_00605A40.cpp
+00755F30	114	2	sched_order_only			dec/gm124_00755F30.cpp
+00756000	114	2	sched_order_only			dec/gm125_00756000.cpp
+0086D6E0	115	2	sched_order+reg			dec/gm1200_0086D6E0.cpp
+006E0B80	116	4	sched_order_only	jumptarget		dec/gm1521_006E0B80.cpp
+007B3030	117	2	sched_order_only			dec/gm123_007B3030.cpp
+0058A4C0	118	2	sched_order_only	stlhint	high:std::string{callee}	dec/gm1199_0058A4C0.cpp
+006183C0	119	2	sched_order_only			dec/gm1520_006183C0.cpp
+0079B6B0	119	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1276_0079B6B0.cpp
+005FEC20	120	2	callee_saved_order	regdriven		dec/gm1598_005FEC20.cpp
+0051BFB0	122	2	sched_order_only	stlhint	high:std::list<int>{callee}	dec/if_0051BFB0_0.cpp
+0042F950	124	4	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1355_0042F950.cpp
+004C55A0	124	2	sched_order_only			dec/prmb_004C55A0.cpp
+0058A5B0	125	2	sched_order_only	stlhint	high:std::string{callee}	dec/gm1193_0058A5B0.cpp
+005ED9D0	125	4	sched_order_only			dec/prmb_005ED9D0.cpp
+00700490	125	2	sched_order+reg			dec/gm1313_00700490.cpp
+004D7E50	126	2	sched_order_only	stlhint	med:length/range check throw (allocate n>max	dec/gm1174_004D7E50.cpp
+0059F980	126	2	sched_order_only	stlhint	high:std::string{callee}	dec/prmb_0059F980.cpp
+00506CD0	127	2	sched_order_only	stlhint	low:std::hash_map<unsigned long,cSC4Response	dec/gm183_00506CD0.cpp
+004F2720	128	6	sched_order_only	stlhint	high:std::list<cRZString>{callee}	dec/prmb_004F2720.cpp
+007D0500	128	2	sched_order_only	stlhint	high:std::string{callee}	dec/gm1173_007D0500.cpp
+00829F70	128	2	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee}	dec/gm1362_00829F70c.cpp
+006BB830	130	4	sched_order+reg	stlhint	low:std::vector<cGarbageHeap>{mac}	dec/gm1207_006BB830.cpp
+005BCBF0	131	2	sched_order+reg			dec/gm1343_005BCBF0.cpp
+00808CE0	131	2	sched_order+reg			dec/gm1158_00808CE0.cpp
+0060A820	132	4	sched_order_only			dec/gm195_0060A820.cpp
+00812300	132	4	sched_order_only	jumptarget		dec/prmb_00812300.cpp
+006841B0	133	2	sched_order_only			dec/gm1230_006841B0.cpp
+006E4270	133	2	sched_order_only	jumptarget		dec/bf_006E4270.cpp
+00695610	134	6	sched_order_only			dec/gm417_00695610.cpp
+007566C0	135	2	sched_order_only			dec/gm1157_007566C0.cpp
+004138E0	139	4	sched_order_only			dec/w27_fin_nm.cpp
+00459050	139	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1519_00459050.cpp
+004590E0	139	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1519_004590E0.cpp
+00620CF0	139	4	sched_order+reg	stlhint	low:std::map<unsigned long,cSC4NetworkPrevie	dec/gm1337_00620CF0.cpp
+0049CD90	141	2	sched_order_only			dec/prmb_0049CD90.cpp
+005EC7C0	143	6	sched_order_only			dec/gm342_005EC7C0.cpp
+0069E670	144	2	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee}	dec/gm1291_0069E670.cpp
+004599E0	146	4	sched_order_only			dec/gm1148_00459F30.cpp
+006DC7D0	146	4	sched_order+reg	jumptarget		dec/gm1328_006DC7D0.cpp
+006ED120	147	6	sched_order_only	jumptarget,stlhint	low:std::list<cISC4Occupant*,cGZAllocatorSer	dec/gm158_006ED120.cpp
+007639D0	148	4	sched_order+reg	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm383_007639D0.cpp
+00764150	148	4	sched_order+reg	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm383_00764150.cpp
+005FDFD0	149	2	sched_order_only	stlhint	low:std::vector<cSC4SubBudgetWindow::SliderI	dec/gm1521_005FDFD0.cpp
+006AD720	150	2	sched_order_only			dec/gm1265_006AD720.cpp
+006E0CB0	150	2	sched_order_only			dec/gm1265_006E0CB0.cpp
+004E69D0	151	2	sched_order_only	stlhint	med:std::list<tAmbienceLoop>{mac}	dec/gm1518_004E69D0.cpp
+00598430	151	4	sched_order+reg	stlhint	high:std::vector<unsigned long>{data}	dec/bf_00598430.cpp
+004B84B0	152	6	sched_order_only	jumptarget		dec/gm1576_004B84B0.cpp
+006D7690	155	2	sched_order_only	stlhint	high:std::vector<unsigned int>{callee}	dec/gm1154_006D7690.cpp
+00765800	155	4	sched_order+reg	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm383_00765800.cpp
+00415960	156	4	sched_order_only			dec/w27_hq_nm.cpp
+005F8B10	156	4	sched_order+reg			dec/gm1526_005F8B10.cpp
+007FF190	156	4	sched_order_only			dec/prmb_007FF190.cpp
+004BC190	158	4	sched_order_only			dec/prmb_004BC190.cpp
+0086D610	158	4	sched_order+reg			dec/gm1207_0086D610.cpp
+004BC310	160	2	sched_order_only	stlhint	med:std::vector<SC4Point<int>>{mac}	dec/gm1274_004BC310.cpp
+005F1C50	162	2	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1240_005F1C50.cpp
+00691050	162	2	sched_order_only	jumptarget,stlhint	med:std::vector<unsigned long>{mac}	dec/gm1153_00691050.cpp
+0051C090	164	2	sched_order_only	stlhint	high:std::list<int>{callee} | std::vector<std	dec/prmo_0051C090_82bde877.cpp
+007010E0	164	6	block_layout	jumptarget		dec/gm1580_007010E0.cpp
+0076CCC0	164	6	sched_order_only	stlhint	high:std::string{callee}	dec/if_0076CCC0_0.cpp
+005A8ED0	166	2	sched_order_only			dec/prmb_005A8ED0.cpp
+006339B0	167	6	sched_order_only	stlhint	high:std::hash_map<unsigned long,void*>{self}	dec/co_006339B0_1.cpp
+00668480	168	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1152_00668480.cpp
+007B4090	168	2	sched_order_only	stlhint	med:std::vector<cRZAutoRefCount<cIGZBuffer>>	dec/gm1296_007B4090.cpp
+007C0120	170	2	sched_order_only			dec/gm1152_007C0120.cpp
+0060D9A0	171	2	sched_order_only	stlhint	high:std::hash_set<int>{callee}	dec/bf_0060D9A0.cpp
+00477270	172	2	sched_order_only			dec/co_00477270_3.cpp
+005E2FC0	172	4	sched_order+reg			dec/gm1681_005E2FC0.cpp
+0041E270	173	4	sched_order_only	stlhint	med:std::string{callee,fake-names}	dec/if_0041E270_0.cpp
+00439E50	173	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1296_00439E50.cpp
+0047D790	174	4	sched_order_only	stlhint	high:std::vector<unsigned long>{callee}	dec/gm1593_0047D790.cpp
+00532190	174	2	sched_order_only			dec/gm1551_00532190.cpp
+006BF0D0	174	2	branch_polarity_layout	jumptarget		dec/gm1152_006BF0D0.cpp
+0079AE90	174	2	sched_order_only	jumptarget		dec/gm1578_0079AE90.cpp
+005BCDD0	175	2	sched_order+reg			dec/gm1161_005BCDD0.cpp
+004D9970	177	2	sched_order_only			dec/gm1152_004D9970.cpp
+004FD640	178	2	sched_order_only			dec/co_004FD640_1.cpp
+00576580	178	2	sched_order_only			dec/gm1516_00576580.cpp
+0065E9E0	179	4	sched_order+reg	stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_0065E9E0.cpp
+005F9800	181	3	block_layout	lines-1		dec/gm1135_005F9800.cpp
+005FF510	181	4	sched_order_only	stlhint	med:std::vector<unsigned long>{mac}	dec/bf_005FF510.cpp
+005FFC00	181	4	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_005FFC00.cpp
+004DCD90	182	2	sched_order_only	jumptarget,stlhint	high:std::map<ZKey_004DD400,unsigned int>{sel	dec/gm1196_004DCD90.cpp
+005FFB40	187	4	sched_order_only	stlhint	high:std::vector<f155E0>{callee,fake-names} |	dec/prmb_005FFB40.cpp
+00621380	188	6	sched_order+reg	regdriven		dec/gm1206_00621380.cpp
+005EE6D0	189	4	sched_order_only			dec/prmb_005EE6D0.cpp
+0060FA90	190	2	sched_order_only	stlhint	high:std::vector<bool>{callee,mac} | std::vec	dec/gm1230_0060FA90.cpp
+006C3D50	190	2	sched_order_only			dec/gm1146_006C3D50.cpp
+0046B830	192	2	sched_order_only			dec/gm1110_0046B830.cpp
+005BCD00	194	4	sched_order+reg			dec/gm1178_005BCD00.cpp
+0079A510	196	6	sched_order_only	jumptarget		dec/prmb_0079A510.cpp
+0048A7E0	197	2	sched_order+reg	stlhint	high:std::hash_set<int>{callee} | std::hash_m	dec/bf_0048A7E0.cpp
+007E4180	197	4	sched_order+reg	jumptarget,stlhint	high:std::vector<Pair>{callee}	dec/prmb_007E4180.cpp
+004F8F00	198	4	sched_order_only			dec/prmb_004F8F00.cpp
+00799F50	198	4	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1225_00799F50.cpp
+0076A9D0	199	0	branch_target_only	jumptarget		dec/gm1353_0076A9D0.cpp
+005C5EC0	201	2	branch_polarity_layout	jumptarget,stlhint	med:std::set<B28_004DE6E0>{callee,fake-names	dec/gm1238_005C5EC0.cpp
+0051EE10	203	2	sched_order_only	stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/gm1646_0051EE10.cpp
+0042DF50	204	2	sched_order_only			dec/gm1151_0042DF50.cpp
+004D9AC0	204	4	sched_order_only			dec/gm224_004D9AC0.cpp
+0066EB30	205	2	sched_order_only	stlhint	high:std::map<unsigned int,int>{callee} | std	dec/gm1151_0066EB30.cpp
+004F64F0	208	2	sched_order_only	stlhint	med:std::list<cSC4AudioScapeManager::tLayer*	dec/gm1664_004F64F0.cpp
+007519A0	208	4	sched_order_only	stlhint	med:std::hash_set<E6CC_006CCEF0*,H6CC_006CCE	dec/gm1300_007519A0.cpp
+00668FF0	212	2	sched_order+reg	stlhint	med:std::map<unsigned long,S668>{callee,fake	dec/gm1675_00668FF0.cpp
+00582F00	213	4	sched_order_only			dec/gm1666_00582F00.cpp
+00545280	214	2	sched_order+reg	stlhint	low:std::vector<tAutomataState*>{mac}	dec/gm1145_00545280.cpp
+007FD2F0	216	2	sched_order_only			dec/prmb_007FD2F0.cpp
+0081D7F0	217	2	sched_order_only			dec/gm1147_0081D7F0.cpp
+004F1E50	218	4	sched_order+reg			dec/gm174_004F1E50.cpp
+00532D80	218	2	sched_order_only			dec/gm1164_00532D80.cpp
+004F0B40	222	4	sched_order+reg	jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1265_004F0B40.cpp
+0041D710	223	6	sched_order+reg	regdriven		dec/gm860_0041D710.cpp
+0073AC90	225	6	sched_order_only	stlhint	low:std::vector<cSTEOverlayManager::cOverlay	dec/if_0073AC90_0.cpp
+005BE920	226	4	sched_order_only	jumptarget		dec/prmb_005BE920.cpp
+005FC420	226	2	sched_order_only	stlhint	med:std::vector<long>{mac}	dec/gm1309_005FC420.cpp
+004A5030	227	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1645_004A5030.cpp
+007754B0	227	2	sched_order_only	stlhint	low:std::vector<cISC4MySimPool::tMySimTempla	dec/gm1570_007754B0.cpp
+0080D690	227	6	sched_order+reg	regdriven		dec/gm1343_0080D690.cpp
+00829C30	229	2	sched_order_only	stlhint	med:std::hash_set<E6CC_006CCEF0*,H6CC_006CCE	dec/co_00829C30_1.cpp
+004DAE80	230	2	sched_order_only	stlhint	med:std::set<cRZAutoRefCount<cISC4Lot>>{mac}	dec/gm1224_004DAE80.cpp
+007DD8C0	231	4	sched_order_only	stlhint	med:std::deque<G328e_007DD390>{callee,va-suf	dec/prmb_007DD8C0.cpp
+004F6050	233	2	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1655_004F6050.cpp
+005C4390	236	2	sched_order_only	jumptarget		dec/prmb_005C4390.cpp
+0086B520	237	2	sched_order_only			dec/ff1_0086B520.cpp
+005FF860	239	2	sched_order_only	stlhint	med:std::vector<cSCPropertyHolder::PropertyD	dec/bf_005FF860.cpp
+005FF950	239	2	sched_order_only	stlhint	low:std::vector<cSC4SubBudgetWindow::SliderI	dec/bf_005FF950.cpp
+0040AC10	241	4	sched_order+reg	jumptarget		dec/gm1239_0040AC10.cpp
+0045EF50	241	4	sched_order+reg			dec/gm855_0045EF50.cpp
+0045F280	241	4	sched_order+reg			dec/prmb_0045F280.cpp
+005207A0	249	2	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee}	dec/gm1322_005207A0.cpp
+004E0EE0	251	4	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1303_004E0EE0.cpp
+00778290	252	6	sched_order+reg	stlhint	high:std::string{callee}	dec/gm1047_00778290.cpp
+007A6AD0	255	6	sched_order+reg			dec/gm1267_007A6AD0.cpp
+004E4490	261	2	sched_order_only			dec/bf_004E4490.cpp
+004E6C10	265	2	sched_order+reg	stlhint	high:std::hash_set<int>{callee} | std::hash_s	dec/bf_004E6C10.cpp
+00440920	266	2	sched_order+reg	jumptarget		dec/prmb_00440920.cpp
+0081CA90	266	2	sched_order_only	stlhint	high:std::string{callee}	dec/bf_0081CA90.cpp
+004543B0	270	4	sched_order+reg			dec/gm1157_004543B0.cpp
+005808B0	274	4	sched_order+reg			dec/gm1216_005808B0.cpp
+007ABCD0	274	4	sched_order_only	jumptarget		dec/prmb_007ABCD0.cpp
+00575890	275	2	sched_order_only			dec/co_00575890_4.cpp
+004C8760	276	2	sched_order_only			dec/gm1644_004C8760.cpp
+00555B50	281	2	sched_order_only	stlhint	low:std::vector<unsigned long>{mac} | std::v	dec/gm1145_00555B50.cpp
+00593BE0	282	2	sched_order_only	stlhint	low:std::vector<cSC4RenderProperty<float>>{m	dec/gm1146_00593BE0.cpp
+004F0C20	283	4	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1392_004F0C20.cpp
+004EC2B0	284	2	sched_order+reg			dec/gm1102_004EC2B0.cpp
+0048C300	285	2	sched_order_only	stlhint	med:std::vector<unsigned long>{mac}	dec/gm1230_0048C300.cpp
+0057FCE0	288	2	sched_order_only			dec/gm1352_0057FCE0.cpp
+00728000	288	2	sched_order_only	stlhint	low:std::vector<Wg299_00728000>{self,fake-na	dec/co_00728000_1.cpp
+006FAEC0	293	0	branch_target_only	jumptarget,stlhint	low:std::vector<unsigned long>{mac} | std::v	dec/gm1131_006FAEC0.cpp
+00649A00	296	2	sched_order_only			dec/gm1147_00649A00.cpp
+00696A50	298	6	sched_order+reg	stlhint	high:std::list<int>{callee}	dec/gm1392_00696A50.cpp
+004D9430	300	4	sched_order_only	stlhint	med:std::list<cSC4ViewInputControlTerrainScr	dec/co_004D9430_10.cpp
+005F2B30	305	4	sched_order_only	stlhint	med:std::find @004696C0	dec/gm1648_005F2B30.cpp
+004797A0	306	4	sched_order_only	stlhint	high:std::vector<bool>{callee,mac} | std::vec	dec/if_004797A0_1.cpp
+004959C0	313	2	sched_order_only			dec/co_004959C0_16.cpp
+0047DC20	318	6	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1183_0047DC20.cpp
+004BAF60	325	6	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1656_004BAF60.cpp
+004ED750	325	0	branch_target_only	jumptarget		dec/gm1353_004ED750.cpp
+007DA690	327	2	sched_order_only	stlhint	med:std::vector<cS3DColorARGB8>{mac}	dec/gm1663_007DA690.cpp
+00535820	333	4	sched_order_only			dec/gm1665_00535820.cpp
+005EFF60	333	6	sched_order+reg	jumptarget,stlhint	med:std::vector<float>{mac}	dec/co_005EFF60_1.cpp
+006460F0	333	6	sched_order_only			dec/gm1500_006460F0.cpp
+004AE200	336	2	sched_order_only	jumptarget		dec/gm1162_004AE200.cpp
+0070C540	339	0	branch_target_only	jumptarget,stlhint	high:std::vector<std::string>{callee}	dec/prmb_0070C540.cpp
+00483B20	342	4	sched_order+reg	stlhint	high:std::string{callee}	dec/gm1690_00483B20.cpp
+006A0440	342	4	sched_order_only	stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/gm1201_006A0440.cpp
+0086B610	344	2	sched_order_only			dec/ff1_0086B610.cpp
+00804400	353	2	sched_order_only			dec/gm1160_00804400.cpp
+00467530	355	2	sched_order_only			dec/co_00467530_18.cpp
+0073B8A0	359	6	sched_order+reg			dec/gm1652_0073B8A0.cpp
+00670300	366	4	sched_order_only	stlhint	high:std::string{callee}	dec/gm1133_00670300.cpp
+004A2A70	371	4	sched_order+reg	stlhint	low:std::hash_map<unsigned long,cGZPersistRe	dec/gm1566_004A2A70.cpp
+005EF5D0	371	4	sched_order_only	stlhint	med:std::vector<float>{mac}	dec/gm1132_005EF5D0.cpp
+005FB360	371	2	sched_order+reg			dec/gm1369_005FB360.cpp
+006FC860	376	6	sched_order+reg	stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/gm1185_006FC860.cpp
+00641D30	384	2	sched_order+reg	stlhint	med:std::vector<Node_647C_00647CC0*>{callee,	dec/gm1141_00641D30.cpp
+006CAE30	388	0	branch_target_only	jumptarget,stlhint	low:std::deque<cISC4BuildingOccupant*>{membe	dec/bf_006CAE30.cpp
+004B82F0	393	2	sched_order_only			dec/gm1641_004B82F0.cpp
+00486BA0	398	6	sched_order+reg	regdriven		dec/gm1167_00486BA0.cpp
+004CB340	406	2	sched_order_only			dec/co_004CB340_2.cpp
+004D5C90	406	2	sched_order+reg	stlhint	high:std::map<SC4GlyphAndFontInfo_004CB8B0,cS	dec/bf_004D5C90.cpp
+006A35E0	409	2	sched_order_only	stlhint	med:std::map<unsigned long,float>{mac} | std	dec/gm1665_006A35E0.cpp
+00434C40	421	2	sched_order_only	stlhint	med:std::deque<cSC4MySimDispatch::cLocation>	dec/gm1568_00434C40.cpp
+0080FFC0	431	2	sched_order_only			dec/gm1316_0080FFC0.cpp
+004CAF80	435	2	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_004CAF80.cpp
+007CBE40	437	6	sched_order_only	jumptarget		dec/prmb_007CBE40.cpp
+0082A610	447	2	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/fs_0082A610_1.cpp
+0049D1C0	450	2	sched_order_only	stlhint	low:std::vector<unsigned short>{mac}	dec/co_0049D1C0_12.cpp
+0052FF60	452	2	sched_order_only	jumptarget		dec/gm1610_0052FF60.cpp
+005397C0	459	4	sched_order_only			dec/gm1652_005397C0.cpp
+006F70E0	477	2	sched_order+reg			dec/gm1393_006F70E0.cpp
+007E9DB0	487	6	sched_order+reg	stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1134_007E9DB0.cpp
+005CFE20	488	2	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1608_005CFE20.cpp
+0073AF80	494	2	sched_order_only			dec/gm1652_0073AF80.cpp
+00705750	497	4	sched_order+reg	stlhint	high:std::vector<std::vector<unsigned long>>{	dec/co_00705750_1.cpp
+0070B440	498	4	sched_order+reg	stlhint	high:std::map<unsigned int,int>{callee} | std	dec/bf_0070B440.cpp
+004CB140	501	4	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_004CB140.cpp
+00421880	515	2	sched_order_only	stlhint	high:std::string{callee}	dec/bf_00421880.cpp
+007CD810	521	4	sched_order_only			dec/gm1130_007CD810.cpp
+0063F1F0	527	6	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_0063F1F0.cpp
+00611300	559	2	sched_order+reg	stlhint	low:std::vector<unsigned long>{member,fake-n	dec/gm1137_00611300.cpp
+005F7810	565	4	sched_order_only			dec/prmb_005F7810.cpp
+00450100	577	6	sched_order_only	stlhint	high:std::string{callee}	dec/gm1095_00450100.cpp
+00718D20	609	6	sched_order+reg	jumptarget,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm944_00718D20.cpp
+0047C660	612	2	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1691_0047C660.cpp
+006374B0	613	2	sched_order_only	stlhint	low:std::hash_set<unsigned int>{mac}	dec/gm1639_006374B0.cpp
+006DC050	618	4	sched_order_only	stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/gm1643_006DC050.cpp
+004FC440	619	4	sched_order_only			dec/gm1572_004FC440.cpp
+007FD3D0	623	2	sched_order_only			dec/gm1577_007FD3D0.cpp
+00443180	641	2	sched_order_only	stlhint	med:std::map<K279_00716A70,V279_00716A70>{ca	dec/gm1639_00443180.cpp
+0051F010	648	2	sched_order_only	stlhint	high:std::vector<Pair>{callee} | std::vector<	dec/co_0051F010_13.cpp
+006E6DA0	657	6	sched_order_only	jumptarget,stlhint	low:std::list<cISC4Occupant*,cGZAllocatorSer	dec/gm1393_006E6DA0.cpp
+0050DD30	658	2	sched_order_only	jumptarget,stlhint	high:std::map<long,long>{callee}	dec/gm1139_0050DD30.cpp
+006F0110	670	2	sched_order_only	stlhint	med:std::list<cSC4PowerSimulator::PowerPlant	dec/gm1652_006F0110.cpp
+0043A730	761	2	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_0043A730.cpp
+0082A2F0	797	4	sched_order_only	stlhint	high:std::hash_map<unsigned long,int>{callee}	dec/prmb_0082A2F0.cpp
+007AF720	888	0	branch_target_only	jumptarget		dec/gm1646_007AF720.cpp
+007B7F90	916	4	sched_order_only	jumptarget,stlhint	high:std::string{callee}	dec/if_007B7F90_0.cpp
+006CB9A0	949	4	sched_order_only			dec/co_006CB9A0_1.cpp
+0076B110	998	4	sched_order_only			dec/gm1566_0076B110.cpp
+007CB530	1003	6	sched_order_only	jumptarget,stlhint	low:std::vector<cSC43DRender::ModelChangeQue	dec/bf_007CB530.cpp
+00684F10	1740	4	sched_order+reg	stlhint	high:std::string{callee}	dec/prmb_00684F10.cpp
+004C9520	2343	2	sched_order_only	stlhint	med:std::vector<cSC4ResponseCurve*>{mac} | s	dec/co_004C9520_5.cpp
+005C2910	28	8	sched_order+reg	stlhint,regdriven	high:std::string{self}	dec/gm365_005C2910.cpp
+0086C8A0	46	8	sched_order+reg	regdriven		dec/d28_0086AB60_nm.cpp
+0082BBF0	106	8	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm335_0082BBF0.cpp
+00811DA0	108	8	sched_order+reg	regdriven		dec/gm292_00811DA0.cpp
+00627080	116	10	sched_order_only	jumptarget		dec/prmb_00627080.cpp
+008656C0	120	8	sched_order_only			dec/prmb_008656C0.cpp
+00615730	123	8	sched_order_only			dec/prmb_00615730.cpp
+0078D720	125	10	sched_order+reg	regdriven		dec/gm1555_0078D720.cpp
+00642150	127	10	sched_order+reg	jumptarget,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm1085_00642150.cpp
+0049CF90	131	8	sched_order_only			dec/prmb_0049CF90.cpp
+004F1F90	133	10	block_layout	jumptarget		dec/gm145_004F1F90.cpp
+004BC870	138	12	sched_order+reg			dec/prmb_004BC870.cpp
+0060D820	143	8	sched_order_only	stlhint	high:std::hash_set<int>{callee}	dec/bf_0060D820.cpp
+00727E80	146	10	sched_order+reg	stlhint,regdriven	med:algorithm @00614430	dec/gm1069_00727E80.cpp
+00747720	154	8	sched_order+reg	stlhint	low:std::vector<cSTESurfaceWater::tWaterInfo	dec/gm193_00747720.cpp
+00612780	159	12	sched_order+reg	jumptarget,stlhint	low:std::list<cISC4Occupant*>{mac}	dec/gm1400_00612780.cpp
+006DFC70	170	10	sched_order+reg	jumptarget		dec/prmb_006DFC70.cpp
+00742000	172	12	block_layout	jumptarget		dec/gm231_00742000.cpp
+005A2400	179	10	sched_order+reg	stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/prmb_005A2400.cpp
+005E6020	184	10	sched_order_only			dec/prmb_005E6020.cpp
+00583CE0	185	10	sched_order_only			dec/prmb_00583CE0.cpp
+0058E3E0	186	8	sched_order_only			dec/prmb_0058E3E0.cpp
+007012A0	186	8	sched_order+reg	stlhint	low:std::vector<cPortGrowthRule>{mac}	dec/gm1298_007012A0.cpp
+00618440	191	8	sched_order_only	stlhint	med:std::hash_set<unsigned long,H616>{callee	dec/gm988_00618440.cpp
+00618500	191	8	sched_order_only	stlhint	med:std::hash_set<unsigned long,H616>{callee	dec/gm988_00618500.cpp
+0080F0E0	194	12	sched_order+reg	jumptarget		dec/prmb_0080F0E0.cpp
+006AE170	200	8	sched_order+reg	jumptarget,regdriven		dec/bf_006AE170.cpp
+00583C10	201	8	sched_order+reg	regdriven		dec/gm1660_00583C10.cpp
+007BE5D0	204	8	sched_order+reg			dec/gm1210_007BE5D0.cpp
+004C8F20	206	8	sched_order+reg	regdriven		dec/prmb_004C8F20.cpp
+005DB3C0	208	10	sched_order+reg	jumptarget,stlhint,regdriven	low:std::list<cISC4Occupant*,cGZAllocatorSer	dec/gm170_005DB3C0.cpp
+006CFF30	209	12	sched_order+reg	jumptarget,regdriven		dec/bf_006CFF30.cpp
+006D0100	209	12	sched_order+reg	jumptarget,regdriven		dec/bf_006D0100.cpp
+006D0760	209	12	sched_order+reg	jumptarget,regdriven		dec/bf_006D0760.cpp
+00726B10	212	16	sched_order+reg	regdriven		dec/gm1313_00726B10.cpp
+00718C40	214	14	sched_order+reg	jumptarget,stlhint	med:std::vector<f155E0>{callee,fake-names}	dec/gm124_00718C40.cpp
+0040A5D0	217	12	sched_order+reg	jumptarget,regdriven		dec/prmb_0040A5D0.cpp
+0040A6B0	221	12	sched_order+reg	jumptarget,regdriven		dec/prmb_0040A6B0.cpp
+00608D20	221	12	sched_order_only	stlhint	med:std::vector<cSC4NetworkModelInfo>{member	dec/gm168_00608D20.cpp
+006F64F0	222	22	sched_order+reg	stlhint	low:std::list<cISC4Occupant*>{mac} | std::li	dec/prmb_006F64F0.cpp
+00470BC0	224	8	sched_order_only			dec/gm1669_00470BC0.cpp
+006D0010	226	18	sched_order+reg	jumptarget,regdriven		dec/gm907_006D0010.cpp
+006D0840	226	18	sched_order+reg	jumptarget,regdriven		dec/gm908_006D0840.cpp
+005A20C0	227	10	sched_order+reg	stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/gm1664_005A20C0.cpp
+006B0DA0	232	28	block_layout	jumptarget		dec/gm1064_006B0DA0.cpp
+00565480	234	10	sched_order_only	stlhint	med:std::list<cIGZMessageTarget2*>{mac}	dec/gm1301_00565480.cpp
+00536560	235	8	sched_order_only			dec/co_00536560_3.cpp
+006358C0	235	8	sched_order_only	jumptarget,stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm1602_006358C0.cpp
+004B0840	238	8	sched_order+reg	jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1658_004B0840.cpp
+004E1AB0	241	16	sched_order+reg	jumptarget,stlhint	low:std::vector<unsigned char>{mac}	dec/gm1400_004E1AB0.cpp
+00714460	242	14	sched_order+reg	jumptarget,stlhint,regdriven	high:std::hash_set<int>{callee}	dec/bf_00714460.cpp
+005F8300	244	8	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1283_005F8300.cpp
+00583B10	245	12	block_layout	jumptarget		dec/gm1373_00583B10.cpp
+005D74D0	251	14	sched_order+reg	jumptarget		dec/prmb_005D74D0.cpp
+0055BCF0	257	18	sched_order+reg	regdriven		dec/gm1557_0055BCF0.cpp
+006B1880	259	20	sched_order_only			dec/gm1463_006B1880.cpp
+00509290	264	10	sched_order_only			dec/gm1004_00509290.cpp
+0069FD70	274	16	sched_order+reg	stlhint,regdriven	low:std::vector<std::vector<unsigned char>>{	dec/gm1447_0069FD70.cpp
+00472790	278	10	sched_order+reg	jumptarget,stlhint	med:std::vector<FirePoint>{mac} | std::vecto	dec/prmb_00472790.cpp
+006F6FC0	280	12	sched_order+reg	regdriven		dec/gm1668_006F6FC0.cpp
+005336C0	281	10	block_layout	jumptarget		dec/gm1664_005336C0.cpp
+007D3C60	285	12	sched_order_only			dec/gm1668_007D3C60.cpp
+00585B00	286	8	sched_order+reg			dec/prmb_00585B00.cpp
+00760EE0	292	8	sched_order_only	jumptarget,stlhint	med:std::vector<sVF_V3F_C4UB_T2F>{mac} | std	dec/gm1657_00760EE0.cpp
+0050C1D0	294	16	sched_order+reg	jumptarget,stlhint,regdriven	high:std::vector<unsigned int>{callee,mac} | 	dec/if_0050C1D0_0.cpp
+007EA5B0	298	12	sched_order+reg	jumptarget,stlhint,regdriven	high:std::hash_set<int>{callee} | std::hash_m	dec/bf_007EA5B0.cpp
+00483C80	308	8	sched_order+reg	stlhint	high:std::string{callee}	dec/gm1442_00483C80.cpp
+0059CA70	308	8	sched_order+reg	stlhint,regdriven	high:std::vector<float>{callee,mac} | std::ve	dec/prmb_0059CA70.cpp
+00687AE0	309	8	sched_order+reg			dec/gm1657_00687AE0.cpp
+0062A480	311	10	sched_order_only	stlhint	high:std::hash_set<unsigned short>{callee} | 	dec/gm1487_0062A480.cpp
+00806480	313	30	sched_order+reg	framesz+4,jumptarget,stlhint,regdriven	high:std::string{callee}	dec/gm1440_00806480.cpp
+00517880	317	20	sched_order+reg	jumptarget,stlhint,regdriven	high:std::hash_set<int>{callee}	dec/bf_00517880.cpp
+007A54D0	319	8	sched_order+reg	jumptarget,stlhint	med:hashtable bucket sizing @0079FA90	dec/gm1657_007A54D0.cpp
+004085D0	322	12	sched_order_only	stlhint	med:std::vector<std::pair<const char*,cADVSt	dec/gm1362_004085D0.cpp
+0043B710	323	14	sched_order+reg	jumptarget,stlhint	med:std::vector<cISC4MySimPool::tMySimTempla	dec/prmb_0043B710.cpp
+00704450	323	14	sched_order+reg	stlhint	high:std::vector<sStrV>{callee} | std::vector	dec/gm931_00704450.cpp
+00475950	326	10	sched_order_only	jumptarget		dec/gm1189_00475950.cpp
+007B2620	327	32	sched_order+reg	jumptarget,stlhint,regdriven	low:std::vector<cSC4TiledScrollingCanvas::cT	dec/gm1370_007B2620.cpp
+006BA470	332	10	sched_order+reg	regdriven		dec/prmb_006BA470.cpp
+004F2910	340	12	sched_order+reg	stlhint	low:std::vector<cSC4AudioPreferencesWinProc:	dec/gm801_004F2910.cpp
+0082E740	342	10	sched_order+reg	stlhint,regdriven	high:std::vector<unsigned int>{callee} | std:	dec/gm1503_0082E740.cpp
+005D5FC0	344	8	sched_order+reg			dec/prmb_005D5FC0.cpp
+005A24C0	346	16	sched_order+reg	stlhint	high:std::string{callee} | std::vector<unsign	dec/bf_005A24C0.cpp
+00596810	350	30	sched_order+reg	jumptarget,stlhint,regdriven	low:std::vector<cRZString>{mac}	dec/prmb_00596810.cpp
+006FD510	353	18	sched_order+reg	stlhint,regdriven	med:std::list<cSC4ResidentialSimulator::tOrd	dec/co_006FD510_1.cpp
+00474780	356	24	sched_order+reg	stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/gm793_00474780.cpp
+00515290	363	12	sched_order+reg			dec/gm1535_00515290.cpp
+005A05F0	368	28	sched_order+reg	jumptarget,stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/gm1622_005A05F0.cpp
+006FD0F0	368	16	sched_order+reg	stlhint,regdriven	med:std::vector<cISC4SimGrid<unsigned char>*	dec/bf_006FD0F0.cpp
+0049F240	374	8	sched_order+reg	jumptarget,stlhint	high:std::list<int>{callee}	dec/gm1656_0049F240.cpp
+006553A0	378	18	sched_order+reg	stlhint	med:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/prmb_006553A0.cpp
+00648D10	380	26	sched_order+reg	regdriven		dec/gm393_00648D10.cpp
+00653A00	380	26	sched_order+reg	regdriven		dec/gm393_00653A00.cpp
+00530AF0	383	8	sched_order+reg	stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/gm1656_00530AF0.cpp
+00535BF0	399	20	sched_order_only			dec/prmb_00535BF0.cpp
+0074D5A0	400	16	sched_order+reg	jumptarget,stlhint	high:std::string{callee}	dec/asb_0074D5A0.cpp
+00558E00	402	18	sched_order+reg			dec/lf_00558E00_0.cpp
+00525130	403	16	sched_order+reg	regdriven		dec/prmb_00525130.cpp
+00470EC0	418	14	sched_order+reg			dec/gm1391_00470EC0.cpp
+006BF800	418	28	sched_order+reg	jumptarget		dec/gm1392_006BF800.cpp
+005A08E0	419	18	sched_order+reg	jumptarget,stlhint,regdriven	high:std::string{callee} | std::vector<unsign	dec/gm1371_005A08E0.cpp
+00607920	420	10	sched_order_only	stlhint	med:std::vector<cSC4NetworkConstructionCrew:	dec/prmb_00607920.cpp
+00583E40	426	16	sched_order_only			dec/gm1535_00583E40.cpp
+008216E0	431	34	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm888_008216E0.cpp
+006BB3B0	438	19	block_layout	lines-1,regdriven		dec/gm1683_006BB3B0.cpp
+007B1200	441	8	sched_order_only	jumptarget,stlhint	med:std::vector<cSC4RegionViewCity>{mac}	dec/gm1199_007B1200.cpp
+006F7380	451	24	sched_order+reg			dec/gm1457_006F7380.cpp
+006F7550	451	24	sched_order+reg			dec/gm791_006F7550.cpp
+006468B0	453	16	sched_order+reg	jumptarget,stlhint	med:std::vector<cSC4NetworkToolUI::BridgeEnt	dec/prmb_006468B0.cpp
+005BFF80	457	24	sched_order_only			dec/gm720_005BFF80.cpp
+00514340	468	16	sched_order_only			dec/prmb_00514340.cpp
+006F9BF0	469	10	sched_order+reg	jumptarget,stlhint	high:std::list<int>{callee}	dec/gm1681_006F9BF0.cpp
+0054E1A0	473	40	sched_order+reg	jumptarget,stlhint	low:std::deque<cSC4TrafficAutomaton::tLookah	dec/prmb_0054E1A0.cpp
+006B2760	474	8	sched_order+reg	stlhint	low:std::list<cISC4Occupant*,cGZAllocatorSer	dec/gm1172_006B2760.cpp
+0059E2F0	478	12	sched_order+reg	stlhint,regdriven	high:std::string{callee} | std::vector<float>	dec/bf_0059E2F0.cpp
+0054CF60	483	16	sched_order_only			dec/prmb_0054CF60.cpp
+005BD710	487	12	sched_order_only			dec/gm968_005BD710.cpp
+006CEE40	489	8	sched_order_only	jumptarget		dec/prmb_006CEE40.cpp
+0070AD20	510	12	sched_order+reg	jumptarget,stlhint	high:std::vector<unsigned int>{callee} | std:	dec/gm1150_0070AD20.cpp
+00583190	522	12	sched_order_only			dec/prmb_00583190.cpp
+00603300	534	8	sched_order+reg	stlhint,regdriven	high:std::string{callee}	dec/gm1150_00603300.cpp
+004937D0	545	12	sched_order+reg	jumptarget,stlhint,regdriven	high:std::vector<DeferredOccupantOperation_3B	dec/gm1150_004937D0.cpp
+00525800	589	12	sched_order_only			dec/gm1149_00525800.cpp
+0065AB50	604	8	block_layout	jumptarget		dec/mb_0065AB50_m.cpp
+004AB7F0	615	18	sched_order_only	stlhint	low:inlined deallocate (RZSTLFree)	dec/gm822_004AB7F0.cpp
+0041B570	631	40	sched_order+reg	stlhint,regdriven	high:std::vector<unsigned int>{callee} | std:	dec/gm926_0041B570.cpp
+00535970	636	10	sched_order_only			dec/gm1149_00535970.cpp
+007EFBD0	648	54	block_layout	jumptarget		dec/gm1477_007EFBD0.cpp
+007D9DF0	682	18	block_layout	jumptarget,stlhint	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/gm1392_007D9DF0.cpp
+007778D0	703	26	sched_order+reg	jumptarget,stlhint	high:std::vector<cRZString>{callee,mac,member	dec/prmb_007778D0.cpp
+00433A60	728	8	sched_order_only	stlhint	high:std::string{callee} | std::deque<sInst>{	dec/prmb_00433A60.cpp
+00694650	767	10	sched_order_only	stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/gm1650_00694650.cpp
+00455AE0	818	68	sched_order+reg	stlhint,regdriven	high:std::string{callee}	dec/prmb_00455AE0.cpp
+006269C0	867	8	sched_order_only	jumptarget,stlhint	low:std::vector<cSC4NetworkBridgeTypeInfo>{m	dec/gm1148_006269C0.cpp
+00409300	871	12	sched_order+reg	stlhint	high:std::string{callee} | std::vector<cSLBuf	dec/gm1649_00409300.cpp
+006EDDA0	872	30	sched_order+reg	jumptarget,stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_006EDDA0_0.cpp
+0043EC30	938	20	sched_order+reg	framesz+12,stlhint,regdriven	high:std::string{callee}	dec/prmb_0043EC30.cpp
+005E3D80	942	12	sched_order_only	stlhint	low:std::vector<std::vector<unsigned char>>{	dec/gm1648_005E3D80.cpp
+004E7290	945	24	sched_order_only	stlhint	high:std::deque<cGZPersistResourceKey>{callee	dec/gm1406_004E7290.cpp
+005E4130	961	12	sched_order_only	stlhint	low:std::vector<std::vector<signed_char>>{ma	dec/gm1648_005E4130.cpp
+00504590	1002	12	sched_order+reg	jumptarget		dec/mb_00504590_m.cpp
+007D5F10	1034	20	sched_order_only	stlhint	high:std::vector<Wg_007D5C20>{callee,fake-nam	dec/gm957_007D5F10.cpp
+00459F30	1064	8	sched_order_only	stlhint	med:std::list<cSC4City::RetainedRecordData>{	dec/gm1148_00459F30.cpp
+004E5920	1070	34	sched_order+reg	regdriven		dec/gm682_004E5920.cpp
+00554EA0	1083	32	sched_order+reg	jumptarget,stlhint	high:std::deque<SwitchSeg_00434E30>{callee,va	dec/if_00554EA0_0.cpp
+00795A00	1094	94	sched_order+reg	stlhint,regdriven	high:std::string{callee}	dec/gm1430_00795A00.cpp
+007DB840	1188	16	sched_order_only	stlhint	low:std::vector<float>{mac}	dec/if_007DB840_2.cpp
+0059EEC0	1253	40	sched_order_only	stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_0059EEC0.cpp
+00672670	1630	8	sched_order+reg	jumptarget,stlhint	high:std::string{callee} | std::map<RegKey_8F	dec/gm1125_00672670.cpp
+006CA160	1854	82	sched_order_only	stlhint	high:std::map<int,cSC4ZoneDeveloper_0072F850:	dec/gm609_006CA160.cpp
+0072FF80	1854	82	sched_order_only	stlhint	high:std::map<int,cSC4ZoneDeveloper_0072F850:	dec/gm610_0072FF80.cpp
+0044ACD0	1971	90	sched_order+reg	stlhint	high:std::string{callee}	dec/prmb_0044ACD0.cpp
+006D38F0	2486	72	sched_order+reg	framesz-24,jumptarget,stlhint	high:std::list<cRZAutoRefCount<cISC4RegionalC	dec/prmb_006D38F0.cpp
+0041E4B0	3612	29	sched_order_only	stlhint	high:std::string{callee}	dec/gm1380_0041E4B0.cpp

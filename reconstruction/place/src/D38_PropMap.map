@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cPropMapKeyed3B/D38_PropMap.cpp placed at their original addresses (tools/check.py)
+S ??_7cPropMapKeyed3B@@6BcIKeyed2D5@@@ .rdata$00AD28E4
+S ??_7cPropMapKeyed3B@@6BcPropMapImplD5@@@ .rdata$00AD2920
+R ??_7cIKeyed2D5@@6B@

@@ -1,0 +1,36 @@
+006C66F0	0	IMPROVED	98	73	block_temp,swap,flip_cmp,swap,flip_cmp,swap,swap,flip_cmp,swap,flip_cmp,swap	offset:12,other:11,regcopy:1
+007B4A60	0	IMPROVED	60	56	vslot,local_copy	other:4,stack:2,regcopy:1,call:1
+0074AB60	0	SAME	96	96		other:12,stack:11,branch:5,offset:5,const:3
+005F2B30	0	IMPROVED	69	10	local_copy,local_copy	stack:3,branch:2,regcopy:1,other:1
+007D39C0	0	SAME	62	62		offset:26,other:7,const:2,regcopy:1
+0079ED90	0	IMPROVED	121	111	swap,swap,invert_if,loop_form,switch,inline_local_n,switch,swap,invert_if,swap,swap,invert_if,switch,swap,swap,switch,sink_invariant,swap,swap,scope,inline_local_n,swap,switch,swap,swap,switch,swap	branch:9,other:7,regcopy:4,stack:3
+00621DF0	0	IMPROVED	61	50	decl_form,local_size,swap,member_reread2,inline_temp,swap,local_copy	const:3,stack:2,other:2
+00632580	0	IMPROVED	154	152	flip_cmp,swap,param_slot_block,flip_cmp,param_slot_block,ret_type,flip_cmp,flip_cmp,local_copy,flip_cmp,flip_cmp,split_var,flip_cmp,flip_cmp,flip_cmp,flip_cmp,swap	branch:19,other:13,stack:6,const:4,regcopy:3,offset:3
+00531D90	0	SAME	125	125		other:12,const:3,regcopy:2,branch:2
+00475330	0	IMPROVED	158	134	db_size,db_size,db_size,vptr_first,invert_if,local_size,vptr_first,invert_if,db_size,invert_if,invert_if,local_size,db_size,ptr_store,vptr_first,invert_if,swap,local_size,pad,ptr_store,db_size,block_temp,vptr_first,db_size,swap,db_size,invert_if,pad,invert_if,db_size,invert_if,swap,invert_if,db_size,local_size,invert_if,db_size,db_size,invert_if,local_size,db_size,local_size,local_size,cond_form,db_size,invert_if,db_size,db_size,invert_if,pad,db_size,db_size,invert_if,local_size,db_size,local_size,local_size,pad,invert_if,db_size,invert_if,db_size,scope,db_size,local_copy,db_size,swap,hoist,invert_if,split_cond,vptr_first	stack:16,other:7,const:7,pushpop:1,call:1,regcopy:1,branch:1
+0067F0D0	0	SAME	3	3		const:1,pushpop:1,other:1
+00496830	0	IMPROVED	24	13	param_slot_block	other:10,call:2
+00430800	0	IMPROVED	117	114	inline_temp,inline_temp	stack:6,other:2,branch:2,const:1
+007543C0	0	SAME	109	109		other:5,stack:3,branch:2,regcopy:1
+006A1DE0	0	IMPROVED	157	51	inline_local_n,block_temp,inline_local_n,local_size,float_cmp,local_copy,arg_temp,local_size,inline_local_n,swap,local_copy,inline_temp	stack:9,other:6,branch:4,regcopy:3,float:1
+007C7830	0	SAME	293	293		stack:29,other:28,offset:13,branch:12,const:9,regcopy:7,call:4,pushpop:3
+006D1FC0	0	IMPROVED	42	36	ret_join,ret_join,swap	other:18,branch:8,stack:6,pushpop:2,regcopy:2
+0068FA60	0	IMPROVED	90	47	u64_merge,vslot,swap,scope,undead,ret_join,local_copy,local_copy,vslot	branch:7,other:3,stack:1,const:1
+007BBD70	0	IMPROVED	217	209	swap,callconv,ret_type,swap,local_copy,param_slot,scope,flip_cmp,undead,flip_cmp,swap,swap	offset:16,branch:11,stack:11,other:9,pushpop:6,call:5,regcopy:1
+00673BB0	0	IMPROVED	76	59	arg_temp,split_var,volatile,swap,local_copy,volatile	pushpop:2,regcopy:1,other:1,stack:1,const:1
+0072E520	0	IMPROVED	62	44	decl_form,local_size,decl_form,local_size,field_type,local_size,local_size	stack:7,regcopy:3,branch:3,const:2,other:1
+007B4A60	1	SAME	56	56		other:4,stack:4,regcopy:1,call:1
+006C66F0	1	SAME	73	73		other:12,offset:10,pushpop:3,regcopy:2,call:2,const:1,stack:1
+0079ED90	1	IMPROVED	100	92	swap,swap,swap,swap,param_slot_block,swap,inline_temp,swap	other:14,stack:4,regcopy:2,branch:2
+005F2B30	1	IMPROVED	10	4	swap,swap,swap,inline_local_n	order:1
+00621DF0	1	SAME	50	50		stack:5,branch:4,const:4,other:1
+00632580	1	SAME	152	152		branch:21,other:14,stack:6,regcopy:3,const:3,offset:3
+00475330	1	SAME	134	134		stack:14,const:7,other:6,branch:2,pushpop:1,call:1,regcopy:1
+00496830	1	SAME	13	13		other:9,call:2
+00430800	1	IMPROVED	114	97	inline_temp,wrap,local_copy,swap,swap	stack:4,branch:2,other:1,const:1
+006A1DE0	1	IMPROVED	51	47	swap,param_slot_block,arg_temp,wrap,local_copy,swap,inline_local_n	other:2,regcopy:1
+0068FA60	1	IMPROVED	47	46	ret_join,local_copy,inline_temp,swap	pushpop:9,branch:6,other:5,const:2,stack:1
+006D1FC0	1	SAME	36	36		other:15,branch:8,stack:7,pushpop:2
+007BBD70	1	SAME	209	209		offset:16,other:11,stack:11,branch:9,pushpop:8,call:5,regcopy:1
+00673BB0	1	SAME	59	59		stack:4,pushpop:2,regcopy:1,other:1,const:1
+0072E520	1	SAME	44	44		stack:7,regcopy:3,branch:3,const:2,other:1

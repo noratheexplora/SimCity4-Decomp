@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cGZWin32COMDirector/COMDirector041740BA.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F814
+S ??_7cCOMDirector041740BA@@6BcIGZFrameworkHooks@@@ .rdata$00AE45FC
+S ??_7cCOMDirector041740BA@@6BcIGZCOMDllDirector@@@ .rdata$00AE4628
+S ?sDirector@?1??GetCOMDirector041740BA@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector041740BA@@A .bss$00BAC0E8
+S ?$S1@?1??GetCOMDirector041740BA@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00BAC134
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirector041740BA@@UAEPAXI@Z

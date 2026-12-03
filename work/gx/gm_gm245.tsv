@@ -1,0 +1,22 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+005A8D40	80	dec/gx_005A77F0_nm.c	15	0.211			F0011	src/game/cSC4EffectsManager/GM209_0058FF20_M.cpp
+00641EB0	79	dec/gx_00641680_nm.c	25	0.373			F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+005AAC40	77	dec/d27_5A9D00_nm.cpp	29	0.397			F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+0058AFF0	85	dec/gx_0058A930_nm.c	35	0.455			F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+005ABC80	85	dec/d27_5ABC80_nm.cpp	35	0.455			F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+005BE110	85	dec/gx_005BD0F0_nm.c	35	0.455			F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+0042FE10	77	dec/gm115_0042FE10.cpp	24	0.333	std::vector<cSLBuffer,std::allocator<cSLBuffer>>::push_back	007f0ac6	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+006BBB10	77	dec/gm119_006BBB10.cpp	24	0.333	std::vector<cGarbageHeap,std::allocator<cGarbageHeap>>::clear	0062096c	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+004863F0	78	dec/gm118_004863F0.cpp	24	0.333	std::vector<cRZString,std::allocator<cRZString>>::clear	005efae8	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+007B0BB0	79	dec/gm89_007B0BB0.cpp	24	0.353	std::vector<cSC4RegionViewCity,std::allocator<cSC4RegionViewCity>>::clear	006a84d6	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+00805FF0	76	dec/gm116_00805FF0.cpp	24	0.353	__gnu_cxx::operator-	osc	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+0058AEA0	84	dec/gx_0058A930_nm.c	12	0.158			F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+005DB690	84	dec/gx_005D9E70_nm.c	12	0.158			F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+00650250	84	dec/gx_0064F610_nm.c	12	0.158			F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+005E7A90	80	dec/gx_005E7A90_nm.c	20	0.270			F0011	src/game/cSC4MySim/GM107_004297E0_M.cpp
+007B3D30	80	dec/gx_007AFAA0_nm.c	20	0.270			F0011	src/game/cSC4MySim/GM107_004297E0_M.cpp
+0064CF40	84	dec/gx_0064A870_nm.c	12	0.158	cRZAutoRefCount<cIS3DModelInstance>::operator=	osc	F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+00650360	84	dec/gx_0064F610_nm.c	12	0.158	std::vector<std::vector<cSC4PowerLineOccupant::tLineInfo,std::allocator<cSC4PowerLineOccupant::tLineInfo>>,std::allocator<std::vector<cSC4PowerLineOccupant::tLineInfo,std::allocator<cSC4PowerLineOccupant::tLineInfo>>>>::clear	006d26f6	F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+00527180	80	dec/d26_005254D0_nm.cpp	20	0.270	std::vector<cRZAutoRefCount<cISC4GlyphTextureInfo>,std::allocator<cRZAutoRefCount<cISC4GlyphTextureInfo>>>::clear	00806370	F0011	src/game/cSC4MySim/GM107_004297E0_M.cpp
+004A0350	84	dec/d26_0049E1B0_nm.cpp	12	0.158	std::vector<std::vector<cS3DTextureBinding*,std::allocator<cS3DTextureBinding*>>,std::allocator<std::vector<cS3DTextureBinding*,std::allocator<cS3DTextureBinding*>>>>::clear	00669794	F0011	src/game/_unsorted/GM184_004B37B0_M.cpp
+00491A80	80	dec/gm83_00491A80.cpp	16	0.211	std::vector<cSC4ModelMaker::DeferredOccupantOperation,std::allocator<cSC4ModelMaker::DeferredOccupantOperation>>::clear	006d820c	F0011	src/game/cSC4MySim/GM107_004297E0_M.cpp

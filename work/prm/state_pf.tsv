@@ -1,0 +1,48 @@
+004F1F90	0	UNPLACED	0	0		order:1
+00557A20	0	UNPLACED	0	0		order:1
+00568FD0	0	MATCH	0	0		order:1
+00545F20	0	SAME	1002	1002		float:1
+004FD600	0	SAME	4004	4004		other:4
+004E5920	0	IMPROVED	497064	354035	swap,swap,swap,swap,swap,swap,swap,invert_if,split_cond,neg_else,flip_cmp,swap,swap,swap,swap,flit,swap,swap,dup_tail,swap	stack:38,pushpop:31,other:19,offset:16,branch:15,regcopy:12,float:5,call:5,const:2
+0061D540	0	UNPLACED	0	0		order:1
+00583B10	0	SAME	26	26		order:1
+006553A0	0	IMPROVED	84012	82012	swap,swap,swap	branch:8,other:6,regcopy:5,offset:5,stack:1,const:1
+00663670	0	IMPROVED	58004	42004	arg_temp,inplace_update,swap	other:6,stack:2,pushpop:1,regcopy:1,offset:1,call:1
+00692210	0	IMPROVED	62004	61004	neg_else,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,swap,split_var,scope	offset:9,stack:6,other:5,call:3,pushpop:2,const:1
+007A6E60	0	MATCH	6000	0	commute2,swap,swap,type_local	order:1
+0070C540	0	IMPROVED	83014	67016	flip_cmp,guard,param_type,neg_else,flip_cmp,swap,neg_else,ret_type,param_type,swap,local_copy,inplace_update,swap,flip_cmp,swap	stack:12,branch:6,pushpop:4,other:4,offset:2,const:2,regcopy:1
+00823EFA	0	DIFF	0	0		order:1
+00823F0C	0	DIFF	0	0		order:1
+00823F24	0	DIFF	0	0		order:1
+00744030	0	SAME	2000	2000		order:1
+0076D370	0	IMPROVED	29002	25001	swap,swap,scope,inline_local_n,swap	stack:5,other:3,pushpop:2,regcopy:1
+007C0EF0	0	IMPROVED	25036	25033	hoist,swap	branch:11,other:9,pushpop:1,regcopy:1,call:1
+0082F440	0	IMPROVED	158018	130011	flit,type_local,flit,flit,swap,scope,swap	stack:25,float:21,other:13,const:8,pushpop:5,offset:5,branch:5,regcopy:3,call:3
+00883550	0	ERROR		PermissionError: [Errno 13] Permission denied: 'E:\\SC4Decomp\\root/try/prm_23528/v30.cpp'		
+0088B330	0	SAME	2	2		order:1
+0089CF9E	0	SAME	4	4		order:1
+008B5070	0	SAME	14000	14000		order:1
+00A640C0	0	DIFF	0	0		order:1
+00A640C6	0	DIFF	0	0		order:1
+00A640CC	0	DIFF	0	0		order:1
+008B51A0	0	SAME	1010	1010		stack:1
+00927C2A	0	SAME	2	2		order:1
+0098BAF0	0	SAME	2	2		order:1
+004E1060	0	SAME	2	2		order:1
+004A3240	0	SAME	6	6		order:1
+004ED750	0	SAME	4	4		order:1
+004FF6E0	0	SAME	4	4		order:1
+005EE4B0	0	SAME	2	2		order:1
+005BEBA0	0	SAME	2	2		order:1
+006FAEC0	0	SAME	2	2		order:1
+0076A9D0	0	SAME	2	2		order:1
+0072AC60	0	SAME	2	2		order:1
+0079C5C0	0	SAME	6	6		order:1
+00663670	1	IMPROVED	42004	40004	inplace_update,swap,ret_type,swap	other:6,stack:2,pushpop:1,regcopy:1,offset:1,call:1
+004E5920	1	SAME	354035	354035		other:68,branch:67,pushpop:57,stack:54,call:53,offset:26,regcopy:19,float:5,const:5
+00692210	1	IMPROVED	61004	59004	swap,swap,swap	offset:9,stack:7,other:5,call:3,pushpop:2,const:1
+006553A0	1	IMPROVED	82012	82010	local_copy,swap	branch:8,regcopy:5,offset:5,other:5,stack:1
+0082F440	1	SAME	130011	130011		stack:30,float:25,other:20,branch:17,pushpop:16,const:8,regcopy:7,call:6,offset:1
+0070C540	1	SAME	67016	67016		stack:13,pushpop:4,branch:4,other:3,offset:2,const:2,regcopy:1
+0076D370	1	SAME	25001	25001		stack:8,other:5,pushpop:5,regcopy:2,call:2,branch:2,const:1
+007C0EF0	1	SAME	25033	25033		branch:10,other:9,pushpop:1,call:1

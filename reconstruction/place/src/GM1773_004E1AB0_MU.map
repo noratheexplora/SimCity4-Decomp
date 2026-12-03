@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4AudioAEMSEventSystem/GM1773_004E1AB0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z

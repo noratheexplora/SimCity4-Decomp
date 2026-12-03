@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/PixFmtCopy143.cpp placed at their original addresses (tools/check.py)
+S ??$__copy@PBUsPixFmtC@nSGLDX7@@PAU12@H@_STL@@YAPAUsPixFmtC@nSGLDX7@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z .text$0088D2D0
+K ??$__copy@PBUsPixFmtC@nSGLDX7@@PAU12@H@_STL@@YAPAUsPixFmtC@nSGLDX7@@PBU12@0PAU12@ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUsPixFmtC@nSGLDX7@@PAU12@H@_STL@@YAPAUsPixFmtC@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z

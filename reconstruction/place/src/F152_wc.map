@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cGZWinTreeViewDrag/F152_wc.cpp placed at their original addresses (tools/check.py)
+S ??_7cWinC152@@6B@ .rdata$00AE2C90
+N ?Release@cGZWin@@UAEIXZ ?Release@cGZWin@@UAEIXZ$D
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
+R ??_GcWinC152@@UAEPAXI@Z

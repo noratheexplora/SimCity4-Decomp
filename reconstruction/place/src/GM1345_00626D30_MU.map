@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4NetworkTool/GM1345_00626D30_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ

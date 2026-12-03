@@ -1,0 +1,10 @@
+# COMDATs of src/game/cRZHTTPClient/GM1215_00817BD0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04BINJNOJD@HEAD?$AA@ .rdata$00ABD2E4
+S ??_C@_04CLELJMBJ@LINK?$AA@ .rdata$00ABFC6C
+S ??_C@_03KBBGFLEK@PUT?$AA@ .rdata$00ABFC8C
+R ??_C@_06DELKBJHG@UNLINK?$AA@
+R ??_C@_05CJDDEJDD@PATCH?$AA@
+R ??_C@_05EHILDPJH@TRACE?$AA@
+R ??_C@_06FKDAMKFP@DELETE?$AA@
+R ??_C@_04HCJEIHPL@POST?$AA@
+R ??_C@_07KDKMIPIP@OPTIONS?$AA@

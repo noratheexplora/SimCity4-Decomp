@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/GM1784_005906C0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__unguarded_partition@PAUP@@U1@UCmp@@@_STL@@YAPAUP@@PAU1@0U1@UCmp@@@Z .text$0058F090
+S ??$__introsort_loop@PAUP@@U1@HUCmp@@@_STL@@YAXPAUP@@00HUCmp@@@Z .text$005906C0
+K ??$__introsort_loop@PAUP@@U1@HUCmp@@@_STL@@YAXPAUP@@00HUCmp@@@Z
+R ??$__partial_sort@PAUP@@U1@UCmp@@@_STL@@YAXPAUP@@000UCmp@@@Z

@@ -1,0 +1,5 @@
+00556C30	0	SAME	18000	18000		stack:4
+00440BE0	0	IMPROVED	28016	12012	inline_temp,inline_temp,local_copy,swap,local_size,local_size	stack:4,regcopy:1,other:1
+0053F100	0	IMPROVED	51011	30022	swap,neg_else_cont,param_slot_block,local_copy,local_copy	branch:3,other:3,regcopy:1
+0053F100	1	IMPROVED	30022	29022	local_copy,swap,inline_local_n,swap,swap	other:4
+00440BE0	1	SAME	12012	12012		stack:4,regcopy:1,other:1

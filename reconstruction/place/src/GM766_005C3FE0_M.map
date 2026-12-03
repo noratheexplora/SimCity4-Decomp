@@ -1,0 +1,15 @@
+# COMDATs of src/game/cGZWinCommandSystemSupport/GM766_005C3FE0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BA@BOOHLAJI@GZWinMessageBox?$AA@ .rdata$00AA1680
+S ??_C@_0BH@OBJEDMEA@GZWinSelectListboxItem?$AA@ .rdata$00AA1690
+S ??_C@_0BD@ONBGCCLG@GZWinSetWindowText?$AA@ .rdata$00AA16A8
+S ??_C@_0BB@LEAHCEAB@GZWinClickButton?$AA@ .rdata$00AA16BC
+S ??_C@_0BI@JGAKIIP@GZWinGenerateInputEvent?$AA@ .rdata$00AA16D0
+S ??_C@_0BF@BJILOMMD@GZWinEnableUserInput?$AA@ .rdata$00AA16E8
+S ??_C@_0BD@GJDNFHEP@GZWinDestroyWindow?$AA@ .rdata$00AA1700
+S ??_C@_0BA@FNIPEHFO@GZWinShowWindow?$AA@ .rdata$00AA1714
+S ??_C@_0BA@HNCOHBJG@GZWinMoveWindow?$AA@ .rdata$00AA1724
+S ??_C@_0BC@GHDIBJJB@GZWinCreateWindow?$AA@ .rdata$00AA1734
+S ??_C@_0BD@GJAKBPOH@GZWinWaitForWindow?$AA@ .rdata$00AA1748
+S ??_C@_0BF@OPBHEABA@GZWinIsWindowPresent?$AA@ .rdata$00AA175C
+S ??_C@_0BI@PDBGEADI@GZWinMoveCursorToWindow?$AA@ .rdata$00AA1774
+S ??_C@_0BK@GGNJMIOI@GZWinMoveCursorToPosition?$AA@ .rdata$00AA178C

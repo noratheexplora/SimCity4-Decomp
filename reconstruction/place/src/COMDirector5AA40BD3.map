@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cFontCOMDirector/COMDirector5AA40BD3.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F355
+S ??_7cCOMDirector5AA40BD3@@6BcIGZFrameworkHooks@@@ .rdata$00AC5518
+S ??_7cCOMDirector5AA40BD3@@6BcIGZCOMDllDirector@@@ .rdata$00AC5548
+S ?sDirector@?1??GetCOMDirector5AA40BD3@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector5AA40BD3@@A .bss$00B543C8
+S ?$S1@?1??GetCOMDirector5AA40BD3@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B54414
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirector5AA40BD3@@UAEPAXI@Z

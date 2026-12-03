@@ -1,0 +1,22 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+0058DF60	50	dec/d27_58D8D0_nm.cpp	11	0.208			F0036	
+0058DFA0	50	dec/d27_58D8D0_nm.cpp	11	0.208			F0036	
+005879C0	63	dec/d26_00586BB0_nm.cpp	13	0.228			F0036	
+00586C30	50	dec/d26_00586BB0_nm.cpp	16	0.320			F0036	
+00586BB0	50	dec/d26_00586BB0_nm.cpp	18	0.346			F0036	
+00586CB0	50	dec/d26_00586BB0_nm.cpp	18	0.346			F0036	
+007B3630	56	dec/d28_007B0BB0_nm.cpp	18	0.321			F0036	
+0077ACE0	62	dec/d28_007780C0_nm.cpp	18	0.300			F0036	src/game/_unsorted/GM62_0040DE40_M.cpp
+00490AB0	68	dec/d26_0048C960_nm.cpp	18	0.281			F0036	src/game/_unsorted/GM62_0040DE40_M.cpp
+0077AC60	56	dec/gx_00777EB0_nm.c	20	0.357			F0036	
+00570CC0	68	dec/d26_0056F740_nm.cpp	20	0.312			F0036	
+00447A90	110	dec/gx_00443BD0_nm.c	44	0.468			F0042	src/game/cSC4Lot/GM187_006C34F0_M.cpp
+005F4040	110	dec/gx_005F3A70_nm.c	44	0.468			F0042	src/game/cSC4Lot/GM187_006C34F0_M.cpp
+004475B0	111	dec/gx_00443BD0_nm.c	44	0.468			F0042	src/game/_unsorted/GM187_0058A700_M.cpp
+0064E920	110	dec/gx_0064A870_nm.c	50	0.532			F0042	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0076D2F0	113	dec/gx_0076D150_nm.c	50	0.521			F0042	src/game/cSC4Lot/GM187_006C34F0_M.cpp
+0058ADC0	110	dec/d26_0058A420_nm.cpp	30	0.300			F0042	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0058AE30	112	dec/d26_0058A420_nm.cpp	30	0.294			F0042	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0058D070	112	dec/d27_58D070_nm.cpp	30	0.294			F0042	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0071F7C0	112	dec/gx_0071CB80_nm.c	57	0.576			F0042	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+00805190	110	dec/gm121_00805190.cpp	28	0.280	std::vector<cS3DMaterial,std::allocator<cS3DMaterial>>::resize	osc	F0042	src/game/cISC4MySimPool/LuaDbgVec80.cpp

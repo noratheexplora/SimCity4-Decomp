@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM1542_005320B0_M.cpp placed at their original addresses (tools/check.py)
+S ??$insert@U?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@_STL@@@?$deque@URouteData_00531FD0@@V?$allocator@URouteData_00531FD0@@@_STL@@@_STL@@QAEXU?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@1@00@Z .text$005320B0
+K ??$insert@U?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@_STL@@@?$deque@URouteData_00531FD0@@V?$allocator@URouteData_00531FD0@@@_STL@@@_STL@@QAEXU?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@1@00@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$insert@U?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@_STL@@@?$deque@URouteData_00531FD0@@V?$allocator@URouteData_00531FD0@@@_STL@@@_STL@@IAEXU?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@1@00ABUforward_iterator_tag@1@@Z
+R ??$_M_insert_dispatch@U?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@_STL@@@?$deque@URouteData_00531FD0@@V?$allocator@URouteData_00531FD0@@@_STL@@@_STL@@QAEXU?$_Deque_iterator@URouteData_00531FD0@@U?$_Nonconst_traits@URouteData_00531FD0@@@_STL@@@1@00ABU__false_type@1@@Z

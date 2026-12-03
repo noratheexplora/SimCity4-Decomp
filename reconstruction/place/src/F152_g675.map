@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSCResCatBaseView/F152_g675.cpp placed at their original addresses (tools/check.py)
+S ??_GcWinG675AD0@@UAEPAXI@Z .text$00675DC0
+S ??_7cWinG675AD0@@6B@ .rdata$00AAE630
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D

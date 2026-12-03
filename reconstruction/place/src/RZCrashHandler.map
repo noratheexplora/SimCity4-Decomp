@@ -1,0 +1,55 @@
+# COMDATs of src/o1/cRZCrashReporter/RZCrashHandler.cpp placed at their original addresses (tools/check.py)
+S ??_7cRZString@@6B@ .rdata$00A80810
+S ??_C@_01KICIPPFI@?2?$AA@ .rdata$00A85AD8
+S ??_C@_09LOPACEED@psapi?4dll?$AA@ .rdata$00AA2718
+S ??_C@_0N@MDJJJHMB@kernel32?4dll?$AA@ .rdata$00ACEFAC
+S ??_C@_0BC@KNBMEBEO@IsDebuggerPresent?$AA@ .rdata$00ACF214
+S ??_C@_0BF@OCLFCNKN@GetModuleInformation?$AA@ .rdata$00ACF228
+S ??_C@_0BD@OMILCNII@GetModuleBaseNameA?$AA@ .rdata$00ACF240
+S ??_C@_0BF@OFAHHCBJ@GetModuleFileNameExA?$AA@ .rdata$00ACF254
+S ??_C@_0BD@FIEJBLME@EnumProcessModules?$AA@ .rdata$00ACF26C
+S ??_C@_0N@LDGMJMKG@Thread32Next?$AA@ .rdata$00ACF280
+S ??_C@_0O@DHAEEPDO@Thread32First?$AA@ .rdata$00ACF290
+S ??_C@_0N@KIGOLBLC@Module32Next?$AA@ .rdata$00ACF2A0
+S ??_C@_0O@CNMFJJGO@Module32First?$AA@ .rdata$00ACF2B0
+S ??_C@_0BJ@JEFKDHMD@CreateToolhelp32Snapshot?$AA@ .rdata$00ACF2C0
+S ??_C@_0N@POEJCLDI@tlhelp32?4dll?$AA@ .rdata$00ACF2DC
+S ??_C@_0N@EJDHLIH@NtOpenThread?$AA@ .rdata$00ACF2EC
+S ??_C@_09KHGOEODD@NTDLL?4dll?$AA@ .rdata$00ACF2FC
+S ??_C@_0BC@MNIKNFKD@MiniDumpWriteDump?$AA@ .rdata$00ACF308
+S ??_C@_0O@KINPBJDE@SymLoadModule?$AA@ .rdata$00ACF31C
+S ??_C@_0BD@HHOPHPBF@SymGetLineFromAddr?$AA@ .rdata$00ACF32C
+S ??_C@_0BC@BDHGAJGO@SymGetSymFromAddr?$AA@ .rdata$00ACF340
+S ??_C@_0BB@KAOAIDAF@SymGetModuleBase?$AA@ .rdata$00ACF354
+S ??_C@_0BH@PMEMHADK@SymFunctionTableAccess?$AA@ .rdata$00ACF368
+S ??_C@_09OJFIDCEK@StackWalk?$AA@ .rdata$00ACF380
+S ??_C@_0O@LIDFOEPH@SymSetOptions?$AA@ .rdata$00ACF38C
+S ??_C@_0L@GDMHENGB@SymCleanup?$AA@ .rdata$00ACF39C
+S ??_C@_0O@MCMFENKA@SymInitialize?$AA@ .rdata$00ACF3A8
+S ??_C@_0N@DHIHMIBE@ImageHlp?4dll?$AA@ .rdata$00ACF3B8
+S ??_C@_0M@HEIJEGKB@DbgHelp?4dll?$AA@ .rdata$00ACF3C8
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?fill@_STL@@YAXPAD0ABD@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z
+R ??1?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z
+R ??1?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@XZ
+R ??_G?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAEPAXI@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@ABV0@@Z
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ?erase@?$list@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@2@U32@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ?remove@?$list@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@Z
+R ??0?$vector@DV?$allocator@D@_STL@@@_STL@@QAE@I@Z
+R ??1?$_List_base@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z

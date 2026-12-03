@@ -1,0 +1,30 @@
+//@@block 004A8DB0
+struct N6CF_004A8DB0_004A8DB0 { N6CF_004A8DB0_004A8DB0 *next, *prev; void *v; };
+struct It6CF_004A8DB0_004A8DB0 { N6CF_004A8DB0_004A8DB0 *n; It6CF_004A8DB0_004A8DB0(N6CF_004A8DB0_004A8DB0 *x) : n(x) {} It6CF_004A8DB0_004A8DB0(const It6CF_004A8DB0_004A8DB0 &o) : n(o.n) {} };
+struct CIt6CF_004A8DB0_004A8DB0 { N6CF_004A8DB0_004A8DB0 *n; CIt6CF_004A8DB0_004A8DB0(N6CF_004A8DB0_004A8DB0 *x) : n(x) {} };
+struct Tag6CF_004A8DB0_004A8DB0 {};
+struct L6CF_004A8DB0_004A8DB0 {
+    N6CF_004A8DB0_004A8DB0 *hdr;
+    void clear();
+    void Ins_004a86f0(It6CF_004A8DB0_004A8DB0 pos, CIt6CF_004A8DB0_004A8DB0 first, CIt6CF_004A8DB0_004A8DB0 last, const Tag6CF_004A8DB0_004A8DB0 *t);
+};
+struct O6CF_004A8DB0_004A8DB0 {
+    char pad[0x1c];
+    char sibpad1C[116]; L6CF_004A8DB0_004A8DB0 lst;
+    void Get(L6CF_004A8DB0_004A8DB0 *out);
+};
+#pragma code_seg(".text$004A8DB0")
+void O6CF_004A8DB0_004A8DB0::Get(L6CF_004A8DB0_004A8DB0 *out)
+{
+    out->clear();
+    Tag6CF_004A8DB0_004A8DB0 t;
+    N6CF_004A8DB0_004A8DB0 *h = lst.hdr;
+    CIt6CF_004A8DB0_004A8DB0 first(h->next);
+    It6CF_004A8DB0_004A8DB0 pos(out->hdr);
+    out->Ins_004a86f0(pos, first, CIt6CF_004A8DB0_004A8DB0(h), &t);
+}
+#pragma code_seg()
+
+
+
+

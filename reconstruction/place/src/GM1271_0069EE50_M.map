@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4CommercialSimulator/GM1271_0069EE50_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1271_C69E@@6BG1271_B69E@@@ .rdata$00AB0CA4
+S ??_7G1271_C69E@@6BG1271_A69E@@@ .rdata$00AB0CBC
+S ??_7G1271_C69E@@6BG1271_I69E@@@ .rdata$00AB0CCC
+R ??_7G1271_A69E@@6B@
+R ??_7G1271_B69E@@6B@

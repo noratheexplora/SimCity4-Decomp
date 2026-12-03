@@ -1,0 +1,36 @@
+--- a/ep1/build.bat	2026-10-31 22:08:46.965742900 -0700
++++ b/ep1/build.bat	2026-10-31 22:08:53.010111900 -0700
+@@ -76,7 +76,7 @@
+ )
+ rem Gimex's zlib 1.1.3, libpng 1.0.5 and IJG jpeg-6a (jconfig.h with boolean = int) were built with Intel C++ 6.0 (build
+ rem 020321Z), /O2; compiled once with that compiler (its paths set only here)
+-if not exist %OBJ%\libsrc\icl4.done call :icllibs || goto fail
++if not exist %OBJ%\libsrc\icl5.done call :icllibs || goto fail
+ rem Placed sections get 1-byte alignment: the original has some at addresses
+ rem their compiled alignment does not allow (e.g. STLport COMDATs at odd addresses).
+ for %%f in (place\libs\*.map) do (
+@@ -154,11 +154,11 @@
+   icl /nologo /c /O2 /MT /I%J% /Fo%OBJ%\libsrc\ %J%\%%f.c >nul || exit /b 1
+ )
+ for %%f in (png pngerror pngget pngmem pngpread pngread pngrio pngrtran pngrutil pngset pngtrans pngwio pngwrite pngwtran pngwutil) do (
+-  icl /nologo /c /O2 /MT /I%Z% /Fo%OBJ%\libsrc\ %P%\%%f.c >nul || exit /b 1
++  icl /nologo /c /O2 /MT /DPNG_USER_MEM_SUPPORTED /I%Z% /Fo%OBJ%\libsrc\ %P%\%%f.c >nul || exit /b 1
+ )
+ rem Intel runtime (vecmem, cpu_disp_mt...): placed from libircmt.lib at 0xA58430
+ for %%m in (cpcheck_mt cpu_disp_mt dispfail_mt pgopti_mt psa_mt vecmem xmm_malloc_mt) do lib /nologo /extract:%%m.obj /out:%OBJ%\libsrc\%%m.obj "%ICL%\Lib\libircmt.lib" >nul || exit /b 1
+-echo.>%OBJ%\libsrc\icl4.done
++echo.>%OBJ%\libsrc\icl5.done
+ endlocal
+ exit /b 0
+ 
+--- a/tools/sync_place.sh	2026-10-31 22:08:47.000506400 -0700
++++ b/tools/sync_place.sh	2026-10-31 22:08:47.156318000 -0700
+@@ -3,7 +3,7 @@
+ # derived name lists, and upload what changed to the VM project.
+ D=$(cd "$(dirname "$0")/.." && pwd)
+ P="$D/venv/Scripts/python.exe"
+-"$P" "$D/tools/place.py" "$D/work/reference.exe" "$D/work/place_libs" libs "$D/work/lua" "$D/work/libcmt" "$D/work/stlport460" "$D/work/scion_o1" "$D/work/icl/O2/z" "$D/work/icl/O2/j6a" "$D/work/icl/pa" "$D/work/icl/ircmt" -x "$D/ep1/place/exclude.txt" -P "$D/ep1/place/hints.txt" 2>&1 | grep -v "platform independent" | tail -3
++"$P" "$D/tools/place.py" "$D/work/reference.exe" "$D/work/place_libs" libs "$D/work/lua" "$D/work/libcmt" "$D/work/stlport460" "$D/work/scion_o1" "$D/work/icl/O2/z" "$D/work/icl/O2/j6a" "$D/work/icl/pa_um" "$D/work/icl/ircmt" -x "$D/ep1/place/exclude.txt" -P "$D/ep1/place/hints.txt" 2>&1 | grep -v "platform independent" | tail -3
+ rm -rf "$D/ep1/place/libs" && mkdir -p "$D/ep1/place/libs"
+ cp "$D/work/place_libs"/*.map "$D/work/place_libs"/defined.txt "$D/work/place_libs"/externs.txt "$D/work/place_libs"/ranges.txt "$D/work/place_libs"/report.txt "$D/ep1/place/libs/"
+ sed 's/$/\r/' "$D/work/place_libs/includes.txt" > "$D/ep1/place/libs/includes.txt"

@@ -1,0 +1,56 @@
+# COMDATs of src/game/cGZCanvasW32/GZCanvasW32.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@@_STL@@@_STL@@QAEXXZ .text$00473EC0
+S ?QueryInterface@cGZCanvasW32@@W3AE_NIPAPAX@Z .text$0098CB00
+S ?AddRef@cGZCanvasW32@@W3AEIXZ .text$0098CB10
+S ?Release@cGZCanvasW32@@W3AEIXZ .text$0098CB20
+S ?QueryInterface@cGZCanvasW32@@W7AE_NIPAPAX@Z .text$0098CB30
+S ?AddRef@cGZCanvasW32@@W7AEIXZ .text$0098CB40
+S ?Release@cGZCanvasW32@@W7AEIXZ .text$0098CB50
+S ?QueryInterface@cGZCanvasW32@@WM@AE_NIPAPAX@Z .text$0098CB60
+S ?AddRef@cGZCanvasW32@@WM@AEIXZ .text$0098CB70
+S ?Release@cGZCanvasW32@@WM@AEIXZ .text$0098CB80
+S ?QueryInterface@cGZCanvasW32@@WBA@AE_NIPAPAX@Z .text$0098CB90
+S ?AddRef@cGZCanvasW32@@WBA@AEIXZ .text$0098CBA0
+S ?Release@cGZCanvasW32@@WBA@AEIXZ .text$0098CBB0
+S ?QueryInterface@cGZCanvasW32@@WBE@AE_NIPAPAX@Z .text$0098CBC0
+S ?AddRef@cGZCanvasW32@@WBE@AEIXZ .text$0098CBD0
+S ?Release@cGZCanvasW32@@WBE@AEIXZ .text$0098CBE0
+S ?QueryInterface@cGZCanvasW32@@WBI@AE_NIPAPAX@Z .text$0098CBF0
+S ?AddRef@cGZCanvasW32@@WBI@AEIXZ .text$0098CC00
+S ?Release@cGZCanvasW32@@WBI@AEIXZ .text$0098CC10
+S ??_EcGZCanvasW32@@WBI@AEPAXI@Z .text$0098CC20
+S ?Shutdown@cGZCanvasW32@@WBE@AE_NXZ .text$0098DEE0
+S ??_7cIGZCanvas@@6B@ .rdata$00ADAC70
+S ??_7cIGZCanvasW32@@6B@ .rdata$00ADACC4
+S ??_7cIGZCanvasMessaging@@6B@ .rdata$00ADACE0
+S ??_7cGZCanvasW32@@6BcRZUnknown@@@ .rdata$00ADACF0
+S ??_7cGZCanvasW32@@6BcIGZSystemService@@@ .rdata$00ADAD08
+S ??_7cGZCanvasW32@@6BcIGZMessageTarget2@@@ .rdata$00ADAD3C
+S ??_7cGZCanvasW32@@6BcIGZMessageTargetCv@@@ .rdata$00ADAD4C
+S ??_7cGZCanvasW32@@6BcIGZCanvasMessaging@@@ .rdata$00ADAD5C
+S ??_7cGZCanvasW32@@6BcIGZCanvasW32@@@ .rdata$00ADAD6C
+S ??_7cGZCanvasW32@@6BcIGZCanvas@@@ .rdata$00ADAD88
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZMessageTargetCv@@6B@
+R ??_7cIGZMessageTarget2@@6B@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z
+R ?push_back@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXD@Z
+R ??_GcGZCanvasW32@@UAEPAXI@Z

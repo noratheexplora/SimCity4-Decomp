@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4AdvisorUIAdvisorWinProc/GM1786_0041E000_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??4?$_Rb_tree@PAUAdv_0041E000@@PAU1@U?$_Identity@PAUAdv_0041E000@@@_STL@@U?$less@PAUAdv_0041E000@@@3@V?$allocator@PAUAdv_0041E000@@@3@@_STL@@QAEAAV01@ABV01@@Z

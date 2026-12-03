@@ -1,0 +1,10 @@
+target	size	status	tier	template	file
+004599E0	146	near	mnem	00431370	dec/mb_00431370_mku.cpp
+00639170	375	near	fz0.72	006C9780	dec/mb_006C9780_m.cpp
+00587010	299	near	fz0.92	006764B0	src/game/std/PRM_006764B0_MU.cpp
+0053E870	275	rough	fz0.99	0053E990	src/game/cSC4PathInfo/PRM_0053E990_MU.cpp
+006D7690	155	near	fz0.98	00724F70	src/game/cSC4WaterPathFinder/PRM_00724F70_MU.cpp
+006ED120	147	near	fz0.79	006FCE10	src/game/_unsorted/PRM_006FCE10_MU.cpp
+005D5300	90	draft	fz0.76	005DEAB0	src/game/_unsorted/GM1561_005DEAB0_MU.cpp
+005C3F90	80	near	fz0.77	00802620	src/game/_unsorted/GM1571_00802620_MU.cpp
+005051C0	68	near	fz0.94	00614380	src/game/cSC4NetworkOccupantModelInstance/PRM_00614380_MU.cpp

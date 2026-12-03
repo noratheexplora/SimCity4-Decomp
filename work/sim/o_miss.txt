@@ -1,0 +1,32 @@
+cluster.py replay hard: 416 queries with a true relative, 190 missed in top5
+     131 mnemonic sequence >=.6 anyway
+      23 order: same instruction mix, different order
+      23 length differs >40% (inserted or deleted code)
+       9 register allocation (movs/pushes differ; core alike)
+       4 different code generation (source alike, instructions not)
+cluster.py replay mid: 607 queries with a true relative, 302 missed in top5
+     193 mnemonic sequence >=.6 anyway
+      49 length differs >40% (inserted or deleted code)
+      22 register allocation (movs/pushes differ; core alike)
+      20 order: same instruction mix, different order
+      18 different code generation (source alike, instructions not)
+nc3+rr hard: 416 queries with a true relative, 34 missed in top5
+      10 order: same instruction mix, different order
+      10 mnemonic sequence >=.6 anyway
+       9 length differs >40% (inserted or deleted code)
+       4 register allocation (movs/pushes differ; core alike)
+       1 different code generation (source alike, instructions not)
+nc3+rr mid: 607 queries with a true relative, 123 missed in top5
+      52 mnemonic sequence >=.6 anyway
+      33 length differs >40% (inserted or deleted code)
+      15 register allocation (movs/pushes differ; core alike)
+      14 order: same instruction mix, different order
+       9 different code generation (source alike, instructions not)
+true relatives, n=600: mean mnemonic 0.79, class 0.75, exact-operand 0.66, core 0.79, block-multiset 0.42, bag 0.86, length ratio 0.85
+  share with class seq >= mnemonic-based .6: mn 84% nc 78% nk 68%
+  bag exceeds sequence by >=.15 (order effect): 12%; core exceeds by >=.1 (regalloc): 10%
+  length ratio < .6: 8%; nk < .5 while nc >= .7 (other constants/offsets): 2%
+nc8 winnow w=0: postings 459356; build 0.6s; match 0.4s; filtered cover 17.0%
+nc8 winnow w=4: postings 180454; build 0.6s; match 0.2s; filtered cover 13.2%
+nc8 winnow w=8: postings 109426; build 0.2s; match 0.2s; filtered cover 10.4%
+rough, real instructions covered: nc 17.0%, nk 13.1%, core 17.1%, union 28.0%

@@ -1,0 +1,4 @@
+004F35F0	0	IMPROVED	404	268	hoist,local_size,local_copy,local_copy,local_size,inline_local_n,volatile	other:40,branch:23,stack:15,call:6,pushpop:6,regcopy:3,offset:2,const:1
+004CE8A0	0	IMPROVED	488	224	undead,member_zero,hoist,inline_temp,invert_if,init_split,block_temp,invert_if,commute,inline_local_n,release_order,init_split,block_temp,release_order,swap	other:49,stack:14,branch:5,float:4,pushpop:3,call:3,regcopy:1,const:1
+004F35F0	1	IMPROVED	268	252	guard,ptr_store,swap,swap,pad,swap	other:41,stack:11,branch:6,regcopy:3,call:2,offset:2,pushpop:2,const:1
+004CE8A0	1	IMPROVED	224	222	arg_temp,swap,undead	other:50,stack:15,pushpop:6,call:4,branch:4,float:4,const:2,regcopy:1

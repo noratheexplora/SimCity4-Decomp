@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4AircraftManager/GM1253_004FBB40_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1253_F_D@@6Bgm1253_F_P3@@@ .rdata$00A94818
+S ??_7gm1253_F_D@@6Bgm1253_F_P2@@@ .rdata$00A94828
+S ??_7gm1253_F_D@@6Bgm1253_F_P1@@@ .rdata$00A94840
+S ??_7gm1253_F_D@@6Bgm1253_F_P0@@@ .rdata$00A94850

@@ -1,0 +1,6 @@
+0049E150	0	UNPLACED	0	0		order:1
+004AE190	0	UNPLACED	0	0		order:1
+006AD320	0	MATCH	2000	0	local_copy,swap	order:1
+00534460	0	SAME	9002	9002		regcopy:2,const:1,stack:1,other:1
+00762100	0	IMPROVED	25034	25032	swap	stack:4,float:3
+00762100	1	SAME	25032	25032		stack:4,float:3

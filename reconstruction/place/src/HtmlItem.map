@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cHtmlItem/HtmlItem.cpp placed at their original addresses (tools/check.py)
+S ??_GcHtmlItem@@UAEPAXI@Z .text$008FE861
+S ??_GcHtmlItem0B@@UAEPAXI@Z .text$0090858B
+S ??_GcHtmlItem21@@UAEPAXI@Z .text$009085C4
+S ?Slot1@cHtmlItem@@UAEXH@Z .text$00949B73
+S ?Slot2@cHtmlItem@@UAE_NXZ .text$0094A5EA
+S ?Slot4@cHtmlItem@@UAEXXZ .text$00A6D837
+S ??_7cHtmlItem@@6B@ .rdata$00ACD504
+S ??_7cHtmlItem0B@@6B@ .rdata$00ACE1B4
+S ??_7cHtmlItem21@@6B@ .rdata$00ACE1E0
+R ?Slot3@cHtmlItem@@UAEXH@Z
+R ?Slot5@cHtmlItem@@UAEXH@Z
+R ?IsLeaf@cHtmlItem@@UAE_NXZ
+R ?Slot8@cHtmlItem@@UAEXH@Z
+R ?Slot9@cHtmlItem@@UAEXH@Z
+R ?Slot10@cHtmlItem@@UAEXH@Z

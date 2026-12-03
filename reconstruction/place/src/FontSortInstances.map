@@ -1,0 +1,30 @@
+# COMDATs of src/o1/std/FontSortInstances.cpp placed at their original addresses (tools/check.py)
+S ??$sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z .text$008933C0
+K ??$sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z
+S ??$__introsort_loop@PAUS16@@U1@HUSCmp@@@_STL@@YAXPAUS16@@00HUSCmp@@@Z .text$00893430
+K ??$__introsort_loop@PAUS16@@U1@HUSCmp@@@_STL@@YAXPAUS16@@00HUSCmp@@@Z
+S ??$__final_insertion_sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z .text$00893520
+K ??$__final_insertion_sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z
+S ??$partial_sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@00USCmp@@@Z .text$00893580
+K ??$partial_sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@00USCmp@@@Z
+S ??$__median@US16@@USCmp@@@_STL@@YAABUS16@@ABU1@00USCmp@@@Z .text$008935A0
+K ??$__median@US16@@USCmp@@@_STL@@YAABUS16@@ABU1@00USCmp@@@Z
+S ??$__unguarded_partition@PAUS16@@U1@USCmp@@@_STL@@YAPAUS16@@PAU1@0U1@USCmp@@@Z .text$00893640
+K ??$__unguarded_partition@PAUS16@@U1@USCmp@@@_STL@@YAPAUS16@@PAU1@0U1@USCmp@@@Z
+S ??$__insertion_sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z .text$00893710
+K ??$__insertion_sort@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z
+S ??$__partial_sort@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@000USCmp@@@Z .text$008937F0
+K ??$__partial_sort@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@000USCmp@@@Z
+S ??$__unguarded_insertion_sort_aux@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@00USCmp@@@Z .text$00893900
+K ??$__unguarded_insertion_sort_aux@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@00USCmp@@@Z
+S ??$__make_heap@PAUS16@@USCmp@@U1@H@_STL@@YAXPAUS16@@0USCmp@@0PAH@Z .text$00893970
+K ??$__make_heap@PAUS16@@USCmp@@U1@H@_STL@@YAXPAUS16@@0USCmp@@0PAH@Z
+S ??$__unguarded_linear_insert@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@U1@USCmp@@@Z .text$00893A20
+K ??$__unguarded_linear_insert@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@U1@USCmp@@@Z
+S ??$__adjust_heap@PAUS16@@HU1@USCmp@@@_STL@@YAXPAUS16@@HHU1@USCmp@@@Z .text$00893AA0
+K ??$__adjust_heap@PAUS16@@HU1@USCmp@@@_STL@@YAXPAUS16@@HHU1@USCmp@@@Z
+S ??$pop_heap@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z .text$00893C20
+K ??$pop_heap@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z
+S ??$__copy_backward_aux@PAUS16@@PAU1@@_STL@@YAPAUS16@@PAU1@00ABU__true_type@0@@Z .text$00893CB0
+K ??$__copy_backward_aux@PAUS16@@PAU1@@_STL@@YAPAUS16@@PAU1@00ABU__true_type@0@@Z
+R ??$make_heap@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z

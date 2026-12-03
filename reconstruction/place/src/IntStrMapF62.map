@@ -1,0 +1,7 @@
+# COMDATs of src/o1/std/IntStrMapF62.cpp placed at their original addresses (tools/check.py)
+S ?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBHVcRZString@@@_STL@@@2@U?$LIF62@$00@@V?$allocator@U?$pair@$$CBHVcRZString@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHVcRZString@@@_STL@@@2@ABU?$pair@$$CBHVcRZString@@@2@@Z .text$00956269
+S ?_M_insert@?$_Rb_tree@HU?$pair@$$CBHVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBHVcRZString@@@_STL@@@2@U?$LIF62@$00@@V?$allocator@U?$pair@$$CBHVcRZString@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHVcRZString@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBHVcRZString@@@2@0@Z .text$00957720
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$pair@$$CBHVcRZString@@@_STL@@QAE@ABU01@@Z

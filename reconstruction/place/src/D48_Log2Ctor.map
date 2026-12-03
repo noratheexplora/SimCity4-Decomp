@@ -1,0 +1,4 @@
+# COMDATs of src/o1/nGZLog/D48_Log2Ctor.cpp placed at their original addresses (tools/check.py)
+R ?allocate@?$allocator@U?$_Rb_tree_node@I@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@I@2@IPBX@Z
+R ??0?$_Rb_tree_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z
+R ??0?$set@IU?$LF@$0GC@@@V?$allocator@I@_STL@@@_STL@@QAE@XZ

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cHost2/SWTexCacheHost.cpp placed at their original addresses (tools/check.py)
+R ?_M_destroy_nodes@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXPAPAUs12@@0@Z
+R ?_M_find@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CB_KUsMapped@@@_STL@@@2@AB_K@Z
+R ?clear@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXXZ
+R ??$__destroy@U?$_Deque_iterator@Us12@@U?$_Nonconst_traits@Us12@@@_STL@@@_STL@@Us12@@@_STL@@YAXU?$_Deque_iterator@Us12@@U?$_Nonconst_traits@Us12@@@_STL@@@0@0PAUs12@@@Z
+R ??1?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@QAE@XZ

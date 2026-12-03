@@ -1,0 +1,20 @@
+0058C0F0	194	dec/prmb_0058C0F0.cpp	0.133	0.635	regalloc		src/game/std/GM278_00733450_M.cpp
+005F36F0	191	dec/prmb_005F36F0.c	0.164	0.529	regalloc		src/game/std/GM278_00733450_M.cpp
+005B1530	290	dec/prmb_005B1530.c	0.239	0.441	regalloc		src/game/std/GM278_00733450_M.cpp
+005A4FE0	297	dec/gx_005A0BD0_nm.c	0.385	0.818			src/game/std/GM278_00733450_M.cpp
+00813D70	154	dec/gx_0080FFC9_nm.c	0.137	0.157	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004F2720	128	dec/prmb_004F2720.c	0.216	0.229	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+0066ED80	211	dec/gx_0066EC00_nm.c	0.282	0.296			src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+004A5B30	175	dec/prmb_004A5B30.c	0.418	0.309	regalloc		src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp
+00741DE0	70	dec/d28_00741180_nm.cpp	0.133	0.233	regalloc		src/game/cSTETerrain/GM85_00740980_M.cpp
+00683460	61	dec/gxr2_0067BE90_nm.c	0.222	0.370			src/game/cSTETerrain/GM85_00740980_M.cpp
+00474F70	183	dec/prmb_00474F70.c	0.145	0.289	regalloc	F0293	src/game/cSC4Advisor/SC4Advisor.cpp
+00475030	183	dec/prmb_00475030.c	0.145	0.289	regalloc	F0293	src/game/cSC4Advisor/SC4Advisor.cpp
+00556260	64	dec/prmb_00556260.cpp	0.154	0.208	regalloc	F0374	src/game/_unsorted/GM34_0081A850_M.cpp
+00558DC0	64	dec/vc4_00558DC0.cpp	0.231	0.423	regalloc	F0374	src/game/_unsorted/GM34_0081A850_M.cpp
+0045E7F0	34	dec/d26_0045DD10_nm.cpp	0.161	0.355	regalloc		src/game/_unsorted/M26_0045DD50.cpp
+0070FCE0	108	dec/d28_0070EF90_nm.cpp	0.259	0.383			src/game/_unsorted/M26_0045DD50.cpp
+00611D00	80	dec/d27_0060CE80_nm.cpp	0.162	0.622	regalloc	F0216	src/game/cSC4TractDeveloper/GXM_00704320.c
+00706340	80	dec/gx_00703850_nm.c	0.162	0.622	regalloc	F0216	src/game/cSC4TractDeveloper/GXM_00704320.c
+004974F0	46	dec/d26_004974C0_nm.cpp	0.167	0.278	regalloc	F0315	src/game/std/GM267_0060D310_M.cpp
+005357F0	46	dec/d26_00534670_nm.cpp	0.167	0.278	regalloc	F0315	src/game/std/GM267_0060D310_M.cpp

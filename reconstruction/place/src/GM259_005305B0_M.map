@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/GM259_005305B0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__copy_backward@U?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00530200
+S ??$__copy_backward_aux@U?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@0@U10@00ABU__false_type@0@@Z .text$005305B0
+K ??$__copy_backward_aux@U?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@0@U10@00ABU__false_type@0@@Z
+S ??$copy_backward@U?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@0@U10@00@Z .text$005306B0
+K ??$copy_backward@U?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UG259E3_005305B0@@U?$_Nonconst_traits@UG259E3_005305B0@@@_STL@@@0@U10@00@Z

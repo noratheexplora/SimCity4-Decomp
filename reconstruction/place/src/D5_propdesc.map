@@ -1,0 +1,13 @@
+# COMDATs of src/o1/cChildVecD5/D5_propdesc.cpp placed at their original addresses (tools/check.py)
+S ??_C@_03HHHIPNBA@?$DO?$DN?5?$AA@ .rdata$00AD2060
+S ??_7cPropDesc2D@@6B@ .rdata$00AD2804
+S ??_C@_0L@FAHBDIBG@2D?5default?$AA@ .rdata$00AD2824
+S ??_7cPropDesc3D@@6B@ .rdata$00AD2830
+S ??_C@_0L@JBPPOHNG@3D?5default?$AA@ .rdata$00AD2850
+S ??_7cPropMapKeyed3A@@6BcIKeyed2D5@@@ .rdata$00AD285C
+S ??_7cPropMapKeyed3A@@6BcPropMapImplD5@@@ .rdata$00AD2898
+R ??_7cIKeyed2D5@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_GcPropDesc2D@@UAEPAXI@Z

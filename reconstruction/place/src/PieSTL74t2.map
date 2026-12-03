@@ -1,0 +1,36 @@
+# COMDATs of src/o1/std/PieSTL74t2.cpp placed at their original addresses (tools/check.py)
+S ??$uninitialized_fill_n@PAUcElemAT2@@IU1@@_STL@@YAPAUcElemAT2@@PAU1@IABU1@@Z .text$009B9D9C
+K ??$uninitialized_fill_n@PAUcElemAT2@@IU1@@_STL@@YAPAUcElemAT2@@PAU1@IABU1@@Z
+S ??0?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAE@I@Z .text$009BA481
+K ??0?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAE@I@Z
+S ?erase@?$vector@UcElemAT2@@V?$allocator@UcElemAT2@@@_STL@@@_STL@@QAEPAUcElemAT2@@PAU3@0@Z .text$009BB13D
+K ?erase@?$vector@UcElemAT2@@V?$allocator@UcElemAT2@@@_STL@@@_STL@@QAEPAUcElemAT2@@PAU3@0@Z
+S ?_M_fill_insert@?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAEXPAUcElemBT2@@IABU3@@Z .text$009BB1D6
+K ?_M_fill_insert@?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAEXPAUcElemBT2@@IABU3@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_fill_n@PAUcElemAT2@@IU1@@_STL@@YAPAUcElemAT2@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__uninitialized_fill_n@PAUcElemBT2@@IU1@@_STL@@YAPAUcElemBT2@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$uninitialized_fill_n@PAUcElemBT2@@IU1@@_STL@@YAPAUcElemBT2@@PAU1@IABU1@@Z
+R ??$__uninitialized_fill_n@PAUcElemCT2@@IU1@@_STL@@YAPAUcElemCT2@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$uninitialized_fill_n@PAUcElemCT2@@IU1@@_STL@@YAPAUcElemCT2@@PAU1@IABU1@@Z
+R ??$__uninitialized_fill_n@PAUcElemDT2@@IU1@@_STL@@YAPAUcElemDT2@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$uninitialized_fill_n@PAUcElemDT2@@IU1@@_STL@@YAPAUcElemDT2@@PAU1@IABU1@@Z
+R ??$fill@PAUcElemBT2@@U1@@_STL@@YAXPAUcElemBT2@@0ABU1@@Z
+R ??0?$_Vector_base@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAE@IABV?$allocator@UcElemBT2@@@1@@Z
+R ??$__copy_ptrs@PAUcElemAT2@@PAU1@@_STL@@YAPAUcElemAT2@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAUcElemBT2@@PAU1@@_STL@@YAPAUcElemBT2@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_backward_ptrs@PAUcElemBT2@@PAU1@@_STL@@YAPAUcElemBT2@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_ptrs@PAUcElemBT2@@PAU1@@_STL@@YAPAUcElemBT2@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_ptrs@PAUcElemCT2@@PAU1@@_STL@@YAPAUcElemCT2@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_ptrs@PAUcElemDT2@@PAU1@@_STL@@YAPAUcElemDT2@@PAU1@00ABU__false_type@0@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??$_Destroy@PAUcElemAT2@@@_STL@@YAXPAUcElemAT2@@0@Z
+R ??$_Destroy@PAUcElemBT2@@@_STL@@YAXPAUcElemBT2@@0@Z
+R ??$_Destroy@PAUcElemCT2@@@_STL@@YAXPAUcElemCT2@@0@Z
+R ??$_Destroy@PAUcElemDT2@@@_STL@@YAXPAUcElemDT2@@0@Z
+R ?erase@?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAEPAUcElemBT2@@PAU3@0@Z
+R ?erase@?$vector@UcElemCT2@@V?$allocator@UcElemCT2@@@_STL@@@_STL@@QAEPAUcElemCT2@@PAU3@0@Z
+R ?erase@?$vector@UcElemDT2@@V?$allocator@UcElemDT2@@@_STL@@@_STL@@QAEPAUcElemDT2@@PAU3@0@Z
+R ?_M_insert_overflow@?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@IAEXPAUcElemBT2@@ABU3@ABU__false_type@2@I_N@Z

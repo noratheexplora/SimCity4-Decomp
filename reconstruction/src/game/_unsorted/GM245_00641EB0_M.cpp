@@ -1,0 +1,15 @@
+struct G245_00641EB0E_00641EB0 { char b[376]; void Dtor_640230(); };
+G245_00641EB0E_00641EB0 *__cdecl Move_6412b0(G245_00641EB0E_00641EB0 *a, G245_00641EB0E_00641EB0 *b, G245_00641EB0E_00641EB0 *c, G245_00641EB0E_00641EB0 **d, int e);
+struct G245_00641EB0V_00641EB0 { int pad; G245_00641EB0E_00641EB0 *end; G245_00641EB0E_00641EB0 *Erase(G245_00641EB0E_00641EB0 *first, G245_00641EB0E_00641EB0 *last); };
+#pragma code_seg(".text$00641EB0")
+G245_00641EB0E_00641EB0 *G245_00641EB0V_00641EB0::Erase(G245_00641EB0E_00641EB0 *first, G245_00641EB0E_00641EB0 *last)
+{
+    G245_00641EB0E_00641EB0 *e = end;
+    G245_00641EB0E_00641EB0 *i = Move_6412b0(last, e, first, &first, 0);
+    e = end;
+    for (G245_00641EB0E_00641EB0 *q = i; q != e; ++q)
+        q->Dtor_640230();
+    end = i;
+    return first;
+}
+#pragma code_seg()

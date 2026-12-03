@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSCPropertyView/GM1284_0066EC00_M.cpp placed at their original addresses (tools/check.py)
+S ??_7G1284_D_0066EC00@@6B@ .rdata$00AAE270
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKH@_STL@@U?$_Select1st@U?$pair@$$CBKH@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKH@_STL@@@2@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_GG1284_D_0066EC00@@UAEPAXI@Z

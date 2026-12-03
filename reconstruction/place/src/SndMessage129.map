@@ -1,0 +1,19 @@
+# COMDATs of src/o1/cGZSndEventStd/SndMessage129.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cSndMessage129@@WCM@AE_NIPAPAX@Z .text$0096BA55
+S ?AddRef@cSndMessage129@@WCM@AEIXZ .text$0096BA5D
+S ?Release@cSndMessage129@@WCM@AEIXZ .text$0096BA65
+S ??_GcSndMessage129@@UAEPAXI@Z .text$0096BB82
+S ??_7cSndMessage129@@6BcIMsgData129@@@ .rdata$00AD7580
+S ??_7cSndMessage129@@6BcRZMessage2Standard@@@ .rdata$00AD75A0
+S ??_7cIMsgData129@@6B@ .rdata$00AD7638
+R ?GetVoid1@cSndMessage129@@UBEPAXXZ
+R ?SetVoid1@cSndMessage129@@UAEXPAX@Z
+R ?GetVoid2@cSndMessage129@@UBEPAXXZ
+R ?SetVoid2@cSndMessage129@@UAEXPAX@Z
+R ?GetVoid3@cSndMessage129@@UBEPAXXZ
+R ?SetVoid3@cSndMessage129@@UAEXPAX@Z
+R ?GetVoid4@cSndMessage129@@UBEPAXXZ
+R ?SetVoid4@cSndMessage129@@UAEXPAX@Z
+R ?GetHasIGZUnknown@cSndMessage129@@UBE_NXZ
+R ?GetHasExtra@cSndMessage129@@UBE_NXZ
+R ?SetExtra@cSndMessage129@@UAEXPAVcIGZSerializable@@@Z

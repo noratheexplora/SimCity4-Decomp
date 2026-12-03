@@ -1,0 +1,12 @@
+# COMDATs of src/o1/cRZScheduler/RZScheduler.cpp placed at their original addresses (tools/check.py)
+S ??$__copy@PAUSchedulerEntry@@PAU1@H@_STL@@YAPAUSchedulerEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009091B2
+S ??$__copy_ptrs@PAUSchedulerEntry@@PAU1@@_STL@@YAPAUSchedulerEntry@@PAU1@00ABU__false_type@0@@Z .text$0093352F
+S ?erase@?$vector@USchedulerEntry@@V?$allocator@USchedulerEntry@@@_STL@@@_STL@@QAEPAUSchedulerEntry@@PAU3@@Z .text$0093354C
+S ?erase@?$vector@USchedulerEntry@@V?$allocator@USchedulerEntry@@@_STL@@@_STL@@QAEPAUSchedulerEntry@@PAU3@0@Z .text$009335CE
+S ?push_back@?$vector@USchedulerEntry@@V?$allocator@USchedulerEntry@@@_STL@@@_STL@@QAEXABUSchedulerEntry@@@Z .text$009337A6
+S ??_GcRZScheduler@@UAEPAXI@Z .text$009337DD
+S ??$_Construct@USchedulerEntry@@U1@@_STL@@YAXPAUSchedulerEntry@@ABU1@@Z .text$009A7610
+S ??_7cIGZRunnable@@6B@ .rdata$00A92E94
+S ??_7cRZScheduler@@6BcIGZRunnable@@@ .rdata$00AD1F68
+S ??_7cRZScheduler@@6BcIGZScheduler@@@ .rdata$00AD1F6C
+R ?_M_insert_overflow@?$vector@USchedulerEntry@@V?$allocator@USchedulerEntry@@@_STL@@@_STL@@IAEXPAUSchedulerEntry@@ABU3@ABU__false_type@2@I_N@Z

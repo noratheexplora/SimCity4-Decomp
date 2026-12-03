@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cGZDate/GZDate.cpp placed at their original addresses (tools/check.py)
+S ??_7cRZDate@@6B@ .rdata$00A827D8
+S ??_7cGZDate@@6BcIGZDate@@@ .rdata$00ACEA38
+S ??_7cGZDate@@6BcRZDate@@@ .rdata$00ACEAF0
+S ??_7cIGZDate@@6B@ .rdata$00ACEB48
+R ??0cRZDate@@QAE@ABV0@@Z
+R ??1cGZDate@@UAE@XZ
+R ??_GcGZDate@@UAEPAXI@Z

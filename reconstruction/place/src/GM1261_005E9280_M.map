@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4Occupant/GM1261_005E9280_M.cpp placed at their original addresses (tools/check.py)
+S ??_7gm1261_J_X@@6Bgm1261_J_Bb@@@ .rdata$00AA4140
+S ??_7gm1261_J_X@@6Bgm1261_J_Ba@@@ .rdata$00AA4158
+S ??_7gm1261_J_X@@6Bgm1261_J_I1@@@ .rdata$00AA41BC
+S ??_7gm1261_J_X@@6Bgm1261_J_I0@@@ .rdata$00AA41D8
+R ??_Egm1261_J_X@@W7AEPAXI@Z

@@ -1,0 +1,14 @@
+# COMDATs of src/game/cSC4Simulator/GM1785_00704120_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7IA_70_00704120@@6B@ .rdata$00AB2E68
+R ??_7IB_70_00704120@@6B@
+R ??_7IC_70_00704120@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
+R __real@3f800000
+R ??_7Sim_70_00704120@@6BIC_70_00704120@@@
+R ??_7Sim_70_00704120@@6BSB_70_00704120@@@
+R ??_7Sim_70_00704120@@6BSA_70_00704120@@@
+R ??_7Sim_70_00704120@@6BIB_70_00704120@@@
+R ??_7Sim_70_00704120@@6BIA_70_00704120@@@

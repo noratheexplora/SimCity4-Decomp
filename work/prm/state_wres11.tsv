@@ -1,0 +1,8 @@
+0065ED80	0	IMPROVED	70	55	local_copy,pad,swap,pad,pad,pad,pad,pad,pad,pad,flip_cmp,field_type,local_size,pad,pad,swap,pad,pad,inline_local_n,pad,pad,swap,local_size,pad,pad	other:5,const:4,branch:2,offset:1
+00670E10	0	IMPROVED	86	68	pad,pad	stack:6
+0072A820	0	IMPROVED	65	18	local_copy,swap,swap,swap,split_cond,swap,guard,ptr_store,arg_temp,swap,swap,swap,neg_else,swap,inline_temp,swap,swap	other:5,regcopy:2
+0073BB20	0	IMPROVED	56	20	local_copy,decl_form,volatile	other:4,pushpop:1,call:1
+0073BB20	1	SAME	20	20		stack:3,pushpop:1,other:1,call:1
+0065ED80	1	IMPROVED	55	51	flip_cmp,pad,pad,pad,swap,pad,pad,local_copy,flip_cmp,local_size,pad,pad,inplace_update,local_copy,pad,pad,local_size,flip_cmp	other:6,const:4,offset:3,branch:2,float:2,regcopy:1,stack:1
+0072A820	1	SAME	18	18		other:7,regcopy:1
+00670E10	1	SAME	68	68		stack:6

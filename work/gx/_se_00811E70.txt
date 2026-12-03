@@ -1,0 +1,17 @@
+--- 00811E70 full-line diff
+== strict: size 139
+(semantic view: 6 register/stack-slot-only hunks hidden, 12 register-only lines removed in
+@@ 00811EC5
+  push   0
+- lea    ecx, [esp + 0x10]
+@@ 00811ED4
+  mov    eax, dword ptr [edi + 0x90]
++ add    esp, 8
+@@ 00811EED
+  push   0
+- lea    ecx, [esp + 0xc]
+@@ 00811EFC
+  mov    eax, dword ptr [esi]
++ add    esp, 4
+hint: stack slot: 1 line(s) -4 bytes from yours, e.g. `lea    edx, [esp + 8]` vs yours `lea    edx, [esp + 0xc]`: a local is missing, extra, mis-sized or declared in a different order (or an extra/missing push shifts esp)
+hint: frame size: original `sub    esp, 0x10`, yours `sub    esp, 0x14`

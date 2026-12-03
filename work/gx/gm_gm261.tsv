@@ -1,0 +1,30 @@
+va	size	file	strict	rel	mac_name	mac_addr	family	relative_src
+0063BFA0	65	dec/d27_006384E0_nm.cpp	41	0.774			F0256	
+00624020	71	dec/d27_006232F0_nm.cpp	45	0.789			F0256	
+004AE420	59	dec/d26_004AE420_nm.cpp	37	0.755			F0256	src/game/std/LuaExtensions.cpp
+006AAA80	262	dec/d27_006A9EF0_nm.cpp	153	0.699			F0305	src/game/std/Snd87_stl.cpp
+0061C220	278	dec/gx_0061B510_nm.c	157	0.680			F0305	src/game/std/DX7Lights.cpp
+006915E0	262	dec/d27_0068FD10_nm.cpp	153	0.699			F0305	src/game/std/Snd87_stl.cpp
+005AB970	342	dec/gx_005A77F0_nm.c	113	0.473	std::vector<cSC4EffectDescription::cDescriptionRec,std::allocator<cSC4EffectDescription::cDescriptionRec>>::_M_fill_insert	osc	F0103	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+007D5D60	324	dec/gx_007D0FD0_nm.c	173	0.742			F0103	src/game/std/Snd87_stl.cpp
+00804C80	315	dec/gx_00802C00_nm.c	141	0.580	std::vector<cS3DMaterial,std::allocator<cS3DMaterial>>::_M_fill_insert	osc	F0103	src/game/std/Snd87_stl.cpp
+0064E200	316	dec/gx_0064A870_nm.c	129	0.554			F0103	src/game/cISC4MySimPool/LuaDbgVec80.cpp
+0058A020	333	dec/gx_00585110_nm.c	144	0.600			F0103	src/game/std/Snd87_stl.cpp
+005AAC40	77	dec/d27_5A9D00_nm.cpp	29	0.397			F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+0042FE10	77	dec/gm115_0042FE10.cpp	24	0.333	std::vector<cSLBuffer,std::allocator<cSLBuffer>>::push_back	007f0ac6	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+006BBB10	77	dec/gm119_006BBB10.cpp	24	0.333	std::vector<cGarbageHeap,std::allocator<cGarbageHeap>>::clear	0062096c	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+004863F0	78	dec/gm118_004863F0.cpp	24	0.333	std::vector<cRZString,std::allocator<cRZString>>::clear	005efae8	F0011	src/game/cSC4ConfigRuleManager/GM112_007D0C70_M.cpp
+0082FD90	32	dec/d28_0082C350_nm.cpp	9	0.429	cGZDrawContextRenderToBuffer::SetClipRect	osc	F0202	src/game/std/DX7Driver69.cpp
+006D6E10	33	dec/d27_006D38D0_nm.cpp	9	0.474	cSC4PathFinder::SetStartRect	00629f70	F0202	src/game/std/DX7Driver69.cpp
+006D6E40	33	dec/d27_006D38D0_nm.cpp	9	0.474	cSC4PathFinder::SetEndRect	00629f90	F0202	src/game/std/DX7Driver69.cpp
+0081FA30	34	dec/gm63_0081FA30.cpp	9	0.391	cRZNetSocket::SetPeerSocketAddress	osc	F0202	src/game/_unsorted/GM62_0081FA00_M.cpp
+006F1570	66	dec/gm45_006F1570.cpp	2	0.036			F0201	src/game/cSTEOverlayManager/GM37_G_M.cpp
+00758700	72	dec/gm59_00758700.cpp	2	0.033			F0201	
+006A2910	78	dec/gm64_006A2910.cpp	2	0.031			F0201	
+006F15C0	84	dec/gm184_006F15C0.cpp	2	0.029			F0201	
+00820840	73	dec/gxr_0081F7D0_nm.c	16	0.296	icf::cRZNetSocket::SetDebugOption	osc	F0758	src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+00820FB0	81	dec/gx_00820260_nm.c	10	0.167	cRZNetSocket::GetReceiveTimeout	osc	F0758	src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+0060D1F0	122	dec/gm172_0060D1F0.cpp	24	0.222	__gnu_cxx::hashtable<std::pair<unsigned_short_const,cISC4PropOccupantVisualEffect*>,unsigned_short,__gnu_cxx::hash<unsigned_short>,std::_Select1st<std::pair<unsigned_short_const,cISC4PropOccupantVisualEffect*>>,std::equal_to<unsigned_short>,std::allocator<cISC4PropOccupantVisualEffect*>>::erase	0070756e	F0363	src/game/_unsorted/GM171_00489CF0_M.cpp
+004480B0	122	dec/gm175_004480B0.cpp	19	0.171	__gnu_cxx::hash_set<cIGZMessageTarget2*,cSC4AnimationTickManager::MessageTargetPtrHash,std::equal_to<cIGZMessageTarget2*>,std::allocator<cIGZMessageTarget2*>>::insert	osc	F0363	src/game/_unsorted/GM171_00489CF0_M.cpp
+006CF5C0	156	dec/gx_006CF2F0_nm.c	58	0.460	sReportDealStatus<cISC4NeighborDeal>	0004ccb2	F0343	src/game/cSC4Advisor/SC4Advisor.cpp
+00418A80	144	dec/gm142_00418A80.cpp	14	0.117	sNotify<cISC4Advisor>	001e583c	F0343	src/game/cSC4Advisor/SC4Advisor.cpp

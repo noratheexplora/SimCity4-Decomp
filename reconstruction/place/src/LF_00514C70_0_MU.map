@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/LF_00514C70_0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@bf800000 .rdata$00A95D3C
+L __real@bf800000
+R __real@447a0000
+R __real@00000000

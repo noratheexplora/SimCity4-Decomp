@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSTEVolcanoLava/GM1773_0075DA90_MU.cpp placed at their original addresses (tools/check.py)
+S ?s_sqrt2@?1??F@Lava_F_0075DA90@@QAEHH@Z@4MA .bss$00B4D500
+S ?$S1@?1??F@Lava_F_0075DA90@@QAEHH@Z@4IA .bss$00B4D504
+R __real@4000000000000000
+R __real@00000000

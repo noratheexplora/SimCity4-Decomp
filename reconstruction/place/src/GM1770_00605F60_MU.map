@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4NetworkConstructionCrew/GM1770_00605F60_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00AA7458
+L __real@3d800000
+S __real@3f800000 .data$00B0B2E4
+L __real@3f800000
+R __real@3727c5ac

@@ -1,0 +1,18 @@
+# COMDATs of src/o1/std/PieSTL74t4.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$vector@UcElemAT4@@V?$allocator@UcElemAT4@@@_STL@@@_STL@@QAEPAUcElemAT4@@PAU3@0@Z .text$009BBA10
+K ?erase@?$vector@UcElemAT4@@V?$allocator@UcElemAT4@@@_STL@@@_STL@@QAEPAUcElemAT4@@PAU3@0@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy_ptrs@PAUcElemAT4@@PAU1@@_STL@@YAPAUcElemAT4@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_ptrs@PAUcElemBT4@@PAU1@@_STL@@YAPAUcElemBT4@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_ptrs@PAUcElemCT4@@PAU1@@_STL@@YAPAUcElemCT4@@PAU1@00ABU__false_type@0@@Z
+R ??$__copy_ptrs@PAUcElemDT4@@PAU1@@_STL@@YAPAUcElemDT4@@PAU1@00ABU__false_type@0@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??$_Destroy@PAUcElemAT4@@@_STL@@YAXPAUcElemAT4@@0@Z
+R ??$_Destroy@PAUcElemBT4@@@_STL@@YAXPAUcElemBT4@@0@Z
+R ??$_Destroy@PAUcElemCT4@@@_STL@@YAXPAUcElemCT4@@0@Z
+R ??$_Destroy@PAUcElemDT4@@@_STL@@YAXPAUcElemDT4@@0@Z
+R ?erase@?$vector@UcElemBT4@@V?$allocator@UcElemBT4@@@_STL@@@_STL@@QAEPAUcElemBT4@@PAU3@0@Z
+R ?erase@?$vector@UcElemCT4@@V?$allocator@UcElemCT4@@@_STL@@@_STL@@QAEPAUcElemCT4@@PAU3@0@Z
+R ?erase@?$vector@UcElemDT4@@V?$allocator@UcElemDT4@@@_STL@@@_STL@@QAEPAUcElemDT4@@PAU3@0@Z

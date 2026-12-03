@@ -1,0 +1,6 @@
+??1?$_Filebuf_Tmp_Buf@G@_STL@@QAE@XZ
+?_S_classic_table@?$ctype@D@_STL@@0QBW4mask@ctype_base@2@B
+?_S_lower@?$ctype@D@_STL@@0QBEB
+?_S_upper@?$ctype@D@_STL@@0QBEB
+?atan2@@YAMMM@Z
+_atan2f

@@ -1,0 +1,19 @@
+00432860	155	dec/prmb_00432860.c	0.118	0.354	regalloc		src/o1/cSndSystem/SndSystem.cpp
+005F1C50	162	dec/vc_005F1C50.cpp	0.125	0.275	regalloc		src/game/cGZLuaScriptServer/LuaDebugService11.cpp
+00473D40	165	dec/vc_00473D40.cpp	0.108	0.365	regalloc		src/game/cSC4ModelMaker/GM230_00495360_M.cpp
+00627220	113	dec/prmb_00627220.cpp	0.163	0.256	regalloc	F0483	src/game/std/GM268_006240D0_M.cpp
+0062C510	113	dec/prmb_0062C510.c	0.167	0.262	regalloc	F0483	src/game/std/GM268_006240D0_M.cpp
+006ACE00	95	dec/prmb_006ACE00.c	0.164	0.259	regalloc	F0542	src/game/_unsorted/D40_LuaCtor.cpp
+006DFF70	95	dec/prmb_006DFF70.c	0.164	0.259	regalloc	F0542	src/game/_unsorted/D40_LuaCtor.cpp
+005DBE20	127	dec/gx_005D9E70_nm.c	0.165	0.674	regalloc	F0440	src/game/cSC4LandfillZone/GM175_006BA3C0_M.cpp
+005DBEA0	130	dec/gx_005D9E70_nm.c	0.165	0.674	regalloc	F0440	src/game/cSC4LandfillZone/GM175_006BA3C0_M.cpp
+0086D7A0	44	dec/gm100_0086D7A0.cpp	0.167	0.417		F0678	src/game/cGDriverDD/GDriverDD.cpp
+0086D7D0	44	dec/gm101_0086D7D0.cpp	0.167	0.417		F0678	src/game/cSC4WinLoadHeightField/GM17_0079D650_M.cpp
+00517D40	165	dec/prmb_00517D40.c	0.170	0.170	regalloc		src/o1/_unsorted/TTZone2.cpp
+0060FA90	190	dec/prmb_0060FA90.c	0.231	0.259	regalloc		src/o1/_unsorted/TTZone2.cpp
+0051AB00	49	dec/gx_005187F0_nm.c	0.171	0.659	regalloc	F0369	src/game/_unsorted/GM247_005D1CA0_M.cpp
+0051AB40	49	dec/gx_005187F0_nm.c	0.171	0.659	regalloc	F0369	src/game/cRZSystemService/GM97_005D1990_M.cpp
+00518AC0	89	dec/gx_005187F0_nm.c	0.173	0.280	regalloc	F0368	src/game/_unsorted/GM271_005BDE30_M.cpp
+0075B170	89	dec/gx_00758990_nm.c	0.173	0.280	regalloc	F0368	src/game/_unsorted/GM271_005BDE30_M.cpp
+004743E0	114	dec/prmb_004743E0.c	0.175	0.508	regalloc	F0298	src/game/_unsorted/LuaStateStatics.cpp
+00474460	114	dec/prmb_00474460.c	0.175	0.508	regalloc	F0298	src/game/_unsorted/LuaStateStatics.cpp

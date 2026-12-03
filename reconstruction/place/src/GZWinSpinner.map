@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZWinSpinner/GZWinSpinner.cpp placed at their original addresses (tools/check.py)
+S ?AddRef@cGZWinSpinner@@WNI@AEIXZ .text$0095BA81
+S ?Release@cGZWinSpinner@@WNI@AEIXZ .text$0095BA8C
+S ?QueryInterface@cGZWinSpinner@@WNI@AE_NIPAPAX@Z .text$009C4BF3
+S ??_GcGZWinSpinner@@UAEPAXI@Z .text$009C599A
+S ??_7cIGZWinSpinner@@6B@ .rdata$00AE0B00
+S ??_7cGZWinSpinner@@6BcGZWin@@@ .rdata$00AE0B90
+S ??_7cGZWinSpinner@@6BcIGZWinSpinner@@@ .rdata$00AE0DF0
+R ??0cFontColor@@QAE@XZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??0cIGZUnknown@@QAE@XZ

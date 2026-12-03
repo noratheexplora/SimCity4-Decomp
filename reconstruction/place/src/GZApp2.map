@@ -1,0 +1,17 @@
+# COMDATs of src/o1/cGZApp/GZApp2.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cGZApp@@W3AE_NIPAPAX@Z .text$0087B11C
+S ?Release@cGZApp@@W3AEIXZ .text$0087B124
+S ??_EcGZApp@@W3AEPAXI@Z .text$0087B12C
+S ?QueryInterface@cGZApp@@WBM@AE_NIPAPAX@Z .text$0087B134
+S ?Release@cGZApp@@WBM@AEIXZ .text$0087B13C
+S ??_GcGZApp@@UAEPAXI@Z .text$0087B1A7
+S ?AddRef@cGZApp@@W3AEIXZ .text$00934722
+S ?AddRef@cGZApp@@WBM@AEIXZ .text$00934742
+S ??_7cIGZApp@@6B@ .rdata$00AC3154
+S ??_7cGZApp@@6B@ .rdata$00AC3190
+S ??_7cGZApp@@6BcRZUnknown@@@ .rdata$00AC31CC
+S ??_7cGZApp@@6BcIGZSystemService@@@ .rdata$00AC31E4
+R ??0cIGZUnknown@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

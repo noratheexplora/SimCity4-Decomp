@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/GM274_0064B660_M.cpp placed at their original addresses (tools/check.py)
+S ??4?$list@US274_0064B660@@V?$allocator@US274_0064B660@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$0064B660
+K ??4?$list@US274_0064B660@@V?$allocator@US274_0064B660@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+S ?erase@?$list@US274_0064B660@@V?$allocator@US274_0064B660@@@_STL@@@_STL@@QAE?AU?$_List_iterator@US274_0064B660@@U?$_Nonconst_traits@US274_0064B660@@@_STL@@@2@U32@0@Z .text$006A2600
+S ??$_M_insert_dispatch@U?$_List_iterator@US274_0064B660@@U?$_Const_traits@US274_0064B660@@@_STL@@@_STL@@@?$list@US274_0064B660@@V?$allocator@US274_0064B660@@@_STL@@@_STL@@QAEXU?$_List_iterator@US274_0064B660@@U?$_Nonconst_traits@US274_0064B660@@@_STL@@@1@U?$_List_iterator@US274_0064B660@@U?$_Const_traits@US274_0064B660@@@_STL@@@1@1ABU__false_type@1@@Z .text$006F1570
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z

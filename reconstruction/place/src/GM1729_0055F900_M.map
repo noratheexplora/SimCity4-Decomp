@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/GM1729_0055F900_M.cpp placed at their original addresses (tools/check.py)
+S ?back@?$deque@UP8_1729_55F900@@V?$allocator@UP8_1729_55F900@@@_STL@@@_STL@@QAEAAUP8_1729_55F900@@XZ .text$0055F900
+K ?back@?$deque@UP8_1729_55F900@@V?$allocator@UP8_1729_55F900@@@_STL@@@_STL@@QAEAAUP8_1729_55F900@@XZ

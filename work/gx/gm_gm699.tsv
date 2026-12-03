@@ -1,0 +1,7 @@
+00800860	698	dec/vc4_00800860.cpp	0.271	0.683	regalloc		
+0049A530	694	dec/prms_0049A530.cpp	0.194	0.697			
+004BCB00	694	dec/prms_004BCB00.cpp	0.193	0.618	regalloc		
+006B2CB0	694	dec/prms_006B2CB0.cpp	0.183	0.869	regalloc		
+00632580	688	dec/prms_00632580.cpp	0.175	0.562	regalloc		
+006FD260	687	dec/gx_006FA070_nm.c	0.167	0.684			
+006EC570	681	dec/vc2_006EC570.cpp	0.280	0.606	regalloc		

@@ -1,0 +1,519 @@
+va	size	diff_lines	primary	tags	stl	best_file
+00680910	8	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm36_l.cpp
+008018B0	17	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/ff1_00801380.c
+00418C10	19	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	low:std::vector<cRZAutoRefCount<cISC4Advice>	dec/prmb_00418C10.cpp
+005D80A0	20	3	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_005D80A0.cpp
+004FB340	22	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/d26_004FB2B0_nm.cpp
+006E0010	25	4	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/prmb_006E0010.cpp
+008201A0	26	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1235_008201A0.cpp
+0086B470	26	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_0086B470.cpp
+0086C9E0	27	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_0086C9E0.cpp
+007BFFA0	28	6	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/prmb_007BFFA0.cpp
+0086A980	30	1	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm2_0086A980_nm.cpp
+00524560	32	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_00524560.cpp
+004DE600	34	1	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmo_004DE600_1d648bce.cpp
+00427410	36	6	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/gm1282_00427410.cpp
+00427440	36	6	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/gm1282_00427410.cpp
+00417A00	37	3	mov+jump_layout	lines-1,ours_missing		dec/prmb_00417A00.cpp
+00801AA0	37	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/d28_00801850_nm.cpp
+00505210	38	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_00505210.cpp
+00505300	39	6	mov+jump_layout	lines-2,ours_missing		dec/prmb_00505300.cpp
+00431400	41	4	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_00431400.cpp
+004FA6A0	41	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_004FA6A0_1.cpp
+00510210	41	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_00510210.cpp
+006E3160	41	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_006E3160_1.cpp
+006F7D70	41	5	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_006F7D70.c
+005CC3E0	43	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/fs_005CC3E0_1.cpp
+005FF220	43	3	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy,stlhint	med:std::vector<SX0067CB20_0067CB20>{callee,	dec/prmb_005FF220.cpp
+0060C930	45	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1231_0060C930.cpp
+0062BEF0	45	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/d27_006232F0_nm.cpp
+005BFF50	47	6	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,regdriven		dec/prmb_005BFF50.cpp
+005E1B90	48	3	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_005E1B90.cpp
+0086AB30	48	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_0086AB30.cpp
+00801F80	49	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/ac2_00801F80.cpp
+0058D900	51	4	mov+jump_layout	ours_equal_n,jumptarget		dec/prmb_0058D900.cpp
+004DCC30	53	4	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/gm319_004DCC30.cpp
+00550090	53	3	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint,regdriven	low:std::vector<tAutomataState*>{mac}	dec/prmb_00550090.cpp
+005E9950	53	5	mov+jump_layout	lines-1,ours_missing		dec/prmb_005E9950.cpp
+007A12D0	53	1	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::vector<Q271_005BFE60>{callee,fake-n	dec/gm365_007A12D0.cpp
+00424E30	54	4	spill_copy_mov	ours_equal_n,stk_spill		dec/if_00424E30_1.cpp
+005BFC90	54	4	mov+jump_layout	ours_equal_n,jumptarget,stlhint	med:length/range check throw (allocate n>max	dec/gm1624_005BFC90.cpp
+00507AC0	57	5	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_00507AC0.cpp
+007FF150	57	5	spill_copy_mov	lines-5,ours_missing,stk_spill		dec/prmb_007FF150.cpp
+00820410	58	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm62_00820410.cpp
+00817A00	59	3	mov+jump_layout	lines-1,ours_missing		dec/prmb_00817A00.cpp
+00801DC0	65	3	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00801DC0.cpp
+00680A50	66	6	mov+jump_layout	lines+4,ours_extra		dec/prmb_00680A50.cpp
+004773D0	67	2	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/ff1_004773D0.cpp
+007BFBE0	67	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_007BFBE0.cpp
+0086DC00	68	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_0086DC00.cpp
+0073CEF0	70	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm127_0073CEF0_nm.cpp
+00864480	71	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/d28_00862DC0_nm.cpp
+0086D190	71	4	mov+jump_layout	lines+2,ours_extra		dec/fs_0086D190_1.cpp
+004728B0	72	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	low:std::vector<cSC4Flame*>{mac}	dec/gm1576_004728B0.cpp
+005D1810	72	4	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_005D1810.cpp
+00821320	72	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1583_00821320.cpp
+006E0B30	74	3	spill_copy_mov	lines+3,ours_extra,stk_spill		dec/if_006E0B30_0.cpp
+006E3720	75	3	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/lf_006E3720_0.cpp
+0048DA50	77	1	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::vector<Q271_005BFE60>{callee,fake-n	dec/gm191_0048DA50.cpp
+004F0480	77	5	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/gm1587_004F0480.cpp
+0076E710	77	4	spill_copy_mov	ours_equal_n,stk_spill		dec/if_0076E710_1.cpp
+0076E760	77	4	spill_copy_mov	ours_equal_n,stk_spill		dec/if_0076E760_1.cpp
+005E96E0	79	1	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_005E96E0.cpp
+005C3F90	80	2	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/vc2_005C3F90.cpp
+0069F500	80	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:uninitialized copy/fill/destroy	dec/prmb_0069F500.cpp
+0082B7D0	80	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/ac2_0082B7D0.cpp
+007E5BB0	81	1	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/fs_007E5BB0_1.cpp
+00777EB0	82	3	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1204_00777EB0.cpp
+00826950	83	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/prmb_00826950.cpp
+004BE8F0	84	5	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_004BE8F0.cpp
+004C5690	85	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1587_004C5690.cpp
+005ED870	87	1	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1587_005ED870.cpp
+00579AE0	88	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1258_00579AE0.cpp
+005EC510	88	4	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1560_005EC510.cpp
+00477600	90	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_00477600.cpp
+00804ED0	90	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/ac2_00804ED0.cpp
+005BE1E0	91	3	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1196_005BE1E0.cpp
+005FD130	92	4	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_005FD130.cpp
+00793ED0	92	4	mov+jump_layout	lines-2,ours_missing		dec/prmb_00793ED0.cpp
+00867CD0	93	1	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_00867CD0.cpp
+005E92D0	94	2	spill_copy_mov	ours_equal_n,stk_spill,stlhint	med:std::find @004696C0	dec/gm1169_005E92D0.cpp
+0068BE10	96	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1583_0068BE10.cpp
+0069F9D0	96	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:uninitialized copy/fill/destroy	dec/prmb_0069F9D0.cpp
+007B6AD0	96	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1190_007B6AD0.cpp
+0068BE70	98	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1580_0068BE70.cpp
+005ABDC0	99	3	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1187_005ABDC0.cpp
+006625F0	99	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_006625F0.cpp
+00793FF0	99	4	spill_copy_mov	ours_equal_n,stk_spill		dec/gm1561_00793FF0.cpp
+004C75F0	100	2	spill_copy_mov	ours_equal_n,stk_spill		dec/gm1587_004C75F0.cpp
+008203A0	104	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm112_008203A0.cpp
+006D4680	110	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_006D4680.cpp
+00420270	111	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_00420270.cpp
+004CAC50	112	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1576_004CAC50.cpp
+005BC9D0	112	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1289_005BC9D0.cpp
+004702B0	114	5	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1224_004702B0.cpp
+005E1240	116	5	spill_copy_mov	lines-1,ours_missing,stk_spill,regdriven		dec/prmb_005E1240.cpp
+004851B0	119	2	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/if_004851B0_0.cpp
+00507CD0	120	4	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_00507CD0.cpp
+0049CE20	123	6	spill_copy_mov	lines+4,ours_extra,stk_spill		dec/prmb_0049CE20.cpp
+006D5200	123	2	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/gm1606_006D5200.cpp
+00494310	126	3	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	med:std::vector<DeferredOccupantOperation_3B	dec/prmb_00494310.cpp
+006156B0	126	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_006156B0.cpp
+008212A0	127	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1584_008212A0.cpp
+005C0EB0	129	3	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1226_005C0EB0.cpp
+005D4A20	129	2	spill_copy_mov	ours_equal_n,stk_spill		dec/prmo_005D4A20_39d9deb9.cpp
+00683640	129	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1173_00683640.cpp
+004B5D80	133	1	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/if_004B5D80_1.cpp
+00775B50	133	1	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	med:length/range check throw (allocate n>max	dec/gm1354_00775B50.cpp
+007CC200	133	4	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	med:std::vector<cS3DVector2>{mac,mac-self}	dec/prmb_007CC200.cpp
+0056CF50	136	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/if_0056CF50_0.cpp
+005F9000	138	3	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1169_005F9000.cpp
+004C4630	140	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/prmb_004C4630.cpp
+00564450	141	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1155_00564450.cpp
+007C2220	141	6	spill_copy_mov	lines-6,ours_missing,stk_spill		dec/gm1586_007C2220.cpp
+006E31C0	142	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_006E31C0.cpp
+0082F1B0	143	4	spill_copy_mov	ours_equal_n,stk_spill,stlhint	low:std::vector<float>{mac} | std::vector<Pi	dec/prmb_0082F1B0.cpp
+004B8790	146	4	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_004B8790.cpp
+0058E340	147	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1388_0058E340.cpp
+0052F870	149	6	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/if_0052F870_0.cpp
+0043F5A0	152	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1681_0043F5A0.cpp
+006A7F90	160	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1190_006A7F90.cpp
+0065E930	163	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_0065E930.cpp
+00669470	163	5	spill_copy_mov	lines+1,ours_extra,stk_spill,regdriven		dec/gm1046_00669470.cpp
+0080EBE0	163	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1175_0080EBE0.cpp
+0047B1F0	165	2	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1153_0047B1F0.cpp
+007C6D80	165	3	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::list<cSC43DRender::DirtyRectangleQu	dec/gm1569_007C6D80.cpp
+00579600	169	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	low:std::vector<unsigned long>{member,fake-n	dec/gm1185_00579600.cpp
+0060CF80	173	6	spill_copy_mov	lines-6,ours_missing,stk_spill		dec/prmb_0060CF80.cpp
+007E4910	183	6	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1195_007E4910.cpp
+0057C7C0	185	6	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	low:std::list<cSC4DisasterInstancePipeBurst:	dec/gm1050_0057C7C0.cpp
+0054D4A0	187	6	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_0054D4A0.cpp
+004BC230	191	4	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/prmb_004BC230.cpp
+0051C3D0	193	4	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/gm1168_0051C3D0.cpp
+00703C50	193	4	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint	med:std::set<AgentInfo_00703850>{callee,va-s	dec/gm1168_00703C50.cpp
+00764030	194	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1282_00764030.cpp
+0050B290	208	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1198_0050B290.cpp
+00640E10	211	3	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1571_00640E10.cpp
+0052F490	216	4	spill_copy_mov	lines-4,ours_missing,reg_or_mem_copy,stlhint	low:std::vector<tAutomataState*>{mac}	dec/gm992_0052F490.cpp
+004E3A10	218	4	mov+jump_layout	ours_equal_n,jumptarget		dec/prmo_004E3A10_d3946973.cpp
+0052BC50	218	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy,regdriven		dec/gm1062_0052BC50.cpp
+0049DBA0	221	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_0049DBA0.cpp
+006155C0	229	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1671_006155C0.cpp
+007FEEF0	231	4	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1301_007FEEF0.cpp
+00757560	233	3	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_00757560.cpp
+004852A0	238	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1671_004852A0.cpp
+00434520	241	6	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/gm1654_00434520.cpp
+00547530	250	4	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	low:std::vector<cIS3DModelInstanceAnimated*>	dec/prmb_00547530.cpp
+006EAED0	253	4	spill_copy_mov	ours_equal_n,stk_spill		dec/gm1159_006EAED0.cpp
+0043AFF0	260	4	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1323_0043AFF0.cpp
+005180E0	263	4	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	med:std::list<cISC4Automaton*>{mac}	dec/gm1576_005180E0.cpp
+007D3D80	264	4	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/prmb_007D3D80.cpp
+0048F380	268	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1653_0048F380.cpp
+0065AF10	268	2	spill_copy_mov	lines+2,ours_extra,reg_or_mem_copy		dec/prmb_0065AF10.cpp
+006478A0	270	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1170_006478A0.cpp
+005D7F00	279	1	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_005D7F00.cpp
+007B2500	283	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1661_007B2500.cpp
+007BA300	285	5	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_007BA300.cpp
+00700200	289	4	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/gm1005_00700200.cpp
+0060A920	292	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	low:std::vector<sVF_V3F_C4UB>{mac}	dec/gm1174_0060A920.cpp
+0043AA30	305	4	spill_copy_mov	ours_equal_n,stk_spill,jumptarget		dec/gm1154_0043AA30.cpp
+00820260	308	5	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm842_00820260.cpp
+00689940	310	3	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1580_00689940.cpp
+0083F420	324	4	spill_copy_mov	lines+4,ours_extra,stk_spill		dec/gm1191_0083F420.cpp
+0078C770	329	4	spill_copy_mov	ours_equal_n,stk_spill,stlhint	low:std::vector<cGZPersistResourceKey>{mac}	dec/prmb_0078C770.cpp
+0046A050	331	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/mb_0046A050_m.cpp
+007BA030	335	3	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1131_007BA030.cpp
+005E17C0	336	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	low:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/gm1356_005E17C0.cpp
+006F7BA0	338	4	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_006F7BA0.cpp
+007E8F30	340	5	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1676_007E8F30.cpp
+006F91C0	376	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1670_006F91C0.cpp
+00730BA0	388	4	mov+jump_layout	lines-2,ours_missing		dec/mb_00730BA0_m.cpp
+00454C10	389	3	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1594_00454C10.cpp
+004AF630	389	6	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_004AF630.cpp
+0041E320	398	5	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	med:std::set<cIGZWin*>{mac}	dec/prmb_0041E320.cpp
+00573340	404	3	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/mb_00573340_m.cpp
+004F6620	410	5	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	med:std::list<cSC4AudioScapeManager::tGroup*	dec/gm1569_004F6620.cpp
+007055B0	412	4	spill_copy_mov	ours_equal_n,stk_spill		dec/bf_007055B0.cpp
+004A24D0	414	3	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_004A24D0.cpp
+005EEC00	461	4	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	low:std::vector<cS3DTextureBinding*>{mac}	dec/gm1667_005EEC00.cpp
+004CCCB0	612	6	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/prmb_004CCCB0.cpp
+004352B0	645	4	spill_copy_mov	ours_equal_n,stk_spill,stlhint	low:std::deque<cISC4PathFinder::RouteData>{m	dec/co_004352B0_12.cpp
+00564060	668	2	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/mb_00564060_m.cpp
+007F1320	785	1	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/co_007F1320_1.cpp
+005AD890	1050	1	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_005AD890.cpp
+00742150	22	8	spill_copy_mov	lines+4,ours_extra,reg_or_mem_copy		dec/gm60_00742150.cpp
+00869700	36	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/d28_00866E20_nm.cpp
+0082C1C0	38	8	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/gm425_0082C1C0.cpp
+00830690	38	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1560_00830690.cpp
+004AE0F0	67	9	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1312_004AE0F0.cpp
+0079D6B0	67	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,regdriven		dec/if_0079D6B0_1.cpp
+00521550	69	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00521550.cpp
+005833A0	69	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_005833A0.cpp
+00772EE0	75	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00772EE0.cpp
+006EAFD0	76	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_006EAFD0.cpp
+006EB020	76	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_006EB020.cpp
+00567C90	77	7	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/gm1345_00567C90.cpp
+0055CA90	82	9	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:std::vector<tAutomataState*>{mac}	dec/prmb_0055CA90.cpp
+00695F10	84	11	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1220_00695F10.cpp
+005D26C0	86	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1338_005D26C0.cpp
+00473E60	88	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1085_00473E60.cpp
+0046A5D0	89	10	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_0046A5D0.cpp
+00507E00	90	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1525_00507E00.cpp
+0057FEA0	90	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_0057FEA0_0.cpp
+0057CB30	91	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	med:std::list<cSC4DisasterInstancePipeBurst:	dec/prmb_0057CB30.cpp
+008049C0	93	9	mov+jump_layout	lines+1,ours_extra		dec/prmb_008049C0.cpp
+004899F0	95	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_004899F0.cpp
+00742F60	96	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:std::vector<unsigned long>{mac} | std::v	dec/prmb_00742F60.cpp
+0046AE00	97	12	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	med:std::vector<E1547_5A46_s004BFF30>{callee	dec/gm1522_0046AE00.cpp
+00624F00	99	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	med:std::vector<unsigned char>{mac,member} |	dec/gm136_00624F00.cpp
+006E08D0	99	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_006E08D0.cpp
+0080B020	99	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_0080B020.cpp
+008050E0	100	11	mov+jump_layout	lines-1,ours_missing		dec/prmb_008050E0.cpp
+006AD6B0	101	10	spill_copy_mov	ours_equal_n,stk_spill,jumptarget		dec/prmb_006AD6B0.cpp
+0086B2D0	101	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_0086B2D0.cpp
+005188C0	103	14	spill_copy_mov	lines+6,ours_extra,stk_spill		dec/if_005188C0_1.cpp
+00727F20	104	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1523_00727F20.cpp
+0080FA40	104	7	spill_copy_mov	lines-5,ours_missing,stk_spill		dec/if_0080FA40_0.cpp
+005BE430	106	7	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy		dec/prmb_005BE430.cpp
+0080B3B0	106	7	mov+jump_layout	lines-5,ours_missing		dec/prmb_0080B3B0.cpp
+004A7700	107	9	spill_copy_mov	lines-9,ours_missing,reg_or_mem_copy		dec/prmb_004A7700.cpp
+007AA3C0	107	7	mov+jump_layout	lines+1,ours_extra		dec/prmb_007AA3C0.cpp
+00473BF0	108	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_00473BF0.cpp
+0057BA00	109	14	spill_copy_mov	lines+4,ours_extra,stk_spill		dec/prmb_0057BA00.cpp
+00577920	112	12	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_00577920.cpp
+006833F0	112	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_006833F0.cpp
+0050D490	114	8	mov+jump_layout	ours_equal_n,jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/vc2_0050D490.cpp
+0057FF60	114	10	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/prmb_0057FF60.cpp
+00581380	114	9	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00581380.cpp
+0061AF90	114	7	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_0061AF90.cpp
+00729F90	116	9	spill_copy_mov	lines+7,ours_extra,stk_spill		dec/prmb_00729F90.cpp
+005A4AD0	117	10	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/gm1389_005A4AD0.cpp
+00679330	117	12	spill_copy_mov	lines+4,ours_extra,stk_spill,stlhint	med:std::hash_set<E6CC_006CCEF0*,H6CC_006CCE	dec/prmb_00679330.cpp
+004F5520	119	12	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_004F5520.cpp
+008024F0	119	8	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_008024F0.cpp
+004A4AD0	121	10	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	med:std::hash_map<G257K2,int,G257H4A4>{calle	dec/prmb_004A4AD0.cpp
+005D7D50	122	7	spill_copy_mov	lines+3,ours_extra,stk_spill		dec/prmb_005D7D50.cpp
+00812190	122	11	mov+jump_layout	lines+3,ours_extra		dec/fs_00812190_1.cpp
+00680AA0	123	9	spill_copy_mov	lines-1,ours_missing,pushpop,reg_or_mem_copy,regdriven		dec/prmb_00680AA0.cpp
+005C2010	128	10	spill_copy_mov	lines-2,ours_missing,stk_spill,regdriven		dec/prmb_005C2010.cpp
+008283C0	132	9	spill_copy_mov	lines+3,ours_extra,stk_spill		dec/prmb_008283C0.cpp
+00454B20	136	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_00454B20.cpp
+0058D4D0	136	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0058D4D0.cpp
+004FA260	141	14	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_004FA260.cpp
+0043F330	143	12	spill_copy_mov	lines+4,ours_extra,stk_spill		dec/prmb_0043F330.cpp
+0054E6F0	146	15	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_0054E6F0.cpp
+00808BD0	146	9	spill_copy_mov	lines+3,ours_extra,reg_or_mem_copy		dec/prmb_00808BD0.cpp
+004A86F0	148	12	mov+jump_layout	lines+2,ours_extra		dec/gm193_004A86F0.cpp
+00676BE0	149	15	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	low:std::map<const char*,int,nSCRes::cComman	dec/prmb_00676BE0.cpp
+005EBA70	150	10	mov+jump_layout	ours_equal_n,jumptarget,stlhint,regdriven	med:std::vector<cRZString>{mac}	dec/gm1526_005EBA70.cpp
+004F9AF0	151	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1391_004F9AF0.cpp
+005C29D0	151	15	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_005C29D0.cpp
+0080EA90	151	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_0080EA90_0.cpp
+005D2550	153	10	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/prmb_005D2550.cpp
+0082CF40	156	11	spill_copy_mov	lines+5,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0082CF40.cpp
+00435030	157	11	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1400_00435030.cpp
+00557320	159	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_00557320_1.cpp
+00751540	160	10	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/if_00751540_1.cpp
+007FC0A0	162	10	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_007FC0A0.cpp
+0049EE80	164	16	spill_copy_mov	lines-6,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_0049EE80.cpp
+006EAE20	164	7	spill_copy_mov	lines-5,ours_missing,stk_spill		dec/if_006EAE20_0.cpp
+00517D40	165	11	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1294_00517D40.cpp
+006DF8C0	167	11	spill_copy_mov	lines+7,ours_extra,stk_spill		dec/co_006DF8C0_1.cpp
+0058F230	169	15	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	low:inlined allocate (RZSTLAlloc)	dec/gm1456_0058F230.cpp
+0053A360	171	12	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_0053A360.cpp
+005EE360	172	10	spill_copy_mov	lines-4,ours_missing,stk_spill		dec/prmb_005EE360.cpp
+0076EE90	172	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_0076EE90.cpp
+00455540	173	13	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	med:std::string{callee,fake-names}	dec/gm1058_00455540.cpp
+0076A430	175	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1680_0076A430.cpp
+006E9620	177	9	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:std::vector<cPortGrowthRule>{mac}	dec/lf_006E9620_0.cpp
+00524AB0	179	9	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/if_00524AB0_0.cpp
+004A0290	183	12	mov+jump_layout	ours_equal_n,jumptarget,stlhint	med:std::vector<PNode4A0_004A01C0*>{callee,v	dec/if_004A0290_1.cpp
+00804BC0	183	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00804BC0.cpp
+005F50F0	188	15	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_005F50F0.cpp
+00612EB0	190	8	mov+jump_layout	ours_equal_n,jumptarget		dec/if_00612EB0_0.cpp
+00612F70	190	8	mov+jump_layout	ours_equal_n,jumptarget		dec/if_00612F70_0.cpp
+0052C020	191	12	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint,regdriven	low:std::hash_set<cISC4Automaton*,cISC4Autom	dec/prmb_0052C020.cpp
+00620F00	192	9	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_00620F00.cpp
+0083DFB0	192	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_0083DFB0.cpp
+0049CB10	195	18	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	low:std::vector<unsigned short>{mac}	dec/prmb_0049CB10.cpp
+00831200	195	9	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/prmb_00831200.cpp
+00847E40	195	10	mov+jump_layout	ours_equal_n,jumptarget		dec/prmb_00847E40.cpp
+004BDFD0	196	12	spill_copy_mov	lines-6,ours_missing,reg_or_mem_copy		dec/mb_004BDFD0_m.cpp
+0057C390	199	12	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/prmb_0057C390.cpp
+00526180	203	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1227_00526180.cpp
+00726890	203	13	spill_copy_mov	lines+5,ours_extra,stk_spill,stlhint	low:std::vector<std::vector<bool>>{mac} | st	dec/if_00726890_0.cpp
+00726A40	204	13	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1059_00726A40.cpp
+004A4760	205	16	mov+jump_layout	lines+2,ours_extra,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_004A4760.cpp
+00777800	205	13	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00777800.cpp
+0086EAF0	207	11	spill_copy_mov	lines+5,ours_extra,stk_spill		dec/if_0086EAF0_0.cpp
+007438C0	208	21	mov+jump_layout	lines-1,ours_missing,regdriven		dec/prmb_007438C0.cpp
+0046D1D0	210	15	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	med:std::list<cSC4DispatchVehicleView::tRect	dec/prmb_0046D1D0.cpp
+005F4D10	211	11	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm189_005F4D10.cpp
+0069E720	211	9	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1528_0069E720.cpp
+00474A50	212	9	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	med:std::map<unsigned long,cISC4Demand_00497	dec/gm1680_00474A50.cpp
+0058E260	213	18	mov+jump_layout	lines+4,ours_extra		dec/prmb_0058E260.cpp
+004D7D70	214	12	spill_copy_mov	lines-6,ours_missing,stk_spill		dec/prmb_004D7D70.cpp
+007D4340	215	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/gm1514_007D4340.cpp
+004E6D20	218	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	med:std::vector<unsigned long>{mac}	dec/prmb_004E6D20.cpp
+004A3770	220	21	spill_copy_mov	lines-3,ours_missing,pushpop,reg_or_mem_copy		dec/gm1374_004A3770.cpp
+0057EE40	220	13	mov+jump_layout	lines+1,ours_extra,stlhint	med:std::list<cSC4ToxicOccupant*>{mac}	dec/prmb_0057EE40.cpp
+0045FCE0	222	10	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/if_0045FCE0_0.cpp
+00439890	225	15	spill_copy_mov	lines+1,ours_extra,stk_spill,regdriven		dec/prmb_00439890.cpp
+0060E2D0	226	21	mov+jump_layout	lines+1,ours_extra,stlhint	med:std::hash_map<unsigned short,cSC4Network	dec/prmb_0060E2D0.cpp
+004F5E30	227	23	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	med:std::list<cSC4AudioScapeManager::tSoundD	dec/prmb_004F5E30.cpp
+004C5BA0	229	13	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_004C5BA0.cpp
+005FF770	233	8	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	med:std::vector<cSCPropertyHolder::PropertyD	dec/gm1659_005FF770.cpp
+007D0DC0	235	18	spill_copy_mov	lines-4,ours_missing,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_007D0DC0.cpp
+00810400	237	15	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy,stlhint	med:std::deque<EF_0080FDB0>{callee,fake-name	dec/prmb_00810400.cpp
+00475D20	241	25	mov+jump_layout	lines+1,ours_extra,stlhint	low:std::list<cSC4HistoryNode>{mac}	dec/prmb_00475D20.cpp
+00515770	248	10	spill_copy_mov	lines-4,ours_missing,stk_spill,stlhint	low:std::vector<unsigned long>{mac}	dec/prmb_00515770.cpp
+0050CCA0	249	16	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0050CCA0.cpp
+005FFA40	249	14	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	med:std::vector<cSCPropertyHolder::PropertyD	dec/prmb_005FFA40.cpp
+004F9150	250	17	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/if_004F9150_0.cpp
+005FF5D0	250	14	spill_copy_mov	lines+6,ours_extra,stk_spill		dec/if_005FF5D0_0.cpp
+004559E0	253	10	spill_copy_mov	ours_equal_n,stk_spill		dec/gm1607_004559E0.cpp
+0053F940	256	26	spill_copy_mov	ours_equal_n,stk_spill,stlhint,regdriven	med:std::vector<cS3DVector3_00548F10>{callee	dec/gm1541_0053F940.cpp
+007641F0	257	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1655_007641F0.cpp
+007E6B50	257	29	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/if_007E6B50_1.cpp
+00650140	258	10	spill_copy_mov	ours_equal_n,stk_spill		dec/prmb_00650140.cpp
+006AE830	264	13	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::list<cSC4FlammabilitySimulator::tHo	dec/gm1683_006AE830.cpp
+004FD790	266	20	spill_copy_mov	lines+2,ours_extra,reg_or_mem_copy		dec/prmb_004FD790.cpp
+0052FE50	268	10	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/gm1664_0052FE50.cpp
+00589E80	268	13	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	med:std::string{callee,fake-names}	dec/prmb_00589E80.cpp
+004A3040	271	13	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_004A3040.cpp
+0064DFC0	274	8	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1657_0064DFC0.cpp
+004B0A00	277	26	mov+jump_layout	ours_equal_n,jumptarget,stlhint,regdriven	med:std::hash_map<cISC4NetworkOccupant*,cISC	dec/prmb_004B0A00.cpp
+006BCAA0	278	29	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/if_006BCAA0_0.cpp
+007AE7B0	279	7	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::vector<E12_00624D60>{callee,fake-na	dec/if_007AE7B0_1.cpp
+004C9310	282	24	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	med:std::vector<unsigned long>{mac}	dec/gm1619_004C9310.cpp
+004E4370	283	15	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	med:uninitialized copy/fill/destroy @0045917	dec/prmb_004E4370.cpp
+005D6D80	285	24	mov+jump_layout	ours_equal_n,jumptarget		dec/prmb_005D6D80.cpp
+006DAE30	285	7	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:std::vector<std::vector<unsigned char>>{	dec/prmb_006DAE30.cpp
+008031F0	288	14	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_008031F0.cpp
+007AD7A0	290	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	med:uninitialized copy/fill/destroy @00623FA	dec/gm1661_007AD7A0.cpp
+006E9D70	293	23	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	low:std::list<cPortLot*>{mac}	dec/prmb_006E9D70.cpp
+005F4300	294	9	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	med:std::vector<G36D_005F4430>{self,fake-nam	dec/gm1661_005F4300.cpp
+004892B0	295	11	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/bf_004892B0.cpp
+00440DD0	296	18	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/prmb_00440DD0.cpp
+00857E60	296	22	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_00857E60.cpp
+00678650	298	18	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/if_00678650_0.cpp
+007B6B30	302	21	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_007B6B30.cpp
+00684C90	303	14	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	low:inlined allocate (RZSTLAlloc)	dec/if_00684C90_0.cpp
+005EE230	304	31	spill_copy_mov	lines-5,ours_missing,reg_or_mem_copy,regdriven		dec/gm1405_005EE230.cpp
+0041A3B0	305	28	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,regdriven		dec/gm931_0041A3B0.cpp
+00433D70	311	18	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint	med:std::deque<SwitchSeg_00435540>{callee,va	dec/prmb_00433D70.cpp
+004E8990	311	7	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:std::list<long>{member,fake-names}	dec/prmb_004E8990.cpp
+007A9C20	311	14	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	med:std::list<cSC4WinRegionClouds::cCloud>{m	dec/prmb_007A9C20.cpp
+006CFDC0	313	31	spill_copy_mov	lines-3,ours_missing,pushpop,reg_or_mem_copy		dec/gm1439_006CFDC0.cpp
+00575750	317	11	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_00575750.cpp
+007BD9A0	319	26	spill_copy_mov	lines+8,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_007BD9A0.cpp
+0064F2B0	320	24	mov+jump_layout	lines-4,ours_missing,stlhint,regdriven	med:std::vector<cSC4PowerLineTool::tPoleInfo	dec/fs_0064F2B0_1.cpp
+005704D0	322	7	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1655_005704D0.cpp
+0051D3C0	324	10	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1189_0051D3C0.cpp
+004F94C0	326	21	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::hash_map<unsigned long,Inst4F0_004F	dec/prmb_004F94C0.cpp
+00607190	326	12	mov+jump_layout	ours_equal_n,jumptarget,stlhint	med:std::list<cISC4NetworkOccupant*>{mac} | 	dec/gm1668_00607190.cpp
+0066AA00	326	22	mov+jump_layout	lines-2,ours_missing,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0066AA00.cpp
+00484700	328	17	spill_copy_mov	lines-3,ours_missing,stk_spill		dec/prmb_00484700.cpp
+00489B40	328	19	mov+jump_layout	lines+1,ours_extra,stlhint,regdriven	med:std::find @004696C0	dec/gm1437_00489B40.cpp
+00503B50	329	13	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/gm1681_00503B50.cpp
+0079C400	331	15	spill_copy_mov	lines-5,ours_missing,stk_spill,stlhint	low:std::vector<cRZString>{mac}	dec/prmb_0079C400.cpp
+005F3EF0	336	33	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint,regdriven	med:std::vector<S12_005F3EF0>{self,fake-name	dec/gm905_005F3EF0.cpp
+004BC670	338	10	spill_copy_mov	ours_equal_n,stk_spill,regdriven		dec/gm1663_004BC670.cpp
+00607AD0	338	15	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00607AD0.cpp
+006597E0	342	7	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	med:std::list<cSC4UndergroundOccupant*>{mac}	dec/gm1655_006597E0.cpp
+0075DA90	342	16	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget		dec/prmb_0075DA90.cpp
+006A2680	343	12	mov+jump_layout	ours_equal_n,jumptarget		dec/gm1314_006A2680.cpp
+0056F510	344	26	spill_copy_mov	lines-6,framesz+8,ours_missing,stk_spill,stlhint,regdriven	med:std::vector<unsigned char>{mac}	dec/prmb_0056F510.cpp
+0042DDF0	350	17	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy,stlhint	low:std::map<unsigned long,unsigned long>{ma	dec/gm1395_0042DDF0.cpp
+00645640	351	15	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	low:std::vector<SC4Point<unsigned int>>{mac}	dec/prmb_00645640.cpp
+005F4BA0	354	17	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_005F4BA0.cpp
+005E37F0	356	18	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/if_005E37F0_1.cpp
+00734B90	356	11	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_00734B90.cpp
+004DB980	357	16	spill_copy_mov	lines-6,ours_missing,stk_spill		dec/if_004DB980_0.cpp
+004BA940	358	15	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy		dec/prmb_004BA940.cpp
+00769B30	361	36	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	med:std::find @004696C0; inlined allocate (R	dec/gm1629_00769B30.cpp
+0054F8A0	362	21	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:std::hash_map<unsigned long,unsigned lon	dec/prmb_0054F8A0.cpp
+0072EC60	365	9	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1661_0072EC60.cpp
+004F05D0	366	14	spill_copy_mov	lines-6,ours_missing,stk_spill		dec/prmb_004F05D0.cpp
+004AFCE0	368	8	mov+jump_layout	ours_equal_n,jumptarget,stlhint	low:std::hash_map<unsigned long,std::vector<	dec/prmb_004AFCE0.cpp
+006F0EC0	369	17	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/fs_006F0EC0_1.cpp
+0063D1E0	371	28	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	med:std::multimap<unsigned long,cSC4NetworkT	dec/prmb_0063D1E0.cpp
+00665130	371	33	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy		dec/prmb_00665130.cpp
+0065F2C0	374	10	mov+jump_layout	lines-2,ours_missing,stlhint	med:std::set<int,Less_F640_0065F640>{callee,	dec/gm1535_0065F2C0.cpp
+007CEA80	374	35	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1560_007CEA80.cpp
+00832EF0	374	17	spill_copy_mov	lines+3,ours_extra,stk_spill		dec/prmb_00832EF0.cpp
+0046A630	375	24	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	med:std::list<cISC4DispatchManager::Dispatch	dec/prmb_0046A630.cpp
+00495D90	375	19	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_00495D90.cpp
+00639170	375	22	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/prmb_00639170.cpp
+0050A7B0	376	22	spill_copy_mov	ours_equal_n,pushpop,reg_or_mem_copy,jumptarget,regdriven		dec/prmb_0050A7B0.cpp
+004E6070	379	25	spill_copy_mov	lines+3,ours_extra,stk_spill,regdriven		dec/prmb_004E6070.cpp
+00475FD0	392	13	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint,regdriven	med:std::list<S274_0064B660>{callee,fake-nam	dec/gm1510_00475FD0.cpp
+008113E0	392	7	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/gm1676_008113E0.cpp
+00471620	393	16	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint,regdriven	low:std::vector<T>{self,fake-names}	dec/co_00471620_1.cpp
+004BBAF0	395	8	spill_copy_mov	ours_equal_n,stk_spill		dec/if_004BBAF0_1.cpp
+0058BAE0	399	19	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	med:uninitialized copy/fill/destroy @00588BC	dec/if_0058BAE0_2.cpp
+007ECF60	400	17	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/prmb_007ECF60.cpp
+007E8CA0	402	23	mov+jump_layout	lines+3,ours_extra,stlhint,regdriven	low:std::vector<cIGZWin*>{mac}	dec/prmb_007E8CA0.cpp
+004D84B0	403	12	mov+jump_layout	lines-4,ours_missing		dec/gm1667_004D84B0.cpp
+005C4740	404	10	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/gm1042_005C4740.cpp
+00755560	407	16	spill_copy_mov	lines-2,ours_missing,stk_spill,regdriven		dec/prmb_00755560.cpp
+00755700	407	16	spill_copy_mov	lines-2,ours_missing,stk_spill,regdriven		dec/prmb_00755700.cpp
+006D5630	411	40	spill_copy_mov	lines+2,ours_extra,reg_or_mem_copy,regdriven		dec/gm1492_006D5630.cpp
+0057E870	412	34	spill_copy_mov	lines-2,ours_missing,pushpop,reg_or_mem_copy,stlhint,regdriven	med:std::list<cSC4DisasterInstanceRiot::tRio	dec/gm1374_0057E870.cpp
+00816230	415	31	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::list<E1319c>{callee,fake-names} | s	dec/prmb_00816230.cpp
+0054E410	416	38	mov+jump_layout	lines+4,ours_extra		dec/prmb_0054E410.cpp
+00794BF0	419	17	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_00794BF0.cpp
+004F0740	421	11	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/gm1179_004F0740.cpp
+005C2470	424	25	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	med:algorithm @006D6880; inlined allocate (R	dec/if_005C2470_0.cpp
+0054FA10	427	20	spill_copy_mov	lines-6,ours_missing,stk_spill		dec/prmb_0054FA10.cpp
+00553E90	432	31	spill_copy_mov	lines-3,ours_missing,pushpop,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1395_00553E90.cpp
+005FCCE0	432	33	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	med:std::hash_map<std::string,O_0120_0052012	dec/prmb_005FCCE0.cpp
+004B8D10	436	17	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/if_004B8D10_1.cpp
+006335E0	449	15	mov+jump_layout	lines+1,ours_extra		dec/gm1682_006335E0.cpp
+006E1DB0	450	30	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	med:std::list<cRZAutoRefCount<cIGZMessageTar	dec/prmb_006E1DB0.cpp
+0080F760	450	17	spill_copy_mov	lines+3,ours_extra,stk_spill		dec/gm1368_0080F760.cpp
+005655D0	452	26	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/prmb_005655D0.cpp
+0060C9B0	456	33	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,regdriven		dec/gm1021_0060C9B0.cpp
+007E4A40	460	35	mov+jump_layout	lines-1,ours_missing		dec/prmb_007E4A40.cpp
+006CD770	461	10	mov+jump_layout	lines-2,ours_missing		dec/gm1609_006CD770.cpp
+00547630	463	21	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/prmb_00547630.cpp
+00506F50	464	9	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy		dec/gm966_00506F50.cpp
+006276D0	464	13	spill_copy_mov	lines-3,ours_missing,stk_spill,stlhint	med:std::list<cISC4NetworkOccupant*>{mac}	dec/co_006276D0_1.cpp
+00544060	465	20	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint	low:std::vector<tAutomataState*>{mac} | std:	dec/if_00544060_0.cpp
+0066DF60	469	11	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1173_0066DF60.cpp
+005DF640	475	13	spill_copy_mov	lines+1,ours_extra,stk_spill		dec/gm1610_005DF640.cpp
+0047C2D0	479	47	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	med:inlined erase(iterator) (_Rebalance_for_	dec/prmb_0047C2D0.cpp
+0049A1F0	479	47	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	med:inlined erase(iterator) (_Rebalance_for_	dec/prmb_0049A1F0.cpp
+00818210	481	19	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc)	dec/gm1683_00818210.cpp
+0073FE70	483	19	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	med:std::vector<cSTESurfaceWater::tWaterInfo	dec/co_0073FE70_1.cpp
+00818490	488	10	spill_copy_mov	ours_equal_n,stk_spill,stlhint	med:std::find @0044A4B0	dec/prmb_00818490.cpp
+00566A70	489	10	spill_copy_mov	lines+2,ours_extra,stk_spill,regdriven		dec/gm1662_00566A70.cpp
+004D9B90	492	10	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/gm1662_004D9B90.cpp
+00689A80	492	9	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm1660_00689A80.cpp
+00742660	499	34	spill_copy_mov	lines+2,ours_extra,stk_spill,regdriven		dec/gm1459_00742660.cpp
+0055DD50	502	17	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy		dec/prmb_0055DD50.cpp
+007751A0	511	12	spill_copy_mov	lines+2,ours_extra,reg_or_mem_copy,stlhint,regdriven	med:std::vector<cISC4MySimPool::tMySimTempla	dec/gm1667_007751A0.cpp
+0071CB80	521	19	spill_copy_mov	lines+1,ours_extra,stk_spill,regdriven		dec/prmb_0071CB80.cpp
+00685AE0	524	14	mov+jump_layout	lines+2,ours_extra,stlhint	med:std::vector<cSCResourceCatalogView::tTyp	dec/if_00685AE0_1.cpp
+006185C0	526	41	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,stlhint,regdriven	med:std::vector<unsigned short,A1316_00614D0	dec/prmb_006185C0.cpp
+006187D0	526	52	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint,regdriven	med:std::vector<unsigned short,A1316_00614D0	dec/gm1438_006187D0.cpp
+00429FE0	530	16	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_00429FE0.cpp
+0042A200	530	16	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_0042A200.cpp
+0047E650	531	13	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	med:std::vector<unsigned long>{mac}	dec/if_0047E650_1.cpp
+005CB9F0	535	48	spill_copy_mov	lines+4,ours_extra,stk_spill		dec/if_005CB9F0_0.cpp
+00625640	538	33	mov+jump_layout	lines-1,ours_missing,stlhint	med:std::hash_map<unsigned long,K63_Rule_006	dec/prmb_00625640.cpp
+0077BC90	556	42	spill_copy_mov	lines+4,ours_extra,stk_spill,stlhint,regdriven	low:std::vector<cSC4MySim::cBalloonInfo>{mem	dec/gm1607_0077BC90.cpp
+006A9470	565	12	spill_copy_mov	lines+2,ours_extra,stk_spill		dec/if_006A9470_0.cpp
+004ABD40	579	15	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy		dec/gm1393_004ABD40.cpp
+00605F60	590	13	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy		dec/lf_00605F60_0.cpp
+004CB4E0	599	50	spill_copy_mov	framesz-12,ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/gm1464_004CB4E0.cpp
+007C5F40	606	11	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm1664_007C5F40.cpp
+0077A480	612	36	mov+jump_layout	lines+4,ours_extra,regdriven		dec/if_0077A480_0.cpp
+0077A6F0	612	29	spill_copy_mov	lines+1,ours_extra,reg_or_mem_copy,regdriven		dec/prmb_0077A6F0.cpp
+0071BE50	619	17	spill_copy_mov	lines+3,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_0071BE50_1.cpp
+004A34E0	620	21	spill_copy_mov	lines+5,ours_extra,stk_spill,stlhint	low:inlined deallocate (RZSTLFree)	dec/if_004A34E0_0.cpp
+004681A0	623	48	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,regdriven		dec/gm830_004681A0.cpp
+00569230	630	33	spill_copy_mov	lines+1,framesz+104,ours_extra,stk_spill		dec/prmb_00569230.cpp
+00636690	639	59	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	low:std::vector<unsigned long>{mac}	dec/prmb_00636690.cpp
+00495B00	642	55	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/gm763_00495B00.cpp
+005AEC90	656	20	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	med:std::vector<unsigned long>{mac}	dec/if_005AEC90_0.cpp
+004D9EE0	665	15	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy		dec/if_004D9EE0_1.cpp
+005140A0	669	27	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	med:std::vector<tAutomataState*>{mac} | std:	dec/prmb_005140A0.cpp
+0072E9B0	676	20	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint	med:std::list<int>{mac}	dec/if_0072E9B0_0.cpp
+006A15B0	683	22	spill_copy_mov	ours_equal_n,reg_or_mem_copy,jumptarget,stlhint	low:inlined deallocate (RZSTLFree)	dec/if_006A15B0_1.cpp
+006D3620	688	16	spill_copy_mov	ours_equal_n,reg_or_mem_copy,stlhint,regdriven	low:std::list<cRZAutoRefCount<cISC4NeighborD	dec/gm1456_006D3620.cpp
+007798C0	692	28	spill_copy_mov	lines-6,ours_missing,reg_or_mem_copy		dec/prmb_007798C0.cpp
+007359F0	695	18	spill_copy_mov	lines-2,ours_missing,reg_or_mem_copy		dec/gm761_007359F0.cpp
+00562620	707	13	spill_copy_mov	lines+5,ours_extra,stk_spill		dec/if_00562620_2.cpp
+004D9160	714	38	spill_copy_mov	lines-2,ours_missing,stk_spill		dec/if_004D9160_0.cpp
+005CDDA0	722	8	spill_copy_mov	ours_equal_n,stk_spill		dec/gm1647_005CDDA0.cpp
+00749C40	732	58	spill_copy_mov	lines-24,ours_missing,stk_spill		dec/prmb_00749C40.cpp
+00438860	748	35	spill_copy_mov	lines+1,framesz+4,ours_extra,reg_or_mem_copy,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/gm1482_00438860.cpp
+005C62B0	764	49	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/mb_005C62B0_m.cpp
+006F2480	778	17	spill_copy_mov	lines-3,ours_missing,reg_or_mem_copy,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_006F2480.cpp
+004DAA20	789	62	mov+jump_layout	lines+2,ours_extra,stlhint	med:std::list<SC4Point<long>>{mac}	dec/prmb_004DAA20.cpp
+007BF0A0	792	55	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_007BF0A0.cpp
+00551730	799	49	mov+jump_layout	lines-3,ours_missing		dec/gm1364_00551730.cpp
+00740160	808	37	mov+jump_layout	lines-5,ours_missing		dec/if_00740160_0.cpp
+004F7510	823	87	mov+jump_layout	lines-3,ours_missing,stlhint,regdriven	med:std::list<cSC4AudioScapeManager::tSoundD	dec/gm1415_004F7510.cpp
+007E7270	825	55	spill_copy_mov	lines-1,ours_missing,stk_spill,regdriven		dec/prmb_007E7270.cpp
+005796E0	828	47	spill_copy_mov	lines-7,ours_missing,stk_spill,stlhint	low:std::vector<unsigned long>{member,fake-n	dec/prmb_005796E0.cpp
+006B2960	847	36	spill_copy_mov	lines-2,ours_missing,stk_spill,stlhint,regdriven	med:std::map<unsigned long,cSC4StaticFloraDa	dec/prmb_006B2960.cpp
+007EC980	858	46	mov+jump_layout	lines+4,framesz+16,ours_extra,stlhint,regdriven	med:std::multimap<int,cISC4CatalogItem*>{mac	dec/prmb_007EC980.cpp
+00575DE0	870	43	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/lf_00575DE0_0.cpp
+00511450	888	21	spill_copy_mov	lines-1,ours_missing,pushpop,reg_or_mem_copy,regdriven		dec/gm1412_00511450.cpp
+005B7C90	899	16	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/prmb_005B7C90.cpp
+007C0390	917	27	spill_copy_mov	lines-5,ours_missing,reg_or_mem_copy		dec/gm1043_007C0390.cpp
+007A8EA0	918	8	spill_copy_mov	ours_equal_n,reg_or_mem_copy		dec/gm1125_007A8EA0.cpp
+007D5710	918	30	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/gm1637_007D5710.cpp
+005C0150	922	19	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint	low:inlined allocate (RZSTLAlloc)	dec/prmb_005C0150.cpp
+004E9870	925	92	spill_copy_mov	lines-6,ours_missing,stk_spill,stlhint	low:std::list<long>{member,fake-names}	dec/prmb_004E9870.cpp
+00438390	931	27	spill_copy_mov	lines+1,ours_extra,stk_spill,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/if_00438390_2.cpp
+008302E0	944	17	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,regdriven		dec/mb_008302E0_m.cpp
+00753E00	954	51	mov+jump_layout	lines-1,ours_missing		dec/prmb_00753E00.cpp
+004902E0	968	23	spill_copy_mov	lines-1,ours_missing,reg_or_mem_copy,stlhint,regdriven	low:std::vector<cSC4RenderProperty<float>>{m	dec/gm1413_004902E0.cpp
+006CD3A0	968	17	spill_copy_mov	lines+1,ours_extra,pushpop,reg_or_mem_copy,stlhint,regdriven	med:std::deque<cISC4BuildingOccupant*>{membe	dec/mb_006CD3A0_m.cpp
+00685D70	980	64	mov+jump_layout	lines-6,ours_missing,stlhint	med:std::vector<cSCResourceCatalogView::tTyp	dec/prmb_00685D70.cpp
+004555F0	996	33	spill_copy_mov	lines+1,ours_extra,stk_spill,regdriven		dec/if_004555F0_0.cpp
+006CC490	997	38	mov+jump_layout	lines+2,ours_extra,regdriven		dec/prmb_006CC490.cpp
+005B1DC0	1046	37	spill_copy_mov	lines-1,ours_missing,stk_spill		dec/prmb_005B1DC0.cpp
+0065B290	1050	103	mov+jump_layout	lines-3,ours_missing,stlhint,regdriven	low:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/gm1469_0065B290.cpp
+0064C800	1056	18	spill_copy_mov	ours_equal_n,stk_spill,stlhint	med:std::hash_map<unsigned long,G223_V_0064B	dec/gm1416_0064C800.cpp
+00628390	1073	43	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint,regdriven	low:std::vector<unsigned long>{mac} | std::v	dec/if_00628390_0.cpp
+004CD820	1117	67	spill_copy_mov	lines-1,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/gm909_004CD820.cpp
+007E3650	1176	30	spill_copy_mov	lines-4,ours_missing,stk_spill,stlhint	med:std::vector<P_007DF4E0>{data,fake-names}	dec/if_007E3650_0.cpp
+0077BEC0	1205	24	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,regdriven		dec/gm1126_0077BEC0.cpp
+0073D850	1228	63	spill_copy_mov	lines+1,ours_extra,stk_spill,regdriven		dec/if_0073D850_0.cpp
+00438EA0	1239	78	spill_copy_mov	lines-4,ours_missing,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_00438EA0_3.cpp
+007CA4D0	1259	34	spill_copy_mov	ours_equal_n,stk_spill,stlhint	low:std::vector<cSC4RenderProperty<bool>>{ma	dec/prmb_007CA4D0.cpp
+0056DE40	1274	88	spill_copy_mov	lines-6,ours_missing,reg_or_mem_copy,stlhint	med:std::vector<cSC4Watercraft::TravelPoint>	dec/gm964_0056DE40.cpp
+00762F20	1321	97	spill_copy_mov	lines+1,framesz+20,ours_extra,stk_spill,stlhint,regdriven	low:inlined deallocate (RZSTLFree)	dec/prmb_00762F20.cpp
+006663A0	1373	28	spill_copy_mov	lines-6,ours_missing,stk_spill,stlhint	med:std::vector<std::pair<unsigned long,unsi	dec/prmb_006663A0.cpp
+00423E20	1376	8	spill_copy_mov	lines+2,ours_extra,stk_spill,stlhint	med:std::vector<unsigned long>{mac} | std::l	dec/if_00423E20_1.cpp
+007A79B0	1596	103	mov+jump_layout	lines+5,ours_extra,regdriven		dec/gm1430_007A79B0.cpp
+00669E20	1720	71	mov+jump_layout	lines-3,ours_missing,stlhint	low:inlined deallocate (RZSTLFree)	dec/prmb_00669E20.cpp
+004220A0	1729	56	mov+jump_layout	ours_equal_n,jumptarget		dec/prmb_004220A0.cpp
+0045CB10	1892	40	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint,regdriven	med:std::vector<char>{mac}	dec/gm1634_0045CB10.cpp
+00682730	2559	231	spill_copy_mov	lines+1,framesz+28,ours_extra,stk_spill,stlhint	low:inlined allocate (RZSTLAlloc); inlined d	dec/if_00682730_2.cpp
+0065D810	2640	36	spill_copy_mov	ours_equal_n,stk_spill,jumptarget,stlhint	med:std::vector<sVF_V3F_C4UB_T2F>{mac}	dec/gm1380_0065D810.cpp
+00512CF0	2784	26	mov+jump_layout	lines+2,ours_extra,stlhint	low:std::vector<float>{mac}	dec/prmb_00512CF0.cpp

@@ -1,0 +1,9 @@
+# COMDATs of src/game/_unsorted/GM1324_006C2340_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4Lot6C_006C2340@@6B@ .rdata$00AB16E8
+S ??_7cISC4LotX6C_006C2340@@6B@ .rdata$00AB1800
+S ??_7cSC4Lot6C_006C2340@@6BcISC4LotX6C_006C2340@@@ .rdata$00AB1914
+S ??_7cSC4Lot6C_006C2340@@6BcSCPropertyHolder6C_006C2340@@@ .rdata$00AB1930
+S ??_7cSC4Lot6C_006C2340@@6BcIGZSerializable6C_006C2340@@@ .rdata$00AB1994
+S ??_7cSC4Lot6C_006C2340@@6BcISC4Lot6C_006C2340@@@ .rdata$00AB19B0
+R ??_7cIGZSerializable6C_006C2340@@6B@
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIH@_STL@@@2@@Z

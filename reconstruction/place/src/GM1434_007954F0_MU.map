@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4WinAnimationRecorder/GM1434_007954F0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0M@CKENBGMC@Output?5Type?$AA@ .rdata$00AB62C0
+S ??_C@_0N@JEALEKAO@GX?5Directory?$AA@ .rdata$00AB62CC
+S ??_C@_0BB@HADKAHII@Output?5Directory?$AA@ .rdata$00AB62DC
+S ??_C@_0BN@GPGMLDLN@Delete?5bitmaps?5when?5finished?$AA@ .rdata$00AB62F0
+R ??_C@_0BD@BGOKEONM@Animation?5Recorder?$AA@

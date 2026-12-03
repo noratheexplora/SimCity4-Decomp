@@ -1,0 +1,9 @@
+# COMDATs of src/o1/cPropMap28/F188_pm28.cpp placed at their original addresses (tools/check.py)
+S ??_GcPropMap28@@UAEPAXI@Z .text$00940552
+S ?QueryInterface@cPropMap28@@WBI@AE_NIPAPAX@Z .text$0094057B
+S ?AddRef@cPropMap28@@WBI@AEIXZ .text$00940583
+S ?Release@cPropMap28@@WBI@AEIXZ .text$0094058B
+S ??_7cIKeyed2@@6B@ .rdata$00AD2620
+S ??_7cPropMap28@@6BcIKeyed2@@@ .rdata$00AD4338
+S ??_7cPropMap28@@6BcClass7B1ACFCD@@@ .rdata$00AD4378
+N ?AddRef@cClass7B1ACFCD@@UAEIXZ ?AddRef@cClass7B1ACFCD@@UAEIXZ$F

@@ -1,0 +1,18 @@
+# COMDATs of src/o1/cHtmlItem04/HtmlContainers2.cpp placed at their original addresses (tools/check.py)
+S ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ .text$0090869E
+S ??_F?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXXZ .text$009086AC
+S ??_GcHtmlItem0E@@UAEPAXI@Z .text$0090889C
+S ??1cHtmlItem0E@@UAE@XZ .text$009088B8
+S ??_GcHtmlItem04@@UAEPAXI@Z .text$0090895C
+S ??_7cHtmlItemLine@@6B@ .rdata$00ACE20C
+S ??_7cHtmlItem0E@@6B@ .rdata$00ACE238
+S ??_7cHtmlItem10@@6B@ .rdata$00ACE264
+S ??_7cHtmlItem04@@6B@ .rdata$00ACE290
+R ?IsLeaf@cHtmlItem@@UAE_NXZ
+R ?Slot8@cHtmlItem@@UAEXH@Z
+R ?Slot9@cHtmlItem@@UAEXH@Z
+R ?Slot2@cHtmlContainer@@UAE_NXZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??_GcHtmlItemLine@@UAEPAXI@Z
+R ??_GcHtmlItem10@@UAEPAXI@Z

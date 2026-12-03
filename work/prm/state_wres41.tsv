@@ -1,0 +1,24 @@
+00713B70	0	IMPROVED	66	10	guard,inline_local_n,dup_tail,local_copy,param_slot_block,inline_local_n,local_copy,member_reread2,block_temp,local_copy,member_reread2,param_slot,param_slot_block,loop_form	const:4,offset:2,pushpop:2
+0073BC20	0	IMPROVED	38	36	wrap	order:1
+0054D8D0	0	IMPROVED	32	5	param_type,swap,flit,swap,local_copy	float:6,stack:5,other:3,regcopy:1,offset:1
+0069FB00	0	IMPROVED	83	32	local_copy,scope,arg_temp,local_copy,pad,volatile	other:4,stack:2,offset:2,branch:1
+006E1DB0	0	IMPROVED	76	30	member_reread2,swap,local_copy	other:4,regcopy:3,stack:1
+0050EF50	0	IMPROVED	60	13	flip_cmp,early_return_join,pad,early_return_join,single_exit,inplace_update,scope,inline_local_n,early_return_join	pushpop:7,stack:4,other:3,branch:3,offset:1
+00563970	0	IMPROVED	172	171	inplace_update	other:8,const:7,branch:5,stack:5,pushpop:3,call:2,offset:2
+0050FEB0	0	IMPROVED	114	44	early_return_join,callconv,alias_link,neg_else,local_copy,neg_else,scope,swap,guard	other:4,pushpop:3,branch:3,offset:2,regcopy:1,stack:1
+007E4050	0	IMPROVED	100	58	swap,local_copy,swap	stack:5,regcopy:1,offset:1,other:1
+00603E50	0	IMPROVED	115	69	local_copy,param_slot,inline_local_n,decl_form,swap,local_copy,swap,local_copy	other:6,stack:4,const:3,regcopy:2,branch:1,offset:1
+004487F0	0	IMPROVED	144	109	scope,arg_temp,inline_temp,type_local	other:8,stack:5,branch:4,regcopy:1
+00797430	0	IMPROVED	51	8	param_type,member_reread2	pushpop:2,regcopy:1
+0069FB00	1	IMPROVED	32	30	swap,pad,volatile	stack:6,other:5,const:2,offset:2,regcopy:1
+0054D8D0	1	SAME	5	5		float:3
+0073BC20	1	IMPROVED	36	30	swap,init_body,swap,swap,wrap,swap,swap,wrap,swap,swap	order:1
+00713B70	1	SAME	10	10		stack:6,other:2
+0050EF50	1	SAME	5	5		branch:4,offset:1
+006E1DB0	1	SAME	30	30		other:5,regcopy:2,stack:2,offset:1
+00563970	1	SAME	171	171		other:9,const:7,branch:5,stack:4,pushpop:3,call:2,offset:2,regcopy:1
+0050FEB0	1	SAME	44	44		pushpop:3,branch:2,regcopy:1,stack:1,other:1
+007E4050	1	SAME	58	58		stack:7,pushpop:6,other:5,branch:4,const:4,call:3,offset:2,regcopy:1
+00603E50	1	SAME	68	68		other:6,stack:5,const:4,branch:3,regcopy:2
+004487F0	1	SAME	109	109		other:8,stack:8,branch:3
+00797430	1	IMPROVED	8	6	local_copy,local_copy	regcopy:1,other:1

@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ResidentialSimulator/GM1746_006FC860_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_insert_overflow@?$vector@UP2_6FC_006FC860@@V?$allocator@UP2_6FC_006FC860@@@_STL@@@_STL@@IAEXPAUP2_6FC_006FC860@@ABU3@ABU__false_type@2@I_N@Z
+R __real@3c23d70a

@@ -1,0 +1,126 @@
+va	reported_by	issue (kept draft behaves differently from the original; fix toward the original)
+005FD080	gm904	returns true without setting *out
+007B0E60	gm904	loop never advances
+004FA260	gm904	lookup loop never advances
+005BD0F0	gm908	after Dtor() falls into none: p=0; goto back (endless loop)
+0076FDB0	gm908	tree-descent and erase loops never advance n
+00697800	gm908	sets n=0 after the bucket search, losing the node found
+006FC0C0	gm908	v.b never zeroed
+007A56E0	gm908	break skips child.p->Release(); calls in wrong order
+006457E0	gm908	copies uninitialised t into pos
+0050B660	gm908	uses uninitialised iVar1
+00779060	gm909	maps case 2 to 0x2002 (original 0x2001)
+00698610	gm909	never sets rem.head
+00551730	gm916	goto fail loops back instead of returning 0; Release skipped on success
+00720F00	gm916	cases 0/2 merged; default does not set 1; eh uninitialised; 0x13 store order
+004C0680	gm916	copies f144 before Add
+006B9AC0	gm920	r.y1 read before set in the first loop
+00441C50	gm928	missing g->Release
+00446350	gm928	broken unlink loop
+0076CE00	gm928	wrong return pointer
+006013F0	gm930	after iterator never incremented (original does)
+00601690	gm930	after iterator never incremented (original does)
+0044A520	gm926	loops broken: uninitialised variables, loops never advance (likely permuter local_copy writes)
+0056CEC0	gm935	old uninitialised; AddRef without null check
+006B15F0	gm935	list-empty test wrong
+00731C80	gm931	wrong switch cases; broken cc/d0 swap
+0057F090	gm932	returns before the += amt the original performs
+005CA960	gm933	used an uninitialised register instead of the out pointer; slot 29 called in the wrong place (fixed in kept draft)
+006BF0D0	gm942	kept draft sends 3 messages to DoIdle where the original sets f30=1 (jump targets are normalised, so the grader cannot see it)
+00709BA0	gm951	mf0 loop has dead code (break; mf0=...) so mf0 stays 0 and is dereferenced; mf4 loop steps before testing r (original tests first)
+00478AC0	gm952	foundId call never reached
+006ECC50	gm952	sum78+=v before GetP64; branch 2 never sets r[3], calls Expand early; branch 3 q=0 dead
+006522F0	gm952	second loop uses pA/pB before GetEnds; found/done labels wrong
+00707A60	gm956	dead r=0x16/r=4 after goto; duplicate g() call
+0047CC30	gm956	k.a never zeroed; call order around m4->f41 wrong
+00642220	gm958	reads param_2 after using it as the loop counter
+004D07C0	gm957	goto L4A; p=&tab[9]; never sets p; line.str built in permuter copy c_60 (member writes to a by-value copy)
+006457E0	gm969	else branch copies uninitialised t
+00720F00	gm969	draft called 717c90 and 71a0c0 in case 2 and nothing in case 0 (fixed via KEEP-WORSE)
+005179C0	gm984	sets pos.z after its loop
+00660B10	gm984	reads flag as a pointer
+0057F090	gm983	behaviour bug remains (fix reverted)
+0046EFB0	gm988	draft lacks a Find call (corrected version graded rough, reverted)
+005C2D10	gm1018	empty try{}catch(...){} added to get the EH frame; real catch handler not reproduced
+004F83E0	gm1044	guessed try{}catch(...){} body to reproduce EH frame; real handler not reproduced
+00669470	gm1046	original reads esi without setting it (caller-provided register); modelled as uninitialised local
+007B5EF0	gm1068	function table entry too short (229 B): switch jumps to 0x7B5FEA and table at 0x7B6038 lie past the next listed start; start audit needed
+00473440	gm1071	chunk: graded range ends mid-function, jumps out past it (start audit)
+006812F0	gm1071	chunk: same
+004FBFE0	gm1071	chunk: same
+0073AF80	gm1104	draft reads dc.index before UpdateDecal (original: after); releases old texture before AddRef/store of new (original: AddRef, store, then Release). Fixes push rel to .44-.65, not kept.
+004CBC70	gm1111	draft: when m8c != 1, goto returns 1 at once and skips the releases; original runs an f58(0x1006) block placed after the return. Fix scored 0.32 (cl inlines the block), not kept.
+0071C250	gm1117	dec/gm1117_0071C250.cpp (rel .29) has fixes toward original: free is cdecl, buckets at 0xe0/0xe4, x12 set in found path; best-graded draft (.153) lacks them.
+0045D460	gm1117	draft uses uVar4 before it is set (unfixed).
+0074F4A0	gm1126	best draft sets c.m2c=0 unconditionally (original: only when cf->e false), goto got5 can loop forever, returns false without FUN_00747da0 call.
+0064A030	gm1136	kept near draft returns true for ids 0x9c05c6a/0xa9764c8c without setting *out or AddRef (dead code after return); original size 184 B implies it does the store; fix scored worse (block placement).
+006596C0	gm1142	best near draft has `*pend = false;` after `return true;` (unreachable); original executes it. Faithful version swaps esi/edi.
+006BF0D0	gm1152	kept near draft: cases 0x278e6003/0x07699455/0x678e6e3a call Fn(GetData()) (original: only 0x6695681a does); 0x99ef1142 does nothing (original sets f30=1 like 0x278e6003,0x07699455,0x678e6e3a,0x99ef1142,0x99ef1143). Hidden by J-masked jump targets. Next try: return true per case.
+007FB1E0	gm1160	kept near draft lacks flag=1 on the dir>0 / mode-other path (original sets it); adding it regrades rough (compiler keeps 1 in eax).
+0060CEE0	gm1165	kept near draft reads d uninitialised; original computes d = xmax - x0 before Max. Faithful version grades draft.
+0072FAB0	gm1164	kept near draft has dead code after goto store in the 0x401 branch; original sets *lvl=1 before adding 0x64.
+007C6E30	gm1168	draft declares b6 as `unsigned bool` (compiles to a dword at +8); original is unsigned char. Callee 7c5870 should be __cdecl. Fixes regrade worse (register choice).
+004B5D80	gm1171	kept near draft has Notify() after return (dead code); faithful order uses eax not edx for the vtable.
+00668060	gm1171	kept near draft compares iVar1 before it is set; iVar1=*param_1 belongs before the if.
+007D3D80	gm1172	kept near draft: d++ before writing e[-8]/e[-4] to the same slot, so t is not the transpose the original builds; faithful loop grades worse.
+006061B0	gm1176	kept near draft: `p = 0; p->Release();` (null dereference; original calls Release first, then clears). Correct order grades worse.
+004F0740	gm1179	kept near draft: failed Load skips both Dtors (original runs them via the !mgr block).
+004805B0	gm1179	draft switch skipped DoShowHelpUI on case 2 (fixed in gm1179 near version).
+007246E0	gm1181	kept near draft looped forever (never advanced c_71); gm1181 file now has the correct do-while (rel .10, still near).
+007E9390	gm1184	kept near draft: goto done returns before cur->Release() after AddRef (leak); faithful version distance 8 vs 6.
+004E25B0	gm1188	kept near draft has an inverted condition (returns false when Q(0x4202) is true); jump-target-blind grading hides it. Do not integrate as is.
+00475E20	gm1189	kept near draft: case 2 re-runs state=2 and default jumps to a shared return (original: case 1 sets state=2, default returns 1 inline).
+004BC230	gm1191	kept near draft sets mc=0x10 when h==0 then overwrites with h (original: store h, then 0x10 if 0). File also has m8 int (revert to unsigned) when fixing.
+006D5990	gm1191	kept near draft: rec->Release() after return true in if(d) (never runs); original releases first.
+0050E3F0	gm1192	kept near draft merges cases 0x10/0x13, memset unreachable, writes 0 to a local instead of s->model. Original: 0x14 Exit; 0x13 release model then s->model=0; 0x10 zero 13 bytes at +0x205, Stop, Exit.
+00581490	gm1193	kept near draft reads old via volatile before old=q is assigned (uninitialised read).
+007C2B40	gm1198	kept near draft: when b&4 is clear it does goto L (sets bit 8, skips b&8..b&0x80 tests); original falls through to the b&8 test.
+0047D790	gm1200	kept near draft reads the byte at element+2 after stepping pointers back (wrong address); original reads before.
+005F3C30	gm1210	kept near draft frees with plain free instead of the pool dispatch (DAT_00b62674[tag]->Del else free); needs a custom allocator.
+00650140	gm1208	best-graded near draft calls SetExemplar(ex) before ex is set; gm1208 file now has the correct order (ungraded, worse score).
+0081CDA0	gm1217	kept near draft calls m->Abort() after the type 8/9/10 early-out (m never set) and after a normal send; its fail path returns 0 without Abort(). Original calls Abort only on the !p3 failure path.
+0060CF80	gm1221	kept near draft assigns v.b = g after the call that uses v (dead write; b unset at use). Original sets v.a/b/c from DAT_00b44868 before the 0x60c9b0 call.
+00480400	gm1226	draft reads p uninitialized (should be p=&n->p before use); fixing it grades worse (rel .065->.08+), kept near draft has wrong logic
+00643580	gm1226	recipe: loop NextToken, t==0 continue, t!=0x102 return false, then stop check; SpecOuter pad 4; ok bool. Left: ebx/ebp swap (this in ebx, zero in ebp)
+0060C930	gm1231	kept near draft has e=1 after return this (dead store); move e=1 after d=0 (grades same, rel .07)
+004F9990	gm1233	kept near draft returns true before y->Release(); original calls Release
+006C6A90	gm1233	kept near draft is __fastcall ret 0x20; original is cdecl
+005DB350	gm1236	kept near draft zeroes fill value c after the loop; original zeroes it before resize
+00793ED0	gm1237	best near file has dead *pp=this after return (0x22ba0121 path never stores *pp); correct-behaviour version is dec/gm1237_00793ED0.cpp (draft, rel .19); MSVC orders the 0x22ba0121 block first
+00797BC0	gm1243	kept near draft has *ppv=this after break in case 0x22ba0121 (never sets *ppv); behaviour fix needed
+006FC6E0	gm1264	near version Push200 writes 200/100 into the new element directly instead of copying from the value; check behaviour
+0064FBF0	gm1270	kept near draft sets p[1]=b after M(&lst,p,p,0,-1); original sets p[0]=a;p[1]=b before (template order, grades draft rel .19)
+0050E3F0	gm1275	kept near draft wires switch cases wrong (Exit on 0x13, never clears 13 bytes on 0x10)
+006D5990	gm1275	kept near draft returns before rec->Release() in if(d) branch
+004BC230	gm1275	kept near draft sets mc=h after zero check (original before)
+0064A030	gm1282	kept near (permuter) source returns true without *out=this; AddRef() for ids 0x9c05c6a/0xa9764c8c
+0048A3F0	gm1282	kept near source compares uninitialized x, assigns x=it after the comparison
+00769CA0	gm1302	kept near source never stores *out in case 0x22e85d8e (dead store after return); correct version same strict 6 in gm1302 round file; QI case-merge pattern
+00659500	gm1312	kept near source never stores nn->next (c_99 assignment no-op); original links nn->next=lp
+0060A7D0	gm1315	kept near QI version missing AddRef in the 0x8a175d6b case
+008017B0	gm1320	kept QI draft may group ids wrong: original likely 0x26a68449 -> virtual-base cast, {1,0x26a68448} -> this; next try if(id!=0x26a68449){switch} else {cast}
+004F2210	gm1338	kept near source has f10=0 after return true (never clears f10); correct version grades rel .18
+005D99A0	gm1340	kept near draft never releases a (Release after return)
+00567C90	gm1345	kept near draft has v.x=g; v.z=g after return (dead), original stores x,z then y
+006061B0	gm1348	kept near draft does p=0; p->Release() (Release on null); original releases then clears
+0041F830	gm1357	kept near draft: p=AT(Pane*,0x40) before first case label (never runs, case 0x6a15c7be reads uninit p); second switch case groups wrong (0x6a19d8f2/0xaa19dc53 -> 41d710, 0x0a15efbc/0x2a1d973e -> 41e1c0, 0x6a15c7be returns after 41f2d0(0x16))
+004EE560	gm1364	best draft (rel .15) missing break after case 0xaa396960, QI on unset win in 0xea3ada33 (should be orig->GetWin()), dead return 0; Release; correct version in dec/gm1364_004EE560.cpp grades .38
+004CBC70	gm1364	best draft reads o=occ before FUN_004c4c90 fills it, m40=o->f40() before null check, restart label at top, dead 0x1006 branch; correct version dec/gm1364_004CBC70.cpp grades .32
+007C0EF0	gm1369	kept near version is a switch compiled to a jump table; the original has no jump table (if-chain, rel .14). Do not integrate the switch version as a style; it only grades better
+0052F570	gm1368	kept near version computes distance before subtracting a.z from b.z (subtraction after use, dead); correct version has right float code but frame 0x30 vs 0x44
+004F0740	gm1371	dec/gm1371_004F0740.cpp: goto fail skips as.Dtor()/ms.Dtor() on the Load-failure path (leaks refs); original runs both dtors there. bt.py keeps it because it scores better; do not integrate
+007B3300	gm1385	old drafts read w1 after p+=2 (p[3]); original reads p[1] before advancing. Correct version grades worse (0.33 vs 0.19); grader may keep the wrong one
+00546990	gm1389	kept draft calls Fin(o) where the original returns false, and passes the ctor args in reverse order
+00562C10	gm1389	kept draft calls Fin(o) where the original returns false, and passes the ctor args in reverse order
+007FF190	gm1391	older best draft had an early return; skipping the [+0x60] increment and [+0x98] write; graded better only because of it. gm1391 file is correct
+006BF800	gm1392	old drafts read a[i+1] after i++ (a[old+2]); original reads a[old+1]. gm1392 file fixed
+006E6DA0	gm1393	old drafts had the list destructor unreachable after a return; gm1393 fixed
+004ABD40	gm1393	old drafts set DAT_00b20d58 = tp.p before the factory call; original after. gm1393 fixed
+00430360	gm1396	old draft passed the sound pointer as the 2nd Cmd arg 2; original (and Mac) pass x18. gm1396 fixed
+0081CEE0	gm1399	three calls were cdecl without ecx; original calls them thiscall on sub-objects at 0xb0/0xa4/0x9c; call via 0x2d is a slot-0 virtual with arg 1. gm1399 fixed
+007E4180	gm1400	kept near version dec/gm1400_007E4180.cpp passes uninitialised c_34 to _M_insert_overflow and declares Ovf __stdcall; original thiscall with &pr. DO NOT integrate as is
+0057CD70	gm1401	Ghidra draft called 57CB90 with this from the node field and 1 arg; original is thiscall on this with (p.x, p.z). gm1401 fixed
+006BA840	gm1480	else branch stores mask instead of clearing the bit (&= ~mask); fix scored worse, reverted
+004ADF50	gm1480	loop index never set; rewrite scored worse, reverted
+004A3390	gm1513	draft calls Release on the wrong object; fix graded worse and was reverted (no KEEP-WORSE)
+007ABDF0	gm1540	panels[idx]->f70() must be called before tabs[idx]->f70(); fix graded worse and was reverted

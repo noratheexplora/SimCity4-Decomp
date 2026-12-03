@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZSndMgr/SndMessageService.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$list@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRefA@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRefA@VcIGZUnknown@@@@@_STL@@@2@U32@@Z
+R ?pop_front@?$list@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRefB@VcIGZUnknown@@@@@Z

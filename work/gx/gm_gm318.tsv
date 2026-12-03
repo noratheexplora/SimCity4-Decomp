@@ -1,0 +1,20 @@
+00694140	249	dec/gx_00692110_nm.c	0.101	0.467	regalloc	F0531	src/game/cSC4Advisor/SC4Advisor.cpp
+006B7640	286	dec/prmb_006B7640.c	0.103	0.503	regalloc	F0531	src/game/cSC4Advisor/SC4Advisor.cpp
+00829DB0	81	dec/vc_00829DB0.cpp	0.103	0.207	regalloc		src/game/cGZWinLuaScriptView/GZWinAC77.cpp
+00471290	77	dec/vc_00471290.cpp	0.182	0.364	regalloc		src/game/cGZWinLuaScriptView/GZWinAC77.cpp
+0063DAE0	198	dec/prmb_0063DAE0.c	0.103	0.179	regalloc	F0085	src/game/cSC4WinMapView/GM242_0079FBD0_M.cpp
+0070BF70	219	dec/prmb_0070BF70.c	0.103	0.176	regalloc	F0085	src/game/cSC4WinMapView/GM242_0079FBD0_M.cpp
+0049C8B0	246	dec/vc_0049C8B0.cpp	0.104	0.158	regalloc		src/game/cSC4ViewInputControlNetworkTool/GM178_00661DC0_M.cpp
+00529ED0	241	dec/vc_00529ED0.cpp	0.111	0.415	regalloc		src/game/cSC4ViewInputControlNetworkTool/GM178_00661DC0_M.cpp
+006A7AF0	109	dec/d27_006A2500_nm.cpp	0.104	0.224	regalloc	F0229	src/game/cDDraw/BackBufferDib.cpp
+006A8030	111	dec/gx_006A35E0_nm.c	0.108	0.354	regalloc	F0229	src/game/cDDraw/BackBufferDib.cpp
+004C5350	66	dec/gm116_004C5350.cpp	0.106	0.404	regalloc		src/game/cSC4ViewInputControlQuery/GM152_004C3E70_M.cpp
+004C5200	113	dec/vc_004C5200.cpp	0.250	0.550	regalloc		src/game/cSC4ViewInputControlQuery/GM152_004C3E70_M.cpp
+004F0510	95	dec/gx_004ED3F0_nm.c	0.106	0.319	regalloc		src/o1/cFreshCellPlayer/SndCellPlayer.cpp
+006D4680	110	dec/gx_006CF2F0_nm.c	0.153	0.220	regalloc		src/o1/cFreshCellPlayer/SndCellPlayer.cpp
+006C08B0	75	dec/vc_006C08B0.cpp	0.107	0.321	regalloc		src/game/cSLString/GM133_00602FB0_M.cpp
+00473DF0	108	dec/gx_004737E0_nm.c	0.392	0.549			src/game/cSLString/GM133_00602FB0_M.cpp
+006039C0	89	dec/prmb_006039C0.c	0.108	0.262	regalloc		src/game/std/GM187_00705D10_M.cpp
+006BDD10	110	dec/prmb_006BDD10.c	0.127	0.158	regalloc		src/game/std/GM187_00705D10_M.cpp
+00458E90	102	dec/prmb_00458E90.c	0.111	0.283	regalloc	F0049	src/game/cDDraw/BackBufferDib.cpp
+00472B30	98	dec/prmb_00472B30.c	0.115	0.255	regalloc	F0049	src/game/cDevState/DX7DevState2.cpp

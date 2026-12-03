@@ -1,0 +1,12 @@
+005EB9C0	0	SAME	18	18		order:1
+005FA810	0	IMPROVED	36	30	local_copy,hoist,swap,local_size	order:1
+0046EFB0	0	IMPROVED	71	36	decl_form,flip_cmp,swap,pad,pad,swap,hoist,pad,swap,pad,pad,flip_cmp,pad,pad,pad,local_copy,swap,pad,flip_cmp,pad,type_local,pad,ret_type,pad,pad,pad,pad,pad,pad,pad,pad,pad,pad,swap	pushpop:4,branch:4,regcopy:3,other:1,const:1
+004A4F00	0	IMPROVED	88	36	swap,flip_cmp,param_type,decl_form,flip_cmp,flip_cmp,inplace_update,flip_cmp,param_type,flip_cmp,local_copy,swap,member_reread2,param_type,flip_cmp,flip_cmp,swap	branch:4,other:3,stack:3
+004C6A60	0	SAME	18	18		pushpop:4,stack:2
+007393B0	0	SAME	32	32		pushpop:2,stack:2,regcopy:1,offset:1
+00449010	0	IMPROVED	16	14	swap	order:1
+00507E60	0	SAME	45	45		pushpop:6,regcopy:3,branch:1,other:1,stack:1,call:1
+00449010	1	SAME	14	14		order:1
+0046EFB0	1	IMPROVED	36	30	pad,flip_cmp,pad,pad,flip_cmp,ret_type,pad,pad,pad,flip_cmp,swap,pad,pad,swap	branch:4,regcopy:2,other:1,const:1,offset:1,stack:1
+004A4F00	1	SAME	36	36		other:5,branch:3,stack:2
+005FA810	1	SAME	30	30		order:1

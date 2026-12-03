@@ -1,0 +1,19 @@
+0057C6E0	101	dec/prmb_0057C6E0.c	0.167	0.507	regalloc		src/game/cGZCanvasW32Stub/AlphaGS_canvas.cpp
+0058DE30	76	dec/prmb_0058DE30.cpp	0.375	0.846	regalloc		src/game/cGZCanvasW32Stub/AlphaGS_canvas.cpp
+006244B0	93	dec/vc_006244B0.cpp	0.388	0.673			src/game/cGZCanvasW32Stub/AlphaGS_canvas.cpp
+006155C0	229	dec/gx_00612820_nm.c	0.129	0.647	regalloc		src/game/std/GM277_0074BFB0_M.cpp
+00611890	214	dec/prmb_00611890.c	0.313	0.603	regalloc		src/game/std/GM277_0074BFB0_M.cpp
+00427540	153	dec/w24_mysim4_nm.cpp	0.132	0.395	regalloc		src/game/cSC4MySim/SC4MySim_mysim4.cpp
+004273F0	28	dec/d26_00424AE0_nm.cpp	0.158	0.579			src/game/cSC4MySim/SC4MySim_mysim4.cpp
+0047C1F0	199	dec/vc_0047C1F0.cpp	0.132	0.559	regalloc	F0298	src/game/cSC4ZoneDeveloper/GM199_0072C0E0_M.cpp
+0049A110	199	dec/vc_0049A110.cpp	0.132	0.559	regalloc	F0298	src/game/cSC4ZoneDeveloper/GM199_0072C0E0_M.cpp
+00671F80	210	dec/vc2_00671F80.cpp	0.133	0.394	regalloc	F0183	src/game/std/GM279_00694A50_M.cpp
+00671EA0	210	dec/prmb_00671EA0.c	0.145	0.356	regalloc	F0183	src/game/std/GM279_00694A50_M.cpp
+004427F0	83	dec/prmb_004427F0.cpp	0.135	0.324	regalloc		src/o1/cRZString/RZStringExtras.cpp
+005F99B0	110	dec/gxr_005F8F20_nm.c	0.247	0.348			src/o1/cRZString/RZStringExtras.cpp
+00598990	54	dec/d27_5985C0_nm.cpp	0.137	0.647	regalloc		src/game/cSC4WaterPathFinder/GM121_00724BF0_M.cpp
+00679330	117	dec/gx_00676F00_nm.c	0.293	0.634			src/game/cSC4WaterPathFinder/GM121_00724BF0_M.cpp
+0055B2F0	154	dec/vc2_0055B2F0.cpp	0.138	0.508	regalloc		src/game/cDevState/DX7DevState2.cpp
+00769ED0	59	dec/gx_00769D20_nm.c	0.353	0.471			src/game/cDevState/DX7DevState2.cpp
+00716A10	82	dec/prmb_00716A10.cpp	0.139	0.472	regalloc		src/game/cSC4TrafficSimulator/GM35_F_M.cpp
+004BC3B0	99	dec/gm161_004BC3B0.cpp	0.325	0.566			src/game/cSC4TrafficSimulator/GM35_F_M.cpp

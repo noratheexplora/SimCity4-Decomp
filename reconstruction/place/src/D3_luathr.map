@@ -1,0 +1,11 @@
+# COMDATs of src/game/nsGZLua5ThreadLib/D3_luathr.cpp placed at their original addresses (tools/check.py)
+S ??_C@_06MLKDMCBD@parent?$AA@ .rdata$00AC96B0
+S ??_C@_05ENKANFLO@class?$AA@ .rdata$00AC96B8
+S ??_C@_05HDPIMK@valid?$AA@ .rdata$00AC96C8
+S ??_C@_07OKFGPCEA@destroy?$AA@ .rdata$00AC96D0
+R ??_C@_06DJIHEMFI@status?$AA@
+R ??_C@_02EGCJHIOB@id?$AA@
+R ??_C@_04NFDDIEML@wrap?$AA@
+R ??_C@_06HBNONAG@create?$AA@
+R ??_C@_06PLELHCEK@resume?$AA@
+R ??_C@_09HNKENHFC@coroutine?$AA@

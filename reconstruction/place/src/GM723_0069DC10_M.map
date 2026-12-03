@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4CivicBuildingSimulator/GM723_0069DC10_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BL@LCDHPINA@cSC4CivicBuildingSimulator?$AA@ .rdata$00A89938
+S ??_C@_0BD@HMPGCGPM@get_landmark_count?$AA@ .rdata$00AB0C38
+S ??_C@_05BDPNABBP@civic?$AA@ .rdata$00AB0C4C

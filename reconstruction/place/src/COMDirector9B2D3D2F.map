@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cHitManCOMDirector/COMDirector9B2D3D2F.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F580
+S ??_7cCOMDirector9B2D3D2F@@6BcIGZFrameworkHooks@@@ .rdata$00AD22F8
+S ??_7cCOMDirector9B2D3D2F@@6BcIGZCOMDllDirector@@@ .rdata$00AD2328
+S ?sDirector@?1??GetCOMDirector9B2D3D2F@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirector9B2D3D2F@@A .bss$00B63328
+S ?$S1@?1??GetCOMDirector9B2D3D2F@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B63374
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirector9B2D3D2F@@UAEPAXI@Z

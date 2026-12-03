@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4AdviceSubject/SC4AdviceSubject.cpp placed at their original addresses (tools/check.py)
+S ?QueryInterface@cSC4AdviceSubject@@W7AE_NIPAPAX@Z .text$0040D0F0
+S ?QueryInterface@cSC4AdviceSubject@@WM@AE_NIPAPAX@Z .text$0040D100
+S ?AddRef@cSC4AdviceSubject@@UAEIXZ .text$0057EB00
+S ?Release@cSC4AdviceSubject@@UAEIXZ .text$0057EB70
+S ?Release@cSC4AdviceSubject@@W7AEIXZ .text$007637B0
+S ?Release@cSC4AdviceSubject@@WM@AEIXZ .text$007637E0
+S ??_7cIGZSerializable@@6B@ .rdata$00A80784
+S ??_7cISC4AdviceSubject2@@6B@ .rdata$00A81058
+S ??_7cSC4AdviceSubject@@6BcISC4AdviceSubject2@@@ .rdata$00A81090
+S ??_7cSC4AdviceSubject@@6BcIGZSerializable@@@ .rdata$00A810C8
+S ??_7cSC4AdviceSubject@@6BcRZUnknown@@@ .rdata$00A810E0
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ?AddRef@cSC4AdviceSubject@@W7AEIXZ
+R ?AddRef@cSC4AdviceSubject@@WM@AEIXZ
+R ??_GcSC4AdviceSubject@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4AudioAEMSEventSystem/GM1218_004E1920_M.cpp placed at their original addresses (tools/check.py)
+S ??_7D_4E19@@6BB4_4E19@@@ .rdata$00A93200
+S ??_7D_4E19@@6BB3_4E19@@@ .rdata$00A93218
+S ??_7D_4E19@@6BB2_4E19@@@ .rdata$00A9324C
+S ??_7D_4E19@@6BB1_4E19@@@ .rdata$00A9325C
+S ??_7D_4E19@@6BB0_4E19@@@ .rdata$00A93284
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_ED_4E19@@WM@AEPAXI@Z

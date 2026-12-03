@@ -1,0 +1,11 @@
+# COMDATs of src/o1/MiscGraphTextInfo/GZWinPieData_j.cpp placed at their original addresses (tools/check.py)
+S ??_GcPieShapeText@@UAEPAXI@Z .text$009B966A
+S ??_7cPieShapeText@@6B@ .rdata$00ADE540
+R ??_7cPieShape@@6B@
+R ?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z
+R ??_GcPieShape@@UAEPAXI@Z
+R ??_C@_09OEHPAIPD@helvetica?$AA@
+R ??_C@_05MIPEAMDJ@arial?$AA@
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

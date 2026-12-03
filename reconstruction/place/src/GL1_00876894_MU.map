@@ -1,0 +1,3 @@
+# COMDATs of src/o1/_unsorted/GL1_00876894_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4090000000000000 .rdata$00AC2C08
+S __real@3f50000000000000 .rdata$00AC2C10

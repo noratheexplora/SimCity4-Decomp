@@ -1,0 +1,54 @@
+# q_next100.txt was accidentally OVERWRITTEN on 2026-10-29 (Claude session). The original
+# (an already-run Oct 27 queue, between q_next99 = f170 batch and q_next101) is lost.
+# Its run's per-file logs (work/intq_<stem>.log) dated 2026-10-27 11:22-14:40 are below;
+# the queue was some subset of these. Everything is commented out: do NOT run this file.
+#   dec/f168_props
+#   dec/f169_blend
+#   dec/f169_bmp
+#   dec/f169_line
+#   dec/f171_fb
+#   dec/f171_s83
+#   dec/f171_t9
+#   dec/f171_wa
+#   dec/f172_grid
+#   dec/f172_grid2
+#   dec/f172_sparse
+#   dec/f173_bmp
+#   dec/f173_c3
+#   dec/f173_data
+#   dec/f173_fac
+#   dec/f173_jmp
+#   dec/f173_te_if77
+#   dec/f173_te_mm
+#   dec/f173_thunk
+#   dec/f38_n
+#   dec/f82_te
+#   dec/m170_blendglyph
+#   dec/q_0089300C
+#   dec/q_008FF76C
+#   dec/q_0090D8C2
+#   dec/q_0090D8CF
+#   dec/q_009225E2
+#   dec/q_00922EB2
+#   dec/q_0092ABEB
+#   dec/q_00931FD0
+#   dec/q_0094BC5D
+#   dec/q_00975428
+#   dec/q_0097564D
+#   dec/q_0098422E
+#   dec/q_009A5CD7
+#   dec/q_009BDE3E
+#   dec/q_009BEA0D
+#   dec/q_009CA734
+#   dec/q_009CD40F
+#   dec/q_009CD6E0
+#   dec/q_009CFED9
+#   dec/q_009CFEF0
+#   dec/q_009D9F40
+#   dec/q_009DC56D
+#   dec/q_009DC790
+#   dec/q_009DD6E0
+#   dec/q_009DD7F0
+#   dec/q_009DD820
+#   dec/q_009DD870
+#   dec/q_009DD910

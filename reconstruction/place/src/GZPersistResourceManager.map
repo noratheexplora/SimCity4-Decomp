@@ -1,0 +1,33 @@
+# COMDATs of src/o1/cGZPersistResourceManager/GZPersistResourceManager.cpp placed at their original addresses (tools/check.py)
+S ?_M_pop_back_aux@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXXZ .text$00891FD1
+S ?pop_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXXZ .text$00892062
+S ?_M_push_back_aux_v@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXABQAVcIGZPersistDBSegment@@@Z .text$00892252
+S ?_M_advance@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXH@Z .text$0097304D
+S ?_M_increment@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXXZ .text$0097316E
+S ??H?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QBE?AU01@H@Z .text$00973602
+S ??A?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QBEAAPAVcIGZPersistDBSegment@@H@Z .text$00973630
+S ?_M_pop_front_aux@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXXZ .text$00973669
+S ??$__copy_backward@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00973697
+S ??$__copy@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009736DB
+S ?pop_front@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXXZ .text$00973AAD
+S ??$__copy_backward_aux@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00ABU__false_type@0@@Z .text$00973D06
+S ??$__copy_aux@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00ABU__false_type@0@@Z .text$00973D47
+S ??$copy_backward@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00@Z .text$00973DCC
+S ??$copy@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00@Z .text$00973E0B
+S ?_M_reserve_map_at_front@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXI@Z .text$00973E4A
+S ?erase@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@2@U32@@Z .text$00974159
+S ?_M_push_front_aux_v@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXABQAVcIGZPersistDBSegment@@@Z .text$00974255
+S ?push_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXABQAVcIGZPersistDBSegment@@@Z .text$00974337
+S ?push_front@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAEXABQAVcIGZPersistDBSegment@@@Z .text$0097435C
+S ?_M_subtract@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QBEHABU12@@Z .text$0097CF72
+S ?_M_reserve_map_at_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXI@Z .text$00982D95
+S ??_7cGZPersistResourceKeyFilterByType@@6B@ .rdata$00AD8970
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??_7cGZPersistResourceKeyFilter@@6B@
+R ??_GcGZPersistResourceKeyFilter@@UAEPAXI@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ?_M_decrement@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXXZ
+R ??0cGZPersistResourceKeyFilter@@QAE@XZ
+R ??_GcGZPersistResourceKeyFilterByType@@UAEPAXI@Z
+R ?_M_reallocate_map@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@IAEXI_N@Z

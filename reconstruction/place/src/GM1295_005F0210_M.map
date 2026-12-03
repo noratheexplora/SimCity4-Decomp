@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4PropOccupantVisualEffect/GM1295_005F0210_M.cpp placed at their original addresses (tools/check.py)
+S ??_7PVE_B0@@6B@ .rdata$00AA47AC
+S ??_7cSC4PropOccupantVisualEffect@@6BPO_24@@@ .rdata$00AA4D4C
+S ??_7cSC4PropOccupantVisualEffect@@6BPO_10@@@ .rdata$00AA4D60
+S ??_7cSC4PropOccupantVisualEffect@@6BPO_c@@@ .rdata$00AA4DC4
+S ??_7cSC4PropOccupantVisualEffect@@6BPO_8@@@ .rdata$00AA4DE0
+S ??_7cSC4PropOccupantVisualEffect@@6BPO_4@@@ .rdata$00AA4E68
+S ??_7cSC4PropOccupantVisualEffect@@6BPO_0@@@ .rdata$00AA4E78
+S ??_7cSC4PropOccupantVisualEffect@@6B@ .rdata$00AA4ED8
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??_7cRZStr_5F0210@@6B@

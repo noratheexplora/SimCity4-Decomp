@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4AutomataManager/GC1_00506F50_M.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R __real@3f000000
+R __real@3d800000
+N __real@3d800000 __real@3d800000$00A952F0
+N __real@4b400000 __real@4b400000$00A952F4

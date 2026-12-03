@@ -1,0 +1,11 @@
+# COMDATs of src/o1/cGZSoundCOMDirector/COMDirectorE9D3A40B.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F682
+S ??_7cCOMDirectorE9D3A40B@@6BcIGZFrameworkHooks@@@ .rdata$00AD7040
+S ??_7cCOMDirectorE9D3A40B@@6BcIGZCOMDllDirector@@@ .rdata$00AD7070
+S ?sDirector@?1??GetCOMDirectorE9D3A40B@@YAPAVcRZCOMDllDirector@@XZ@4VcCOMDirectorE9D3A40B@@A .bss$00B635A8
+S ?$S1@?1??GetCOMDirectorE9D3A40B@@YAPAVcRZCOMDllDirector@@XZ@4IA .bss$00B635F4
+R ??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcCOMDirectorE9D3A40B@@UAEPAXI@Z

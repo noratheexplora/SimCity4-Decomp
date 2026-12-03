@@ -1,0 +1,10 @@
+# COMDATs of src/game/cAsm/SWJit_jitL.cpp placed at their original addresses (tools/check.py)
+R ?_M_advance@?$_Deque_iterator_base@UsInst@@@_STL@@QAEXH@Z
+R ??$__copy_backward@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??H?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@QBE?AU01@H@Z
+R ??$__copy_backward_aux@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABU__false_type@0@@Z
+R ??$__copy_aux@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00ABU__false_type@0@@Z
+R ??$copy_backward@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00@Z
+R ??$copy@U?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@0@U10@00@Z
+R ?erase@?$deque@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UsInst@@U?$_Nonconst_traits@UsInst@@@_STL@@@2@U32@@Z

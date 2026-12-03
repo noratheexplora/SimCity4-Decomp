@@ -1,0 +1,5 @@
+0075D680	0	MATCH	20	0	local_copy	order:1
+00494310	0	IMPROVED	24	3	split_var	order:1
+00778630	0	IMPROVED	48	4	split_var,callconv,wrap,flip_cmp,swap	order:1
+00494310	1	SAME	3	3		stack:3
+00778630	1	SAME	4	4		stack:1,other:1

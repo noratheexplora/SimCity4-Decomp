@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4NetworkLayoutView/GM1285_0060AC10_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4NetworkLayoutView@@6BcRZUnknown_60AC10@@@ .rdata$00AA75F4
+S ??_7cSC4NetworkLayoutView@@6BI0_60AC10@@@ .rdata$00AA760C
+R ??_7I0_60AC10@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

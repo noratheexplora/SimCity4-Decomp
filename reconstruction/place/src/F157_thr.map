@@ -1,0 +1,2 @@
+# COMDATs of src/game/nsGZLua5ThreadLib/F157_thr.cpp placed at their original addresses (tools/check.py)
+R ?find@?$hash_map@HUsLuaThread@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@3@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBHUsLuaThread@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@2@ABH@Z

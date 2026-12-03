@@ -1,0 +1,15 @@
+0088D9D0	200	dec/d1_pixproc_nm.cpp	0.173	0.654	regalloc		src/game/_unsorted/DX7PixConv2.cpp
+008B1BF0	264	dec/d2_dbg2_nm.cpp	0.123	0.210	regalloc		src/game/_unsorted/LuaDebugWin6.cpp
+00932070	96	dec/zf_f146_nm_v12.cpp	0.158	0.395	regalloc		src/game/_unsorted/GM422_00462670_M.cpp
+0088D670	200	dec/f143_pix_nm.cpp	0.124	0.693	regalloc		src/game/_unsorted/DX7PixConv2.cpp
+0088E340	224	dec/zf_d1_pixproc_nm.cpp	0.149	0.837	regalloc		src/game/_unsorted/DX7PixConv2.cpp
+0088E9F0	224	dec/zf_d1_pixproc_nm.cpp	0.163	0.837	regalloc		src/game/_unsorted/DX7PixConv2.cpp
+0088E420	204	dec/d1_pixproc_nm.cpp	0.200	0.848			src/game/_unsorted/DX7PixConv2.cpp
+008B6C80	99	dec/f157_fpu_nm.cpp	0.149	0.195			src/game/cGZLua5Thread/SCLuaWrapper.cpp
+008DBED0	148	dec/w18_dxd_nm.cpp	0.241	0.241			src/game/cDX7View/DX7View2.cpp
+0088E690	215	dec/d1_pixproc_nm.cpp	0.186	0.848	regalloc		src/game/_unsorted/DX7PixConv2.cpp
+0088D8F0	217	dec/d1_pixproc_nm.cpp	0.186	0.848	regalloc		src/game/_unsorted/DX7PixConv2.cpp
+008DC6E0	65	dec/f30_dx7a_nm.cpp	0.209	0.317	regalloc		src/o1/cGZWinTextEdit/GZWinTextEdit.cpp
+008D2790	516	dec/d33_8D2790.cpp	0.163	0.390			src/game/_unsorted/DX7PixelTables.cpp
+009913B0	138	dec/f68_h_nm.cpp	0.165	0.417	regalloc		src/game/cSC4ViewInputControlQuery/GM210_004D3260_M.cpp
+009877F0	969	dec/f164_blit4_nm.cpp	0.199	0.564			src/game/cGZAlphaBlt/Blit164.cpp
