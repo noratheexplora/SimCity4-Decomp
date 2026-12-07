@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4CitySituationAdvice/SUB12030252_004239D0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BB@OFGHBIJA@training_mission?$AA@ .rdata$00A84698
+S ??_C@_0BF@DICCPCEG@always_create_target?$AA@ .rdata$00A846AC
+S ??_C@_0O@LLIIFGGN@create_target?$AA@ .rdata$00A846C4
+S ??_C@_0BA@LFKHBNMJ@target_sequence?$AA@ .rdata$00A846D4
+S ??_C@_0M@ICHONLNA@target_list?$AA@ .rdata$00A846E4
+S ??_C@_0O@OMCHMPIF@automata_list?$AA@ .rdata$00A846F0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z

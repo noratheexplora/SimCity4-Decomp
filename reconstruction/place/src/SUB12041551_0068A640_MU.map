@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC16ColumnGridEntryView/SUB12041551_0068A640_MU.cpp placed at their original addresses (tools/check.py)
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@I@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??_7RStr_68A640_0068A640@@6B@

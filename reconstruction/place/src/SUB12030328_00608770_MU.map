@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4NetworkConstructionCrew/SUB12030328_00608770_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__copy@PAUG2CD_00608770@@PAU1@H@_STL@@YAPAUG2CD_00608770@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??$__destroy_aux@PAUG2CD_00608770@@@_STL@@YAXPAUG2CD_00608770@@0ABU__false_type@0@@Z

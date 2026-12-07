@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4AutomataControllerManager/SUB12030833_0051B9D0_M.cpp placed at their original addresses (tools/check.py)
+S ?GetControllerQInfo@Mgr51@@QAEPAUQI51@@PAUCtl51@@_N@Z .text$0051B9D0
+K ?GetControllerQInfo@Mgr51@@QAEPAUQI51@@PAUCtl51@@_N@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ?insert_unique_noresize@?$hashtable@U?$pair@QAUCtl51@@UQI51@@@_STL@@PAUCtl51@@UCtlHash@@U?$_Select1st@U?$pair@QAUCtl51@@UQI51@@@_STL@@@2@U?$equal_to@PAUCtl51@@@2@V?$allocator@U?$pair@QAUCtl51@@UQI51@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@QAUCtl51@@UQI51@@@_STL@@U?$_Nonconst_traits@U?$pair@QAUCtl51@@UQI51@@@_STL@@@2@PAUCtl51@@UCtlHash@@U?$_Select1st@U?$pair@QAUCtl51@@UQI51@@@_STL@@@2@U?$equal_to@PAUCtl51@@@2@V?$allocator@U?$pair@QAUCtl51@@UQI51@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@QAUCtl51@@UQI51@@@2@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?resize@?$hashtable@U?$pair@QAUCtl51@@UQI51@@@_STL@@PAUCtl51@@UCtlHash@@U?$_Select1st@U?$pair@QAUCtl51@@UQI51@@@_STL@@@2@U?$equal_to@PAUCtl51@@@2@V?$allocator@U?$pair@QAUCtl51@@UQI51@@@_STL@@@2@@_STL@@QAEXI@Z

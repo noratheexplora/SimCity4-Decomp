@@ -1,0 +1,32 @@
+# COMDATs of src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp placed at their original addresses (tools/check.py)
+S __real@bdcccccd .rdata$00A94D60
+S __real@43960000 .rdata$00A9DA64
+S __real@c4fa0000 .rdata$00A9DA6C
+S __real@3f860a92 .rdata$00A9DA70
+S __real@400ba058 .rdata$00A9DA74
+S __real@3f490fd0 .rdata$00A9DA78
+S __real@45fa0000 .rdata$00A9DA7C
+S __real@3ea0d97c .rdata$00A9DA80
+R __real@00000000
+R __real@42b40000
+R __real@42c80000
+R __real@43160000
+R __real@453b8000
+R __real@3f400000
+R __real@3e800000
+R __real@41200000
+R __real@3f733333
+R __real@3e860a92
+R __real@3f000000
+R __real@42480000
+R __real@40000000
+R __real@3e99999a
+R __real@40a00000
+R __real@3e4ccccd
+R __real@3d4ccccd
+R __real@3f800000
+R __real@3a83126f
+R __real@3dcccccd
+N __real@3e4ccccd __real@3e4ccccd$00A94D54
+N __real@3f400000 __real@3f400000$00A98F34
+N __real@40a00000 __real@40a00000$00A84D28

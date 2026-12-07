@@ -1,0 +1,6 @@
+# COMDATs of src/game/cRZHTTPClient/SUB12030113_00818490_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08KJEDNCKC@?$CFs?$CFs?$CFs?$CFs?$AA@ .rdata$00ABFCC0
+S ??_C@_0N@FHAODGGC@?$CFs?$CFs?$CFs?$CFs?$CFs?$CFs?$AA@ .rdata$00ABFCCC
+S ??_C@_0L@MOHIGKOO@?$CFs?$CFs?$CFs?$CFs?$CFs?$AA@ .rdata$00ABFCDC
+R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z

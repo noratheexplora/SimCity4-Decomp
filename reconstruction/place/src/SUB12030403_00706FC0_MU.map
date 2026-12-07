@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4TractDeveloper/SUB12030403_00706FC0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$_M_range_insert@PAK@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXPAK00ABUforward_iterator_tag@1@@Z
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z

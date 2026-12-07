@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4ViewInputControlPlaceLot/SUB12031938_007D20E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BM@MBBJLDCL@PlopMode_Education_Existing?$AA@ .rdata$00ABB460
+S ??_C@_0BJ@HIEDLMOL@PlopMode_Health_Existing?$AA@ .rdata$00ABB47C
+S ??_C@_0BH@PHAICAPB@PlopMode_Fire_Existing?$AA@ .rdata$00ABB498
+S ??_C@_0BJ@JDLJOKBA@PlopMode_Police_Existing?$AA@ .rdata$00ABB4B0
+R ?clear@?$_List_base@PAUIOcc_007D20E0@@V?$cGZAllocator_007D20E0_007D20E0@PAUIOcc_007D20E0@@@@@_STL@@QAEXXZ
+R ?begin@?$hashtable@U?$pair@$$CBIUEntry_007D20E0@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUEntry_007D20E0@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUEntry_007D20E0@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBIUEntry_007D20E0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUEntry_007D20E0@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUEntry_007D20E0@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUEntry_007D20E0@@@_STL@@@2@@2@XZ

@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4WinRegionScreen/SUB12041112_007AC830_MU.cpp placed at their original addresses (tools/check.py)
+S __real@44960000 .rdata$00AB91B8
+R __real@4b400000
+R __real@40000000
+R __real@3a83126f
+R __real@40a00000
+N __real@40a00000 __real@40a00000$00A84D28
+N __real@4b400000 __real@4b400000$00AB8BE0

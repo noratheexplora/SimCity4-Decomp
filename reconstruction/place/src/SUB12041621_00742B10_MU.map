@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSTETerrain/SUB12041621_00742B10_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R __real@3f000000
+R __real@43800000
+R __real@47800000
+R __real@41800000
+R __real@4f800000
+R __real@00000000
+N __real@41800000 __real@41800000$00AB3B5C
+N __real@4b400000 __real@4b400000$00AB3BDC

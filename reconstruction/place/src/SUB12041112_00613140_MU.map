@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4NetworkManager/SUB12041112_00613140_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BC@IMIOGNMG@UK?5path?5remapping?$AA@ .rdata$00AA7C14
+S ??_C@_0BG@DOIPIMFF@Shadow?5edge?5remapping?$AA@ .rdata$00AA7C28
+S ??_C@_0BB@KKPKOAMB@Shadow?5remapping?$AA@ .rdata$00AA7C40
+S ??_C@_0BC@HMDJEOEH@Texture?5remapping?$AA@ .rdata$00AA7C54
+R ??$__copy@PAUElemA_613140_00613140@@PAU1@H@_STL@@YAPAUElemA_613140_00613140@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUElemB_613140_00613140@@PAU1@H@_STL@@YAPAUElemB_613140_00613140@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??_7cRZString_613140_00613140@@6B@

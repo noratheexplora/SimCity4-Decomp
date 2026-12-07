@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSTEWaterRipple/SUB12040011_00760060_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f333333 .rdata$00A98F80
+S __real@4b400000 .rdata$00AB45E8
+L __real@4b400000
+S __real@3fa66666 .rdata$00AB45F4
+L __real@3fa66666
+R __real@3f000000
+R __real@3c8efa35
+R __real@4f800000
+R __real@3c800000
+N __real@3c8efa35 __real@3c8efa35$00AA8C60

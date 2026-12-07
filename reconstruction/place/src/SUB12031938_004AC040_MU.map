@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4RegionalCity/SUB12031938_004AC040_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4RegionalCity_004AC040@@6BcIGZUnknown2_004AC040@@@ .rdata$00A8FAF8
+S ??_7cSC4RegionalCity_004AC040@@6BcIGZSerializable_004AC040@@@ .rdata$00A8FB10
+S ??_7cSC4RegionalCity_004AC040@@6BcISC4RegionalCity_004AC040@@@ .rdata$00A8FB20
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R __real@0000000000000000
+R ??_7cIGZSerializable_004AC040@@6B@
+R ??_7cIGZUnknown2_004AC040@@6B@

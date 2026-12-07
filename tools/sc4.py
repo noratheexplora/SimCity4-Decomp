@@ -336,7 +336,7 @@ def cmd_next(a):
             'Start file: %s' % (info['start_file'] or '(no draft yet: write one from the packet)'),
             'Then:       ' + info['next']]))
         return OK
-    idx = os.path.join(LOCAL, 'batch_%s.txt' % __import__('time').strftime('%m%d%H%M%S'))
+    idx = os.path.join(LOCAL, 'batch_%s_%d.txt' % (__import__('time').strftime('%m%d%H%M%S'), os.getpid()))
     with open(idx, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# batch from %s: %d functions. Work them in order; one packet at a time.\n' % (name, len(infos)))
         f.write('# va\tsize\tstatus\tkind\tdiff_lines\ttried\tpacket\tstart_file\n')
@@ -418,7 +418,10 @@ def cmd_asm(a):
         except ValueError:
             ad = lo
         if lo <= ad <= hi:
-            print(l)
+            try:
+                print(l)
+            except OSError:         # stdout piped into head and closed: not an error
+                return OK
     return OK
 
 
@@ -483,6 +486,37 @@ def cmd_check(a):
             hint += '  (try it without --merge first; --merge if submit says it needs the integrated code in this file)'
     else:
         hint = 'keep editing; read docs/agent-guide.md for the matching levers'
+    if any(d['verdict'] == 'UNPLACED' for d in res):
+        # same code bytes, but a referenced COMDAT (string literal, float constant, vtable) differs
+        # from the original's: tools/check.py names it
+        obj = os.path.join(WORK, os.path.splitext(os.path.basename(files[0]))[0] + '.obj')
+        if os.path.exists(obj):
+            p = run([PY, os.path.join(TOOLS, 'check.py'), obj])
+            why = [l.strip() for l in (p.stdout + p.stderr).splitlines()
+                   if re.search(r'does not match|not found|differ|conflict|refus|UNPLACED', l)]
+            errors += ['UNPLACED: ' + w for w in why[:6]] or [
+                'UNPLACED: code bytes match but a referenced constant, string or vtable does not; '
+                'python tools/check.py %s shows which' % os.path.relpath(obj, ROOT).replace(os.sep, '/')]
+    if matched and not errors:
+        # run submit's integration pre-check now, so a name clash (a helper named like an
+        # integrated function, a duplicate class name) shows here and not only at submit
+        tmp = os.path.join(LOCAL, 'precheck_%d.cpp' % os.getpid())
+        try:
+            p = run([PY, os.path.join(TOOLS, 'keep.py'), '--no-list', files[0], tmp] + matched)
+            if p.stdout.startswith('READY'):
+                import intq2
+                why = intq2.precheck(intq2.Item('%s:SUBCHECK_%s.cpp' % (os.path.relpath(tmp, ROOT).replace(os.sep, '/'),
+                                                                        matched[0])))
+                if why:
+                    errors.append('would not integrate (submit will refuse it): %s' % why)
+                    hint = 'rename or fix what the pre-check names (e.g. a helper whose name is already bound ' \
+                           'elsewhere: give it a unique name), then check again'
+                    code = FAILED
+        except Exception:
+            pass
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
     lines = []
     for d in res:
         if d['verdict'] == 'DIFF' and 'rel' in d:
@@ -1038,11 +1072,22 @@ def cmd_integrate(a):
     nd = os.path.join(SUBM, 'notes')
     for f in (sorted(os.listdir(nd)) if os.path.isdir(nd) and not dry else []):
         if f.endswith('.txt'):
-            for line in open(os.path.join(nd, f), encoding='utf-8', errors='replace'):
+            # claim the file first: a note a contributor is still writing stays for the next run
+            src, taken = os.path.join(nd, f), os.path.join(nd, f + '.taken')
+            try:
+                os.replace(src, taken)
+            except OSError:
+                continue
+            with open(taken, encoding='utf-8', errors='replace') as fh:
+                lines = fh.readlines()
+            for line in lines:
                 w = line.rstrip('\n').split('\t', 2)
                 if len(w) == 3:
                     run([PY, os.path.join(TOOLS, 'fndb.py'), 'record', w[0], '--note', '%s: %s' % (w[1], w[2])])
-            os.remove(os.path.join(nd, f))
+            try:
+                os.remove(taken)
+            except OSError:
+                pass
     mg = os.path.join(SUBM, 'merge')
     merges = sorted(f for f in os.listdir(mg) if f.endswith(('.cpp', '.c'))) if os.path.isdir(mg) else []
     print('%d matches, %d merges, %d improved near misses waiting' % (len(matches), len(merges), len(improved)))

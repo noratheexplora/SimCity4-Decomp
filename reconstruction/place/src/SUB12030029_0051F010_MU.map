@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/SUB12030029_0051F010_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0M@CMKIAKEK@time_of_day?$AA@ .rdata$00A96B40
+R ?_M_insert_overflow@?$vector@UAsPt_0051F010@@V?$allocator@UAsPt_0051F010@@@_STL@@@_STL@@IAEXPAUAsPt_0051F010@@ABU3@ABU__false_type@2@I_N@Z
+R ?insert@?$vector@UAsPt_0051F010@@V?$allocator@UAsPt_0051F010@@@_STL@@@_STL@@QAEPAUAsPt_0051F010@@PAU3@ABU3@@Z

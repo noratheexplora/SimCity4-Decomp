@@ -1,0 +1,6 @@
+# COMDATs of src/game/_unsorted/SUB12040040_005C0F90_MU.cpp placed at their original addresses (tools/check.py)
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??_7ZRS_005C0F90_005C0F90@@6B@

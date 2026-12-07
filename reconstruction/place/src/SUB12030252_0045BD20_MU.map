@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4City/SUB12030252_0045BD20_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BD@LEMKAEOP@SetCityEstablished?$AA@ .rdata$00A87800
+S ??_C@_0BD@EOOADCAH@GetCityEstablished?$AA@ .rdata$00A87814
+S ??_C@_0M@HKDACLOC@GetCitySize?$AA@ .rdata$00A87828
+S ??_C@_0N@COEKGKPO@SetMayorName?$AA@ .rdata$00A87834
+S ??_C@_0N@FKPEKGLC@GetMayorName?$AA@ .rdata$00A87844
+S ??_C@_0M@DBIDDDEI@SetCityName?$AA@ .rdata$00A87854
+S ??_C@_0M@DOJNOFML@GetCityName?$AA@ .rdata$00A87860
+R ??_7cRZString@@6B@

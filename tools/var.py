@@ -41,6 +41,8 @@ import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+import threading
+_GRADE_LOCK = threading.Lock()
 
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(D)
@@ -423,18 +425,35 @@ def measures(objpath, symre, va):
 
 # -------------------------------------------------------------------- variants
 
+def _close_seg(body):
+    """A variant whose shared part opens `#pragma code_seg(".text$VA")` but never closes it
+    gets the closing `#pragma code_seg()` appended (extract/--save output is then ready to check/submit)."""
+    opens = [m.end() for m in re.finditer(r'#pragma\s+code_seg\(\s*"\.text\$[0-9A-Fa-f]{8}"\s*\)', body)]
+    if opens and not re.search(r'#pragma\s+code_seg\(\s*\)', body[opens[-1]:]):
+        nl = '\r\n' if '\r\n' in body else '\n'
+        body = body.rstrip('\r\n') + nl + '#pragma code_seg()' + nl
+    return body
+
+
 def split_blocks(text):
     """'//--- name' separator lines ([ \t] only after the name, so the split
-    never eats the body's first newline). Bodies are returned byte-exact."""
+    never eats the body's first newline). Bodies are returned byte-exact.
+    A line starting with '//+++' ends the last variant: the text after it is a
+    shared suffix put after every block (so a variant can change one statement
+    in the middle of a function without repeating the rest)."""
+    suffix = ''
+    m = re.search(r'^//\+\+\+[^\n]*\n', text, flags=re.M)
+    if m:
+        text, suffix = text[:m.start()], text[m.end():]
     # (\r? : files written on Windows have CRLF lines)
     parts = re.split(r'^//---[ \t]+(\S+)[ \t]*\r?$', text, flags=re.M)
     if len(parts) == 1:
-        return [('base', text)]
+        return [('base', _close_seg(text + suffix))]
     # text before the first separator is a shared prefix (flags line, types,
     # declarations) put in front of every block, so variants need not repeat it
     prefix = parts[0] if parts[0].strip() else ''
     # the split consumes only the separator text, not its line ending
-    return [(parts[i], prefix + re.sub(r'^\r?\n', '', parts[i + 1], count=1))
+    return [(parts[i], _close_seg(prefix + re.sub(r'^\r?\n', '', parts[i + 1], count=1) + suffix))
             for i in range(1, len(parts), 2)]
 
 
@@ -495,8 +514,10 @@ def cmd_run(args):
         if not os.path.exists(obj):
             return {'name': name, 'status': 'NOOBJ', 'err': 'no object %s (compile output missing)' % obj}
         try:
-            sc = score(obj, re.escape(rec['name']), int(va, 16))
-            ms = measures(obj, re.escape(rec['name']) + '$', int(va, 16))
+            # capstone handles are not thread-safe (CS_ERR_DETAIL under --jobs > 1): grade one at a time
+            with _GRADE_LOCK:
+                sc = score(obj, re.escape(rec['name']), int(va, 16))
+                ms = measures(obj, re.escape(rec['name']) + '$', int(va, 16))
         except (OSError, ValueError) as e:
             return {'name': name, 'status': 'NOOBJ', 'err': str(e)[:120]}
         return {'name': name, 'status': rec['status'], 'diffs': rec['diffs'],
@@ -515,8 +536,14 @@ def cmd_run(args):
             rel = 'rel %.3f' % r['rel'] if r.get('rel') is not None else 'rel   -  '
             print('%-16s %-9s %-6s %s  diffs %3d  %s' % (r['name'], r['status'], r.get('size', '?'), rel,
                                                        r.get('diffs', 0), s))
-    if res and res[0]['status'] == 'MATCH':
-        print('best: %s' % res[0]['name'])
+    good = [r for r in res if r['status'] not in ('NOCOMPILE', 'NOFN', 'NOOBJ')]
+    if good:
+        b = good[0]
+        print('best: %s (%s%s)' % (b['name'], b['status'],
+                                   ', rel %.3f' % b['rel'] if b.get('rel') is not None and b['status'] != 'MATCH' else ''))
+        ms = [r['name'] for r in res if r['status'] == 'MATCH']
+        if len(ms) > 1:
+            print('all MATCH: %s' % ' '.join(ms))
     if args.best and res and res[0]['status'] not in ('NOCOMPILE', 'NOFN', 'NOOBJ'):
         os.makedirs('work/varbest', exist_ok=True)
         body = dict(blocks)[res[0]['name']]
@@ -643,6 +670,60 @@ def main():
     p.add_argument('--mnem', action='store_true', help='diff on mnemonics only (structure)')
     p.add_argument('--name', help='the variant to diff, for a variants file (//--- name blocks)')
     p.set_defaults(fn=cmd_diff)
+    p = sub.add_parser('ours', help='full listing of OUR compiled function (from a .cpp, compiled here, or an .obj + --sym); '
+                                    '--side puts the original next to it, aligned')
+    p.add_argument('file'); p.add_argument('va'); p.add_argument('--sym'); p.add_argument('--name')
+    p.add_argument('--side', action='store_true', help='original | ours, aligned line by line (* marks a difference)')
+    p.add_argument('--loose', action='store_true', help='mask stack offsets')
+    def _ours(a):
+        va = int(a.va, 16)
+        stem, tmp = None, None
+        if a.file.endswith(('.cpp', '.c')):
+            text = read_bytes(a.file)
+            blocks = split_blocks(text)
+            if len(blocks) > 1 or blocks[0][0] != 'base':
+                names = [n for n, _ in blocks]
+                if not a.name or a.name not in names:
+                    sys.exit('%s is a variants file: pass --name <variant> (one of: %s)' % (a.file, ' '.join(names)))
+                text = dict(blocks)[a.name]
+            stem = 'varq_o%d' % os.getpid()
+            tmp = 'dec/%s.cpp' % stem
+            write_bytes(tmp, text)
+            recs, errs, _ = dec_run(tmp)
+            os.remove(tmp)
+            for e in errs:
+                print(e)
+            rec = next((r for r in recs if r['va'] == a.va.upper().zfill(8)), None)
+            if rec is None:
+                sys.exit('no function at %s' % a.va)
+            obj, sym = 'work/%s.obj' % stem, re.escape(rec['name'].split(' (')[0])
+        else:
+            obj, sym = a.file, a.sym
+            if not sym:
+                sys.exit('for an object file pass --sym')
+        try:
+            mine = obj_fn_lines(obj, sym, va, a.loose)
+            if mine is None:
+                sys.exit('symbol %s not found in %s' % (sym, obj))
+            b, n = mine
+            if not a.side:
+                print('== ours: %d bytes, %d instructions' % (n, len(b)))
+                for i, l in enumerate(b):
+                    print('%4d  %s' % (i + 1, l))
+                return
+            ref = ref_lines(va, n, a.loose)
+            w = max([len(x) for x in ref] + [20])
+            print('== original (left) | ours (right); * = differs')
+            sm = difflib.SequenceMatcher(None, ref, b, autojunk=False)
+            for tag, i1, i2, j1, j2 in sm.get_opcodes():
+                for k in range(max(i2 - i1, j2 - j1)):
+                    l = ref[i1 + k] if i1 + k < i2 else ''
+                    r = b[j1 + k] if j1 + k < j2 else ''
+                    print('%s %-*s | %s' % (' ' if tag == 'equal' else '*', w, l, r))
+        finally:
+            if stem and os.path.exists('work/%s.obj' % stem):
+                os.remove('work/%s.obj' % stem)
+    p.set_defaults(fn=_ours)
     p = sub.add_parser('extract', help='write one variant (shared part + its block) as a standalone file')
     p.add_argument('file'); p.add_argument('name'); p.add_argument('out')
     def _extract(a):

@@ -1,0 +1,50 @@
+# COMDATs of src/game/cSC4AdvisorTraffic/SUB12031457_0041C1A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BB@JIPKDCM@g_transit_strike?$AA@ .rdata$00A82740
+S ??_C@_0CB@KMILGHFI@g_rail_neighbor_connection_count@ .rdata$00A83014
+S ??_C@_0CB@NNMNBDOJ@l_avenue_connection_congestion_h@ .rdata$00A83038
+S ??_C@_0BP@PJLJCABA@l_road_connection_congestion_h?$AA@ .rdata$00A8305C
+S ??_C@_0BJ@EPDHPBDA@l_seaport_no_road_access?$AA@ .rdata$00A8307C
+S ??_C@_0BJ@HGMLIBJK@l_airport_no_road_access?$AA@ .rdata$00A83098
+S ??_C@_0BG@EJFABIKJ@ga_seaport_efficiency?$AA@ .rdata$00A830B4
+S ??_C@_0BG@HGJEJOKB@ga_airport_efficiency?$AA@ .rdata$00A830CC
+S ??_C@_0BG@OADABNJB@l_bridge_congestion_h?$AA@ .rdata$00A830E4
+S ??_C@_0BI@LHBAGDJP@l_monorail_congestion_h?$AA@ .rdata$00A830FC
+S ??_C@_0BI@MFEPBBBH@l_elevated_congestion_h?$AA@ .rdata$00A83114
+S ??_C@_0BG@OJKDOABH@l_avenue_congestion_h?$AA@ .rdata$00A8312C
+S ??_C@_0BG@NGKGADBA@l_street_congestion_h?$AA@ .rdata$00A83144
+S ??_C@_0BG@MELFOIGB@l_subway_congestion_h?$AA@ .rdata$00A8315C
+S ??_C@_0BE@GKJCGMLJ@l_rail_congestion_h?$AA@ .rdata$00A83174
+S ??_C@_0BE@JHCMMHOH@l_road_congestion_h?$AA@ .rdata$00A83188
+S ??_C@_0BP@FOEGBIDF@g_bridge_congestion_tile_count?$AA@ .rdata$00A8319C
+S ??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@ .rdata$00A831BC
+S ??_C@_0BP@NGEIFNAC@g_avenue_congestion_tile_count?$AA@ .rdata$00A831D4
+S ??_C@_0BF@PGNEFBKI@ga_avenue_congestion?$AA@ .rdata$00A831F4
+S ??_C@_0BP@BIGCIIJG@g_street_congestion_tile_count?$AA@ .rdata$00A8320C
+S ??_C@_0BF@MDJGNFNC@ga_street_congestion?$AA@ .rdata$00A8322C
+S ??_C@_0CB@KCINAOOB@g_monorail_congestion_tile_count@ .rdata$00A83244
+S ??_C@_0BH@PKCNLNAF@ga_monorail_congestion?$AA@ .rdata$00A83268
+S ??_C@_0CB@CACAPMP@g_elevated_congestion_tile_count@ .rdata$00A83280
+S ??_C@_0BH@IHGMGKDI@ga_elevated_congestion?$AA@ .rdata$00A832A4
+S ??_C@_0BP@DJCIEDPE@g_subway_congestion_tile_count?$AA@ .rdata$00A832BC
+S ??_C@_0BF@BAHDOBLE@ga_subway_congestion?$AA@ .rdata$00A832DC
+S ??_C@_0BN@HEJINEM@g_rail_congestion_tile_count?$AA@ .rdata$00A832F4
+S ??_C@_0BN@JDLINCEI@g_road_congestion_tile_count?$AA@ .rdata$00A83314
+S ??_C@_0BD@FOKKOJCL@ga_road_congestion?$AA@ .rdata$00A83334
+S ??_C@_0CA@DCPHMKOE@l_subway_station_utilization_pl?$AA@ .rdata$00A83348
+S ??_C@_0BP@BEFBDBMK@l_train_station_utilization_pl?$AA@ .rdata$00A83368
+S ??_C@_0BN@IPHGENDC@l_bus_station_utilization_pl?$AA@ .rdata$00A83388
+S ??_C@_0CC@DLCJEJMM@l_elevated_station_utilization_p@ .rdata$00A833A8
+S ??_C@_0CC@OHFPMLAC@l_monorail_station_utilization_p@ .rdata$00A833CC
+S ??_C@_0CA@KOKEKKLM@ga_subway_station_utilization_p?$AA@ .rdata$00A833F0
+S ??_C@_0BP@KINCPFNH@ga_train_station_utilization_p?$AA@ .rdata$00A83410
+S ??_C@_0BN@IEAJJIMA@ga_bus_station_utilization_p?$AA@ .rdata$00A83430
+S ??_C@_0CC@JLIGMPFK@ga_elevated_station_utilization_@ .rdata$00A83450
+S ??_C@_0CC@DLAJMOHE@ga_monorail_station_utilization_@ .rdata$00A83474
+S ??_C@_0BD@NKIDDMAF@ga_rail_congestion?$AA@ .rdata$00A83498
+S ??_C@_0BH@MCHMACNM@ga_freight_trip_length?$AA@ .rdata$00A834AC
+S ??_C@_0BI@JCEDBBBL@g_masstransit_funding_p?$AA@ .rdata$00A834C4
+S ??_C@_0BB@HPLCMHFI@g_road_funding_p?$AA@ .rdata$00A834DC
+R __real@0000000000000000
+R __real@3ff0000000000000
+R __real@41f0000000000000
+R __real@42c80000

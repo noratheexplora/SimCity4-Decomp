@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/SUB12041551_0062F9D0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z

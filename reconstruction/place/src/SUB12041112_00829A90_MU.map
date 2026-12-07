@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/SUB12041112_00829A90_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?reserve@?$vector@PAUNode_00829A90_00829A90@@V?$allocator@PAUNode_00829A90_00829A90@@@_STL@@@_STL@@QAEXI@Z
+R ?_M_fill_insert@?$vector@PAUNode_00829A90_00829A90@@V?$allocator@PAUNode_00829A90_00829A90@@@_STL@@@_STL@@QAEXPAPAUNode_00829A90_00829A90@@IABQAU3@@Z

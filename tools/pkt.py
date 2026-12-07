@@ -124,8 +124,12 @@ def register_args(va, size):
             i.operands[0].type == i.operands[1].type == x86.X86_OP_REG and i.operands[0].reg == i.operands[1].reg
         # or r,-1 / and r,0 set the register whatever it held: a write, not a read
         same = same or (len(i.operands) == 2 and i.operands[1].type == x86.X86_OP_IMM and (
-            (i.mnemonic == 'or' and i.operands[1].imm & 0xffffffff == 0xffffffff) or
+            (i.mnemonic == 'or' and i.operands[1].imm & ((1 << (8 * i.operands[0].size)) - 1)
+             == (1 << (8 * i.operands[0].size)) - 1) or
             (i.mnemonic == 'and' and i.operands[1].imm == 0)))
+        # lea r,[r] (alignment filler before a loop) neither reads nor writes anything
+        if i.mnemonic == 'lea' and re.fullmatch(r'(\w+), \[\1\]', i.op_str):
+            continue
         if not same:
             for r in rd:
                 n = full(i.reg_name(r))
@@ -249,6 +253,17 @@ def one(row, outdir):
     if fixes:
         parts.append('bug-fix drafts (correct code: start from these, not from a draft they correct): '
                      + '; '.join(fixes))
+    # cheap wrong-code lint of the best draft's block: statements after return/break in the same block
+    if p0 and os.path.exists(p0):
+        blk = open(p0, encoding='utf-8', errors='replace').read()
+        m = re.search(r'//@@block %s\b(.*?)(?=//@@block|\Z)' % va.upper(), blk, re.S)
+        body = re.sub(r'//[^\n]*|/\*.*?\*/', ' ', m.group(1) if m else blk, flags=re.S)
+        dead = re.findall(r'\b(?:return\b[^;{}]*|break|continue);\s*(?!case\b|default\b|\}|\w+\s*:(?!:)|#)([A-Za-z_][^;{}\n]{0,60})',
+                          body)
+        if dead:
+            parts.append('WARNING: the best draft has statements right after return/break/continue (dead code, '
+                         'often a sign of wrong code: check that block against the asm first): '
+                         + ' | '.join(d.strip() for d in dead[:3]))
     try:
         hint = neighbour_flags(int(va, 16))
         if hint:
@@ -279,6 +294,37 @@ def one(row, outdir):
                          'the same file as the caller and submit both VAs (work/HANDBOOK.md, around line 437). '
                          'If the caller is not close to matching, '
                          'leave a note and move on.' % (', '.join(regs), row.get('callers') or '?'))
+        # inline asm in the original: ud2 / int3 inside the body cannot come from plain C++
+        if re.search(r'\s(ud2|int3)\b', asm.split('\n', 1)[-1]):
+            parts.append('WARNING: the original contains ud2/int3 inside its body: this is inline asm in the '
+                         'original source and cannot be matched under the rules. Leave a note and move on.')
+        # callees with a custom register convention: only compile next to their caller
+        try:
+            import csv
+            with open(os.path.join(D, 'work', 'fndb.tsv'), encoding='utf-8', errors='replace') as f:
+                dbr = {r['va'].upper().zfill(8): r for r in csv.DictReader(f, delimiter='\t')}
+        except Exception:
+            dbr = None
+        regcallees = []
+        for m in re.finditer(r'\bcall 0x([0-9a-f]+)', asm):
+            t = '%08X' % int(m.group(1), 16)
+            if t in regcallees or t == va.upper():
+                continue
+            cr = (dbr or {}).get(t, {})
+            # library/framework helpers and __fastcall (@name@n: ecx/edx are standard) are not custom statics
+            if cr.get('region') != 'game' or (cr.get('name') or '').startswith('@'):
+                continue
+            sz = int(cr.get('size') or 0)
+            try:
+                if sz and register_args(t, sz):
+                    regcallees.append(t)
+            except Exception:
+                pass
+        if regcallees:
+            parts.append('WARNING: callee(s) %s take arguments in registers (file-static custom convention): this '
+                         'function only matches with the callee body in the same file. If the callee is integrated, '
+                         'put its source in front and submit with --merge; if not, submit both VAs together or '
+                         'leave a note.' % ', '.join(regcallees))
         known = known_callees(asm)
         if known:
             parts += ['', '## callees already integrated (their source shows the real types: STLport, cRZString, ...)']

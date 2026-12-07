@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/SUB12041112_004713C0_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UXform_4713@@V?$allocator@UXform_4713@@@_STL@@@_STL@@IAEXPAUXform_4713@@ABU3@ABU__false_type@2@I_N@Z .text$004713C0
+K ?_M_insert_overflow@?$vector@UXform_4713@@V?$allocator@UXform_4713@@@_STL@@@_STL@@IAEXPAUXform_4713@@ABU3@ABU__false_type@2@I_N@Z
+R ??$_Construct@UXform_4713@@U1@@_STL@@YAXPAUXform_4713@@ABU1@@Z

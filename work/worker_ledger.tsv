@@ -2248,3 +2248,109 @@ exp-e	opus	292810	181	A/B round2 = D replicate (slim batch16 grouped): 4 match 2
 exp-f	opus	362774	212	A/B round2 slim batch32 grouped: 5 match 2215 B, 12 improved, 15 notes (notification said 128447 after compaction; final ctx 362774 used)
 exp-g	sonnet	88632	42	A/B round2 slim batch16 grouped SONNET: 0 match, 4 improved, 12 notes
 exp-h	opus	251896	145	A/B round2 slim batch16 grouped, sc4-contributor lean agent: 7 match 3232 B, 9 improved
+wave10-b	opus	143207	89	lane cond 16: 4 match, 1 fixes-bug, 11 notes
+wave10-d	opus	242811	147	lane sched 16: 3 match, 6 improved (3 fixes-bug), 7 notes
+wave10-c	opus	225302	143	lane spill 16: 1 match, 6 improved (3 fixes-bug), 9 notes
+wave10-a	opus	257013	149	lane stl 16: 6 match (7 VAs), 5 improved, 6 notes
+wave11-b	opus	238220	140	lane spill 16: 5 match, 3 improved (2 fixes-bug), 8 notes
+wave11-c	opus	181249	130	lane mix 16: 6 match, 5 improved, 5 notes
+wave11-d	opus	277225	169	lane stl 16: 1 match, 11 improved (6 fixes-bug), 4 notes
+wave11-a	opus	270648	169	lane cond 16: 7 match (8 VAs), 6 improved, 4 notes
+wave12-b	opus	186395	123	lane mix 16: 6 match, 6 improved, 4 notes
+wave12-d	opus	168834	82	lane regframe 16: 1 match, 1 improved, 14 notes (lane poor: slot/SIB patterns)
+wave12-a	opus	289775	165	lane stl 16: 4 match, 10 improved (6 fixes-bug), 2 notes
+wave12-c	opus	276046	168	lane cond 16: 7 match, 6 improved (4 fixes-bug), 3 notes
+wave13-a	opus	197889	121	lane mix 16: 4 match, 8 improved (6 fixes-bug), 3 notes
+wave13-b	opus	310968	166	lane spill 16: 10 match, 3 improved, 3 notes
+wave13-d	opus	308121	172	lane cond 16: 5 match, 9 improved (7 fixes-bug), 2 notes
+wave13-c	opus	96028	232	lane stl 16: 9 match, 7 improved (tokens as reported; agent compacted, real total higher)
+wave14-a	opus	241261	146	lane sched 16: 2 match, 7 improved, 7 notes
+wave14-b	opus	300979	177	lane spill 16: 5 match, 10 improved, 1 note
+wave14-c	opus	366119	190	lane cond 16: 7 match (incl 1 merge), 8 improved (6 fixes-bug), 1 note
+wave15-a	opus	297888	170	lane cond 16 (rel .08-.09): 2 match, 10 improved (4 fixes-bug), 4 notes
+wave14-d	opus	352136	199	lane stl 16: 3 match, 8 improved (6 fixes-bug), 5 notes
+wave15-d	opus	217617	150	unlaned closest near 16 (rel .004-.021): 3 match, 4 improved, 9 notes (close-rel residue is saturated)
+wave15-c	opus	344398	193	lane cond 16: 7 match, 7 improved, 2 notes
+wave15-b	opus	127433	216	lane stl 16: 2 match, 12 improved, 2 notes (interim token count; compacted)
+wave16-a	opus	282684	185	unlaned near 16 (rel .021-.029): 4 match, 7 improved, 5 notes
+wave16-b	opus	323337	207	lane stl 16: 7 match, 7 improved, 2 notes
+wave17-d	opus	197103	118	lane mix 16 (rel .047-.065): 2 match, 5 improved, 9 notes (mix exhausted)
+wave17-a	opus	312364	170	lane stl 16 (rel .087-.093): 2 match, 9 improved, 5 notes
+wave17-c	opus	267512	169	lane spill 16 (rel .095-.113): 4 match, 8 improved, 4 notes
+wave17-b	opus	336909	188	lane cond 16 (rel .095-.106): 5 match, 9 improved, 2 notes
+wave17-f	opus	330739	169	large 8 (rel .040-.053, 15.7 KB): 3 match (4257 B), 3 improved, 2 notes
+wave17-e	opus	349019	-	large 8 (rel .010-.037, 12.4 KB): 3 match (3848 B), 4 improved, 1 note (rate-limited once, resumed)
+wave17-g	opus	282588	-	lane spill 16 (rel .114-.145): 6 match, 8 improved, 2 notes (rate-limited, resumed)
+wave18-a	opus	340388	-	lane cond 16 (rel .106-.117): 6 match, 10 improved (rate-limited, resumed)
+wave18-b	opus	295132	138	large 8 (rel .053-.060, 15.7 KB): 2 match, 6 improved (5 fixes-bug) (rate-limited, resumed)
+wave18-b	opus	294043	-	large 8 (rel .053-.060, 15.7 KB): 2 match, 6 improved (5 fixes-bug) (cut twice, resumed)
+wave18-c	opus	274119	-	large 8 (10.6 KB): 1 match, 4 improved, 3 notes (cut by restart, resumed; pre-restart copy overlapped briefly)
+wave18-c	opus	290431	141	large 8 (rel .061-.068): 1 match (1256 B), 5 improved, 2 notes
+wave18-d	opus	278801	142	large 8 (rel .070-.083): 3 match + 1 helper match, 2 improved, 4 notes
+wave18-d	opus	275673	83	large 8 (12.2 KB): 3 match, 5 improved (cut by restart, resumed)
+wave19-a	opus	318843	98	lane cond 16 (rel .117-.124): 7 match, 7 improved, 2 notes (cut by restart, resumed)
+wave19-b	opus	273677	-	large 8 (11.4 KB): 3 match, 4 improved, 1 note (rate-limited, resumed)
+wave19-c	opus	341369	58	large 8 (9.8 KB): 1 match, 5 improved, 2 notes (rate-limited, resumed)
+wave19-d	opus	311654	116	large 8 (11.3 KB): 1 match, 6 improved (5 fixes-bug), 1 note (rate-limited, resumed)
+wave20-a	opus	288455	145	lane cond 16 (rel .128-.142): 4 match, 11 improved, 1 note (rate-limited, resumed)
+wave20-b	opus	385669	191	large 8 (16.2 KB): 4 match, 4 improved (fixes-bug)
+wave20-d	opus	280154	171	unlaned 16 (rel .031-.041): 8 match, 5 improved, 3 notes
+wave20-c	opus	347446	179	lane cond 15 (rel .142-.150, last of cond): 3 match, 10 improved, 2 notes
+wave21-c	opus	254240	150	unlaned 16 (rel ~.05): 8 match, 5 improved, 3 notes
+wave21-b	opus	285135	185	unlaned 16 (rel .042-.051): 6 match, 7 improved, 3 notes
+wave21-a	opus	439836	225	large 8 (14.2 KB, rel .107-.115): 0 match, 7 improved, 1 note
+wave22-b	opus	258997	126	unlaned 16 (rel .067-.072): 7 match, 6 improved, 3 notes (rate-limited, resumed)
+wave22-a	opus	298003	137	unlaned 16 (rel .059-.066): 6 match, 7 improved (5 fixes-bug), 3 notes (rate-limited, resumed)
+wave22-c	opus	354133	160	unlaned 16 (rel .072-.076): 6 match, 10 improved (7 fixes-bug) (rate-limited, resumed)
+wave23-a	opus	268773	167	unlaned 16 (rel .077-.083): 8 match (1 merge), 5 improved, 3 notes
+wave23-c	opus	296156	171	unlaned 16 (rel .090-.097): 5 match, 9 improved, 2 notes
+wave23-b	opus	311870	172	unlaned 16 (rel .083-.090): 3 match, 10 improved (6 fixes-bug), 3 notes
+wave24-a	opus	315951	176	unlaned 16 (rel .098-.105): 2 match (+1 helper), 11 improved, 4 notes
+wave24-b	opus	282864	148	unlaned 16 (rel .105-.110): 6 match, 8 improved (5 fixes-bug), 2 notes
+wave24-c	opus	328969	172	unlaned 16 (rel .111-.117): 0 match, 14 improved, 2 notes
+wave25-b	opus	230111	67	unlaned 16 (rel .117-.121): 0 match, 11 improved (6 fixes-bug), 5 notes (rate-limited, resumed)
+wave25-a	opus	342453	71	lane stl 16 (rel .099-.105): 2 match (+1 helper), 10 improved, 4 notes (rate-limited, resumed)
+wave25-c	opus	331877	103	lane stl 16 (rel .106-.115): 6 match, 10 improved (rate-limited, resumed)
+wave26-a	opus	145643	95	lane small 16 (rel .001-.024): 10 match, 1 cleaner, 5 notes
+wave26-b	opus	330305	193	lane stl 16 (rel .115-.122): 3 match, 10 improved, 3 notes
+wave27-a	opus	216493	117	lane small 16 (rel .024-.046): 10 match, 2 improved, 4 notes
+wave26-c	opus	362283	162	lane stl 16 (rel .123-.128): 6 match, 3 improved, 7 notes
+wave27-b	opus	267348	-	lane small 16 (rel .049-.079): 2 match, 5 improved, 9 notes (rate-limited, resumed)
+wave27-c	opus	259275	69	lane small 16 (rel .080-.110): 4 match, 5 improved, 7 notes (rate-limited, resumed)
+wave28-a	opus	244755	64	lane stl 16 (rel .128-.133): 6 match (report says 6, lists 5), 4 improved, 6 notes (rate-limited, resumed)
+wave28-b	opus	294504	140	lane stl 16 (rel .133-.138): 2 match, 5 improved, notes
+wave28-c	opus	312704	179	lane stl 16 (rel .138-.144): 2 match, 11 improved (8 fixes-bug), 3 notes
+wave29-a	opus	337747	174	lane stl 16 (rel .144-.147): 3 match, 9 improved, 4 notes
+wave29-b	opus	315425	155	unlaned 16 (rel .121-.124): 6 match, 6 improved, 4 notes
+pilot1-a	opus	160119	93	PILOT near 12 lean prompt (rel .053-.124): 3 match (2 VAs+helper), 5 improved
+pilot1-c	opus	195203	92	PILOT draft 12 lean prompt (rel .151-.358): 5 match (1880 B), 1 improved, 1 fix
+pilot1-b	opus	187207	62	PILOT CONTROL near 12 old prompt (rel .057-.125): 3 match (1299 B), 4 improved, 5 notes
+pilot2-e	opus	176109	81	PILOT draft>=500 10 lean (rel .155-.402): 2 match (1623 B), 3 improved, 5 skipped
+pilot2-d	opus	237552	116	PILOT draft 12 lean (rel .155-.310): 4 match (1757 B), 7 submitted non-match, 1 skip
+draft1-a	opus	177979	91	draft 12 lean (rel .150-.419): 5 match, 1 fix, 6 notes
+draft1-b	opus	202923	104	draft 12 lean (rel .171-.335): 1 match, 7 improved/fix, 1 no gain, 3 skipped
+draft1-c	opus	234053	117	draft 12 lean (rel .150-.457): 1 match, 9 improved, 2 skipped
+draft2-b	opus	178709	78	draft 12 lean (rel .156-.418): 0 match, 6 improved/fix, 5 skipped
+draft2-a	opus	196702	88	draft 12 lean (rel .164-.388): 2 match, 5 improved, 5 skipped/not attempted
+draft3-b	opus	164734	90	draft 12 lean (rel .165-.177): 2 match, 1 improved, 9 notes
+draft2-c	opus	190797	98	draft 12 lean (rel .154-.351): 4 match, 3 improved, 5 notes
+draft3-a	opus	249819	110	draft 12 lean by rel (rel .151-.164): 0 match, 10 submitted (4 fixes), 2 notes
+draft3-c	opus	182064	69	draft 12 lean (rel .179-.196): 1 match, 1 fix, 10 notes
+draft4-a	opus	195936	98	draft 12 lean (rel .196-.209): 2 match, 6 submitted, 4 notes
+draft4-b	opus	210320	107	draft 12 lean rel+shape (rel .209-.244): 4 match, 3 improved, 1 fix, 4 notes
+draft5-a	opus	175752	51	draft>=450 10 lean (rel .216-.272): 0 match, 4 submitted, 6 notes
+draft4-a	opus	198236	-	draft 12 lean (rel .196-.209): 2 match (+1 helper), 1 improved, 4 fixes, 5 notes (cut by restart)
+draft4-b	opus	214223	-	draft 12 lean rel+shape (rel .209-.244): 4 match, 3 improved, 1 fix, 4 notes (cut by restart)
+draft4-c	opus	256807	-	draft>=500 10 lean (rel .217-.256): 0 match, 2 improved, 3 fixes, 5 not attempted
+draft5-b	opus	179152	81	draft>=500 10 lean (rel .154-.292): 2 match (merge), 1 improved, 7 notes
+draft5-a	opus	266457	124	draft>=500 10 lean (rel .157-.313): 1 match, 9 improved
+draft5-c	opus	233922	126	draft 12 lean (rel .163-.307): 1 match, 7 improved/fix, 4 notes
+draft6-a	opus	174132	87	draft 12 lean (rel .15-.32): 2 match, 5 improved/fix, 5 skipped
+draft6-b	opus	190091	81	draft 12 lean (rel .15-.34): 1 match, 6 improved/fix, 5 not attempted
+draft6-c	opus	251470	115	draft 12 lean (rel .16-.32): 4 match (+1 helper), 4 improved, 4 skipped
+draft7-a	opus	242964	119	draft 12 lean (rel .15-.20): 2 match, 8 improved, 2 skipped
+draft7-b	opus	198858	94	draft 12 lean (rel .18-.32): 0 match, 9 improved/fix, 3 skipped
+draft7-c	opus	212841	107	draft 12 lean (rel .17-.37): 3 match, 6 improved, 3 skipped
+draft8-b	opus	153816	91	draft 12 lean (rel .17-.34): 1 match, 7 improved/fix, 4 skipped
+draft8-a	opus	270993	129	draft 12 lean (rel .17-.32): 5 match, 4 improved, 3 notes
+draft8-c	opus	250153	100	draft 12 lean (rel .19-.36): 3 match, 6 improved/fix, 4 triaged

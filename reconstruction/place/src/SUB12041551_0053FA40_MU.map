@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PathInfo/SUB12041551_0053FA40_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?begin@?$hashtable@U?$pair@$$CBKUPathRec_0053FA40@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUPathRec_0053FA40@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUPathRec_0053FA40@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUPathRec_0053FA40@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUPathRec_0053FA40@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUPathRec_0053FA40@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUPathRec_0053FA40@@@_STL@@@2@@2@XZ
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z

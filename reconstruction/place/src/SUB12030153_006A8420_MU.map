@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4DemandSimulator/SUB12030153_006A8420_MU.cpp placed at their original addresses (tools/check.py)
+S ??A?$map@IV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEAAV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@1@ABI@Z .text$006A8230
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??1?$_List_base@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@QAE@XZ
+R ?_M_find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIH@_STL@@@2@ABI@Z
+R ??$_M_insert_dispatch@U?$_List_iterator@UG696V_006A8420@@U?$_Const_traits@UG696V_006A8420@@@_STL@@@_STL@@@?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@QAEXU?$_List_iterator@UG696V_006A8420@@U?$_Nonconst_traits@UG696V_006A8420@@@_STL@@@1@U?$_List_iterator@UG696V_006A8420@@U?$_Const_traits@UG696V_006A8420@@@_STL@@@1@1ABU__false_type@1@@Z
+R ?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z
+R ??4?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIV?$list@UG696V_006A8420@@V?$allocator@UG696V_006A8420@@@_STL@@@_STL@@@2@@Z
+R __real@4f800000

@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/SUB12031412_004681A0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?clear@?$_List_base@PAUOcc830_004681A0@@V?$A830_004681A0@PAUOcc830_004681A0@@@@@_STL@@QAEXXZ

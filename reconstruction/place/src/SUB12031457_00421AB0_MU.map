@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSC4AdvisorUtility/SUB12031457_00421AB0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BI@LNJGCMDE@g_nd_can_import_garbage?$AA@ .rdata$00A83F30
+S ??_C@_0BE@GOFBOGBL@g_nd_can_sell_power?$AA@ .rdata$00A83F48
+S ??_C@_0BE@NONBMHCM@g_nd_can_sell_water?$AA@ .rdata$00A83F5C
+S ??_C@_0BI@BKHCNHNB@g_nd_can_export_garbage?$AA@ .rdata$00A83F70
+S ??_C@_0BD@NGFBPPOI@g_nd_can_buy_power?$AA@ .rdata$00A83F88
+S ??_C@_0BD@GGNBNONP@g_nd_can_buy_water?$AA@ .rdata$00A83F9C
+S ??_C@_0CA@LIMDBJJA@g_nd_connection_present_garbage?$AA@ .rdata$00A83FB0
+S ??_C@_0BO@CMKIFFPE@g_nd_connection_present_power?$AA@ .rdata$00A83FD0
+S ??_C@_0BO@JMCIHEMD@g_nd_connection_present_water?$AA@ .rdata$00A83FF0
+S ??_C@_0BK@PNPEJNCN@g_nd_count_import_garbage?$AA@ .rdata$00A84010
+S ??_C@_0BK@FKBAGGMI@g_nd_count_export_garbage?$AA@ .rdata$00A8402C
+S ??_C@_0BG@IJFBPMBB@g_nd_count_sell_power?$AA@ .rdata$00A84048
+S ??_C@_0BF@GOGGPCOG@g_nd_count_buy_power?$AA@ .rdata$00A84060
+S ??_C@_0BG@DJNBNNCG@g_nd_count_sell_water?$AA@ .rdata$00A84078
+S ??_C@_0BF@NOOGNDNB@g_nd_count_buy_water?$AA@ .rdata$00A84090
+R ??1?$_List_base@U?$AR_00421AB0_00421AB0@UDeal_00421AB0_00421AB0@@@@V?$A_00421AB0_00421AB0@U?$AR_00421AB0_00421AB0@UDeal_00421AB0_00421AB0@@@@$1?DAT_00b20d58_00421AB0_00421AB0@@3PAUMem_00421AB0_00421AB0@@A@@@_STL@@QAE@XZ
+R ??1?$_List_base@U?$AR_00421AB0_00421AB0@UConn_00421AB0_00421AB0@@@@V?$A_00421AB0_00421AB0@U?$AR_00421AB0_00421AB0@UConn_00421AB0_00421AB0@@@@$1?DAT_00b207dc_00421AB0_00421AB0@@3PAUMem_00421AB0_00421AB0@@A@@@_STL@@QAE@XZ
+R __real@41f0000000000000

@@ -165,6 +165,10 @@ link /nologo /NODEFAULTLIB /ENTRY:sub_00407000 /SUBSYSTEM:WINDOWS /FIXED /INCREM
   @place\alias20.rsp @place\alias21.rsp @place\alias22.rsp @place\alias23.rsp ^
   @place\alias24.rsp @place\alias25.rsp @place\alias26.rsp @place\alias27.rsp ^
   @place\alias28.rsp @place\alias29.rsp @place\alias30.rsp @place\alias31.rsp ^
+  @place\alias32.rsp @place\alias33.rsp @place\alias34.rsp @place\alias35.rsp ^
+  @place\alias36.rsp @place\alias37.rsp @place\alias38.rsp @place\alias39.rsp ^
+  @place\alias40.rsp @place\alias41.rsp @place\alias42.rsp @place\alias43.rsp ^
+  @place\alias44.rsp @place\alias45.rsp @place\alias46.rsp @place\alias47.rsp ^
   %OBJ%\header_pad.obj %OBJ%\text\*.obj %OBJ%\data.obj %OBJ%\libs\*.obj %SRCOBJ% %OBJ%\syms.obj ^
   %OBJ%\simcity4.res || goto fail
 %OUT%\pefix.exe %OUT%\linked.exe "%OUT%\SimCity 4.exe" pefix.txt >nul || goto fail

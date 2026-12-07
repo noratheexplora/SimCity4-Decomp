@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSTESelectedTerrainArea/SUB12030113_00750FC0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f2b851f .rdata$00AB4234
+S __real@47400000 .rdata$00AB428C
+L __real@47400000
+S ?tbl@?1??FUN_00750fc0@cSTESelectedTerrainArea_00750FC0@@QAEEPAUDrawCtx_00750FC0@@@Z@4PAURgb_00750FC0@@A .bss$00B4BDC0
+S ?$S1@?1??FUN_00750fc0@cSTESelectedTerrainArea_00750FC0@@QAEEPAUDrawCtx_00750FC0@@@Z@4IA .bss$00B4BDFC

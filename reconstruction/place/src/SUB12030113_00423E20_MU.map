@@ -1,0 +1,37 @@
+# COMDATs of src/game/cSC4CitySituationAdvice/SUB12030113_00423E20_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0O@CBLIDGEI@failure_money?$AA@ .rdata$00A84700
+S ??_C@_0P@GFELPKO@failure_effect?$AA@ .rdata$00A84710
+S ??_C@_0BH@NNKDCHI@failure_aura_magnitude?$AA@ .rdata$00A84720
+S ??_C@_0BE@POPMPBIH@failure_aura_radius?$AA@ .rdata$00A84738
+S ??_C@_0O@EENJBJKF@success_money?$AA@ .rdata$00A8474C
+S ??_C@_0P@NIIKEAEE@success_effect?$AA@ .rdata$00A8475C
+S ??_C@_0BH@JDANPNIG@success_aura_magnitude?$AA@ .rdata$00A8476C
+S ??_C@_0BE@NKDBNIKD@success_aura_radius?$AA@ .rdata$00A84784
+S ??_C@_0M@GPGFPGEB@reward_guid?$AA@ .rdata$00A84798
+S ??_C@_09JAKKKNGN@evil_twin?$AA@ .rdata$00A847A4
+S ??_C@_0BF@FAHCNNOH@coverage_success_pct?$AA@ .rdata$00A847B0
+S ??_C@_0BH@BIEJDLLJ@coverage_success_count?$AA@ .rdata$00A847C8
+S ??_C@_0BD@FMACDGPG@coverage_cells_max?$AA@ .rdata$00A847E0
+S ??_C@_0BD@EOIJNCJJ@coverage_cells_min?$AA@ .rdata$00A847F4
+S ??_C@_0P@NKENKIP@coverage_cells?$AA@ .rdata$00A84808
+S ??_C@_0O@NALHOLLM@coverage_zone?$AA@ .rdata$00A84818
+S ??_C@_0O@NEHLPAFK@coverage_rect?$AA@ .rdata$00A84828
+S ??_C@_0BB@HCBOGHCL@coverage_network?$AA@ .rdata$00A84838
+S ??_C@_0N@CPHKCMKK@coverage_lot?$AA@ .rdata$00A8484C
+S ??_C@_0O@MENNDOE@coverage_type?$AA@ .rdata$00A8485C
+S ??_C@_0O@FMFEMDJC@evade_timeout?$AA@ .rdata$00A8486C
+S ??_C@_0P@HEDNJGJP@evade_distance?$AA@ .rdata$00A8487C
+S ??_C@_0L@HCELCLEO@evade_list?$AA@ .rdata$00A8488C
+S ??_C@_0BA@KICANKLL@pursuit_mission?$AA@ .rdata$00A84898
+S ??_C@_0O@EBGCNOGJ@mysim_mission?$AA@ .rdata$00A848A8
+S ??_C@_0BB@CJLJHGME@use_lot_boundary?$AA@ .rdata$00A848B8
+S ??_C@_0BA@PLHEFADK@service_mission?$AA@ .rdata$00A848CC
+S ??_C@_0O@CFDEGIOI@active_radius?$AA@ .rdata$00A848DC
+S ??_C@_0BF@KNHDLABI@delay_after_disabled?$AA@ .rdata$00A848EC
+S ??_C@_0BA@FNLANHCL@success_timeout?$AA@ .rdata$00A84904
+S ??_C@_0BE@BHBDIKGG@max_target_distance?$AA@ .rdata$00A84914
+S ??_C@_0BE@DOGNHHHO@min_target_distance?$AA@ .rdata$00A84928
+S ??_C@_0BB@MGIBHJKD@success_distance?$AA@ .rdata$00A8493C
+S ??_C@_0L@DJMGKIDE@time_limit?$AA@ .rdata$00A84950
+S ??_C@_09MCJFNGNA@condition?$AA@ .rdata$00A8495C
+R __real@3c23d70a

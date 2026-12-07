@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4PoliceSimulator/SUB12030113_006E1F80_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7A6E_006E1F80@@6B@ .rdata$00AB2348
+S ??_7C6E_006E1F80@@6BI6D_006E1F80@@@ .rdata$00AB23FC
+S ??_7C6E_006E1F80@@6BI6C_006E1F80@@@ .rdata$00AB2414
+S ??_7C6E_006E1F80@@6BB6E_006E1F80@@@ .rdata$00AB2448
+S ??_7C6E_006E1F80@@6BA6E_006E1F80@@@ .rdata$00AB2490

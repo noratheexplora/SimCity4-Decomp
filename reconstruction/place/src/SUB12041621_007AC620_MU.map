@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4WinRegionScroll/SUB12041621_007AC620_MU.cpp placed at their original addresses (tools/check.py)
+S ?SetMouseScroll@cSC4WinRegionScroll_007AC620@@QAEXHH@Z .text$007AC620
+K ?SetMouseScroll@cSC4WinRegionScroll_007AC620@@QAEXHH@Z

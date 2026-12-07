@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4CrimeSimulator/SUB12030113_006A0440_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7I2_006A0440@@6B@ .rdata$00AB0D68
+S ??_7Crime_006A0440@@6BI3_006A0440@@@ .rdata$00AB0D84
+S ??_7Crime_006A0440@@6BI2_006A0440@@@ .rdata$00AB0D9C
+S ??_7Crime_006A0440@@6BI1_006A0440@@@ .rdata$00AB0DB8
+S ??_7Crime_006A0440@@6BI0_006A0440@@@ .rdata$00AB0DC8
+R ??_7I1_006A0440@@6B@
+R ??_7I3_006A0440@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z

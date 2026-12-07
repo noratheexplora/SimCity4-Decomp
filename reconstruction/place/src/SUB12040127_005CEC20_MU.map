@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4ConstructionOccupant/SUB12040127_005CEC20_MU.cpp placed at their original addresses (tools/check.py)
+S __real@41a00000 .rdata$00AA0F1C
+L __real@41a00000
+S ??_C@_0P@KBPHJCCI@welding_sparks?$AA@ .rdata$00AA20B0
+S __real@41f00000 .rdata$00AA20C0
+L __real@41f00000
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_insert_overflow@?$vector@PAUEff_5CE_005CEC20@@V?$allocator@PAUEff_5CE_005CEC20@@@_STL@@@_STL@@IAEXPAPAUEff_5CE_005CEC20@@ABQAU3@ABU__true_type@2@I_N@Z

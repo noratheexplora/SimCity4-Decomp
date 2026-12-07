@@ -1,0 +1,6 @@
+# COMDATs of src/game/SCLuaHelp/SUB12041011_005FC210_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AA66F0
+L __real@4b400000
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z

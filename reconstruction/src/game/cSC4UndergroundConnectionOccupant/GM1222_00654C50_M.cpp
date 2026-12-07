@@ -349,7 +349,94 @@ bool __fastcall FUN_00654c50(int param_1, int _edx, int *param_2)
 }
 #pragma code_seg()
 
-
-
-
-
+#include <list>
+struct St_0064B010 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+    virtual void WriteBool(bool); virtual void s6(); virtual void WriteVersion(int); virtual void WriteInt(int);
+    virtual void WriteCount(unsigned int); virtual void s10(); virtual void s11(); virtual void WriteUInt(int);
+    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual bool Failed(); };
+#pragma code_seg()
+struct IRef_0064B010 { virtual int QI(unsigned, void**); };
+struct Obj0_0064B010 { char pad[0xc]; IRef_0064B010 ref; };
+struct Obj1_0064B010 { char pad[8]; IRef_0064B010 ref; };
+struct Y12_0064B010 { int a, b, c; };
+struct Rect12_0064B010;
+struct Occ_0064B010 { bool Write(St_0064B010* s); };
+bool WriteRef_0064B010(St_0064B010* s, IRef_0064B010* r);
+void WriteBlob_0064B010(St_0064B010* s, void* p);
+void WriteRect_0064B010(St_0064B010* s, Y12_0064B010* p);
+St_0064B010* op5_0064B010(St_0064B010* s, bool b);
+struct E44_0064B010 {
+    Obj0_0064B010* p0;
+    std::list<Obj1_0064B010*> l4;
+    bool b8, b9;
+    int c, d;
+    std::vector<std::vector<Y12_0064B010> > v14, v20;
+};
+struct gm463_O_0064B010 : Occ_0064B010 {
+    char pad0[0x48]; bool b48; bool b49; char pad4a[0xe]; int m58; char m5c[0x38];
+    int m94; int m98; int m9c; std::vector<E44_0064B010> ab; int mac; int padb0;
+    int mb4; int mb8; int mbc; int mc0; char padc4[0x14]; Y12_0064B010* md8;
+    std::vector<E24_654C50> vdc, ve8, vf4;
+    int m100; bool b104; char pad105; bool b106;
+    bool Write(St_0064B010* s);
+};
+#pragma code_seg(".text$0064B010")
+bool gm463_O_0064B010::Write(St_0064B010* s)
+{
+    s->WriteVersion(5);
+    if (Occ_0064B010::Write(s))
+    {
+        WriteBlob_0064B010(s, m5c);
+        s->WriteUInt(m94);
+        s->WriteUInt(m98);
+        s->WriteUInt(m9c);
+        s->WriteCount(ab.size());
+        for (unsigned i = 0; i < ab.size(); i++)
+        {
+            WriteRef_0064B010(s, ab[i].p0 ? &ab[i].p0->ref : 0);
+            s->WriteCount(ab[i].l4.size());
+            for (std::list<Obj1_0064B010*>::iterator it = ab[i].l4.begin(); it != ab[i].l4.end(); ++it)
+                WriteRef_0064B010(s, *it ? &(*it)->ref : 0);
+            op5_0064B010(s, ab[i].b8);
+            op5_0064B010(s, ab[i].b9);
+            s->WriteInt(ab[i].c);
+            s->WriteInt(ab[i].d);
+            unsigned j, k;
+            s->WriteCount(ab[i].v14.size());
+            for (j = 0; j < ab[i].v14.size(); j++)
+            {
+                s->WriteCount(ab[i].v14[j].size());
+                for (k = 0; k < ab[i].v14[j].size(); k++)
+                    WriteRect_0064B010(s, &ab[i].v14[j][k]);
+            }
+            s->WriteCount(ab[i].v20.size());
+            for (j = 0; j < ab[i].v20.size(); j++)
+            {
+                s->WriteCount(ab[i].v20[j].size());
+                for (k = 0; k < ab[i].v20[j].size(); k++)
+                    WriteRect_0064B010(s, &ab[i].v20[j][k]);
+            }
+        }
+        s->WriteCount(mac);
+        s->WriteInt(mb4);
+        s->WriteInt(mb8);
+        s->WriteInt(mbc);
+        s->WriteInt(mc0);
+        for (unsigned x = 0; x < 4; x++)
+            WriteRect_0064B010(s, &md8[x]);
+        WriteVec654C50((St654C50*)s, vdc);
+        WriteVec654C50((St654C50*)s, ve8);
+        WriteVec654C50((St654C50*)s, vf4);
+        s->WriteUInt(m100);
+        op5_0064B010(s, b104);
+        s->WriteBool(b48);
+        s->WriteBool(b49);
+        s->WriteUInt(m58);
+        s->WriteBool(b106);
+    }
+    return !s->Failed();
+}
+#pragma code_seg()
+// submitted: wave14-c; model claude-opus-5-5
+// merge-into: src/game/cSC4UndergroundConnectionOccupant/GM1222_00654C50_M.cpp
+// merge-vas: 0064B010

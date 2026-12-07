@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4FoundationModel/SUB12041647_005D5A90_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00AA27F8
+L __real@3d800000
+S __real@4b400000 .rdata$00AA27FC
+L __real@4b400000
+R __real@41800000
+N __real@41800000 __real@41800000$00A8D45C

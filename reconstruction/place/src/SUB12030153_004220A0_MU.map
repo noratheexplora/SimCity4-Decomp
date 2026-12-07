@@ -1,0 +1,37 @@
+# COMDATs of src/game/cSC4AdvisorUtility/SUB12030153_004220A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BI@HMBAGNMK@l_uncollected_garbage_h?$AA@ .rdata$00A840A8
+S ??_C@_0BE@NNAENDMH@l_water_pollution_h?$AA@ .rdata$00A840C0
+S ??_C@_0BC@CGAEDNBG@l_air_pollution_h?$AA@ .rdata$00A840D4
+S ??_C@_0BG@GIELLBDF@g_garbage_to_landfill?$AA@ .rdata$00A840E8
+S ??_C@_0BE@GCANMHGH@g_garbage_to_energy?$AA@ .rdata$00A84100
+S ??_C@_0BD@LHNCHEEN@g_garbage_recycled?$AA@ .rdata$00A84114
+S ??_C@_0BD@NDFJNJJI@g_garbage_exported?$AA@ .rdata$00A84128
+S ??_C@_0BD@BDGBFMD@g_garbage_imported?$AA@ .rdata$00A8413C
+S ??_C@_0BD@CAHBGNLM@g_garbage_produced?$AA@ .rdata$00A84150
+S ??_C@_0BO@DGPDDFPB@g_available_landfill_capacity?$AA@ .rdata$00A84164
+S ??_C@_0BE@FMGJEPIG@g_landfill_capacity?$AA@ .rdata$00A84184
+S ??_C@_0BG@PFOFJMPJ@g_uncollected_garbage?$AA@ .rdata$00A84198
+S ??_C@_0BF@INBJBCCI@ga_garbage_pollution?$AA@ .rdata$00A841B0
+S ??_C@_0BD@INJMNALP@ga_water_pollution?$AA@ .rdata$00A841C8
+S ??_C@_0BB@IEHLGGJG@ga_air_pollution?$AA@ .rdata$00A841DC
+S ??_C@_0BM@DNHBDGED@g_recycling_center_effect_p?$AA@ .rdata$00A841F0
+S ??_C@_0CB@MHABCAG@g_waste_to_energy_capacity_daily@ .rdata$00A8420C
+S ??_C@_0BN@EGJPEOJH@g_incinerator_capacity_daily?$AA@ .rdata$00A84230
+S ??_C@_0BG@EKGAJADM@g_pollution_funding_p?$AA@ .rdata$00A84250
+S ??_C@_0BB@NPPPAKCL@g_water_exported?$AA@ .rdata$00A84268
+S ??_C@_0BB@NJAMGHA@g_water_imported?$AA@ .rdata$00A8427C
+S ??_C@_0BB@GFPKKOF@g_water_consumed?$AA@ .rdata$00A84290
+S ??_C@_0BM@BCEEJMPE@g_water_production_capacity?$AA@ .rdata$00A842A4
+S ??_C@_0BC@DDGEOLIK@g_water_funding_p?$AA@ .rdata$00A842C0
+S ??_C@_0BG@IGNCNAJM@g_power_strike_chance?$AA@ .rdata$00A842D4
+S ??_C@_0P@GDNPBGO@g_power_strike?$AA@ .rdata$00A842EC
+S ??_C@_0BL@FPJJOGEK@g_unpowered_building_count?$AA@ .rdata$00A842FC
+S ??_C@_0BP@PBBEDFAA@g_overworked_power_plant_count?$AA@ .rdata$00A84318
+S ??_C@_0BB@DCKPDMHP@g_power_exported?$AA@ .rdata$00A84338
+S ??_C@_0BB@OAMAPACE@g_power_imported?$AA@ .rdata$00A8434C
+S ??_C@_0BB@OLAPJMLB@g_power_consumed?$AA@ .rdata$00A84360
+S ??_C@_0BM@NFEJLBOL@g_power_production_capacity?$AA@ .rdata$00A84374
+S ??_C@_0BC@FPIPCOFB@g_power_funding_p?$AA@ .rdata$00A84390
+R __real@00000000
+R __real@41f0000000000000
+R __real@42c80000

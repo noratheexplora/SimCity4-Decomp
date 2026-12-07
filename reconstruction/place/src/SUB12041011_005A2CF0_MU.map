@@ -1,0 +1,31 @@
+# COMDATs of src/game/anonymous_namespace/SUB12041011_005A2CF0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04HCCHHEEF@rate?$AA@ .rdata$00A96EAC
+S ??_C@_06IJDLPEM@length?$AA@ .rdata$00A9F4B8
+S ??_C@_0DC@DJANJCKJ@need?5at?5least?5?9name?5for?5an?5anony@ .rdata$00AA0830
+S ??_C@_0BE@LPHABBHA@No?5such?5brush?3?5?8?$CFs?8?$AA@ .rdata$00AA0864
+S ??_C@_05IGKADHGO@width?$AA@ .rdata$00AA0878
+S ??_C@_05KAEIDCAL@apply?$AA@ .rdata$00AA0880
+S ??_C@_05CPGBCEKK@brush?$AA@ .rdata$00AA0888
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_M_compare@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@SAHPBD000@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ??$?MDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_find@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z
+R ??_C@_0DC@HKEMMHBO@argument?5out?5of?5range?3?5expecting@
+R ??_C@_05KJNJLLGA@level?$AA@
+R ??_C@_08KFCDPDHF@strength?$AA@
+R ??_C@_04HKCCIOCO@zoom?$AA@
+R ??_C@_04MEMAJGDJ@name?$AA@
+R ??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
+R ??_C@_00CNPNBAHC@?$AA@

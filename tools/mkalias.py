@@ -96,10 +96,10 @@ for name, target in sorted(alias.items()):
 for old in os.listdir(os.path.join(ep1, 'place')):
     if re.match(r'alias\d+\.rsp$', old):
         os.remove(os.path.join(ep1, 'place', old))
-# (build.bat names exactly 32 files, and link can't nest response files)
-if len(parts) > 32:
-    sys.exit('mkalias: more than 32 alias files needed; add more to build.bat')
-for i in range(32):
+# (build.bat names exactly 48 files, and link can't nest response files)
+if len(parts) > 48:
+    sys.exit('mkalias: more than 48 alias files needed; add more to build.bat')
+for i in range(48):
     with open(os.path.join(ep1, 'place', 'alias%d.rsp' % i), 'w', newline='\r\n') as f:
         if i < len(parts):
             f.write('\n'.join(parts[i]) + '\n')

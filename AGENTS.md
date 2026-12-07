@@ -61,6 +61,10 @@ them, and do not run the Docker installer yourself.
   on a saved variant to get its object and byte differences. A `#define` in
   a variant block comes after the shared part, so it cannot switch `#ifdef`s
   there: put such switches in the shared part or repeat the types.
+  A line starting `//+++` after the last block starts a shared suffix, put
+  after every block, so a variant can change one statement mid-function.
+  `python tools/var.py ours <file.cpp> <VA> --side` prints the original and
+  our compiled listing side by side (without `--side`: ours only).
   `python tools/var.py extract <variants.cpp> <name> <out.cpp>` writes one
   variant as a standalone file to check and submit. `python tools/var.py diff <file> <VA>` shows one function
   side by side. `./sc4 packet <VA>` prepares a packet and start file for any
@@ -82,6 +86,11 @@ them, and do not run the Docker installer yourself.
   verdict is DIFF, `check` lists the differing instructions byte for byte
   (`python tools/var.py bytes work/<file stem>.obj <VA> --sym <name>` does
   the same for any object). Trailing alignment padding never counts.
+  `UNPLACED` with identical code bytes usually means the vtable or a
+  constant differs: `python tools/var.py diff <file> <VA>` names it (make
+  your class override the same slots as the original and avoid `= 0`
+  pure virtuals, which reference `__purecall`; for a float constant, read
+  the original value with `./sc4 bytes <addr> 4 --dwords`).
 - `submit` accepts a file when every VA you list is MATCH (it writes a
   match-only copy to `submissions/match/`), or when you improved `rel` on
   the current best draft (`submissions/improved/`). Commit that file and
