@@ -1,0 +1,1 @@
+006F85F0	dv5-a	dv5-a: tried struct-return FV{float} (tails merge, 222 B) and explicit FV* out with FV(float) ctor temp (266 B, rel 0.37, no ebp for saved v, d0 vtable load order); orig keeps both branches unmerged with int-copy of result via dead param slot; unsolved

@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4WinLotConfigurationEditor/SUB12071322_00483C80_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0CM@GPJNLLKK@?6?6Reason?3?5The?5retaining?5walls?5ha@ .rdata$00A8E028
+S ??_C@_0CC@KFLPEJBN@?6?6Reason?3?5The?5center?5has?5changed@ .rdata$00A8E054
+S ??_C@_0EB@HLGIHMGO@?6?6Reason?3?5The?5footprint?5was?5out?5@ .rdata$00A8E078
+S ??_C@_0CF@EDIOKGO@?6?6Reason?3?5The?5footprint?5has?5chan@ .rdata$00A8E0BC
+S ??_C@_0CD@NGNCOLJB@?6?6Reason?3?5The?5family?5is?5now?5empt@ .rdata$00A8E0E4
+S ??_C@_0CC@ILLLNLMN@?6?6Reason?3?5The?5family?5has?5changed@ .rdata$00A8E108
+S ??_C@_0DP@LGHPNFNJ@This?5lot?5has?5components?5that?5hav@ .rdata$00A8E12C
+R ??_7RZStr981o_00483C80@@6B@

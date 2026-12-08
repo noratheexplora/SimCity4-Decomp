@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4VertexHtConstraintSatisfier/SUB12071242_0065FDB0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?remove@?$list@PAV?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@_STL@@V?$allocator@PAV?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEXABQAV?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@2@@Z
+R ??0?$_Rb_tree_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ?insert_unique@?$_Rb_tree@HHU?$_Identity@H@_STL@@ULess_0065FDB0_0065FDB0@@V?$allocator@H@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@HU?$_Nonconst_traits@H@_STL@@@_STL@@_N@2@ABH@Z
+R ??0?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_G?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@_STL@@QAEPAXI@Z

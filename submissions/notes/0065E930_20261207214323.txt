@@ -1,0 +1,1 @@
+0065E930	dv2-a	clean (no volatile) rel 0.045: only pop edi/esi scheduled before mov al,1 / mov eax,1 on both true returns; inline Merge/Put, bool ok, break+tail, if/return variants all same or worse

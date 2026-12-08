@@ -1,0 +1,1 @@
+0051BAB0	dv3-a	dv3: for-loop forms (reload end, r returned at end, comma-updated end) all worse (rel 0.22) than do-while devol 0.15; left: xor ecx,ecx r=0 kept in ecx for empty return, f0c load order before global

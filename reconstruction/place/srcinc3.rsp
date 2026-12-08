@@ -1,3 +1,14 @@
+/INCLUDE:??_C@_0BN@HMALDDJO@glCompressedTexSubImage3DARB?$AA@
+/INCLUDE:??_C@_0BN@HNAEMPJL@Application?1module?5version?3?5?$AA@
+/INCLUDE:??_C@_0BN@ICKCDHF@kNoPartialBackingStoreCopies?$AA@
+/INCLUDE:??_C@_0BN@IEAJJIMA@ga_bus_station_utilization_p?$AA@
+/INCLUDE:??_C@_0BN@IPHGENDC@l_bus_station_utilization_pl?$AA@
+/INCLUDE:??_C@_0BN@JDLINCEI@g_road_congestion_tile_count?$AA@
+/INCLUDE:??_C@_0BN@JMNDMPHI@LUAExtension_trigger_event?$CI?$CJ?$AA@
+/INCLUDE:??_C@_0BN@KHAPGDOP@SwitchTurnDirectionsModifier?$AA@
+/INCLUDE:??_C@_0BN@LBNKGIPJ@GL_EXT_compiled_vertex_array?$AA@
+/INCLUDE:??_C@_0BN@LHFHOADL@glCompressedTexSubImage2DARB?$AA@
+/INCLUDE:??_C@_0BN@MEHGEHMI@fileextensionforegroundcolor?$AA@
 /INCLUDE:??_C@_0BN@MOLHBIHO@MaxSpeedChangePerMillisecond?$AA@
 /INCLUDE:??_C@_0BN@NMKMOBNN@Unknown?5decal?5definition?3?5?$CFs?$AA@
 /INCLUDE:??_C@_0BN@OINDOALE@pop_select_pedestrian_dialog?$AA@
@@ -8,6 +19,7 @@
 /INCLUDE:??_C@_0BO@CMKIFFPE@g_nd_connection_present_power?$AA@
 /INCLUDE:??_C@_0BO@DEOFMOE@g_water_distressed_pipe_count?$AA@
 /INCLUDE:??_C@_0BO@DGPDDFPB@g_available_landfill_capacity?$AA@
+/INCLUDE:??_C@_0BO@HHAPLMEK@Not?5in?5dynamic?5particle?5block?$AA@
 /INCLUDE:??_C@_0BO@IEICNJMN@?$GAwhile?8?5condition?5too?5complex?$AA@
 /INCLUDE:??_C@_0BO@IFBOLHFC@AIMaxTurnChangePerMillisecond?$AA@
 /INCLUDE:??_C@_0BO@IPKGADA@kDoAutoZoomAndRotationChanges?$AA@
@@ -60,7 +72,9 @@
 /INCLUDE:??_C@_0CC@DLAJMOHE@ga_monorail_station_utilization_@
 /INCLUDE:??_C@_0CC@DLCJEJMM@l_elevated_station_utilization_p@
 /INCLUDE:??_C@_0CC@GGDDNDHA@layer?3?5?$CFd?5?5lifespan?3?5?$CFd?5?5?$CFs?5?$CFs?5?$CF@
+/INCLUDE:??_C@_0CC@ILLLNLMN@?6?6Reason?3?5The?5family?5has?5changed@
 /INCLUDE:??_C@_0CC@JLIGMPFK@ga_elevated_station_utilization_@
+/INCLUDE:??_C@_0CC@KFLPEJBN@?6?6Reason?3?5The?5center?5has?5changed@
 /INCLUDE:??_C@_0CC@MJKIAJOF@0x?$CF08x?5?50x?$CF08x?5?50x?$CF04x?30x?$CF08x?5?$CFs@
 /INCLUDE:??_C@_0CC@OHFPMLAC@l_monorail_station_utilization_p@
 /INCLUDE:??_C@_0CC@PLILMHCK@Save?5a?5Copy?5As?4?4?4?5?$CIControl?9Alt?9S@
@@ -69,6 +83,7 @@
 /INCLUDE:??_C@_0CD@GJLIHAPG@Effects?5resource?50x?$CF08x?5not?5foun@
 /INCLUDE:??_C@_0CD@KPLPGJON@kBackingStoreMaxZoomBuildingsPro@
 /INCLUDE:??_C@_0CD@MEPHDIMJ@Application?1module?5debug?5version@
+/INCLUDE:??_C@_0CD@NGNCOLJB@?6?6Reason?3?5The?5family?5is?5now?5empt@
 /INCLUDE:??_C@_0CD@OLEIIFIH@mysim_distance_to_closest_buildi@
 /INCLUDE:??_C@_0CD@PEINIKPD@?7Advisor?5?3?5?$CFs?6?7Advice?5title?5?3?5?$CFs@
 /INCLUDE:??_C@_0CD@PNKDCEAG@CrashClimableTerrainAngleThresho@
@@ -76,6 +91,7 @@
 /INCLUDE:??_C@_0CE@DPPGHPIA@fileextensionforegroundcolorhili@
 /INCLUDE:??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@
 /INCLUDE:??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
+/INCLUDE:??_C@_0CF@EDIOKGO@?6?6Reason?3?5The?5footprint?5has?5chan@
 /INCLUDE:??_C@_0CF@JNBFAJFF@Attempt?5to?5play?5note?5with?5no?5cha@
 /INCLUDE:??_C@_0CF@MAPBLMNF@?$CFs?$CFs?5?$CF04u?4?$CF02u?4?$CF02u?5?$CF02u?4?$CF02u?4?$CF0@
 /INCLUDE:??_C@_0CF@NOIIMAP@fileextensionbackgroundcolordisa@
@@ -122,6 +138,7 @@
 /INCLUDE:??_C@_0CM@BKONAFDG@FerryMaxDockingPositionChangePer@
 /INCLUDE:??_C@_0CM@DDPBCAMC@?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFd?5?0?5?$CFd@
 /INCLUDE:??_C@_0CM@DMMONKMA@Address?5?5?5?5?5Frame?5?5?5?5?5Logical?5ad@
+/INCLUDE:??_C@_0CM@GPJNLLKK@?6?6Reason?3?5The?5retaining?5walls?5ha@
 /INCLUDE:??_C@_0CM@HGOHGPPO@Do?5you?5want?5to?5save?5this?5lot?5con@
 /INCLUDE:??_C@_0CM@MDJCNHPI@GZWinGenerateInputEvent?5cursorKe@
 /INCLUDE:??_C@_0CN@EDKKDLNH@Slope?5is?5outside?5min?1max?5values?5@
@@ -163,7 +180,9 @@
 /INCLUDE:??_C@_0DN@CGGPKIAI@Too?5many?5instructions?5executed?5w@
 /INCLUDE:??_C@_0DN@NGKGDHNA@Need?5at?5least?5?9name?5or?5?9group?5fo@
 /INCLUDE:??_C@_0DO@IEPBCLKD@?$CIMinimal?5info?5present?5due?5to?5out@
+/INCLUDE:??_C@_0DP@LGHPNFNJ@This?5lot?5has?5components?5that?5hav@
 /INCLUDE:??_C@_0EA@IFIDKHCD@The?5lot?5you?5are?5trying?5to?5delete@
+/INCLUDE:??_C@_0EB@HLGIHMGO@?6?6Reason?3?5The?5footprint?5was?5out?5@
 /INCLUDE:??_C@_0ED@NONNPNNA@Failed?5to?5load?5the?5requested?5dll@
 /INCLUDE:??_C@_0EG@HKPPEBJK@QGT?3?$CFu?5MST?3?$CFu?5MTC?3?$CFu?0?5MC1?3?$CFu?5MDC@
 /INCLUDE:??_C@_0EG@IFDIEJA@Couldn?8t?5create?5controller?5templ@
@@ -525,6 +544,7 @@
 /INCLUDE:??_C@_0N@PMLHALMF@window_query?$AA@
 /INCLUDE:??_C@_0N@POEJCLDI@tlhelp32?4dll?$AA@
 /INCLUDE:??_C@_0O@A@PC?5Shape?5File?$AA@
+/INCLUDE:??_C@_0O@BBALABNA@?$CF02?42d?3?$CF02?42d?$AA@
 /INCLUDE:??_C@_0O@BBIJHIOM@ExecuteScript?$AA@
 /INCLUDE:??_C@_0O@BFDOOPHC@winflag_pbuff?$AA@
 /INCLUDE:??_C@_0O@BGJFKKAK@minmaxvisible?$AA@
@@ -1720,7 +1740,3 @@
 /INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIU?$S@$03@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@ABU?$pair@$$CBIU?$S@$03@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@ABU?$pair@$$CBIU?$pair@II@_STL@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcAutoRefI@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcAutoRefI@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcAutoRefI@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcAutoRefI@@@_STL@@@2@ABU?$pair@$$CBIUcAutoRefI@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@ABU?$pair@$$CBIUcGZMessage@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcRZString_004B63A0@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcRZString_004B63A0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcRZString_004B63A0@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcRZString_004B63A0@@@_STL@@@2@ABU?$pair@$$CBIUcRZString_004B63A0@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@ABU?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@U?$SL@$06@@U1@U?$_Identity@U?$SL@$06@@@_STL@@U?$less@U?$SL@$06@@@3@V?$allocator@U?$SL@$06@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$SL@$06@@@2@ABU?$SL@$06@@@Z

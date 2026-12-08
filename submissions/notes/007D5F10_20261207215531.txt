@@ -1,0 +1,1 @@
+007D5F10	dv5-a	dv5-a: clean (no-volatile) draft rel 0.110; 1 KB ctor, store-order scheduling everywhere; needs real member sub-structs with inline ctors, not attempted

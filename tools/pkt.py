@@ -14,6 +14,7 @@ best_file or grep around:
   - the Windows Ghidra pseudocode (first 150 lines)
 A list.tsv is any tsv whose first column is the VA (header lines skipped).
 """
+import collections
 import csv
 import os
 import re
@@ -356,6 +357,17 @@ def one(row, outdir):
                       b or '(no code_seg block for this VA in the file)']
         d1 = sh([sys.executable, 'tools/var.py', 'diff', bf, va]).strip()
         d2 = sh([sys.executable, 'tools/var.py', 'diff', bf, va, '--mnem']).strip()
+        # virtual-call slot check: offsets the original calls through a vtable that the draft does not,
+        # and the reverse (a register swap shows the same offset on both sides and cancels out)
+        vc = lambda sign: collections.Counter(int(m.group(1), 16) for m in re.finditer(
+            r'^%s .*?call\s+dword ptr \[\w+ \+ 0x([0-9a-f]+)\]' % re.escape(sign), d1, re.M))
+        vo, vd = vc('-'), vc('+')
+        miss, extra = vo - vd, vd - vo
+        if miss or extra:
+            fmt = lambda c: ', '.join('+0x%x (slot %d)' % (o, o // 4) for o in sorted(c)) or 'nothing'
+            parts.insert(3, 'WARNING: virtual-call slots differ: only the original calls %s; only the best draft calls %s '
+                            '(slot = offset/4). A wrong or extra vtable call is wrong code that rel does not show: '
+                            'check the class layout against the asm first.' % (fmt(miss), fmt(extra)))
         if SLIM:
             d1, d2 = cap(d1, 150, va), cap(d2, 40, va)
         parts += ['', '## var.py diff (- original, + ours)', d1]

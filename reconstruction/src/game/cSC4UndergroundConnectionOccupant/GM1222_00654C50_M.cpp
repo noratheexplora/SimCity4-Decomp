@@ -440,3 +440,59 @@ bool gm463_O_0064B010::Write(St_0064B010* s)
 // submitted: wave14-c; model claude-opus-5-5
 // merge-into: src/game/cSC4UndergroundConnectionOccupant/GM1222_00654C50_M.cpp
 // merge-vas: 0064B010
+
+//@@block 00654C50
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+struct Base61A190_0065B140 { char Write(int*); };
+struct St65B140_0065B140 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+    virtual void s5(unsigned char); virtual void s6(); virtual void s7(int); virtual void s8(int);
+    virtual void s9(unsigned int); virtual void s10(); virtual void s11(); virtual void s12(int);
+    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual char s18(); };
+int __cdecl F5DA6E0_65B140_0065B140(St65B140_0065B140*, void*);
+int __cdecl F5D9FD0_65B140_0065B140(St65B140_0065B140*, unsigned char);
+#define WV65B(off) WriteVec654C50((St654C50 *)s, *(std::vector<E24_654C50> *)(p + (off)))
+#pragma code_seg(".text$0065B140")
+bool __fastcall FUN_0065b070(int param_1, int _edx, int *param_2)
+{
+    char *p = (char *)param_1;
+    St65B140_0065B140 *s = (St65B140_0065B140 *)param_2;
+    s->s7(3);
+    if (((Base61A190_0065B140 *)p)->Write(param_2))
+    {
+        s->s5(*(unsigned char *)(p + 0x48));
+        s->s5(*(unsigned char *)(p + 0x49));
+        s->s12(*(int *)(p + 0x58));
+        s->s9(*(unsigned int *)(p + 0x174));
+        WV65B(0x178);
+        WV65B(0x184);
+        WV65B(0x190);
+        WV65B(0x19c);
+        WV65B(0x1ac);
+        WV65B(0x1b8);
+        F5DA6E0_65B140_0065B140(s, p + 500);
+        s->s8(*(int *)(p + 0x234));
+        s->s8(*(int *)(p + 0x238));
+        F5D9FD0_65B140_0065B140(s, *(unsigned char *)(p + 0x240));
+        F5D9FD0_65B140_0065B140(s, *(unsigned char *)(p + 0x241));
+        F5D9FD0_65B140_0065B140(s, *(unsigned char *)(p + 0x242));
+        int *q = (int *)(p + 0x244);
+        int n = 4;
+        do
+        {
+            s->s12(*q);
+            q++;
+        }
+        while (--n);
+        s->s12(*(int *)(p + 0x254));
+        s->s9(*(unsigned int *)(p + 0x25c));
+        s->s9(*(unsigned int *)(p + 0x260));
+    }
+    return s->s18() == 0;
+}
+#pragma code_seg()
+// submitted: x9-a; model claude-opus-5-5
+// merge-vas: 0065B140

@@ -1,0 +1,1 @@
+00566A70	dv4-a	dv4-a: skipped, remaining eax/edx swap at vcalls as earlier notes

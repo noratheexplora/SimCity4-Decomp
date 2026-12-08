@@ -1,0 +1,1 @@
+005B7030	dv5-a	dv5-a: skipped after reading; same open item as 11-29 note (member reloads after store, mov eax,N; add edx,eax)

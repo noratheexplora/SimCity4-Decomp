@@ -1,3 +1,7 @@
+/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcGZMessage@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcGZMessage@@@_STL@@@2@ABU?$pair@$$CBIUcGZMessage@@@2@@Z
+/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcRZString_004B63A0@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcRZString_004B63A0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcRZString_004B63A0@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcRZString_004B63A0@@@_STL@@@2@ABU?$pair@$$CBIUcRZString_004B63A0@@@2@@Z
+/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@ABU?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@Z
+/INCLUDE:?_M_create_node@?$_Rb_tree@U?$SL@$06@@U1@U?$_Identity@U?$SL@$06@@@_STL@@U?$less@U?$SL@$06@@@3@V?$allocator@U?$SL@$06@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$SL@$06@@@2@ABU?$SL@$06@@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@U?$SL@$0M@@@U1@U?$_Identity@U?$SL@$0M@@@@_STL@@U?$less@U?$SL@$0M@@@@3@V?$allocator@U?$SL@$0M@@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$SL@$0M@@@@2@ABU?$SL@$0M@@@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@UK63E@@U?$pair@$$CBUK63E@@V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBUK63E@@V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@@_STL@@@3@U?$less@UK63E@@@3@V?$allocator@U?$pair@$$CBUK63E@@V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@@_STL@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBUK63E@@V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@@_STL@@@2@ABU?$pair@$$CBUK63E@@V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@URefF83@@U1@U?$_Identity@URefF83@@@_STL@@U?$less@URefF83@@@3@V?$allocator@URefF83@@@3@@_STL@@IAEPAU?$_Rb_tree_node@URefF83@@@2@ABURefF83@@@Z
@@ -132,8 +136,10 @@
 /INCLUDE:?_M_fill_insert@?$vector@UE_006B7760@@V?$allocator@UE_006B7760@@@_STL@@@_STL@@QAEXPAUE_006B7760@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UE_007D0B40@@V?$allocator@UE_007D0B40@@@_STL@@@_STL@@QAEXPAUE_007D0B40@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UE_008031F0@@V?$allocator@UE_008031F0@@@_STL@@@_STL@@QAEXPAUE_008031F0@@IABU3@@Z
+/INCLUDE:?_M_fill_insert@?$vector@UEl5_005B1530@@V?$allocator@UEl5_005B1530@@@_STL@@@_STL@@QAEXPAUEl5_005B1530@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UG1266E_0071DEC0@@V?$allocator@UG1266E_0071DEC0@@@_STL@@@_STL@@QAEXPAUG1266E_0071DEC0@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UH20_004473F0@@V?$allocator@UH20_004473F0@@@_STL@@@_STL@@QAEXPAUH20_004473F0@@IABU3@@Z
+/INCLUDE:?_M_fill_insert@?$vector@UL67_00805B30@@V?$allocator@UL67_00805B30@@@_STL@@@_STL@@QAEXPAUL67_00805B30@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@URP5A4@@V?$allocator@URP5A4@@@_STL@@@_STL@@QAEXPAURP5A4@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@US12_004477B0@@V?$allocator@US12_004477B0@@@_STL@@@_STL@@QAEXPAUS12_004477B0@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@US1334_005BDF60@@V?$allocator@US1334_005BDF60@@@_STL@@@_STL@@QAEXPAUS1334_005BDF60@@IABU3@@Z
@@ -160,6 +166,7 @@
 /INCLUDE:?_M_fill_insert@?$vector@UW376k_005B05A0@@V?$allocator@UW376k_005B05A0@@@_STL@@@_STL@@QAEXPAUW376k_005B05A0@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UWg299_005B0700@@V?$allocator@UWg299_005B0700@@@_STL@@@_STL@@QAEXPAUWg299_005B0700@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UWg299_005E0700@@V?$allocator@UWg299_005E0700@@@_STL@@@_STL@@QAEXPAUWg299_005E0700@@IABU3@@Z
+/INCLUDE:?_M_fill_insert@?$vector@UWg_007D5C20@@V?$allocator@UWg_007D5C20@@@_STL@@@_STL@@QAEXPAUWg_007D5C20@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UWt267_0073E7E0@@V?$allocator@UWt267_0073E7E0@@@_STL@@@_STL@@QAEXPAUWt267_0073E7E0@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UWt271_004717B0@@V?$allocator@UWt271_004717B0@@@_STL@@@_STL@@QAEXPAUWt271_004717B0@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UWt271_004FBD30@@V?$allocator@UWt271_004FBD30@@@_STL@@@_STL@@QAEXPAUWt271_004FBD30@@IABU3@@Z
@@ -501,11 +508,3 @@
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBKV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBVcRZString@@UY1@@@_STL@@VcRZString@@UHasherH@@U?$_Select1st@U?$pair@$$CBVcRZString@@UY1@@@_STL@@@2@UEqH@@V?$allocator@U?$pair@$$CBVcRZString@@UY1@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBVcRZString@@UY2@@@_STL@@VcRZString@@UHasherH@@U?$_Select1st@U?$pair@$$CBVcRZString@@UY2@@@_STL@@@2@UEqH@@V?$allocator@U?$pair@$$CBVcRZString@@UY2@@@_STL@@@2@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$hashtable@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@VcRZString@@UsCacheHash@@U?$_Select1st@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@UsCacheEq@@V?$allocator@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
-/INCLUDE:?copy@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPADII@Z
-/INCLUDE:?equal_range@?$_Rb_tree@HU?$pair@$$CBHUS1@@@_STL@@U?$_Select1st@U?$pair@$$CBHUS1@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUS1@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBHUS1@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUS1@@@_STL@@@2@@_STL@@U12@@2@ABH@Z
-/INCLUDE:?equal_range@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBII@_STL@@U?$_Nonconst_traits@U?$pair@$$CBII@_STL@@@2@@_STL@@U12@@2@ABI@Z
-/INCLUDE:?equal_range@?$_Rb_tree@IU?$pair@$$CBIU?$S@$01@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIU?$S@$01@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$S@$01@@@_STL@@@2@@_STL@@U12@@2@ABI@Z
-/INCLUDE:?equal_range@?$_Rb_tree@IU?$pair@$$CBIUS1@@@_STL@@U?$_Select1st@U?$pair@$$CBIUS1@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUS1@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIUS1@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUS1@@@_STL@@@2@@_STL@@U12@@2@ABI@Z

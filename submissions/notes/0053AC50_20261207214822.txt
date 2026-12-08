@@ -1,0 +1,1 @@
+0053AC50	dv3-a	dv3: skipped, 2 KB x87-heavy (fxch/fmul st order in box-clip block); hint: orig inits Vec3 temporaries from a global zero constant (mov edx,[R]; three stores) where draft stores literal 0 pairs - a Vec3 copy from a static zero vector

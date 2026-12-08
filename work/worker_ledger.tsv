@@ -2354,3 +2354,41 @@ draft7-c	opus	212841	107	draft 12 lean (rel .17-.37): 3 match, 6 improved, 3 ski
 draft8-b	opus	153816	91	draft 12 lean (rel .17-.34): 1 match, 7 improved/fix, 4 skipped
 draft8-a	opus	270993	129	draft 12 lean (rel .17-.32): 5 match, 4 improved, 3 notes
 draft8-c	opus	250153	100	draft 12 lean (rel .19-.36): 3 match, 6 improved/fix, 4 triaged
+e1-c	opus	170488	84	BASE draft 12 lean (rel .19-.38): 3 match, 2 improved, 7 notes
+e1-b	opus	219147	85	BASE draft 12 lean (rel .21-.36): 1 match, 5 improved, 6 notes
+e1-a	opus	227856	108	BASE draft 12 lean (rel .20-.37): 2 match, 5 improved, 5 notes
+x1-a	opus	155110	76	EXP vol-best rel<.15 untried 12: 1 match (209 B), 4 improved, 7 notes
+x2-a	opus	152448	81	EXP clean-best rel<.15 untried 12: 4 match, 4 non-match submits, 4 notes
+x3-a	opus	189487	94	EXP MATCH-ONLY prompt draft 16 (rel .151-.178): 7 match (1771 B), 3 fixes, 6 skipped = 107 tok/B
+x5-a	opus	166729	93	EXP repeat clean-best rel<.15 untried 12 (lean prompt): 0 match, 5 fixes, 7 notes
+x4-a	opus	216049	119	EXP CLASS-GROUPED (NetworkTool+PathInfo) 12, lean prompt: 4 match (1467 B), 6 improved = 147 tok/B
+x7-a	opus	143459	69	EXP MATCH-ONLY draft 16 (rel .201-.216): 1 match, 15 notes
+x6-a	opus	239261	130	EXP MATCH-ONLY draft 16 (rel .182-.201): 6 match (1990 B), 5 fixes = 120 tok/B
+x8-a	opus	182728	85	EXP CLASS-GROUPED (4 classes) + MATCH-ONLY 16: 1 match, 1 fix, 14 notes (many x87)
+x9-a	opus	155347	82	EXP MATCH-ONLY near rel .133-.137 untried 16: 2 match (1 merge), 6 fixes, 8 notes
+m1-a	opus	187687	90	MATCH-ONLY draft 16 (rel .217-.224): 5 match (1648 B) = 114 tok/B
+m2-a	opus	142922	93	MATCH-ONLY+nox87 draft 16 (rel .224-.235): 5 match (1354 B) = 106 tok/B
+m3-a	opus	167301	82	MATCH-ONLY+nox87 draft 16 (rel .235-.242): 4 match (1351 B) = 124 tok/B
+m6-a	opus	-	-	MATCH-ONLY+nox87 draft 16 (rel .260-.271, 15 volatile-best): 0 match, 1 fix, 15 notes
+m4-a	opus	133868	69	MATCH-ONLY+nox87 draft 16 (rel .242-.248): 4 match
+m5-a	opus	167460	80	MATCH-ONLY+nox87 draft 16 (rel .249-.259): 2 match, 1 cleaner
+v4-a	opus	85511	49	EXP prompt v4 (compact triage) near tried-once 16 (rel .047-.088): 0 match, 3 fixes, 13 notes/skips
+f1-a	fable	84856	-	EXP FABLE match-only near tried-once 16 (rel .014-.042): 2 match (349 B) = 243 tok/B (final ctx; Fable quota separate)
+c1-a	opus	189649	-	MATCH-ONLY cheap draft 16 (rel .279-.338): 5-6 match (1327 B) = 143 tok/B
+ef-a	opus-low	65507	-	EFFORT LOW prompt v4 near 12 (rel .09-.15): 2 match (894 B) = 73 tok/B; cache-read 3.35M, 82 turns
+ef-b	opus-medium	112200	-	EFFORT MEDIUM prompt v4 near 12 (rel .097-.150): 2 match (601 B) = 187 tok/B; cache-read 6.1M, 95 turns
+l1-a	opus-low	59325	38	EFFORT LOW replicate near tried<=1 12 (rel .078-.169): 0 match, 1 fix (0.008)
+ef-c	opus-high	107733	-	EFFORT HIGH prompt v4 near 12 (rel .106-.148): 2 match (897 B) = 120 tok/B; cache-read 5.9M, 93 turns
+l3-a	opus-low	39202	17	EFFORT LOW prompt v4 draft untried 12 (rel .27-.39): 2 match (501 B) = 78 tok/B; 30 turns, cache-read 0.83M
+f2-a	fable-low	125936	42	FABLE LOW prompt v4 draft untried 12 (rel .27-.38): 4 match (1245 B) = 101 tok/B (Fable quota)
+l4-a	opus-low	56304	28	EFFORT LOW prompt v4 draft untried 12 (rel .28-.40): 1 match (200 B) = 282 tok/B; skipped 10 at triage
+l2-a	fable-low	158366	97	FABLE LOW prompt v4 near tried<=1 12 (rel .05-.21): 6 match (1421 B) = 111 tok/B; NOTE: ran a whole-disk grep and killed it after a denied kill
+f3-a	fable-low	156846	50	FABLE LOW draft untried 12 (rel .28-.42): 1 match (269 B) = 583 tok/B; 2 improved
+f4-a	fable-low	159404	65	FABLE LOW draft untried 12 (rel .28-.45): 0 match, 4 improved, 8 notes
+f5-a	fable-low	91139	41	FABLE LOW near tried<=1 12 (rel .15-.24): 2 match (348 B) = 262 tok/B; 0065C0C0 match is raw int* offset form
+f6-a	fable-low	158629	54	FABLE LOW draft untried 12 (rel .27-.45): 3 match (1160 B) = 137 tok/B
+dv1-a	opus-low	30537	13	DEVOL near 8 (only 2 dealt; 6 blocked by stale reservations): 1 match (006DF8C0)
+dv4-a	opus-low	-	-	DEVOL near 6 released: 0 match, 1 fix (0.018), 5 skipped
+dv2-a	fable-low	61671	-	DEVOL near 8 (6 dealt): 2 match (401 B) = 154 tok/B, 1 cleaner 0.045
+dv3-a	fable-low	105326	26	DEVOL clean .15-.22 12 (9 dealt): 3 match (1394 B) = 76 tok/B
+dv5-a	fable-low	125040	55	DEVOL leftovers 12: 4 match (1422 B) = 88 tok/B

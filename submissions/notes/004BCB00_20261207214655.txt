@@ -1,0 +1,1 @@
+004BCB00	dv3-a	dv3: clean rewrite (Vec3 off, has[4]/is[4], else-if chain, final pos adds after C2W) rel 0.164; left: is[] computed as int then stored (xor ecx/mov ecx,1) for is[1],is[2], has/is slot order swapped, has flags reloaded from memory, pos->y self-copy elided; int/bool/char Is13 variants no change
