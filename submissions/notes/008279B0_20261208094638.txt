@@ -1,0 +1,1 @@
+008279B0	noratheexplora	008279B0 RGB565->ARGB1555: improved 0.618 -> 0.563 with the SS-by-value blitter template. Left: orig keeps redundant masks (and 0x3e0 twice, and 0x7c00 then 0xfc00) that our compiler folds, and addresses src as [edi+esi] (src-dst offset) with dst row in ebp. Tried u16 temps, field shifts, separate g/r locals.

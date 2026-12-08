@@ -1,0 +1,1 @@
+008416F0	noratheexplora	008416F0: keyed 1555->565 span. rel 0.552. Left: redundant mask ((v&0x7c00)<<1)&0xf800 which MSVC folds to and 0xfc00 + lea*2, which changes register allocation.

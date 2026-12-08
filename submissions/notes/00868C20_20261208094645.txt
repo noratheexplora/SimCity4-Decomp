@@ -1,0 +1,1 @@
+00868C20	noratheexplora	00868C20: globals are one struct (on@b50a78, signed char cnt@+4, int ids[]@+0x10); struct form gives the per-iteration count reload, rel 0.104. Left: our shift loop gets a jmp+align pad at its top and schedules the cnt reload before inc; tried do-while, while, break vs return, o1/vc6 flags (worse).

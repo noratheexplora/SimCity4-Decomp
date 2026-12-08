@@ -1,0 +1,1 @@
+00847BB0	noratheexplora	00847BB0: G43 span fill with phase counter u=(x+off)%ss.w (void; flag arg21, off arg15). rel 0.095. Left: row address: original ebx=pitch; imul ebx,y; add ebx,[ds.p]; ours loads ds.p first into ebx and multiplies in edx. Tried operand orders, row local, char* base, ds.p + pitch*y; all identical.
