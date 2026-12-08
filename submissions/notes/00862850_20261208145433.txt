@@ -1,0 +1,1 @@
+00862850	noratheexplora	00862850: scaled 32->8 alpha extract *d++ = s[u>>16] >> 24. Left: orig re-reads t.du inside the loop (as if aliased by the byte store) and loads the byte with movzx edx; ours hoists du and uses mov dl. Same movzx family as 00862690.

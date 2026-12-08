@@ -1,0 +1,1 @@
+00862690	noratheexplora	00862690: 32->8 alpha extract *d++ = *s >> 24 (diff-stride, bases then r+=2 then d+=x,s+=x). Only diff: orig 'movzx ecx, byte ptr [ebp+3]', ours 'mov cl, byte ptr [ebp+3]'. Tried byte-pointer [3], Px struct .a, int/unsigned temps, (unsigned short) cast, mask then shift.

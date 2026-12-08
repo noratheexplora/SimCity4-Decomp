@@ -1,0 +1,1 @@
+0085F630	noratheexplora	0085F630: tiled keyed 4444 alpha -> 8 (00860850 shape). Only the 32-bit 'add ebx,eax' (ours 'add bl,al') and the resulting register swap of s/row base differ. vc6 /Og flags give 0.269 and still narrow; o1/icl far worse. So the source expression differs from (t>>4)+t on an unsigned temp in some way not yet found.

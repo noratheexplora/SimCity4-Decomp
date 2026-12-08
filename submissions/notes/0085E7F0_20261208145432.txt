@@ -1,0 +1,1 @@
+0085E7F0	noratheexplora	0085E7F0: 4444 alpha -> 8 bit: t=(*s>>8)&0xf0; *d=(t>>4)+t. Two diffs: orig adds in 32 bits (add edx,ecx), ours narrows to add dl,cl; orig copies the counter (mov esi,edi; r in ebp), ours does not. Tried t|t>>4, t*0x11, int/unsigned temps, for/do-while with copied counter.
