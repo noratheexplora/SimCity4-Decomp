@@ -1,0 +1,1 @@
+004C8CE0	noratheexplora	: rewrite (Find(0xc921ceeb) -> Value()*k -> ftol -> 4c6ca0(a,b,v), else 4c6ca0(a,b,0)) tail-calls under cl7.1 /O2 (0.556) and o1 (0.541). Same known unsolved pattern: the original keeps push/call/add esp.

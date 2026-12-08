@@ -1,0 +1,1 @@
+0058DE30	noratheexplora	EM58::SurfacePointTo3D(const V2&): x/z come from p, y = g_ter->vfunc34(V2 by value). Best 0.404 (recorded 0.395) with V3 ctor and Height(V2) by value. The original copies p.y into p's own arg slot and has a 0x10 frame.

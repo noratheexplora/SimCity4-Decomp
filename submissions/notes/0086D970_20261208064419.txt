@@ -1,0 +1,1 @@
+0086D970	noratheexplora	G20GetCurFrame(i): return drv[i].getpos(drv[i].h). vc6 gives shl/add but push/call instead of the tail jmp (0.300); same Miles tail-call family as 0086D280/D480/D7A0/D7D0.

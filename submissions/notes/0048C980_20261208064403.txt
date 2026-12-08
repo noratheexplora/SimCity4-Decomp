@@ -1,0 +1,1 @@
+0048C980	noratheexplora	returns d (eax=d at end). Best from scratch 0.220 (while (n > 3) 4-copy loop + while (n>0) tail) vs recorded 0.185. Orig: n in eax copied to esi, cmp n,4/jl, trip count (n-4)>>2+1, tail counter copied to edx. Tried for/while/do, n>=4 vs n>3, i=n tail copy, len/n copies, n>>2 counter.

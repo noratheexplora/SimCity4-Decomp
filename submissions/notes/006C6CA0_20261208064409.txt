@@ -1,0 +1,1 @@
+006C6CA0	noratheexplora	L6C::Ins(pos, first, last, tag): list range insert, node {next,prev,RefPtr v} with placement-new copy (AddRef). Clean form 0.229 (recorded 0.200). Left: original pushes all four callee-saved regs before loading args and loads 'last' before 'first'.

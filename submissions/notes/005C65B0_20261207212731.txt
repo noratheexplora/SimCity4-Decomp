@@ -1,0 +1,1 @@
+005C65B0	noratheexplora	Tree::erase(key) improved 0.397 -> 0.103 (keep/005C65B0.cpp). Keys: callees return node pointers (thiscall struct returns use a hidden pointer), Tag and iterator need user ctors, distance works on copies.

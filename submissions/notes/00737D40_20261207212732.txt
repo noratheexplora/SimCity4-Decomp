@@ -1,0 +1,1 @@
+00737D40	noratheexplora	G144::F(i): copy rect ents[i]+0xc into a local; if (x1>x0 && y1>y0) disp->vfunc110(0, layer, &r, 0). R737 r(ents[i].r) gives rel 0.294 (recorded 0.284). The original sinks the four stack stores into the true branch and loads the index before this->m98. A second copy inside the branch is much worse (0.649).
