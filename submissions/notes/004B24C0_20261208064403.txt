@@ -1,0 +1,1 @@
+004B24C0	noratheexplora	Arr4B2::Assign(src): 4 x { Sub::operator=(462f00); copy short at +0xc }, returns *this. Clean loop = recorded 0.321. Original strength-reduces with ebx = this - src and indexes [ebx+esi]; ours picks the other base.

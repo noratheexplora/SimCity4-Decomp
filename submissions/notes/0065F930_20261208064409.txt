@@ -1,0 +1,1 @@
+0065F930	noratheexplora	G65_C::Remove(id, w): walk list at +0x44; node {next,prev,a,b,c,f}; a==id -> F1_65e930({c,b,-f-w,f-w}); b==id -> F2_65e9e0({a,c,2w-f,2w+f}); c==id -> F1({a,b,-f-w,f-w}); false result returns false, else unlink+free. From scratch best 0.405 (recorded 0.205, draft not in repo). Original tail-merges the a/c branches into one call site with a 0x20 frame.

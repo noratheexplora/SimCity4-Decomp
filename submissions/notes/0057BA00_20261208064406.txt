@@ -1,0 +1,1 @@
+0057BA00	noratheexplora	from scratch (N57 size 0x100, sub at +8, owner list at this-0x10): best 0.187 = recorded (r=(I*)&n->sub; Init; n->AddRef). Tried scoped Sub* local, inline Make helper, void* reuse of r: all 0.253. Left: orig keeps n and r both in esi with &n->sub in edi pushed only inside the block.

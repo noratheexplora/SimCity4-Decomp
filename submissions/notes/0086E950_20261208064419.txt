@@ -1,0 +1,1 @@
+0086E950	noratheexplora	improved to 0.072 with the DEFAULT compiler (vc6 gives 0.259). Left: ebx push/arg load order and mov eax,1 placement before the pops.
