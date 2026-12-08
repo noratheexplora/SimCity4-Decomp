@@ -1,0 +1,1 @@
+0086E6C0	noratheexplora	ListPopFront: icl variant c reaches rel 0.625 (recorded 0.714), kept as improved in keep/0086E6C0.cpp, BUT neighbours are vc6 so icl is probably not the real compiler.

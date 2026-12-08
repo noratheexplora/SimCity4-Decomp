@@ -1,0 +1,1 @@
+0086D8D0	noratheexplora	mulu64 (16-bit-halves 32x32->64 multiply): vc6 best 0.573, default 0.663, recorded 0.318 (draft not in repo). Original computes bh*al, bl*ah, bl*al first then combines; statement orders and u64 union return tried.

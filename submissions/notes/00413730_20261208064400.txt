@@ -1,0 +1,1 @@
+00413730	noratheexplora	RetireAdvice: from scratch 0.193 (recorded 0.180): if (!a || !a->Is(2)) false; n = map70.find(RefPtr(a)); if found and n->idx < vec.size(): map.erase(it by value), (this-8)->Retire(&vec[idx]); true. RefPtr temp key helped (0.282 -> 0.193). Left: register roles (ebx/ebp swapped) and vec begin kept in a stack slot.

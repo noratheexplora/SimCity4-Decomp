@@ -1,0 +1,1 @@
+0086BE90	noratheexplora	0.239 with MG struct global {char; uchar n; pad; float a[6]} at 0xb52884 so the float stores force the count reload. Left: vc6 strength-reduces a[j+1] to a pointer and keeps j in edi; the original indexes eax*4 and holds n in cl/dl.

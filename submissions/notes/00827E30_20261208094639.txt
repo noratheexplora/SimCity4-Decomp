@@ -1,0 +1,1 @@
+00827E30	noratheexplora	00827E30 555->565 colour-key blit: SS template gives 0.771 (recorded 0.554). Orig keeps 'and 0x7c00; shl 1; and 0xf800' unfolded, spills the inner counter to a stack slot (sub esp,8) and reloads the key each pixel; same unfolded-mask style as 008279B0. Tried c<<1, *2, int/u16 temps.

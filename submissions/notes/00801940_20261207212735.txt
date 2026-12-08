@@ -1,0 +1,1 @@
+00801940	noratheexplora	S801940::Q (QueryInterface-style, ids 1 and 0x26a68449): non-virtual member of the base at +0x30; Outer()=(Full*)((char*)this-0x30) avoids the downcast null check. Best clean rel 0.246 (recorded 0.236): case 0x26a68449 via static_cast<Mid*> with explicit null-check ternary keeps the two case blocks separate.

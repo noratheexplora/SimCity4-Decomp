@@ -1,0 +1,1 @@
+00812D60	noratheexplora	F412m (read one line from a string at *pos into out->s): logic correct, rel 0.360 best (default; o1 0.455). 4 checks: while/for/operator[]/pointer forms all the same. Left: original reloads in->b/in->e every loop iteration (as if no hoisting) and computes e-b with e loaded first; ours hoists b and size.

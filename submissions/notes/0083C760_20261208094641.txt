@@ -1,0 +1,1 @@
+0083C760	noratheexplora	0083C760: scaled span template (UV struct by value) gives rel 0.288. Left: the redundant-mask pattern (movzx; and 0xf0/0x80; shl 8; and 0xf000/0x8000; add) - compiler folds the masks and uses movzx dx; also original copies the count to esi and keeps du in edi. Tried inline Cv/Row helpers (worse, 0.56+).

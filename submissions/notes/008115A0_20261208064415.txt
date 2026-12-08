@@ -1,0 +1,1 @@
+008115A0	noratheexplora	S::F(): new E(0x14, zeroed by ctor); if ok copy m20 into it; return it. Clean form 0.246 (recorded 0.186). Original null-tests before the inline ctor and uses separate edx/ecx copies of the pointer for ctor and copy.

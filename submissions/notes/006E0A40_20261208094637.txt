@@ -1,0 +1,1 @@
+006E0A40	noratheexplora	006E0A40: from scratch (no draft file) reaches 0.167 = recorded. Shape: Info local (ctor zeroes f at +0x1c), FW{float} wrapper so f copies as int, decl order Info; FW f=g; __int64 v=0. Left: orig loads o's vtable after push of &info (lea edx/push edx/mov eax,[ecx]) and stores f late; ours loads vtable first. Tried 12 decl/assign orders.

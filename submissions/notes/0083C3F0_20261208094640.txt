@@ -1,0 +1,1 @@
+0083C3F0	noratheexplora	0083C3F0: 8-bit -> 1555 blend span (alpha in arg15 slot, s base / r+=2 / s+=x). rel 0.096. Left: redundant-mask pattern (and 0x80; shl 8; and 0xffff8000) folded by the compiler.

@@ -1,0 +1,1 @@
+0085E6A0	noratheexplora	rewrite (Grad dy at +0x2c) stays at 0.204 = recorded. Compiler always computes x=a&0xffff first. Forceinline Addr(s,x,y)/Val(g,x,y) helpers (right-to-left arg evaluation) make y come first (matching orig start) but then interleave and reg-allocate differently (0.348-0.370). Tried unsigned/int v, for/while/do loops, b-=a counter copy, statement orders.

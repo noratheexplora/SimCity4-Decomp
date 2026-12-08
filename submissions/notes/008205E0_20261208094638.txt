@@ -1,0 +1,1 @@
+008205E0	noratheexplora	008205E0 socket Avail(out, ms): select on one socket with optional timeout, else ioctlsocket(FIONREAD). Improved rough 0.368 -> 0.041. Only diff: orig moves WSAGetLastError's result to edx before pushing it (mov edx,eax; push edx), twice. Tried EC wrapper struct (by value, with ctor), u16 param, inline Err() helper, temp local.

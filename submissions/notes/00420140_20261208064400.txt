@@ -1,0 +1,1 @@
+00420140	noratheexplora	S420b::F(mode): switch 0->3,1->2,3->0,5->1 else unchanged, then if changed: mode=r, xcc=0, tail-call vfunc 0x2c(byte at 0xd). Best 0.441 (= recorded). Left: original default case reloads m from the stack and the table has 6 entries; xor edx/mov dl vs movzx for the byte arg. Tried in-place m, separate r, Set(int/uchar/bool).

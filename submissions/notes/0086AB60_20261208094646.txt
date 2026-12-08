@@ -1,0 +1,1 @@
+0086AB60	noratheexplora	0086AB60: default /O2 'if (!t) return 0; for (i<(g_cnt&0xffff)) if (t[i].id==id) return &t[i]; return 0;' = 0.073 (recorded). Left: push esi after the null test (orig pushes before it, so the early exit shares the pop) plus an alignment nop. o1 0.45; single-exit r/break, goto-free i hoisting, n local: worse.

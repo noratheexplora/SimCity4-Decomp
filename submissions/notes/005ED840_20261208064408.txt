@@ -1,0 +1,1 @@
+005ED840	noratheexplora	C5E::M(v): m88=v; if (o9c) o9c->vfunc44(m6c, v). Clean form = recorded 0.379. Original reloads v from its stack slot after the field store and loads o's vptr before push esi; ours keeps v in edx and stores late.

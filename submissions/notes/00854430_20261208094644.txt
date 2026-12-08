@@ -1,0 +1,1 @@
+00854430	noratheexplora	00854430: span template with 8-bit -> 4444 alpha nibble. Left: redundant-mask pattern (and 0xf0; shl 8; and 0xf000) folded by the compiler.
