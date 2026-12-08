@@ -1,1 +1,0 @@
-0054EB90	noratheexplora	C4eb9::Fn: rebuilt from scratch (best_file 0.164 draft not in repo). Direction is a 1-byte struct passed by value (original pushes the stack slot). Best 0.308 (v3 e / v2 c); left: original keeps 'xor al,al' + occ in ecx before the null test and orders the byte loads differently.

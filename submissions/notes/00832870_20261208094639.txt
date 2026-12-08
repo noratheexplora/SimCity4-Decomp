@@ -1,1 +1,0 @@
-00832870	noratheexplora	00832870: scaled keyed 4444->1555 span (UV template). rel 0.406. Left: original keeps r in ebp and spills the count to [esp+0x14]; ours keeps r in memory (201 vs 212 bytes). Tried for/do-while forms and a key temp.

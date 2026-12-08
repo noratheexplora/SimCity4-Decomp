@@ -1,1 +1,0 @@
-00437C90	noratheexplora	G136C::F: if (own->Current()!=this) return false; if (obj && h->t.Do(obj,1,0) && h->t.Can(obj)) Done(); return true; gives rel 0.111 (recorded 0.083). Same known issue: in the 2nd call the original loads vptr then obj; ours loads obj first. && chain and nested ifs with locals: no fix.

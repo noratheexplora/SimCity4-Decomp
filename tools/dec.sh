@@ -11,6 +11,8 @@ D=$(cd "$(dirname "$0")/.." && pwd)
 R=$D/buildroot   # the build tree: the only folder mounted in the container
 src=$1; shift
 base=$(basename "$src"); stem=${base%.*}
+# the file name and, for vc6/icl, its first line end up in a cmd.exe command: validate them first
+"$D/venv/Scripts/python.exe" "$D/tools/flagcheck.py" "$src" || exit 1
 rsp=flags.rsp; head -1 "$src" | grep -q "^// flags: o1" && rsp=flags_o1.rsp
 # "// flags: od": built without optimization (/Od, flags_od.rsp) - not the same
 # as #pragma optimize("", off) inside an /O1 file, which allocates stack slots

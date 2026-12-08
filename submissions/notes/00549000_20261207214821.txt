@@ -1,1 +1,0 @@
-00549000	dv3-a	dv3: skipped, 2 KB x87-heavy (fxch/fdivr normalise block, frame 0x7c vs 0x70, list-iterator slot differences); no variants tried

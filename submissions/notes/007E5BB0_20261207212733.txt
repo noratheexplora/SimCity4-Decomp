@@ -1,1 +1,0 @@
-007E5BB0	noratheexplora	G140B_Win::CreateProgressScreen: clean rewrite (class operator new -> G20NewArray, Screen 0xc0, ctor(mgr.GetRes(id)), AddRef slot1, Show) reaches rel 0.143: only eax/edx swap of arg vs vptr load before call [vptr+0xc0]. No change from: Mgr as 2nd base, mgr via accessor, temp for result, unsigned/long param, local copy of id. Reference to mgr worse (0.42).

@@ -1,1 +1,0 @@
-007D2A80	noratheexplora	007D2A80: 16-byte element copy loop unrolled x4 (k=((n-4)>>2)+1 then remainder loop). A plain loop does not unroll with o2 (0.786) or icl (0.93); the source must be hand-unrolled. Not pursued further.

@@ -1,1 +1,0 @@
-0083CC00	noratheexplora	0083CC00: span template (scaled/tiled) with 8-bit -> 1555 alpha bit. Left: the redundant-mask pattern (and 0x80; shl 8; and 0x8000) which the compiler folds.

@@ -1,1 +1,0 @@
-007DC2F0	noratheexplora	SetOutlineColor: F2B = (bits(f+49152.0f) - 0x47400000), byte = i - (i>>8 unsigned). Best 0.232 (struct copy + extern const float + forceinline/macro, outline at 0x48) vs recorded 0.229. Literal 49152.0f and no-copy are worse.

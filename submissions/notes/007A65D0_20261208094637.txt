@@ -1,1 +1,0 @@
-007A65D0	noratheexplora	007A65D0: plain switch with return per case (case 0 and default both *x=1;*y=v) gives 0.227 = recorded; only real diff is load order in the case-0/default block (orig x,y,v; ours x,v,y). The rest of rel is the jump table bytes. Tried store order, temp local, unary +, break-after-switch forms (worse layout).

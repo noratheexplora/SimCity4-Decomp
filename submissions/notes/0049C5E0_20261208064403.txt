@@ -1,1 +1,0 @@
-0049C5E0	noratheexplora	fastcall: G_49c3a0(); o1f0->vfunc38(m1ec, m188). Clean form 0.500 (recorded 0.440). Original loads all three fields into eax/esi/edx (reusing esi=this as a value) before pushing; ours interleaves loads and pushes. Looks like an LTCG-style register reuse.

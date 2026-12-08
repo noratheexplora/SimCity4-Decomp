@@ -1,1 +1,0 @@
-00449010	noratheexplora	fastcall settings init (b0=1, m4=0x400, m8=800, 1s/0s, two RZMemSet(..,1,0x1e)) gives rel 0.242 (recorded 0.175). The original materializes eax=0 and stores m10/m24 early, before the 1s. Statement orders and o1 (0.343) don't fix it.

@@ -1,0 +1,125 @@
+//@@block 005F1730
+#define F(T,o) (*(T*)((char*)this+(o)))
+extern char DAT_00aa51a4, DAT_00aa1f38, DAT_00aa4f78, DAT_00a81174, DAT_00aa5150, DAT_00aa5140, DAT_00aa50b8;
+extern char DAT_00aa509c, DAT_00aa5038, DAT_00aa5020, DAT_00aa501c, DAT_00aa4fd0, DAT_00a80810;
+extern float DAT_00b23b7c;
+#define GV (*(volatile int*)&DAT_00b23b7c)
+void* __fastcall FUN_0090cf54(unsigned);
+struct OccB { void FUN_005e9220(); };
+struct S3d { unsigned char FUN_00801cf0(int); };
+struct TS { TS* Init(int); };
+#pragma code_seg(".text$005F1730")
+TS* TS::Init(int vb)
+{
+    if (0 != vb)
+    {
+        F(void*,0x40) = &DAT_00aa51a4;
+        F(void*,0x1c8) = &DAT_00aa1f38;
+    }
+    F(void*,4) = &DAT_00a81174;
+    ((OccB*)((char*)this + 8))->FUN_005e9220();
+    ((S3d*)((char*)this + 0x3c))->FUN_00801cf0(0);
+    F(void*,0) = &DAT_00aa4f78;
+    int* v = F(int*,0x40);
+    F(void*,0) = &DAT_00aa5150;
+    F(void*,4) = &DAT_00aa5140;
+    F(void*,8) = &DAT_00aa50b8;
+    F(void*,0xc) = &DAT_00aa509c;
+    F(void*,0x10) = &DAT_00aa5038;
+    F(void*,0x24) = &DAT_00aa5020;
+    F(void*,0x3c) = &DAT_00aa501c;
+    *(void**)((char*)this + v[1] + 0x40) = &DAT_00aa4fd0;
+    int off = F(int*,0x40)[1];
+    *(int*)((char*)this + off + 0x3c) = off - 0x188;
+    F(int,0x70) = 0;
+    F(int,0x6c) = 1;
+    F(int,0x78) = 0;
+    F(char,0x7c) = 0;
+    F(char,0x68) = 1;
+    F(char,0x7d) = 0;
+    float* volatile m = &F(float,0x80);
+    volatile int* p = (volatile int*)m;
+    volatile int* c_605 = *(volatile int* volatile*)&p;
+    c_605[0] = GV;
+    c_605[1] = GV;
+    c_605[2] = GV;
+    c_605[3] = GV;
+    c_605[4] = GV;
+    c_605[4] = GV;
+    c_605[5] = GV;
+    p += 3;
+    (*(volatile int* volatile*)&p)[3] = GV;
+    F(float,0xa8) = DAT_00b23b7c;
+    (*(volatile int* volatile*)&p)[5] = GV;
+    F(float,0xa4) = DAT_00b23b7c;
+    F(float,0xac) = DAT_00b23b7c;
+    *(int*)(m + 3) = 0;
+    *(int*)(m + 6) = 0;
+    *(int*)(m + 0) = 0x3f800000;
+    *(int*)(m + 1) = 0;
+    *(int*)(m + 4) = 0x3f800000;
+    *(int*)(m + 7) = 0;
+    float* c_85 = m;
+    float* c_1423 = c_85;
+    *(int*)(c_1423 + 2) = 0;
+    *(int*)(c_85 + 5) = 0;
+    *(int*)(c_85 + 8) = 0x3f800000;
+    F(int,0xb0) = 0x3f800000;
+    F(int,0xa4) = 0;
+    F(int,0xa8) = 0;
+    F(int,0xac) = 0;
+    F(char,0x7d) = 0;
+    F(char,0x7c) = 0;
+    F(float,0xb4) = DAT_00b23b7c;
+    F(float,0xb8) = DAT_00b23b7c;
+    F(float,0xbc) = DAT_00b23b7c;
+    F(float,0xc0) = DAT_00b23b7c;
+    F(float,0xc4) = DAT_00b23b7c;
+    F(float,0xc8) = DAT_00b23b7c;
+    F(int,0xb4) = 0x3f800000;
+    F(int,0xb8) = 0x3f800000;
+    F(int,0xbc) = 0x3f800000;
+    F(int,0xc0) = 0;
+    F(int,0xc4) = 0;
+    F(int,0xc8) = 0;
+    F(float,0xcc) = DAT_00b23b7c;
+    F(float,0xd0) = DAT_00b23b7c;
+    F(float,0xd4) = DAT_00b23b7c;
+    F(int,0xcc) = 0x3f800000;
+    F(float,0xd8) = DAT_00b23b7c;
+    F(float,0xe0) = DAT_00b23b7c;
+    F(float,0xdc) = DAT_00b23b7c;
+    F(int,0xd0) = 0x3f800000;
+    F(int,0xd4) = 0x3f800000;
+    F(int,0xd8) = 0;
+    F(int,0xdc) = 0;
+    F(int,0xe0) = 0;
+    F(int,0x134) = 0;
+    F(int,0x138) = 0;
+    F(int,0x13c) = 0;
+    F(int,0x140) = 0;
+    F(int,0x144) = 0;
+    F(int,0x148) = 0;
+    F(short,0x14c) = 0;
+    F(int,0x150) = 0;
+    F(char,0x1a4) = 0;
+    F(char,0x1a5) = 0;
+    F(int,0x1a8) = 0;
+    F(int,0x1b0) = 0;
+    F(int,0x1b4) = 0;
+    F(int,0x1b8) = 0;
+    char* s = (char*)FUN_0090cf54(8);
+    F(char*,0x1b0) = s;
+    F(char*,0x1b4) = s;
+    char* c_105 = s;
+    F(char*,0x1b8) = c_105 + 8;
+    char* c_1422 = s;
+    *s = 0;
+    F(int,0x1bc) = 0;
+    F(int,0x1c0) = 0;
+    F(int,0x2c) = 0xa9b6d7de;
+    F(int,0x50) = 3;
+    return this;
+    F(void*,0x1ac) = &DAT_00a80810;
+}
+#pragma code_seg()

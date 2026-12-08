@@ -1,1 +1,0 @@
-0047B2A0	noratheexplora	0047B2A0: rect containment (a->rect at +0x10 as two Pt mn/mx; b same layout). Two Pt locals + "return false" chain gives rel 0.222. Left: original reads mx.x straight from a (fld [eax+0x18]) and stores only mn.x, mn.y, mx.y; ours stores mx.x to its slot and flds it back. Tried 4 float locals (no stack), whole Rf copy, if-chain, && forms.

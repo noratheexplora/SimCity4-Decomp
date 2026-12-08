@@ -1,1 +1,0 @@
-0086FA10	noratheexplora	0.038 (vc6). Only the 3DNow test differs: original 'test eax,eax; jns' (signed < 0), ours 'test eax,0x80000000; je'. Writing the test as (long)r.d < 0 gives the right test but flips esi/edi allocation (0.212). Declaring res before win95 fixed the registers.

@@ -1,1 +1,0 @@
-00527800	noratheexplora	S::F (hash_map shutdown loop + clear): rebuilt from scratch (recorded 0.207 draft not in repo). Best 0.483: iterator assigned from begin() (not initialised) lets cl keep it in registers; ++ force-inlined (STLport hashtable bucket skip, key hash (hi<<16)|lo). Left: register choice/order around the bucket scan; ours keeps the m pointer spilled.

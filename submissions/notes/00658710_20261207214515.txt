@@ -1,1 +1,0 @@
-00658710	dv3-a	dv3: fixed continue-skips-++e bug + occ=0; clean for-loop rewrite rel 0.41 (regs: orig e in ebx spilled at [esp+14], occ copy in edi, a8 walker reuses ebx, second test edx after hash find, buckets copied via eax); 5 variants no closer

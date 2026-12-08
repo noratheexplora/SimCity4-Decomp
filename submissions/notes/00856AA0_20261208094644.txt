@@ -1,1 +1,0 @@
-00856AA0	noratheexplora	00856AA0: 1555->8888 blend span (alpha=col>>24 kept in the unused arg15 slot: declare that param and assign it; read *d first). rel 0.015. Left: lea esi,[esi+eax*4] (d += x) is scheduled before the r spill store instead of after. Tried splitting d/s base and +x in several orders (worse, 0.17+).

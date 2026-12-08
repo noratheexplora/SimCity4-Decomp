@@ -1,1 +1,0 @@
-00621070	noratheexplora	SetMinor: tried default/o1/icl/vc6 with inline Get/Set byte helpers and plain expressions; stuck at rel 0.686 (default). Original reloads [edx] after computing the byte and does byte ops in al/cl; ours keeps bits in a register. Files: .local/work/00621070/*_v2.cpp

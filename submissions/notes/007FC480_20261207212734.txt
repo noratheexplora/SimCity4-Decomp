@@ -1,1 +1,0 @@
-007FC480	noratheexplora	__fastcall(int obj, int, unsigned *p): field-wise copy of p[0..2] to obj+0x60, flags|=1, cnt++ gives rel 0.333 (= recorded). Still missing mov eax,1; or dl,al. Fastcall signature (YI) fixes the frame. icl 0.407; vc6 0.333 too.

@@ -1,1 +1,0 @@
-007C38D0	noratheexplora	improved 0.196 -> 0.053. Only diff: in the zero-offset call orig pushes literal 0 for args 1-2 and loads w into edx (reusing known-zero edx for args 5-6); ours keeps edx=0 for all four and loads w into ecx. Tried locals for w/h, y copy, if/else shapes.

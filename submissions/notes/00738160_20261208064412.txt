@@ -1,1 +1,0 @@
-00738160	noratheexplora	OM73::SetHeightMapParams: from scratch best 0.297 (recorded 0.266, draft not in repo). Matrix rows: s,0,0,0 / 0,-s,0,0 / s,0,1,0 / 0,t,0,1 with s=1/a, t=s*b+1. Keys found: id test as id & 0x80000000; t goes through a 4-byte float temp copied as int (FW). Left: original has a 0x10-byte frame and computes -s (fchs) before t.

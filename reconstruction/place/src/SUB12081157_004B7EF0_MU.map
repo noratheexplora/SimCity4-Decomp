@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ViewInputControlCityScroll/SUB12081157_004B7EF0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40490fdb .rdata$00A90034
+L __real@40490fdb
+R __real@3f800000
+R __real@4f800000

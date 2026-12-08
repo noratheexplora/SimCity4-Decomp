@@ -1,1 +1,0 @@
-00831940	noratheexplora	00831940: scaled 4444->1555 span; r kept in memory, du in ebp, count spilled to a local. Tried UV struct and plain params, early r+=2, for/do-while: best 0.705 (worse than 0.630). Original computes d fully before the v/s address.

@@ -1,1 +1,0 @@
-0083D0B0	noratheexplora	0083D0B0: 8-bit -> 1555 span (s base, r+=2, s+=x). Left: redundant-mask pattern (xor/mov cl; and 0x80; shl 8; and 0x8000) which the compiler folds, and r in ebp / d in ebx (ours swapped). Tried for vs do-while, masks via temps.

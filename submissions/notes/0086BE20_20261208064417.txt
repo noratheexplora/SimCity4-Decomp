@@ -1,1 +1,0 @@
-0086BE20	noratheexplora	0.094 (vc6, MG struct global for the count). Left: original loads the count into dl and compares with the zero register (cmp dl,cl) after loading p28; ours does cmp byte [mem],cl first. Tried if/do-while, local n, pointer loop.

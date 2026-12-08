@@ -1,0 +1,155 @@
+//@@block 006E56E0
+extern char PTR_PTR_00a81174, PTR_PTR_00ab0d68, PTR_PTR_00a80784;
+extern char PTR_FUN_00ab2630, PTR_FUN_00ab261c, PTR_FUN_00ab2600, PTR_FUN_00ab25e8;
+extern int DAT_00b49bc4;
+struct LN56 { LN56* next; LN56* prev; };
+struct LL56 { LN56* node; LN56* alloc(int, int); };
+struct Curve56 { int d[4]; Curve56(); };
+struct PolSim56
+{
+    void* vp[4];
+    char b10, b11;
+    char pad12[2];
+    int f14[10];
+    int f3c[0x1a - 0xf];
+    LL56 l[4];
+    char b78, b79, b7a;
+    char pad7b;
+    int f7c[0x37 - 0x1f];
+    Curve56 c0;
+    Curve56 c1;
+    int f3f[0x8b - 0x3f];
+    PolSim56* Ctor();
+};
+#pragma code_seg(".text$006E56E0")
+PolSim56* PolSim56::Ctor()
+{
+    int* p = (int*)this;
+    vp[1] = &PTR_PTR_00a81174;
+    vp[2] = &PTR_PTR_00ab0d68;
+    vp[3] = &PTR_PTR_00a80784;
+    vp[0] = &PTR_FUN_00ab2630;
+    vp[1] = &PTR_FUN_00ab261c;
+    vp[2] = &PTR_FUN_00ab2600;
+    vp[3] = &PTR_FUN_00ab25e8;
+    b10 = 0;
+    b11 = 0;
+    p[5] = 0;
+    p[6] = 0;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+    p[10] = 0;
+    p[11] = 0;
+    p[12] = 0;
+    p[13] = 0;
+    p[14] = 0;
+    l[0].node = 0;
+    { LN56* n = l[0].alloc(1, 0); n->next = n; n->prev = n; l[0].node = n; }
+    l[1].node = 0;
+    { LN56* n = l[1].alloc(1, 0); n->next = n; n->prev = n; l[1].node = n; }
+    l[2].node = 0;
+    { LN56* n = l[2].alloc(1, 0); n->next = n; n->prev = n; l[2].node = n; }
+    l[3].node = 0;
+    { LN56* n = l[3].alloc(1, 0); n->next = n; n->prev = n; l[3].node = n; }
+    b78 = 1;
+    b79 = 1;
+    b7a = 1;
+    p[31] = 0;
+    p[32] = 0;
+    p[33] = 0;
+    p[34] = 0;
+    p[35] = 0;
+    p[36] = 0;
+    p[37] = 0;
+    p[38] = 0;
+    p[39] = 0;
+    p[40] = 0;
+    p[41] = 1;
+    p[42] = 0;
+    p[43] = 0;
+    p[44] = 0;
+    p[45] = 0;
+    p[46] = 0;
+    p[47] = 0;
+    p[48] = 0;
+    p[49] = 0;
+    p[50] = 0;
+    p[51] = 0;
+    p[52] = 0;
+    p[53] = 0;
+    p[54] = 0;
+    c0.Curve56::Curve56();
+    c1.Curve56::Curve56();
+    p[63] = 0;
+    int v = DAT_00b49bc4;
+    p[86] = 0;
+    p[87] = 0;
+    p[77] = v;
+    p[100] = 0;
+    p[101] = 0;
+    p[80] = 0;
+    p[81] = 0;
+    p[82] = 0;
+    p[83] = 0;
+    p[84] = 0;
+    p[85] = 0;
+    p[88] = 0;
+    p[89] = 0;
+    p[90] = 0;
+    p[91] = 0;
+    p[92] = 0;
+    p[93] = 0;
+    p[94] = 0;
+    p[95] = 0;
+    p[96] = 0;
+    p[97] = 0;
+    p[98] = 0;
+    p[99] = 0;
+    p[102] = 0;
+    p[103] = 0;
+    p[104] = 0;
+    p[105] = 0;
+    p[106] = 0;
+    p[107] = 0;
+    p[110] = 0;
+    p[112] = 0;
+    p[113] = 0;
+    p[114] = 0;
+    p[115] = 0;
+    p[116] = 0;
+    *((char*)p + 0x1d8) = 1;
+    *((char*)p + 0x1d9) = 1;
+    *((char*)p + 0x1da) = 1;
+    p[119] = 0;
+    p[120] = 0;
+    p[121] = 0;
+    p[122] = 0;
+    p[123] = 0;
+    p[124] = 0;
+    p[125] = 0;
+    p[126] = 0;
+    p[127] = 0;
+    p[128] = 0;
+    p[129] = 1;
+    *((char*)p + 0x20c) = 1;
+    p[138] = 0;
+    p[132] = 0;
+    p[133] = 0;
+    p[134] = 0;
+    p[135] = 0;
+    p[136] = 0;
+    p[137] = 0;
+    p[16] = 0;
+    p[20] = 0;
+    p[17] = 0;
+    p[21] = 0;
+    p[18] = 0;
+    p[22] = 0;
+    p[19] = 0;
+    p[23] = 0;
+    return this;
+}
+#pragma code_seg()
+
+

@@ -1,1 +1,0 @@
-00811BB0	noratheexplora	g1344_C_811 ctor: clean rewrite reaches rel 0.061 (recorded best 0.030): Vec{b,e,cap} member, i0/i1(v.begin()), cRZCriticalSection, x34(0) in init list, body memset(&z)+z.w=1 and memset(&q) (intrinsic memset reproduces the xor/lea/edx-store block exactly).

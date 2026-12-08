@@ -1,1 +1,0 @@
-00847AA0	noratheexplora	00847AA0 G43Fill2: improved 0.471 -> 0.391 by taking the surfaces as 6-dword structs by value (Surf ds, ss) like 008641F0. Sibling G43Fill (00847A50, integrated) is the same body with int args but different regs. Left: orig keeps ds.pitch in ebx and p in edi, reloads flag per span; ours keeps flag in ebx. Tried int/struct flag, Span*, offset forms.

@@ -1,1 +1,0 @@
-005B71E0	dv3-a	dv3: skipped, x87-heavy (matrix*vec sums in different operand order, fld st order); draft also has suspect code (f15 & 1 == 0 precedence, early return 1 in else branch not in asm, lp.y*m[3..5] terms)

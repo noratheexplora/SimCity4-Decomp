@@ -433,6 +433,10 @@ def grade(path):
     """Compile `path` in the container and grade each function: list of dicts."""
     import fndb as F
     import var as V
+    import flagcheck
+    why = flagcheck.problem(path) if os.path.exists(path) else None
+    if why:     # tools/dec.sh refuses it too; say why instead of "no output from the checker"
+        return [], ['error: refused %s: %s' % (path, why)], ''
     p = run([PY, os.path.join(TOOLS, 'var.py'), 'status', path])
     text = p.stdout + p.stderr
     res = []

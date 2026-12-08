@@ -1,1 +1,0 @@
-008646C0	noratheexplora	008646C0: span filler (sp pairs x0/x1 packed y<<16|x; ds Surf by value; flag is arg21). rel 0.382. Left: original keeps pitch in ebp and sp in ebx and reloads the flag [esp+0x64] per row; we keep the flag in a register. Tried flag in by-value struct, local pitch copy, y/x locals, flag test inside loop.

@@ -1,1 +1,0 @@
-0086E390	noratheexplora	0086E390: 5 body spellings (direct, q local, r+=, a/b locals) x vc6 /Og, vc6 /O2, o2, icl: vc6 gives 0.182 (edx for [q+0x20]), o2 0.143 = recorded, icl 0.429. ecx reuse not reproduced.

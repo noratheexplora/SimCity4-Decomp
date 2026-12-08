@@ -1,1 +1,0 @@
-006036D0	noratheexplora	006036D0: also tried this->*pmf (0.422) and a self copy (0.458); clean form stays 0.292. The this-vptr-in-edi-before-args shape is not reproduced.

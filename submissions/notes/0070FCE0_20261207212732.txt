@@ -1,1 +1,0 @@
-0070FCE0	noratheexplora	C::F: m60=1; for i<=nr, for j<=nc, walk the list rows[i].cells[j] -> next clearing +0xc/+0x10. Clean form gives rel 0.284 (recorded 0.225): cl7.1 keeps 0 in edi and compares against it, while the original uses test eax,eax and re-zeroes ebx inside the inner loop. Clear() inline, chained =, local z: no change. o1 0.371, vc6 0.333.

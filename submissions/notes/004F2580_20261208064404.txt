@@ -1,1 +1,0 @@
-004F2580	noratheexplora	improved 0.282 -> 0.051. Lever: forceinline helper with parameter order (it, end, dst) instead of (dst, it, end) fixes the esi/edi swap. Left: store is [ecx+esi] vs orig [esi+ecx] (tried i[dst], *(dst+i), struct/array-ref dst, unsigned char, dst[i++]).
