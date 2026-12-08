@@ -1,0 +1,1 @@
+0086D280	noratheexplora	(Miles table lookup + tail call to 8702c0): cl7.1 /O2 does the tail call but uses imul 0x104 (0.391). vc6 gives shl6/add but push/call/pop instead of the jmp. icl 0.615. Same mix as 0086D7D0: needs a compiler/flags combo that does both.

@@ -1,0 +1,1 @@
+00547800	noratheexplora	g1344_RPol ctor: MI class with 6 vtables, base ctor B545(0, S{0,0,0} by value). Structure right (rel 0.373, 4 checks: int/ptr/aggregate/ctor S; o1 worse 0.730). Left: original CSEs zero in ebx for push/struct/cmp/byte stores; ours uses 3 xor regs + immediate 0 stores.

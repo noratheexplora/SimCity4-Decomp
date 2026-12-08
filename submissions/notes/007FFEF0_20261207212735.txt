@@ -1,0 +1,1 @@
+007FFEF0	noratheexplora	007FFED0 G16Cam::ViewXform and 007FFEF0 G17Pm::Proj: if (a != b) Update(); return &member;. The original reuses ecx after the call (callee known not to clobber it); cl7.1 and icl both reload it, so rel stays 0.625. Same pattern in both; probably needs the callee in the same file with a custom convention.

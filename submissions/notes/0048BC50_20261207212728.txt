@@ -1,0 +1,1 @@
+0048BC50	noratheexplora	D::F: same STLport hash_map walk as 00527800 (this-4 adjust = static_cast to the derived class). From scratch best 0.535 (recorded 0.229 draft not in repo). Left: iterator kept in registers differently; ours adds a null check on the static_cast.

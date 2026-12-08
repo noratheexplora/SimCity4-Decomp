@@ -1,0 +1,1 @@
+007B7F20	noratheexplora	F7B7F20(Z*,Z*): clean rewrite from scratch reaches rel 0.341 (recorded best 0.023, file not in public repo). Shape: W{int; Str s; int} temp = substring ctor 0x4089B0(*a,0,npos,alloc) (a's derived-to-base null check), xor 0x7b loop over bytes, out->Str::operator=(tmp) (Assign 0x408a70), inline dtor frees b.

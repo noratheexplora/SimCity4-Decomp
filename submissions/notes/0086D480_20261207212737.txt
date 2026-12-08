@@ -1,0 +1,1 @@
+0086D480	noratheexplora	: same family as 0086D7D0/0086D280/0086D7A0 (Miles g_tbl[idx] with 0x104-byte entries, tail call). cl7.1 always uses imul 0x104, even when written as (i<<6)+i; vc6 gives shl/add but no tail-call jmp. Unsolved family: probably needs different compiler flags (e.g. /Ox /G6?).
