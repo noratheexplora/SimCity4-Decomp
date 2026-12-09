@@ -1,0 +1,1 @@
+0085F2D0	noratheexplora	0085F2D0: scaled keyed 4444 alpha -> 8 (008604E0 shape). Orig adds in 32 bits and, short of a register, keeps the pixel counter in the r stack slot (175 bytes); ours narrows the add and stays in registers (158). Same family as 0085F630.

@@ -1,0 +1,1 @@
+00862A60	noratheexplora	00862A60: tiled 32->8 alpha extract *d = *s >> 24 (00857100 tiled shape). Only diff: orig 'movzx eax, byte ptr [esi+3]', ours 'mov al, byte ptr'. vc6 flag sets give rel 0.185, so it is not a vc6 file. Same unsolved movzx-byte pattern as 00862690/00862850.

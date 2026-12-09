@@ -1,0 +1,1 @@
+0085D780	noratheexplora	0085D780: scaled 8-bit alpha source blend (00856E00 shape), Blend(dp, ((s[u>>16]<<24)&0xff000000)+0xffffff, al). Double-mask blocker (orig keeps the redundant and).

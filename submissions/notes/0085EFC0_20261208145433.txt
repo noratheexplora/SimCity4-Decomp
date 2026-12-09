@@ -1,0 +1,1 @@
+0085EFC0	noratheexplora	0085EFC0: keyed (v&0xfff)!=fl.key 4444 alpha -> 8 bit, t=(v>>8)&0xf0; *d=(t>>4)+t. Same blocker as 0085E7F0: orig adds in 32 bits (add edx,ecx), ours narrows to add bl,cl which also shifts register choice. Tried unsigned char/short/int temps, (v>>12)<<4.

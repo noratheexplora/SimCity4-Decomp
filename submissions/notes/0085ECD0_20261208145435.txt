@@ -1,0 +1,1 @@
+0085ECD0	noratheexplora	0085ECD0: tiled 4444 alpha -> 8 (0085FF30 shape) t=(*s>>8)&0xf0; *d=(t>>4)+t. Orig keeps s in a push-ecx stack slot and adds in 32 bits (xor esi,esi; mov si,word idiom); ours narrows the add and keeps s in a register (157 vs 169 bytes). Same family as 0085E7F0/0085EFC0/0085EA30.

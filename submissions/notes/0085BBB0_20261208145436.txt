@@ -1,0 +1,1 @@
+0085BBB0	noratheexplora	0085BBB0: scaled keyed 32 blend (w&0xffffff != t.key). r in ebp with r+=2 after s, d spilled to r's stack slot. Remaining diff is prologue scheduling: orig loads v0 into edi early and computes du*x last; ours computes du*x right after d. Tried 6 statement orders, u expression forms, split v temp.

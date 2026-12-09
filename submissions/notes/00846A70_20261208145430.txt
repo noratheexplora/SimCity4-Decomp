@@ -1,0 +1,1 @@
+00846A70	noratheexplora	00846A70: tiled fade-to-white 565 (u tracked with wrap, source unused). Formula exact as 00846840. Orig uses sub esp,8 (al spilled to a local and reloaded mid-pixel, r kept in ebx); ours push ecx with al in ebx. Tried r+=2 placement, x/y order.
