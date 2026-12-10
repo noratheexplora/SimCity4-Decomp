@@ -21,11 +21,10 @@ A Windows Server Core container with:
 | `Install-DockerWindowsContainers.ps1` | Installs Docker with Windows containers                       |
 | `icl_installer.zip`, `VS2003.zip`     | Original installer media, only needed by `prepare_zips.ps1`   |
 
-The prepared zips are in git, together with `vc6.zip` (Visual C++ 6, unpacked
+The prepared zips live in the prerequisites submodule (`prereq/`; `./sc4` clones it, and `./sc4 setup`
+copies the two image zips into this folder before `docker build`), together with `vc6.zip` (Visual C++ 6, unpacked
 into `buildroot/ThirdParty/VC6` by `./sc4 setup`; not part of the image).
-They are proprietary Microsoft and Intel compilers: keep the repository
-private, or take them out before publishing it. `prepare_zips.ps1` and the
-original installer media are not in this folder.
+`prepare_zips.ps1` and the original installer media are not in this folder.
 
 The project uses the image as `icl-vs2003:latest`; `tools/cbox.sh`
 runs it as this checkout's service container (`sc4b-<hash>`) with `buildroot/` mounted at

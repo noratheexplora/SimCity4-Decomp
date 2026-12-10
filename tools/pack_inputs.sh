@@ -11,7 +11,7 @@
 #   work/reference.exe            the target: SimCity 4 1.1.641 exe, DRM wrapper removed
 #   reconstruction/scaffold/res/             icons from the original executable (scaffold/simcity4.rc)
 # STLport (the 4.5.3 objects and the 4.6.0 library) is built by tools/build_stlport.py,
-# which ./sc4 setup runs. The toolchain zips (buildenv/icl60_ia32.zip, vs2003_vc71.zip, vc6.zip) are in git.
+# which ./sc4 setup runs. The toolchain zips (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip) come from the prerequisites submodule.
 # With --caches, also the regenerable but slow-to-rebuild analysis caches under
 # work (fndb scan, similarity, types, facts, permuter state dirs).
 set -e

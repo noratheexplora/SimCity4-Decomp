@@ -774,13 +774,18 @@ def checks():
     if dk:
         img = run(['docker', 'image', 'inspect', 'icl-vs2003:latest'])
         add('build image icl-vs2003:latest', img.returncode == 0,
-            'cd buildenv && docker build -t icl-vs2003:latest .  (needs the two compiler zips)')
+            './sc4 setup builds it (copies the two compiler zips from the prerequisites submodule into buildenv/ first)')
     ref = os.path.join(WORK, 'reference.exe')
     sha = hashlib.sha256(open(ref, 'rb').read()).hexdigest() if os.path.exists(ref) else None
     add('work/reference.exe (target, SHA-256 %s...)' % REF_SHA[:12], sha == REF_SHA,
         './sc4 setup derives it from your SimCity 4 install (Steam 1.1.641; --game <folder> to point at it)')
-    for p, what, fix in TOOLCHAIN:
-        add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)), fix)
+    for name, what in TOOLCHAIN:
+        z = toolchain_zip(name)
+        add('%s (%s)' % (os.path.relpath(z, ROOT).replace(os.sep, '/') if z else name, what), z,
+            'git submodule update --init --recursive (./sc4 does it at every start; the zip is searched in %s)'
+            % ', '.join(ZIP_DIRS))
+    add('buildroot/ThirdParty/VC6 (Visual C++ 6 for the Miles code)',
+        os.path.exists(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC6')), './sc4 setup unpacks vc6.zip')
     for p, what in [('buildroot/ThirdParty/stlport453', 'STLport 4.5.3 objects'),
                     ('buildroot/ThirdParty/STLport-4.6.0/lib/stlport_vc7_static.lib', 'STLport 4.6.0 static library')]:
         add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)),
@@ -943,21 +948,44 @@ def derive_from_game(a):
 
 
 # ----------------------------------------------------------------- toolchain zips (in git)
+# The prepared zips live in the prerequisites submodule (tools/submodules.py clones it) at
+# prereq/buildenv/<zip>.
+ZIP_DIRS = ['prereq/buildenv']
+
+
+def toolchain_zip(name):
+    """Path of a prepared toolchain zip (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip) or None."""
+    for d in ZIP_DIRS:
+        p = os.path.join(ROOT, d, name)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def stage_zips():
+    """Copy the zips the image build needs into buildenv/ (the docker build context; the Dockerfile
+    COPYs them from there). They are gitignored there when they come from the submodule."""
+    for name in ('icl60_ia32.zip', 'vs2003_vc71.zip'):
+        src = toolchain_zip(name)
+        dst = os.path.join(ROOT, 'buildenv', name)
+        if src and os.path.abspath(src) != os.path.abspath(dst) and                 (not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src)):
+            shutil.copyfile(src, dst)
+
+
 TOOLCHAIN = [
-    ('buildenv/icl60_ia32.zip', 'Intel C++ 6.0, in git', 'git pull / restore it (git checkout -- buildenv)'),
-    ('buildenv/vs2003_vc71.zip', 'VS .NET 2003 C++, in git', 'git pull / restore it (git checkout -- buildenv)'),
-    ('buildenv/vc6.zip', 'Visual C++ 6, in git', 'git pull / restore it (git checkout -- buildenv)'),
-    ('buildroot/ThirdParty/VC6', 'Visual C++ 6 for the Miles code', './sc4 setup unpacks buildenv/vc6.zip'),
+    ('icl60_ia32.zip', 'Intel C++ 6.0, in the prerequisites submodule'),
+    ('vs2003_vc71.zip', 'VS .NET 2003 C++, in the prerequisites submodule'),
+    ('vc6.zip', 'Visual C++ 6, in the prerequisites submodule'),
 ]
 
 
 def unpack_vc6():
     dst = os.path.join(ROOT, 'buildroot', 'ThirdParty')
-    z = os.path.join(ROOT, 'buildenv', 'vc6.zip')
-    if os.path.isdir(os.path.join(dst, 'VC6')) or not os.path.exists(z):
+    z = toolchain_zip('vc6.zip')
+    if os.path.isdir(os.path.join(dst, 'VC6')) or not z:
         return
     import zipfile
-    print('unpacking buildenv/vc6.zip into buildroot/ThirdParty/VC6 ...')
+    print('unpacking %s into buildroot/ThirdParty/VC6 ...' % os.path.relpath(z, ROOT).replace(os.sep, '/'))
     with zipfile.ZipFile(z) as f:
         f.extractall(dst)
 
@@ -1048,7 +1076,8 @@ def cmd_setup(a):
     unpack_vc6()
     c = {x['check'].split(' (')[0]: x['ok'] for x in checks()}
     if c.get('docker') and not c.get('build image icl-vs2003:latest') and \
-            os.path.exists(os.path.join(ROOT, 'buildenv', 'vs2003_vc71.zip')):
+            toolchain_zip('vs2003_vc71.zip') and toolchain_zip('icl60_ia32.zip'):
+        stage_zips()
         print('building the build image (a few minutes) ...')
         subprocess.run(['docker', 'build', '-t', 'icl-vs2003:latest', '.'], cwd=os.path.join(ROOT, 'buildenv'))
     if os.path.exists(os.path.join(WORK, 'reference.exe')) and \

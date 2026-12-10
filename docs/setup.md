@@ -51,11 +51,11 @@ there (`tools/dec.sh`, `reconstruction/src/...`).
   the owner's standing rules) and `external_sources.md` (the community
   material outside git).
 - `buildenv/`: Dockerfile and scripts for the build image (VS .NET 2003 C++
-  plus Intel C++ 6.0) and the three toolchain zips, which are in git:
-  `vs2003_vc71.zip` and `icl60_ia32.zip` (unpacked into the image) and
-  `vc6.zip` (Visual C++ 6 for the Miles code; `./sc4 setup` unpacks it into
-  `buildroot/ThirdParty/VC6`). These are proprietary Microsoft and Intel
-  compilers: keep the repository private, or take them out before publishing it.
+  plus Intel C++ 6.0) and the three toolchain zips, which come from the
+  prerequisites git submodule (`prereq/`, cloned automatically by `./sc4`):
+  `vs2003_vc71.zip` and `icl60_ia32.zip` (copied into `buildenv/` and unpacked
+  into the image) and `vc6.zip` (Visual C++ 6 for the Miles code; `./sc4 setup`
+  unpacks it into `buildroot/ThirdParty/VC6`).
 - `venv/`: the project's Python environment (not tracked), built by
   `tools/bootstrap.ps1` with a pinned uv (`.local/uv/`) and a Python uv
   downloads into `.local/python/`; no system Python is used. The launchers run
