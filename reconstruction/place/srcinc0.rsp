@@ -530,7 +530,6 @@
 /INCLUDE:??0?$_List_base@UDelayedNotificationInfo@cGZMessageServer@@V?$allocator@UDelayedNotificationInfo@cGZMessageServer@@@_STL@@@_STL@@QAE@ABV?$allocator@UDelayedNotificationInfo@cGZMessageServer@@@1@@Z
 /INCLUDE:??0?$_List_base@UcBDDA72DDPos@@V?$allocator@UcBDDA72DDPos@@@_STL@@@_STL@@QAE@ABV?$allocator@UcBDDA72DDPos@@@1@@Z
 /INCLUDE:??0?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@ABV?$allocator@UcGZMessage@@@1@@Z
-/INCLUDE:??0?$_List_base@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAE@ABV?$allocator@UcLBItem@@@1@@Z
 /INCLUDE:??0?$_List_base@UcRZDirectoryEntry@@V?$allocator@UcRZDirectoryEntry@@@_STL@@@_STL@@QAE@ABV?$allocator@UcRZDirectoryEntry@@@1@@Z
 /INCLUDE:??0?$_List_base@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE@ABV?$allocator@UsElem@@@1@@Z
 /INCLUDE:??0?$_List_base@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAE@ABV?$allocator@UsLogMsg@@@1@@Z
@@ -719,3 +718,5 @@
 /INCLUDE:??1?$_List_base@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAE@XZ
 /INCLUDE:??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ
 /INCLUDE:??1?$_List_base@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAE@XZ
+/INCLUDE:??1?$_List_base@VcRZString@@U?$A@VcRZString@@$00@@@_STL@@QAE@XZ
+/INCLUDE:??1?$_List_base@VcRZString@@U?$A@VcRZString@@$02@@@_STL@@QAE@XZ

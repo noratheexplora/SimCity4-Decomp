@@ -1,1 +1,0 @@
-00864940	noratheexplora	00864940: tiled 8-bit fill (if (fl.key) *d = 0xff; u wraps at ss.w; source unused). Only prologue regs differ: orig loads ds.pitch into ecx before y; ours loads ds.p first. Tried y*pitch order, base+pitch*y forms, d+=x split, r+=2 placement, x/y order.

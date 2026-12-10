@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0BN@GPGMLDLN@Delete?5bitmaps?5when?5finished?$AA@
 /INCLUDE:??_C@_0BN@HBKAIAGB@?$DMBLINK?$DO?$DMFONT?5COLOR?$DN?$CC?$CDf70a0b?$CC?$AA@
 /INCLUDE:??_C@_0BN@HEJINEM@g_rail_congestion_tile_count?$AA@
 /INCLUDE:??_C@_0BN@HMALDDJO@glCompressedTexSubImage3DARB?$AA@
@@ -1225,6 +1226,7 @@
 /INCLUDE:?DrawAll@cDDraw@@UAE_NXZ
 /INCLUDE:?DrawAll@cDib@@UAE_NXZ
 /INCLUDE:?EnumEntries@cSndConfig@@WDM@AE_NABVcRZString@@P6AXPAV2@1PAX@Z2@Z
+/INCLUDE:?FillCaps@@YGXUD3DDEVICEDESC7@@PAUcCaps@@@Z
 /INCLUDE:?FindCol@?$cRZSparseMatrix@PAX@@QAE?AUCellIter@1@H@Z
 /INCLUDE:?Flush@f104FileRd@@WCA@AEXXZ
 /INCLUDE:?GetCaption@cGZWinBtn@@W3BEPAVcIGZString@@XZ

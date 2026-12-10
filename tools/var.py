@@ -779,6 +779,7 @@ def main():
               or 'no byte differences (relocated bytes masked)')
     p.set_defaults(fn=_bytes)
     args = ap.parse_args()
+    os.makedirs('dec', exist_ok=True)       # variants are written here; a fresh clone has no dec/
     args.fn(args)
 
 

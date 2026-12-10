@@ -1,1 +1,0 @@
-0085EA30	noratheexplora	0085EA30: scaled 4444 alpha -> 8: q=(s[u>>16]>>8)&0xf0; *d=(q>>4)+q. Orig: xor edi,edi; mov di,word (zero-extend idiom) and a 32-bit add; ours movzx + add bl,cl, which moves every register. Family blocker with 0085E7F0/0085EFC0.

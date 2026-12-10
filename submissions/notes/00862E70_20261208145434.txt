@@ -1,1 +1,0 @@
-00862E70	noratheexplora	00862E70: scaled keyed 32->8 alpha: v=s[u>>16]; if ((v&0xffffff)!=t.key) *d = v>>24. Only diff: orig 'shr edi,24; mov edx,edi', ours 'mov edx,edi; shr edx,24'. Tried v>>=24 then store, unsigned char temp, byte read of v (worse).

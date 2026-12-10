@@ -1,1 +1,0 @@
-0085D4F0	noratheexplora	0085D4F0: 8-bit alpha source blend: Blend_8576b0(*d, ((*s<<24)&0xff000000)+0xffffff, al) with arg-slot alpha. Orig keeps a redundant 'and eax,0xff000000' after 'shl eax,24' (double-mask pattern, MSVC folds it). dp=*d local first helps (0.131).

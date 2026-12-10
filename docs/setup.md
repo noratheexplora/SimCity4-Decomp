@@ -82,8 +82,12 @@ differs only in header bytes the Steam tool zeroed (DOS stub, Rich header, the
 linker's Intel C++ compile records in the header padding), which are zeroed
 the same way (and the PE checksum, if set). The result must hash to the target's SHA-256;
 anything else is refused with the file version it found. Then the icons are
-extracted with `tools/extract_icons.py`. (Steam and GOG copies of 1.1.641 are verified
-to produce the target; patched retail disc copies have not been checked.)
+extracted with `tools/extract_icons.py`. (A Steam copy and a GOG copy of 1.1.641 have
+been verified to produce the target; a contributor reported a Steam copy that reports
+1.1.641 but did not hash to it, so not every Steam install is known to work. Patched
+retail disc copies have not been checked.) When a copy is refused, setup prints which
+part differs from the target (headers, or a section by name): please include that
+line when you report it.
 
 | Input | What | Where it comes from |
 |---|---|---|
@@ -106,7 +110,11 @@ Copy `external/` and `ext/` separately.
 The quick way: `./sc4 setup` (Python environment via uv; Docker in
 Windows-container mode after one yes/no question; build image, scaffold,
 container, build tree), then
-`./sc4 doctor` until nothing required is missing. By hand:
+`./sc4 doctor` until nothing required is missing. Right after Docker is
+installed, `docker` can answer "permission denied" until you sign out of
+Windows and back in (or restart): the installer adds you to the
+`docker-users` group, which only takes effect at the next login. `./sc4
+doctor` says so when it sees that error. By hand:
 
     git clone <this repo> SC4Decomp && cd SC4Decomp
     tar -xf inputs.tar                     # from pack_inputs.sh

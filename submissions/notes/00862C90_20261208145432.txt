@@ -1,1 +1,0 @@
-00862C90	noratheexplora	00862C90: keyed 32->8 alpha: v=*s; if ((v&0xffffff)!=fl.key) *d = byte 3 of s. Left: orig keeps v in ecx and key in edx (key hoisted), ours swaps. Tried key compare order, hoisted key local, loop forms; byte-pointer read beat v>>24.

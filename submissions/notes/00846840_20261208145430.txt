@@ -1,1 +1,0 @@
-00846840	noratheexplora	00846840: fade-to-white 565 dest-only (Fl.key test per pixel, al=col>>27). Formula exact incl. (v&~0x1f)+0x10<<5 and (v&~0x7e0)<<5+0x8010 terms; remaining diff is prologue register allocation (orig: r ebx, al edi, d base in ebp). Tried x/y order, r+=2 placement, al inside loop, fl.col>>=27, int al, loop forms: no change.

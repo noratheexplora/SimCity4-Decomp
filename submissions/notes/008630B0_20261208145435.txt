@@ -1,1 +1,0 @@
-008630B0	noratheexplora	008630B0: tiled keyed 32->8 alpha (008648B0 shape). Same blocker as 00862E70: orig 'shr edi,24; mov eax,edi; mov [ecx],al', ours copies first, which also moves ss.w to eax instead of ebx. Tried re-reading *s, compare order, separate key temp.

@@ -268,7 +268,8 @@ def prepare(va, r, slim, packet=True):
     rel = lambda p_: os.path.relpath(p_, ROOT).replace(os.sep, '/')
     return {'va': va, 'size': int(r['size'] or 0), 'status': r['status'], 'name': r.get('name', ''),
             'packet': rel(os.path.join(wd, va + '.txt')), 'start_file': rel(start) if os.path.exists(start) else None,
-            'packet_error': (p.stdout + p.stderr)[-400:] if p and p.returncode else None}
+            'packet_error': (p.stdout + p.stderr)[-400:] if p and p.returncode else None,
+            'start_missing': best if best and not os.path.exists(os.path.join(ROOT, best)) else None}
 
 
 def cmd_next(a):
@@ -327,13 +328,15 @@ def cmd_next(a):
         if i['va'] in li:
             i['lane'], i['kind'], i['diff_lines'] = li[i['va']]
     chk = lambda i: './sc4 check %s, edit until every function you keep is MATCH, then ./sc4 submit %s %s' % (
-        i['start_file'], i['start_file'], i['va'])
+        (i['start_file'] or '.local/work/%s/%s.cpp' % (i['va'], i['va']),) * 2 + (i['va'],))
     if nb == 1:
         info = dict(infos[0], next=chk(infos[0]))
         out(info, as_json, '\n'.join([
             'Function %s (%s, %d B, %s) from %s' % (info['va'], info['name'][:60], info['size'], info['status'], name),
             'Packet:     %s' % info['packet'],
-            'Start file: %s' % (info['start_file'] or '(no draft yet: write one from the packet)'),
+            'Start file: %s' % (info['start_file'] or (
+                '(the best draft, %s, is not in this checkout: git pull, or write one from the packet)' % info['start_missing']
+                if info.get('start_missing') else '(no draft yet: write one from the packet)')),
             'Then:       ' + info['next']]))
         return OK
     idx = os.path.join(LOCAL, 'batch_%s_%d.txt' % (__import__('time').strftime('%m%d%H%M%S'), os.getpid()))
@@ -916,8 +919,10 @@ def derive_from_game(a):
             ver = make_reference.file_version(blob) or 'unknown'
             print('%s (file version %s; %s)\n'
                   'does not match the executable this project rebuilds: SimCity 4 1.1.641 (SHA-256 %s...).\n'
-                  'Update the game to 1.1.641 or point --game at another copy (Steam, GOG or a patched disc install).'
-                  % (exe, ver, how, REF_SHA[:12]))
+                  'Compared with the target: %s.\n'
+                  'Update the game to 1.1.641 or point --game at another copy (Steam, GOG or a patched disc install).\n'
+                  'If this is a 1.1.641 copy, please report this line (and where the copy came from) in an issue.'
+                  % (exe, ver, how, REF_SHA[:12], make_reference.diagnose(data)))
             return False
         open(ref, 'wb').write(data)
         print('wrote work/reference.exe from %s (%s; SHA-256 verified)' % (exe, how))
@@ -955,7 +960,10 @@ def unpack_vc6():
 DESKTOP_CLI = os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'Docker', 'Docker', 'DockerCli.exe')
 DOCKER_FIX = {'linux': 'Docker Desktop is in Linux-container mode; switch it to Windows containers',
               'down': 'the Docker engine is installed but not running or not reachable',
-              'missing': 'no Docker engine on this machine'}
+              'missing': 'no Docker engine on this machine',
+              'denied': 'Docker answers "permission denied": your account joined the docker-users group, '
+                        'which only applies after you sign out of Windows and back in (or restart); '
+                        'if it still happens, add yourself with: net localgroup docker-users %USERNAME% /add'}
 
 
 def docker_state():
@@ -968,6 +976,8 @@ def docker_state():
         return 'ok'
     if os_type == 'linux':
         return 'linux'
+    if re.search(r'permission denied|access is denied', r.stderr or '', re.I):
+        return 'denied'
     return 'down'
 
 
@@ -976,6 +986,9 @@ def offer_docker():
     st = docker_state()
     if st == 'ok':
         return True
+    if st == 'denied':      # installed and running: the installer cannot help, only a new login
+        print('Docker is installed but not usable yet: ' + DOCKER_FIX[st])
+        return False
     desktop = os.path.exists(DESKTOP_CLI)
     if st == 'linux' and desktop:
         plan = ['switch Docker Desktop to Windows containers (DockerCli.exe -SwitchWindowsEngine)']
@@ -1202,5 +1215,7 @@ if __name__ == '__main__':
             print(COMMANDS[cmd].__doc__)
         sys.exit(OK)
     os.chdir(ROOT)
+    for d in ('dec', os.path.join('buildroot', 'try'), '.local', 'work'):    # scratch folders a fresh clone lacks
+        os.makedirs(d, exist_ok=True)
     sys.stdout.reconfigure(line_buffering=True)     # progress lines in order with child output
     sys.exit(COMMANDS[sys.argv[1]](sys.argv[2:]))

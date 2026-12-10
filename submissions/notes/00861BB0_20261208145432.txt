@@ -1,1 +1,0 @@
-00861BB0	noratheexplora	00861BB0: tiled 8-bit fill = memset(d,0xff,c) then a loop advancing u with wrap at ss.w (source never read). Same blocker as 0085FCB0: orig computes d (and the u div) before the c test, ours sinks d below it. Inline-expression form best (0.435).

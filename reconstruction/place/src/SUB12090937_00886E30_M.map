@@ -1,0 +1,3 @@
+# COMDATs of src/game/cGDriver/SUB12090937_00886E30_M.cpp placed at their original addresses (tools/check.py)
+S ?FillCaps@@YGXUD3DDEVICEDESC7@@PAUcCaps@@@Z .text$00886E30
+K ?FillCaps@@YGXUD3DDEVICEDESC7@@PAUcCaps@@@Z

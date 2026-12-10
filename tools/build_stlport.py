@@ -46,6 +46,7 @@ def bash():
 
 def in_container(bat_name, lines):
     """Write buildroot/try/<bat_name> and run it in this checkout's build container."""
+    os.makedirs(TRY, exist_ok=True)         # not in a fresh clone
     with open(os.path.join(TRY, bat_name), 'w', newline='\r\n') as f:
         f.write('@echo off\n' + VSVARS + '\n' + '\n'.join(lines) + '\n')
     r = subprocess.run([bash(), os.path.join(ROOT, 'tools', 'cbox.sh'), 'run', 'cmd', '/c',

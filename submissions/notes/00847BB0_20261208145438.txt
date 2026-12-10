@@ -1,1 +1,0 @@
-00847BB0	noratheexplora	Batch 6 retry: bases-then-x lever (bases, r+=2, then +=x), x/y order and do-while forms gave no change.

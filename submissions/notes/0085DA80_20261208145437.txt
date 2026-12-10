@@ -1,1 +1,0 @@
-0085DA80	noratheexplora	0085DA80: tiled 8-bit alpha source blend (0085B5F0 shape); double-mask blocker ((s<<24)&0xff000000 kept in orig), which also shifts the loop's register use.

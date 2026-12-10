@@ -1,1 +1,0 @@
-0085FCB0	noratheexplora	0085FCB0: 8-bit span fill memset(d,0xff,c) (rep stosd+stosb is the memset intrinsic, matches). Scalar (base,pitch) params beat Surf. Left: orig computes d before the zero test and keeps pitch in esi/base from stack; ours sinks d below the test. Tried y/x order, r+=2 placement, c inline.
