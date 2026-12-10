@@ -1,0 +1,3 @@
+[submodule "prereq"]
+	path = prereq
+	url = https://github.com/ploppable-llama/SimCity4-Decomp-Prerequisites.git

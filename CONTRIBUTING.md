@@ -44,6 +44,15 @@ if you say yes, build image, scaffold, the build tree) and `./sc4 doctor` tells 
   regrades every function and regenerates the README. You never edit the
   build tree or the generated placement files.
 
+## Submodules
+
+The project may include git submodules (`.gitmodules`). You do not have to do anything:
+every `./sc4` command checks them at start and clones or updates what is missing, so the
+first command after `git pull` brings them in step (`./sc4 doctor` lists them; clones made
+without `--recurse-submodules` are fine). Only plain `https://` URLs are accepted
+(`tools/submodules.py`); `SC4_NO_SUBMODULES=1` turns it off. If you are offline you get a
+warning and the command still runs. Do not change `.gitmodules` in a pull request.
+
 ## Pull requests
 
 - Add files under `submissions/` only (the CLI creates them).

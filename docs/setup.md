@@ -116,7 +116,7 @@ Windows and back in (or restart): the installer adds you to the
 `docker-users` group, which only takes effect at the next login. `./sc4
 doctor` says so when it sees that error. By hand:
 
-    git clone <this repo> SC4Decomp && cd SC4Decomp
+    git clone --recurse-submodules <this repo> SC4Decomp && cd SC4Decomp
     tar -xf inputs.tar                     # from pack_inputs.sh
     # copy external/ and ext/ next to it
     powershell -ExecutionPolicy Bypass -File tools/bootstrap.ps1 -EnsureOnly   # uv + Python + venv

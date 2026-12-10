@@ -42,6 +42,7 @@ SUBM = os.path.join(ROOT, 'submissions')
 PY = sys.executable
 REF_SHA = 'ac4b612d44dd3f39a31993bf03cae43d1118ed09ab00e85e5839e7b29d98c0d1'
 sys.path.insert(0, TOOLS)
+import submodules  # noqa: E402  (tools/submodules.py: git submodules cloned on first run)
 
 OK, FAILED, USAGE, BUILD_ERR, MISSING, NOTHING = 0, 1, 2, 3, 5, 6
 
@@ -752,6 +753,11 @@ def checks():
     def add(name, ok, fix, required=True):
         c.append({'check': name, 'ok': bool(ok), 'required': required, 'fix': '' if ok else fix})
 
+    if os.path.isfile(os.path.join(ROOT, '.gitmodules')):
+        sub_bad = submodules.ensure(quiet=True) or [f for f, p in (submodules.status() or []) if f != ' ']
+        add('git submodules (' + ', '.join(p for n, p, u in submodules.declared()) + ')', not sub_bad,
+            'git submodule update --init --recursive (./sc4 does it at every start; check the network): '
+            + '; '.join(str(x) for x in sub_bad)[:200])
     add('python environment (venv/, made by uv)', os.path.exists(os.path.join(ROOT, 'venv')), './sc4 setup creates it')
     try:
         import capstone  # noqa: F401
@@ -1218,4 +1224,8 @@ if __name__ == '__main__':
     for d in ('dec', os.path.join('buildroot', 'try'), '.local', 'work'):    # scratch folders a fresh clone lacks
         os.makedirs(d, exist_ok=True)
     sys.stdout.reconfigure(line_buffering=True)     # progress lines in order with child output
+    # git submodules the project declares: cloned on the first run, moved after a `git pull`
+    # (tools/submodules.py; messages go to stderr so --json output stays clean)
+    for _e in submodules.ensure():
+        print('WARNING: ' + _e, file=sys.stderr)
     sys.exit(COMMANDS[sys.argv[1]](sys.argv[2:]))
