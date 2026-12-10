@@ -218,6 +218,13 @@ def register(it):
 
 
 def finalize():
+    t0 = time.time()
+    r = _finalize()
+    log('TIMING finalize %.0f s' % (time.time() - t0))
+    return r
+
+
+def _finalize():
     """Regenerate, upload what changed, build. Returns (identical, output)."""
     run([PY, os.path.join(D, 'tools', 'addstarts.py')])
     shutil.rmtree(os.path.join(EP1, 'scaffold', 'text'), ignore_errors=True)
@@ -394,7 +401,7 @@ def process(batch):
 
 def main():
     args = sys.argv[1:]
-    size = 8
+    size = int(os.environ.get("INTQ_BATCH", "32"))
     specs = []
     while args:
         a = args.pop(0)

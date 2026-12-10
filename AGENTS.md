@@ -21,6 +21,10 @@ them, and do not run the Docker installer yourself.
 
 ## 2. The loop
 
+**Run `git pull` regularly**: at the start of every session and about every hour
+during a long one. Functions get integrated all the time; with a stale checkout
+`./sc4 next` can deal you one that is already done, and your PR for it is wasted.
+
     ./sc4 next --json                      # pick a function; prepares .local/work/<VA>/
     # read .local/work/<VA>/<VA>.txt (the packet), edit .local/work/<VA>/<VA>.cpp
     ./sc4 check .local/work/<VA>/<VA>.cpp --json      # compile + grade, repeat

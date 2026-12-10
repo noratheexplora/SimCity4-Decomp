@@ -29,7 +29,11 @@ if you say yes, build image, scaffold, the build tree) and `./sc4 doctor` tells 
 - **No claiming.** `./sc4 next` picks a random function among the easiest
   of a randomly chosen queue, and skips anything that already has a
   submission in the repository, so two people rarely pick the same one.
-  Pull before you start a session so you see others' submissions.
+  **Run `git pull` regularly**: before every session, and again every hour or
+  so during a long one. The integrator merges pull requests and integrates
+  functions all day; if your checkout is stale, `next` can deal you a function
+  that is already integrated, and the PR that results is wasted work (about a
+  quarter of one recent PR pair was already integrated).
 - **Submissions are separate files.** `./sc4 submit` writes
   `submissions/match/<VA>.cpp` (a verified byte match) or
   `submissions/improved/<VA>.cpp` (a better near miss). Pull requests only add

@@ -1206,3 +1206,51 @@ bool gm1273_Sock_00820590::F_00820590(void *addr, unsigned *s)
 	return true;
 }
 #pragma code_seg()
+
+typedef unsigned int SOCKET_008205E0;
+struct timeval_008205E0 { long tv_sec; long tv_usec; };
+struct fd_set_008205E0 { unsigned fd_count; SOCKET_008205E0 fd_array[64]; };
+extern "C" int __stdcall select(int n, fd_set_008205E0 *r, fd_set_008205E0 *w, fd_set_008205E0 *e, const timeval_008205E0 *t);
+extern "C" int __stdcall WSAGetLastError_008205E0(void);
+extern "C" int __stdcall ioctlsocket_008205E0(SOCKET_008205E0 s, long cmd, unsigned long *arg);
+struct Sock_008205E0 { char p0[8]; SOCKET_008205E0 s; char p0c[0x38]; int code; int native;
+  bool Avail(unsigned long *out, unsigned ms); };
+#pragma code_seg(".text$008205E0")
+bool Sock_008205E0::Avail(unsigned long *out, unsigned ms)
+{
+    if (ms) {
+        timeval_008205E0 tv;
+        timeval_008205E0 *ptv = 0;
+        if (ms != 0xffffffff) {
+            tv.tv_sec = ms / 1000;
+            tv.tv_usec = (ms % 1000) * 1000;
+            ptv = &tv;
+        }
+        fd_set_008205E0 fds;
+        fds.fd_array[0] = s;
+        fds.fd_count = 1;
+        int r = select(1, &fds, 0, 0, ptv);
+        if (r == -1) {
+            int e = WSAGetLastError_008205E0();
+            code = SKT_Conv_0081FED0(e);
+            native = e;
+            return false;
+        }
+        if (r == 0) {
+            *out = 0;
+            return true;
+        }
+    }
+    if (ioctlsocket_008205E0(s, 0x4004667f, out)) {
+        *out = 0;
+        int e = WSAGetLastError_008205E0();
+        code = SKT_Conv_0081FED0(e);
+        native = e;
+        return false;
+    }
+    return true;
+}
+#pragma code_seg()
+// submitted: r1-a; model claude-fable-5-2
+// merge-into: src/game/cRZNetSocket/SKT_0081FED0_M.cpp
+// merge-vas: 008205E0

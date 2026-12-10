@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4UndergroundOccupant/SUB12101000_0065E410_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__copy@PAUVtx16_0065E410@@PAU1@H@_STL@@YAPAUVtx16_0065E410@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?_M_insert_overflow@?$vector@UVtx16_0065E410@@V?$allocator@UVtx16_0065E410@@@_STL@@@_STL@@IAEXPAUVtx16_0065E410@@ABU3@ABU__false_type@2@I_N@Z

@@ -1,0 +1,10 @@
+# COMDATs of src/game/std/SUB12101000_00600170_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_lower_bound@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@J@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@J@_STL@@@3@UG1519Less_00600170@@V?$allocator@U?$pair@$$CBVcRZString@@J@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@J@_STL@@@2@ABVcRZString@@@Z .text$00600170
+K ?_M_lower_bound@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@J@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@J@_STL@@@3@UG1519Less_00600170@@V?$allocator@U?$pair@$$CBVcRZString@@J@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@J@_STL@@@2@ABVcRZString@@@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

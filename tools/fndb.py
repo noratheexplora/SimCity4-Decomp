@@ -174,6 +174,40 @@ MCACHE = os.path.join(D, 'work', 'fndb_measures.pkl')
 MCACHE_VER = 'v2-reloc'
 
 
+RCACHE = os.path.join(D, 'work', 'fndb_readcache.pkl')
+_rcache = {}
+
+
+def _rc_load():
+    import pickle
+    global _rcache
+    try:
+        _rcache = pickle.load(open(RCACHE, 'rb'))
+    except Exception:
+        _rcache = {}
+
+
+def _rc_save():
+    import pickle
+    tmp = RCACHE + '.tmp'
+    pickle.dump(_rcache, open(tmp, 'wb'))
+    os.replace(tmp, RCACHE)
+
+
+def cached(path, kind, fn):
+    """fn(open(path).read()) remembered by (mtime, size). A build opened ~125,000 files
+    (each open costs ~14 ms on this machine, 30 min in all); only changed files are read now."""
+    st = os.stat(path)
+    key = (kind, path)
+    hit = _rcache.get(key)
+    if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
+        return hit[2]
+    with open(path, encoding='utf-8', errors='replace') as f:
+        val = fn(f.read())
+    _rcache[key] = (st.st_mtime_ns, st.st_size, val)
+    return val
+
+
 def scan_results():
     """VA -> [(file, verdict, score, our size, mangled)] from work/fndb_scan.
     The score of a DIFF is var.py's strict distance, computed from the object
@@ -193,7 +227,7 @@ def scan_results():
         if not fn.endswith('.txt') or fn.startswith('list'):
             continue
         src = 'dec/' + fn[:-4]
-        text = open(os.path.join(SCAN, fn), encoding='utf-8', errors='replace').read()
+        text = cached(os.path.join(SCAN, fn), 'scan', lambda t: t)
         if not re.search(r'^== \d+ matched', text, re.M) and os.path.exists(os.path.join(D, src)):
             # (a file that does not compile still is an attempt: list its VAs
             # so nobody redoes them blind — d9 found 14 such in near_miss_*.cpp)
@@ -248,7 +282,8 @@ def notes_by_va():
         if not fn.endswith(('.cpp', '.c')) or fn.startswith('varq_'):
             continue
         try:    # (a worker's temporary file can vanish between listdir and open, 13 Nov)
-            lines = open(os.path.join(dec, fn), encoding='utf-8', errors='replace').readlines()
+            lines = cached(os.path.join(dec, fn), 'nm', lambda t: [l for l in t.splitlines()
+                           if l.lstrip().startswith('//') and ('// NM' in l or 'NEAR MISS' in l.upper() or 'near miss' in l)])
         except FileNotFoundError:
             continue
         for line in lines:
@@ -358,6 +393,7 @@ def kind_of(code, name):
 
 
 def _build():
+    _rc_load()
     old = load()
     secs = load_pe(os.path.join(D, 'work', 'reference.exe'))
     starts, ext, names = extents(secs)
@@ -442,6 +478,7 @@ def _build():
                     r[c] = cur.get(c, '')
         save(rows)
     locked(merge)
+    _rc_save()
     c = collections.Counter(r['status'] for r in rows.values())
     by = collections.defaultdict(int)
     for r in rows.values():

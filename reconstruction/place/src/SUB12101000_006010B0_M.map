@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/SUB12101000_006010B0_M.cpp placed at their original addresses (tools/check.py)
+S ??RCmp60B@@QBE_NABUStr60B@@0@Z .text$006000F0
+S ?insert_unique@?$_Rb_tree@UStr60B@@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Select1st@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@UCmp60B@@V?$allocator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUStr60B@@UV60B@@@2@@Z .text$006010B0
+K ?insert_unique@?$_Rb_tree@UStr60B@@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Select1st@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@UCmp60B@@V?$allocator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUStr60B@@UV60B@@@2@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??F?$_Rb_tree_iterator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@2@@_STL@@QAEAAU01@XZ
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_insert@?$_Rb_tree@UStr60B@@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Select1st@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@UCmp60B@@V?$allocator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUStr60B@@UV60B@@@2@0@Z

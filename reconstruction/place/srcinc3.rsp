@@ -1,3 +1,18 @@
+/INCLUDE:??_C@_0BM@JKBODJML@CrashSequenceMillisecondMax?$AA@
+/INCLUDE:??_C@_0BM@JKFNHGFP@Ordinance?5Description?5?$CD?$CF08x?$AA@
+/INCLUDE:??_C@_0BM@KIBKGHEK@l_water_building_funding_pl?$AA@
+/INCLUDE:??_C@_0BM@KLAHINPE@SetPopupModalDialogsEnabled?$AA@
+/INCLUDE:??_C@_0BM@LGIPKIFA@GetPopupModalDialogsEnabled?$AA@
+/INCLUDE:??_C@_0BM@MBBJLDCL@PlopMode_Education_Existing?$AA@
+/INCLUDE:??_C@_0BM@NFEJLBOL@g_power_production_capacity?$AA@
+/INCLUDE:??_C@_0BM@OKHBFFJO@Add?5New?5Network?5Node?4?4?4?5?$CIN?$CJ?$AA@
+/INCLUDE:??_C@_0BN@BHEGDNBC@Garbage?5at?5end?5of?5expression?$AA@
+/INCLUDE:??_C@_0BN@BMKCAKOH@unknown?5light?5definition?3?5?$CFs?$AA@
+/INCLUDE:??_C@_0BN@DBMDJCJF@glCompressedTexSubImage1DARB?$AA@
+/INCLUDE:??_C@_0BN@EGJPEOJH@g_incinerator_capacity_daily?$AA@
+/INCLUDE:??_C@_0BN@FLIIHKNJ@mission_failure_mayor_rating?$AA@
+/INCLUDE:??_C@_0BN@GAHEEEKF@tutorial_default_decal_color?$AA@
+/INCLUDE:??_C@_0BN@GNCDLFHO@?5?$CFi?5?0?5?$CFi?5?0?5?$CFd?5?0?5?$CFi?5?0?5?$CFi?5?0?5?$CFd?$AA@
 /INCLUDE:??_C@_0BN@GPGMLDLN@Delete?5bitmaps?5when?5finished?$AA@
 /INCLUDE:??_C@_0BN@HBKAIAGB@?$DMBLINK?$DO?$DMFONT?5COLOR?$DN?$CC?$CDf70a0b?$CC?$AA@
 /INCLUDE:??_C@_0BN@HEJINEM@g_rail_congestion_tile_count?$AA@
@@ -581,6 +596,7 @@
 /INCLUDE:??_C@_0O@ELEHBOJN@IGZWinListBox?$AA@
 /INCLUDE:??_C@_0O@ENOGDAEN@GZWinFlatRect?$AA@
 /INCLUDE:??_C@_0O@ENPFPBFP@closedisabled?$AA@
+/INCLUDE:??_C@_0O@FCHMEIDC@ignore_states?$AA@
 /INCLUDE:??_C@_0O@FEHEKMLN@?5?$CIEmergency?$CB?$CJ?$AA@
 /INCLUDE:??_C@_0O@FHGPGCEF@SimCity?54?4cfg?$AA@
 /INCLUDE:??_C@_0O@FIBJHDL@?5?5?5?5?5?5Sint16?5?$AA@
@@ -1214,6 +1230,8 @@
 /INCLUDE:?AsPPVoid@?$cRZAutoRefCount@VcISndObject28@@@@QAEPAPAXXZ
 /INCLUDE:?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z
 /INCLUDE:?Assign@?$tSndValue@_N$0MLKJAIOB@@@UAE_NABVcSndValue@@@Z
+/INCLUDE:?Avg@G_0045E910@@QAEHHHHH@Z
+/INCLUDE:?Avg@G_0045EB10@@QAEHHHHH@Z
 /INCLUDE:?CloneInto@?$tSndValue@H$0MCGEHBC@@@UBEPAVcSndValue@@PAX@Z
 /INCLUDE:?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
 /INCLUDE:?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEPAVcSndValue@@PAX@Z
@@ -1737,9 +1755,3 @@
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@ABU?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@ABU?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@ABU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBHVcRZString@@@_STL@@@2@U?$LIF62@$00@@V?$allocator@U?$pair@$$CBHVcRZString@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHVcRZString@@@_STL@@@2@ABU?$pair@$$CBHVcRZString@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBII@_STL@@@2@ABU?$pair@$$CBII@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIU?$S@$03@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@ABU?$pair@$$CBIU?$S@$03@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@ABU?$pair@$$CBIU?$pair@II@_STL@@@2@@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cGZPersistResourceKeyList/SUB12101000_00668AB0_M.cpp placed at their original addresses (tools/check.py)
+S ??1?$deque@UK_00668AB0@@U?$A_00668AB0@UK_00668AB0@@@@@_STL@@QAE@XZ .text$00668AB0
+K ??1?$deque@UK_00668AB0@@U?$A_00668AB0@UK_00668AB0@@@@@_STL@@QAE@XZ
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_destroy_nodes@?$_Deque_base@UK_00668AB0@@U?$A_00668AB0@UK_00668AB0@@@@@_STL@@IAEXPAPAUK_00668AB0@@0@Z
+R ??$__destroy@U?$_Deque_iterator@UK_00668AB0@@U?$_Nonconst_traits@UK_00668AB0@@@_STL@@@_STL@@UK_00668AB0@@@_STL@@YAXU?$_Deque_iterator@UK_00668AB0@@U?$_Nonconst_traits@UK_00668AB0@@@_STL@@@0@0PAUK_00668AB0@@@Z
