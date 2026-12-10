@@ -26,13 +26,15 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAFE = ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=' + ('NUL' if os.name == 'nt' else '/dev/null'),
         '-c', 'protocol.allow=never', '-c', 'protocol.https.allow=always',
-        '-c', 'core.symlinks=false', '-c', 'submodule.recurse=false']
+        '-c', 'core.symlinks=false', '-c', 'submodule.recurse=false', '-c', 'credential.interactive=never']
 URL_OK = re.compile(r'^https://[A-Za-z0-9._~%-]+(:\d+)?/[A-Za-z0-9._~%/+-]+$')
 
 
 def git(*args, timeout=900):
+    # (never wait for a password: an agent or a script would hang; a private repo just fails with a message)
+    env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
     r = subprocess.run(['git', '--no-pager'] + SAFE + ['-C', ROOT] + list(args), capture_output=True,
-                       text=True, errors='replace', timeout=timeout)
+                       text=True, errors='replace', timeout=timeout, env=env)
     return r.returncode, (r.stdout + r.stderr)
 
 
