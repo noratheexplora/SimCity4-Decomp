@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/SUB12102124_00473320_MU.cpp placed at their original addresses (tools/check.py)
+S ?MessageSend@cSC4MessageServer_00473320@@UAE_NABUcGZMessage@@@Z .text$00473320
+K ?MessageSend@cSC4MessageServer_00473320@@UAE_NABUcGZMessage@@@Z
+S __ehhandler$?MessageSend@cSC4MessageServer_00473320@@UAE_NABUcGZMessage@@@Z .text$00A6EED0
+S .xdata$x~1 .rdata$00B02000

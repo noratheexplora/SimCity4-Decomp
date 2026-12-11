@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4TrafficAutomataManager/SUB12102124_0054DDB0_M.cpp placed at their original addresses (tools/check.py)
+S ?BuildMatrix@TS_0054DDB0@@QAEXPAUcIOcc@@IIMPAM@Z .text$0054DDB0
+K ?BuildMatrix@TS_0054DDB0@@QAEXPAUcIOcc@@IIMPAM@Z
+R __real@00000000

@@ -1,0 +1,6 @@
+# COMDATs of src/game/cGZMiscCommandSystemSupport/SUB12102124_005C82E0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+R ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAEXXZ
+R ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE@XZ
+R ??_7cSC4MsgHandlerBase_005C82E0@@6B@
+R ??_7cSC4MsgHandler005C82E0_005C82E0@@6B@

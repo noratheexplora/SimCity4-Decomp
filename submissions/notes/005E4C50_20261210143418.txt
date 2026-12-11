@@ -1,1 +1,0 @@
-005E4C50	noratheexplora	File-static helper with custom convention (grid pointer arrives in ebx, read before written). Needs its caller in the same file; skipped.
