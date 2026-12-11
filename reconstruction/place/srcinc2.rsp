@@ -1,3 +1,12 @@
+/INCLUDE:??_7cWinBMPViewGVExtra_007B6870@@6BG1280B2_007B6870@@@
+/INCLUDE:??_7cWinC152@@6B@
+/INCLUDE:??_7cWinC71E972F@@6BcWin687C20Primary@@@
+/INCLUDE:??_7cWinC71E972F@@6BcWin687C20Secondary@@@
+/INCLUDE:??_7cWinC71E973C@@6BcWin687C20Primary@@@
+/INCLUDE:??_7cWinC71E973C@@6BcWin687C20Secondary@@@
+/INCLUDE:??_7cWinC71E9740@@6BcWin687C20Primary@@@
+/INCLUDE:??_7cWinC71E9740@@6BcWin687C20Secondary@@@
+/INCLUDE:??_7cWinCA0CB10F@@6BcWin687C20Primary@@@
 /INCLUDE:??_7cWinCA0CB10F@@6BcWin687C20Secondary@@@
 /INCLUDE:??_7cWinG675AD0@@6B@
 /INCLUDE:??_7cWinG79AFF0@@6BcGZWin@@@
@@ -2187,11 +2196,3 @@
 /INCLUDE:??_C@_0BL@LOAOOFCJ@g_groundhighway_tile_count?$AA@
 /INCLUDE:??_C@_0BL@LOKILEBO@g_elevated_rail_tile_count?$AA@
 /INCLUDE:??_C@_0BL@NAADDHIH@?5?5?50x?$CF08x?5?$CF10u?5?$CF?918?418s?5?$CFs?$AA@
-/INCLUDE:??_C@_0BL@NENODDDE@ForwardMotionPitchModifier?$AA@
-/INCLUDE:??_C@_0BL@NPEKKFN@Set?5Slope?5of?5Displayed?5Lot?$AA@
-/INCLUDE:??_C@_0BL@PEFPCGDJ@GL_ARB_texture_compression?$AA@
-/INCLUDE:??_C@_0BM@BCEEJMPE@g_water_production_capacity?$AA@
-/INCLUDE:??_C@_0BM@BLPHKEOD@g_train_freight_depot_count?$AA@
-/INCLUDE:??_C@_0BM@CPLFAMLK@kBackingStoreMaxZoomTerrain?$AA@
-/INCLUDE:??_C@_0BM@DNHBDGED@g_recycling_center_effect_p?$AA@
-/INCLUDE:??_C@_0BM@EKAJLEJK@kRenderModelThresholdScroll?$AA@

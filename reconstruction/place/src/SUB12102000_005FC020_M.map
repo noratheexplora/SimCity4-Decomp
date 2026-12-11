@@ -1,0 +1,4 @@
+# COMDATs of src/game/SCLuaHelp/SUB12102000_005FC020_M.cpp placed at their original addresses (tools/check.py)
+S ?LuaSetText@@YAHPAUlua_State@@@Z .text$005FC020
+K ?LuaSetText@@YAHPAUlua_State@@@Z
+R __real@0000000000000000

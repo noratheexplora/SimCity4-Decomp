@@ -1,0 +1,4 @@
+# COMDATs of src/game/_unsorted/SUB12102000_005F3100_M.cpp placed at their original addresses (tools/check.py)
+S ?UninitFillN@@YAPAUcSC4PoolList@@PAU1@IABU1@@Z .text$005F3100
+K ?UninitFillN@@YAPAUcSC4PoolList@@PAU1@IABU1@@Z
+R ?PoolAlloc@@YAPAXI@Z

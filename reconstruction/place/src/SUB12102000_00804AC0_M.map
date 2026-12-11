@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/SUB12102000_00804AC0_M.cpp placed at their original addresses (tools/check.py)
+S ?CopyBackward@@YAPAUcS3DSharedPtr@@PAU1@00@Z .text$00804AC0
+K ?CopyBackward@@YAPAUcS3DSharedPtr@@PAU1@00@Z

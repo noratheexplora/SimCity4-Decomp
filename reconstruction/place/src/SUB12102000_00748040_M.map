@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSTETerrain/SUB12102000_00748040_M.cpp placed at their original addresses (tools/check.py)
+S ?Merge@Self6@@QAEXPAURect6@@@Z .text$00748040
+K ?Merge@Self6@@QAEXPAURect6@@@Z
+R ?push_back@?$list@UArea6@@V?$allocator@UArea6@@@_STL@@@_STL@@QAEXABUArea6@@@Z

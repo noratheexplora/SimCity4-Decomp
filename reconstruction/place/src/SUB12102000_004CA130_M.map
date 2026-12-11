@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/SUB12102000_004CA130_M.cpp placed at their original addresses (tools/check.py)
+S ?ShowThingText@@YA_NHH_NPAUcISC4Thing@@@Z .text$004CA130
+K ?ShowThingText@@YA_NHH_NPAUcISC4Thing@@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

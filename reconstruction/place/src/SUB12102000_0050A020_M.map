@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4LotConfigHolder/SUB12102000_0050A020_M.cpp placed at their original addresses (tools/check.py)
+S ?SetOccupant@cSC4LotConfigHolder@@QAE_NPAUcISC4Occupant@@@Z .text$0050A020
+K ?SetOccupant@cSC4LotConfigHolder@@QAE_NPAUcISC4Occupant@@@Z

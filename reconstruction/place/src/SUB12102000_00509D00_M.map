@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4LotRecord/SUB12102000_00509D00_M.cpp placed at their original addresses (tools/check.py)
+S ?Write@cSC4LotRecord@@QAE_NPAUcIGZOStream@@@Z .text$00509D00
+K ?Write@cSC4LotRecord@@QAE_NPAUcIGZOStream@@@Z

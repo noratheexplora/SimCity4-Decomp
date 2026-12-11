@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4DisasterInstanceEarthquake/SUB12102000_00576280_MU.cpp placed at their original addresses (tools/check.py)
+S ?ReleaseAll@cSC4ItemOwner_00576280@@QAEXXZ .text$00576280
+K ?ReleaseAll@cSC4ItemOwner_00576280@@QAEXXZ
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

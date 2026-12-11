@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4LotBaseTextureHolder/SUB12102000_0050A0E0_M.cpp placed at their original addresses (tools/check.py)
+S ?SetOccupant@cSC4LotBaseTextureHolder@@QAE_NPAUcISC4Occupant@@@Z .text$0050A0E0
+K ?SetOccupant@cSC4LotBaseTextureHolder@@QAE_NPAUcISC4Occupant@@@Z

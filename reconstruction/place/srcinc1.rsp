@@ -1,3 +1,8 @@
+/INCLUDE:??1?$_List_base@US1@@V?$allocator@US1@@@_STL@@@_STL@@QAE@XZ
+/INCLUDE:??1?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@XZ
+/INCLUDE:??1?$_List_base@UcRZDirectoryEntry@@V?$allocator@UcRZDirectoryEntry@@@_STL@@@_STL@@QAE@XZ
+/INCLUDE:??1?$_List_base@Uf151H0_i@@V?$allocator@Uf151H0_i@@@_STL@@@_STL@@QAE@XZ
+/INCLUDE:??1?$_List_base@UsElem@@V?$allocator@UsElem@@@_STL@@@_STL@@QAE@XZ
 /INCLUDE:??1?$_List_base@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAE@XZ
 /INCLUDE:??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ
 /INCLUDE:??1?$_List_base@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAE@XZ
@@ -159,6 +164,7 @@
 /INCLUDE:??4cElemG@@QAEAAU0@ABU0@@Z
 /INCLUDE:??4cElemH@@QAEAAU0@ABU0@@Z
 /INCLUDE:??4cRZCmdLine@@QAEAAV0@ABV0@@Z
+/INCLUDE:??4cS3DMaterialState@@QAEAAU0@ABU0@@Z
 /INCLUDE:??4cTextRef@@UAEAAVcIGZString@@ABV1@@Z
 /INCLUDE:??4sTexSlotB@nSGLDX7@@QAEAAU01@ABU01@@Z
 /INCLUDE:??8Iterator@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z
@@ -1785,12 +1791,3 @@
 /INCLUDE:??_7cWinB152@@6BcIGZWinB152@@@
 /INCLUDE:??_7cWinBMPViewGVExtra_007B6870@@6BG1280B0_007B6870@@@
 /INCLUDE:??_7cWinBMPViewGVExtra_007B6870@@6BG1280B1_007B6870@@@
-/INCLUDE:??_7cWinBMPViewGVExtra_007B6870@@6BG1280B2_007B6870@@@
-/INCLUDE:??_7cWinC152@@6B@
-/INCLUDE:??_7cWinC71E972F@@6BcWin687C20Primary@@@
-/INCLUDE:??_7cWinC71E972F@@6BcWin687C20Secondary@@@
-/INCLUDE:??_7cWinC71E973C@@6BcWin687C20Primary@@@
-/INCLUDE:??_7cWinC71E973C@@6BcWin687C20Secondary@@@
-/INCLUDE:??_7cWinC71E9740@@6BcWin687C20Primary@@@
-/INCLUDE:??_7cWinC71E9740@@6BcWin687C20Secondary@@@
-/INCLUDE:??_7cWinCA0CB10F@@6BcWin687C20Primary@@@
