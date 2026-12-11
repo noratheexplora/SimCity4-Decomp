@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_0BM@EODGDJK@Unknown?5implementation?5type?$AA@
+/INCLUDE:??_C@_0BM@HEIHHEKF@function?5arguments?5expected?$AA@
+/INCLUDE:??_C@_0BM@IELDOOPF@Slope?5limited?5to?580?5degrees?$AA@
+/INCLUDE:??_C@_0BM@JDAPEDDH@g_power_plant_count_nuclear?$AA@
 /INCLUDE:??_C@_0BM@JKBODJML@CrashSequenceMillisecondMax?$AA@
 /INCLUDE:??_C@_0BM@JKFNHGFP@Ordinance?5Description?5?$CD?$CF08x?$AA@
 /INCLUDE:??_C@_0BM@KIBKGHEK@l_water_building_funding_pl?$AA@
@@ -1754,4 +1758,3 @@
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$00@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@_STL@@@2@ABU?$pair@$$CBHURowEntry@?$cGridF62@$00UCellF62@@UV3F62@@@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@_STL@@@2@ABU?$pair@$$CBHURowEntry@?$cGridF62@$01UCellF62@@UV3F62@@@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@_STL@@@2@ABU?$pair@$$CBHURowEntry@?$cGridF62@$02UCellSF62@@US2F62@@@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@ABU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@2@@Z

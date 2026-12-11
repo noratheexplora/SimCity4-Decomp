@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cGZWinItems/SUB12101531_009D5990_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cIGZItemsI@@6B@ .rdata$00AE3338
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_7cGZWinItems@@6BcIGZItemsI@@@
+R ??_7cGZWinItems@@6BcGZWin@@@
+R ??_GcGZWinItems@@UAEPAXI@Z
+R ?QueryInterface@cGZWinItems@@WNI@AE_NIPAPAX@Z
+R ?AddRef@cGZWinItems@@WNI@AEIXZ
+R ?Release@cGZWinItems@@WNI@AEIXZ
+R ?SetArea@cGZWinItems@@WNI@AEXHHHH@Z

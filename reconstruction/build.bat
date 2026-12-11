@@ -88,8 +88,15 @@ rem 020321Z), /O2; compiled once with that compiler (its paths set only here)
 if not exist %OBJ%\libsrc\icl5.done call :icllibs || goto fail
 rem Placed sections get 1-byte alignment: the original has some at addresses
 rem their compiled alignment does not allow (e.g. STLport COMDATs at odd addresses).
-for %%f in (place\libs\*.map) do (
-  %OUT%\objplace.exe %OBJ%\libsrc\%%~nf.obj %OBJ%\libs\%%~nf.obj %%f -align1 .text$ -align1 .rdata$ -align1 .data$ -align1 .data1$ -align1 .bss$ >nul || goto fail
+rem (tools/sync.py writes place_libs.txt and place_batch.txt, one object per line, for objplace -batch:
+rem 12 processes share the lines. Without them, one objplace run per object as before.)
+if exist place_libs.txt (
+  %OUT%\objplace.exe -batch place_libs.txt 12 >nul || goto fail
+  del place_libs.txt
+) else (
+  for %%f in (place\libs\*.map) do (
+    %OUT%\objplace.exe %OBJ%\libsrc\%%~nf.obj %OBJ%\libs\%%~nf.obj %%f -align1 .text$ -align1 .rdata$ -align1 .data$ -align1 .data1$ -align1 .bss$ >nul || goto fail
+  )
 )
 
 rem decompiled sources, compiled with the flags recovered for the game code
@@ -123,6 +130,11 @@ rem in every object, with or without a map
 rem game-code objects (src\game, src\eh) also bind names the original has a
 rem separate game-code copy of to that copy (place\gamecopies.txt)
 rem (tools/sync.py lists the sources whose placed object is missing; without the lists, test every one)
+if not exist place_batch.txt goto onebyone
+%OUT%\objplace.exe -batch place_batch.txt 12 >nul || goto fail
+del place_batch.txt place_todo_gc.txt place_todo_other.txt 2>nul
+goto placed
+:onebyone
 if exist place_todo_gc.txt goto placelists
 type nul > place_todo_gc.txt
 type nul > place_todo_other.txt

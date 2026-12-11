@@ -14,9 +14,9 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 1,977.3 KB of 4,371.6 KB | **45.23%** | 16,272 of 19,823 |
 | Game code near or better | 2,812.0 KB | 64.32% | 17,672 |
-| Whole executable integrated | 3,232.0 KB of 6,450.0 KB | 50.11% | 29,829 of 35,645 |
+| Whole executable integrated | 3,238.9 KB of 6,450.0 KB | 50.22% | 29,855 of 35,645 |
 
-"Integrated" counts functions merged into the source tree plus 22.6 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 22.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ### By region and status
 
@@ -25,7 +25,7 @@ toolchain, and the progress data that the numbers below come from.
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x870000) | 19,823 | 4,371.6 | 45.23% | 64.32% | 16.4 | 834.8 | 1,157.0 | 364.9 | 37.7 | 0.0 |
-| Framework (0x870000-0x9E0000) | 12,085 | 1,452.1 | 63.19% | 72.25% | 4.7 | 131.5 | 162.3 | 237.1 | 1.1 | 2.6 |
+| Framework (0x870000-0x9E0000) | 12,085 | 1,452.1 | 63.66% | 72.50% | 4.7 | 128.3 | 160.3 | 235.4 | 1.1 | 2.6 |
 | Libraries and runtime (elsewhere) | 3,737 | 626.2 | 53.84% | 54.81% | 1.5 | 6.1 | 2.4 | 260.5 | 20.2 | 0.0 |
 
 ### Game code over time
@@ -83,7 +83,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4MySim` | 64 | 27.3 | 43.17% | 15.5 | 2.9 | 12.6 | 0.0 |
 | `cSC4ZoneDeveloper` | 23 | 20.9 | 27.23% | 15.2 | 3.5 | 11.7 | 0.0 |
 | `cSC4ConstructionOccupant` | 32 | 22.0 | 32.73% | 14.8 | 5.8 | 6.4 | 2.6 |
-| `cGZWinGrid` | 77 | 23.1 | 35.97% | 14.8 | 3.9 | 4.2 | 6.6 |
+| `cGZWinGrid` | 77 | 23.1 | 36.81% | 14.6 | 3.7 | 4.2 | 6.6 |
 | `(anonymous_namespace)` | 55 | 21.4 | 33.00% | 14.3 | 4.6 | 9.8 | 0.0 |
 | `cSC4PollutionSimulator` | 90 | 22.9 | 38.12% | 14.2 | 3.5 | 9.0 | 1.7 |
 | `cHTMLDocument` | 71 | 25.7 | 45.03% | 14.1 | 12.9 | 1.0 | 0.3 |

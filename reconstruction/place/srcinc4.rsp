@@ -1,3 +1,4 @@
+/INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@ABU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBHVcRZString@@@_STL@@@2@U?$LIF62@$00@@V?$allocator@U?$pair@$$CBHVcRZString@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHVcRZString@@@_STL@@@2@ABU?$pair@$$CBHVcRZString@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
@@ -508,4 +509,3 @@
 /INCLUDE:?clear@?$_Rb_tree@VcRZString@@V1@U?$_Identity@VcRZString@@@_STL@@U?$LR@$04@@V?$allocator@VcRZString@@@3@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$deque@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@QAEXXZ

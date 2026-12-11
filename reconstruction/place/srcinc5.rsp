@@ -1,3 +1,4 @@
+/INCLUDE:?clear@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBKUA_32E0@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUA_32E0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUA_32E0@@@_STL@@@2@@_STL@@QAEXXZ
@@ -593,8 +594,3 @@
 /INCLUDE:?m004F8DA0@?$gthkD8@$0A@@@W7AEXXZ
 /INCLUDE:?m004F8DA0@?$gthkDC@$0A@@@WM@AEXXZ
 /INCLUDE:?m004FA740@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m004FA740@?$gthkD8@$0A@@@W7AEXXZ
-/INCLUDE:?m004FA740@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m004FA770@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m004FA790@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m004FA7A0@?$gthkD20@$0A@@@WCA@AEXXZ

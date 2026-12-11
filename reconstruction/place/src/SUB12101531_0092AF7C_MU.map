@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cGZCommandServer/SUB12101531_0092AF7C_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7IfD5_0092AF7C@@6B@ .rdata$00AD1660
+S ??_7cSparseSvcD5_0092AF7C@@6BSvcBD5_0092AF7C@@@ .rdata$00AD1754
+S ??_7cSparseSvcD5_0092AF7C@@6BSvcAD5_0092AF7C@@@ .rdata$00AD176C
+S ??_7cSparseSvcD5_0092AF7C@@6B@ .rdata$00AD17A0

@@ -217,6 +217,35 @@ def write_place_todo():
     for name, lst in (('place_todo_gc.txt', gc), ('place_todo_other.txt', other)):
         with open(os.path.join(DEST, name), 'w', newline='\r\n') as w:
             w.write(''.join(x + '\n' for x in lst))
+    write_place_batches(gc, other)
+
+
+def write_place_batches(gc, other):
+    """The same work as argument lines for `objplace -batch` (TAB separated, one object per line):
+    one process per object took 13 minutes for a full placement, a batch takes seconds.
+    place_batch.txt: the decompiled sources above; place_libs.txt: the library objects, which are
+    placed on every build."""
+    drops = ['-drops', 'place\\drops.txt', '-hhdrops', 'place\\hhdrops.txt', '-noicf']
+    maps = set(f.lower() for f in os.listdir(os.path.join(EP1, 'place', 'src')))
+    lines = []
+    for lst, extra in ((gc, ['-rename', 'place\\gamecopies_rename.txt']), (other, [])):
+        for src in lst:
+            stem = os.path.splitext(os.path.basename(src.replace('\\', '/')))[0]
+            args = ['out\\ReleaseSRT\\obj\\srcraw\\%s.obj' % stem, 'out\\ReleaseSRT\\obj\\src\\%s.obj' % stem]
+            if (stem + '.map').lower() in maps:
+                args.append('place\\src\\%s.map' % stem)
+            lines.append('\t'.join(args + drops + extra))
+    libs = []
+    align = [x for sec in ('.text$', '.rdata$', '.data$', '.data1$', '.bss$') for x in ('-align1', sec)]
+    for f in sorted(os.listdir(os.path.join(EP1, 'place', 'libs'))):
+        if f.lower().endswith('.map'):
+            stem = f[:-4]
+            libs.append('\t'.join(['out\\ReleaseSRT\\obj\\libsrc\\%s.obj' % stem,
+                                   'out\\ReleaseSRT\\obj\\libs\\%s.obj' % stem,
+                                   'place\\libs\\%s' % f] + align))
+    for name, lst in (('place_batch.txt', lines), ('place_libs.txt', libs)):
+        with open(os.path.join(DEST, name), 'w', newline='\r\n') as w:
+            w.write(''.join(x + '\n' for x in lst))
 
 
 if __name__ == '__main__':

@@ -30,6 +30,12 @@
  *                  definition (a placed library's) is used instead.
  *   -align1 prefix: sections whose (new) name starts with prefix get 1-byte
  *                   alignment.
+ *
+ * usage: objplace -batch list.txt jobs
+ *   list.txt: one object per line, the arguments above separated by TABs.
+ *   The -drops/-hhdrops lists are read once per process, and "jobs" processes
+ *   share the lines (line n goes to process n % jobs). Starting objplace once
+ *   per object took 13 minutes of a build for 12,900 objects.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -297,8 +303,30 @@ static void load_list(FILE *f, char ***list, int *n)
 	qsort(*list, *n, sizeof(char *), cmp_str);
 }
 
-int main(int argc, char **argv)
+/* a -drops / -hhdrops list, kept for the next object of a batch */
+static void cached_list(const char *path, char **cpath, char ***clist, int *cn, char ***list, int *n)
 {
+	FILE *f;
+	if (!*cpath || strcmp(*cpath, path) != 0) {
+		f = fopen(path, "r");
+		if (!f) {
+			fprintf(stderr, "objplace: cannot open %s\n", path);
+			exit(1);
+		}
+		*clist = 0;
+		*cn = 0;
+		load_list(f, clist, cn);
+		fclose(f);
+		*cpath = strdup(path);
+	}
+	*list = *clist;
+	*n = *cn;
+}
+
+static int place(int argc, char **argv)
+{
+	static char *drops_path, *hh_path, **drops_cache, **hh_cache;
+	static int drops_n, hh_n;
 	FILE *f;
 	IMAGE_FILE_HEADER *fh;
 	IMAGE_SECTION_HEADER *secs;
@@ -306,6 +334,22 @@ int main(int argc, char **argv)
 	const char *prefixes[16];
 	int nprefix = 0, i, num, renamed = 0, aligned = 0, removed = 0;
 	DWORD strtab, old_len;
+
+	/* per object state (a batch places many in one process) */
+	free(g_newstr);
+	g_newstr = 0;
+	g_newstr_len = 0;
+	g_nkeep = 0;
+	g_noicf = 0;
+	while (g_nrenames) {
+		g_nrenames--;
+		free(g_renames[g_nrenames][0]);
+		free(g_renames[g_nrenames][1]);
+	}
+	g_drops = 0;
+	g_ndrops = 0;
+	g_hh = 0;
+	g_nhh = 0;
 
 	if (argc < 3) {
 		fprintf(stderr, "usage: objplace in.obj out.obj [map.txt] [-align1 prefix ...] [-drops names.txt]\n");
@@ -351,23 +395,11 @@ int main(int argc, char **argv)
 			continue;
 		}
 		if (strcmp(argv[i], "-hhdrops") == 0 && i + 1 < argc) {
-			f = fopen(argv[++i], "r");
-			if (!f) {
-				fprintf(stderr, "objplace: cannot open %s\n", argv[i]);
-				return 1;
-			}
-			load_list(f, &g_hh, &g_nhh);
-			fclose(f);
+			cached_list(argv[++i], &hh_path, &hh_cache, &hh_n, &g_hh, &g_nhh);
 			continue;
 		}
 		if (strcmp(argv[i], "-drops") == 0 && i + 1 < argc) {
-			f = fopen(argv[++i], "r");
-			if (!f) {
-				fprintf(stderr, "objplace: cannot open %s\n", argv[i]);
-				return 1;
-			}
-			load_list(f, &g_drops, &g_ndrops);
-			fclose(f);
+			cached_list(argv[++i], &drops_path, &drops_cache, &drops_n, &g_drops, &g_ndrops);
 			continue;
 		}
 		f = fopen(argv[i], "r");
@@ -640,8 +672,87 @@ int main(int argc, char **argv)
 	fwrite(g_obj, 1, g_size, f);
 	if (g_newstr_len)
 		fwrite(g_newstr, 1, g_newstr_len, f);
-	fclose(f);
+	if (ferror(f) || fclose(f)) {
+		fprintf(stderr, "objplace: cannot write %s\n", argv[2]);
+		return 1;
+	}
+	free(g_obj);
+	g_obj = 0;
 	printf("objplace: %s: %d renamed, %d removed, %d set to 1-byte alignment\n",
 	       argv[1], renamed, removed, aligned);
 	return 0;
+}
+
+/* process the lines of list whose number is part modulo parts; stops at the first failure */
+static int batch_part(const char *list, int part, int parts)
+{
+	static char line[8192];
+	char *argv[64];
+	int n = 0;
+	FILE *f = fopen(list, "r");
+	if (!f) {
+		fprintf(stderr, "objplace: cannot open %s\n", list);
+		return 1;
+	}
+	while (fgets(line, sizeof(line), f)) {
+		int argc = 1;
+		char *tok;
+		if (n++ % parts != part)
+			continue;
+		argv[0] = "objplace";
+		for (tok = strtok(line, "\t\r\n"); tok && argc < 64; tok = strtok(0, "\t\r\n"))
+			argv[argc++] = tok;
+		if (argc > 1 && place(argc, argv)) {
+			fclose(f);
+			return 1;
+		}
+	}
+	fclose(f);
+	return 0;
+}
+
+/* start "jobs" copies of this program, one per share of the list, and wait for all of them */
+static int batch(const char *list, int jobs)
+{
+	char self[MAX_PATH], cmd[2 * MAX_PATH + 64];
+	HANDLE h[MAXIMUM_WAIT_OBJECTS];
+	int i, started = 0, failed = 0;
+	if (jobs < 2)
+		return batch_part(list, 0, 1);
+	if (jobs > 32)
+		jobs = 32;
+	GetModuleFileNameA(0, self, sizeof(self));
+	for (i = 0; i < jobs; i++) {
+		STARTUPINFOA si;
+		PROCESS_INFORMATION pi;
+		memset(&si, 0, sizeof(si));
+		si.cb = sizeof(si);
+		_snprintf(cmd, sizeof(cmd) - 1, "\"%s\" -batchpart \"%s\" %d %d", self, list, i, jobs);
+		cmd[sizeof(cmd) - 1] = 0;
+		if (!CreateProcessA(self, cmd, 0, 0, TRUE, 0, 0, 0, &si, &pi)) {
+			fprintf(stderr, "objplace: cannot start part %d\n", i);
+			failed = 1;
+			break;
+		}
+		CloseHandle(pi.hThread);
+		h[started++] = pi.hProcess;
+	}
+	if (started)
+		WaitForMultipleObjects(started, h, TRUE, INFINITE);
+	for (i = 0; i < started; i++) {
+		DWORD rc = 1;
+		if (!GetExitCodeProcess(h[i], &rc) || rc)
+			failed = 1;
+		CloseHandle(h[i]);
+	}
+	return failed;
+}
+
+int main(int argc, char **argv)
+{
+	if (argc == 4 && strcmp(argv[1], "-batch") == 0)
+		return batch(argv[2], atoi(argv[3]));
+	if (argc == 5 && strcmp(argv[1], "-batchpart") == 0)
+		return batch_part(argv[2], atoi(argv[3]), atoi(argv[4]));
+	return place(argc, argv);
 }
