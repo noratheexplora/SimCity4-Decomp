@@ -14,7 +14,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 1,977.3 KB of 4,371.6 KB | **45.23%** | 16,272 of 19,823 |
 | Game code near or better | 2,812.0 KB | 64.32% | 17,672 |
-| Whole executable integrated | 3,238.9 KB of 6,450.0 KB | 50.22% | 29,855 of 35,645 |
+| Whole executable integrated | 3,246.4 KB of 6,450.0 KB | 50.33% | 29,881 of 35,645 |
 
 "Integrated" counts functions merged into the source tree plus 22.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -25,7 +25,7 @@ toolchain, and the progress data that the numbers below come from.
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x870000) | 19,823 | 4,371.6 | 45.23% | 64.32% | 16.4 | 834.8 | 1,157.0 | 364.9 | 37.7 | 0.0 |
-| Framework (0x870000-0x9E0000) | 12,085 | 1,452.1 | 63.66% | 72.50% | 4.7 | 128.3 | 160.3 | 235.4 | 1.1 | 2.6 |
+| Framework (0x870000-0x9E0000) | 12,085 | 1,452.1 | 64.19% | 73.35% | 4.7 | 133.0 | 161.7 | 221.6 | 1.1 | 2.6 |
 | Libraries and runtime (elsewhere) | 3,737 | 626.2 | 53.84% | 54.81% | 1.5 | 6.1 | 2.4 | 260.5 | 20.2 | 0.0 |
 
 ### Game code over time
@@ -60,7 +60,7 @@ Cells are functions / KB.
 
 ### Top classes by remaining bytes
 
-Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 48.15% of all function bytes, so this is a partial view.
+Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 48.14% of all function bytes, so this is a partial view.
 
 | Class | Functions | KB | Integrated | Remaining KB | Near KB | Draft KB | Rough or not started KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -69,7 +69,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4TrafficSimulator` | 48 | 50.6 | 11.01% | 45.0 | 19.2 | 24.3 | 1.5 |
 | `cSC4NetworkTool` | 94 | 55.0 | 22.47% | 42.7 | 8.4 | 25.6 | 8.7 |
 | `cSC4View3DWin` | 154 | 59.0 | 39.65% | 35.6 | 33.5 | 0.7 | 1.5 |
-| `cSC4WinLotConfigurationEditor` | 84 | 44.6 | 39.41% | 27.0 | 9.9 | 16.9 | 0.2 |
+| `cSC4WinLotConfigurationEditor` | 84 | 44.6 | 39.91% | 26.8 | 9.9 | 16.9 | 0.0 |
 | `cSC4App` | 49 | 34.2 | 23.65% | 26.1 | 12.1 | 10.1 | 3.9 |
 | `cSTETerrain` | 88 | 34.8 | 32.19% | 23.6 | 8.9 | 13.6 | 1.1 |
 | `cSC4Helicopter` | 35 | 27.8 | 21.23% | 21.9 | 5.8 | 16.1 | 0.0 |
@@ -83,10 +83,10 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4MySim` | 64 | 27.3 | 43.17% | 15.5 | 2.9 | 12.6 | 0.0 |
 | `cSC4ZoneDeveloper` | 23 | 20.9 | 27.23% | 15.2 | 3.5 | 11.7 | 0.0 |
 | `cSC4ConstructionOccupant` | 32 | 22.0 | 32.73% | 14.8 | 5.8 | 6.4 | 2.6 |
-| `cGZWinGrid` | 77 | 23.1 | 36.81% | 14.6 | 3.7 | 4.2 | 6.6 |
 | `(anonymous_namespace)` | 55 | 21.4 | 33.00% | 14.3 | 4.6 | 9.8 | 0.0 |
 | `cSC4PollutionSimulator` | 90 | 22.9 | 38.12% | 14.2 | 3.5 | 9.0 | 1.7 |
-| `cHTMLDocument` | 71 | 25.7 | 45.03% | 14.1 | 12.9 | 1.0 | 0.3 |
+| `cGZWinGrid` | 77 | 23.1 | 38.62% | 14.2 | 4.4 | 4.2 | 5.6 |
+| `cHTMLDocument` | 71 | 25.7 | 45.03% | 14.1 | 12.9 | 1.3 | 0.0 |
 | `cSC4PathInfo` | 45 | 17.4 | 18.80% | 14.1 | 1.6 | 10.2 | 2.2 |
 | `cSC4PlumbingSimulator` | 34 | 18.2 | 23.60% | 13.9 | 4.6 | 9.2 | 0.0 |
 
