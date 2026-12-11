@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/SUB12110016_00836FD0_M.cpp placed at their original addresses (tools/check.py)
+S ?BlitScale8888To565b_00836FD0@@YAXPAIHUSurf_00836FD0@@1UPar_00836FD0@@@Z .text$00836FD0
+K ?BlitScale8888To565b_00836FD0@@YAXPAIHUSurf_00836FD0@@1UPar_00836FD0@@@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/eh/_unsorted/SUB12110211_009EDF30_M.cpp placed at their original addresses (tools/check.py)
+S ??1X_009EDF30@@UAE@XZ .text$009EDF30
+K ??1X_009EDF30@@UAE@XZ
+S ??_GX_009EDF30@@UAEPAXI@Z .text$009EE070
+S __ehhandler$??1X_009EDF30@@UAE@XZ .text$00A6FED0
+S ??_7X_009EDF30@@6B@ .rdata$00AE5CA8
+S .xdata$x~1 .rdata$00B0464C
