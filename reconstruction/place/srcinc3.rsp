@@ -222,6 +222,8 @@
 /INCLUDE:??_C@_0DK@EINPFIAJ@Missing?5Debug?5Name?5Exemplar?5Res?5@
 /INCLUDE:??_C@_0DK@EPILAAFC@Exception?5address?3?50x?$CF08x?4?5Secti@
 /INCLUDE:??_C@_0DL@MDEGHLG@Attempt?5to?5set?5target?5to?5object?5@
+/INCLUDE:??_C@_0DL@NJJBDMIJ@EAGL64?5metal?5bin?5attachment?5for?5@
+/INCLUDE:??_C@_0DM@OFGODNHE@EAGL240?5metal?5bin?5attachment?5for@
 /INCLUDE:??_C@_0DM@PAOLJNNN@?8buildingGUID?8?5was?5not?5specified@
 /INCLUDE:??_C@_0DN@CGGPKIAI@Too?5many?5instructions?5executed?5w@
 /INCLUDE:??_C@_0DN@NGKGDHNA@Need?5at?5least?5?9name?5or?5?9group?5fo@
@@ -1355,6 +1357,7 @@
 /INCLUDE:?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
 /INCLUDE:?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEPAVcSndValue@@PAX@Z
 /INCLUDE:?CloneInto@?$tSndValue@_N$0MLKJAIOB@@@UBEPAVcSndValue@@PAX@Z
+/INCLUDE:?Command@cMpegBase@@QAEHHHH@Z
 /INCLUDE:?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
 /INCLUDE:?CopyBackward@@YAPAUcS3DSharedPtr@@PAU1@00@Z
 /INCLUDE:?CopyD_004650C0@@YAPANPAN00@Z
@@ -1441,6 +1444,7 @@
 /INCLUDE:?GetType@?$tSndValue@_N$0MLKJAIOB@@@UBEIXZ
 /INCLUDE:?GetValue@cGZWinScrollbar@@WEM@AEHXZ
 /INCLUDE:?GetWinPie@cPieWinBar@@UAEPAVcIGZWinPie@@XZ
+/INCLUDE:?Init@C_005D2410@@QAE_NPAUSrc_005D2410@@I_N@Z
 /INCLUDE:?Init@cDib@@UAE_NXZ
 /INCLUDE:?Init@cDirFiles@@W3AE_NIPBVcIGZString@@_N@Z
 /INCLUDE:?Init@cDirFiles@@W3AE_NXZ
@@ -1475,6 +1479,7 @@
 /INCLUDE:?NormalizeWeights@@YGXPAUObj@@@Z
 /INCLUDE:?OnTick@cGZMessageServer2@@W3AE_NI@Z
 /INCLUDE:?OnTick@cGZMessageServer@@WBM@AE_NI@Z
+/INCLUDE:?Open@cAudio@@QAE_NPAUcIGZUnknown@@@Z
 /INCLUDE:?OrBitRect@@YAXPAIPBIHPBUcBitRect@@@Z
 /INCLUDE:?Overlaps@cSC4CellTracker@@QAE_NPAUcISC4Occupant@@@Z
 /INCLUDE:?QueryInterface@cABA06EF4Impl@@W3AE_NIPAPAX@Z
@@ -1830,6 +1835,7 @@
 /INCLUDE:?SetFieldVoid@f104FileRd@@W3AE_NPBXI@Z
 /INCLUDE:?SetFieldVoid@f104FileRd@@W7AE_NPBXI@Z
 /INCLUDE:?SetFillColorNative@cGZWinB@@W3AEXI@Z
+/INCLUDE:?SetFormat@cMpegBase@@QAEXABUFmt@@@Z
 /INCLUDE:?SetID@cGZWinBtn@@W3AEXI@Z
 /INCLUDE:?SetMouseScroll@cSC4WinRegionScroll_007AC620@@QAEXHH@Z
 /INCLUDE:?SetOccupant@cSC4LotBaseTextureHolder@@QAE_NPAUcISC4Occupant@@@Z
@@ -1876,9 +1882,3 @@
 /INCLUDE:?V165@cPieWinBar@@WCCM@AEMH@Z
 /INCLUDE:?V165@cPieWinD4@@WCCM@AEMH@Z
 /INCLUDE:?V172@cPieWinB2@@WCCM@AEXPAUcRZRect@@@Z
-/INCLUDE:?V174@cPieWinB2@@WCCM@AEXHPAM@Z
-/INCLUDE:?V175@cPieWinB2@@WCCM@AEXHPAM@Z
-/INCLUDE:?V3@cDevState@nSGLDX7@@UAEII@Z
-/INCLUDE:?Write@cSC4City@@W3AE_NAAVcIGZOStream@@@Z
-/INCLUDE:?Write@cSC4LotRecord@@QAE_NPAUcIGZOStream@@@Z
-/INCLUDE:?_M_advance@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXH@Z

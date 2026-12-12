@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/SUB12110930_00A79890_M.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7F9E0
+L _$E2
+S ?g_00A79890@@3UG_00A79890@@A .bss$00BACFF8
+R ??_C@_00CNPNBAHC@?$AA@

@@ -629,6 +629,30 @@ static int place(int argc, char **argv)
 			}
 	}
 
+	/* 11 Dec: an Intel C++ 6.0 object's .drectve carries -?comment:"Intel(R) C++ ... <path> : <flags>",
+	   which link 7.10 writes into the PE header after the section table (NUL-terminated). Every such
+	   source adds ~215 bytes there; once the string table passes the page (0x1000 - 0x318), the link
+	   rounds SizeOfHeaders up by a page and the whole image shifts (BaseOfCode 0x7000 -> 0x8000).
+	   pefix zeroes this block anyway, so blank the token (same size, other directives kept). */
+	if (g_ndrops) {
+		for (i = 0; i < (int)fh->NumberOfSections; i++) {
+			if (memcmp(secs[i].Name, ".drectve", 8) == 0 && secs[i].PointerToRawData) {
+				char *d = (char *)(g_obj + secs[i].PointerToRawData);
+				DWORD n = secs[i].SizeOfRawData, k, e;
+				for (k = 0; k + 11 < n; k++) {
+					if (memcmp(d + k, "-?comment:\"", 11) == 0) {
+						for (e = k + 11; e < n && d[e] != '"'; e++)
+							;
+						if (e < n)
+							e++;
+						memset(d + k, ' ', e - k);
+						break;
+					}
+				}
+			}
+		}
+	}
+
 	/* only now: an ordinary section of that .text$ name earlier would make the
 	   other COMDATs placed at the same address look like hitchhikers */
 	for (i = 0; i < g_nkeep; i++)

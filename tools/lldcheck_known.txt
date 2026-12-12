@@ -1,0 +1,24 @@
+# lld pre-check (tools/lldcheck.py): input fix-ups seen and accepted. A fix-up not listed
+# here is still applied but reported as NEW; `python tools/lldcheck.py --accept` rewrites this file.
+#   fold <object> <section>   identical same-named COMDATs in one object (MSVC ICF folds them)
+#   common <name>             unreferenced COMMON symbol (link /OPT:REF drops it)
+#   fabs <object>             absolute code symbols outside syms.obj (made VAs)
+fold libs\locale_impl.obj .rdata$00B03804
+fold libs\locale_impl.obj .text$00A6F320
+fold libs\m301_fputc.obj .rdata$00AE6850
+fold libs\m301_fputc.obj .text$009F679F
+fold libs\m308_fgetc.obj .rdata$00AE64A0
+fold libs\m308_fgetc.obj .text$009F276E
+common _BYTE
+common _DAT_00000004_1
+common _FARPROC
+common _HINSTANCE
+common _HMENU
+common _LONG
+common _LPCSTR
+common _LPDWORD
+common _NAN
+common ___except_handler3
+common _param_1
+common _u_int
+common _uint7

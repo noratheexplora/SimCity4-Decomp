@@ -1,3 +1,8 @@
+/INCLUDE:?clear@?$_List_base@UDelayedAddOrRemove@cGZMessageServer2@@V?$allocator@UDelayedAddOrRemove@cGZMessageServer2@@@_STL@@@_STL@@QAEXXZ
+/INCLUDE:?clear@?$_List_base@UE265_004DE9D0@@V?$allocator@UE265_004DE9D0@@@_STL@@@_STL@@QAEXXZ
+/INCLUDE:?clear@?$_List_base@UE265_007EDE50@@V?$allocator@UE265_007EDE50@@@_STL@@@_STL@@QAEXXZ
+/INCLUDE:?clear@?$_List_base@UE_0071E030@@V?$allocator@UE_0071E030@@@_STL@@@_STL@@QAEXXZ
+/INCLUDE:?clear@?$_List_base@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_List_base@URetainedRecordData@@V?$allocator@URetainedRecordData@@@_STL@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_List_base@UcRZDirectoryEntry@@V?$allocator@UcRZDirectoryEntry@@@_STL@@@_STL@@QAEXXZ
@@ -61,6 +66,7 @@
 /INCLUDE:?clear@?$_Rb_tree@VcRZString@@V1@U?$_Identity@VcRZString@@@_STL@@U?$LR@$02@@V?$allocator@VcRZString@@@3@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_Rb_tree@VcRZString@@V1@U?$_Identity@VcRZString@@@_STL@@U?$LR@$04@@V?$allocator@VcRZString@@@3@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$deque@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+/INCLUDE:?clear@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$hashtable@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ
@@ -388,16 +394,3 @@
 /INCLUDE:?m0042E310@?$gthkD4@$0A@@@W3AEXXZ
 /INCLUDE:?m0042E310@?$gthkD8@$0A@@@W7AEXXZ
 /INCLUDE:?m0042E410@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0042E410@?$gthkD8@$0A@@@W7AEXXZ
-/INCLUDE:?m0042F7E0@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0042F7E0@?$gthkDC0@$0A@@@WMA@AEXXZ
-/INCLUDE:?m0042F7E0@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m0042F840@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0042F840@?$gthkDC0@$0A@@@WMA@AEXXZ
-/INCLUDE:?m0042F840@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m0042F850@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0042F850@?$gthkDC0@$0A@@@WMA@AEXXZ
-/INCLUDE:?m0042F850@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m0042FAF0@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00430250@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00430250@?$gthkD8@$0A@@@W7AEXXZ

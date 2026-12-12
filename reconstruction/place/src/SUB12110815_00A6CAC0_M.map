@@ -1,0 +1,11 @@
+# COMDATs of src/game/std/SUB12110815_00A6CAC0_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_advance@?$_Deque_iterator_base@UT20_A6CD60@@@_STL@@QAEXH@Z .text$00A6CAC0
+K ?_M_advance@?$_Deque_iterator_base@UT20_A6CD60@@@_STL@@QAEXH@Z
+S ?_M_push_back_aux_v@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@IAEXABUT20_A6CD60@@@Z .text$00A6CD60
+K ?_M_push_back_aux_v@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@IAEXABUT20_A6CD60@@@Z
+S ?clear@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@QAEXXZ .text$00A6CE10
+K ?clear@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@QAEXXZ
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@UE24_A6CD60@@V?$allocator@UE24_A6CD60@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?_M_reallocate_map@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@IAEXI_N@Z

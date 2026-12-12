@@ -36,6 +36,7 @@ EP1 = layout.RECON
 # the build tree: the only folder mounted in the container (buildroot/ at the repository root)
 DEST = layout.BUILD_EP1
 MANIFEST = os.path.join(D, 'work', 'root_manifest.json')
+STATCACHE = os.path.join(D, 'work', 'root_statcache.json')   # rel -> [size, mtime_ns, sha1] (main)
 OBJ = os.path.join('out', 'ReleaseSRT', 'obj')
 
 # what the project consists of (relative to reconstruction/)
@@ -129,7 +130,25 @@ def main():
     if not full and os.path.exists(MANIFEST):
         old = json.load(open(MANIFEST))
     files = local_files()
-    new = {rel: sha(p) for rel, p in files.items()}
+    # (11 Dec) hashing all ~27,000 files read ~180 MB and took ~12 s of every sync: a file whose size
+    # and modification time are those recorded with its hash in STATCACHE keeps that hash (--full and
+    # SYNC_NOSTAT=1 hash everything)
+    cache = {}
+    if not full and os.environ.get('SYNC_NOSTAT') != '1' and os.path.exists(STATCACHE):
+        try:
+            cache = json.load(open(STATCACHE))
+        except ValueError:
+            cache = {}
+    newcache = {}
+    new = {}
+    for rel, p in files.items():
+        st = os.stat(p)
+        c = cache.get(rel)
+        if c and c[0] == st.st_size and c[1] == st.st_mtime_ns:
+            new[rel] = c[2]
+        else:
+            new[rel] = sha(p)
+        newcache[rel] = [st.st_size, st.st_mtime_ns, new[rel]]
     changed = sorted(rel for rel in new if old.get(rel) != new[rel])
     removed = sorted(set(rel for rel in old if rel not in new) | set(stray_sources(files)))
 
@@ -177,8 +196,10 @@ def main():
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(files[rel], dst)
     json.dump(new, open(MANIFEST, 'w'), indent=0, sort_keys=True)
+    json.dump(newcache, open(STATCACHE, 'w'), separators=(',', ':'))
     save_prev()
     write_place_todo()
+    write_compile_todo()
 
 
 def stray_sources(files):
@@ -218,6 +239,36 @@ def write_place_todo():
         with open(os.path.join(DEST, name), 'w', newline='\r\n') as w:
             w.write(''.join(x + '\n' for x in lst))
     write_place_batches(gc, other)
+
+
+# (11 Dec) compile lists for build.bat: each set's sources go to its todo file, with the
+# extensions build.bat's `for /r` loops took (game, icl, vc6: .cpp and .c; the others .cpp only)
+COMPILE_TODO = {'game': ('o2.rsp', ('.cpp', '.c')), 'o1': ('o1.rsp', ('.cpp',)), 'eh': ('eh.rsp', ('.cpp',)),
+                'o1eh': ('o1eh.rsp', ('.cpp',)), 'od': ('od.rsp', ('.cpp',)),
+                'icl': ('icl.lst', ('.c', '.cpp')), 'vc6': ('vc6.lst', ('.c', '.cpp'))}
+
+
+def write_compile_todo():
+    """Sources of the build tree whose compiled object (obj/srcraw/X.obj) is missing, for build.bat:
+    place_srctodo.txt, lines "<todo file> <path relative to Ep1>" (build.bat appends %~f of the path to
+    obj\\todo_<todo file>, testing the object again). Its `for /r` loops testing every one of the ~13,000
+    sources with `if not exist` on the mounted tree took ~10 s of every build. Named place_* so that
+    lldcheck --prep (which drops `del place_` lines) leaves it to the real build, like the place lists;
+    build.bat deletes it after use and falls back to its loops without it."""
+    raw = os.path.join(DEST, OBJ, 'srcraw')
+    have = set(f.lower() for f in os.listdir(raw)) if os.path.isdir(raw) else set()
+    lines = []
+    for s in layout.SETS:
+        todo, exts = COMPILE_TODO[s]
+        top = os.path.join(DEST, 'src', s)
+        for dp, dns, fns in os.walk(top):
+            dns.sort()
+            for f in sorted(fns):
+                stem, ext = os.path.splitext(f)
+                if ext.lower() in exts and stem.lower() + '.obj' not in have:
+                    lines.append('%s %s' % (todo, os.path.relpath(os.path.join(dp, f), DEST)))
+    with open(os.path.join(DEST, 'place_srctodo.txt'), 'w', newline='\r\n') as w:
+        w.write(''.join(x + '\n' for x in lines))
 
 
 def write_place_batches(gc, other):

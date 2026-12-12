@@ -128,6 +128,12 @@ field. Exit codes: 0 ok, 1 check failed, 2 usage, 3 compile/binding error,
 - **No inline asm, no `__emit`/byte emission, no transcribing the
   disassembly into C, no `volatile` hacks.** A match must come from
   ordinary C++ the original compiler would have produced the code from.
+  One exception, set by the project owner: functions on `work/gx/asmok.txt`
+  (provably not expressible in C/C++, e.g. the MMX blenders) are written with
+  a feature define (`#ifdef SC4_SUPPORTS_MMX`: exact `__asm`; `#else`: portable
+  C/C++ with the same logic, bytes may differ). `__asm` is allowed only in such
+  a guard, and only for listed functions. `check`/`submit` do not accept this
+  form yet, so leave those functions alone for now.
 - **Do not edit** `reconstruction/`, `tools/`, `docs/`, `work/`, other
   people's files in `dec/` or `submissions/`, or anything under `external/`.
   You write only in `.local/` and the one file `submit` creates.

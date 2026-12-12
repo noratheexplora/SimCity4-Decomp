@@ -1,3 +1,10 @@
+/INCLUDE:?V174@cPieWinB2@@WCCM@AEXHPAM@Z
+/INCLUDE:?V175@cPieWinB2@@WCCM@AEXHPAM@Z
+/INCLUDE:?V3@cDevState@nSGLDX7@@UAEII@Z
+/INCLUDE:?Write@cSC4City@@W3AE_NAAVcIGZOStream@@@Z
+/INCLUDE:?Write@cSC4LotRecord@@QAE_NPAUcIGZOStream@@@Z
+/INCLUDE:?_M_advance@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXH@Z
+/INCLUDE:?_M_advance@?$_Deque_iterator_base@UT20_A6CD60@@@_STL@@QAEXH@Z
 /INCLUDE:?_M_advance@?$_Deque_iterator_base@UsInst@@@_STL@@QAEXH@Z
 /INCLUDE:?_M_allocate_block@?$_String_base@DU?$A@D$00@@@_STL@@QAEXI@Z
 /INCLUDE:?_M_allocate_buffer@?$_Temporary_buffer@PAHH@_STL@@AAEXXZ
@@ -432,6 +439,7 @@
 /INCLUDE:?_M_push_back_aux_v@?$deque@UE279_0080FF30@@V?$allocator@UE279_0080FF30@@@_STL@@@_STL@@IAEXABUE279_0080FF30@@@Z
 /INCLUDE:?_M_push_back_aux_v@?$deque@UGM83@@V?$allocator@UGM83@@@_STL@@@_STL@@IAEXABUGM83@@@Z
 /INCLUDE:?_M_push_back_aux_v@?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@IAEXABUSwitchSeg_00434E30@@@Z
+/INCLUDE:?_M_push_back_aux_v@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@IAEXABUT20_A6CD60@@@Z
 /INCLUDE:?_M_push_back_aux_v@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXABUcGZPersistResourceKey@@@Z
 /INCLUDE:?_M_push_back_aux_v@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXABUcResInfo139@@@Z
 /INCLUDE:?_M_push_back_aux_v@?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXABUs12@@@Z
@@ -484,8 +492,3 @@
 /INCLUDE:?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ
 /INCLUDE:?clear@?$_List_base@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_List_base@U?$pair@HV?$cAdvRef@VcIGZUnknown@@@@@_STL@@V?$allocator@U?$pair@HV?$cAdvRef@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$_List_base@UDelayedAddOrRemove@cGZMessageServer2@@V?$allocator@UDelayedAddOrRemove@cGZMessageServer2@@@_STL@@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$_List_base@UE265_004DE9D0@@V?$allocator@UE265_004DE9D0@@@_STL@@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$_List_base@UE265_007EDE50@@V?$allocator@UE265_007EDE50@@@_STL@@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$_List_base@UE_0071E030@@V?$allocator@UE_0071E030@@@_STL@@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$_List_base@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAEXXZ

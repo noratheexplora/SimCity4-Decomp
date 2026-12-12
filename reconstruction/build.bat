@@ -2,6 +2,9 @@
 rem Rebuilds "SimCity 4.exe" from the scaffold, library sources and decompiled sources.
 rem Toolchain: VS .NET 2003 (cl 13.10.3077 / link 7.10.3077).
 setlocal
+rem (11 Dec) "build.bat /sub <name> <file>": one per-file compile (:iclsrc, :vc6src) for the parallel
+rem compile helper tools\pcl.ps1, run in a child cmd that inherits this build's environment and folder
+if "%~1"=="/sub" goto sub_%~2
 call "C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Tools\vsvars32.bat" >nul
 cd /d %~dp0
 set OUT=out\ReleaseSRT
@@ -107,22 +110,63 @@ rem are in src\eh and src\o1eh (/EHsc). Only sources without an object compile.
 rem The /O2 game code is in src\game. Every set is grouped in class folders,
 rem src\<set>\<Class>\<file> (tools/layout.py), so the loops recurse (for /r); objects are
 rem named by basename, which is why basenames must be unique across src.
+del %OBJ%\todo_*.rsp.* %OBJ%\todo_*.lst %OBJ%\pcl_plan.txt 2>nul
 del %OBJ%\todo_*.rsp 2>nul
+rem (11 Dec) tools/sync.py lists the sources whose object is missing in place_srctodo.txt ("<todo file>
+rem <path>"; each is tested again, so a list a build already used is harmless); the loops below test
+rem all ~13,000 on the mounted tree, which took ~10 s, and run only without it
+if not exist place_srctodo.txt goto srcscan
+for /f "usebackq tokens=1,*" %%a in ("place_srctodo.txt") do if not exist %OBJ%\srcraw\%%~nb.obj echo %%~fb>>%OBJ%\todo_%%a
+goto srclisted
+:srcscan
 if exist src\game for /r src\game %%f in (*.cpp *.c) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_o2.rsp
 if exist src\o1 for /r src\o1 %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_o1.rsp
 if exist src\eh for /r src\eh %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_eh.rsp
 if exist src\o1eh for /r src\o1eh %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_o1eh.rsp
 rem functions the original built without optimization (/Od: STLport helpers) are in src\od
 if exist src\od for /r src\od %%f in (*.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_od.rsp
+rem code the original built with Intel C++ 6.0 (src\icl; first line "// flags: icl [options]")
+if exist src\icl for /r src\icl %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_icl.lst
+rem code the original built with Visual C++ 6.0 (src\vc6; first line "// flags: vc6 [options]"; Miles, 25 Nov)
+if exist src\vc6 for /r src\vc6 %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc6.lst
+:srclisted
+rem (11 Dec) Parallel compile: cl 13.10 has no /MP, so with PCL_MIN (default 150) or more new sources
+rem the lists go to tools\pcl.ps1, which splits each rsp into chunks compiled by concurrent cl
+rem processes with the same flags (objects are named by basename, unique across src, so chunks
+rem never collide) and runs the per-file icl/vc6 compiles (build.bat /sub) in the same pool;
+rem PCL_JOBS workers (default min(cores, 12)). PCL_JOBS=1, fewer files or no powershell: the
+rem serial commands below, as before. The objects are the same either way (measured: identical
+rem but for the COFF time stamp; no /Zi, so no shared pdb). Measured in the container: serial cl
+rem takes ~50 ms a file, so 30 new files compile in ~1.5 s and the pool (powershell start, one
+rem process per job) is slower; 560 files: 28.5 s serial, 16 s parallel (concurrent compiles
+rem run ~4x slower each at ~30% host CPU: something serialises them; 6, 12 or 20 workers alike).
+set NNEW=0
+for /f %%n in ('type %OBJ%\todo_*.rsp %OBJ%\todo_*.lst 2^>nul ^| find /c /v ""') do set NNEW=%%n
+if not defined PCL_MIN set PCL_MIN=150
+set PCL=0
+if %NNEW% GEQ %PCL_MIN% if not "%PCL_JOBS%"=="1" (where powershell >nul 2>nul && set PCL=1)
+if "%PCL%"=="1" goto pcomp
 if exist %OBJ%\todo_o2.rsp cl /nologo /c @flags.rsp /Fo%OBJ%\srcraw\ @%OBJ%\todo_o2.rsp || goto fail
 if exist %OBJ%\todo_o1.rsp cl /nologo /c @flags_o1.rsp /Fo%OBJ%\srcraw\ @%OBJ%\todo_o1.rsp || goto fail
 if exist %OBJ%\todo_eh.rsp cl /nologo /c @flags.rsp /EHsc /Fo%OBJ%\srcraw\ @%OBJ%\todo_eh.rsp || goto fail
 if exist %OBJ%\todo_o1eh.rsp cl /nologo /c @flags_o1.rsp /EHsc /Fo%OBJ%\srcraw\ @%OBJ%\todo_o1eh.rsp || goto fail
 if exist %OBJ%\todo_od.rsp cl /nologo /c @flags_od.rsp /Fo%OBJ%\srcraw\ @%OBJ%\todo_od.rsp || goto fail
-rem code the original built with Intel C++ 6.0 (src\icl; first line "// flags: icl [options]")
-if exist src\icl for /r src\icl %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj call :iclsrc %%f || goto fail
-rem code the original built with Visual C++ 6.0 (src\vc6; first line "// flags: vc6 [options]"; Miles, 25 Nov)
-if exist src\vc6 for /r src\vc6 %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj call :vc6src %%f || goto fail
+if exist %OBJ%\todo_icl.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_icl.lst") do call :iclsrc %%f || goto fail
+if exist %OBJ%\todo_vc6.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6.lst") do call :vc6src %%f || goto fail
+goto compiled
+:pcomp
+rem (plan lines: "R <rsp> <command>" chunks the rsp, "C <command>" is one job; tools\pcl.ps1)
+if exist %OBJ%\todo_o2.rsp (echo R %OBJ%\todo_o2.rsp cl /nologo /c @flags.rsp /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
+if exist %OBJ%\todo_o1.rsp (echo R %OBJ%\todo_o1.rsp cl /nologo /c @flags_o1.rsp /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
+if exist %OBJ%\todo_eh.rsp (echo R %OBJ%\todo_eh.rsp cl /nologo /c @flags.rsp /EHsc /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
+if exist %OBJ%\todo_o1eh.rsp (echo R %OBJ%\todo_o1eh.rsp cl /nologo /c @flags_o1.rsp /EHsc /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
+if exist %OBJ%\todo_od.rsp (echo R %OBJ%\todo_od.rsp cl /nologo /c @flags_od.rsp /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
+if exist %OBJ%\todo_icl.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_icl.lst") do (echo C call "%~f0" /sub iclsrc %%f)>>%OBJ%\pcl_plan.txt
+if exist %OBJ%\todo_vc6.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6.lst") do (echo C call "%~f0" /sub vc6src %%f)>>%OBJ%\pcl_plan.txt
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\pcl.ps1 %OBJ%\pcl_plan.txt %PCL_JOBS% || goto fail
+:compiled
+rem (lldcheck --prep drops this line: the real build after it uses the list too)
+del place_srctodo.txt 2>nul
 rem their string literals, constants, vtables and compiler-generated functions go
 rem to the original addresses (place\src is written by tools/check.py); names the
 rem build defines elsewhere (place\drops.txt, tools/mkdrops.sh) drop unplaced copies,
@@ -212,6 +256,14 @@ exit /b 0
 set /a n+=1
 lib /nologo /extract:%1 /out:%OBJ%\libsrc\m%n%_%~n1.obj "%MSVCDir%\lib\libcmt.lib" >nul
 goto :eof
+
+:sub_iclsrc
+rem (build.bat /sub iclsrc <file> and /sub vc6src <file>: tools\pcl.ps1's jobs, see the top)
+call :iclsrc %3
+exit /b
+:sub_vc6src
+call :vc6src %3
+exit /b
 
 :vc6src
 rem one src\vc6 file: Visual C++ 6.0 cl with the options after "// flags: vc6" on its first line

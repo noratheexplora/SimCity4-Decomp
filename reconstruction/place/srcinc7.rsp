@@ -1,3 +1,7 @@
+/INCLUDE:?push_front@?$list@UWaterProducerInfo@cSC4PlumbingSimulator@@V?$allocator@UWaterProducerInfo@cSC4PlumbingSimulator@@@_STL@@@_STL@@QAEXABUWaterProducerInfo@cSC4PlumbingSimulator@@@Z
+/INCLUDE:?push_front@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAEXABUcGZMessage@@@Z
+/INCLUDE:?push_front@?$list@UcLBItem@@V?$allocator@UcLBItem@@@_STL@@@_STL@@QAEXABUcLBItem@@@Z
+/INCLUDE:?push_front@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessage2@@@@@Z
 /INCLUDE:?push_front@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z
 /INCLUDE:?push_front@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXABVcRZString@@@Z
 /INCLUDE:?remove@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAEXABQAVcIGZMessageTarget@@@Z

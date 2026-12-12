@@ -1,0 +1,4 @@
+# COMDATs of src/o1/_unsorted/SUB12110930_00A798F0_M.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7FA00
+L _$E2
+S ?g_00A798F0@@3UX_00A798F0@@A .bss$00BB46C9
