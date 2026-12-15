@@ -1,0 +1,1 @@
+00996453	noratheexplora	clean class rewrite (cUShortString/cByteVector members, unsigned >>1 lengths, references per branch) gives 0.46-0.49 vs draft 0.443: original keeps this in edi and the attr vector pointer in esi (esi pushed late), ours swaps them; original also re-reads [esi] for the buffer argument after computing last-first (no CSE). Not submitted.

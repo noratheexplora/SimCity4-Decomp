@@ -1,0 +1,1 @@
+00991EC0	noratheexplora	rect copies as two 16-byte struct copies from a Rect* to Rect* dests; main vcall through (this-0x4c) expression (no main local before it): 0.010. Left: each copy should interleave (ld +8, ld +c, st +8, st +c); a temp copy (Rect t = m18; m8 = t) gives that for the first copy but then const-props m18.l=0 into the second (mov edx,ebx).
