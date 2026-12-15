@@ -1,1 +1,0 @@
-009DB3CE	noratheexplora	b74: whole-function ebx/edi swap (orig msg in ebx, &msg.data1 then the held window in edi; ours reversed). Reference locals for data1/data2 and a msg pointer copy give identical code

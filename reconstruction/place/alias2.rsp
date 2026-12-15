@@ -51,6 +51,7 @@
 "/alternatename:??0?$basic_istream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z=_sub_009EAF30"
 "/alternatename:??0?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@QAE@PAV?$basic_streambuf@DV?$char_traits@D@_STL@@@1@@Z=??0d38OStrB@@QAE@PAUd38Fb@@@Z"
 "/alternatename:??0?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@QAE@PAV?$basic_streambuf@GV?$char_traits@G@_STL@@@1@@Z=_sub_009EAEA0"
+"/alternatename:??0?$basic_string@DUFontNameTraits_0089801E@@V?$allocator@D@_STL@@@_STL@@QAE@PBDABV?$allocator@D@1@@Z=?Ctor@G92S_00408000@@QAEPAU1@PBDH@Z"
 "/alternatename:??0?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@QAE@PBDABU?$A@D$00@@@Z=??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z"
 "/alternatename:??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z=?ctor@H8@@QAEPAU1@PAURng@@@Z"
 "/alternatename:??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z=?Sub_4089B0@d26Str@@QAEPAU1@PAU1@IIH@Z"
@@ -929,4 +930,3 @@
 "/alternatename:??0Rec_5a2@@QAE@ABU0@@Z=??0Entry_88A0_005888A0@@QAE@ABU0@@Z"
 "/alternatename:??0Rec_5a2@@QAE@XZ=_sub_005997B0"
 "/alternatename:??0RefF83@@QAE@ABU0@@Z=??0?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@ABV0@@Z"
-"/alternatename:??0RefHold_009973AA@@QAE@PAX@Z=??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z"

@@ -1,1 +1,0 @@
-009777AB	noratheexplora	b74: not improved (0.439). Orig keeps three pointer IVs in the pixel loop (edi=row, edx=row+2, d[1] as [edx + (base-(base+1))]) plus counters for w and a copy of h in [ebp-8]/[ebp-0xc] (frame 0x18); pointer, row[x*3+k], base[off+x*3+k] and base[i+k] forms all give one pointer (150 B vs 171). step-before-row (the 0097768C lever) alone makes it worse here

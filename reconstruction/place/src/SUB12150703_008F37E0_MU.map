@@ -1,0 +1,4 @@
+# COMDATs of src/game/cDDraw/SUB12150703_008F37E0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BI@JECFFGDK@DirectDrawCreateClipper?$AA@ .rdata$00ACC9A4
+S ??_C@_0BB@BNCGIPPP@DirectDrawCreate?$AA@ .rdata$00ACC9BC
+R ??_C@_09KDGFPKMD@DDRAW?4DLL?$AA@

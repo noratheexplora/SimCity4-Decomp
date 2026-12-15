@@ -1,0 +1,22 @@
+# COMDATs of src/game/cJitPool/SUB12150703_008EC050_M.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??$__copy_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ?_M_initialize_map@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXI@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ?_M_destroy_nodes@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXPAPAUs12@@0@Z
+R ??$__copy_aux@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?_M_reallocate_map@?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXI_N@Z
+R ??$__destroy@U?$_Deque_iterator@Us12@@U?$_Nonconst_traits@Us12@@@_STL@@@_STL@@Us12@@@_STL@@YAXU?$_Deque_iterator@Us12@@U?$_Nonconst_traits@Us12@@@_STL@@@0@0PAUs12@@@Z
+R ?reserve@?$vector@PAXU?$Al_448_00448E30@PAX@@@_STL@@QAEXI@Z
+R ?_M_fill_insert@?$vector@PAXU?$Al_448_00448E30@PAX@@@_STL@@QAEXPAPAXIABQAX@Z
+R ??1?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@QAE@XZ
+R ?_M_push_back_aux_v@?$deque@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXABUs12@@@Z
+R ?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z

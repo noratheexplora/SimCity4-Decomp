@@ -1,1 +1,0 @@
-00986E80	noratheexplora	Same template as 00986A50/00987E60 (Bpp()/Is() inline helpers, hoisted row advance, fmt 4/6 -> 0x9854F0, 5 -> 0x985560), but the alpha is converted with inline fld/fistp through a float temp (no _ftol): needs an asm helper like ColorHsvRgb FistB, not attempted

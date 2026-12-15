@@ -1,1 +1,0 @@
-008EC050	noratheexplora	b74: not improved (0.256). Orig spills the loop counter to the w param slot and shrink-wraps push ebp after the count test (ebp holds the deque node end); the e.a = 0 store uses a fresh xor edx,edx, not the ebx zero. Separate int i, s12 ctor, temp push_back: identical code

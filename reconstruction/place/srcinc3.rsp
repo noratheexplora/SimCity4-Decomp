@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_0BH@LHHLHCAH@GZWinEnableUserInput?51?$AA@
+/INCLUDE:??_C@_0BH@LJKDIKLB@cSC4OrdinanceSimulator?$AA@
+/INCLUDE:??_C@_0BH@LLAOBHLM@?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFlx?$AA@
 /INCLUDE:??_C@_0BH@LOJJEGLA@trip_at_transit_switch?$AA@
 /INCLUDE:??_C@_0BH@LPAPJPGH@fileextensionalignment?$AA@
 /INCLUDE:??_C@_0BH@MCHMACNM@ga_freight_trip_length?$AA@
@@ -35,6 +38,7 @@
 /INCLUDE:??_C@_0BI@IPDLFADC@g_bond_payments_monthly?$AA@
 /INCLUDE:??_C@_0BI@JBILEILF@kBackingStoreMaxZoomAll?$AA@
 /INCLUDE:??_C@_0BI@JCEDBBBL@g_masstransit_funding_p?$AA@
+/INCLUDE:??_C@_0BI@JECFFGDK@DirectDrawCreateClipper?$AA@
 /INCLUDE:??_C@_0BI@JGAKIIP@GZWinGenerateInputEvent?$AA@
 /INCLUDE:??_C@_0BI@KAOPCOO@Add?5New?5Building?4?4?4?5?$CIB?$CJ?$AA@
 /INCLUDE:??_C@_0BI@KFLNLIDH@SideMotionPitchModifier?$AA@
@@ -1879,7 +1883,3 @@
 /INCLUDE:?QueryInterface@cPieWinD4@@WCCM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cPieWinD4@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cPropMap28@@WBI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cRW152@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cRZLanguageManager@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cRZLanguageManager@@W7AE_NIPAPAX@Z

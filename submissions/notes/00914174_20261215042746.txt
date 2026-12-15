@@ -1,1 +1,0 @@
-00914174	noratheexplora	b74: 0.509->0.174: array[i] indexed directly (no ref), str.append(*static_cast<const std::string*>(&array[i])) gives the null-checked base cast, one || test, quoted = true before push_back('"'). Left: count/i slots swapped ([ebp+8] vs [ebp-8]); orig hoists the inner length and spills the char pointer to [ebp-0xc] (a len local makes it 190 B and worse)

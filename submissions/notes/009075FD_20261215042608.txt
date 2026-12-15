@@ -1,1 +1,0 @@
-009075FD	noratheexplora	b74: orig compiles the style-attribute loop as jmp-to-test (one find(':') call at the bottom, start kept in ebx with the zero); ours duplicates the test at the top (+27 B). while/for/for(;;)+break and start declared at the top all give the same code. The dead-code warning is a false positive (start = semi+1 follows an if-break)

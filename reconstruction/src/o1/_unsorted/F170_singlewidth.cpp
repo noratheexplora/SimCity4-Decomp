@@ -111,3 +111,67 @@ template<int N> struct cF170WidthAnchor
 	}
 };
 template struct cF170WidthAnchor<0>;
+
+extern "C" {
+int FixMul14(int a, unsigned short b);   // 8A1D20
+int FixMul16(int a, int b);              // 8A1C52
+int FixDiv16(int a, int b);              // 8A1D6C
+void Move_X(Exec *, Zone *, int, int);   // 8AB7C3
+void Move_Y(Exec *, Zone *, int, int);   // 8AB7E1
+int Project(Exec *, int, int);           // 8AB800
+int Dual_Project(Exec *, int, int);      // 8AB830
+int Round_None(Exec *, int, int);        // 8AB860
+int Project_Y(Exec *, int, int);         // 8AB865
+void Direct_Move(Exec *, Zone *, int, int); // 8AB6E6
+int Round_To_Grid(Exec *, int, int);
+int Round_To_Half_Grid(Exec *, int, int);
+int Round_To_Double_Grid(Exec *, int, int);
+int Round_Down_To_Grid(Exec *, int, int);
+int Round_Up_To_Grid(Exec *, int, int);
+int Round_Super(Exec *, int, int);
+int Round_Super_45(Exec *, int, int);
+void __fastcall Compute_Funcs(Exec *exc);   // 8ABC45
+void __fastcall Compute_Funcs2(Exec *exc);  // 8ABC6F
+int FixMul6(int, int);                 // 8A1CB8
+int Hypot_8a1e46(int, int);              // 8A1E46
+void Raise_8ab4bc(char *, int);          // 8AB4BC
+#pragma code_seg()
+#pragma code_seg(".text$008AD9EC")
+void Ins_MDRP(Exec *exc)
+{
+	char *X = exc->X;
+	int rp = exc->rp0;
+	int pt = *--exc->args;
+	Zone *z1 = exc->zp1;
+	int d;
+	if (exc->zp0 != exc->zones && z1 != exc->zones)
+		d = M(ScaleFn, X, 0x98)(X, exc->dualProject(exc, z1->orusX[pt] - exc->zp0->orusX[rp], z1->orusY[pt] - exc->zp0->orusY[rp]));
+	else
+		d = exc->dualProject(exc, z1->orgX[pt] - exc->zp0->orgX[rp], z1->orgY[pt] - exc->zp0->orgY[rp]);
+	if (M(int, X, 0x5c))
+		d = Single_Width(exc, d);
+	int org = d;
+	if (exc->opcode & 4)
+		d = M(RoundFn, X, 0x70)(exc, d, 0);
+	if (exc->opcode & 8) {
+		int md = M(int, X, 0x6c);
+		if (org >= 0) {
+			if (d < md)
+				d = md;
+		} else {
+			md = -md;
+			if (d > md)
+				d = md;
+		}
+	}
+	exc->move(exc, z1, pt, d - exc->project(exc, z1->curX[pt] - exc->zp0->curX[rp], z1->curY[pt] - exc->zp0->curY[rp]));
+	exc->rp1 = rp;
+	exc->rp2 = pt;
+	if (exc->opcode & 0x10)
+		exc->rp0 = pt;
+}
+#pragma code_seg()
+}
+// submitted: noratheexplora
+// merge-into: src/o1/_unsorted/F170_singlewidth.cpp
+// merge-vas: 008AD9EC

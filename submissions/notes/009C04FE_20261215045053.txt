@@ -1,1 +1,0 @@
-009C04FE	noratheexplora	b75: NextCharLenB arg forms (n+s, &s[n], ptr local) and loop forms (for, while, k temp): all 0.021

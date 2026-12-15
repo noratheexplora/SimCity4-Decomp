@@ -1,3 +1,7 @@
+/INCLUDE:?QueryInterface@cRW152@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cRZLanguageManager@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cRZLanguageManager@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cRZPoolService@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cRZPoolService@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cRZRadio@@W3AE_NIPAPAX@Z
@@ -698,4 +702,3 @@
 /INCLUDE:?_M_lower_bound@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@ABEPAU?$_Rb_tree_node@H@2@ABH@Z
 /INCLUDE:?_M_lower_bound@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z
 /INCLUDE:?_M_lower_bound@?$_Rb_tree@U?$pair@II@_STL@@U12@U?$_Identity@U?$pair@II@_STL@@@2@U?$less@U?$pair@II@_STL@@@2@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@II@_STL@@@2@ABU?$pair@II@2@@Z
-/INCLUDE:?_M_lower_bound@?$_Rb_tree@UG137K_004DE0C0@@U?$pair@$$CBUG137K_004DE0C0@@I@_STL@@U?$_Select1st@U?$pair@$$CBUG137K_004DE0C0@@I@_STL@@@3@UG137Lt_004DE0C0@@V?$allocator@U?$pair@$$CBUG137K_004DE0C0@@I@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUG137K_004DE0C0@@I@_STL@@@2@ABUG137K_004DE0C0@@@Z

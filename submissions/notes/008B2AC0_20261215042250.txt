@@ -1,1 +1,0 @@
-008B2AC0	noratheexplora	b74: clean (no volatile) draft is 0.046: cl drops the dead vptr store 0xa81174 at +0x128 (the inline base ctor of the third base). Needs a real MI class (bases at 0, 0xd8, 0x128 with matching vtables 0xac88a0/0xac8820/0xac8810 and 0xa81174) so the ctor keeps the store; not attempted
