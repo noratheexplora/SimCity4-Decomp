@@ -1804,6 +1804,8 @@
 ??0?$cRZSysServPtrGameB@VcIGZService3AF85BB7@@$0DKPIFLLH@$0BKPIFLPL@@@QAE@XZ
 ??0?$cRZSysServPtrGameB@VcIGZServiceBB1BD9A8@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
 ??0?$cRZSysServPtrGameB_00874DB8@UcIGZService106077D2_00874DB8@@$0BAGAHHNC@$0CDMOMLKA@@@QAE@XZ
+??0?$cRZSysServPtrGameB_0093756A@VcIGZSndDataSourceFinder_0093756A@@$00$00@@QAE@XZ
+??0?$cRZSysServPtrGameB_0093756A@VcIGZSndFileSourceRegistry_0093756A@@$01$01@@QAE@XZ
 ??0?$cRZSysServPtrGameS@UcISvcGet@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
 ??0?$cRZSysServPtrGame_009C7D0A@VcIGZOptGrpService_009C7D0A@@$0CCMCOLBP@$0MCMCOLAP@@@QAE@XZ
 ??0?$cRefA@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
@@ -3412,6 +3414,7 @@
 ??0cPropMapImpl@@QAE@XZ
 ??0cPropMapImplD5@@QAE@XZ
 ??0cPropMapImplD5t_0093EAA1@@QAE@XZ
+??0cPropMapRef_0093FA5B@@QAE@ABV0@@Z
 ??0cPtrList152@@QAE@ABUsAlloc152@@@Z
 ??0cQM158@@QAE@XZ
 ??0cRWObj@@QAE@XZ
@@ -3466,6 +3469,7 @@
 ??0cRZNullOStream@@QAE@XZ
 ??0cRZOStream@@QAE@_N@Z
 ??0cRZPathParts@@QAE@ABVcRZString@@@Z
+??0cRZPathParts_0094680F@@QAE@ABVcRZString@@@Z
 ??0cRZRandom324@@QAE@H@Z
 ??0cRZRandom@@QAE@I@Z
 ??0cRZRandom_00429890@@QAE@I@Z
@@ -3488,6 +3492,7 @@
 ??0cRZString@@QAE@ABV0@II@Z
 ??0cRZString@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ??0cRZString@@QAE@ABVcIGZString@@@Z
+??0cRZString@@QAE@DI@Z
 ??0cRZString@@QAE@PBD@Z
 ??0cRZString@@QAE@PBDI@Z
 ??0cRZString@@QAE@XZ
@@ -3594,6 +3599,7 @@
 ??0cSInitD5@@QAE@XZ
 ??0cSLBuffer_005DDDC0@@QAE@ABUKey@@HH@Z
 ??0cSLString_004D0EE0_004D0EE0@@QAE@IIH@Z
+??0cSLString_00694B00@@QAE@IIH@Z
 ??0cSTmp_00943809@@QAE@XZ
 ??0cSegCtor@@QAE@PAVcIGZString@@II@Z
 ??0cService1C5F21FE@@QAE@XZ
@@ -3604,6 +3610,7 @@
 ??0cServiceFDED7F34@@QAE@XZ
 ??0cSetC_0092AF7C@@QAE@XZ
 ??0cSimHelper_00429890@@QAE@PAVcSC4MySim_00429890@@@Z
+??0cSkinCell_00946039@@QAE@XZ
 ??0cSndList@@QAE@XZ
 ??0cSndLockHolder_00874DB8@@QAE@AAVcRZCriticalSection@@@Z
 ??0cSndObj@@QAE@IIIII@Z
@@ -4083,6 +4090,8 @@
 ??1?$cRZSysServPtrGameB@VcIGZService3AF85BB7@@$0DKPIFLLH@$0BKPIFLPL@@@QAE@XZ
 ??1?$cRZSysServPtrGameB@VcIGZServiceBB1BD9A8@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
 ??1?$cRZSysServPtrGameB_00874DB8@UcIGZService106077D2_00874DB8@@$0BAGAHHNC@$0CDMOMLKA@@@QAE@XZ
+??1?$cRZSysServPtrGameB_0093756A@VcIGZSndDataSourceFinder_0093756A@@$00$00@@QAE@XZ
+??1?$cRZSysServPtrGameB_0093756A@VcIGZSndFileSourceRegistry_0093756A@@$01$01@@QAE@XZ
 ??1?$cRZSysServPtrGameS@UcISvcGet@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
 ??1?$cRZSysServPtrGame_009C7D0A@VcIGZOptGrpService_009C7D0A@@$0CCMCOLBP@$0MCMCOLAP@@@QAE@XZ
 ??1?$cSvcP@UcIGZMessageService@@$0GFCCJEMH@$0EPKIEFL@@@QAE@XZ
@@ -4874,6 +4883,7 @@
 ??1cRZNetStreamSocket@@QAE@XZ
 ??1cRZOStream@@UAE@XZ
 ??1cRZPathParts@@QAE@XZ
+??1cRZPathParts_0094680F@@QAE@XZ
 ??1cRZRefCount@@UAE@XZ
 ??1cRZRefCount@nSGLGL@@UAE@XZ
 ??1cRZStrTailD5@@QAE@XZ
@@ -4922,6 +4932,7 @@
 ??1cSLString_004D0EE0_004D0EE0@@QAE@XZ
 ??1cSegElem@@QAE@XZ
 ??1cService23CECBA0Ptr@@QAE@XZ
+??1cSkinCell_00946039@@QAE@XZ
 ??1cSndStringValue@@UAE@XZ
 ??1cSndSvcPtr91_00878D11@@QAE@XZ
 ??1cSndSvcPtr@@QAE@XZ
@@ -5201,6 +5212,7 @@
 ??3cGridCell_009AD512@@SAXPAX@Z
 ??4?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$00@@V?$allocator@I@2@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess2@@V?$allocator@I@2@@_STL@@QAEAAV01@ABV01@@Z
+??4?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$_Rb_tree@PAUAdv_0041E000@@PAU1@U?$_Identity@PAUAdv_0041E000@@@_STL@@U?$less@PAUAdv_0041E000@@@3@V?$allocator@PAUAdv_0041E000@@@3@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
@@ -5529,11 +5541,13 @@
 ??A?$map@KIU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKI@_STL@@@2@@_STL@@QAEAAIABK@Z
 ??A?$map@KMU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKM@_STL@@@2@@_STL@@QAEAAMABK@Z
 ??A?$map@KPAUI6a5_006A52D0@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAUI6a5_006A52D0@@@_STL@@@3@@_STL@@QAEAAPAUI6a5_006A52D0@@ABK@Z
+??A?$map@KPAUcISC4Demand_00694B00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAUcISC4Demand_00694B00@@@_STL@@@3@@_STL@@QAEAAPAUcISC4Demand_00694B00@@ABK@Z
 ??A?$map@KPAVcISC4Demand_00497A00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand_00497A00@@ABK@Z
 ??A?$map@KU?$cRZAutoRefCount_0080E810@VcISCValueEditView_0080E810@@@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKU?$cRZAutoRefCount_0080E810@VcISCValueEditView_0080E810@@@@@_STL@@@3@@_STL@@QAEAAU?$cRZAutoRefCount_0080E810@VcISCValueEditView_0080E810@@@@ABK@Z
 ??A?$map@KU?$cRZAutoRefCount_0080E810_0066F740@VcISCValueEditView_0080E810_0066F740@@@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKU?$cRZAutoRefCount_0080E810_0066F740@VcISCValueEditView_0080E810_0066F740@@@@@_STL@@@3@@_STL@@QAEAAU?$cRZAutoRefCount_0080E810_0066F740@VcISCValueEditView_0080E810_0066F740@@@@ABK@Z
 ??A?$map@KU?$pair@JJ@_STL@@U?$less@K@2@V?$allocator@U?$pair@$$CBKU?$pair@JJ@_STL@@@_STL@@@2@@_STL@@QAEAAU?$pair@JJ@1@ABK@Z
 ??A?$map@KUBG279_00694A50@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUBG279_00694A50@@@_STL@@@3@@_STL@@QAEAAUBG279_00694A50@@ABK@Z
+??A?$map@KUBudgetGroup_00694B00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUBudgetGroup_00694B00@@@_STL@@@3@@_STL@@QAEAAUBudgetGroup_00694B00@@ABK@Z
 ??A?$map@KURef_80E8B0_0080E8B0@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKURef_80E8B0_0080E8B0@@@_STL@@@3@@_STL@@QAEAAURef_80E8B0_0080E8B0@@ABK@Z
 ??A?$map@KUS668@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUS668@@@_STL@@@3@@_STL@@QAEAAUS668@@ABK@Z
 ??A?$map@KUSC4Percentage_006B58C0@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUSC4Percentage_006B58C0@@@_STL@@@3@@_STL@@QAEAAUSC4Percentage_006B58C0@@ABK@Z
@@ -5777,6 +5791,7 @@
 ??_7?$tSndValue@I$0OLGBOEPH@@@6B@
 ??_7?$tSndValue@M$0KLMHIHAI@@@6B@
 ??_7?$tSndValue@_N$0MLKJAIOB@@@6B@
+??_7?$tSndValue_0093FA5B@I$0OLGBOEPH@@@6B@
 ??_7A0_5DF880_005DF880_005DF880@@6B@
 ??_7A6E_006E1F80@@6B@
 ??_7A_00472DC0@@6B@
@@ -7867,6 +7882,7 @@
 ??_7cSndTrack@@6BcITrack@@@
 ??_7cSndValue@@6B@
 ??_7cSndValueBase@@6B@
+??_7cSndValue_0093FA5B@@6B@
 ??_7cSparseSvcD5_0092AF7C@@6B@
 ??_7cSparseSvcD5_0092AF7C@@6BSvcAD5_0092AF7C@@@
 ??_7cSparseSvcD5_0092AF7C@@6BSvcBD5_0092AF7C@@@
@@ -8337,6 +8353,7 @@
 ??_C@_01NIPINLOB@?$KI?$AA@
 ??_C@_01NOFIACDB@w?$AA@
 ??_C@_01OCOKONAJ@L?$AA@
+??_C@_01ODHLEDKK@?$CI?$AA@
 ??_C@_01OGPIMHDM@?$DP?$AA@
 ??_C@_01OHGJGJJP@?$FL?$AA@
 ??_C@_01PKGAHCOL@?$CJ?$AA@
@@ -8439,6 +8456,7 @@
 ??_C@_02IAODKDFB@al?$AA@
 ??_C@_02IDGHHHDP@cl?$AA@
 ??_C@_02IDPAPKOD@Zo?$AA@
+??_C@_02IEBMFLFH@pm?$AA@
 ??_C@_02IHOKALIN@el?$AA@
 ??_C@_02ILCIGJLA@Wo?$AA@
 ??_C@_02ILLPOEGM@nl?$AA@
@@ -8451,6 +8469,7 @@
 ??_C@_02JHHMEOHE@Pn?$AA@
 ??_C@_02JIEJJIFH@?Q?p?$AA@
 ??_C@_02JINPPBEP@No?$AA@
+??_C@_02JJPIJCBA@am?$AA@
 ??_C@_02JKAODAKI@?8?$CC?$AA@
 ??_C@_02JKAOMCMK@tl?$AA@
 ??_C@_02JKJJEPBG@Mo?$AA@
@@ -8725,6 +8744,7 @@
 ??_C@_04BBBDNBOK@dead?$AA@
 ??_C@_04BDLIKKMN@__gc?$AA@
 ??_C@_04BDNNNDAF@nups?$AA@
+??_C@_04BFAHMMK@?$CFlld?$AA@
 ??_C@_04BFLOPACL@4?l?$JL?$JE?$AA@
 ??_C@_04BGHLKODH@2?f?$JM?$II?$AA@
 ??_C@_04BINJNOJD@HEAD?$AA@
@@ -8914,6 +8934,7 @@
 ??_C@_04ODHECPBC@fabs?$AA@
 ??_C@_04ODKJLCFC@bone?$AA@
 ??_C@_04ODPLAIPH@6?f?$JM?$II?$AA@
+??_C@_04OKGDLNCL@NONE?$AA@
 ??_C@_04OKOFBOPB@Time?$AA@
 ??_C@_04OKPNOAGJ@aura?$AA@
 ??_C@_04OMFAIDPG@call?$AA@
@@ -9000,6 +9021,7 @@
 ??_C@_05EKJCMADO@delay?$AA@
 ??_C@_05ELAABIKM@water?$AA@
 ??_C@_05ELPHFHOI@break?$AA@
+??_C@_05EMNFGOMA@?$CFu?300?$AA@
 ??_C@_05ENDGNACA@WIDTH?$AA@
 ??_C@_05ENDNDI@Fonts?$AA@
 ??_C@_05ENKANFLO@class?$AA@
@@ -9097,6 +9119,7 @@
 ??_C@_05LBOHBHFK@close?$AA@
 ??_C@_05LCKIIOJE@?$CFd?1?$CFd?$AA@
 ??_C@_05LCLENNFI@table?$AA@
+??_C@_05LCMIKEGG@?$CFu?5?$CFs?$AA@
 ??_C@_05LEDGELPK@Maxis?$AA@
 ??_C@_05LEHPCLNP@avril?$AA@
 ??_C@_05LEJNOIGD@1?5?f?$JM?$II?$AA@
@@ -9317,6 +9340,7 @@
 ??_C@_06LJGKGBON@Israel?$AA@
 ??_C@_06LJJMJONE@HEIGHT?$AA@
 ??_C@_06LKIIGAOE@domain?$AA@
+??_C@_06LLCHJONG@Config?$AA@
 ??_C@_06LMEAOBLB@rename?$AA@
 ??_C@_06LNOFJDNM@return?$AA@
 ??_C@_06LOJAGNOB@advice?$AA@
@@ -9385,6 +9409,7 @@
 ??_C@_07CHAGMOBK@Deutsch?$AA@
 ??_C@_07CHAMEAKN@retired?$AA@
 ??_C@_07CHEGLHPA@Ottobre?$AA@
+??_C@_07CHLJCGJH@?$CFld?0?$CFld?$AA@
 ??_C@_07CIFAGBMG@unknown?$AA@
 ??_C@_07CIGIBICH@getfenv?$AA@
 ??_C@_07CJBKMANM@Upvalue?$AA@
@@ -9474,6 +9499,7 @@
 ??_C@_07ILNBOIJH@Aliases?$AA@
 ??_C@_07INNMNHPJ@cmd?4exe?$AA@
 ??_C@_07JAMALFMH@?$CDFF00FF?$AA@
+??_C@_07JENGBDFK@?$CFu?4?$CF?42u?$AA@
 ??_C@_07JHDEILLO@advisor?$AA@
 ??_C@_07JHIHCBKH@partial?$AA@
 ??_C@_07JIAOFECB@selrule?$AA@
@@ -9496,6 +9522,7 @@
 ??_C@_07KHGAAKMH@janvier?$AA@
 ??_C@_07KIAGFPOI@?$CDFFFFFF?$AA@
 ??_C@_07KIEFPPHN@F?ivrier?$AA@
+??_C@_07KIPCAMNK@?$CF?42u?300?$AA@
 ??_C@_07KJIJJCF@maxtext?$AA@
 ??_C@_07KKBMCOOB@FUCHSIA?$AA@
 ??_C@_07KKDKGKLE@Oktober?$AA@
@@ -9528,6 +9555,7 @@
 ??_C@_07MHDFFICI@BankMax?$AA@
 ??_C@_07MHIPBHMG@america?$AA@
 ??_C@_07MHNPMDC@spanish?$AA@
+??_C@_07MJBFDNH@?$CFu?3?$CF?42u?$AA@
 ??_C@_07MJGJEDBB@expires?$AA@
 ??_C@_07MLMHLOOL@Generic?$AA@
 ??_C@_07MMLECJPG@numeric?$AA@
@@ -9808,6 +9836,7 @@
 ??_C@_09BNIGHFOK@file?5?$CI?$CFs?$CJ?$AA@
 ??_C@_09BOBBMBCL@ParseAREA?$AA@
 ??_C@_09BOLCLCBK@Not?5Gimex?$AA@
+??_C@_09BPAAENFP@?$CF?42u?3?$CF?42u?$AA@
 ??_C@_09CAPMNENG@play_anim?$AA@
 ??_C@_09CDCGKFGG@Singapore?$AA@
 ??_C@_09CEGAKJMA@fontcolor?$AA@
@@ -9874,6 +9903,7 @@
 ??_C@_09HPKLLIJF@direction?$AA@
 ??_C@_09IAPHADNF@?f?$JI?$JP?f?$JM?$JP?d?$LI?$IJ?$AA@
 ??_C@_09IDMFKCN@Venezuela?$AA@
+??_C@_09IHEHANNC@?$CF?42u?4?$CF?42u?$AA@
 ??_C@_09IIIPPBDB@hong?9kong?$AA@
 ??_C@_09IIKFNDPP@charlimit?$AA@
 ??_C@_09IJOACDLH@nd_amount?$AA@
@@ -10015,6 +10045,7 @@
 ??_C@_0BA@HDBOJKMH@LandingThrottle?$AA@
 ??_C@_0BA@HENJCEOL@CrashPitchTotal?$AA@
 ??_C@_0BA@HHLAOIN@SpeedMultiplier?$AA@
+??_C@_0BA@HKACAIGO@?$CFu?3?$CF?42u?3?$CF?42u?5?$CFs?$AA@
 ??_C@_0BA@HKKBIBKL@german?9austrian?$AA@
 ??_C@_0BA@HLOCPIOD@swedish?9finland?$AA@
 ??_C@_0BA@HNCOHBJG@GZWinMoveWindow?$AA@
@@ -11121,6 +11152,7 @@
 ??_C@_0CB@KCINAOOB@g_monorail_congestion_tile_count@
 ??_C@_0CB@KFGNOOCI@drivenameforegroundcolordisabled@
 ??_C@_0CB@KMILGHFI@g_rail_neighbor_connection_count@
+??_C@_0CB@KMIPIINC@SndFileDefaultDataSourceClassIds@
 ??_C@_0CB@LPFOPKPH@cSC4BuildingDevelopmentSimulator@
 ??_C@_0CB@MHABCAG@g_waste_to_energy_capacity_daily@
 ??_C@_0CB@MJNMNCLM@?5FACE?$DN?$CCStocletITC?5TT?$CC?5SIZE?$DN2?$DO?$DMB?$DO@
@@ -11175,12 +11207,14 @@
 ??_C@_0CE@BIHACGB@leading?5spaces?5removed?5from?5keyw@
 ??_C@_0CE@BJAKJJI@incomplete?5dynamic?5bit?5lengths?5t@
 ??_C@_0CE@BJIHAOJ@Invalid?5number?5of?5colors?5in?5pale@
+??_C@_0CE@DCJNLOCC@DefaultSndDataSourcePlayer2DClas@
 ??_C@_0CE@DJNOHIIG@fileextensionbackgroundcolorhili@
 ??_C@_0CE@DPPGHPIA@fileextensionforegroundcolorhili@
 ??_C@_0CE@HBAGEB@JFIF?5APP0?5marker?0?5density?5?$CFdx?$CFd?5@
 ??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@
 ??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
 ??_C@_0CE@LJKICCEL@cannot?5change?5a?5protected?5metata@
+??_C@_0CE@NNFPNFBM@DefaultSndDataSourcePlayer3DClas@
 ??_C@_0CF@BLNAACKL@MAX_ALLOC_CHUNK?5is?5wrong?0?5please@
 ??_C@_0CF@BMBBJFNC@CCIR601?5sampling?5not?5implemented@
 ??_C@_0CF@EDIOKGO@?6?6Reason?3?5The?5footprint?5has?5chan@
@@ -11377,6 +11411,7 @@
 ??_C@_0DK@EINPFIAJ@Missing?5Debug?5Name?5Exemplar?5Res?5@
 ??_C@_0DK@EPILAAFC@Exception?5address?3?50x?$CF08x?4?5Secti@
 ??_C@_0DK@INEEKNJJ@Start?5Of?5Frame?50x?$CF02x?3?5width?$DN?$CFu?0@
+??_C@_0DK@MIHFAJCM@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@
 ??_C@_0DL@MDEGHLG@Attempt?5to?5set?5target?5to?5object?5@
 ??_C@_0DL@NJJBDMIJ@EAGL64?5metal?5bin?5attachment?5for?5@
 ??_C@_0DM@DDGBDNHL@Corrupt?5JPEG?5data?3?5?$CFu?5extraneous@
@@ -11401,8 +11436,10 @@
 ??_C@_0ED@NONNPNNA@Failed?5to?5load?5the?5requested?5dll@
 ??_C@_0EG@HKPPEBJK@QGT?3?$CFu?5MST?3?$CFu?5MTC?3?$CFu?0?5MC1?3?$CFu?5MDC@
 ??_C@_0EG@IFDIEJA@Couldn?8t?5create?5controller?5templ@
+??_C@_0EI@ELILJNLN@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@
 ??_C@_0EJ@NFNDEFAC@cGZCOMLibrary?3?3Load?3?5Failed?5to?5a@
 ??_C@_0EM@JFHPBADK@cGZCOMLibrary?3?3Load?3?5GZCOM?5Direc@
+??_C@_0EM@PKAEOEAL@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@
 ??_C@_0EN@HGNCEADJ@JPEG?5parameter?5struct?5mismatch?3?5@
 ??_C@_0EP@NJLNJDK@Error?5cSC4AudioSoundManager?3?3_Re@
 ??_C@_0FB@FCLFJNOI@Error?5cSC4AudioAmbienceLayer?3?3_R@
@@ -11478,6 +11515,7 @@
 ??_C@_0L@EGBPFLC@BREAKPOINT?$AA@
 ??_C@_0L@EIFOCJHM@Mercoled?C?$KM?$AA@
 ??_C@_0L@ELGHHMFI@?$CIfor?5step?$CJ?$AA@
+??_C@_0L@EPOIPPM@?$CFu?3?$CF?42u?5?$CFs?$AA@
 ??_C@_0L@FADCAFAF@colgridclr?$AA@
 ??_C@_0L@FAHBDIBG@2D?5default?$AA@
 ??_C@_0L@FIIEBMAH@radiocheck?$AA@
@@ -11734,6 +11772,7 @@
 ??_C@_0N@BOAJIBIL@Swiss?5French?$AA@
 ??_C@_0N@BONNPDHF@SING?5error?$AN?6?$AA@
 ??_C@_0N@CAKENOCF@PropFamilies?$AA@
+??_C@_0N@CLIDHODB@?$CFu?3?$CF?42u?3?$CF?42u?$AA@
 ??_C@_0N@COBBOKAD@TakeSnapshot?$AA@
 ??_C@_0N@COEKGKPO@SetMayorName?$AA@
 ??_C@_0N@COFEEGMF@topascending?$AA@
@@ -11806,6 +11845,7 @@
 ??_C@_0N@KJOHIGFH@?5?5?5?5?5?5Sint8?5?$AA@
 ??_C@_0N@KMOIDGGN@spanish?9peru?$AA@
 ??_C@_0N@KMPENJN@?9?9?9?9?9?9?9?9?9?9?9?9?$AA@
+??_C@_0N@KNOLIJPF@?$CFu?4?$CF?42u?4?$CF?42u?$AA@
 ??_C@_0N@KNPHMBNM@function?3?5?$CFp?$AA@
 ??_C@_0N@LAFFMKKA@Content?9Type?$AA@
 ??_C@_0N@LBKKAKLE@IGZWinOptGrp?$AA@
@@ -11978,6 +12018,7 @@
 ??_C@_0P@A@Start?5of?5Image?$AA@
 ??_C@_0P@BCFIJDMK@notifyonchange?$AA@
 ??_C@_0P@BGIADNNC@togglebtnfixed?$AA@
+??_C@_0P@BIFMBFP@?$CF?42u?4?$CF?42u?4?$CF?42u?$AA@
 ??_C@_0P@BJHADBBK@INVALID_HANDLE?$AA@
 ??_C@_0P@BLLPHLHN@gobackdisabled?$AA@
 ??_C@_0P@CBBAGJII@GripPercentage?$AA@
@@ -12027,6 +12068,7 @@
 ??_C@_0P@HJJEILDJ@ViewWebBrowser?$AA@
 ??_C@_0P@HOJGPHBA@Content?9Length?$AA@
 ??_C@_0P@IHOCDGNG@window_offsetY?$AA@
+??_C@_0P@IHONDGJL@?$CF?42u?3?$CF?42u?3?$CF?42u?$AA@
 ??_C@_0P@IIDBILJC@riot_leader_?$CFd?$AA@
 ??_C@_0P@IIKFFOND@CookieData?$CF05u?$AA@
 ??_C@_0P@IIMFFCH@mission_target?$AA@
@@ -16027,6 +16069,7 @@
 ?Cnt_007FF120@G87_Cam_007C1980@@QAEHXZ
 ?ColLeft@cGZWinTextEdit@@UAE_NXZ
 ?ColRight@cGZWinTextEdit@@UAE_NXZ
+?CollectEntry_0093756A@@YAXPAVcRZString@@0PAX@Z
 ?ColorBox8D6CF0@@YAXPAXHHHHHH@Z
 ?ColorMask@cGDriver@nSGLDX7@@UAEX_N@Z
 ?ColorMultiplier@cGDriver@nSGLDX7@@UAEXMMM@Z
@@ -31404,6 +31447,7 @@
 ?GetMsgSrvF179@@YAPAVcISvcMsgSrv@@XZ
 ?GetMsgs_0076f260@G162X_00771440@@QAEXUG162Ref_00771440@@@Z
 ?GetMySim_gm1289g@@YAPAUcSC4MySimWinProc_gm1289g@@XZ
+?GetName@cRZPathParts_0094680F@@QAEABVcRZString@@XZ
 ?GetName@cSC4Advisor@@UBEPAVcTextRef@@XZ
 ?GetName@cStmUTM@@UAEPAXXZ
 ?GetName@cStmXA@@UAEPAXXZ
@@ -33223,6 +33267,7 @@
 ?IsGarbageCollectionActive@cGZPersistCacheStrategyBasic@@UAE_NXZ
 ?IsGarbageCollectionActive@cGZPersistResourceManager@@UAE_NXZ
 ?IsGood_0075EBD0_0075EBD0_0075EBD0@M13Lava_0075EBD0_0075EBD0_0075EBD0@@QAE_NH@Z
+?IsHexId_0094680F@cClassBDD9D7A5_0094680F@@IAE_NABVcIGZString@@@Z
 ?IsHiddenPaused@cSC424HourClock@@UAE_NXZ
 ?IsIdentityMatrix@nSGLDX7@@YAHPBM@Z
 ?IsImaginaryConnection_0065E260@cSC4UndergroundOccupant_0065E260@@QAEDH@Z
@@ -33568,6 +33613,7 @@
 ?LoadFloraModels_00494390@cSC4ModelMaker_00494390@@QAE_NPAUcISC4Occupant_00494390@@HHI@Z
 ?LoadFoundationModels_00494390@cSC4ModelMaker_00494390@@QAE_NPAUcISC4Occupant_00494390@@HHI@Z
 ?LoadFromProperty@cSC4ResponseCurve_006FBAB0@@QAE_NABUcGZPersistResourceKey@@I@Z
+?LoadHitManTypeGroups_0093756A@cSndConfig_0093756A@@QAE_NXZ
 ?LoadIconSlot@cGZWinFileBrowser@@QAE_NI@Z
 ?LoadIdentity@cGDriver@nSGLDX7@@UAEXXZ
 ?LoadIndex@cNetCache@@QAE_NXZ
@@ -33581,6 +33627,7 @@
 ?LoadNamed@tConvC@@QAE_NAAVcRZString@@IIII@Z
 ?LoadNetworkModels_00494390@cSC4ModelMaker_00494390@@QAE_NPAUcISC4Occupant_00494390@@HH@Z
 ?LoadObl_6b0660_006B2960@Sim_006B2960@@QAEDH@Z
+?LoadPackedDbSegments_0093756A@cSndConfig_0093756A@@QAE_NXZ
 ?LoadPath@cClass3C1CF59E@@UAE_NABVcIGZString@@@Z
 ?LoadPlayerDriveParameters@Heli@@QAEXPAUHeliType@@@Z
 ?LoadPlayerDriveParameters@g88Heli@@QAEXH@Z
@@ -33592,11 +33639,15 @@
 ?LoadRes@tBmpRes@@QAE_NPAXG@Z
 ?LoadResourceA@cGZImageFactory2@@UAE_NPAXGPAPAX@Z
 ?LoadResourceB@cGZImageFactory2@@UAE_NPAX0III@Z
+?LoadResourceFactories_0093756A@cSndConfig_0093756A@@QAE_NXZ
+?LoadSndCreators_0093756A@cSndConfig_0093756A@@QAE_NXZ
+?LoadSndDataSourceCreators_0093756A@cSndConfig_0093756A@@QAE_NXZ
 ?LoadStr@@YADPAUStr@@HIPAUReg@@@Z
 ?LoadStream@cGZImageFactory2@@UAE_NPAPAXPAXI@Z
 ?LoadTextureLevel@cGDriver@nSGLDX7@@UAEXIHIIIIIIIPBX@Z
 ?LoadTextureLevel@cGDriver@nSGLGL@@UAEXIHIIIIIIIPBX@Z
 ?LoadTileVerifiers_00623310@@YAXPAUcIGZPersistResourceManager_00623310@@PBD@Z
+?LoadTrackDataBlocks_0093756A@cSndConfig_0093756A@@QAE_NXZ
 ?LoadType2@cGZImageConv2@@QAE_NPAVcIGZPersistDBSerialRecord@@PBUtHdr5@@PBUtFmt@@@Z
 ?LoadUndergroundConnectionModels_00494390@cSC4ModelMaker_00494390@@QAE_NPAUcISC4Occupant_00494390@@HH@Z
 ?LoadWith@cClassA2FFB5D3@@QAE_NPAVcClass2A316C02@@HPAVcIGimexSurface@@I@Z
@@ -34129,6 +34180,7 @@
 ?Mgr_008793EC@@YAPAUG212Mgr_007CC000@@XZ
 ?Mgr_008793EC_007CC0B0@@YAPAUMgr_007CC0B0_007CC0B0@@XZ
 ?Mgr_602180@@YAPAUG22Mgr@@XZ
+?Mid@cRZString@@QBE?AV1@II@Z
 ?Min@ColorMap_7DB6A0_007DB450@@QAEMXZ
 ?MinDate@cGZDate@@UBEXABVcIGZDate@@AAV2@@Z
 ?Minute@cF99Time@@QAEHXZ
@@ -35792,6 +35844,7 @@
 ?PushBack@cListAPush@@QAEXABV?$cRefA@VcIGZUnknown@@@@@Z
 ?PushBack@cLstPush_009384C1@@QAEXABURefPF83_009384C1@@@Z
 ?PushBack@cMsgListW@@QAEXABUcMsgTargetInfoW@@@Z
+?PushBack@cPointVec_00946039@@QAEXABUsPoint2_00946039@@@Z
 ?PushBack@cPtrVec@@QAEXABQAVcHtmlItem04@@@Z
 ?PushBack@cPtrVecR@@QAEXABQAVcHtmlItem@@@Z
 ?PushBack@cScopeVec@@QAEXABQAUcIScope@@@Z
@@ -36573,6 +36626,7 @@
 ?RZHeapFree2@@YAXPAXI@Z
 ?RZHexToBinary@@YA_NPBDIPAX@Z
 ?RZHexToULong@@YAKPBD@Z
+?RZHexToULong_0094680F@@YAKPBD@Z
 ?RZIntPowDouble@@YANHH@Z
 ?RZIsDebuggerPresent@@YA_NXZ
 ?RZIsDebuggerPresent_0044ACD0@@YA_NXZ
@@ -36745,6 +36799,8 @@
 ?RZStringToULong_0046FB10@@YAKPBD@Z
 ?RZStringToULong_00672CD0@@YAKPBD@Z
 ?RZStringToULong_00936707@@YAKPBD@Z
+?RZStringToULong_0093756A@@YAKPBD@Z
+?RZStringToULong_00946039@@YAKPBD@Z
 ?RZStringToWide@@YAXABVcIGZString@@PAGPAII@Z
 ?RZStringsDiffer@@YA_NPBVcRZString@@0@Z
 ?RZSwap64@@YG_K_K@Z
@@ -36810,6 +36866,7 @@
 ?RandomUint32Uniform@cRZRandom@@QAEII@Z
 ?RandomUint32Uniform@cRZRandom_006B2CB0@@QAEII@Z
 ?RandomUint32Uniform@cRZRandom_006C78D0@@QAEII@Z
+?RandomUint32Uniform@cRZRandom_0094680F@@QAEIXZ
 ?RandomUint32UniformMax@cRZRandom_0053FA40@@QAEII@Z
 ?Range@G35D_Rnd@@QAENNN@Z
 ?Range@G35L_Rnd_005A8930@@QAENNN@Z
@@ -36983,6 +37040,7 @@
 ?ReadG733_005B1DC0@@YAXPAUStream733_005B1DC0@@PAX@Z
 ?ReadGZ@@YADPAUStream@@IPAXH@Z
 ?ReadGZSerializable_00553E90@@YA_NPAUStrm_00553E90@@KPAPAUIRef_00553E90@@H@Z
+?ReadGZSerialization650_00694B00@@YA_NPAUStream650_00694B00@@IPAPAUcISC4Demand_00694B00@@H@Z
 ?ReadGZ_005d9730@@YADPAUSt@@IPAXH@Z
 ?ReadGZ_005d9730_0046A820@@YA_NPAUIStr_46A820_0046A820@@IPAXH@Z
 ?ReadGZ_5D9730_006574A0@@YADPAUStream_006574A0@@IPAXH@Z
@@ -40453,6 +40511,7 @@
 ?StretchBltAlphaModulate@cGDriver@nSGLGL@@UAEXHHHHHHIIPBX_N0I@Z
 ?StringEquals_005EE9C0@@YA_NPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD@Z
 ?StringHashKey@@YAIPBD_N@Z
+?StringHashKey_0094680F@@YAIPBD_N@Z
 ?Strip@Str778_00778810@@QAEXPADH@Z
 ?StripNewlines@cTEOuter@@QAEIPADPAI@Z
 ?Strlen@K41B_Str@@QAEHXZ
@@ -41392,6 +41451,7 @@
 ?UpdateTrip_00427770_0042DC90@This836k_0042DC90@@QAEXHHHHH@Z
 ?UpdateUnadjustedProtectionGrid_006AE0C0@ProtSim_006AE0C0_006AE0C0@@QAEXXZ
 ?UpdateVisualEffectTransform_005EE9C0@cSC4PropOccupantVisualEffect_005EE9C0@@QAEXXZ
+?UpdateVolume_0094680F@cClassBDD9D7A5_0094680F@@IAEXXZ
 ?Update_004209D0@G226_Win54_0054A660@@QAEXXZ
 ?Update_00469C80@G203D_00469C80_00469C80@@QAE_NPAUG203R_00469C80_00469C80@@H@Z
 ?Update_00477560@C477_00477560@@QAEXXZ
@@ -44413,6 +44473,7 @@
 ?clear@?$_List_base@V?$cRefB@VcISndHandler@@@@V?$allocator@V?$cRefB@VcISndHandler@@@@@_STL@@@_STL@@QAEXXZ
 ?clear@?$_List_base@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAEXXZ
 ?clear@?$_List_base@VE527@@V?$allocator@VE527@@@_STL@@@_STL@@QAEXXZ
+?clear@?$_List_base@VcPropMapRef_0093FA5B@@V?$allocator@VcPropMapRef_0093FA5B@@@_STL@@@_STL@@QAEXXZ
 ?clear@?$_List_base@VcRZString@@U?$A@VcRZString@@$00@@@_STL@@QAEXXZ
 ?clear@?$_List_base@VcRZString@@U?$A@VcRZString@@$02@@@_STL@@QAEXXZ
 ?clear@?$_List_base@VcRZString@@U?$A@VcRZString@@$04@@@_STL@@QAEXXZ
@@ -45911,6 +45972,7 @@
 ?gCRC24Table@nRZHash@@3PAIA
 ?gCRC32Table@nRZHash@@3PAIA
 ?gCallSignExt@@3PBDB
+?gCellStartCount_0094680F@@3HA
 ?gCheatStrA@@3PBDB
 ?gCheatStrB@@3PBDB
 ?gCheats_0069D240@@3PAUICheats_0069D240@@A
@@ -46184,6 +46246,7 @@
 ?gPanelRect@@3UcRZRect@@B
 ?gPathMgr_005096B0@@3PAVPathMgr_005096B0@@A
 ?gPipeBridge_00623310@@3UcSC4NetworkTypeInfo_00623310@@A
+?gPitchTable_0094680F@@3PANA
 ?gPl615040_00615040@@3PAPAUPl615040_00615040@@A
 ?gPolice_007D20E0@@3PAUIPol_007D20E0@@A
 ?gPoolA@@3UcPoolA@@A
@@ -46400,6 +46463,7 @@
 ?gUnknown05@@3PAUcIUnknown05_004E2AA0@@A
 ?gV52@@3PBDB
 ?gVisualEffectManager_005EE9C0@@3PAVcISC4VisualEffectManager_005EE9C0@@A
+?gVolumeScale_0094680F@@3MB
 ?gVt337_0050D910@@3PAPAXA
 ?gVt_AC55D8@@3PAPAXA
 ?gWeightA127@@3PAUsW@@A
@@ -53797,6 +53861,7 @@
 ?push_back@?$list@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRefB@VcIGZUnknown@@@@@Z
 ?push_back@?$list@V?$cRefB@VcISndHandler@@@@V?$allocator@V?$cRefB@VcISndHandler@@@@@_STL@@@_STL@@QAEXABV?$cRefB@VcISndHandler@@@@@Z
 ?push_back@?$list@V?$cRefX@VcIGZWin@@@@V?$allocator@V?$cRefX@VcIGZWin@@@@@_STL@@@_STL@@QAEXABV?$cRefX@VcIGZWin@@@@@Z
+?push_back@?$list@VcPropMapRef_0093FA5B@@V?$allocator@VcPropMapRef_0093FA5B@@@_STL@@@_STL@@QAEXABVcPropMapRef_0093FA5B@@@Z
 ?push_back@?$list@VcRZString@@U?$A@VcRZString@@$00@@@_STL@@QAEXABVcRZString@@@Z
 ?push_back@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXABVcRZString@@@Z
 ?push_back@?$vector@IU?$A@I$00@@@_STL@@QAEXABI@Z
@@ -57350,8 +57415,10 @@ __real@3f4ccccd
 __real@3f50000000000000
 __real@3f50624dd2f1a9fc
 __real@3f5db3d7
+__real@3f60101010101010
 __real@3f666666
 __real@3f689374c0000000
+__real@3f70101010101010
 __real@3f733333
 __real@3f75c28f
 __real@3f76c16c16c16c17
@@ -57365,6 +57432,7 @@ __real@3f851eb8
 __real@3f860a92
 __real@3f8ccccd
 __real@3f8e38e4
+__real@3f91111111111111
 __real@3f91df46a2529d39
 __real@3f91df46aaaaaaab
 __real@3f947ae147ae147b
@@ -57415,10 +57483,15 @@ __real@40400000
 __real@4049000000000000
 __real@40490fdb
 __real@404ca5dc1a63c1f8
+__real@404e000000000000
 __real@40555555
 __real@4059000000000000
 __real@405e000000000000
+__real@4066800000000000
+__real@406e000000000000
+__real@406fe00000000000
 __real@4070000000000000
+__real@4076800000000000
 __real@40800000
 __real@408f400000000000
 __real@4090000000000000

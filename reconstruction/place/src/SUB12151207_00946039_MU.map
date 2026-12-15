@@ -1,0 +1,15 @@
+# COMDATs of src/o1/cFreshScore/SUB12151207_00946039_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_01ODHLEDKK@?$CI?$AA@ .rdata$00AAEA98
+S ??_C@_04OKGDLNCL@NONE?$AA@ .rdata$00AD49B4
+S ??_C@_0EM@PKAEOEAL@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@ .rdata$00AD49C0
+S ??_C@_0DK@MIHFAJCM@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@ .rdata$00AD4A0C
+S ??_C@_0EI@ELILJNLN@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@ .rdata$00AD4A48
+S ??_C@_07CHLJCGJH@?$CFld?0?$CFld?$AA@ .rdata$00AD4A90
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_01PKGAHCOL@?$CJ?$AA@
+R ??_C@_01EEMJAFIK@?6?$AA@
+R ??_C@_07CPCPJPKL@version?$AA@

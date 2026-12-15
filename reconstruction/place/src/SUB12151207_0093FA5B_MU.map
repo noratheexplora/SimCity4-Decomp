@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cNotifyD5/SUB12151207_0093FA5B_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7cSndValue_0093FA5B@@6B@
+R ??_7?$tSndValue_0093FA5B@I$0OLGBOEPH@@@6B@
+R ?clear@?$_List_base@VcPropMapRef_0093FA5B@@V?$allocator@VcPropMapRef_0093FA5B@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@VcPropMapRef_0093FA5B@@V?$allocator@VcPropMapRef_0093FA5B@@@_STL@@@_STL@@QAEXABVcPropMapRef_0093FA5B@@@Z
