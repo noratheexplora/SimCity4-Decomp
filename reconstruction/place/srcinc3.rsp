@@ -1,3 +1,11 @@
+/INCLUDE:??_C@_0BG@OADABNJB@l_bridge_congestion_h?$AA@
+/INCLUDE:??_C@_0BG@OCPALDLD@?$DMFONT?5COLOR?$DN?$CC?$CD8e9499?$CC?$AA@
+/INCLUDE:??_C@_0BG@ODLOKFOC@mission_failure_money?$AA@
+/INCLUDE:??_C@_0BG@OHOABBIK@g_tax_rate_i_hightech?$AA@
+/INCLUDE:??_C@_0BG@OJKDOABH@l_avenue_congestion_h?$AA@
+/INCLUDE:??_C@_0BG@OKPHJJOD@Sample?5file?5not?5found?$AA@
+/INCLUDE:??_C@_0BG@OMFFLHFH@building_initial_cost?$AA@
+/INCLUDE:??_C@_0BG@PCKCCKMA@glMultiTexCoord1ivARB?$AA@
 /INCLUDE:??_C@_0BG@PFOFJMPJ@g_uncollected_garbage?$AA@
 /INCLUDE:??_C@_0BG@PHKNBJKA@?$DMFONT?5COLOR?$DN?$CC?$CDb00000?$CC?$AA@
 /INCLUDE:??_C@_0BG@PJDNJODO@Set?5Lot?5Foundation?4?4?4?$AA@
@@ -1871,11 +1879,3 @@
 /INCLUDE:?QueryInterface@cGZSCImageConv@@WBI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZTicker@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinB@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinBMP@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinBtn@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinCombo@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinDnDMgr@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinDnDMgr@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinDnDMgr@@WCE@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinDnDMgr@@WM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinF2@@W3AE_NIPAPAX@Z

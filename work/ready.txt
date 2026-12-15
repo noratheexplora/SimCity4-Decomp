@@ -24180,3 +24180,8 @@ dec/sub12151323_007BB5C0_mu.cpp
 dec/sub12151347_00589BD0_mu.cpp
 dec/sub12151411_00414040_mu.cpp
 dec/sub12151419_00614F20_mu.cpp
+dec/sub12151453_005FCB70_mu.cpp
+dec/sub12151453_004B66C0_mu.cpp
+dec/sub12151453_00589E80_mu.cpp
+dec/sub12151453_00818D20_mu.cpp
+dec/sub12151453_00818CA0_mu.cpp

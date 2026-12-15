@@ -1,3 +1,5 @@
+#include <string>
+namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 //@@block 006A1A40
 #include <vector>
 #include "cRZString.h"
@@ -211,4 +213,6 @@ char cSC4CrimeSimulator::AddCrimeEvent(cISC4Lot *lot)
 #pragma code_seg()
 // submitted: noratheexplora
 // fixes-bug: full rewrite with real types (cRZString, std::vector, CrimeType/CrimeEvent structs). The draft's roulette loop read an uninitialised fVar12 instead of rand(0,total), never summed the weights, freed the index vector before using it, passed uninitialised piVar3/local_24, and dropped the GetBuilding/effect calls. Remaining: our build inlines the cRZString substring ctor (4089b0) and the events vector _M_insert_overflow, which the original calls
+// improves: 006A1A40
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 006A1A40
