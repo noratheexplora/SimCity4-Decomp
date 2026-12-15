@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0BG@PFOFJMPJ@g_uncollected_garbage?$AA@
+/INCLUDE:??_C@_0BG@PHKNBJKA@?$DMFONT?5COLOR?$DN?$CC?$CDb00000?$CC?$AA@
+/INCLUDE:??_C@_0BG@PJDNJODO@Set?5Lot?5Foundation?4?4?4?$AA@
+/INCLUDE:??_C@_0BG@PJHFECPI@OffRoadTurnAngleRange?$AA@
+/INCLUDE:??_C@_0BG@PPFOFDGK@glBufferRegionEnabled?$AA@
 /INCLUDE:??_C@_0BH@BBKDOKML@Not?5in?5particles?5block?$AA@
 /INCLUDE:??_C@_0BH@BIEJDLLJ@coverage_success_count?$AA@
 /INCLUDE:??_C@_0BH@CDAEJMHC@?5?5?5?5?5?5Object?5GZCLSID?3?5?$AA@
@@ -1874,9 +1879,3 @@
 /INCLUDE:?QueryInterface@cGZWinDnDMgr@@WCE@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinDnDMgr@@WM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinF2@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinFileBrowser@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinGrid@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinItems@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinLabel@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinLineInput@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinListBox@@WNI@AE_NIPAPAX@Z

@@ -187,6 +187,7 @@
 ??$_M_range_insert@PAUR587BA0@@@?$vector@UR587BA0@@V?$allocator@UR587BA0@@@_STL@@@_STL@@QAEXPAUR587BA0@@00ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PAUR587D40@@@?$vector@UR587D40@@V?$allocator@UR587D40@@@_STL@@@_STL@@QAEXPAUR587D40@@00ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PBH@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHPBH1ABUforward_iterator_tag@1@@Z
+??$_M_range_insert@PBI@?$vector@IU?$RZSTLAllocator_00414040@I@@@_STL@@QAEXPAIPBI1ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PBUG587R@@@?$vector@UG587R@@V?$allocator@UG587R@@@_STL@@@_STL@@QAEXPAUG587R@@PBU2@1ABUforward_iterator_tag@1@@Z
 ??$_M_read_float@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@D@_STL@@YA_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@AAV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@0@1AAVios_base@0@PAD@Z
 ??$_M_read_float@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@G@_STL@@YA_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@AAV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@0@1AAVios_base@0@PAG@Z
@@ -802,6 +803,7 @@
 ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 ??$__uninitialized_copy@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
 ??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__true_type@0@@Z
 ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 ??$__uninitialized_copy@PAU?$ARef_00497CF0_00497CF0@URegion_00497CF0_00497CF0@@@@PAU1@@_STL@@YAPAU?$ARef_00497CF0_00497CF0@URegion_00497CF0_00497CF0@@@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAU?$S@$08@@PAU1@@_STL@@YAPAU?$S@$08@@PAU1@00ABU__false_type@0@@Z
@@ -957,6 +959,7 @@
 ??$__uninitialized_copy@PAV?$vector@_NV?$allocator@_N@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@_NV?$allocator@_N@_STL@@@0@PAV10@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAVZRS_0044EDA0@@PAV1@@_STL@@YAPAVZRS_0044EDA0@@PAV1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAVcGZPlayListEntry@@PAV1@@_STL@@YAPAVcGZPlayListEntry@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
 ??$__uninitialized_copy@PBU?$S@$03@@PAU1@@_STL@@YAPAU?$S@$03@@PBU1@0PAU1@ABU__false_type@0@@Z
 ??$__uninitialized_copy@PBU?$pair@II@_STL@@PAU12@@_STL@@YAPAU?$pair@II@0@PBU10@0PAU10@ABU__false_type@0@@Z
 ??$__uninitialized_copy@PBUE10_006D68B0@@PAU1@@_STL@@YAPAUE10_006D68B0@@PBU1@0PAU1@ABU__false_type@0@@Z
@@ -1147,6 +1150,7 @@
 ??$copy@PADPAD@_STL@@YAPADPAD00@Z
 ??$copy@PAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@@_STL@@YA?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@PAUcLBItem@@0U10@@Z
 ??$copy@PBDPAD@_STL@@YAPADPBD0PAD@Z
+??$copy@PBIPAI@_STL@@YAPAIPBI0PAI@Z
 ??$copy@PBJPAJ@_STL@@YAPAJPBJ0PAJ@Z
 ??$copy@PBQAXPAPAX@_STL@@YAPAPAXPBQAX0PAPAX@Z
 ??$copy@PBU?$pair@P6AXW4event@ios_base@_STL@@AAV23@H@ZH@_STL@@PAU12@@_STL@@YAPAU?$pair@P6AXW4event@ios_base@_STL@@AAV23@H@ZH@0@PBU10@0PAU10@@Z
@@ -1188,7 +1192,9 @@
 ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBHUS1@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUS1@@@_STL@@@2@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBHUS1@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUS1@@@_STL@@@2@@0@0@Z
 ??$distance@U?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@0@0@Z
 ??$equal@PAGPAGU?$_Eq_traits@V?$char_traits@G@_STL@@@_STL@@@_STL@@YA_NPAG00U?$_Eq_traits@V?$char_traits@G@_STL@@@0@@Z
+??$fill@PAGG@_STL@@YAXPAG0ABG@Z
 ??$fill@PAHH@_STL@@YAXPAH0ABH@Z
+??$fill@PAII@_STL@@YAXPAI0ABI@Z
 ??$fill@PAJJ@_STL@@YAXPAJ0ABJ@Z
 ??$fill@PAPAUP267_004FBA20@@PAU1@@_STL@@YAXPAPAUP267_004FBA20@@0ABQAU1@@Z
 ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
@@ -6529,6 +6535,7 @@
 ??4?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$vector@UR267_00727D70@@V?$allocator@UR267_00727D70@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$vector@UR_005907A0@@V?$allocator@UR_005907A0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+??4?$vector@USX006D6880_006D6880@@U?$RZSTLAllocator@USX006D6880_006D6880@@@@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$vector@UT24_760480@@V?$allocator@UT24_760480@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$vector@UV271_005B1680@@V?$allocator@UV271_005B1680@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 ??4?$vector@UV271_005F3940@@V?$allocator@UV271_005F3940@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
@@ -52077,6 +52084,7 @@
 ?RZResolveShortcut@@YA_NPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@0@Z
 ?RZResolveShortcutA@@YAHPBDPADH@Z
 ?RZSTLAlloc@@YAPAXI@Z
+?RZSTLAlloc_00414040@@YAPAXI@Z
 ?RZSTLAlloc_0044ACD0@@YAPAXI@Z
 ?RZSTLAlloc_00450350@@YAPAXI@Z
 ?RZSTLAlloc_00490B80@@YAPAXI@Z
@@ -52101,6 +52109,7 @@
 ?RZSTLFree7AD_0057D660_0057D660@@YAXPAX@Z
 ?RZSTLFree7AD_007AD2C0@@YAXPAX@Z
 ?RZSTLFree@@YAXPAX@Z
+?RZSTLFree_00414040@@YAXPAX@Z
 ?RZSTLFree_0043B200@@YAXPAX@Z
 ?RZSTLFree_00446350@@YAXPAX@Z
 ?RZSTLFree_00450350@@YAXPAX@Z
@@ -61686,6 +61695,7 @@
 ?_M_fill_insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@IABH@Z
 ?_M_fill_insert@?$list@JU?$GAl14_004EA390@J@@@_STL@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@_STL@@@2@IABJ@Z
 ?_M_fill_insert@?$list@UT57D9@@V?$allocator@UT57D9@@@_STL@@@_STL@@QAEXU?$_List_iterator@UT57D9@@U?$_Nonconst_traits@UT57D9@@@_STL@@@2@IABUT57D9@@@Z
+?_M_fill_insert@?$vector@GU?$A1316_00614D00_00614D00_00614F20@G@@@_STL@@QAEXPAGIABG@Z
 ?_M_fill_insert@?$vector@GV?$allocator@G@_STL@@@_STL@@QAEXPAGIABG@Z
 ?_M_fill_insert@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHIABH@Z
 ?_M_fill_insert@?$vector@IU?$A@I$00@@@_STL@@QAEXPAIIABI@Z
@@ -62013,6 +62023,7 @@
 ?_M_insert_aux@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@2@IABQAUBOcc_6CCE30_006CCE30@@@Z
 ?_M_insert_aux@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@_N@Z
 ?_M_insert_overflow@?$vector@GU?$A1316_00614D00_00614D00@G@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
+?_M_insert_overflow@?$vector@GU?$A1316_00614D00_00614D00_00614F20@G@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
 ?_M_insert_overflow@?$vector@GV?$allocator@G@_STL@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
 ?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z
 ?_M_insert_overflow@?$vector@IU?$A1325_006151B0_006151B0@I@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z

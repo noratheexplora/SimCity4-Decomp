@@ -1,3 +1,7 @@
+/INCLUDE:??_7cSC4TrafficAutomataManager_00554360@@6BI3_00554360@@@
+/INCLUDE:??_7cSC4ViewInputControlDispatch@@6BVICD_B28@@@
+/INCLUDE:??_7cSC4ViewInputControlDispatch@@6BcSC4ViewInputControl@@@
+/INCLUDE:??_7cSC4ViewInputControlNetworkTool_006620A0@@6BI28_6620A0_006620A0@@@
 /INCLUDE:??_7cSC4ViewInputControlNetworkTool_006620A0@@6BcSC4ViewInputControl_6620A0_006620A0@@@
 /INCLUDE:??_7cSC4ViewInputControlSignLabelDemolish@@6B@
 /INCLUDE:??_7cSC4WaterPathFinder@@6B@
@@ -2247,8 +2251,3 @@
 /INCLUDE:??_C@_0BG@OKPHJJOD@Sample?5file?5not?5found?$AA@
 /INCLUDE:??_C@_0BG@OMFFLHFH@building_initial_cost?$AA@
 /INCLUDE:??_C@_0BG@PCKCCKMA@glMultiTexCoord1ivARB?$AA@
-/INCLUDE:??_C@_0BG@PFOFJMPJ@g_uncollected_garbage?$AA@
-/INCLUDE:??_C@_0BG@PHKNBJKA@?$DMFONT?5COLOR?$DN?$CC?$CDb00000?$CC?$AA@
-/INCLUDE:??_C@_0BG@PJDNJODO@Set?5Lot?5Foundation?4?4?4?$AA@
-/INCLUDE:??_C@_0BG@PJHFECPI@OffRoadTurnAngleRange?$AA@
-/INCLUDE:??_C@_0BG@PPFOFDGK@glBufferRegionEnabled?$AA@

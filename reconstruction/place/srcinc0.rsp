@@ -46,6 +46,7 @@
 /INCLUDE:??$_M_range_insert@PAUE16@@@?$vector@UE16@@V?$allocator@UE16@@@_STL@@@_STL@@QAEXPAUE16@@00ABUforward_iterator_tag@1@@Z
 /INCLUDE:??$_M_range_insert@PAUR587BA0@@@?$vector@UR587BA0@@V?$allocator@UR587BA0@@@_STL@@@_STL@@QAEXPAUR587BA0@@00ABUforward_iterator_tag@1@@Z
 /INCLUDE:??$_M_range_insert@PAUR587D40@@@?$vector@UR587D40@@V?$allocator@UR587D40@@@_STL@@@_STL@@QAEXPAUR587D40@@00ABUforward_iterator_tag@1@@Z
+/INCLUDE:??$_M_range_insert@PBI@?$vector@IU?$RZSTLAllocator_00414040@I@@@_STL@@QAEXPAIPBI1ABUforward_iterator_tag@1@@Z
 /INCLUDE:??$_M_range_insert@PBUG587R@@@?$vector@UG587R@@V?$allocator@UG587R@@@_STL@@@_STL@@QAEXPAUG587R@@PBU2@1ABUforward_iterator_tag@1@@Z
 /INCLUDE:??$_S_merge@HV?$allocator@H@_STL@@U?$less@H@2@@_STL@@YAXAAV?$list@HV?$allocator@H@_STL@@@0@0U?$less@H@0@@Z
 /INCLUDE:??$_S_sort@IV?$allocator@I@_STL@@U?$less@I@2@@_STL@@YAXAAV?$list@IV?$allocator@I@_STL@@@0@U?$less@I@0@@Z
@@ -706,7 +707,3 @@
 /INCLUDE:??0S2F62@@QAE@ABU0@@Z
 /INCLUDE:??0TargetAndType@cGZMessageServer2@@QAE@ABU01@@Z
 /INCLUDE:??0cElemA@@QAE@ABU0@@Z
-/INCLUDE:??0cElemB@@QAE@ABU0@@Z
-/INCLUDE:??0cElemC@@QAE@ABU0@@Z
-/INCLUDE:??0cFontColor@@QAE@XZ
-/INCLUDE:??0cGZCOMLibrary@@QAE@ABV0@@Z

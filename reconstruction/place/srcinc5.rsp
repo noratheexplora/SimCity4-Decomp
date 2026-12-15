@@ -1,3 +1,6 @@
+/INCLUDE:?_M_insert_overflow@?$vector@Us28@nSGLDX7@@V?$allocator@Us28@nSGLDX7@@@_STL@@@_STL@@IAEXPAUs28@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
+/INCLUDE:?_M_insert_overflow@?$vector@UsCrashRec@@V?$allocator@UsCrashRec@@@_STL@@@_STL@@IAEXPAUsCrashRec@@ABU3@ABU__false_type@2@I_N@Z
+/INCLUDE:?_M_insert_overflow@?$vector@UsDXMode@nSGLDX7@@V?$allocator@UsDXMode@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsDXMode@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UsEntry94@@V?$allocator@UsEntry94@@@_STL@@@_STL@@IAEXPAUsEntry94@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UsLight7@nSGLDX7@@V?$allocator@UsLight7@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsLight7@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UsLuaReg@@V?$allocator@UsLuaReg@@@_STL@@@_STL@@IAEXPAUsLuaReg@@ABU3@ABU__false_type@2@I_N@Z

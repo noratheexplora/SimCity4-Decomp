@@ -1,3 +1,9 @@
+/INCLUDE:?QueryInterface@cGZWinFileBrowser@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinGrid@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinItems@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinLabel@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinLineInput@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinListBox@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinMsgBox@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinMsgBox@@WNM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinOptGrp@@WNI@AE_NIPAPAX@Z
@@ -512,8 +518,8 @@
 /INCLUDE:?_M_fill_assign@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEXI_N@Z
 /INCLUDE:?_M_fill_insert@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@QAEXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@2@IABQAUBOcc_6CCE30_006CCE30@@@Z
 /INCLUDE:?_M_fill_insert@?$list@UT57D9@@V?$allocator@UT57D9@@@_STL@@@_STL@@QAEXU?$_List_iterator@UT57D9@@U?$_Nonconst_traits@UT57D9@@@_STL@@@2@IABUT57D9@@@Z
+/INCLUDE:?_M_fill_insert@?$vector@GU?$A1316_00614D00_00614D00_00614F20@G@@@_STL@@QAEXPAGIABG@Z
 /INCLUDE:?_M_fill_insert@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHIABH@Z
-/INCLUDE:?_M_fill_insert@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXPAIIABI@Z
 /INCLUDE:?_M_fill_insert@?$vector@PAUP267_004FBA20@@V?$allocator@PAUP267_004FBA20@@@_STL@@@_STL@@QAEXPAPAUP267_004FBA20@@IABQAU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UE1547_5A46@@V?$allocator@UE1547_5A46@@@_STL@@@_STL@@QAEXPAUE1547_5A46@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UE1547_5A46_s004BFF30@@V?$allocator@UE1547_5A46_s004BFF30@@@_STL@@@_STL@@QAEXPAUE1547_5A46_s004BFF30@@IABU3@@Z
@@ -727,6 +733,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@Ugm1249_E_006B7220@@V?$allocator@Ugm1249_E_006B7220@@@_STL@@@_STL@@IAEXPAUgm1249_E_006B7220@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@Ugm1251_E28@@V?$allocator@Ugm1251_E28@@@_STL@@@_STL@@IAEXPAUgm1251_E28@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@Ugm1253_J_E@@V?$allocator@Ugm1253_J_E@@@_STL@@@_STL@@IAEXPAUgm1253_J_E@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@Us28@nSGLDX7@@V?$allocator@Us28@nSGLDX7@@@_STL@@@_STL@@IAEXPAUs28@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UsCrashRec@@V?$allocator@UsCrashRec@@@_STL@@@_STL@@IAEXPAUsCrashRec@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UsDXMode@nSGLDX7@@V?$allocator@UsDXMode@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsDXMode@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z

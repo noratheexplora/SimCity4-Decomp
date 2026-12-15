@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/SUB12151411_00414040_MU.cpp placed at their original addresses (tools/check.py)
+S ??$_M_range_insert@PBI@?$vector@IU?$RZSTLAllocator_00414040@I@@@_STL@@QAEXPAIPBI1ABUforward_iterator_tag@1@@Z .text$00414040
+K ??$_M_range_insert@PBI@?$vector@IU?$RZSTLAllocator_00414040@I@@@_STL@@QAEXPAIPBI1ABUforward_iterator_tag@1@@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__true_type@0@@Z
+R ??$copy@PBIPAI@_STL@@YAPAIPBI0PAI@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z

@@ -1,0 +1,4 @@
+# COMDATs of src/game/std/SUB12151411_00461210_M.cpp placed at their original addresses (tools/check.py)
+S ??4?$vector@USX006D6880_006D6880@@U?$RZSTLAllocator@USX006D6880_006D6880@@@@@_STL@@QAEAAV01@ABV01@@Z .text$00461210
+K ??4?$vector@USX006D6880_006D6880@@U?$RZSTLAllocator@USX006D6880_006D6880@@@@@_STL@@QAEAAV01@ABV01@@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
