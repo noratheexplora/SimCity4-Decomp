@@ -1,3 +1,10 @@
+/INCLUDE:?QueryInterface@cGZPersistIndexTable@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZPersistResourceManager@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZPersistResourceManager@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZPersistStringResource@@WBE@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZSCImageConv@@WBI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZTicker@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinB@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinBMP@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinBtn@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinCombo@@WNI@AE_NIPAPAX@Z
@@ -732,6 +739,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@UcRec1C@@UcRecAlloc@@@_STL@@IAEXPAUcRec1C@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@IAEXPAUcRecF2@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UcRefF146@@UcPtrAllocF146@@@_STL@@IAEXPAUcRefF146@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UcSpan@@V?$allocator@UcSpan@@@_STL@@@_STL@@IAEXPAUcSpan@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@Uf151CB40_0@@V?$allocator@Uf151CB40_0@@@_STL@@@_STL@@IAEXPAUf151CB40_0@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@Uf151CB44_0@@U?$f151Al@Uf151CB44_0@@@@@_STL@@IAEXPAUf151CB44_0@@ABU3@ABU__false_type@2@I_N@Z

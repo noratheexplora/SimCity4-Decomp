@@ -1,3 +1,6 @@
+/INCLUDE:?_M_insert_overflow@?$vector@UcSpan@@V?$allocator@UcSpan@@@_STL@@@_STL@@IAEXPAUcSpan@@ABU3@ABU__false_type@2@I_N@Z
+/INCLUDE:?_M_insert_overflow@?$vector@Uf151CB40_0@@V?$allocator@Uf151CB40_0@@@_STL@@@_STL@@IAEXPAUf151CB40_0@@ABU3@ABU__false_type@2@I_N@Z
+/INCLUDE:?_M_insert_overflow@?$vector@Uf151CB44_0@@U?$f151Al@Uf151CB44_0@@@@@_STL@@IAEXPAUf151CB44_0@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@Uf151CB4_0@@U?$f151Al@Uf151CB4_0@@@@@_STL@@IAEXPAUf151CB4_0@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@Uf151CB4_1@@U?$f151Al@Uf151CB4_1@@@@@_STL@@IAEXPAUf151CB4_1@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@Uf151W16_0@@U?$f151Al@Uf151W16_0@@@@@_STL@@IAEXPAUf151W16_0@@ABU3@ABU__false_type@2@I_N@Z
@@ -446,4 +449,3 @@
 /INCLUDE:?insert_unique_noresize@?$hashtable@IIU?$hash@I@_STL@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@IU?$_Nonconst_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@_N@2@ABI@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@2@ABK@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@KKUHashShr2_72BA50@@U?$_Identity@K@_STL@@U?$equal_to@K@3@V?$allocator@K@3@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KUHashShr2_72BA50@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@2@ABK@Z
-/INCLUDE:?insert_unique_noresize@?$hashtable@PAVcIGZWinX@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@_STL@@U?$equal_to@PAVcIGZWinX@@@4@V?$allocator@PAVcIGZWinX@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@PAVcIGZWinX@@U?$_Nonconst_traits@PAVcIGZWinX@@@_STL@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@3@U?$equal_to@PAVcIGZWinX@@@3@V?$allocator@PAVcIGZWinX@@@3@@_STL@@_N@2@ABQAVcIGZWinX@@@Z

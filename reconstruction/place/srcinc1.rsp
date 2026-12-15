@@ -1,3 +1,11 @@
+/INCLUDE:??0?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE@ABV01@@Z
+/INCLUDE:??0Arr4B2@@QAE@ABU0@@Z
+/INCLUDE:??0CellSF62@@QAE@ABU0@@Z
+/INCLUDE:??0CellSF62@@QAE@HUS2F62@@@Z
+/INCLUDE:??0DelayedAddOrRemove@cGZMessageServer2@@QAE@ABU01@@Z
+/INCLUDE:??0G8Obj@@QAE@ABU0@@Z
+/INCLUDE:??0GeneralMessageTargetInfo@cGZMessageServer@@QAE@PAVcIGZMessageTarget@@ABUcGZMessage@@@Z
+/INCLUDE:??0Hdr802@@QAE@ABU0@@Z
 /INCLUDE:??0RecF62@@QAE@ABU0@@Z
 /INCLUDE:??0Row@?$cRZSparseMatrix@PAX@@QAE@ABU01@@Z
 /INCLUDE:??0Row@?$cRZSparseMatrix@UCellFormat40@@@@QAE@ABU01@@Z
@@ -1771,10 +1779,3 @@
 /INCLUDE:??_7cSC4RegionalCity_004AC040@@6BcISC4RegionalCity_004AC040@@@
 /INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase0_00547800@@@
 /INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase1_00547800@@@
-/INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase2_00547800@@@
-/INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase3_00547800@@@
-/INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase4_00547800@@@
-/INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase5_00547800@@@
-/INCLUDE:??_7cSC4TimeDisplayMiniWindowWinProc_0078C340@@6B@
-/INCLUDE:??_7cSC4ToolTipManager_007E9300@@6B@
-/INCLUDE:??_7cSC4ToxicOccupant_004ADC20@@6B@

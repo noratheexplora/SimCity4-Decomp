@@ -1,3 +1,10 @@
+/INCLUDE:??_C@_0BG@MHHABKBE@glMultiTexCoord3svARB?$AA@
+/INCLUDE:??_C@_0BG@MJKINIKL@cSC4LandfillDeveloper?$AA@
+/INCLUDE:??_C@_0BG@MMBEFEEA@Delete?5Lot?5Foundation?$AA@
+/INCLUDE:??_C@_0BG@MMKENJDL@ordinance_description?$AA@
+/INCLUDE:??_C@_0BG@MOFEOLNO@No?5such?5texture?3?5?8?$CFs?8?$AA@
+/INCLUDE:??_C@_0BG@NGKGADBA@l_street_congestion_h?$AA@
+/INCLUDE:??_C@_0BG@NJKDCIDH@glMultiTexCoord3dvARB?$AA@
 /INCLUDE:??_C@_0BG@OADABNJB@l_bridge_congestion_h?$AA@
 /INCLUDE:??_C@_0BG@OCPALDLD@?$DMFONT?5COLOR?$DN?$CC?$CD8e9499?$CC?$AA@
 /INCLUDE:??_C@_0BG@ODLOKFOC@mission_failure_money?$AA@
@@ -1872,10 +1879,3 @@
 /INCLUDE:?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZPersistDBSerialRecordBase@@WBM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZPersistDBSerialRecordBase@@WCM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistIndexTable@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistResourceManager@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistResourceManager@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistStringResource@@WBE@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZSCImageConv@@WBI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZTicker@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinB@@W3AE_NIPAPAX@Z

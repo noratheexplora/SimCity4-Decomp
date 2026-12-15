@@ -1,3 +1,6 @@
+"/alternatename:?Find@G124M_0061BD80@@QAEPAPAXPAPAXPBH@Z=?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z"
+"/alternatename:?Find@G13Main@@QAEPAUG13Obj@@XZ=?Get_0057EFD0@G130C_0057EFD0_0057EFD0@@QAEPAXXZ"
+"/alternatename:?Find@G146A_00675170@@QAEXPAHPAI@Z=?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z"
 "/alternatename:?Find@G155M_006C1D10@@QAEXPAPAUG155N_006C1D10@@PAH@Z=?find@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABH@Z"
 "/alternatename:?Find@G156H_00588E50@@QAEPAUG156N_00588E50@@PAUG156V_00588E50@@@Z=?F@G174_HT_0051C9F0_0051C9F0@@QAEPAUG174_Node_0051C9F0_0051C9F0@@ABUG174_Str_0051C9F0_0051C9F0@@@Z"
 "/alternatename:?Find@G158Map_00588DD0@@QAEPAUG158Ent_00588DD0@@PAUG158Str_00588DD0@@@Z=?F@G174_HT_0051C9F0_0051C9F0@@QAEPAUG174_Node_0051C9F0_0051C9F0@@ABUG174_Str_0051C9F0_0051C9F0@@@Z"
@@ -790,6 +793,3 @@
 "/alternatename:?Free_74f800@d26A74f800_00A7D520@@QAEXPAUd26N_00A7D520@@@Z=?Erase@T0074F800@@QAEXH@Z"
 "/alternatename:?Free_76_0076F260@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
 "/alternatename:?Free_76ca20@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?Free_7cf6b0@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?Free_805150_00805150@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?Free_81d960@d26A81d960_00A7F250@@QAEXPAUd26N_00A7F250@@@Z=?_M_erase@?$_Rb_tree@USC4GlyphAndFontInfo_0081D960@@U?$pair@$$CBUSC4GlyphAndFontInfo_0081D960@@PAVcSC4GlyphTextureInfo_0081D960@@@_STL@@U?$_Select1st@U?$pair@$$CBUSC4GlyphAndFontInfo_0081D960@@PAVcSC4GlyphTextureInfo_0081D960@@@_STL@@@3@U?$less@USC4GlyphAndFontInfo_0081D960@@@3@V?$allocator@U?$pair@$$CBUSC4GlyphAndFontInfo_0081D960@@PAVcSC4GlyphTextureInfo_0081D960@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBUSC4GlyphAndFontInfo_0081D960@@PAVcSC4GlyphTextureInfo_0081D960@@@_STL@@@2@@Z"

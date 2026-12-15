@@ -56,6 +56,7 @@
 /INCLUDE:??$__adjust_heap@PAPAUElem@@HPAU1@UCmp@@@_STL@@YAXPAPAUElem@@HHPAU1@UCmp@@@Z
 /INCLUDE:??$__adjust_heap@PAUS16@@HU1@USCmp@@@_STL@@YAXPAUS16@@HHU1@USCmp@@@Z
 /INCLUDE:??$__adjust_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155LBCmp0@@@Z
+/INCLUDE:??$__adjust_heap@PAVcRZString@@HV1@U?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@HHV1@U?$less@VcRZString@@@0@@Z
 /INCLUDE:??$__adjust_heap@PAVcRZString@@HV1@VcFileTimeCompare@@@_STL@@YAXPAVcRZString@@HHV1@VcFileTimeCompare@@@Z
 /INCLUDE:??$__advance@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@H@_STL@@YAXAAU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@HABUbidirectional_iterator_tag@0@@Z
 /INCLUDE:??$__chunk_insertion_sort@PAHHUSortCmp@@@_STL@@YAXPAH0HUSortCmp@@@Z
@@ -272,6 +273,7 @@
 /INCLUDE:??$__make_heap@PAUE16_7C70@@P6A_NABU1@0@ZU1@H@_STL@@YAXPAUE16_7C70@@0P6A_NABU1@1@Z0PAH@Z
 /INCLUDE:??$__make_heap@PAUS16@@USCmp@@U1@H@_STL@@YAXPAUS16@@0USCmp@@0PAH@Z
 /INCLUDE:??$__make_heap@PAUcLBItem@@UcLBCmp70@@U1@H@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@0PAH@Z
+/INCLUDE:??$__make_heap@PAVcRZString@@U?$less@VcRZString@@@_STL@@V1@H@_STL@@YAXPAVcRZString@@0U?$less@VcRZString@@@0@0PAH@Z
 /INCLUDE:??$__make_heap@PAVcRZString@@VcFileTimeCompare@@V1@H@_STL@@YAXPAVcRZString@@0VcFileTimeCompare@@0PAH@Z
 /INCLUDE:??$__median@PAUElem@@UCmp@@@_STL@@YAABQAUElem@@ABQAU1@00UCmp@@@Z
 /INCLUDE:??$__median@US16@@USCmp@@@_STL@@YAABUS16@@ABU1@00USCmp@@@Z
@@ -305,6 +307,7 @@
 /INCLUDE:??$__unguarded_insertion_sort_aux@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@00UCmp@@@Z
 /INCLUDE:??$__unguarded_insertion_sort_aux@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@00USCmp@@@Z
 /INCLUDE:??$__unguarded_insertion_sort_aux@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@00UcLBCmp70@@@Z
+/INCLUDE:??$__unguarded_insertion_sort_aux@PAVcRZString@@V1@U?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@00U?$less@VcRZString@@@0@@Z
 /INCLUDE:??$__unguarded_insertion_sort_aux@PAVcRZString@@V1@VcFileTimeCompare@@@_STL@@YAXPAVcRZString@@00VcFileTimeCompare@@@Z
 /INCLUDE:??$__unguarded_linear_insert@PAHHUSortCmp@@@_STL@@YAXPAHHUSortCmp@@@Z
 /INCLUDE:??$__unguarded_linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@PAU1@UCmp@@@Z
@@ -692,11 +695,3 @@
 /INCLUDE:??0?$vector@UcRZString_5EB9C0@@V?$allocator@UcRZString_5EB9C0@@@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@UsPair2@@V?$allocator@UsPair2@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0Arr4B2@@QAE@ABU0@@Z
-/INCLUDE:??0CellSF62@@QAE@ABU0@@Z
-/INCLUDE:??0CellSF62@@QAE@HUS2F62@@@Z
-/INCLUDE:??0DelayedAddOrRemove@cGZMessageServer2@@QAE@ABU01@@Z
-/INCLUDE:??0G8Obj@@QAE@ABU0@@Z
-/INCLUDE:??0GeneralMessageTargetInfo@cGZMessageServer@@QAE@PAVcIGZMessageTarget@@ABUcGZMessage@@@Z
-/INCLUDE:??0Hdr802@@QAE@ABU0@@Z

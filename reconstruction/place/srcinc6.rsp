@@ -1,3 +1,4 @@
+/INCLUDE:?insert_unique_noresize@?$hashtable@PAVcIGZWinX@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@_STL@@U?$equal_to@PAVcIGZWinX@@@4@V?$allocator@PAVcIGZWinX@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@PAVcIGZWinX@@U?$_Nonconst_traits@PAVcIGZWinX@@@_STL@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@3@U?$equal_to@PAVcIGZWinX@@@3@V?$allocator@PAVcIGZWinX@@@3@@_STL@@_N@2@ABQAVcIGZWinX@@@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@U?$pair@$$CBGD@_STL@@GU?$hash@G@2@U?$_Select1st@U?$pair@$$CBGD@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBGD@_STL@@U?$_Nonconst_traits@U?$pair@$$CBGD@_STL@@@2@GU?$hash@G@2@U?$_Select1st@U?$pair@$$CBGD@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBGD@2@@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@U?$pair@$$CBIG@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIG@_STL@@@2@U?$equal_to@I@2@V?$cGZAllocator_006155C0@U?$pair@$$CBIG@_STL@@@@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBIG@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIG@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIG@_STL@@@2@U?$equal_to@I@2@V?$cGZAllocator_006155C0@U?$pair@$$CBIG@_STL@@@@@_STL@@_N@2@ABU?$pair@$$CBIG@2@@Z
 /INCLUDE:?insert_unique_noresize@?$hashtable@U?$pair@$$CBIPAUHCfg_0048A690@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAUHCfg_0048A690@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIPAUHCfg_0048A690@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBIPAUHCfg_0048A690@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUHCfg_0048A690@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAUHCfg_0048A690@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIPAUHCfg_0048A690@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBIPAUHCfg_0048A690@@@2@@Z
@@ -1687,10 +1688,3 @@
 /INCLUDE:?m00801E50@?$vtdO138@$0A@@@$4PPPPPPPM@BDI@AEXXZ
 /INCLUDE:?m00801E50@?$vtdO15C@$0A@@@$4PPPPPPPM@BFM@AEXXZ
 /INCLUDE:?m00801E50@?$vtdO16C@$0A@@@$4PPPPPPPM@BGM@AEXXZ
-/INCLUDE:?m00801E50@?$vtdO174@$0A@@@$4PPPPPPPM@BHE@AEXXZ
-/INCLUDE:?m00801E50@?$vtdO184@$0A@@@$4PPPPPPPM@BIE@AEXXZ
-/INCLUDE:?m00801E50@?$vtdO1E4@$0A@@@$4PPPPPPPM@BOE@AEXXZ
-/INCLUDE:?m00801E50@?$vtdO20C@$0A@@@$4PPPPPPPM@CAM@AEXXZ
-/INCLUDE:?m00801E50@?$vtdO214@$0A@@@$4PPPPPPPM@CBE@AEXXZ
-/INCLUDE:?m00801E50@?$vtdO244@$0A@@@$4PPPPPPPM@CEE@AEXXZ
-/INCLUDE:?m00801E50@?$vtdO26C@$0A@@@$4PPPPPPPM@CGM@AEXXZ
