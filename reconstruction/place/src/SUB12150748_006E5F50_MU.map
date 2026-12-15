@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PollutionSimulator/SUB12150748_006E5F50_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_fill_insert@?$vector@PAVcISC4PollutionEntry_006E5F50@@V?$allocator@PAVcISC4PollutionEntry_006E5F50@@@_STL@@@_STL@@QAEXPAPAVcISC4PollutionEntry_006E5F50@@IABQAV3@@Z

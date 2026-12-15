@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_0BH@KAHBHDEA@BaseBackwardTurnRadius?$AA@
+/INCLUDE:??_C@_0BH@KKOMFHLL@burst_pipe_underground?$AA@
+/INCLUDE:??_C@_0BH@KOGAEDEG@GZWinEnableUserInput?50?$AA@
+/INCLUDE:??_C@_0BH@LDPPNMBO@HighwayBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BH@LEDLKOIO@burst_pipe_aboveground?$AA@
 /INCLUDE:??_C@_0BH@LHHLHCAH@GZWinEnableUserInput?51?$AA@
 /INCLUDE:??_C@_0BH@LJKDIKLB@cSC4OrdinanceSimulator?$AA@
@@ -1879,7 +1883,3 @@
 /INCLUDE:?QueryInterface@cPieWinB2@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cPieWinBar@@WCCM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cPieWinBar@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cPieWinC3@@WCCM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cPieWinC3@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cPieWinD4@@WCCM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cPieWinD4@@WNI@AE_NIPAPAX@Z

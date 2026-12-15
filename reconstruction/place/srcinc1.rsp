@@ -1,3 +1,9 @@
+/INCLUDE:??0cResInfo139@@QAE@ABU0@@Z
+/INCLUDE:??0cSndList@@QAE@XZ
+/INCLUDE:??0cTwoStrF83@@QAE@XZ
+/INCLUDE:??0sLogMsg@@QAE@ABU0@@Z
+/INCLUDE:??0sTexSlotB@nSGLDX7@@QAE@ABU01@@Z
+/INCLUDE:??0tIndexRec@@QAE@XZ
 /INCLUDE:??0tRecData@@QAE@ABU0@@Z
 /INCLUDE:??0tRecData@@QAE@XZ
 /INCLUDE:??1?$_Deque_base@UGeneralMessageTargetInfo@cGZMessageServer@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@_STL@@QAE@XZ
@@ -1767,7 +1773,3 @@
 /INCLUDE:??_7cSC4ViewInputControlDispatch@@6BcSC4ViewInputControl@@@
 /INCLUDE:??_7cSC4ViewInputControlNetworkTool_006620A0@@6BI28_6620A0_006620A0@@@
 /INCLUDE:??_7cSC4ViewInputControlNetworkTool_006620A0@@6BcSC4ViewInputControl_6620A0_006620A0@@@
-/INCLUDE:??_7cSC4ViewInputControlSignLabelDemolish@@6B@
-/INCLUDE:??_7cSC4WaterPathFinder@@6B@
-/INCLUDE:??_7cSC4WatercraftManager_00574860@@6BI0_00574860@@@
-/INCLUDE:??_7cSC4WatercraftManager_00574860@@6BI1_00574860@@@

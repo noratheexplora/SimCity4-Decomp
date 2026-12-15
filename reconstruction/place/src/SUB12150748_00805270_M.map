@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/SUB12150748_00805270_M.cpp placed at their original addresses (tools/check.py)
+S ??$__copy_backward@PAURefPtr_00805270@@PAU1@H@_STL@@YAPAURefPtr_00805270@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00804730
+S ??$fill@PAURefPtr_00805270@@U1@@_STL@@YAXPAURefPtr_00805270@@0ABU1@@Z .text$00804800
+S ?_M_fill_insert@?$vector@URefPtr_00805270@@V?$allocator@URefPtr_00805270@@@_STL@@@_STL@@QAEXPAURefPtr_00805270@@IABU3@@Z .text$00805270
+K ?_M_fill_insert@?$vector@URefPtr_00805270@@V?$allocator@URefPtr_00805270@@@_STL@@@_STL@@QAEXPAURefPtr_00805270@@IABU3@@Z
+R ??$__uninitialized_copy@PAURefPtr_00805270@@PAU1@@_STL@@YAPAURefPtr_00805270@@PAU1@00ABU__false_type@0@@Z
+R ??$uninitialized_fill_n@PAURefPtr_00805270@@IU1@@_STL@@YAPAURefPtr_00805270@@PAU1@IABU1@@Z
+R ?_M_insert_overflow@?$vector@URefPtr_00805270@@V?$allocator@URefPtr_00805270@@@_STL@@@_STL@@IAEXPAURefPtr_00805270@@ABU3@ABU__false_type@2@I_N@Z

@@ -1,3 +1,7 @@
+/INCLUDE:?QueryInterface@cPieWinC3@@WCCM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cPieWinC3@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cPieWinD4@@WCCM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cPieWinD4@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cPropMap28@@WBI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cRW152@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
@@ -488,6 +492,8 @@
 /INCLUDE:?_M_fill_insert@?$vector@UH20_004473F0@@V?$allocator@UH20_004473F0@@@_STL@@@_STL@@QAEXPAUH20_004473F0@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@UL67_00805B30@@V?$allocator@UL67_00805B30@@@_STL@@@_STL@@QAEXPAUL67_00805B30@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@URP5A4@@V?$allocator@URP5A4@@@_STL@@@_STL@@QAEXPAURP5A4@@IABU3@@Z
+/INCLUDE:?_M_fill_insert@?$vector@URefPtr_00805270@@V?$allocator@URefPtr_00805270@@@_STL@@@_STL@@QAEXPAURefPtr_00805270@@IABU3@@Z
+/INCLUDE:?_M_fill_insert@?$vector@URefPtr_00806090@@V?$allocator@URefPtr_00806090@@@_STL@@@_STL@@QAEXPAURefPtr_00806090@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@US12_004477B0@@V?$allocator@US12_004477B0@@@_STL@@@_STL@@QAEXPAUS12_004477B0@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@US1334_005BDF60@@V?$allocator@US1334_005BDF60@@@_STL@@@_STL@@QAEXPAUS1334_005BDF60@@IABU3@@Z
 /INCLUDE:?_M_fill_insert@?$vector@US24_005ABAD0@@V?$allocator@US24_005ABAD0@@@_STL@@@_STL@@QAEXPAUS24_005ABAD0@@IABU3@@Z
@@ -701,5 +707,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$vector@IV?$allocator@I@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@VZRS_0044EDA0@@V?$allocator@VZRS_0044EDA0@@@_STL@@@_STL@@IAEXPAVZRS_0044EDA0@@ABV3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_lower_bound@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@ABEPAU?$_Rb_tree_node@H@2@ABH@Z
-/INCLUDE:?_M_lower_bound@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z
-/INCLUDE:?_M_lower_bound@?$_Rb_tree@U?$pair@II@_STL@@U12@U?$_Identity@U?$pair@II@_STL@@@2@U?$less@U?$pair@II@_STL@@@2@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@II@_STL@@@2@ABU?$pair@II@2@@Z

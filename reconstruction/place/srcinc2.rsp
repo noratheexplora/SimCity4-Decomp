@@ -1,3 +1,7 @@
+/INCLUDE:??_7cSC4ViewInputControlSignLabelDemolish@@6B@
+/INCLUDE:??_7cSC4WaterPathFinder@@6B@
+/INCLUDE:??_7cSC4WatercraftManager_00574860@@6BI0_00574860@@@
+/INCLUDE:??_7cSC4WatercraftManager_00574860@@6BI1_00574860@@@
 /INCLUDE:??_7cSC4WatercraftManager_00574860@@6BI2_00574860@@@
 /INCLUDE:??_7cSC4WatercraftManager_00574860@@6BI3_00574860@@@
 /INCLUDE:??_7cSC4WinNetworkLotEditor499_00499E00@@6BLotEdA499_00499E00@@@
@@ -2243,7 +2247,3 @@
 /INCLUDE:??_C@_0BH@ILOAIBCD@cSC4PollutionSimulator?$AA@
 /INCLUDE:??_C@_0BH@JDANPNIG@success_aura_magnitude?$AA@
 /INCLUDE:??_C@_0BH@JPCDAMPJ@road_construction_dust?$AA@
-/INCLUDE:??_C@_0BH@KAHBHDEA@BaseBackwardTurnRadius?$AA@
-/INCLUDE:??_C@_0BH@KKOMFHLL@burst_pipe_underground?$AA@
-/INCLUDE:??_C@_0BH@KOGAEDEG@GZWinEnableUserInput?50?$AA@
-/INCLUDE:??_C@_0BH@LDPPNMBO@HighwayBridgeExemplars?$AA@

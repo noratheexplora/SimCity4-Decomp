@@ -59,19 +59,20 @@ extern uint gLimGuard;
 extern uint gLimA;
 extern uint gLimB;
 extern uint gDemKeys[12];
-struct Tmr { int a[6]; void Ctor(int); void Start(); char Dtor(); };
+struct Tmr { int a[6]; Tmr(int); void Start(); char Dtor(); };
 struct LimT {
     int a[2]; uint count; uint mask; char expired; uint* stat;
     void Start(float);
     char Expired();
     char Dtor();
 };
-struct It { Z_prmz<char> state; int x; Z_prmz<int> y; int step; int minX; int minY; int maxX; int maxY; };
+struct Pt { int x, y; };
+struct It { char state; Pt pos; int step; int minX; int minY; int maxX; int maxY; };
 struct Node { int color; Node* parent; Node* left; Node* right; uint key; float val; };
 struct DNode { int color; DNode* parent; DNode* left; DNode* right; uint key; IDemand* val; };
 struct M1 { Node* hdr; int a; int b; };
 struct M2 { Node* hdr; int a; int b; float* At(uint*); };
-struct DM { DNode* hdr; int a; int b; IDemand** At(uint*); void** Find(DNode**, uint*); };
+struct DM { DNode* hdr; int a; int b; IDemand** At(uint*); __forceinline IDemand*& operator[](uint k) { return *At(&k); } __forceinline IDemand*& Ref(const uint& k) { return *At((uint*)&k); } void** Find(DNode**, uint*); };
 __forceinline Node* NextN(Node* n) {
     Node* x = n;
     if (x->right) {
@@ -91,29 +92,23 @@ struct DS {
     virtual int F24(uint);
     void Taxes();
     void Zero(M1*);
-    void Census(int, int);
+    void Census(Pt);
     void DoIdle(float);
 };
 #pragma code_seg(".text$006A7020")
 void DS::DoIdle(float dt)
 {
-    Tmr tm;
-    tm.Ctor(4);
+    Tmr tm(4);
     tm.Start();
     switch (state)
     {
         case 2:
         {
             IStat* svc = gStat;
-            uint k_s1;
-            k_s1 = 0x1001;
-            svc->F30(0x2a4e2003, (int)(*dm.At(&k_s1))->F20());
-            k_s1 = 0x1011;
-            svc->F30(0x4a5e9485, (int)(*dm.At(&k_s1))->F20());
-            k_s1 = 0x1021;
-            svc->F30(0xea5e948a, (int)(*dm.At(&k_s1))->F20());
-            k_s1 = 0x1031;
-            svc->F30(0x2a5e948e, (int)(*dm.At(&k_s1))->F20());
+            svc->F30(0x2a4e2003, (int)dm[0x1001]->F20());
+            svc->F30(0x4a5e9485, (int)dm[0x1011]->F20());
+            svc->F30(0xea5e948a, (int)dm[0x1021]->F20());
+            svc->F30(0x2a5e948e, (int)dm[0x1031]->F20());
             uint a = F24(0x3111);
             svc->F30(0x8a5e950e, a);
             uint b = F24(0x3121);
@@ -137,8 +132,7 @@ void DS::DoIdle(float dt)
             svc->F30(0xaa5e95b1, d2);
             uint sum2 = d2 + c2 + a2 + b2;
             svc->F30(0x4a4e206b, sum2);
-            k_s1 = 0x2000;
-            float f = (*dm.At(&k_s1))->F24();
+            float f = dm[0x2000]->F24();
             svc->F30(0x6a931184, (int)f);
             float x = f - (float)sum - (float)sum2;
             if (!(x >= 0.0f))
@@ -146,16 +140,15 @@ void DS::DoIdle(float dt)
                 x = 0.0f;
             }
             svc->F30(0x8a931172, (int)x);
-            u64 total;
-            total = 0;
             u64 weighted = 0;
+            u64 total = 0;
             for (int i = 0; i < 12; ++i)
             {
                 long v = (int)(*dm.At(&gDemKeys[i]))->F20();
                 total += (__int64)v;
                 weighted += (uint)(w[i] * v);
             }
-            if (total != 0)
+            if (total > 0)
             {
                 svc->F30(0x8a63f30c, (int)(weighted / total));
                 state = 3;
@@ -172,9 +165,10 @@ void DS::DoIdle(float dt)
             Taxes();
             Zero(&t1);
             It* i = it;
-            int *ps_x = &i->x;
-            *ps_x = 0;
-            if (i->minX > 0 || i->minY > 0 || i->maxX < 0 || i->maxY < 0)
+            i->pos.x = 0;
+            i->pos.y = 0;
+            i->state = 0;
+            if (i->pos.x < i->minX || i->pos.y < i->minY || i->pos.x > i->maxX || i->pos.y > i->maxY)
             {
                 i->state = 2;
             }
@@ -213,23 +207,22 @@ void DS::DoIdle(float dt)
                 if (0 == st)
                 {
                     i->state = 1;
-                    Census(i->x, i->y);
+                    Census(i->pos);
                 }
                 else
                 {
                     int s = i->step;
-                    i->x += s;
-                    if (i->x > i->maxX)
+                    i->pos.x += s;
+                    if (i->pos.x > i->maxX)
                     {
-                        i->x = i->minX;
-                        i->y += s;
-                        if (i->y > i->maxY)
+                        i->pos.x = i->minX;
+                        i->pos.y += s;
+                        if (i->pos.y > i->maxY)
                         {
                             goto finish;
                         }
                     }
-                    int a_322 = i->y;
-                    Census(i->x, a_322);
+                    Census(i->pos);
                 }
             }
             L.expired = 1;
@@ -280,6 +273,8 @@ void DS::DoIdle(float dt)
     tm.Dtor();
 }
 #pragma code_seg()
-// submitted: wave17-a; model claude-opus-5-5
-// fixes-bug: best draft looks up the first demand with an uninitialised key (k=0x1001 stored in an unused local, k_s1 passed) and puts the weighted-average svc->F30(0x8a63f30c, weighted/total) after return (unreachable); also used volatile for the weight pointer
+
+
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: case 0 reset only It.x; the original also zeroes It.y and It.state before the bounds test
 // improves: 006A7020
