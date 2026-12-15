@@ -1,0 +1,1 @@
+009A473F	noratheexplora	b74: 0.064->0.029: the font argument is an if/else of two FitTextToWidth calls (cl cross-jumps the shared tail; a ternary arg evaluates into eax). Left: this spilled to [ebp-0x18] and edi reused in the m56(grid0->m43(grid0->m46()-1)) line (orig keeps this in edi, three stack temps); lea esi,&controls[1] scheduled before the GZCOM call
