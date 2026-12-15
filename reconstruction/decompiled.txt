@@ -35474,3 +35474,10 @@
 00ADABF8 8 rdata  # __real@404e000000000000  src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
 00914C70 1A4 text  # ?ConvertStringToStringArray@cRZCmdLine_00914C70@@QAEXABVcRZString@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z  src/o1/cRZCmdLine/SUB12151221_00914C70_MU.cpp
 009C98BD 7D text  # ?Slot62@cGZWinListBox@@UAE_NPAVcIGZSliderImage@@PBUcRZRect@@@Z  src/o1/cGZWinListBox/SUB12151221_009C98BD_MU.cpp
+006FEAD0 A4C text  # ?Init@cSC4ResidentialSimulator_006FEAD0@@QAE_NXZ  src/game/cSC4ResidentialSimulator/SUB12151250_006FEAD0_MU.cpp
+00A897C4 19 rdata  # ??_C@_0BJ@PFEMJIPD@cSC4ResidentialSimulator?$AA@  src/game/cSC4ResidentialSimulator/SUB12151250_006FEAD0_MU.cpp
+00815D30 4DD text  # ?Connect@Ftp_00815D30@@QAE_NXZ  src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00ABF6FC 7 rdata  # ??_C@_06JCMENMKD@SYST?$AN?6?$AA@  src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00ABF704 A rdata  # ??_C@_09HPKKBNJG@ACCT?5?$CFs?$AN?6?$AA@  src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00ABF710 A rdata  # ??_C@_09CACMNAGD@PASS?5?$CFs?$AN?6?$AA@  src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00ABF71C A rdata  # ??_C@_09FIJAECMI@USER?5?$CFs?$AN?6?$AA@  src/game/_unsorted/SUB12151250_00815D30_MU.cpp

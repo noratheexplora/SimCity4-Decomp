@@ -229,17 +229,20 @@ float G4k_Sim::eatGarbage(float amount, unsigned int* a, unsigned int* b)
                             if (room > 0)
                             {
                                 float fl = (float)room;
+
                                 if (amount <= fl)
                                 {
                                     Eat(G4k_Round(amount));
-                                    eaten = amount + eaten;
+                                    float t = amount;
                                     amount = 0.0f;
+                                    eaten = t + eaten;
                                 }
                                 else
                                 {
                                     Eat(room);
-                                    eaten = fl + eaten;
+                                    float t = fl;
                                     amount = amount - fl;
+                                    eaten = t + eaten;
                                 }
                             }
                         }
@@ -266,6 +269,8 @@ float G4k_Sim::eatGarbage(float amount, unsigned int* a, unsigned int* b)
     return eaten;
 }
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 006E3820
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 006E3820
 // submitted: ploppable-llama; model claude-opus-5-5
