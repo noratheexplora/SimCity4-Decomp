@@ -1,3 +1,6 @@
+/INCLUDE:??0cGZPersistTypeInfo@@QAE@ABU0@@Z
+/INCLUDE:??0cNode2@@QAE@XZ
+/INCLUDE:??0cRZDirectoryEntry@@QAE@XZ
 /INCLUDE:??0cResInfo139@@QAE@ABU0@@Z
 /INCLUDE:??0cSndList@@QAE@XZ
 /INCLUDE:??0cTwoStrF83@@QAE@XZ
@@ -1772,4 +1775,3 @@
 /INCLUDE:??_7cSC4ViewInputControlDispatch@@6BVICD_B28@@@
 /INCLUDE:??_7cSC4ViewInputControlDispatch@@6BcSC4ViewInputControl@@@
 /INCLUDE:??_7cSC4ViewInputControlNetworkTool_006620A0@@6BI28_6620A0_006620A0@@@
-/INCLUDE:??_7cSC4ViewInputControlNetworkTool_006620A0@@6BcSC4ViewInputControl_6620A0_006620A0@@@

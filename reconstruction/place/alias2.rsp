@@ -1,4 +1,3 @@
-"/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAE@ABV01@@Z=??0?$_Rb_tree@IU?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z"
 "/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@QAE@ABV01@@Z=??0?$_Rb_tree@U?$SL@$0M@@@U1@U?$_Identity@U?$SL@$0M@@@@_STL@@U?$less@U?$SL@$0M@@@@3@V?$allocator@U?$SL@$0M@@@@3@@_STL@@QAE@ABV01@@Z"
 "/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHUCellF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellF62@@@_STL@@@2@U?$LF62@$00@@V?$allocator@U?$pair@$$CBHUCellF62@@@_STL@@@2@@_STL@@QAE@ABV01@@Z=??0?$_Rb_tree@IU?$pair@$$CBIU?$S@$03@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@@_STL@@QAE@ABV01@@Z"
 "/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHUCellF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellF62@@@_STL@@@2@U?$LF62@$01@@V?$allocator@U?$pair@$$CBHUCellF62@@@_STL@@@2@@_STL@@QAE@ABV01@@Z=??0?$_Rb_tree@VcRZString@@V1@U?$_Identity@VcRZString@@@_STL@@U?$LR@$00@@V?$allocator@VcRZString@@@3@@_STL@@QAE@ABV01@@Z"
@@ -913,3 +912,8 @@
 "/alternatename:??0RZS865@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0RZS@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0RZSS_80A_0080A5B0@@QAE@IH@Z=??0cRZSystemService@@QAE@IH@Z"
+"/alternatename:??0RZS_006663A0@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
+"/alternatename:??0RZStr981o_00483C80@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
+"/alternatename:??0RZStrC_0078D810@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
+"/alternatename:??0RZStrCopy_00815D30@@QAE@ABURZStr_00815D30@@@Z=??0G1329S_00408B90_00408B90@@QAE@ABUG1329SS_00408B90_00408B90@@@Z"
+"/alternatename:??0RZStrI@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"

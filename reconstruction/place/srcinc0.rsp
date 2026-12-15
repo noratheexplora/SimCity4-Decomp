@@ -413,6 +413,7 @@
 /INCLUDE:??$__uninitialized_fill_n@PAVcGZPlayListEntry@@IV1@@_STL@@YAPAVcGZPlayListEntry@@PAV1@IABV1@ABU__false_type@0@@Z
 /INCLUDE:??$__upper_bound@PAHHUSortCmp@@H@_STL@@YAPAHPAH0ABHUSortCmp@@0@Z
 /INCLUDE:??$advance@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@H@_STL@@YAXAAU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@H@Z
+/INCLUDE:??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
 /INCLUDE:??$copy@PAUcLBItem@@U?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@_STL@@@_STL@@YA?AU?$_List_iterator@UcLBItem@@U?$_Nonconst_traits@UcLBItem@@@_STL@@@0@PAUcLBItem@@0U10@@Z
 /INCLUDE:??$copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00@Z
 /INCLUDE:??$copy@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00@Z
@@ -709,6 +710,3 @@
 /INCLUDE:??0cElemC@@QAE@ABU0@@Z
 /INCLUDE:??0cFontColor@@QAE@XZ
 /INCLUDE:??0cGZCOMLibrary@@QAE@ABV0@@Z
-/INCLUDE:??0cGZPersistTypeInfo@@QAE@ABU0@@Z
-/INCLUDE:??0cNode2@@QAE@XZ
-/INCLUDE:??0cRZDirectoryEntry@@QAE@XZ

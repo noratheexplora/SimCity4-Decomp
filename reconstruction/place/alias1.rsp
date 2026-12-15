@@ -253,7 +253,6 @@
 "/alternatename:??$__write_integer_backward@J@_STL@@YAPADPADHJ@Z=_sub_009E0750"
 "/alternatename:??$__write_integer_backward@K@_STL@@YAPADPADHK@Z=_sub_009E0610"
 "/alternatename:??$__write_integer_backward@_J@_STL@@YAPADPADH_J@Z=_sub_009E0470"
-"/alternatename:??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z=_sub_004081D0"
 "/alternatename:??$append@PAG@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@AAEAAV01@PAG0ABUforward_iterator_tag@1@@Z=?Append99516F@tWS@@QAEAAU1@PBG0PBX@Z"
 "/alternatename:??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z=?Append@Str_0040EBC0@@QAEAAU1@PBD0ABUFwdTag_0040EBC0@@@Z"
 "/alternatename:??$append@PBG@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@AAEAAV01@PBG0ABUforward_iterator_tag@1@@Z=?Append918AB7@tWS87@@QAEAAU1@PBG0PBX@Z"
@@ -461,3 +460,4 @@
 "/alternatename:??0?$_List_base@VcRZString@@U?$A@VcRZString@@$00@@@_STL@@QAE@ABU?$A@VcRZString@@$00@@@Z=??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z"
 "/alternatename:??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z=??0StrList@@QAE@H@Z"
 "/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE@ABV01@@Z=?Copy_004C9470@G276_004C9470_Set_004C9470@@QAEPAU1@PAU1@@Z"
+"/alternatename:??0?$_Rb_tree@HU?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUCell@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@QAE@ABV01@@Z=??0?$_Rb_tree@IU?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@@2@@_STL@@QAE@ABV01@@Z"

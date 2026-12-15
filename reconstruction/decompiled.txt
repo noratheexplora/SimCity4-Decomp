@@ -35491,3 +35491,7 @@
 00AA6774 6 rdata  # ??_C@_05MJNHFBIP@?$CK?4lua?$AA@  src/game/SCLuaHelp/SUB12151323_005FC510_MU.cpp
 007BB5C0 7AE text  # ?DeleteAlbum@cSC4WinSnapshotAlbum_007BB5C0@@QAE_NI@Z  src/game/cSC4WinSnapshotAlbum/SUB12151323_007BB5C0_MU.cpp
 00AB9E98 4 rdata  # ??_C@_03EMIMMIHL@?$CK?4?$CK?$AA@  src/game/cSC4WinSnapshotAlbum/SUB12151323_007BB5C0_MU.cpp
+004081D0 11B text  # ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z  src/game/std/SUB12151347_004081D0_M.cpp
+00442A80 A9 text  # ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ID@Z  src/game/cRZTextLineIterator/SUB12151347_00442A80_M.cpp
+00589BD0 1BC text  # ?_M_copy_from@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$RZSTLAllocator_00589BD0@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@@@_STL@@AAEXABV12@@Z  src/game/std/SUB12151347_00589BD0_MU.cpp
+007789C0 EE text  # ?_M_insert_aux@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEPADPADD@Z  src/game/std/SUB12151347_007789C0_M.cpp
