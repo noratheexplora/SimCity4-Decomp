@@ -1,0 +1,1 @@
+009704BD	noratheexplora	b75: tHashIterator compressed = find(key) at point of use (RVO into slot like orig) gives 0.112 (frame 0x1c vs 0x18); full clean rewrite 0.33 (key esi/edi swap); KeyTGI temp/block scoping no change. 0.079 stays

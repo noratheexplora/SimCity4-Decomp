@@ -1,0 +1,1 @@
+00972761	noratheexplora	b75: rec = *e copy (.073), size-before-position stores (.060), entries[i] indexing (.045 same): bias stays
