@@ -1,1 +1,0 @@
-00704450	ploppable-llama	real cRZString model (std::string base, OKToMemCpy lever, placement new copy) makes cl inline _M_range_initialize (0x408420 must stay out of line); a declaration-only specialisation of basic_string::_M_range_initialize<char*> gives C1001 ICE; out reload still after vptr/f10 stores. Hand draft 0.008 stays best.

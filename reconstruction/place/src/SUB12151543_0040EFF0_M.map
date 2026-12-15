@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/SUB12151543_0040EFF0_M.cpp placed at their original addresses (tools/check.py)
+S ??A?$map@V?$cRZAutoRef40@UcISC4Advice40@@@@JU?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@QAEAAJABV?$cRZAutoRef40@UcISC4Advice40@@@@@Z .text$0040EFF0
+K ??A?$map@V?$cRZAutoRef40@UcISC4Advice40@@@@JU?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@QAEAAJABV?$cRZAutoRef40@UcISC4Advice40@@@@@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_lower_bound@?$_Rb_tree@V?$cRZAutoRef40@UcISC4Advice40@@@@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@U?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@3@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@2@ABV?$cRZAutoRef40@UcISC4Advice40@@@@@Z
+R ?insert_unique@?$_Rb_tree@V?$cRZAutoRef40@UcISC4Advice40@@@@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@U?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@3@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@2@@2@U32@ABU?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@2@@Z

@@ -1,1 +1,0 @@
-00647BB0	ploppable-llama	0.422 (submitted): default ctor zeroes z[13] in a for loop + mem-init p/q/last(-1) moves flags to ebx. Left: orig keeps &key in edi and reloads *key, zero regs ecx (array) / ebp (p,q, loop compare).

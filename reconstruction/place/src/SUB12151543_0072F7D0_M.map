@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/SUB12151543_0072F7D0_M.cpp placed at their original addresses (tools/check.py)
+S ??A?$map@UK412h@@UV412h@@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@_STL@@@_STL@@QAEAAUV412h@@ABUK412h@@@Z .text$0072F7D0
+K ??A?$map@UK412h@@UV412h@@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@_STL@@@_STL@@QAEAAUV412h@@ABUK412h@@@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_lower_bound@?$_Rb_tree@UK412h@@U?$pair@$$CBUK412h@@UV412h@@@_STL@@U?$_Select1st@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@3@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@2@ABUK412h@@@Z
+R ?insert_unique@?$_Rb_tree@UK412h@@U?$pair@$$CBUK412h@@UV412h@@@_STL@@U?$_Select1st@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@3@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@2@@2@U32@ABU?$pair@$$CBUK412h@@UV412h@@@2@@Z

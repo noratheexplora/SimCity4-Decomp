@@ -35511,3 +35511,7 @@
 00663030 F5 text  # ??$__unguarded_insertion_sort_aux@PAVcRZString@@V1@U?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@00U?$less@VcRZString@@@0@@Z  src/game/std/sub12151453_00663030_m.cpp
 00663130 178 text  # ??$__adjust_heap@PAVcRZString@@HV1@U?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@HHV1@U?$less@VcRZString@@@0@@Z  src/game/std/sub12151453_00663130_m.cpp
 00663710 132 text  # ??$__make_heap@PAVcRZString@@U?$less@VcRZString@@@_STL@@V1@H@_STL@@YAXPAVcRZString@@0U?$less@VcRZString@@@0@0PAH@Z  src/game/std/sub12151453_00663710_m.cpp
+0040EFF0 8D text  # ??A?$map@V?$cRZAutoRef40@UcISC4Advice40@@@@JU?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@QAEAAJABV?$cRZAutoRef40@UcISC4Advice40@@@@@Z  src/game/std/SUB12151543_0040EFF0_M.cpp
+0066ECF0 8B text  # ??A?$map@UKey_0066ECF0@@UVal_0066ECF0@@U?$less@UKey_0066ECF0@@@_STL@@V?$allocator@U?$pair@$$CBUKey_0066ECF0@@UVal_0066ECF0@@@_STL@@@4@@_STL@@QAEAAUVal_0066ECF0@@ABUKey_0066ECF0@@@Z  src/game/std/SUB12151543_0066ECF0_M.cpp
+0072F7D0 79 text  # ??A?$map@UK412h@@UV412h@@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@_STL@@@_STL@@QAEAAUV412h@@ABUK412h@@@Z  src/game/std/SUB12151543_0072F7D0_M.cpp
+007D1C40 A8 text  # ??A?$hash_map@KUT_7D1@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUT_7D1@@@_STL@@@3@@_STL@@QAEAAUT_7D1@@ABK@Z  src/game/std/SUB12151543_007D1C40_M.cpp
