@@ -1,0 +1,8 @@
+# COMDATs of src/game/std/SUB12150714_009DD8D0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08EPJLHIJG@bad?5cast?$AA@ .rdata$00AE4A48
+S __CT??_R0?AVexception@@@8??0exception@@QAE@ABV0@@Z12 .rdata$00B035A0
+S __CT??_R0?AVbad_cast@@@8??0bad_cast@@QAE@ABV0@@Z12 .rdata$00B037A8
+S __CTA2?AVbad_cast@@ .rdata$00B037C4
+S __TI2?AVbad_cast@@ .rdata$00B037D0
+S ??_R0?AVbad_cast@@@8 .data$00B17E1C
+R ??_R0?AVexception@@@8

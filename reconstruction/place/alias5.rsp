@@ -1,3 +1,6 @@
+"/alternatename:??4sStrP@@QAEAAU0@ABU0@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
+"/alternatename:??4sStrP@@QAEAAU0@ABVcRZString@@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
+"/alternatename:??4sStrQ@@QAEAAU0@ABUsStr78@@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
 "/alternatename:??4sStrQ@@QAEAAU0@ABVcRZString@@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
 "/alternatename:??4sStrT@@QAEAAU0@ABU0@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
 "/alternatename:??4sStrV@@QAEAAU0@ABU0@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
@@ -914,6 +917,3 @@
 "/alternatename:?AddRef@cGZWinFileBrowser@@UAEIXZ=?AddRef@cRZString@@UAEIXZ"
 "/alternatename:?AddRef@cGZWinGrid@@UAEIXZ=?AddRef@cRZString@@UAEIXZ"
 "/alternatename:?AddRef@cGZWinGrid@@W3AEIXZ=?AddRef@cGZWinFileBrowser@@W3AEIXZ"
-"/alternatename:?AddRef@cGZWinItems@@UAEIXZ=?F008FB729@tkS1@@QAEXXZ"
-"/alternatename:?AddRef@cGZWinItems@@WNI@AEIXZ=?AddRef@cGZWinSpinner@@WNI@AEIXZ"
-"/alternatename:?AddRef@cGZWinKeyAcceleratorF31@@UAEIXZ=?AddRef@cGZDate@@UAEIXZ"

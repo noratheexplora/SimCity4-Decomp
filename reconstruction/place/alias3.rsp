@@ -218,6 +218,8 @@
 "/alternatename:??0ZRSOut_004DF430_004DF430@@QAE@XZ=??0gm1269_578390@@QAE@XZ"
 "/alternatename:??0ZRS_004C70C0_004C70C0@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0Zoom@@QAE@XZ=@FUN_00496790@4"
+"/alternatename:??0bad_cast@@QAE@ABV0@@Z=_sub_009F5BF8"
+"/alternatename:??0bad_cast@@QAE@PBD@Z=??0bad_alloc@std@@QAE@PBD@Z"
 "/alternatename:??0cAdTree@@QAE@XZ=??0?$set@IUcIdLessB@@V?$allocator@I@_STL@@@_STL@@QAE@XZ"
 "/alternatename:??0cAllocPtr@@QAE@XZ=?d26H_00449560_00411840@@YIPAUd26G_00411840@@PAU1@@Z"
 "/alternatename:??0cAppWindowObj@@QAE@PAVcSC4App@@@Z=??0gm1303_C_4E0EE0_004E0EE0@@QAE@H@Z"
@@ -1084,4 +1086,3 @@
 "/alternatename:??1?$cWinT@$01@@UAE@XZ=?F@G1236_00438770@@QAEXXZ"
 "/alternatename:??1?$cWinT@$02@@UAE@XZ=?F@G1236_00439FF0@@QAEXXZ"
 "/alternatename:??1?$deque@USwitchSeg_00435540@@V?$allocator@USwitchSeg_00435540@@@_STL@@@_STL@@QAE@XZ=??1?$deque@UEG_004334B0@@V?$allocator@UEG_004334B0@@@_STL@@@_STL@@QAE@XZ"
-"/alternatename:??1?$hashtable@GGU?$hash@G@_STL@@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@QAE@XZ=?F@G64_0058F3A0@@QAEXXZ"

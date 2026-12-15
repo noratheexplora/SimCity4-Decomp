@@ -14,7 +14,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 2,300.8 KB of 4,371.6 KB | **52.63%** | 17,225 of 19,824 |
 | Game code near or better | 3,060.4 KB | 70.01% | 18,444 |
-| Whole executable integrated | 3,634.9 KB of 6,449.9 KB | 56.36% | 31,407 of 35,642 |
+| Whole executable integrated | 3,637.1 KB of 6,449.9 KB | 56.39% | 31,419 of 35,643 |
 
 "Integrated" counts functions merged into the source tree plus 31.4 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -25,8 +25,8 @@ toolchain, and the progress data that the numbers below come from.
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x870000) | 19,824 | 4,371.6 | 52.63% | 70.01% | 22.2 | 759.6 | 1,086.1 | 199.5 | 25.6 | 0.0 |
-| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 66.30% | 76.14% | 6.7 | 142.9 | 143.3 | 200.5 | 0.2 | 2.6 |
-| Libraries and runtime (elsewhere) | 3,736 | 626.2 | 59.29% | 60.45% | 2.6 | 7.3 | 2.9 | 224.7 | 20.0 | 0.0 |
+| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 66.46% | 76.39% | 6.7 | 144.2 | 142.0 | 198.1 | 0.2 | 2.6 |
+| Libraries and runtime (elsewhere) | 3,737 | 626.2 | 59.29% | 60.45% | 2.6 | 7.3 | 2.9 | 224.7 | 20.1 | 0.0 |
 
 ### Game code over time
 
@@ -60,7 +60,7 @@ Cells are functions / KB.
 
 ### Top classes by remaining bytes
 
-Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 48.41% of all function bytes, so this is a partial view.
+Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 48.44% of all function bytes, so this is a partial view.
 
 | Class | Functions | KB | Integrated | Remaining KB | Near KB | Draft KB | Rough or not started KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -80,12 +80,12 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4Watercraft` | 46 | 26.8 | 42.02% | 15.5 | 6.1 | 8.3 | 1.1 |
 | `cSC4WinMapView` | 27 | 19.4 | 21.69% | 15.2 | 4.4 | 10.8 | 0.0 |
 | `cSC4PowerSimulator` | 66 | 21.9 | 32.00% | 14.9 | 5.3 | 9.6 | 0.0 |
+| `cGZWinGrid` | 76 | 24.0 | 38.87% | 14.6 | 6.4 | 2.8 | 5.4 |
 | `cSC4ZoneDeveloper` | 23 | 20.9 | 30.67% | 14.5 | 1.7 | 12.8 | 0.0 |
 | `cHTMLDocument` | 71 | 25.7 | 45.03% | 14.1 | 13.5 | 0.6 | 0.0 |
 | `(anonymous_namespace)` | 55 | 21.4 | 34.30% | 14.1 | 5.2 | 8.8 | 0.0 |
 | `cSC4ConstructionOccupant` | 32 | 22.0 | 36.77% | 13.9 | 4.2 | 7.1 | 2.6 |
 | `cSC4MySim` | 64 | 27.3 | 51.75% | 13.2 | 0.7 | 12.4 | 0.0 |
-| `cGZWinGrid` | 74 | 22.4 | 41.58% | 13.1 | 6.4 | 2.0 | 4.6 |
 | `cSC4PathInfo` | 45 | 17.4 | 24.74% | 13.1 | 1.2 | 10.2 | 1.7 |
 | `cSC4ViewInputControlPlaceLot` | 24 | 20.4 | 37.28% | 12.8 | 1.5 | 8.8 | 2.5 |
 | `cSC4LightingManager` | 38 | 19.2 | 35.96% | 12.3 | 5.1 | 4.3 | 2.9 |

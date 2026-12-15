@@ -2980,6 +2980,8 @@
 ??0__Named_exception@_STL@@QAE@ABV01@@Z
 ??0__Named_exception@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
 ??0bad_alloc@std@@QAE@PBD@Z
+??0bad_cast@@QAE@ABV0@@Z
+??0bad_cast@@QAE@PBD@Z
 ??0cAccelItemF@@QAE@IPAVcIGZUnknown@@0IIIIIPBUcGZMessage@@P6AXII@ZI@Z
 ??0cAdBase@@QAE@XZ
 ??0cAdTree@@QAE@XZ
@@ -4712,6 +4714,7 @@
 ??1Y30_1314_0057DBA0_0057DBA0@@QAE@XZ
 ??1ZRS_CD0_0067BCD0@@UAE@XZ
 ??1__Named_exception@_STL@@UAE@XZ
+??1bad_cast@@UAE@XZ
 ??1cAdBase@@UAE@XZ
 ??1cAdTree@@QAE@XZ
 ??1cAdTreeD5@@QAE@XZ
@@ -9616,6 +9619,7 @@
 ??_C@_08EEOHOBEO@Settings?$AA@
 ??_C@_08EKGAFIHK@huhtikuu?$AA@
 ??_C@_08EKHGLLCO@Wrzesie?q?$AA@
+??_C@_08EPJLHIJG@bad?5cast?$AA@
 ??_C@_08EPLPLIE@writeLog?$AA@
 ??_C@_08FAMEJMP@Japanese?$AA@
 ??_C@_08FBANCDLK@Czerwiec?$AA@
@@ -9870,6 +9874,7 @@
 ??_C@_09IPNEDEDK@Settembre?$AA@
 ??_C@_09JAKKKNGN@evil_twin?$AA@
 ??_C@_09JEFNCJNG@?g?$IB?$KL?f?$JL?$JM?f?$JH?$KF?$AA@
+??_C@_09JGNJPGI@?5?$CIpaused?$CJ?$AA@
 ??_C@_09JHBBDDIA@Icelandic?$AA@
 ??_C@_09JJCOGPDJ@GZWinGrid?$AA@
 ??_C@_09JKLHFAGP@trip_idle?$AA@
@@ -12662,6 +12667,7 @@
 ??_R0?AV?$ctype@D@_STL@@@8
 ??_R0?AV__Named_exception@_STL@@@8
 ??_R0?AVbad_alloc@std@@@8
+??_R0?AVbad_cast@@@8
 ??_R0?AVctype_base@_STL@@@8
 ??_R0?AVexception@@@8
 ??_R0?AVfacet@locale@_STL@@@8
@@ -14986,6 +14992,7 @@
 ?BitBltAlpha@cGDriver@nSGLDX7@@UAEXHHHHIIPBX_N0I@Z
 ?BitBltAlphaModulate@cGDriver@nSGLDX7@@UAEXHHHHIIPBX_N0I@Z
 ?BitBltAlphaModulate@cGDriver@nSGLGL@@UAEXHHHHIIPBX_N0I@Z
+?BitsPerPixel_00931CF0@cPixelFormat_00931CF0@@QAEHH@Z
 ?BktNum@H7Ht_008FF123@@QAEIABVcRZString@@@Z
 ?Blend555@@YAIIII@Z
 ?Blend555_0083C490@@YAIIIH@Z
@@ -23622,6 +23629,7 @@
 ?F897E36@d23FaceObj@@QAEXXZ
 ?F8982E1@d23Fnt@@QAEXXZ
 ?F8B28B0_008B30B0@@YAXPAVcRZString@@@Z
+?F8B28B0_008B3550@@YAXPAVcRZString@@@Z
 ?F8B7910@@YGNN@Z
 ?F8FAC01_008FB3F5@cHWTop5_008FB3F5@@QAE_NXZ
 ?F8FB31A_008FB3F5@cHWTop5_008FB3F5@@QAEXXZ
@@ -28112,6 +28120,7 @@
 ?Fn0090FE93@@YAHPBD@Z
 ?Fn009106A9@@YAHPBDIH@Z
 ?Fn009106A9_0089671F@@YAHPBDIH@Z
+?Fn009106A9_009C610B@@YAHPBDIH@Z
 ?Fn0091073C@@YAHPBDIH@Z
 ?Fn00910E18_0089671F@@YAIPBDIHPAGPAIH@Z
 ?Fn0099c9df@G173_T_004E0DD0@@QAEXPAUG173_S_004E0DD0@@@Z
@@ -28189,6 +28198,7 @@
 ?Fn8B1ED0x@cDbgWinX@@QAEXPAVcRZString@@@Z
 ?Fn8B2C80_008B2E70@cDbgWinY_008B2E70@@QAEXPAUcILb188@@PAVcRZString@@@Z
 ?Fn8B42C0@Obj15@@QAEPAUsBp@@PAUsInfo@@II_NPAD@Z
+?Fn8B42C0_008B51A0@Obj15_008B51A0@@QAEPAUsBp_008B51A0@@PAUsInfo_008B51A0@@II_NPAD@Z
 ?Fn8B45C0@cDbgWinD3@@QAEPAUObj22@@PAVcRZString@@@Z
 ?Fn8B4720@cDbgWinD3@@QAEXXZ
 ?Fn8B4840@cDbgWinD3@@QAEXXZ
@@ -35601,6 +35611,7 @@
 ?Position@cRZFile@@UAEHXZ
 ?PositionToCell@cSC4City@@UBEXMMAAH0@Z
 ?Post8AEC60@Obj15@@QAEXI@Z
+?Post8AEC60_008B51A0@Obj15_008B51A0@@QAEEI@Z
 ?Post@G174_WS_00728A40@@QAEXHPAXHH@Z
 ?Post@G230I_X@@UAEXII@Z
 ?Post@G44Y@@QAEXIHHH@Z
@@ -44681,6 +44692,7 @@
 ?deallocate@?$G1314A_0049F940@UG1314S4_0049F940@@@@QAEXPAUG1314S4_0049F940@@I@Z
 ?deallocate@?$PA_6150D0@UB_6150D0@@@@QAEXPAUB_6150D0@@I@Z
 ?deallocate@?$__node_alloc@$00$0A@@_STL@@SAXPAXI@Z
+?deallocate@?$cLuaDbgAllocator_008B3550@H@@QAEXPAHI@Z
 ?deallocate@EOS_CB0@@QAEXPAEI@Z
 ?decoderef@@YAIPBEPAIPAE@Z
 ?del_005E5620@@YAXPAX@Z
@@ -45465,6 +45477,7 @@
 ?find@Mp_00668120@@QAEIPAPAUNd_00668120@@PAH@Z
 ?find@PropMap_00672D60@@QAEPAUPIter_00672D60@@PAU2@ABI@Z
 ?find@cDbgMap@@QAE?AUcMapIt@@ABH@Z
+?find@cDbgMap_008B51A0@@QAE?AUcMapIt_008B51A0@@ABH@Z
 ?find@cF121Str@@QBEIPBDII@Z
 ?find@cRZIniFileEntries@@QAEPAXABVcRZString@@@Z
 ?find@cRZIniFileSections@@QAEPAXABVcRZString@@@Z
@@ -56313,6 +56326,9 @@ __CIpow_pentium4
 __CIsin
 __CIsqrt
 __CItan
+__CT??_R0?AVbad_cast@@@8??0bad_cast@@QAE@ABV0@@Z12
+__CT??_R0?AVexception@@@8??0exception@@QAE@ABV0@@Z12
+__CTA2?AVbad_cast@@
 __C_Exit_Done
 __C_Termination_Done
 __CallSettingFrame@12
@@ -56348,6 +56364,7 @@ __SEH_prolog
 __ShrMan
 __Strftime
 __Strftime_mt
+__TI2?AVbad_cast@@
 __VEC_memset
 __VEC_memzero
 __ValidateEH3RN

@@ -77,3 +77,33 @@ bool tConv16_0097C646::Conv4(const tDib_0097C646 *dib, const uint8_t *src)
 }
 #pragma code_seg()
 // submitted: e9-b; model claude-fable-5-2
+
+struct tConv16_0097C646_0097C7CE
+{
+	char pad[0x1C];
+	tBufFull_0097C646 *buf;     // +0x1C
+	bool Conv4(const tDib_0097C646 *dib, const uint8_t *src);
+	bool Conv8(const tDib_0097C646 *dib, const uint8_t *src);
+};
+#pragma code_seg(".text$0097C7CE")
+bool tConv16_0097C646_0097C7CE::Conv8(const tDib_0097C646 *dib, const uint8_t *src)
+{
+	uint16_t pal[256];
+	MakePalette16_0097C646(pal, 256, buf, dib->pal);
+	int32_t w = dib->width;
+	int32_t pad = ((w - 1) | 3) - w + 1;
+	uint32_t pitch = (uint32_t)buf->Pitch() >> 1;
+	uint16_t *row = (uint16_t *)buf->Bits() + (dib->height - 1) * pitch;
+	for (int32_t y = dib->height; y; y--)
+	{
+		for (int32_t x = 0; x < w; x++)
+			row[x] = pal[*src++];
+		src += pad;
+		row -= pitch;
+	}
+	return true;
+}
+#pragma code_seg()
+// submitted: noratheexplora
+// merge-into: src/o1/_unsorted/SUB12101757_0097C71A_MU.cpp
+// merge-vas: 0097C7CE
