@@ -18409,7 +18409,6 @@
 00653520 3F text  # ?Free@G113X_00653520@@QAEXPAX@Z  src/game/_unsorted/GM113_00653520_M.cpp
 006CB940 51 text  # ?M@G113S_006CB940@@QAEXPAUG113O_006CB940@@@Z  src/game/cSC4LotDeveloper/GM113_006CB940_M.cpp
 0072FE10 6A text  # ?M@G113S_0072FE10@@QAE_NHHI@Z  src/game/cSC4ZoneDeveloper/GM113_0072FE10_M.cpp
-007F65B0 57 text  # ?G113M_007F65B0@@YAMMMMM@Z  src/game/_unsorted/GM113_007F65B0_M.cpp
 008020F0 3F text  # ?Free@G113X_008020F0@@QAEXPAX@Z  src/game/_unsorted/GM113_008020F0_M.cpp
 0081D0F0 5D text  # ?Erase@G113T_0081D0F0@@QAEXPAUG113N_0081D0F0@@@Z  src/game/_unsorted/GM113_0081D0F0_M.cpp
 0082FF20 4B text  # ?Shutdown@G113S_0082FF20@@QAEXXZ  src/game/_unsorted/GM113_0082FF20_M.cpp
@@ -19859,7 +19858,6 @@
 00680E30 63 text  # ?G185_FindParentDir_00680E30@@YAXPBDPAUG185S_00680E30@@@Z  src/game/anonymous_namespace/GM185_00680E30_M.cpp
 00690140 2C text  # ?Set@G185_00690140@@QAEX_J@Z  src/game/cSC4BudgetSimulator/GM185_00690140_M.cpp
 006E31A0 1A text  # ?F@G185_006E31A0@@QAE_NHH@Z  src/game/cSC4PollutionSimulator/GM185_006E31A0_M.cpp
-007F6550 57 text  # ?G185Min_007F6550@@YAMMMMM@Z  src/game/_unsorted/GM185_007F6550_M.cpp
 0041D400 55 text  # ?QI@G188G_0041D400@@QAE_NIPAPAX@Z  src/game/_unsorted/GM188_0041D400_M.cpp
 0042F700 48 text  # ?F@G188Top_0042F700@@QAE_NXZ  src/game/cSC4MySimBalloonAdvice/GM188_0042F700_M.cpp
 004789F0 B0 text  # ?F004789F0@@YAPADPAD00@Z  src/game/_unsorted/GM188_004789F0_M.cpp
@@ -35424,3 +35422,9 @@
 009A1163 792 text  # ?CreateDefaultImage@cGZWinFileBrowser_009A1163@@QAE_NIPAPAVcIGZUnknown@@@Z  src/o1/cGZWinFileBrowser/SUB12150748_009A1163_MU.cpp
 006A7020 5DF text  # ?DoIdle@DS_006A7020@@QAEXM@Z  src/game/cSC4DemandSimulator/SUB12150820_006A7020_MU.cpp
 008302E0 3B0 text  # ?A_008302E0@T_008302E0_008302E0@@QAEXHH@Z  src/game/_unsorted/SUB12150820_008302E0_MU.cpp
+0059A2A0 39E text  # ?CameraParse_0059A2A0@@YGXPAUArgs_0059A2A0@@PAUCtx_0059A2A0@@@Z  src/game/anonymous_namespace/SUB12150900_0059A2A0_MU.cpp
+00AA023C A rdata  # ??_C@_09LHFJFKFD@sideSwipe?$AA@  src/game/anonymous_namespace/SUB12150900_0059A2A0_MU.cpp
+00AA0248 9 rdata  # ??_C@_08MOIKBFEC@parallax?$AA@  src/game/anonymous_namespace/SUB12150900_0059A2A0_MU.cpp
+007F65B0 57 text  # ?G113M_007F65B0@@YAMMMMM@Z  src/game/_unsorted/GM113_007F65B0_M.cpp
+007F6550 57 text  # ?G995n_Min4_007F6550@@YAMMMMM@Z  src/game/_unsorted/GM113_007F65B0_M.cpp
+007F9B40 354 text  # ?GetGroundPlaneVisibleAreaRectangle@G995n_VU_007F6550@@QAEXPAUG995n_V3_007F6550@@000@Z  src/game/_unsorted/GM113_007F65B0_M.cpp

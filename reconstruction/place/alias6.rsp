@@ -1,3 +1,6 @@
+"/alternatename:?AddRef@cGZPersistResourceFactory@@UAEIXZ=?AddRef@cGZPersistDBSegment@@UAEIXZ"
+"/alternatename:?AddRef@cGZPersistResourceKeyList_00974E7A@@UAEIXZ=?AddRef@cClassA2FFB5D3@@UAEIXZ"
+"/alternatename:?AddRef@cGZPersistResourceManager@@UAEIXZ=?AddRef@cGZMessageServer2@@UAEIXZ"
 "/alternatename:?AddRef@cGZPersistResourceManager@@W3AEIXZ=?AddRef@cRZSchedulerService@@W3AEIXZ"
 "/alternatename:?AddRef@cGZPersistResourceManager@@W7AEIXZ=?AddRef@cRZSchedulerService@@W7AEIXZ"
 "/alternatename:?AddRef@cGZPersistSurveyorWriter@@UAEIXZ=?AddRef@cGZDate@@UAEIXZ"
@@ -934,5 +937,3 @@
 "/alternatename:?B@G96F_0057B7B0@@QAEXPAUG96S_0057B7B0@@@Z=_sub_005796E0"
 "/alternatename:?B@G96T_004B85B0@@QAEXHH@Z=?Set_0046D310@G130V_0046D310@@QAEXHH@Z"
 "/alternatename:?B@GM23T@@QAEXH@Z=?UpdateShadow@NetOcc_0061E340@@QAEX_N@Z"
-"/alternatename:?B@GM23T_0061f480@@QAEXH@Z=?UpdateShadow@NetOcc_0061E340@@QAEX_N@Z"
-"/alternatename:?B@H_769ED0_00769ED0@@QAEXXZ=?FUN_00769dd0_00769DD0_00769DD0@@YIXPAUX13_00769DD0_00769DD0@@@Z"

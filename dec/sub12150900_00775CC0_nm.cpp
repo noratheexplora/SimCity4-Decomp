@@ -131,10 +131,7 @@ struct cSC4PickSimWinProc : public WinProcBase_00775CC0, public WinProc_00775CC0
     void TickSelf();
 };
 
-__forceinline void AddZodiac(Combo_00775CC0 *combo, unsigned long id)
-{
-    combo->AddItem(cRZString_00775CC0(cSLString_00775CC0(0x6a231eaa, id, 1)), -2);
-}
+#define AddZodiac(c, id) (c)->AddItem(cRZString_00775CC0(cSLString_00775CC0(0x6a231eaa, id, 1)), -2)
 
 #pragma code_seg(".text$00775CC0")
 void cSC4PickSimWinProc::Init()
@@ -201,5 +198,7 @@ void cSC4PickSimWinProc::Init()
         wm->EndModal(mainWin);
 }
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 00775CC0
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00775CC0

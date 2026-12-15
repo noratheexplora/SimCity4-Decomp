@@ -1,3 +1,5 @@
+"/alternatename:??4cSPDB@@QAEAAU0@PAVcIGZUnknown@@@Z=??4?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAEAAV0@PAVcIGZPersistDBSegment@@@Z"
+"/alternatename:??4cSegRef@@QAEAAU0@PAVcIGZUnknown@@@Z=??4?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAEAAV0@PAVcIGZPersistDBSegment@@@Z"
 "/alternatename:??4cVarMem@@QAEAAV0@ABV0@@Z=??4cRZVariant@@QAEAAV0@ABV0@@Z"
 "/alternatename:??4cVarMemV@@QAEAAU0@ABU0@@Z=??4cRZVariant@@QAEAAV0@ABV0@@Z"
 "/alternatename:??4cWinRefW@@QAEAAV0@PAVcIGZWin@@@Z=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
@@ -911,6 +913,3 @@
 "/alternatename:?AddRef@cGZPersistDBSerialRecordBase@@UAEIXZ=?AddRef@cGZPersistDBSerialRecord@@UAEIXZ"
 "/alternatename:?AddRef@cGZPersistResource@@UAEIXZ=?AddRef@cThing_005F47F0@@QAEIXZ"
 "/alternatename:?AddRef@cGZPersistResourceF@@UAEIXZ=?AddRef@cGZPersistResourceImpl@@UAEIXZ"
-"/alternatename:?AddRef@cGZPersistResourceFactory@@UAEIXZ=?AddRef@cGZPersistDBSegment@@UAEIXZ"
-"/alternatename:?AddRef@cGZPersistResourceKeyList_00974E7A@@UAEIXZ=?AddRef@cClassA2FFB5D3@@UAEIXZ"
-"/alternatename:?AddRef@cGZPersistResourceManager@@UAEIXZ=?AddRef@cGZMessageServer2@@UAEIXZ"

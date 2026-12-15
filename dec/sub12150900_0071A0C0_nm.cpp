@@ -309,15 +309,17 @@ bool cSC4TrafficSimulator::WorkOnCreateMaps(const cSC4LimitTimer &limit)
             *(int *)&rec.n = *(int *)&r;
             for (int i = 0; i < 12; i++) {
                 if ((unsigned char)rec.a[4] & (1 << i)) {
+                    float *pm = &mSwitch[i].minimum;
                     mSwitch[i].sum += r;
                     mSwitch[i].count++;
-                    if (r < mSwitch[i].minimum) {
-                        mSwitch[i].minimum = r;
+                    if (r < *pm) {
+                        *pm = r;
                         mSwitch[i].x = x;
                         mSwitch[i].z = z;
                     }
                 }
             }
+
         } else if (!any) {
             continue;
         }
@@ -331,5 +333,7 @@ bool cSC4TrafficSimulator::WorkOnCreateMaps(const cSC4LimitTimer &limit)
 }
 
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 0071A0C0
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0071A0C0

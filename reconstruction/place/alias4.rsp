@@ -1,3 +1,4 @@
+"/alternatename:??1?$cRZSysServPtrGameB@VcIGZService3AF85BB7@@$0DKPIFLLH@$0BKPIFLPL@@@QAE@XZ=??1G120_004EDF00@@QAE@XZ"
 "/alternatename:??1?$cRZSysServPtrGameB@VcIGZServiceBB1BD9A8@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ=?F@G119_S_004ED130@@QAEXXZ"
 "/alternatename:??1?$cRZSysServPtrGameB_00874DB8@UcIGZService106077D2_00874DB8@@$0BAGAHHNC@$0CDMOMLKA@@@QAE@XZ=?F_00430310@G119_S_00411870_00430310@@QAEXXZ"
 "/alternatename:??1?$cRZSysServPtrGameS@UcISvcGet@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ=?F@G119_S_004ED130@@QAEXXZ"
@@ -403,6 +404,7 @@
 "/alternatename:??1PV67_0067CD50@@QAE@XZ=?F@G47_005FF0C0@@QAEXXZ"
 "/alternatename:??1P_810@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
 "/alternatename:??1Pair2_005A20C0@@QAE@XZ=?FUN_005a21b0@@YIXH@Z"
+"/alternatename:??1Params_0059A2A0@@QAE@XZ=?FUN_00676da0@@YIXPAH@Z"
 "/alternatename:??1PatB00493720_0@@UAE@XZ=@FUN_005e95c0@4"
 "/alternatename:??1PatB004BA880_0@@UAE@XZ=@FUN_005fafc0@4"
 "/alternatename:??1PatB004BD2B0_0@@UAE@XZ=@FUN_005fafc0@4"
@@ -1138,5 +1140,3 @@
 "/alternatename:??4cS3DModelProcessor_0054CBA0_0054CBA0@@QAEAAU0@ABU0@@Z=?Assign_00513FF0@G230P_C_00513FF0@@QAEAAU1@ABU1@@Z"
 "/alternatename:??4cS3DModelProcessor_0054CF60@@QAEAAU0@ABU0@@Z=?Assign_00513FF0@G230P_C_00513FF0@@QAEAAU1@ABU1@@Z"
 "/alternatename:??4cSC4ResponseCurve7B_007BEF50@@QAEAAU0@ABU0@@Z=??4cSC4ResponseCurve@@QAEAAU0@ABU0@@Z"
-"/alternatename:??4cSPDB@@QAEAAU0@PAVcIGZUnknown@@@Z=??4?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAEAAV0@PAVcIGZPersistDBSegment@@@Z"
-"/alternatename:??4cSegRef@@QAEAAU0@PAVcIGZUnknown@@@Z=??4?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAEAAV0@PAVcIGZPersistDBSegment@@@Z"

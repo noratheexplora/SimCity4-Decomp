@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0BH@JDANPNIG@success_aura_magnitude?$AA@
+/INCLUDE:??_C@_0BH@JPCDAMPJ@road_construction_dust?$AA@
 /INCLUDE:??_C@_0BH@KAHBHDEA@BaseBackwardTurnRadius?$AA@
 /INCLUDE:??_C@_0BH@KKOMFHLL@burst_pipe_underground?$AA@
 /INCLUDE:??_C@_0BH@KOGAEDEG@GZWinEnableUserInput?50?$AA@
@@ -1881,5 +1883,3 @@
 /INCLUDE:?QueryInterface@cPersistMgr@@WBA@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cPieWinB2@@WCCM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cPieWinB2@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cPieWinBar@@WCCM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cPieWinBar@@WNI@AE_NIPAPAX@Z

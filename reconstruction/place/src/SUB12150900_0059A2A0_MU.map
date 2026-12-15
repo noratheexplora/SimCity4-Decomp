@@ -1,0 +1,5 @@
+# COMDATs of src/game/anonymous_namespace/SUB12150900_0059A2A0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_09LHFJFKFD@sideSwipe?$AA@ .rdata$00AA023C
+S ??_C@_08MOIKBFEC@parallax?$AA@ .rdata$00AA0248
+R ??_C@_04IAGNFIBA@size?$AA@
+R __real@3f000000

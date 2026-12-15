@@ -8,6 +8,7 @@ struct LcV2 {
     __forceinline LcV2& operator=(const LcV2& o) { x = o.x; y = o.y; return *this; }
     __forceinline LcV2 operator-() const { LcV2 r; r.x = -x; r.y = -y; return r; }
     __forceinline LcV2 operator+(LcV2 o) const { LcV2 r; r.x = x + o.x; r.y = y + o.y; return r; }
+    __forceinline LcV2 plusr(const LcV2& o) const { LcV2 r; r.x = x + o.x; r.y = y + o.y; return r; }
     __forceinline LcV2 operator-(const LcV2& o) const { return *this + -o; }
     __forceinline LcV2 operator-(float f) const { return LcV2(x - f, y - f); }
 };
@@ -141,8 +142,8 @@ int LcMgr::ValidateLotConfiguration(LcCfg* cfg)
                     s.b = 0;
                     s.x = 1.0f;
                     s.y = 1.0f;
-                    LcV2 c_152 = o->mx;
-                    LcV2 cs = -o->mn + c_152;
+                    LcV2 m(o->mx.x, o->mx.y);
+                    LcV2 cs = LcV2(-o->mn.x, -o->mn.y) + m;
                     switch (o->type)
                     {
                         case 0:
@@ -185,7 +186,7 @@ int LcMgr::ValidateLotConfiguration(LcCfg* cfg)
                 if (o->cx < o->mn.x || o->cx > o->mx.x || o->cz < o->mn.y || o->cz > o->mx.y)
                 {
                     o->cx = (o->mx.x + o->mn.x) * 0.5f;
-                    o->cz = (o->mn.y + o->mx.y) * 0.5f;
+                    o->cz = (o->mx.y + o->mn.y) * 0.5f;
                     if (result == 0)
                     {
                         result = 5;
@@ -200,6 +201,7 @@ int LcMgr::ValidateLotConfiguration(LcCfg* cfg)
         LcProps p;
         p.a = 0;
         p.b = 0;
+        p.c = 0;
         for (unsigned int j = 0; j < props->size(); j++)
         {
             unsigned long a_140 = (*props)[j];
@@ -209,11 +211,12 @@ int LcMgr::ValidateLotConfiguration(LcCfg* cfg)
                 return result != 0 ? result : 6;
             }
         }
-        p.c = 0;
     }
     return result;
 }
 #pragma code_seg()
 // submitted: noratheexplora
 // fixes-bug: best draft initialises LcSize s {1,1,0,0} but passes a second, uninitialised LcSize s_s1 to Get{Building,Flora,Prop}Size (orig passes the initialised one at esp+0x54), and its rot 1/3 swap is x = y; y = x (y unchanged) instead of a real swap
+// improves: 0048B3B0
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0048B3B0
