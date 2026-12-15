@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_0BH@CELLLDHG@kDrawLotOpaqueTextures?$AA@
+/INCLUDE:??_C@_0BH@CHCBODB@l_water_building_age_h?$AA@
+/INCLUDE:??_C@_0BH@EPLHAPOA@too?5many?5syntax?5levels?$AA@
+/INCLUDE:??_C@_0BH@GACLJBGE@unlock_reward_building?$AA@
 /INCLUDE:??_C@_0BH@GDBOGGAH@Add?5Terrain?5Constraint?$AA@
 /INCLUDE:??_C@_0BH@GFOBIAGD@cSC4LandValueSimulator?$AA@
 /INCLUDE:??_C@_0BH@GJALKBL@g_medium_airport_count?$AA@
@@ -113,6 +117,7 @@
 /INCLUDE:??_C@_0BJ@OGKHMAAC@highlightcolorbackground?$AA@
 /INCLUDE:??_C@_0BJ@OIMPDGCD@g_small_airport_s2_count?$AA@
 /INCLUDE:??_C@_0BJ@PBJNGLJH@glClientActiveTextureARB?$AA@
+/INCLUDE:??_C@_0BJ@PFEMJIPD@cSC4ResidentialSimulator?$AA@
 /INCLUDE:??_C@_0BJ@PLJJMPPN@?$CFs?$DN?$CI?$CFu?0?$CFu?0?$CFu?$CJ?$CI?$CFu?0?$CFu?0?$CFu?$CJ?5?$AA@
 /INCLUDE:??_C@_0BK@A@Portable?5Network?5Graphics?$AA@
 /INCLUDE:??_C@_0BK@BGMMMHDI@defaultselectionextension?$AA@
@@ -1875,8 +1880,3 @@
 /INCLUDE:?QueryInterface@cGZWinOptGrp@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinPanel@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinPie@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinScrollbar@@WBCE@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinScrollbar@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinSlider@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinSpinner@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinText@@WNI@AE_NIPAPAX@Z

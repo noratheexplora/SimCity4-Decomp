@@ -33649,3 +33649,10 @@
 00000000 X __real@4076800000000000  # src/game/_unsorted/SUB12151207_0098A9A0_MU.cpp
 00000000 X ?ConvertStringToStringArray@cRZCmdLine_00914C70@@QAEXABVcRZString@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z  # src/o1/cRZCmdLine/SUB12151221_00914C70_MU.cpp
 00000000 X ?Slot62@cGZWinListBox@@UAE_NPAVcIGZSliderImage@@PBUcRZRect@@@Z  # src/o1/cGZWinListBox/SUB12151221_009C98BD_MU.cpp
+00000000 X ??_C@_0BJ@PFEMJIPD@cSC4ResidentialSimulator?$AA@  # src/game/cSC4ResidentialSimulator/SUB12151250_006FEAD0_MU.cpp
+00000000 X ?Init@cSC4ResidentialSimulator_006FEAD0@@QAE_NXZ  # src/game/cSC4ResidentialSimulator/SUB12151250_006FEAD0_MU.cpp
+00000000 X ??_C@_06JCMENMKD@SYST?$AN?6?$AA@  # src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00000000 X ??_C@_09CACMNAGD@PASS?5?$CFs?$AN?6?$AA@  # src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00000000 X ??_C@_09FIJAECMI@USER?5?$CFs?$AN?6?$AA@  # src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00000000 X ??_C@_09HPKKBNJG@ACCT?5?$CFs?$AN?6?$AA@  # src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+00000000 X ?Connect@Ftp_00815D30@@QAE_NXZ  # src/game/_unsorted/SUB12151250_00815D30_MU.cpp
