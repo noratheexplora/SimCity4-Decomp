@@ -1,3 +1,7 @@
+/INCLUDE:?QueryInterface@cGZWinMsgBox@@WNM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinOptGrp@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinPanel@@WNI@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZWinPie@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinScrollbar@@WBCE@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinScrollbar@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinSlider@@WNI@AE_NIPAPAX@Z
@@ -728,5 +732,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@UsLuaReg@@V?$allocator@UsLuaReg@@@_STL@@@_STL@@IAEXPAUsLuaReg@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UsRegion@nSGLDX7@@V?$allocator@UsRegion@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsRegion@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@IAEXPAUsSlotMap@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UsStage@nSGLDX7@@V?$allocator@UsStage@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsStage@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UsTexEntry@@V?$allocator@UsTexEntry@@@_STL@@@_STL@@IAEXPAUsTexEntry@@ABU3@ABU__false_type@2@I_N@Z

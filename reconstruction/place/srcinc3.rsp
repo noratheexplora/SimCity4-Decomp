@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0BH@BIEJDLLJ@coverage_success_count?$AA@
+/INCLUDE:??_C@_0BH@CDAEJMHC@?5?5?5?5?5?5Object?5GZCLSID?3?5?$AA@
 /INCLUDE:??_C@_0BH@CELLLDHG@kDrawLotOpaqueTextures?$AA@
 /INCLUDE:??_C@_0BH@CHCBODB@l_water_building_age_h?$AA@
 /INCLUDE:??_C@_0BH@EPLHAPOA@too?5many?5syntax?5levels?$AA@
@@ -412,6 +414,7 @@
 /INCLUDE:??_C@_0FD@HNMICLAM@Couldn?8t?5find?5automata?5controlle@
 /INCLUDE:??_C@_0FD@MMGONHPG@?5?5?5EAX?3?5?$CF08x?$AN?6?5?5?5EBX?3?5?$CF08x?$AN?6?5?5?5E@
 /INCLUDE:??_C@_0FG@EGGBOPBG@cSC4Advice?3?3GetTrigger?$CI?$CJ?5?9?9?5erro@
+/INCLUDE:??_C@_0FH@BJLLDODN@Error?5?3?5cSC4AudioAmbienceManager@
 /INCLUDE:??_C@_0FK@HGLJHBFD@Error?3?5cSC4AudioAmbienceLayer?3?3_@
 /INCLUDE:??_C@_0FM@KKDJOJNO@One?5or?5more?5lot?5objects?5don?8t?5fi@
 /INCLUDE:??_C@_0FO@EBKJHDLG@Unable?5to?5find?5game?5data?4?5This?5i@
@@ -431,6 +434,7 @@
 /INCLUDE:??_C@_0L@BBFNHMBN@DragFactor?$AA@
 /INCLUDE:??_C@_0L@BBNPMCKC@rowgridclr?$AA@
 /INCLUDE:??_C@_0L@BDACNPCJ@commentsku?$AA@
+/INCLUDE:??_C@_0L@BDLIKOBG@_on_reload?$AA@
 /INCLUDE:??_C@_0L@BECLKOJ@YawRateMax?$AA@
 /INCLUDE:??_C@_0L@BHHMKEKP@StallAngle?$AA@
 /INCLUDE:??_C@_0L@BIOMIKL@IGZWinText?$AA@
@@ -1876,7 +1880,3 @@
 /INCLUDE:?QueryInterface@cGZWinLineInput@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinListBox@@WNI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZWinMsgBox@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinMsgBox@@WNM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinOptGrp@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinPanel@@WNI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZWinPie@@WNI@AE_NIPAPAX@Z

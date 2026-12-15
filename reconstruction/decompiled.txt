@@ -35481,3 +35481,13 @@
 00ABF704 A rdata  # ??_C@_09HPKKBNJG@ACCT?5?$CFs?$AN?6?$AA@  src/game/_unsorted/SUB12151250_00815D30_MU.cpp
 00ABF710 A rdata  # ??_C@_09CACMNAGD@PASS?5?$CFs?$AN?6?$AA@  src/game/_unsorted/SUB12151250_00815D30_MU.cpp
 00ABF71C A rdata  # ??_C@_09FIJAECMI@USER?5?$CFs?$AN?6?$AA@  src/game/_unsorted/SUB12151250_00815D30_MU.cpp
+0041A4F0 220 text  # ?reload_data@cSC4AdvisorSystem_0041A4F0@@QAE_NXZ  src/game/cSC4AdvisorSystem/SUB12151323_0041A4F0_MU.cpp
+00A82B3C A rdata  # ??_C@_09EAJFIKPL@advisors?2?$AA@  src/game/cSC4AdvisorSystem/SUB12151323_0041A4F0_MU.cpp
+00A82B48 B rdata  # ??_C@_0L@BDLIKOBG@_on_reload?$AA@  src/game/cSC4AdvisorSystem/SUB12151323_0041A4F0_MU.cpp
+004A6CD0 526 text  # ?LoadConfig@cSC4Region_004A6CD0@@QAEXXZ  src/game/cSC4Region/SUB12151323_004A6CD0_MU.cpp
+004E9C10 142 text  # ?_CreateAmbienceLayersFromExemplarIds@cSC4AudioAmbienceManager_004E9C10@@QAEXXZ  src/game/cSC4AudioAmbienceManager/SUB12151323_004E9C10_MU.cpp
+00A93700 57 rdata  # ??_C@_0FH@BJLLDODN@Error?5?3?5cSC4AudioAmbienceManager@  src/game/cSC4AudioAmbienceManager/SUB12151323_004E9C10_MU.cpp
+005FC510 49D text  # ?FUN_005fc510_005FC510@@YAHHPAD@Z  src/game/SCLuaHelp/SUB12151323_005FC510_MU.cpp
+00AA6774 6 rdata  # ??_C@_05MJNHFBIP@?$CK?4lua?$AA@  src/game/SCLuaHelp/SUB12151323_005FC510_MU.cpp
+007BB5C0 7AE text  # ?DeleteAlbum@cSC4WinSnapshotAlbum_007BB5C0@@QAE_NI@Z  src/game/cSC4WinSnapshotAlbum/SUB12151323_007BB5C0_MU.cpp
+00AB9E98 4 rdata  # ??_C@_03EMIMMIHL@?$CK?4?$CK?$AA@  src/game/cSC4WinSnapshotAlbum/SUB12151323_007BB5C0_MU.cpp

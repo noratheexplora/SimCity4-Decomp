@@ -300,6 +300,7 @@
 /INCLUDE:?push_front@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessage2@@@@@Z
 /INCLUDE:?push_front@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z
 /INCLUDE:?push_front@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXABVcRZString@@@Z
+/INCLUDE:?reload_data@cSC4AdvisorSystem_0041A4F0@@QAE_NXZ
 /INCLUDE:?remove@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAEXABQAVcIGZMessageTarget@@@Z
 /INCLUDE:?remove@?$list@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@_STL@@@_STL@@QAEXABQAVcIGZWin@@@Z
 /INCLUDE:?remove@?$list@PAXU?$A@PAX$00@@@_STL@@QAEXABQAX@Z
