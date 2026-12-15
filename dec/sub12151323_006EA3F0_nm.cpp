@@ -88,9 +88,11 @@ char Cfg::Load(int a, IProps* props)
                 if (rows * cols == r->Count())
                 {
                     m24.Resize(rows);
+                    a = 0;
+                    if (rows > 0)
                     {
                         int zero = 0;
-                        for (a = 0; a < rows; a++)
+                        for (; a < rows; a++)
                             m24.b[a].Resize(cols, &zero);
                     }
                     int k = 0;
@@ -112,4 +114,6 @@ char Cfg::Load(int a, IProps* props)
 
 
 // submitted: noratheexplora
+// improves: 006EA3F0
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 006EA3F0
