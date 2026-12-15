@@ -1,0 +1,1 @@
+008EE900	noratheexplora	neighbour template from SWJit_jit24.cpp (Reset/Put, x3/x0, push_back per arm, pxor zero case rd=0 when a==b) with int b: 0.36-0.45; u8 b local still 0.161 (Put addressing via eax vs esi, dl/bl roles)
