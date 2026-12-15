@@ -35422,3 +35422,5 @@
 00805270 116 text  # ?_M_fill_insert@?$vector@URefPtr_00805270@@V?$allocator@URefPtr_00805270@@@_STL@@@_STL@@QAEXPAURefPtr_00805270@@IABU3@@Z  src/game/std/SUB12150748_00805270_M.cpp
 00806090 115 text  # ?_M_fill_insert@?$vector@URefPtr_00806090@@V?$allocator@URefPtr_00806090@@@_STL@@@_STL@@QAEXPAURefPtr_00806090@@IABU3@@Z  src/game/std/SUB12150748_00806090_M.cpp
 009A1163 792 text  # ?CreateDefaultImage@cGZWinFileBrowser_009A1163@@QAE_NIPAPAVcIGZUnknown@@@Z  src/o1/cGZWinFileBrowser/SUB12150748_009A1163_MU.cpp
+006A7020 5DF text  # ?DoIdle@DS_006A7020@@QAEXM@Z  src/game/cSC4DemandSimulator/SUB12150820_006A7020_MU.cpp
+008302E0 3B0 text  # ?A_008302E0@T_008302E0_008302E0@@QAEXHH@Z  src/game/_unsorted/SUB12150820_008302E0_MU.cpp

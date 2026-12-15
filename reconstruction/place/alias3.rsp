@@ -167,6 +167,7 @@
 "/alternatename:??0Tm@@QAE@H@Z=??0cSpinTimer@@QAE@H@Z"
 "/alternatename:??0Tmp7N_004805B0@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0Tmp7N_00486930@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
+"/alternatename:??0Tmr_006A7020@@QAE@H@Z=??0cSpinTimer@@QAE@H@Z"
 "/alternatename:??0Tmr_448_00448E30@@QAE@H@Z=??0cSpinTimer@@QAE@H@Z"
 "/alternatename:??0Torch_007E9DB0@@QAE@XZ=??0S324f@@QAE@XZ"
 "/alternatename:??0Tree@@QAE@XZ=??0?$map@IPAVcIGZVariant@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@3@@_STL@@QAE@XZ"
@@ -1091,4 +1092,3 @@
 "/alternatename:??1?$cRZSysServPtrGameB@VcIGZService0073283C@@$0HDCIDM@$0MEBGACFM@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
 "/alternatename:??1?$cRZSysServPtrGameB@VcIGZService106077D2@@$0BAGAHHNC@$0CDMOMLKA@@@QAE@XZ=?F_00430310@G119_S_00411870_00430310@@QAEXXZ"
 "/alternatename:??1?$cRZSysServPtrGameB@VcIGZService3AF85BB7@@$0DKPIFLLH@$0BKPIFLPL@@@QAE@XZ=??1G120_004EDF00@@QAE@XZ"
-"/alternatename:??1?$cRZSysServPtrGameB@VcIGZServiceBB1BD9A8@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ=?F@G119_S_004ED130@@QAEXXZ"

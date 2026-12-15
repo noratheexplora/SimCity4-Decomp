@@ -1,3 +1,4 @@
+"/alternatename:??4cVarMem@@QAEAAV0@ABV0@@Z=??4cRZVariant@@QAEAAV0@ABV0@@Z"
 "/alternatename:??4cVarMemV@@QAEAAU0@ABU0@@Z=??4cRZVariant@@QAEAAV0@ABV0@@Z"
 "/alternatename:??4cWinRefW@@QAEAAV0@PAVcIGZWin@@@Z=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
 "/alternatename:??4d16WinRef@@QAEAAV0@ABV0@@Z=??4G22Ar@@QAEAAU0@ABU0@@Z"
@@ -913,4 +914,3 @@
 "/alternatename:?AddRef@cGZPersistResourceFactory@@UAEIXZ=?AddRef@cGZPersistDBSegment@@UAEIXZ"
 "/alternatename:?AddRef@cGZPersistResourceKeyList_00974E7A@@UAEIXZ=?AddRef@cClassA2FFB5D3@@UAEIXZ"
 "/alternatename:?AddRef@cGZPersistResourceManager@@UAEIXZ=?AddRef@cGZMessageServer2@@UAEIXZ"
-"/alternatename:?AddRef@cGZPersistResourceManager@@W3AEIXZ=?AddRef@cRZSchedulerService@@W3AEIXZ"
