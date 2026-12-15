@@ -1,3 +1,15 @@
+/INCLUDE:?QueryInterface@cSC4City@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSC4City@@WM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSC4CitySituationAdvice@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSC4CitySituationAdvice@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSC4CitySituationAdvice@@WBA@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSndMessage129@@WCM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSndSystem@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSndSystem@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSndSystem@@WBA@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSndSystem@@WBE@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSndSystem@@WM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cSndTrack@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cSndTrack@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cSndTrack@@WBA@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cSndTrack@@WBE@AE_NIPAPAX@Z
@@ -669,4 +681,3 @@
 /INCLUDE:?_M_new_elements_at_back@?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@IAEXI@Z
 /INCLUDE:?_M_new_node@?$hashtable@IIU?$H@$00@@U?$_Identity@I@_STL@@U?$equal_to@I@3@V?$allocator@I@3@@_STL@@AAEPAU?$_Hashtable_node@I@2@ABI@Z
 /INCLUDE:?_M_new_node@?$hashtable@U?$pair@$$CBGD@_STL@@GU?$hash@G@2@U?$_Select1st@U?$pair@$$CBGD@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@AAEPAU?$_Hashtable_node@U?$pair@$$CBGD@_STL@@@2@ABU?$pair@$$CBGD@2@@Z
-/INCLUDE:?_M_new_node@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@AAEPAU?$_Hashtable_node@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@ABU?$pair@$$CBHUsLuaThread@@@2@@Z

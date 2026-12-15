@@ -1,1 +1,0 @@
-00770740	ploppable-llama	0.032->0.018: switch(type) gives the jump table; head built via inline Str(const Str&,a) zeroing then initRange(o.start,o.finish); colour via no-zero Str ctor (orig has no zero stores for it). Left: colour's start/finish/*p=0 stores scheduled after closing's push R/lea ecx in orig (store-order variants, mem-init, alloc() helper all identical).

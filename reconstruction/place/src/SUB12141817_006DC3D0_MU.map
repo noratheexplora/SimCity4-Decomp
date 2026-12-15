@@ -1,0 +1,12 @@
+# COMDATs of src/game/cSC4PlumbingSimulator/SUB12141817_006DC3D0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7Plumbing_6DC3D0_006DC3D0@@6BSerial_6DC3D0_006DC3D0@@@ .rdata$00AB21FC
+S ??_7Plumbing_6DC3D0_006DC3D0@@6BMsgTarget_6DC3D0_006DC3D0@@@ .rdata$00AB2214
+S ??_7Plumbing_6DC3D0_006DC3D0@@6BSim_6DC3D0_006DC3D0@@@ .rdata$00AB2228
+R ??_7MsgTarget_6DC3D0_006DC3D0@@6B@
+R ??_7Serial_6DC3D0_006DC3D0@@6B@
+R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
+R ?_M_initialize_map@?$_Deque_base@UCell_6DC3D0_006DC3D0@@V?$allocator@UCell_6DC3D0_006DC3D0@@@_STL@@@_STL@@IAEXI@Z
+R ?_M_fill_insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@IABH@Z

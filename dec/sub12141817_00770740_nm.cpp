@@ -16,10 +16,10 @@ struct Str {
     }
     __forceinline Str(int) {
         char* p = (char*)operator new(8);
-        start = p;
-        finish = p;
         eos = p + 8;
         *p = 0;
+        start = p;
+        finish = p;
     }
     Str(const Str& o, int pos, int n, const char& a);
     void initRange(const char* f, const char* l, const char& a);

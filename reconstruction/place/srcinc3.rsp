@@ -1,3 +1,12 @@
+/INCLUDE:??_C@_0BI@DNECKALD@Can?8t?5nest?5definitions?$CB?$AA@
+/INCLUDE:??_C@_0BI@ENNENKCP@event_disaster_distance?$AA@
+/INCLUDE:??_C@_0BI@GCJDFKGN@GL_EXT_point_parameters?$AA@
+/INCLUDE:??_C@_0BI@GIKOHBAB@Unknown?5render?5property?$AA@
+/INCLUDE:??_C@_0BI@HBBMPNLH@event_building_distance?$AA@
+/INCLUDE:??_C@_0BI@HMBAGNMK@l_uncollected_garbage_h?$AA@
+/INCLUDE:??_C@_0BI@IFJKAIMM@Cycle?5Lot?5Condition?5?$CIC?$CJ?$AA@
+/INCLUDE:??_C@_0BI@IHPIEMPG@MonorailBridgeExemplars?$AA@
+/INCLUDE:??_C@_0BI@IIIPINHL@g_power_plant_count_oil?$AA@
 /INCLUDE:??_C@_0BI@IOHCPKLC@g_power_plant_count_gas?$AA@
 /INCLUDE:??_C@_0BI@IPDLFADC@g_bond_payments_monthly?$AA@
 /INCLUDE:??_C@_0BI@JBILEILF@kBackingStoreMaxZoomAll?$AA@
@@ -27,6 +36,7 @@
 /INCLUDE:??_C@_0BJ@CIBLEPKO@g_large_airport_s1_count?$AA@
 /INCLUDE:??_C@_0BJ@CONAEJLG@fx_00_fireplanepropstill?$AA@
 /INCLUDE:??_C@_0BJ@DPMIOKEC@mysim_local_school_grade?$AA@
+/INCLUDE:??_C@_0BJ@EINHOACJ@SimCity?5Exception?5Report?$AA@
 /INCLUDE:??_C@_0BJ@ELABHKBN@LightRailBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BJ@EPDHPBDA@l_seaport_no_road_access?$AA@
 /INCLUDE:??_C@_0BJ@FGEDOABA@drivenamebackgroundcolor?$AA@
@@ -85,6 +95,7 @@
 /INCLUDE:??_C@_0BK@ODEGGNBA@glCompressedTexImage2DARB?$AA@
 /INCLUDE:??_C@_0BK@PAIKFKAM@g_power_plant_count_solar?$AA@
 /INCLUDE:??_C@_0BK@PNPEJNCN@g_nd_count_import_garbage?$AA@
+/INCLUDE:??_C@_0BL@BJAOINOH@SimCity?5Exception?5Minidump?$AA@
 /INCLUDE:??_C@_0BL@CFOJAAEB@Add?5New?5Lot?5Texture?4?4?4?5?$CIT?$CJ?$AA@
 /INCLUDE:??_C@_0BL@CKKCLKDF@glGetCompressedTexImageARB?$AA@
 /INCLUDE:??_C@_0BL@DHEBGECC@mysim_local_hospital_grade?$AA@
@@ -1872,15 +1883,3 @@
 /INCLUDE:?QueryInterface@cSC4AdvisorCityPlanning@@WBA@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cSC4AdvisorCityPlanning@@WM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cSC4City@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSC4City@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSC4City@@WM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSC4CitySituationAdvice@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSC4CitySituationAdvice@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSC4CitySituationAdvice@@WBA@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSndMessage129@@WCM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSndSystem@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSndSystem@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSndSystem@@WBA@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSndSystem@@WBE@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSndSystem@@WM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cSndTrack@@W3AE_NIPAPAX@Z

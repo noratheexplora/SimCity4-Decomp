@@ -1,0 +1,131 @@
+//@@block 00512260
+#include <vector>
+struct Pt743 { float x, y; Pt743(float ax, float ay) : x(ax), y(ay) {} Pt743(const Pt743& o) : x(o.x), y(o.y) {} };
+typedef std::vector<Pt743> PtVec743;
+struct Curve743 { int a[4]; Curve743(); void Set(const PtVec743& pts); };
+struct CurveF743 { Curve743 c; float f; };
+struct Elem743 { float v; Elem743() : v(0) {} };
+struct Hash743 {
+    int hash; std::vector<void*> buckets; int n;
+    void InitBuckets(unsigned);
+    Hash743() : n(0) { InitBuckets(100); }
+};
+struct Tun743 {
+    int i00, i04, i08, i0c, i10, i14, i18, i1c, i20, i24, i28;
+    CurveF743 cf2c, cf40, cf54, cf68, cf7c;
+    int pad_0x90[2];
+    Curve743 c98;
+    float fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
+    unsigned char bd0; char pad_0xd1[3];
+    int id4, id8;
+    unsigned char bdc, bdd; char pad_0xde[2];
+    std::vector<int> ve0;
+    float fec;
+    unsigned char bf0, bf1; char pad_0xf2[2];
+    int if4;
+    unsigned char bf8, bf9; char pad_0xfa[2];
+    float ffc, f100, f104;
+    Elem743 a108[3];
+    float f114;
+    int pad_0x118[2];
+    float f120, f124;
+    int i128, i12c;
+    float f130, f134, f138;
+    unsigned char b13c, b13d, b13e, b13f, b140, b141; char pad_0x142[2];
+    int i144, i148, i14c;
+    float f150, f154, f158;
+    int pad_0x15c[4];
+    unsigned char b16c; char pad_0x16d[3];
+    float f170;
+    int i174;
+    int pad_0x178;
+    Hash743 h17c;
+    unsigned char b190; char pad_0x191[3];
+    int i194;
+    Hash743 h198;
+    Tun743();
+};
+#pragma code_seg(".text$00512260")
+Tun743::Tun743()
+{
+    i04 = 100;
+    i28 = 100;
+    i0c = 10;
+    i1c = 10;
+    i18 = 5;
+    i24 = 10;
+    i20 = 5;
+    i00 = 300;
+    i08 = 0x78;
+    i10 = 0x1e;
+    i14 = 300;
+    PtVec743 pts;
+    pts.push_back(Pt743(0.0f, 0.5f));
+    pts.push_back(Pt743(0.0f, 0.5f));
+    cf2c.c.Set(pts);
+    cf2c.f = 3.0f;
+    cf40.c.Set(pts);
+    cf40.f = 0.5f;
+    cf54.c.Set(pts);
+    cf54.f = 0.1f;
+    cf68.c.Set(pts);
+    cf68.f = 0.1f;
+    cf7c.c.Set(pts);
+    cf7c.f = 3.0f;
+    c98.Set(pts);
+    fb0 = 5.0f;
+    fb4 = 5.0f;
+    fb8 = 5.0f;
+    fc0 = 0.7f;
+    fcc = 0.7f;
+    bd0 = 2;
+    bdc = 2;
+    fa8 = 10.0f;
+    fac = 1.0f;
+    fbc = 1.0f;
+    fc4 = 150.0f;
+    fc8 = 0.5f;
+    id4 = -1;
+    id8 = -1;
+    bdd = 3;
+    fec = 1.0f;
+    bf0 = 3;
+    bf1 = 3;
+    if4 = 0x96;
+    bf8 = 4;
+    bf9 = 1;
+    ffc = 1.0f;
+    f100 = 7.0f;
+    f104 = 6.0f;
+    a108[0].v = 1.0f;
+    a108[1].v = 0.6f;
+    a108[2].v = 0;
+    f114 = 75.0f;
+    f120 = -0.5f;
+    f124 = 0.5f;
+    i128 = 0;
+    i12c = 0;
+    f130 = 0.7853982f;
+    f134 = 0.3f;
+    f138 = 0.01f;
+    b13c = 3;
+    b13d = 10;
+    b13e = 5;
+    b13f = 8;
+    b140 = 3;
+    b141 = 8;
+    i144 = 0x8c;
+    i148 = 0x96;
+    i14c = 0x28;
+    b190 = 1;
+    i194 = -1;
+    f150 = 0.25f;
+    f154 = 1.0f;
+    f158 = 2.0f;
+    b16c = 5;
+    f170 = 0.1f;
+    i174 = 100;
+}
+#pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 00512260

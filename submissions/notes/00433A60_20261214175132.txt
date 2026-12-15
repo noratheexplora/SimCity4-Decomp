@@ -1,1 +1,0 @@
-00433A60	ploppable-llama	Deque-ctor store order variants (map/msz swapped, map+msz before iterators, unsigned n arg) all unchanged 0.017; placement-new of Dq1/Dq2 with inline ctors 0.55 (member gets a ctor, constructed before body). Left: i120 store vs lea ecx and push 0 vs last map store, scheduler only.

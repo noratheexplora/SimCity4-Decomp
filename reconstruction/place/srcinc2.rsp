@@ -1,3 +1,15 @@
+/INCLUDE:??_7cSTEOverlayManager_0073BC20@@6BcRZUnknownD3_0073BC20@@@
+/INCLUDE:??_7cShakeAspectCmd@@6B@
+/INCLUDE:??_7cSndConfig@@6BcIGZSoundConfig@@@
+/INCLUDE:??_7cSndConfig@@6BcRZIniFile@@@
+/INCLUDE:??_7cSndHookF62@@6B@
+/INCLUDE:??_7cSndMessage129@@6BcIMsgData129@@@
+/INCLUDE:??_7cSndMessage129@@6BcRZMessage2Standard@@@
+/INCLUDE:??_7cSndMgrD5@@6B@
+/INCLUDE:??_7cSndMgrD5@@6BSvcAD5@@@
+/INCLUDE:??_7cSndMgrD5@@6BSvcBD5@@@
+/INCLUDE:??_7cSndRefObj129@@6B@
+/INCLUDE:??_7cSndStringValue@@6B@
 /INCLUDE:??_7cSndSystem@@6BcIGZMessageTarget2@@@
 /INCLUDE:??_7cSndSystem@@6BcIGZSystemService@@@
 /INCLUDE:??_7cSndSystem@@6BcISndEnvironment@@@
@@ -1650,6 +1662,7 @@
 /INCLUDE:??_C@_0BA@IMJFJNNG@FileDescription?$AA@
 /INCLUDE:??_C@_0BA@IMMEAJFH@ExemplarFilters?$AA@
 /INCLUDE:??_C@_0BA@INPPLEJH@?5?$CIignore?5roads?$CJ?$AA@
+/INCLUDE:??_C@_0BA@IPDNBMFG@SimCity?54?5Mutex?$AA@
 /INCLUDE:??_C@_0BA@IPILDAAP@_button_trigger?$AA@
 /INCLUDE:??_C@_0BA@JAMBBDOL@kUseScreenFlash?$AA@
 /INCLUDE:??_C@_0BA@JBMBKKIG@kUseScreenShake?$AA@
@@ -2228,12 +2241,3 @@
 /INCLUDE:??_C@_0BI@BPCKIFKE@cSC4CommercialSimulator?$AA@
 /INCLUDE:??_C@_0BI@BPMHKGCC@DirtRoadBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BI@CBELFIAP@SideMotionPitchMaxAngle?$AA@
-/INCLUDE:??_C@_0BI@DNECKALD@Can?8t?5nest?5definitions?$CB?$AA@
-/INCLUDE:??_C@_0BI@ENNENKCP@event_disaster_distance?$AA@
-/INCLUDE:??_C@_0BI@GCJDFKGN@GL_EXT_point_parameters?$AA@
-/INCLUDE:??_C@_0BI@GIKOHBAB@Unknown?5render?5property?$AA@
-/INCLUDE:??_C@_0BI@HBBMPNLH@event_building_distance?$AA@
-/INCLUDE:??_C@_0BI@HMBAGNMK@l_uncollected_garbage_h?$AA@
-/INCLUDE:??_C@_0BI@IFJKAIMM@Cycle?5Lot?5Condition?5?$CIC?$CJ?$AA@
-/INCLUDE:??_C@_0BI@IHPIEMPG@MonorailBridgeExemplars?$AA@
-/INCLUDE:??_C@_0BI@IIIPINHL@g_power_plant_count_oil?$AA@
