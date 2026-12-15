@@ -1,0 +1,1 @@
+008F94F9	noratheexplora	b74: 0.143->0.007 via ref local for e->v (kept in ebx), parts[i] spelled out (no ref), j declared outside the ports loop (arr[j]=0 after), GetHost/GetPath results in locals, val ref before key; cRZString temp in the expires arm (frame +0x14). Left: kv.b length computed as (end-eq)-begin in orig vs (end-begin)-eq; 12 spellings tried

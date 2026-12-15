@@ -1,0 +1,1 @@
+0097768C	noratheexplora	b74: 0.265->0.021: step = -pitch declared before row (same lever as 0097739E/0097723F). Left: SIB order mov [ecx+eax],bl (ours [eax+ecx]); row[x], *(row+x), x[row], unsigned x, dst copy: no change

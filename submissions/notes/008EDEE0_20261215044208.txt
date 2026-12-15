@@ -1,0 +1,1 @@
+008EDEE0	noratheexplora	b74: 0.277->0.170: Put32 written on cur directly (cur.code[cur.len + k]) instead of through sInst *c gives the orig [esi+ecx+0x10] SIB order for its four stores; the copy loop written out with *patch = p - 4. Left: first Put store SIB ([eax+esi] vs ours [esi+eax]) and the copy loop's p/i registers swapped (orig eax=p, ecx=i)

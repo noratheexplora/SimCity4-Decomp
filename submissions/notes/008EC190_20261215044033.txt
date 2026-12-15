@@ -1,0 +1,1 @@
+008EC190	noratheexplora	b74: 0.508->0.036 with the integrated cAsm class (sInst cur at +8, code at +0x10) and its inline Put(): Put(op); Put(e->modrm | reg); loop Put(e->bytes[i]). Left: only the first store's SIB order ([eax+ecx] vs ours [ecx+eax]), same as 008EE0A0; direct stores, pointer forms no change
