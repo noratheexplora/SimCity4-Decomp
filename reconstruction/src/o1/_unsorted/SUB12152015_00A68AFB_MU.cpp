@@ -9,7 +9,7 @@
 // change history but no copyright or licence notice. I could not check the
 // original dist10.tar.gz, so I cannot say whether it has a notice, and none
 // is reproduced here.
-struct GranuleInfo {
+struct GranuleInfo_00A68AFB {
     unsigned part2_3_length;
     unsigned big_values;
     unsigned global_gain;
@@ -19,55 +19,55 @@ struct GranuleInfo {
     unsigned mixed_block_flag;       // 0x18
     char pad_0x1c[0x48 - 0x1c];
 };
-struct ChannelSideInfo {
+struct ChannelSideInfo_00A68AFB {
     unsigned scfsi[4];
-    GranuleInfo gr[2];
+    GranuleInfo_00A68AFB gr[2];
 };
-struct SideInfo {
+struct SideInfo_00A68AFB {
     unsigned main_data_begin;
     unsigned private_bits;
-    ChannelSideInfo ch[2];
+    ChannelSideInfo_00A68AFB ch[2];
 };
-struct ScaleFactors {
+struct ScaleFactors_00A68AFB {
     int l[23];
     int s[3][13];
 };
-extern int g_scalefacBuffer_00BB46D0[54];
-class cMp3Decoder {
+extern int g_scalefacBuffer_00BB46D0_00A68AFB[54];
+class cMp3Decoder_00A68AFB {
 public:
-    void GetLsfScaleData(int ch, int gr);
+    void GetLsfScaleData_00A68AFB(int ch, int gr);
     void GetLsfScaleFactors(int ch, int gr);
     char pad_0x0[0x34cc];
-    SideInfo si;                 // 0x34cc
-    ScaleFactors scalefac[2];    // 0x3614
+    SideInfo_00A68AFB si;                 // 0x34cc
+    ScaleFactors_00A68AFB scalefac[2];    // 0x3614
 };
 #pragma code_seg(".text$00A68AFB")
-void cMp3Decoder::GetLsfScaleFactors(int ch, int gr)
+void cMp3Decoder_00A68AFB::GetLsfScaleFactors(int ch, int gr)
 {
     int i = 0;
     unsigned sfb;
     int window;
-    GranuleInfo *gi = &si.ch[ch].gr[gr];
-    GetLsfScaleData(ch, gr);
+    GranuleInfo_00A68AFB *gi = &si.ch[ch].gr[gr];
+    GetLsfScaleData_00A68AFB(ch, gr);
     if (gi->window_switching_flag && gi->block_type == 2) {
         if (gi->mixed_block_flag) {
             for (sfb = 0; sfb < 8; sfb++)
-                scalefac[ch].l[sfb] = g_scalefacBuffer_00BB46D0[i++];
+                scalefac[ch].l[sfb] = g_scalefacBuffer_00BB46D0_00A68AFB[i++];
             for (sfb = 3; sfb < 12; sfb++)
                 for (window = 0; window < 3; window++)
-                    scalefac[ch].s[window][sfb] = g_scalefacBuffer_00BB46D0[i++];
+                    scalefac[ch].s[window][sfb] = g_scalefacBuffer_00BB46D0_00A68AFB[i++];
             for (window = 0; window < 3; window++)
                 scalefac[ch].s[window][12] = 0;
         } else {
             for (sfb = 0; sfb < 12; sfb++)
                 for (window = 0; window < 3; window++)
-                    scalefac[ch].s[window][sfb] = g_scalefacBuffer_00BB46D0[i++];
+                    scalefac[ch].s[window][sfb] = g_scalefacBuffer_00BB46D0_00A68AFB[i++];
             for (window = 0; window < 3; window++)
                 scalefac[ch].s[window][12] = 0;
         }
     } else {
         for (sfb = 0; sfb < 21; sfb++)
-            scalefac[ch].l[sfb] = g_scalefacBuffer_00BB46D0[i++];
+            scalefac[ch].l[sfb] = g_scalefacBuffer_00BB46D0_00A68AFB[i++];
         scalefac[ch].l[21] = 0;
         scalefac[ch].l[22] = 0;
     }

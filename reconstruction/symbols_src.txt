@@ -33768,3 +33768,9 @@
 00000000 X ??_7TimeGetChar_009E1A80@@6B@  # src/eh/_unsorted/SUB12151922_009E1A80_MU.cpp
 00000000 X ??_ETimeGetChar_009E1A80@@UAEPAXI@Z  # src/eh/_unsorted/SUB12151922_009E1A80_MU.cpp
 00000000 X ??_GTimeGetChar_009E1A80@@UAEPAXI@Z  # src/eh/_unsorted/SUB12151922_009E1A80_MU.cpp
+00000000 X ?UpdateCityCache@cSC4RegionalCity_004AA4F0@@QAEXPAUSC4NewCityPreferences_004AA4F0@@@Z  # src/game/_unsorted/SUB12152015_004AA4F0_MU.cpp
+00000000 X ?FUN_004df0a0@G_004DF0A0@@QAE_NPAVcRZString@@00@Z  # src/game/_unsorted/SUB12152015_004DF0A0_MU.cpp
+00000000 X ?StaticInit887_004F2B70@@YAXXZ  # src/game/cSC4AudioPreferencesWinProc/SUB12152015_004F2B70_MU.cpp
+00000000 X ?CreateAlbum@cSC4WinSnapshotAlbum_007BB320@@QAE_NPAVcRZString@@I@Z  # src/game/cSC4WinSnapshotAlbum/SUB12152015_007BB320_MU.cpp
+00000000 X ?GetLsfScaleFactors@cMp3Decoder_00A68AFB@@QAEXHH@Z  # src/o1/_unsorted/SUB12152015_00A68AFB_MU.cpp
+00000000 X ?Antialias@cMp3Decoder_00A69889@@QAEXHHPAM@Z  # src/o1/_unsorted/SUB12152015_00A69889_MU.cpp

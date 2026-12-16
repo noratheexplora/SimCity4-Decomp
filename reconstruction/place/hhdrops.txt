@@ -3462,6 +3462,7 @@
 ??0cRZDate_0078C340@@QAE@XZ
 ??0cRZDirectoryEntry@@QAE@XZ
 ??0cRZDirectoryX@@QAE@ABVcRZString@@_N11@Z
+??0cRZDirectory_004DF0A0@@QAE@ABVcRZString@@_N11@Z
 ??0cRZDirectory_007BB5C0@@QAE@ABVcRZString@@_N11@Z
 ??0cRZDiskRadioStation@@QAE@XZ
 ??0cRZExceptionNotification@@QAE@XZ
@@ -3497,6 +3498,7 @@
 ??0cRZNullOStream@@QAE@XZ
 ??0cRZOStream@@QAE@_N@Z
 ??0cRZPathParts@@QAE@ABVcRZString@@@Z
+??0cRZPathParts_004AA4F0@@QAE@ABVcRZString@@@Z
 ??0cRZPathParts_0094680F@@QAE@ABVcRZString@@@Z
 ??0cRZRandom324@@QAE@H@Z
 ??0cRZRandom@@QAE@I@Z
@@ -4915,6 +4917,7 @@
 ??1cRZCrashSub@@QAE@XZ
 ??1cRZCriticalSection@@UAE@XZ
 ??1cRZDirectoryX@@QAE@XZ
+??1cRZDirectory_004DF0A0@@QAE@XZ
 ??1cRZDirectory_007BB5C0@@QAE@XZ
 ??1cRZFastCompression3_0096E4DC@@UAE@XZ
 ??1cRZFile@@UAE@XZ
@@ -4936,6 +4939,7 @@
 ??1cRZNetStreamSocket@@QAE@XZ
 ??1cRZOStream@@UAE@XZ
 ??1cRZPathParts@@QAE@XZ
+??1cRZPathParts_004AA4F0@@QAE@XZ
 ??1cRZPathParts_0094680F@@QAE@XZ
 ??1cRZRefCount@@UAE@XZ
 ??1cRZRefCount@nSGLGL@@UAE@XZ
@@ -15766,6 +15770,7 @@
 ?Cfg@EdgeStore_0061E340@@QAEJXZ
 ?ChangeDir@SLStr_00424600@@QAEXPAX@Z
 ?ChangeDirectory@cRZDirectoryX@@QAE_NABVcRZString@@_N@Z
+?ChangeDirectory@cRZDirectory_004DF0A0@@QAE_NABVcRZString@@_N@Z
 ?ChangeDirectory@cRZDirectory_007BB5C0@@QAE_NABVcRZString@@_N@Z
 ?ChangeRotation_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@@Z
 ?ChangeZoomLevel_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@@Z
@@ -16592,6 +16597,7 @@
 ?Create@d18Tree@@QAEPAUd18Node@@PBX@Z
 ?Create@d18TreeCmp@@QAEPAUd18Node@@PBX@Z
 ?Create@sTexEntry@nSGLDX7@@QAEJH@Z
+?CreateAlbumForCity_007BB320@cSC4WinSnapshotAlbum_007BB320@@QAE_NPAVcRZString@@I@Z
 ?CreateAuto_0051D220@@YAPAUAuto_0051D220@@IPAUV3_0051D220@@IPAIHH@Z
 ?CreateAutomata_00607890@G1519NCC_00607890_00607890@@QAEXPAUG1519Cr_00607890_00607890@@@Z
 ?CreateB@TreeB@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@UsValB@@@_STL@@@_STL@@ABU?$pair@$$CBVcRZString@@UsValB@@@3@@Z
@@ -17885,6 +17891,7 @@
 ?DAT_00b09534@@3IA
 ?DAT_00b09534_0049C9B0@@3HA
 ?DAT_00b09564_004A67B0@@3PADA
+?DAT_00b09574_004AA4F0@@3PBDB
 ?DAT_00b09580@@3IA
 ?DAT_00b09744_004D32D0@@3PAHA
 ?DAT_00b09754_004D32D0@@3PAHA
@@ -17899,6 +17906,8 @@
 ?DAT_00b097b4@@3UG102W_P_004D8AC0@@A
 ?DAT_00b097b8@@3MA
 ?DAT_00b097bc@@3MA
+?DAT_00b097e0_004DF0A0@@3PBDB
+?DAT_00b097e4_004DF0A0@@3PBDB
 ?DAT_00b0984c@@3HA
 ?DAT_00b0984c_004EF810@@3HA
 ?DAT_00b09850@@3HA
@@ -18291,6 +18300,7 @@
 ?DAT_00b0db34_0079A230@@3HA
 ?DAT_00b0db60@@3PADA
 ?DAT_00b0db80@@3UTKey@@A
+?DAT_00b0dbd4_007BB320@@3PBDB
 ?DAT_00b0dbd4_007BB5C0@@3PBDB
 ?DAT_00b0dbd8_007BB5C0@@3PBDB
 ?DAT_00b0dbdc_007B7F90@@3PADA
@@ -18298,6 +18308,7 @@
 ?DAT_00b0dbe4@@3PBDB
 ?DAT_00b0dbe8_007BB5C0@@3PBDB
 ?DAT_00b0dbec_007B9280@@3PBDB
+?DAT_00b0dbf0_007BB320@@3PBDB
 ?DAT_00b0dc19@@3DA
 ?DAT_00b0dc19@@3EA
 ?DAT_00b0dc19_007CB530@@3EA
@@ -18562,8 +18573,13 @@
 ?DAT_00b21a3c@@3IA
 ?DAT_00b21a40@@3EA
 ?DAT_00b21a40@@3IA
+?DAT_00b21a48_004F2B70@@3VcRZString@@A
+?DAT_00b21a5c_004F2B70@@3VcRZString@@A
+?DAT_00b21a70_004F2B70@@3VcRZString@@A
 ?DAT_00b21a88@@3PAUG40R@@A
 ?DAT_00b21a88_004F2A70@@3PAUEnt_4f2_004F2A70@@A
+?DAT_00b21a88_004F2B70@@3UtSoundEntry_004F2B70@@A
+?DAT_00b21ab8_004F2B70@@3UtSoundEntry_004F2B70@@A
 ?DAT_00b21ae8@@3IA
 ?DAT_00b21ae8_004F6140@@3IA
 ?DAT_00b21aec@@3IA
@@ -18982,6 +18998,7 @@
 ?DAT_00b43c94_004E9C10@@3PAUcISC4App_004E9C10@@A
 ?DAT_00b43c94_004EF810@@3PAUApp_004EF810@@A
 ?DAT_00b43c94_004EFE80@@3PAUReg_004EFE80@@A
+?DAT_00b43c94_004F2B70@@3PAUcISC4App_004F2B70@@A
 ?DAT_00b43c94_0051C140@@3PAUIFw_0051C140@@A
 ?DAT_00b43c94_00527AC0@@3PAUGm_00527AC0@@A
 ?DAT_00b43c94_0052C190@@3PAUcISC4AdvisorSystem_0052C190@@A
@@ -21861,6 +21878,7 @@
 ?Do_007C8F30@G122_007C9540@@QAEXHPAUG122R_007C9540@@HH@Z
 ?Do_007D4530_007D5200@G72_007D5200_007D5200@@QAEXABUE8_007D5200@@@Z
 ?Dock_00573340@g868h_W_00573340@@QAE_NM@Z
+?DoesAnyEntryExistThatMatchesPattern@cRZDirectory_004DF0A0@@SA_NABVcRZString@@@Z
 ?DoesDirectoryExist833@@YA_NPAUcRZString833@@@Z
 ?DoesDirectoryExist@@YA_NABUcRZString@@@Z
 ?DoesLanguageUseCharacterSet@cRZLanguageUtility@@UAE_NH@Z
@@ -27993,6 +28011,7 @@
 ?Fence_00484700@G223E_00486770@@QAEXHHI@Z
 ?Ferry_00573340@g868h_W_00573340@@QAEXXZ
 ?Ferry_OtherStationInformation_005704D0@Watercraft_005704D0@@QAEPAUStInfo_005704D0@@PAU2@@Z
+?FileDelete_004DF0A0@@YA_NPAVcRZString@@@Z
 ?FileDelete_0097AC93@@YA_NPAX@Z
 ?FileExists@@YADPAVcRZString@@@Z
 ?FileExists@@YA_NABVcIGZString@@@Z
@@ -31283,6 +31302,7 @@
 ?GetDrawBuffer@cGZWin@@UAEPAVcIGZBuffer@@XZ
 ?GetDrawBuffer@cGZWin_007BE4E0@@UAEPAVcIGZBuffer_007BE4E0@@XZ
 ?GetDrive@cRZPathParts@@QAEAAUcIStrLen@@XZ
+?GetDriveAndDirectory@cRZPathParts_004AA4F0@@QAE?AVcRZString@@XZ
 ?GetDriveFieldAlignment@cGZWinFileBrowser@@UAEHXZ
 ?GetDriveFieldColors@cGZWinFileBrowser@@UAEIH@Z
 ?GetDriveFieldFont@cGZWinFileBrowser@@UAEPAVcIGZFont@@XZ
@@ -31417,6 +31437,7 @@
 ?GetFileSort@cGZWinFileBrowser@@UAE_NPAI0@Z
 ?GetFileStartingOffset@cGZDBSegmentPackedFile@@UBEIXZ
 ?GetFileVersion@cFileVersionInfoE@@QAE_NPAVcRZString@@@Z
+?GetFiles@cRZDirectory_004DF0A0@@QAE_NAAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z
 ?GetFiles@cRZDirectory_007BB5C0@@QAEXAAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z
 ?GetFillColor@cGZWin@@UAE_NAAI@Z
 ?GetFillColor@cGZWin_007BE4E0@@UAE_NAAI@Z
@@ -31609,6 +31630,7 @@
 ?GetLotHeadlines_4D5_004D5C90@@YAXPAXPAUMap_4D5_004D5C90@@@Z
 ?GetLotManager@cSC4City@@UBEPAXXZ
 ?GetLot_006E96E0@cPortLot_006E96E0@@QAEPAULot_6E9_006E96E0@@XZ
+?GetLsfScaleData_00A68AFB@cMp3Decoder_00A68AFB@@QAEXHH@Z
 ?GetLuaThreads@@YAPAVcLuaThreads@@PAUlua_State@@@Z
 ?GetM_007FFEF0@G231Cam_007D3D80_007D3D80@@QAEPAU1@XZ
 ?GetMainHWND@cGZFramework@@UAEPAUHWND__@@XZ
@@ -36703,6 +36725,7 @@
 ?RZConvertToSystemEncoding@@YAXABVcRZString@@PAV1@H@Z
 ?RZCountChars_004D8670@@YAIPBDIH@Z
 ?RZCpuidInfo@@YAGXZ
+?RZCreateDirectory_007BB320@@YA_NABVcRZString@@@Z
 ?RZDelete_00977E93@@YAXPAX@Z
 ?RZDelete_0097878C@@YAXPAX@Z
 ?RZDirectoryExists@@YA_NABVcRZString@@@Z
@@ -36710,6 +36733,7 @@
 ?RZDrawBevelRect@@YAXPAVcIGZWinDraw@@PBUcRZRect@@I_NH@Z
 ?RZDrawBltEdge@@YAXPAVcIGZWinDraw@@PAVcIGZUnknown@@PAUcRZRect@@2_N@Z
 ?RZDrawRectangleOutline@@YAXPAVcIGZWinDraw@@PBUcRZRect@@IH@Z
+?RZFileCreate_007BB320@@YA_NABVcRZString@@H@Z
 ?RZFileExists@@YA_NABVcIGZString@@@Z
 ?RZFileExists@@YA_NABVcRZString@@@Z
 ?RZFileExists_004E0830@@YA_NABVcRZString@@@Z
@@ -36870,8 +36894,10 @@
 ?RZNew_00977E93@@YAPAXI@Z
 ?RZNew_0097878C@@YAPAXI@Z
 ?RZNormalizePath91A847@@YAXABVcIGZString@@AAVcRZString@@@Z
+?RZPathDirectory_004DF0A0@@YA_NABUcIGZString@@AAU1@@Z
 ?RZPathExists@@YA_NPAVcRZString@@@Z
 ?RZPathFileName_008D66C9@@YAXPAVcRZString@@0H@Z
+?RZPathStem_004DF0A0@@YA_NABUcIGZString@@AAU1@_N@Z
 ?RZPreviousCharLength@@YAIPBDIH@Z
 ?RZReadFileLine@@YA_NPBDHAAVcRZString@@@Z
 ?RZRemoveFile_0091AC34@@YA_NABVcIGZString@@@Z
@@ -39502,6 +39528,7 @@
 ?SetNameFieldFont@cGZWinFileBrowser@@UAE_NPAVcIGZFont@@@Z
 ?SetNames@CrashReporter44_0044ACD0@@QAEXABVcRZString@@0@Z
 ?SetNewDirectoryEntryFilter@cRZDirectoryX@@QAEXABVcRZString@@_N@Z
+?SetNewDirectoryEntryFilter@cRZDirectory_004DF0A0@@QAEXABVcRZString@@_N@Z
 ?SetNewDirectoryName@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z
 ?SetNextEndpoint_00440420@Spiral10_00440420@@QAEXXZ
 ?SetNextUserVersion@cGZDBSegmentPackedFile@@UAEXII@Z
@@ -40626,6 +40653,7 @@
 ?Sprintf@ZRS_00769B30_00769B30@@QAAXPBDZZ
 ?Sprintf@ZRS_475330_00475330@@QAAXPBDZZ
 ?Sprintf@cRZString@@QAAHPBDZZ
+?Sprintf@cRZString@@QAAXPBDZZ
 ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ
 ?Sprintf@cRZString@@UAAXPBDZZ
 ?Sprintf@cRZString@@UAAXPBDZZ$F
@@ -47855,6 +47883,8 @@
 ?g_alphaIdxA75_0075FEE0@@3HA
 ?g_alphaIdxB75_0075FEE0@@3HA
 ?g_angle@@3MA
+?g_antialias_ca_00AFF5A8_00A69889@@3PAMA
+?g_antialias_cs_00AFF588_00A69889@@3PAMA
 ?g_app0061E340_0061E340@@3PAUApp61_0061E340@@A
 ?g_app4F0@@3PAUIApp_4F0@@A
 ?g_app_0078D140@@3PAUcISC4App_0078D140@@A
@@ -48656,6 +48686,7 @@
 ?g_s1_007C27A0@@3HA
 ?g_s_00b50b14_0086D6B0@@3PAUS86_0086D6B0@@A
 ?g_sc4MmxRound@@3_KA
+?g_scalefacBuffer_00BB46D0_00A68AFB@@3PAHA
 ?g_seps_00680B20_00680B20@@3VcRZString@@A
 ?g_set_B21760_004A2BF0_004A2BF0@@3V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@A
 ?g_set_B21774_004A2CB0_004A2CB0@@3V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@A
@@ -54859,6 +54890,7 @@
 ?uninitialized_copy@cChildVector@@QAEPAPAVcIGZUnknown@@PAPAV2@00@Z
 ?uninitialized_copy@cPairVector@@QAEPAUcPair@@PAU2@00@Z
 ?upd_0043DFD0@A043_0043DFD0@@QAEXXZ
+?update_list_of_album_directories_007BB320@cSC4WinSnapshotAlbum_007BB320@@QAEHPA_N_N@Z
 ?update_list_of_album_directories_007BB5C0@cSC4WinSnapshotAlbum_007BB5C0@@QAEHPA_N_N@Z
 ?update_occupant_variables@cSC4AdvisorSafety@@QAEXXZ
 ?update_occupant_variables@cSC4AdvisorTraffic@@QAEXXZ
