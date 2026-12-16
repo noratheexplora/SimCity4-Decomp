@@ -1,3 +1,4 @@
+"/alternatename:?SetFieldSint8@cGZPersistDBSerialRecordBase@@UAE_NPBCI@Z=?SetFieldUint8@cGZPersistDBSerialRecord@@UAE_NPBEI@Z"
 "/alternatename:?SetFieldString@cGZPersistDBSerialRecordBase@@UAE_NABVcIGZString@@@Z=?SetFieldString@cGZPersistDBSerialRecord@@UAE_NABVcIGZString@@@Z"
 "/alternatename:?SetFieldUint16@cGZPersistDBSerialRecordBase@@UAE_NG@Z=?SetFieldUint16@cGZPersistDBSerialRecord@@UAE_NG@Z"
 "/alternatename:?SetFieldUint16@cGZPersistDBSerialRecordBase@@UAE_NPBGI@Z=?SetFieldUint16@cGZPersistDBSerialRecord@@UAE_NPBGI@Z"
@@ -1109,4 +1110,3 @@
 "/alternatename:?Str90A9EE@@YAXPAVcRZString@@PAX@Z=_sub_0090A9EE"
 "/alternatename:?StrAlloc833@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"
 "/alternatename:?StrCmpAt90A96C@@YA_NPAVcRZString@@IPBX@Z=?StartsWithN@@YA_NABVcRZString@@IPBD@Z"
-"/alternatename:?StrEqual_0043B200@@YA_NPBUcRZString@@0@Z=_sub_005FAB10"

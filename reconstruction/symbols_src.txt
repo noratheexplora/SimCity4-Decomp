@@ -33692,3 +33692,4 @@
 00000000 X ??A?$hash_map@IUT63@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUT63@@@_STL@@@3@@_STL@@QAEAAUT63@@ABI@Z  # src/game/std/SUB12151608_0063E400_M.cpp
 00000000 X ?Run@CB10_00660B10@@QAEDXZ  # src/game/gnu_cxx/SUB12151608_00660B10_MU.cpp
 00000000 X ??4?$list@UE_B130@@V?$allocator@UE_B130@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z  # src/game/std/SUB12151608_0070B130_M.cpp
+00000000 X ?RemoveAutomaton@cSC4AutomataManager_0050C990_0050C990@@QAE_NPAUcISC4Automaton_0050C990_0050C990@@_N@Z  # src/game/cSC4AutomataManager/SUB12151631_0050C990_MU.cpp

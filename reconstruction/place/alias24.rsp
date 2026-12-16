@@ -1,3 +1,4 @@
+"/alternatename:?Release@cGZCanvasW32@@UAEIXZ=?Release98B830@CanvasA@@QAEIXZ"
 "/alternatename:?Release@cGZCursorConv@@UAEIXZ=?Release@cGZPersistBinaryResource@@UAEIXZ"
 "/alternatename:?Release@cGZCursorConv@@WBI@AEIXZ=?Release@cGZImageConv2@@WBI@AEIXZ"
 "/alternatename:?Release@cGZDBSegmentPackedFile@@UAEIXZ=?Release@cWin96DF2C@@UAEIXZ"
@@ -1025,4 +1026,3 @@
 "/alternatename:?SetFieldSint64@cGZPersistDBSerialRecordBase@@UAE_NPB_JI@Z=?SetFieldUint64@cGZPersistDBSerialRecord@@UAE_NPB_KI@Z"
 "/alternatename:?SetFieldSint64@cGZPersistDBSerialRecordBase@@UAE_N_J@Z=?SetFieldUint64@cGZPersistDBSerialRecord@@UAE_N_K@Z"
 "/alternatename:?SetFieldSint8@cGZPersistDBSerialRecordBase@@UAE_NC@Z=?SetFieldUint8@cGZPersistDBSerialRecord@@UAE_NE@Z"
-"/alternatename:?SetFieldSint8@cGZPersistDBSerialRecordBase@@UAE_NPBCI@Z=?SetFieldUint8@cGZPersistDBSerialRecord@@UAE_NPBEI@Z"

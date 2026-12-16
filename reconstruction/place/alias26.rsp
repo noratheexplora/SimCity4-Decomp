@@ -1,3 +1,4 @@
+"/alternatename:?StrEqual_0043B200@@YA_NPBUcRZString@@0@Z=_sub_005FAB10"
 "/alternatename:?StrEqual_418A40_007E4550@@YA_NPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD@Z=?Eq@G166_Str_00418A40@@SAHPAU1@PBD@Z"
 "/alternatename:?StrFree833@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
 "/alternatename:?StrHasPrefix90A9AA@@YA_NPAVcRZString@@D@Z=?StartsWithChar@@YA_NABVcRZString@@D@Z"
@@ -1077,4 +1078,3 @@
 "/alternatename:?WriteText@cGZPersistIndexTable@@UAE_NPAX@Z=?False1@cStubs@@QAE_NI@Z"
 "/alternatename:?WriteTypeInfo@cGZPersistSurveyorWriter@@UAEXABUcGZPersistTypeInfo@@@Z=?Slot1@cHtmlItem@@UAEXH@Z"
 "/alternatename:?WriteU8_006F8C40@@YAPAUStrm_006F8C40@@PAU1@E@Z=?op5@@YAPAUA5@@PAU1@H@Z"
-"/alternatename:?WriteUint16@cGZPersistSurveyorWriter@@UAEXPBDG@Z=?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z"
