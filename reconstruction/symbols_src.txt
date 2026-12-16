@@ -33716,3 +33716,7 @@
 00000000 X ?GetBits@cMpegBitReader_00A674CA@@QAEII@Z  # src/o1/_unsorted/SUB12151742_00A674CA_MU.cpp
 00000000 X ?FUN_00a6b8af_00A6B8AF@@YAXXZ  # src/o1/_unsorted/SUB12151742_00A6B8AF_MU.cpp
 00000000 X ?AddSpan_00A6CC10@@YAXAAV?$list@USpan_00A6CC10@@V?$allocator@USpan_00A6CC10@@@_STL@@@_STL@@ABUSpan_00A6CC10@@_N@Z  # src/game/std/SUB12151742_00A6CC10_MU.cpp
+00000000 X ??_C@_0CK@LGNKLHKJ@Couldn?8t?5create?5occupant?5group?5n@  # src/game/cSC4AutomataScriptSystem/SUB12151912_00520BD0_MU.cpp
+00000000 X ?CreateOccupantGroup@cSC4AutomataScriptSystem_520BD0_00520BD0@@QAEPAVcSC4OccupantGroup_520BD0_00520BD0@@ABVcRZString_520BD0_00520BD0@@I_N@Z  # src/game/cSC4AutomataScriptSystem/SUB12151912_00520BD0_MU.cpp
+00000000 X ?AddParticleDescription@cSC4EffectsCollection_58A_0058A980@@QAEXPBDABVcSC4ParticlesDescription_58A_0058A980@@@Z  # src/game/cSC4EffectsCollection/SUB12151912_0058A980_MU.cpp
+00000000 X ?AddComponentDescription@cSC4EffectsCollection_58AC_0058AC10@@QAEHPBDPAVcSC4EffectComponent_58AC_0058AC10@@@Z  # src/game/_unsorted/SUB12151912_0058AC10_MU.cpp
