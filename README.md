@@ -14,9 +14,9 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 2,332.4 KB of 4,371.6 KB | **53.35%** | 17,280 of 19,824 |
 | Game code near or better | 3,098.1 KB | 70.87% | 18,494 |
-| Whole executable integrated | 3,679.5 KB of 6,449.9 KB | 57.05% | 31,488 of 35,643 |
+| Whole executable integrated | 3,682.4 KB of 6,449.9 KB | 57.09% | 31,507 of 35,643 |
 
-"Integrated" counts functions merged into the source tree plus 33.9 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 34.5 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ### By region and status
 
@@ -25,8 +25,8 @@ toolchain, and the progress data that the numbers below come from.
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x870000) | 19,824 | 4,371.6 | 53.35% | 70.87% | 22.6 | 765.7 | 1,059.4 | 203.8 | 10.3 | 0.0 |
-| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 67.20% | 77.29% | 8.7 | 146.4 | 135.6 | 191.5 | 0.2 | 2.6 |
-| Libraries and runtime (elsewhere) | 3,737 | 626.2 | 59.29% | 60.45% | 2.6 | 7.3 | 2.9 | 224.7 | 20.1 | 0.0 |
+| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 67.30% | 77.54% | 9.1 | 148.7 | 133.0 | 190.4 | 0.2 | 2.6 |
+| Libraries and runtime (elsewhere) | 3,737 | 626.2 | 59.52% | 60.72% | 2.7 | 7.5 | 3.3 | 222.6 | 20.1 | 0.0 |
 
 ### Game code over time
 
