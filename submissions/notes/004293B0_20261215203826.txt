@@ -1,0 +1,1 @@
+004293B0	ploppable-llama	ploppable-llama: clean rewrite rel 0.054 (.local/work/004293B0/v/004293B0_h.cpp): game has no EH; left only two reg copies: name.c_str() and rec.p are loaded into eax/ecx then copied to edi (orig loads straight into edi). Tried locals at fn scope, assignment-in-arg, dtor on SimRec, if-decl.

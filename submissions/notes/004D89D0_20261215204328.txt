@@ -1,0 +1,1 @@
+004D89D0	ploppable-llama	ploppable-llama: clean real-type version (same rel 0.222, submitted --cleaner). esi/edi swap persists: tried smart-pointer holder vs explicit AddRef/Release, named &editText local, split key/sign test, local copy of sign.

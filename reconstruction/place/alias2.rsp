@@ -123,6 +123,7 @@
 "/alternatename:??0?$cRZSysServPtrGame_009C7D0A@VcIGZOptGrpService_009C7D0A@@$0CCMCOLBP@$0MCMCOLAP@@@QAE@XZ=??0G16WinPtr@@QAE@XZ"
 "/alternatename:??0?$cRefA@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z=??0?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@PAVcIGZPersistResourceKeyFilter@@@Z"
 "/alternatename:??0?$cRefA@VcISndChild@@@@QAE@PAVcISndChild@@@Z=??0?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@PAVcIGZPersistResourceKeyFilter@@@Z"
+"/alternatename:??0?$cRefA_00967DD4@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z=??0?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@PAVcIGZPersistResourceKeyFilter@@@Z"
 "/alternatename:??0?$cRefB@VcIGZMessage2Std@@@@QAE@PAVcIGZMessage2Std@@@Z=??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z"
 "/alternatename:??0?$cRefB@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z=??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z"
 "/alternatename:??0?$cRefB@VcISndHandler@@@@QAE@PAVcISndHandler@@@Z=??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z"
@@ -898,5 +899,3 @@
 "/alternatename:??0Prefs44_0044ACD0@@QAE@XZ=??0cSC4Preferences_00449070@@QAE@XZ"
 "/alternatename:??0Probe59_005690D0@@QAE@PAUAuto59_005690D0@@UVec59_005690D0@@M@Z=_sub_0050A310"
 "/alternatename:??0Q47_N@@QAE@XZ=?FUN_0067cc50@@YIPAHPAH@Z"
-"/alternatename:??0Q4B2_004B2450@@QAE@ABU0@@Z=??0?$vector@PAUlua_State@@V?$allocator@PAUlua_State@@@_STL@@@_STL@@QAE@ABV01@@Z"
-"/alternatename:??0QI51@@QAE@ABU0@@Z=??0O_518A40_00518A40@@QAE@ABU0@@Z"
