@@ -1,3 +1,4 @@
+#include <hash_map>
 // frm1 NM 004A5BE0: frame before/after/orig 0x98/0x84/0x84; diff 16 -> 17; rules junk_all
 //@@block 004A5BE0
 extern "C" void* memmove(void*, const void*, unsigned int);
@@ -125,12 +126,8 @@ struct List607 {
     ListNode607* head;
     void clear();
 };
-struct HashNode607 {
-    HashNode607* next;
-    long a;
-    int k;
-    int val;
-};
+struct CityEntry607 { int k; int val; };
+typedef std::hash_map<long, CityEntry607> CityMap607;
 
 struct cSC4Region607 {
     virtual void s0();
@@ -147,13 +144,6 @@ struct cSC4Region607 {
     virtual void s11();
     virtual void s12();
     virtual void RemoveCity(const int& id);
-    unsigned int bsize() { return bktE - bktB; }
-    HashNode607* Begin() {
-        for (unsigned int n = 0; n < bsize(); ++n)
-            if (bktB[n])
-                return bktB[n];
-        return 0;
-    }
     bool Shutdown();
 
     bool on;              // +04
@@ -164,11 +154,8 @@ struct cSC4Region607 {
     int m38;
     int m3c;
     List607 mList;        // +40
-    char pad44[0x10];
-    HashNode607** bktB;   // +54
-    HashNode607** bktE;   // +58
-    int pad5c;
-    int count;            // +60
+    char pad44[0xc];
+    CityMap607 cities;    // +50
 };
 
 #pragma code_seg(".text$004A5BE0")
@@ -177,10 +164,9 @@ bool cSC4Region607::Shutdown()
     if (on)
     {
         on = false;
-        while (count != 0)
+        while (cities.size() != 0)
         {
-            HashNode607* node = Begin();
-            int key = node->val;
+            int key = (*cities.begin()).second.val;
             RemoveCity(key);
         }
         {
@@ -219,3 +205,5 @@ bool cSC4Region607::Shutdown()
 // submitted: wave11-d; model claude-opus-5-5
 // improves: 004A5BE0
 // cleaner: hash begin() as an inline Begin() member instead of the '== 0 == 0' goto loop
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 004A5BE0

@@ -1,0 +1,1 @@
+0053F6C0	ploppable-llama	ploppable-llama: frame-slot order only (orig: wz,cz,cx then 4 bounds; ours bounds before cz/cx). Tried Rect struct for bounds, int c[2], cx/cz in nested block, const_iterator: no change (0.252-0.344).

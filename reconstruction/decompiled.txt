@@ -35519,3 +35519,10 @@
 00660B10 120 text  # ?Run@CB10_00660B10@@QAEDXZ  src/game/gnu_cxx/SUB12151608_00660B10_MU.cpp
 0070B130 D4 text  # ??4?$list@UE_B130@@V?$allocator@UE_B130@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z  src/game/std/SUB12151608_0070B130_M.cpp
 0050C990 1A9 text  # ?RemoveAutomaton@cSC4AutomataManager_0050C990_0050C990@@QAE_NPAUcISC4Automaton_0050C990_0050C990@@_N@Z  src/game/cSC4AutomataManager/SUB12151631_0050C990_MU.cpp
+004487F0 2B5 text  # ?FUN_004487F0@Am_004487F0@@QAEIXZ  src/game/cSC4AnimationTickManager/SUB12151707_004487F0_MU.cpp
+00A6EE90 A text  # __ehhandler$?FUN_004487F0@Am_004487F0@@QAEIXZ  src/game/cSC4AnimationTickManager/SUB12151707_004487F0_MU.cpp
+00B01C90 50 rdata  # .xdata$x  src/game/cSC4AnimationTickManager/SUB12151707_004487F0_MU.cpp
+004B48B0 239 text  # ?Rebuild@NetMap_004B48B0_004B48B0@@UAE_NXZ  src/game/cSC4TrafficNetworkMap/SUB12151707_004B48B0_MU.cpp
+004F67C0 220 text  # ?OnTick@AudioMgr_004F67C0@@QAEDI@Z  src/game/cSC4AudioScapeManager/SUB12151707_004F67C0_MU.cpp
+0056FA70 2F0 text  # ?Write@cSC4WatercraftManager_0056FA70@@QAEHPAVcIGZOStream_0056FA70@@@Z  src/game/cSC4WatercraftManager/SUB12151707_0056FA70_MU.cpp
+006F2C60 386 text  # ?Shutdown@PD_006F2C60@@QAEDXZ  src/game/cSC4PropDeveloper/SUB12151707_006F2C60_MU.cpp
