@@ -1,6 +1,6 @@
 // Three-way compare of two char ranges: -1, 0 or 1 (written from the binary).
 #pragma code_seg(".text$009EC530")
-int CompareCharRanges(const char *first1, const char *last1, const char *first2, const char *last2)
+int CompareCharRanges_009EC530(const char *first1, const char *last1, const char *first2, const char *last2)
 {
 	while (first1 != last1 && first2 != last2)
 	{
