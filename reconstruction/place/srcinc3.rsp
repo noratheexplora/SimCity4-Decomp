@@ -623,6 +623,7 @@
 /INCLUDE:??_C@_0M@DECGMCDL@Content?9MD5?$AA@
 /INCLUDE:??_C@_0M@DGDOMPDI@wrapcaption?$AA@
 /INCLUDE:??_C@_0M@DJFOMMJ@garbage_out?$AA@
+/INCLUDE:??_C@_0M@DKFNIJJL@SndCreators?$AA@
 /INCLUDE:??_C@_0M@DKKFMHBE@SINGLE_STEP?$AA@
 /INCLUDE:??_C@_0M@DMJDFHC@showcaption?$AA@
 /INCLUDE:??_C@_0M@DNECCFPG@DeleteFileW?$AA@
@@ -866,6 +867,7 @@
 /INCLUDE:??_C@_0O@CPCIKDA@radiocheckall?$AA@
 /INCLUDE:??_C@_0O@DHAEEPDO@Thread32First?$AA@
 /INCLUDE:??_C@_0O@DJNODJBJ@topdescending?$AA@
+/INCLUDE:??_C@_0O@DNINGDJD@fire_occupant?$AA@
 /INCLUDE:??_C@_0O@DNNMLIL@Belgian?5Dutch?$AA@
 /INCLUDE:??_C@_0O@EAPDGJDK@IN_PAGE_ERROR?$AA@
 /INCLUDE:??_C@_0O@EBGCNOGJ@mysim_mission?$AA@
@@ -1879,5 +1881,3 @@
 /INCLUDE:?QueryInterface@cClass7AF85B98@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass7AF85B98@@WBM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass7AF85B98@@WCA@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClassA2FFB5D3@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClassA73B81F0@@W3AE_NIPAPAX@Z
