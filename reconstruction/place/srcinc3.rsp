@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_0BG@JIIBFPEL@?$DMFONT?5COLOR?$DN?$CC?$CD3f4967?$CC?$AA@
+/INCLUDE:??_C@_0BG@JLAKAJLA@backgroundtransparent?$AA@
+/INCLUDE:??_C@_0BG@KAJKAFGH@glMultiTexCoord4ivARB?$AA@
 /INCLUDE:??_C@_0BG@KDAKIDPK@ARRAY_BOUNDS_EXCEEDED?$AA@
 /INCLUDE:??_C@_0BG@KHLFFMKF@FLT_INVALID_OPERATION?$AA@
 /INCLUDE:??_C@_0BG@KIHALDLP@g_large_airport_count?$AA@
@@ -1877,7 +1880,3 @@
 /INCLUDE:?QueryInterface@cGZCanvasW32@@WM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZCursorConv@@WBI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZDBSegmentPackedFile@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZFileSystem@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZFileSystem@@WBM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZFramework@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZImageConv2@@WBI@AE_NIPAPAX@Z

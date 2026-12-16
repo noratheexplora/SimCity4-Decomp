@@ -163,6 +163,7 @@
 /INCLUDE:??4?$list@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$list@IU?$A@I$0EN@@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$list@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
+/INCLUDE:??4?$list@UE_B130@@V?$allocator@UE_B130@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$list@UG1329Val_004B69D0@@V?$allocator@UG1329Val_004B69D0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$list@UG200Crz_007BA6D0@@V?$allocator@UG200Crz_007BA6D0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$list@URefH12@@V?$allocator@URefH12@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
@@ -217,6 +218,7 @@
 /INCLUDE:??A?$hash_map@HUsLuaThread@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@3@@_STL@@QAEAAUsLuaThread@@ABH@Z
 /INCLUDE:??A?$hash_map@IIU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAEAAIABI@Z
 /INCLUDE:??A?$hash_map@IUSec@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUSec@@@_STL@@@3@@_STL@@QAEAAUSec@@ABI@Z
+/INCLUDE:??A?$hash_map@IUT63@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUT63@@@_STL@@@3@@_STL@@QAEAAUT63@@ABI@Z
 /INCLUDE:??A?$hash_map@IUV0069E720@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUV0069E720@@@_STL@@@3@@_STL@@QAEAAUV0069E720@@ABI@Z
 /INCLUDE:??A?$hash_map@KUG1519TED_006D7820@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUG1519TED_006D7820@@@_STL@@@3@@_STL@@QAEAAUG1519TED_006D7820@@ABK@Z
 /INCLUDE:??A?$hash_map@KUT_7D1@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUT_7D1@@@_STL@@@3@@_STL@@QAEAAUT_7D1@@ABK@Z
@@ -1768,6 +1770,3 @@
 /INCLUDE:??_7cSC4PipeTool@@6BcNetTool2@@@
 /INCLUDE:??_7cSC4PowerLineTool_03C0@@6BIA_03C0@@@
 /INCLUDE:??_7cSC4PowerLineTool_03C0@@6BIB_03C0@@@
-/INCLUDE:??_7cSC4ProgressScreen776_00776F90@@6BcIGZWin776_00776F90@@@
-/INCLUDE:??_7cSC4ProgressScreen776_00776F90@@6BcRZRefCount@@@
-/INCLUDE:??_7cSC4PropOccupantVisualEffect@@6B@

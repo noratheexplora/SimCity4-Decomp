@@ -1,3 +1,7 @@
+/INCLUDE:?QueryInterface@cGZFileSystem@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZFileSystem@@WBM@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZFramework@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cGZImageConv2@@WBI@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZImageFactory1@@WBA@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZImageFactory2@@WBA@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZMessageServer2@@W3AE_NIPAPAX@Z
@@ -742,5 +746,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@UT_00573580@@V?$allocator@UT_00573580@@@_STL@@@_STL@@IAEXPAUT_00573580@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UW376j_006A02E0@@V?$allocator@UW376j_006A02E0@@@_STL@@@_STL@@IAEXPAUW376j_006A02E0@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UXform_4713@@V?$allocator@UXform_4713@@@_STL@@@_STL@@IAEXPAUXform_4713@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UcElemA@@V?$allocator@UcElemA@@@_STL@@@_STL@@IAEXPAUcElemA@@ABU3@ABU__false_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@UcElemB@@V?$allocator@UcElemB@@@_STL@@@_STL@@IAEXPAUcElemB@@ABU3@ABU__false_type@2@I_N@Z
