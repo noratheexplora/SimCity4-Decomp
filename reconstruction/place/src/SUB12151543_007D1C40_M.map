@@ -1,0 +1,14 @@
+# COMDATs of src/game/std/SUB12151543_007D1C40_M.cpp placed at their original addresses (tools/check.py)
+S ??A?$hash_map@KUT_7D1@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUT_7D1@@@_STL@@@3@@_STL@@QAEAAUT_7D1@@ABK@Z .text$007D1C40
+K ??A?$hash_map@KUT_7D1@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUT_7D1@@@_STL@@@3@@_STL@@QAEAAUT_7D1@@ABK@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?_M_insert@?$hashtable@U?$pair@$$CBKUT_7D1@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUT_7D1@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUT_7D1@@@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBKUT_7D1@@@2@ABU32@@Z
