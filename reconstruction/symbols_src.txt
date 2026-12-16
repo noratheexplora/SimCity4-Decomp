@@ -33824,3 +33824,8 @@
 00000000 X ??_GLocaleImpl_009E0E10@@UAEPAXI@Z  # src/eh/_unsorted/SUB12151922_009E10F0_MU.cpp
 00000000 X ?RemoveAutomaton@cSC4WatercraftManager_0056F800_0056F800@@QAE_NPAUcISC4Automaton_0056F800_0056F800@@_N@Z  # src/game/_unsorted/SUB12152154_0056F800_MU.cpp
 00000000 X ?Shutdown@cSC4NetworkLotManager_0060E570_0060E570@@QAE_NXZ  # src/game/_unsorted/SUB12152154_0060E570_MU.cpp
+00000000 X ??_C@_02HDNDEOON@?B?$KH?$AA@  # src/game/cSC4ViewInputControlQuery/SUB12160329_004D0D30_MU.cpp
+00000000 X ?SetStaticControlSimoleonsFloat_004D0D30@@YA_NPAUcIGZWin@@IN@Z  # src/game/cSC4ViewInputControlQuery/SUB12160329_004D0D30_MU.cpp
+00000000 X ?Update@Mgr_0050D6A0_0050D6A0@@QAEXXZ  # src/game/cSC4Automaton/SUB12160329_0050D6A0_MU.cpp
+00000000 X ?HandleOccupantRemoved@cSC4WatercraftManager_00574520@@QAEXPAUcISC4Occupant_00574520@@@Z  # src/game/cSC4WatercraftManager/SUB12160329_00574520_MU.cpp
+00000000 X ?Create@Mgr_005939B0@@QAE_NPBDPAPAUEff_005939B0@@@Z  # src/game/cSC4EffectsManager/SUB12160329_005939B0_MU.cpp

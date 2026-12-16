@@ -29,58 +29,44 @@ struct Adv {
     Lua* lua;
     void Init();
 };
+struct LuaGuard {
+    int top; Ctx* ctx;
+    __forceinline LuaGuard(Ctx* c) : ctx(c) { if (ctx) { ctx->f1(); top = ctx->f14(); } else top = 0; }
+    __forceinline ~LuaGuard() { if (ctx) { ctx->f15(top); ctx->f2(); } }
+};
 #pragma code_seg(".text$0041B3A0")
 void Adv::Init()
 {
     FUN_00910003(&low, 100, 3);
     if (lua != 0)
     {
-        Ctx* ctx = lua->f5()->f3();
+        LuaGuard guard(lua->f5()->f3());
+        lua->f37("tuning_constants");
+        if (lua->f72(-1))
         {
-            int top;
-            if (ctx != 0)
-            {
-                ctx->f1();
-                top = ctx->f14();
-            }
-            else
-            {
-                top = 0;
-            }
-            lua->f37("tuning_constants");
+            lua->f33("ADVICE_POPUP_PRIORITIES_BY_SKILL_LEVEL");
+            lua->f38(-2);
             if (lua->f72(-1))
             {
-                lua->f33("ADVICE_POPUP_PRIORITIES_BY_SKILL_LEVEL");
-                lua->f38(-2);
-                if (lua->f72(-1))
+                TMap map(100);
+                if (FUN_005fcce0(lua, &map, -1))
                 {
-                    TMap map(100);
-                    if (FUN_005fcce0(lua, &map, -1))
+                    for (TMap::iterator it = map.begin(); it != map.end(); ++it)
                     {
-                        for (TMap::iterator it = map.begin(); it != map.end(); ++it)
-                        {
-                            const std::string& k = (*it).first;
-                            int v = (*it).second;
-                            if (Eq3(k, "low"))
-                                low = v;
-                            else if (Eq6(k, "medium"))
-                                med = v;
-                            else if (k == "high")
-                                high = v;
-                        }
+                        const std::string& k = (*it).first;
+                        int v = (*it).second;
+                        if (Eq3(k, "low"))
+                            low = v;
+                        else if (Eq6(k, "medium"))
+                            med = v;
+                        else if (k == "high")
+                            high = v;
                     }
                 }
-            }
-            if (ctx != 0)
-            {
-                ctx->f15(top);
-                ctx->f2();
             }
         }
     }
 }
-// submitted: wave23-b; model claude-opus-5-5
-// improves: 0041B3A0
+#pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0041B3A0
-// cleaner: real std::hash_map<std::string,int> (ctor(100), out-of-line begin/++/clear) instead of hand node/iterator structs

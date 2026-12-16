@@ -35660,3 +35660,8 @@
 00B038A0 2C rdata  # .xdata$x  src/eh/_unsorted/SUB12151922_009E10F0_MU.cpp
 0056F800 26F text  # ?RemoveAutomaton@cSC4WatercraftManager_0056F800_0056F800@@QAE_NPAUcISC4Automaton_0056F800_0056F800@@_N@Z  src/game/_unsorted/SUB12152154_0056F800_MU.cpp
 0060E570 224 text  # ?Shutdown@cSC4NetworkLotManager_0060E570_0060E570@@QAE_NXZ  src/game/_unsorted/SUB12152154_0060E570_MU.cpp
+004D0D30 1AF text  # ?SetStaticControlSimoleonsFloat_004D0D30@@YA_NPAUcIGZWin@@IN@Z  src/game/cSC4ViewInputControlQuery/SUB12160329_004D0D30_MU.cpp
+00A90A6C 3 rdata  # ??_C@_02HDNDEOON@?B?$KH?$AA@  src/game/cSC4ViewInputControlQuery/SUB12160329_004D0D30_MU.cpp
+0050D6A0 1C8 text  # ?Update@Mgr_0050D6A0_0050D6A0@@QAEXXZ  src/game/cSC4Automaton/SUB12160329_0050D6A0_MU.cpp
+00574520 30E text  # ?HandleOccupantRemoved@cSC4WatercraftManager_00574520@@QAEXPAUcISC4Occupant_00574520@@@Z  src/game/cSC4WatercraftManager/SUB12160329_00574520_MU.cpp
+005939B0 127 text  # ?Create@Mgr_005939B0@@QAE_NPBDPAPAUEff_005939B0@@@Z  src/game/cSC4EffectsManager/SUB12160329_005939B0_MU.cpp
