@@ -35526,3 +35526,7 @@
 004F67C0 220 text  # ?OnTick@AudioMgr_004F67C0@@QAEDI@Z  src/game/cSC4AudioScapeManager/SUB12151707_004F67C0_MU.cpp
 0056FA70 2F0 text  # ?Write@cSC4WatercraftManager_0056FA70@@QAEHPAVcIGZOStream_0056FA70@@@Z  src/game/cSC4WatercraftManager/SUB12151707_0056FA70_MU.cpp
 006F2C60 386 text  # ?Shutdown@PD_006F2C60@@QAEDXZ  src/game/cSC4PropDeveloper/SUB12151707_006F2C60_MU.cpp
+005201D0 238 text  # ?Shutdown@Mgr2_005201D0_005201D0@@QAEXXZ  src/game/_unsorted/SUB12151732_005201D0_MU.cpp
+00527800 92 text  # ?ClearTrackedAutomata@cSC4CitySituationManager_00527800_00527800@@QAEXXZ  src/game/cSC4CitySituationManager/SUB12151732_00527800_MU.cpp
+0052BD30 1C6 text  # ?Run@CsSituation_0052BD30@@QAEHM@Z  src/game/cSC4CitySituationManager/SUB12151732_0052BD30_MU.cpp
+006359B0 2A3 text  # ?Assign@NTool797_006359B0@@QAEXPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@0_N@Z  src/game/cSC4NetworkTool/SUB12151732_006359B0_MU.cpp

@@ -286,6 +286,7 @@
 /INCLUDE:?RemoveCol@?$cRZSparseMatrix@PAX@@QAE_NHH@Z
 /INCLUDE:?RemoveRow@?$cRZSparseMatrix@PAX@@QAE_NHH@Z
 /INCLUDE:?Reset@cDDraw@@UAEXXZ
+/INCLUDE:?Run@CsSituation_0052BD30@@QAEHM@Z
 /INCLUDE:?SanitizeName@@YGXPAUcRZStr@@@Z
 /INCLUDE:?SeekAbsolute@cGZDBReadRecordRAM@@W3AE_NI@Z
 /INCLUDE:?SeekAbsolute@cGZDBWriteRecordPackedFile@@W3AE_NI@Z

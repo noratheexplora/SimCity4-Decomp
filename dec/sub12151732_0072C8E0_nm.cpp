@@ -81,7 +81,7 @@ void Sys_72C8E0::Run()
     Rect_72C8E0 rc = { 0, 0, width - 1, height - 1 };
     Walker_72C8E0 wk(rc);
     int count = 0;
-    for (AutoMap_72C8E0::iterator it = m->begin(); it != m->end(); ++it) {
+    for (AutoMap_72C8E0::const_iterator it = m->begin(); it != m->end(); ++it) {
         Auto_72C8E0 *a = (*it).second;
         int w, h;
         a->GetSize(&w, &h);
@@ -106,6 +106,5 @@ void Sys_72C8E0::Run()
     }
 }
 #pragma code_seg()
-// submitted: wave25-c; model claude-opus-5-5
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0072C8E0
-// cleaner: real hash_map iterator, Walker struct with inline Next(), no volatile

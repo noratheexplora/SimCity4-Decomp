@@ -41,7 +41,8 @@ void cSC4PathInfo::MakeTunnelPaths_0053FD70(TOcc *a, TOcc *b)
     TNet *net = b->v49();
     if (net)
     {
-        for (PIMap::iterator it = m.begin(); it != m.end(); ++it)
+        PIMap::iterator it;
+        for (it = m.begin(); it != m.end(); ++it)
         {
             if ((unsigned char)(*it).first == dir)
             {
@@ -58,5 +59,5 @@ void cSC4PathInfo::MakeTunnelPaths_0053FD70(TOcc *a, TOcc *b)
     }
 }
 #pragma code_seg()
-// submitted: draft8-c; model claude-opus-5-5
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0053FD70
