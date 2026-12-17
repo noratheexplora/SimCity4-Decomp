@@ -1,3 +1,10 @@
+/INCLUDE:??_C@_0BF@HJIGKCOC@fx_00_planepropstill?$AA@
+/INCLUDE:??_C@_0BF@HLJDBPDO@kDisplayAlertBorders?$AA@
+/INCLUDE:??_C@_0BF@HPBJCEJC@defaultselectiontype?$AA@
+/INCLUDE:??_C@_0BF@INBJBCCI@ga_garbage_pollution?$AA@
+/INCLUDE:??_C@_0BF@JJDGKFDO@glMultiTexCoord1dARB?$AA@
+/INCLUDE:??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
+/INCLUDE:??_C@_0BF@JKPGKAKP@Ordinance?5Name?5?$CD?$CF08x?$AA@
 /INCLUDE:??_C@_0BF@JNMKCBJL@glAddSwapHintRectWIN?$AA@
 /INCLUDE:??_C@_0BF@KBODMPPE@kEffectPriorityLevel?$AA@
 /INCLUDE:??_C@_0BF@KHGHHBC@glDeleteBufferRegion?$AA@
@@ -1924,4 +1931,3 @@
 /INCLUDE:?InsertCell@?$cRZSparseMatrix@UCellFormat40@@@@QAE_NHHPAUCellFormat40@@0@Z
 /INCLUDE:?InsertU@?$f151IU2@V?$_Rb_tree@Uf151PP@@U1@U?$_Identity@Uf151PP@@@_STL@@U?$less@Uf151PP@@@3@V?$allocator@Uf151PP@@@3@@_STL@@U?$_Identity@Uf151PP@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151PP@@U?$_Nonconst_traits@Uf151PP@@@_STL@@@_STL@@_N@_STL@@ABUf151PP@@@Z
 /INCLUDE:?InsertU@?$f151IU2@V?$_Rb_tree@Uf151S@@U1@U?$_Identity@Uf151S@@@_STL@@U?$less@Uf151S@@@3@V?$allocator@Uf151S@@@3@@_STL@@U?$_Identity@Uf151S@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151S@@U?$_Nonconst_traits@Uf151S@@@_STL@@@_STL@@_N@_STL@@ABUf151S@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki0@@U1@U?$_Identity@Uf151Ki0@@@_STL@@U?$less@Uf151Ki0@@@3@V?$allocator@Uf151Ki0@@@3@@_STL@@U?$_Identity@Uf151Ki0@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki0@@U?$_Nonconst_traits@Uf151Ki0@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki0@@@Z

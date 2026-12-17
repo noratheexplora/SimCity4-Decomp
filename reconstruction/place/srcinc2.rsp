@@ -1,3 +1,10 @@
+/INCLUDE:??_7cSC4AdvisorFinance@@6BcISC4Advisor@@@
+/INCLUDE:??_7cSC4AdvisorFinance@@6BcRZUnknown@@@
+/INCLUDE:??_7cSC4AdvisorSafety@@6BcIGZMessageTarget@@@
+/INCLUDE:??_7cSC4AdvisorSafety@@6BcIGZSerializable@@@
+/INCLUDE:??_7cSC4AdvisorSafety@@6BcISC4Advisor@@@
+/INCLUDE:??_7cSC4AdvisorSafety@@6BcRZUnknown@@@
+/INCLUDE:??_7cSC4AdvisorTraffic@@6BcIGZMessageTarget@@@
 /INCLUDE:??_7cSC4AdvisorTraffic@@6BcIGZSerializable@@@
 /INCLUDE:??_7cSC4AdvisorTraffic@@6BcISC4Advisor@@@
 /INCLUDE:??_7cSC4AdvisorTraffic@@6BcRZUnknown@@@
@@ -2252,10 +2259,3 @@
 /INCLUDE:??_C@_0BF@GFGCIEPA@glMultiTexCoord2fARB?$AA@
 /INCLUDE:??_C@_0BF@GOGGPCOG@g_nd_count_buy_power?$AA@
 /INCLUDE:??_C@_0BF@HDMOECMD@Version?5information?3?$AA@
-/INCLUDE:??_C@_0BF@HJIGKCOC@fx_00_planepropstill?$AA@
-/INCLUDE:??_C@_0BF@HLJDBPDO@kDisplayAlertBorders?$AA@
-/INCLUDE:??_C@_0BF@HPBJCEJC@defaultselectiontype?$AA@
-/INCLUDE:??_C@_0BF@INBJBCCI@ga_garbage_pollution?$AA@
-/INCLUDE:??_C@_0BF@JJDGKFDO@glMultiTexCoord1dARB?$AA@
-/INCLUDE:??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
-/INCLUDE:??_C@_0BF@JKPGKAKP@Ordinance?5Name?5?$CD?$CF08x?$AA@

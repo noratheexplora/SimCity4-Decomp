@@ -21,8 +21,12 @@ struct WaterMgr
     void Flood(unsigned x, unsigned y, int level, PtSet* set, int* n, int limit, int w, int h, Map* m);
 };
 #pragma code_seg(".text$00527EA0")
+
+
 void WaterMgr::Flood(unsigned x, unsigned y, int level, PtSet* set, int* n, int limit, int w, int h, Map* m)
 {
+    for (;;)
+    {
     Pt p;
     p.x = (unsigned short)x;
     p.y = (unsigned short)y;
@@ -33,29 +37,20 @@ void WaterMgr::Flood(unsigned x, unsigned y, int level, PtSet* set, int* n, int 
         set->insert(p);
         ++*n;
     }
-    {
-    Pt p(x - 1, y);
+    p = Pt(x - 1, y);
     if (IsFloodable(&p, level, set, n, limit, w, h, m)) { set->insert(p); ++*n; }
-    }
-    {
-    Pt p(x, y - 1);
+    p = Pt(x, y - 1);
     if (IsFloodable(&p, level, set, n, limit, w, h, m)) { set->insert(p); ++*n; }
-    }
-    {
-    Pt p(x + 1, y);
+    p = Pt(x + 1, y);
     if (IsFloodable(&p, level, set, n, limit, w, h, m)) { set->insert(p); ++*n; }
-    }
-    {
-    Pt p(x, y + 1);
+    p = Pt(x, y + 1);
     if (IsFloodable(&p, level, set, n, limit, w, h, m)) { set->insert(p); ++*n; }
-    }
     Flood(x - 1, y, level, set, n, limit, w, h, m);
     Flood(x, y - 1, level, set, n, limit, w, h, m);
     Flood(x + 1, y, level, set, n, limit, w, h, m);
-    Flood(x, y + 1, level, set, n, limit, w, h, m);
+    ++y;
+    }
 }
 #pragma code_seg()
-#pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: best draft recurses in the wrong order (x+1,y-1,x-1,y+1 instead of x-1,y-1,x+1,y+1) and inserts before resize in the first block
 // improves: 00527EA0
