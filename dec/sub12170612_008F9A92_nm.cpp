@@ -167,39 +167,41 @@ public:
 	cBrowserString path;      // +0x28
 };
 
+#define LOOP \
+		if (removed < n) \
+		{ \
+			uint32_t oldest; \
+			do \
+			{ \
+				oldest = (uint32_t)-1; \
+				uint32_t count = entries.size(); \
+				for (uint32_t i = 0; i < count; i++) \
+				{ \
+					sEntry94 &e = entries[i]; \
+					uint32_t len; \
+					if (filter && (len = filter->size()) != 0 && filter->find(e.s3) < len) \
+						continue; \
+					uint32_t t = e.i4c; \
+					if (t == 2) \
+						t = now; \
+					if (t < oldest) \
+						oldest = t; \
+				} \
+			} while (oldest != (uint32_t)-1); \
+		}
 #pragma code_seg(".text$008F9A92")
 uint32_t cB::NextExpiry(uint32_t limit, const std::string *filter)
 {
 	uint32_t now = time(0);
 	uint32_t removed = RemoveExpired();
-	if (removed < limit && !entries.empty())
-	{
-		uint32_t n = limit - removed;
-		if (n > entries.size())
-			n = entries.size();
-		if (removed < n)
-		{
-			do
-			{
-				limit = (uint32_t)-1;
-				uint32_t count = entries.size();
-				for (uint32_t i = 0; i < count; i++)
-				{
-					sEntry94 &e = entries[i];
-					uint32_t len;
-					if (filter && (len = filter->size()) != 0 && filter->find(e.s3) < len)
-						continue;
-					uint32_t t = e.i4c;
-					if (t == 2)
-						t = now;
-					if (t < limit)
-						limit = t;
-				}
-			} while (limit != (uint32_t)-1);
-		}
-	}
+	if (limit <= removed || entries.empty())
+		return removed;
+	uint32_t n = limit - removed;
+	if (n > entries.size())
+		n = entries.size();
+	LOOP
 	return removed;
 }
 #pragma code_seg()
-// submitted: noratheexplora
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 008F9A92

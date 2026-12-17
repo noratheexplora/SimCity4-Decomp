@@ -1,3 +1,7 @@
+/INCLUDE:??_7cSC4Advisor@@6BcIGZSerializable@@@
+/INCLUDE:??_7cSC4Advisor@@6BcISC4Advisor@@@
+/INCLUDE:??_7cSC4Advisor@@6BcRZUnknown@@@
+/INCLUDE:??_7cSC4AdvisorBase@@6BcIGZMessageTarget@@@
 /INCLUDE:??_7cSC4AdvisorBase@@6BcIGZSerializable@@@
 /INCLUDE:??_7cSC4AdvisorBase@@6BcISC4Advisor@@@
 /INCLUDE:??_7cSC4AdvisorBase@@6BcRZUnknown@@@
@@ -46,6 +50,10 @@
 /INCLUDE:??_7cSC4DBSegment_3740@@6B@
 /INCLUDE:??_7cSC4DBSegment_3740@@6BI1_3740@@@
 /INCLUDE:??_7cSC4DBSegment_3740@@6BI2_3740@@@
+/INCLUDE:??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI0_0057AD90@@@
+/INCLUDE:??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI1_0057AD90@@@
+/INCLUDE:??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI2_0057AD90@@@
+/INCLUDE:??_7cSC4DisasterInstanceFire_0057AD90@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4DisasterInstanceToxic@@6BI8_57EF20@@@
 /INCLUDE:??_7cSC4DisasterInstanceToxic@@6BIC_57EF20@@@
 /INCLUDE:??_7cSC4DisasterInstanceToxic@@6BcRZUnknown_57EF20@@@
@@ -100,6 +108,9 @@
 /INCLUDE:??_7cSC4RegionalCity_004AC040@@6BcIGZSerializable_004AC040@@@
 /INCLUDE:??_7cSC4RegionalCity_004AC040@@6BcIGZUnknown2_004AC040@@@
 /INCLUDE:??_7cSC4RegionalCity_004AC040@@6BcISC4RegionalCity_004AC040@@@
+/INCLUDE:??_7cSC4ResidentialSimulator_00700510@@6BcIGZMessageTarget2_00700510@@@
+/INCLUDE:??_7cSC4ResidentialSimulator_00700510@@6BcIGZSerializable_00700510@@@
+/INCLUDE:??_7cSC4ResidentialSimulator_00700510@@6BcISC4ResidentialSimulator_00700510@@@
 /INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase0_00547800@@@
 /INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase1_00547800@@@
 /INCLUDE:??_7cSC4RiotPolice_00547800@@6BcRiotBase2_00547800@@@
@@ -2247,15 +2258,3 @@
 /INCLUDE:??_C@_0BF@BPKCNHJA@glMultiTexCoord2dARB?$AA@
 /INCLUDE:??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@
 /INCLUDE:??_C@_0BF@CMGOMAIE@glMultiTexCoord3iARB?$AA@
-/INCLUDE:??_C@_0BF@CPMGDENM@reward_progress_text?$AA@
-/INCLUDE:??_C@_0BF@DBGLPADM@glMultiTexCoord4iARB?$AA@
-/INCLUDE:??_C@_0BF@DECNCLGE@kBuildingLoaderSpeed?$AA@
-/INCLUDE:??_C@_0BF@DICCPCEG@always_create_target?$AA@
-/INCLUDE:??_C@_0BF@DJMEGMNK@byextensionascending?$AA@
-/INCLUDE:??_C@_0BF@DLPOHMKB@Maxis?5Network?5Cache?2?$AA@
-/INCLUDE:??_C@_0BF@DMJHHMKI@G?3?$CF08X?5T?3?$CF08X?5I?3?$CF08X?$AA@
-/INCLUDE:??_C@_0BF@DPHAEECF@FLT_DENORMAL_OPERAND?$AA@
-/INCLUDE:??_C@_0BF@EGNKBDNF@Set?53D?5View?5Slope?4?4?4?$AA@
-/INCLUDE:??_C@_0BF@EJFBMCLB@?$GA?$DN?8?5or?5?$GAin?8?5expected?$AA@
-/INCLUDE:??_C@_0BF@ELPGOOKM@glMultiTexCoord1sARB?$AA@
-/INCLUDE:??_C@_0BF@FAHCNNOH@coverage_success_pct?$AA@
