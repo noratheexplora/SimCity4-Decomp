@@ -12,11 +12,11 @@ toolchain, and the progress data that the numbers below come from.
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 2,380.4 KB of 4,371.6 KB | **54.45%** | 17,403 of 19,824 |
-| Game code near or better | 3,118.6 KB | 71.34% | 18,544 |
-| Whole executable integrated | 3,744.3 KB of 6,449.9 KB | 58.05% | 31,701 of 35,645 |
+| **Game code integrated** | 2,387.1 KB of 4,371.6 KB | **54.60%** | 17,421 of 19,824 |
+| Game code near or better | 3,128.6 KB | 71.57% | 18,569 |
+| Whole executable integrated | 3,752.0 KB of 6,449.9 KB | 58.17% | 31,722 of 35,645 |
 
-"Integrated" counts functions merged into the source tree plus 16.9 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 16.8 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ### By region and status
 
@@ -24,27 +24,27 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x870000) | 19,824 | 4,371.6 | 54.45% | 71.34% | 5.3 | 738.1 | 1,044.7 | 198.1 | 10.3 | 0.0 |
-| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 67.77% | 77.92% | 9.1 | 147.4 | 128.4 | 189.6 | 0.2 | 2.6 |
-| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 60.65% | 63.17% | 2.4 | 15.7 | 5.7 | 204.9 | 20.1 | 0.0 |
+| Game code (0x407000-0x870000) | 19,824 | 4,371.6 | 54.60% | 71.57% | 5.3 | 741.5 | 1,034.5 | 198.3 | 10.3 | 0.0 |
+| Framework (0x870000-0x9E0000) | 12,082 | 1,452.1 | 67.83% | 78.01% | 9.1 | 147.8 | 128.7 | 187.9 | 0.2 | 2.6 |
+| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 60.67% | 63.18% | 2.4 | 15.7 | 5.7 | 204.8 | 20.1 | 0.0 |
 
 ### Game code over time
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,380.4 KB (54.45%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,387.1 KB (54.60%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 ### Where the work is
 
-Game code that is not integrated yet, by status (1,996.5 KB in all):
+Game code that is not integrated yet, by status (1,989.8 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Matched, not integrated | exact match found; only needs merging | 50 | 0 | 5.3 | 0.27% |
-| Near | a few bytes off; usually the cheapest wins | 1,141 | 199 | 738.1 | 36.97% |
-| Draft | compiles, larger differences | 1,014 | 348 | 1,044.7 | 52.33% |
-| Rough | first pass, structure only | 252 | 73 | 198.1 | 9.92% |
-| Not started | no attempt yet | 14 | 3 | 10.3 | 0.51% |
+| Matched, not integrated | exact match found; only needs merging | 49 | 0 | 5.3 | 0.27% |
+| Near | a few bytes off; usually the cheapest wins | 1,148 | 199 | 741.5 | 37.26% |
+| Draft | compiles, larger differences | 989 | 348 | 1,034.5 | 51.99% |
+| Rough | first pass, structure only | 252 | 73 | 198.3 | 9.96% |
+| Not started | no attempt yet | 14 | 3 | 10.3 | 0.52% |
 
 ### By function size (game code)
 
@@ -52,37 +52,37 @@ Cells are functions / KB.
 
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft | Rough | Not started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| < 64 B | 7,562 | 191.7 | 98.98% | 7,476 / 189.4 | 27 / 0.3 | 21 / 0.8 | 7 / 0.3 | 21 / 0.7 | 10 / 0.2 |
-| 64-255 B | 7,732 | 1,029.3 | 92.12% | 7,218 / 946.7 | 14 / 1.5 | 299 / 48.3 | 138 / 23.5 | 62 / 9.1 | 1 / 0.2 |
-| 256-1023 B | 3,768 | 1,685.8 | 61.39% | 2,520 / 1,031.4 | 9 / 3.5 | 622 / 313.7 | 521 / 288.4 | 96 / 48.6 |  |
+| < 64 B | 7,562 | 191.7 | 98.98% | 7,477 / 189.4 | 26 / 0.3 | 21 / 0.8 | 7 / 0.3 | 21 / 0.7 | 10 / 0.2 |
+| 64-255 B | 7,732 | 1,029.3 | 92.25% | 7,225 / 948.0 | 14 / 1.5 | 299 / 48.4 | 132 / 22.3 | 61 / 8.9 | 1 / 0.2 |
+| 256-1023 B | 3,768 | 1,685.8 | 61.71% | 2,531 / 1,036.8 | 9 / 3.5 | 629 / 317.0 | 502 / 279.4 | 97 / 49.0 |  |
 | 1-4 KB | 719 | 1,224.3 | 16.21% | 137 / 198.5 |  | 187 / 304.8 | 322 / 584.8 | 72 / 134.9 | 1 / 1.3 |
 | > 4 KB | 43 | 240.6 | 3.76% | 2 / 9.0 |  | 12 / 70.5 | 26 / 147.6 | 1 / 4.8 | 2 / 8.6 |
 
 ### Top classes by remaining bytes
 
-Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 48.60% of all function bytes, so this is a partial view.
+Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 48.62% of all function bytes, so this is a partial view.
 
 | Class | Functions | KB | Integrated | Remaining KB | Near KB | Draft KB | Rough or not started KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `cSC4SubBudgetWindow` | 34 | 72.2 | 7.82% | 66.6 | 27.1 | 35.1 | 4.4 |
 | `cSC4TrafficSimulator` | 51 | 54.2 | 17.23% | 44.8 | 32.8 | 9.4 | 2.6 |
 | `cSC4ViewInputControlQuery` | 90 | 59.9 | 29.74% | 42.1 | 14.9 | 25.9 | 1.3 |
-| `cSC4NetworkTool` | 94 | 55.0 | 30.96% | 38.0 | 8.0 | 23.8 | 6.2 |
-| `cSC4View3DWin` | 154 | 59.0 | 45.14% | 32.4 | 28.9 | 2.1 | 1.3 |
+| `cSC4NetworkTool` | 94 | 55.0 | 32.13% | 37.3 | 8.0 | 23.2 | 6.2 |
+| `cSC4View3DWin` | 154 | 59.0 | 46.09% | 31.8 | 28.3 | 2.1 | 1.3 |
 | `cSC4WinLotConfigurationEditor` | 84 | 44.6 | 42.21% | 25.8 | 9.3 | 16.5 | 0.0 |
-| `cSC4App` | 49 | 34.2 | 34.66% | 22.3 | 9.6 | 8.9 | 3.9 |
 | `cSTETerrain` | 89 | 36.4 | 38.77% | 22.3 | 11.1 | 8.6 | 2.6 |
+| `cSC4App` | 49 | 34.2 | 35.98% | 21.9 | 9.6 | 8.4 | 3.9 |
 | `cSC4Helicopter` | 35 | 27.8 | 24.52% | 21.0 | 4.9 | 16.1 | 0.0 |
-| `cSTETerrainView3D` | 58 | 31.0 | 38.92% | 18.9 | 3.9 | 11.1 | 4.0 |
+| `cSTETerrainView3D` | 58 | 31.0 | 39.71% | 18.7 | 4.3 | 10.4 | 4.0 |
 | `cSC4ResidentialSimulator` | 87 | 31.6 | 48.93% | 16.1 | 5.9 | 8.0 | 2.2 |
-| `cSC4CitySituationManager` | 99 | 30.2 | 46.75% | 16.1 | 7.7 | 8.3 | 0.0 |
+| `cSC4CitySituationManager` | 99 | 30.2 | 46.75% | 16.1 | 8.0 | 8.1 | 0.0 |
 | `cSC4Watercraft` | 46 | 26.8 | 42.02% | 15.5 | 6.1 | 8.3 | 1.1 |
 | `cSC4WinMapView` | 27 | 19.4 | 21.69% | 15.2 | 4.4 | 10.8 | 0.0 |
 | `cSC4ModelMaker` | 48 | 25.5 | 41.43% | 14.9 | 5.9 | 7.7 | 1.3 |
 | `cSC4PowerSimulator` | 66 | 21.9 | 32.00% | 14.9 | 5.3 | 9.6 | 0.0 |
 | `cGZWinGrid` | 76 | 24.0 | 38.87% | 14.6 | 6.4 | 2.8 | 5.4 |
 | `cSC4ZoneDeveloper` | 23 | 20.9 | 30.67% | 14.5 | 1.7 | 12.8 | 0.0 |
-| `cSC4ConstructionOccupant` | 32 | 22.0 | 36.77% | 13.9 | 4.2 | 7.1 | 2.6 |
+| `cSC4ConstructionOccupant` | 32 | 22.0 | 36.77% | 13.9 | 5.4 | 5.9 | 2.6 |
 | `(anonymous_namespace)` | 55 | 21.4 | 37.74% | 13.3 | 4.5 | 8.8 | 0.0 |
 | `cHTMLDocument` | 71 | 25.7 | 48.73% | 13.2 | 12.9 | 0.3 | 0.0 |
 | `cSC4MySim` | 64 | 27.3 | 51.75% | 13.2 | 1.2 | 12.0 | 0.0 |

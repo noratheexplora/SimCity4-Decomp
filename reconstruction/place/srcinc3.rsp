@@ -1,3 +1,11 @@
+/INCLUDE:??_C@_0BF@OHDCBDCB@glMultiTexCoord2iARB?$AA@
+/INCLUDE:??_C@_0BF@OLHNOCHB@kLightingUpdateDelta?$AA@
+/INCLUDE:??_C@_0BF@OPBHEABA@GZWinIsWindowPresent?$AA@
+/INCLUDE:??_C@_0BF@PELOPNMA@Add?5New?5Flora?4?4?4?5?$CIF?$CJ?$AA@
+/INCLUDE:??_C@_0BF@PGMNJHLC@?5?5?5CS?3EIP?3?5?$CF04x?3?$CF08x?$AA@
+/INCLUDE:??_C@_0BF@PGNEFBKI@ga_avenue_congestion?$AA@
+/INCLUDE:??_C@_0BF@PGPABACD@RotationalDragFactor?$AA@
+/INCLUDE:??_C@_0BF@PHIKPIOO@ordinance_repeal_fee?$AA@
 /INCLUDE:??_C@_0BF@PLPFBPNN@extensioncolumnwidth?$AA@
 /INCLUDE:??_C@_0BF@PNDDEEKI@OffRoadSpeedModifier?$AA@
 /INCLUDE:??_C@_0BF@PPJALLFN@Brazilian?5Portuguese?$AA@
@@ -1894,5 +1902,3 @@
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki4@@U1@U?$_Identity@Uf151Ki4@@@_STL@@U?$less@Uf151Ki4@@@3@V?$allocator@Uf151Ki4@@@3@@_STL@@U?$_Identity@Uf151Ki4@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki4@@U?$_Nonconst_traits@Uf151Ki4@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki4@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki5@@U1@U?$_Identity@Uf151Ki5@@@_STL@@U?$less@Uf151Ki5@@@3@V?$allocator@Uf151Ki5@@@3@@_STL@@U?$_Identity@Uf151Ki5@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki5@@U?$_Nonconst_traits@Uf151Ki5@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki5@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku0@@U1@U?$_Identity@Uf151Ku0@@@_STL@@U?$less@Uf151Ku0@@@3@V?$allocator@Uf151Ku0@@@3@@_STL@@U?$_Identity@Uf151Ku0@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku0@@U?$_Nonconst_traits@Uf151Ku0@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku0@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku1@@U1@U?$_Identity@Uf151Ku1@@@_STL@@U?$less@Uf151Ku1@@@3@V?$allocator@Uf151Ku1@@@3@@_STL@@U?$_Identity@Uf151Ku1@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku1@@U?$_Nonconst_traits@Uf151Ku1@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku1@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ku2@@U1@U?$_Identity@Uf151Ku2@@@_STL@@U?$less@Uf151Ku2@@@3@V?$allocator@Uf151Ku2@@@3@@_STL@@U?$_Identity@Uf151Ku2@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ku2@@U?$_Nonconst_traits@Uf151Ku2@@@_STL@@@_STL@@_N@_STL@@ABUf151Ku2@@@Z

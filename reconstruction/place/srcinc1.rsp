@@ -1,3 +1,7 @@
+/INCLUDE:??0?$vector@UT_007B3B60@@V?$allocator@UT_007B3B60@@@_STL@@@_STL@@QAE@I@Z
+/INCLUDE:??0?$vector@UcElemAT1@@V?$allocator@UcElemAT1@@@_STL@@@_STL@@QAE@I@Z
+/INCLUDE:??0?$vector@UcElemBT2@@V?$allocator@UcElemBT2@@@_STL@@@_STL@@QAE@I@Z
+/INCLUDE:??0?$vector@UcElemCT3@@V?$allocator@UcElemCT3@@@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@UcElemDT1@@V?$allocator@UcElemDT1@@@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@UcRZString_00446E40@@V?$allocator@UcRZString_00446E40@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UcRZString_0051FE90@@V?$allocator@UcRZString_0051FE90@@@_STL@@@_STL@@QAE@ABV01@@Z
@@ -1758,8 +1762,3 @@
 /INCLUDE:??_7cSC4DisasterInstanceToxic@@6BI8_57EF20@@@
 /INCLUDE:??_7cSC4DisasterInstanceToxic@@6BIC_57EF20@@@
 /INCLUDE:??_7cSC4DisasterInstanceToxic@@6BcRZUnknown_57EF20@@@
-/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectMapsSecond_0058FA60@@@
-/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectMaps_0058FA60@@@
-/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectsDraw_0058FA60@@@
-/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectsManager_0058FA60@@@
-/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectsThird_0058FA60@@@

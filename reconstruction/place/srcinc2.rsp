@@ -1,3 +1,8 @@
+/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectMapsSecond_0058FA60@@@
+/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectMaps_0058FA60@@@
+/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectsDraw_0058FA60@@@
+/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectsManager_0058FA60@@@
+/INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BIEffectsThird_0058FA60@@@
 /INCLUDE:??_7cSC4EffectsManager_0058FA60@@6BcEffectBase94_0058FA60@@@
 /INCLUDE:??_7cSC4GlyphTextureManager@@6BGTM_B0@@@
 /INCLUDE:??_7cSC4GlyphTextureManager@@6BGTM_B20@@@
@@ -1363,6 +1368,7 @@
 /INCLUDE:??_C@_07MELHFIPI@cameraZ?$AA@
 /INCLUDE:??_C@_07MGCPDNLD@DEFAULT?$AA@
 /INCLUDE:??_C@_07MHDFFICI@BankMax?$AA@
+/INCLUDE:??_C@_07MHHIKOPA@enabled?$AA@
 /INCLUDE:??_C@_07MHNPMDC@spanish?$AA@
 /INCLUDE:??_C@_07MJBFDNH@?$CFu?3?$CF?42u?$AA@
 /INCLUDE:??_C@_07MJGJEDBB@expires?$AA@
@@ -1936,6 +1942,7 @@
 /INCLUDE:??_C@_0BB@MGIBHJKD@success_distance?$AA@
 /INCLUDE:??_C@_0BB@MPBEONFI@?5?$CIignore?5lights?$CJ?$AA@
 /INCLUDE:??_C@_0BB@MPOOHFNP@cur_target_index?$AA@
+/INCLUDE:??_C@_0BB@NEOGNILM@CustomResolution?$AA@
 /INCLUDE:??_C@_0BB@NIILLPFC@?$CI?$CFu?0?$CFd?0?$CFd?0?$CFd?0?$CFd?$CJ?$AA@
 /INCLUDE:??_C@_0BB@NJAMGHA@g_water_imported?$AA@
 /INCLUDE:??_C@_0BB@NPPPAKCL@g_water_exported?$AA@
@@ -2246,11 +2253,3 @@
 /INCLUDE:??_C@_0BF@OCLFCNKN@GetModuleInformation?$AA@
 /INCLUDE:??_C@_0BF@ODPGPGFO@glMultiTexCoord1fARB?$AA@
 /INCLUDE:??_C@_0BF@OFAHHCBJ@GetModuleFileNameExA?$AA@
-/INCLUDE:??_C@_0BF@OHDCBDCB@glMultiTexCoord2iARB?$AA@
-/INCLUDE:??_C@_0BF@OLHNOCHB@kLightingUpdateDelta?$AA@
-/INCLUDE:??_C@_0BF@OPBHEABA@GZWinIsWindowPresent?$AA@
-/INCLUDE:??_C@_0BF@PELOPNMA@Add?5New?5Flora?4?4?4?5?$CIF?$CJ?$AA@
-/INCLUDE:??_C@_0BF@PGMNJHLC@?5?5?5CS?3EIP?3?5?$CF04x?3?$CF08x?$AA@
-/INCLUDE:??_C@_0BF@PGNEFBKI@ga_avenue_congestion?$AA@
-/INCLUDE:??_C@_0BF@PGPABACD@RotationalDragFactor?$AA@
-/INCLUDE:??_C@_0BF@PHIKPIOO@ordinance_repeal_fee?$AA@
