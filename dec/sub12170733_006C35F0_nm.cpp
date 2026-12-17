@@ -123,6 +123,12 @@ public:
     unsigned char b84;               // +0x84
 };
 
+__forceinline unsigned char ReadSint32Byte(cIGZIStream_006C35F0 *stream)
+{
+    long t;
+    stream->GetSint32(&t);
+    return (unsigned char)t;
+}
 #pragma code_seg(".text$006C35F0")
 char cSC4Lot_006C35F0::Read(cIGZIStream_006C35F0 *stream)
 {
@@ -155,11 +161,8 @@ char cSC4Lot_006C35F0::Read(cIGZIStream_006C35F0 *stream)
     }
     if (version < 6)
     {
-        long t;
-        stream->GetSint32(&t);
-        b76 = (unsigned char)t;
-        stream->GetSint32(&t);
-        b77 = (unsigned char)t;
+        b76 = ReadSint32Byte(stream);
+        b77 = ReadSint32Byte(stream);
     }
     else
     {
@@ -171,11 +174,8 @@ char cSC4Lot_006C35F0::Read(cIGZIStream_006C35F0 *stream)
     stream->GetFloat32(&f24);
     if (version < 6)
     {
-        long t;
-        stream->GetSint32(&t);
-        b78 = (unsigned char)t;
-        stream->GetSint32(&t);
-        b79 = (unsigned char)t;
+        b78 = ReadSint32Byte(stream);
+        b79 = ReadSint32Byte(stream);
     }
     else
     {
@@ -278,3 +278,5 @@ char cSC4Lot_006C35F0::Read(cIGZIStream_006C35F0 *stream)
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 006C35F0
 // cleaner: real std::map/std::list<cSC4TripData> rewrite with named stream slots
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 006C35F0

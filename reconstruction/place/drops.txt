@@ -10750,6 +10750,7 @@ $L532
 ??_C@_05FIMOGKAO@9?5?f?$JM?$II?$AA@
 ??_C@_05FIPINEFN@10?l?$JL?$JE?$AA@
 ??_C@_05FJMDOIMN@until?$AA@
+??_C@_05FKGKDBHO@HTTP?1?$AA@
 ??_C@_05FKHKFDID@index?$AA@
 ??_C@_05FLJIBNKK@__mul?$AA@
 ??_C@_05GCGACEHC@Suomi?$AA@
@@ -11891,6 +11892,7 @@ $L532
 ??_C@_0BB@HGJBGJDC@demolishEffectID?$AA@
 ??_C@_0BB@HGOEIPNP@RemoveDirectoryW?$AA@
 ??_C@_0BB@HIDBLIFF@difficulty_level?$AA@
+??_C@_0BB@HJDBPPMF@content?9length?3?5?$AA@
 ??_C@_0BB@HJICNNFG@g_criminal_count?$AA@
 ??_C@_0BB@HLKMFLEN@HitManTypeGroups?$AA@
 ??_C@_0BB@HMACDDCK@norwegian?9bokmal?$AA@
@@ -13190,6 +13192,7 @@ $L532
 ??_C@_0FK@HGLJHBFD@Error?3?5cSC4AudioAmbienceLayer?3?3_@
 ??_C@_0FM@KKDJOJNO@One?5or?5more?5lot?5objects?5don?8t?5fi@
 ??_C@_0FO@EBKJHDLG@Unable?5to?5find?5game?5data?4?5This?5i@
+??_C@_0GB@POCLOHO@HTTP?11?41?5200?5OK?6Server?3?5cRZNetCo@
 ??_C@_0GC@MCILIHHE@cInternetService?3?3LaunchBrowser?5@
 ??_C@_0GC@MENLKMOF@?5?5?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@
 ??_C@_0GF@CBFNPEBH@Kan?5ikke?5finde?5spil?9data?4?5Dette?5@
@@ -13450,6 +13453,7 @@ $L532
 ??_C@_0M@KNAMEA@GetSeaLevel?$AA@
 ??_C@_0M@KOLHOMFC@SendMessage?$AA@
 ??_C@_0M@KPAECFOD@sc4?3?1?1html?1?$AA@
+??_C@_0M@KPGKMPKC@Result?3?6?5?5?5?$AA@
 ??_C@_0M@LDHNJJGJ@Bad?5integer?$AA@
 ??_C@_0M@LEBCDGBB@target_guid?$AA@
 ??_C@_0M@LFJJKHOO@caretperiod?$AA@
@@ -13552,6 +13556,7 @@ $L532
 ??_C@_0N@GEGILKHK@IGZWinSlider?$AA@
 ??_C@_0N@GFBOKLFL@createRubble?$AA@
 ??_C@_0N@GFKJICGI@settagmethod?$AA@
+??_C@_0N@GHJFNBA@Command?3?6?5?5?5?$AA@
 ??_C@_0N@GHLPJMGH@?$CI?$CF?42f?0?$CF?42f?$CJ?5?$AA@
 ??_C@_0N@GIJONGFP@centerbottom?$AA@
 ??_C@_0N@GJGHPAAJ@caretvisible?$AA@
@@ -18152,6 +18157,7 @@ $L532
 ?BrushRadius@G116_00747AE0@@QAEMH@Z
 ?BufferRegionEnabled@cGDriver@nSGLDX7@@UAE_NXZ
 ?BufferRegionEnabled@cGDriver@nSGLGL@@UAE_NXZ
+?BufferedBytes@cXADecoder810_00810EB0@@QAEIXZ
 ?Build873_00641D30@@YAXH@Z
 ?Build@Builder@@QAEXXZ
 ?Build@C@@QAEXPAUItem_0082F9C0@@H@Z
@@ -25349,14 +25355,17 @@ $L532
 ?Decode@XAStream81_008115F0@@QAE_NPBEI@Z
 ?Decode@cMp3Decoder@@QAEHPBEIH@Z
 ?Decode@cMp3Decoder_0094A5ED@@QAEXPBEIH@Z
+?Decode@cXADecoder810_00810EB0@@QAE_NPBEI@Z
 ?Decode@sCodec@@QAE_NPBEIPAEPAI@Z
 ?Decode@sCodec_0092131E@@QAE_NPBEIPAEPAI@Z
 ?DecodeBlock@cStmXA@@QAE_NXZ
 ?DecodeChar@cTextFont@@QAEHPBDIPAI@Z
 ?DecodeChar@cTextFontB@@QAEHPBDIPAI@Z
 ?DecodeChar@cTextFontB_0089671F@@QAEHPBDIPAI@Z
+?DecodeCommand_0081EF00@cRZNetCommandGenerator_0081EF00@@QAEXAAVcRZString@@PAV2@@Z
 ?DecodeMono@cStmRaw63@@QAE_NPAX0@Z
 ?DecodeStereo@cStmRaw63@@QAE_NPAX000@Z
+?DecodeStereo@cXADecoder810_00810EB0@@QAE_NPBE0I@Z
 ?DecodeStringLength@cRZIStream@@IAEXAAI@Z
 ?DecodeUTM@@YAXPBEPAX@Z
 ?DecodedSize@sCodec@@QAEIPBE@Z
@@ -53522,6 +53531,7 @@ $L532
 ?RasterizeCubicBezier@cGZDrawContext_0082D5A0@@QAEXPBMH@Z
 ?RasterizeFillEllipse@cGZDrawContext_0082E130_0082E130@@QAEXPBMH@Z
 ?RasterizeLine@TS_0082E8A0_0082E8A0@@QAEXPAMH@Z
+?RasterizeLineFixedPt@cGZDrawContext_0082D040_0082D040@@QAEXHHHH@Z
 ?RasterizeLineFixedPt_0082D5A0@cGZDrawContext_0082D5A0@@QAEXHHHH@Z
 ?RasterizeLineFixedPt_0082E8A0@TS_0082E8A0_0082E8A0@@QAEXHHHH@Z
 ?Rate@G179_Tx_004A7580@@QAEMI@Z
@@ -53734,6 +53744,7 @@ $L532
 ?ReadArray_00521C70@@YADPAULua_00521C70@@PAXH@Z
 ?ReadAt@cFontX@@QAE_NPAEII@Z
 ?ReadAt@cNFXMFile@@QAE_NPAEII@Z
+?ReadAudioBlock@cMadStream810_00810EB0@@QAE_NXZ
 ?ReadB733_005B1DC0@@YAXPAUStream733_005B1DC0@@PAX@Z
 ?ReadBFont@@YAPAUBFont@@PAUtsiMemObject@@HPAUInputStream@@@Z
 ?ReadBase@G94F_00532F20@@QAE_NPAUG94S_00532F20@@@Z
@@ -53774,6 +53785,7 @@ $L532
 ?ReadCity_004A7200@@YA_NPAVcRZString@@PAPAUCityT_004A7200@@@Z
 ?ReadClassObject_005D9730_00505E50@@YA_NAAVcIGZIStream_00505E50@@IAAIH@Z
 ?ReadCommandInput@cRZNetCommandGenerator@@QAE_NPAUcRZNetStreamSocket@@PAUCStr@@PAH@Z
+?ReadCommandInput@cRZNetCommandGenerator_0081EF00@@QAE_NPAVcIGZIStream_0081EF00@@PAVcRZString@@PAH@Z
 ?ReadCompressedSetRecord@cGZDBSegmentPackedFile@@QAE_NXZ
 ?ReadD733_005B1DC0@@YAXPAUStream733_005B1DC0@@PAX@Z
 ?ReadDecimal_009E5260@@YA_NAAUIStreambufIter_009E5260@@0AAH@Z
@@ -53835,6 +53847,7 @@ $L532
 ?ReadLine@cRZTextFile@@QAE_NAAVcIGZString@@@Z
 ?ReadLine@cRZTextFile@@QAE_NPAXPAI@Z
 ?ReadLine@cRZTextFileX@@QAE_NPADPAI@Z
+?ReadLine_0081EF00@cRZNetCommandGenerator_0081EF00@@QAE_NPAVcIGZIStream_0081EF00@@AAVcRZString@@1I@Z
 ?ReadList_00521C70@@YADPAULua_00521C70@@PAXH@Z
 ?ReadLog@G81_00817A00_00817A00@@QAEXPBDH@Z
 ?ReadLotConfiguration@LCM981o_00483C80@@QAEDHPAPAUCfg981o_00483C80@@@Z
@@ -62376,6 +62389,7 @@ $L532
 ?WriteByte_0056FA70@@YAXPAVcIGZOStream_0056FA70@@E@Z
 ?WriteCity_004A7200@@YADPAVcRZString@@PAUCityT_004A7200@@@Z
 ?WriteCommandOutput@cRZNetCommandGenerator@@QAE_NPAUcRZNetStreamSocket@@PAUCStr@@1H@Z
+?WriteCommandOutput@cRZNetCommandGenerator_0081F180@@QAE_NPAVcIGZOStream_0081F180@@PAVcRZString@@1H@Z
 ?WriteCompressedSetRecord@cGZDBSegmentPackedFile@@QAE_NXZ
 ?WriteD2_006F8C40@@YAAAUStrm_006F8C40@@AAU1@ABUD2_006F8C40@@@Z
 ?WriteDoubleToStream@@YAAAVcIGZOStream@@AAV1@N@Z
@@ -63051,6 +63065,7 @@ $L532
 ?_M_fill_insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@IABH@Z
 ?_M_fill_insert@?$list@JU?$GAl14_004EA390@J@@@_STL@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@_STL@@@2@IABJ@Z
 ?_M_fill_insert@?$list@UT57D9@@V?$allocator@UT57D9@@@_STL@@@_STL@@QAEXU?$_List_iterator@UT57D9@@U?$_Nonconst_traits@UT57D9@@@_STL@@@2@IABUT57D9@@@Z
+?_M_fill_insert@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXPAEIABE@Z
 ?_M_fill_insert@?$vector@GU?$A1316_00614D00_00614D00_00614F20@G@@@_STL@@QAEXPAGIABG@Z
 ?_M_fill_insert@?$vector@GV?$allocator@G@_STL@@@_STL@@QAEXPAGIABG@Z
 ?_M_fill_insert@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHIABH@Z

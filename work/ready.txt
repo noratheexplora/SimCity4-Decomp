@@ -24507,3 +24507,7 @@ dec/sub12170612_007B0C00_mu.cpp
 dec/sub12170612_009393D4_mu.cpp
 dec/sub12170652_0051B520_mu.cpp
 dec/sub12170652_006AC1D0_mu.cpp
+dec/sub12170733_0081EF00_mu.cpp
+dec/sub12170733_0081F180_mu.cpp
+dec/sub12170733_0082D040_mu.cpp
+dec/sub12170733_00810EB0_mu.cpp

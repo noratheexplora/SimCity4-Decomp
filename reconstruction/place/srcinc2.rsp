@@ -1034,6 +1034,7 @@
 /INCLUDE:??_C@_05FHOKGEF@?$CF8?48x?$AA@
 /INCLUDE:??_C@_05FIMOGKAO@9?5?f?$JM?$II?$AA@
 /INCLUDE:??_C@_05FIPINEFN@10?l?$JL?$JE?$AA@
+/INCLUDE:??_C@_05FKGKDBHO@HTTP?1?$AA@
 /INCLUDE:??_C@_05GCGACEHC@Suomi?$AA@
 /INCLUDE:??_C@_05GCLBLBKP@toxic?$AA@
 /INCLUDE:??_C@_05GCMEALHO@7?5?f?$JM?$II?$AA@
@@ -1968,6 +1969,7 @@
 /INCLUDE:??_C@_0BB@HGJBGJDC@demolishEffectID?$AA@
 /INCLUDE:??_C@_0BB@HGOEIPNP@RemoveDirectoryW?$AA@
 /INCLUDE:??_C@_0BB@HIDBLIFF@difficulty_level?$AA@
+/INCLUDE:??_C@_0BB@HJDBPPMF@content?9length?3?5?$AA@
 /INCLUDE:??_C@_0BB@HJICNNFG@g_criminal_count?$AA@
 /INCLUDE:??_C@_0BB@HLKMFLEN@HitManTypeGroups?$AA@
 /INCLUDE:??_C@_0BB@HPLCMHFI@g_road_funding_p?$AA@
@@ -2256,5 +2258,3 @@
 /INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
 /INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
 /INCLUDE:??_C@_0BF@BPKCNHJA@glMultiTexCoord2dARB?$AA@
-/INCLUDE:??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@
-/INCLUDE:??_C@_0BF@CMGOMAIE@glMultiTexCoord3iARB?$AA@

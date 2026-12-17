@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@
+/INCLUDE:??_C@_0BF@CMGOMAIE@glMultiTexCoord3iARB?$AA@
 /INCLUDE:??_C@_0BF@CPMGDENM@reward_progress_text?$AA@
 /INCLUDE:??_C@_0BF@DBGLPADM@glMultiTexCoord4iARB?$AA@
 /INCLUDE:??_C@_0BF@DECNCLGE@kBuildingLoaderSpeed?$AA@
@@ -577,6 +579,7 @@
 /INCLUDE:??_C@_0FK@HGLJHBFD@Error?3?5cSC4AudioAmbienceLayer?3?3_@
 /INCLUDE:??_C@_0FM@KKDJOJNO@One?5or?5more?5lot?5objects?5don?8t?5fi@
 /INCLUDE:??_C@_0FO@EBKJHDLG@Unable?5to?5find?5game?5data?4?5This?5i@
+/INCLUDE:??_C@_0GB@POCLOHO@HTTP?11?41?5200?5OK?6Server?3?5cRZNetCo@
 /INCLUDE:??_C@_0GC@MCILIHHE@cInternetService?3?3LaunchBrowser?5@
 /INCLUDE:??_C@_0GC@MENLKMOF@?5?5?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@
 /INCLUDE:??_C@_0GF@CBFNPEBH@Kan?5ikke?5finde?5spil?9data?4?5Dette?5@
@@ -796,6 +799,7 @@
 /INCLUDE:??_C@_0M@KNAMEA@GetSeaLevel?$AA@
 /INCLUDE:??_C@_0M@KOLHOMFC@SendMessage?$AA@
 /INCLUDE:??_C@_0M@KPAECFOD@sc4?3?1?1html?1?$AA@
+/INCLUDE:??_C@_0M@KPGKMPKC@Result?3?6?5?5?5?$AA@
 /INCLUDE:??_C@_0M@LDHNJJGJ@Bad?5integer?$AA@
 /INCLUDE:??_C@_0M@LEBCDGBB@target_guid?$AA@
 /INCLUDE:??_C@_0M@LFJJKHOO@caretperiod?$AA@
@@ -880,6 +884,7 @@
 /INCLUDE:??_C@_0N@GEGILKHK@IGZWinSlider?$AA@
 /INCLUDE:??_C@_0N@GFBOKLFL@createRubble?$AA@
 /INCLUDE:??_C@_0N@GFKJICGI@settagmethod?$AA@
+/INCLUDE:??_C@_0N@GHJFNBA@Command?3?6?5?5?5?$AA@
 /INCLUDE:??_C@_0N@GHLPJMGH@?$CI?$CF?42f?0?$CF?42f?$CJ?5?$AA@
 /INCLUDE:??_C@_0N@GIJONGFP@centerbottom?$AA@
 /INCLUDE:??_C@_0N@GJGHPAAJ@caretvisible?$AA@
@@ -1926,9 +1931,3 @@
 /INCLUDE:?GetString@cSndConfig@@WDM@AE_NABVcRZString@@0AAV2@@Z
 /INCLUDE:?GetType@?$tSndValue@H$0MCGEHBC@@@UBEIXZ
 /INCLUDE:?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
-/INCLUDE:?GetType@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
-/INCLUDE:?GetType@?$tSndValue@_N$0MLKJAIOB@@@UBEIXZ
-/INCLUDE:?GetValue@cGZWinScrollbar@@WEM@AEHXZ
-/INCLUDE:?GetWinPie@cPieWinBar@@UAEPAVcIGZWinPie@@XZ
-/INCLUDE:?Init@C_005D2410@@QAE_NPAUSrc_005D2410@@I_N@Z
-/INCLUDE:?Init@cDib@@UAE_NXZ

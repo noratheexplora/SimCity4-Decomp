@@ -19,6 +19,7 @@ struct Gh267_006BBC10 {
     Gh267_006BBC10(const Gh267_006BBC10 &o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; f = o.f; g = o.g; h = o.h; }
     bool Read(Stream705 *s);
 };
+
 struct BitGrid705 {
     void *vt; unsigned w, h, words; unsigned **rows;
     BitGrid705(unsigned w, unsigned h, const bool &init);
@@ -28,7 +29,7 @@ struct Rect705 { unsigned x0, y0, x1, y1; };
 struct Map705 {
     Rect705 r;
     BitGrid705 bits;
-    void Set(unsigned x, unsigned y, bool v) { bits.Set(x - r.x0, y - r.y0, v); }
+    void Set(unsigned x, unsigned y, bool v) { unsigned *row = bits.rows[x - r.x0]; unsigned dy = y - r.y0; unsigned m = 1 << (dy & 0x1f); unsigned *p = &row[dy >> 5]; if (v) *p |= m; else *p &= ~m; }
     __forceinline Map705(const Rect705 &rc) : r(rc), bits(rc.x1 - rc.x0 + 1, rc.y1 - rc.y0 + 1, true) {}
 };
 struct Ref705 { V1 V1 virtual void Release(); };
@@ -85,6 +86,6 @@ bool LZ705::Read(Stream705 *s)
     return !s->Fail();
 }
 #pragma code_seg()
-// submitted: draft7-a; model claude-opus-5-5
+
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 006BBEF0
-// cleaner: real vector<Gh267_006BBC10> (binds 0x6bbc10), Map ctor via BitGrid ctor 0x4422a0, no volatile

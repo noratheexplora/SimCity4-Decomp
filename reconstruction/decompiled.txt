@@ -36033,3 +36033,12 @@
 009393D4 5D text  # ?Put@d18KeyMap_009393D4@@QAE_NPAHPAUd18Sink3_009393D4@@@Z  src/o1/_unsorted/SUB12170612_009393D4_MU.cpp
 0051B520 4AD text  # ?Read@cSC4AutomataControllerManager_0051B520_0051B520@@QAEHPAVcIGZIStream_0051B520_0051B520@@@Z  src/game/cSC4AutomataControllerManager/SUB12170652_0051B520_MU.cpp
 006AC1D0 214 text  # ?Read@cSC4DepartmentBudget_006AC1D0_006AC1D0@@QAE_NPAVcIGZIStream_006AC1D0_006AC1D0@@@Z  src/game/cSC4DepartmentBudget/SUB12170652_006AC1D0_MU.cpp
+00810EB0 278 text  # ?ReadAudioBlock@cMadStream810_00810EB0@@QAE_NXZ  src/game/cMadStream810/SUB12170733_00810EB0_MU.cpp
+0081EF00 27F text  # ?ReadCommandInput@cRZNetCommandGenerator_0081EF00@@QAE_NPAVcIGZIStream_0081EF00@@PAVcRZString@@PAH@Z  src/game/cRZNetCommandGenerator/SUB12170733_0081EF00_MU.cpp
+00AC014C 11 rdata  # ??_C@_0BB@HJDBPPMF@content?9length?3?5?$AA@  src/game/cRZNetCommandGenerator/SUB12170733_0081EF00_MU.cpp
+00AC0160 6 rdata  # ??_C@_05FKGKDBHO@HTTP?1?$AA@  src/game/cRZNetCommandGenerator/SUB12170733_0081EF00_MU.cpp
+0081F180 19E text  # ?WriteCommandOutput@cRZNetCommandGenerator_0081F180@@QAE_NPAVcIGZOStream_0081F180@@PAVcRZString@@1H@Z  src/game/cRZNetCommandGenerator/SUB12170733_0081F180_MU.cpp
+00AC0168 C rdata  # ??_C@_0M@KPGKMPKC@Result?3?6?5?5?5?$AA@  src/game/cRZNetCommandGenerator/SUB12170733_0081F180_MU.cpp
+00AC0174 D rdata  # ??_C@_0N@GHJFNBA@Command?3?6?5?5?5?$AA@  src/game/cRZNetCommandGenerator/SUB12170733_0081F180_MU.cpp
+00AC0188 61 rdata  # ??_C@_0GB@POCLOHO@HTTP?11?41?5200?5OK?6Server?3?5cRZNetCo@  src/game/cRZNetCommandGenerator/SUB12170733_0081F180_MU.cpp
+0082D040 553 text  # ?RasterizeLineFixedPt@cGZDrawContext_0082D040_0082D040@@QAEXHHHH@Z  src/game/cGZDrawContext/SUB12170733_0082D040_MU.cpp
