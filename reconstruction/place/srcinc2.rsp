@@ -1,3 +1,9 @@
+/INCLUDE:??_7cSC4AdvisorTraffic@@6BcIGZSerializable@@@
+/INCLUDE:??_7cSC4AdvisorTraffic@@6BcISC4Advisor@@@
+/INCLUDE:??_7cSC4AdvisorTraffic@@6BcRZUnknown@@@
+/INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIA_00420B70@@@
+/INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIB_00420B70@@@
+/INCLUDE:??_7cSC4AdvisorUtility@@6BcIGZMessageTarget@@@
 /INCLUDE:??_7cSC4AdvisorUtility@@6BcIGZSerializable@@@
 /INCLUDE:??_7cSC4AdvisorUtility@@6BcISC4Advisor@@@
 /INCLUDE:??_7cSC4AdvisorUtility@@6BcRZUnknown@@@
@@ -2253,8 +2259,3 @@
 /INCLUDE:??_C@_0BF@JJDGKFDO@glMultiTexCoord1dARB?$AA@
 /INCLUDE:??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
 /INCLUDE:??_C@_0BF@JKPGKAKP@Ordinance?5Name?5?$CD?$CF08x?$AA@
-/INCLUDE:??_C@_0BF@JNMKCBJL@glAddSwapHintRectWIN?$AA@
-/INCLUDE:??_C@_0BF@KBODMPPE@kEffectPriorityLevel?$AA@
-/INCLUDE:??_C@_0BF@KHGHHBC@glDeleteBufferRegion?$AA@
-/INCLUDE:??_C@_0BF@KJHFCJGE@kForceSoftwareDriver?$AA@
-/INCLUDE:??_C@_0BF@KKGMDEOM@?$CI?$CFd?0?$CFd?0?$CFd?$CJ?$CI?$CFd?0?$CFd?0?$CFd?$CJ?$AA@

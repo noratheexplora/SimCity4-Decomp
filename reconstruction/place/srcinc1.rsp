@@ -1,3 +1,7 @@
+/INCLUDE:??0?$vector@UE280_00625190@@V?$allocator@UE280_00625190@@@_STL@@@_STL@@QAE@ABV01@@Z
+/INCLUDE:??0?$vector@UE280_0064F610@@V?$allocator@UE280_0064F610@@@_STL@@@_STL@@QAE@ABV01@@Z
+/INCLUDE:??0?$vector@UE280_006BBAB0@@V?$allocator@UE280_006BBAB0@@@_STL@@@_STL@@QAE@ABV01@@Z
+/INCLUDE:??0?$vector@UE388m@@V?$allocator@UE388m@@@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@UE388m_s007A1310@@V?$allocator@UE388m_s007A1310@@@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@UE490@@V?$allocator@UE490@@@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@UE683@@V?$A683@UE683@@@@@_STL@@QAE@ABV01@@Z
@@ -1743,9 +1747,3 @@
 /INCLUDE:??_7cSC4AdvisorSafety@@6BcISC4Advisor@@@
 /INCLUDE:??_7cSC4AdvisorSafety@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4AdvisorTraffic@@6BcIGZMessageTarget@@@
-/INCLUDE:??_7cSC4AdvisorTraffic@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC4AdvisorTraffic@@6BcISC4Advisor@@@
-/INCLUDE:??_7cSC4AdvisorTraffic@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIA_00420B70@@@
-/INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIB_00420B70@@@
-/INCLUDE:??_7cSC4AdvisorUtility@@6BcIGZMessageTarget@@@

@@ -267,6 +267,7 @@
 /INCLUDE:??$__introsort_loop@PAURec_008054A0@@U1@HU?$less@URec_008054A0@@@_STL@@@_STL@@YAXPAURec_008054A0@@00HU?$less@URec_008054A0@@@0@@Z
 /INCLUDE:??$__introsort_loop@PAUS16@@U1@HUSCmp@@@_STL@@YAXPAUS16@@00HUSCmp@@@Z
 /INCLUDE:??$__introsort_loop@PAUcLBItem@@U1@HUcLBCmp70@@@_STL@@YAXPAUcLBItem@@00HUcLBCmp70@@@Z
+/INCLUDE:??$__introsort_loop@PAVcRZString@@V1@HU?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@00HU?$less@VcRZString@@@0@@Z
 /INCLUDE:??$__introsort_loop@PAVcRZString@@V1@HVcFileTimeCompare@@@_STL@@YAXPAVcRZString@@00HVcFileTimeCompare@@@Z
 /INCLUDE:??$__linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@0PAU1@UCmp@@@Z
 /INCLUDE:??$__linear_insert@PAURec_008054A0@@U1@U?$less@URec_008054A0@@@_STL@@@_STL@@YAXPAURec_008054A0@@0U1@U?$less@URec_008054A0@@@0@@Z
@@ -318,6 +319,7 @@
 /INCLUDE:??$__unguarded_linear_insert@PAHHUSortCmp@@@_STL@@YAXPAHHUSortCmp@@@Z
 /INCLUDE:??$__unguarded_linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@PAU1@UCmp@@@Z
 /INCLUDE:??$__unguarded_linear_insert@PAUE7AA@@U1@UCmp7AA@@@_STL@@YAXPAUE7AA@@U1@UCmp7AA@@@Z
+/INCLUDE:??$__unguarded_linear_insert@PAURec_008054A0@@U1@URecLess_008053F0@@@_STL@@YAXPAURec_008054A0@@U1@URecLess_008053F0@@@Z
 /INCLUDE:??$__unguarded_linear_insert@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@U1@USCmp@@@Z
 /INCLUDE:??$__unguarded_linear_insert@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@U1@UcLBCmp70@@@Z
 /INCLUDE:??$__unguarded_linear_insert@PAVcRZString@@V1@VcFileTimeCompare@@@_STL@@YAXPAVcRZString@@V1@VcFileTimeCompare@@@Z
@@ -326,6 +328,7 @@
 /INCLUDE:??$__unguarded_partition@PAUE72@@U1@U?$less@UE72@@@_STL@@@_STL@@YAPAUE72@@PAU1@0U1@U?$less@UE72@@@0@@Z
 /INCLUDE:??$__unguarded_partition@PAUE_5480@@U1@P6A_NABU1@0@Z@_STL@@YAPAUE_5480@@PAU1@0U1@P6A_NABU1@2@Z@Z
 /INCLUDE:??$__unguarded_partition@PAUP@@U1@UCmp@@@_STL@@YAPAUP@@PAU1@0U1@UCmp@@@Z
+/INCLUDE:??$__unguarded_partition@PAURec_00805E40@@U1@URecLess_00805E40@@@_STL@@YAPAURec_00805E40@@PAU1@0U1@URecLess_00805E40@@@Z
 /INCLUDE:??$__unguarded_partition@PAUS16@@U1@USCmp@@@_STL@@YAPAUS16@@PAU1@0U1@USCmp@@@Z
 /INCLUDE:??$__unguarded_partition@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAPAUcLBItem@@PAU1@0U1@UcLBCmp70@@@Z
 /INCLUDE:??$__unguarded_partition@PAVcRZString@@V1@VcFileTimeCompare@@@_STL@@YAPAVcRZString@@PAV1@0V1@VcFileTimeCompare@@@Z
@@ -676,7 +679,3 @@
 /INCLUDE:??0?$vector@UE271_0062FB00@@V?$allocator@UE271_0062FB00@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE280_005F3690@@V?$allocator@UE280_005F3690@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE280_00624EA0@@V?$allocator@UE280_00624EA0@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE280_00625190@@V?$allocator@UE280_00625190@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE280_0064F610@@V?$allocator@UE280_0064F610@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE280_006BBAB0@@V?$allocator@UE280_006BBAB0@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE388m@@V?$allocator@UE388m@@@_STL@@@_STL@@QAE@I@Z

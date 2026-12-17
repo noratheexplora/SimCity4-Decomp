@@ -39,13 +39,14 @@ struct Pan {
   V4 V4 V4 V1 virtual void s13(int);
   int _4; Sub8 b8; char _c[0xf8]; LstX* p104; Sub108 b108; char _10c[0x11]; char x11d;
   void FUN_00684A00();
+  bool More(uint i) { if (i < p104->s14()) return true; return false; }
 };
 #pragma code_seg(".text$00684A00")
 void Pan::FUN_00684A00()
 {
     UVec v;
     Rec3 r;
-    for (uint i = 0; i < p104->s14(); ++i)
+    for (uint i = 0; More(i); ++i)
     {
         p104->s6(i, &r);
         v.push_back(r.b);
@@ -60,5 +61,5 @@ void Pan::FUN_00684A00()
     s13(1);
 }
 #pragma code_seg()
-// submitted: draft8-c; model claude-opus-5-5
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00684A00

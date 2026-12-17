@@ -20,13 +20,15 @@ public:
     virtual int Height();      // +0x28
 };
 
+struct Brush;
 class cGfx {
 public:
     S4(a) S1(b0) S1(b1)
     virtual bool Lock(unsigned long what);     // +0x18
     virtual void Unlock(unsigned long what);   // +0x1c
     S4(c) S4(d) S4(e)
-    virtual void FillBackground(void *brush);  // +0x50
+    virtual void FillBackground(void *brush);
+    __forceinline void FillR(struct Brush &b) { FillBackground(&b); }  // +0x50
     S4(f) S4(g)
     virtual bool Blt(cImage *img, const cRZRect *src, const cRZRect *dst, const cRZRect *clip); // +0x74
 };
@@ -36,7 +38,7 @@ bool __cdecl RZDrawBltStretch(cGfx *gfx, cImage *img, const cRZRect *src, const 
 class cWinBMPView {
 public:
     S64(a) S16(b) S16(c) S4(d) S1(e0) S1(e1) S1(e2)
-    virtual void *GetBackground(const cRZRect *r, int flags);   // +0x19c
+    virtual Brush *GetBackground(const cRZRect *r, int flags);   // +0x19c
     unsigned char GZPaint();
 
     char pad04[0x20];
@@ -46,7 +48,7 @@ public:
     char pad6c[0x70];
     cImage *mImage;           // +0xdc
     char pade0[0x18];
-    unsigned unsigned unsigned char mFlags;     // +0xf8
+    unsigned char mFlags;     // +0xf8
     char padf9[0x19];
     int mScale;               // +0x114 (float bits)
     cRZRect mImageRect;       // +0x118
@@ -62,7 +64,7 @@ unsigned char cWinBMPView::GZPaint()
     {
         if (mGfx->Lock(0x8001))
         {
-            mGfx->FillBackground(GetBackground(&mBounds, 0));
+            mGfx->FillR(*GetBackground(&mBounds, 0));
             mGfx->Unlock(0x8001);
         }
     }
@@ -89,5 +91,5 @@ unsigned char cWinBMPView::GZPaint()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 007C0220

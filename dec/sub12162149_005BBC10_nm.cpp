@@ -25,6 +25,7 @@ extern G1002n_Pool g1002_b62608;
 extern const float DAT_00aa0f98;
 __forceinline int G1002n_FloorI(float v) { float t = v - 0.5f + DAT_00aa0f98; int i = *(int*)&t - 0x4b400000; int j = i + 1; if (v == (float)j) i = j; return i; }
 __forceinline int G1002n_CeilI(float v) { float t = 0.5f + v + DAT_00aa0f98; int i = *(int*)&t - 0x4b400000; int j = i - 1; if (v == (float)j) i = j; return i; }
+__forceinline void G1002n_PushB(G1002n_Node* head, const G1002n_Body& b) { G1002n_Node* n = (G1002n_Node*)g1002_b62608.Alloc(0x8c); G1002n_Body* v = &n->val; if (v) v->CopyFrom(b); G1002n_Node* pr = head->prev; n->prev = pr; n->next = head; pr->next = n; head->prev = n; }
 __forceinline void G1002n_Push(G1002n_Node* head, const G1002n_Body& b)
 {
     G1002n_Node* n = (G1002n_Node*)g1002_b62608.Alloc(0x8c);
@@ -50,16 +51,19 @@ G1002n_Body* G1002n_Sim::Add(const void* d, bool rot)
     b.b74 = 0;
     b.key = 0;
     b.b76 = 1;
-    b.inertia = b.mass * 48.0f / (b.hz * b.hz + b.hx * b.hx);
+    b.inertia = b.mass * 48.0f / (b.hx * b.hx + b.hz * b.hz);
     if (rot)
     {
         b.b75 = 1;
         b.rot = G1002n_MakeCS(b.angle);
         float as = (float)fabs(b.rot.s);
         float ac = (float)fabs(b.rot.c);
-        float ex = b.hx * ac + as * b.hz;
-        b.ex = ex;
-        b.ez = as * b.hx + ac * b.hz;
+        G1002n_CS e;
+        e.c = b.hx * ac + as * b.hz;
+        e.s = as * b.hx + ac * b.hz;
+        b.ex = e.c;
+        b.ez = e.s;
+        float ex = e.c;
         int k0 = G1002n_FloorI((b.py - b.ez) * inv);
         int k1 = G1002n_FloorI((b.px - ex) * inv);
         b.key = (k1 << 16) + k0 + 0x40004000;
@@ -69,13 +73,13 @@ G1002n_Body* G1002n_Sim::Add(const void* d, bool rot)
         AddToSectorMap(&l8->prev->val);
         return &l8->prev->val;
     }
-    int r = G1002n_CeilI((float)sqrt(b.hz * b.hz + b.hx * b.hx) * inv);
+    int r = G1002n_CeilI((float)sqrt(b.hx * b.hx + b.hz * b.hz) * inv);
     b.h = r;
     b.w = r;
     if (b.mass < 1e-5f)
     {
         b.b74 = 1;
-        G1002n_Push(l4, b);
+        G1002n_PushB(l4, b);
         return &l4->prev->val;
     }
     G1002n_Push(l0, b);
@@ -84,4 +88,6 @@ G1002n_Body* G1002n_Sim::Add(const void* d, bool rot)
 #pragma code_seg()
 // submitted: noratheexplora
 // fixes-bug: best draft relies on volatile; in the low-mass branch it pushes the body before setting b74 = 1 (dead after return), sets h only after pushing into l0, and its byte/key field layout is off (key at +0x78, w/h at +0x7c/+0x80). Clean rewrite: sin/cos as a returned {c,s} struct (gives the int copies), fixed layout
+// improves: 005BBC10
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 005BBC10
