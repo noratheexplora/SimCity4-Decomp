@@ -34079,3 +34079,15 @@
 00000000 X ?GetChannelBits_008D2790@@YA_NHHPAH000@Z  # src/game/_unsorted/SUB12161717_008D2790_MU.cpp
 00000000 X ?DoDefaultCheatCodeProcessing@cCheatMgr_00921621@@UAE_NABVcIGZString@@PAI@Z  # src/o1/cGZCheatCodeManager/SUB12161717_00921621_MU.cpp
 00000000 X ?F5F8940_005F8940@@YAXXZ  # src/game/_unsorted/SUB12161643_005F8940_MU.cpp
+00000000 X ?FUN_004469b0_004469B0@@YGXPAV?$vector@UCell_4469B0_004469B0@@V?$allocator@UCell_4469B0_004469B0@@@_STL@@@_STL@@ABURect_4469B0_004469B0@@1@Z  # src/game/std/SUB12161814_004469B0_MU.cpp
+00000000 X ?FUN_00525bc0@M_52_00525BC0@@QAE_NPAUIU_52_00525BC0@@@Z  # src/game/cSC4CitySituationManager/SUB12161814_00525BC0_MU.cpp
+00000000 X ??$__find_if@PBDU?$_Not_within_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z  # src/game/cHTMLTextSegment/SUB12161814_005C6060_M.cpp
+00000000 X ?StringToGlyphTextureArray@GlyphTextureManager_005D8570@@QAEXPAUsGlyphKey_005D8570@@PAUcIGZTextSource_005D8570@@PAV?$vector@U?$tGlyphRef_005D8570@UcGZGlyphTexture_005D8570@@@@V?$allocator@U?$tGlyphRef_005D8570@UcGZGlyphTexture_005D8570@@@@@_STL@@@_STL@@@Z  # src/game/cSC4GlyphTextureManager/SUB12161814_005D8570_MU.cpp
+00000000 X ??_C@_04GJOGLFEJ@?$CGlt?$DL?$AA@  # src/game/cSCStringDetokenizer/SUB12161814_00600640_MU.cpp
+00000000 X ??_C@_04LOOHDCEI@?$CGgt?$DL?$AA@  # src/game/cSCStringDetokenizer/SUB12161814_00600640_MU.cpp
+00000000 X ??_C@_05JKJFEODM@?$CGamp?$DL?$AA@  # src/game/cSCStringDetokenizer/SUB12161814_00600640_MU.cpp
+00000000 X ??_C@_06DDLNFFBN@?$CGquot?$DL?$AA@  # src/game/cSCStringDetokenizer/SUB12161814_00600640_MU.cpp
+00000000 X ?EscapeXml_600640_00600640@@YAXPAUIStr_600640_00600640@@@Z  # src/game/cSCStringDetokenizer/SUB12161814_00600640_MU.cpp
+00000000 X ??$__equal_range@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@PBDUPrefixLess_00676830@@H@_STL@@YA?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@U12@@0@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@0@0ABQBDUPrefixLess_00676830@@PAH@Z  # src/game/std/SUB12161814_00676F00_M.cpp
+00000000 X ?N14F_0067A040@@YA_NAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@UTok_0067A040@@V?$allocator@UTok_0067A040@@@_STL@@@2@@Z  # src/game/std/SUB12161814_0067A040_MU.cpp
+00000000 X ?Pick6f_006F1CB0@@YGIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@HH@Z  # src/game/std/SUB12161814_006F1CB0_MU.cpp

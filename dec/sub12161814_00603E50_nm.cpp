@@ -1,14 +1,13 @@
 #pragma code_seg(".text$00603E50")
 char Dilate(unsigned *g, unsigned *m, int w, int *pmin, int *pmax)
 {
-    int y = *pmin;
-    int end = *pmax;
-    int idx = (w >> 5) * y;
     char changed = 0;
+    int end = *pmax;
+    int y0 = *pmin;
+    int idx = (w >> 5) * y0;
     *pmin = w;
     *pmax = 0;
-    int rest = w - 0x60;
-    for (; y < end; y++)
+    for (int y = y0; y < end; y++)
     {
         unsigned p = g[idx];
         unsigned c = g[idx + 1];
@@ -23,25 +22,29 @@ char Dilate(unsigned *g, unsigned *m, int w, int *pmin, int *pmax)
             changed = 1;
         }
         idx++;
+        int rest = w - 0x60;
         if (rest >= 0)
         {
-            for (unsigned k = (unsigned)(rest + 0x20) >> 5; k; k--)
+            unsigned k = (unsigned)(rest + 0x20) >> 5;
+            int i = idx;
+            idx += k;
+            do
             {
                 unsigned t = (p >> 30 | c) >> 1 | c * 2 | c;
                 p = c;
-                c = g[idx + 1];
-                d = (c << 31 | t) & m[idx] ^ p;
+                c = g[i + 1];
+                d = (c << 31 | t) & m[i] ^ p;
                 if (d)
                 {
                     if (y < *pmin)
                         *pmin = y;
                     if (y >= *pmax)
                         *pmax = y + 1;
-                    g[idx] = d | p;
+                    g[i] = d | p;
                     changed = 1;
                 }
-                idx++;
-            }
+                i++;
+            } while (--k);
         }
         d = ((p >> 30 | c) >> 1 | c * 2 | c) & m[idx] ^ c;
         if (d)
@@ -58,6 +61,5 @@ char Dilate(unsigned *g, unsigned *m, int w, int *pmin, int *pmax)
     return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
-// fixes-bug: recorded draft counts the middle-word loop down with w itself, so the row width is wrong from the second row on
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00603E50

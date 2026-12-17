@@ -1,4 +1,4 @@
-inline void* __cdecl operator new(unsigned, void* p) { return p; }
+#include <deque>
 struct IObj870 {
     virtual void QI();
     virtual unsigned AddRef();
@@ -33,38 +33,6 @@ struct Tile870 {
     Ref870 obj;
     int dir;
     bool done;
-};
-struct It870 {
-    Tile870* cur; Tile870* first; Tile870* last; Tile870** node;
-    void set_node(Tile870** n) { node = n; first = *n; last = first + 10; }
-    It870& operator--() { if (cur == first) { set_node(node - 1); cur = last; } --cur; return *this; }
-    Tile870& operator*() const { return *cur; }
-};
-struct Deque870 {
-    Tile870* s_cur; Tile870* s_first; Tile870* s_last; Tile870** s_node;
-    Tile870* f_cur; Tile870* f_first; Tile870* f_last; Tile870** f_node;
-    Tile870** map; unsigned map_size;
-    void push_back_out(const Tile870& t);   // 0x00554230
-    void push_back_aux(const Tile870& t);   // 0x00553780
-    bool empty() const { return f_cur == s_cur; }
-    unsigned size() const { return (f_cur - f_first) + ((f_node - s_node) - 1) * 10 + (s_last - s_cur); }
-    Tile870& back()
-    {
-        It870 tmp = *(It870*)&f_cur;
-        --tmp;
-        return *tmp;
-    }
-    void push_back(const Tile870& t)
-    {
-        if (f_cur != f_last - 1)
-        {
-            if (f_cur)
-                new (f_cur) Tile870(t);
-            ++f_cur;
-        }
-        else
-            push_back_aux(t);
-    }
 };
 struct Auto870 {
     virtual void v0();
@@ -248,7 +216,7 @@ struct Auto870 {
     int pad1f0;
     int curDir;             // +0x1f4
     char pad1f8[0x204 - 0x1f8];
-    Deque870 tiles;         // +0x204
+    std::deque<Tile870> tiles;         // +0x204
     bool ChooseLookaheadTiles();
 };
 #pragma code_seg(".text$00554870")
@@ -261,7 +229,7 @@ bool Auto870::ChooseLookaheadTiles()
         t.dir = curDir;
         t.obj = curObj;
         t.done = false;
-        tiles.push_back_out(t);
+        tiles.push_back(t);
     }
     unsigned n = GetLookahead() + 1;
     while (tiles.size() < n)
@@ -292,6 +260,5 @@ bool Auto870::ChooseLookaheadTiles()
     return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: ChooseLookaheadTiles rewritten with a Tile deque (12-byte tiles, 10 per block) and an AddRef/Release autoref; best draft reads the GetLookahead (+0x2bc) result into a dead local and compares size() against an uninitialised stack value and calls the +0x29c chooser with no arguments (original passes &back(), &newTile); also volatile
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00554870
