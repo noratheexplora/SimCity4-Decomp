@@ -46214,3 +46214,16 @@
 008EBAC0 F ?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@$$CB_KUsMapped_008EBE30@@@_STL@@_KUsHash64_008EBE30@@U?$_Select1st@U?$pair@$$CB_KUsMapped_008EBE30@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped_008EBE30@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CB_KUsMapped_008EBE30@@@_STL@@@2@XZ
 008EBB70 F ?resize@?$hashtable@U?$pair@$$CB_KUsMapped_008EBE30@@@_STL@@_KUsHash64_008EBE30@@U?$_Select1st@U?$pair@$$CB_KUsMapped_008EBE30@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped_008EBE30@@@_STL@@@2@@_STL@@QAEXI@Z
 008EBD70 F ?_M_push_back_aux_v@?$deque@UsMapped_008EBE30@@V?$allocator@UsMapped_008EBE30@@@_STL@@@_STL@@IAEXABUsMapped_008EBE30@@@Z
+0045D310 D ?FUN_0045d310_0045D9D0@@YAXPAX@Z
+0045D5E0 D ?FUN_0045d5e0_0045D9D0@@YA_NPAUcISC4Occupant_0045D9D0@@PAX@Z
+005E5620 F ?DeleteLotListIterator_0045D9D0@@YAXPAUcLotListIterator_0045D9D0@@@Z
+00809580 F ?remove@cLotIteratorList_0045D9D0@@QAEXABQAUcLotListIterator_0045D9D0@@@Z
+009136B1 F ?RandomUint32Uniform@cRZRandom_0045D9D0@@QAEKK@Z
+00913A5C F ??0cRZRandom_0045D9D0@@QAE@K@Z
+00B214F4 D ?DAT_00b214f4_0045D9D0@@3MA
+00B43CEC D ?DAT_00b43cec_0045D9D0@@3PAUcISC4City_0045D9D0@@A
+00B43D58 D ?DAT_00b43d58_0045D9D0@@3PAUcIGZMessageServer_0045D9D0@@A
+00448250 F ?resize@?$hashtable@PAUcIGZUnknown@@PAU1@UPtrHash_0048D630@@U?$_Identity@PAUcIGZUnknown@@@_STL@@U?$equal_to@PAUcIGZUnknown@@@4@V?$allocator@PAUcIGZUnknown@@@4@@_STL@@QAEXI@Z
+00496670 F ?GetOccupantStateAndOrientation_0048D630@@YAXPAUcISC4Occupant_0048D630@@PAH1@Z
+00497120 F ?GetModelInstanceIds_0048D630@@YAXPAV?$vector@KV?$allocator@K@_STL@@@_STL@@HPAUcISC4Occupant_0048D630@@HHH_NHPAUcGZPersistResourceKey@@PAK@Z
+0072BA50 F ?insert_unique_noresize@?$hashtable@PAUcIGZUnknown@@PAU1@UPtrHash_0048D630@@U?$_Identity@PAUcIGZUnknown@@@_STL@@U?$equal_to@PAUcIGZUnknown@@@4@V?$allocator@PAUcIGZUnknown@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@PAUcIGZUnknown@@U?$_Nonconst_traits@PAUcIGZUnknown@@@_STL@@PAU1@UPtrHash_0048D630@@U?$_Identity@PAUcIGZUnknown@@@3@U?$equal_to@PAUcIGZUnknown@@@3@V?$allocator@PAUcIGZUnknown@@@3@@_STL@@_N@2@ABQAUcIGZUnknown@@@Z

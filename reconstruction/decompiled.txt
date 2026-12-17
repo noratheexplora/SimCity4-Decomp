@@ -36000,3 +36000,5 @@
 0074C380 23D text  # ??0C_74C380_0074C380_0074C380_0074C380@@QAE@XZ  src/game/_unsorted/SUB12170155_0074C380_MU.cpp
 0082E130 2F3 text  # ?RasterizeFillEllipse@cGZDrawContext_0082E130_0082E130@@QAEXPBMH@Z  src/game/cGZDrawContext/SUB12170155_0082E130_MU.cpp
 008EBE30 217 text  # ?Insert@cJitCache_008EBE30@@QAEPAX_KI@Z  src/game/_unsorted/SUB12170155_008EBE30_MU.cpp
+0045D9D0 33D text  # ?FUN_0045d9d0_0045D9D0@@YAXXZ  src/game/_unsorted/SUB12170227_0045D9D0_MU.cpp
+0048D630 1C1 text  # ?LoadResourcesForOccupant@cSC4ModelBackgroundLoader_0048D630@@QAEXPAUcISC4Occupant_0048D630@@HH@Z  src/game/cSC4ModelBackgroundLoader/SUB12170227_0048D630_MU.cpp

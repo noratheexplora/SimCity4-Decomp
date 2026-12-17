@@ -77,6 +77,7 @@
 "/alternatename:?DeleteArray_007C7070@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
 "/alternatename:?DeleteFileRZ_007BB5C0@@YA_NPAVcRZString@@@Z=?DeleteFileByName@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?DeleteGlyph@@YAXPAUGlyphClass@@@Z=_Zone_Free"
+"/alternatename:?DeleteLotListIterator_0045D9D0@@YAXPAUcLotListIterator_0045D9D0@@@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
 "/alternatename:?DeleteMessageFile_0081AA00@C_0081AA00_0081AA00@@QAE_NXZ=?DeleteMessageFile@HTTPMessage_819_00819200@@QAE_NXZ"
 "/alternatename:?DeleteStateBlock@cNullDevice7@nSGLDX7@@UAGJI@Z=?NotImplemented1@cNullDevice7@nSGLDX7@@QAGJI@Z"
 "/alternatename:?Delete_5E5620_006A3A20@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
