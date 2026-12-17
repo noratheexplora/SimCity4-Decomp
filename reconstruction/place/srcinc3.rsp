@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
 /INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
 /INCLUDE:??_C@_0BF@BPKCNHJA@glMultiTexCoord2dARB?$AA@
 /INCLUDE:??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@
@@ -1930,5 +1931,3 @@
 /INCLUDE:?GetSize@cGZDBReadRecordRAM@@W3AEIXZ
 /INCLUDE:?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ
 /INCLUDE:?GetSize@cGZMemRecord79@@W3AEIXZ
-/INCLUDE:?GetSize@f104FileRd@@W3AEIXZ
-/INCLUDE:?GetSize@f104FileRd@@W7AEIXZ

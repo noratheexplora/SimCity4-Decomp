@@ -1,3 +1,5 @@
+/INCLUDE:?GetSize@f104FileRd@@W3AEIXZ
+/INCLUDE:?GetSize@f104FileRd@@W7AEIXZ
 /INCLUDE:?GetString@cSndConfig@@WDM@AE_NABVcRZString@@0AAV2@@Z
 /INCLUDE:?GetType@?$tSndValue@H$0MCGEHBC@@@UBEIXZ
 /INCLUDE:?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
