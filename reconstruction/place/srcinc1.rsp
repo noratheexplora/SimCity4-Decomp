@@ -1,3 +1,7 @@
+/INCLUDE:??0?$vector@UE12_00624D60@@V?$allocator@UE12_00624D60@@@_STL@@@_STL@@QAE@ABV01@@Z
+/INCLUDE:??0?$vector@UE271_0062FB00@@V?$allocator@UE271_0062FB00@@@_STL@@@_STL@@QAE@ABV01@@Z
+/INCLUDE:??0?$vector@UE280_005F3690@@V?$allocator@UE280_005F3690@@@_STL@@@_STL@@QAE@ABV01@@Z
+/INCLUDE:??0?$vector@UE280_00624EA0@@V?$allocator@UE280_00624EA0@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE280_00625190@@V?$allocator@UE280_00625190@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE280_0064F610@@V?$allocator@UE280_0064F610@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE280_006BBAB0@@V?$allocator@UE280_006BBAB0@@@_STL@@@_STL@@QAE@ABV01@@Z
@@ -293,6 +297,7 @@
 /INCLUDE:??A?$map@UK412h@@UV412h@@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@_STL@@@_STL@@QAEAAUV412h@@ABUK412h@@@Z
 /INCLUDE:??A?$map@UK7074D0@@HUL7074D0@@V?$allocator@U?$pair@$$CBUK7074D0@@H@_STL@@@_STL@@@_STL@@QAEAAHABUK7074D0@@@Z
 /INCLUDE:??A?$map@UKey_0066ECF0@@UVal_0066ECF0@@U?$less@UKey_0066ECF0@@@_STL@@V?$allocator@U?$pair@$$CBUKey_0066ECF0@@UVal_0066ECF0@@@_STL@@@4@@_STL@@QAEAAUVal_0066ECF0@@ABUKey_0066ECF0@@@Z
+/INCLUDE:??A?$map@UcRZString_4B7650@@V?$list@UEntry_4B7650@@V?$allocator@UEntry_4B7650@@@_STL@@@_STL@@ULess_4B7650@@V?$allocator@U?$pair@$$CBUcRZString_4B7650@@V?$list@UEntry_4B7650@@V?$allocator@UEntry_4B7650@@@_STL@@@_STL@@@_STL@@@3@@_STL@@QAEAAV?$list@UEntry_4B7650@@V?$allocator@UEntry_4B7650@@@_STL@@@1@ABUcRZString_4B7650@@@Z
 /INCLUDE:??A?$map@V?$cRZAutoRef40@UcISC4Advice40@@@@JU?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@QAEAAJABV?$cRZAutoRef40@UcISC4Advice40@@@@@Z
 /INCLUDE:??A?$map@W4DensityType@cISC4BuildingOccupant_006B5840@@MU?$less@W4DensityType@cISC4BuildingOccupant_006B5840@@@_STL@@V?$allocator@U?$pair@$$CBW4DensityType@cISC4BuildingOccupant_006B5840@@M@_STL@@@4@@_STL@@QAEAAMABW4DensityType@cISC4BuildingOccupant_006B5840@@@Z
 /INCLUDE:??A?$map@W4DeveloperType@cISC4BuildingDevelopmentSimulator_006C0F30@@EU?$less@W4DeveloperType@cISC4BuildingDevelopmentSimulator_006C0F30@@@_STL@@V?$allocator@U?$pair@$$CBW4DeveloperType@cISC4BuildingDevelopmentSimulator_006C0F30@@E@_STL@@@4@@_STL@@QAEAAEABW4DeveloperType@cISC4BuildingDevelopmentSimulator_006C0F30@@@Z
@@ -1732,16 +1737,3 @@
 /INCLUDE:??_7cSC4Advisor@@6BcISC4Advisor@@@
 /INCLUDE:??_7cSC4Advisor@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4AdvisorBase@@6BcIGZMessageTarget@@@
-/INCLUDE:??_7cSC4AdvisorBase@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC4AdvisorBase@@6BcISC4Advisor@@@
-/INCLUDE:??_7cSC4AdvisorBase@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4AdvisorCityPlanning@@6BcIGZMessageTarget@@@
-/INCLUDE:??_7cSC4AdvisorCityPlanning@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC4AdvisorCityPlanning@@6BcISC4Advisor@@@
-/INCLUDE:??_7cSC4AdvisorCityPlanning@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4AdvisorCitySituations@@6BcIGZMessageTarget@@@
-/INCLUDE:??_7cSC4AdvisorCitySituations@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC4AdvisorCitySituations@@6BcISC4Advisor@@@
-/INCLUDE:??_7cSC4AdvisorCitySituations@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4AdvisorFinance@@6BcIGZMessageTarget@@@
-/INCLUDE:??_7cSC4AdvisorFinance@@6BcIGZSerializable@@@

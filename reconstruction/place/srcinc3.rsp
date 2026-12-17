@@ -1,3 +1,16 @@
+/INCLUDE:??_C@_0BF@FAIGNNIN@reward_unlocked_text?$AA@
+/INCLUDE:??_C@_0BF@FBOHBGKG@add_transient_effect?$AA@
+/INCLUDE:??_C@_0BF@FGAOBBMG@Set?5Network?5Piece?5Id?$AA@
+/INCLUDE:??_C@_0BF@FOOIEJCC@glFogCoordPointerEXT?$AA@
+/INCLUDE:??_C@_0BF@FPGJBPLB@cSC4HistoryWarehouse?$AA@
+/INCLUDE:??_C@_0BF@FPPBNLHI@glCullParameterfvEXT?$AA@
+/INCLUDE:??_C@_0BF@GBKGGBIP@glMultiTexCoord1iARB?$AA@
+/INCLUDE:??_C@_0BF@GCNDCNCJ@?5repath?5attempts?3?5?$CFd?$AA@
+/INCLUDE:??_C@_0BF@GDOEPKH@glMultiTexCoord3sARB?$AA@
+/INCLUDE:??_C@_0BF@GEKMADHJ@g_water_source_count?$AA@
+/INCLUDE:??_C@_0BF@GFGCIEPA@glMultiTexCoord2fARB?$AA@
+/INCLUDE:??_C@_0BF@GOGGPCOG@g_nd_count_buy_power?$AA@
+/INCLUDE:??_C@_0BF@HDMOECMD@Version?5information?3?$AA@
 /INCLUDE:??_C@_0BF@HJIGKCOC@fx_00_planepropstill?$AA@
 /INCLUDE:??_C@_0BF@HLJDBPDO@kDisplayAlertBorders?$AA@
 /INCLUDE:??_C@_0BF@HPBJCEJC@defaultselectiontype?$AA@
@@ -1926,8 +1939,3 @@
 /INCLUDE:?Init_00A796F0@@YAXXZ
 /INCLUDE:?Init_00A79710@@YAXXZ
 /INCLUDE:?Init_00A79730@@YAXXZ
-/INCLUDE:?Init_00A79750@@YAXXZ
-/INCLUDE:?InsertCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX0@Z
-/INCLUDE:?InsertCell@?$cRZSparseMatrix@UCellFormat40@@@@QAE_NHHPAUCellFormat40@@0@Z
-/INCLUDE:?InsertU@?$f151IU2@V?$_Rb_tree@Uf151PP@@U1@U?$_Identity@Uf151PP@@@_STL@@U?$less@Uf151PP@@@3@V?$allocator@Uf151PP@@@3@@_STL@@U?$_Identity@Uf151PP@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151PP@@U?$_Nonconst_traits@Uf151PP@@@_STL@@@_STL@@_N@_STL@@ABUf151PP@@@Z
-/INCLUDE:?InsertU@?$f151IU2@V?$_Rb_tree@Uf151S@@U1@U?$_Identity@Uf151S@@@_STL@@U?$less@Uf151S@@@3@V?$allocator@Uf151S@@@3@@_STL@@U?$_Identity@Uf151S@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151S@@U?$_Nonconst_traits@Uf151S@@@_STL@@@_STL@@_N@_STL@@ABUf151S@@@Z

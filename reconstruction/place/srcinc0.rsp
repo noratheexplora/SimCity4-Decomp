@@ -496,6 +496,7 @@
 /INCLUDE:??$insert@U?$_List_iterator@U?$pair@II@_STL@@U?$_Const_traits@U?$pair@II@_STL@@@2@@_STL@@@?$list@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEXU?$_List_iterator@U?$pair@II@_STL@@U?$_Nonconst_traits@U?$pair@II@_STL@@@2@@1@U?$_List_iterator@U?$pair@II@_STL@@U?$_Const_traits@U?$pair@II@_STL@@@2@@1@1@Z
 /INCLUDE:??$insert@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXU?$_List_iterator@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@1@00@Z
 /INCLUDE:??$insert@U?$_List_iterator@VcRZString@@U?$_Const_traits@VcRZString@@@_STL@@@_STL@@@?$list@VcRZString@@U?$A@VcRZString@@$00@@@_STL@@QAEXU?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@1@U?$_List_iterator@VcRZString@@U?$_Const_traits@VcRZString@@@_STL@@@1@1@Z
+/INCLUDE:??$insert_unique@U?$_Ht_iterator@KU?$_Const_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAEXU?$_Ht_iterator@KU?$_Const_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@1@0ABUforward_iterator_tag@1@@Z
 /INCLUDE:??$lc3way_009EC580@PBGPBG@@YAHPBG000@Z
 /INCLUDE:??$lower_bound@PAHHUSortCmp@@@_STL@@YAPAHPAH0ABHUSortCmp@@@Z
 /INCLUDE:??$make_heap@PAHU?$less@H@_STL@@@_STL@@YAXPAH0U?$less@H@0@@Z
@@ -675,7 +676,3 @@
 /INCLUDE:??0?$vector@U?$S@$03@@U?$A@U?$S@$03@@$03@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE10_006D68B0@@V?$allocator@UE10_006D68B0@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE12_00624D60@@V?$allocator@UE12_00624D60@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE271_0062FB00@@V?$allocator@UE271_0062FB00@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE280_005F3690@@V?$allocator@UE280_005F3690@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@UE280_00624EA0@@V?$allocator@UE280_00624EA0@@@_STL@@@_STL@@QAE@ABV01@@Z

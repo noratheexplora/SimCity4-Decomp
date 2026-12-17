@@ -62,7 +62,8 @@ bool cMadStream810::ReadAudioBlock()
         unsigned len = offsets[1] - offsets[0] - 4;
         for (unsigned j = 0; ok && j < channels; j++) {
             mChannelData[j].resize(len);
-            ok = ok && stream->Read(&dataSize, 4) && stream->Read(mChannelData[j].begin(), len);
+            unsigned tag;
+            ok = ok && stream->Read(&tag, 4) && stream->Read(mChannelData[j].begin(), len);
         }
         if (!ok)
             return false;
@@ -76,10 +77,12 @@ bool cMadStream810::ReadAudioBlock()
             mpSound->Play(0x400, 0, 1);
         return result;
     }
-    unsigned size;
-    if (mpStream->Read(&size, 4))
-        mpStream->Skip(size - 8);
-    return true;
+    else {
+        unsigned size;
+        if (mpStream->Read(&size, 4))
+            mpStream->Skip(size - 8);
+        return true;
+    }
 }
 #pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5
