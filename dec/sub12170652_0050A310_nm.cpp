@@ -25,6 +25,8 @@ struct G3gUnk { GV1 GV1 virtual void Release(); };
 struct G3gObj { virtual bool QI(unsigned, G3gUnk**); GV64 GV16 GV1 virtual G3gB* GetB(); };
 struct G3gR { bool ok; float f4, f8, fc, f10, f14, f18, f1c, f20;
   G3gR(G3gObj* o, float x, float y, float z, float s); };
+struct V2 { float x, y; __forceinline V2(float a, float b) : x(a), y(b) {}
+  __forceinline void Normalize() { float inv = g_One_b09978 / (float)sqrt(x * x + y * y); x *= inv; y *= inv; } };
 #pragma code_seg(".text$0050A310")
 G3gR::G3gR(G3gObj* o, float x, float y, float z, float s)
 {
@@ -66,15 +68,15 @@ G3gR::G3gR(G3gObj* o, float x, float y, float z, float s)
             G3gV h = sz * 0.5f;
             fc = h.x * s;
             f10 = h.z * s;
-            float c = -xf.r[2];
-            float inv = g_One_b09978 / (float)sqrt(xf.r[0] * xf.r[0] + c * c);
+            V2 d(xf.r[0], -xf.r[2]);
+            float inv = g_One_b09978 / (float)sqrt(d.x * d.x + d.y * d.y);
+            d.x *= inv; d.y *= inv;
             ok = 1;
-            f1c = xf.r[0] * inv;
-            f20 = c * inv;
+            f1c = d.x;
+            f20 = d.y;
         }
     }
 }
 #pragma code_seg()
-// submitted: draft6-b; model claude-opus-5-5
-// fixes-bug: old draft read bb.mx.x uninitialised (zeroed after use), mixed double 0.5 literal, wrong xf size
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0050A310

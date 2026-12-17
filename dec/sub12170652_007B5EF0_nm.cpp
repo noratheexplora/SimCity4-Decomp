@@ -5,7 +5,7 @@ struct IUnk {
     virtual uint32_t AddRef();
     virtual uint32_t Release();
 };
-struct PixFmt { int format; int bits; PixFmt(int f); };
+struct PixFmt { int format; int bits; PixFmt(int f); PixFmt(const PixFmt& o) : format(o.format), bits(o.bits) {} };
 __forceinline int BitsForFormat(int f)
 {
     switch (f) {
@@ -38,6 +38,21 @@ struct TileVec {
     Tile* first; Tile* last; Tile* cap;
     void resize(uint32_t n);
 };
+struct AutoRef {
+    IUnk* p;
+    __forceinline AutoRef& operator=(IUnk* o)
+    {
+        if (o != p) {
+            IUnk* old = p;
+            if (o)
+                o->AddRef();
+            p = o;
+            if (old)
+                old->Release();
+        }
+        return *this;
+    }
+};
 struct cSC4TiledScrollingCanvas {
     char p0[0xc];
     TileVec tiles;     // 0x0c
@@ -48,7 +63,7 @@ struct cSC4TiledScrollingCanvas {
     int rows;          // 0x34
     int width;         // 0x38
     int height;        // 0x3c
-    IUnk* source;      // 0x40
+    AutoRef source;    // 0x40
     bool Clear();
     bool Init(int w, int h, int tw, int th, IUnk* src);
 };
@@ -57,18 +72,11 @@ bool cSC4TiledScrollingCanvas::Init(int w, int h, int tw, int th, IUnk* src)
 {
     tileW = tw;
     tileH = th;
-    width = w;
-    height = h;
     cols = (w - 1) / tw + 2;
     rows = (h - 1) / th + 2;
-    if (source != src) {
-        IUnk* old = source;
-        if (src)
-            src->AddRef();
-        source = src;
-        if (old)
-            old->Release();
-    }
+    width = w;
+    height = h;
+    source = src;
     IRenderer* r = g_renderer;
     DisplayMode tmp;
     int format = r->GetDisplay()->GetMode(&tmp)->depth > 16 ? 9 : 4;
@@ -97,6 +105,5 @@ bool cSC4TiledScrollingCanvas::Init(int w, int h, int tw, int th, IUnk* src)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: cSC4TiledScrollingCanvas::Init rewritten: best draft returns false right after resize (the whole tile loop is dead code after return), never calls the renderer's CreateSurface slot 3 and mangles the format->bits switch; now resize cols*rows tiles, (re)create each surface and Init it with {format, bits}, Clear() on failure
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 007B5EF0

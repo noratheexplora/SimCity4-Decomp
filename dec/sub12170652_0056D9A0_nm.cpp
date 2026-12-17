@@ -1,10 +1,13 @@
-//@@block 0056D9A0
 #include <vector>
-struct V3 { int x, y, z; V3(int a, int b, int c) : x(a), y(b), z(c) {} };
-#define V3ARG V3(0, 0, 0)
-struct E2 { int x, y; E2() : x(0), y(0) {} };
-struct E { int a; E2 bc; int d; E() : a(0), d(0) {} };
 extern float DAT_00b22a80;
+struct Rnd { int state[0x273]; Rnd(int seed); };
+extern void* PTR_00a9dbb8[]; extern void* PTR_00a9db30[]; extern void* PTR_00a9db14[];
+extern void* PTR_00a9dab0[]; extern void* PTR_00a9da9c[]; extern void* PTR_00a9da8c[];
+struct Z6 { int a, b, c, d, e, f; Z6() : a(0), b(0), c(0), d(0), e(0), f(0) {} };
+struct V3 { int x, y, z; V3(int a, int b, int c) : x(a), y(b), z(c) {} V3(const V3& o) : x(o.x), y(o.y), z(o.z) {} };
+struct E2 { int x, y; E2() : x(0), y(0) {} E2(const E2& o) : x(o.x), y(o.y) {} };
+struct E { int a; E2 bc; int d; E() : a(0), d(0) {} };
+
 // cSC4Automaton base (0x1e4 bytes; six vptrs)
 struct Auto {
     void* vt0; void* vt4; void* vt8; void* vtc;
@@ -13,28 +16,21 @@ struct Auto {
     int pad_0x24;
     unsigned id28;
     int pad_0x2c;
-    unsigned flags30;
+    unsigned short s30; unsigned char c32; unsigned char c33;
     int pad_0x34;
     void* vt38;
     int pad_0x3c[106];
     Auto(int kind, V3 pos);
 };
-struct Rnd { int state[0x273]; Rnd(int seed); };
-extern void* PTR_00a9dbb8[]; extern void* PTR_00a9db30[]; extern void* PTR_00a9db14[];
-extern void* PTR_00a9dab0[]; extern void* PTR_00a9da9c[]; extern void* PTR_00a9da8c[];
 struct AutoW : Auto {
-    __forceinline AutoW() : Auto(0, V3ARG)
+    __forceinline AutoW() : Auto(0, V3(0, 0, 0))
     {
-        vt0 = PTR_00a9dbb8;
-        vt4 = PTR_00a9db30;
-        vt8 = PTR_00a9db14;
-        vtc = PTR_00a9dab0;
-        vt20 = PTR_00a9da9c;
-        vt38 = PTR_00a9da8c;
+        vt0 = PTR_00a9dbb8; vt4 = PTR_00a9db30; vt8 = PTR_00a9db14;
+        vtc = PTR_00a9dab0; vt20 = PTR_00a9da9c; vt38 = PTR_00a9da8c;
     }
 };
-struct Track { int a, b, c, d; float f[6]; int pad[3]; };
 struct RndH { int i324; int pad_0x328[47]; Rnd rnd; RndH() : i324(0), rnd(-1) {} };
+// cSC4Watercraft
 struct W : AutoW {
     int i1e4, i1e8, i1ec, i1f0;
     float f1f4, f1f8, f1fc, f200, f204, f208;
@@ -52,7 +48,7 @@ struct W : AutoW {
     float f2e8, f2ec, f2f0, f2f4, f2f8, f2fc, f300, f304, f308, f30c, f310, f314;
     int i318, i31c, i320;
     RndH r324;
-    int idb0, idb4, idb8, idbc, idc0, idc4;
+    Z6 zdb0;
     W();
 };
 #pragma code_seg(".text$0056D9A0")
@@ -68,9 +64,9 @@ W::W()
       f2e8(DAT_00b22a80), f2ec(DAT_00b22a80), f2f0(DAT_00b22a80), f2f4(DAT_00b22a80), f2f8(DAT_00b22a80), f2fc(DAT_00b22a80),
       f300(DAT_00b22a80), f304(DAT_00b22a80), f308(DAT_00b22a80), f30c(DAT_00b22a80), f310(DAT_00b22a80), f314(DAT_00b22a80),
       i318(0), i31c(0), i320(0),
-      idb0(0), idb4(0), idb8(0), idbc(0), idc0(0), idc4(0)
+      zdb0()
 {
-    flags30 |= 0x10000000;
+    c33 |= 0x10;
     id28 = 0x897f7ec2;
 }
 #pragma code_seg()
