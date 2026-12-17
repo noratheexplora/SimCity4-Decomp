@@ -20,19 +20,20 @@ cS3DFloat cSC4ResidentialSimulator::ChanceOfSchoolStrike()
 {
     cS3DFloat acc = g_b4af90;
     if (IsDisabled())
-        return g_b0d440;
+        return cS3DFloat(g_b0d440.v);
     unsigned i = 0;
     if (i < v.size())
     {
         do
         {
-            cS3DFloat t = Calc(m134, &v[i], 0x292453c5, 0x1a03);
-            acc.v = (acc.v + t.v) - acc.v * t.v;
+            cS3DFloat t = Calc(m134, &v[i], 0x292453c5, 0x1a03); acc.v = (acc.v + t.v) - acc.v * t.v;
         } while (++i < v.size());
         return acc;
     }
     return acc;
 }
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 006F9670
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 006F9670

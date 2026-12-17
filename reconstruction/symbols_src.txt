@@ -34153,3 +34153,8 @@
 00000000 X ?Insert@cJitCache_008EBE30@@QAEPAX_KI@Z  # src/game/_unsorted/SUB12170155_008EBE30_MU.cpp
 00000000 X ?FUN_0045d9d0_0045D9D0@@YAXXZ  # src/game/_unsorted/SUB12170227_0045D9D0_MU.cpp
 00000000 X ?LoadResourcesForOccupant@cSC4ModelBackgroundLoader_0048D630@@QAEXPAUcISC4Occupant_0048D630@@HH@Z  # src/game/cSC4ModelBackgroundLoader/SUB12170227_0048D630_MU.cpp
+00000000 X ?insert_unique@Tree40E_0040E180@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBURef40E_0040E180@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBURef40E_0040E180@@H@_STL@@@2@@_STL@@_N@_STL@@ABU?$pair@$$CBURef40E_0040E180@@H@3@@Z  # src/game/std/SUB12170522_0040E180_MU.cpp
+00000000 X ?MoveCity@Region_004A7200@@QAEDPAU1@PAUCityT_004A7200@@HH@Z  # src/game/cSC4Region/SUB12170522_004A7200_MU.cpp
+00000000 X ?insert_unique@Tree14_005D8BA0@@QAE?AU?$pair@U?$_Rb_tree_iterator@UKey14_005D8BA0@@U?$_Nonconst_traits@UKey14_005D8BA0@@@_STL@@@_STL@@_N@_STL@@ABUKey14_005D8BA0@@@Z  # src/game/std/SUB12170522_005D8BA0_MU.cpp
+00000000 X ?FUN_00856540_00856540@@YAXPAIHUSurf_00856540_00856540@@UTex_00856540_00856540@@@Z  # src/game/_unsorted/SUB12170522_00856540_MU.cpp
+00000000 X ?TexFilter@cView_008DBED0@@QAEXIH@Z  # src/game/cView/SUB12170522_008DBED0_MU.cpp

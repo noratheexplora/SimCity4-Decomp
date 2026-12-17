@@ -46227,3 +46227,14 @@
 00496670 F ?GetOccupantStateAndOrientation_0048D630@@YAXPAUcISC4Occupant_0048D630@@PAH1@Z
 00497120 F ?GetModelInstanceIds_0048D630@@YAXPAV?$vector@KV?$allocator@K@_STL@@@_STL@@HPAUcISC4Occupant_0048D630@@HHH_NHPAUcGZPersistResourceKey@@PAK@Z
 0072BA50 F ?insert_unique_noresize@?$hashtable@PAUcIGZUnknown@@PAU1@UPtrHash_0048D630@@U?$_Identity@PAUcIGZUnknown@@@_STL@@U?$equal_to@PAUcIGZUnknown@@@4@V?$allocator@PAUcIGZUnknown@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@PAUcIGZUnknown@@U?$_Nonconst_traits@PAUcIGZUnknown@@@_STL@@PAU1@UPtrHash_0048D630@@U?$_Identity@PAUcIGZUnknown@@@3@U?$equal_to@PAUcIGZUnknown@@@3@V?$allocator@PAUcIGZUnknown@@@3@@_STL@@_N@2@ABQAUcIGZUnknown@@@Z
+0040E090 F ?_M_insert@Tree40E_0040E180@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBURef40E_0040E180@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBURef40E_0040E180@@H@_STL@@@2@@_STL@@PAU_Rb_tree_node_base@3@0ABU?$pair@$$CBURef40E_0040E180@@H@3@0@Z
+006809E0 F ??F?$_Rb_tree_iterator@U?$pair@$$CBURef40E_0040E180@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBURef40E_0040E180@@H@_STL@@@2@@_STL@@QAEAAU01@XZ
+004B0390 F ?begin@?$hashtable@U?$pair@$$CBUCityKey_004A7200@@PAUEntry_004A7200@@@_STL@@UCityKey_004A7200@@UCityKeyHash_004A7200@@U?$_Select1st@U?$pair@$$CBUCityKey_004A7200@@PAUEntry_004A7200@@@_STL@@@2@UCityKeyEq_004A7200@@V?$allocator@U?$pair@$$CBUCityKey_004A7200@@PAUEntry_004A7200@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBUCityKey_004A7200@@PAUEntry_004A7200@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUCityKey_004A7200@@PAUEntry_004A7200@@@_STL@@@2@UCityKey_004A7200@@UCityKeyHash_004A7200@@U?$_Select1st@U?$pair@$$CBUCityKey_004A7200@@PAUEntry_004A7200@@@_STL@@@2@UCityKeyEq_004A7200@@V?$allocator@U?$pair@$$CBUCityKey_004A7200@@PAUEntry_004A7200@@@_STL@@@2@@2@XZ
+005DBD40 F ?CreateSerial_004A7200@@YAIXZ
+005DC220 F ?ReadCity_004A7200@@YA_NPAVcRZString@@PAPAUCityT_004A7200@@@Z
+005DC2E0 F ?WriteCity_004A7200@@YADPAVcRZString@@PAUCityT_004A7200@@@Z
+005DC790 F ?CreateSavePath_004A7200@@YAXPAVcRZString@@I0@Z
+0091A035 F ?SetAttr_004A7200@@YADPAVcRZString@@HH@Z
+0091A225 F ?RenameFile_004A7200@@YA_NPAVcRZString@@0@Z
+005D8AF0 F ?_M_insert@Tree14_005D8BA0@@QAE?AU?$_Rb_tree_iterator@UKey14_005D8BA0@@U?$_Nonconst_traits@UKey14_005D8BA0@@@_STL@@@_STL@@PAU_Rb_tree_node_base@3@0ABUKey14_005D8BA0@@0@Z
+006809E0 F ??F?$_Rb_tree_iterator@UKey14_005D8BA0@@U?$_Nonconst_traits@UKey14_005D8BA0@@@_STL@@@_STL@@QAEAAU01@XZ
