@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0BF@BLDLHPBP@glMultiTexCoord4sARB?$AA@
 /INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
 /INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
 /INCLUDE:??_C@_0BF@BPKCNHJA@glMultiTexCoord2dARB?$AA@
@@ -718,6 +719,7 @@
 /INCLUDE:??_C@_0M@A@NETSCAPE2?40?$AA@
 /INCLUDE:??_C@_0M@A@Windows?5BMP?$AA@
 /INCLUDE:??_C@_0M@BAFELOMM@textoffsets?$AA@
+/INCLUDE:??_C@_0M@BBCMAMFC@ET?3?5Initial?$AA@
 /INCLUDE:??_C@_0M@BHHPAHLN@dbgdrawarea?$AA@
 /INCLUDE:??_C@_0M@BHJMBABJ@decal_color?$AA@
 /INCLUDE:??_C@_0M@BODINCNH@tipstimeout?$AA@
@@ -1117,6 +1119,7 @@
 /INCLUDE:??_C@_0P@GJPFIGAB@copytagmethods?$AA@
 /INCLUDE:??_C@_0P@GPIPOIM@?9?9?9?9?9?9?9?9?9?9?9?9?9?6?$AA@
 /INCLUDE:??_C@_0P@HAIEEME@AccelPerSecond?$AA@
+/INCLUDE:??_C@_0P@HCDOMLCO@ET?3?5Post?9solve?$AA@
 /INCLUDE:??_C@_0P@HDAGMFOA@combodowncolor?$AA@
 /INCLUDE:??_C@_0P@HEDNJGJP@evade_distance?$AA@
 /INCLUDE:??_C@_0P@HILEJHGE@glFogCoordfEXT?$AA@
@@ -1928,6 +1931,3 @@
 /INCLUDE:?GetPosition@f104FileRd@@W3AEIXZ
 /INCLUDE:?GetRowCountForCol@?$cRZSparseMatrix@PAX@@QAEHH@Z
 /INCLUDE:?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
-/INCLUDE:?GetSize@cGZDBReadRecordRAM@@W3AEIXZ
-/INCLUDE:?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ
-/INCLUDE:?GetSize@cGZMemRecord79@@W3AEIXZ

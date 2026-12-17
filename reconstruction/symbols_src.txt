@@ -34233,3 +34233,14 @@
 00000000 X ?DoOccupantInserted@cSC4View_00590380@@QAEXPAUcISC4Occupant_0058E260@@@Z  # src/game/cSC4EffectsManager/SUB12121206_0058E260_MU.cpp
 00000000 X ?FindEffect@cSC4EffectsCollection_58B6@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z  # src/game/std/SUB12071742_00587170_MU.cpp
 00000000 X ?UpdateEffectPriority@cSC4EffectsCollection_58B6@@QAE_NPBDH0@Z  # src/game/std/SUB12071742_00587170_MU.cpp
+00000000 X ?Parse@R1_0060A560@@QAEXAAUL1_0060A560@@@Z  # src/game/nSC4Networks/SUB12171417_0060A560_MU.cpp
+00000000 X ??_C@_09IGGPMEPP@ET?3?5Final?$AA@  # src/game/cSC4NetworkTool/SUB12171417_0063B830_MU.cpp
+00000000 X ??_C@_0M@BBCMAMFC@ET?3?5Initial?$AA@  # src/game/cSC4NetworkTool/SUB12171417_0063B830_MU.cpp
+00000000 X ??_C@_0P@HCDOMLCO@ET?3?5Post?9solve?$AA@  # src/game/cSC4NetworkTool/SUB12171417_0063B830_MU.cpp
+00000000 X ?PlaceNetwork@Tool_0063B830@@QAEDDPAUCrew_0063B830@@HHH@Z  # src/game/cSC4NetworkTool/SUB12171417_0063B830_MU.cpp
+00000000 X ?Reset@C_656150_00656150@@QAEXXZ  # src/game/cSC4UndergroundConnectionOccupant/SUB12171417_00656150_MU.cpp
+00000000 X ?Update@C_656BF0_00656BF0@@QAEXHH@Z  # src/game/cSC4UndergroundConnectionOccupant/SUB12171417_00656BF0_MU.cpp
+00000000 X ?SetupWindow@cSC4SubBudgetWindow_0077A480@@QAEXPAVcIGZWin@@II@Z  # src/game/cSC4SubBudgetWindow/SUB12171417_0077A480_MU.cpp
+00000000 X ?SetupWindowBig@cSC4SubBudgetWindow_0077A6F0@@QAEXPAVcIGZWin@@II@Z  # src/game/cSC4SubBudgetWindow/SUB12171417_0077A6F0_MU.cpp
+00000000 X ?SetupWindowIndiv@cSC4SubBudgetWindow_0077A960@@QAEXPAVcIGZWin@@I@Z  # src/game/cSC4SubBudgetWindow/SUB12171417_0077A960_MU.cpp
+00000000 X ?SetEmptyWindow@cSC4SubBudgetWindow_0077BEC0@@QAEXPAVcIGZWin@@HH@Z  # src/game/cSC4SubBudgetWindow/SUB12171417_0077BEC0_MU.cpp
