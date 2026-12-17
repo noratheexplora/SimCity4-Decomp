@@ -352,6 +352,7 @@
 "/alternatename:?GetCellPtr@cGridCellMatrix_009AD512@@QAE_NHHPAPAPAUcGridCell_009AD512@@@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
 "/alternatename:?GetCellRange@cF121Map@@QAEHHHHHPAX@Z=?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z"
 "/alternatename:?GetCellRange@cGridCellMap@@QAEHHHHHPAX@Z=?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z"
+"/alternatename:?GetCell_00446890@AnimCoord_00446890@@QAEXPAUOcc_00446890@@PAH1@Z=?F@G222_00446070@@QAEXPAUG222O_00446070@@PAH1@Z"
 "/alternatename:?GetCell_006359B0@NTool797_006359B0@@QAEPAUCell797_006359B0@@K@Z=?Run@G76C_00633220@@QAEXPAX@Z"
 "/alternatename:?GetCell_00714AA0@cSC4TrafficSimulator_00714AA0@@QAEGHHH@Z=?GetBackgroundTraffic@TS879_00714940@@QAEGEEE@Z"
 "/alternatename:?GetChance@cClass7DD9C9F2@@UAEHXZ=?GetMainWindow@cGZWinMgrBase@@UAEPAVcIGZWin@@XZ"
@@ -958,4 +959,3 @@
 "/alternatename:?GetSrv_8793EC_00612690@@YAPAUG1314Sa_00612690_00612690@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?GetSrv_8793EC_00613450@@YAPAUSa_00613450@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?GetSrv_8793EC_0064FBF0@@YAPAUSa361_0064FBF0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
-"/alternatename:?GetSrv_8793EC_0064FD00@@YAPAUSa_0064FD00@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"

@@ -37,7 +37,9 @@ void cSC4MySimBalloonWinProc::FUN_00430800()
             dc->Lock(0x8010);
             int oy = dc->H() - base->H();
             uint ox = (dc->W() - base->W()) >> 1;
-            Rect s, d;
+            Rect d;
+            struct { int pad; Rect s; } S;
+            Rect& s = S.s;
             Rect* r = base->GetRect();
             s.x = r->x; s.y = r->y; s.x2 = r->x2; s.y2 = r->y2;
             d = s;
@@ -51,8 +53,10 @@ void cSC4MySimBalloonWinProc::FUN_00430800()
             {
                 Win* w = b[i];
                 Rect* r2;
-                int y = ((base->H() - w->H()) >> 1) + oy;
-                int x = ((base->W() - w->W()) >> 1) + ox;
+                struct { int x, y; } p;
+                p.y = ((base->H() - w->H()) >> 1) + oy;
+                p.x = ((base->W() - w->W()) >> 1) + ox;
+                int x = p.x, y = p.y;
                 r2 = w->GetRect();
                 s.x = r2->x; s.y = r2->y; s.x2 = r2->x2; s.y2 = r2->y2;
                 d = s;
@@ -68,6 +72,5 @@ void cSC4MySimBalloonWinProc::FUN_00430800()
     }
 }
 #pragma code_seg()
-// submitted: draft7-c; model claude-opus-5-5
-// fixes-bug: best draft uses volatile, adds ox to d.x before d = s (lost), and sets s.y after copying s into d (d.y uses the stale s.y)
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00430800

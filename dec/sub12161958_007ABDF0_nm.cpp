@@ -188,10 +188,12 @@ struct S_7ABDF0 {
 #pragma code_seg(".text$007ABDF0")
 void S_7ABDF0::FUN_007abdf0(int idx)
 {
-    int sel = -1;
-    void *r = f34(0x9ebe9ee);
+    int sel;
+    void *r;
+    r = f34(0x9ebe9ee);
     if (idx >= 0 && panels[idx] && panels[idx]->f71())
     {
+        sel = -1;
         if (panels[idx])
         {
             panels[idx]->f70();
@@ -231,6 +233,5 @@ void S_7ABDF0::FUN_007abdf0(int idx)
     }
 }
 #pragma code_seg()
-// submitted: x3-a; model claude-opus-5-5
-// fixes-bug: selected-panel branch called tabs[idx]->f70 before panels[idx]->f70; original calls panels first
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 007ABDF0

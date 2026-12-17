@@ -838,6 +838,7 @@
 "/alternatename:??1cRZStringX_0063F1F0@@QAE@XZ=??1cRZString@@UAE@XZ"
 "/alternatename:??1cRZString_7780_00707780@@QAE@XZ=??1cRZString@@UAE@XZ"
 "/alternatename:??1cRZSyncObj@@QAE@XZ=??1cRZCallbackTimer@@UAE@XZ"
+"/alternatename:??1cRZSysServPtrTBF_0082C830@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
 "/alternatename:??1cRZSysServPtr_54B0_007754B0@@QAE@XZ=?F@G118_S_00610830@@QAEXXZ"
 "/alternatename:??1cRZTextFile@@UAE@XZ=??1D_00472DC0@@QAE@XZ"
 "/alternatename:??1cRZTextFileX@@QAE@XZ=??1D_00472DC0@@QAE@XZ"
@@ -1071,4 +1072,3 @@
 "/alternatename:??2cPropHandlerB_00969BF2@@SAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:??2cPropHandlerC_00969BF2@@SAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:??2cQM158@@SAPAXI@Z=?G20NewArray@@YAPAXI@Z"
-"/alternatename:??2cRZMessage2Standard_0040F710@@SAPAXI@Z=??2cRZMessage2Standard@@SAPAXI@Z"

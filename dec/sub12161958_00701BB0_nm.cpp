@@ -1,4 +1,4 @@
-//@@block 00701BB0
+#include <vector>
 struct F1_Terr {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
@@ -14,11 +14,12 @@ struct F1_Terr {
 };
 extern F1_Terr* DAT_00b43cf4;
 struct F1_Sim;
+struct F1_Vec : std::vector<unsigned char> { void Resize(unsigned, const unsigned char&); };
 struct F1_Ctx { union { struct { F1_Sim* s; char d; }; double al; }; };
-struct F1_Vec { unsigned char* b; void Resize(unsigned, const unsigned char&); };
+
 struct F1_Sim {
     char pad0[0x65]; char m65; char m66; char pad67;
-    F1_Vec buf; char pad6c[8]; unsigned w; unsigned h;
+    F1_Vec buf; unsigned w; unsigned h;
     void FUN_00701bb0();
 };
 int FUN_007010a0(...);
@@ -33,17 +34,17 @@ void F1_Sim::FUN_00701bb0()
         return;
     w = t->W();
     h = t->H();
-    unsigned char prev = 0;
-    buf.Resize(w * h, prev);
+    buf.Resize(w * h, 0);
+    unsigned char prev;
     unsigned x, z;
     for (z = 0; z < h; z++)
     {
         for (x = 0; x < w; x++)
         {
             if (t->IsWater(x, z))
-                buf.b[w * z + x] = 0x80;
+                buf[w * z + x] = 0x80;
             else
-                buf.b[w * z + x] = 0;
+                buf[w * z + x] = 0;
         }
     }
     unsigned char pb = 0xff;
@@ -53,7 +54,7 @@ void F1_Sim::FUN_00701bb0()
     ctx.d = 1;
     for (x = 0; x < w; x++)
     {
-        int v = buf.b[x];
+        int v = buf[x];
         if ((v & 0x80) != pb)
         {
             pb = v & 0x80;
@@ -71,7 +72,7 @@ void F1_Sim::FUN_00701bb0()
         unsigned hh = h;
         unsigned last = hh - 1;
         unsigned ww = w;
-        int v = buf.b[last * ww + x];
+        int v = buf[last * ww + x];
         if ((v & 0x80) != prev)
         {
             prev = v & 0x80;
@@ -87,7 +88,7 @@ void F1_Sim::FUN_00701bb0()
     for (z = 0; z < h; z++)
     {
         unsigned ww = w;
-        int v = buf.b[ww * z];
+        int v = buf[ww * z];
         if ((v & 0x80) != pb)
         {
             pb = v & 0x80;
@@ -103,7 +104,7 @@ void F1_Sim::FUN_00701bb0()
     for (z = 0; z < h; z++)
     {
         unsigned ww = w;
-        int v = buf.b[(z + 1) * ww - 1];
+        int v = buf[(z + 1) * ww - 1];
         if ((v & 0x80) != prev)
         {
             prev = v & 0x80;
@@ -118,4 +119,6 @@ void F1_Sim::FUN_00701bb0()
 }
 #pragma code_seg()
 // submitted: wave27-c; model claude-opus-5-5
+// improves: 00701BB0
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00701BB0

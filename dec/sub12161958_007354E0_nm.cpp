@@ -1,19 +1,23 @@
 //@@block 007354E0
 struct SIRect { int x0, y0, x1, y1; bool Intersect(const SIRect *a, const SIRect *b); };
-static __forceinline int SFloor(float f)
+__forceinline int SFloor(float f)
 {
-    float t = f - 0.5f + 12582912.0f;
-    int i = *(int *)&t - 0x4B400000;
+    float h = f - 0.5f;
+    float t = h + 12582912.0f;
+    int i = (int)(*(unsigned *)&t + 0xb4c00000u);
     int j = i + 1;
-    if (f == (float)j) i = j;
+    if ((float)j == f)
+        i = j;
     return i;
 }
-static __forceinline int SCeil(float f)
+__forceinline int SCeil(float f)
 {
-    float t = f + 0.5f + 12582912.0f;
-    int i = *(int *)&t - 0x4B400000;
+    float h = 0.5f + f;
+    float t = h + 12582912.0f;
+    int i = (int)(*(unsigned *)&t + 0xb4c00000u);
     int j = i - 1;
-    if (f == (float)j) i = j;
+    if ((float)j == f)
+        i = j;
     return i;
 }
 struct cSTEOverlayManager {
@@ -42,4 +46,6 @@ void cSTEOverlayManager::CalcShadowTerrainRect(float *dir, int a2, int a3, float
 
 
 // submitted: noratheexplora; model claude-opus-5-5
+// improves: 007354E0
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 007354E0

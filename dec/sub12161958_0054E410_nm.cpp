@@ -15,7 +15,7 @@ struct Net {
 struct Z { V16 virtual int F16(Y*); };
 struct G { V16 V16 V4 V4 virtual Z* F40(); };
 extern G* g_b43cec;
-extern const float DAT_00a84d2c; extern const float DAT_00a9bcf8; extern const float DAT_00a94d50;
+extern const float DAT_00a84d2c; extern const float DAT_00a9bcf8; extern float DAT_00a94d50;
 __forceinline int FloorF(double x)
 {
     float t = (float)(x - DAT_00a84d2c + DAT_00a9bcf8);
@@ -31,6 +31,7 @@ struct Occ {
     V64 V16 V4 V1 V1 V1 virtual unsigned F136(); virtual Y* F137();
     V16 V16 V4 virtual Net* GetNet();
     char pad[0x1e0]; int m1e4;
+    int GetId() { return m1e4; }
     bool Check();
 };
 #pragma code_seg(".text$0054E410")
@@ -55,18 +56,17 @@ bool Occ::Check()
     while (o);
     if (found && count > 2)
     {
-        double d = net->F75(m1e4);
+        double d = net->F75(GetId());
         Y *y = found->F137();
         if (y)
         {
             float arr[4][4];
             int t = g_b43cec->F40()->F16(y);
-            float f = net->F42(m1e4);
-            net->F72(y, t, m1e4, f, &arr[0][0]);
+            float f = net->F42(GetId());
+            net->F72(y, t, GetId(), f, &arr[0][0]);
             unsigned a = found->F136();
             unsigned b = found->F136();
-            const float scale = DAT_00a94d50;
-            double v = arr[(unsigned char)(a >> 8)][(unsigned char)b] * d * scale;
+            double v = (arr[(unsigned char)(a >> 8)][(unsigned char)b] * d) * DAT_00a94d50;
             if ((unsigned)FloorF(v) < count)
                 return false;
         }
@@ -74,5 +74,5 @@ bool Occ::Check()
     return true;
 }
 #pragma code_seg()
-// submitted: exp-f; model claude-opus-5-5
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0054E410

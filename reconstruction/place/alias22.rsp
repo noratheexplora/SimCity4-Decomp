@@ -1,3 +1,6 @@
+"/alternatename:?LuaTarget008B7410@@YAXXZ=?IsNil@cSCLua@@UAE_NH@Z"
+"/alternatename:?LuaTarget008B7520@@YAXXZ=?Equal@cSCLua@@UAE_NHH@Z"
+"/alternatename:?LuaTarget008B75E0@@YAXXZ=?LessThan@cSCLua@@UAE_NHH@Z"
 "/alternatename:?LuaTarget008B7640@@YAXXZ=?ToSint32@cSCLua@@UAEHH@Z"
 "/alternatename:?LuaTarget008B7690@@YAXXZ=?ToNumber@cSCLua@@UAENH@Z"
 "/alternatename:?LuaTarget008B76F0@@YAXXZ=?ToBoolean@cSCLua@@UAE_NH@Z"
@@ -1019,5 +1022,3 @@
 "/alternatename:?Piece_0065D810@cSC4UndergroundOccupant_0065D810@@QAEEHHPAV?$vector@UElem24_0065D810@@V?$allocator@UElem24_0065D810@@@_STL@@@_STL@@HHHHEHHHH@Z=_sub_0065D160"
 "/alternatename:?PixelProc0088C960@nSGLDX7@@YAXPAEPBEHHHH@Z=?CopyPixels2@nSGLDX7@@YAXPAEPBEHHHH@Z"
 "/alternatename:?PixelProc0088C990@nSGLDX7@@YAXPAEPBEHHHH@Z=?CopyPixels4@nSGLDX7@@YAXPAEPBEHHHH@Z"
-"/alternatename:?PixelProc0088C9C0@nSGLDX7@@YAXPAEPBEHHHH@Z=?Convert8888To1555Tab@nSGLDX7@@YAXPAEPBEHHHH@Z"
-"/alternatename:?PixelProc0088CA80@nSGLDX7@@YAXPAEPBEHHHH@Z=?Convert8888To4444Tab@nSGLDX7@@YAXPAEPBEHHHH@Z"

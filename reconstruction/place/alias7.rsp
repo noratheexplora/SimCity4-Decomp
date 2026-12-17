@@ -1,3 +1,4 @@
+"/alternatename:?Assign@G279SB_00670010@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G279SB_00670180@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G279SB_00670790@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G287_Str_00812BA0@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
@@ -908,6 +909,3 @@
 "/alternatename:?BlockProc8D1240@nSGLDX7@@YAXPAX00HHH@Z=_sub_008D1240"
 "/alternatename:?BlockProc8D1630@nSGLDX7@@YAXPAX00HHH@Z=_sub_008D1630"
 "/alternatename:?BlockProc8D1F80@nSGLDX7@@YAXPAX00HHH@Z=_sub_008D1F80"
-"/alternatename:?BlockProc8D2140@nSGLDX7@@YAXPAX00HHH@Z=_sub_008D2140"
-"/alternatename:?Body8AFA30@Obj7@@QAEPAU1@XZ=?Body8AFA30@Win@@QAEXXZ"
-"/alternatename:?Body8B0320@Obj12@@QAEPAU1@XZ=?Dtor@D439c_008B0320@@QAEXXZ"
