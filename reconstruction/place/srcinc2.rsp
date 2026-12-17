@@ -1,3 +1,9 @@
+/INCLUDE:??_7cSC4AdvisorUtility@@6BcIGZSerializable@@@
+/INCLUDE:??_7cSC4AdvisorUtility@@6BcISC4Advisor@@@
+/INCLUDE:??_7cSC4AdvisorUtility@@6BcRZUnknown@@@
+/INCLUDE:??_7cSC4Car@@6BVB0@@@
+/INCLUDE:??_7cSC4Car@@6BVB20@@@
+/INCLUDE:??_7cSC4Car@@6BVB38@@@
 /INCLUDE:??_7cSC4Car@@6BVB4@@@
 /INCLUDE:??_7cSC4Car@@6BVB8@@@
 /INCLUDE:??_7cSC4Car@@6BVBc@@@
@@ -2252,8 +2258,3 @@
 /INCLUDE:??_C@_0BF@KHGHHBC@glDeleteBufferRegion?$AA@
 /INCLUDE:??_C@_0BF@KJHFCJGE@kForceSoftwareDriver?$AA@
 /INCLUDE:??_C@_0BF@KKGMDEOM@?$CI?$CFd?0?$CFd?0?$CFd?$CJ?$CI?$CFd?0?$CFd?0?$CFd?$CJ?$AA@
-/INCLUDE:??_C@_0BF@KNHDLABI@delay_after_disabled?$AA@
-/INCLUDE:??_C@_0BF@KODOFHFF@glMultiTexCoord3fARB?$AA@
-/INCLUDE:??_C@_0BF@KOFPPNHP@glPointParameterfEXT?$AA@
-/INCLUDE:??_C@_0BF@KPHMGPCN@?5?$CIignore?5attractors?$CJ?$AA@
-/INCLUDE:??_C@_0BF@LDDLGHON@glMultiTexCoord4fARB?$AA@

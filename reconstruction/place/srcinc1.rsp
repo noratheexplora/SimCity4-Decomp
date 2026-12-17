@@ -1,3 +1,6 @@
+/INCLUDE:??0?$vector@UE388m_s007A1310@@V?$allocator@UE388m_s007A1310@@@_STL@@@_STL@@QAE@I@Z
+/INCLUDE:??0?$vector@UE490@@V?$allocator@UE490@@@_STL@@@_STL@@QAE@I@Z
+/INCLUDE:??0?$vector@UE683@@V?$A683@UE683@@@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UElem_C1C0_0058C1C0@@V?$allocator@UElem_C1C0_0058C1C0@@@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@UG16_004B3D60@@V?$allocator@UG16_004B3D60@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UG259S_007CECE0@@V?$allocator@UG259S_007CECE0@@@_STL@@@_STL@@QAE@ABV01@@Z
@@ -1746,9 +1749,3 @@
 /INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIA_00420B70@@@
 /INCLUDE:??_7cSC4AdvisorUIImageWinProc@@6BIB_00420B70@@@
 /INCLUDE:??_7cSC4AdvisorUtility@@6BcIGZMessageTarget@@@
-/INCLUDE:??_7cSC4AdvisorUtility@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC4AdvisorUtility@@6BcISC4Advisor@@@
-/INCLUDE:??_7cSC4AdvisorUtility@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4Car@@6BVB0@@@
-/INCLUDE:??_7cSC4Car@@6BVB20@@@
-/INCLUDE:??_7cSC4Car@@6BVB38@@@

@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0BF@KNHDLABI@delay_after_disabled?$AA@
+/INCLUDE:??_C@_0BF@KODOFHFF@glMultiTexCoord3fARB?$AA@
+/INCLUDE:??_C@_0BF@KOFPPNHP@glPointParameterfEXT?$AA@
+/INCLUDE:??_C@_0BF@KPHMGPCN@?5?$CIignore?5attractors?$CJ?$AA@
+/INCLUDE:??_C@_0BF@LDDLGHON@glMultiTexCoord4fARB?$AA@
 /INCLUDE:??_C@_0BF@LGMJOPAF@mission_mayor_rating?$AA@
 /INCLUDE:??_C@_0BF@LMHDBINB@Add?5Water?5Constraint?$AA@
 /INCLUDE:??_C@_0BF@MDJGNFNC@ga_street_congestion?$AA@
@@ -1916,4 +1921,3 @@
 /INCLUDE:?InsertU@?$f151IU2@V?$_Rb_tree@Uf151S@@U1@U?$_Identity@Uf151S@@@_STL@@U?$less@Uf151S@@@3@V?$allocator@Uf151S@@@3@@_STL@@U?$_Identity@Uf151S@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151S@@U?$_Nonconst_traits@Uf151S@@@_STL@@@_STL@@_N@_STL@@ABUf151S@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki0@@U1@U?$_Identity@Uf151Ki0@@@_STL@@U?$less@Uf151Ki0@@@3@V?$allocator@Uf151Ki0@@@3@@_STL@@U?$_Identity@Uf151Ki0@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki0@@U?$_Nonconst_traits@Uf151Ki0@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki0@@@Z
 /INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki1@@U1@U?$_Identity@Uf151Ki1@@@_STL@@U?$less@Uf151Ki1@@@3@V?$allocator@Uf151Ki1@@@3@@_STL@@U?$_Identity@Uf151Ki1@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki1@@U?$_Nonconst_traits@Uf151Ki1@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki1@@@Z
-/INCLUDE:?InsertU@?$f151IU@V?$_Rb_tree@Uf151Ki2@@U1@U?$_Identity@Uf151Ki2@@@_STL@@U?$less@Uf151Ki2@@@3@V?$allocator@Uf151Ki2@@@3@@_STL@@U?$_Identity@Uf151Ki2@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151Ki2@@U?$_Nonconst_traits@Uf151Ki2@@@_STL@@@_STL@@_N@_STL@@ABUf151Ki2@@@Z

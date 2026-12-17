@@ -23,6 +23,7 @@
 "/alternatename:??$__pop_heap@PAUcLBItem@@U1@UcLBCmp70@@H@_STL@@YAXPAUcLBItem@@00U1@UcLBCmp70@@PAH@Z=??$__pop_heap@PAUf155LB0@@U1@Uf155LBCmp0@@H@_STL@@YAXPAUf155LB0@@00U1@Uf155LBCmp0@@PAH@Z"
 "/alternatename:??$__pop_heap@PAVcRZString@@V1@U?$less@VcRZString@@@_STL@@H@_STL@@YAXPAVcRZString@@00V1@U?$less@VcRZString@@@0@PAH@Z=??$__pop_heap@PAURZ_3670@@U1@P6A_NABU1@0@ZH@_STL@@YAXPAURZ_3670@@00U1@P6A_NABU1@2@ZPAH@Z"
 "/alternatename:??$__push_heap@PAIHIU?$less@I@_STL@@@_STL@@YAXPAIHHIU?$less@I@0@@Z=?G390F_00489740@@YAXPAIHHI@Z"
+"/alternatename:??$__push_heap@PAURec_008058D0@@HU1@URecLess_008058D0@@@_STL@@YAXPAURec_008058D0@@HHU1@URecLess_008058D0@@@Z=??$__push_heap@PAURec_008054A0@@HU1@@_STL@@YAXPAURec_008054A0@@HHU1@@Z"
 "/alternatename:??$__push_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155LBCmp0@@@Z=??$__push_heap@PAUcLBItem@@HU1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@HHU1@UcLBCmp70@@@Z"
 "/alternatename:??$__push_heap@PAVcRZString@@HV1@U?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@HHV1@U?$less@VcRZString@@@0@@Z=??$__push_heap@PAVcRZString@@HV1@@_STL@@YAXPAVcRZString@@HHV1@@Z"
 "/alternatename:??$__put_integer@V?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@YA?AV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@0@PAD0V10@AAVios_base@0@HD@Z=_sub_009DFFE0"
@@ -455,4 +456,3 @@
 "/alternatename:??$uninitialized_fill_n@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@IABV10@@Z=??$uninitialized_fill_n@PAUS1@@IU1@@_STL@@YAPAUS1@@PAU1@IABU1@@Z"
 "/alternatename:??$uninitialized_fill_n@PAV?$vector@UG12_0064D130@@V?$allocator@UG12_0064D130@@@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@UG12_0064D130@@V?$allocator@UG12_0064D130@@@_STL@@@0@PAV10@IABV10@@Z=?G72_004614D0_0064B590@@YAPAUG72_E_004614D0_0064B590_00418C40@@PAU1@IPBU1@@Z"
 "/alternatename:??$uninitialized_fill_n@PAV?$vector@UG8_00613770@@V?$allocator@UG8_00613770@@@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@UG8_00613770@@V?$allocator@UG8_00613770@@@_STL@@@0@PAV10@IABV10@@Z=?G72_004614D0_00611C30@@YAPAUG72_E_004614D0_00611C30_00418C40@@PAU1@IPBU1@@Z"
-"/alternatename:??$uninitialized_fill_n@PAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@0@PAV10@IABV10@@Z=??$uninitialized_fill_n@PAUcElemAT0@@IU1@@_STL@@YAPAUcElemAT0@@PAU1@IABU1@@Z"
