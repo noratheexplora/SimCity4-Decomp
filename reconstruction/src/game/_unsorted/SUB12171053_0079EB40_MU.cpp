@@ -1,9 +1,10 @@
 //@@block 0079EB40
-struct Row { unsigned char* b; unsigned char* e; unsigned char* c; };
-struct Rows { Row* b; Row* e; Row* c; };
+struct Row_0079EB40 { unsigned char* b; unsigned char* e; unsigned char* c; };
+struct Rows_0079EB40 { Row_0079EB40* b; Row_0079EB40* e; Row_0079EB40* c; };
 #pragma code_seg(".text$0079EB40")
-void FUN_0079eb40(Rows* dst, Rows* src)
+void FUN_0079eb40_0079EB40(Rows_0079EB40* dst, Rows_0079EB40* src)
 {
+    int ymax = 0;
     int srcH = src->e - src->b;
     int srcW = src->b->e - src->b->b;
     int dstH = dst->e - dst->b;
@@ -13,7 +14,7 @@ void FUN_0079eb40(Rows* dst, Rows* src)
     int y = dy / 2 - 0x8000;
     int x0 = dx / 2 - 0x8000;
     int xmax = (srcW << 16) - 0x10000;
-    int ymax = (srcH << 16) - 0x10000;
+    ymax = (srcH << 16) - 0x10000;
     if (dstH > 0)
     {
         int off = 0;
@@ -65,7 +66,7 @@ void FUN_0079eb40(Rows* dst, Rows* src)
                     else
                     {
                         unsigned k;
-                        if (xi <= -1)
+                        if (xi < 0)
                         {
                             k = 0;
                         }
@@ -88,3 +89,4 @@ void FUN_0079eb40(Rows* dst, Rows* src)
     }
 }
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
