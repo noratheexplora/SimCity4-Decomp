@@ -1,4 +1,4 @@
-//@@block 0081CDA0
+#include <vector>
 void rz_free(void*);
 struct RZStr2 {
     void* vt; char* b; char* e; char* c; int r;
@@ -6,11 +6,8 @@ struct RZStr2 {
     __forceinline ~RZStr2() { if (b) rz_free(b); }
 };
 struct StrField { char pad[0x14]; void Assign(const RZStr2*); };
-struct Item { char d[0x18]; void CopyFrom(const Item&); };
-struct ItemVec {
-    Item* b; Item* e; Item* c;
-    void insert_overflow(Item* pos, const Item& x, const char& tt, unsigned n, bool atend);
-};
+struct Item { char d[0x18]; Item(const Item&); ~Item(); };
+typedef std::vector<Item> ItemVec;
 struct VecX { char pad[0x10]; void assign(const void*); };
 struct HTTPMessage {
     virtual void Delete(int);
@@ -59,31 +56,8 @@ int HTTPOwner::Request(int type, const RZStr2* s2, HTTPSrc* p3, char b4, Item* i
                 return 0;
             }
         }
-        if (n > 0)
-        {
-            Item* it = items;
-            ItemVec* iv = &m->items;
-            unsigned k = n;
-            do
-            {
-                Item* e = iv->e;
-                if (e != iv->c)
-                {
-                    if (e)
-                    {
-                        e->CopyFrom(*it);
-                    }
-                    iv->e++;
-                }
-                else
-                {
-                    char tt;
-                    iv->insert_overflow(e, *it, tt, 1, true);
-                }
-                ++it;
-            }
-            while (--k);
-        }
+        for (unsigned i = 0; i < n; ++i)
+            m->items.push_back(items[i]);
         result = Send(m, p7);
         if (m->ref > 1)
         {
@@ -98,6 +72,10 @@ int HTTPOwner::Request(int type, const RZStr2* s2, HTTPSrc* p3, char b4, Item* i
 }
 
 
-// submitted: wave21-c; model claude-opus-5-5
+// x: wave21-c; model claude-opus-5-5
 // fixes-bug: best draft calls m->Abort() unconditionally after the release (and on uninitialised m for types 8-10); original only aborts on the type 5 / null src failure path
 // improves: 0081CDA0
+#pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 0081CDA0
+// cleaner: real std::vector<Item> push_back loop instead of hand-rolled insert_overflow

@@ -26620,8 +26620,6 @@
 00000000 X ?FUN_0065fbe0_0065FBE0@@YIXH@Z  # src/game/cSC4VertexHtConstraintSatisfier/GM1368_0065FBE0_MU.cpp
 00000000 X ?DrawViewportRectangle@D1Rend_007C3400@@QAEXPBHPBM_N2@Z  # src/game/cSC43DRender/PRM_007C3400_MU.cpp
 00000000 X ?FUN_006a98b0_006A98B0@@YAXM@Z  # src/game/_unsorted/PRM_006A98B0_MU.cpp
-00000000 X ?Set@W67_0067C380@@QAEXPAUO67_0067C380@@_N@Z  # src/game/cSCResExemplar/GM1342_0067C380_MU.cpp
-00000000 X ?SetCohort@W67_0067C510@@QAEXPAUO67_0067C380@@_N@Z  # src/game/cSCResExemplar/GM1342_0067C380_MU.cpp
 00000000 X ?F@Q373h_00683A90@@QAEPAU1@I@Z  # src/game/_unsorted/PRM_00683A90_MU.cpp
 00000000 X ?F@T@@QAEXPAUCtx_00689360@@@Z  # src/game/_unsorted/PRM_00689360_MU.cpp
 00000000 X ?Add@T739_00739FC0@@QAEHABUE739_00739FC0@@@Z  # src/game/cSTEOverlayManager/PRM_00739FC0_MU.cpp
@@ -34091,3 +34089,12 @@
 00000000 X ??$__equal_range@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@PBDUPrefixLess_00676830@@H@_STL@@YA?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@U12@@0@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@0@0ABQBDUPrefixLess_00676830@@PAH@Z  # src/game/std/SUB12161814_00676F00_M.cpp
 00000000 X ?N14F_0067A040@@YA_NAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@UTok_0067A040@@V?$allocator@UTok_0067A040@@@_STL@@@2@@Z  # src/game/std/SUB12161814_0067A040_MU.cpp
 00000000 X ?Pick6f_006F1CB0@@YGIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@HH@Z  # src/game/std/SUB12161814_006F1CB0_MU.cpp
+00000000 X ?Get@Obj497_00497570@@QAEMH@Z  # src/game/cSC4Nation/SUB12161921_00497570_MU.cpp
+00000000 X ?TrackAutomaton@cSC4CitySituationManager_00528ED0@@QAEXPAUcISC4Automaton_00528ED0@@PAH_N@Z  # src/game/cSC4CitySituationManager/SUB12161921_00528ED0_MU.cpp
+00000000 X ?Get@StrMap_00679530_00679530@@QAEAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV23@@Z  # src/game/std/SUB12161921_00679530_MU.cpp
+00000000 X ?reserve@?$vector@UE693@@V?$allocator@UE693@@@_STL@@@_STL@@QAEXI@Z  # src/game/std/SUB12161921_00693EC0_M.cpp
+00000000 X ?Filter@M728_00728220_00728220@@QAEXPAV?$vector@URc_00728220_00728220@@V?$allocator@URc_00728220_00728220@@@_STL@@@_STL@@@Z  # src/game/std/SUB12161921_00728220_MU.cpp
+00000000 X ?AddProperty@Outer5_0067DA00@@UAEXPAUProp5_0067DA00@@_N@Z  # src/game/cSCResExemplar/GM1342_0067C380_MU.cpp
+00000000 X ?AddProperty@Outer5b_0067DA00@@UAEXPAUProp5_0067DA00@@_N@Z  # src/game/cSCResExemplar/GM1342_0067C380_MU.cpp
+00000000 X ?Set@W67_0067C380@@QAEXPAUO67_0067C380@@_N@Z  # src/game/cSCResExemplar/GM1342_0067C380_MU.cpp
+00000000 X ?SetCohort@W67_0067C510@@QAEXPAUO67_0067C380@@_N@Z  # src/game/cSCResExemplar/GM1342_0067C380_MU.cpp
