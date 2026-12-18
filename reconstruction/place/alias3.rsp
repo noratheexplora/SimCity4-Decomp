@@ -870,6 +870,7 @@
 "/alternatename:??0cRZIniFileEntries@@QAE@XZ=?FUN_0081d200@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFileSections@@QAE@XZ=?FUN_00671890@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFile_004A6CD0@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
+"/alternatename:??0cRZIniFile_0067FE80_0067FE80@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFile_00795A00@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFile_008F9E2B@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZLockedPool@@QAE@XZ=??0cRZFastAllocatorGeneralThreadSafe@@QAE@XZ"
@@ -1210,4 +1211,3 @@
 "/alternatename:??0gm1277_Occ4711@@QAE@XZ=??0gm1261_K_X_005E9220@@QAE@XZ"
 "/alternatename:??0gm1277_RC581@@QAE@XZ=??0cRZRefCount@@QAE@XZ"
 "/alternatename:??0gm1290_Eff_5A4@@QAE@XZ=??0Eff_0058C580_0058C580@@QAE@XZ"
-"/alternatename:??0gm1290_PR_5A4@@QAE@XZ=??0cGZPersistResourceImpl@@QAE@XZ"

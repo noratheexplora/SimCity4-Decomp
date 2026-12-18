@@ -1,3 +1,7 @@
+"/alternatename:?Release@cClass2A429907_A93AE8@@UAEIXZ=?FUN_004ec630@@YIHH@Z"
+"/alternatename:?Release@cClass2A53E24F_A93B78@@UAEIXZ=?FUN_004ec630@@YIHH@Z"
+"/alternatename:?Release@cClass2A53F0C3_A93BC0@@UAEIXZ=?FUN_004ec630@@YIHH@Z"
+"/alternatename:?Release@cClass2A5A6A68_A93890@@UAEIXZ=?FUN_004ec5b0@@YIHH@Z"
 "/alternatename:?Release@cClass2A5A6A84_A93950@@UAEIXZ=?FUN_004ec5b0@@YIHH@Z"
 "/alternatename:?Release@cClass2A5D0691_A93C98@@UAEIXZ=?FUN_004ec630@@YIHH@Z"
 "/alternatename:?Release@cClass2A808371_A93D58@@UAEIXZ=?FUN_004ec630@@YIHH@Z"
@@ -1038,5 +1042,3 @@
 "/alternatename:?SetCaption@@YADPAUWin@@IPAX@Z=?nsGZWinUtils_SetWindowCaption@@YA_NPAVcIGZWin@@IPAVcIGZString@@@Z"
 "/alternatename:?SetCaption@Prog_007F41B0@@QAEXHPAX@Z=?F@P3_00777640@@QAEXHH@Z"
 "/alternatename:?SetCaption@cGZCanvasW32@@UAEXABVcIGZString@@@Z=?SetCaption@cGZCanvasW32Stub@@QAEXABUcIGZStringStub@@@Z"
-"/alternatename:?SetCaption@cGZTicker@@UAEAAVcIGZString@@ABV2@@Z=?Slot1@cHtmlItem@@UAEXH@Z"
-"/alternatename:?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D=?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z"

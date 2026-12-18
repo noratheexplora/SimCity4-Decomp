@@ -35817,8 +35817,6 @@
 00AAF2F0 B rdata  # ??_C@_0L@EFONHAGA@?5Exemplar?5?$AA@  src/game/cSCResExemplar/SUB12161046_0067E5B0_MU.cpp
 006FCF30 91 text  # ?Get@RS938a@@QAEXPAPAUIGridA@@HH@Z  src/game/cSC4ResidentialSimulator/SUB12161046_006FCF30_M.cpp
 0078C8C0 117 text  # ?FUN_0078c8c0@@YADPAPAH@Z  src/game/cSC4TipOfTheDayWinProc/SUB12161046_0078C8C0_M.cpp
-00418A80 90 text  # ?Notify_00418A80_00418A80_00418A80@@YAX_NPAUG142_00418A80_00418A80_00418A80@@I@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
-004197E0 5A text  # ?Add_004197E0@G87_Mgr_004197E0_00418A80@@QAE_NPAUG87_A_004197E0_00418A80@@@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
 004BE950 44 text  # ??$__uninitialized_fill_n@PAUE_4BE950@@IU1@@_STL@@YAPAUE_4BE950@@PAU1@IABU1@ABU__false_type@0@@Z  src/game/std/SUB12161643_004BE950_M.cpp
 00530CC0 70C text  # ??$_M_insert_aux@U?$_Deque_iterator@UG259E3_00531B50@@U?$_Nonconst_traits@UG259E3_00531B50@@@_STL@@@_STL@@@?$deque@UG259E3_00531B50@@V?$allocator@UG259E3_00531B50@@@_STL@@@_STL@@IAEXU?$_Deque_iterator@UG259E3_00531B50@@U?$_Nonconst_traits@UG259E3_00531B50@@@_STL@@@1@00I@Z  src/game/std/SUB12161643_00530CC0_M.cpp
 0060E3C0 B6 text  # ??A?$hash_map@KV?$vector@PAUElem0060E3C0@@V?$allocator@PAUElem0060E3C0@@@_STL@@@_STL@@U?$hash@K@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$vector@PAUElem0060E3C0@@V?$allocator@PAUElem0060E3C0@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEAAV?$vector@PAUElem0060E3C0@@V?$allocator@PAUElem0060E3C0@@@_STL@@@1@ABK@Z  src/game/std/SUB12161643_0060E3C0_M.cpp
@@ -36173,3 +36171,10 @@
 00A870C0 10 rdata  # ??_C@_0BA@KIJKEGLC@?$CFDataDirectory?$CF?$AA@  src/game/_unsorted/SUB12180257_00456BA0_MU.cpp
 004D6C70 4F0 text  # ?GetTerrainSummaryInfo@cSC4ViewInputControlQuery_004D6C70_004D6C70@@QAEXAAVcRZString@@0@Z  src/game/cSC4ViewInputControlQuery/SUB12180257_004D6C70_MU.cpp
 00709BA0 7CF text  # ?ChooseLotAndBuilding@cSC4TractDeveloper_00709BA0@@QAEHPAUDevelopRequest_00709BA0@@@Z  src/game/cSC4TractDeveloper/SUB12180257_00709BA0_MU.cpp
+005C2D10 19D text  # ?ReadRegistryString_005C2D10_005C2D10@@YG?AVcRZString@@PAXABVcIGZString@@@Z  src/game/_unsorted/SUB12180324_005C2D10_MU.cpp
+00A6EFA0 A text  # __ehhandler$?ReadRegistryString_005C2D10_005C2D10@@YG?AVcRZString@@PAXABVcIGZString@@@Z  src/game/_unsorted/SUB12180324_005C2D10_MU.cpp
+00B02504 50 rdata  # .xdata$x  src/game/_unsorted/SUB12180324_005C2D10_MU.cpp
+0067FE80 1AD text  # ?GetPropertyReadableName@cSCResExemplarFactory_0067FE80_0067FE80@@QAE_NIPAVcRZString@@@Z  src/game/cSCResExemplarFactory/SUB12180324_0067FE80_MU.cpp
+00418A80 90 text  # ?Notify_00418A80_00418A80_00418A80@@YAX_NPAUG142_00418A80_00418A80_00418A80@@I@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
+004197E0 5A text  # ?Add_004197E0@G87_Mgr_004197E0_00418A80@@QAE_NPAUG87_A_004197E0_00418A80@@@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
+00419BC0 19D text  # ?RemoveAdvisor@cSC4AdvisorSystem_00419BC0@@QAE_NJ@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp

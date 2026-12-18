@@ -1014,6 +1014,7 @@
 "/alternatename:?EnumEntries@IniFile@@QAEDPAURZStr@@PAXH@Z=_sub_0091D91C"
 "/alternatename:?EnumEntries@cIniFile_613140_00613140@@QAE_NABVcRZString_613140_00613140@@P6A_NPAX1@Z1@Z=_sub_0091D91C"
 "/alternatename:?EnumEntries@cRZIniFile@@UAE_NABVcRZString@@P6AXPAV2@1PAX@Z2@Z=_sub_0091D91C"
+"/alternatename:?EnumEntries@cRZIniFile_0067FE80_0067FE80@@QAE_NABVcRZString@@P6AXPAV2@1PAX@Z2@Z=_sub_0091D91C"
 "/alternatename:?EnumKeys@D4KeyList@@QAEXPAX0@Z=?EnumKeys@cGZPersistResourceKeyList@@UBEXP6AXABUcGZPersistResourceKey@@PAX@Z1@Z"
 "/alternatename:?EnumKeys_00974E7A@cGZPersistResourceKeyList_00974E7A@@UBEXP6AXABUcGZPersistResourceKey@@PAX@Z1@Z=?EnumKeys@cGZPersistResourceKeyList@@UBEXP6AXABUcGZPersistResourceKey@@PAX@Z1@Z"
 "/alternatename:?EnumParams@cGZWin_007BE4E0@@UAE_NP6A_NPAVcIGZWin_007BE4E0@@IPAVcIGZVariant_007BE4E0@@PAX@Z2@Z=?EnumParams@cGZWin@@UAE_NP6A_NPAVcIGZWin@@IPAVcIGZVariant@@PAX@Z2@Z"
@@ -1065,4 +1066,3 @@
 "/alternatename:?Erase@G1724H_007EB8A0_007EB8A0@@QAEXABU?$_Ht_iterator@U?$pair@$$CBKK@_STL@@U?$_Const_traits@U?$pair@$$CBKK@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKK@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKK@_STL@@@2@@_STL@@@Z=?Erase@G171_H_00489CF0@@QAEXABUG171_I_00489CF0@@@Z"
 "/alternatename:?Erase@G1724S_00668530_00668530@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@_STL@@@Z=?erase@?$_Rb_tree@UE_006681D0@@U1@U?$_Identity@UE_006681D0@@@_STL@@U?$less@UE_006681D0@@@3@V?$allocator@UE_006681D0@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@UE_006681D0@@U?$_Nonconst_traits@UE_006681D0@@@_STL@@@2@@Z"
 "/alternatename:?Erase@G175_MA_006A7CA0@@QAEXPAUG175_N_006A7CA0@@@Z=?Erase@G125T_006A2E60@@QAEXPAUG125N_006A2E60@@@Z"
-"/alternatename:?Erase@G175_MB_006A7CA0@@QAEXPAUG175_N_006A7CA0@@@Z=?Erase_006A2ED0@G126T_006A2ED0@@QAEXPAUG126N_006A2ED0@@@Z"

@@ -1,3 +1,4 @@
+"/alternatename:??0gm1290_PR_5A4@@QAE@XZ=??0cGZPersistResourceImpl@@QAE@XZ"
 "/alternatename:??0gm1290_RC_581@@QAE@XZ=??0cRZRefCount@@QAE@XZ"
 "/alternatename:??0gm1290_Unk_442@@QAE@XZ=??0cRZUnknown@@QAE@XZ"
 "/alternatename:??0gm1303_T_4E0EE0_004E0EE0@@QAE@H@Z=??0cSpinTimer@@QAE@H@Z"
@@ -928,6 +929,7 @@
 "/alternatename:??1cRZIniFileEntries@@QAE@XZ=??1G35ME@@QAE@XZ"
 "/alternatename:??1cRZIniFileSections@@QAE@XZ=??1G35MC@@QAE@XZ"
 "/alternatename:??1cRZIniFile_004A6CD0@@QAE@XZ=??1cRZIniFile@@UAE@XZ"
+"/alternatename:??1cRZIniFile_0067FE80_0067FE80@@QAE@XZ=??1cRZIniFile@@UAE@XZ"
 "/alternatename:??1cRZIniFile_00795A00@@UAE@XZ=??1cRZIniFile@@UAE@XZ"
 "/alternatename:??1cRZIniFile_008F9E2B@@UAE@XZ=??1cRZIniFile@@UAE@XZ"
 "/alternatename:??1cRZLockedPool@@QAE@XZ=?Fn@P274_005E5A10@@QAEXXZ"
@@ -1060,5 +1062,3 @@
 "/alternatename:??1gm1250_A_Base@@QAE@XZ=??1cRZUnknown@@UAE@XZ"
 "/alternatename:??1gm1250_G_Var@@QAE@XZ=??1cRZVariant@@UAE@XZ"
 "/alternatename:??1gm1254_B4BC@@QAE@XZ=@FUN_005fafc0@4"
-"/alternatename:??1gm1254_M10_81E@@QAE@XZ=?FUN_008215d0@@YIXPAI@Z"
-"/alternatename:??1gm1254_M6E9@@QAE@XZ=??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ"

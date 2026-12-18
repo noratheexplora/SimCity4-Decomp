@@ -1,3 +1,5 @@
+"/alternatename:?SetCaption@cGZTicker@@UAEAAVcIGZString@@ABV2@@Z=?Slot1@cHtmlItem@@UAEXH@Z"
+"/alternatename:?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D=?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z"
 "/alternatename:?SetCaption@cGZWinBtn@@UAEAAVcIGZString@@ABV2@@Z=?SetCaption@cGZWinBtn_009B14E4@@UAEAAVcIGZString@@ABV2@@Z"
 "/alternatename:?SetCaption@cGZWinTextEdit@@UAEAAVcIGZString@@ABV2@@Z=?f994EC0@WinB@@QAEXI@Z"
 "/alternatename:?SetCaption@cGZWin_007BE4E0@@UAEAAVcIGZString_007BE4E0@@ABV2@@Z=?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z"
@@ -1066,5 +1068,3 @@
 "/alternatename:?Slot6@cH12Cls5B@@UAEXXZ=?Slot6@cH12Fac@@UAE_NPAVcIGZUnknown@@0@Z"
 "/alternatename:?Slot6@cWaveStream@@UAEXXZ=?False1@cStubs@@QAE_NI@Z"
 "/alternatename:?Slot7@cABA06EF4Impl@@UAEXXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
-"/alternatename:?Slot7@cGZImageFactory1@@UAE_NPAX0I@Z=?SaveSurface_00977E93@@YG_NPAUcSurface_00977E93@@PAUcStreamW_00977E93@@_N@Z"
-"/alternatename:?Slot7@cH12Cls5B@@UAEXXZ=?Del@cAdSnd40d@@QAEPAXI@Z"

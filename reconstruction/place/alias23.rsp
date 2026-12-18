@@ -574,6 +574,7 @@
 "/alternatename:?PropU_6B_006B00F0@@YA_NPAXIPAI@Z=?G96F_450@@YA_NPAUG96A_450_005FD450@@HH@Z"
 "/alternatename:?PropV_007DA7E0@@YADPAXIHPAM@Z=?GetS3DPropertyValue_007C5E20_007C5E20@@YADPAXIHPAM@Z"
 "/alternatename:?Propagate_00659240@G136C_00659410@@QAEDPAXH@Z=?PropagateFromCell@cSC4UndergroundNetworkTool_00659240@@QAEXPAUCell65_00659240@@H@Z"
+"/alternatename:?PropertyNameCallback_0067FD80_0067FE80@@YAXPAVcRZString@@0PAX@Z=?F_67FD80_0067FD80@@YAXPAUK_67FD80_0067FD80@@PAVcRZString_67FD80_0067FD80@@@Z"
 "/alternatename:?Props@Net12@@QAEXPAUOcc12@@PADH@Z=?FUN_004ae850@@YGXIHD@Z"
 "/alternatename:?ProtectionInit_006f6bc0@Prot6E2740@@QAEEXZ=?ProtectionInit@cSC4ProtectionSimulator_006F6BC0@@QAE_NXZ"
 "/alternatename:?PtrCopyRange@@YAPAPAVcIGZUnknown@@PAPAV1@00@Z=?__copy_trivial@_STL@@YAPAXPBX0PAX@Z"
@@ -956,5 +957,3 @@
 "/alternatename:?QueryInterface@cSndHookF62@@UAE_NIPAPAX@Z=?QueryInterface@cSndHook@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cSndMessage129@@UAE_NIPAPAX@Z=?QueryInterface@cSndObj@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cSndObjA@@UAE_NIPAPAX@Z=?QueryInterface@cRZMessage2Standard@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cStmUTM@@UAE_NIPAPAX@Z=?QueryInterface@cStmShared@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cStmX@@UAE_NIPAPAX@Z=?QueryInterface@cStmShared@@UAE_NIPAPAX@Z"

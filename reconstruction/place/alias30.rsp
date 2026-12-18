@@ -1,3 +1,5 @@
+"/alternatename:?_M_insert_overflow@?$vector@UP_007E3050@@V?$allocator@UP_007E3050@@@_STL@@@_STL@@IAEXPAUP_007E3050@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UP_007E1000@@V?$allocator@UP_007E1000@@@_STL@@@_STL@@IAEXPAUP_007E1000@@ABU3@ABU__false_type@2@I_N@Z"
+"/alternatename:?_M_insert_overflow@?$vector@UP_007E3130@@V?$allocator@UP_007E3130@@@_STL@@@_STL@@IAEXPAUP_007E3130@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UP_007E1000@@V?$allocator@UP_007E1000@@@_STL@@@_STL@@IAEXPAUP_007E1000@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UP_716950_00716950_00716950@@V?$allocator@UP_716950_00716950_00716950@@@_STL@@@_STL@@IAEXPAUP_716950_00716950_00716950@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UsLuaReg@@V?$allocator@UsLuaReg@@@_STL@@@_STL@@IAEXPAUsLuaReg@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UP_7DCD30_007DCD30@@V?$allocator@UP_7DCD30_007DCD30@@@_STL@@@_STL@@IAEXPAUP_7DCD30_007DCD30@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UP_CB90_0057CB90@@V?$allocator@UP_CB90_0057CB90@@@_STL@@@_STL@@IAEXPAUP_CB90_0057CB90@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z"
@@ -613,7 +615,3 @@
 "/alternatename:?allocate@?$f151Al@Uf151W4_1@@@@QAEPAUf151W4_1@@I@Z=?Allocate@cElemAlloc@@QAEPAUsElem44@@I@Z"
 "/alternatename:?allocate@?$f151Al@Uf151W4_2@@@@QAEPAUf151W4_2@@I@Z=?f@GM55B_00459D80@@QAEPAXI@Z"
 "/alternatename:?allocate@?$f151Al@Uf151W8_0@@@@QAEPAUf151W8_0@@I@Z=?allocate@AllocH@@QAEPAUS8@@I@Z"
-"/alternatename:?allocate@?$f155Al@V?$list@HV?$allocator@H@_STL@@@_STL@@@@QAEPAV?$list@HV?$allocator@H@_STL@@@_STL@@I@Z=?Allocate@MapAlloc89@@QAEPAPAII@Z"
-"/alternatename:?allocate@?$f155PA@PAUcGZPersistResourceKey@@@@QAEPAPAUcGZPersistResourceKey@@I@Z=?AllocPtrs@h13PoolUser@@QAEPAXI@Z"
-"/alternatename:?allocate@?$f155PA@UcGZPersistResourceKey@@@@QAEPAUcGZPersistResourceKey@@I@Z=?AllocRecords@h13PoolUser@@QAEPAXI@Z"
-"/alternatename:?allocate@?$g868g_A_006E1AF0@U?$_List_node@PAUg868g_Occ_006E1AF0@@@_STL@@@@QAEPAU?$_List_node@PAUg868g_Occ_006E1AF0@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"

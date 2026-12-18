@@ -1,3 +1,5 @@
+"/alternatename:?Slot7@cGZImageFactory1@@UAE_NPAX0I@Z=?SaveSurface_00977E93@@YG_NPAUcSurface_00977E93@@PAUcStreamW_00977E93@@_N@Z"
+"/alternatename:?Slot7@cH12Cls5B@@UAEXXZ=?Del@cAdSnd40d@@QAEPAXI@Z"
 "/alternatename:?Slot84@cGZWinGrid@@UAEXXZ=?Slot84@cGZWinGrid@@UAE_NHHPAUcCellFormat@@@Z"
 "/alternatename:?Slot85@cGZWinGrid@@UAEXXZ=?SetCellFormat@cGZWinGrid_009AC519@@QAE_NHHABUcGridFormatBase_009AC519@@@Z"
 "/alternatename:?Slot86@cGZWinGrid@@UAEXXZ=_sub_009AB8FE"
@@ -1113,5 +1115,3 @@
 "/alternatename:?Use@G155_004A3AF0@@QAEXPAUG155List_004A3AF0@@@Z=?RemoveAndRelease@G102S_004A28A0@@QAEXPAUG102S_L_004A28A0@@@Z"
 "/alternatename:?Use@G82_00685CF0@@QAEXPAUG82T_00685CF0@@@Z=?UpdateKeyList@cSCResourceCatalogView_00685AE0@@QAEXPAUcGZPersistResourceKey@@@Z"
 "/alternatename:?Use_006991A0@G137Self_00699E20@@QAEXI@Z=?CreateDeveloper@G1724_006991A0_006991A0@@QAEXH@Z"
-"/alternatename:?Use_006A5350@G272Self_006A7840@@QAEXII@Z=?CreateDemandFromExemplar@cSC4DemandSimulator_006A5350_006A5350@@QAEXIPAUcISCPropertyHolder_006A5350_006A5350@@@Z"
-"/alternatename:?Used@G171_Q_006D5D80@@QAEIII@Z=?Get@G119_T_0070DFF0_0070DFF0_0070DFF0@@QAEIPAUG119_S_0070DFF0_0070DFF0_0070DFF0@@H@Z"
