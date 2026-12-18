@@ -1,9 +1,67 @@
-//@@block 00529680
+#include <list>
+#include <stddef.h>
+#include <new>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
+class cIGZAllocatorService
+{
+public:
+    virtual bool QueryInterface(unsigned riid, void **obj);
+    virtual unsigned AddRef();
+    virtual unsigned Release();
+    virtual void *Allocate(unsigned size);   // +0x0c
+    virtual void Deallocate(void *p);        // +0x10
+};
+class cIGZFramework
+{
+public:
+    virtual bool QueryInterface(unsigned riid, void **obj);
+    virtual unsigned AddRef();
+    virtual unsigned Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual bool GetSystemService(unsigned clsid, unsigned iid, void *out);   // +0x14
+};
+cIGZFramework *__cdecl RZGetFramework();
+struct cAllocatorRef { cIGZAllocatorService *p; ~cAllocatorRef(); };   // dtor 0x411870
+extern cIGZAllocatorService *DAT_00b207e4;
+__forceinline cIGZAllocatorService *GetAllocator()
+{
+    if (DAT_00b207e4 == 0) {
+        cAllocatorRef ref;
+        ref.p = DAT_00b207e4;
+        cIGZFramework *fw = RZGetFramework();
+        if (fw != 0)
+            fw->GetSystemService(0x3ae4bea3, 0x3ae4beab, &ref);
+        DAT_00b207e4 = ref.p;
+    }
+    return DAT_00b207e4;
+}
+template <class T> class cGZAllocator
+{
+public:
+    typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
+    typedef T &reference; typedef const T &const_reference;
+    typedef size_t size_type; typedef ptrdiff_t difference_type;
+    template <class U> struct rebind { typedef cGZAllocator<U> other; };
+    cGZAllocator() {}
+    cGZAllocator(const cGZAllocator &) {}
+    template <class U> cGZAllocator(const cGZAllocator<U> &) {}
+    pointer address(reference x) const { return &x; }
+    const_pointer address(const_reference x) const { return &x; }
+    T *allocate(size_type n, const void * = 0) { return (T *)GetAllocator()->Allocate(n * sizeof(T)); }
+    void deallocate(T *p, size_type) { GetAllocator()->Deallocate(p); }
+    size_type max_size() const { return 0x0fffffff; }
+    void construct(T *p, const T &v) { new (p) T(v); }
+    void destroy(T *p) { p->~T(); }
+};
+template <class T, class U> inline bool operator==(const cGZAllocator<T> &, const cGZAllocator<U> &) { return true; }
+template <class T, class U> inline bool operator!=(const cGZAllocator<T> &, const cGZAllocator<U> &) { return false; }
+
+struct WlkOccBase;
+typedef std::list<WlkOccBase *, cGZAllocator<WlkOccBase *> > WlkList;
 struct WlkVec { float x, y, z; };
 struct WlkKey {
     short x, z;
@@ -22,8 +80,6 @@ struct WlkFilter : WlkFilterMid {
     virtual void AddRef();
     WlkVec pos;
 };
-inline void* operator new(unsigned, void* p) { return p; }
-struct WlkList { void** head; void Dtor(); };
 struct WlkOcc { V16 V16 V16 V4 V4 V1 V1 V1 virtual void GetCell(int* x, int* z); };
 struct WlkOccBase { virtual char QueryInterface(unsigned iid, void** out); };
 struct WlkOccMgr {
@@ -35,9 +91,6 @@ struct WlkOccMgr {
 };
 struct WlkSituation { V4 V4 virtual float R8(); virtual float R9(); V16 V4 V4 V4 V1 virtual int Kind39(); V1 V1 virtual int Min42(); virtual int Max43(); };
 struct WlkMover { V4 V1 V1 V1 virtual void GetPos(WlkVec* out); };
-struct WlkAlloc { V1 V1 V1 virtual void** Alloc(unsigned n); };
-struct WlkCom { V4 V1 virtual void Create(unsigned clsid, unsigned iid, WlkAlloc** out); };
-struct WlkSvcPtr { WlkAlloc* p; void Dtor(); };
 struct WlkRnd { int RangeUniform(int a, int b); unsigned Uniform(unsigned n); };
 struct WlkTable { void Insert(void* ret, WlkKey* key); };
 struct WlkMgr {
@@ -52,11 +105,9 @@ struct WlkMgr {
 extern WlkOccMgr* DAT_00b43d0c;
 extern WlkRef* DAT_00b43d54;
 extern float DAT_00b227e0;
-extern WlkAlloc* DAT_00b207e4;
 extern void* PTR_FUN_00a97d94;
 extern void* PTR_FUN_00a97d7c;
 extern "C" void* FUN_005e55e0(unsigned);
-extern "C" WlkCom* FUN_008793ec();
 __forceinline float WlkSq(float v) { return v * v; }
 #pragma code_seg(".text$00529680")
 void WlkMgr::Run()
@@ -68,15 +119,9 @@ void WlkMgr::Run()
     if (mgr)
         mgr->AddRef();
     int kind = m_9f4->Kind39();
-    WlkFilter* f;
-    WlkFilter* mem = (WlkFilter*)FUN_005e55e0(0x20);
-    if (mem)
-    {
-        f = new (mem) WlkFilter;
+    WlkFilter* f = new (FUN_005e55e0(0x20)) WlkFilter;
+    if (f)
         f->AddRef();
-    }
-    else
-        f = 0;
     f->mc = kind;
     f->m10 = rr;
     m_a4c->GetPos(&f->pos);
@@ -89,25 +134,9 @@ void WlkMgr::Run()
     mn.z -= r2;
     mx.x += r2;
     mx.z += r2;
-    WlkList list;
-    list.head = 0;
-    WlkAlloc* alloc = DAT_00b207e4;
-    if (!alloc)
     {
-        WlkSvcPtr sp;
-        sp.p = 0;
-        WlkCom* com = FUN_008793ec();
-        if (com)
-            com->Create(0x3ae4bea3, 0x3ae4beab, &sp.p);
-        DAT_00b207e4 = sp.p;
-        sp.Dtor();
-        alloc = DAT_00b207e4;
-    }
-    void** head = alloc->Alloc(0xc);
-    head[0] = head;
-    head[1] = head;
-    list.head = head;
-    if (mgr->Query(&list, &mn, &mx, f, -1) && *list.head != list.head)
+    WlkList list;
+    if (mgr->Query(&list, &mn, &mx, f, -1) && !list.empty())
     {
         ref = DAT_00b43d54;
         if (ref)
@@ -146,10 +175,11 @@ void WlkMgr::Run()
         if (ref)
             ref->Release();
     }
-    list.Dtor();
+    }
     ((WlkRef*)f)->Release();
     ((WlkRef*)mgr)->Release();
 }
 #pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00529680
+// cleaner: real std::list with the GZ allocator instead of a hand-built list head

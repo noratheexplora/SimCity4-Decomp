@@ -838,6 +838,7 @@
 "/alternatename:??1cAdTree@@QAE@XZ=??1?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:??1cAdTreeD5@@QAE@XZ=??1?$_Rb_tree@IU?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:??1cAllocPtr@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
+"/alternatename:??1cAllocatorRef_006EDB40@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1cAllocatorServiceHolder_004E9DA0@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1cBStrF101@@QAE@XZ=??1cRZString@@UAE@XZ"
 "/alternatename:??1cBase8D@@QAE@XZ=??1cRZRefCount@@UAE@XZ"
@@ -1063,4 +1064,3 @@
 "/alternatename:??1f151CC16_1@@QAE@XZ=??1cWinB152@@UAE@XZ"
 "/alternatename:??1f151CC20_0@@QAE@XZ=?Dtor9DC172@SvcBase@@QAEXXZ"
 "/alternatename:??1f151CC4_0@@QAE@XZ=?Dtor@d23Fnt@@QAEXXZ"
-"/alternatename:??1f151CC4_1@@QAE@XZ=?Dtor@cHW@@QAEXXZ"

@@ -1,3 +1,4 @@
+"/alternatename:?FUN_009134d6@Msg@@QAEPAU1@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:?FUN_009134d6@MsgRaw830_0081E0E0@@QAEPAUMsg830_0081E0E0@@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:?FUN_009134d6@MsgStd_004EF810@@QAEPAUMsg_004EF810@@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:?FUN_009134d6@Msg_006A1FD0@@QAEPAU1@XZ=??0cRZMessage2Standard@@QAE@XZ"
@@ -708,6 +709,7 @@
 "/alternatename:?Fill_007B3630@@YAPAUE_007B3D80@@PAU1@IPBU1@PB_N@Z=?Fn_007B3630@@YAPAUG249P_007B3630@@PAU1@IPBU1@@Z"
 "/alternatename:?Fill_00932700@G1713Poly_0082E430@@QAEXPBXH@Z=_sub_00932700"
 "/alternatename:?FilterUICommandMessage@@YA_NPAUUIMsg@@@Z=?F86_0043F530@@YA_NH@Z"
+"/alternatename:?FilterUICommandMessage@@YA_NPAUcIGZMessage2Standard@@@Z=?F86_0043F530@@YA_NH@Z"
 "/alternatename:?Filters_00493EF0@G200_00494800@@QAEXXZ=?CreateOccupantFilters@Maker@@QAEXXZ"
 "/alternatename:?Fin2@G203D_0046A1A0@@QAEXXZ=?Clear@G22Dm@@QAEXXZ"
 "/alternatename:?Fin@C328c@@QAEXXZ=?M@G194_005FB1D0@@QAE_NXZ"

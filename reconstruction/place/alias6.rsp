@@ -1,3 +1,4 @@
+"/alternatename:?AI_ControlReset_0053B4E0@cSC4Helicopter_0053B4E0@@QAEXM@Z=_sub_00534F70"
 "/alternatename:?AI_GotoDestination_00504590@cSC4Airplane_00504590@@QAE_NPAUVec3_00504590@@M@Z=_sub_00502BC0"
 "/alternatename:?AI_Land_00504590@cSC4Airplane_00504590@@QAE_NM@Z=_sub_00503030"
 "/alternatename:?AI_PursueGoal_0053C5E0@H53_0053C5E0@@QAEXM@Z=_sub_0053BBA0"
@@ -1008,4 +1009,3 @@
 "/alternatename:?AsIGZPersistDBRecord@f104FileRd@@UAEPAVcIGZPersistDBRecord@@XZ=?Adjusted@h13AdjustHolder@@QAEPAXXZ"
 "/alternatename:?AsIGZPersistDBSegment@cDirFiles@@UAEPAVcIGZPersistDBSegment@@XZ=?AsIGZPersistDBSegment@cGZDBSegmentPackedFile@@UAEPAVcIGZPersistDBSegment@@XZ"
 "/alternatename:?AsIGZSystemService@cGZApp@@UAEPAVcIGZSystemService@@XZ=?FUN_0044b490@@YIHH@Z"
-"/alternatename:?AsIGZWin@cGZWinB@@UAEPAVcIGZWin@@XZ=?AsIGZPersistDBSegment@cGZDBSegmentPackedFile@@UAEPAVcIGZPersistDBSegment@@XZ"

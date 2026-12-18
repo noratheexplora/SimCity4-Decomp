@@ -439,6 +439,7 @@
 "/alternatename:?GetUserData@cRZIStreamBase@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
 "/alternatename:?GetUserData@cRZOStream@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
 "/alternatename:?GetUserData@cRZOStreamBase@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
+"/alternatename:?GetUserDataPath_004DEDF0_004DEDF0@@YAXPAVcRZString@@@Z=?G24UserDataDirectory@@YAXH@Z"
 "/alternatename:?GetVM@F9A_007140E0@@QAEPAUF9VM_007140E0@@XZ=?FUN_00647570@@YIIH@Z"
 "/alternatename:?GetVM@P4a_004AF7C0@@QAEPAUO4a_004AF7C0@@XZ=?FUN_00647570@@YIIH@Z"
 "/alternatename:?GetV_5FFCC0@@YADPAUHold@@IPAUVec3@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
@@ -1009,4 +1010,3 @@
 "/alternatename:?Init5628f0_00532190@C53_00532190@@QAEXHUZ53_00532190@@@Z=_sub_005628F0"
 "/alternatename:?Init5@SLB_00771660@@QAEXHIHHH@Z=??0gm1277_SLB60b@@QAE@HHHHD@Z"
 "/alternatename:?Init5be8a0@Key876_005BFAC0@@QAEPAPAUFnd876_005BFAC0@@H@Z=?f_005BE8A0@C_005BE8A0@@QAEPAXI@Z"
-"/alternatename:?Init949_007B6B30@W7B_007B6B30@@QAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
