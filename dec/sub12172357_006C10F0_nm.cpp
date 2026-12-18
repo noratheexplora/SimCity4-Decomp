@@ -40,14 +40,16 @@ public:
     std::vector<tTypeCountMap> occupantCounts;
     void GetOccupancyByType(tPercentMap *out);
 };
+
 #pragma code_seg(".text$006C10F0")
 void Lot::GetOccupancyByType(tPercentMap *out)
 {
     unsigned i;
+    out->clear();
     int total = 0;
     std::vector<int> averages;
-    out->clear();
-    std::vector<tTypeCountMap> &types = DAT_00b43d68->GetLotConfiguration(GetLotConfigID(1))->occupantTypes;
+    int id = GetLotConfigID(1);
+    std::vector<tTypeCountMap> &types = DAT_00b43d68->GetLotConfiguration(id)->occupantTypes;
     for (i = 0; i < types.size(); i++) {
         averages.push_back(0);
         tTypeCountMap &counts = types[i];
@@ -64,10 +66,13 @@ void Lot::GetOccupancyByType(tPercentMap *out)
     }
     if (total > 0) {
         for (i = 0; i < types.size(); i++) {
-            for (tTypeCountMap::iterator it = types[i].begin(); it != types[i].end(); ++it) {
+            tTypeCountMap &m = types[i];
+            for (tTypeCountMap::iterator it = m.begin(); it != m.end(); ++it) {
                 unsigned long type = it->first;
                 unsigned short amount = it->second;
-                float share = ((float)occupantCounts[i][type] / (float)amount) * ((float)averages[i] / (float)total);
+                float fc = occupantCounts[i][type];
+                float fa = amount;
+                float share = (fc / fa) * ((float)averages[i] / (float)total);
                 if (out->find(type) != out->end())
                     (*out)[type].v += share;
                 else

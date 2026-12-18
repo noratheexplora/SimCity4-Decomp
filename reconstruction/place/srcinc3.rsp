@@ -701,6 +701,7 @@
 /INCLUDE:??_C@_0L@NAPHNFKB@?5Version?3?5?$AA@
 /INCLUDE:??_C@_0L@NEAPGCKH@Keep?9Alive?$AA@
 /INCLUDE:??_C@_0L@NECNLLEC@?$CFs_subject?$AA@
+/INCLUDE:??_C@_0L@NIKIBIBH@?$CFs_terrain?$AA@
 /INCLUDE:??_C@_0L@NKLAAHBJ@?5GZCLSID?3?5?$AA@
 /INCLUDE:??_C@_0L@NNLCNDBF@tipoffsets?$AA@
 /INCLUDE:??_C@_0L@NOHGAJKM@_?1children?$AA@
@@ -1930,4 +1931,3 @@
 /INCLUDE:?GetPosition@cGZDBReadRecordRAM@@W3AEIXZ
 /INCLUDE:?GetPosition@cGZDBWriteRecordPackedFile@@W3AEIXZ
 /INCLUDE:?GetPosition@cGZMemRecord79@@W3AEIXZ
-/INCLUDE:?GetPosition@f104FileRd@@W3AEIXZ

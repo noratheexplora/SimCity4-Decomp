@@ -1,3 +1,5 @@
+"/alternatename:?_M_insert_overflow@?$vector@US265G_007D1070@@V?$allocator@US265G_007D1070@@@_STL@@@_STL@@IAEXPAUS265G_007D1070@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UG315R@@V?$allocator@UG315R@@@_STL@@@_STL@@IAEXPAUG315R@@ABU3@ABU__false_type@2@I_N@Z"
+"/alternatename:?_M_insert_overflow@?$vector@US274_0058A020@@V?$allocator@US274_0058A020@@@_STL@@@_STL@@IAEXPAUS274_0058A020@@ABU3@ABU__false_type@2@I_N@Z=?Ovf@G176_V_00589260@@QAEXPAUG176_E_00589260@@ABU2@HI_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@US274_005AB970@@V?$allocator@US274_005AB970@@@_STL@@@_STL@@IAEXPAUS274_005AB970@@ABU3@ABU__false_type@2@I_N@Z=?Ovf@G176_V_0059EDC0@@QAEXPAUG176_E_0059EDC0@@ABU2@HI_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@US274_0064E200@@V?$allocator@US274_0064E200@@@_STL@@@_STL@@IAEXPAUS274_0064E200@@ABU3@ABU__false_type@2@I_N@Z=?Ovf@G176_V_0064E0E0@@QAEXPAUG176_E_0064E0E0@@ABU2@HI_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@US274_007D5D60@@V?$allocator@US274_007D5D60@@@_STL@@@_STL@@IAEXPAUS274_007D5D60@@ABU3@ABU__false_type@2@I_N@Z=?Ovf@G176_V_007D5AB0@@QAEXPAUG176_E_007D5AB0@@ABU2@HI_N@Z"
@@ -646,6 +648,3 @@
 "/alternatename:?assign@SStr_498@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?assign@StdS_004E7A90@@QAEXPAD00@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?assign@StdStr_005A08E0@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
-"/alternatename:?assign@StdStr_0080D0B0@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
-"/alternatename:?assign@StdStr_00815D30@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
-"/alternatename:?assign@Str2_005A20C0@@QAEXPAD0PAUTag2_005A20C0@@@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"

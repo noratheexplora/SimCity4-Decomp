@@ -1,4 +1,3 @@
-//@@block 00538860
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 extern "C" double sqrt(double);
@@ -14,7 +13,7 @@ struct Vec3 {
     float x, y, z;
     __forceinline Vec3() {}
     __forceinline Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    __forceinline float Length() const { float a = x, b = y, c = z; return (float)sqrt(a * a + b * b + c * c); }
+    __forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
     __forceinline void Scale(float inv) { x = inv * x; y = inv * y; z = inv * z; }
     __forceinline void Normalize()
     {
@@ -154,8 +153,8 @@ void cSC4Helicopter::YawPitchRollSlideReal(cPhysState* st, float dt)
         F536650(st, &v);
         float a = g_m16 * (P->f60 * (st->f10c * 0.0011111111f)) + 24.0f * (P->f60 * m_258->n.z) + v.x;
         float b = g_m14 * (P->f60 * (st->f104 * 0.0011111111f)) + 24.0f * (P->f60 * m_258->n.x) + v.z;
-        float A = a + b * 0.25f;
         float B = b + a * 0.25f;
+        float A = a + b * 0.25f;
         if (A != 0.0f)
         {
             float r = F533d50(A, st->fdc, st->fe4, dt, P->f70 * 0.025f);
@@ -211,5 +210,5 @@ void cSC4Helicopter::YawPitchRollSlideReal(cPhysState* st, float dt)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00538860

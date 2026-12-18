@@ -74,7 +74,7 @@ struct g5OrdL { int h; void Clear(); };
 struct g5Iter { char st; char pad[0x27]; void Next(int*, int*); void Reset(int, int); };
 struct g5Limit { int a; int b; g5Limit(int x, char y) { a = x; b = y; } };
 struct g5Timer {
-    int a; int b; int count; W_prmw<int> inc; char expired; char pad[3];
+    int a; int b; int count; W_prmw<int> inc; char expired; char pad[3]; const g5Limit* limit;
     void Init(int*, const g5Limit*);
     char Expired();
     int Dtor();
@@ -82,7 +82,7 @@ struct g5Timer {
         count += inc;
         if (!(count & 0x3ff) && Expired()) expired = 1;
         return expired;
-    } int _pad_prm[4]; };
+    } };
 __forceinline int g5Fast(float x) {
     float t = x + 12582912.0f;
     return *(int*)&t + (int)0xB4C00000;
@@ -170,10 +170,10 @@ struct g5Sim {
             m3c4->vt4();
         }
     }
-    long Daily(int* param);
+    char Daily(int* param);
 };
 #pragma code_seg(".text$006FF520")
-long g5Sim::Daily(int* param)
+char g5Sim::Daily(int* param)
 {
     char ret = 1;
     g5Timer t;
@@ -436,15 +436,12 @@ long g5Sim::Daily(int* param)
                     g5Occ* occ = (g5Occ*)it->val;
                     if (flag || (FUN_005fd390(occ->vt18(), 0x6c05fc4d, &flag), flag))
                     {
-                        int x18 = 0;
-                        int x14 = 0;
-                        int x14_s1;
-                        int x18_s2;
-                        vt50(occ, &x18_s2, &x14_s1, 1);
-                        int x14_s1_s1;
-                        if (vtE8(occ, &x18_s2))
+                        int a = 0;
+                        int b = 0;
+                        vt50(occ, &a, &b, 1);
+                        if (vtE8(occ, &a))
                         {
-                            vt4c(occ, &x18_s2, &x14_s1_s1, 1);
+                            vt4c(occ, &a, &b, 1);
                         }
                     }
                     F6fd970(occ, m58[i], m2fc[i], m70, m7c, 200.0f, 1, &m314);
@@ -475,15 +472,12 @@ long g5Sim::Daily(int* param)
                     g5Occ* occ = (g5Occ*)it->val;
                     if (flag || (FUN_005fd390(occ->vt18(), 0x6c05fc4d, &flag), flag))
                     {
-                        int x18 = 0;
-                        int x14;
-                        x14 = 0;
-                        int* a_13 = &x14;
-                        int x18_s1;
-                        vt50(occ, &x18_s1, a_13, 0);
-                        if (vtE8(occ, &x18_s1))
+                        int a = 0;
+                        int b = 0;
+                        vt50(occ, &a, &b, 0);
+                        if (vtE8(occ, &a))
                         {
-                            vt4c(occ, &x18_s1, &x14, 0);
+                            vt4c(occ, &a, &b, 0);
                         }
                     }
                     F6fd970(occ, m64[i], m308[i], m74, m88, 200.0, 0, &m318);
@@ -521,4 +515,7 @@ long g5Sim::Daily(int* param)
 }
 #pragma code_seg()
 // submitted: wave25-b; model claude-opus-5-5
+// improves: 006FF520
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: cases 6/8 passed uninitialised/different locals to vt50/vt4c (original: int a=0,b=0; vt50(occ,&a,&b,k); if(vtE8(occ,&a)) vt4c(occ,&a,&b,k)); return type is char (mov al), not long; timer is 0x18 bytes (limit ptr at +0x14), not 0x24
 // improves: 006FF520
