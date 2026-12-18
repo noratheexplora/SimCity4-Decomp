@@ -45067,6 +45067,7 @@ $L532
 ?_M_push_back_aux_v@?$deque@UGeneralMessageTargetInfo@cGZMessageServer@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@_STL@@IAEXABUGeneralMessageTargetInfo@cGZMessageServer@@@Z
 ?_M_push_back_aux_v@?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@IAEXABUSwitchSeg_00434E30@@@Z
 ?_M_push_back_aux_v@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@IAEXABUT20_A6CD60@@@Z
+?_M_push_back_aux_v@?$deque@UV3DD_007DDB30@@V?$allocator@UV3DD_007DDB30@@@_STL@@@_STL@@IAEXABUV3DD_007DDB30@@@Z
 ?_M_push_back_aux_v@?$deque@UcGZPersistResourceKey@@U?$f155PA@UcGZPersistResourceKey@@@@@_STL@@IAEXABUcGZPersistResourceKey@@@Z
 ?_M_push_back_aux_v@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@IAEXABUcGZPersistResourceKey@@@Z
 ?_M_push_back_aux_v@?$deque@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@IAEXABUcResInfo139@@@Z
@@ -59860,6 +59861,7 @@ __real@3ea0d97c
 __real@3eaaaaab
 __real@3eb0c6f7a0b5ed8d
 __real@3ecccccd
+__real@3ee4f8b588e368f1
 __real@3eff7cee
 __real@3f000000
 __real@3f00002000400080

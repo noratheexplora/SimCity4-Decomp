@@ -1,5 +1,3 @@
-// NM 00470CA0: double angle params give the fst/fstp double stores; matrix product order + this-in-eax still differ. diff 144 -> 96 lines
-//@@block 00470CA0
 #include <math.h>
 #pragma intrinsic(sin, cos)
 #define VP_(a,b) a##b
@@ -13,30 +11,31 @@ struct Xf {
     unsigned char f0, f1;
     XB b;
 };
+struct E1Sink { V4 V1 V1 V1 virtual void SetTransform(Xf *x); };
+struct E1Obj { int p0; unsigned int n; Vc3 pos; char p14[0x4c - 0x14]; E1Sink *sink; void Update(); };
 __forceinline void SetEuler(Xf& x, double rx, double ry, double rz)
 {
     float cx = (float)cos(rx);
+    float cz = (float)cos(rz);
     float sx = (float)sin(rx);
+    float sz = (float)sin(rz);
     float cy = (float)cos(ry);
     float sy = (float)sin(ry);
-    float cz = (float)cos(rz);
-    float sz = (float)sin(rz);
-    float sysx = sy * sx;
+    double c = cz, s = sz;
     float sycx = sy * cx;
-    x.b.m.r0.x = cz * cy;
-    x.b.m.r0.y = -(sz * cy);
+    float sysx = sy * sx;
+    x.b.m.r0.x = (float)c * cy;
+    x.b.m.r0.y = -((float)s * cy);
     x.b.m.r0.z = sy;
-    x.b.m.r1.x = sz * cx + sysx * cz;
-    x.b.m.r1.y = cz * cx - sysx * sz;
+    x.b.m.r1.x = (float)(s * cx + sysx * c);
+    x.b.m.r1.y = (float)(c * cx - sysx * s);
     x.b.m.r1.z = -(cy * sx);
-    x.b.m.r2.x = sz * sx - sycx * cz;
-    x.b.m.r2.y = cz * sx + sycx * sz;
+    x.b.m.r2.x = (float)(s * sx - sycx * c);
+    x.b.m.r2.y = (float)(c * sx + sycx * s);
     x.b.m.r2.z = cy * cx;
     x.f1 |= 4;
     x.f0++;
 }
-struct E1Sink { V4 V1 V1 V1 virtual void SetTransform(Xf *x); };
-struct E1Obj { int p0; unsigned int n; Vc3 pos; char p14[0x4c - 0x14]; E1Sink *sink; void Update(); };
 #pragma code_seg(".text$00470CA0")
 void E1Obj::Update()
 {
@@ -51,10 +50,10 @@ void E1Obj::Update()
         xf.b.t.z = pos.z;
         xf.f1 |= 1;
         xf.f0++;
-        sink->SetTransform(&xf);
+        E1Sink *s = sink;
+        s->SetTransform(&xf);
     }
 }
-
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
+// submitted: ploppable-llama; model claude-fable-5-2
 // improves: 00470CA0

@@ -72,18 +72,20 @@ bool cMadStream810::ReadAudioHeader()
         m1e8 = 0;
         unsigned char* p = header.begin() + 4;
         while (p != header.end()) {
-            switch (*p++) {
+            unsigned int tag = *p++;
+            unsigned char* cur = p;
+            switch (tag) {
             case 0x82:
-                mChannels = ReadHeaderValue(&p);
+                mChannels = ReadHeaderValue(&cur);
                 break;
             case 0x84:
-                mSampleRate = ReadHeaderValue(&p);
+                mSampleRate = ReadHeaderValue(&cur);
                 break;
             case 0x85:
-                mAudioFrames = ReadHeaderValue(&p);
+                mAudioFrames = ReadHeaderValue(&cur);
                 break;
             case 0xa0:
-                if (ReadHeaderValue(&p) != 10)
+                if (ReadHeaderValue(&cur) != 10)
                     ok = false;
                 break;
             case 0xfc:
@@ -93,8 +95,9 @@ bool cMadStream810::ReadAudioHeader()
                 goto done;
             default:
                 p += *p + 1;
-                break;
+                continue;
             }
+            p = cur;
         }
 done:
         mBlockAlign = (unsigned short)(mChannels * mBitsPerSample / 8);
@@ -107,5 +110,7 @@ done:
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
+
+
+// submitted: ploppable-llama; model claude-fable-5-2
 // improves: 00810C00

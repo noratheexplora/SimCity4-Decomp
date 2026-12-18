@@ -36223,3 +36223,5 @@
 006B1790 E2 text  # ?KillFloraOccupant@cSC4FloraSimulator_006B1790_006B1790@@QAE_NPAVcISC4Occupant_006B1790_006B1790@@@Z  src/game/cSC4FloraSimulator/SUB12180747_006B1790_MU.cpp
 004B1B60 A0 text  # ?GetTrainJunctionKeys@cSC4TrafficNetworkMap_004B1B60_004B1B60@@QBEHPAUcISC4NetworkOccupant_004B1B60@@EAAV?$vector@KV?$allocator@K@_STL@@@_STL@@AAG@Z  src/game/std/SUB12181146_004B1B60_MU.cpp
 004B3620 B4 text  # ?Remove@C_4B3_004B3620@@QAEXPAUR_4B3_004B3620@@@Z  src/game/_unsorted/SUB12181146_004B3620_MU.cpp
+007DDB30 A4 text  # ?AddPathVertex@cSC4PathViewDD_007DDB30@@QAEXABUV3DD_007DDB30@@@Z  src/game/cSC4PathView/SUB12181234_007DDB30_MU.cpp
+00A95620 8 rdata  # __real@3ee4f8b588e368f1  src/game/cSC4PathView/SUB12181234_007DDB30_MU.cpp
