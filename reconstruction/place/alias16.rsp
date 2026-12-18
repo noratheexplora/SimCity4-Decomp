@@ -1,3 +1,5 @@
+"/alternatename:?FUN_00913c72@@YAIZZ=?RZGetService22C2EB1F@@YAPAVcIGZService22C2EB1F@@XZ"
+"/alternatename:?FUN_00913c72@@YAPAUG178_U_00682140@@XZ=?RZGetService22C2EB1F@@YAPAVcIGZService22C2EB1F@@XZ"
 "/alternatename:?FUN_00913c72@@YAPAUG178_U_006856C0@@XZ=?RZGetService22C2EB1F@@YAPAVcIGZService22C2EB1F@@XZ"
 "/alternatename:?FUN_00913c72@@YAPAUG184P_00762710@@XZ=?RZGetService22C2EB1F@@YAPAVcIGZService22C2EB1F@@XZ"
 "/alternatename:?FUN_00913c72@@YAPAUG193G_0066DD00@@XZ=?RZGetService22C2EB1F@@YAPAVcIGZService22C2EB1F@@XZ"
@@ -850,5 +852,3 @@
 "/alternatename:?FindSwitch_7CD0_00597CD0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@UArg_7CD0_00597CD0@@V?$allocator@UArg_7CD0_00597CD0@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
 "/alternatename:?FindSwitch_8840_00598840_00598840@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@UArg_8840_00598840_00598840@@V?$allocator@UArg_8840_00598840_00598840@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
 "/alternatename:?FindWChar_009E6230@@YAPAGPAG0ABGABURandomTag_009E6230@@@Z=??$__find@PAGG@_STL@@YAPAGPAG0ABGABUrandom_access_iterator_tag@0@@Z"
-"/alternatename:?Find_00419640@Tb_004198B0@@QAEPAUSP_004198B0@@PAI@Z=??A?$map@JU?$cRZAutoRefCount_00419640@VcISC4Advisor_00419640@@@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJU?$cRZAutoRefCount_00419640@VcISC4Advisor_00419640@@@@@_STL@@@3@@_STL@@QAEAAU?$cRZAutoRefCount_00419640@VcISC4Advisor_00419640@@@@ABJ@Z"
-"/alternatename:?Find_00448130@G120T_00448170_00448170@@QAEXPAUG120I_00448170_00448170@@PBI@Z=?find@G116_Tbl_00448130@@QAE?AUG116_It_00448130@@ABQAX@Z"
