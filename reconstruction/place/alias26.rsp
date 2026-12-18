@@ -1,3 +1,5 @@
+"/alternatename:?Set@S_0056F7C0@@QAEXPAX@Z=?AddAutomaton@cSC4AutomataManager_50F790_0050F790@@QAE_NPAUcISC4Automaton_0050F790@@@Z"
+"/alternatename:?Set@Sp79_005093A0@@QAE_NPAX@Z=_sub_008038D0"
 "/alternatename:?Set@Sub4_004EABF0@@QAEX_N@Z=?FUN_0049d1c0@RI_0049D1C0@@QAEXD@Z"
 "/alternatename:?Set@Tgt2400_005A2400@@QAEXPAURec2400_005A2400@@@Z=?f_005A21C0@V_005A21C0@@QAEXPBUS_005A21C0@@@Z"
 "/alternatename:?Set@Var873@@QAEXH@Z=?SetValUint32@cRZVariant@@UAEXI@Z"
@@ -1062,5 +1064,3 @@
 "/alternatename:?Slot33@cGZWinListBox@@UAE_NXZ=?GetTitleText@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ"
 "/alternatename:?Slot33@cSndTrack@@UAEII@Z=?Release@cGZApp@@UAEIXZ"
 "/alternatename:?Slot34@cGZWinListBox@@UAE_NXZ=?Slot34@cGZWinListBox@@UAEHHH_N@Z"
-"/alternatename:?Slot37@cGZWinPie@@UAEXXZ=?SetString1C@cGZWinPie@@UAEXABVcRZString@@_N@Z"
-"/alternatename:?Slot3@cABA06EF4Impl@@UAEXXZ=?Slot3@cABA06EF4Impl_00943809@@UAE_NIPAPBDII@Z"

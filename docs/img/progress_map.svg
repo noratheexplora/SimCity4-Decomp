@@ -17,7 +17,7 @@
 <text x='691' y='23' fill='#8b949e'>Set aside</text>
 <rect x='778' y='12' width='12' height='12' rx='3' fill='#8b949e40'/>
 <text x='796' y='23' fill='#8b949e'>Padding, data, no function</text>
-<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 57.28% integrated</text>
+<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 57.29% integrated</text>
 <text x='86' y='109' fill='#8b949e' font-size='10' text-anchor='end'>0x407000</text>
 <rect x='92' y='99' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='137' fill='#8b949e' font-size='10' text-anchor='end'>0x437000</text>
@@ -532,15 +532,12 @@
 <rect x='623.17' y='183' width='5.75' height='13' fill='#8b7cf0'/>
 <rect x='628.98' y='183' width='0.62' height='13' fill='#2f9e44'/>
 <rect x='629.62' y='183' width='10.97' height='13' fill='#8b7cf0'/>
-<rect x='640.66' y='183' width='2.24' height='13' fill='#2f9e44'/>
-<rect x='642.91' y='183' width='0.81' height='13' fill='#e8963a'/>
+<rect x='640.66' y='183' width='3.06' height='13' fill='#2f9e44'/>
 <rect x='643.72' y='183' width='1.12' height='13' fill='#3b8eea'/>
 <rect x='644.85' y='183' width='8.09' height='13' fill='#8b7cf0'/>
 <rect x='652.98' y='183' width='7.10' height='13' fill='#2f9e44'/>
 <rect x='660.15' y='183' width='1.70' height='13' fill='#3b8eea'/>
-<rect x='661.93' y='183' width='15.40' height='13' fill='#2f9e44'/>
-<rect x='677.40' y='183' width='0.91' height='13' fill='#8b7cf0'/>
-<rect x='678.36' y='183' width='13.17' height='13' fill='#2f9e44'/>
+<rect x='661.93' y='183' width='29.60' height='13' fill='#2f9e44'/>
 <rect x='691.58' y='183' width='2.18' height='13' fill='#8b7cf0'/>
 <rect x='693.83' y='183' width='0.15' height='13' fill='#2f9e44'/>
 <rect x='693.99' y='183' width='4.64' height='13' fill='#3b8eea'/>

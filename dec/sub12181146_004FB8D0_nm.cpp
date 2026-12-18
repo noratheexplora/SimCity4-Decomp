@@ -8,7 +8,27 @@ struct Auto_4FB { V1(0) V1(1) virtual void Release(); V1(3) V1(4) V1(5) V1(6) V1
 struct Key_4FB { P_4FB pos; bool flag; Key_4FB(const float &a) : pos(a, a, a) {} };
 struct Ent_4FB { int a, b; };
 struct Pred_4FB { const Key_4FB *k; const bool *b; Pred_4FB(const Key_4FB &a, const bool &c) : k(&a), b(&c) {} bool operator()(const Ent_4FB &) const; };
-typedef std::list<Ent_4FB> L_4FB;
+void RZSTLFree(void *p);
+template <class T> class RZAlloc_4FB {
+public:
+    typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
+    typedef T &reference; typedef const T &const_reference;
+    typedef size_t size_type; typedef ptrdiff_t difference_type;
+    template <class U> struct rebind { typedef RZAlloc_4FB<U> other; };
+    RZAlloc_4FB() {}
+    RZAlloc_4FB(const RZAlloc_4FB &) {}
+    template <class U> RZAlloc_4FB(const RZAlloc_4FB<U> &) {}
+    pointer address(reference x) const { return &x; }
+    const_pointer address(const_reference x) const { return &x; }
+    T *allocate(size_type n, const void *hint = 0);
+    void deallocate(T *p, size_type) { RZSTLFree(p); }
+    size_type max_size() const { return 0x0fffffff; }
+    void construct(T *p, const T &v) { new (p) T(v); }
+    void destroy(T *p) { p->~T(); }
+};
+template <class T, class U> inline bool operator==(const RZAlloc_4FB<T> &, const RZAlloc_4FB<U> &) { return true; }
+template <class T, class U> inline bool operator!=(const RZAlloc_4FB<T> &, const RZAlloc_4FB<U> &) { return false; }
+typedef std::list<Ent_4FB, RZAlloc_4FB<Ent_4FB> > L_4FB;
 L_4FB::iterator __cdecl FindIf_4FB(L_4FB::iterator, L_4FB::iterator, Pred_4FB);
 bool __cdecl GetBool_4FB(Props_4FB *, unsigned, bool *);
 extern float gRad_4FB;
@@ -37,12 +57,12 @@ void Mgr_4FB::DoMessage(Msg_4FB *msg)
         Key_4FB k(gRad_4FB);
         msg->GetPos(&k.pos);
         k.flag = b;
-        L_4FB::iterator r = FindIf_4FB(list.begin(), list.end(), Pred_4FB(k, b));
-        if (r != list.end())
+        L_4FB::iterator e = list.end();
+        L_4FB::iterator r = FindIf_4FB(list.begin(), e, Pred_4FB(k, b));
+        if (r != e)
             list.erase(r);
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
-// fixes-bug: recorded draft passes and tests an uninitialised bool (b_s1) for GetBool instead of the initialised b
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 004FB8D0

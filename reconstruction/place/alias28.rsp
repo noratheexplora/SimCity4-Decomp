@@ -1,3 +1,5 @@
+"/alternatename:?UpdateCameraPositionParams_007CDC50@Cam_007CDC50@@QAEXXZ=_sub_007CC290"
+"/alternatename:?UpdateCameraZoomAndRotationParams_007CDC50@Cam_007CDC50@@QAEXXZ=_sub_007CBE40"
 "/alternatename:?UpdateCapacity_006B91D0@LD873_006B91D0@@QAEXXZ=?UpdateCapacityValues@cSC4LandfillDeveloper@@QAEXXZ"
 "/alternatename:?UpdateCapacity_006a2c80@Sim844_006A9470@@QAEXPAXHE@Z=?F@T_6A2C_006A2C80@@QAEXHHD@Z"
 "/alternatename:?UpdateCityName@GM23W@@QAEXXZ=?F@T_007EAB60@@QAEXXZ"
@@ -514,4 +516,3 @@
 "/alternatename:?_M_erase@?$_Rb_tree@UK6A@@U1@U?$_Identity@UK6A@@@_STL@@UL6A@@V?$allocator@UK6A@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UK6A@@@2@@Z=?Erase_006A25C0@RbTree_006A25C0_007E6030@@QAEXPAURbNode_006A25C0_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@URefF83@@U1@U?$_Identity@URefF83@@@_STL@@U?$less@URefF83@@@3@V?$allocator@URefF83@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@URefF83@@@2@@Z=?_M_erase@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@U?$LS@$00@@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@US24@@U1@U?$_Identity@US24@@@_STL@@U?$less@US24@@@3@V?$allocator@US24@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@US24@@@2@@Z=?_M_erase@?$_Rb_tree@EU?$pair@$$CBEVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBEVcRZString@@@_STL@@@2@U?$less@E@2@V?$allocator@U?$pair@$$CBEVcRZString@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBEVcRZString@@@_STL@@@2@@Z"
-"/alternatename:?_M_erase@?$_Rb_tree@US24x@@U1@U?$_Identity@US24x@@@_STL@@U?$less@US24x@@@3@V?$allocator@US24x@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@US24x@@@2@@Z=?_M_erase@?$_Rb_tree@IU?$pair@$$CBIVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIVcRZString@@@_STL@@@2@@Z"
