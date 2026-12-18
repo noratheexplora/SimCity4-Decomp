@@ -135,7 +135,7 @@ struct cRZRect
 
 	int32_t Width() const { return right - left; }
 	int32_t Height() const { return bottom - top; }
-	bool IsEmpty() const;   // 0x007C1870
+	bool IsEmpty_009C8BD1() const;   // 0x007C1870
 	void Offset(int32_t dx, int32_t dy)
 	{
 		left += dx;
@@ -457,7 +457,7 @@ public:
 	virtual bool DoMessage(cGZMessage &msg) = 0;
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;
-	virtual cIGZWinNotify *Slot006() = 0;
+	virtual cIGZWinNotify *Slot006_009C8BD1() = 0;
 	virtual bool SetWindowManager(cIGZWinMgr *winMgr) = 0;
 	virtual void Slot008() = 0;
 	virtual bool SetKeyboard(cIGZKeyboard *keyboard) = 0;
@@ -505,7 +505,7 @@ public:
 	virtual void SetW(int32_t width) = 0;
 	virtual void SetH(int32_t height) = 0;
 	virtual void SetSize(int32_t width, int32_t height) = 0;
-	virtual void Slot054() = 0;
+	virtual void Slot054_009C8BD1() = 0;
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom) = 0;
 	virtual void GZWinMoveTo(int32_t x, int32_t y) = 0;
 	virtual void GZWinOffset(int32_t dx, int32_t dy) = 0;
@@ -620,7 +620,7 @@ public:
 	virtual bool DoMessage(cGZMessage &msg);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual cIGZWinNotify *Slot006();
+	virtual cIGZWinNotify *Slot006_009C8BD1();
 	virtual bool SetWindowManager(cIGZWinMgr *winMgr);
 	virtual void Slot008();
 	virtual bool SetKeyboard(cIGZKeyboard *keyboard);
@@ -668,7 +668,7 @@ public:
 	virtual void SetW(int32_t width);
 	virtual void SetH(int32_t height);
 	virtual void SetSize(int32_t width, int32_t height);
-	virtual void Slot054();
+	virtual void Slot054_009C8BD1();
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
 	virtual void GZWinMoveTo(int32_t x, int32_t y);
 	virtual void GZWinOffset(int32_t dx, int32_t dy);
@@ -1195,11 +1195,12 @@ bool cGZWinListBox::GZOnKeyDown(uint32_t key, uint32_t modifiers)
     switch (key)
     {
     case 13:
-        SelectItem(sel, true);
-        if (flag10F) Ext15(unkF8);
-        else return Ext14();
+        SelectItem(unkF8, true);
+        if (flag10F) { Ext15(unkF8); return true; }
+        return Ext14();
+    case 33: PageUp();
+        if (unkF8 != sel) SelectItem(unkF8, true);
         break;
-    case 33: PageUp(); goto changed;
     case 34: PageDown(); goto changed;
     case 38: SelectPrev(); goto changed;
     case 40: SelectNext();
@@ -1217,6 +1218,4 @@ bool cGZWinListBox::GZOnKeyDown(uint32_t key, uint32_t modifiers)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft maps VK_UP (38) to SelectNext and leaves SelectPrev (slot +0x50) as dead code after a break; 38 now calls SelectPrev, 40 SelectNext
-// improves: 009C8BD1
+// submitted: ploppable-llama; model claude-opus-5-5

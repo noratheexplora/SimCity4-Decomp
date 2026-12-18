@@ -1033,6 +1033,7 @@
 "/alternatename:??0cSndLockHolder_00874DB8@@QAE@AAVcRZCriticalSection@@@Z=??0cSndLockHolder@@QAE@AAVcRZCriticalSection@@@Z"
 "/alternatename:??0cSndObj@@QAE@IIIII@Z=??0cSndMessage129@@QAE@PAXIIII@Z"
 "/alternatename:??0cSndObj@@QAE@XZ=??0cSndMessage129@@QAE@XZ"
+"/alternatename:??0cSndResMgrPtr_00877AD4@@QAE@XZ=?d26H_004496C0@@YIPAUd26G@@PAU1@@Z"
 "/alternatename:??0cSndSvcPtr91_00878D11@@QAE@XZ=?d26H_00449560_007CE170@@YIPAUd26G_007CE170_00411840@@PAU1@@Z"
 "/alternatename:??0cSndSvcPtr@@QAE@XZ=?d26H_00449560_007CE170@@YIPAUd26G_007CE170_00411840@@PAU1@@Z"
 "/alternatename:??0cSpanList@@QAE@XZ=??0cGZPersistResourceKey@@QAE@XZ"
@@ -1211,4 +1212,3 @@
 "/alternatename:??0gm1290_Unk_442@@QAE@XZ=??0cRZUnknown@@QAE@XZ"
 "/alternatename:??0gm1303_T_4E0EE0_004E0EE0@@QAE@H@Z=??0cSpinTimer@@QAE@H@Z"
 "/alternatename:??0gm1303_W_4E0EE0_004E0EE0@@QAE@XZ=??0cGZWin@@QAE@XZ"
-"/alternatename:??0gm1308_E694@@QAE@ABU0@@Z=?Copy_00692E20@G291O_00692E20@@QAEPAU1@PAU1@@Z"

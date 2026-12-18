@@ -3788,6 +3788,7 @@ $L532
 ??0cSndLockHolder_00874DB8@@QAE@AAVcRZCriticalSection@@@Z
 ??0cSndObj@@QAE@IIIII@Z
 ??0cSndObj@@QAE@XZ
+??0cSndResMgrPtr_00877AD4@@QAE@XZ
 ??0cSndStringValue@@QAE@ABVcIGZString@@@Z
 ??0cSndSvcPtr91_00878D11@@QAE@XZ
 ??0cSndSvcPtr@@QAE@XZ
@@ -5164,6 +5165,7 @@ $L532
 ??1cSegElem@@QAE@XZ
 ??1cService23CECBA0Ptr@@QAE@XZ
 ??1cSkinCell_00946039@@QAE@XZ
+??1cSndResMgrPtr_00877AD4@@QAE@XZ
 ??1cSndStringValue@@UAE@XZ
 ??1cSndSvcPtr91_00878D11@@QAE@XZ
 ??1cSndSvcPtr@@QAE@XZ
@@ -9130,6 +9132,7 @@ $L532
 ??_C@_03OFAPEBGM@?$CFs?6?$AA@
 ??_C@_03OFPLEBM@deg?$AA@
 ??_C@_03OKNNHOME@mai?$AA@
+??_C@_03OMLJOFL@?0?$CFs?$AA@
 ??_C@_03ONILCKOB@_yn?$AA@
 ??_C@_03PCBNCGFH@pos?$AA@
 ??_C@_03PDAGKDH@Mon?$AA@
@@ -11149,6 +11152,7 @@ $L532
 ??_C@_0BG@MOFEOLNO@No?5such?5texture?3?5?8?$CFs?8?$AA@
 ??_C@_0BG@NGKGADBA@l_street_congestion_h?$AA@
 ??_C@_0BG@NJKDCIDH@glMultiTexCoord3dvARB?$AA@
+??_C@_0BG@NOKDNJEA@sounddata?2testout?4txt?$AA@
 ??_C@_0BG@OADABNJB@l_bridge_congestion_h?$AA@
 ??_C@_0BG@OCPALDLD@?$DMFONT?5COLOR?$DN?$CC?$CD8e9499?$CC?$AA@
 ??_C@_0BG@ODLOKFOC@mission_failure_money?$AA@
@@ -26160,6 +26164,7 @@ $L532
 ?FUN_005f9bf0_004A67B0@@YAXPAXPAURStr_004A67B0@@@Z
 ?FUN_005f9bf0_007B7F90@@YAXPAURZS_007B7F90@@0@Z
 ?FUN_005f9f10@@YAHPAXHHPAUVec49@@HH@Z
+?FUN_005fa340_005FA520@@YAXI@Z
 ?FUN_005fab10@@YADHPAUStr_005FAE50@@@Z
 ?FUN_005fafc0@@YIXPAI@Z
 ?FUN_005fafd0@@YAKZZ
@@ -29152,6 +29157,7 @@ $L532
 ?First@Zone_006BB1D0@@QAEDPAH@Z
 ?FirstDayOfMonth@cGZDate@@UBEII@Z
 ?FirstDayOfMonth@cGZDate@@UBEIXZ
+?FirstReady_00877AD4@cSndBuffer_00877AD4@@QAEPAUIDirectSoundBuffer_00877AD4@@XZ
 ?Fix9089B0@@YAXPAXE@Z
 ?Fix@Ss79_00687A70@@QAEXXZ
 ?Fix_00679120@G232B_00679450_00679450@@QAEXPAUG232V_00679450_00679450@@@Z
@@ -37015,6 +37021,7 @@ $L532
 ?PushBackT@cEntryListT@@QAEXABUcTabEntryP@@@Z
 ?PushEvent@cSC4Advisor@@UAE_NHPAVcIGZUnknown@@@Z
 ?PushFrontAux_004339e0@G127_Dq_00434BA0@@QAEXABUG127_El_00434BA0@@@Z
+?PushFrontT@cPtrListT_009D74F5@@QAEXABQAUcChildQ_009D74F5@@@Z
 ?PushGlobalKey@LuaB@@QAEXPAX@Z
 ?PushHeap521@@YAXPAUT521@@HHU1@UCmp521@@@Z
 ?PushIndexed@LuaB@@QAEXH@Z
@@ -37089,6 +37096,7 @@ $L532
 ?QI@G95B_007BE180@@QAE_NIPAPAX@Z
 ?QI@G96B_005E89C0@@QAE_NIPAPAX@Z
 ?QI@SB@@QAE_NIPAPAX@Z
+?QI@cGZWinBase_797_00797BC0@@QAE_NIPAPAX@Z
 ?QI@cIn46FE30@@QAE_NIPAPAX@Z
 ?QI@cSndObjQ78@@QAE_NIPAPAX@Z
 ?QI@cSysSvc78@@QAE_NIPAPAX@Z
@@ -37823,6 +37831,7 @@ $L532
 ?RZIntPowDouble@@YANHH@Z
 ?RZIsDebuggerPresent@@YA_NXZ
 ?RZIsDebuggerPresent_0044ACD0@@YA_NXZ
+?RZIsDebuggerPresent_005FA520@@YA_NXZ
 ?RZIsFullPath@@YA_NPBD@Z
 ?RZIsFullPathString@@YA_NPBVcRZString@@@Z
 ?RZIsKeyDownNow@@YA_NI@Z
@@ -39296,6 +39305,7 @@ $L532
 ?RemoveRow@cF121Map@@QAEXHH@Z
 ?RemoveString@cGZWinCombo@@UAE_NH@Z
 ?RemoveSystemService@cGZFramework@@UAE_NPAVcIGZSystemService@@@Z
+?RemoveT@cPtrListT_009D74F5@@QAEXABQAUcChildQ_009D74F5@@@Z
 ?RemoveValue@cRegListQ@@UAE_NI@Z
 ?RemoveVec_00635CB0@@YAXPAV?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@PAV?$vector@IV?$allocator@I@_STL@@@2@@Z
 ?Remove_0056CFE0@cIAutomataTable_0056D0E0@@QAEXPAUcIGZUnknown@@PAUcWatercraft_0056D0E0@@@Z
@@ -42820,6 +42830,7 @@ $L532
 ?UpdateState_0056E340@Ctl56_0056E340@@QAEXXZ
 ?UpdateState_00876A7B@SV3b_00876A7B@@QAEXXZ
 ?UpdateState_00876B22@SV3b_00876B22@@QAEXXZ
+?UpdateState_00877AD4@cSndBuffer_00877AD4@@QAEXXZ
 ?UpdateStrategies@Sim_007241B0@@QAEXXZ
 ?UpdateStrikingState_006AE0C0@Fire_006AE0C0_006AE0C0@@QAE_NPAUOcc_006AE0C0_006AE0C0@@@Z
 ?UpdateSurrounding@Zone873_006B91D0@@QAEXPAH@Z
@@ -59295,6 +59306,7 @@ __imp__glGetFloatv@8
 __imp__glGetIntegerv@8
 __imp__glGetIntegerv_0087DAB0@8
 __imp__glGetString@4
+__imp__glGetTexLevelParameteriv@16
 __imp__glIsEnabled@4
 __imp__glIsTexture@4
 __imp__glLightModelfv@8
@@ -59320,6 +59332,7 @@ __imp__glTexGenfv@12
 __imp__glTexGeni@12
 __imp__glTexImage2D@36
 __imp__glTexParameteri@12
+__imp__glTexSubImage2D@36
 __imp__glVertexPointer@16
 __imp__glViewport@16
 __imp__inet_addr_00823F00@4

@@ -87,6 +87,7 @@
 "/alternatename:?FUN_005f9bf0_004A67B0@@YAXPAXPAURStr_004A67B0@@@Z=?FUN_005f9bf0@@YAXPAUIStr@@0@Z"
 "/alternatename:?FUN_005f9bf0_007B7F90@@YAXPAURZS_007B7F90@@0@Z=?FUN_005f9bf0@@YAXPAUIStr@@0@Z"
 "/alternatename:?FUN_005f9f10@@YAHPAXHHPAUVec49@@HH@Z=?FUN_005f9f10_005F9F10@@YAHPAUWin733_005F9F10@@HHABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PAVcRZString@@H@Z"
+"/alternatename:?FUN_005fa340_005FA520@@YAXI@Z=_sub_005FA340"
 "/alternatename:?FUN_005fab10@@YADHPAUStr_005FAE50@@@Z=_sub_005FAB10"
 "/alternatename:?FUN_005fafc0@@YIXPAI@Z=@FUN_005fafc0@4"
 "/alternatename:?FUN_005fafd0@@YAKZZ=?Shutdown@G82_005FAFD0@@QAE_NXZ"
@@ -972,4 +973,3 @@
 "/alternatename:?FUN_00762770@@YAHZZ=?F@T76@@QAEXXZ"
 "/alternatename:?FUN_00762770_00762B20@S762B20_00762B20@@QAEXXZ=?F@T76@@QAEXXZ"
 "/alternatename:?FUN_007637f0@C76@@QAEXXZ=?F@W@@QAEXXZ"
-"/alternatename:?FUN_00763880@C76@@QAEXXZ=?Shutdown@G1748C_763880_00763880@@QAEXXZ"

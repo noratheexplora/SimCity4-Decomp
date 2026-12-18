@@ -1,3 +1,4 @@
+"/alternatename:?Find_0046BE40@G130V_0046D310@@QAEPAPAUG130N_0046D310@@PAPAU2@H@Z=?Find@G173_0046BE40@@QAE?AUG173_It_0046BE40@@H@Z"
 "/alternatename:?Find_00497520@G105_M_00696C80@@QAEXPAPAUG105_N_00696C80@@PBH@Z=?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z"
 "/alternatename:?Find_00497520@G112_Tree_004A8530@@QAEXPAPAUG112_Node_004A8530@@PAH@Z=?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z"
 "/alternatename:?Find_00497520@G113T_00603A20@@QAEXPAPAUG113N_00603A20@@PAH@Z=?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z"
@@ -58,6 +59,7 @@
 "/alternatename:?First@G201T_00637A80_00637A80@@QAEXXZ=_sub_006371E0"
 "/alternatename:?First@It51_0051EEE0@@QAEXXZ=?begin@G90R_005FB730@@QAE_NXZ"
 "/alternatename:?First@Zone_006BB1D0@@QAEDPAH@Z=?FUN_006bac50@@YI_NHHPAH@Z"
+"/alternatename:?FirstReady_00877AD4@cSndBuffer_00877AD4@@QAEPAUIDirectSoundBuffer_00877AD4@@XZ=?FirstReady@SV@@QAEPAXXZ"
 "/alternatename:?Fix9089B0@@YAXPAXE@Z=?NormalizeWhitespace_009089B0@@YAXPAVcRZString@@_N@Z"
 "/alternatename:?Fix@Ss79_00687A70@@QAEXXZ=?LTrim@cRZString@@QAEXXZ"
 "/alternatename:?Fix_00679120@G232B_00679450_00679450@@QAEXPAUG232V_00679450_00679450@@@Z=_sub_00679120"
@@ -961,5 +963,3 @@
 "/alternatename:?G13f7be480@@YAXPAX@Z=?G91_007BE480@@YAXPAD@Z"
 "/alternatename:?G13mk67a250@@YAXPAUG13Exc@@PAD@Z=??0ParseError_0067A250_0067A250_0067A250@@QAA@PBDZZ"
 "/alternatename:?G13rw5d9730@@YAXPAXI0H@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
-"/alternatename:?G140A_new_0090CF54@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"
-"/alternatename:?G140D_Heap_009133da@@YAPAXH@Z=??2cRZMessage2Standard@@SAPAXI@Z"

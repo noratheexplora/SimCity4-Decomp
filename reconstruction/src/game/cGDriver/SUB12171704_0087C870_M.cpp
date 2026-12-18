@@ -9,6 +9,8 @@ namespace nSGLGL
 {
 extern const GLfloat kEyePlaneS[4];   // 0x00AC34BC
 extern const GLfloat kEyePlaneT[4];   // 0x00AC34AC
+__forceinline bool IsDXT1(GLint f) { return f <= 0x83F1; }
+__forceinline bool IsDXT1b(GLint f) { if (f <= 0x83F1) return true; return false; }
 
 #pragma code_seg(".text$0087C870")
 void cGDriver::LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t format, uint32_t type, uint32_t stride, const void *pixels)
@@ -42,7 +44,7 @@ void cGDriver::LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uin
             }
             else
             {
-                int32_t size = ((width + 3) >> 2) * ((height + 3) >> 2) * (c_7 <= 0x83F1 ? 8 : 16);
+                int32_t size = ((width + 3) >> 2) * ((height + 3) >> 2) * (IsDXT1b(c_7) ? 8 : 16);
                 if (x > 0 || y > 0 || (GLint)width != texW || (GLint)height != texH)
                 {
                     pglCompressedTexSubImage2DARB(GL_TEXTURE_2D, level, x, y, width, height, c_7, size, pixels);
@@ -55,11 +57,6 @@ void cGDriver::LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uin
         }
     }
 }
-
-
-
-
-
-
-}  
+}
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5

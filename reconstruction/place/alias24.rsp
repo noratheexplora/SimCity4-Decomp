@@ -156,6 +156,7 @@
 "/alternatename:?RZHexToULong@@YAKPBD@Z=?RZHexToULong_0090FCEF@@YAKPBD@Z"
 "/alternatename:?RZHexToULong_0094680F@@YAKPBD@Z=?RZHexToULong_0090FCEF@@YAKPBD@Z"
 "/alternatename:?RZIsDebuggerPresent_0044ACD0@@YA_NXZ=?RZIsDebuggerPresent@@YA_NXZ"
+"/alternatename:?RZIsDebuggerPresent_005FA520@@YA_NXZ=?RZIsDebuggerPresent@@YA_NXZ"
 "/alternatename:?RZIsKeyDownNow@@YA_NI@Z=?IsKeyDownNowStatic@cRZKeyboard@@SA_NI@Z"
 "/alternatename:?RZIsLeadByte@@YA_NEH@Z=?RZIsLeadByteIn@@YA_NEH@Z"
 "/alternatename:?RZIsPathSeparator@@YA_ND@Z=?FUN_005f8fe0@@YAID@Z"
@@ -1046,4 +1047,3 @@
 "/alternatename:?Release@cEffectBase94_0058FA60@@UAEXXZ=?m008CD450@?$gthkD94@$0A@@@WJE@AEXXZ"
 "/alternatename:?Release@cExtMap@@UAEIXZ=?Release@tR@@QAEIXZ"
 "/alternatename:?Release@cGDriver@nSGLDX7@@UAEIXZ=?LuaThunk00881E70@@YAXXZ"
-"/alternatename:?Release@cGZAlphaBlt@@UAEIXZ=?F005C1F90@gthkS2@@QAEXXZ"

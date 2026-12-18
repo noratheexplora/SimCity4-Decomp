@@ -1,3 +1,6 @@
+"/alternatename:?WCM_779f@@YAPAUWCM_779@@XZ=?RZGetService22C2EB1F@@YAPAVcIGZService22C2EB1F@@XZ"
+"/alternatename:?WCM_7B0_0077B7B0@@YAPAUIWCM_7B0_0077B7B0@@XZ=?RZGetService22C2EB1F@@YAPAVcIGZService22C2EB1F@@XZ"
+"/alternatename:?WP12@@YAXPAUcTextBuf@@ABVcRZString@@HHHHHHHHHHHH@Z=?WriteProp12@@YAXPAUcTextBuf@@PBVcRZString@@EEEEEEEEEEEE@Z"
 "/alternatename:?WP3@@YAXPAUcTextBuf@@ABVcRZString@@HHH@Z=?WriteProp3@@YAXPAUcTextBuf@@PBVcRZString@@EEE@Z"
 "/alternatename:?WP6@@YAXPAUcTextBuf@@ABVcRZString@@HHHHHH@Z=?WriteProp6@@YAXPAUcTextBuf@@PBVcRZString@@EEEEEE@Z"
 "/alternatename:?WPBool@@YAXPAUcTextBuf@@ABVcRZString@@_N@Z=?WritePropBool@@YAXPAUcTextBuf@@PBVcRZString@@_N@Z"
@@ -402,4 +405,3 @@
 "/alternatename:?_M_find@?$_Rb_tree@IIU?$_Identity@I@_STL@@ULessU91@@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z=?_M_find@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@ABI@Z"
 "/alternatename:?_M_find@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z=?_M_find@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@ABI@Z"
 "/alternatename:?_M_find@?$_Rb_tree@IIU?$_Identity@I@_STL@@UsLessU@@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z=?find@G126S_00426AA0@@QAEPAUG126N_00426AA0@@PBI@Z"
-"/alternatename:?_M_find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIH@_STL@@@2@ABI@Z=?_M_find@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@ABI@Z"
