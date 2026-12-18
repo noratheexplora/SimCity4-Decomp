@@ -115,11 +115,12 @@ struct TS71 { char p0[0x108]; PF *pf; int Neighbor(int x, int z, int *nx, int *n
 void TS71::Upd(Ob71 *o, int x, int z)
 {
     int nx, nz;
+    int cost = 0;
     if (Neighbor(x, z, &nx, &nz) != -1)
     {
-        int cost = 0;
         LN *n;
-        LN *end = o->list.head;
+        IList &list = o->list;
+        LN *end = list.head;
         for (n = end->next; n != end; n = n->next)
         {
             if (n->v.x == x && n->v.z == z)
@@ -134,20 +135,11 @@ void TS71::Upd(Ob71 *o, int x, int z)
         v2.b = 0;
         v2.e = 0;
         v2.c = 0;
-        if (pf->FindPath(o->b4, o->b5, nx, nz, &cost, &v1, &v2))
+        PF *p = pf;
+        if (p->FindPath(o->b4, o->b5, nx, nz, &cost, &v1, &v2))
         {
             Item *it;
-            if (n != end)
-            {
-                it = &n->v;
-                it->z = (short)z;
-                {
-                    float fc = cost * 0.01f;
-                    it->cost = fc;
-                }
-                it->x = (short)x;
-            }
-            else
+            if (n == end)
             {
                 {
                     Item tmp;
@@ -157,21 +149,24 @@ void TS71::Upd(Ob71 *o, int x, int z)
                     tmp.b.b = 0;
                     tmp.b.e = 0;
                     tmp.b.c = 0;
-                    o->list.push_back(tmp);
+                    list.push_back(tmp);
                 }
-                IList c_193 = o->list;
-                it = &o->list.head->prev->v;
+                it = &list.head->prev->v;
                 it->m28 = 0;
                 it->m24 = 0;
                 it->m2a = 0;
                 it->m26 = 0;
+            }
+            else
+                it = &n->v;
+            {
                 float fc = cost * 0.01f;
                 it->x = (short)x;
                 it->z = (short)z;
+                it->nx = (short)nx;
+                it->nz = (short)nz;
                 it->cost = fc;
             }
-            it->nx = (short)nx;
-            it->nz = (short)nz;
             it->a = v1;
             it->b = v2;
         }
@@ -179,7 +174,7 @@ void TS71::Upd(Ob71 *o, int x, int z)
         {
             if (n != end)
             {
-                o->list.erase(LIt(n));
+                list.erase(LIt(n));
             }
         }
         if (!(v2.b == 0))
@@ -193,6 +188,6 @@ void TS71::Upd(Ob71 *o, int x, int z)
     }
 }
 #pragma code_seg()
-// submitted: draft3-a; model claude-opus-5-5
-// fixes-bug: pf member read at this+0x100 instead of +0x108, and cost*0.01 used a double constant where the original multiplies by float 0.01f
+
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0071C0C0

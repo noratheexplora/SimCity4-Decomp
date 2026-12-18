@@ -1,13 +1,13 @@
 //@@block 004CDF80
-struct Str {
+struct Str_004CDF80 {
     char pad[0x14];
-    Str(const char* s);
-    ~Str();
-    void FUN_00424380(const Str& o);
+    Str_004CDF80(const char* s);
+    ~Str_004CDF80();
+    void FUN_00424380(const Str_004CDF80& o);
 };
-#define C(n, t) case n: { Str s(t); out->FUN_00424380(s); } return;
+#define C(n, t) case n: { Str_004CDF80 s(t); out->FUN_00424380(s); } return;
 #pragma code_seg(".text$004CDF80")
-static void FUN_004cdf80(int code, Str* out)
+static void FUN_004cdf80_004CDF80(int code, Str_004CDF80* out)
 {
     switch (code) {
     C(27, "success")
@@ -37,16 +37,16 @@ static void FUN_004cdf80(int code, Str* out)
     C(21, "poor roads")
     C(10, "too steep")
     C(2, "monopoly piece")
-    case 0: { Str s("unknown failure"); out->FUN_00424380(s); } break;
+    case 0: { Str_004CDF80 s("unknown failure"); out->FUN_00424380(s); } break;
     }
 }
 #pragma code_seg()
 
 #pragma code_seg(".text$zz_gm1406_caller")
-void gm1406_caller(Str* out, int a, int b)
+void gm1406_caller_004CDF80(Str_004CDF80* out, int a, int b)
 {
-    FUN_004cdf80(a, out);
-    FUN_004cdf80(b, out);
+    FUN_004cdf80_004CDF80(a, out);
+    FUN_004cdf80_004CDF80(b, out);
 }
 #pragma code_seg()
 

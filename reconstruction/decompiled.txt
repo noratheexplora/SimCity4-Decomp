@@ -36093,3 +36093,11 @@
 0077A6F0 264 text  # ?SetupWindowBig@cSC4SubBudgetWindow_0077A6F0@@QAEXPAVcIGZWin@@II@Z  src/game/cSC4SubBudgetWindow/SUB12171417_0077A6F0_MU.cpp
 0077A960 1D4 text  # ?SetupWindowIndiv@cSC4SubBudgetWindow_0077A960@@QAEXPAVcIGZWin@@I@Z  src/game/cSC4SubBudgetWindow/SUB12171417_0077A960_MU.cpp
 0077BEC0 4B5 text  # ?SetEmptyWindow@cSC4SubBudgetWindow_0077BEC0@@QAEXPAVcIGZWin@@HH@Z  src/game/cSC4SubBudgetWindow/SUB12171417_0077BEC0_MU.cpp
+004C8CE0 5C text  # ?FUN_004c8ce0_004C8CE0@@YA_NHH_NH@Z  src/eh/cSC4ViewInputControlQuery/SUB12171605_004C8CE0_MU.cpp
+004CB4E0 257 text  # ?FUN_004cb4e0@@YADPAH0HHHI@Z  src/game/cSC4ViewInputControlQuery/SUB12171605_004CB4E0_M.cpp
+006345B0 26C text  # ?Grow@Tool_006345B0@@QAEXPAV?$vector@KV?$allocator@K@_STL@@@_STL@@H@Z  src/game/cSC4NetworkTool/SUB12171605_006345B0_MU.cpp
+00636360 321 text  # ?GetCrossSections@Tool_00636360@@QAEDPAUCell_00636360@@HHPAH11PAE@Z  src/game/cSC4NetworkTool/SUB12171605_00636360_MU.cpp
+0063D080 156 text  # ?AddMultiTypeIntersectionSolution_0063D080@@YAXHPAVZRS_0063D080_0063D080@@PAUNMap_0063D080@@@Z  src/game/cSC4NetworkTool/SUB12171605_0063D080_MU.cpp
+0077DAB0 970 text  # ?set_comboBox@cSC4SubBudgetWindow_0077DAB0@@QAEXPAVcIGZWin@@IIPAVcISC4BudgetItem_0077DAB0@@HHH@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
+00786690 1012 text  # ?initIndividualBudget@cSC4SubBudgetWindow_00786690@@QAEXPAVcIGZWin@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_00786690_MU.cpp
+00AB54C4 4 rdata  # __real@460ca000  src/game/cSC4SubBudgetWindow/SUB12171605_00786690_MU.cpp

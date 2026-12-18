@@ -1,16 +1,16 @@
 // NM 008E1F00 cWinDrv77 dirty-cell flush: run-length encodes changed 16x16 cells per row into a byte vector (row, start, end ... 0xFF), then locks the target surface and blits each run with the 16/24/32 bit copier, unlocks and presents; draft, flow complete
 #include <vector>
 struct d18Dev {
-	virtual void s00() = 0; virtual void s01() = 0; virtual void s02() = 0; virtual void s03() = 0; virtual void s04() = 0;
-	virtual void s05() = 0; virtual void s06() = 0; virtual void s07() = 0; virtual void s08() = 0; virtual void s09() = 0;
-	virtual void s10() = 0; virtual void s11() = 0;
-	virtual bool IsReady() = 0;                     // 0x30
-	virtual void s13() = 0;
-	virtual void s14() = 0;
-	virtual bool Lock(void *info) = 0;              // 0x3c
-	virtual void Unlock() = 0;                      // 0x40
+	virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04();
+	virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09();
+	virtual void s10(); virtual void s11();
+	virtual bool IsReady();                     // 0x30
+	virtual void s13();
+	virtual void s14();
+	virtual bool Lock(void *info);              // 0x3c
+	virtual void Unlock();                      // 0x40
 };
-struct d18Lock { unsigned char *bits; int pitch; int a, b, c; int bpp; };
+struct d18Lock { unsigned char *bits; int pitch; int width; int height; int bpp; int pad_0x14[4]; };
 void d18Blit16(void *src, void *dst, int w, int h, int srcPitch, int pitch);   // 0x8DD390 (cdecl)
 void d18Blit24(void *src, void *dst, int w, int h, int srcPitch, int pitch);   // 0x8DD270 (cdecl)
 void d18Blit32(void *src, void *dst, int w, int h, int srcPitch, int pitch);   // 0x8DD210 (cdecl)
@@ -155,10 +155,9 @@ void d18Win::Flush()
         {
             unsigned char *e = p + runs.size();
             int stride = srcStride;
-            int lo = width & 15;
             int lastCol;
-            int tail = lo - 16;
-            if (lo)
+            int tail = (width & 15) - 16;
+            if (width & 15)
             {
                 lastCol = width >> 4;
             }
@@ -172,15 +171,15 @@ void d18Win::Flush()
 		int b = p[1]; \
 		p++; \
 		int a = c; \
-		p++; \
 		int w = (b - a) * 16; \
+		p++; \
 		if (b == lastCol) w += tail; \
 		call; \
 	}
 		while (p != e) {
 			r = *p;
-			unsigned char *dst = (lk.pitch * r << 4) + lk.bits;
 			unsigned char *src = (r * stride << 4) + srcBits;
+			unsigned char *dst = (lk.pitch * r << 4) + lk.bits;
 			unsigned char c;
 			p++;
 			int hh = 16;
@@ -199,5 +198,7 @@ void d18Win::Flush()
     Present(0, 0, width, height, !full);
 }
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 008E1F00
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 008E1F00
