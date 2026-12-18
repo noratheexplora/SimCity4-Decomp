@@ -1,3 +1,4 @@
+/INCLUDE:?GetCaption@cGZWinBtn@@W3BEPAVcIGZString@@XZ
 /INCLUDE:?GetCell@Row@?$cRZSparseMatrix@PAX@@QAE_NHPAPAUCell@2@@Z
 /INCLUDE:?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z
 /INCLUDE:?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z

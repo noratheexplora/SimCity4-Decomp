@@ -34325,3 +34325,9 @@
 00000000 X ?GetPropertyReadableName@cSCResExemplarFactory_0067FE80_0067FE80@@QAE_NIPAVcRZString@@@Z  # src/game/cSCResExemplarFactory/SUB12180324_0067FE80_MU.cpp
 00000000 X ?Add_004197E0@G87_Mgr_004197E0_00418A80@@QAE_NPAUG87_A_004197E0_00418A80@@@Z  # src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
 00000000 X ?RemoveAdvisor@cSC4AdvisorSystem_00419BC0@@QAE_NJ@Z  # src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
+00000000 X ??_C@_0BO@HPHOELJA@?$CK?$CK?$CK_NOT_IN_TEXT_DATABASE_?$CK?$CK?$CK?5?$AA@  # src/game/_unsorted/SUB12180349_00441360_MU.cpp
+00000000 X ?Setup@cSC4TutorialTask_00441360@@QAE_NPAVcILuaState_00441360@@I@Z  # src/game/_unsorted/SUB12180349_00441360_MU.cpp
+00000000 X ??_C@_06FGMJPPNH@?$CK?4str?$CK?$AA@  # src/game/cSC4App/SUB12180349_00451FD0_MU.cpp
+00000000 X ?FindAndRegisterAllAvailableLanguages@cSC4App_00451FD0@@QAEXXZ  # src/game/cSC4App/SUB12180349_00451FD0_MU.cpp
+00000000 X ?LoadCitiesFromDirectory_004A58D0@@YAXPAV?$list@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@V?$SC4Alloc_004A58D0@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@@@@_STL@@PAVcRZString@@@Z  # src/game/cSC4Region/SUB12180349_004A58D0_MU.cpp
+00000000 X ?ReadPaths@cSC4PluginLoader_004DFE90@@QAE_NAAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@AAV?$set@VcRZString@@U?$less@VcRZString@@@_STL@@V?$allocator@VcRZString@@@3@@3@PAJ2@Z  # src/game/std/SUB12180349_004DFE90_MU.cpp

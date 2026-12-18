@@ -403,6 +403,7 @@
 /INCLUDE:??_C@_0BO@FAMOGONJ@Waste?5to?5energy?5capacity?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BO@GHHNFDH@Water?5treatment?5capacity?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BO@HHAPLMEK@Not?5in?5dynamic?5particle?5block?$AA@
+/INCLUDE:??_C@_0BO@HPHOELJA@?$CK?$CK?$CK_NOT_IN_TEXT_DATABASE_?$CK?$CK?$CK?5?$AA@
 /INCLUDE:??_C@_0BO@IEICNJMN@?$GAwhile?8?5condition?5too?5complex?$AA@
 /INCLUDE:??_C@_0BO@IFBOLHFC@AIMaxTurnChangePerMillisecond?$AA@
 /INCLUDE:??_C@_0BO@IPKGADA@kDoAutoZoomAndRotationChanges?$AA@
@@ -1928,4 +1929,3 @@
 /INCLUDE:?FindEffectDesc@cSC4EffectsManager_0058F5A0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 /INCLUDE:?Flush@f104FileRd@@WCA@AEXXZ
 /INCLUDE:?GZOnMouseUpL@cSC4View3DWin_007E8170@@UAE_NHHI@Z
-/INCLUDE:?GetCaption@cGZWinBtn@@W3BEPAVcIGZString@@XZ

@@ -28,13 +28,18 @@ struct Sim {
     void Add(Body* b);
     void Step(List*, float);
 };
+struct FW { float v; };
+__forceinline void SetTrig(Body* b, float an)
+{
+    FW cs = { (float)cos(an) };
+    *(FW*)&b->c = cs;
+    FW sn = { (float)sin(an) };
+    *(FW*)&b->s = sn;
+}
 #pragma code_seg(".text$005BBFD0")
 void Sim::Step(List* l, float dt)
 {
-    float side = 0.0f;
-    float ac = 0.0f;
-    Node* c_197 = *(Node* *)&l->head;
-    Node* head = c_197;
+    Node* head = l->head;
     for (Node* n = head->next; n != head; n = n->next)
     {
         Body* b = &n->b;
@@ -50,28 +55,24 @@ void Sim::Step(List* l, float dt)
         {
             b->ang = (float)fmod(a, 6.283185307179586);
         }
-        float an = b->ang;
-        float cs = (float)cos(an);
-        *(int*)&b->c = *(int*)&cs;
-        float sn = (float)sin(an);
-        *(int*)&b->s = *(int*)&sn;
+        SetTrig(b, b->ang);
         b->v += dt * b->acc;
         if (b->drag)
         {
-            float c = b->c;
-            V2 ax1(c, b->s);
-            V2 ax2(-b->s, c);
+            V2 ax1(b->c, b->s);
+            V2 ax2(-b->s, b->c);
             float fwd = ax1.y * b->v.y + ax1.x * b->v.x - dt * b->fr0;
             if (fwd < 0.0f) fwd = 0.0f;
-            side = ax2.y * b->v.y + ax2.x * b->v.x - dt * b->fr1;
+            float side = ax2.y * b->v.y + ax2.x * b->v.x - dt * b->fr1;
             if (side < 0.0f) side = 0.0f;
             b->v = ax1 * fwd + ax2 * side;
             b->angv = b->angv - dt * b->angfr;
             if (b->angv < 0.0f) b->angv = 0.0;
         }
         float as = (float)fabs(b->s);
-        ac = (float)fabs(b->c);
-        *(V2*)&b->ex = V2(as * b->hy + ac * b->hx, ac * b->hy + as * b->hx);
+        float ac = (float)fabs(b->c);
+        V2 e(as * b->hy + ac * b->hx, ac * b->hy + as * b->hx);
+        *(V2*)&b->ex = e;
         int iy = Floor((b->p.y - b->ey) * k);
         int ix = Floor((b->p.x - b->ex) * k);
         int key = (ix << 16) + iy + 0x40004000;
@@ -87,5 +88,7 @@ void Sim::Step(List* l, float dt)
     }
 }
 #pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// improves: 005BBFD0
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 005BBFD0

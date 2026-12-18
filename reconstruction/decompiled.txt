@@ -36178,3 +36178,9 @@
 00418A80 90 text  # ?Notify_00418A80_00418A80_00418A80@@YAX_NPAUG142_00418A80_00418A80_00418A80@@I@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
 004197E0 5A text  # ?Add_004197E0@G87_Mgr_004197E0_00418A80@@QAE_NPAUG87_A_004197E0_00418A80@@@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
 00419BC0 19D text  # ?RemoveAdvisor@cSC4AdvisorSystem_00419BC0@@QAE_NJ@Z  src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
+00441360 6A9 text  # ?Setup@cSC4TutorialTask_00441360@@QAE_NPAVcILuaState_00441360@@I@Z  src/game/_unsorted/SUB12180349_00441360_MU.cpp
+00A80A78 1E rdata  # ??_C@_0BO@HPHOELJA@?$CK?$CK?$CK_NOT_IN_TEXT_DATABASE_?$CK?$CK?$CK?5?$AA@  src/game/_unsorted/SUB12180349_00441360_MU.cpp
+00451FD0 313 text  # ?FindAndRegisterAllAvailableLanguages@cSC4App_00451FD0@@QAEXXZ  src/game/cSC4App/SUB12180349_00451FD0_MU.cpp
+00A86ED0 7 rdata  # ??_C@_06FGMJPPNH@?$CK?4str?$CK?$AA@  src/game/cSC4App/SUB12180349_00451FD0_MU.cpp
+004A58D0 251 text  # ?LoadCitiesFromDirectory_004A58D0@@YAXPAV?$list@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@V?$SC4Alloc_004A58D0@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@@@@_STL@@PAVcRZString@@@Z  src/game/cSC4Region/SUB12180349_004A58D0_MU.cpp
+004DFE90 551 text  # ?ReadPaths@cSC4PluginLoader_004DFE90@@QAE_NAAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@AAV?$set@VcRZString@@U?$less@VcRZString@@@_STL@@V?$allocator@VcRZString@@@3@@3@PAJ2@Z  src/game/std/SUB12180349_004DFE90_MU.cpp
