@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0BE@PKJCJEIA@RailBridgeExemplars?$AA@
+/INCLUDE:??_C@_0BE@POPMPBIH@failure_aura_radius?$AA@
 /INCLUDE:??_C@_0BE@PPPKHBFF@ILLEGAL_INSTRUCTION?$AA@
 /INCLUDE:??_C@_0BF@BAHDOBLE@ga_subway_congestion?$AA@
 /INCLUDE:??_C@_0BF@BCDJHKHD@glCullParameterdvEXT?$AA@
@@ -717,6 +719,7 @@
 /INCLUDE:??_C@_0L@NEAPGCKH@Keep?9Alive?$AA@
 /INCLUDE:??_C@_0L@NECNLLEC@?$CFs_subject?$AA@
 /INCLUDE:??_C@_0L@NIKIBIBH@?$CFs_terrain?$AA@
+/INCLUDE:??_C@_0L@NIPOALLE@?$CFLanguage?$CF?$AA@
 /INCLUDE:??_C@_0L@NKLAAHBJ@?5GZCLSID?3?5?$AA@
 /INCLUDE:??_C@_0L@NNLCNDBF@tipoffsets?$AA@
 /INCLUDE:??_C@_0L@NOHGAJKM@_?1children?$AA@
@@ -1926,6 +1929,3 @@
 /INCLUDE:?Flush@f104FileRd@@WCA@AEXXZ
 /INCLUDE:?GZOnMouseUpL@cSC4View3DWin_007E8170@@UAE_NHHI@Z
 /INCLUDE:?GetCaption@cGZWinBtn@@W3BEPAVcIGZString@@XZ
-/INCLUDE:?GetCell@Row@?$cRZSparseMatrix@PAX@@QAE_NHPAPAUCell@2@@Z
-/INCLUDE:?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z
-/INCLUDE:?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z

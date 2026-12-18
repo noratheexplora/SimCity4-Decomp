@@ -34317,3 +34317,8 @@
 00000000 X ??_C@_0O@KIOOMCGO@Capacity?3?5?$CFd?6?$AA@  # src/game/cSC4ViewInputControlQuery/SUB12180228_004CCF60_MU.cpp
 00000000 X ?FUN_004ccf60_004CCF60@@YAXPAUOcc585_004CCF60@@PAVcRZString@@@Z  # src/game/cSC4ViewInputControlQuery/SUB12180228_004CCF60_MU.cpp
 00000000 X ?CreateDemandFromExemplar@cSC4DemandSimulator_006A5350_006A5350@@QAEXIPAUcISCPropertyHolder_006A5350_006A5350@@@Z  # src/game/cSC4DemandSimulator/SUB12180228_006A5350_MU.cpp
+00000000 X ??_C@_0BA@KIJKEGLC@?$CFDataDirectory?$CF?$AA@  # src/game/_unsorted/SUB12180257_00456BA0_MU.cpp
+00000000 X ??_C@_0L@NIPOALLE@?$CFLanguage?$CF?$AA@  # src/game/_unsorted/SUB12180257_00456BA0_MU.cpp
+00000000 X ?LoadPluginSegment_00456BA0@@YAXPAVcIGZString@@0PAVcSC4App_00456BA0@@@Z  # src/game/_unsorted/SUB12180257_00456BA0_MU.cpp
+00000000 X ?GetTerrainSummaryInfo@cSC4ViewInputControlQuery_004D6C70_004D6C70@@QAEXAAVcRZString@@0@Z  # src/game/cSC4ViewInputControlQuery/SUB12180257_004D6C70_MU.cpp
+00000000 X ?ChooseLotAndBuilding@cSC4TractDeveloper_00709BA0@@QAEHPAUDevelopRequest_00709BA0@@@Z  # src/game/cSC4TractDeveloper/SUB12180257_00709BA0_MU.cpp

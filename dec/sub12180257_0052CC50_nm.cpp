@@ -1,105 +1,99 @@
-//@@block 0052CC50
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4CitySituationManager_00a97e08_VT {        // vtable 00a97e08, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoWinProcMessage(int, int);   // +0xc
-    virtual int DoWinMsg(int, int, int, int, int);   // +0x10
+#include <string>
+#include "gzcom.h"
+
+#if 1
+// (game-code lineage: the interface's base has no vtable store either)
+class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+class __declspec(novtable) cIGZString : public cIGZUnknownNV
+#else
+class __declspec(novtable) cIGZString : public cIGZUnknown
+#endif
+{
+public:
+	virtual void FromChar(const char *otherStr) = 0;
+	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
+	virtual const char *ToChar() const = 0;
+	virtual const char *Data() const = 0;
+	virtual uint32_t Strlen() const = 0;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual cIGZString &operator=(const cIGZString &other) = 0;
+	virtual void Copy(const cIGZString &src) = 0;
+	virtual void Resize(uint32_t newLength) = 0;
+	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Append(const cIGZString &src) = 0;
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual void Sprintf(const char *format, ...) = 0;
 };
-struct cSC4CitySituationManager_00a97e1c_VT {        // vtable 00a97e1c, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
+
+
+class cRZString : public cIGZString, public std::string
+{
+public:
+	cRZString() : refCount(0) {}
+	// (with its default arguments, also the copy constructor)
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
+	cRZString(const char *src) : std::string(src), refCount(0) {}
+	cRZString(const char *src, uint32_t length) : std::string(src, length), refCount(0) {}
+	cRZString(const cIGZString &src);
+	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
+	cRZString(const std::string &src) : std::string(src), refCount(0) {}
+	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
+	virtual ~cRZString() {}
+
+	void MakeLower();
+	void Trim();   // 0x0090E8A6
+	cRZString *Assign(const cRZString &src);   // 0x00424380 (out-of-line operator=)
+	cRZString Mid(uint32_t position, uint32_t count) const;   // 0x0090EA57
+	bool BeginsWith(const char *prefix, uint32_t length);   // 0x0090E443
+	cRZString SplitToken(const char *delimiters);   // 0x0090E98C (d16)
+
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+
+	virtual void FromChar(const char *otherStr);
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual void Sprintf(const char *format, ...);
+
+protected:
+	uint32_t refCount;
 };
-struct cSC4CitySituationManager_00a97e58_VT {        // vtable 00a97e58, 40 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetMissionSuccessCount(int);   // +0x14
-    virtual int GetActiveSituation();   // +0x18
-    virtual int GetCurrentStatus();   // +0x1c
-    virtual int GetActiveAuto();   // +0x20
-    virtual int GetCurrentTarget();   // +0x24
-    virtual int GetCurrentTargetIndex();   // +0x28
-    virtual int GetNumTargets();   // +0x2c
-    virtual int GetNumTargetsRemaining();   // +0x30
-    virtual int GetCurrentTimeLimitSeconds();   // +0x34
-    virtual int GetCurrentSituationTime();   // +0x38
-    virtual int GetCurrentTimeRemainingSeconds();   // +0x3c
-    virtual int GetCurrentTargetName(int);   // +0x40
-    virtual int GetSituationAura(int, int);   // +0x44
-    virtual int GetSituationMoney(int);   // +0x48
-    virtual int IsSituationAvailable(int);   // +0x4c
-    virtual int IsSituationAvailable_20(int);   // +0x50
-    virtual int InitiateSituationByGuid(int, int, int);   // +0x54
-    virtual int InitiateSituationForOccupant(int, int);   // +0x58
-    virtual int InitiateSituationByAutomataGroup(int, int, int);   // +0x5c
-    virtual int StartJoyride(int, int, int);   // +0x60
-    virtual int TreatAutomatonAsGroup(int, int);   // +0x64
-    virtual int SetMaxCSI(int);   // +0x68
-    virtual int GetMaxCSI();   // +0x6c
-    virtual int GetTrackedAutomataCount();   // +0x70
-    virtual int SetCSIVisible(int);   // +0x74
-    virtual int GetCSIVisible();   // +0x78
-    virtual int HandleTuningParametersChanged();   // +0x7c
-    virtual int CountdownIsInProgress();   // +0x80
-    virtual int ResetTutorials();   // +0x84
-    virtual int slot34(int);   // +0x88
-    virtual int InitiatePlayerDriveMode(int);   // +0x8c
-    virtual int InitiateSituation(int, int, int);   // +0x90
-    virtual int ActivateSituation();   // +0x94
-    virtual int DeactivateSituation();   // +0x98
-    virtual int EndSituation();   // +0x9c
-};
-struct cISC4CitySituationManager_VT {        // interface of cSC4CitySituationManager, 40 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetMissionSuccessCount(int);   // +0x14
-    virtual int GetActiveSituation();   // +0x18
-    virtual int GetCurrentStatus();   // +0x1c
-    virtual int GetActiveAuto();   // +0x20
-    virtual int GetCurrentTarget();   // +0x24
-    virtual int GetCurrentTargetIndex();   // +0x28
-    virtual int GetNumTargets();   // +0x2c
-    virtual int GetNumTargetsRemaining();   // +0x30
-    virtual int GetCurrentTimeLimitSeconds();   // +0x34
-    virtual int GetCurrentSituationTime();   // +0x38
-    virtual int GetCurrentTimeRemainingSeconds();   // +0x3c
-    virtual int GetCurrentTargetName(int);   // +0x40
-    virtual int GetSituationAura(int, int);   // +0x44
-    virtual int GetSituationMoney(int);   // +0x48
-    virtual int IsSituationAvailable(int);   // +0x4c
-    virtual int IsSituationAvailable_20(int);   // +0x50
-    virtual int InitiateSituationByGuid(int, int, int);   // +0x54
-    virtual int InitiateSituationForOccupant(int, int);   // +0x58
-    virtual int InitiateSituationByAutomataGroup(int, int, int);   // +0x5c
-    virtual int StartJoyride(int, int, int);   // +0x60
-    virtual int TreatAutomatonAsGroup(int, int);   // +0x64
-    virtual int SetMaxCSI(int);   // +0x68
-    virtual int GetMaxCSI();   // +0x6c
-    virtual int GetTrackedAutomataCount();   // +0x70
-    virtual int SetCSIVisible(int);   // +0x74
-    virtual int GetCSIVisible();   // +0x78
-    virtual int HandleTuningParametersChanged();   // +0x7c
-    virtual int CountdownIsInProgress();   // +0x80
-    virtual int ResetTutorials();   // +0x84
-    virtual int slot34(int);   // +0x88
-    virtual int InitiatePlayerDriveMode(int);   // +0x8c
-    virtual int InitiateSituation(int, int, int);   // +0x90
-    virtual int ActivateSituation();   // +0x94
-    virtual int DeactivateSituation();   // +0x98
-    virtual int EndSituation();   // +0x9c
-};
-// ---- end generated types ----
+
+
 #include <math.h>
 #pragma intrinsic(fabs)
 #define D1(a) virtual void a();
@@ -109,61 +103,47 @@ struct cISC4CitySituationManager_VT {        // interface of cSC4CitySituationMa
 #define D8(a) D4(a##0) D4(a##1)
 #define D16(a) D8(a##0) D8(a##1)
 #define D32(a) D16(a##0) D16(a##1)
-struct SrTag {};
-struct SrStr {
-    char* b; char* e; char* c;
-    __forceinline SrStr() { b = 0; e = 0; c = 0; char* p = (char*)operator new(8); b = p; e = p; c = p + 8; *p = 0; }
-    SrStr(const SrStr&);
-    __forceinline ~SrStr() { if (b) operator delete(b); }
-    void append(char*, char*, const SrTag&);
-    void add(const SrStr&);
-    __forceinline void app(const SrStr& x) { SrTag t; append(x.b, x.e, t); }
+class cSLString : public cRZString
+{
+public:
+	cSLString(uint32_t group, uint32_t instance, bool load);   // 0x00603580
+	uint32_t type, group, instance;
 };
-SrStr operator+(const SrStr&, const SrStr&);
-struct SrIS {
-    D8(a) D4(b) D1(c) virtual void v34(const char*);
-};
-struct SrRZ : SrIS, SrStr {
-    int rc;
-    __forceinline SrRZ(int) { rc = 0; }
-    SrRZ();
-    SrRZ(const char*);
-    SrRZ(unsigned, unsigned, int);
-    void init();
-    __forceinline ~SrRZ() {}
-    SrRZ& operator=(const SrRZ&);
-    const char* ToChar();
-};
-struct SrRZO : SrIS, SrStr {
-    int rc;
-    SrRZO(const char*);
-    ~SrRZO();
-};
-int SrSprintf(SrRZ*, const char*, ...);
+void RZStringSprintf(cRZString *out, const char *format, ...);   // 0x0090F574
 extern const char kSituationHtmlFmt[];
 struct SrFont {
-    D4(a) D1(b) virtual void v14(SrRZ*); virtual char v18(int); D3(c) virtual unsigned v28();
+    D4(a) D1(b) virtual void GetName(cIGZString &name); virtual char v18(int); D3(c) virtual unsigned v28();
 };
 struct SrWCM { D4(a) D1(b) virtual SrFont* v14(unsigned); };
 SrWCM* SrGetWCM();
 struct SrInfo {
-    D4(a) D2(b) virtual int v18(); D8(c) D3(d) virtual const char* v48(); D1(e) virtual const char* v50();
+    D4(a) D2(b) virtual int v18(); D8(c) D3(d) virtual cIGZString *v48(); D1(e) virtual cIGZString *v50();
 };
 struct SrSit {
     D3(a) virtual SrInfo* vc(); D8(b) D3(c) virtual char v3c(int); D4(d) D2(e)
-    virtual const char* v58(); virtual const char* v5c(); D1(f) virtual int v64(); virtual int v68();
+    virtual cIGZString *v58(); virtual cIGZString *v5c(); D1(f) virtual int v64(); virtual int v68();
     virtual int v6c(); virtual int v70(); virtual int v74(); D2(g) virtual void* v80();
-    virtual const char* v84(); virtual const char* v88(); virtual int v8c();
+    virtual cIGZString *v84(); virtual cIGZString *v88(); virtual int v8c();
 };
 struct SrRect { int x0, y0, x1, y1; };
 struct SrWin {
     D1(a) virtual void v4(); virtual void v8(); virtual SrWin* vc(); virtual void v10(SrWin*); D2(b) virtual void v1c(void*); D2(c)
     virtual void v28(int*); virtual SrWin* v2c(); D8(d) D2(e)
-    virtual void v58(const SrStr&, const SrIS&); D4(f) D1(g) virtual void v70(int); D4(h) D2(i)
+    virtual void v58(const cIGZString &text, const cIGZString &base); D4(f) D1(g) virtual void v70(int); D4(h) D2(i)
     virtual SrWin* v8c(int); D1(j) virtual char v94(int, unsigned, void*); D3(k)
     virtual int va4(); virtual int va8(); virtual int vac(); virtual int vb0(); D3(l) virtual SrRect* vc0(); D4(m)
     virtual void vd4(int, int); D2(n) virtual void ve0(int, int); D32(o) D8(p) D4(q) D3(r)
     virtual void v1a0(unsigned char*, unsigned char*, unsigned char*); D8(s) D1(t) virtual void v1c8(unsigned, void*);
+};
+template <class T> class cRZAutoRefCount
+{
+public:
+    cRZAutoRefCount() : p(0) {}
+    ~cRZAutoRefCount() { if (p) p->v8(); }
+    T *operator->() const { return p; }
+    operator T *() const { return p; }
+    void **AsPPVoid() { return (void **)&p; }
+    T *p;
 };
 struct SrAf8 { D32(a) D32(b) D4(c) virtual void v110(); };
 struct SrVar { void* operator new(unsigned); SrVar(void*); int pad[5]; };
@@ -194,7 +174,6 @@ struct SrMgr {
 #pragma code_seg(".text$0052CC50")
 void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
 {
-    SrWin *res;
     if (win == 0)
     {
         return;
@@ -202,56 +181,53 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
     {
         int img = 3;
         int imgId = 0;
-        SrWin* text = 0;
-        if (win->v94(2, 0x4a11fd4a, &text))
+        cRZAutoRefCount<SrWin> text;
+        if (win->v94(2, 0x4a11fd4a, text.AsPPVoid()))
         {
-            SrRZ out(0);
+            cRZString out;
             SrFont* f1 = SrGetWCM()->v14(0x4a809914);
             SrFont* f2 = SrGetWCM()->v14(0x4a809915);
-            SrRZ name1("Arta");
-            SrRZ name2("Arta");
+            cRZString name1("Arta");
+            cRZString name2("Arta");
             char bold1 = 0;
             char bold2 = 0;
             int size1 = 4;
             int size2 = 3;
             if (f1)
             {
-                f1->v14(&name1);
+                f1->GetName(name1);
                 bold1 = f1->v18(1);
                 size1 = (f1->v28() * 4 + 8) / 18;
             }
             if (f2)
             {
-                f2->v14(&name2);
+                f2->GetName(name2);
                 bold2 = f2->v18(1);
                 size2 = (f2->v28() * 4 + 8) / 18;
             }
             unsigned char cr, cg, cb;
             text->vc()->v1a0(&cr, &cg, &cb);
             text->v70(0x40);
-            SrRZ title(0);
-            SrRZ body(0);
-            float f34 = 0.0f;
+            cRZString title;
+            cRZString body;
+            float time = 0.0f;
             float amount = 0.0f;
             __int64 money = 0;
-            {
-                float f34_s1;
-                v44(&f34_s1, &amount);
-            }
+            v44(&time, &amount);
             v48(&money);
-            SrRZ slA(SR_GID, 0x2c34e0ac, 1);
-            SrRZ slB(SR_GID, 0xc34e0b1, 1);
+            cSLString slA(SR_GID, 0x2c34e0ac, true);
+            cSLString slB(SR_GID, 0xc34e0b1, true);
             if (sit)
             {
                 if (sit->v3c(0x20) && af8)
                 {
                     ((SrAf8*)af8)->v110();
                 }
-                ((SrIS*)&title)->v34(sit->vc()->v48());
+                static_cast<cIGZString &>(title) = *sit->vc()->v48();
             }
             else
             {
-                title = SrRZ(SR_GID, 0x4c16bd84, 0);
+                title = cSLString(SR_GID, 0x4c16bd84, false);
                 a48 = 5;
             }
             switch (a48)
@@ -259,21 +235,21 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
                 case 6:
                 default:
                 {
-                    ((SrIS*)&body)->v34(sit->vc()->v50());
+                    static_cast<cIGZString &>(body) = *sit->vc()->v50();
                     img = sit->vc()->v18();
                     imgId = sit->v64();
                     if (fabs(amount) >= 1.0f || money != 0)
                     {
                         {
-                            SrRZ sl(SR_GID, 0xec34d5ef, 1);
-                            body.app(SrRZ(SR_NBSP) + sl + SrRZ(SR_BR));
+                            cSLString sl(SR_GID, 0xec34d5ef, true);
+                            body.append(cRZString(SR_NBSP) + sl + cRZString(SR_BR));
                             if (fabs(amount) >= 1.0f)
                             {
-                                body.add(slA + SrRZO(SR_BR));
+                                body += slA + cRZString(SR_BR);
                             }
                             if (money != 0)
                             {
-                                body.add(slB + SrRZO(SR_BR));
+                                body += slB + cRZString(SR_BR);
                             }
                         }
                         break;
@@ -284,13 +260,13 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
                     }
                 }
                 case 5:
-                body = SrRZ(SR_GID, 0x2c16bcfe, 0);
+                body = cSLString(SR_GID, 0x2c16bcfe, false);
                 img = 3;
                 imgId = 0x17;
                 break;
                 case 1:
                 {
-                    ((SrIS*)&body)->v34(sit->v58());
+                    static_cast<cIGZString &>(body) = *sit->v58();
                     img = sit->v6c();
                     imgId = sit->v68();
                     void* key = sit->v80();
@@ -323,34 +299,34 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
                                 }
                             }
                         }
-                        SrRZ msg;
+                        cRZString msg;
                         if (flag)
                         {
                             if (!(w && w->s))
                             {
-                                ((SrIS*)&msg)->v34(sit->v88());
+                                static_cast<cIGZString &>(msg) = *sit->v88();
                                 imgId = sit->v8c();
                             }
                         }
                         else
                         {
-                            ((SrIS*)&msg)->v34(sit->v84());
+                            static_cast<cIGZString &>(msg) = *sit->v84();
                         }
-                        body.app(SrRZ(SR_NBSP) + msg);
+                        body.append(cRZString(SR_NBSP) + msg);
                         break;
                     }
                     else
                     {
                         if (fabs(amount) >= 1.0f || money != 0)
                         {
-                            body.add(SrRZO(SR_NBSP));
+                            body += cRZString(SR_NBSP);
                             if (fabs(amount) >= 1.0f)
                             {
-                                body.add(slA + SrRZO(SR_BR));
+                                body += slA + cRZString(SR_BR);
                             }
                             if (money != 0)
                             {
-                                body.add(slB + SrRZO(SR_BR));
+                                body += slB + cRZString(SR_BR);
                             }
                             break;
                         }
@@ -358,19 +334,19 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
                     }
                 }
                 case 2:
-                ((SrIS*)&body)->v34(sit->v5c());
+                static_cast<cIGZString &>(body) = *sit->v5c();
                 img = sit->v74();
                 imgId = sit->v70();
                 if (fabs(amount) >= 1.0f || money != 0)
                 {
-                    body.app(SrRZ(SR_NBSP));
+                    body.append(cRZString(SR_NBSP));
                     if (fabs(amount) >= 1.0f)
                     {
-                        body.add(slA + SrRZO(SR_BR));
+                        body += slA + cRZString(SR_BR);
                     }
                     if (money != 0)
                     {
-                        body.add(slB + SrRZO(SR_BR));
+                        body += slB + cRZString(SR_BR);
                     }
                     break;
                 }
@@ -384,27 +360,24 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
             const char* open2 = bold2 ? "<B>" : "";
             const char* close1 = bold1 ? "</B>" : "";
             const char* open1 = bold1 ? "<B>" : "";
-            SrSprintf(&out, kSituationHtmlFmt, 0x39, 0x44, 0x72, cr, cg, cb, 0, 0, 0xff,
+            RZStringSprintf(&out, kSituationHtmlFmt, 0x39, 0x44, 0x72, cr, cg, cb, 0, 0, 0xff,
                       name1.ToChar(), size1, open1, title.ToChar(), close1,
                       name2.ToChar(), size2, open2, body.ToChar(), close2);
-            text->v58(out, SrRZ("sc4://"));
+            text->v58(out, cRZString("sc4://"));
             int sz[3];
             text->v28(sz);
             sz[1] += 0x14;
-            SrRect* rc = text->vc()->vc0();
-            int rx1 = rc->x1;
-            int ry0 = rc->y0;
-            int h = rc->y1 - ry0;
+            SrRect rc = *text->vc()->vc0();
+            int h = rc.y1 - rc.y0;
             if (sz[1] > h)
             {
-                int rx0 = rc->x0;
-                int diff = ry0 - rc->y1 + sz[1];
+                int diff = rc.y0 - rc.y1 + sz[1];
                 if (diff + win->va8() > 0x1c2)
                 {
                     diff = 0x1c2 - win->va8();
                 }
                 win->vd4(win->va4(), win->va8() + diff);
-                text->vc()->vd4(rx1 - rx0, diff + h);
+                text->vc()->vd4(rc.x1 - rc.x0, diff + h);
                 SrWin* child = win->v8c(5);
                 if (child)
                 {
@@ -422,8 +395,8 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
         {
             win->v1c8(0x8bb696c1, new SrVar(arg3));
         }
-        SrWin* btn = 0;
-        if (win->v94(4, 0x5386d516, &btn))
+        cRZAutoRefCount<SrWin> btn;
+        if (win->v94(4, 0x5386d516, btn.AsPPVoid()))
         {
             SrProc* n = new SrProc(imgId);
             {
@@ -450,11 +423,11 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
             btn->v1c(a1c);
             if (a1c->m24 == 0)
             {
-                SrWin* tgt = 0;
-                if (win->v94(3, 0xc12cea13, &tgt))
+                cRZAutoRefCount<SrWin> tgt;
+                if (win->v94(3, 0xc12cea13, tgt.AsPPVoid()))
                 {
                     unsigned key[3];
-                    res = 0;
+                    SrWin *res = 0;
                     key[0] = 0x856ddbac;
                     key[1] = 0x46a006b0;
                     key[2] = imgId;
@@ -467,23 +440,10 @@ void SrMgr::SetupDialog(SrWin* win, SrSit* sit, void* arg3)
                         res->v8();
                     }
                 }
-                if (tgt)
-                {
-                    tgt->v8();
-                }
             }
-        }
-        if (btn)
-        {
-            btn->v8();
-        }
-        if (text)
-        {
-            text->v8();
         }
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: non-bold title font read the uninitialised close1 into open1 (original sets both to ""); the no-key branch of case 1 appended the &nbsp; line before testing amount/money, so it was added even when nothing followed (original tests first); tree-search gotos and the int buf[5] string replaced by a real loop with break and a local SrRZ
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0052CC50
