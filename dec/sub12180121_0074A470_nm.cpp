@@ -20,6 +20,7 @@ struct Brush {
     float a, b, c, d; int e; char f; char pad[3]; float g, h; int k; char pad2[0x10]; float m; char pad3[0x10];
     Brush();
 };
+struct FW { float v; };
 struct Quad { int a, b, c, d; };
 struct RectB { int v[4]; };
 struct STEA {
@@ -163,22 +164,22 @@ char STE::DoMessage(Msg* msg)
                         c_817->s10(2);
                         if (args->s3() >= 5)
                         {
-                            float p2, s2;
+                            FW p2, s2;
                             p = args->s5(2)->s36();
                             q = args->s5(1)->s36();
-                            p2 = p;
+                            p2 = *(FW *)&p;
                             s = args->s5(4)->s36();
                             r = args->s5(3)->s36();
-                            s2 = s;
+                            s2 = *(FW *)&s;
                             if (s11(q, p) && s11(r, s))
                             {
                                 i = args->s5(0)->s24();
                                 Brush br;
                                 br.a = q;
-                                br.b = p2;
+                                br.b = p2.v;
                                 br.c = r;
                                 br.e = -1;
-                                br.d = s2;
+                                br.d = s2.v;
                                 br.f = 1;
                                 if (args->s6(5))
                                 {
@@ -242,8 +243,5 @@ char STE::DoMessage(Msg* msg)
     return 1;
 }
 #pragma code_seg()
-// submitted: devol-tool; model none (volatile removed by script)
-// improves: 0074A470
-// cleaner: volatile removed (automatic)
 // submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0074A470

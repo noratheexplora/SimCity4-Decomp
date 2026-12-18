@@ -1,3 +1,5 @@
+"/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcISC4GroupObjectI_0040A1B0@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
+"/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcISC4Location_0040AF90@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcISndPlayer@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcSC4RewardAdvisorI@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRefHand2@VcIAuxU@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
@@ -870,4 +872,3 @@
 "/alternatename:?BeginDrag@cGZWinPanel@@QAEXHH@Z=?SetMemberA0@cGZWin@@QAEXII@Z"
 "/alternatename:?BeginScene@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"
 "/alternatename:?BeginStateBlock@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"
-"/alternatename:?Begin_004B0390@G98_0048CC30H_0048CC30@@QAEXPAUG98_0048CC30I_0048CC30@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"

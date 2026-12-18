@@ -14,9 +14,11 @@ void FUN_00847C20(unsigned *r, int n, Surf_00847C20 ds, Surf_00847C20 ss, Fl_008
         unsigned short *d = (unsigned short *)(ds.pitch * y + ds.p) + x;
         unsigned u = (x + fl.uo) % ss.w;
         for (int c = b - a; c; --c) {
+            unsigned w = 0xffffffff;
             if (fl.key) {
-            unsigned m = MulColor(0xffffffff, fl.col);
-            *d = (unsigned short)(((m & 0xf800f8) * 0x21 + (m & 0xfc00) * 8) >> 8);
+                unsigned m = MulColor(w, fl.col);
+                unsigned t = (m & 0xf800f8) * 0x21 + (m & 0xfc00) * 8;
+                *d = (unsigned short)(t >> 8);
             }
             ++d;
             if (++u >= ss.w) { u = 0; }
