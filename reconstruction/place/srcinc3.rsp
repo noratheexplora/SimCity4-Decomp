@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_0BE@PPPKHBFF@ILLEGAL_INSTRUCTION?$AA@
+/INCLUDE:??_C@_0BF@BAHDOBLE@ga_subway_congestion?$AA@
+/INCLUDE:??_C@_0BF@BCDJHKHD@glCullParameterdvEXT?$AA@
+/INCLUDE:??_C@_0BF@BCJKMFEK@g_fire_strike_chance?$AA@
 /INCLUDE:??_C@_0BF@BJILOMMD@GZWinEnableUserInput?$AA@
 /INCLUDE:??_C@_0BF@BLDLHPBP@glMultiTexCoord4sARB?$AA@
 /INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
@@ -230,6 +234,7 @@
 /INCLUDE:??_C@_0BI@JCEDBBBL@g_masstransit_funding_p?$AA@
 /INCLUDE:??_C@_0BI@JECFFGDK@DirectDrawCreateClipper?$AA@
 /INCLUDE:??_C@_0BI@JGAKIIP@GZWinGenerateInputEvent?$AA@
+/INCLUDE:??_C@_0BI@KAHHMGIE@Water?5Produced?3?5?$CFd?1?1?$CFd?6?$AA@
 /INCLUDE:??_C@_0BI@KAOPCOO@Add?5New?5Building?4?4?4?5?$CIB?$CJ?$AA@
 /INCLUDE:??_C@_0BI@KFLNLIDH@SideMotionPitchModifier?$AA@
 /INCLUDE:??_C@_0BI@KOEOGHHB@?$CFs?0?$CFs?0?$CFu?0?$CFu?0?$CFu?0?$CFd?0?$CFd?0?$CFd?$AA@
@@ -304,6 +309,7 @@
 /INCLUDE:??_C@_0BK@HPJAIBDN@?$DP?$DP?$DP?5Unknown?5exception?5?$DP?$DP?$DP?$AA@
 /INCLUDE:??_C@_0BK@HPJGLEOI@TrainFullThrottlePitchMax?$AA@
 /INCLUDE:??_C@_0BK@IHKCODIN@g_medium_airport_s1_count?$AA@
+/INCLUDE:??_C@_0BK@IJNKEIDD@Incinerator?5Capacity?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BK@JCNOEGO@g_medium_airport_s2_count?$AA@
 /INCLUDE:??_C@_0BK@JLFBOBOI@No?5such?5description?3?5?8?$CFs?8?$AA@
 /INCLUDE:??_C@_0BK@LPEAIADK@OneWayRoadBridgeExemplars?$AA@
@@ -314,6 +320,7 @@
 /INCLUDE:??_C@_0BK@ODEGGNBA@glCompressedTexImage2DARB?$AA@
 /INCLUDE:??_C@_0BK@PAIKFKAM@g_power_plant_count_solar?$AA@
 /INCLUDE:??_C@_0BK@PNPEJNCN@g_nd_count_import_garbage?$AA@
+/INCLUDE:??_C@_0BK@PPBJHJJE@Max?5power?5generated?3?5?$CFd?$CF?6?$AA@
 /INCLUDE:??_C@_0BL@BJAOINOH@SimCity?5Exception?5Minidump?$AA@
 /INCLUDE:??_C@_0BL@CFOJAAEB@Add?5New?5Lot?5Texture?4?4?4?5?$CIT?$CJ?$AA@
 /INCLUDE:??_C@_0BL@CKKCLKDF@glGetCompressedTexImageARB?$AA@
@@ -336,7 +343,9 @@
 /INCLUDE:??_C@_0BL@LCDHPINA@cSC4CivicBuildingSimulator?$AA@
 /INCLUDE:??_C@_0BL@LOAOOFCJ@g_groundhighway_tile_count?$AA@
 /INCLUDE:??_C@_0BL@LOKILEBO@g_elevated_rail_tile_count?$AA@
+/INCLUDE:??_C@_0BL@MGIPMAL@Age?5Degradation?3?5?$CF02?42f?$CF?$CF?6?$AA@
 /INCLUDE:??_C@_0BL@NAADDHIH@?5?5?50x?$CF08x?5?$CF10u?5?$CF?918?418s?5?$CFs?$AA@
+/INCLUDE:??_C@_0BL@NCCBBLEC@Power?5capacity?5used?3?5?$CFd?$CF?$CF?6?$AA@
 /INCLUDE:??_C@_0BL@NENODDDE@ForwardMotionPitchModifier?$AA@
 /INCLUDE:??_C@_0BL@NPEKKFN@Set?5Slope?5of?5Displayed?5Lot?$AA@
 /INCLUDE:??_C@_0BL@PEFPCGDJ@GL_ARB_texture_compression?$AA@
@@ -389,6 +398,8 @@
 /INCLUDE:??_C@_0BO@CMKIFFPE@g_nd_connection_present_power?$AA@
 /INCLUDE:??_C@_0BO@DEOFMOE@g_water_distressed_pipe_count?$AA@
 /INCLUDE:??_C@_0BO@DGPDDFPB@g_available_landfill_capacity?$AA@
+/INCLUDE:??_C@_0BO@FAMOGONJ@Waste?5to?5energy?5capacity?3?5?$CFd?6?$AA@
+/INCLUDE:??_C@_0BO@GHHNFDH@Water?5treatment?5capacity?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BO@HHAPLMEK@Not?5in?5dynamic?5particle?5block?$AA@
 /INCLUDE:??_C@_0BO@IEICNJMN@?$GAwhile?8?5condition?5too?5complex?$AA@
 /INCLUDE:??_C@_0BO@IFBOLHFC@AIMaxTurnChangePerMillisecond?$AA@
@@ -441,6 +452,7 @@
 /INCLUDE:??_C@_0CB@LPFOPKPH@cSC4BuildingDevelopmentSimulator@
 /INCLUDE:??_C@_0CB@MHABCAG@g_waste_to_energy_capacity_daily@
 /INCLUDE:??_C@_0CB@MJNMNCLM@?5FACE?$DN?$CCStocletITC?5TT?$CC?5SIZE?$DN2?$DO?$DMB?$DO@
+/INCLUDE:??_C@_0CB@MMFCEHHM@Incinerator?5capacity?5used?3?5?$CFd?$CF?$CF?6@
 /INCLUDE:??_C@_0CB@NNMNBDOJ@l_avenue_connection_congestion_h@
 /INCLUDE:??_C@_0CB@OPKJBAN@Unknown?5error?5in?5file?5selection?4@
 /INCLUDE:??_C@_0CC@DLAJMOHE@ga_monorail_station_utilization_@
@@ -467,12 +479,15 @@
 /INCLUDE:??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@
 /INCLUDE:??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
 /INCLUDE:??_C@_0CE@NNFPNFBM@DefaultSndDataSourcePlayer3DClas@
+/INCLUDE:??_C@_0CF@DDKALOGA@Water?5treatment?5capacity?5used?3?5?$CF@
 /INCLUDE:??_C@_0CF@EDIOKGO@?6?6Reason?3?5The?5footprint?5has?5chan@
 /INCLUDE:??_C@_0CF@JNBFAJFF@Attempt?5to?5play?5note?5with?5no?5cha@
 /INCLUDE:??_C@_0CF@MAPBLMNF@?$CFs?$CFs?5?$CF04u?4?$CF02u?4?$CF02u?5?$CF02u?4?$CF02u?4?$CF0@
 /INCLUDE:??_C@_0CF@NOIIMAP@fileextensionbackgroundcolordisa@
+/INCLUDE:??_C@_0CF@ODIDLKIH@Waste?5to?5energy?5capacity?5used?3?5?$CF@
 /INCLUDE:??_C@_0CF@OEINABDN@fileextensionforegroundcolordisa@
 /INCLUDE:??_C@_0CF@OOOEPABJ@Unknown?5error?5trying?5to?5delete?5i@
+/INCLUDE:??_C@_0CF@PIMAHKNG@Recycling?5center?5?$CF?$CF?5reduction?3?5?$CF@
 /INCLUDE:??_C@_0CG@FDFEHICA@LUAExtension_unlock_reward_build@
 /INCLUDE:??_C@_0CG@FLFMHCBP@AICrashSpeedAnimateCollisionThre@
 /INCLUDE:??_C@_0CG@GNCLIBFK@CrashSpeedInanimateCollisionThre@
@@ -708,6 +723,7 @@
 /INCLUDE:??_C@_0L@OCDDFJPI@Portuguese?$AA@
 /INCLUDE:??_C@_0L@OELLIGOI@RudderRate?$AA@
 /INCLUDE:??_C@_0L@OHPFOOIK@killHeight?$AA@
+/INCLUDE:??_C@_0L@OJNFABEH@Wealth?5$$?6?$AA@
 /INCLUDE:??_C@_0L@OLGBBFFE@Bar?5Value?3?$AA@
 /INCLUDE:??_C@_0L@ONDMNJK@GetMemInfo?$AA@
 /INCLUDE:??_C@_0L@OPMKBMEB@AileronMax?$AA@
@@ -728,6 +744,7 @@
 /INCLUDE:??_C@_0M@BODINCNH@tipstimeout?$AA@
 /INCLUDE:??_C@_0M@BOHKCMNK@RZCheckHeap?$AA@
 /INCLUDE:??_C@_0M@BPLNFPE@allowinsert?$AA@
+/INCLUDE:??_C@_0M@CAGNICFC@Wealth?5$$$?6?$AA@
 /INCLUDE:??_C@_0M@CAOCNBIA@colorbottom?$AA@
 /INCLUDE:??_C@_0M@CCNPGEGC@?$CIfor?5state?$CJ?$AA@
 /INCLUDE:??_C@_0M@CEEDCJLA@transparent?$AA@
@@ -760,6 +777,7 @@
 /INCLUDE:??_C@_0M@FAECFOJ@rightbottom?$AA@
 /INCLUDE:??_C@_0M@FENFNPNI@fallownosel?$AA@
 /INCLUDE:??_C@_0M@FMCGIOJ@camera_zoom?$AA@
+/INCLUDE:??_C@_0M@GAFCNKJC@?5?$CIwatered?$CJ?6?$AA@
 /INCLUDE:??_C@_0M@GAGGJKNC@GetAltitude?$AA@
 /INCLUDE:??_C@_0M@GBMLFHIM@tool_button?$AA@
 /INCLUDE:??_C@_0M@GFBCAHPH@trend_value?$AA@
@@ -1017,6 +1035,7 @@
 /INCLUDE:??_C@_0O@GKJKIGA@linegridcolor?$AA@
 /INCLUDE:??_C@_0O@GMDIPJJJ@try_again_msg?$AA@
 /INCLUDE:??_C@_0O@GOOOPOOL@?5?5?5?5?5?5Uint32?5?$AA@
+/INCLUDE:??_C@_0O@HEAAHLMK@?5?$CIunwatered?$CJ?6?$AA@
 /INCLUDE:??_C@_0O@HEEPFCGL@drivelistsize?$AA@
 /INCLUDE:??_C@_0O@HFJHIBPH@kDrawLotWalls?$AA@
 /INCLUDE:??_C@_0O@HGPFHAOE@?5?$CIavoid?5lots?$CJ?$AA@
@@ -1037,6 +1056,7 @@
 /INCLUDE:??_C@_0O@KIECPOBH@SimCity?54?4ini?$AA@
 /INCLUDE:??_C@_0O@KIIBPHGM@?5?5?5?5?5?5Sint32?5?$AA@
 /INCLUDE:??_C@_0O@KINPBJDE@SymLoadModule?$AA@
+/INCLUDE:??_C@_0O@KIOOMCGO@Capacity?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0O@KNCLKIH@GZWinTreeView?$AA@
 /INCLUDE:??_C@_0O@KNKBKCKB@kPreferOpaque?$AA@
 /INCLUDE:??_C@_0O@LDKKDIGH@drivenamefont?$AA@
@@ -1909,25 +1929,3 @@
 /INCLUDE:?GetCell@Row@?$cRZSparseMatrix@PAX@@QAE_NHPAPAUCell@2@@Z
 /INCLUDE:?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z
 /INCLUDE:?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z
-/INCLUDE:?GetColCountForRow@?$cRZSparseMatrix@PAX@@QAEHH@Z
-/INCLUDE:?GetControllerQInfo@Mgr51@@QAEPAUQI51@@PAUCtl51@@_N@Z
-/INCLUDE:?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
-/INCLUDE:?GetEnvironmentInterface@cSndSystem@@WM@AEPAVcISndEnvironment@@XZ
-/INCLUDE:?GetError@cGZPersistDBSerialRecordBase@@WBA@BE_NXZ
-/INCLUDE:?GetFieldVoid@cGZDBReadRecordPackedFile@@W3AE_NPAXI@Z
-/INCLUDE:?GetFieldVoid@cGZDBReadRecordRAM@@W3AE_NPAXI@Z
-/INCLUDE:?GetFieldVoid@cGZDBWriteRecordPackedFile@@W3AE_NPAXI@Z
-/INCLUDE:?GetFieldVoid@cGZMemRecord79@@W3AE_NPAXI@Z
-/INCLUDE:?GetFieldVoid@f104FileRd@@W3AE_NPAXI@Z
-/INCLUDE:?GetFieldVoid@f104FileRd@@W7AE_NPAXI@Z
-/INCLUDE:?GetID@cGZWinBtn@@W3BEIXZ
-/INCLUDE:?GetMatrixRow@?$cRZSparseMatrix@PAX@@QAE_NHPAPAURow@1@@Z
-/INCLUDE:?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
-/INCLUDE:?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
-/INCLUDE:?GetMinUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
-/INCLUDE:?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
-/INCLUDE:?GetPath@cDirFiles@@W3BEXAAVcIGZString@@@Z
-/INCLUDE:?GetPath@cGZDBSegmentPackedFile@@W3BEXAAVcIGZString@@@Z
-/INCLUDE:?GetPosition@cGZDBReadRecordRAM@@W3AEIXZ
-/INCLUDE:?GetPosition@cGZDBWriteRecordPackedFile@@W3AEIXZ
-/INCLUDE:?GetPosition@cGZMemRecord79@@W3AEIXZ

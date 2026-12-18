@@ -1716,6 +1716,7 @@
 /INCLUDE:??_C@_09FIJAECMI@USER?5?$CFs?$AN?6?$AA@
 /INCLUDE:??_C@_09FLPOKFJC@hungarian?$AA@
 /INCLUDE:??_C@_09FMOFFFMC@IGZWinGen?$AA@
+/INCLUDE:??_C@_09FNHGJCDE@Wealth?5$?6?$AA@
 /INCLUDE:??_C@_09FOPPJIJN@maaliskuu?$AA@
 /INCLUDE:??_C@_09FPAIPMKE@Norwegian?$AA@
 /INCLUDE:??_C@_09GCBJFNOI@kRenderUI?$AA@
@@ -2123,6 +2124,7 @@
 /INCLUDE:??_C@_0BD@DDJGAOKF@g_seaport_s3_count?$AA@
 /INCLUDE:??_C@_0BD@DFEIDFLA@congratulation_msg?$AA@
 /INCLUDE:??_C@_0BD@DHCIEKEK@traffic_accident_2?$AA@
+/INCLUDE:??_C@_0BD@DHKGEAID@Water?5consumed?3?5?$CFd?$AA@
 /INCLUDE:??_C@_0BD@DJADNCKL@glDrawBufferRegion?$AA@
 /INCLUDE:??_C@_0BD@DJAJJGAF@activate_situation?$AA@
 /INCLUDE:??_C@_0BD@DJENAAJK@GL_EXT_cull_vertex?$AA@
@@ -2189,11 +2191,13 @@
 /INCLUDE:??_C@_0BD@PLMNONHA@SetScriptAutoYield?$AA@
 /INCLUDE:??_C@_0BD@PPDMAODL@g_seaport_s2_count?$AA@
 /INCLUDE:??_C@_0BD@PPICJJOL@game?4advice_info?$CI?$CJ?$AA@
+/INCLUDE:??_C@_0BE@BBNGPBDH@Power?5consumed?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BE@BCGHIOOE@g_bus_station_count?$AA@
 /INCLUDE:??_C@_0BE@BHBDIKGG@max_target_distance?$AA@
 /INCLUDE:??_C@_0BE@BMBOHDKF@l_power_plant_age_h?$AA@
 /INCLUDE:??_C@_0BE@CCFCOIHA@Not?5inside?5a?5block?$CB?$AA@
 /INCLUDE:??_C@_0BE@CLBHIOGC@Add?5New?5Prop?4?4?4?5?$CIP?$CJ?$AA@
+/INCLUDE:??_C@_0BE@CMIEGIJB@Power?5produced?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BE@DCLKKIPG@Proxy?9Authorization?$AA@
 /INCLUDE:??_C@_0BE@DDBHAKNF@If?9Unmodified?9Since?$AA@
 /INCLUDE:??_C@_0BE@DOGNHHHO@min_target_distance?$AA@
@@ -2256,7 +2260,3 @@
 /INCLUDE:??_C@_0BE@PCNKEMNP@Module?3?5?$CFs?6Line?3?5?$CFd?$AA@
 /INCLUDE:??_C@_0BE@PKJCJEIA@RailBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BE@POPMPBIH@failure_aura_radius?$AA@
-/INCLUDE:??_C@_0BE@PPPKHBFF@ILLEGAL_INSTRUCTION?$AA@
-/INCLUDE:??_C@_0BF@BAHDOBLE@ga_subway_congestion?$AA@
-/INCLUDE:??_C@_0BF@BCDJHKHD@glCullParameterdvEXT?$AA@
-/INCLUDE:??_C@_0BF@BCJKMFEK@g_fire_strike_chance?$AA@

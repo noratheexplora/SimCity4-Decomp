@@ -1,3 +1,5 @@
+"/alternatename:?BeginScene@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"
+"/alternatename:?BeginStateBlock@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"
 "/alternatename:?Begin_004B0390@G98_0048CC30H_0048CC30@@QAEXPAUG98_0048CC30I_0048CC30@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"
 "/alternatename:?Begin_004B0390@H_3CE0_004B3CE0@@QAEXPAUIt_3CE0_004B3CE0@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"
 "/alternatename:?Begin_004B0390@H_6E60_00526E60@@QAEXPAUIt_6E60_00526E60@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"
@@ -938,6 +940,3 @@
 "/alternatename:?Cond_005E8CD0@G189A_005F0A10@@QAE_NPAUG189S_005F0A10@@@Z=?Write@G162O_005E8CD0@@QAE_NPAUG162St_005E8CD0@@@Z"
 "/alternatename:?Confirm_0071D920@TS__0071D920@@QAEEPAUTrip__0071D920@@@Z=?ConfirmRoute@Traffic@@QAEDPAX@Z"
 "/alternatename:?Connections@Sim_007241B0@@QAEXHHHH@Z=_sub_0071A860"
-"/alternatename:?ConstEnumElements@cRZUnknownList@@UAE_NAAVcIGZUnknownEnumerator@@PAVcIGZUnknown@@I@Z=?EnumElements@cRZUnknownList@@UAE_NAAVcIGZUnknownEnumerator@@PAVcIGZUnknown@@I@Z"
-"/alternatename:?Construct@@YAXPAMPBM@Z=?FUN_00496810@@YAXPAI0@Z"
-"/alternatename:?Construct@G88RefCount_00778220@@QAEXXZ=??0cRZRefCount@@QAE@XZ"

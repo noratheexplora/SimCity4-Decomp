@@ -172,6 +172,7 @@
 "/alternatename:?AddChild3@cHtmlParserView@@QAE_NPAVcHtmlItem@@@Z=?F8FEEFA@cHtmlParserView@@QAE_NH@Z"
 "/alternatename:?AddChild@cHtmlParserView@@QAE_NPAVcHtmlItem@@@Z=?AddChild@cHtmlParserView_00907CCA@@QAE_NPAVcHtmlItem_00907CCA@@@Z"
 "/alternatename:?AddCodePlugins_00451C30@cSC4App_00451C30@@QAEHAAUAppStr_00451C30@@@Z=_sub_00451260"
+"/alternatename:?AddDemand_006A5350@cSC4DemandSimulator_006A5350_006A5350@@QAE_NIIPAPAUcISC4Demand_006A5350_006A5350@@@Z=?F@G231_006A5210@@QAE_NIII@Z"
 "/alternatename:?AddDestinationLocation@G991_Disp_00426CE0@@QAE_NABUG991_Loc_00426CE0@@H@Z=?Add@G127_MD_00434BA0@@QAE_NABUG127_El_00434BA0@@E@Z"
 "/alternatename:?AddDynamicLibrariesHere@cGZApp@@UAEXXZ=?Slot4@cHtmlItem@@UAEXXZ"
 "/alternatename:?AddEditFlag@TE@@QAEXI@Z=?AddEditFlag@cGZWinTextEdit@@UAEXI@Z"
@@ -1003,4 +1004,3 @@
 "/alternatename:?AsPPVoid@?$cMemberRef@VcIGZUnknown@@$01@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISndObject28@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcI206077D2@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
-"/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcIGZWinGrid_00666900@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"

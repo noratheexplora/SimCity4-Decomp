@@ -1,3 +1,8 @@
+"/alternatename:?FUN_00913c46@@YAPAUG190_I_0078DCE0@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
+"/alternatename:?FUN_00913c46@@YAPAUG194S_005FB1D0@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
+"/alternatename:?FUN_00913c46@@YAPAUG196Q_007913A0@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
+"/alternatename:?FUN_00913c46@@YAPAUG197WM_0066A4E0@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
+"/alternatename:?FUN_00913c46@@YAPAUGM@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
 "/alternatename:?FUN_00913c46@@YAPAUIM_005F9790@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
 "/alternatename:?FUN_00913c46@@YAPAUMain818@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
 "/alternatename:?FUN_00913c46@@YAPAUMgr@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
@@ -862,4 +867,3 @@
 "/alternatename:?FindRoad_004BD320@A3Tool_004BD320@@QAEXPAUA3V_004BD320@@PAH@Z=_sub_004BCB00"
 "/alternatename:?FindString@cGZWinCombo@@UAE_NPAVcIGZString@@PAH@Z=?RemoveStringByText@cGZWinCombo@@UAE_NPAVcIGZString@@@Z"
 "/alternatename:?FindSw_0059A2A0@@YADPAUIdx_0059A2A0@@PAUArgs_0059A2A0@@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
-"/alternatename:?FindSwitchArgumentIndices_005984D0@@YA_NPAV?$vector@IV?$allocator@I@_STL@@@_STL@@PBV?$vector@UTok_598_005984D0@@V?$allocator@UTok_598_005984D0@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"

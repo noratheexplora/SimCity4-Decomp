@@ -1,3 +1,4 @@
+"/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcIGZWinGrid_00666900@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcIPropertyStore@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcISC4GroupObjectI_0040A1B0@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@VcISC4Location_0040AF90@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
@@ -871,5 +872,3 @@
 "/alternatename:?Begin@tRecordIndex@@QAE?AUtIndexIter@@XZ=?begin@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@UcGZPersistResourceKey@@UResourceKeyHash@cGZDBSegmentPackedFile@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@@2@UcGZPersistResourceKey@@UResourceKeyHash@cGZDBSegmentPackedFile@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UCompressedRecordData@cGZDBSegmentPackedFile@@@_STL@@@2@@2@XZ"
 "/alternatename:?BeginDispatch_0046A630@DM981j_0046A630@@QAEDPAURec981j_0046A630@@@Z=_sub_004698F0"
 "/alternatename:?BeginDrag@cGZWinPanel@@QAEXHH@Z=?SetMemberA0@cGZWin@@QAEXII@Z"
-"/alternatename:?BeginScene@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"
-"/alternatename:?BeginStateBlock@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"

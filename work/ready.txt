@@ -24590,3 +24590,5 @@ dec/sub12180121_004B4DE0_mu.cpp
 dec/sub12180201_00616800_mu.cpp
 dec/sub12180201_006B4120_mu.cpp
 dec/sub12180201_004B2F70_mu.cpp
+dec/sub12180228_004CCF60_mu.cpp
+dec/sub12180228_006A5350_mu.cpp

@@ -1,3 +1,5 @@
+"/alternatename:?SetCurrentThreadPriority@cRZThread4E_004E03F0@@SAIH@Z=?SetCurrentThreadPriority@cRZThread@@SAIH@Z"
+"/alternatename:?SetCursor@WinA_0099A3A7@@QAEXPAVcIGZCursor@@_N@Z=?SetCursor@cGZWin@@UAEXPAVcIGZCursor@@_N@Z"
 "/alternatename:?SetCursor@cGZWin_007BE4E0@@UAEXPAVcIGZCursor_007BE4E0@@_N@Z=?SetCursor@cGZWin@@UAEXPAVcIGZCursor@@_N@Z"
 "/alternatename:?SetCursor@cWinA152@@UAEXPAVcIGZCursor@@_N@Z=?f999B56@Obj@@QAEXPAXH@Z"
 "/alternatename:?SetCursorD@Obj@@QAEXPAXH@Z=?SetCursor@cGZWin@@UAEXPAVcIGZCursor@@_N@Z"
@@ -1074,4 +1076,3 @@
 "/alternatename:?SndCheck_0087856A@@YAXJ@Z=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?SndPropertyIdFromIndex@@YAII@Z=?LookupSndTable@@YAII@Z"
 "/alternatename:?SndVolToDb_00876894@@YAHH@Z=?SndVolToDb@@YAHH@Z"
-"/alternatename:?SolveMultiTypeIntersections_00635CB0@Tool_00635CB0@@QAEXPAV?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@PAV?$vector@IV?$allocator@I@_STL@@@3@H@Z=_sub_00634820"

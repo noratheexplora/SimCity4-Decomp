@@ -6,7 +6,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-template <class T> struct W_prmw { T v; W_prmw() {} W_prmw(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw &operator=(T x) { v = x; return *this; } };
 struct Elem { char type; char flags; char c; char p3; float x, y, z; char p10[0x18]; uint* vb; uint* ve; char p30[4]; };
 struct ElemVec { Elem* b; Elem* e; };
 struct Cfg { V4 V1 V1 V1 virtual void Size(uint*, uint*); V4 V4 V4 V1 V1 V1 virtual ElemVec* Elems(); virtual Elem* Main(); };
@@ -14,13 +13,13 @@ struct F4C { V4 V4 virtual Cfg* Get(uint); };
 struct Cs { V4 V1 V1 virtual float TileSize(); };
 struct Key { uint t, g, i; Key() { t = 0; g = 0; i = 0; } };
 struct Node { Node* next; uint val; };
-struct It { Node* node; void* ht; int _pad_prm[2]; };
+struct It { Node* node; void* ht; uint& operator*() const { return node->val; } };
 void operator delete(void*);
 struct Table {
     int h; void* a; void* b; void* c; int count;
     void Init(int);
     void Clear();
-    void Begin(It*);
+    It Begin();
     __forceinline Table(int n) { a = 0; b = 0; c = 0; count = 0; Init(n); }
     __forceinline ~Table() { Clear(); if (a) operator delete(a); }
 };
@@ -35,7 +34,7 @@ struct Health { V16 V16 V4 V4 V4 V1 virtual char Range(IO*, float*, float*, floa
 struct Helper { void SetCategories(uint); void Done(); };
 struct F1C { V16 V16 V16 V1 virtual Helper* GetHelper(); };
 struct Da8 { V16 V16 virtual int Conv(uint); };
-struct Fmt { int a, b; __forceinline Fmt(bool x, int y) { a = x; b = y; } };
+struct Fmt { int a, b; __forceinline Fmt(int x, int y) { a = x; b = y; } __forceinline Fmt(const Fmt& o) { a = o.a; b = o.b; } };
 struct DC {
     V1 V1 virtual void Release(); virtual char Init(uint, uint, Fmt); virtual void Close(); V1
     virtual char Begin(int); virtual void End(int); V4 V4 V1 V1
@@ -56,7 +55,7 @@ struct SP {
 struct DStr;
 struct Str { void* v; char* p; char r[0x10]; Str(const char*); __forceinline ~Str() { if (p) operator delete(p); } };
 struct DStr { char r[0x14]; void Assign(Str&); };
-struct Attr { char a; char p[0xf]; int e; Attr(); };
+struct Attr { char a; char p[0xf]; float e; Attr(); };
 struct Ent { char c; float x, y, z; Occ* occ; };
 struct EntVec { char r[0x10]; void Add(Ent*); };
 extern Mgr* DAT_00b43d10; extern Cs* DAT_00b43cf4; extern Health* DAT_00b43da4; extern Fire* DAT_00b43d78;
@@ -68,7 +67,7 @@ char GetC(Holder*, uint, unsigned char*);
 __forceinline const uint& Max(const uint& a, const uint& b) { return a < b ? b : a; }
 struct PlaceLot {
     char p0[0x1c]; F1C* f1c; char p20[0x10]; uint f30; char p34[0x18]; F4C* f4c; char p50[0x18]; F68* f68; char p6c[0x1c];
-    char f88[0x28]; DStr fb0; DStr fc4; char pd8[0xc]; Occ* fe4; char pe8[0x18]; Bind* f100; float f104; W_prmw<char> f108; char p109[3];
+    char f88[0x28]; DStr fb0; DStr fc4; char pd8[0xc]; Occ* fe4; char pe8[0x18]; Bind* f100; float f104; char f108; char p109[3];
     float f10c, f110, f114; char p118[4]; float f11c, f120; uint f124; char p128[0x18]; int f140; EntVec f144; int f154;
     void SetAttrs(void*, Attr*, int);
     void Run();
@@ -88,7 +87,6 @@ void PlaceLot::Run()
     Occ** pp = &fe4;
     if (*pp == 0)
     {
-        Attr attr;
         Table tbl(100);
         Key key;
         Elem* e = cfg->Main();
@@ -106,9 +104,7 @@ void PlaceLot::Run()
             }
             if (tbl.count)
             {
-                It it;
-                tbl.Begin(&it);
-                if (f68->Find(it.node->val, &key))
+                if (f68->Find(*tbl.Begin(), &key))
                 {
                     if (*pp)
                     {
@@ -125,12 +121,10 @@ void PlaceLot::Run()
                         o->Set(0x10);
                         SetProp(o->AsHolder(), 0x29244db, 1);
                         SetProp(o->AsHolder(), 0x29f013e6, 1);
-                        {
-                            attr.a = 2;
-                            Attr attr_s1;
-                            SetAttrs(f88, &attr_s1, 0);
-                            attr_s1.e = 0;
-                        }
+                        Attr attr;
+                        attr.a = 2;
+                        attr.e = 0.0f;
+                        SetAttrs(f88, &attr, 0);
                         f124 = 0;
                         Holder* hd = o->AsHolder();
                         if (police->Has(o))
@@ -292,7 +286,6 @@ void PlaceLot::Run()
             }
             else
             {
-                sz = (float)tex;
                 if (m <= 0x10)
                 {
                     tex = 0x10;
@@ -315,6 +308,7 @@ void PlaceLot::Run()
                         }
                     }
                 }
+                sz = (float)tex;
             }
             f104 = sz;
             uint y = (tex - h2) >> 1;
@@ -370,4 +364,9 @@ void PlaceLot::Run()
 }
 #pragma code_seg()
 // submitted: wave26-b; model claude-opus-5-5
+// improves: 004C0680
+
+
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: draft read tex uninitialised for sz in the m<=0x100 branch, passed Fmt(9,..) through a bool (pushed 1), and wrote attr.e after SetAttrs on a second Attr
 // improves: 004C0680
