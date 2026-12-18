@@ -1,5 +1,6 @@
 //@@block 0044CE40
 #include <string>
+
 typedef unsigned int uint32_t;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -56,13 +57,13 @@ public:
 	int ArgCount();
 	bool IsSwitchPresent(const cIGZString &sw, cIGZString &value, bool remove);
 	bool EraseArg(int i);
-	char pad[0x2c];
+	char pad_0x4[0x38];   // 0x3c bytes (ctor 0x914A30 fills up to +0x28 + a string)
 };
 struct cIGZFramework { V16 V4 V1 virtual cIGZCmdLine *CommandLine(); };
 cIGZFramework *RZGetFramework();
 struct cILangMgr { V4 V4 virtual void SetLanguage(uint32_t l); virtual bool IsValid(uint32_t l); virtual uint32_t DefaultLanguage();
     V4 V1 V1 V1 virtual bool FromName(cIGZString *s, uint32_t *l); virtual bool FromCode(cIGZString *s, uint32_t *l); };
-struct Mode { uint32_t w, h, d; int extra[6]; };
+struct Mode { uint32_t w, h, d; int extra[4]; };
 struct cIObj { V1 V1 virtual void Release(); V4 V1 virtual void SetType(uint32_t k); };
 struct cIGfx { virtual bool QueryInterface(uint32_t id, cIObj **o); V1 V1 V1 V4 V1 V1 virtual void GetMode(Mode *m);
     V16 V16 V4 V4 V1 V1 virtual void SetMode(Mode *m); V1 virtual void SetWindowed(bool b); };
@@ -226,5 +227,6 @@ void cSC4App::DoPreferencesChanged(bool on)
         }
     }
 }
-// submitted: noratheexplora
+#pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0044CE40

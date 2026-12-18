@@ -1,3 +1,11 @@
+/INCLUDE:??_C@_0BE@ODFGDPFI@cSC4DemandSimulator?$AA@
+/INCLUDE:??_C@_0BE@OFDDGALM@?$DM?1B?$DO?$DM?1FONT?$DO?$DM?1BLINK?$DO?$AA@
+/INCLUDE:??_C@_0BE@OGBPLNCO@DecaySpeedPerSecond?$AA@
+/INCLUDE:??_C@_0BE@OIDBHDHI@kMaxParticlesTarget?$AA@
+/INCLUDE:??_C@_0BE@OJNHBMGI@winflag_ignoremouse?$AA@
+/INCLUDE:??_C@_0BE@ONHKDJNL@Illegal?5Register?5Id?$AA@
+/INCLUDE:??_C@_0BE@PBGDHEDB@kForceTextureRepeat?$AA@
+/INCLUDE:??_C@_0BE@PCNKEMNP@Module?3?5?$CFs?6Line?3?5?$CFd?$AA@
 /INCLUDE:??_C@_0BE@PKJCJEIA@RailBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BE@POPMPBIH@failure_aura_radius?$AA@
 /INCLUDE:??_C@_0BE@PPPKHBFF@ILLEGAL_INSTRUCTION?$AA@
@@ -602,6 +610,7 @@
 /INCLUDE:??_C@_0FH@BJLLDODN@Error?5?3?5cSC4AudioAmbienceManager@
 /INCLUDE:??_C@_0FK@HGLJHBFD@Error?3?5cSC4AudioAmbienceLayer?3?3_@
 /INCLUDE:??_C@_0FM@KKDJOJNO@One?5or?5more?5lot?5objects?5don?8t?5fi@
+/INCLUDE:??_C@_0FM@OBBHDOLO@cSC4RewardAdvice?3?3GetTrigger?$CI?$CJ?5?9@
 /INCLUDE:??_C@_0FO@EBKJHDLG@Unable?5to?5find?5game?5data?4?5This?5i@
 /INCLUDE:??_C@_0GB@POCLOHO@HTTP?11?41?5200?5OK?6Server?3?5cRZNetCo@
 /INCLUDE:??_C@_0GC@MCILIHHE@cInternetService?3?3LaunchBrowser?5@
@@ -657,6 +666,7 @@
 /INCLUDE:??_C@_0L@EFBFMBEE@Mi?C?$KJrcoles?$AA@
 /INCLUDE:??_C@_0L@EFONHAGA@?5Exemplar?5?$AA@
 /INCLUDE:??_C@_0L@EGBPFLC@BREAKPOINT?$AA@
+/INCLUDE:??_C@_0L@EGCKCJDC@background?$AA@
 /INCLUDE:??_C@_0L@EIFOCJHM@Mercoled?C?$KM?$AA@
 /INCLUDE:??_C@_0L@ELGHHMFI@?$CIfor?5step?$CJ?$AA@
 /INCLUDE:??_C@_0L@EPOIPPM@?$CFu?3?$CF?42u?5?$CFs?$AA@
@@ -758,6 +768,7 @@
 /INCLUDE:??_C@_0M@CMFFKFHP@Retry?9After?$AA@
 /INCLUDE:??_C@_0M@CMFKAEHM@task_action?$AA@
 /INCLUDE:??_C@_0M@CMKIAKEK@time_of_day?$AA@
+/INCLUDE:??_C@_0M@CMNHEAPB@charspacing?$AA@
 /INCLUDE:??_C@_0M@CPMNPNNN@commentsrmu?$AA@
 /INCLUDE:??_C@_0M@DANAGKBP@CreateGZLog?$AA@
 /INCLUDE:??_C@_0M@DBIDDDEI@SetCityName?$AA@
@@ -824,6 +835,7 @@
 /INCLUDE:??_C@_0M@KFJNBCHF@defaultpath?$AA@
 /INCLUDE:??_C@_0M@KGEJMFG@frowheading?$AA@
 /INCLUDE:??_C@_0M@KGGAJAJ@Courier?5New?$AA@
+/INCLUDE:??_C@_0M@KGGHHEHF@linespacing?$AA@
 /INCLUDE:??_C@_0M@KGGOPAOC@camera_jump?$AA@
 /INCLUDE:??_C@_0M@KINPGJFG@New?5Zealand?$AA@
 /INCLUDE:??_C@_0M@KLLIJJEP@Help?5System?$AA@
@@ -1039,6 +1051,7 @@
 /INCLUDE:??_C@_0O@GKJKIGA@linegridcolor?$AA@
 /INCLUDE:??_C@_0O@GMDIPJJJ@try_again_msg?$AA@
 /INCLUDE:??_C@_0O@GOOOPOOL@?5?5?5?5?5?5Uint32?5?$AA@
+/INCLUDE:??_C@_0O@GPIKDHBE@strikethrough?$AA@
 /INCLUDE:??_C@_0O@HEAAHLMK@?5?$CIunwatered?$CJ?6?$AA@
 /INCLUDE:??_C@_0O@HEEPFCGL@drivelistsize?$AA@
 /INCLUDE:??_C@_0O@HFJHIBPH@kDrawLotWalls?$AA@
@@ -1069,6 +1082,7 @@
 /INCLUDE:??_C@_0O@LKMHPIAL@Swiss?5Italian?$AA@
 /INCLUDE:??_C@_0O@LLIIFGGN@create_target?$AA@
 /INCLUDE:??_C@_0O@LLIMBFDM@trip_on_train?$AA@
+/INCLUDE:??_C@_0O@LNEDFJAH@xadvancescale?$AA@
 /INCLUDE:??_C@_0O@LNMEEKAJ@coloroutlineb?$AA@
 /INCLUDE:??_C@_0O@MBOMFJMG@tutorialtasks?$AA@
 /INCLUDE:??_C@_0O@MCMFENKA@SymInitialize?$AA@
@@ -1917,15 +1931,3 @@
 /INCLUDE:?FUN_0064cc20_0064CC20@@YADXZ
 /INCLUDE:?FUN_00a7a950_00A7A950@@YAXXZ
 /INCLUDE:?FUN_00a7ae50_00A7AE50@@YAXXZ
-/INCLUDE:?FactSecond_005D4A10@@YAXXZ
-/INCLUDE:?FillCaps@@YGXUD3DDEVICEDESC7@@PAUcCaps@@@Z
-/INCLUDE:?Fill_00831200@@YGXPAIHPAUSurf_00831200@@II@Z
-/INCLUDE:?Fill_0083DEA0@@YGXPAIHPAUSurf_0083DEA0@@PAUGrad_0083DEA0@@@Z
-/INCLUDE:?Fill_0083DFB0@@YGXPAIHPAUSurf_0083DFB0@@II@Z
-/INCLUDE:?Fill_00854E60@@YGXPAIHPAUSurf_00854E60@@PAUGrad_00854E60@@@Z
-/INCLUDE:?Fill_00854F70@@YGXPAIHPAUSurf_00854F70@@II@Z
-/INCLUDE:?Fill_00855040@@YGXPAIHPAUSurf_00855040@@PAUGrad_00855040@@@Z
-/INCLUDE:?FindCol@?$cRZSparseMatrix@PAX@@QAE?AUCellIter@1@H@Z
-/INCLUDE:?FindEffectDesc@cSC4EffectsManager_0058F5A0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
-/INCLUDE:?Flush@f104FileRd@@WCA@AEXXZ
-/INCLUDE:?GZOnMouseUpL@cSC4View3DWin_007E8170@@UAE_NHHI@Z

@@ -20,10 +20,11 @@ struct DatG {
     DatG* Ctor();
 };
 struct VecG { DatG* b; DatG* e; void* c; int Push(DatG*); };
-struct UVecG { uint* b; uint* e; uint* c; void Aux(uint*, int*, char*, int, int); };
+struct EmptyG;
+struct UVecG { uint* b; uint* e; uint* c; void Aux(uint*, int*, char*, int, int); void CopyVec(EmptyG*); };
 struct TNodeG { char p[0x14]; UVecG v; };
 struct EmptyG { uint* b; uint* e; uint* c; };
-struct PairG { uint key; UVecG v; void CopyVec(EmptyG*); };
+struct PairG { uint key; UVecG v; };
 struct ResultG { TNodeG* it; W_prmw<char> ok; };
 struct TreeG {
     TNodeG* head;
@@ -37,7 +38,7 @@ struct MgrG {
 void FUN_00513a60(int a1, MgrG* mgr)
 {
     ResultG res;
-    ExG* ex = 0;
+    ExG* ex;
     int idx;
     if (DAT_00b43ca8->Open(a1, 0xa52160f5, &ex, 0, 0))
     {
@@ -49,24 +50,24 @@ void FUN_00513a60(int a1, MgrG* mgr)
                 if (val == mgr->want)
                 {
                     DatG td;
-                    (&mgr->v)->Push(td.Ctor());
+                    VecG *vec = &mgr->v;
+                    vec->Push(td.Ctor());
                     td.vp = &PTR_FUN_00a80810;
                     if (td.sb)
                     {
                         RzDeleteG(td.sb);
                     }
-                    DatG* last = (&mgr->v)->e - 1;
+                    DatG* last = vec->e - 1;
                     {
-                        idx = (&mgr->v)->e - (&mgr->v)->b - 1;
+                        idx = vec->e - vec->b - 1;
                         last->ex = ex;
                         ex->AddRef();
                         mgr->Register(last, ex);
-                        uint* p = last->ids;
                         {
                             TreeG* t = &mgr->t;
-                            for (uint i = 0; i < last->cnt; i++, p++)
+                            for (uint i = 0; i < last->cnt; i++)
                             {
-                                uint id = *p;
+                                uint id = last->ids[i];
                                 uint key = id;
                                 TNodeG* it;
                                 t->Find(&it, &key);
@@ -79,7 +80,7 @@ void FUN_00513a60(int a1, MgrG* mgr)
                                     ev.e = 0;
                                     ev.c = 0;
                                     pr.key = id;
-                                    pr.CopyVec(&ev);
+                                    pr.v.CopyVec(&ev);
                                     t->Insert(&res, &pr);
                                     if (pr.v.b)
                                     {
@@ -123,4 +124,7 @@ void FUN_00513a60(int a1, MgrG* mgr)
 
 // submitted: wave27-c; model claude-opus-5-5
 // fixes-bug: best draft always 'continue's when the id is not in the map (the head==cur test sits before Insert, so insert+push_back are dead; orig tests after insert at 0x513BD5), calls Register before AddRef (orig AddRef at 0x513B2F first), and sets pair.key after insert (orig stores it before the vector copy ctor at 0x513B9A)
+// improves: 00513A60
+
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00513A60
