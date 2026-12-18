@@ -36219,3 +36219,5 @@
 0079E5A0 5C text  # ?SetControls_0079E5A0@@YAXPAUIW878_0079E5A0@@IIH@Z  src/game/cSC4WinMapView/GM1342_007A0F30_MU.cpp
 007A6290 236 text  # ?Show878@MV878_0079E5A0@@UAEXXZ  src/game/cSC4WinMapView/GM1342_007A0F30_MU.cpp
 007A56E0 AF4 text  # ?DoMessage@cSC4WinMapView@@UAE_NPAUcIGZMessage2Standard@@@Z  src/game/cSC4WinMapView/GM1342_007A0F30_MU.cpp
+006772C0 109 text  # ?Find@cPrefixLookup_006772C0@@UAEIPBD@Z  src/game/_unsorted/SUB12180747_006772C0_MU.cpp
+006B1790 E2 text  # ?KillFloraOccupant@cSC4FloraSimulator_006B1790_006B1790@@QAE_NPAVcISC4Occupant_006B1790_006B1790@@@Z  src/game/cSC4FloraSimulator/SUB12180747_006B1790_MU.cpp

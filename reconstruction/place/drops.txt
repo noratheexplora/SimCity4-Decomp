@@ -38709,6 +38709,7 @@ $L532
 ?Find@cGZPropertyFile@@QAE_NPBUcGZPropertyHeader@@PAPAVcGZPropertyArray@@@Z
 ?Find@cHashT@@QAEPAXPBI@Z
 ?Find@cMapRec@@QAEPAURbNode@@ABI@Z
+?Find@cPrefixLookup_006772C0@@UAEIPBD@Z
 ?Find@cRZCmdLine@@UBEHABVcIGZString@@_N@Z
 ?Find@cRZString@@QAEIABV1@I@Z
 ?Find@cRZString@@UBEIABVcIGZString@@I_N@Z
@@ -47969,6 +47970,7 @@ $L532
 ?Kill@cLuaThreads@@QAE_NPAUlua_State@@H@Z
 ?Kill@cLuaThreads_008BCEE0@@QAE_NPAUlua_State_008BCEE0@@H@Z
 ?KillAllFires@cSC4DisasterInstanceFire_0057A200@@QAE_NXZ
+?KillFloraOccupant@cSC4FloraSimulator_006B1790_006B1790@@QAE_NPAVcISC4Occupant_006B1790_006B1790@@@Z
 ?KillOrph@G14EM@@QAEXXZ
 ?KillSelf@G141D_00685780@@QAEXH@Z
 ?KillThread@cLuaIface@@QAE_NH@Z
@@ -65007,6 +65009,7 @@ $L532
 ?allocate@?$RZAlloc_006ACE00@U?$_List_node@PAUcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAUcISC4Occupant@@@_STL@@IPBX@Z
 ?allocate@?$RZAlloc_006DFF70@U?$_List_node@PAUcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAUcISC4Occupant@@@_STL@@IPBX@Z
 ?allocate@?$SC4Alloc_004A58D0@U?$_List_node@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@@_STL@@@@QAEPAU?$_List_node@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@@_STL@@IPBX@Z
+?allocate@?$SC4Alloc_006B1790_006B1790@U?$_List_node@PAVcISC4Occupant_006B1790_006B1790@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006B1790_006B1790@@@_STL@@IPBX@Z
 ?allocate@?$allocator@U?$S@$08@@@_STL@@QAEPAU?$S@$08@@IPBX@Z
 ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
 ?allocate@?$allocator@U?$_List_node@U?$S@$06@@@_STL@@@_STL@@QAEPAU?$_List_node@U?$S@$06@@@2@IPBX@Z
@@ -67438,6 +67441,7 @@ $L532
 ?find@Map_711A_00711A70@@QAE?AUIt_711A_00711A70@@ABI@Z
 ?find@Map_A480_006AA480@@QAE?AUIt_A480_006AA480@@ABK@Z
 ?find@Mp_00668120@@QAEIPAPAUNd_00668120@@PAH@Z
+?find@PrefixMap_006772C0@@QAEPAUPrefixNode_006772C0@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ?find@PropMap_00672D60@@QAEPAUPIter_00672D60@@PAU2@ABI@Z
 ?find@RbT_676_006765D0@@QAEPAURbN_676_006765D0@@ABUStr_676_006765D0@@@Z
 ?find@Str_4427F0_004427F0@@QBEIPBDII@Z

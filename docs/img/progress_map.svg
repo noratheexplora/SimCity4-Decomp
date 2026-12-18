@@ -17,7 +17,7 @@
 <text x='691' y='23' fill='#8b949e'>Set aside</text>
 <rect x='778' y='12' width='12' height='12' rx='3' fill='#8b949e40'/>
 <text x='796' y='23' fill='#8b949e'>Padding, data, no function</text>
-<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 57.27% integrated</text>
+<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 57.28% integrated</text>
 <text x='86' y='109' fill='#8b949e' font-size='10' text-anchor='end'>0x407000</text>
 <rect x='92' y='99' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='137' fill='#8b949e' font-size='10' text-anchor='end'>0x437000</text>
@@ -1989,9 +1989,7 @@
 <rect x='1061.05' y='435' width='15.59' height='13' fill='#2f9e44'/>
 <rect x='1076.68' y='435' width='0.75' height='13' fill='#3b8eea'/>
 <rect x='1077.49' y='435' width='4.51' height='13' fill='#2f9e44'/>
-<rect x='92.00' y='463' width='3.49' height='13' fill='#2f9e44'/>
-<rect x='95.54' y='463' width='1.33' height='13' fill='#8b7cf0'/>
-<rect x='96.91' y='463' width='1.61' height='13' fill='#2f9e44'/>
+<rect x='92.00' y='463' width='6.52' height='13' fill='#2f9e44'/>
 <rect x='98.53' y='463' width='7.55' height='13' fill='#3b8eea'/>
 <rect x='106.10' y='463' width='0.81' height='13' fill='#2f9e44'/>
 <rect x='106.90' y='463' width='5.12' height='13' fill='#8b7cf0'/>
@@ -2165,11 +2163,10 @@
 <rect x='270.37' y='491' width='18.79' height='13' fill='#2f9e44'/>
 <rect x='289.23' y='491' width='0.64' height='13' fill='#3b8eea'/>
 <rect x='289.87' y='491' width='1.23' height='13' fill='#8b7cf0'/>
-<rect x='291.16' y='491' width='16.78' height='13' fill='#2f9e44'/>
-<rect x='308.00' y='491' width='1.14' height='13' fill='#8b7cf0'/>
+<rect x='291.16' y='491' width='17.98' height='13' fill='#2f9e44'/>
 <rect x='309.21' y='491' width='1.30' height='13' fill='#3b8eea'/>
 <rect x='310.58' y='491' width='6.51' height='13' fill='#2f9e44'/>
-<rect x='317.10' y='491' width='6.39' height='13' fill='#8b7cf0'/>
+<rect x='317.10' y='491' width='6.39' height='13' fill='#3b8eea'/>
 <rect x='323.55' y='491' width='4.77' height='13' fill='#2f9e44'/>
 <rect x='328.38' y='491' width='2.39' height='13' fill='#3b8eea'/>
 <rect x='330.80' y='491' width='7.93' height='13' fill='#2f9e44'/>

@@ -1,4 +1,61 @@
 //@@block 006B1EA0
+#include <list>
+#include <stddef.h>
+#include <new>
+class cIGZAllocatorService
+{
+public:
+    virtual bool QueryInterface(unsigned riid, void **obj);
+    virtual unsigned AddRef();
+    virtual unsigned Release();
+    virtual void *Allocate(unsigned size);   // +0x0c
+    virtual void Deallocate(void *p);        // +0x10
+};
+class cIGZFramework
+{
+public:
+    virtual bool QueryInterface(unsigned riid, void **obj);
+    virtual unsigned AddRef();
+    virtual unsigned Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual bool GetSystemService(unsigned clsid, unsigned iid, void *out);   // +0x14
+};
+cIGZFramework *__cdecl RZGetFramework();
+struct cAllocatorRef { cIGZAllocatorService *p; ~cAllocatorRef(); };   // dtor 0x411870
+extern cIGZAllocatorService *DAT_00b207e4;
+__forceinline cIGZAllocatorService *GetAllocator()
+{
+    if (DAT_00b207e4 == 0) {
+        cAllocatorRef ref;
+        ref.p = DAT_00b207e4;
+        cIGZFramework *fw = RZGetFramework();
+        if (fw != 0)
+            fw->GetSystemService(0x3ae4bea3, 0x3ae4beab, &ref);
+        DAT_00b207e4 = ref.p;
+    }
+    return DAT_00b207e4;
+}
+template <class T> class cGZAllocator
+{
+public:
+    typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
+    typedef T &reference; typedef const T &const_reference;
+    typedef size_t size_type; typedef ptrdiff_t difference_type;
+    template <class U> struct rebind { typedef cGZAllocator<U> other; };
+    cGZAllocator() {}
+    cGZAllocator(const cGZAllocator &) {}
+    template <class U> cGZAllocator(const cGZAllocator<U> &) {}
+    pointer address(reference x) const { return &x; }
+    const_pointer address(const_reference x) const { return &x; }
+    T *allocate(size_type n, const void * = 0) { return (T *)GetAllocator()->Allocate(n * sizeof(T)); }
+    void deallocate(T *p, size_type) { GetAllocator()->Deallocate(p); }
+    size_type max_size() const { return 0x0fffffff; }
+    void construct(T *p, const T &v) { new (p) T(v); }
+    void destroy(T *p) { p->~T(); }
+};
+template <class T, class U> inline bool operator==(const cGZAllocator<T> &, const cGZAllocator<U> &) { return true; }
+template <class T, class U> inline bool operator!=(const cGZAllocator<T> &, const cGZAllocator<U> &) { return false; }
+
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,25 +63,8 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct FVec { float x, y, z; };
-struct IAlloc { V1 V1 V1 virtual void* Alloc(int n); virtual void Free(void* p); };
-struct IFramework { V4 V1 virtual void GetService(int a, int b, void* out); };
-struct SvcHolder { int p; void FUN_00411870(); };
-extern IAlloc* DAT_00b207e4;
-IFramework* FUN_008793ec();
-__forceinline IAlloc* GetAlloc()
-{
-  if (DAT_00b207e4 == 0) {
-    SvcHolder tmp;
-    tmp.p = 0;
-    IFramework* fw = FUN_008793ec();
-    if (fw != 0) fw->GetService(0x3ae4bea3, 0x3ae4beab, &tmp);
-    DAT_00b207e4 = (IAlloc*)tmp.p;
-    tmp.FUN_00411870();
-  }
-  return DAT_00b207e4;
-}
-struct LNode { LNode* next; LNode* prev; struct IOcc* val; };
-struct OList { LNode* head; void FUN_00413e60(); };
+struct IOcc;
+typedef std::list<IOcc*, cGZAllocator<IOcc*> > OccList;
 struct INamed { V4 virtual int Id(); };
 struct IQ { V1 V1 virtual void Release(); V1 virtual int Id(); };
 struct IOcc {
@@ -38,7 +78,7 @@ struct IOccMgr {
   V16 V4 V1
   virtual void Remove(IOcc* o, int a, int b);
   V4 V4 V4 V1 V1 V1
-  virtual void Query(OList* out, FVec* lo, FVec* hi, unsigned type, int mask);
+  virtual void Query(OccList* out, FVec* lo, FVec* hi, unsigned type, int mask);
 };
 struct IDate { V4 V4 virtual int Now(); };
 struct ITerrain {
@@ -94,20 +134,19 @@ struct cSC4FloraSimulator {
 #pragma code_seg(".text$006B1EA0")
 void* cSC4FloraSimulator::FUN_006b1ea0(unsigned type, float* pos, char flag)
 {
-    IQ* q = 0;
+    IQ* q;
     void* result = 0;
     unsigned key;
-    FVec lo, hi;
     if (!CanPlace(type) && type != 0)
     {
-        return result;
+        goto done;
     }
     if (type == 0)
     {
-        type = Pick(pos[0], pos[2], &type);
+        unsigned picked; type = Pick(pos[0], pos[2], &picked);
         if (type == 0)
         {
-            return result;
+            goto done;
         }
     }
     if (flag == 0)
@@ -133,14 +172,8 @@ void* cSC4FloraSimulator::FUN_006b1ea0(unsigned type, float* pos, char flag)
                 break;
             }
             FloraInfo* info = y->info;
-            OList list;
-            list.head = 0;
-            {
-                LNode* h = (LNode*)GetAlloc()->Alloc(0xc);
-                h->next = h;
-                h->prev = h;
-                list.head = h;
-            }
+            FVec lo, hi;
+            OccList list;
             long count = 1;
             float alt = ter->Alt(pos[0], pos[2]);
             lo.x = pos[0] - info->r;
@@ -150,17 +183,17 @@ void* cSC4FloraSimulator::FUN_006b1ea0(unsigned type, float* pos, char flag)
             hi.y = alt + info->hr;
             hi.z = pos[2] + info->r;
             mgr->Query(&list, &lo, &hi, 0x74758926, -1);
+            OccList::iterator it = list.begin();
+            OccList::iterator end = list.end();
             pos[0] += pos[0];
             pos[1] += pos[1];
             pos[2] += pos[2];
-            LNode* end = list.head;
-            LNode* it = end->next;
             if (it != end)
             {
                 int w = 2;
                 do
                 {
-                    IOcc* occ = it->val;
+                    IOcc* occ = *it;
                     q = 0;
                     if (occ->QueryInterface(0xc83dd057, &q))
                     {
@@ -187,7 +220,7 @@ void* cSC4FloraSimulator::FUN_006b1ea0(unsigned type, float* pos, char flag)
                     {
                         q->Release();
                     }
-                    it = it->next;
+                    ++it;
                 }
                 while (it != end);
             }
@@ -197,16 +230,12 @@ void* cSC4FloraSimulator::FUN_006b1ea0(unsigned type, float* pos, char flag)
             pos[2] = s * pos[2];
             if (count <= 1)
             {
-                list.FUN_00413e60();
-                GetAlloc()->Free(list.head);
                 break;
             }
-            list.FUN_00413e60();
-            GetAlloc()->Free(list.head);
         }
         if (!Place(type, pos[0], pos[2], 0))
         {
-            return result;
+            goto done;
         }
     }
     Flora* fl;
@@ -247,7 +276,7 @@ void* cSC4FloraSimulator::FUN_006b1ea0(unsigned type, float* pos, char flag)
     if (pos[1] >= 0.0f)
     {
         MNode* m;
-        DAT_00b49050.FUN_00497520(&m, &type);
+        unsigned k2 = type; DAT_00b49050.FUN_00497520(&m, &k2);
         if (m != DAT_00b49050.hdr)
         {
             fl->SetInfo(m->info);
@@ -263,11 +292,12 @@ void* cSC4FloraSimulator::FUN_006b1ea0(unsigned type, float* pos, char flag)
             result = tg;
             if (tg != 0)
             {
-                tg->Fill(&lo);
+                FVec v; tg->Fill(&v);
             }
         }
     }
     fl->Release();
+done:
     return result;
 }
 #pragma code_seg()

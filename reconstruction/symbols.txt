@@ -46976,3 +46976,5 @@
 007A5610 F ?ResetDataView@cSC4WinMapView@@QAEXXZ
 0099A276 F ?DoMessage@cGZWinGen@@UAE_NPAUcIGZMessage2Standard@@@Z
 00B43CB0 D ?g_00B43CB0@@3PAUcIGZMessageServer@@A
+006765D0 F ?find@PrefixMap_006772C0@@QAEPAUPrefixNode_006772C0@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
+00413DD0 F ?allocate@?$SC4Alloc_006B1790_006B1790@U?$_List_node@PAVcISC4Occupant_006B1790_006B1790@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006B1790_006B1790@@@_STL@@IPBX@Z
