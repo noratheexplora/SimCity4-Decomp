@@ -1,3 +1,4 @@
+"/alternatename:?SetData@cClassBDD9D7A5@@UAE_NPAUcBDD9D7A5Data@@@Z=?SetValue24@cClass7DD9C9F2@@UAE_NI@Z"
 "/alternatename:?SetDefault@Ctx684_007CB530@@QAEDXZ=?Reset@G200_007D5230@@QAEXXZ"
 "/alternatename:?SetDefaultDestination@Ds42E_0042E020@@QAEJPAULc42E_0042E020@@@Z=_sub_00435030"
 "/alternatename:?SetDefaultGroupId@cDirFiles@@UAEXI@Z=?Set38@tB@@QAEXI@Z"
@@ -1076,5 +1077,3 @@
 "/alternatename:?SplitToken@G279RZ_00670180@@QAEPAU1@PAU1@PBD@Z=?SplitToken@cRZString@@QAE?AV1@PBD@Z"
 "/alternatename:?SplitToken@G279RZ_00670790@@QAEPAU1@PAU1@PBD@Z=?SplitToken@cRZString@@QAE?AV1@PBD@Z"
 "/alternatename:?SplitTokenDelimited@RZS20@@QAE_NHPAU1@@Z=?SplitTokenDelimited@cRZString@@QAE_NDAAV1@@Z"
-"/alternatename:?Splitpath833@@YAXPAUcRZString833@@PAX100@Z=?RZSplitPathString@@YAXPBVcRZString@@PAV1@111@Z"
-"/alternatename:?Sprintf646_00480910@@YAXPAURZStr_00480910@@PBDZZ=_sub_0090F574"
