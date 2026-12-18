@@ -1,3 +1,5 @@
+"/alternatename:?GetM_007FFEF0@G231Cam_007D3D80_007D3D80@@QAEPAU1@XZ=_sub_007FFEF0"
+"/alternatename:?GetMainHWND@cGZFramework@@UAEPAUHWND__@@XZ=?FUN_0076b620@@YIIH@Z"
 "/alternatename:?GetMainWindow@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@XZ=?GetMainWindow@cGZWin@@UAEPAVcIGZWin@@XZ"
 "/alternatename:?GetMaterial@cNullDevice7@nSGLDX7@@UAGJI@Z=?NotImplemented1@cNullDevice7@nSGLDX7@@QAGJI@Z"
 "/alternatename:?GetMaxLengthRequiredForCompressedData@cRZFastCompression3_0096E4DC@@UAEII@Z=?GetMaxLengthRequiredForCompressedData@cRZFastCompression3@@UAEII@Z"
@@ -1016,4 +1018,3 @@
 "/alternatename:?Init@HMap_0048E2B0@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
 "/alternatename:?Init@HSet_0047F750@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
 "/alternatename:?Init@HT_00829F70@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
-"/alternatename:?Init@Hash833g@@QAEXI@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"

@@ -217,6 +217,7 @@
 "/alternatename:??4?$vector@UG36D_005F4430@@V?$allocator@UG36D_005F4430@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z=??4?$vector@UE_5F4300@@V?$allocator@UE_5F4300@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
 "/alternatename:??4?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z=??4?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z"
 "/alternatename:??4?$vector@URc_00728220_00728220@@V?$allocator@URc_00728220_00728220@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z=??4?$vector@UR267_00727D70@@V?$allocator@UR267_00727D70@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
+"/alternatename:??4?$vector@UcSpan_00616800@@U?$cPoolAlloc_00616800@UcSpan_00616800@@@@@_STL@@QAEAAV01@ABV01@@Z=_sub_00615970"
 "/alternatename:??4?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z=?Assign@V52_00520970_00520970@@QAEPAU1@PBU1@@Z"
 "/alternatename:??4A279_006068A0@@QAEAAU0@ABU0@@Z=??4?$vector@PAUlua_State@@V?$allocator@PAUlua_State@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
 "/alternatename:??4ARC_4f1@@QAEAAU0@PAUIUnk_4f1@@@Z=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
@@ -883,5 +884,3 @@
 "/alternatename:?A_006DBBC0@G151_B_006DC8F0@@QAEXPAUG151_O_006DC8F0@@H@Z=_sub_006DBBC0"
 "/alternatename:?A_007012A0@G195P_00701F70@@QAEXPAUG195E_00701F70@@@Z=?Update@G70_Dev_007012A0@@QAEXPAUG70_Port_007012A0@@@Z"
 "/alternatename:?A_00717D30@G200_00718AC0@@QAEXPAH@Z=?FUN_00717d30@Q_00717D30@@QAEXPAM@Z"
-"/alternatename:?A_0072A040@G197Z_0072C200@@QAE_NHH@Z=?A@G197Z_0072A040@@QAE_NHH@Z"
-"/alternatename:?A_0072C0E0_00733F30@G110_00733F30_00733F30@@QAEXXZ=?ClearHighlight@G199Z_0072C0E0@@QAEXXZ"

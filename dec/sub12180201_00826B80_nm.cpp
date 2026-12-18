@@ -164,34 +164,39 @@ bool cGZBuffer_00825C90::IsColorKey(unsigned int x, unsigned int y)
 }
 
 #pragma code_seg(".text$00826B80")
+struct cGZBlitPixels_00825C90 { char* bits; int bytesPerPixel; };
+struct cGZBlitStrides_00825C90 { int src; int dst; };
+
 bool cGZBuffer_00825C90::Blit(cGZBuffer_00825C90* src, const cRect_00825C90& srcRect, const cRect_00825C90& dstRect)
 {
     mBlitCount++;
     cGZColorType_00825C90 srcType;
     src->GetColorType(srcType);
-    int srcStride = src->GetStride();
-    int dstStride = GetStride();
+    cGZBlitPixels_00825C90 dst, srcPix;
+    cGZBlitStrides_00825C90 stride;
+    stride.src = src->GetStride();
+    stride.dst = GetStride();
     int width = dstRect.right - dstRect.left;
     int height = dstRect.bottom - dstRect.top;
-    int srcBpp = BytesPerPixel_00825C90(srcType.type);
-    int dstBpp = BytesPerPixel_00825C90(mColorType);
+    srcPix.bytesPerPixel = BytesPerPixel_00825C90(srcType.type);
+    dst.bytesPerPixel = BytesPerPixel_00825C90(mColorType);
     BlitFn_00825C90 copy = gBlitTable_00825C90[G190_F_008264C0(&mColorType)][G190_F_008264C0(&srcType.type)].copy;
     BlitFn_00825C90 copyKeyed = gBlitTable_00825C90[G190_F_008264C0(&mColorType)][G190_F_008264C0(&srcType.type)].copyKeyed;
-    char* dstBits = (char*)GetBits();
-    char* srcBits = (char*)src->GetBits();
-    if (dstBits && srcBits)
+    dst.bits = (char*)GetBits();
+    srcPix.bits = (char*)src->GetBits();
+    if (dst.bits && srcPix.bits)
     {
-        dstBits += dstRect.left * dstBpp + dstRect.top * dstStride;
-        srcBits += srcRect.left * srcBpp + srcRect.top * srcStride;
+        dst.bits += dstRect.left * dst.bytesPerPixel + dstRect.top * stride.dst;
+        srcPix.bits += srcRect.left * srcPix.bytesPerPixel + srcRect.top * stride.src;
         if (src == this && srcRect.top < dstRect.bottom && srcRect.bottom > dstRect.top)
         {
-            dstBits += (dstRect.bottom - dstRect.top - 1) * dstStride;
-            srcBits += (srcRect.bottom - srcRect.top - 1) * srcStride;
-            srcStride = -srcStride;
-            dstStride = -dstStride;
+            dst.bits += (dstRect.bottom - dstRect.top - 1) * stride.dst;
+            srcPix.bits += (srcRect.bottom - srcRect.top - 1) * stride.src;
+            stride.src = -stride.src;
+            stride.dst = -stride.dst;
         }
-        cGZBlitSurface_00825C90 srcSurf = { srcBits, srcStride, width, height, srcType.type, srcBpp };
-        cGZBlitSurface_00825C90 dstSurf = { dstBits, dstStride, width, height, mColorType, dstBpp };
+        cGZBlitSurface_00825C90 srcSurf = { srcPix.bits, stride.src, width, height, srcType.type, srcPix.bytesPerPixel };
+        cGZBlitSurface_00825C90 dstSurf = { dst.bits, stride.dst, width, height, mColorType, dst.bytesPerPixel };
         cGZBlitParams_00825C90 params;
         params.hasColorKey = src->GetColorKey(params.colorKey);
         if (params.hasColorKey)
@@ -204,22 +209,8 @@ bool cGZBuffer_00825C90::Blit(cGZBuffer_00825C90* src, const cRect_00825C90& src
     }
     return true;
 }
-
-#pragma code_seg(".text$0082B4C0")
-int cGZSubBuffer_00825C90::IsColorKey(unsigned int x, unsigned int y)
-{
-    cGZPoint_00825C90 origin;
-    mParent->GetOrigin(origin);
-    x += origin.x;
-    y += origin.y;
-    unsigned int key;
-    if (mKeySource->GetColorKey(key) && x < mWidth && y < mHeight)
-    {
-        if ((ColorTypeMask_00825C90(mColorType) & (GetPixel_00825C90(x, y) ^ key)) == 0)
-            return 1;
-    }
-    return 0;
-}
 #pragma code_seg()
-// submitted: fix-826b80; model claude-opus-5-5
+
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00826B80
+// needs-merge-with: src/game/_unsorted/GM190_008264C0_M.cpp src/game/_unsorted/SUB12012016_00825C90_MU.cpp

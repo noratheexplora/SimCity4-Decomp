@@ -36143,3 +36143,6 @@
 00A9E77C 4 rdata  # __real@3d800000  src/game/cSC4DisasterInstanceRiot/SUB12180121_0057DFE0_MU.cpp
 00A9E780 4 rdata  # __real@4b400000  src/game/cSC4DisasterInstanceRiot/SUB12180121_0057DFE0_MU.cpp
 005BBA40 1CE text  # ?FUN_005bba40@Grid5b_005BBA40@@QAEXPAUcSC4Occupant_005BBA40@@@Z  src/game/_unsorted/SUB12180121_005BBA40_MU.cpp
+004B2F70 1DE text  # ?TickIntersections@cSC4TrafficNetworkMap_004B2F70@@QAEXM@Z  src/game/_unsorted/SUB12180201_004B2F70_MU.cpp
+00616800 4B9 text  # ?Update@SObj_00616800@@QAEX_N@Z  src/game/_unsorted/SUB12180201_00616800_MU.cpp
+006B4120 305 text  # ?Resample_006B4120@@YAXPAVcSC4HeightTile_006B4120@@0P6AXPAFMPAX@Z2@Z  src/game/cSC4GrowthDeveloper/SUB12180201_006B4120_MU.cpp
