@@ -1,3 +1,5 @@
+"/alternatename:?QueryInterface@cGZCanvasW32@@UAE_NIPAPAX@Z=?QueryInterface98B7A0@CanvasA@@QAE_NIPAPAX@Z"
+"/alternatename:?QueryInterface@cGZCursorConv@@UAE_NIPAPAX@Z=?QIb@tConvQI@@QAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZImageConv2@@UAE_NIPAPAX@Z=?QIa@tConvQI@@QAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZImageFactory1@@UAE_NIPAPAX@Z=?QueryInterface@tImgFactory@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZImageFactory2@@UAE_NIPAPAX@Z=?QIc@tConvQI@@QAE_NIPAPAX@Z"
@@ -1010,6 +1012,3 @@
 "/alternatename:?Release@GridA@@UAEHXZ=?FUN_0045e120@@YIHH@Z"
 "/alternatename:?Release@GridB@@UAEHXZ=?FUN_0045e120@@YIHH@Z"
 "/alternatename:?Release@GridP733_005F9F10@@UAEXXZ=?Release@cGZWinGrid@@UAEIXZ"
-"/alternatename:?Release@I0_006A3020_006A3020@@UAEHXZ=?Release@G188_006BD8A0@@QAEHXZ"
-"/alternatename:?Release@I1_006A3020_006A3020@@UAEHXZ=?m006BD8A0@?$gthkD4@$0A@@@W3AEXXZ"
-"/alternatename:?Release@I1_981d@@UAEHXZ=?Release@R8@@QAEIXZ"

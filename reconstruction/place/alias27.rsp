@@ -1,3 +1,5 @@
+"/alternatename:?Slot33@cSndTrack@@UAEII@Z=?Release@cGZApp@@UAEIXZ"
+"/alternatename:?Slot34@cGZWinListBox@@UAE_NXZ=?Slot34@cGZWinListBox@@UAEHHH_N@Z"
 "/alternatename:?Slot37@cGZWinPie@@UAEXXZ=?SetString1C@cGZWinPie@@UAEXABVcRZString@@_N@Z"
 "/alternatename:?Slot3@cABA06EF4Impl@@UAEXXZ=?Slot3@cABA06EF4Impl_00943809@@UAE_NIPAPBDII@Z"
 "/alternatename:?Slot3@cABA06EF4Impl@@W3AEXXZ=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
@@ -1121,5 +1123,3 @@
 "/alternatename:?UpdateBudget@GM23W@@QAEXXZ=?F@W_007EA970_007EA970@@QAEXXZ"
 "/alternatename:?UpdateBudget_006B91D0@LD873_006B91D0@@QAEXXZ=_sub_006B8FB0"
 "/alternatename:?UpdateBudget_007155D0@TS_007155D0@@QAEXXZ=?Update@G998_Y_0070D8A0@@QAEXXZ"
-"/alternatename:?UpdateCameraPosition@VU@@QAEXPAX@Z=_sub_007F83F0"
-"/alternatename:?UpdateCameraPosition@ViewUtil_007CDC50@@QAEXPAUCam_007CDC50@@@Z=_sub_007F83F0"
