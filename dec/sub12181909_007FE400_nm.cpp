@@ -14,7 +14,7 @@ __forceinline float Mn_E40(float a, float b) { return a < b ? a : b; }
 struct Box_E40 {
     V3_E40 mn, mx;
     __forceinline void Add(const V3_E40& p) {
-        if (mn.x <= mx.x) {
+        if (!(mn.x > mx.x)) {
             mx.x = Mx_E40(mx.x, p.x); mn.x = Mn_E40(mn.x, p.x);
             mx.y = Mx_E40(mx.y, p.y); mn.y = Mn_E40(mn.y, p.y);
             mx.z = Mx_E40(mx.z, p.z); mn.z = Mn_E40(mn.z, p.z);
@@ -94,4 +94,6 @@ void S_E40::UpdateView(DC_E40* dc)
 #pragma code_seg()
 // submitted: wave25-b; model claude-opus-5-5
 // fixes-bug: best draft computes o = (m2,m5,m8) * s before assigning s (uninitialised read); asm 7FE4D9-7FE4E1 computes s = k*depth/m5 first, then the three products. Also compares depth against double 0.0 where asm uses the float constant
+// improves: 007FE400
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 007FE400

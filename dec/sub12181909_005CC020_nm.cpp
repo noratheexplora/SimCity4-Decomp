@@ -85,6 +85,7 @@ public:
 struct OccupantNode { OccupantNode *next, *prev; cOccupantHolder *holder; };
 struct EffectNode { EffectNode *next, *prev; bool b8; bool attached; cScaffoldEffect *effect; };
 
+__forceinline void SetSide(cScaffoldVertex *&v, float h) { if (v) { v[1].y = h; v[2].y = h; } }
 class cSC4ConstructionOccupant
 {
 public:
@@ -111,25 +112,13 @@ public:
 void cSC4ConstructionOccupant::SetScaffoldHeight(float height)
 {
 	scaffoldHeight = height;
-	if (side[0])
+	for (int s = 0; s < 4; s++)
 	{
-		side[0][1].y = height;
-		side[0][2].y = height;
-	}
-	if (side[1])
-	{
-		side[1][1].y = height;
-		side[1][2].y = height;
-	}
-	if (side[2])
-	{
-		side[2][1].y = height;
-		side[2][2].y = height;
-	}
-	if (side[3])
-	{
-		side[3][1].y = height;
-		side[3][2].y = height;
+		if (side[s])
+		{
+			side[s][1].y = height;
+			side[s][2].y = height;
+		}
 	}
 	if (poles)
 	{
@@ -172,7 +161,7 @@ void cSC4ConstructionOccupant::SetScaffoldHeight(float height)
 		cranePos.y = craneY;
 		cS3DTransform t;
 		crane->GetTransform(&t);
-		t.trans = cranePos;
+		t.trans.x = cranePos.x; t.trans.y = cranePos.y; t.trans.z = cranePos.z;
 		t.flags |= 1;
 		t.version++;
 		crane->SetTransform(&t);
@@ -213,4 +202,6 @@ void cSC4ConstructionOccupant::SetScaffoldHeight(float height)
 }
 #pragma code_seg()
 // submitted: noratheexplora
+// improves: 005CC020
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 005CC020

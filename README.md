@@ -13,7 +13,7 @@ toolchain, and the progress data that the numbers below come from.
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 2,487.7 KB of 4,328.3 KB | **57.47%** | 17,466 of 19,560 |
-| Game code near or better | 3,304.6 KB | 76.35% | 18,646 |
+| Game code near or better | 3,308.8 KB | 76.45% | 18,649 |
 | Whole executable integrated | 3,875.9 KB of 6,449.9 KB | 60.09% | 31,957 of 35,645 |
 
 "Integrated" counts functions merged into the source tree plus 16.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
@@ -24,7 +24,7 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,560 | 4,328.3 | 57.47% | 76.35% | 5.2 | 817.0 | 885.8 | 132.0 | 5.9 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,560 | 4,328.3 | 57.47% | 76.45% | 5.2 | 821.1 | 881.6 | 132.0 | 5.9 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 67.36% | 78.23% | 9.1 | 162.5 | 134.0 | 188.8 | 0.2 | 2.6 |
 | Libraries and runtime (elsewhere) | 3,739 | 626.2 | 60.82% | 63.35% | 2.4 | 15.8 | 5.0 | 204.4 | 20.1 | 0.0 |
 
@@ -47,8 +47,8 @@ Game code that is not integrated yet, by status (1,845.7 KB in all):
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 51 | 0 | 5.2 | 0.28% |
-| Near | a few bytes off; usually the cheapest wins | 1,180 | 235 | 817.0 | 44.26% |
-| Draft | compiles, larger differences | 774 | 304 | 885.8 | 47.99% |
+| Near | a few bytes off; usually the cheapest wins | 1,183 | 236 | 821.1 | 44.49% |
+| Draft | compiles, larger differences | 771 | 303 | 881.6 | 47.76% |
 | Rough | first pass, structure only | 132 | 50 | 132.0 | 7.15% |
 | Not started | no attempt yet | 8 | 2 | 5.9 | 0.32% |
 
@@ -60,8 +60,8 @@ Cells are functions / KB.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | < 64 B | 7,456 | 188.0 | 99.40% | 7,392 / 186.6 | 30 / 0.3 | 11 / 0.4 | 4 / 0.2 | 14 / 0.4 | 5 / 0.2 |
 | 64-255 B | 7,626 | 1,015.6 | 93.67% | 7,216 / 950.0 | 12 / 1.3 | 275 / 45.1 | 93 / 15.0 | 29 / 4.0 | 1 / 0.2 |
-| 256-1023 B | 3,721 | 1,666.0 | 65.71% | 2,641 / 1,091.1 | 9 / 3.5 | 659 / 337.7 | 373 / 212.0 | 39 / 21.6 |  |
-| 1-4 KB | 714 | 1,218.1 | 19.85% | 163 / 241.7 |  | 222 / 358.9 | 279 / 514.9 | 49 / 101.1 | 1 / 1.3 |
+| 256-1023 B | 3,721 | 1,666.0 | 65.71% | 2,641 / 1,091.1 | 9 / 3.5 | 661 / 339.3 | 371 / 210.4 | 39 / 21.6 |  |
+| 1-4 KB | 714 | 1,218.1 | 19.85% | 163 / 241.7 |  | 223 / 361.5 | 278 / 512.4 | 49 / 101.1 | 1 / 1.3 |
 | > 4 KB | 43 | 240.6 | 5.43% | 3 / 13.1 |  | 13 / 74.8 | 25 / 143.6 | 1 / 4.8 | 1 / 4.2 |
 
 ### Top classes by remaining bytes
@@ -75,10 +75,10 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4ViewInputControlQuery` | 90 | 59.9 | 36.43% | 38.1 | 16.2 | 20.6 | 1.3 |
 | `cSC4NetworkTool` | 94 | 55.0 | 38.86% | 33.6 | 6.2 | 22.3 | 5.1 |
 | `cSC4View3DWin` | 154 | 59.0 | 46.09% | 31.8 | 31.5 | 0.3 | 0.0 |
-| `cSC4WinLotConfigurationEditor` | 84 | 44.6 | 42.21% | 25.8 | 10.6 | 15.1 | 0.0 |
+| `cSC4WinLotConfigurationEditor` | 84 | 44.6 | 42.21% | 25.8 | 11.4 | 14.4 | 0.0 |
 | `cSC4App` | 50 | 36.5 | 35.82% | 23.4 | 15.7 | 3.9 | 3.9 |
 | `cSTETerrain` | 90 | 37.0 | 41.39% | 21.7 | 14.0 | 5.0 | 2.6 |
-| `cSC4Helicopter` | 35 | 27.8 | 24.52% | 21.0 | 7.0 | 14.0 | 0.0 |
+| `cSC4Helicopter` | 35 | 27.8 | 24.52% | 21.0 | 9.5 | 11.5 | 0.0 |
 | `cSTETerrainView3D` | 58 | 31.0 | 39.71% | 18.7 | 5.4 | 9.4 | 4.0 |
 | `cSC4ResidentialSimulator` | 87 | 31.6 | 48.93% | 16.1 | 7.0 | 7.0 | 2.2 |
 | `cSC4CitySituationManager` | 99 | 30.2 | 48.51% | 15.5 | 11.8 | 3.8 | 0.0 |
@@ -88,7 +88,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4PowerSimulator` | 66 | 21.9 | 37.24% | 13.7 | 4.7 | 9.0 | 0.0 |
 | `(anonymous_namespace)` | 55 | 21.4 | 37.74% | 13.3 | 3.5 | 9.8 | 0.0 |
 | `cSC4ModelMaker` | 48 | 25.5 | 47.84% | 13.3 | 5.4 | 6.6 | 1.3 |
-| `cSC4ConstructionOccupant` | 32 | 22.0 | 39.65% | 13.3 | 6.4 | 4.3 | 2.6 |
+| `cSC4ConstructionOccupant` | 32 | 22.0 | 39.65% | 13.3 | 7.3 | 3.4 | 2.6 |
 | `cHTMLDocument` | 71 | 25.7 | 48.73% | 13.2 | 12.9 | 0.3 | 0.0 |
 | `cSC4MySim` | 64 | 27.3 | 51.75% | 13.2 | 1.2 | 12.0 | 0.0 |
 | `cSC4PathInfo` | 46 | 17.9 | 26.99% | 13.0 | 1.2 | 10.7 | 1.1 |
