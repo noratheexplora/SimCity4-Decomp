@@ -1,3 +1,4 @@
+"/alternatename:?Set@K68_Var@@QAEXM@Z=?SetValFloat32@cRZVariant@@UAEXM@Z"
 "/alternatename:?Set@PendingString_004D8830@@QAEXPAUTempString_004D8830@@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
 "/alternatename:?Set@PropRef_00575750@@QAEDPAX@Z=_sub_005F4620"
 "/alternatename:?Set@Ref@@QAEXPAUIMy@@@Z=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
@@ -1063,4 +1064,3 @@
 "/alternatename:?Slot2@cH12Cls5B@@UAEXXZ=?DecSlot7@cAdRef@@QAEIXZ"
 "/alternatename:?Slot2@cPieShapeObj@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?Slot30@cGZWinFileBrowser@@UAEXXZ=?GoToParentDirectory@cGZWinFileBrowser@@QAE_NXZ"
-"/alternatename:?Slot31@cGZWinListBox@@UAE_NXZ=?GetMessageText@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ"

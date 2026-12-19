@@ -9,7 +9,7 @@
 #define V16 V4 V4 V4 V4
 #define V32 V16 V16
 #define V64 V16 V16 V16 V16
-struct Vec6 { float x, y, z; };
+struct Vec6 { float x, y, z; __forceinline Vec6(float a, float b, float c) { x = a; y = b; z = c; } };
 struct Obj6 { V64 V8 virtual int Get(); };
 struct Prop6 { V4 V1 virtual Obj6* Sub(); };
 struct Bld6 { V8 V1 virtual Prop6* GetProp(unsigned); };
@@ -57,10 +57,10 @@ struct Rec6 {
 struct Node6 { Node6* next; Node6* prev; Rec6 rec; };
 struct List6 { Node6* head; void FUN_006db5e0(Rec6*); };
 char __cdecl FUN_005fd450(Bld6*, unsigned, int*);
-void __stdcall FUN_005fe450(Bld6*, unsigned, __int64);
+void __cdecl FUN_005fe450(Bld6*, unsigned, __int64);
 void __cdecl FUN_005fe4f0(Bld6*, unsigned, int);
 void __cdecl FUN_0090cf63(void*);
-extern int DAT_00b49b48;
+extern float DAT_00b49b48;
 extern int DAT_00b49b44;
 extern Mgr6* DAT_00b43d64;
 extern LotMgr6* DAT_00b43d08;
@@ -84,7 +84,7 @@ struct Plumb6 {
 #pragma code_seg(".text$006DBBC0")
 void Plumb6::Do(Occ6* occ, bool add)
 {
-    Vec6 pos;
+    Vec6 pos(DAT_00b49b48, DAT_00b49b48, DAT_00b49b48);
     BD6 bd;
     Prop6 *prop;
     int cx, cz, use;
@@ -92,12 +92,6 @@ void Plumb6::Do(Occ6* occ, bool add)
     unsigned char* cell;
     unsigned char c;
     Sim6b* sim;
-    {
-        int g = DAT_00b49b48;
-        *(int*)&pos.x = g;
-        *(int*)&pos.y = g;
-        *(int*)&pos.z = g;
-    }
     occ->GetPos(&pos);
     int* a_29 = &cx;
     grid->ToCell(pos.x, pos.z, a_29, &cz);
@@ -106,15 +100,14 @@ void Plumb6::Do(Occ6* occ, bool add)
     use = 0;
     if (!(!(FUN_005fd450(bld, 0xc8ed2d84, &use))))
     {
-        c = *cell;
         if (add)
         {
-            *cell = c | 0x40;
+            *cell |= 0x40;
             total += use;
         }
         else
         {
-            *cell = c & 0xbf;
+            *cell &= 0xbf;
             total -= use;
         }
     }
@@ -143,7 +136,8 @@ void Plumb6::Do(Occ6* occ, bool add)
                 }
                 item->Add(add ? bd.amount : -bd.amount);
                 __int64 cnt = item->GetCount();
-                item->SetCount(cnt + (add ? 1 : -1));
+                cnt += add ? 1 : -1;
+                item->SetCount(cnt);
                 FUN_005fe450(bld, 0x2a58d350, bd.amount);
             }
         }
@@ -162,8 +156,8 @@ void Plumb6::Do(Occ6* occ, bool add)
                 int rc[4];
                 int x, z, x1, z1, x0;
                 rec.f24 = 0;
-                rec.x = cx;
                 rec.z = cz;
+                rec.x = cx;
                 rec.occ = occ;
                 occ->AddRef();
                 lot = DAT_00b43d08->GetLot(cx, cz, 0);
@@ -177,14 +171,14 @@ void Plumb6::Do(Occ6* occ, bool add)
                 rec.r1 = rc[1];
                 rec.r0 = x0;
                 rec.r2 = rc[2];
-                rec.f1c = prop->Sub()->Get();
                 rec.r3 = z1;
+                rec.f1c = prop->Sub()->Get();
                 rec.f20 = 0;
                 rec.f28 = 0;
                 rec.f24 = DAT_00b49b44;
-                x1 = rec.r2;
                 Rec6* a_69 = &rec;
                 list.FUN_006db5e0(a_69);
+                x1 = rec.r2;
                 for (x = x0; x <= x1; ++x)
                 {
                     for (z = rec.r1; z <= z1; z++)
@@ -196,23 +190,15 @@ void Plumb6::Do(Occ6* occ, bool add)
             }
             else
             {
-                Node6* c_70 = *(Node6* *)&list.head;
-                Node6* head = c_70;
+                Node6* head = list.head;
                 {
-                    Node6* n = head->next;
+                    Node6* n;
                     int x, z;
-                    if (n != head)
                     {
-                        do
-                        {
+                        for (n = head->next; n != list.head; n = n->next)
                             if (n->rec.occ == occ)
-                            {
                                 break;
-                            }
-                            n = n->next;
-                        }
-                        while (n != list.head);
-                        if (!(n == head))
+                        if (n != head)
                         {
                             for (x = n->rec.r0; x <= n->rec.r2; ++x)
                             {
@@ -228,8 +214,10 @@ void Plumb6::Do(Occ6* occ, bool add)
                                     cur = 0;
                                 }
                             }
-                            n->prev->next = n->next;
-                            n->next->prev = n->prev;
+                            Node6* nx = n->next;
+                            Node6* pv = n->prev;
+                            pv->next = nx;
+                            nx->prev = pv;
                             FUN_0090cf63(n);
                             occ->Release();
                         }
@@ -248,4 +236,11 @@ void Plumb6::Do(Occ6* occ, bool add)
 
 // submitted: wave15-a; model claude-opus-5-5
 // fixes-bug: clean drafts store the unmodified cell byte when adding (*cell = c before c |= 0x40; orig stores c|0x40) and call item->Add(amount) before negating it for removal (orig passes -amount when !add)
+// improves: 006DBBC0
+
+
+
+
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: FUN_005fe450 is cdecl (orig add esp,0x10), draft declared it __stdcall so the stack was never cleaned
 // improves: 006DBBC0

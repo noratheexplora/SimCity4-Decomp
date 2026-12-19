@@ -17,7 +17,7 @@
 <text x='691' y='23' fill='#8b949e'>Set aside</text>
 <rect x='778' y='12' width='12' height='12' rx='3' fill='#8b949e40'/>
 <text x='796' y='23' fill='#8b949e'>Padding, data, no function</text>
-<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 57.35% integrated</text>
+<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 57.39% integrated</text>
 <text x='86' y='109' fill='#8b949e' font-size='10' text-anchor='end'>0x407000</text>
 <rect x='92' y='99' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='137' fill='#8b949e' font-size='10' text-anchor='end'>0x437000</text>
@@ -522,7 +522,8 @@
 <rect x='567.10' y='183' width='1.84' height='13' fill='#2f9e44'/>
 <rect x='568.95' y='183' width='1.69' height='13' fill='#3b8eea'/>
 <rect x='570.65' y='183' width='16.31' height='13' fill='#2f9e44'/>
-<rect x='587.00' y='183' width='7.93' height='13' fill='#8b7cf0'/>
+<rect x='587.00' y='183' width='3.04' height='13' fill='#3b8eea'/>
+<rect x='590.06' y='183' width='4.87' height='13' fill='#8b7cf0'/>
 <rect x='594.98' y='183' width='1.96' height='13' fill='#3b8eea'/>
 <rect x='596.99' y='183' width='6.58' height='13' fill='#2f9e44'/>
 <rect x='603.60' y='183' width='3.98' height='13' fill='#3b8eea'/>
@@ -862,8 +863,7 @@
 <rect x='766.74' y='239' width='3.17' height='13' fill='#3b8eea'/>
 <rect x='769.97' y='239' width='17.46' height='13' fill='#2f9e44'/>
 <rect x='787.45' y='239' width='2.89' height='13' fill='#3b8eea'/>
-<rect x='790.35' y='239' width='6.43' height='13' fill='#8b7cf0'/>
-<rect x='796.79' y='239' width='0.78' height='13' fill='#2f9e44'/>
+<rect x='790.35' y='239' width='7.22' height='13' fill='#2f9e44'/>
 <rect x='797.60' y='239' width='6.75' height='13' fill='#3b8eea'/>
 <rect x='804.37' y='239' width='11.24' height='13' fill='#8b7cf0'/>
 <rect x='815.65' y='239' width='2.46' height='13' fill='#2f9e44'/>
@@ -1158,8 +1158,7 @@
 <rect x='609.24' y='295' width='6.21' height='13' fill='#2f9e44'/>
 <rect x='615.52' y='295' width='6.10' height='13' fill='#8b7cf0'/>
 <rect x='621.64' y='295' width='3.89' height='13' fill='#2f9e44'/>
-<rect x='625.59' y='295' width='3.44' height='13' fill='#8b7cf0'/>
-<rect x='629.06' y='295' width='7.14' height='13' fill='#3b8eea'/>
+<rect x='625.59' y='295' width='10.60' height='13' fill='#3b8eea'/>
 <rect x='636.23' y='295' width='16.97' height='13' fill='#8b7cf0'/>
 <rect x='653.23' y='295' width='0.55' height='13' fill='#2f9e44'/>
 <rect x='653.79' y='295' width='4.64' height='13' fill='#3b8eea'/>
@@ -1440,7 +1439,7 @@
 <rect x='535.60' y='351' width='8.96' height='13' fill='#3b8eea'/>
 <rect x='544.62' y='351' width='3.77' height='13' fill='#8b7cf0'/>
 <rect x='548.41' y='351' width='6.43' height='13' fill='#2f9e44'/>
-<rect x='554.85' y='351' width='8.46' height='13' fill='#8b7cf0'/>
+<rect x='554.85' y='351' width='8.46' height='13' fill='#3b8eea'/>
 <rect x='563.31' y='351' width='7.71' height='13' fill='#2f9e44'/>
 <rect x='571.03' y='351' width='0.16' height='13' fill='#3b8eea'/>
 <rect x='571.19' y='351' width='0.26' height='13' fill='#e8963a'/>
@@ -1467,9 +1466,7 @@
 <rect x='702.50' y='351' width='0.15' height='13' fill='#8fce6b'/>
 <rect x='702.53' y='351' width='15.60' height='13' fill='#2f9e44'/>
 <rect x='718.16' y='351' width='5.92' height='13' fill='#8b7cf0'/>
-<rect x='724.12' y='351' width='14.29' height='13' fill='#2f9e44'/>
-<rect x='738.46' y='351' width='3.00' height='13' fill='#8b7cf0'/>
-<rect x='741.53' y='351' width='10.32' height='13' fill='#2f9e44'/>
+<rect x='724.12' y='351' width='27.72' height='13' fill='#2f9e44'/>
 <rect x='751.92' y='351' width='2.53' height='13' fill='#3b8eea'/>
 <rect x='754.50' y='351' width='0.80' height='13' fill='#8b7cf0'/>
 <rect x='755.30' y='351' width='5.77' height='13' fill='#2f9e44'/>
@@ -2116,8 +2113,7 @@
 <rect x='868.50' y='463' width='0.15' height='13' fill='#2f9e44'/>
 <rect x='868.66' y='463' width='2.80' height='13' fill='#3b8eea'/>
 <rect x='871.48' y='463' width='0.20' height='13' fill='#2f9e44'/>
-<rect x='871.72' y='463' width='4.76' height='13' fill='#8b7cf0'/>
-<rect x='876.56' y='463' width='0.65' height='13' fill='#3b8eea'/>
+<rect x='871.72' y='463' width='5.48' height='13' fill='#3b8eea'/>
 <rect x='877.28' y='463' width='19.15' height='13' fill='#2f9e44'/>
 <rect x='896.46' y='463' width='1.95' height='13' fill='#3b8eea'/>
 <rect x='898.47' y='463' width='14.84' height='13' fill='#2f9e44'/>
@@ -2307,7 +2303,7 @@
 <rect x='158.63' y='519' width='19.27' height='13' fill='#2f9e44'/>
 <rect x='177.96' y='519' width='1.63' height='13' fill='#8b7cf0'/>
 <rect x='179.66' y='519' width='9.92' height='13' fill='#2f9e44'/>
-<rect x='189.65' y='519' width='5.11' height='13' fill='#8b7cf0'/>
+<rect x='189.65' y='519' width='5.11' height='13' fill='#3b8eea'/>
 <rect x='194.80' y='519' width='0.69' height='13' fill='#2f9e44'/>
 <rect x='195.53' y='519' width='3.11' height='13' fill='#3b8eea'/>
 <rect x='198.67' y='519' width='18.38' height='13' fill='#2f9e44'/>
@@ -2655,7 +2651,7 @@
 <rect x='431.99' y='575' width='2.49' height='13' fill='#2f9e44'/>
 <rect x='434.49' y='575' width='0.64' height='13' fill='#8b7cf0'/>
 <rect x='435.13' y='575' width='10.97' height='13' fill='#2f9e44'/>
-<rect x='446.17' y='575' width='7.92' height='13' fill='#8b7cf0'/>
+<rect x='446.17' y='575' width='7.92' height='13' fill='#3b8eea'/>
 <rect x='454.15' y='575' width='0.45' height='13' fill='#2f9e44'/>
 <rect x='454.63' y='575' width='4.12' height='13' fill='#8b7cf0'/>
 <rect x='458.82' y='575' width='5.96' height='13' fill='#2f9e44'/>

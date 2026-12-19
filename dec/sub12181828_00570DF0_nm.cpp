@@ -55,7 +55,8 @@ struct cISC4AutomataManager_VT {        // interface of cSC4WatercraftManager, 3
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct D1_Vec3 { float x, y, z; };
+struct D1_Vec3 { float x, y, z; __forceinline D1_Vec3() {} __forceinline D1_Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct D1_IVec3 { int x, y, z; };
 extern float DAT_00b22a80;
 extern int DAT_00b0a160;
 int FUN_0090cf63(void*);
@@ -80,7 +81,7 @@ struct D1_Pos { V4 V4 virtual void GetPos(D1_Vec3*); };
 struct D1_Stn { int i0, i4; D1_Slot slot; char pad[0x13]; D1_Pos* pos; };
 struct D1_Pair {
     D1_Stn* a; D1_Stn* b;
-    __forceinline D1_Pair(const D1_Pair& o) { b = o.b; a = o.a; }
+    __forceinline D1_Pair(const D1_Pair& o) { a = o.a; b = o.b; }
 };
 struct D1_Ferry { D1_Obj* obj; int i4, i8; long c; char pad[0x28]; char flag; };
 struct D1_City {
@@ -92,7 +93,7 @@ struct D1_City {
 extern D1_City* DAT_00b43cec;
 struct D1_Mgr {
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14();
-    virtual D1_Obj* Create(int, D1_Vec3*, int, D1_Vec3*, int, int, int);
+    virtual D1_Obj* Create(int, D1_Vec3*, int, void*, int, int, int);
     char FUN_0056fd60(D1_Pair, D1_Ferry*, D1_Info*, D1_Info*);
     char FUN_00570df0(D1_Pair pr, D1_Stn* p3, int p4, D1_Ferry* p5);
 };
@@ -116,33 +117,16 @@ char D1_Mgr::FUN_00570df0(D1_Pair pr, D1_Stn* p3, int p4, D1_Ferry* p5)
     {
         ps->GetPos(&pos);
         DAT_00b43cec->ToCell(pos.x, pos.z, &a, &b);
-        if (a < DAT_00b0a160)
-        {
+        if (a < DAT_00b0a160 || a > DAT_00b43cec->SizeX() - DAT_00b0a160 ||
+            b < DAT_00b0a160 || b > DAT_00b43cec->SizeZ() - DAT_00b0a160)
             goto fail;
-        }
-        {
-            int n = DAT_00b43cec->SizeX();
-            if (a > n - DAT_00b0a160)
-            {
-                goto fail;
-            }
-            if (b < DAT_00b0a160)
-            {
-                goto fail;
-            }
-            n = DAT_00b43cec->SizeZ();
-            if (b > n - DAT_00b0a160)
-            {
-                goto fail;
-            }
-        }
     }
     {
-        D1_Vec3 rot;
-        rot.x = 0.0f;
-        rot.y = 0.0f;
+        D1_IVec3 rot;
+        rot.x = 0;
+        rot.y = 0;
+        rot.z = 0;
         scl.x = 1.0f;
-        rot.z = 0.0f;
         scl.y = 1.0f;
         scl.z = 1.0f;
         {
@@ -177,13 +161,15 @@ char D1_Mgr::FUN_00570df0(D1_Pair pr, D1_Stn* p3, int p4, D1_Ferry* p5)
                             if (p5->flag != 0)
                             {
                                 cur->GetPts(i1.x10, i1.x1c);
-                                p5->obj->FUN_0056f670(i1, i2, 1);
+                                D1_Obj *ob = p5->obj;
+                                ob->FUN_0056f670(i1, i2, 1);
                                 (pr.a)->slot.FUN_005447b0(o);
                             }
                             else
                             {
                                 cur->GetPts(i2.x10, i2.x1c);
-                                p5->obj->FUN_0056f670(i2, i1, 1);
+                                D1_Obj *ob = p5->obj;
+                                ob->FUN_0056f670(i2, i1, 1);
                                 if (p3 != 0)
                                 {
                                     p3->slot.FUN_005447b0(o);
@@ -222,6 +208,5 @@ char D1_Mgr::FUN_00570df0(D1_Pair pr, D1_Stn* p3, int p4, D1_Ferry* p5)
     return 0;
 }
 #pragma code_seg()
-// submitted: draft2-b; model claude-opus-5-5
-// fixes-bug: best draft calls wrong vtable slots (Create at +0x34 not +0x3c, HasIt/Move swapped at +0x118/+0xec instead of +0xec/+0xd0) and releases the old object only when the new pointer is non-null (checks p5->obj after the store) instead of when old is non-null
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 00570DF0

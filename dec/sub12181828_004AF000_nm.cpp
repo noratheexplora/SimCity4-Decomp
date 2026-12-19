@@ -3,11 +3,9 @@
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-struct GVec3 { float x, y, z; };
+struct GVec3 { float x, y, z; GVec3() {} GVec3(float a, float b, float c) : x(a), y(b), z(c) {} GVec3 &operator=(const GVec3 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct GCell { V4 V4 V1 virtual bool Accepts(int); };
 extern float gGInit;
 __forceinline float GClamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -19,30 +17,26 @@ struct GGrid {
 #pragma code_seg(".text$004AF000")
 bool GGrid::FindNearest(GVec3* pos, int arg)
 {
-    GVec3 best;
-    best.x = gGInit; best.y = gGInit; best.z = gGInit;
+    GVec3 best(gGInit, gGInit, gGInit);
     float minD = 3.4028235e38f;
     GCell** found = 0;
     int cx = (int)(pos->x * 0.0625f);
     int cz = (int)(pos->z * 0.0625f);
     GCell** c = At(cx, cz);
     if (c && *c && (*c)->Accepts(arg))
-    {
         return true;
-    }
-    for (int z = cz - 2; z <= cz + 2; z++)
+    struct { int x, z; } q;
+    for (q.z = cz - 2; q.z <= cz + 2; q.z++)
     {
-        for (int x = cx - 2; x <= cx + 2; x++)
+        for (q.x = cx - 2; q.x <= cx + 2; q.x++)
         {
-            GCell** p = At(x, z);
-            GCell** c_317 = p;
+            GCell** p = At(q.x, q.z);
             if (p && *p && (*p)->Accepts(arg))
             {
-                int x16 = x << 4;
                 GVec3 n;
-                n.x = GClamp(pos->x, (float)x16, (float)(x16 + 16));
+                n.x = GClamp(pos->x, (float)(q.x * 16), (float)(q.x * 16 + 16));
                 n.y = pos->y;
-                int z16 = z << 4;
+                int z16 = q.z << 4;
                 float nz = GClamp(pos->z, (float)z16, (float)(z16 + 16));
                 float dx = pos->x - n.x;
                 float dy = pos->y - n.y;
@@ -61,14 +55,12 @@ bool GGrid::FindNearest(GVec3* pos, int arg)
     }
     if (found)
     {
-        pos->x = best.x;
-        pos->y = best.y;
-        pos->z = best.z;
+        *pos = best;
         pos->y = Height(pos->x, pos->z);
     }
     return found != 0;
 }
 #pragma code_seg()
-// submitted: draft5-a; model claude-opus-5-5
-// fixes-bug: draft called Height() before copying best into *pos (original stores best first, then pos->y = Height(pos->x,pos->z)); At() second param was bool
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: draft set pos->y = Height() before *pos = best, so the height was overwritten; original copies best first, then stores Height(pos->x, pos->z) into pos->y
 // improves: 004AF000

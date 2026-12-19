@@ -22,6 +22,8 @@ struct OccIt_69C {
 struct OccList_69C {
     OccNode_69C *head;
     void push_back(OccBase_69C *const &v);
+    OccIt_69C begin() { return OccIt_69C(head->next); }
+    OccIt_69C end() { return OccIt_69C(head); }
     OccIt_69C erase(OccIt_69C it);
 };
 OccIt_69C FindOcc_69C(OccIt_69C first, OccIt_69C last, OccBase_69C *const &v);
@@ -83,7 +85,7 @@ public:
     void SetPhase(int n);
     void Daily(int d);
     void Simulate();
-    void OnOccupancy(Bldg_69C *b, int n, Msg_69C *m);
+    void OnOccupancy(Bldg_69C *b, int n, bool developed);
     virtual bool DoMessage(Msg_69C *m);
     char pad0c[0x40 - 0x0c];
     int width, height;                           // 0x40
@@ -162,9 +164,10 @@ bool BldSim_69C::DoMessage(Msg_69C *m)
     case 0x99ef1142:
     {
         Occ_69C *occ = (Occ_69C *)m->GetVoid1();
+        OccBase_69C *key = occ;
         if (!occ->GetType()->IsA(0x29244db) && (occ->HasGroup(0x150a) || occ->HasGroup(0x150b)))
         {
-            occupants.push_back(occ);
+            occupants.push_back(key);
             occ->AddRef();
             return true;
         }
@@ -172,17 +175,20 @@ bool BldSim_69C::DoMessage(Msg_69C *m)
     }
     case 0x99ef1143:
     {
-        Occ_69C *occ = (Occ_69C *)m->GetVoid1();
-        if (!occ->GetType()->IsA(0x29244db) && (occ->HasGroup(0x150a) || occ->HasGroup(0x150b)))
+        OccIt_69C it(0);
         {
-            OccIt_69C it = FindOcc_69C(OccIt_69C(occupants.head->next), OccIt_69C(occupants.head), occ);
-            if (it.node != occupants.head)
-            {
-                Occ_69C *v = (Occ_69C *)it.node->val;
-                occupants.erase(it);
-                v->Release();
-                return true;
-            }
+            Occ_69C *occ = (Occ_69C *)m->GetVoid1();
+            OccBase_69C *key = occ;
+            if (occ->GetType()->IsA(0x29244db) || !(occ->HasGroup(0x150a) || occ->HasGroup(0x150b)))
+                break;
+            it = FindOcc_69C(occupants.begin(), occupants.end(), key);
+        }
+        if (it.node != occupants.head)
+        {
+            Occ_69C *v = (Occ_69C *)it.node->val;
+            OccIt_69C next = occupants.erase(it);
+            v->Release();
+            return true;
         }
         break;
     }
@@ -192,8 +198,12 @@ bool BldSim_69C::DoMessage(Msg_69C *m)
         if (b && b->GetOccupant(0))
         {
             uint32_69C a = m->GetData1();
-            if (IsDeveloped_695260(m->GetData2()) != IsDeveloped_695260(a))
-                OnOccupancy(b, m->GetData4(), m);
+            bool developed = IsDeveloped_695260(m->GetData2());
+            if (developed != IsDeveloped_695260(a))
+            {
+                int n = m->GetData4();
+                OnOccupancy(b, n, developed);
+            }
         }
         break;
     }
@@ -203,4 +213,11 @@ bool BldSim_69C::DoMessage(Msg_69C *m)
 #pragma code_seg()
 // submitted: wave28-a; model claude-opus-5-5
 // fixes-bug: best draft returns before calling UpdateRect (0x698610) in case 0x278e6003, stores vals[2]=-1 after the SetDemand call, and inverts the GetOccupant(0) test in case 0xe8bda2e7; it also relies on volatile
+// improves: 0069CCE0
+
+
+
+
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: OnOccupancy's third argument is the bool IsDeveloped(GetData2()) result (orig stores it in the msg home and pushes it), not the message pointer
 // improves: 0069CCE0

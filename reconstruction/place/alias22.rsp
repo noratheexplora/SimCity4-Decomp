@@ -1,3 +1,5 @@
+"/alternatename:?IsInitialized@Obj5@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"
+"/alternatename:?IsInitialized@Obj9@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"
 "/alternatename:?IsInitialized@WinA@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"
 "/alternatename:?IsInitialized@cGZCanvasW32@@UAE_NXZ=?FUN_00680920@@YIEH@Z"
 "/alternatename:?IsInitialized@gm1254_W762@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"
@@ -1041,4 +1043,3 @@
 "/alternatename:?OnExitSizeMove@cGZCanvasW32@@QAEXPAUHWND__@@@Z=?Post98C5E0@cGZCanvasW32Post@@QAEXH@Z"
 "/alternatename:?OnIdle@cGZFramework@@UAEXXZ=_sub_0087A812"
 "/alternatename:?OnIdle@cRZDiskRadioStation@@UAE_NXZ=_sub_008D2CFD"
-"/alternatename:?OnIdle@cRZSystemService@@UAE_NH@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"

@@ -96,7 +96,7 @@ extern float DAT_00b22f7c[3];
 extern float DAT_00b22f98;
 extern float DAT_00b0a7e4;
 extern float DAT_00b0a7e0;
-struct V3_5CD7 { float x, y, z; };
+struct V3_5CD7 { float x, y, z; V3_5CD7() {} V3_5CD7(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Box_5CD7 { V3_5CD7 lo, hi; Box_5CD7(const V3_5CD7& a, const V3_5CD7& b) { lo.x = a.x; lo.y = a.y; lo.z = a.z; hi.x = b.x; hi.y = b.y; hi.z = b.z; }  };
 struct Rnd_5CD7 { unsigned RandomUint32Uniform(unsigned n); };
 extern Rnd_5CD7 DAT_00b22fb0;
@@ -105,11 +105,12 @@ struct C_5CD7 {
     void CreateCrane(float x, float z, int k);
     void RemoveRectangle(float* r, float* sub);
 };
+
+
 #pragma code_seg(".text$005CD710")
 
 int C_5CD7::AttemptAddOuterCrane(float* L)
 {
-    float rc[6];
     float* c_686 = L;
     float w = c_686[6] - c_686[0x15];
     float* c_64 = c_686;
@@ -223,8 +224,9 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
         {
             return -1;
         }
-        float nx = DAT_00b22f98;
-        float nz = DAT_00b22f98;
+        V3_5CD7 n;
+        n.x = DAT_00b22f98;
+        n.z = DAT_00b22f98;
         float* c_397 = c_426 + side * 6;
         w = DAT_00b0a7e0 * 0.5f + DAT_00b0a7e4;
         float x = c_397[0];
@@ -234,27 +236,27 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
         switch (side)
         {
             case 0:
-            nx = 0.0f;
-            nz = 1.0f;
+            n.x = 0.0f;
+            n.z = 1.0f;
             x = (x1 - x) * 0.5f + x;
             z_s1 = z1 - w;
             break;
             case 1:
-            nx = -1.0f;
+            n.x = -1.0f;
             x = w + x;
-            nz = 0.0f;
+            n.z = 0.0f;
             z_s1 = (z1 - z_s1) * 0.5f + z_s1;
             break;
             case 2:
-            nx = 0.0f;
-            nz = -1.0f;
+            n.x = 0.0f;
+            n.z = -1.0f;
             x = (x1 - x) * 0.5f + x;
             z_s1 = w + z_s1;
             break;
             case 3:
-            nx = 1.0f;
+            n.x = 1.0f;
             x = x1 - w;
-            nz = 0.0f;
+            n.z = 0.0f;
             z_s1 = (z1 - z_s1) * 0.5f + z_s1;
             break;
         }
@@ -264,7 +266,7 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
         float xA = bb.lo.x;
         float xB = bb.hi.x;
         float zB = bb.hi.z;
-        if (0.0f != nx)
+        if (0.0f != n.x)
         {
             float d1 = zB - z_s1;
             float d2 = z_s1 - zA;
@@ -272,7 +274,7 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
             if (m < reach)
             {
                 float a = asin(m / reach);
-                if (nx < 0.0f)
+                if (n.x < 0.0f)
                 {
                     FL(0x178) = 3.1415927f - a;
                     FL(0x17c) = a + 3.1415927f;
@@ -285,7 +287,7 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
             }
             else
             {
-                if (nx < 0.0f)
+                if (n.x < 0.0f)
                 {
                     FL(0x178) = 1.5707964f;
                     FL(0x17c) = 4.712389f;
@@ -305,7 +307,7 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
             if (m < reach)
             {
                 float a = asin(m / reach);
-                if (nz < 0.0f)
+                if (n.z < 0.0f)
                 {
                     FL(0x178) = 1.5707964f - a;
                     FL(0x17c) = a + 1.5707964f;
@@ -318,7 +320,7 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
             }
             else
             {
-                if (nz < 0.0f)
+                if (n.z < 0.0f)
                 {
                     FL(0x178) = 0.0;
                     FL(0x17c) = 3.1415927f;
@@ -332,6 +334,7 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
         }
         *((char*)this + 0x124) = (char)k;
         CreateCrane(x, z_s1, k);
+        float rc[6];
         rc[0] = x - need;
         rc[1] = 0.0f;
         rc[2] = z_s1 - need;
@@ -386,4 +389,6 @@ int C_5CD7::AttemptAddOuterCrane(float* L)
 #pragma code_seg()
 // submitted: noratheexplora
 // fixes-bug: best draft writes the half-offset into the global DAT_00b0a7e4 (original keeps it in a local), case 0 falls through into case 1, cases 1/2 lose their z updates (dead after break) and z_s1 is read uninitialised; DAT_00b22f98 declared int (fild) instead of float. Rewrote the side switch from the jump table; rest is stack-slot layout
+// improves: 005CD710
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 005CD710

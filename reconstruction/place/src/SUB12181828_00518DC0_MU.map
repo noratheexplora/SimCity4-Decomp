@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/SUB12181828_00518DC0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R __real@3f000000
+R ?_M_insert_overflow@?$vector@UQ267_007C61A0_00518DC0@@V?$allocator@UQ267_007C61A0_00518DC0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0_00518DC0@@ABU3@ABU__false_type@2@I_N@Z
+R __real@3d800000
+N __real@3d800000 __real@3d800000$00A95D54
+N __real@4b400000 __real@4b400000$00A95D58

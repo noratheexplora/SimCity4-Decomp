@@ -1,3 +1,4 @@
+"/alternatename:?OnIdle@cRZSystemService@@UAE_NH@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"
 "/alternatename:?OnIdle@cSndSystem@@UAE_NH@Z=?CanSwitchToCountry@cRZLanguageManagerStub@@UAE_NI@Z"
 "/alternatename:?OnInstall@cCOMDirector84FE3294@@UAE_NXZ=?Init@cDib@@UAE_NXZ"
 "/alternatename:?OnInstall@cRZCOMDllDirector@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
@@ -960,4 +961,3 @@
 "/alternatename:?QueryInterface@cDXContext@nSGLDX7@@UAE_NIPAPAX@Z=_sub_0088BD70"
 "/alternatename:?QueryInterface@cDib@@UAE_NIPAPAX@Z=?QueryInterface@cDib_008F37A0@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cEffectBase94_0058FA60@@UAEXXZ=?m0058D9E0@?$gthkD94@$0A@@@WJE@AEXXZ"
-"/alternatename:?QueryInterface@cExtMap@@UAE_NIPAPAX@Z=?QueryInterface@tS@@UAE_NIPAPAX@Z"
