@@ -24642,3 +24642,5 @@ dec/sub12181843_00932700_mu.cpp
 dec/sub12181843_00A076B0_mu.cpp
 dec/sub12181843_0093657D_mu.cpp
 dec/sub12181843_009D0CB1_mu.cpp
+dec/sub12182122_006CEBA0_mu.cpp
+dec/sub12182122_0065AB50_mu.cpp

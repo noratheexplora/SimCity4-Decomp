@@ -405,7 +405,7 @@ struct GM514_Ctl { GM514_V64(a) GM514_V4(b) GM514_V1(c) virtual void v69(); virt
 struct GM514_Mgr { GM514_V8(a) GM514_V4(b) GM514_V2(c) virtual void v14(void*); GM514_V1(d) virtual void v16(void*); GM514_V16(e) GM514_V2(f)
   virtual GM514_Ctl* v35(int); virtual bool v36(uint, uint, void*); };
 struct GM514_P60 { GM514_V2(a) virtual void v2(); GM514_V32(b) GM514_V8(c) GM514_V4(d) virtual void v47(void*); };
-struct GM514_Colors { GM514_V32(a) GM514_V2(b) virtual int v34(int, int, int); };
+struct GM514_Colors { GM514_V32(a) GM514_V2(b) virtual int v34(unsigned char, unsigned char, unsigned char); };
 struct GM514_Font { GM514_V32(a) GM514_V8(b) GM514_V4(c) GM514_V2(d) virtual void v46(int, int, void*, int, int); };
 struct GM514_Strs { GM514_V4(a) GM514_V1(b) virtual GM514_Font* v5(uint); };
 struct GM514_TextV { GM514_V4(a) GM514_V1(b) virtual int v5(); };
@@ -423,7 +423,7 @@ struct GM514_P10 { GM514_V2(a) virtual void v2(); GM514_V2(b) virtual void v5(in
   virtual void v15(int, int); virtual void v16(int, int); };
 struct GM514_Inner { GM514_V32(a) GM514_V16(b) GM514_V4(c) GM514_V2(d) GM514_V1(e) virtual void v55(int, int, int, int); GM514_V8(f) virtual void v64(int);
   GM514_V16(g) GM514_V4(h) GM514_V1(i) virtual void v86(int); };
-struct GM514_Btn { GM514_V2(a) GM514_V1(b) virtual GM514_Inner* v3(); GM514_V1(c) virtual void v5(int, int); GM514_V4(d) GM514_V2(e) virtual void v12(int, int, int);
+struct GM514_Btn { GM514_V2(a) GM514_V1(b) virtual GM514_Inner* v3(); GM514_V1(c) virtual void v5(int, unsigned char); GM514_V4(d) GM514_V2(e) virtual void v12(int, int, int);
   GM514_V32(f) virtual void v45(int, uint); };
 struct GM514_Ct { unsigned FUN_009ba216(); int FUN_009b9ded(); int FUN_0076b5f0(); GM514_Btn* FUN_009b1c27(); };
 struct GM514_PP { bool FUN_005447b0(int); };
@@ -589,18 +589,19 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
         GM514_D8OF(*pp)->v4(0);
         {
             GM514_Colors* c = (GM514_Colors*)FUN_00913c1a();
-            int a_48 = (c->v34(0xda, 0xe0, 0xe5));
-            GM514_D8OF(*pp)->v5(a_48);
+            GM514_D8* d = GM514_D8OF(*pp);
+            d->v5(c->v34(0xda, 0xe0, 0xe5));
         }
         GM514_D8OF(*pp)->v8(1, 1);
         {
             GM514_Colors* c = (GM514_Colors*)FUN_00913c1a();
-            GM514_D8OF(*pp)->v9(c->v34(0xae, 0xbf, 0xc0));
+            GM514_D8* d = GM514_D8OF(*pp);
+            d->v9(c->v34(0xae, 0xbf, 0xc0));
         }
         {
             GM514_Colors* c = (GM514_Colors*)FUN_00913c1a();
-            int a_130 = c->v34(0xef, 0xf3, 0xf7);
-            GM514_D8OF(*pp)->v10(a_130);
+            GM514_D8* d = GM514_D8OF(*pp);
+            d->v10(c->v34(0xef, 0xf3, 0xf7));
         }
         GM514_D8OF(*pp)->v18(c2);
         GM514_D8OF(*pp)->v31(c2);
@@ -612,11 +613,12 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
             {
                 int r1[4];
                 GM514_P10* p34;
+                GM514_D8* d = GM514_D8OF(*pp);
                 r1[3] = rc[3] - rc[1] - 0x14;
                 r1[0] = 0x2d;
                 r1[1] = 0x14;
                 r1[2] = rc[2] - rc[0] - 0x6e;
-                GM514_D8OF(*pp)->v12(r1);
+                d->v12(r1);
                 p34 = 0;
                 GM514_Font* s3 = ((GM514_Strs*)FUN_00913c72())->v5(0xe9c86b5e);
                 if ((*pp)->v0(0x12cf2351, &p34))
@@ -696,8 +698,7 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
                             {
                                 e->b10 = ea->v5()->v95()[j];
                                 e->b11 = ea->v5()->v95()[j + 1];
-                                unsigned char c_45 = e->b12;
-                                (c_45) = ea->v5()->v95()[j + 2];
+                                e->b12 = ea->v5()->v95()[j + 2];
                             }
                             else
                             {
@@ -710,7 +711,7 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
                                 int it;
                                 GM514_Map* m = &self->m38;
                                 m->FUN_00497520(&it, &(e->v0));
-                                e->b2c = (it != m->head) ? *(unsigned char*)(it + 0x14) : 1;
+                                e->b2c = (it != m->head) ? *(unsigned char*)(it + 0x14) : (unsigned char)1;
                             }
                             int x;
                             x = rc[2] - rc[0] - 0x6a;
@@ -749,8 +750,7 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
                             item->v20 = c2;
                             {
                                 GM514_Colors* c = (GM514_Colors*)FUN_00913c1a();
-                                unsigned char c_158 = e->b12;
-                                item->c28 = c->v34(e->b10, e->b11, c_158);
+                                item->c28 = c->v34(e->b10, e->b11, e->b12);
                             }
                             {
                                 GM514_Vec* src = &e->s18;
@@ -801,11 +801,12 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
             {
                 int r2[4];
                 GM514_P10* p10;
+                GM514_D8* d = GM514_D8OF(*pp);
                 r2[3] = rc[3] - rc[1] - 0x14;
                 r2[0] = 0x2d;
                 r2[1] = 0x14;
                 r2[2] = rc[2] - rc[0] - 2;
-                GM514_D8OF(*pp)->v12(r2);
+                d->v12(r2);
                 p10 = 0;
                 if ((*pp)->v0(0x22cf2351, &p10))
                 {
@@ -900,13 +901,12 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
                     }
                     {
                         uint* pm = &self->m48;
-                        GM514_P10* c_294 = p10;
-                        c_294->v5(*pm);
                         if (*pm >= 0x10)
                         {
                             *pm = 0x10;
                         }
-                        param_2 = (undefined4)(0);
+                        p10->v5(*pm);
+                                                param_2 = (undefined4)(0);
                         if (*pm > 0)
                         {
                             uint k3 = 0;
@@ -927,7 +927,7 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
                                 }
                                 {
                                     GM514_Colors* c = (GM514_Colors*)FUN_00913c1a();
-                                    c_294->v15(c->v34(cr, cg, cb), param_2);
+                                    p10->v15(c->v34(cr, cg, cb), param_2);
                                 }
                                 if (a6 != 0 && k3 < a6->v5()->v4())
                                 {
@@ -943,7 +943,7 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
                                 }
                                 {
                                     GM514_Colors* c = (GM514_Colors*)FUN_00913c1a();
-                                    c_294->v16(c->v34(cr, cg, cb), param_2);
+                                    p10->v16(c->v34(cr, cg, cb), param_2);
                                 }
                                 param_2++;
                                 k3 += 3;
@@ -981,4 +981,7 @@ void __fastcall FUN_0076d3d0(int param_1, int _edx, undefined4 param_2)
 #pragma code_seg()
 // submitted: noratheexplora
 // fixes-bug: the default case of the kind switch jumped back to before the resource query (goto LAB_done re-ran the lookup in a loop); the original frees the string and jumps to the final pRes release and return. Also drops the two volatile locals (DAT_00b0daa4 is an int[3] walked by index)
+// improves: 0076D3D0
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: the ea colour branch never stored e->b12 (read b12 into a dead local c_45 and overwrote the local); the original stores v95()[j+2] into [e+0x12]
 // improves: 0076D3D0
