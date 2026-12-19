@@ -1,3 +1,7 @@
+"/alternatename:?GetFw_00689C70@@YAPAUFw_00689C70@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
+"/alternatename:?GetFw_006D1AB0@@YAPAUFw_006D1AB0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
+"/alternatename:?GetFw_007D20E0@@YAPAUIFw_007D20E0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
+"/alternatename:?GetFw_008793ec_005C4240@@YAPAUFw_005C4240@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?GetFw_7A9@@YAPAUIFw_7A9@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?GetGUID@cSC4Advice@@UAEHXZ=?FUN_007c9fd0@@YIIH@Z"
 "/alternatename:?GetGZCLSID@G5_006EF7B0@@UAEIXZ=?FUN_006eabb0@@YAIXZ"
@@ -1023,5 +1027,3 @@
 "/alternatename:?Inc_005D17C0@I_0072C600@@QAEAAU1@XZ=?Inc@G136It_005D17C0_005D17C0@@QAEAAU1@XZ"
 "/alternatename:?Inc_005D17C0@I_0076BB10@@QAEAAU1@XZ=?Inc@G136It_005D17C0_005D17C0@@QAEAAU1@XZ"
 "/alternatename:?Inc_005D17C0@I_0078E750@@QAEAAU1@XZ=?Inc@G136It_005D17C0_005D17C0@@QAEAAU1@XZ"
-"/alternatename:?Increment@HashIterA@@QAEXXZ=??E?$_Ht_iterator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@@_STL@@QAEAAU01@XZ"
-"/alternatename:?Increment@cGZPropertyNode@@SAPAU1@PAU1@@Z=?G78Inc_0040D4C0@@YAPAUG78N_0040D4C0@@PAU1@@Z"

@@ -1,3 +1,7 @@
+"/alternatename:?FUN_00910991@@YANPBD@Z=?RZStringToDouble@@YANPBD@Z"
+"/alternatename:?FUN_00911358_005C62B0@@YAIPBXIHPAUcRZString@@@Z=?RZTextToString@@YAIPBXIHPAVcIGZString@@@Z"
+"/alternatename:?FUN_00911358_005F9D70@@YAXPBDHHPAUIStr_005F9D70@@@Z=?RZTextToString@@YAIPBXIHPAVcIGZString@@@Z"
+"/alternatename:?FUN_0091152f_0044E980@@YAXPAUStr_0044E980@@0H@Z=?RZStringToEncoding@@YA_NPBVcIGZString@@PAV1@H@Z"
 "/alternatename:?FUN_0091234f_0044E980@@YAXPAD0H@Z=?RZSpawnProcess@@YAHPBD0ZZ"
 "/alternatename:?FUN_009128bf@Date_007B7F90@@QAEXXZ=??1cGZDate@@UAE@XZ"
 "/alternatename:?FUN_009128bf@GDate@@QAEXXZ=??1cGZDate@@UAE@XZ"
@@ -892,5 +896,3 @@
 "/alternatename:?Find@sMapA78@@QAEPAUsNode78@@ABI@Z=?_M_find@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@ABI@Z"
 "/alternatename:?Find@sMapB78@@QAEPAUsNode78@@ABI@Z=?_M_find@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@ABI@Z"
 "/alternatename:?Find@tFactoryTable@@QAEPAUtFactoryNode@@ABI@Z=?_M_find@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBIH@_STL@@@2@ABI@Z"
-"/alternatename:?Find@tRecordIndex@@QAEPAUtRecordDataInfo@@ABUKeyTGI@@@Z=?Find@tRecordIndex@@QAEPAUtHashNode@@ABUKeyTGI@@@Z"
-"/alternatename:?Find@tRecordIndex_0096F779@@QAEPAUtRecordDataInfo_0096F779@@ABUKeyTGI_0096F779@@@Z=?Find@tRecordIndex@@QAEPAUtHashNode@@ABUKeyTGI@@@Z"

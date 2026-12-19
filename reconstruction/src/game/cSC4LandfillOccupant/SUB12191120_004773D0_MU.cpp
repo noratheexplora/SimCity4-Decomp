@@ -1,9 +1,9 @@
-struct Vec3 { float x, y, z; };
-struct Bounds { char pad_0x00[0x38]; Vec3 p, minimum, maximum; void Update(); };
+struct Vec3_004773D0 { float x, y, z; };
+struct Bounds_004773D0 { char pad_0x00[0x38]; Vec3_004773D0 p, minimum, maximum; void Update(); };
 #pragma code_seg(".text$004773D0")
-void Bounds::Update()
+void Bounds_004773D0::Update()
 {
-    const Vec3 &c = p;
+    const Vec3_004773D0 &c = p;
     minimum.x = c.x - 8.0f;
     maximum.x = c.x + 8.0f;
     float top = c.y + 16.0f;
