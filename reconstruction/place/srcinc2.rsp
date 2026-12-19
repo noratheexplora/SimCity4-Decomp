@@ -1,3 +1,5 @@
+/INCLUDE:??_7cSC4AdviceSubject@@6BcISC4AdviceSubject2@@@
+/INCLUDE:??_7cSC4AdviceSubject@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4Advisor@@6BcIGZMessageTarget@@@
 /INCLUDE:??_7cSC4Advisor@@6BcIGZSerializable@@@
 /INCLUDE:??_7cSC4Advisor@@6BcISC4Advisor@@@
@@ -509,6 +511,7 @@
 /INCLUDE:??_C@_02BMJICGCB@rt?$AA@
 /INCLUDE:??_C@_02BNHDNHGN@Za?$AA@
 /INCLUDE:??_C@_02BPBMPCEP@pt?$AA@
+/INCLUDE:??_C@_02CAHBHFGK@?4?1?$AA@
 /INCLUDE:??_C@_02CBLDBPFN@?1?1?$AA@
 /INCLUDE:??_C@_02CCBOKCCK@Wt?$AA@
 /INCLUDE:??_C@_02CHFBLEKP@Pt?$AA@
@@ -816,6 +819,7 @@
 /INCLUDE:??_C@_04BFLOPACL@4?l?$JL?$JE?$AA@
 /INCLUDE:??_C@_04BGHLKODH@2?f?$JM?$II?$AA@
 /INCLUDE:??_C@_04BINJNOJD@HEAD?$AA@
+/INCLUDE:??_C@_04BKGODLLN@?1?4?4?1?$AA@
 /INCLUDE:??_C@_04BPGDLNPD@Iran?$AA@
 /INCLUDE:??_C@_04CAGLFDOE@?$CFd?0?5?$AA@
 /INCLUDE:??_C@_04CDECLEAB@tips?$AA@
@@ -2263,6 +2267,3 @@
 /INCLUDE:??_C@_0BE@MCOGBOHO@LiftFactorFullStall?$AA@
 /INCLUDE:??_C@_0BE@MEMOPMEA@GL_ARB_multitexture?$AA@
 /INCLUDE:??_C@_0BE@MIOPOGFB@mysim_dispatch_tool?$AA@
-/INCLUDE:??_C@_0BE@MJPMEGIF@fx_00_fireplaneprop?$AA@
-/INCLUDE:??_C@_0BE@MOEGDAHP@TurnAngleThreshhold?$AA@
-/INCLUDE:??_C@_0BE@NBCBBAEI@kRenderFloraShadows?$AA@
