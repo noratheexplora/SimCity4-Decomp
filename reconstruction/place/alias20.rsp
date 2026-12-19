@@ -251,6 +251,7 @@
 "/alternatename:?GetS16@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PAFI@Z=?GetU16@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PAGI@Z"
 "/alternatename:?GetS8@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PACI@Z=?GetU8@cGZPropertyFile@@UAE_NPBUcGZPropertyHeader@@PAEI@Z"
 "/alternatename:?GetScale@Info56_0056E340@@QAEPAUScale56_0056E340@@XZ=?Get@G14Og_0046b4a0@@QAEHXZ"
+"/alternatename:?GetScore_006B0980@Flora14_006B0980@@QAEMIMM@Z=_sub_006B0900"
 "/alternatename:?GetSeg@cPersistMgr@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistResource@@@Z=?GetSeg@tMgrIf@@QAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistResource@@@Z"
 "/alternatename:?GetSegmentID@cDirFiles@@UBEIXZ=?f999165@Obj@@QAEIXZ"
 "/alternatename:?GetSegmentID@cGZDBSegmentPackedFile@@UBEIXZ=?GetData2@cRZMessage2Standard@@UBEIXZ"
@@ -1009,4 +1010,3 @@
 "/alternatename:?Init3@SLB_00771660@@QAEXPAURZ_00771660@@HH@Z=??0G287_C@@QAE@ABUG287_Str@@HD@Z"
 "/alternatename:?Init4F5A00@SvcBase@@QAEXPAX@Z=?F4F5A00@L32@@QAEPAU1@H@Z"
 "/alternatename:?Init5628f0_00532190@C53_00532190@@QAEXHUZ53_00532190@@@Z=_sub_005628F0"
-"/alternatename:?Init5@SLB_00771660@@QAEXHIHHH@Z=??0gm1277_SLB60b@@QAE@HHHHD@Z"
