@@ -15,20 +15,27 @@ void cSC4EffectMaps::AddRadial(int map, const cRect* area, float amount, int rad
     cRect rc = *area;
     map--;
     if ((unsigned)map < size()) {
+        amount = amount / (float)(unsigned)(radius + 1);
         unsigned n = radius + 1;
-        amount = amount / (float)n;
-        do {
-            if (rc.Intersect(&rc, &bounds)) {
-                for (int y = rc.t; y <= rc.b; y++)
-                    for (int x = rc.l; x <= rc.r; x++)
+    do {
+        bool hit = rc.Intersect(&rc, &bounds);
+        int x0 = rc.l;
+        int x1 = rc.r;
+        if (hit) {
+            for (int y = rc.t; y <= rc.b; y++) {
+                int x = x0;
+                if (x <= x1) {
+                    do {
                         maps_begin[map].data[width * y + x] += amount;
+                    } while (++x <= x1);
+                }
             }
-            rc.l--; rc.t--; rc.r++; rc.b++;
+        }
+        rc.l = x0 - 1; rc.t--; rc.r = x1 + 1; rc.b++;
         } while (--n != 0);
         dirty = true;
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft reads uninitialised loop bounds and casts the rect pointer to the float divisor, and writes rect fields after return; rewritten as cSC4EffectMaps::AddRadial(map, rect*, amount, radius) with the real grow-and-intersect loop
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 005863D0

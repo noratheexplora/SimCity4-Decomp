@@ -12,9 +12,9 @@ toolchain, and the progress data that the numbers below come from.
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 2,488.8 KB of 4,328.3 KB | **57.50%** | 17,468 of 19,560 |
-| Game code near or better | 3,311.6 KB | 76.51% | 18,654 |
-| Whole executable integrated | 3,877.1 KB of 6,449.9 KB | 60.11% | 31,959 of 35,645 |
+| **Game code integrated** | 2,489.3 KB of 4,328.3 KB | **57.51%** | 17,471 of 19,560 |
+| Game code near or better | 3,316.7 KB | 76.63% | 18,665 |
+| Whole executable integrated | 3,877.5 KB of 6,449.9 KB | 60.12% | 31,962 of 35,645 |
 
 "Integrated" counts functions merged into the source tree plus 16.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -24,7 +24,7 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,560 | 4,328.3 | 57.50% | 76.51% | 5.2 | 822.8 | 878.8 | 132.0 | 5.9 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,560 | 4,328.3 | 57.51% | 76.63% | 5.2 | 827.5 | 873.6 | 132.0 | 5.9 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 67.36% | 78.23% | 9.1 | 162.5 | 134.0 | 188.8 | 0.2 | 2.6 |
 | Libraries and runtime (elsewhere) | 3,739 | 626.2 | 60.82% | 63.35% | 2.4 | 15.8 | 5.0 | 204.4 | 20.1 | 0.0 |
 
@@ -38,17 +38,17 @@ Every function of `.text` in address order, as wide as its code and coloured as 
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,488.8 KB (57.50%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 2,489.3 KB (57.51%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 ### Where the work is
 
-Game code that is not integrated yet, by status (1,844.6 KB in all):
+Game code that is not integrated yet, by status (1,844.1 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 51 | 0 | 5.2 | 0.28% |
-| Near | a few bytes off; usually the cheapest wins | 1,186 | 236 | 822.8 | 44.60% |
-| Draft | compiles, larger differences | 766 | 303 | 878.8 | 47.64% |
+| Near | a few bytes off; usually the cheapest wins | 1,194 | 238 | 827.5 | 44.87% |
+| Draft | compiles, larger differences | 755 | 301 | 873.6 | 47.37% |
 | Rough | first pass, structure only | 132 | 50 | 132.0 | 7.16% |
 | Not started | no attempt yet | 8 | 2 | 5.9 | 0.32% |
 
@@ -59,9 +59,9 @@ Cells are functions / KB.
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft | Rough | Not started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | < 64 B | 7,456 | 188.0 | 99.40% | 7,392 / 186.6 | 30 / 0.3 | 11 / 0.4 | 4 / 0.2 | 14 / 0.4 | 5 / 0.2 |
-| 64-255 B | 7,626 | 1,015.6 | 93.67% | 7,216 / 950.0 | 12 / 1.3 | 275 / 45.1 | 93 / 15.0 | 29 / 4.0 | 1 / 0.2 |
-| 256-1023 B | 3,721 | 1,666.0 | 65.78% | 2,643 / 1,092.3 | 9 / 3.5 | 664 / 341.0 | 366 / 207.6 | 39 / 21.6 |  |
-| 1-4 KB | 714 | 1,218.1 | 19.85% | 163 / 241.7 |  | 223 / 361.5 | 278 / 512.4 | 49 / 101.1 | 1 / 1.3 |
+| 64-255 B | 7,626 | 1,015.6 | 93.71% | 7,219 / 950.5 | 12 / 1.3 | 279 / 45.7 | 86 / 13.9 | 29 / 4.0 | 1 / 0.2 |
+| 256-1023 B | 3,721 | 1,666.0 | 65.78% | 2,643 / 1,092.3 | 9 / 3.5 | 666 / 342.1 | 364 / 206.5 | 39 / 21.6 |  |
+| 1-4 KB | 714 | 1,218.1 | 19.85% | 163 / 241.7 |  | 225 / 364.4 | 276 / 509.5 | 49 / 101.1 | 1 / 1.3 |
 | > 4 KB | 43 | 240.6 | 5.43% | 3 / 13.1 |  | 13 / 74.8 | 25 / 143.6 | 1 / 4.8 | 1 / 4.2 |
 
 ### Top classes by remaining bytes

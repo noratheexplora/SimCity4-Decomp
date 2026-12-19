@@ -5,9 +5,10 @@
 #define V16 V4 V4 V4 V4
 struct MView { V16 virtual void Update(); };
 struct IRect { int l, t, r, b; };
+struct V3f { float x, y, z; };
 struct FRect { float l, t, r, b; };
 struct cSC4ModelBackgroundLoader { void ExpandLoadRect(IRect *r, int lvl); };
-struct MCam { char p0[0xc]; int lvl; char p10[0x3dc - 0x10]; float x, y, z; char p3e8[4]; FRect view; };
+struct MCam { char pad_0x0[0xc]; int lvl; char pad_0x10[0x3dc - 0x10]; V3f pos; char pad_0x3e8[4]; FRect view; };
 extern MCam *gMMCam;
 extern MView *gMMView;
 extern float gMMExtra;
@@ -31,12 +32,14 @@ void cSC4ModelMaker::UpdateModelLoadRect()
         load.r = MCeil(r.r * 0.0625f);
         load.t = MFloor(r.t * 0.0625f);
         load.b = MCeil(r.b * 0.0625f);
+        V3f c = cam->pos;
         float e = gMMExtra + gMMExtra;
-        float px = e + cam->x;
-        float pz = e + cam->z;
+        V3f p;
+        p.x = e + c.x;
+        p.z = e + c.z;
         view->Update();
-        cx = MFloor(px * 0.0625f);
-        cz = MFloor(pz * 0.0625f);
+        cx = MFloor(p.x * 0.0625f);
+        cz = MFloor(p.z * 0.0625f);
         if (useLoader && loader)
             loader->ExpandLoadRect(&load, lvl);
         else
@@ -58,6 +61,5 @@ void cSC4ModelMaker::UpdateModelLoadRect()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
-// fixes-bug: recorded draft writes the z sum back into the global gMMExtra (0xb216f8); the original only reads it and keeps px/pz in locals
+// submitted: ploppable-llama; model claude-opus-5-5
 // improves: 0048F660
