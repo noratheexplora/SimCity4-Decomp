@@ -1,0 +1,1 @@
+00873DB0	noratheexplora	batch116: flags vc6 /O2 and /Og-without-/Gs give the same 0.379, game /O2 0.82. Single-expression dst[i] (no a/b/c locals) 0.363 but drops one fmul ordering (not submitted); s=&src[*index] pointer 0.600. Strength reduction of dst[i] (orig reloads dst from the stack, i in esi, count in ebp) still unsolved.

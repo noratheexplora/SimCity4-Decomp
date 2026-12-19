@@ -1,0 +1,1 @@
+00873580	noratheexplora	b116: real-struct rewrite (MssRateReader with 16.16 rate/pos unions, params walked directly) vc6 Og 0.432. Left: the original enregisters all four params at entry (edx=n, ebx=out, edi=buf) and puts result=n in buf's dead param slot; ours gets a push-ecx frame slot and swaps ebx/edi/ebp. Result declared in-branch 0.490/0.736, cl 7.1 0.557.

@@ -1,0 +1,1 @@
+00A66A31	noratheexplora	Original byte-swaps the header through a stack temp + bswap (inline __asm swap helper, like RZSwap32 in RZStream.cpp); cl 7.1 has no bswap intrinsic, so not expressible in C. C shift-swap version (o1, thiscall, ParseHeader(hdr)==-1) gets rel 0.617, rest of the code matches. Needs asmok listing to match.

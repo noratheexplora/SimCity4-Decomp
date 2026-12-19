@@ -1,0 +1,1 @@
+00870250	noratheexplora	Clean vc6 /O2 rewrite (n=*pcount; dst=*pdst; src=&ring[pos]; clamp; memcpy; pos/avail/count/dst updates) has the right shape (0.071) but rel 0.548: original keeps s in edx and n in eax and loads args before the pushes; tried ternary clamp, decl orders, sizeof spelling, vc6 /Og and game /O2 (no better).

@@ -1,0 +1,1 @@
+0051BCA0	noratheexplora	b116 agentC: reviewed; sibling 0051BFB0 (same slot) loads the vptr before the pushes as ours does, so the orig order here is regalloc; no new lever, not retried.

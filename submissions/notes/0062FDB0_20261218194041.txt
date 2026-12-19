@@ -1,0 +1,1 @@
+0062FDB0	noratheexplora	batch116: still a file-static with this in ESI; its callers are 0062FED0 (2 calls, 1693 B rel 0.51), 00630570 (340 B rel 0.52) and 00632830 (671 B rel 0.22), none integrated; needs one file with a matching caller (00632830 is the closest). Not retried.
