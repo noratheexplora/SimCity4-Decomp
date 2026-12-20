@@ -1,0 +1,1 @@
+00604260	noratheexplora	Zeroing loop 'for (i = f1; i < last; i++) p[i - f1 + 1] = 0;' instead of memset gives the original's single rep stosd (rel 0.475, submitted). Left: original keeps p in ebp and reloads buf for buf[last], stores lm/y in stack slots and f1 in the r slot; hoisting y = r[1] before the if (size 237, closer) and pointer down-count loops gave 0.48-0.50.

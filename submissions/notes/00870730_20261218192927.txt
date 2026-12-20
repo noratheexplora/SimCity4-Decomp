@@ -1,0 +1,1 @@
+00870730	noratheexplora	b116 agentC: struct sub-object forms (num/den locals, float casts) stay 0.133 (arg1 load after first fild); a MssFilt* local gives 0.600. Known float-load scheduling residue.

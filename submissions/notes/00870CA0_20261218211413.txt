@@ -1,0 +1,1 @@
+00870CA0	noratheexplora	Clean rewrite at rel 0.134 (game /O2, no flags line; vc6 lines strength-reduce ids[] to pointers, 0.53). Cleanup loop is a block under if (count == 0) entered by goto fail from ret < 0. Left: original pushes ebx/ebp/esi before the b == 0 early return (cl 7.1 shrink-wraps them after it here); wrapping if gives 0.170; slot offsets follow from that.

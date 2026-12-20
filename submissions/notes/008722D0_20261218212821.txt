@@ -1,0 +1,1 @@
+008722D0	noratheexplora	b116: tried local struct copy, aggregate init, array local, inline Pos() returning MssQW, __int64 local, each under vc6 /O2, vc6 /Og and game /O2: all elide the dead 8-byte stack copy (rel 0.647). Submitted the clean game /O2 version as replacement of the volatile draft. Left: the dead sub esp,8 store pair.

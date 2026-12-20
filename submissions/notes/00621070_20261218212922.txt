@@ -1,0 +1,1 @@
+00621070	noratheexplora	b116: forceinline Get/Set in the integrated G20Tile::Set form (int s, signed 0xff), single-expression, byte temp with &=/|=, mask local, ~mask & v order: all 0.686 (56 B, original 59 B). Original reloads [edx] for the and and keeps s in esi; no spelling reproduces the second load.

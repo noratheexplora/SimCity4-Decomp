@@ -1,0 +1,1 @@
+00767270	noratheexplora	agentD b116: v48 sum order: v48(unsigned) and v48(char) params: same 0.036 (still sorted 7,6,5,4,3); forceinline Get(k) wrapper 0.579; m60 split into 3-term + m60 = m60 + two terms 0.044. Not solved.

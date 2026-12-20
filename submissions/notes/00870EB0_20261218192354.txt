@@ -1,0 +1,1 @@
+00870EB0	noratheexplora	b116 agentC: for-loop with continue (0.099), !(sr>=0), signed char local, kind==1||sr>=0 nested form, r|=want&b without t: all 0.031 or worse. Left: jns vs jge on (signed char)r<0 and iter reload in block 2 before jne.

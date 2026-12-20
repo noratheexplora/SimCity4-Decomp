@@ -1,0 +1,1 @@
+0086F480	noratheexplora	b116 agentC: frame analysis: done[6] at F+8..F+0x1c (done[0] zeroed via esi=0), a at F+4, edi=&done[0]-4 spilled to F+0 while the route loop uses edi. Tried int *flag=&done[ch-1] (0.281, SR'd index), &done[i] (0.400), (done-1)[ch] (0.281). Edi bias and ebp=b still not reproduced.

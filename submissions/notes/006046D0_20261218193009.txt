@@ -1,0 +1,1 @@
+006046D0	noratheexplora	b116 agentC: 9 more pixel-pointer forms (uint32* index, pitch/top/off locals, Pitch()*top, 4*left, reordered sum, parenthesised offset, p+= steps): 0.028 or worse (locals 0.063-0.065). imul operand order (top in reg * pitch) unsolved.

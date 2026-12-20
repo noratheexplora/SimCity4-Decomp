@@ -1,0 +1,1 @@
+00866790	noratheexplora	b116 agentC: vc6 (/O2,/O1,/Ox,/Og line, /Gr) all 0.49-0.69 (s in esi not edi, duplicated epilogue); game /O2 with H* local, ternary max, pointer count-down, while, combined for-init all no better than 0.048 (m init still after n load). Unsolved scheduling residue.
