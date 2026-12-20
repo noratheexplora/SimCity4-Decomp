@@ -1,3 +1,7 @@
+"/alternatename:?D@sListCtorA@@QAEXXZ=?Free7712@ListH5@@QAEXXZ"
+"/alternatename:?D@sListCtorB@@QAEXXZ=??1?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@XZ"
+"/alternatename:?D@sMapCtor@@QAEXXZ=??1RbTreeB_0046F9D0_00411840@@QAE@XZ"
+"/alternatename:?D@sStrDtor@@QAEXXZ=??1cRZString@@UAE@XZ"
 "/alternatename:?DAT_00a80990@@3NB=__real@0000000000000000"
 "/alternatename:?DAT_00a80ab0@@3NB=__real@3ff0000000000000"
 "/alternatename:?DAT_00a80bf0@@3EA=??_C@_00CNPNBAHC@?$AA@"
@@ -1083,5 +1087,3 @@
 "/alternatename:?Er@G37T3@@QAEXPAUG37N@@@Z=?Erase@G255_00622190@@QAEXPAUG255N_00622190@@@Z"
 "/alternatename:?Er@G37T4@@QAEXPAUG37N@@@Z=?Erase_006A25C0@RbTree_006A25C0_007E6030@@QAEXPAURbNode_006A25C0_007E6030@@@Z"
 "/alternatename:?Erase1@G145M1_004B72C0@@QAEXPAUG145N_004B72C0@@@Z=?Free@M323@@QAEXPAUN323@@@Z"
-"/alternatename:?Erase2@G145M2_004B72C0@@QAEXPAUG145N_004B72C0@@@Z=?_M_erase@?$_Rb_tree@USC4GlyphAndFontInfo_004B6250@@U?$pair@$$CBUSC4GlyphAndFontInfo_004B6250@@PAVcSC4GlyphTextureInfo_004B6250@@@_STL@@U?$_Select1st@U?$pair@$$CBUSC4GlyphAndFontInfo_004B6250@@PAVcSC4GlyphTextureInfo_004B6250@@@_STL@@@3@U?$less@USC4GlyphAndFontInfo_004B6250@@@3@V?$allocator@U?$pair@$$CBUSC4GlyphAndFontInfo_004B6250@@PAVcSC4GlyphTextureInfo_004B6250@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBUSC4GlyphAndFontInfo_004B6250@@PAVcSC4GlyphTextureInfo_004B6250@@@_STL@@@2@@Z"
-"/alternatename:?Erase40dab0@RbTreeB@@QAEXPAURbNodeB@@@Z=?Free_0040DAB0@d26A0040DAB0@@QAEXPAUd26N@@@Z"

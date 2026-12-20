@@ -34418,3 +34418,5 @@
 00000000 X ?CenterPoint@RegionView_007B3030@@QBEXABURegionPoint_007B3030@@AAH1@Z  # src/game/cRZRect/SUB12191120_007B3030_MU.cpp
 00000000 X ?SetOutlineColor@Outline_007DC2F0@@QAEXPAUColor_007DC2F0@@@Z  # src/game/SC4MarkedCellView/SUB12191120_007DC2F0_MU.cpp
 00000000 X ?SetPosition@cSC4LandfillOccupant_00477600@@QAEXABUVec3_00477600@@@Z  # src/game/cSC4LandfillOccupant/SUB12191128_00477600_MU.cpp
+00000000 X ?IsNavigable@cSTESurfaceWater_0073CEF0@@QBE_NUPosition@@HPAX@Z  # src/game/_unsorted/SUB12191655_0073CEF0_MU.cpp
+00000000 X ??$__copy_backward@PAUS@@PAU1@H@_STL@@YAPAUS@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z  # src/game/std/SUB12191655_0076CCC0_M.cpp

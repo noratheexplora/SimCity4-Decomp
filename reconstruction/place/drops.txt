@@ -423,6 +423,7 @@ $L532
 ??$__copy_backward@PAUS40_007DED60@@PAU1@H@_STL@@YAPAUS40_007DED60@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAUS48_0076D150@@PAU1@H@_STL@@YAPAUS48_0076D150@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAUS52_91@@PAU1@H@_STL@@YAPAUS52_91@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward@PAUS@@PAU1@H@_STL@@YAPAUS@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAUT1319e@@PAU1@H@_STL@@YAPAUT1319e@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAUT1331_005A4FE0@@PAU1@H@_STL@@YAPAUT1331_005A4FE0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAUT@@PAU1@H@_STL@@YAPAUT@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -23684,6 +23685,7 @@ $L532
 ?DAT_00b43cec_006FEAD0@@3PAUICity_006FEAD0@@A
 ?DAT_00b43cec_00725170@@3PAUCity_00725170@@A
 ?DAT_00b43cec_0072AD00@@3PAUApp72_0072AD00@@A
+?DAT_00b43cec_0073CEF0@@3PAUCityGrid_0073CEF0@@A
 ?DAT_00b43cec_0073E990@@3PAUApp_1350_0073E990@@A
 ?DAT_00b43cec_0074FEA0@@3PAUICity_0074FEA0@@A
 ?DAT_00b43cec_007770B0@@3PAUSvcEC_007770B0@@A
@@ -47791,6 +47793,7 @@ $L532
 ?IsMouseCaptured@cGZWinSlider@@QAE_NXZ
 ?IsNVidiaGeForce@cGDriver@nSGLDX7@@UAE_NXZ
 ?IsNVidiaGeForce@cGDriver@nSGLGL@@UAE_NXZ
+?IsNavigable@cSTESurfaceWater_0073CEF0@@QBE_NUPosition@@HPAX@Z
 ?IsNeighborConnectedToCurrentGrid@cSC4PowerSimulator_006EDB40@@QAE_NH_N0@Z
 ?IsNight@cSC424HourClock@@UAE_NXZ
 ?IsNightHour@cSC424HourClock@@QAE_NI@Z
