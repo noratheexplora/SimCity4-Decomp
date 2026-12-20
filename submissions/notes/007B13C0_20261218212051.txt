@@ -1,1 +1,0 @@
-007B13C0	noratheexplora	b116 agentJ: reviewed, not reworked. Extra residue not in earlier notes: at 007B17FF orig re-tests p24 (cmp ecx,ebx; je) after the p28 check, ours folds it (the draft's goto skip/drop block); probably an inline release helper boundary. Rest as earlier notes (lea esi hoist, rect w/h load order).

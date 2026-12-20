@@ -1,1 +1,0 @@
-008701A0	noratheexplora	b116: dst pointer + dst[a - out] form under vc6 /Og 0.556 (submitted); out[i-k]/a[i-k] index form 0.622, single j counter 0.710; vc6 /O2 same, o1/vc6 /O1 worse, game /O2 unrolls (0.82). vc6 turns the i loop into a down-counter and strength-reduces a[i]; original keeps i as up-counter compared with n in edx and pushes ebp/esi/edi first.

@@ -86,3 +86,46 @@ u32 GDVertexFormatNumElements(u32 format, u32 elementType)
 }
 
 #pragma code_seg()
+
+struct GDElem8_008D0520 { u32 v[2]; };
+// copies one 8-byte element per vertex
+__forceinline void GDGather8_008D0520(char *dst, const char *src, u32 count, u32 stride)
+{
+	for (u32 i = 0; i < count; i++)
+	{
+		*(GDElem8_008D0520 *)dst = *(const GDElem8_008D0520 *)src;
+		src += stride;
+		dst += 8;
+	}
+}
+// copies `size` bytes per vertex
+__forceinline void GDGather_008D0520(char *dst, const char *src, u32 count, u32 size, u32 stride)
+{
+	for (u32 i = 0; i < count; i++)
+	{
+		memcpy(dst, src, size);
+		src += stride;
+		dst += size;
+	}
+}
+// copies one element (type, index) of each of `count` vertices out of an
+// interleaved vertex array into a packed array (Mac name nRZSimGL::ExtractElements)
+#pragma code_seg(".text$008D0520")
+void GDGatherElements_008D0520(u32 count, const char *src, char *dst, i32 format, u32 type, u32 index)
+{
+	u32 stride = GDVertexFormatStride(format);
+	u32 size = kElementSize[type];
+	u32 offset = nSGLGL::GDVertexFormatElementOffset(format, type, index);
+	if (size == 4)
+		GDGather_008D0520(dst, src + offset, count, 4, stride);
+	else if (size == 8)
+		GDGather8_008D0520(dst, src + offset, count, stride);
+	else if (size == 12)
+		GDGather_008D0520(dst, src + offset, count, 12, stride);
+	else
+		GDGather_008D0520(dst, src + offset, count, size, stride);
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.5
+// merge-into: src/game/nRZSimGL/GDVertexFormat.cpp
+// merge-vas: 008D0520

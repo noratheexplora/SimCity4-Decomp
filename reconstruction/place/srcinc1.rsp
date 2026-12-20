@@ -1725,6 +1725,7 @@
 /INCLUDE:??_7cRZWinList@@6B@
 /INCLUDE:??_7cRegFinderP@@6B@
 /INCLUDE:??_7cRegListQ@@6B@
+/INCLUDE:??_7cRingListOwner_00A7E990@@6B@
 /INCLUDE:??_7cSC424HourClock@@6BcIGZMessageTarget2@@@
 /INCLUDE:??_7cSC424HourClock@@6BcIGZSerializable@@@
 /INCLUDE:??_7cSC424HourClock@@6BcIGZSystemService@@@
@@ -1734,4 +1735,3 @@
 /INCLUDE:??_7cSC4Advice@@6BcISC4Advice@@@
 /INCLUDE:??_7cSC4Advice@@6BcRZUnknown@@@
 /INCLUDE:??_7cSC4AdviceNeghborDeal@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC4AdviceNeghborDeal@@6BcISC4Advice@@@

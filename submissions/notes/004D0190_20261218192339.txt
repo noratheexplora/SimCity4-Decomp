@@ -1,1 +1,0 @@
-004D0190	noratheexplora	agentD b116: with the true bool return (integrated nsGZWinUtils_GetButtonToggleState) plus: CalcB(.., unsigned char) 0.043, int loop index in Has3 0.111, do-while Has3 0.060, unsigned char tog local 0.357. tog stays in ecx (orig eax) and cl cross-jumps the 0x1301 tail into the else CalcB. Not solved.

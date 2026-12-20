@@ -1,1 +1,0 @@
-00865740	noratheexplora	batch116: vc6 flags confirmed (o2 0.527, o1 0.796, vc6 /O2 0.393). seq/chans locals in the j<16 branch: 0.390 (submitted). Left: orig keeps g_b508a4 in ebp for the whole outer loop (index form [ebp+eax*4] in the j loop, reload only after the store), ours reloads it and strength-reduces the j loop; ebp/edi pushed after the g->n>0 test.

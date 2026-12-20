@@ -1,1 +1,0 @@
-00865880	noratheexplora	b116 agentC: separate loop var i (decl orders, do-while), kind/slots locals (0.349), clamp ternary (0.365), ranges pointer local (0.349): none moves value into ebx / pl to memory; best stays 0.294.

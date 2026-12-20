@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ControllerGrid/SUB12192322_00515290_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R __real@3f000000
+N __real@4b400000 __real@4b400000$00A95D58

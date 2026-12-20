@@ -1,1 +1,0 @@
-008730F0	noratheexplora	batch116: clean rewrite on MssSrc Start/Run/GetPos/SetPos (vc6 /O2), 0.375 (replaces the volatile 0.338 draft). Left: orig keeps total in ebp and count in ebx (ours spills total, count in ebp, holds loopStart in edi); 432 vs 394 B. Local copy of the buffer param and a 29-int scratch (frame exact) helped.

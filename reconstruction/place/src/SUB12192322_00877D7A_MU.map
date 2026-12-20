@@ -1,0 +1,4 @@
+# COMDATs of src/o1/_unsorted/SUB12192322_00877D7A_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_02ILHDCHKB@XA?$AA@ .rdata$00AC2D74
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ??_7cRZString_00877D7A_00877D7A@@6B@

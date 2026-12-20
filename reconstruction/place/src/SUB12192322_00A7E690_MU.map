@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/SUB12192322_00A7E690_MU.cpp placed at their original addresses (tools/check.py)
+R ??$_Destroy@PAVcRZString@@@_STL@@YAXPAVcRZString@@0@Z
+R ??1?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ

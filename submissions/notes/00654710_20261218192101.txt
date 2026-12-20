@@ -1,1 +1,0 @@
-00654710	noratheexplora	agentD b116: AddConnection arg region (orig loads offsets[i].dz before cellZ, add eax,ecx): tried operand order swaps of both sums, a separate nz local just before the call, nx/nz locals before GetModel (worse 0.193): no change. x87 fsub scheduling residue left as known unsolved.

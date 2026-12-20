@@ -1,1 +1,0 @@
-008D02C0	noratheexplora	b116: u32 c[10] = {0} with the loop index declared in the for gives 0.574 (zero stores and esi/edi pushes closer; submitted). int counts, signed result temp, 0x80000000 | expr, zeroing loop: 0.656. Left: cl still folds the 0x80000000 OR into the first step (or eax,0x200), orig ORs last; edi/esi roles in the shift chain swapped.

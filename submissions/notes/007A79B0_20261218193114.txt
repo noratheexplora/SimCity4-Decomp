@@ -1,1 +1,0 @@
-007A79B0	noratheexplora	agentD b116: tried sc declared at function scope next to dev (same 0.079, edi/ebp dev/sc swap unchanged), r[3] stored before r[2] (0.085), m68 inlined into the s29 call (0.085). Remaining: dev/sc register swap, r[] store/push scheduling, a frame slot for the fst temp.

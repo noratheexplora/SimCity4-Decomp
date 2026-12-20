@@ -1,1 +1,0 @@
-0086BF90	noratheexplora	b116: draft logic verified against the asm (correct). cl 7.1 /O2 0.467 (fucompp), icl 0.876, vc6 /O2 0.464, vc6 Og with (int) casts on the bitfield counts 0.500, int bitfields 0.531. /Op (likely source of the NaN-aware test ah,0x44/jnp with fcomp) is refused by flagcheck. Left as is.

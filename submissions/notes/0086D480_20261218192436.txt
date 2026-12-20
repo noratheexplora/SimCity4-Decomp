@@ -1,1 +1,0 @@
-0086D480	noratheexplora	b116 agentC: vc6 /O2, /Ox /G6, /Ob2 /Gr also emit call/add/ret, no tail jmp (known vc6 8168 tail-call blocker, family 0086D7D0/00872B20). Skipped.

@@ -417,6 +417,7 @@
 "/alternatename:??0CritSec6_004F6140@@QAE@XZ=??0cRZCriticalSection@@QAE@XZ"
 "/alternatename:??0Cs_005C0EB0_005C0EB0@@QAE@XZ=??0cRZCriticalSection@@QAE@XZ"
 "/alternatename:??0Cur60_00602D00@@QAE@PAX@Z=??0cCursorObj@@QAE@ABVcIGZString@@@Z"
+"/alternatename:??0Cur881_007BC910@@QAE@H@Z=??0cBtnGuard@@QAE@_N@Z"
 "/alternatename:??0Cur881_007BCA60@@QAE@H@Z=??0cBtnGuard@@QAE@_N@Z"
 "/alternatename:??0Cur@@QAE@HH@Z=??0cSLCursor_00602F10_00602F10@@QAE@KK@Z"
 "/alternatename:??0CurTree@@QAE@XZ=??0?$map@IPAVcIGZVariant@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@3@@_STL@@QAE@XZ"
@@ -774,4 +775,3 @@
 "/alternatename:??0K70_GZDate@@QAE@ABUK70_RZDate@@@Z=??0cGZDate@@QAE@ABVcRZDate@@@Z"
 "/alternatename:??0K70_RZDate@@QAE@HHH@Z=??0cRZDate@@QAE@III@Z"
 "/alternatename:??0K70_RZDate@@QAE@PAX@Z=??0cRZDate@@QAE@ABVcGZDate@@@Z"
-"/alternatename:??0K734_Str@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
