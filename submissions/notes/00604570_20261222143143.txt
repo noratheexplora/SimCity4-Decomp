@@ -1,0 +1,1 @@
+00604570	noratheexplora	one clean rewrite and 3 shapes: bool-returning callees with plain 'lo2 = lo = Min(lo, lo2); if (lo2 > 0) --lo2;' give the exact size 284 and the known global ecx/edx swap (0.291); two {lo, hi} structs copied whole 0.63; go |= form 0.56; ternaries 0.46. Left: register tie. Written from the binary only.

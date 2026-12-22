@@ -1,0 +1,1 @@
+00741260	noratheexplora	a return in each arm keeps dx and dz on the x87 stack until the shared tail (0.076 -> 0.008). Left: the fsubr of dz is scheduled two integer instructions earlier; pointer, parameter and operand order variants and the permuter do not move it. Written from the binary only.
