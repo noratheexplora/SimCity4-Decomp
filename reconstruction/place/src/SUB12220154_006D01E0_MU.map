@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/SUB12220154_006D01E0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_erase@?$_Rb_tree@PAUcIGZUnknown@@PAU1@U?$_Identity@PAUcIGZUnknown@@@_STL@@U?$less@PAUcIGZUnknown@@@3@V?$allocator@PAUcIGZUnknown@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAUcIGZUnknown@@@2@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?clear@?$_List_base@URef_006D01E0@@V?$NeighborAlloc_006D01E0@URef_006D01E0@@@@@_STL@@QAEXXZ
+R ?insert_unique@?$_Rb_tree@PAUcIGZUnknown@@PAU1@U?$_Identity@PAUcIGZUnknown@@@_STL@@U?$less@PAUcIGZUnknown@@@3@V?$allocator@PAUcIGZUnknown@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAUcIGZUnknown@@U?$_Nonconst_traits@PAUcIGZUnknown@@@_STL@@@_STL@@_N@2@ABQAUcIGZUnknown@@@Z

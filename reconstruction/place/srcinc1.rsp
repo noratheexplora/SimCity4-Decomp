@@ -1,3 +1,4 @@
+/INCLUDE:??0?$vector@U?$S@$03@@U?$A@U?$S@$03@@$03@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE10_006D68B0@@V?$allocator@UE10_006D68B0@@@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@UE12_00624D60@@V?$allocator@UE12_00624D60@@@_STL@@@_STL@@QAE@ABV01@@Z
@@ -263,6 +264,7 @@
 /INCLUDE:??A?$hash_map@KV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@U?$hash@K@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@@_STL@@@2@@_STL@@QAEAAV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@1@ABK@Z
 /INCLUDE:??A?$hash_map@KV?$vector@PAUElem0060E3C0@@V?$allocator@PAUElem0060E3C0@@@_STL@@@_STL@@U?$hash@K@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$vector@PAUElem0060E3C0@@V?$allocator@PAUElem0060E3C0@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEAAV?$vector@PAUElem0060E3C0@@V?$allocator@PAUElem0060E3C0@@@_STL@@@1@ABK@Z
 /INCLUDE:??A?$hash_map@UcGZPersistResourceKey@@PAVcIGZPersistResource@@UResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@_STL@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcIGZPersistResource@@@_STL@@@5@@_STL@@QAEAAPAVcIGZPersistResource@@ABUcGZPersistResourceKey@@@Z
+/INCLUDE:??A?$hash_map@VcRZString@@UtStringEntry@@UtStringHash@@UtStringEqual@@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@@_STL@@@_STL@@QAEAAUtStringEntry@@ABVcRZString@@@Z
 /INCLUDE:??A?$map@EVcRZString_671EA0@@U?$less@E@_STL@@V?$allocator@U?$pair@$$CBEVcRZString_671EA0@@@_STL@@@3@@_STL@@QAEAAVcRZString_671EA0@@ABE@Z
 /INCLUDE:??A?$map@FMU?$less@F@_STL@@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAEAAMABF@Z
 /INCLUDE:??A?$map@GPAVcSCPropertyHolder_00714560@@U?$less@G@_STL@@V?$allocator@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@3@@_STL@@QAEAAPAVcSCPropertyHolder_00714560@@ABG@Z
@@ -1613,10 +1615,12 @@
 /INCLUDE:??_7cISC4AdviceSubject2@@6B@
 /INCLUDE:??_7cISC4Advisor@@6B@
 /INCLUDE:??_7cISC4City_00459F30@@6B@
+/INCLUDE:??_7cISC4ConstructionOccupant@@6B@
 /INCLUDE:??_7cISC4Lot6C_006C2340@@6B@
 /INCLUDE:??_7cISC4LotX6C_006C2340@@6B@
 /INCLUDE:??_7cISC4MySim_00429890@@6B@
 /INCLUDE:??_7cISC4PathInfo_005408B0@@6B@
+/INCLUDE:??_7cISC4RenderProperties_007E3650@@6B@
 /INCLUDE:??_7cISndEnvironment@@6B@
 /INCLUDE:??_7cISndListener@@6B@
 /INCLUDE:??_7cISndMixer@@6B@
@@ -1728,10 +1732,3 @@
 /INCLUDE:??_7cRingListOwner_00A7E990@@6B@
 /INCLUDE:??_7cSC424HourClock@@6BcIGZMessageTarget2@@@
 /INCLUDE:??_7cSC424HourClock@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC424HourClock@@6BcIGZSystemService@@@
-/INCLUDE:??_7cSC424HourClock@@6BcISC424HourClock@@@
-/INCLUDE:??_7cSC424HourClock@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4Advice@@6BcIGZSerializable@@@
-/INCLUDE:??_7cSC4Advice@@6BcISC4Advice@@@
-/INCLUDE:??_7cSC4Advice@@6BcRZUnknown@@@
-/INCLUDE:??_7cSC4AdviceNeghborDeal@@6BcIGZSerializable@@@

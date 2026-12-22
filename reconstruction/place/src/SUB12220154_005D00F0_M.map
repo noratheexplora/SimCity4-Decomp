@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSC4ConstructionOccupant/SUB12220154_005D00F0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4ConstructionOccupant@@6B@ .rdata$00AA1F84
+S ??_7cSC4ConstructionOccupant@@6BcS3DModelInstanceBase@@@ .rdata$00AA20D0
+S ??_7cSC4ConstructionOccupant@@6BcS3DModelInstanceBasic@@@ .rdata$00AA211C
+S ??_7cSC4ConstructionOccupant@@6BcPropertyBase1@@@ .rdata$00AA2120
+S ??_7cSC4ConstructionOccupant@@6BcPropertyBase0@@@ .rdata$00AA2138
+S ??_7cSC4ConstructionOccupant@@6BcOccupantInterface1@@@ .rdata$00AA219C
+S ??_7cSC4ConstructionOccupant@@6BcOccupantInterface0@@@ .rdata$00AA21B8
+S ??_7cSC4ConstructionOccupant@@6BcISecondInterface@@@ .rdata$00AA2240
+S ??_7cSC4ConstructionOccupant@@6BcISC4ConstructionOccupant@@@ .rdata$00AA2250
+S ??_8cSC4ConstructionOccupant@@7B@ .rdata$00AA2264
+R ??0cS3DVector3@@QAE@XZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase@@6B@
+R ??_7cISecondInterface@@6B@
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?d0@cSC4ConstructionOccupant@@$4PPPPPPPM@A@AEXXZ

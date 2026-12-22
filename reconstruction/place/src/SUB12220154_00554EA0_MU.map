@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4TrafficAutomaton/SUB12220154_00554EA0_MU.cpp placed at their original addresses (tools/check.py)
+R ??4?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@QAEAAV0@PAUcISC4NeighborConnection_00554EA0@@@Z
+R ?size@?$deque@URouteStep_00554EA0@@V?$allocator@URouteStep_00554EA0@@@_STL@@@_STL@@QBEIXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@V?$ListAlloc_00554EA0@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@@@@_STL@@QAEXXZ
+R ??1?$_List_base@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@V?$ListAlloc_00554EA0@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@@@@_STL@@QAE@XZ
+R ??0?$deque@URouteStep_00554EA0@@V?$allocator@URouteStep_00554EA0@@@_STL@@@_STL@@QAE@ABV?$allocator@URouteStep_00554EA0@@@1@@Z
+R ?clear@?$deque@URouteStep_00554EA0@@V?$allocator@URouteStep_00554EA0@@@_STL@@@_STL@@QAEXXZ
+R ??$insert@U?$_List_iterator@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@@_STL@@@_STL@@@?$list@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@V?$ListAlloc_00554EA0@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@@@@_STL@@QAEXU?$_List_iterator@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@UcISC4NeighborConnection_00554EA0@@@@@_STL@@@1@00@Z
+R ??1?$deque@URouteStep_00554EA0@@V?$allocator@URouteStep_00554EA0@@@_STL@@@_STL@@QAE@XZ

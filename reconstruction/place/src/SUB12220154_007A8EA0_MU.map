@@ -1,0 +1,4 @@
+# COMDATs of src/game/_unsorted/SUB12220154_007A8EA0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@447a0000 .rdata$00AB82C8
+L __real@447a0000
+R ?InvalidateCells_007A8EA0@cSC4WinMiniMap_007A8EA0@@QAEXABVcRZRect@@@Z

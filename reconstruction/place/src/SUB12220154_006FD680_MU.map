@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4ResidentialSimulator/SUB12220154_006FD680_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?GetOrdinanceScales_006FD680@cSC4ResidentialSimulator_006FD680@@QAEXPAVcISC4Occupant_006FD680@@AAV?$list@UOrdinanceEffect_006FD680@@V?$allocator@UOrdinanceEffect_006FD680@@@_STL@@@_STL@@AAM22@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?clear@?$_List_base@UOrdinanceEffect_006FD680@@V?$allocator@UOrdinanceEffect_006FD680@@@_STL@@@_STL@@QAEXXZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?GetOrdinanceEffectListForOccupant_006FD680@cSC4ResidentialSimulator_006FD680@@QAEXPAVcISC4Occupant_006FD680@@HPAV?$list@UOrdinanceEffect_006FD680@@V?$allocator@UOrdinanceEffect_006FD680@@@_STL@@@_STL@@1@Z
+R __real@00000000
+R __real@3c23d70a
+R __real@42c80000
+R __real@4f800000

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB1CAC
+L __real@4b400000
+S ?random@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4UcRZRandom_006D0520@@A .bss$00B49B18
+S ?$S1@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4IA .bss$00B49B30
+R __real@3f000000
+R __real@3f50624dd2f1a9fc

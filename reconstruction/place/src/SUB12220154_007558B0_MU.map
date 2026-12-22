@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSTETerrainView3D/SUB12220154_007558B0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@428c0000 .rdata$00AB43DC
+S __real@3c6a0ea1 .rdata$00AB43E0
+S __real@437e0000 .rdata$00AB43E4
+S __real@3f333333 .data$00B0D71C
+L __real@3f333333
+S ?sideNormal@?1??DoLighting_007558B0_007558B0@@YAXXZ@4PAUVec3_007558B0@@A .bss$00B4C818
+S ?$S1@?1??DoLighting_007558B0_007558B0@@YAXXZ@4IA .bss$00B4C848
+R __real@47400000
+N __real@47400000 __real@47400000$00AB4374

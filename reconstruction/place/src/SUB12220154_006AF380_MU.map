@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4FlammabilitySimulator/SUB12220154_006AF380_MU.cpp placed at their original addresses (tools/check.py)
+R ?Intersect@cRZRect@@QAE_NPBU1@0@Z
+R __real@4b400000
+N __real@4b400000 __real@4b400000$00AB11D0

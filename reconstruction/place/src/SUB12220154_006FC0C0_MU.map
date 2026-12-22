@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ResidentialSimulator/SUB12220154_006FC0C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?InsertOverflow_006FC0C0@CurvePointVector_006FC0C0@@QAEXPAUsCurvePoint_006FC0C0@@ABU2@ABUsNotPodTag_006FC0C0@@I_N@Z
+R __real@3f800000

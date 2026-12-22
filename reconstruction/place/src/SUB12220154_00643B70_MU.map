@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12220154_00643B70_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3d800000 .rdata$00AA8ED8
+L __real@3d800000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z

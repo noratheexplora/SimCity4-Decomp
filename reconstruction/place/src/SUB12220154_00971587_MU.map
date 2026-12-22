@@ -1,0 +1,14 @@
+# COMDATs of src/o1/cGZDBSegmentPackedFile/SUB12220154_00971587_MU.cpp placed at their original addresses (tools/check.py)
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?erase@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@UcGZPersistResourceKey@@UResourceKeyHash_00971587@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@_STL@@QAEIABUcGZPersistResourceKey@@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ?find@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@UcGZPersistResourceKey@@UResourceKeyHash_00971587@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@UcGZPersistResourceKey@@UResourceKeyHash_00971587@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@2@ABUcGZPersistResourceKey@@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?insert_unique@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@UcGZPersistResourceKey@@UResourceKeyHash_00971587@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@UcGZPersistResourceKey@@UResourceKeyHash_00971587@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUcGZPersistResourceKey@@I@2@@Z

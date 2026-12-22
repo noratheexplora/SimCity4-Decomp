@@ -1,0 +1,43 @@
+# COMDATs of src/game/cSC4AutomataScriptSystem/SUB12220154_00522860_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_07DDHNKDGP@timeout?$AA@ .rdata$00A80A2C
+S ??_C@_08IIJFADMF@priority?$AA@ .rdata$00A80A48
+S ??_C@_05KJKEIBEA@anims?$AA@ .rdata$00A96CA4
+S ??_C@_0L@OMAPAGJJ@percentage?$AA@ .rdata$00A96CC0
+S ??_C@_0N@BIECNIIA@deceleration?$AA@ .rdata$00A96D98
+S ??_C@_09IBODDNBI@idle_time?$AA@ .rdata$00A96DA8
+S ??_C@_0L@JEIDJJPH@idle_delay?$AA@ .rdata$00A96DB4
+S ??_C@_0M@CHOICOJ@random_walk?$AA@ .rdata$00A96DD4
+S ??_C@_0M@GMMBPOEF@path_offset?$AA@ .rdata$00A96DE0
+S ??_C@_0N@OKFAMOHD@acceleration?$AA@ .rdata$00A96DEC
+S ??_C@_0N@EKOHCCNG@kph_multiply?$AA@ .rdata$00A96DFC
+S ??_C@_0M@OFIEELKD@avoid_roads?$AA@ .rdata$00A96E0C
+S ??_C@_0L@FIEHECKF@avoid_lots?$AA@ .rdata$00A96E18
+S ??_C@_0BC@DPAPIIBK@ignore_attractors?$AA@ .rdata$00A96E24
+S ??_C@_0P@GMEGMBOG@ignore_terrain?$AA@ .rdata$00A96E38
+S ??_C@_0N@BHEEHKE@ignore_roads?$AA@ .rdata$00A96E48
+S ??_C@_0N@JNFBAGAH@ignore_paths?$AA@ .rdata$00A96E58
+S ??_C@_05FPBGKCKL@final?$AA@ .rdata$00A96E68
+S ??_C@_06KGHINEPG@radius?$AA@ .rdata$00A96E70
+S ??_C@_08OGKHAIFO@behavior?$AA@ .rdata$00A96E78
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??$__copy@PAUBehaviorState_00522860@@PAU1@H@_STL@@YAPAUBehaviorState_00522860@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@VcRZString@@@_STL@@U12@V?$allocator@U?$_List_node@VcRZString@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@VcRZString@@@_STL@@@1@PAU?$_List_node@VcRZString@@@1@@Z
+R ?clear@?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXXZ
+R ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
+R ??1?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+R ??$_Destroy@PAVcRZString@@@_STL@@YAXPAVcRZString@@0@Z
+R ??1?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ??$__destroy_aux@PAUBehaviorState_00522860@@@_STL@@YAXPAUBehaviorState_00522860@@0ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UBehaviorState_00522860@@V?$allocator@UBehaviorState_00522860@@@_STL@@@_STL@@IAEXPAUBehaviorState_00522860@@ABU3@ABU__false_type@2@I_N@Z
+R ??_C@_08KFCDPDHF@strength?$AA@
+R ??_C@_04MFGFOEFE@turn?$AA@
+R ??_C@_05EKJCMADO@delay?$AA@
+R ??_C@_03MLEJNJBO@kph?$AA@
+R ??_C@_03MINGLPN@sfx?$AA@
+R ??_C@_05HDBKIDE@state?$AA@

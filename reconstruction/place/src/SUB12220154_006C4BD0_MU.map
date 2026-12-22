@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4LotDeveloper/SUB12220154_006C4BD0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f80000000000000 .rdata$00AB1B68
+R __real@41400000
+R __real@41200000

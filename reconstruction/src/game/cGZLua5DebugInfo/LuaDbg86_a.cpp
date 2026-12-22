@@ -457,3 +457,36 @@ bool cDbgMgr::GetPos(cSCLua *lua, int level, cRZString *file, int *line)
 }
 
 #pragma code_seg()
+
+#pragma code_seg()
+//@@block 008B1E00
+class cGZLuaScriptServer_008B1E00
+{
+public:
+	bool ShouldBreak(DbgObj50 *info);
+};
+#pragma code_seg(".text$008B1E00")
+bool cGZLuaScriptServer_008B1E00::ShouldBreak(DbgObj50 *info)
+{
+	bool found = false;
+	if (info->list.head->next != info->list.head)
+	{
+		cRZString file;
+		int line;
+		gDbgMgr8B1.GetPos((cSCLua *)(cIUnk2 *)info->lua, 0, &file, &line);
+		N20 *head = info->list.head;
+		for (N20 *node = head->next; node != head; node = node->next)
+		{
+			if (node->d.s4.IsEqual(file, false) && node->d.f18 == line)
+			{
+				found = true;
+				break;
+			}
+		}
+	}
+	return found;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
+// merge-vas: 008B1E00

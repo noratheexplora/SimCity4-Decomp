@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4Automaton/SUB12220154_005080C0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3727c5ac .rdata$00A952DC
+L __real@3727c5ac
+R __real@4b400000
+R __real@3f000000
+R __real@3d800000
+R __real@00000000
+N __real@3d800000 __real@3d800000$00A952F0
+N __real@4b400000 __real@4b400000$00A952F4

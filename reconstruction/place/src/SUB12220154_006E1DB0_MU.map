@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4PoliceSimulator/SUB12220154_006E1DB0_MU.cpp placed at their original addresses (tools/check.py)
+R ??$find@U?$_List_iterator@PAVcISC4Occupant_006E1DB0@@U?$_Nonconst_traits@PAVcISC4Occupant_006E1DB0@@@_STL@@@_STL@@PAVcISC4Occupant_006E1DB0@@@_STL@@YA?AU?$_List_iterator@PAVcISC4Occupant_006E1DB0@@U?$_Nonconst_traits@PAVcISC4Occupant_006E1DB0@@@_STL@@@0@U10@0ABQAVcISC4Occupant_006E1DB0@@@Z
+R ?push_back@?$list@PAVcISC4Occupant_006E1DB0@@U?$ServiceAllocator_006E1DB0@PAVcISC4Occupant_006E1DB0@@@@@_STL@@QAEXABQAVcISC4Occupant_006E1DB0@@@Z

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4CitySituationManager/SUB12220154_00528360_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??4?$cRZAutoRefCount@UcISC4Occupant_00528360@@@@QAEAAV0@PAUcISC4Occupant_00528360@@@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??1?$_List_base@PAUcISC4Occupant_00528360@@V?$ListAlloc_00528360@PAUcISC4Occupant_00528360@@@@@_STL@@QAE@XZ
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

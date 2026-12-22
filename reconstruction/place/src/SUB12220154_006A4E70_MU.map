@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4DemandSimulator/SUB12220154_006A4E70_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??A?$map@KPAVcISC4Demand_006A4E70@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_006A4E70@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand_006A4E70@@ABK@Z
+R __real@00000000
+R __real@3c23d70a

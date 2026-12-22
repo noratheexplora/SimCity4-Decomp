@@ -1,0 +1,10 @@
+# COMDATs of src/game/_unsorted/SUB12220154_004A1A20_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@I@_STL@@U12@V?$allocator@U?$_List_node@I@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@I@_STL@@@1@PAU?$_List_node@I@1@@Z
+R ?clear@?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ??0?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z
+R ??1?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$list@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?_M_fill_insert@?$vector@PAV?$list@IV?$allocator@I@_STL@@@_STL@@V?$allocator@PAV?$list@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEXPAPAV?$list@IV?$allocator@I@_STL@@@2@IABQAV32@@Z

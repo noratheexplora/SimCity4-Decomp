@@ -1,0 +1,18 @@
+# COMDATs of src/game/cSC4PowerPoleOccupant/SUB12220154_0064DFC0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcS3DModelInstanceBase_0064DFC0@@@ .rdata$00AA9D30
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcS3DModelInstanceBasic_0064DFC0@@@ .rdata$00AA9D7C
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcPropertyBase1_0064DFC0@@@ .rdata$00AA9D80
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcPropertyBase0_0064DFC0@@@ .rdata$00AA9D98
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcOccupantInterface1_0064DFC0@@@ .rdata$00AA9DFC
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcOccupantInterface0_0064DFC0@@@ .rdata$00AA9E18
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcISecondInterface_0064DFC0@@@ .rdata$00AA9EA0
+S ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcISC4PowerPoleOccupant_0064DFC0@@@ .rdata$00AA9EB0
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_G?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAXI@Z
+R ??1?$vector@V?$vector@MV?$allocator@M@_STL@@@_STL@@V?$allocator@V?$vector@MV?$allocator@M@_STL@@@_STL@@@2@@_STL@@QAE@XZ
+R ??$__destroy_aux@PAUtPoleConnection_0064DFC0@@@_STL@@YAXPAUtPoleConnection_0064DFC0@@0ABU__false_type@0@@Z
+R ?d0_0064DFC0@cSC4PowerPoleOccupant_0064DFC0@@$4PPPPPPPM@A@AEXXZ

@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSTETerrain/SUB12220154_0074BAD0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R _atan2f
+R ?atan2@@YAMMM@Z
+R __real@4b400000
+R __real@3f000000
+R __real@4f800000
+R ?_M_create_nodes@?$_Deque_base@IV?$allocator@I@_STL@@@_STL@@IAEXPAPAI0@Z
+R ?_M_initialize_map@?$_Deque_base@IV?$allocator@I@_STL@@@_STL@@IAEXI@Z
+R ?PickWaveProducer_0074BAD0@cSTETerrain_0074BAD0@@QAE_NPAV?$deque@IV?$allocator@I@_STL@@@_STL@@HHPAM11@Z
+R __real@40490fdb
+R __real@3fc90fdb
+R __real@40c90fdb
+R ?clear@?$deque@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ?_M_reallocate_map@?$deque@IV?$allocator@I@_STL@@@_STL@@IAEXI_N@Z
+R ?TraceShore_0074BAD0@cSTETerrain_0074BAD0@@QAEXIPAV?$deque@IV?$allocator@I@_STL@@@_STL@@G@Z
+R __real@3fc00000
+N __real@4b400000 __real@4b400000$00AB3BDC

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4NetworkToolUI/SUB12220154_00646260_MU.cpp placed at their original addresses (tools/check.py)
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?push_back@?$vector@UtBridgeEntry_00646260@@V?$allocator@UtBridgeEntry_00646260@@@_STL@@@_STL@@QAEXABUtBridgeEntry_00646260@@@Z

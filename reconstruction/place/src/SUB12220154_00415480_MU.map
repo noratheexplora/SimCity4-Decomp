@@ -1,0 +1,25 @@
+# COMDATs of src/game/cSC4AdvisorHQ/SUB12220154_00415480_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0N@COHMKADC@l_tract_eq_h?$AA@ .rdata$00A82210
+S ??_C@_0N@EKBAGFDG@l_tract_eq_l?$AA@ .rdata$00A82220
+S ??_C@_0BG@JOPHFBD@g_education_funding_p?$AA@ .rdata$00A82230
+S ??_C@_0BC@EKHGGPAE@g_health_capacity?$AA@ .rdata$00A82248
+S ??_C@_0BH@GCPCMOLM@g_num_treated_patients?$AA@ .rdata$00A8225C
+S ??_C@_0N@NGOMGEID@l_tract_hq_h?$AA@ .rdata$00A82274
+S ??_C@_0BD@JJPBFFDI@l_tract_life_exp_h?$AA@ .rdata$00A82284
+S ??_C@_0N@LCIAKBIH@l_tract_hq_l?$AA@ .rdata$00A82298
+S ??_C@_0BD@PNJNJADM@l_tract_life_exp_l?$AA@ .rdata$00A822A8
+S ??_C@_0N@ICDEFCKD@ga_education?$AA@ .rdata$00A822BC
+S ??_C@_09CDEOFHAD@ga_health?$AA@ .rdata$00A822CC
+S ??_C@_0M@HGPBJAJ@ga_life_exp?$AA@ .rdata$00A822D8
+S ??_C@_0BD@GJMDCCFC@g_health_funding_p?$AA@ .rdata$00A822E4
+R ??0cIGZUnknown@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R __real@41f0000000000000
+R __real@4f800000
+R __real@42c80000

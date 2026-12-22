@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4BuildingDevelopmentSimulator/SUB12220154_00698610_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3db2b8c3 .rdata$00AB0ABC
+R ??_7cRZCellMapBool_00698610@@6B@
+R ?clear@?$_List_base@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@@_STL@@@_STL@@QAEXXZ
+R ??0?$list@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_00698610@@@@@1@@Z
+R __real@3f800000
+R __real@40000000
+R __real@bf800000

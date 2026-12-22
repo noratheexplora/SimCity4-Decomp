@@ -1,0 +1,15 @@
+# COMDATs of src/game/std/SUB12220154_00704450_MU.cpp placed at their original addresses (tools/check.py)
+R ?RangeInit_00704450@cSLString_00704450@@QAEXPBD0ABUrandom_access_iterator_tag@_STL@@@Z
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__find@PAVcRZString@@V1@@_STL@@YAPAVcRZString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+R ??0cRZString@@QAE@ABV0@II@Z
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??$_Construct@VcRZString@@V1@@_STL@@YAXPAVcRZString@@ABV1@@Z
+R ??$__uninitialized_fill_n@PAVcRZString@@IV1@@_STL@@YAPAVcRZString@@PAV1@IABV1@ABU__false_type@0@@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ??$__copy_ptrs@PAVcRZString@@PAV1@@_STL@@YAPAVcRZString@@PAV1@00ABU__false_type@0@@Z
+R ??$_Destroy@PAVcRZString@@@_STL@@YAXPAVcRZString@@0@Z
+R ?erase@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEPAVcRZString@@PAV3@0@Z
+R ?_M_insert_overflow@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@IAEXPAVcRZString@@ABV3@ABU__false_type@2@I_N@Z
+R ?push_back@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXABVcRZString@@@Z

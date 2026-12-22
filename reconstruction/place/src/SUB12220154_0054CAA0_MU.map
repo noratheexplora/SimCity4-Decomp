@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4Tank/SUB12220154_0054CAA0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3c23d70a .rdata$00A9B7C8
+L __real@3c23d70a
+S ??_C@_0HL@MEJMJCI@Firing?3?5?$CFd?0?5Mouse?$CI?$CF3?40f?0?$CF3?40f?$CJ?0?5@ .rdata$00A9B810
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@

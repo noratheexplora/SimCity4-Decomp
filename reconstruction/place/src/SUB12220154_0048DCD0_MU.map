@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ModelBackgroundLoader/SUB12220154_0048DCD0_MU.cpp placed at their original addresses (tools/check.py)
+R ?clear@?$_List_base@PAUcISC4Occupant_0048DCD0@@V?$ListAlloc_0048DCD0@PAUcISC4Occupant_0048DCD0@@@@@_STL@@QAEXXZ
+R ?_M_insert_overflow@?$vector@UCell_0048DCD0@@V?$allocator@UCell_0048DCD0@@@_STL@@@_STL@@IAEXPAUCell_0048DCD0@@ABU3@ABU__false_type@2@I_N@Z
+R __real@00000000

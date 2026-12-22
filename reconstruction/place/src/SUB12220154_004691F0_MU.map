@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4Demolition/SUB12220154_004691F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??1?$vector@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@_STL@@@_STL@@QAE@XZ
+R ?insert@?$set@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@U?$less@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@U?$_Const_traits@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@_STL@@@_STL@@_N@2@ABV?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@Z
+R ??1?$set@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@U?$less@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@3@@_STL@@QAE@XZ
+R ??0?$set@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@U?$less@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@3@@_STL@@QAE@XZ
+R ?push_back@?$vector@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@Z

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12220154_0071DC90_MU.cpp placed at their original addresses (tools/check.py)
+S ?slice@?1??Run@Sim_0071DC90@@QAE_NPAUTimeArg_0071DC90@@@Z@4UTimeSlice_0071DC90@@A .bss$00B4B36C
+S ?$S1@?1??Run@Sim_0071DC90@@QAE_NPAUTimeArg_0071DC90@@@Z@4IA .bss$00B4B374
+R ??1Budget_0071DC90@@QAE@XZ
+R ?OutOfTime@Budget_0071DC90@@QAE_NXZ

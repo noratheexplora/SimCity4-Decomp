@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC43DRender/SUB12220154_007CACD0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$vector@MV?$allocator@M@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@MV?$allocator@M@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??0cScreenShake_007CACD0@@QAE@ABU0@@Z

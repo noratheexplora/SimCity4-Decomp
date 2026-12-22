@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4FlammabilitySimulator/SUB12220154_006AF8D0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R ?GetNext@RandomIterator_006AF8D0@@QAE_NPAH0@Z
+R ?_M_insert_overflow@?$vector@UsFireCell_006AF8D0@@V?$allocator@UsFireCell_006AF8D0@@@_STL@@@_STL@@IAEXPAUsFireCell_006AF8D0@@ABU3@ABU__false_type@2@I_N@Z
+N __real@4b400000 __real@4b400000$00AB11D0

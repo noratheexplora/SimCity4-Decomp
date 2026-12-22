@@ -1,0 +1,6 @@
+# COMDATs of src/game/std/SUB12220154_0049EE80_MU.cpp placed at their original addresses (tools/check.py)
+R ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@I@_STL@@U12@V?$allocator@U?$_List_node@I@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@I@_STL@@@1@PAU?$_List_node@I@1@@Z
+R ?clear@?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ??0?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z
+R ??1?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@XZ

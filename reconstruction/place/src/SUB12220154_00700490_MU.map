@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ResidentialSimulator/SUB12220154_00700490_MU.cpp placed at their original addresses (tools/check.py)
+R ??1?$_List_base@PAUcISC4Occupant_00700490@@V?$ListAlloc_00700490@PAUcISC4Occupant_00700490@@@@@_STL@@QAE@XZ
+R ?resize@?$GameVector_00700490@V?$list@PAUcISC4Occupant_00700490@@V?$ListAlloc_00700490@PAUcISC4Occupant_00700490@@@@@_STL@@@@QAEXIABV?$list@PAUcISC4Occupant_00700490@@V?$ListAlloc_00700490@PAUcISC4Occupant_00700490@@@@@_STL@@@Z

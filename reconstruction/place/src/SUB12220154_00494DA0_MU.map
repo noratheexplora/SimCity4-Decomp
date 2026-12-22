@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4ModelMaker/SUB12220154_00494DA0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BL@CBMOGBOJ@IgnoreMissingModelDataBugs?$AA@ .rdata$00A8EE54
+S ??_C@_0BB@HPBNLGP@backgroundLoader?$AA@ .rdata$00A8EE70
+R ??_C@_03MCADLMAF@off?$AA@
+R ?clear@?$_List_base@PAUOcc_00494DA0@@V?$OccupantAlloc_00494DA0@PAUOcc_00494DA0@@@@@_STL@@QAEXXZ
+R ??_C@_02LIELOMNJ@on?$AA@

@@ -1,0 +1,48 @@
+# COMDATs of src/game/cSCResExemplarFactory/SUB12220154_00680030_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_02NJPGOMH@?$CFf?$AA@ .rdata$00AAE160
+S ??_C@_05MKDOIIA@False?$AA@ .rdata$00AAE5C4
+S ??_C@_04HPMIDMKH@True?$AA@ .rdata$00AAE5CC
+S ??_C@_0CA@OGPKLCKH@?$CFs?$DNKey?3?$HL0x?$CF08x?00x?$CF08x?00x?$CF08x?$HN?$AN?6?$AA@ .rdata$00AAEE94
+S ??_C@_0M@PLODPDIO@?$CFs?$DN0x?$CF08x?$AN?6?$AA@ .rdata$00AAEEB4
+S ??_C@_03LFNJCDHL@?$HN?$AN?6?$AA@ .rdata$00AAF110
+S ??_C@_0BA@BHBGCDAD@String?3?$CFd?3?$HL?$CC?$CFs?$CC?$AA@ .rdata$00AAF114
+S ??_C@_0N@FJPAINJO@Float32?3?$CFd?3?$HL?$AA@ .rdata$00AAF124
+S ??_C@_0M@GEAKEAOA@Sint64?3?$CFd?3?$HL?$AA@ .rdata$00AAF134
+S ??_C@_0L@FMEOCPGI@0x?$CF08x?$CF08x?$AA@ .rdata$00AAF140
+S ??_C@_09LCJDOHEA@?$CF08x?$CF08x?0?$AA@ .rdata$00AAF14C
+S ??_C@_0M@ILDHOFAA@Uint64?3?$CFd?3?$HL?$AA@ .rdata$00AAF158
+S ??_C@_0M@EPDKHLLO@Sint32?3?$CFd?3?$HL?$AA@ .rdata$00AAF164
+S ??_C@_07GAJLEDKM@0x?$CF08x?0?$AA@ .rdata$00AAF170
+S ??_C@_0M@KAAHNOFO@Uint32?3?$CFd?3?$HL?$AA@ .rdata$00AAF178
+S ??_C@_0M@PJFAFINA@Sint16?3?$CFd?3?$HL?$AA@ .rdata$00AAF184
+S ??_C@_06BAAPOMBI@0x?$CF04x?$AA@ .rdata$00AAF190
+S ??_C@_07CKENPMBE@0x?$CF04x?0?$AA@ .rdata$00AAF198
+S ??_C@_0M@BGGNPNDA@Uint16?3?$CFd?3?$HL?$AA@ .rdata$00AAF1A0
+S ??_C@_0L@ICFCNAHF@Sint8?3?$CFd?3?$HL?$AA@ .rdata$00AAF1AC
+S ??_C@_06BEICJAKK@0x?$CF02x?$AA@ .rdata$00AAF1B8
+S ??_C@_07PCGKDMI@0x?$CF02x?0?$AA@ .rdata$00AAF1C0
+S ??_C@_0L@GKOHBKDG@Uint8?3?$CFd?3?$HL?$AA@ .rdata$00AAF1C8
+S ??_C@_03CGNBMCEI@?$CFs?0?$AA@ .rdata$00AAF1D4
+S ??_C@_09LNIOLOHH@Bool?3?$CFd?3?$HL?$AA@ .rdata$00AAF1D8
+S ??_C@_0P@EGFPKPMH@Float32?3?$CFd?3?$HL?$CFs?$AA@ .rdata$00AAF1E4
+S ??_C@_0BG@MPHPBLDD@Sint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@ .rdata$00AAF1F4
+S ??_C@_0BG@LNIOEBLD@Uint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@ .rdata$00AAF20C
+S ??_C@_0BC@DBBEEEBO@Sint32?3?$CFd?3?$HL0x?$CF08x?$AA@ .rdata$00AAF224
+S ??_C@_0BC@DPGIPIJL@Uint32?3?$CFd?3?$HL0x?$CF08x?$AA@ .rdata$00AAF238
+S ??_C@_0BC@BJNJBDEB@Sint16?3?$CFd?3?$HL0x?$CF04x?$AA@ .rdata$00AAF24C
+S ??_C@_0BC@BHKFKPME@Uint16?3?$CFd?3?$HL0x?$CF04x?$AA@ .rdata$00AAF260
+S ??_C@_0BB@CHLOFLMH@Sint8?3?$CFd?3?$HL0x?$CF02x?$AA@ .rdata$00AAF274
+S ??_C@_0BB@IAIKOMMP@Uint8?3?$CFd?3?$HL0x?$CF02x?$AA@ .rdata$00AAF288
+S ??_C@_0M@HGDDGCAK@Bool?3?$CFd?3?$HL?$CFs?$AA@ .rdata$00AAF29C
+S ??_C@_0P@DHBMGEMA@0x?$CF08x?3?$HL?$CC?$CFs?$CC?$HN?$DN?$AA@ .rdata$00AAF2A8
+S ??_C@_09FJMCAKIG@PropCount?$AA@ .rdata$00AAF354
+S ??_C@_0N@DNKNEGEP@ParentCohort?$AA@ .rdata$00AAF360
+S ??_C@_0L@BKFMNHLP@EQZT1?$CD?$CD?$CD?$AN?6?$AA@ .rdata$00AAF384
+S _kBinaryExemplarTag .rdata$00AAF390
+L _kBinaryExemplarTag
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_06BJBFBFHM@0x?$CF08x?$AA@
+R ??_C@_02DKCKIIND@?$CFs?$AA@
+R ??_C@_07CIFAGBMG@unknown?$AA@

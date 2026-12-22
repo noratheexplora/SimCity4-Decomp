@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4FireOccupant/SUB12220154_00472790_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?FUN_00471cf0_00472790@@YA_NIPAUcISC4Occupant_00472790@@PAV?$vector@UFlamePlacement_00472790@@V?$allocator@UFlamePlacement_00472790@@@_STL@@@_STL@@@Z
+R __real@3f800000
+R __real@0000000000000000

@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4CitySituationManager/SUB12220154_00525130_MU.cpp placed at their original addresses (tools/check.py)
+S __real@459c4000 .rdata$00A97C1C
+R ??4?$cRZAutoRefCount@UcSC4Automaton_00525130@@@@QAEAAV0@PAUcSC4Automaton_00525130@@@Z
+R ??4?$cRZAutoRefCount@UcSC4Automaton_00525130@@@@QAEAAV0@ABV0@@Z
+R __real@3f000000
+R __real@41800000
+N __real@3f000000 __real@3f000000$00A97C28
+N __real@41800000 __real@41800000$00A8D45C

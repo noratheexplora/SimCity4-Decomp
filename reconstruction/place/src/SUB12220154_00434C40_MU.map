@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4MySimDispatch/SUB12220154_00434C40_MU.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$list@V?$cRZAutoRefCount@UcISC4NeighborConnection_00434C40@@@@V?$ListAlloc_00434C40@V?$cRZAutoRefCount@UcISC4NeighborConnection_00434C40@@@@@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@UcISC4NeighborConnection_00434C40@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@UcISC4NeighborConnection_00434C40@@@@@_STL@@@2@U32@@Z
+R ??1?$_List_base@V?$cRZAutoRefCount@UcISC4NeighborConnection_00434C40@@@@V?$ListAlloc_00434C40@V?$cRZAutoRefCount@UcISC4NeighborConnection_00434C40@@@@@@@_STL@@QAE@XZ

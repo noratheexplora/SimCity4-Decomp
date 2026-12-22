@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ParticlesEffect/SUB12220154_005B8020_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cBitGrid_005B8020@@QAE@IIAB_N@Z
+R ?clear@?$_List_base@PAUcISC4Occupant_005B8020@@V?$OccupantAlloc_005B8020@PAUcISC4Occupant_005B8020@@@@@_STL@@QAEXXZ
+R __real@3f800000

@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4Lot/SUB12220154_006C27E0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R __real@4b400000
+R __real@3f000000
+R ??$__copy_ptrs@PBDPAD@_STL@@YAPADPBD0PADABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$__copy_aux@PBDPAD@_STL@@YAPADPBD0PADABU__true_type@0@@Z
+R ??0Trip_006C27E0@@QAE@ABU0@@Z
+R ?erase@?$list@UTrip_006C27E0@@V?$allocator@UTrip_006C27E0@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UTrip_006C27E0@@U?$_Nonconst_traits@UTrip_006C27E0@@@_STL@@@2@U32@@Z
+R ?clear@?$_List_base@UTrip_006C27E0@@V?$allocator@UTrip_006C27E0@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@UTrip_006C27E0@@V?$allocator@UTrip_006C27E0@@@_STL@@@_STL@@QAEXABUTrip_006C27E0@@@Z
+R __real@42c80000
+N __real@4b400000 __real@4b400000$00AB16B4

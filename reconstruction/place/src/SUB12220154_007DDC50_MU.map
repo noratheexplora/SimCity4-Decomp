@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4PathView/SUB12220154_007DDC50_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_initialize_map@?$_Deque_base@UPathVertex_007DDC50@@V?$allocator@UPathVertex_007DDC50@@@_STL@@@_STL@@IAEXI@Z
+R ??0?$deque@UPathVertex_007DDC50@@V?$allocator@UPathVertex_007DDC50@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??1?$deque@UPathVertex_007DDC50@@V?$allocator@UPathVertex_007DDC50@@@_STL@@@_STL@@QAE@XZ

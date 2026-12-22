@@ -288,6 +288,7 @@
 /INCLUDE:??$__median@VcRZString@@VcFileTimeCompare@@@_STL@@YAABVcRZString@@ABV1@00VcFileTimeCompare@@@Z
 /INCLUDE:??$__merge_sort_loop@PAHPAHHUSortCmp@@@_STL@@YAXPAH00HUSortCmp@@@Z
 /INCLUDE:??$__merge_sort_with_buffer@PAHPAHHUSortCmp@@@_STL@@YAXPAH000USortCmp@@@Z
+/INCLUDE:??$__partial_sort@PAKKUFloatMapLess@@@_STL@@YAXPAK000UFloatMapLess@@@Z
 /INCLUDE:??$__partial_sort@PAMMULess_06D0@@@_STL@@YAXPAM000ULess_06D0@@@Z
 /INCLUDE:??$__partial_sort@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@000UCmp@@@Z
 /INCLUDE:??$__partial_sort@PAUS16@@U1@USCmp@@@_STL@@YAXPAUS16@@000USCmp@@@Z
@@ -675,4 +676,3 @@
 /INCLUDE:??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@NV?$allocator@N@_STL@@@_STL@@QAE@IABNABV?$allocator@N@1@@Z
 /INCLUDE:??0?$vector@PAUlua_State@@V?$allocator@PAUlua_State@@@_STL@@@_STL@@QAE@ABV01@@Z
-/INCLUDE:??0?$vector@U?$S@$03@@U?$A@U?$S@$03@@$03@@@_STL@@QAE@ABV01@@Z

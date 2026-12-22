@@ -1,0 +1,5 @@
+# COMDATs of src/game/_unsorted/SUB12220154_008B42C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_create_node@?$list@UsBreakpoint_008B42C0@@V?$LuaAlloc_008B42C0@UsBreakpoint_008B42C0@@@@@_STL@@IAEPAU?$_List_node@UsBreakpoint_008B42C0@@@2@ABUsBreakpoint_008B42C0@@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
