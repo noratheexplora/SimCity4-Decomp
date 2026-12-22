@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4WinTrendBar/SUB12220616_007BF0A0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3727c5ac .rdata$00ABA3EC
+L __real@3727c5ac
+S __real@3c23d70a .rdata$00ABA3F0
+L __real@3c23d70a
+S __real@3ca3d70a .rdata$00ABA3F4
+L __real@3ca3d70a
+S __real@b727c5ac .rdata$00ABA414
+S __real@bc23d70a .rdata$00ABA418
+S __real@bca3d70a .rdata$00ABA41C
+R __real@3fe0000000000000

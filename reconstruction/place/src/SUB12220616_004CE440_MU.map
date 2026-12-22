@@ -1,0 +1,96 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05JBIMLNLG@?$HM?5?5?5?6?$AA@ .rdata$00A90C98
+S ??_C@_0BA@LFKELOLB@unknown?5failure?$AA@ .rdata$00A914C4
+S ??_C@_0P@DLFOOMHB@monopoly?5piece?$AA@ .rdata$00A914D4
+S ??_C@_09EKEEDJPJ@too?5steep?$AA@ .rdata$00A914E4
+S ??_C@_0L@HNHKDHOA@poor?5roads?$AA@ .rdata$00A914F0
+S ??_C@_07IONKNFNO@no?5park?$AA@ .rdata$00A914FC
+S ??_C@_0BB@IOFHFCBB@no?5fire?5coverage?$AA@ .rdata$00A91504
+S ??_C@_08EOBMHMBM@no?5water?$AA@ .rdata$00A91518
+S ??_C@_08POJMFNCL@no?5power?$AA@ .rdata$00A91524
+S ??_C@_0L@LEFBCOAF@historical?$AA@ .rdata$00A91530
+S ??_C@_0BE@BFKILKPD@just?5built?5recently?$AA@ .rdata$00A9153C
+S ??_C@_0BP@CNJBLHPK@not?5bigger?5than?5existing?5stage?$AA@ .rdata$00A91550
+S ??_C@_0BO@CLCDPGJC@resident?5has?5different?5wealth?$AA@ .rdata$00A91570
+S ??_C@_0BP@NMICENBC@resident?5has?5different?5purpose?$AA@ .rdata$00A91590
+S ??_C@_0BE@JOGLBAPK@nothing?5to?5reoccupy?$AA@ .rdata$00A915B0
+S ??_C@_0O@IOONBLJJ@lot?5not?5ready?$AA@ .rdata$00A915C4
+S ??_C@_06PIFBPNOG@no?5lot?$AA@ .rdata$00A915D4
+S ??_C@_0M@BNPMFEPM@wrong?5style?$AA@ .rdata$00A915DC
+S ??_C@_0N@GIIDEDOF@wrong?5wealth?$AA@ .rdata$00A915E8
+S ??_C@_0O@BCKAAJDI@wrong?5purpose?$AA@ .rdata$00A915F8
+S ??_C@_0L@DEDPLBJE@wrong?5zone?$AA@ .rdata$00A91608
+S ??_C@_0BB@DJIOBKLA@wrong?5land?5value?$AA@ .rdata$00A91614
+S ??_C@_0O@CMDCOLFF@stage?5too?5big?$AA@ .rdata$00A91628
+S ??_C@_0BA@GAPAIABO@stage?5too?5small?$AA@ .rdata$00A91638
+S ??_C@_0BG@LHEJPIBE@all?5buildings?5too?5big?$AA@ .rdata$00A91648
+S ??_C@_0BH@GJIBHHNP@no?5building?5big?5enough?$AA@ .rdata$00A91660
+S ??_C@_0BF@KNGOIPNM@no?5lot?5configuration?$AA@ .rdata$00A91678
+S ??_C@_0CC@OIAHOKBG@not?5enough?5construction?5resource@ .rdata$00A91690
+S ??_C@_07IPNMCAN@success?$AA@ .rdata$00A916B4
+S ??_C@_0BD@IAJKOOFF@?$HM?5?5?5?5?5Outcome?3?5?$CFs?6?$AA@ .rdata$00A91748
+S ??_C@_0EC@GIJIIHPB@?$HM?5?5?5?5?5Want?5building?5capacity?5?$FL?$CFd@ .rdata$00A91760
+S ??_C@_0N@EEIDDNKK@?$HM?5?5?5?5?5?5?5?4?4?4?6?$AA@ .rdata$00A917A4
+S ??_C@_0EC@KPANDMJB@?5?$CI?$CFd?0?5?$CFd?$CJ?5?$CFdx?$CFd?0?5existing?5capaci@ .rdata$00A917B8
+S ??_C@_09FBEGOMAC@Subdivide?$AA@ .rdata$00A917FC
+S ??_C@_09EPBFIFGG@Aggregate?$AA@ .rdata$00A91808
+S ??_C@_09BIIDFPAN@Build?5new?$AA@ .rdata$00A91814
+S ??_C@_09HBBFEGP@Refurbish?$AA@ .rdata$00A91820
+S ??_C@_08PCDMGHBE@?$HM?5?5?5?5?5?5?5?$AA@ .rdata$00A9182C
+S ??_C@_0CM@KBFNJONO@?$HM?5?5?5?5?5Candidates?5?$CIin?5order?5of?5pr@ .rdata$00A91838
+S ??_C@_06HGBPOMO@?5?$CFdx?$CFd?$AA@ .rdata$00A91864
+S ??_C@_0BB@KIBFECAH@?$HM?5?5?5?5?5Lot?5sizes?3?$AA@ .rdata$00A9186C
+S ??_C@_0BJ@KLJONAJE@?$HM?5?5?5Build?5attempt?5?$CI?$CFs?$CJ?3?6?$AA@ .rdata$00A91880
+S ??_C@_05HAGCMGGA@fussy?$AA@ .rdata$00A9189C
+S ??_C@_09IJHJNDPF@not?5fussy?$AA@ .rdata$00A918A4
+S ??_C@_0CA@MFLKAMAB@?$HM?5?5?5Construction?5Resources?3?5?$CFd?6?$AA@ .rdata$00A918B0
+S ??_C@_0CA@FGEAOOAN@?$HM?5?5?5Desirability?3?5?5?5?5?5?5?5?5?5?5?5?$CFd?6?$AA@ .rdata$00A918D0
+S ??_C@_0CA@ODINGGOA@?$HM?5?5?5Maximum?5capacity?3?5?5?5?5?5?5?5?$CFd?6?$AA@ .rdata$00A918F0
+S ??_C@_0CA@POELHNNA@?$HM?5?5?5Existing?5capacity?3?5?5?5?5?5?5?$CFd?6?$AA@ .rdata$00A91910
+S ??_C@_0CA@JAPLGBOH@?$HM?5?5?5Population?3?5?5?5?5?5?5?5?5?5?5?5?5?5?$CFd?6?$AA@ .rdata$00A91930
+S ??_C@_0BE@LHNMNFKA@?$HM?5?5?5Tract?5?$CI?$CFd?0?5?$CFd?$CJ?6?$AA@ .rdata$00A91950
+S ??_C@_02KPKGIFEI@Im?$AA@ .rdata$00A91964
+S ??_C@_02NCNBHBAN@Ih?$AA@ .rdata$00A91968
+S ??_C@_02HOGEDOAB@Id?$AA@ .rdata$00A9196C
+S ??_C@_05DNGPPBPB@Co$$$?$AA@ .rdata$00A91970
+S ??_C@_02GCPMILNG@Ir?$AA@ .rdata$00A91978
+S ??_C@_04ILGHMCLE@Co$$?$AA@ .rdata$00A9197C
+S ??_C@_04JBKICKJD@Cs$$?$AA@ .rdata$00A91984
+S ??_C@_05JIHPILHC@Cs$$$?$AA@ .rdata$00A9198C
+S ??_C@_03PAEFOAJP@Cs$?$AA@ .rdata$00A91994
+S ??_C@_02JOGODNJF@R$?$AA@ .rdata$00A91998
+S ??_C@_03HBBDOIFA@R$$?$AA@ .rdata$00A9199C
+S ??_C@_04JKPCKDLK@R$$$?$AA@ .rdata$00A919A0
+S ??_C@_0BE@MIOPMDDN@?$HM?5?5?5Developer?5type?5?$AA@ .rdata$00A919A8
+S ??_C@_0BB@OHCBBEEF@?$HM?5?5?5Sim?5date?5?$CFs?6?$AA@ .rdata$00A919BC
+S ??_C@_0BB@OFLPDFFE@unknown?5building?$AA@ .rdata$00A919D0
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ??_C@_01EEMJAFIK@?6?$AA@

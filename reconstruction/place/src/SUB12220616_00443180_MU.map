@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4TutorialUIWinProc831/SUB12220616_00443180_MU.cpp placed at their original addresses (tools/check.py)
+R ??4?$cRZAutoRefCount@VcIGZWin@@@@QAEAAV0@PAVcIGZWin@@@Z
+R ??4?$cRZAutoRefCount@VcIGZWin@@@@QAEAAV0@ABV0@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWin@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinFader_00443180@@@@QAEPAPAXXZ
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKI@_STL@@U?$_Select1st@U?$pair@$$CBKI@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKI@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKI@_STL@@@2@@Z

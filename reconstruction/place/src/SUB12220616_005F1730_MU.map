@@ -1,0 +1,24 @@
+# COMDATs of src/game/cSC4PylonOccupant/SUB12220616_005F1730_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4PylonOccupant_005F1730@@6B@ .rdata$00AA4F78
+S ??_7cSC4PylonOccupant_005F1730@@6BcS3DModelInstanceBase_005F1730@@@ .rdata$00AA4FD0
+S ??_7cSC4PylonOccupant_005F1730@@6BcS3DModelInstanceBasic_005F1730@@@ .rdata$00AA501C
+S ??_7cSC4PylonOccupant_005F1730@@6BcPropertyBase1_005F1730@@@ .rdata$00AA5020
+S ??_7cSC4PylonOccupant_005F1730@@6BcPropertyBase0_005F1730@@@ .rdata$00AA5038
+S ??_7cSC4PylonOccupant_005F1730@@6BcOccupantInterface1_005F1730@@@ .rdata$00AA509C
+S ??_7cSC4PylonOccupant_005F1730@@6BcOccupantInterface0_005F1730@@@ .rdata$00AA50B8
+S ??_7cSC4PylonOccupant_005F1730@@6BcISecondInterface_005F1730@@@ .rdata$00AA5140
+S ??_7cSC4PylonOccupant_005F1730@@6BcISC4PylonOccupant_005F1730@@@ .rdata$00AA5150
+S ??_8cSC4PylonOccupant_005F1730@@7B@ .rdata$00AA51A4
+R ??0cIGZUnknown@@QAE@XZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase_005F1730@@6B@
+R ??_7cISecondInterface_005F1730@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?d0_005F1730@cSC4PylonOccupant_005F1730@@$4PPPPPPPM@A@AEXXZ

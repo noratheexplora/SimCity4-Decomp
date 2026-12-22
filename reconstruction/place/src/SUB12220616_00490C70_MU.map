@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4ModelMaker/SUB12220616_00490C70_MU.cpp placed at their original addresses (tools/check.py)
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
+R ??0?$vector@MV?$allocator@M@_STL@@@_STL@@QAE@I@Z
+R __real@00000000
+R __real@3e4ccccd
+N __real@3e4ccccd __real@3e4ccccd$00A8ED78

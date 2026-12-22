@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSCExemplarResourceView/SUB12220616_00669E20_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0O@EBHACLDO@Save?5Resource?$AA@ .rdata$00AAB4F8
+S ??_C@_06GGPOMPNM@?$CInone?$CJ?$AA@ .rdata$00AADD44
+S ??_C@_0BL@GMICAFGD@Assigned?5Cohort?5Properties?$AA@ .rdata$00AADD4C
+S ??_C@_0BJ@LDJACKND@Parent?5Cohort?5Properties?$AA@ .rdata$00AADD68
+S ??_C@_0BE@MMCFJDIB@Exemplar?5Properties?$AA@ .rdata$00AADD84
+S ??_C@_0BC@HCIPJCEL@Cohort?5Properties?$AA@ .rdata$00AADD98
+S ??_C@_0BA@GECEFHPF@Unassign?5Cohort?$AA@ .rdata$00AADDAC
+S ??_C@_0O@IJANFFFL@Assign?5Cohort?$AA@ .rdata$00AADDBC
+S ??_C@_0BJ@CEFGJMBG@Delete?5Selected?5Property?$AA@ .rdata$00AADDCC
+S ??_C@_0BH@CHBDFFBO@Edit?5Selected?5Property?$AA@ .rdata$00AADDE8
+S ??_C@_0BB@LMGCIPEB@Add?5New?5Property?$AA@ .rdata$00AADE00
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??_C@_05LPIJGKJ@Value?$AA@
+R ??_C@_04FABLJDN@Name?$AA@

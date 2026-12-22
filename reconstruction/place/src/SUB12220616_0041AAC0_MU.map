@@ -1,0 +1,15 @@
+# COMDATs of src/game/cSC4AdvisorSystem/SUB12220616_0041AAC0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_07DIDNFGDE@trigger?$AA@ .rdata$00A80A20
+S ??_C@_0N@MPEMAOAO@g_year_count?$AA@ .rdata$00A82B54
+S ??_C@_06HFAAPGEN@g_date?$AA@ .rdata$00A82B64
+S ??_C@_05OCCDDKFI@g_day?$AA@ .rdata$00A82B6C
+S ??_C@_07BPEDENGB@g_month?$AA@ .rdata$00A82B74
+S ??_C@_06HNHMNHCE@g_year?$AA@ .rdata$00A82B7C
+S ??_C@_06DGFOANMH@reload?$AA@ .rdata$00A82B84
+S ??_C@_07HPCLKEG@refresh?$AA@ .rdata$00A82B8C
+S ??_C@_05GHBMPPEB@guids?$AA@ .rdata$00A82B9C
+R ?Set@cMessageHolder_0041AAC0@@QAEPAU1@PAUcRZMessage2Standard_0041AAC0@@@Z
+R __real@41f0000000000000
+R ??_C@_05IJDJACGD@print?$AA@
+R ??_C@_03MCADLMAF@off?$AA@
+R ??_C@_02LIELOMNJ@on?$AA@

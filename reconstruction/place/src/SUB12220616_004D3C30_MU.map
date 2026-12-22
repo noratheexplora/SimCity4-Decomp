@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/SUB12220616_004D3C30_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cQueryListener_004D3C30@@6B@ .rdata$00A90B38
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??4?$cRZAutoRefCount@VcQueryDialogWinProc_004D3C30@@@@QAEAAV0@PAVcQueryDialogWinProc_004D3C30@@@Z

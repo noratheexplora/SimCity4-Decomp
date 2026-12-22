@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4TileEvaluator/SUB12220616_00623020_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0O@FNCDNDBD@?$CDTransmogrify?$AA@ .rdata$00AA834C
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??0?$vector@UTileCondition_00623020@@V?$allocator@UTileCondition_00623020@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@UTileResult_00623020@@V?$allocator@UTileResult_00623020@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?_M_insert@?$_Rb_tree@IU?$pair@$$CBIUTileRule_00623020@@@_STL@@U?$_Select1st@U?$pair@$$CBIUTileRule_00623020@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUTileRule_00623020@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUTileRule_00623020@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUTileRule_00623020@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIUTileRule_00623020@@@2@0@Z
+R ??1?$multimap@IUTileRule_00623020@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUTileRule_00623020@@@_STL@@@3@@_STL@@QAE@XZ
+R ??0?$multimap@IUTileRule_00623020@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUTileRule_00623020@@@_STL@@@3@@_STL@@QAE@XZ

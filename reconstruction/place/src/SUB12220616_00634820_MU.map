@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12220616_00634820_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?_M_find@?$_Rb_tree@U?$pair@HH@_STL@@U?$pair@$$CBU?$pair@HH@_STL@@UPieceTable_00634820@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@HH@_STL@@UPieceTable_00634820@@@_STL@@@2@U?$less@U?$pair@HH@_STL@@@2@V?$allocator@U?$pair@$$CBU?$pair@HH@_STL@@UPieceTable_00634820@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@HH@_STL@@UPieceTable_00634820@@@_STL@@@2@ABU?$pair@HH@2@@Z
+R ?begin@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QBE?AU?$_Ht_iterator@KU?$_Const_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@2@XZ
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?_M_insert_overflow@?$vector@UtNetworkCell_00634820@@V?$allocator@UtNetworkCell_00634820@@@_STL@@@_STL@@IAEXPAUtNetworkCell_00634820@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UtSolvedCell_00634820@@V?$allocator@UtSolvedCell_00634820@@@_STL@@@_STL@@IAEXPAUtSolvedCell_00634820@@ABU3@ABU__false_type@2@I_N@Z

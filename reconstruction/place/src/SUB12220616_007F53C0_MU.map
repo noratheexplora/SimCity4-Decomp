@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4View3DWin/SUB12220616_007F53C0_MU.cpp placed at their original addresses (tools/check.py)
+R ??1?$cRZAutoRefCount@UcIGZUnknown@@@@QAE@XZ
+R ?push_back@?$list@V?$cRZAutoRefCount@UcIGZMessage2_007F53C0@@@@V?$allocator@V?$cRZAutoRefCount@UcIGZMessage2_007F53C0@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@UcIGZMessage2_007F53C0@@@@@Z
