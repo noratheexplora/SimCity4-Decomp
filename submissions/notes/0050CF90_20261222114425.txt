@@ -1,0 +1,1 @@
+0050CF90	noratheexplora	b125: b3c as bool with true/false (0.021, unchanged), 'f34 += Range()' instead of the pointer local (0.030), const globals, whole dir copy (0.195). Scheduling residue unchanged. Written from the binary only.
