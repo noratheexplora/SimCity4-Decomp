@@ -1,5 +1,152 @@
 typedef void *HANDLE;
 #include "models/RZFile.h"
+#include "cRZAutoRefCount.h"
+
+struct cGZBufferColorType
+{
+	int colorType;
+	int bitsPerPixel;
+};
+
+struct cFaceRect
+{
+	int left;
+	int top;
+	int right;
+	int bottom;
+	cFaceRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
+};
+
+class cIGZBuffer
+{
+public:
+	virtual bool QueryInterface(unsigned int id, void **out) = 0;
+	virtual unsigned int AddRef() = 0;
+	virtual unsigned int Release() = 0;
+	virtual bool Init(int width, int height, cGZBufferColorType format) = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual unsigned int Width() = 0;
+	virtual unsigned int Height() = 0;
+	virtual void vfn_0x2c() = 0;
+	virtual void vfn_0x30() = 0;
+	virtual void vfn_0x34() = 0;
+	virtual void vfn_0x38() = 0;
+	virtual cGZBufferColorType GetFormat() = 0;
+	virtual void vfn_0x40() = 0;
+	virtual void vfn_0x44() = 0;
+	virtual void vfn_0x48() = 0;
+	virtual void vfn_0x4c() = 0;
+	virtual void vfn_0x50() = 0;
+	virtual unsigned int GetPixel(unsigned int x, unsigned int y) = 0;
+	virtual void SetPixel(unsigned int x, unsigned int y, unsigned int color) = 0;
+	virtual void vfn_0x5c() = 0;
+	virtual void vfn_0x60() = 0;
+	virtual void vfn_0x64() = 0;
+	virtual void vfn_0x68() = 0;
+	virtual void vfn_0x6c() = 0;
+	virtual void vfn_0x70() = 0;
+	virtual void Blit(cIGZBuffer *source, const cFaceRect *sourceRect, const cFaceRect *targetRect, int flags) = 0;
+	virtual unsigned int MakeColor(unsigned char red, unsigned char green, unsigned char blue) = 0;
+	virtual void SplitColor(unsigned int color, unsigned char *red, unsigned char *green, unsigned char *blue) = 0;
+};
+
+class cIGZGraphicsImageService
+{
+public:
+	virtual bool QueryInterface(unsigned int id, void **out) = 0;
+	virtual unsigned int AddRef() = 0;
+	virtual unsigned int Release() = 0;
+	virtual void vfn_0x0c() = 0;
+	virtual bool ReadImage(const cIGZString &path, cIGZBuffer **image, int imageType) = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual bool WriteImage(const cIGZString &path, cIGZBuffer *image, const cFaceRect *area, int quality) = 0;
+};
+
+class cIGZGraphicSystem
+{
+public:
+	virtual bool QueryInterface(unsigned int id, void **out) = 0;
+	virtual unsigned int AddRef() = 0;
+	virtual unsigned int Release() = 0;
+	virtual bool CreateBuffer(cIGZBuffer **out) = 0;
+};
+
+extern cIGZGraphicSystem *DAT_00b43c9c;
+
+extern "C" int abs(int);
+#pragma intrinsic(abs)
+
+// Cuts a 36 x 41 face out of a picture and marks the pixels around its corners with the transparent colour.
+// Fails for a picture whose pixels all have the colour of the first one.
+// static noinline: the binary passes the service in edi and the source path in edx (only caller: 0x0043BC40)
+#pragma code_seg(".text$0043ABE0")
+static __declspec(noinline) bool ConvertFacePicture(cIGZGraphicsImageService *service, const cIGZString &sourcePath, const cIGZString &targetPath)
+{
+	cFaceRect sourceRect(5, 2, 41, 43);
+	cFaceRect targetRect(0, 0, 36, 41);
+
+	cRZAutoRefCount<cIGZBuffer> picture;
+	service->ReadImage(sourcePath, &picture.p, 9);
+	cRZAutoRefCount<cIGZBuffer> image;
+	DAT_00b43c9c->CreateBuffer(&image.p);
+
+	if (picture && image)
+	{
+		int height = targetRect.bottom - targetRect.top;
+		int width = targetRect.right - targetRect.left;
+		if (image->Init(width, height, picture->GetFormat()))
+		{
+			bool isBlank = true;
+			unsigned char firstRed, firstGreen, firstBlue;
+			unsigned int firstColor = picture->GetPixel(0, 0);
+			picture->SplitColor(firstColor, &firstRed, &firstGreen, &firstBlue);
+			for (unsigned int x = 0; x < picture->Width(); ++x)
+			{
+				unsigned int y;
+				for (y = 0; y < picture->Height(); ++y)
+				{
+					unsigned char red, green, blue;
+					unsigned int color = picture->GetPixel(x, y);
+					picture->SplitColor(color, &red, &green, &blue);
+					if (abs(red - firstRed) > 10 || abs(green - firstGreen) > 10 || abs(blue - firstBlue) > 10)
+					{
+						isBlank = false;
+						break;
+					}
+				}
+				if (y < picture->Height())
+					break;
+			}
+			if (isBlank)
+				return false;
+
+			image->Blit(picture, &sourceRect, &targetRect, 0);
+			unsigned int transparent = image->MakeColor(255, 0, 255);
+			image->SetPixel(0, 0, transparent);
+			image->SetPixel(1, 0, transparent);
+			image->SetPixel(0, 1, transparent);
+			image->SetPixel(34, 0, transparent);
+			image->SetPixel(35, 0, transparent);
+			image->SetPixel(35, 1, transparent);
+			image->SetPixel(0, 39, transparent);
+			image->SetPixel(0, 40, transparent);
+			image->SetPixel(1, 40, transparent);
+			image->SetPixel(35, 39, transparent);
+			image->SetPixel(35, 40, transparent);
+			image->SetPixel(34, 40, transparent);
+			return service->WriteImage(targetPath, image, &targetRect, 100);
+		}
+	}
+	return false;
+}
+#pragma code_seg()
 
 // Copies a file without its last four bytes; every stored byte is xor-ed with the stored byte before it.
 // static noinline: the binary passes the source path in eax (only caller: 0x0043BC40)
@@ -41,7 +188,7 @@ static __declspec(noinline) bool DecodeFile(const cIGZString &sourcePath, const 
 }
 #pragma code_seg()
 
-// the caller 0x0043BC40: its current best draft, unchanged apart from the call of DecodeFile
+// the caller 0x0043BC40: its current best draft, unchanged apart from the calls of ConvertFacePicture and DecodeFile
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
@@ -401,8 +548,8 @@ uint FUN_00428590(...);
 uint FUN_00429890(...);
 uint FUN_00429d90(...);
 uint FUN_0042d150(...);
+uint FUN_0043aa30(...);
 uint FUN_0043aba0(...);
-uint FUN_0043abe0(...);
 uint FUN_0043af40(...);
 uint FUN_0043af80(...);
 uint FUN_0043aff0(...);
@@ -847,7 +994,7 @@ bool __fastcall FUN_0043bc40(char *self, int _edx, uint *count)
                                                 FUN_0090f574(&I, "family%d_face", m);
                                                 FUN_0090f574(&J, GM501_S(0xa85b44), Fm.cs(), guid);
                                                 d1.add2(&J, 0);
-                                                flag = (char)FUN_0043abe0(svc, d2.get(&Y), d1.get(&X)) == 0;
+                                                flag = ConvertFacePicture((cIGZGraphicsImageService *)svc, *(cIGZString *)d2.get(&Y), *(cIGZString *)d1.get(&X)) == 0;
                                                 Y.dt();
                                                 X.dt();
                                                 if (!flag)
@@ -930,6 +1077,9 @@ bool __fastcall FUN_0043bc40(char *self, int _edx, uint *count)
     return false;
 }
 #pragma code_seg()
+// submitted: noratheexplora
+// fixes-bug: success path returned true before name.fini() (dead statement after return), leaking the name string; the original frees d1, dirp, key and name before mov al,1. Also drops the volatile flag and volatile list-head read
+// improves: 0043BC40
 // submitted: noratheexplora; model Claude Opus 5.6
-// helpers-match: 0043AA30 (file-static; integrated with their caller 0043BC40 once it matches)
-// improves: 0043AA30
+// helpers-match: 0043AA30 0043ABE0 (file-static; integrated with their caller 0043BC40 once it matches)
+// improves: 0043AA30 0043ABE0 0043BC40
