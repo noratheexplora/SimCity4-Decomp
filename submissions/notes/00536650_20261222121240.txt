@@ -1,0 +1,1 @@
+00536650	noratheexplora	b125: real-type rewrite (3x3 rotation, Vec3 forward/velocity), length+speed copies in the body, inline Normalize with length out-param (0.075), size reused as inverse (0.096): cl always merges the two sqrt slots; the draft stays best. Left: second sqrt slot, y *= inverse as fxch st2/fmul. Written from the binary only.
