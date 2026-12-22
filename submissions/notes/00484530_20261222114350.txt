@@ -1,0 +1,1 @@
+00484530	noratheexplora	b125: 0.067 -> 0.007: count declared in the for-init ('for (int i = 0, count = mObjects.size(); ..)') gives the finish/begin order and begin kept in ebp. Left: two instructions, objectID is loaded before mLot in the push_back block. Tried named temp object, inline AddObject/GetObjects, init-list ctor, id assigned last. Written from the binary only.
