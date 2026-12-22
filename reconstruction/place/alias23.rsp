@@ -620,6 +620,7 @@
 "/alternatename:?PixelProcD020@nSGLDX7@@YAXPAEPBEHHHH@Z=?BlockWrap4@nSGLDX7@@YAXPAX00HHH@Z"
 "/alternatename:?PlaceInOccupantManager@PropOcc_005EE580@@QAE_NH@Z=?F@G134C_005EE1A0@@QAE_NE@Z"
 "/alternatename:?PlaceLeadVehicle_00607890@G1519NCC_00607890_00607890@@QAEXPAV?$list@PAUG1519Ob_00607890_00607890@@V?$allocator@PAUG1519Ob_00607890_00607890@@@_STL@@@_STL@@PAUG1519Ob_00607890_00607890@@PAH_N@Z=_sub_006061B0"
+"/alternatename:?PlaceLot_004C3120@PlaceLotCtl_004C3120@@QAE_NPAMHHPAH@Z=_sub_004C1740"
 "/alternatename:?Place_00607AD0@NCC879_00607AD0@@QAEXPAUOcc879_00607AD0@@0PAXE@Z=?PlaceVehicle@cSC4NetworkConstructionCrew_00605F60@@QAEXPAUOcc5F60_00605F60@@0PAURec5F60_00605F60@@H@Z"
 "/alternatename:?Plain@G19C@@QAE_NI@Z=?Plain@C_52F_0052F490@@QAE_NI@Z"
 "/alternatename:?Play@G994_Player@@QAE_NPAXH@Z=?F@C810@@QAEDHH@Z"
@@ -989,4 +990,3 @@
 "/alternatename:?QueryInterface@IEffectsDraw_0058FA60@@UAEXXZ=?m0058D9E0@?$gthkD4@$0A@@@W3AEXXZ"
 "/alternatename:?QueryInterface@IEffectsManager_0058FA60@@UAEXXZ=?QI@G308_C@@UAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@IEffectsThird_0058FA60@@UAEXXZ=?m0058D9E0@?$gthkD8@$0A@@@W7AEXXZ"
-"/alternatename:?QueryInterface@IUnk_0082BC90_0082BC90@@UAE_NIPAPAX@Z=?FactSecond_005D4A10@@YAXXZ"

@@ -36351,3 +36351,4 @@
 009C3D3B DB text  # ?DoCursorPositionHitTest@cGZWinScrollbar_009C3D3B@@UAE_NPAHHH@Z  src/o1/cGZWinScrollbar/SUB12211835_009C3D3B_MU.cpp
 00A64A80 313 text  # ?DrawTriangleBlt@cGZDrawContextRenderToHardware_00A64A80@@QAEXMMPAUcRTHRect_00A64A80@@@Z  src/game/cGZDrawContextRenderToHardware/SUB12211835_00A64A80_MU.cpp
 00A688B3 248 text  # ?GetLSFScaleData@cMp3Decoder_00A688B3_00A688B3@@QAEXHH@Z  src/o1/_unsorted/SUB12211855_00A688B3_MU.cpp
+004C3120 1DF text  # ?OnMouseDownL@PlaceLotCtl_004C3120@@QAE_NHHI@Z  src/game/cSC4ViewInputControlPlaceLot/SUB12212023_004C3120_MU.cpp
