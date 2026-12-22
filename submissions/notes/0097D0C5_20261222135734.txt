@@ -1,0 +1,1 @@
+0097D0C5	noratheexplora	b125: only the ebx/edi swap (this vs record) is left at 0.117. Visible CheckBih and ConvertRows bodies (from their integrated sources): no change. One palette read after the switch: 0.255; pixel read and ConvertRows per case: 0.165 (this goes to esi). pat_prm 60 s: 28 -> 27 only. register residue. 4 variants. Written from the binary only.
