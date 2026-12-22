@@ -1,0 +1,1 @@
+0080B730	noratheexplora	Clean rewrite returning cS3DVector3 by value, RandomDoubleRangeUniform, Normalize() (Length/operator*=): same 0.056. Also float m[3], operator[] loop, Scale(const float &), Normalized() by value 0.310, scale then /= 0.408; permuter 45 s: no gain. Left: y/z products are fld y; fmul s in the original, ours fld s; fmul y. Written from the binary only.
