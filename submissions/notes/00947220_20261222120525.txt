@@ -1,0 +1,1 @@
+00947220	noratheexplora	b125 agent b: the random start cell and the area's first cell are the same two variables (slots ebp-8 / ebp-4): 0.060 -> 0.018. Left: r stays in ebx (movzx eax,bh) where the original keeps r in [ebp-0x14] and 0xff in ebx (sar, and); reusing r for the pick or the size, byte casts, uint32 r: no change. Written from the binary only.
