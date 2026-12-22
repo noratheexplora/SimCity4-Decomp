@@ -1,0 +1,1 @@
+00747510	noratheexplora	Real pointer-to-member callee signature (0x742590), quad of four Vec2, nested ifs / flat returns / mixed / inline IsCovered helper: 0.068 to 0.15, the xor al,al block always lands at the end; permuter reaches the draft's distance only with a goto. Left: position of the false block before the final CountCells tail. Written from the binary only.

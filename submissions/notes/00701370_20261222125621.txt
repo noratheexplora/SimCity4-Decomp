@@ -1,0 +1,1 @@
+00701370	noratheexplora	Clean rewrite on real MI classes, cRZRect with inline Width()/Height(), vector<vector<int>>: 0.087 (0.100 without Width/Height; cell count as a local, operand order: same). Correct logic, but the area struct moves the size-check block and the right-before-left loop preheader load order stays in all 4 cases. Written from the binary only.

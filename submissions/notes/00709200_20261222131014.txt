@@ -1,0 +1,1 @@
+00709200	noratheexplora	Same 0.026 on real classes (local static iterator object, GrowthProfile reference). Left: profile pointer held in esi instead of ebp (3 instructions). Nested cell struct copied by value, area rect returned by an inline helper, inline block helper, x/z order, permuter 60 s: all the same. Written from the binary only.
