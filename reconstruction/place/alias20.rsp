@@ -146,7 +146,7 @@
 "/alternatename:?GetLotHeadlines_4D5_004D5C90@@YAXPAXPAUMap_4D5_004D5C90@@@Z=_sub_004D4FD0"
 "/alternatename:?GetLotManager@cSC4City@@UBEPAXXZ=?d26G_00472E70@@YIIPAD@Z"
 "/alternatename:?GetLot_006E96E0@cPortLot_006E96E0@@QAEPAULot_6E9_006E96E0@@XZ=?F@G143_006E91C0@@QAEPAUG143O_006E91C0@@XZ"
-"/alternatename:?GetLsfScaleData_00A68AFB@cMp3Decoder_00A68AFB@@QAEXHH@Z=_sub_00A688B3"
+"/alternatename:?GetLsfScaleData_00A68AFB@cMp3Decoder_00A68AFB@@QAEXHH@Z=?GetLSFScaleData@cMp3Decoder_00A688B3_00A688B3@@QAEXHH@Z"
 "/alternatename:?GetM_007FFEF0@G231Cam_007D3D80_007D3D80@@QAEPAU1@XZ=_sub_007FFEF0"
 "/alternatename:?GetMainHWND@cGZFramework@@UAEPAUHWND__@@XZ=?FUN_0076b620@@YIIH@Z"
 "/alternatename:?GetMainWindow@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@XZ=?GetMainWindow@cGZWin@@UAEPAVcIGZWin@@XZ"

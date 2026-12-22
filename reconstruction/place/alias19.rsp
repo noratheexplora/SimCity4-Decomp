@@ -797,6 +797,7 @@
 "/alternatename:?GetBackgroundType@cGZWinLineInput@@UAE_NPAH@Z=?GetValA@cGZWinTextEdit@@UAE_NPAI@Z"
 "/alternatename:?GetBinary@cRZIniFile_008F9E2B@@UAEIABVcRZString@@0PAXI@Z=?GetBinary@cRZIniFile@@UAEIABVcRZString@@0PAXI@Z"
 "/alternatename:?GetBirthDate@cSC4City@@UBEIXZ=?FUN_00698cf0@@YIIH@Z"
+"/alternatename:?GetBits@cMpegBitReader_00A674CA_00A688B3@@QAEII@Z=?GetBits@cMpegBitReader_00A674CA@@QAEII@Z"
 "/alternatename:?GetBoolean@cGDriver@nSGLDX7@@UAEXIPA_N@Z=?DisplayTerrainPickDebugString@cSC4View3DWin@@QAEXHH@Z"
 "/alternatename:?GetBoundingBoxIntersection@G995e_Ctl@@QAE_NABUG995e_V2@@0AAU2@@Z=?GetBoundingBoxIntersection@AC4E70_00514E70@@QAEDABUV2_4E70_00514E70@@0PAU2@@Z"
 "/alternatename:?GetBounds_005D5D70_005D5D70@D_5D5D70_005D5D70_005D5D70@@$4PPPPPPPM@A@AEHXZ=?m008018B0@?$vtdO244@$0A@@@$4PPPPPPPM@CEE@AEXXZ"

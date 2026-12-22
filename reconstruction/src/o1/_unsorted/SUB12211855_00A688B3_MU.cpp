@@ -10,7 +10,7 @@
 // change history in this file but no copyright or licence notice. I did not
 // check the original dist10.tar.gz, so I cannot say whether it has a notice,
 // and none is reproduced here.
-class cMpegBitReader_00A674CA {
+class cMpegBitReader_00A674CA_00A688B3 {
 public:
     unsigned GetBits(unsigned count);
     int field_0x0;
@@ -19,7 +19,7 @@ public:
     unsigned cache;
     unsigned char buf[0x1000];
 };
-struct GranuleInfo_00A688B3 {
+struct GranuleInfo_00A688B3_00A688B3 {
     unsigned part2_3_length;
     unsigned big_values;
     unsigned global_gain;
@@ -31,34 +31,34 @@ struct GranuleInfo_00A688B3 {
     unsigned preflag;                // 0x3c
     char pad_0x40[0x48 - 0x40];
 };
-struct ChannelSideInfo_00A688B3 {
+struct ChannelSideInfo_00A688B3_00A688B3 {
     unsigned scfsi[4];
-    GranuleInfo_00A688B3 gr[2];
+    GranuleInfo_00A688B3_00A688B3 gr[2];
 };
-struct SideInfo_00A688B3 {
+struct SideInfo_00A688B3_00A688B3 {
     unsigned main_data_begin;
     unsigned private_bits;
-    ChannelSideInfo_00A688B3 ch[2];
+    ChannelSideInfo_00A688B3_00A688B3 ch[2];
 };
 // TODO(layout): only the members this function touches are placed.
-class cMp3Decoder_00A688B3 {
+class cMp3Decoder_00A688B3_00A688B3 {
 public:
     void GetLSFScaleData(int ch, int gr);
     char pad_0x0[0x24bc];
-    cMpegBitReader_00A674CA bits;
-    SideInfo_00A688B3 si;
+    cMpegBitReader_00A674CA_00A688B3 bits;
+    SideInfo_00A688B3_00A688B3 si;
     char pad_0x3614[0x4a17 - 0x3614];
     unsigned char modeExt;
 };
 extern unsigned char g_lsfSfbBlockCount[6][3][4];
-extern unsigned g_lsfScalefacBuffer[45];
+extern unsigned g_lsfScalefacBuffer_00A688B3[45];
 #pragma code_seg(".text$00A688B3")
-void cMp3Decoder_00A688B3::GetLSFScaleData(int ch, int gr)
+void cMp3Decoder_00A688B3_00A688B3::GetLSFScaleData(int ch, int gr)
 {
     unsigned slen[4];
     int modeExtension = modeExt;
     int tableIndex = 0;
-    GranuleInfo_00A688B3 *gi = &si.ch[ch].gr[gr];
+    GranuleInfo_00A688B3_00A688B3 *gi = &si.ch[ch].gr[gr];
     unsigned scalefacComp = gi->scalefac_compress;
     int blockTypeNumber;
     if (gi->block_type == 2) {
@@ -122,11 +122,11 @@ void cMp3Decoder_00A688B3::GetLSFScaleData(int ch, int gr)
     }
     unsigned i;
     for (i = 0; i < 45; i++)
-        g_lsfScalefacBuffer[i] = 0;
+        g_lsfScalefacBuffer_00A688B3[i] = 0;
     int k = 0;
     for (i = 0; i < 4; i++) {
         for (unsigned j = 0; j < g_lsfSfbBlockCount[tableIndex][blockTypeNumber][i]; j++) {
-            g_lsfScalefacBuffer[k] = slen[i] == 0 ? 0 : bits.GetBits(slen[i]);
+            g_lsfScalefacBuffer_00A688B3[k] = slen[i] == 0 ? 0 : bits.GetBits(slen[i]);
             k++;
         }
     }

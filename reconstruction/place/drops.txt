@@ -43649,6 +43649,7 @@ $L532
 ?GetBit@cMpegBitReader_00A67541@@QAEIXZ
 ?GetBitmapBuffer@MySim859_0042BDB0@@QAE_NPAPAUIUnk859_0042BDB0@@@Z
 ?GetBits@cMpegBitReader_00A674CA@@QAEII@Z
+?GetBits@cMpegBitReader_00A674CA_00A688B3@@QAEII@Z
 ?GetBlinkPeriod@cGZWinTextEdit@@UAE_NPAI@Z
 ?GetBool@cGZWinE@@UAE_NXZ
 ?GetBoolean@cDX7View@@QAEXIPA_N@Z
@@ -44634,6 +44635,7 @@ $L532
 ?GetL@cGZCanvasW32@@UAEHXZ
 ?GetL@cGZWin@@UBEHXZ
 ?GetL@cGZWin_007BE4E0@@UBEHXZ
+?GetLSFScaleData@cMp3Decoder_00A688B3_00A688B3@@QAEXHH@Z
 ?GetLandValue@G200_006BFC60@@QAE_JXZ
 ?GetLandValueSimulator@cSC4City@@UBEPAXXZ
 ?GetLandValue_004c4210@@YAHPAX@Z
@@ -70627,6 +70629,8 @@ $L532
 ?g_lotManager_005CF380@@3PAUcISC4LotManager_005CF380@@A
 ?g_lotManager_006360C0@@3PAUcISC4LotManager_006360C0@@A
 ?g_lotMgr_b43d04_6F5C30_006F5C30@@3PAULotMgr_6F5C30_006F5C30@@A
+?g_lsfScalefacBuffer_00A688B3@@3PAIA
+?g_lsfSfbBlockCount@@3PAY123EA
 ?g_lt17_007564F0@@3PAULightingManager_007564F0@@A
 ?g_magic_AB12C4_006B02E0@@3MA
 ?g_magic_AB36D4_0072A9F0@@3MA
