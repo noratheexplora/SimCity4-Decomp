@@ -24713,3 +24713,6 @@ dec/sub12211835_009C3D3B_mu.cpp
 dec/sub12211835_00A64A80_mu.cpp
 dec/sub12211855_00A688B3_mu.cpp
 dec/sub12212023_004C3120_mu.cpp
+dec/sub12220048_005F73A0_mu.cpp
+dec/sub12220048_0068DA80_mu.cpp
+dec/sub12220048_007BA9D0_mu.cpp

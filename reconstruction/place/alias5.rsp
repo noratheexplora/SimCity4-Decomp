@@ -1,3 +1,7 @@
+"/alternatename:??1cSLBuffer_00786690@@QAE@XZ=??1gm1308_cSLBuffer@@UAE@XZ"
+"/alternatename:??1cSLString_004D0EE0_004D0EE0@@QAE@XZ=??1cRZString@@UAE@XZ"
+"/alternatename:??1cSLString_0077DAB0@@UAE@XZ=??1cRZString@@UAE@XZ"
+"/alternatename:??1cSegElem@@QAE@XZ=??1cSegCtor@@QAE@XZ"
 "/alternatename:??1cService23CECBA0Ptr@@QAE@XZ=?F_00430310@G119_S_00411870_00430310@@QAEXXZ"
 "/alternatename:??1cSkinCell_00946039@@QAE@XZ=??1cClass7DD9C9F2@@QAE@XZ"
 "/alternatename:??1cSndResMgrPtr_00877AD4@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
@@ -890,5 +894,3 @@
 "/alternatename:?A@G167Ch_579600_00579600@@QAEX_N@Z=?SetVisible@G93Fire_00470250@@QAEX_N@Z"
 "/alternatename:?A@G167D_566C60_00566C60@@QAE_NHH@Z=_sub_00566A70"
 "/alternatename:?A@G167V_4BDD80_004BDD80@@QAEXXZ=?Mark@C@@QAEXXZ"
-"/alternatename:?A@G174_L_004F1E50_004F1E50@@QAEXXZ=?FUN_004f1a80@TS_004F1A80_004F1A80_004F1A80_004F1A80@@QAEXXZ"
-"/alternatename:?A@G180_Pri_00575500@@QAEXPAUG180_Ob_00575500@@@Z=?HandleOccupantRemoved@cSC4WatercraftManager_00574520@@QAEXPAUcISC4Occupant_00574520@@@Z"

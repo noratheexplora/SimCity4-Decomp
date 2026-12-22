@@ -34496,3 +34496,6 @@
 00000000 X ?DrawTriangleBlt@cGZDrawContextRenderToHardware_00A64A80@@QAEXMMPAUcRTHRect_00A64A80@@@Z  # src/game/cGZDrawContextRenderToHardware/SUB12211835_00A64A80_MU.cpp
 00000000 X ?GetLSFScaleData@cMp3Decoder_00A688B3_00A688B3@@QAEXHH@Z  # src/o1/_unsorted/SUB12211855_00A688B3_MU.cpp
 00000000 X ?OnMouseDownL@PlaceLotCtl_004C3120@@QAE_NHHI@Z  # src/game/cSC4ViewInputControlPlaceLot/SUB12212023_004C3120_MU.cpp
+00000000 X ?FUN_005f73a0@Sign_005F73A0@@QAEEXZ  # src/game/cSC4SignpostOccupant/SUB12220048_005F73A0_MU.cpp
+00000000 X ?Update@cSC4GridPass_0068DA80@@QAEXXZ  # src/game/cSC4GridPass/SUB12220048_0068DA80_MU.cpp
+00000000 X ?ShowGraphic@cSC4WinSnapshotAlbum_007BA9D0@@QAE_NPBVcRZString@@_N@Z  # src/game/cSC4WinSnapshotAlbum/SUB12220048_007BA9D0_MU.cpp

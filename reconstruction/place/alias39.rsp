@@ -1164,6 +1164,7 @@
 "/alternatename:_Q240_4cc1d0_004CC240_004CC240=?G129_F_004CC1D0@@YAXHHHHHH@Z"
 "/alternatename:_Q240_4cc210_004CC240_004CC240=_FUN_004cc210"
 "/alternatename:_Q240_4cc210b_004CC240_004CC240=_FUN_004cc210"
+"/alternatename:_RZFileExists_007BA9D0=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:_RZGetFramework=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:_RZMemSet16_00826EC0=?RZMemSet16@@YAXPAGGI@Z"
 "/alternatename:_RZMemSet32_00826EC0=?RZFillDwords@@YAXPAXII@Z"
@@ -1305,4 +1306,3 @@
 "/alternatename:_lib_A59B20_00A27A30@4=?REF_is@@YG_NPBX@Z"
 "/alternatename:_lib_A59B60_00A27A30@12=?REF_decode@@YGHPAXPBXPAH@Z"
 "/alternatename:_luaU_endianness=?v14@cDib@@UAEHXZ"
-"/alternatename:_lua_pushlightuserdata_008BCEE0=_lua_pushlightuserdata"
