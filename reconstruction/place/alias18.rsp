@@ -1,3 +1,4 @@
+"/alternatename:?Find_00695F10@G119_M_00696C20@@QAEPAUG119_N_00696C20@@PBUG119_K_00696C20@@@Z=?_M_find@?$_Rb_tree@UK_G695@@U?$pair@$$CBUK_G695@@H@_STL@@U?$_Select1st@U?$pair@$$CBUK_G695@@H@_STL@@@3@U?$less@UK_G695@@@3@V?$allocator@U?$pair@$$CBUK_G695@@H@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUK_G695@@H@_STL@@@2@ABUK_G695@@@Z"
 "/alternatename:?Find_0069e720@G126H_0069E9F0@@QAEPAUG126R_0069E9F0@@PAI@Z=??A?$hash_map@IUV0069E720@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUV0069E720@@@_STL@@@3@@_STL@@QAEAAUV0069E720@@ABI@Z"
 "/alternatename:?Find_006C0030@G166D_Map_006C6CF0@@QAEXPAPAUG166D_Node_006C6CF0@@PBH@Z=?find@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABH@Z"
 "/alternatename:?Find_006C0030@G234M_0046C4B0@@QAEPAUG234It_0046C4B0@@PAU2@PAX@Z=?find@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABH@Z"
@@ -993,8 +994,3 @@
 "/alternatename:?G145A_005AB590@@YAXPAUG145S_005AB590@@PAH@Z=?G272Out_005AB4C0@@YAPAUG272O_005AB4C0@@PAU1@PAUG272V_005AB4C0@@@Z"
 "/alternatename:?G145B_005AB590@@YAXPAUG145S_005AB590@@PAH@Z=?F_005AB510_005AB510@@YAPAUS_005AB510_005AB510@@PAU1@PAUV24_005AB510_005AB510@@@Z"
 "/alternatename:?G145Chk_0080E430@@YA_NPAXHPAH@Z=?F005FD480@@YA_NPAUG94A_005FD480@@II@Z"
-"/alternatename:?G145Free_006002B0@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?G145Free_006002B0_0041BEA0@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?G145Free_006002B0_0046C020@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?G145Free_006002B0_0046F910@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?G145Free_006002B0_00474090@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"

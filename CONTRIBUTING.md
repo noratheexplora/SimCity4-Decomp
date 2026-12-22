@@ -57,6 +57,8 @@ warning and the command still runs. Do not change `.gitmodules` in a pull reques
 
 - Add files under `submissions/` only (the CLI creates them).
 - Many submissions per pull request are welcome.
+- Do not open draft pull requests. If the submissions are ready, open a normal
+  pull request; if they are not, do not open one yet.
 - In the description: what you matched, and anything that slowed you down.
   Keep it concise: a short summary and one table or list of the functions
   (address, bytes, result), the cost figures, and the blockers. Leave out long

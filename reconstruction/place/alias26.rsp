@@ -1,3 +1,5 @@
+"/alternatename:?ReadObj@cHelperF101@@QAE_NPAVcIGZUnknown@@I@Z=_sub_009408A5"
+"/alternatename:?ReadObjectRef@@YAXPAVcIGZIStream@@IPAXH@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
 "/alternatename:?ReadObjectReference_0057E870@@YA_NAAVcIGZIStream_0057E870@@KPAPAXH@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
 "/alternatename:?ReadObject_6F3620_006F3620@@YA_NPAUSt_6F3620_006F3620@@KPAXH@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
 "/alternatename:?ReadOcc_005E8D60@G200_005E2B40@@QAE_NPAUG200St_005E2B40@@@Z=?Read@G193_005E8D60@@QAE_NPAUG193S_005E8D60@@@Z"
@@ -1004,5 +1006,3 @@
 "/alternatename:?Resize_00710dd0@G112_0060E210@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBGH@_STL@@GUG239H710@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@QAEXI@Z"
 "/alternatename:?Resize_00710dd0@H252_00712120@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBGH@_STL@@GUG239H710@@U?$_Select1st@U?$pair@$$CBGH@_STL@@@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGH@_STL@@@2@@_STL@@QAEXI@Z"
 "/alternatename:?Resize_007d0fd0_007E54C0@G162Dv_007E54C0_007E54C0@@QAEXIABUG162Tmp_007E54C0_007E54C0@@@Z=?Resize@G272_007D0FD0@@QAEXIH@Z"
-"/alternatename:?Resolve@Dns_00815D30@@QAEHPBDHHPAI@Z=?F@gm1290_T_81E@@QAEHPBDIII@Z"
-"/alternatename:?Resolve@cURL2@@QAEXPAVcRZString@@PAX@Z=_sub_00823A90"

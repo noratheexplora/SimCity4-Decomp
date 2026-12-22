@@ -507,6 +507,7 @@
 "/alternatename:?ApplyRgb@sStage@nSGLDX7@@QAEJIPAVIDirect3DDevice7@2@@Z=?ApplyRgb@sStageC@nSGLDX7@@QAEJIPAVIDev37@2@@Z"
 "/alternatename:?ApplyStateBlock@cNullDevice7@nSGLDX7@@UAGJI@Z=?Ok1@cNullDevice7@nSGLDX7@@QAGJI@Z"
 "/alternatename:?ApplyStateEffectToModels_00494390@cSC4ModelMaker_00494390@@QAE_NPAUcISC4Occupant_00494390@@IHH@Z=?M@G194_00493C80_00493C80@@QAE_NPAUG194S_00493C80_00493C80@@IHH@Z"
+"/alternatename:?ApplyVolume_008D319B@cRZRadio_008D319B@@QAEXPBVcRZString@@@Z=?ApplyVolume@cRZRadio@@QAEXPBVcRZString@@@Z"
 "/alternatename:?Apply_004FA180@G115V_004FA550@@QAEXXZ=?F@G143_004FA180@@QAE_NXZ"
 "/alternatename:?Apply_005df640_005DF820@G112_005DF820_005DF820@@QAEXH@Z=?F@W785_005DF640@@QAEXD@Z"
 "/alternatename:?Apply_0073A1B0@G166E_Mgr_0073ADE0@@QAEXPAUG166E_Elem_0073ADE0@@_N@Z=_sub_0073A1B0"
@@ -884,4 +885,3 @@
 "/alternatename:?Atof659_00670940@@YANPBD@Z=?RZStringToDouble@@YANPBD@Z"
 "/alternatename:?Atoi659_00670940@@YAHPBD@Z=_sub_009EF84A"
 "/alternatename:?Atoi90FE93@@YAHPBD@Z=?SpecAtoi@@YAHPBD@Z"
-"/alternatename:?Atoi9ef84a_00622870@@YAHPBD@Z=_sub_009EF84A"

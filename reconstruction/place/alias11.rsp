@@ -89,7 +89,7 @@
 "/alternatename:?DoMessage@cGZWinGen@@UAE_NPAUcIGZMessage2Standard@@@Z=?BaseDoMessage99A276@WinM_0099A276@@QAE_NPAUMsgP_0099A276@@@Z"
 "/alternatename:?DoMessage@cGZWin_007BE4E0@@UAE_NAAUcGZMessage_007BE4E0@@@Z=?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"
 "/alternatename:?DoMessage@cRW152@@UAE_NAAUcGZMessage@@@Z=?DoMessageR@cRW@@QAE_NAAUcGZMessage@@@Z"
-"/alternatename:?DoMessage@cRZRadio@@UAE_NAAVcGZMessage@@@Z=_sub_008D319B"
+"/alternatename:?DoMessage@cRZRadio@@UAE_NAAVcGZMessage@@@Z=?DoMessage@cRZRadio_008D319B@@UAE_NAAVcGZMessage@@@Z"
 "/alternatename:?DoMessage@cSC4Advisor42_0042D150@@UAE_NPAVcIGZMessage2_0042D150@@@Z=_sub_00410F30"
 "/alternatename:?DoMessage@cSC4Advisor@@UAE_NPAVcIGZMessage2@@@Z=_sub_00410F30"
 "/alternatename:?DoMessage@cSC4AdvisorBase@@UAE_NPAVcIGZMessage2@@@Z=_sub_00411570"

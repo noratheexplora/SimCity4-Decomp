@@ -36930,3 +36930,6 @@
 00994B5B 19D text  # ?GZPaint@cGZWinIMEComposition_00994B5B@@UAE_NXZ  src/o1/cGZWinIMEComposition/SUB12220616_00994B5B_MU.cpp
 0099A96E 310 text  # ?CreateTitleBar@cGZWinGen_0099A96E@@QAE_NXZ  src/o1/cGZWinGen/SUB12220616_0099A96E_MU.cpp
 009C4ED7 19C text  # ?PaintButtonsImage@cGZWinSpinner_009C4ED7@@QAEXH@Z  src/o1/cGZWinSpinner/SUB12220616_009C4ED7_MU.cpp
+006ACBB0 245 text  # ?F@S@@QAEXPAUObj_006ACBB0@@@Z  src/game/_unsorted/SUB12221223_006ACBB0_MU.cpp
+006DFD20 245 text  # ?F@S@@QAEXPAUObj_006DFD20@@@Z  src/game/cSC4PoliceHelicopterDispatchSource/SUB12221223_006DFD20_MU.cpp
+008D319B 198 text  # ?DoMessage@cRZRadio_008D319B@@UAE_NAAVcGZMessage@@@Z  src/o1/cRZRadio/SUB12221223_008D319B_MU.cpp
