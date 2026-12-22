@@ -189,6 +189,7 @@
 "/alternatename:??$__copy@PAUVertex_656150_00656150@@PAU1@H@_STL@@YAPAUVertex_656150_00656150@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PBUSX006240D0_006240D0@@PAU1@H@_STL@@YAPAUSX006240D0_006240D0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy@PAUVtx16_0065E410@@PAU1@H@_STL@@YAPAUVtx16_0065E410@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PBUSX006240D0_006240D0@@PAU1@H@_STL@@YAPAUSX006240D0_006240D0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy@PAUVtx64_0064BC80@@PAU1@H@_STL@@YAPAUVtx64_0064BC80@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PBUSX006240D0_006240D0@@PAU1@H@_STL@@YAPAUSX006240D0_006240D0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z"
+"/alternatename:??$__copy@PAUcRTHBatch_00A64A80@@PAU1@H@_STL@@YAPAUcRTHBatch_00A64A80@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G159_F_007257C0@@YAPAUG159_T_007257C0@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUcS3DVector3_00548F10@@PAU1@H@_STL@@YAPAUcS3DVector3_00548F10@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G185_Cp_00506280@@YAXPAUG185V3_00506280@@00@Z"
 "/alternatename:??$__copy@PAUcSC4WatercraftWaypoint_0056D5F0@@PAU1@H@_STL@@YAPAUcSC4WatercraftWaypoint_0056D5F0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G159_F_007257C0@@YAPAUG159_T_007257C0@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUf155TexEntry@@PAU1@H@_STL@@YAPAUf155TexEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PAUsTexEntry@nSGLDX7@@PAU12@H@_STL@@YAPAUsTexEntry@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z"
@@ -387,4 +388,3 @@
 "/alternatename:??$__distance@U?$_Rb_tree_iterator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$_Const_traits@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$_Const_traits@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@0@0ABUinput_iterator_tag@0@@Z=?F0046F860@@YAHPAPAUN0046F860_0046F860@@0@Z"
 "/alternatename:??$__distance@U?$_Rb_tree_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@_STL@@@_STL@@YAHABU?$_Rb_tree_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@0@0ABUinput_iterator_tag@0@@Z=?RbDistance@@YAHABUsRbIter@@0@Z"
 "/alternatename:??$__find@PAHH@_STL@@YAPAHPAH0ABHABUrandom_access_iterator_tag@0@@Z=?F004696C0@@YAPAHPAH0PBH@Z"
-"/alternatename:??$__find@PAII@_STL@@YAPAIPAI0ABIABUrandom_access_iterator_tag@0@@Z=?F004696C0@@YAPAHPAH0PBH@Z"
