@@ -1,0 +1,1 @@
+006F7BA0	noratheexplora	clean rewrite on a stream interface with reference parameters = same 0.040; inline ReadFraction helper with out-reference 0.137, returning the value 0.099. Left: push/mov order at the +0x10 read and edx/eax versus eax/ecx at the +0x58 read, both right after or before a version test. Written from the binary only.

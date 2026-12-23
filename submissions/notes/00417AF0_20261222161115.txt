@@ -1,0 +1,1 @@
+00417AF0	noratheexplora	Rewritten on real types (cRZString, declared interfaces): rel 0.251 -> 0.026. Left: one operand order, 'cmp ebx, eax' of lua->Tag(-1) (evaluated first) against advisors->GetTag(1); a named tag local gives the right cmp but ebp instead of ebx; types int/uint32_t, negated test and permuter (60 s) do not change it. Written from the binary only.

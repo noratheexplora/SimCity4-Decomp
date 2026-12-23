@@ -1,0 +1,559 @@
+#include <list>
+#include <map>
+#include <vector>
+
+typedef unsigned int uint32_t;
+typedef unsigned char uint8_t;
+
+template <class T> class cISC4SimGrid
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual int GetCellShift();                          // +0x2C
+	virtual int GetCellCountX();                         // +0x30
+	virtual int GetCellCountZ();                         // +0x34
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual std::vector<std::vector<T> > *GetGrid();     // +0x60
+	virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void Fill(int value);                        // +0x6C
+};
+
+class cSC4ResponseCurve;
+
+// applies a function to every cell of a grid and the matching cell of a second grid
+template <class D, class S, class C>
+void ApplyGrid(cISC4SimGrid<D> *target, cISC4SimGrid<S> *source, void (*function)(D *, S, C *), C *context);        // 0x0068C270, 0x006BDA30, 0x006F8970, 0x0068C950
+// the same for the cells of developed lots only
+template <class D, class S, class C>
+void ApplyGridToLots(cISC4SimGrid<D> *target, cISC4SimGrid<S> *source, void (*function)(D *, S, C *), C *context);  // 0x0068C550, 0x0068C750
+
+void ScaleValue(short *value, short sourceValue, float *factor);                   // 0x0068BC10
+void AddScaledValue(short *value, short sourceValue, float *factor);               // 0x0068BC50
+void AddCurveValue(char *value, short sourceValue, cSC4ResponseCurve *curve);      // 0x0068BDA0
+void AddCurveValue(char *value, float sourceValue, cSC4ResponseCurve *curve);      // 0x0068BE10
+void AddCurveValue(char *value, uint8_t sourceValue, cSC4ResponseCurve *curve);    // 0x0068BE70
+void AddInverseCurveValue(char *value, uint8_t sourceValue, cSC4ResponseCurve *curve);  // 0x0068BBB0
+void AddValue(char *value, char sourceValue, void *);                              // 0x0068BEE0
+
+class cISC4DepartmentBudget
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual float *GetFundingLevel();   // +0x28
+};
+class cISC4BudgetSimulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual cISC4DepartmentBudget *GetDepartment(uint32_t department);   // +0x70
+};
+extern cISC4BudgetSimulator *gBudgetSimulator;   // 0xB43D64
+
+class cISC4Simulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual uint32_t GetSimDate();   // +0x20
+};
+extern cISC4Simulator *gSimulator;   // 0xB43D5C
+
+// The result stays on the x87 stack over the join of both paths and is stored once (0x0068F2D1 to 0x0068F2DD), as for an
+// inlined return value; a local or ?: in place stores it on each path.
+inline float GetDepartmentFunding(uint32_t department)
+{
+	if (department)
+	{
+		cISC4DepartmentBudget *budget = gBudgetSimulator->GetDepartment(department);
+		if (budget)
+			return *budget->GetFundingLevel();
+	}
+	return 1.0f;
+}
+
+struct cCellRect { int left, top, right, bottom; };
+class cISC4Lot
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void GetBounds(cCellRect *bounds);   // +0x38
+};
+struct cLotCursor
+{
+	std::list<cISC4Lot *>::iterator current;
+	std::list<cISC4Lot *> *lots;
+
+	void Reset()
+	{
+		if (lots)
+			current = lots->begin();
+	}
+	bool GetNext(cISC4Lot *&lot)
+	{
+		if (lots && current != lots->end())
+		{
+			lot = *current++;
+			return true;
+		}
+		return false;
+	}
+};
+class cISC4LotManager
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual cLotCursor *CreateLotCursor();   // +0x3C
+	virtual int GetLotCount();               // +0x40
+};
+extern cISC4LotManager *gLotManager;   // 0xB43D08
+
+class cISC4PollutionSimulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual cISC4SimGrid<short> *GetPollutionGrid(int type);   // +0x14
+};
+extern cISC4PollutionSimulator *gPollutionSimulator;   // 0xB43D9C
+class cISC4TrafficSimulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
+	virtual cISC4SimGrid<float> *GetGrid_0x9C();   // +0x9C
+	virtual cISC4SimGrid<float> *GetGrid_0xA0();   // +0xA0
+};
+extern cISC4TrafficSimulator *gTrafficSimulator;   // 0xB43DA4
+class cISC4CrimeSimulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual cISC4SimGrid<uint8_t> *GetCrimeGrid();   // +0x14
+};
+extern cISC4CrimeSimulator *gCrimeSimulator;   // 0xB43D70
+class cISC4ResidentialSimulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual cISC4SimGrid<uint8_t> *GetGrid_0x28();   // +0x28
+	virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual cISC4SimGrid<uint8_t> *GetGrid_0x34();   // +0x34
+};
+extern cISC4ResidentialSimulator *gResidentialSimulator;   // 0xB43DA8
+
+class cCycleDeadline
+{
+public:
+	cCycleDeadline(int microseconds);   // 0x0068BF50
+	bool HasPassed();                   // 0x0068BF80
+
+private:
+	__int64 mDeadline;
+};
+struct cTimeSliceTuning
+{
+	uint32_t step;
+	int adjustment;
+
+	cTimeSliceTuning(uint32_t initialStep) : step(initialStep), adjustment(0) {}
+};
+// a time budget for idle work; the clock is read once per 1024 steps, the destructor tunes the step
+class cTimeSlice : public cCycleDeadline
+{
+public:
+	cTimeSlice(int microseconds, cTimeSliceTuning &tuning);   // 0x0068CC20
+	~cTimeSlice();                                            // 0x0068B960
+	bool IsExpired()
+	{
+		mCount += mStep;
+		if ((mCount & 0x3ff) == 0 && HasPassed())
+			mbExpired = true;
+		return mbExpired;
+	}
+
+private:
+	uint32_t mCount;             // +0x08
+	uint32_t mStep;              // +0x0C
+	bool mbExpired;              // +0x10
+	cTimeSliceTuning *mTuning;   // +0x14
+};
+
+inline int FloorToInt(float value)
+{
+	float biased = (value - 0.5f) + 12582912.0f;
+	int result = reinterpret_cast<int &>(biased) - 0x4b400000;
+	if (value == (float)(result + 1))
+		++result;
+	return result;
+}
+// codegen-only: __forceinline on CeilToInt, cl leaves it as a call when it is plain inline
+__forceinline int CeilToInt(float value)
+{
+	float biased = (0.5f + value) + 12582912.0f;
+	int result = reinterpret_cast<int &>(biased) - 0x4b400000;
+	if (value == (float)(result - 1))
+		--result;
+	return result;
+}
+
+enum { kNoValue = -128, kMaxAura = 127 };
+
+// as in the callbacks at 0x0068BDA0 and 0x0068BEE0
+inline char ClampAura(int value)
+{
+	if (value > kMaxAura)
+		return kMaxAura;
+	if (value < -kMaxAura)
+		return -kMaxAura;
+	return (char)value;
+}
+
+enum
+{
+	kStateIdle, kStateStart, kStateFunding, kStateDepartments, kStateLots, kStateLotValues, kStateLandValue,
+	kStatePollution, kStateTraffic1, kStateTraffic2, kStateCrime, kStateResidential1, kStateResidential2,
+	kStateTransient, kStateSmooth, kStateUpdate, kStateRiots, kStateFade
+};
+
+class cSC4AuraSimulator
+{
+public:
+	void DoIdle(uint32_t microseconds);
+
+private:
+	typedef std::map<int, cISC4SimGrid<short> *> DepartmentGridMap;
+
+	void ResetAuraTable();                // 0x0068C000
+	char GetLotAura(cISC4Lot *lot);       // 0x0068CE00
+	void UpdateMayorRating();             // 0x0068BFE0
+	void UpdateStrikeGrid();              // 0x0068DA80
+	void FindClusters();                  // 0x0068D4B0
+	void CheckRiot();                     // 0x0068D030
+	void SendUpdateMessage();             // 0x0068BA40
+
+	char pad_0x00[0xc];
+	bool mbInitialized;                   // +0x0C
+	char pad_0x0D[0x37];
+	cISC4SimGrid<char> *mCellAura;        // +0x44
+	cISC4SimGrid<char> *mAura;            // +0x48
+	cISC4SimGrid<char> *mTransientAura;   // +0x4C
+	cISC4SimGrid<char> *mLandmarkAura;    // +0x50
+	cISC4SimGrid<short> *mGrid_0x54;      // +0x54
+	cISC4SimGrid<short> *mGrid_0x58;      // +0x58
+	DepartmentGridMap mDepartmentGrids;   // +0x5C
+	cISC4SimGrid<short> *mFundedGrid;     // +0x68
+	cISC4SimGrid<short> *mWorkGrid;       // +0x6C
+	int mState;                           // +0x70
+	uint32_t mStartDate;                  // +0x74
+	cLotCursor *mLotCursor;               // +0x78
+	int mDepartment;                      // +0x7C, -1 before the first one
+	char pad_0x80[8];
+	int mMayorRating;                     // +0x88
+	char pad_0x8C[0x4c];
+	cSC4ResponseCurve *mLandValueCurve;   // +0xD8
+	std::vector<cSC4ResponseCurve *> mPollutionCurves;   // +0xDC
+	cSC4ResponseCurve *mCurve_0xE8, *mCurve_0xEC, *mCrimeCurve, *mCurve_0xF4, *mCurve_0xF8;
+	char pad_0xFC[8];
+	float mInertia;                       // +0x104
+	float mTransientFade;                 // +0x108
+};
+
+#pragma code_seg(".text$0068F190")
+void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
+{
+	switch (mState)
+	{
+	case kStateStart:
+		if (mbInitialized)
+		{
+			mStartDate = gSimulator->GetSimDate();
+			mState = kStateFunding;
+		}
+		break;
+
+	case kStateFunding:
+	{
+		float funding = *gBudgetSimulator->GetDepartment(0x8a4260a6)->GetFundingLevel();
+		ApplyGrid(mGrid_0x58, mGrid_0x54, ScaleValue, &funding);
+		mState = kStateDepartments;
+		break;
+	}
+
+	case kStateDepartments:
+	{
+		if (!mDepartmentGrids.empty())
+		{
+			bool isFirst = mDepartment == -1;
+			DepartmentGridMap::iterator it;
+			if (isFirst)
+				it = mDepartmentGrids.begin();
+			else
+			{
+				it = mDepartmentGrids.find(mDepartment);
+				if (it == mDepartmentGrids.end())
+				{
+					mDepartment = -1;
+					mState = kStateLots;
+					break;
+				}
+				if (++it == mDepartmentGrids.end())
+				{
+					*mFundedGrid->GetGrid() = *mWorkGrid->GetGrid();
+					mDepartment = -1;
+					mState = kStateLots;
+					break;
+				}
+			}
+			cISC4SimGrid<short> *grid = (*it).second;
+			mDepartment = (*it).first;
+			float funding = GetDepartmentFunding(mDepartment);
+			if (isFirst)
+				ApplyGrid(mWorkGrid, grid, ScaleValue, &funding);
+			else
+				ApplyGrid(mWorkGrid, grid, AddScaledValue, &funding);
+			break;
+		}
+		mState = kStateLots;
+		break;
+	}
+
+	case kStateLots:
+	{
+		mCellAura->Fill(kNoValue);
+		cISC4LotManager *lotManager = gLotManager;
+		if (!mLotCursor)
+			mLotCursor = lotManager->CreateLotCursor();
+		else
+			mLotCursor->Reset();
+		if (lotManager->GetLotCount())
+		{
+			ResetAuraTable();
+			mState = kStateLotValues;
+		}
+		else
+			mState = kStateIdle;
+		break;
+	}
+
+	case kStateLotValues:
+	{
+		int shift = mCellAura->GetCellShift();
+		std::vector<std::vector<char> > *grid = mCellAura->GetGrid();
+		static cTimeSliceTuning tuning(0x400);
+		cTimeSlice slice(microseconds, tuning);
+		while (!slice.IsExpired())
+		{
+			cISC4Lot *lot;
+			if (!mLotCursor->GetNext(lot))
+			{
+				mState = kStateLandValue;
+				break;
+			}
+			char aura = GetLotAura(lot);
+			cCellRect bounds;
+			lot->GetBounds(&bounds);
+			bounds.left >>= shift;
+			bounds.top >>= shift;
+			bounds.right >>= shift;
+			bounds.bottom >>= shift;
+			for (int x = bounds.left; x <= bounds.right; ++x)
+			{
+				for (int z = bounds.top; z <= bounds.bottom; ++z)
+				{
+					if (aura > (*grid)[x][z])
+						(*grid)[x][z] = aura;
+				}
+			}
+		}
+		break;
+	}
+
+	case kStateLandValue:
+		if (mLandValueCurve)
+		{
+			ApplyGrid(mCellAura, mGrid_0x58, AddCurveValue, mLandValueCurve);
+			mState = kStatePollution;
+		}
+		break;
+
+	case kStatePollution:
+	{
+		cISC4PollutionSimulator *pollution = gPollutionSimulator;
+		for (uint32_t i = 0; i < mPollutionCurves.size(); ++i)
+		{
+			if (mPollutionCurves[i])
+			{
+				cISC4SimGrid<short> *grid = pollution->GetPollutionGrid(i);
+				ApplyGrid(mCellAura, grid, AddCurveValue, mPollutionCurves[i]);
+			}
+		}
+		mState = kStateTraffic1;
+		break;
+	}
+
+	case kStateTraffic1:
+		if (mCurve_0xE8)
+		{
+			cISC4SimGrid<float> *grid = gTrafficSimulator->GetGrid_0x9C();
+			ApplyGridToLots(mCellAura, grid, AddCurveValue, mCurve_0xE8);
+		}
+		mState = kStateTraffic2;
+		break;
+
+	case kStateTraffic2:
+		if (mCurve_0xEC)
+		{
+			cISC4SimGrid<float> *grid = gTrafficSimulator->GetGrid_0xA0();
+			ApplyGridToLots(mCellAura, grid, AddCurveValue, mCurve_0xEC);
+		}
+		mState = kStateCrime;
+		break;
+
+	case kStateCrime:
+		if (mCrimeCurve)
+		{
+			cISC4SimGrid<uint8_t> *grid = gCrimeSimulator->GetCrimeGrid();
+			ApplyGrid(mCellAura, grid, AddCurveValue, mCrimeCurve);
+		}
+		mState = kStateResidential1;
+		break;
+
+	case kStateResidential1:
+		if (mCurve_0xF4)
+		{
+			cISC4SimGrid<uint8_t> *grid = gResidentialSimulator->GetGrid_0x34();
+			ApplyGridToLots(mCellAura, grid, AddInverseCurveValue, mCurve_0xF4);
+		}
+		mState = kStateResidential2;
+		break;
+
+	case kStateResidential2:
+		if (mCurve_0xF8)
+		{
+			cISC4SimGrid<uint8_t> *grid = gResidentialSimulator->GetGrid_0x28();
+			ApplyGridToLots(mCellAura, grid, AddCurveValue, mCurve_0xF8);
+		}
+		mState = kStateTransient;
+		break;
+
+	case kStateTransient:
+		ApplyGrid<char, char, void>(mCellAura, mLandmarkAura, AddValue, 0);
+		mState = kStateSmooth;
+		break;
+
+	case kStateSmooth:
+	{
+		std::vector<std::vector<char> > *source = mCellAura->GetGrid();
+		std::vector<std::vector<char> > *target = mAura->GetGrid();
+		int cellCountX = mAura->GetCellCountX();
+		int cellCountZ = mAura->GetCellCountZ();
+		UpdateMayorRating();
+		float weight = 1.0f - mInertia;
+		int shift = mAura->GetCellShift() - mCellAura->GetCellShift();
+		for (int x = 0; x < cellCountX; ++x)
+		{
+			for (int z = 0; z < cellCountZ; ++z)
+			{
+				int endX = (x + 1) << shift;
+				int startX = x << shift;
+				int startZ = z << shift;
+				int endZ = (z + 1) << shift;
+				int sum = 0;
+				int count = 0;
+				for (int sourceX = startX; sourceX < endX; ++sourceX)
+				{
+					for (int sourceZ = startZ; sourceZ < endZ; ++sourceZ)
+					{
+						char value = (*source)[sourceX][sourceZ];
+						if (value != kNoValue)
+						{
+							++count;
+							sum += value;
+						}
+					}
+				}
+				if (count)
+				{
+					int aura = sum / count + mMayorRating;
+					char previous = (*target)[x][z];
+					if (previous != kNoValue)
+					{
+						int change = aura - previous;
+						if (change < 0)
+							aura = previous + FloorToInt(change * weight);
+						else if (change > 0)
+							aura = previous + CeilToInt(change * weight);
+					}
+					(*target)[x][z] = ClampAura(aura);
+				}
+				else
+					(*target)[x][z] = kNoValue;
+			}
+		}
+		mState = kStateUpdate;
+		break;
+	}
+
+	case kStateUpdate:
+		UpdateStrikeGrid();
+		mState = kStateRiots;
+		break;
+
+	case kStateRiots:
+		FindClusters();
+		CheckRiot();
+		mState = kStateFade;
+		break;
+
+	case kStateFade:
+	{
+		std::vector<std::vector<char> > *grid = mTransientAura->GetGrid();
+		int cellCountX = mTransientAura->GetCellCountX();
+		int cellCountZ = mTransientAura->GetCellCountZ();
+		for (int x = 0; x < cellCountX; ++x)
+		{
+			for (int z = 0; z < cellCountZ; ++z)
+			{
+				char value = (*grid)[x][z];
+				if (value)
+					(*grid)[x][z] = (char)(value * mTransientFade);
+			}
+		}
+		SendUpdateMessage();
+		mState = kStateIdle;
+		break;
+	}
+	}
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0068F190

@@ -1,0 +1,1 @@
+0052A8B0	noratheexplora	b125: rewritten on the manager's real types (list/hash_set/vector/autoref; same 0.074), StartWithAutomaton inline helper with bool result in loop and tail 0.114, loop only 0.105, own result variable 0.245; pat_prm --time 60 found nothing (register/order residue: this vptr hoisted above if (drive), eax/ecx/edx rotation). Written from the binary only.
