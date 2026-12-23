@@ -1,0 +1,1 @@
+007F9F50	noratheexplora	Rewritten on real types (view volume struct, vector, plane, ground line). Loops stay rolled only when the components are copied by an inner loop. Left: commuted fadd in eye + toNear and eye + toFar, order of the plane dot products, cmp of the ground corner flag one block early, ratio kept on the x87 stack. Written from the binary only.
