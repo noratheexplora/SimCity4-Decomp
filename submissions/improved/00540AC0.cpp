@@ -1,0 +1,371 @@
+// cSC4PathInfo::CreateTransformedCopy (vtable slot 25): a copy of the path set, turned and mirrored
+// like the network occupant and moved to its position. Path keys: variant (4 bits), type (4), lane (8), from edge (8), to edge (8).
+#include <math.h>
+#include <hash_map>
+#include <vector>
+#pragma intrinsic(sin, cos, sqrt, fabs)
+typedef unsigned char uint8_t;
+typedef unsigned int uint32_t;
+
+struct cS3DVector3
+{
+	float x, y, z;
+	cS3DVector3() {}
+	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
+	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
+	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
+	cS3DVector3 operator+(const cS3DVector3 &other) const { return cS3DVector3(x + other.x, y + other.y, z + other.z); }
+	cS3DVector3 &operator+=(const cS3DVector3 &other) { x += other.x; y += other.y; z += other.z; return *this; }
+	cS3DVector3 operator-(const cS3DVector3 &other) const { return cS3DVector3(x - other.x, y - other.y, z - other.z); }
+	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+};
+
+struct cS3DMatrix3
+{
+	cS3DVector3 rows[3];
+	// codegen-only: __forceinline, the original expands it; as a plain inline member cl leaves the call (tested in an earlier version)
+	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
+	{
+		float cosX = (float)cos(angleX);
+		float sinX = (float)sin(angleX);
+		float cosY = (float)cos(angleY);
+		float sinY = (float)sin(angleY);
+		float cosZ = (float)cos(angleZ);
+		float sinZ = (float)sin(angleZ);
+		float sinYcosX = sinY * cosX;
+		float sinYsinX = sinY * sinX;
+		rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
+		rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
+		rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
+	}
+	void MirrorX()
+	{
+		rows[0].x = -rows[0].x;
+		rows[1].x = -rows[1].x;
+		rows[2].x = -rows[2].x;
+	}
+	cS3DVector3 Transform(const cS3DVector3 &v) const
+	{
+		return cS3DVector3(
+			v.z * rows[2].x + v.y * rows[1].x + v.x * rows[0].x,
+			v.z * rows[2].y + v.y * rows[1].y + v.x * rows[0].y,
+			v.z * rows[2].z + v.y * rows[1].z + v.x * rows[0].z);
+	}
+};
+
+extern float DAT_00b228c4;   // (initial value of a point's coordinates)
+
+class cISC4Occupant
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void GetPosition(cS3DVector3 *position);   // +0x20
+};
+
+class cISC4NetworkOccupant
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual uint32_t GetPieceId();   // +0x5C
+	virtual uint8_t GetRotation();   // +0x60
+	virtual bool IsMirrored();   // +0x64
+	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
+	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
+	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
+	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
+	virtual void vfn_0xB8(); virtual void vfn_0xBC();
+	virtual cISC4Occupant *AsOccupant();   // +0xC0
+	virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
+	virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
+	virtual float GetAltitude(float x, float z);   // +0xE0
+	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
+	virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC(); virtual void vfn_0x100();
+	virtual void AdjustPathPoint(cS3DVector3 *point);   // +0x104
+};
+
+class cIGZDriveSideSource
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
+	virtual void vfn_0x60();
+	virtual uint8_t GetDriveSide();   // +0x64
+};
+
+class cIGZServiceHost
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
+	virtual void vfn_0x90(); virtual void vfn_0x94();
+	virtual cIGZDriveSideSource *GetSource(uint32_t index);   // +0x98
+};
+cIGZServiceHost *FUN_00913d7a();
+
+// (fixed-size blocks for path sets, at 0x00B09FEC)
+struct cPathInfoPool
+{
+	struct Block { Block *next; };
+	struct State
+	{
+		int unknown00, unknown04;
+		Block *freeBlocks;   // +0x08
+		int usedCount;       // +0x0C
+	};
+	int unknown00;
+	State *state;
+	Block *AddBlocks();   // 0x0090CF9A
+};
+extern cPathInfoPool DAT_00b09fec;
+
+struct cPathEntry
+{
+	std::vector<cS3DVector3> points;
+	float length;
+	uint8_t flags;   // (bit 0: the drive side was exchanged)
+};
+typedef std::hash_map<unsigned long, cPathEntry> cPathMap;
+
+inline uint8_t RotateEdge(uint8_t edge, int rotation) { return edge == 0xFF ? 0xFF : (edge + rotation) % 4; }
+inline void MirrorEdge(uint8_t &edge)
+{
+	if (edge == 0xFF)
+		edge = 0xFF;
+	else if (edge == 0)
+		edge = 2;
+	else if (edge == 2)
+		edge = 0;
+}
+inline unsigned long MakePathKey(unsigned long type, uint8_t lane, uint8_t from, uint8_t to)
+{
+	return ((type << 8 | lane) << 8 | from) << 8 | to;
+}
+
+class cISC4PathInfo
+{
+public:
+	virtual void vfn_0x00();
+	virtual uint32_t AddRef();   // +0x04
+	virtual void vfn_0x08(); virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual bool UsesElevation();   // +0x40
+	virtual void SetUsesElevation(bool use);   // +0x44
+	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
+	virtual cISC4PathInfo *CreateTransformedCopy(cISC4NetworkOccupant *occupant);   // +0x64
+};
+
+class cSC4PathInfo : public cISC4PathInfo
+{
+public:
+	cSC4PathInfo();   // 0x005407D0
+	virtual cISC4PathInfo *CreateTransformedCopy(cISC4NetworkOccupant *occupant);
+	int GetHighestLane(unsigned long type, uint8_t from, uint8_t to);   // 0x0053EB30
+	cPathEntry *AddPath(unsigned long key);                                 // 0x00540960
+	void AddPathPoint(const cS3DVector3 &point, unsigned long key);         // 0x00540A00
+
+	void *operator new(size_t)
+	{
+		cPathInfoPool::Block *block = DAT_00b09fec.state->freeBlocks;
+		if (block == 0)
+			block = DAT_00b09fec.AddBlocks();
+		DAT_00b09fec.state->freeBlocks = block->next;
+		DAT_00b09fec.state->usedCount++;
+		return block;
+	}
+	void operator delete(void *block);
+
+protected:
+	uint8_t resource[0x18];   // +0x04 (the persistent resource base)
+	cPathMap paths;           // +0x1C
+	uint8_t unknown30[9];
+};
+
+#pragma code_seg(".text$00540AC0")
+cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupant)
+{
+	cSC4PathInfo *copy = new cSC4PathInfo;
+	occupant->GetPieceId();
+	cS3DVector3 point(DAT_00b228c4, DAT_00b228c4, DAT_00b228c4);
+	bool mirrored = occupant->IsMirrored();
+	uint8_t rotation = occupant->GetRotation();
+
+	cS3DMatrix3 matrix;
+	matrix.SetRotation(0.0f, rotation * 1.5707964f, 0.0f);
+	if (mirrored)
+		matrix.MirrorX();
+
+	cS3DVector3 occupantPosition;
+	occupant->AsOccupant()->GetPosition(&occupantPosition);
+	cS3DVector3 offset = occupantPosition;
+
+	bool driveOnRight = true;
+	cIGZDriveSideSource *source = FUN_00913d7a()->GetSource(0);
+	if (source)
+		driveOnRight = source->GetDriveSide() == 1;
+
+	cPathMap::iterator it;
+	for (it = paths.begin(); it != paths.end(); ++it)
+	{
+		unsigned long key = (*it).first;
+		const cPathEntry &source = (*it).second;
+		unsigned long type = (key >> 24) & 0xF;
+		uint8_t lane = (uint8_t)(key >> 16);
+		unsigned long variant = key >> 28;
+		uint8_t from = (uint8_t)(key >> 8);
+		uint8_t to = (uint8_t)key;
+		bool reversed = false;
+		int highestLane = GetHighestLane(type, from, to);
+
+		if (rotation)
+		{
+			from = RotateEdge(from, rotation);
+			to = RotateEdge(to, rotation);
+		}
+
+		if (variant == 0)
+		{
+			if (mirrored)
+			{
+				std::swap(to, from);
+				reversed = true;
+				MirrorEdge(to);
+				MirrorEdge(from);
+				lane = highestLane - lane;
+			}
+			if ((type == 1 || type == 5) && !driveOnRight)
+			{
+				std::swap(from, to);
+				reversed = !reversed;
+			}
+
+			cPathEntry *path = copy->AddPath(MakePathKey(type, lane, from, to));
+			if (path)
+			{
+				path->length = 0.0f;
+				path->flags = source.flags;
+				cS3DVector3 previous(DAT_00b228c4, DAT_00b228c4, DAT_00b228c4);
+				int pointCount = source.points.size();
+				path->points.reserve(pointCount);
+				if (reversed)
+				{
+					for (std::vector<cS3DVector3>::const_reverse_iterator p = source.points.rbegin(); p != source.points.rend(); ++p)
+					{
+						point = *p;
+						occupant->AdjustPathPoint(&point);
+						point = matrix.Transform(point);
+						point += offset;
+						if (!UsesElevation())
+							point.y = occupant->GetAltitude(point.x, point.z);
+						path->points.push_back(point);
+						if (p != source.points.rbegin())
+							path->length += (point - previous).Length();
+						previous = point;
+					}
+				}
+				else
+				{
+					for (std::vector<cS3DVector3>::const_iterator p = source.points.begin(); p != source.points.end(); ++p)
+					{
+						point = *p;
+						occupant->AdjustPathPoint(&point);
+						point = matrix.Transform(point);
+						point += offset;
+						if (!UsesElevation())
+							point.y = occupant->GetAltitude(point.x, point.z);
+						path->points.push_back(point);
+						if (p != source.points.begin())
+							path->length += (point - previous).Length();
+						previous = point;
+					}
+				}
+
+				// (a straight path gets a middle point when the ground bulges between its ends)
+				if (!UsesElevation() && pointCount == 2)
+				{
+					cS3DVector3 first = path->points.front();
+					cS3DVector3 last = path->points.back();
+					cS3DVector3 middle = first + (last - first) * 0.5f;
+					float altitude = occupant->GetAltitude(middle.x, middle.z);
+					if (fabs(altitude - middle.y) > 0.2f)
+					{
+						middle.y = altitude;
+						path->points.insert(path->points.begin() + 1, middle);
+						path->length = (middle - first).Length() + (last - middle).Length();
+					}
+				}
+			}
+		}
+		else if (variant == 1)
+		{
+			cS3DVector3 stop = source.points.front();
+			if (mirrored && lane != 0xFF)
+				lane = highestLane - lane;
+			unsigned long stopKey = MakePathKey(type | 0x10, lane, from, to);   // (built before the calls)
+			occupant->AdjustPathPoint(&stop);
+			stop = matrix.Transform(stop);
+			stop += offset;
+			if (!UsesElevation())
+				stop.y = occupant->GetAltitude(stop.x, stop.z);
+			copy->AddPathPoint(stop, stopKey);
+		}
+	}
+
+	if (mirrored)
+	{
+		// (move the exchange flag to the paths of the opposite direction)
+		std::vector<unsigned long> flaggedKeys;
+		cPathMap::iterator it;
+		for (it = copy->paths.begin(); it != copy->paths.end(); ++it)
+		{
+			unsigned long key = (*it).first;
+			if ((*it).second.flags & 1)
+			{
+				(*it).second.flags &= ~1;
+				flaggedKeys.push_back(key);
+			}
+		}
+		for (uint32_t i = 0, count = flaggedKeys.size(); i < count; ++i)
+		{
+			unsigned long key = flaggedKeys[i];
+			uint8_t from = (uint8_t)(key >> 8);
+			uint8_t to = (uint8_t)key;
+			cPathMap::iterator it;
+			for (it = copy->paths.begin(); it != copy->paths.end(); ++it)
+			{
+				unsigned long other = (*it).first;
+				if ((other & 0xF0000000) == 0 && (uint8_t)(other >> 8) == to && (uint8_t)other == from)
+					(*it).second.flags |= 1;
+			}
+		}
+	}
+
+	copy->SetUsesElevation(UsesElevation());
+	copy->AddRef();
+	return copy;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 00540AC0
