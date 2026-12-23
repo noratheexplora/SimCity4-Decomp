@@ -4375,6 +4375,7 @@ $L532
 ??0sRangeEntry@@QAE@ABVcRZString@@ABUsRange@@@Z
 ??0sRef158@@QAE@PAUiUnk158@@@Z
 ??0sRefI191@@QAE@ABU0@@Z
+??0sSrvHold@@QAE@XZ
 ??0sStage@nSGLDX7@@QAE@XZ
 ??0sStr30@@QAE@ABU0@@Z
 ??0sStr78@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
@@ -5838,6 +5839,7 @@ $L532
 ??1sLuaScript_008B32B0@@QAE@XZ
 ??1sObjDX@@QAE@XZ
 ??1sRecM8@@QAE@XZ
+??1sSrvHold@@QAE@XZ
 ??1sStrD@@QAE@XZ
 ??1sStrDtorF90@@QAE@XZ
 ??1sSvcRef_008FC0F6@@QAE@XZ
@@ -24356,10 +24358,12 @@ $L532
 ?DrawCheckeredFrame_00664C90_00666900@@YAXPAXPBUcRZRect@@I@Z
 ?DrawChildren@cHtmlContainer@@QAEXPAUcHtmlCtx@@@Z
 ?DrawChildren@cHtmlLayout@@QAEXPAVcHtmlCtx@@@Z
+?DrawCircleRing_0099EF11@@YA_NPAVcISurface_0099EF11@@HHHHII@Z
 ?DrawCityMask_005DCAD0@@YAXXZ
 ?DrawDebug_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@H@Z
 ?DrawElements@cGDriver@nSGLDX7@@UAEXIHIPBX@Z
 ?DrawEllipse_009B6AE5@@YAXPAVcIGZBuffer@@HHHHII@Z
+?DrawFilledEllipse_0099EF11@@YAXPAVcISurface_0099EF11@@HHHHH@Z
 ?DrawFilledEllipse_009B6AE5@@YA_NPAVcIGZBuffer@@HHHHI@Z
 ?DrawFrame@cGZWinItems@@UAEXHHHH@Z
 ?DrawGrid_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@H@Z
@@ -40345,6 +40349,7 @@ $L532
 ?RZGetFramework@@YAPAUcIGZFramework2_0042EC30@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework60_00602290@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework@@XZ
+?RZGetFramework@@YAPAUcIGZFrameworkLike@@XZ
 ?RZGetFramework@@YAPAUcIGZFrameworkX_008B1BF0@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework_0049FCD0_0049FCD0@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework_0081EB30_0081EB30@@XZ
@@ -62055,6 +62060,8 @@ _DelArr48
 _DelArr705_00711810_00711810
 _DelMem_89a8a7_008A1A4A
 _Del_89b2b6_008A1A4A
+_DirectSoundCreate@12
+_DirectSoundEnumerateA@8
 _Direct_Move
 _Done_8a214f
 _Done_8a2c7d

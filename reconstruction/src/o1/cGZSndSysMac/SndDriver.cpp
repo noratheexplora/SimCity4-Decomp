@@ -620,5 +620,132 @@ V0 *V0::DeletingDtor(uint32_t flags)
 	return this;
 }
 
+
+// ---- V4::Init (0x008754C7): open DirectSound on the selected device ----
+struct cIGZFrameworkLike;
+cIGZFrameworkLike *RZGetFramework();   // 0x008793EC
+extern "C" long __stdcall DirectSoundEnumerateA(int (__stdcall *cb)(sBlk16 *, const char *, const char *, void *), void *ctx);   // 0x00A05388
+extern "C" long __stdcall DirectSoundCreate(void *guid, void **ds, void *outer);   // 0x00A05382
+IFACE(Slot16B, 16, bool, ());
+IFACE(Slot3Bool, 3, bool, ());
+IFACE(Slot15Bool, 15, void, (bool));
+IFACE(Slot35L, 35, void, (long));
+IFACE(Slot42V, 42, void, ());
+CIFACE(IDSCoop, 6, long, (uint32_t, uint32_t));
+CIFACE(IDSPlay, 12, long, (uint32_t, uint32_t, uint32_t));
+struct cIGZDSBufOwner
+{
+	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual IDSPlay *GetBuffer() = 0;
+	virtual bool Attach(void *driver) = 0;
+};
+struct sSrvHold
+{
+	Slot35 *p;
+	sSrvHold();    // 0x004302E0
+	~sSrvHold();   // 0x00430310
+};
+
+#pragma code_seg(".text$008754C7")
+bool V4::Init()
+{
+	bool ok = true;
+	cIGZDSBufOwner *owner = 0;
+	cSndLockHolder lock(*FLD(cRZCriticalSection *, 0x14));
+	SlotQI *fw = (SlotQI *)RZGetFramework();
+	Slot5Ret *svc = 0;
+	uint32_t wnd;
+	fw->m(0x23EA70A1, (void **)&svc);
+	if (svc)
+	{
+		wnd = (uint32_t)svc->m();
+		((cIGZUnknownLike *)svc)->Release();
+		svc = 0;
+	}
+	V0 *prim = (V0 *)((char *)this - 4);
+	if (!((Slot16B *)prim)->m())
+		return true;
+	if (((Slot3Bool *)prim)->m())
+		return true;
+	FLD(uint32_t, 0x70) = 0;
+	FLD(uint32_t, 0x74) = 0;
+	FLD(uint32_t, 0x78) = 0;
+	if (DirectSoundEnumerateA(DSEnumCb, prim) == 0)
+	{
+		FLD(cServiceFDED7F31 *, 0x20) = new cServiceFDED7F31;
+		FLD(cServiceFDED7F31 *, 0x20)->AddRef();
+		sWaveFmt *fmt = (sWaveFmt *)((Slot9C *)FLD(void *, 0x20))->m();
+		if (fmt)
+		{
+			fmt->tag = 1;
+			fmt->channels = (uint16_t)FLD(uint32_t, 0x2C);
+			fmt->rate = FLD(uint32_t, 0x28);
+			fmt->avgBytes = (FLD(uint32_t, 0x24) >> 3) * FLD(uint32_t, 0x28) * FLD(uint32_t, 0x2C);
+			fmt->align = (uint16_t)(FLD(uint32_t, 0x24) >> 2);
+			fmt->bits = (uint16_t)FLD(uint32_t, 0x24);
+			fmt->cb = 0;
+			if (DirectSoundCreate(0, &FLD(void *, 0x18), 0) != 0)
+				FLD(void *, 0x18) = 0;
+			else
+			{
+				if (((IDSCaps *)FLD(void *, 0x18))->m(FLD(void *, 0x1C)) == 0)
+				{
+					long hr;
+					FLD(uint32_t, 0x64) = *(uint32_t *)(FLD(char *, 0x1C) + 0x14);
+					FLD(uint32_t, 0x68) = *(uint32_t *)(FLD(char *, 0x1C) + 0x1C);
+					FLD(uint32_t, 0x6C) = *(uint32_t *)(FLD(char *, 0x1C) + 0x44);
+					FLD(uint32_t, 0x70) = 0;
+					FLD(uint32_t, 0x74) = 0;
+					FLD(uint32_t, 0x78) = 0;
+					if ((hr = ((IDSCoop *)FLD(void *, 0x18))->m(wnd, 3)) != 0)
+					{
+						((Slot35L *)prim)->m(hr);
+						if ((hr = ((IDSCoop *)FLD(void *, 0x18))->m(wnd, 2)) != 0)
+						{
+							((Slot35L *)prim)->m(hr);
+							if ((hr = ((IDSCoop *)FLD(void *, 0x18))->m(wnd, 1)) != 0)
+							{
+								((Slot35L *)prim)->m(hr);
+								goto fail;
+							}
+						}
+					}
+					if (FLD(cServiceFDED7F31 *, 0x20)->QueryInterface(0x49D28669, (void **)&owner) && owner && owner->Attach(prim))
+					{
+						if (owner->GetBuffer()->m(0, 0, 1) == 0 && owner)
+						{
+							sSrvHold h;
+							if (h.p)
+								h.p->m((V0 *)((char *)this - 4) ? (char *)this + 4 : 0);
+							goto done;
+						}
+					}
+				}
+			}
+		}
+	}
+fail:
+	if (FLD(void *, 0x20))
+		((Slot42V *)FLD(void *, 0x20))->m();
+	if (FLD(IComBase *, 0x18))
+	{
+		FLD(IComBase *, 0x18)->Release();
+		FLD(IComBase *, 0x18) = 0;
+	}
+	ok = false;
+done:
+	if (owner)
+	{
+		owner->Release();
+		owner = 0;
+	}
+	((Slot15Bool *)prim)->m(ok);
+	return ok;
+}
 #pragma code_seg()
 
+// submitted: ploppable-llama; model claude-opus-5-5
+// merge-into: src/o1/cGZSndSysMac/SndDriver.cpp
+// merge-vas: 008754C7

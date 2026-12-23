@@ -14,7 +14,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 2,814.6 KB of 4,328.3 KB | **65.03%** | 17,900 of 19,561 |
 | Game code near or better | 3,651.3 KB | 84.36% | 18,968 |
-| Whole executable integrated | 4,284.4 KB of 6,449.9 KB | 66.43% | 32,632 of 35,646 |
+| Whole executable integrated | 4,288.3 KB of 6,449.9 KB | 66.49% | 32,635 of 35,646 |
 
 "Integrated" counts functions merged into the source tree plus 33.2 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -25,7 +25,7 @@ toolchain, and the progress data that the numbers below come from.
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 65.03% | 84.36% | 12.4 | 836.7 | 567.1 | 104.2 | 5.7 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 72.54% | 85.10% | 18.4 | 187.9 | 141.7 | 78.3 | 0.2 | 2.6 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 72.80% | 86.09% | 18.4 | 198.6 | 161.4 | 43.9 | 0.2 | 2.6 |
 | Libraries and runtime (elsewhere) | 3,739 | 626.2 | 61.48% | 64.20% | 2.5 | 17.0 | 6.6 | 197.6 | 20.1 | 0.0 |
 
 ### Map of the binary
@@ -66,7 +66,7 @@ Cells are functions / KB.
 
 ### Top classes by remaining bytes
 
-Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 50.53% of all function bytes, so this is a partial view.
+Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 50.56% of all function bytes, so this is a partial view.
 
 | Class | Functions | KB | Integrated | Remaining KB | Near KB | Draft KB | Rough or not started KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cHTMLDocument` | 71 | 25.7 | 52.76% | 12.2 | 11.8 | 0.3 | 0.0 |
 | `(anonymous_namespace)` | 55 | 21.4 | 43.59% | 12.1 | 9.7 | 2.3 | 0.0 |
 | `cSC4ConstructionOccupant` | 32 | 22.0 | 46.47% | 11.8 | 6.8 | 2.4 | 2.6 |
-| `cGZWinGrid` | 76 | 24.0 | 51.61% | 11.6 | 6.7 | 2.1 | 2.7 |
+| `cGZWinGrid` | 76 | 24.0 | 51.61% | 11.6 | 6.7 | 4.9 | 0.0 |
 | `cSC4Airplane` | 30 | 20.1 | 42.72% | 11.5 | 11.5 | 0.0 | 0.0 |
 | `cSC4CitySituationManager` | 100 | 31.2 | 64.01% | 11.2 | 10.4 | 0.8 | 0.0 |
 | `cSC4DispatchVehicleView` | 22 | 13.6 | 17.64% | 11.2 | 2.0 | 7.1 | 2.1 |

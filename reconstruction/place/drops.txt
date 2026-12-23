@@ -5239,6 +5239,7 @@ $L532
 ??0sRef158@@QAE@PAUiUnk158@@@Z
 ??0sRefI191@@QAE@ABU0@@Z
 ??0sRefPair191@@QAE@ABU0@@Z
+??0sSrvHold@@QAE@XZ
 ??0sStage@nSGLDX7@@QAE@XZ
 ??0sStr30@@QAE@ABU0@@Z
 ??0sStr78@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
@@ -7099,6 +7100,7 @@ $L532
 ??1sLuaScript_008B32B0@@QAE@XZ
 ??1sObjDX@@QAE@XZ
 ??1sRecM8@@QAE@XZ
+??1sSrvHold@@QAE@XZ
 ??1sStrD@@QAE@XZ
 ??1sStrDtorF90@@QAE@XZ
 ??1sSvcRef_008FC0F6@@QAE@XZ
@@ -21914,6 +21916,7 @@ $L532
 ?CreateDXContextEx@nSGLDX7@@YAJH_N0PAUHWND__@@HHHHPAPAVIUnkT@1@@Z
 ?CreateDXContextEx@nSGLDX7@@YAJH_N0PAUHWND__@@HHHHPAPAVcDXContext@1@@Z
 ?CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z
+?CreateDefaultIcon@cGZWinFileBrowser_0099EF11@@QAE_NIPAVcISurface_0099EF11@@PBUcRZRect@@@Z
 ?CreateDefaultImage@cGZWinFileBrowser@@QAE_NIPAPAVcIGZUnknown@@@Z
 ?CreateDefaultImage@cGZWinFileBrowser_009A1163@@QAE_NIPAPAVcIGZUnknown@@@Z
 ?CreateDefaultRegion_00498750@@YAPAVcISC4Region_00498750@@XZ
@@ -28513,6 +28516,7 @@ $L532
 ?DrawCheckeredFrame_00664C90_00666900@@YAXPAXPBUcRZRect@@I@Z
 ?DrawChildren@cHtmlContainer@@QAEXPAUcHtmlCtx@@@Z
 ?DrawChildren@cHtmlLayout@@QAEXPAVcHtmlCtx@@@Z
+?DrawCircleRing_0099EF11@@YA_NPAVcISurface_0099EF11@@HHHHII@Z
 ?DrawCityMask_005DCAD0@@YAXXZ
 ?DrawDebug_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@H@Z
 ?DrawEdge2@cSC4LavaView_0075D330@@QAEXHHHPAVSC4DrawContext_0075D330@@@Z
@@ -28526,6 +28530,7 @@ $L532
 ?DrawEntries@cBlitX@@QAE_NHPAVcSurfX@@PAUsEntry@@HHHH@Z
 ?DrawFan@Fan_82F810_0082F810@@QAEXPBUPt_82F810_0082F810@@H@Z
 ?DrawFilledEllipse@@YAXPAVcISurface@@HHHHH@Z
+?DrawFilledEllipse_0099EF11@@YAXPAVcISurface_0099EF11@@HHHHH@Z
 ?DrawFilledEllipse_009B6AE5@@YA_NPAVcIGZBuffer@@HHHHI@Z
 ?DrawFilledTriangle@@YAXPAVcISurface@@MMMMMMH@Z
 ?DrawFrame@cGZWinItems@@UAEXHHHH@Z
@@ -49036,6 +49041,7 @@ $L532
 ?Init@V462F_00462F00@@QAEPAXHABUTag462F_00462F00@@@Z
 ?Init@V462_00462620@@QAEPAXHABUTag462_00462620@@@Z
 ?Init@V46_00463740@@QAEPAXHABUTag46_00463740@@@Z
+?Init@V4@@QAE_NXZ
 ?Init@V593_0066C5F0@@QAEDXZ
 ?Init@VIC9450_00439450@@QAE_NXZ
 ?Init@VIC_4d7@@QAEXXZ
@@ -56346,6 +56352,7 @@ $L532
 ?RZGetFramework@@YAPAUcIGZFramework2_0042EC30@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework60_00602290@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework@@XZ
+?RZGetFramework@@YAPAUcIGZFrameworkLike@@XZ
 ?RZGetFramework@@YAPAUcIGZFrameworkX_008B1BF0@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework_0049FCD0_0049FCD0@@XZ
 ?RZGetFramework@@YAPAUcIGZFramework_0081EB30_0081EB30@@XZ
@@ -83543,6 +83550,8 @@ _DelArr48
 _DelArr705_00711810_00711810
 _DelMem_89a8a7_008A1A4A
 _Del_89b2b6_008A1A4A
+_DirectSoundCreate@12
+_DirectSoundEnumerateA@8
 _Direct_Move
 _DllMain@12
 _Done_8a214f

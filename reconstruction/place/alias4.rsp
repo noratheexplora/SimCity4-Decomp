@@ -539,6 +539,7 @@
 "/alternatename:??0sRangeEntry@@QAE@ABVcRZString@@ABUsRange@@@Z=??0sPairA@@QAE@ABUsStrV@@ABUsRange@@@Z"
 "/alternatename:??0sRef158@@QAE@PAUiUnk158@@@Z=??0?$cRZAutoRefCount@VcIGZPersistResourceKeyFilter@@@@QAE@PAVcIGZPersistResourceKeyFilter@@@Z"
 "/alternatename:??0sRefI191@@QAE@ABU0@@Z=?C@G64_004E4BB0@@QAEPAU1@PAPAUG64_004E4BB0_I_004E4BB0@@@Z"
+"/alternatename:??0sSrvHold@@QAE@XZ=?d26H_00449560_004302E0@@YIPAUd26G_004302E0_00411840@@PAU1@@Z"
 "/alternatename:??0sStr30@@QAE@ABU0@@Z=?ctor@H8@@QAEPAU1@PAURng@@@Z"
 "/alternatename:??0sStr78@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z=??0G1329S_00408B90_00408B90@@QAE@ABUG1329SS_00408B90_00408B90@@@Z"
 "/alternatename:??0sStr78@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
@@ -975,5 +976,3 @@
 "/alternatename:??1Dir_00497CF0_00497CF0@@QAE@XZ=??1cRZDirectory@@QAE@XZ"
 "/alternatename:??1DmBase@@QAE@XZ=?Dtor_005781E0@G334_005781E0@@QAEXXZ"
 "/alternatename:??1DmVar@@QAE@XZ=??1cRZVariant@@UAE@XZ"
-"/alternatename:??1Dns_00815D30@@QAE@XZ=?Dtor@G1262D_0081DD70@@QAEXXZ"
-"/alternatename:??1E27D0@@QAE@XZ=?M@G114Y_00801160@@QAEXXZ"

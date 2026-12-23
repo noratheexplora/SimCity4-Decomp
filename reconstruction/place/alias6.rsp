@@ -1,3 +1,6 @@
+"/alternatename:??4cLBItem@@QAEAAU0@ABU0@@Z=??4cBStr@@QAEAAU0@PAUcRZString@@@Z"
+"/alternatename:??4cLocation@@QAEAAU0@ABU0@@Z=??4X25F80@@QAEAAU0@ABU0@@Z"
+"/alternatename:??4cMsgStr@@QAEAAV0@ABUcTETmpStr@@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
 "/alternatename:??4cMsgStr@@QAEAAV0@ABV0@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
 "/alternatename:??4cRZCellMap_006BB570@@QAEAAV0@ABV0@@Z=??4cRZCellMapBool_006BA840@@QAEAAU0@ABU0@@Z"
 "/alternatename:??4cRZString@@QAEAAV0@ABUsStrP@@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
@@ -764,6 +767,3 @@
 "/alternatename:?AddAnonDescription@cParser_005A30B0@@QAEIPAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PAUcDesc_005A30B0@@H@Z=?Add@Parser_5a2@@QAEXHPAUP2_5a2@@_N@Z"
 "/alternatename:?AddAnonDescription@cSC4EffectsParser_005A2CF0@@QAEFPAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PAUcSC4BrushDescription_005A2CF0@@H@Z=?Add@Parser_5a2@@QAEXHPAUP2_5a2@@_N@Z"
 "/alternatename:?AddApplicationServicesHere@cGZApp@@UAEXXZ=?Slot4@cHtmlItem@@UAEXXZ"
-"/alternatename:?AddAutomata@View879@@QAEXHPAUMap879@@@Z=?AddAutomataToItemList@cSC4View3DWin_007EC980@@QAEXPAVcISC4AutomataCollection_007EC980@@AAV?$multimap@IPAVcSC4ListItem_007EC980@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVcSC4ListItem_007EC980@@@_STL@@@3@@_STL@@@Z"
-"/alternatename:?AddBackgroundFillControl_00688000@T20View_00688000@@QAEXXZ=?Run@G225_00687960@@QAEXXZ"
-"/alternatename:?AddBackgroundFill_00689E50@cSC16ColumnGridEntryView_00689E50@@QAEXXZ=?Run@G225_00687960@@QAEXXZ"
