@@ -13,10 +13,10 @@ toolchain, and the progress data that the numbers below come from.
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 2,802.5 KB of 4,328.3 KB | **64.75%** | 17,882 of 19,561 |
-| Game code near or better | 3,643.8 KB | 84.19% | 18,957 |
-| Whole executable integrated | 4,261.8 KB of 6,449.9 KB | 66.08% | 32,524 of 35,646 |
+| Game code near or better | 3,646.3 KB | 84.25% | 18,962 |
+| Whole executable integrated | 4,263.4 KB of 6,449.9 KB | 66.10% | 32,606 of 35,646 |
 
-"Integrated" counts functions merged into the source tree plus 29.1 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 29.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ### By region and status
 
@@ -24,9 +24,9 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 64.75% | 84.19% | 13.4 | 841.3 | 574.6 | 104.2 | 5.7 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 71.94% | 84.15% | 13.2 | 182.5 | 108.3 | 126.0 | 0.2 | 2.6 |
-| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 61.23% | 64.05% | 2.5 | 17.6 | 6.6 | 198.5 | 20.1 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 64.75% | 84.25% | 13.4 | 843.8 | 572.0 | 104.2 | 5.7 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 71.94% | 84.15% | 13.2 | 182.5 | 121.9 | 112.4 | 0.2 | 2.6 |
+| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 61.48% | 64.20% | 3.1 | 17.0 | 6.6 | 197.6 | 20.1 | 0.0 |
 
 ### Map of the binary
 
@@ -47,8 +47,8 @@ Game code that is not integrated yet, by status (1,539.2 KB in all):
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 71 | 1 | 13.4 | 0.87% |
-| Near | a few bytes off; usually the cheapest wins | 1,075 | 266 | 841.3 | 54.66% |
-| Draft | compiles, larger differences | 500 | 184 | 574.6 | 37.33% |
+| Near | a few bytes off; usually the cheapest wins | 1,080 | 266 | 843.8 | 54.82% |
+| Draft | compiles, larger differences | 495 | 184 | 572.0 | 37.17% |
 | Rough | first pass, structure only | 97 | 39 | 104.2 | 6.77% |
 | Not started | no attempt yet | 7 | 2 | 5.7 | 0.37% |
 
@@ -60,7 +60,7 @@ Cells are functions / KB.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | < 64 B | 7,457 | 188.1 | 99.47% | 7,396 / 186.8 | 30 / 0.3 | 10 / 0.3 | 3 / 0.1 | 13 / 0.4 | 5 / 0.2 |
 | 64-255 B | 7,626 | 1,015.6 | 94.49% | 7,259 / 956.8 | 22 / 2.8 | 257 / 42.4 | 72 / 11.5 | 16 / 2.1 |  |
-| 256-1023 B | 3,721 | 1,666.0 | 74.07% | 2,891 / 1,225.6 | 18 / 8.4 | 542 / 283.2 | 241 / 133.5 | 29 / 15.3 |  |
+| 256-1023 B | 3,721 | 1,666.0 | 74.07% | 2,891 / 1,225.6 | 18 / 8.4 | 547 / 285.7 | 236 / 130.9 | 29 / 15.3 |  |
 | 1-4 KB | 714 | 1,218.1 | 33.56% | 262 / 406.8 | 1 / 1.9 | 250 / 427.7 | 162 / 298.8 | 38 / 81.6 | 1 / 1.3 |
 | > 4 KB | 43 | 240.6 | 5.43% | 3 / 13.1 |  | 16 / 87.8 | 22 / 130.7 | 1 / 4.8 | 1 / 4.2 |
 
@@ -96,7 +96,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4PlumbingSimulator` | 34 | 18.2 | 39.82% | 10.9 | 3.3 | 7.6 | 0.0 |
 | `cSC4ModelMaker` | 48 | 25.5 | 57.15% | 10.9 | 7.7 | 3.2 | 0.0 |
 
-<sub>Last updated 2026-12-22 (newest date in the progress data).</sub>
+<sub>Last updated 2026-12-23 (newest date in the progress data).</sub>
 
 ## Building
 

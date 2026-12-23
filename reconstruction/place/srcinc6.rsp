@@ -1,3 +1,4 @@
+/INCLUDE:?erase@?$hashtable@U?$pair@$$CBVcRZString@@V1@@_STL@@VcRZString@@UHasherH@@U?$_Select1st@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@UEqH@@V?$allocator@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBVcRZString@@V1@@_STL@@U?$_Const_traits@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@VcRZString@@UHasherH@@U?$_Select1st@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@UEqH@@V?$allocator@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@@2@@Z
 /INCLUDE:?erase@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CB_KUsMapped@@@_STL@@U?$_Const_traits@U?$pair@$$CB_KUsMapped@@@_STL@@@2@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@2@@Z
 /INCLUDE:?erase@?$hashtable@UK526@@U1@UH526@@U?$_Identity@UK526@@@_STL@@UE526@@V?$allocator@UK526@@@4@@_STL@@QAEIABUK526@@@Z
 /INCLUDE:?erase@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@0@Z
@@ -1040,13 +1041,3 @@
 /INCLUDE:?m005F7E50@?$gthkD4@$0A@@@W3AEXXZ
 /INCLUDE:?m005F8400@?$gthkD4@$0A@@@W3AEXXZ
 /INCLUDE:?m005F8510@?$gthkD14@$0A@@@WBE@AEXXZ
-/INCLUDE:?m005F94F0@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m005FCFF0@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m005FD000@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m005FD030@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m005FD060@?$gthkD20@$0A@@@WCA@AEXXZ
-/INCLUDE:?m005FD060@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m005FD060@?$gthkD8@$0A@@@W7AEXXZ
-/INCLUDE:?m005FD070@?$gthkD20@$0A@@@WCA@AEXXZ
-/INCLUDE:?m005FD070@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m005FD070@?$gthkD8@$0A@@@W7AEXXZ
