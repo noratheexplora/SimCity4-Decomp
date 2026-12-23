@@ -1,0 +1,259 @@
+// flags: o1
+// cGZWinTextEdit::GZPaint: background, the visible lines with the selection, the caret and the outline.
+#include <stddef.h>
+#include <time.h>
+#include <stdlib.h>
+#include <list>
+#include <map>
+#include <string>
+#include <algorithm>
+#include <vector>
+#include <math.h>
+#include "models/GZWinCore.h"
+
+template <int N> struct Slot {};
+template <class B, int N> struct FillTo : FillTo<B, N - 1> { virtual void vfn(Slot<N>) = 0; };
+template <class B> struct FillTo<B, 2> : B {};
+
+// a packed colour
+struct cTEColor
+{
+	operator uint32_t() const { return value; }
+	uint32_t value;
+};
+
+// the text edit interface at 0xD8
+struct cIGZWinTextEdit : public FillTo<cIGZUnknown, 62>
+{
+	virtual uint32_t GetLineLength(uint32_t line) = 0;   // 0xFC
+};
+
+struct cIGZTextFont : public FillTo<cIGZUnknown, 47>
+{
+	virtual uint32_t GetTextWidth(const char *text, uint32_t length) = 0;   // 0xC0
+	virtual void vfn_0xC4() = 0;
+	virtual void vfn_0xC8() = 0;
+	virtual void DrawText(void *buffer, int32_t x, int32_t y, const char *text, uint32_t length, uint32_t foreground,
+	                      uint32_t background, const cRZRect *clip, uint32_t flags) = 0;   // 0xCC
+};
+
+struct cIGZImage : public FillTo<cIGZUnknown, 11>
+{
+	virtual const cRZRect *GetRect() = 0;   // 0x30
+};
+
+struct cIGZWinScrollbar : public FillTo<cIGZUnknown, 2>
+{
+	virtual cIGZWin *AsIGZWin() = 0;   // 0x0C
+};
+
+uint32_t __cdecl RZCountChars(const char *text, uint32_t length, int32_t mode);   // 0x009107D8
+void RZDrawBltEdge(cIGZWinDraw *draw, cIGZUnknown *image, cRZRect *source, cRZRect *target, bool flag);   // 0x008D8800
+void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
+
+class cGZWinTextEdit : public cGZWin, public cIGZWinTextEdit
+{
+public:
+	virtual bool GZPaint();
+
+private:
+	cIGZWin *GetFocusWindow();   // 0x0099BDF3
+	uint32_t GetScrollX();       // 0x009BDDC2
+	void MeasureLine(uint32_t line, uint32_t scrollX, uint32_t *start, uint32_t *end, uint32_t *indent);   // 0x009BDB83
+
+	cRZString text;                                // 0xDC
+	cRZString maskedText;                          // 0xF0
+	uint8_t maskChar;                              // 0x104
+	uint8_t pad_0x105[3];
+	std::vector<uint32_t> lines;                   // 0x108, start of each line
+	uint32_t caretLine, caretColumn, caretIndex;   // 0x114
+	uint32_t selectionStart, selectionEnd;         // 0x120
+	uint32_t editFlags;                            // 0x128
+	int32_t characterMode;                         // 0x12C
+	uint8_t pad_0x130[0x158 - 0x130];
+	cRZPoint gutter;                               // 0x158
+	uint32_t textAreaWidth, textAreaHeight;        // 0x160
+	uint32_t visibleLines, firstLine;              // 0x168
+	uint8_t pad_0x170[0x17C - 0x170];
+	cIGZImage *background;                         // 0x17C
+	bool stretchEdges;                             // 0x180
+	uint8_t pad_0x181[0x1A0 - 0x181];
+	cIGZTextFont *font;                            // 0x1A0
+	uint8_t pad_0x1A4[4];
+	cTEColor colors[6];                            // 0x1A8
+	uint32_t caretColor, highlightColor, outlineColor;   // 0x1C0
+	uint32_t lineHeight;                           // 0x1CC
+	uint8_t pad_0x1D0[4];
+	cRZAutoRefCount<cIGZWinScrollbar> scrollV;     // 0x1D4
+	cRZAutoRefCount<cIGZWinScrollbar> scrollH;     // 0x1D8
+	uint8_t pad_0x1DC[0x228 - 0x1DC];
+	bool caretVisible;                             // 0x228
+};
+
+#pragma code_seg(".text$009BEA28")
+bool cGZWinTextEdit::GZPaint()
+{
+	uint32_t line = firstLine;
+	uint32_t endLine = visibleLines + line;
+	uint32_t lineStart = 0;
+	uint32_t lineEnd = 0;
+	uint32_t extraX = 0;
+	bool focused = GetFocusWindow() == static_cast<cIGZWin *>(this);
+	uint32_t c1 = MakeColorFromPacked(colors[0]);
+	uint32_t c2 = MakeColorFromPacked(colors[1]);
+	uint32_t c3 = MakeColorFromPacked(colors[4]);
+	uint32_t c4 = MakeColorFromPacked(colors[5]);
+	uint32_t selA = selectionStart;
+	uint32_t selB = selectionEnd;
+	cRZString *str = &text;
+	if (editFlags & 0x2000)
+	{
+		uint32_t maskLength = RZCountChars(text.c_str(), text.size(), characterMode);
+		if (maskedText.size() != maskLength)
+			maskedText.resize(maskLength, maskChar);
+		str = &maskedText;
+		selA = RZCountChars(text.c_str(), selectionStart, characterMode);
+		selB = RZCountChars(text.c_str(), selectionEnd, characterMode);
+	}
+	uint32_t scrollX = GetScrollX();
+	if (endLine > lines.size())
+		endLine = lines.size();
+	if (editFlags & 0x20)
+	{
+		if (background)
+		{
+			cRZRect rcSrc = *background->GetRect();
+			if (stretchEdges)
+			{
+				rcSrc.right /= 3;
+				cRZRect rcDst = rect24;
+				rcSrc.bottom /= 3;
+				if (scrollV)
+					rcDst.right -= scrollV->AsIGZWin()->GetW();
+				if (scrollH)
+					rcDst.bottom -= scrollH->AsIGZWin()->GetH();
+				RZDrawBltEdge(member6C, background, &rcSrc, &rcDst, true);
+			}
+			else
+				member6C->Draw39(background, &rcSrc, &rect24, 0, 0);
+		}
+		else
+		{
+			member6C->SetColor(GetFillColorPacked());
+			member6C->FillRect(&rect24);
+		}
+	}
+	if (textAreaWidth != 0)
+	{
+		int32_t y = gutter.y + rect24.top;
+		if (line < endLine)
+		{
+			do
+			{
+				int32_t x0 = gutter.x + rect24.left;
+				uint32_t lineStartRaw = lines[line];
+				if (!scrollH && (editFlags & 2) && !(editFlags & 0x200))
+				{
+					uint32_t lineLength = GetLineLength(line);
+					lineStart = lineStartRaw;
+					lineEnd = lineStart + lineLength;
+				}
+				else
+				{
+					MeasureLine(line, scrollX, &lineStart, &lineEnd, &extraX);
+					x0 += extraX;
+				}
+				uint32_t len = lineEnd - lineStart;
+				if (len != 0)
+				{
+					if (str->c_str()[lineEnd] == '\n')
+						len--;
+					uint32_t selTo = 0;
+					uint32_t selFrom = 0;
+					if (selectionStart != selectionEnd)
+					{
+						int32_t lo = std::min(selA, selB);
+						int32_t hi = std::max(selA, selB);
+						if ((uint32_t)hi > lineStart && (uint32_t)lo < lineStart + len)
+						{
+							selFrom = std::max((int32_t)lineStart, lo);
+							selTo = std::min((int32_t)(len + lineStart), hi);
+						}
+					}
+					cRZRect rc = rect24;
+					if (scrollV)
+						rc.right -= scrollV->AsIGZWin()->GetW();
+					if (scrollH)
+						rc.bottom -= scrollH->AsIGZWin()->GetH();
+					rc.Inset(gutter.x, gutter.y);
+					if ((focused || (editFlags & 0x10000)) && selFrom != selTo && selTo > lineStart && selFrom <= lineEnd)
+					{
+						uint32_t w = font->GetTextWidth(str->c_str() + lineStart, len);
+						if (selFrom > lineStart || selTo < len + lineStart)
+						{
+							font->DrawText(member68, x0, y, str->c_str() + lineStart, len, c1, c2, &rc, 0);
+							uint32_t pre;
+							if (selFrom - lineStart != 0)
+								pre = font->GetTextWidth(str->c_str() + lineStart, selFrom - lineStart);
+							else
+								pre = 0;
+							uint32_t selLen = selTo - selFrom;
+							uint32_t selW = font->GetTextWidth(str->c_str() + selFrom, selLen);
+							cRZRect rcH(x0 + pre, y, selW + pre + x0, lineHeight + y);
+							member6C->SetColor(highlightColor);
+							member6C->FillRect(&rcH);
+							font->DrawText(member68, rcH.left, rcH.top, str->c_str() + selFrom, selLen, c3, c4, &rc, 0);
+						}
+						else
+						{
+							cRZRect rcH(x0, y, w + x0, lineHeight + y);
+							member6C->SetColor(highlightColor);
+							member6C->FillRect(&rcH);
+							font->DrawText(member68, x0, y, str->c_str() + lineStart, len, c3, c4, &rc, 0);
+						}
+					}
+					else
+						font->DrawText(member68, x0, y, str->c_str() + lineStart, len, c1, c2, &rc, 0);
+				}
+				y += lineHeight;
+				line++;
+			} while (line < endLine);
+		}
+		if (caretVisible && focused && caretLine >= firstLine && caretLine < visibleLines + firstLine)
+		{
+			const char *p;
+			if (lines.empty())
+				p = str->c_str();
+			else
+				p = str->c_str() + lines[caretLine];
+			int32_t left = gutter.x + rect24.left;
+			int32_t cx = font->GetTextWidth(p, caretColumn) + (left - scrollX);
+			if (cx >= left)
+			{
+				uint32_t cw = (lineHeight < 0x18) ? 1 : 2;
+				int32_t right = rect24.right;
+				if (cx >= right && (editFlags & 2))
+					cx = right - gutter.x - cw;
+				if (cx < right - gutter.x)
+				{
+					int32_t top = (caretLine - firstLine) * lineHeight + rect24.top + gutter.y;
+					int32_t bottom = lineHeight + top;
+					if (top < rect24.top + 1)
+						top = rect24.top + 1;
+					if (bottom >= rect24.bottom - 1)
+						bottom = rect24.bottom - 1;
+					member6C->SetColor(caretColor);
+					member6C->SetAlpha((float)cw);
+					member6C->DrawLine(cx, top, cx, bottom);
+					member6C->SetAlpha(1.0f);
+				}
+			}
+		}
+	}
+	if ((editFlags & 0x10) && focused)
+		RZDrawRectangleOutline(member6C, &rect24, outlineColor, 1);
+	return true;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 009BEA28
