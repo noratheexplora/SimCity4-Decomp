@@ -1,9 +1,23 @@
 # COMDATs of src/o1/cNode2/GZWinPropDump1.cpp placed at their original addresses (tools/check.py)
 S ??0cNode2@@QAE@XZ .text$00441A50
+S ??_C@_01CLKCMJKC@?5?$AA@ .rdata$00A85B40
+S ??_C@_05CBJPDLOK@align?$AA@ .rdata$00A9F524
 S ??_C@_01JPJNBJEM@I?$AA@ .rdata$00AC7008
+S ??_C@_09BIOKOPHC@imagerect?$AA@ .rdata$00AD5584
+S ??_C@_07DNNNOOFK@gutters?$AA@ .rdata$00AD5654
+S ??_C@_06LIGDCBBN@notify?$AA@ .rdata$00AD565C
+S ??_C@_09MONNBKNO@forecolor?$AA@ .rdata$00AD5664
+S ??_C@_08BCIDMOEP@bkgcolor?$AA@ .rdata$00AD5670
+S ??_C@_04EFPADHIC@font?$AA@ .rdata$00AD567C
 S ?kEditFlags@@3QBUFlagEntry@@B .rdata$00AD6D10
 S ??_C@_0BB@LGBKFJFL@?$CFs?$DN?$CC?$CFu?3?$CFs?3?$CFu?3?3?$CC?5?$AA@ .rdata$00AD6E84
 S ??_C@_0CJ@HPHBCBGA@?$CFs?$DN?$CC?$CFu?3?$CFs?3?$CFu?3?$HL?$CF08x?0?$CF08x?$HN?3?$CI?$CFd?0?$CFd?0@ .rdata$00AD6E98
+S ??_C@_0M@JLAKGPBM@outline3dEx?$AA@ .rdata$00AD6ED8
+S ??_C@_0BC@OMGIIMGM@fillcolorhighlite?$AA@ .rdata$00AD6EE4
+S ??_C@_0O@FPHHCAIH@colorRBinside?$AA@ .rdata$00AD6EF8
+S ??_C@_0O@IBKBIBMI@colorLTinside?$AA@ .rdata$00AD6F08
+S ??_C@_07LBFCCLDB@colorRB?$AA@ .rdata$00AD6F18
+S ??_C@_07LLHCBAJM@colorLT?$AA@ .rdata$00AD6F20
 S ??_C@_04MOOHIOBF@iid?$DN?$AA@ .rdata$00AD7010
 S ??_C@_06HKJBLAAM@clsid?$DN?$AA@ .rdata$00AD7018
 S ??_C@_07KFGDNAFA@0x?$CF08lx?$AA@ .rdata$00AD7020
@@ -35,12 +49,14 @@ R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??_7cIGZString@@6B@
 R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
 R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
 R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@U_String_reserve_t@1@IABV?$allocator@D@1@@Z
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
@@ -69,7 +85,6 @@ R ??_C@_08MLJMAOLG@colortop?$AA@
 R ??_C@_09EOBMNFKA@colorleft?$AA@
 R ??_C@_09KJGFCOBE@frequency?$AA@
 R ??_C@_05HJCMGBKF@speed?$AA@
-R ??_C@_04EFPADHIC@font?$AA@
 R ??_C@_0M@NKLOOEFE@listelement?$AA@
 R ??_C@_05NGOMGBBD@image?$AA@
 R ??_C@_09DAMMGAGO@initvalue?$AA@
@@ -84,9 +99,6 @@ R ??_C@_05IAEKHIAN@alpha?$AA@
 R __real@437f0000
 R ??_C@_09LBEFHNLK@edgeimage?$AA@
 R ??_C@_0P@JBNMJHNM@transparentbkg?$AA@
-R ??_C@_06LIGDCBBN@notify?$AA@
-R ??_C@_09BIOKOPHC@imagerect?$AA@
-R ??_C@_07DNNNOOFK@gutters?$AA@
 R ??_C@_0N@HLMLFFIB@buttongutter?$AA@
 R ??_C@_0P@HDAGMFOA@combodowncolor?$AA@
 R ??_C@_0BD@DAODCIDH@combodownarrowrect?$AA@
@@ -105,7 +117,6 @@ R ??_C@_09CHHLAMAE@colordark?$AA@
 R ??_C@_08JPNBOH@btnupsnd?$AA@
 R ??_C@_0M@GHMCKDEF@btnclicksnd?$AA@
 R ??_C@_06BBLOAEEI@center?$AA@
-R ??_C@_05CBJPDLOK@align?$AA@
 R ??_C@_07KDOACNCK@tipflag?$AA@
 R ??_C@_0L@NNLCNDBF@tipoffsets?$AA@
 R ??_C@_06CHKFCBAN@tipres?$AA@
@@ -170,17 +181,20 @@ R ??_C@_05HENBOLGE@tiled?$AA@
 R ??_C@_06IKLLLDHL@normal?$AA@
 R ??_C@_07ICKILALN@blttype?$AA@
 R ??_C@_04IJFJNCMM@edge?$AA@
+R ??_C@_09DFNMPCAJ@selection?$AA@
+R ??_C@_09IIKFNDPP@charlimit?$AA@
+R ??_C@_08GDGDOJEF@caretpos?$AA@
+R ??_C@_0BA@FNAPHMMG@fillalphahilite?$AA@
+R ??_C@_09MABMJCPA@outline3d?$AA@
+R ??_C@_06MHLBHCFD@filled?$AA@
 R ?push_back@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXD@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z
 R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
 R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
 R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD@Z
 R ??$?HDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@ABV10@PBD@Z
-R ??_C@_01CLKCMJKC@?5?$AA@
 R ??_C@_07KBAFDEPG@autofit?$AA@
 R ??_C@_0M@BAFELOMM@textoffsets?$AA@
-R ??_C@_08BCIDMOEP@bkgcolor?$AA@
-R ??_C@_09MONNBKNO@forecolor?$AA@
 R ??_C@_0M@FAECFOJ@rightbottom?$AA@
 R ??_C@_0M@OIHFAJFA@rightcenter?$AA@
 R ??_C@_08CGAKMAOB@righttop?$AA@

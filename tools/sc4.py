@@ -2006,9 +2006,11 @@ def cmd_integrate(a):
     merge_lines, manual = [], []
     for f in merges:
         text = open(os.path.join(mg, f), encoding='utf-8', errors='replace').read()
-        into = re.findall(r'^// merge-into: (\S+)', text, re.M)
+        # (submit appends its lines at the end; a file built from an earlier submission carries that
+        # one's lines too: the last pair is this submission's)
+        into = re.findall(r'^// merge-into: (\S+)', text, re.M)[-1:]
         # only the listed functions come in (a merge file often carries near-miss callers too)
-        mvas = (re.findall(r'^// merge-vas: (.*)$', text, re.M) or [''])[0].split()
+        mvas = (re.findall(r'^// merge-vas: (.*)$', text, re.M) or [''])[-1].split()
         out_file = 'dec/mg%s_%s_m.cpp' % (stamp, os.path.splitext(f)[0])
         r = run([PY, os.path.join(TOOLS, 'tumerge.py'), os.path.basename(into[0]) if into else '?',
                  'submissions/merge/' + f + ('@' + ','.join(mvas) if mvas else ''),

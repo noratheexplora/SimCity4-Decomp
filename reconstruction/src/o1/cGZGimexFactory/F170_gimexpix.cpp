@@ -115,7 +115,7 @@ unsigned PackRGB555B(unsigned char r, unsigned char g, unsigned char b);    // 0
 // compiled for speed (16-byte aligned)
 #pragma optimize("t", on)
 #pragma code_seg(".text$0090AE80")
-static void Conv1555ToArgb(unsigned count, unsigned *dst, const unsigned short *src)
+static void Conv1555ToArgb(unsigned count, const unsigned short *src, unsigned *dst)
 {
 	unsigned *q = dst;
 	const unsigned short *p = src;
@@ -132,7 +132,7 @@ static void Conv1555ToArgb(unsigned count, unsigned *dst, const unsigned short *
 }
 
 #pragma code_seg(".text$0090AF20")
-static void Conv565ToArgb(unsigned count, unsigned *dst, const unsigned short *src)
+static void Conv565ToArgb(unsigned count, const unsigned short *src, unsigned *dst)
 {
 	unsigned *q = dst;
 	const unsigned short *p = src;
@@ -149,7 +149,7 @@ static void Conv565ToArgb(unsigned count, unsigned *dst, const unsigned short *s
 }
 
 #pragma code_seg(".text$0090AFC0")
-static void Conv1555AToArgb(unsigned count, unsigned *dst, const unsigned short *src)
+static void Conv1555AToArgb(unsigned count, const unsigned short *src, unsigned *dst)
 {
 	unsigned *q = dst;
 	const unsigned short *p = src;
@@ -234,14 +234,113 @@ static void Conv4444ToArgb(unsigned count, const unsigned short *src, unsigned *
 }
 #pragma code_seg()
 
-// Anchor: keeps the register-convention converters referenced (their real callers ReadSurface/WriteSurface are near misses).
+// the same loop as the converters, for surfaces that are 32-bit already
+__forceinline void CopyArgb(unsigned count, unsigned *dst, const unsigned *src)
+{
+	unsigned *q = dst;
+	const unsigned *p = src;
+	while (count--)
+	{
+		*q = *p;
+		p++;
+		q++;
+	}
+}
+
+// the codec front end (see GimexCodec.cpp); only the member written here
+class cClassA2FFB5D3
+{
+public:
+	bool ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDesc *desc, void *buf);   // 0x0090BA37
+};
+
+// reads a rectangle of the surface into a 32-bit buffer
+#pragma code_seg(".text$0090BA37")
+bool cClassA2FFB5D3::ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDesc *desc, void *buf)
+{
+	if (!desc || !buf || !surf)
+		return false;
+	int width = desc->width;
+	int stride = surf->GetStride();
+	int height = desc->height;
+	int pitch = desc->bpp / 8 * width;
+	GSurfInfo info;
+	info.format = 3;
+	info.bits = 16;
+	char *dst = (char *)buf;
+	surf->SetInfo(&info);
+	if (!surf->Lock(0x8040))
+		return false;
+	bool ok = true;
+	unsigned bitsPerPixel = info.bits;
+	const char *src = surf->GetBits() + (bitsPerPixel >> 3) * rect->left + rect->top * stride;
+	switch (info.format)
+	{
+	case 4:
+		for (int y = height; y; y--)
+		{
+			Conv1555ToArgb(width, (const unsigned short *)src, (unsigned *)dst);
+			dst += pitch;
+			src += stride;
+		}
+		break;
+	case 5:
+		for (int y = height; y; y--)
+		{
+			Conv565ToArgb(width, (const unsigned short *)src, (unsigned *)dst);
+			dst += pitch;
+			src += stride;
+		}
+		break;
+	case 6:
+		for (int y = height; y; y--)
+		{
+			Conv1555AToArgb(width, (const unsigned short *)src, (unsigned *)dst);
+			dst += pitch;
+			src += stride;
+		}
+		break;
+	case 7:
+		for (int y = height; y; y--)
+		{
+			Conv4444ToArgb(width, (const unsigned short *)src, (unsigned *)dst);
+			dst += pitch;
+			src += stride;
+		}
+		break;
+	case 8:
+		for (int y = height; y; y--)
+		{
+			CopyArgb(width, (unsigned *)dst, (const unsigned *)src);
+			dst += pitch;
+			src += stride;
+		}
+		break;
+	case 9:
+		for (int y = height; y; y--)
+		{
+			CopyArgb(width, (unsigned *)dst, (const unsigned *)src);
+			dst += pitch;
+			src += stride;
+		}
+		break;
+	default:
+		ok = false;
+		break;
+	}
+	surf->Unlock(0x8040);
+	return ok;
+}
+#pragma code_seg()
+
+// Anchor: keeps the register-convention converters referenced (the real caller of the ConvArgbTo* half, WriteSurface, is a near miss).
 template<int N> struct cF170PixAnchor
 {
 	static __declspec(noinline) void Run(unsigned width, unsigned *d32, const unsigned *s32, unsigned short *d16, const unsigned short *s16)
 	{
-		Conv1555ToArgb(width, d32, s16);
-		Conv565ToArgb(width, d32, s16);
-		Conv1555AToArgb(width, d32, s16);
+		Conv1555ToArgb(width, s16, d32);
+		Conv565ToArgb(width, s16, d32);
+		Conv1555AToArgb(width, s16, d32);
 		Conv4444ToArgb(width, s16, d32);
 		ConvArgbTo1555(width, s32, d16);
 		ConvArgbTo565(width, s32, d16);
@@ -250,3 +349,6 @@ template<int N> struct cF170PixAnchor
 	}
 };
 template struct cF170PixAnchor<0>;
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/o1/cGZGimexFactory/F170_gimexpix.cpp
+// merge-vas: 0090BA37

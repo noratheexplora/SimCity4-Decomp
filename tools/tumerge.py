@@ -92,7 +92,8 @@ def chunks(text, lines_out=None):
                 out.append(line)
                 ns.pop()
                 continue
-        if not cur and (st.startswith('#') or st.startswith('//')):
+        # (a bare _STLP_BEGIN/END_NAMESPACE would otherwise be glued to the next declaration)
+        if not cur and (st.startswith('#') or st.startswith('//') or re.match(r'_STLP_(BEGIN|END)_NAMESPACE$', st)):
             out.append(line)
             continue
         cur.append(line)
@@ -240,6 +241,22 @@ def merge(base, new, KW, HDR, log):
                 for x, y in zip(a, b):
                     if x != y and re.match(r'[A-Za-z_]', x):
                         mp[x] = y
+    # 1b. the new file's copy of a base function under another name (a free function in a code_seg
+    # block for a VA the base has): calls in the new code must reach the base's body
+    bblk = {va: [bch[i] for i in idx] for va, idx in blocks(bch, indices=True) if va}
+
+    def free_defs(chs):
+        names = set()
+        for c in chs:
+            head = re.sub(r'//.*', '', c).split('{')[0]
+            if '{' in c and '::' not in head and not re.match(r'\s*(struct|class|union|enum|typedef|namespace|template)\b', c):
+                names |= declared(c, KW, HDR)
+        return names
+    for va, chs in blocks(nch):
+        if va and va in bblk:
+            a, b = free_defs(chs), free_defs(bblk[va])
+            if len(a) == 1 and len(b) == 1 and a != b and next(iter(a)) not in mp:
+                mp[next(iter(a))] = next(iter(b))
     # 2. address-named globals/functions
     for n in set(re.findall(r'[A-Za-z_]\w*', new)):
         k = addr_key(n)
@@ -253,6 +270,18 @@ def merge(base, new, KW, HDR, log):
         return pat.sub(lambda x: m[x.group(1)], s)
     nch = [apply(c, mp) for c in nch]
     bset = set(norm(c, []) for c in bch)
+    # a class the new file defines again with members added (an edited copy of the base's class:
+    # the same tokens plus more) replaces the base's definition in place
+    bcls = {}
+    for c in bch:
+        cd = class_defs(c)
+        if len(cd) == 1:
+            bcls.setdefault(next(iter(cd)), c)
+
+    def grows(b, c):
+        it = iter(toks(c))
+        return all(x in it for x in toks(b))
+    grown = []
     keep, keep_ns, last_ns = [], [], ()
     dropped_va = set()
     for va, idx in blocks(nch, indices=True):
@@ -284,6 +313,11 @@ def merge(base, new, KW, HDR, log):
                 keep.append(c)
                 continue
             if norm(c, []) in bset:
+                continue
+            cd = class_defs(c)
+            if len(cd) == 1 and next(iter(cd)) in bcls and bcls[next(iter(cd))] in base \
+                    and grows(bcls[next(iter(cd))], c):
+                grown.append((bcls[next(iter(cd))], c))
                 continue
             # a prototype/extern of something the base already declares (often an address-mapped helper whose
             # draft prototype differs): the base's declaration wins
@@ -345,6 +379,10 @@ def merge(base, new, KW, HDR, log):
         lines[at:at] = [''] + '\n'.join(inside[name]).split('\n') + ['']
         log('  %d chunks inserted inside namespace %s (before line %d)' % (len(inside[name]), name, at + 1))
     body = '\n'.join(lines) + '\n' + ('\n' + '\n'.join(rest) + '\n' if rest else '')
+    for b, c in grown:      # (after the namespace insertions: their line indices are the base's)
+        body = body.replace(b, apply(c, ren), 1)
+    if grown:
+        log('  %d base class definitions replaced by the grown copies of the new file' % len(grown))
     return body, nvas
 
 
@@ -374,40 +412,71 @@ def main():
     src = find_src(args[0])
     news = args[1:]
     KW, HDR = load_ac()
-    base = open(src, encoding='latin-1').read().replace('\r\n', '\n')
-    flags = base.split('\n', 1)[0] if base.startswith('// flags:') else ''
-    vas = vas_of(base)
-    for n in news:
-        # "dec/x.cpp@VA" (or "@VA1,VA2"): keep only those code_seg blocks (as keep.py does); the
-        # other functions' bodies are dropped, their declarations stay
-        n, _, only = n.partition('@')
-        only = {v.upper().zfill(8) for v in re.split(r'[,@\s]+', only) if v}
-        t = open(n, encoding='latin-1').read().replace('\r\n', '\n')
-        if only:
-            parts = re.split(r'(?m)^(?=#pragma code_seg\()', t)
-            res = [parts[0]]
-            for p in parts[1:]:
-                m = re.match(r'#pragma code_seg\("\.text\$([0-9A-Fa-f]+)"\)', p)
-                if not m or m.group(1).upper().zfill(8) in only:
-                    res.append(p)
-                    continue
-                k = p.find('\n}\n')
-                if k >= 0:
-                    res.append(p[k + 3:])
-            t = ''.join(res)
-        f2 = t.split('\n', 1)[0] if t.startswith('// flags:') else ''
-        if f2.split() != flags.split():
-            print('  %s: flags differ (%r vs %r), skipped' % (n, f2, flags))
-            continue
-        if f2:
-            t = t.split('\n', 1)[1]
-        t = re.sub(r'(?m)^uint (\w+);[ \t]*$', r'extern uint \1;', t)                # (Ghidra .bss junk)
-        t = re.sub(r'(?m)^static\s+((?:__forceinline|inline)\s+)', r'\1', t)         # (no /Gy: EXTRA)
-        base, nv = merge(base, t, KW, HDR, print)
-        vas |= nv
+    base0 = open(src, encoding='latin-1').read().replace('\r\n', '\n')
+    flags = base0.split('\n', 1)[0] if base0.startswith('// flags:') else ''
     name = os.path.basename(src)
     if not out:
         out = 'dec/mg_%s.cpp' % os.path.splitext(name)[0].lower()
+
+    def combine(replace):
+        """The combined source and its VAs. replace: a merge file that carries every function of
+        the (current) base is the submitter's whole copy of it (submit checked it MATCH) and
+        replaces the base, so its edited classes, helpers and anchors are not lost to the base's."""
+        base, vas, replaced = base0, vas_of(base0), False
+        for n in news:
+            # "dec/x.cpp@VA" (or "@VA1,VA2"): keep only those code_seg blocks (as keep.py does); the
+            # other functions' bodies are dropped, their declarations stay
+            n, _, only = n.partition('@')
+            only = {v.upper().zfill(8) for v in re.split(r'[,@\s]+', only) if v}
+            t = open(n, encoding='latin-1').read().replace('\r\n', '\n')
+            sup = replace and bool(only) and vas_of(base) <= vas_of(t)
+            # (blocks for VAs the base has stay too: merge() maps their names to the base's
+            # (1b) and then drops them, the base's versions win)
+            keep = only | vas_of(base) if only else only
+            if keep:
+                parts = re.split(r'(?m)^(?=#pragma code_seg\()', t)
+                res = [parts[0]]
+                for p in parts[1:]:
+                    m = re.match(r'#pragma code_seg\("\.text\$([0-9A-Fa-f]+)"\)', p)
+                    if not m or m.group(1).upper().zfill(8) in keep:
+                        res.append(p)
+                        continue
+                    k = p.find('\n}\n')
+                    if k >= 0:
+                        res.append(p[k + 3:])
+                t = ''.join(res)
+            f2 = t.split('\n', 1)[0] if t.startswith('// flags:') else ''
+            if f2.split() != flags.split():
+                print('  %s: flags differ (%r vs %r), skipped' % (n, f2, flags))
+                continue
+            if f2:
+                t = t.split('\n', 1)[1]
+            t = re.sub(r'(?m)^uint (\w+);[ \t]*$', r'extern uint \1;', t)                # (Ghidra .bss junk)
+            t = re.sub(r'(?m)^static\s+((?:__forceinline|inline)\s+)', r'\1', t)         # (no /Gy: EXTRA)
+            if sup:
+                print('  %s: carries all %d base functions: replaces the base' % (n, len(vas_of(base))))
+                base, nv, replaced = (flags + '\n' if flags else '') + t, vas_of(t), True
+            else:
+                base, nv = merge(base, t, KW, HDR, print)
+            # (a stray //@@block line of the new file names no function of it: only the listed VAs count)
+            vas |= only if only else nv
+        return base, vas, replaced
+
+    rc = 1
+    # (a replacement is tried only when some merge file carries every base function)
+    can = any(vas_of(base0) <= vas_of(open(n.partition('@')[0], encoding='latin-1').read()) for n in news)
+    for replace in ((True, False) if can else (False,)):
+        base, vas, replaced = combine(replace)
+        if replace and not replaced:
+            continue
+        rc = verify(base, vas, src, out, queue)
+        if rc == 0 or not replaced:
+            break
+        print('  (the replacement is not ready: trying a chunk merge)')
+    return rc
+
+
+def verify(base, vas, src, out, queue):
     open(out, 'w', encoding='latin-1', newline='\n').write(base)
     # verify exactly as intq2 will: dec.sh --src <the replaced file>, no DIFF/TAKEN/WRONG/EXTRA, no data definitions
     sys.path.insert(0, 'tools')
@@ -422,6 +491,9 @@ def main():
     matched = set(re.findall(r'^MATCH\s+([0-9A-F]{8})', o, re.M))
     missing = sorted(vas - matched)
     import coff
+    if err and not os.path.exists('work/%s.obj' % it.stem):
+        print('NOT READY %s: %s' % (out, err))       # (compile failed, or a known-bad source: no object)
+        return 1
     obj = coff.Obj('work/%s.obj' % it.stem)
     data = [y.name for x in obj.sections if x.name in ('.data', '.bss') and x.comdat_sel is None and x.size
             for y in x.symbols if y.cls == 2]

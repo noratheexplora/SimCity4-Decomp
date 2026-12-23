@@ -37,7 +37,7 @@ d.t = V3_FF3_007FF3D0(Dot_FF3_007FF3D0(d.t.x, d.t.y, d.t.z, &d.m[0]), Dot_FF3_00
         ver++;
     }
 };
-struct C_FF3_007FF3D0 { char p0[0x28]; Xf_FF3_007FF3D0 a; Xf_FF3_007FF3D0 b; int f98; void F(); };
+struct C_FF3_007FF3D0 { char p0[0x28]; Xf_FF3_007FF3D0 a; Xf_FF3_007FF3D0 b; int f98; void F(); Xf_FF3_007FF3D0& ViewXform(); };
 #pragma code_seg(".text$007FF3D0")
 void C_FF3_007FF3D0::F()
 {
@@ -48,4 +48,12 @@ void C_FF3_007FF3D0::F()
     f98 = a.ver;
 }
 #pragma code_seg()
-// submitted: noratheexplora
+#pragma code_seg(".text$007FFED0")
+Xf_FF3_007FF3D0& C_FF3_007FF3D0::ViewXform() {
+    if (f98 != a.ver) F();
+    return b;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model GPT-6
+// merge-into: src/game/cS3DCamera/SUB12141141_007FF3D0_MU.cpp
+// merge-vas: 007FFED0

@@ -83,7 +83,17 @@ OBJB = os.path.join(EP1B, 'out', 'ReleaseSRT', 'obj')
 
 def run(args, **kw):
     r = subprocess.run(args, capture_output=True, **kw)
-    return (r.stdout + r.stderr).decode(errors='replace')
+    out = (r.stdout + r.stderr).decode(errors='replace')
+    if r.returncode and not out.strip():
+        # (23 Dec) a child that fails without printing anything: in the 23 Dec 03:3x run every child
+        # (check.py, gen_scaffold, audit, build.sh) did so from one point on, every finalize took 0 s,
+        # and 30 matched files went to work/intq_bad.tsv as "build not IDENTICAL" without any build.
+        # Such verdicts are about the machine, not the sources (see _finalize / fprocess).
+        state['silent'] = state.get('silent', 0) + 1
+        log('ENV   %s exited with %#x and printed nothing' % (
+            os.path.basename(str(args[1] if len(args) > 1 and str(args[0]).endswith(('python.exe', 'python')) else args[0])),
+            r.returncode & 0xFFFFFFFF))
+    return out
 
 
 def sh(script, *args):
@@ -460,7 +470,7 @@ def precheck(it):
         return bad[0][:150]
     it.set_class(out)
     err = extra_functions(it, out)
-    if err and err.startswith(('CODESEG', 'MISALIGNED')):
+    if err and err.startswith(('CODESEG', 'MISALIGNED', 'UNPLACEDDATA')):
         record_bad_once(it, err)
     return err
 
@@ -530,6 +540,19 @@ def extra_functions(it, out):
         static = any(sym.cls == 3 and sym.name == s.label() for sym in s.symbols)
         if s.comdat_sel == 1 or static:
             return 'EXTRA %s would be emitted into %s' % (s.label(), s.name)
+    # (23 Dec) file-static constants nothing references and check.py did not place, e.g. an unused
+    # `static const float pi = 3.14159f;` whose uses were all folded: cl 7.1 still emits it into the
+    # plain .rdata, the build puts that at the start of .rdata and every constant after it moves
+    # (sub12230331_00A74600: 4 bytes, .rdata 16 bytes longer, PRECHECK DIFFERENT from 0x00A80000).
+    # (a referenced one is check.py's business: it drops it and binds its name to the original bytes)
+    refd = set(obj.symbols[si].name for s in obj.sections for _o, si, _ty in s.relocs)
+    for s in obj.sections:
+        if s.name == '.rdata' and s.comdat_sel is None and s.size and s.label() not in known \
+                and not any(sym.name in known or sym.name in refd for sym in s.symbols):
+            names = [sym.name for sym in s.symbols if sym.cls in (2, 3) and not sym.name.startswith('.')]
+            return ('UNPLACEDDATA %d bytes of .rdata (%s) are neither matched nor placed: the build would put them '
+                    'at the start of .rdata and shift every constant after them (use a #define or a literal, '
+                    'or make the object extern)' % (s.size, ' '.join(names[:4]) or 'no symbol'))
     # a file-scope data definition (e.g. a Ghidra preamble's `uint DAT_x_1;` without extern) shifts
     # every later .data/.bss address: the build then comes out DIFFERENT in hundreds of 1-byte places.
     # Only warned about, as some sources may define data on purpose (gm992_006689C0, 12 Nov).
@@ -877,6 +900,7 @@ def _finalize(confirm=False, msvc=True, lld=None):
     runs later on a snapshot), lld=False runs the MSVC build without a pre-check."""
     state['precheck'] = None
     state['prepfail'] = False
+    state['silent'] = 0
     snap_barrier()
     st = Stages()
     run([PY, os.path.join(D, 'tools', 'addstarts.py')])
@@ -888,6 +912,10 @@ def _finalize(confirm=False, msvc=True, lld=None):
     st('gen_scaffold')
     if 'overlaps' in out:
         return False, out
+    if 'scaffold chunks' not in out:
+        # (23 Dec) gen_scaffold always prints its chunk count: without it nothing that follows means
+        # anything. ENVFAIL makes the callers stop the run instead of recording the batch as bad.
+        return False, 'ENVFAIL gen_scaffold printed nothing (%d silent child failures)\n%s' % (state.get('silent', 0), out)
     # (coverage overcounts and oversized vtables: tools/audit.py; new findings fail)
     # (11 Dec: audit, mkdrops, mkalias and mkincludes read the registered tree and the scaffold and
     # each write their own outputs: run at once, ~4 s instead of ~10 s)
@@ -919,6 +947,8 @@ def _finalize(confirm=False, msvc=True, lld=None):
     st.log()
     out += sh('build.sh')
     ok = bool(re.search(r'^IDENTICAL', out, re.M)) and 'BUILD FAILED' not in out
+    if not ok and state.get('silent'):
+        return False, 'ENVFAIL %d child processes failed without output\n%s' % (state['silent'], out)
     if pv is not None:
         agree = (pv == 'IDENTICAL') == ok
         if PRECHECK == 'shadow' or not agree or pv != 'IDENTICAL':
@@ -1017,6 +1047,12 @@ def full_check(why):
     # (the MSVC build decides here, whatever the pre-check says; fast mode skips the pre-check)
     ok, out = finalize(confirm=True, lld=False if state.get('fast') else None)
     log('FULLCHECK (%s, every source object placed again): %s' % (why, 'IDENTICAL' if ok else 'NOT IDENTICAL'))
+    if not ok and out.startswith('ENVFAIL'):
+        open(os.path.join(D, 'work', 'intq_fullcheck.log'), 'w').write(out)
+        log('FULLCHECK did not run: child processes fail without output (not a placement problem); stopping')
+        state['stopped'] = True
+        state['fullcheck_failed'] = True
+        return ok
     if not ok:
         open(os.path.join(D, 'work', 'intq_fullcheck.log'), 'w').write(out)
         log('FULLCHECK FAILED: the incremental build said IDENTICAL but a full placement does not. '
@@ -1466,6 +1502,15 @@ def fprocess(batch, known_bad=False):
             fprocess(live)
         return False
     ok, out = finalize(msvc=False, lld=True)
+    if not ok and (out.startswith('ENVFAIL') or state.get('silent')):
+        # (23 Dec) the machine, not the batch: undo, stop, record nothing (the items stay queued)
+        j.undo()
+        if not CHAIN:
+            mark_clean()
+        state['stopped'] = True
+        log('STOP  %s; batch of %d undone, not recorded in intq_bad.tsv: %s' % (
+            'child processes fail without output', len(live), ' '.join(i.stem for i in live)[:300]))
+        return False
     state['identical'] = ok
     if ok:
         state['nstate'] = state.get('nstate', 0) + 1

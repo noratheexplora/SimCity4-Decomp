@@ -1916,3 +1916,95 @@ bool gm1273_Sock_00820540::F_00820540(void *addr, unsigned *s)
 }
 #pragma code_seg()
 // merge-vas: 00820540
+
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+//@@block 008206D0
+#pragma code_seg()
+#pragma code_seg()
+//@@block 008210A0
+#pragma code_seg()
+//@@block 008211A0
+#undef VC0
+#define VC0(o,n) ((V0_008211A0*)(o))->s##n()
+#undef VC1
+#define VC1(o,n,a0) ((V1_008211A0*)(o))->s##n((int)(a0))
+#undef VC2
+#define VC2(o,n,a0,a1) ((V2_008211A0*)(o))->s##n((int)(a0),(int)(a1))
+#undef VC3
+#define VC3(o,n,a0,a1,a2) ((V3_008211A0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
+#undef VC4
+#define VC4(o,n,a0,a1,a2,a3) ((V4_008211A0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
+#undef VC5
+#define VC5(o,n,a0,a1,a2,a3,a4) ((V5_008211A0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
+#pragma code_seg()
+//@@block 00820590
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+//@@block 008206D0
+#pragma code_seg()
+#pragma code_seg()
+//@@block 008210A0
+#pragma code_seg()
+//@@block 008211A0
+#pragma code_seg()
+//@@block 00820590
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+//@@block 00821400
+int __stdcall SKT_closesocket_00823F12_00821400(unsigned s);
+struct SKT_Sock_00821400 {
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual void S0C();
+	char pad_0x4[4]; unsigned sock; char pad_0xc[0x44 - 12]; int code; int native; char pad_0x4c[0x5c - 0x4c]; int st;
+	bool Close();
+};
+#pragma code_seg(".text$00821400")
+bool SKT_Sock_00821400::Close()
+{
+	if (sock != (unsigned)-1) {
+		int r = SKT_closesocket_00823F12_00821400(sock);
+		sock = (unsigned)-1;
+		if (r) {
+			int e = SKT_WSAGetLastError_00823EFA();
+			code = SKT_Conv_0081FED0(e);
+			native = e;
+			return false;
+		}
+		st = 0;
+	}
+	return true;
+}
+#pragma code_seg()
+// merge-vas: 00821400

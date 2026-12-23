@@ -1,56 +1,198 @@
-#define D1_00439890(n) virtual void n();
-#define D2(n) D1_00439890(n##0) D1_00439890(n##1)
-#define D4(n) D2(n##a) D2(n##b)
-#define D8_00439890(n) D4(n##a) D4(n##b)
-#define D16(n) D8_00439890(n##a) D8_00439890(n##b)
-#define D32_00439890(n) D16(n##a) D16(n##b)
-struct R_00439890 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); virtual void Release(); };
-struct Q_00439890 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); virtual void Release(); D8_00439890(qa) D8_00439890(qb) D1_00439890(qc) virtual R_00439890 *Get20(); };
-struct H { virtual void h0_00439890(); virtual void h1_00439890(); virtual void Release(); virtual R_00439890 *Get(); };
-struct Disp_00439890 { D32_00439890(da) D32_00439890(db) D1_00439890(dc) virtual bool Call(int a, int b, int c, H **out); };
-extern Disp_00439890 *DAT_00b43dd0_00439890;
-struct PA9_00439890 { char pad_0xad[0x78]; int f78; bool F(int a, int b, Q_00439890 **out); };
-#pragma code_seg(".text$00439890")
-bool PA9_00439890::F(int a, int b, Q_00439890 **out)
+//@@block 00439C90
+#include "cRZAutoRefCount.h"
+#define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
+typedef unsigned int uint32_t;
+
+struct cS3DVector3 { float x, y, z; };
+
+class cIGZUnknown
 {
-    bool ret = false;
-    Disp_00439890 *d = DAT_00b43dd0_00439890;
-    *out = 0;
-    H *h = 0;
-    if (d->Call(a, b, f78, &h))
+public:
+    virtual bool QueryInterface(uint32_t riid, void **object);
+    virtual uint32_t AddRef();
+    virtual uint32_t Release();
+};
+class cISC4Occupant : public cIGZUnknown
+{
+public:
+    virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int GetHighlightType();
+    V4(2) V4(3) V4(4)
+    virtual cIGZUnknown *GetOwner();
+};
+class cISC4ModelInstance
+{
+public:
+    V4(0) V4(1) virtual void vfn_0x20();
+    virtual void SetPosition(const cS3DVector3 &position);
+};
+class cISC4PickedObject : public cIGZUnknown
+{
+public:
+    virtual cIGZUnknown *GetOccupant();
+};
+class cISC4HeldSim : public cIGZUnknown
+{
+public:
+    virtual cISC4ModelInstance *GetModel();
+    V4(1) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void SetHighlight(int state);
+    V4(3)
+    virtual bool IsHeld();
+};
+class cISC43DRender
+{
+public:
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8)
+    virtual bool PickTerrain(int x, int y, cS3DVector3 *position, int flags);
+    virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+    V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
+    virtual void vfn_0x100();
+    virtual bool PickObject(int x, int y, int filter, cISC4PickedObject **object);
+};
+class cISTETerrain
+{
+public:
+    V4(0) V4(1) V4(2) virtual void vfn_0x30();
+    virtual float GetAltitude(float x, float z);
+};
+class cISC4City
+{
+public:
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
+    V4(10) V4(11) V4(12) V4(13) V4(14)
+    virtual cISTETerrain *GetTerrain();
+};
+class cISC4MySimManager
+{
+public:
+    V4(0) V4(1) V4(2) virtual void vfn_0x30();
+    virtual cISC4HeldSim *GetHeldSim();
+    virtual void vfn_0x38();
+    virtual bool CanDropAt(float x, float z);
+};
+extern cISC4City *gCity;                           // 0x00B43CEC
+extern cISC43DRender *g3DRender;                   // 0x00B43DD0
+
+class cRZTimer
+{
+public:
+    bool IsRunning();                              // 0x0088FEFB
+    uint32_t GetElapsedTime();                     // 0x00890198
+    void Reset();                                  // 0x0088FF0A
+private:
+    char pad_0x00[0x18];
+};
+
+class cSC4MySimInputControlDispatch
+{
+public:
+    V4(0) V4(1)
+    virtual void SetCursor(uint32_t cursorID);
+    bool OnMouseMove(int x, int y, uint32_t modifiers);
+    bool PickOccupant(int x, int y, cISC4Occupant **occupant);   // 0x00439890
+    void SetHoverOccupant(cISC4Occupant *occupant);              // 0x00439660
+private:
+    char pad_0x04[0x18];
+    cISC43DRender *mRenderer;                      // +0x1c
+    char pad_0x20[0x10];
+    bool mCanDrop;                                 // +0x30
+    int mOffsetX, mOffsetY;                        // +0x34
+    char pad_0x3c[4];
+    cRZTimer mTimer;                               // +0x40
+    uint32_t mCursorID;                            // +0x58
+    char pad_0x5c[0x1c];
+    int mPickFilter;                               // +0x78
+    cISC4MySimManager *mMySimManager;              // +0x7c
+};
+
+// codegen-only: visible callee body, retyped from the integrated GM1772_00439890_MU.cpp, not byte-verified;
+// without it occupant.p is reloaded after the call (rel 0.230), plain form tested
+#pragma code_seg(".text$00439890")
+bool cSC4MySimInputControlDispatch::PickOccupant(int x, int y, cISC4Occupant **occupant)
+{
+    bool found = false;
+    cISC43DRender *renderer = g3DRender;
+    *occupant = 0;
+    cRZAutoRefCount<cISC4PickedObject> picked;
+    if (renderer->PickObject(x, y, mPickFilter, &picked.p))
     {
-        R_00439890 *p = h->Get();
-        Q_00439890 *q = 0;
-        if (p)
+        cIGZUnknown *object = picked->GetOccupant();
+        cRZAutoRefCount<cISC4Occupant> pickedOccupant;
+        if (object && object->QueryInterface(0xc9b6d7d6, pickedOccupant.AsPPVoid()))
         {
-            if (p->QI(0xc9b6d7d6, (void **)&q))
+            cRZAutoRefCount<cIGZUnknown> network;
+            cIGZUnknown *owner = pickedOccupant->GetOwner();
+            if (owner && owner->QueryInterface(0x0a1da42f, network.AsPPVoid()))
             {
-                R_00439890 *r = 0;
-                R_00439890 *s = q->Get20();
-                if (s)
-                {
-                    if (r)
-                    {
-                        R_00439890 *t = r;
-                        r = 0;
-                        t->Release();
-                    }
-                    if (s->QI(0xa1da42f, (void **)&r))
-                    {
-                        *out = q;
-                        q->AddRef();
-                        ret = true;
-                    }
-                }
-                if (r)
-                    r->Release();
+                *occupant = pickedOccupant;
+                pickedOccupant->AddRef();
+                found = true;
             }
-            if (q)
-                q->Release();
         }
     }
-    if (h)
-        h->Release();
-    return ret;
+    return found;
 }
 #pragma code_seg()
+
+#pragma code_seg(".text$00439C90")
+bool cSC4MySimInputControlDispatch::OnMouseMove(int x, int y, uint32_t modifiers)
+{
+    if (mRenderer)
+    {
+        cRZAutoRefCount<cISC4HeldSim> heldSim(mMySimManager->GetHeldSim());
+        cRZAutoRefCount<cISC4Occupant> occupant;
+        if (heldSim)
+        {
+            if (heldSim->IsHeld())
+            {
+                SetCursor(0x13b138d0);
+                if (mTimer.IsRunning())
+                {
+                    if (mTimer.GetElapsedTime() < 500)
+                        return true;
+                    mTimer.Reset();
+                }
+                x += mOffsetX;
+                y += mOffsetY;
+                cS3DVector3 position;
+                if (mRenderer->PickTerrain(x, y, &position, 0))
+                {
+                    position.y = gCity->GetTerrain()->GetAltitude(position.x, position.z);
+                    mCanDrop = mMySimManager->CanDropAt(position.x, position.z);
+                    if (mCanDrop)
+                    {
+                        heldSim->GetModel()->SetPosition(position);
+                        heldSim->SetHighlight(3);
+                    }
+                    else
+                        heldSim->SetHighlight(1);
+                }
+            }
+            else if (PickOccupant(x, y, &occupant.p))
+            {
+                if (occupant->GetHighlightType())
+                {
+                    SetHoverOccupant(occupant);
+                    SetCursor(0x13b138d0);
+                }
+                else
+                {
+                    SetHoverOccupant(0);
+                    SetCursor(mCursorID);
+                }
+            }
+            else
+            {
+                SetCursor(mCursorID);
+                SetHoverOccupant(0);
+            }
+        }
+    }
+    return true;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSC4MySimInputControlDispatch/GM1772_00439890_MU.cpp
+// merge-vas: 00439C90

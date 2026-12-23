@@ -13,6 +13,7 @@ R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_S
 R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?push_back@?$list@UsHTTPJob@@V?$allocator@UsHTTPJob@@@_STL@@@_STL@@QAEXABUsHTTPJob@@@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
 R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
 R ??0cRZString@@QAE@XZ

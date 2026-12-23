@@ -7,7 +7,10 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
-#include "cRZString.h"
+// codegen-only: the default constructor's body has to be visible (0x00578390 stays out of line, but a string that is
+// only constructed and destroyed loses its destructor's vptr store); plain cRZString.h tested, 0.147.
+#define SC4_MODEL_RZSTRING_INLINE_CTOR
+#include "models/RZString.h"
 
 // The original calls uninitialized_copy<unsigned short *, unsigned short *>
 // out of line (0x0090E63C); the library's copy of that name is folded into
@@ -177,6 +180,7 @@ void RZConvertFromSystemEncoding(cRZString *src, int32_t length, cRZString *dest
 
 typedef DWORD (WINAPI *GetFileAttributesWFn)(LPCWSTR);
 typedef BOOL (WINAPI *DeleteFileWFn)(LPCWSTR);
+typedef DWORD (WINAPI *SetFileAttributesWFn)(LPCWSTR, DWORD);
 typedef BOOL (WINAPI *MoveFileExWFn)(LPCWSTR, LPCWSTR, DWORD);
 typedef BOOL (WINAPI *CopyFileWFn)(LPCWSTR, LPCWSTR, BOOL);
 typedef HANDLE (WINAPI *CreateFileWFn)(LPCWSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
@@ -425,6 +429,70 @@ bool cRZFile::CheckAttributes(const cIGZString &path, uint32_t flags)
 	return true;
 }
 
+// (the attribute bits are changed so that the file satisfies the flags; set = false gives the opposite)
+#pragma code_seg(".text$0091A035")
+bool cRZFile::SetAttributes(const cIGZString &path, uint32_t flags, bool set)
+{
+	cRZString systemPath;
+	DWORD attributes;
+	bool result = false;
+	if (gRZKernel32Functions.pGetFileAttributesW && gRZKernel32Functions.pSetFileAttributesW)
+		attributes = ((GetFileAttributesWFn)gRZKernel32Functions.pGetFileAttributesW)(ConvertToWide(path).c_str());
+	else
+	{
+		cRZString unused;   // (constructed and destroyed by the original, never read)
+		RZConvertToSystemEncoding(path, &systemPath, -1);
+		attributes = GetFileAttributesA(systemPath.c_str());
+	}
+	DWORD newAttributes = attributes;
+	if (flags & 2)
+	{
+		if (set)
+			newAttributes &= ~1;
+		else
+			newAttributes |= 1;
+	}
+	if (flags & 8)
+		return false;
+	if (flags & 0x10)
+		return false;
+	if (flags & 0x20)
+	{
+		if (set)
+			newAttributes |= 0x20;
+		else
+			newAttributes &= ~0x20;
+	}
+	if (flags & 0x40)
+	{
+		if (set)
+			newAttributes |= 2;
+		else
+			newAttributes &= ~2;
+	}
+	if (flags & 0x80)
+	{
+		if (set)
+			newAttributes |= 4;
+		else
+			newAttributes &= ~4;
+	}
+	if (flags & 0x1000)
+	{
+		if (set)
+			newAttributes |= 1;
+		else
+			newAttributes &= ~1;
+	}
+	if (newAttributes == attributes)
+		return true;
+	if (gRZKernel32Functions.pSetFileAttributesW)
+		result = ((SetFileAttributesWFn)gRZKernel32Functions.pSetFileAttributesW)(ConvertToWide(path).c_str(), newAttributes) != 0;
+	else
+		result = SetFileAttributesA(systemPath.c_str(), newAttributes) != 0;
+	return result;
+}
+
 #pragma code_seg(".text$0091A225")
 bool cRZFile::Rename(const cIGZString &oldName, const cIGZString &newName)
 {
@@ -574,3 +642,6 @@ fail:
 	return false;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/o1/cRZFile/RZFindFileFirst.cpp
+// merge-vas: 0091A035

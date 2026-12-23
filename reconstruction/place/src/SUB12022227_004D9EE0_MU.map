@@ -1,2 +1,8 @@
 # COMDATs of src/game/cSC4ViewInputControlTollBooth/SUB12022227_004D9EE0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BJ@DINJBLMH@building_footprint_notok?$AA@ .rdata$00A90920
+S ??_C@_0BG@CNPBDKLK@building_footprint_ok?$AA@ .rdata$00A9093C
+R ??0cS3DVector3@@QAE@XZ
+R ??0cGZPersistResourceKey@@QAE@XZ
 R __real@41000000
+R ?AsPPVoid@?$cRZAutoRefCount@UcISC4Prop@@@@QAEPAPAXXZ
+R __real@4f800000

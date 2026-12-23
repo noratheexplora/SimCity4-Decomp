@@ -1377,6 +1377,93 @@ void Dump960D07(void *pwin, cTextBuf *dst)
 }
 #pragma code_seg()
 
+// (dumps the properties of a text input window)
+#pragma code_seg(".text$0095DB1A")
+static __declspec(noinline) void DumpTextIn(cTextInWin *win, cTextBuf *dst)
+{
+	cRZString fontName;
+	uint32_t colorId;
+	int r, g, b;
+	int8_t left, top, right, bottom;
+	int style;
+	float alpha;
+	int v, len;
+	if (GetText(win->GetProps(), 0, &fontName))
+		WPStr(dst, cRZString("font"), fontName);
+	if (win->GetColorId(0, &colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("colorfontnormal"), r, g, b);
+	}
+	if (win->GetColorId(1, &colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("colorfontdisabled"), r, g, b);
+	}
+	if (win->GetColorId(2, &colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("colorfonthilited"), r, g, b);
+	}
+	if (win->GetBevelColorId(0, &colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("colorLT"), r, g, b);
+	}
+	if (win->GetBevelColorId(1, &colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("colorRB"), r, g, b);
+	}
+	if (win->GetBevelColorId(2, &colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("colorLTinside"), r, g, b);
+	}
+	if (win->GetBevelColorId(3, &colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("colorRBinside"), r, g, b);
+	}
+	if (win->GetFillHiliteColorId(&colorId))
+	{
+		GetColorTable()->GetRGB(colorId, &r, &g, &b);
+		WP3(dst, cRZString("fillcolorhighlite"), r, g, b);
+	}
+	win->GetInsets(&left, &top, &right, &bottom);
+	WPInt4(dst, cRZString("gutters"), left, top, right, bottom);
+	if (win->IsFilled())
+		WPStr(dst, cRZString("filled"), cRZString("yes"));
+	else
+		WPStr(dst, cRZString("filled"), cRZString("no"));
+	if (win->IsEditable())
+		WPStr(dst, cRZString("editable"), cRZString("yes"));
+	else
+		WPStr(dst, cRZString("editable"), cRZString("no"));
+	win->GetStyle(&style);
+	switch (style)
+	{
+	case 1:
+		WPStr(dst, cRZString("style"), cRZString("normal"));
+		break;
+	case 2:
+		WPStr(dst, cRZString("style"), cRZString("outline3d"));
+		break;
+	case 3:
+		WPStr(dst, cRZString("style"), cRZString("outline3dEx"));
+		break;
+	}
+	win->GetFillAlpha(&alpha);
+	WPInt(dst, cRZString("fillalphahilite"), (int)(alpha * 255.0f));
+	if (win->GetCaretPos(&v))
+		WPInt(dst, cRZString("caretpos"), v);
+	if (win->GetCharLimit(&v))
+		WPInt(dst, cRZString("charlimit"), v);
+	if (win->GetSelection(&v, &len))
+		WPInt2(dst, cRZString("selection"), v, v + len);
+}
+#pragma code_seg()
+
 /// Anchor: keeps the register-convention statics referenced (their real caller DumpWindow is not matched yet).
 template<int N> struct cDumpAnchor
 {
@@ -1393,6 +1480,7 @@ template<int N> struct cDumpAnchor
 		DISPATCH(0x61325A2D, cScrollWin *, DumpScroll(p, dst))
 		DISPATCH(0xA13351B8, cListWin *, DumpList(p, dst))
 		DISPATCH(0x412CE496, cListBoxWin *, DumpListBox(p, dst))
+		DISPATCH(0x21335C59, cTextInWin *, DumpTextIn(p, dst))
 		DISPATCH(0x032F0B3C, cAnimWin *, DumpAnim(p, dst))
 		DISPATCH(0x212CDC1F, cDumpTextWin *, DumpText(p, dst))
 		DISPATCH(0x21325207, cSliderWin *, DumpSlider(p, dst))
@@ -1405,3 +1493,6 @@ template<int N> struct cDumpAnchor
 	}
 };
 template struct cDumpAnchor<0>;
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/o1/cNode2/GZWinPropDump1.cpp
+// merge-vas: 0095DB1A
