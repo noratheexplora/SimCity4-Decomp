@@ -988,3 +988,63 @@ uint32_t RZGetCurrentAppPath(cIGZString &path)
 // one store's operand order differs)
 
 #pragma code_seg()
+
+#pragma code_seg(".text$0091227B")
+uint32_t RZGetUnbreakableLength_0091227B(const unsigned short *text, uint32_t length)
+{
+    uint32_t count = 0;
+    if (length)
+    {
+        const unsigned short *end = text + length;
+        uint32_t c = *text++;
+        count = 1;
+        RZCanStartLine(c);
+        bool prevCanEnd = RZCanEndLine(c);
+        bool prevLineBreak = RZIsLineBreakChar(c);
+        uint32_t first = c;
+        bool prevSpace = RZIsBreakingSpace(first);
+        uint32_t current = first;
+        bool prevCJK = RZIsCJKCharacter(current);
+        while (text < end)
+        {
+            if (current == 0xE46)
+            {
+                break;
+            }
+            current = *text++;
+            bool canStart = RZCanStartLine(current);
+            bool canEnd = RZCanEndLine(current);
+            bool lineBreak = RZIsLineBreakChar(current);
+            bool space = RZIsBreakingSpace(current);
+            bool cjk = RZIsCJKCharacter(current);
+            if (prevLineBreak || lineBreak)
+            {
+                break;
+            }
+            if (canStart && prevCanEnd)
+            {
+                if (prevCJK || cjk)
+                {
+                    break;
+                }
+                if (prevSpace)
+                {
+                    if (!space)
+                    {
+                        break;
+                    }
+                }
+            }
+            count++;
+            prevCanEnd = canEnd;
+            prevLineBreak = lineBreak;
+            prevSpace = space;
+            prevCJK = cjk;
+        }
+    }
+    return count;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model GPT-6
+// merge-into: src/o1/std/RZUnicode.cpp
+// merge-vas: 0091227B
