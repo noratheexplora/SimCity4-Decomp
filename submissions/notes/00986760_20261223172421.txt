@@ -1,0 +1,1 @@
+00986760	noratheexplora	gc: not worked: the alpha*32 conversion is a float temp followed by an inline fld/fistp pair in both halves, which needs asm. Everything else in the draft agrees with the assembly. Written from the binary only.
