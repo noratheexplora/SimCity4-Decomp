@@ -1,0 +1,1 @@
+004D4D70	noratheexplora	batch126 s: flags & 1 written twice instead of a variable 0.196, message in a smart pointer no change, occupant pointers scoped per block 0.277. Left as before: y cached in ebx. Written from the binary only.
