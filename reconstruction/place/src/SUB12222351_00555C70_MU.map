@@ -1,0 +1,6 @@
+# COMDATs of src/game/cCar/SUB12222351_00555C70_MU.cpp placed at their original addresses (tools/check.py)
+R __real@3f000000
+R __real@3727c5ac
+R __real@00000000
+R __real@3f800000
+N __real@3727c5ac __real@3727c5ac$00A9BCD8

@@ -1,0 +1,25 @@
+# COMDATs of src/o1/cRZLanguageUtility/SUB12222351_00928C55_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0M@LDACEIPN@0123456789?5?$AA@ .rdata$00AD1560
+S ??_C@_02NGMLHCAB@?$CF?$CF?$AA@ .rdata$00AD156C
+S ??_C@_05KONKBDHF@fegEG?$AA@ .rdata$00AD1570
+S ??_C@_0BG@OJNBMEAB@fegEGcCdiouxXnpsSlLIh?$AA@ .rdata$00AD1578
+R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ??R?$_Not_within_traits@V?$char_traits@D@_STL@@@_STL@@QBE_NABD@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?find_first_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z
+R ??$__find_if@PBDU?$_Not_within_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Not_within_traits@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
+R ?find_first_not_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z
+R ??_C@_01HIHLOKLC@1?$AA@
+R __real@0000000000000000
+R ??_C@_01FGNFDNOH@?$CF?$AA@
+N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
+N ?Erase@cRZString@@UAEAAVcIGZString@@II@Z ?Erase@cRZString@@UAEAAVcIGZString@@II@Z$F
+N ?Insert@cRZString@@UAEAAVcIGZString@@IABV2@@Z ?Insert@cRZString@@UAEAAVcIGZString@@IABV2@@Z$F
+N ?Find@cRZString@@UBEIPBDI_N@Z ?Find@cRZString@@UBEIPBDI_N@Z$F
+N ?FromChar@cRZString@@UAEXPBD@Z ?FromChar@cRZString@@UAEXPBD@Z$F
+N ?FromChar@cRZString@@UAEXPBDI@Z ?FromChar@cRZString@@UAEXPBDI@Z$F
+N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Replace@cRZString@@UAEAAVcIGZString@@IPBDI@Z ?Replace@cRZString@@UAEAAVcIGZString@@IPBDI@Z$F
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

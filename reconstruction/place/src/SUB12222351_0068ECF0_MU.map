@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4AuraSimulator/SUB12222351_0068ECF0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?find@?$_Rb_tree@IU?$pair@$$CBIPAV?$cISC4SimGrid_0068ECF0@F@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAV?$cISC4SimGrid_0068ECF0@F@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$cISC4SimGrid_0068ECF0@F@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAV?$cISC4SimGrid_0068ECF0@F@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAV?$cISC4SimGrid_0068ECF0@F@@@_STL@@@2@@2@ABI@Z
+R ??A?$map@IPAV?$cISC4SimGrid_0068ECF0@F@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAV?$cISC4SimGrid_0068ECF0@F@@@_STL@@@3@@_STL@@QAEAAPAV?$cISC4SimGrid_0068ECF0@F@@ABI@Z

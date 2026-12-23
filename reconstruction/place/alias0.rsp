@@ -203,6 +203,7 @@
 "/alternatename:??$__copy@PAUVtx64_0064BC80@@PAU1@H@_STL@@YAPAUVtx64_0064BC80@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PBUSX006240D0_006240D0@@PAU1@H@_STL@@YAPAUSX006240D0_006240D0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy@PAUcRTHBatch_00A64A80@@PAU1@H@_STL@@YAPAUcRTHBatch_00A64A80@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G159_F_007257C0@@YAPAUG159_T_007257C0@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUcS3DVector3_00548F10@@PAU1@H@_STL@@YAPAUcS3DVector3_00548F10@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G185_Cp_00506280@@YAXPAUG185V3_00506280@@00@Z"
+"/alternatename:??$__copy@PAUcS3DVector3_0060C0A0@@PAU1@H@_STL@@YAPAUcS3DVector3_0060C0A0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G185_Cp_00506280@@YAXPAUG185V3_00506280@@00@Z"
 "/alternatename:??$__copy@PAUcSC4LotConfigurationObject_0047F480@@PAU1@H@_STL@@YAPAUcSC4LotConfigurationObject_0047F480@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?F004789F0@@YAPADPAD00@Z"
 "/alternatename:??$__copy@PAUcSC4WatercraftWaypoint_0056D5F0@@PAU1@H@_STL@@YAPAUcSC4WatercraftWaypoint_0056D5F0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G159_F_007257C0@@YAPAUG159_T_007257C0@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUf155TexEntry@@PAU1@H@_STL@@YAPAUf155TexEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PAUsTexEntry@nSGLDX7@@PAU12@H@_STL@@YAPAUsTexEntry@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z"
@@ -396,4 +397,3 @@
 "/alternatename:??$__destroy_aux@PAV?$slist@HV?$allocator@H@_STL@@@_STL@@@_STL@@YAXPAV?$slist@HV?$allocator@H@_STL@@@0@0ABU__false_type@0@@Z=?W0073A170@@YAXPAPAUG57_0073A170N_0073A170@@0@Z"
 "/alternatename:??$__destroy_aux@PAV?$tSharedRef_00806640@UcS3DIndexList_00806640@@@@@_STL@@YAXPAV?$tSharedRef_00806640@UcS3DIndexList_00806640@@@@0ABU__false_type@0@@Z=?f_00804E70@@YAXPAPAUE_00804E70@@0@Z"
 "/alternatename:??$__destroy_aux@PAV?$tSharedRef_00806640@UcS3DMaterial_00806640@@@@@_STL@@YAXPAV?$tSharedRef_00806640@UcS3DMaterial_00806640@@@@0ABU__false_type@0@@Z=?G1748Rel_8049C0_008049C0@@YAXPAPAUG1748T_8049C0_008049C0@@0@Z"
-"/alternatename:??$__destroy_aux@PAV?$tSharedRef_00806640@UcS3DMesh_00806640@@@@@_STL@@YAXPAV?$tSharedRef_00806640@UcS3DMesh_00806640@@@@0ABU__false_type@0@@Z=?G107F_00511040@@YAXPAPAUG107O_00511040@@0@Z"

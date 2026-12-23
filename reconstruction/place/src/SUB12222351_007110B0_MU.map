@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4CellRecordSimulator/SUB12222351_007110B0_MU.cpp placed at their original addresses (tools/check.py)
+S ?slice@?1??ClearNextTraffic@cSC4TrafficSimulator_007110B0@@QAE_NABUcDeadline_007110B0@@@Z@4UcTimeSlice_007110B0@@A .bss$00B4B330
+S ?$S1@?1??ClearNextTraffic@cSC4TrafficSimulator_007110B0@@QAE_NABUcDeadline_007110B0@@@Z@4IA .bss$00B4B338
+R ?OutOfTime_007110B0@cTimeBudget_007110B0@@QAE_NXZ

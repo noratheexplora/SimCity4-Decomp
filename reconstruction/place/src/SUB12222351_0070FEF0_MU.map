@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12222351_0070FEF0_MU.cpp placed at their original addresses (tools/check.py)
+S ?slice@?1??SpreadLotValues@cSC4TrafficSimulator_0070FEF0@@QAE_NABUcDeadline_0070FEF0@@@Z@4UcTimeSlice_0070FEF0@@A .bss$00B4B324
+S ?$S1@?1??SpreadLotValues@cSC4TrafficSimulator_0070FEF0@@QAE_NABUcDeadline_0070FEF0@@@Z@4IA .bss$00B4B32C
+R ?OutOfTime_0070FEF0@cTimeBudget_0070FEF0@@QAE_NXZ

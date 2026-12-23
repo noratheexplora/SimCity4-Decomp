@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0BB@MADHFFEC@vscrollimageRect?$AA@
+/INCLUDE:??_C@_0BB@MEBHIJAN@Unknown?5sound?5?$CFs?$AA@
 /INCLUDE:??_C@_0BB@MFGAABMC@DecaySpeedPerSec?$AA@
 /INCLUDE:??_C@_0BB@MGCAMPDO@g_tax_rate_r_low?$AA@
 /INCLUDE:??_C@_0BB@MGDMGJGD@?5?$CIspecial?5route?$CJ?$AA@
@@ -452,6 +454,7 @@
 /INCLUDE:??_C@_0BG@ODLOKFOC@mission_failure_money?$AA@
 /INCLUDE:??_C@_0BG@OHOABBIK@g_tax_rate_i_hightech?$AA@
 /INCLUDE:??_C@_0BG@OJKDOABH@l_avenue_congestion_h?$AA@
+/INCLUDE:??_C@_0BG@OJNBMEAB@fegEGcCdiouxXnpsSlLIh?$AA@
 /INCLUDE:??_C@_0BG@OKPHJJOD@Sample?5file?5not?5found?$AA@
 /INCLUDE:??_C@_0BG@OMFFLHFH@building_initial_cost?$AA@
 /INCLUDE:??_C@_0BG@PCKCCKMA@glMultiTexCoord1ivARB?$AA@
@@ -825,6 +828,7 @@
 /INCLUDE:??_C@_0CH@NFCELNLK@?$CFu?5Megabytes?5total?0?5?$CFu?5Megabytes@
 /INCLUDE:??_C@_0CI@EPIMFGBP@AICrashSpeedInanimateCollisionTh@
 /INCLUDE:??_C@_0CI@IHEMCLME@CrashAnimateCollisionSpeedScalin@
+/INCLUDE:??_C@_0CI@ILOEPIHN@?$CD?$CD?5Intersection?5query?5string?5mis@
 /INCLUDE:??_C@_0CI@JMMIELOD@?5?5?5?5?5?5cIGZPersistSerializableRef@
 /INCLUDE:??_C@_0CI@OBIFPDCC@Expecting?5at?5least?5?$CFd?5arguments?5@
 /INCLUDE:??_C@_0CJ@BFJEDJCA@?$DMIMG?5SRC?$DN?$CCsc4?3?1?1HTML?146a006b0?114@
@@ -929,6 +933,7 @@
 /INCLUDE:??_C@_0EC@GIJIIHPB@?$HM?5?5?5?5?5Want?5building?5capacity?5?$FL?$CFd@
 /INCLUDE:??_C@_0EC@KPANDMJB@?5?$CI?$CFd?0?5?$CFd?$CJ?5?$CFdx?$CFd?0?5existing?5capaci@
 /INCLUDE:??_C@_0ED@NONNPNNA@Failed?5to?5load?5the?5requested?5dll@
+/INCLUDE:??_C@_0ED@NPIEMGGF@Lot?5template?50x?$CF08x?5should?5have?5@
 /INCLUDE:??_C@_0EG@HKPPEBJK@QGT?3?$CFu?5MST?3?$CFu?5MTC?3?$CFu?0?5MC1?3?$CFu?5MDC@
 /INCLUDE:??_C@_0EG@IFDIEJA@Couldn?8t?5create?5controller?5templ@
 /INCLUDE:??_C@_0EI@ELILJNLN@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@
@@ -1222,6 +1227,7 @@
 /INCLUDE:??_C@_0M@KOLHOMFC@SendMessage?$AA@
 /INCLUDE:??_C@_0M@KPAECFOD@sc4?3?1?1html?1?$AA@
 /INCLUDE:??_C@_0M@KPGKMPKC@Result?3?6?5?5?5?$AA@
+/INCLUDE:??_C@_0M@LDACEIPN@0123456789?5?$AA@
 /INCLUDE:??_C@_0M@LDHNJJGJ@Bad?5integer?$AA@
 /INCLUDE:??_C@_0M@LEBCDGBB@target_guid?$AA@
 /INCLUDE:??_C@_0M@LFJJKHOO@caretperiod?$AA@
@@ -1817,12 +1823,3 @@
 /INCLUDE:??_GcDib@@UAEPAXI@Z
 /INCLUDE:??_GcDirFiles@@UAEPAXI@Z
 /INCLUDE:??_GcElemA@@QAEPAXI@Z
-/INCLUDE:??_GcElemC@@QAEPAXI@Z
-/INCLUDE:??_GcExtMap@@UAEPAXI@Z
-/INCLUDE:??_GcFileVersionInfo@@UAEPAXI@Z
-/INCLUDE:??_GcGDriver@nSGLDX7@@UAEPAXI@Z
-/INCLUDE:??_GcGDriver@nSGLGL@@UAEPAXI@Z
-/INCLUDE:??_GcGZAlphaBlt@@UAEPAXI@Z
-/INCLUDE:??_GcGZApp@@UAEPAXI@Z
-/INCLUDE:??_GcGZCOMLibrary@@UAEPAXI@Z
-/INCLUDE:??_GcGZCursorConv@@UAEPAXI@Z
