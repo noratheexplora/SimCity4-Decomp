@@ -1,1 +1,0 @@
-004C0430	noratheexplora	b125: 0.024 -> 0.008 with a plain cIGZMessageTarget base, lotID/buildingID as own members and 64-bit -100000 pairs (one-member cMoney class, plain __int64 0.024). Left: one store order. Written from the binary only.

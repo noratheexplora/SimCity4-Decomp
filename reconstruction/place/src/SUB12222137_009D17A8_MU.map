@@ -1,0 +1,10 @@
+# COMDATs of src/o1/cGZWinTreeView/SUB12222137_009D17A8_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_bump_up@_Bit_iterator_base@_STL@@QAEXXZ
+R ?_M_bump_down@_Bit_iterator_base@_STL@@QAEXXZ
+R ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
+R ??$__copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@H@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??H?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QBE?AU01@H@Z
+R ??$__copy_backward@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@H@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00@Z
+R ?_M_insert_aux@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@_N@Z
+R ?push_back@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEX_N@Z

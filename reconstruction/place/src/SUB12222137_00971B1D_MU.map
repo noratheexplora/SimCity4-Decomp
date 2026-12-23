@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cGZDBSegmentPackedFile/SUB12222137_00971B1D_MU.cpp placed at their original addresses (tools/check.py)
+S ?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z .text$0097989F
+R ??McGZPersistResourceKey@@QBE_NABU0@@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?_M_find@?$hashtable@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@UKeyTGI_00971B1D@@UKeyTGIHash_00971B1D@@U?$_Select1st@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@U?$equal_to@UKeyTGI_00971B1D@@@2@V?$allocator@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@ABUKeyTGI_00971B1D@@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?erase@?$hash_map@UKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@UKeyTGIHash_00971B1D@@U?$equal_to@UKeyTGI_00971B1D@@@_STL@@V?$allocator@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@5@@_STL@@QAEXU?$_Ht_iterator@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@UKeyTGI_00971B1D@@UKeyTGIHash_00971B1D@@U?$_Select1st@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@U?$equal_to@UKeyTGI_00971B1D@@@2@V?$allocator@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@@2@@Z
+R ?insert_unique@?$hashtable@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@UKeyTGI_00971B1D@@UKeyTGIHash_00971B1D@@U?$_Select1st@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@U?$equal_to@UKeyTGI_00971B1D@@@2@V?$allocator@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@UKeyTGI_00971B1D@@UKeyTGIHash_00971B1D@@U?$_Select1st@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@U?$equal_to@UKeyTGI_00971B1D@@@2@V?$allocator@U?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUKeyTGI_00971B1D@@UtRecordSpan_00971B1D@@@2@@Z

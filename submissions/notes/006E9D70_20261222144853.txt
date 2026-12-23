@@ -1,1 +1,0 @@
-006E9D70	noratheexplora	arity: the +0xB8 virtual of the lot takes one argument, itemId and the key belong to the outer call (3 arguments); inline cPortLot::GetLot (0x006E91C0), inline cell region ctor, real std::list remove and delete. Left: load order of global/itemId/lot after the GetLot block (orig global, itemId, lot). Written from the binary only.

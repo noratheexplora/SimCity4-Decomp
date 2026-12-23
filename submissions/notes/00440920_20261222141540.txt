@@ -1,1 +1,0 @@
-00440920	noratheexplora	clean rewrite on CRect/cIGZUnknown classes (inline SetArea(l,t,r,b), two by-value points, Bounds struct with clamping ctor, everything in a forceinline ctor): 0.092 at best, only the right/top ebx/edi swap is left; pat_prm 60 s finds only a junk copy of the iterator. Written from the binary only.

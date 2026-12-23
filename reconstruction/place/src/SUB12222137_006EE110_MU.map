@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4PowerSimulator/SUB12222137_006EE110_MU.cpp placed at their original addresses (tools/check.py)
+S __real@bf8ccccd .rdata$00AB2888
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ?GetNext@cRandomCellIterator_006EE110@@QAE_NPAH0@Z
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4PowerConsumer_006EE110@@@@V?$PowerListAlloc_006EE110@V?$cRZAutoRefCount@VcISC4PowerConsumer_006EE110@@@@@@@_STL@@QAEXXZ
+R __real@4f800000

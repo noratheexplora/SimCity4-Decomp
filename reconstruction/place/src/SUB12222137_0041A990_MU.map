@@ -1,0 +1,32 @@
+# COMDATs of src/game/cSC4AdvisorSystem/SUB12222137_0041A990_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4AdvisorSystem_0041A990@@6B@ .rdata$00A82930
+R ??_7cAdvisorSystemSingleton_0041A990@@6B@
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cIGZMessageTarget2_0041A990@@6B@
+R ??_7cIAdvisorSystemInterface8_0041A990@@6B@
+R ??_7cIGZSerializable_0041A990@@6B@
+R ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+R ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAEXXZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QAE@XZ
+R ??_G?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@QAEPAXI@Z
+R ??_7cSC4AdvisorSystem_0041A990@@6BcRZUnknown@@@
+R ??_7cSC4AdvisorSystem_0041A990@@6BcIGZSerializable_0041A990@@@
+R ??_7cSC4AdvisorSystem_0041A990@@6BcAdvisorSystemSingleton_0041A990@@@
+R ??_7cSC4AdvisorSystem_0041A990@@6BcIAdvisorSystemInterface8_0041A990@@@
+R ??_7cSC4AdvisorSystem_0041A990@@6BcIGZMessageTarget2_0041A990@@@
+R ??_7cSC4AdvisorSystem_0041A990@@6BcISC4AdvisorSystem_0041A990@@@
+R ?QueryInterface@cSC4AdvisorSystem_0041A990@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4AdvisorSystem_0041A990@@W3AEIXZ
+R ?Release@cSC4AdvisorSystem_0041A990@@W3AEIXZ
+R ?QueryInterface@cSC4AdvisorSystem_0041A990@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4AdvisorSystem_0041A990@@W7AEIXZ
+R ?Release@cSC4AdvisorSystem_0041A990@@W7AEIXZ
+R ?QueryInterface@cSC4AdvisorSystem_0041A990@@WBA@AE_NIPAPAX@Z
+R ?AddRef@cSC4AdvisorSystem_0041A990@@WBA@AEIXZ
+R ?Release@cSC4AdvisorSystem_0041A990@@WBA@AEIXZ
+R ?QueryInterface@cSC4AdvisorSystem_0041A990@@WBE@AE_NIPAPAX@Z
+R ?AddRef@cSC4AdvisorSystem_0041A990@@WBE@AEIXZ
+R ?Release@cSC4AdvisorSystem_0041A990@@WBE@AEIXZ
+R ??_EcSC4AdvisorSystem_0041A990@@WBE@AEPAXI@Z

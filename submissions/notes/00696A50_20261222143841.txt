@@ -1,1 +1,0 @@
-00696A50	noratheexplora	cell pair as a struct (plain and with memberwise operator=) keeps 0.028, a request constructor gives 0.055. Left: 'push 0xc' of the list head allocation is scheduled between the field loads and stores. Written from the binary only.

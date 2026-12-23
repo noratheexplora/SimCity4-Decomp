@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4CameraControl/SUB12222137_007CBE40_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3fc90fdb .rdata$00ABAD04
+L __real@3fc90fdb
+S __real@3fee666666666666 .rdata$00ABAD10
+R __real@3fe0000000000000
+R __real@3ff8000000000000
+R __real@45800000
+R __real@3f800000

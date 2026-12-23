@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4View3DWin/SUB12222137_007ECDA0_M.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?SetRenderProperty@@YG_NPBVcIGZString@@0@Z .text$00A6F0A0
+S .xdata$x~1 .rdata$00B02B78
+S ??_R0?AVcParseError@nSCRes@@@8 .data$00B0A548
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

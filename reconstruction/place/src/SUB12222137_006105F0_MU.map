@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4NetworkManager/SUB12222137_006105F0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R __real@41800000
+R __real@3f847ae147ae147b
+R __real@00000000
+R ??0?$cHeldRef_006105F0@VcISC4OccupantManager_006105F0@@@@QAE@PAVcISC4OccupantManager_006105F0@@@Z
+R ??0?$cHeldRef_006105F0@VcSC4NetworkORFilter_006105F0@@@@QAE@PAVcSC4NetworkORFilter_006105F0@@@Z
+R ??$find@PAPAVcISC4NetworkTool_006105F0@@PAV1@@_STL@@YAPAPAVcISC4NetworkTool_006105F0@@PAPAV1@0ABQAV1@@Z
+R ??0?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??1?$_List_base@PAVcISC4NetworkOccupant_006105F0@@V?$allocator@PAVcISC4NetworkOccupant_006105F0@@@_STL@@@_STL@@QAE@XZ
+R ??0?$list@PAVcISC4NetworkOccupant_006105F0@@V?$allocator@PAVcISC4NetworkOccupant_006105F0@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcISC4NetworkOccupant_006105F0@@@1@@Z
+R ?push_back@?$list@PAVcISC4NetworkOccupant_006105F0@@V?$allocator@PAVcISC4NetworkOccupant_006105F0@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkOccupant_006105F0@@@Z
+R ?push_back@?$vector@PAVcISC4NetworkTool_006105F0@@V?$allocator@PAVcISC4NetworkTool_006105F0@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkTool_006105F0@@@Z
+R ?push_back@?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@QAEXABUtCellPoint_006105F0@@@Z
+R ??1?$vector@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@V?$allocator@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ
+R ?resize@?$vector@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@V?$allocator@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@@2@@_STL@@QAEXI@Z
+N __real@41800000 __real@41800000$00A8D45C

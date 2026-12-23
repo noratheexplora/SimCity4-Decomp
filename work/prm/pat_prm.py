@@ -26,6 +26,16 @@ import difflib  # noqa: E402
 BS = chr(92)
 ROOT = os.path.abspath('buildroot')
 ENV = dict(os.environ, MSYS_NO_PATHCONV='1')
+
+def _box():
+    # same name tools/cbox.sh gives this checkout's build container (SC4_BOX overrides)
+    if os.environ.get('SC4_BOX'):
+        return os.environ['SC4_BOX']
+    root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    return 'sc4b-' + hashlib.sha1(os.path.join(root, 'buildroot').replace('\\', '/').lower().encode()).hexdigest()[:8]
+
+
+BOX = _box()
 NL = chr(13) + chr(10)
 
 
@@ -83,14 +93,14 @@ class Compiler:
         # some variants make cl hang at "Generating Code" for good: kill this job's own cl
         # and keep what it had finished. The limit allows for heavy headers under load.
         try:
-            subprocess.run(['docker', 'exec', 'sc4build', 'cmd', '/c', W(wd + 'job.bat')], capture_output=True, env=ENV,
+            subprocess.run(['docker', 'exec', BOX, 'cmd', '/c', W(wd + 'job.bat')], capture_output=True, env=ENV,
                            timeout=60 + 3 * len(texts))
         except subprocess.TimeoutExpired:
             self.hangs += 1
             kill = ("Get-CimInstance Win32_Process -Filter \"Name='cl.exe'\" | "
                     "Where-Object { $_.CommandLine -like '*try" + BS + self.sub + BS + "*' } | "
                     "ForEach-Object { Stop-Process -Id $_.ProcessId -Force }")
-            subprocess.run(['docker', 'exec', 'sc4build', 'powershell', '-NoProfile', '-Command', kill],
+            subprocess.run(['docker', 'exec', BOX, 'powershell', '-NoProfile', '-Command', kill],
                            capture_output=True, env=ENV, timeout=60)
         out = []
         for k in range(len(texts)):

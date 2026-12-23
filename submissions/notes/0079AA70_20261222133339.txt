@@ -1,1 +1,0 @@
-0079AA70	noratheexplora	b125: clean rewrite with cRZRect ctors for the two rectangles 0.040 (the hand-stored draft keeps 0.024); mIconWidth + mLeft in either order, y + gap + height, nested size/area structs: all identical. Left: add eax,edx vs add edx,eax for area.right with the late area.left store, and the +0xFC/+0xF8 load order in the y step. Written from the binary only.

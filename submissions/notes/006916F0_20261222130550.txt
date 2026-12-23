@@ -1,1 +1,0 @@
-006916F0	noratheexplora	Three more forms: bond amounts as a small class with operator= (0.053), J10Bond(amount, payment, rate) ctor (0.148), GetDate(int &, int &, int *, int *, int *) (0.053). Left: bond field stores interleaved with the GetDate pushes. Written from the binary only.

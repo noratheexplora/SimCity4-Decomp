@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4CellTextureModel/SUB12222137_005DF9E0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3dcccccd .rdata$00AA2BF8
+L __real@3dcccccd
+S __real@40000000 .rdata$00AA2C00
+L __real@40000000
+R __real@4f800000

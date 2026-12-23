@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4ViewInputControlPlayerDrive/SUB12222137_005655D0_MU.cpp placed at their original addresses (tools/check.py)
+R ?PickTarget_005655D0@cSC4ViewInputControlPlayerDrive_005655D0@@QAE_NHHPAPAVcISC4NetworkOccupant_005655D0@@@Z
+R ?PickAutomaton_005655D0@cSC4ViewInputControlPlayerDrive_005655D0@@QAE_NHHPAPAVcISC4Automaton_005655D0@@@Z

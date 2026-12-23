@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4FloraSimulator/SUB12222137_006B1880_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4FloraSimulator_006B1880@@6BcIGZSerializable_006B1880@@@ .rdata$00AB1394
+S ??_7cSC4FloraSimulator_006B1880@@6BcIGZMessageTarget2_006B1880@@@ .rdata$00AB13AC
+S ??_7cSC4FloraSimulator_006B1880@@6BcISC4FloraSimulator_006B1880@@@ .rdata$00AB13C0
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??_7cIGZMessageTarget2_006B1880@@6B@
+R ??_7cIGZSerializable_006B1880@@6B@
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z
+R ?QueryInterface@cSC4FloraSimulator_006B1880@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4FloraSimulator_006B1880@@W3AEIXZ
+R ?Release@cSC4FloraSimulator_006B1880@@W3AEIXZ
+R ?QueryInterface@cSC4FloraSimulator_006B1880@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4FloraSimulator_006B1880@@W7AEIXZ
+R ?Release@cSC4FloraSimulator_006B1880@@W7AEIXZ

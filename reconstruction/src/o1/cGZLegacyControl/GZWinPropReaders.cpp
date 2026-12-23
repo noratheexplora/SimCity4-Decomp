@@ -2412,3 +2412,81 @@ template<int N> struct cF162Anchor
 	}
 };
 template struct cF162Anchor<0>;
+
+#pragma code_seg(".text$0094CE28")
+// (reads a label's properties: position 0x1200 / 0x1201, caption 0xF000, two "(r,g,b)" colours and an image name)
+void ApplyLabelProps_0094CE28(cWinObj *win, PropBag *bag, bool apply)
+{
+	cRZAutoRefCount<cTgtB> label;
+	if (win->QueryInterface(0x032F0B3C, label.AsPPVoid()) && apply)
+	{
+		uint32_t x, y;
+		if (GetPropUInt(bag, 0x1200, &x))
+			label->SetX(x);
+		if (GetPropUInt(bag, 0x1201, &y))
+			label->SetY(y);
+		uint32_t captionId;
+		cRZString caption;
+		if (GetPropUInt(bag, 0xF000, &captionId))
+		{
+			label->SetCaption(RZGetBtnSvc()->GetText(captionId));
+			SetCaptionId(win, captionId, 0);
+		}
+		else if (GetPropString(bag, &caption, 0xF000))
+			SetCaptionString(win, &caption, 0);
+		else
+		{
+			cRZString key("main9");
+			uint32_t defaultId = RZGetBtnSvc()->FindId(key);
+			label->SetCaption(RZGetBtnSvc()->GetText(defaultId));
+		}
+		uint32_t backColor = 0;
+		uint32_t textColor = (uint32_t)-1;
+		for (uint32_t i = 0, count = bag->end - bag->begin; i < count; i++)
+		{
+			switch (bag->begin[i].id)
+			{
+			case 0x1202:
+				{
+					cPropVal *property = bag->begin[i].value;
+					if (!property || property->GetType() != 0x800E)
+						break;
+					cRZString *imageText = new cRZString;
+					imageText->AddRef();
+					bag->begin[i].value->GetString(imageText);
+					label->SetBitmap(imageText, textColor, backColor, 0, 0);
+					imageText->Release();
+				}
+				break;
+			case 0xF001:
+				{
+					cPropVal *property = bag->begin[i].value;
+					if (!property || property->GetType() != 0x800E)
+						break;
+					cRZString colorText;
+					bag->begin[i].value->GetString(&colorText);
+					uint32_t red, green, blue;
+					sscanf(colorText.c_str(), "(%d,%d,%d)", &red, &green, &blue);
+					backColor = RZGetGfxSys()->MakeColor(red, green, blue);
+				}
+				break;
+			case 0xF002:
+				{
+					cPropVal *property = bag->begin[i].value;
+					if (!property || property->GetType() != 0x800E)
+						break;
+					cRZString colorText;
+					bag->begin[i].value->GetString(&colorText);
+					uint32_t red, green, blue;
+					sscanf(colorText.c_str(), "(%d,%d,%d)", &red, &green, &blue);
+					textColor = RZGetGfxSys()->MakeColor(red, green, blue);
+				}
+				break;
+			}
+		}
+	}
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/o1/cGZLegacyControl/GZWinPropReaders.cpp
+// merge-vas: 0094CE28

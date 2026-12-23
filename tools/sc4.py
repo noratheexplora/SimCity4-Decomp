@@ -1364,16 +1364,23 @@ def _cmd_submit(a):
     if all(by[v]['verdict'] == 'MATCH' for v in vas):
         os.makedirs(os.path.join(SUBM, 'match'), exist_ok=True)
         dst = 'submissions/match/%s.cpp' % vas[0]
+        _prev = open(os.path.join(ROOT, dst), 'rb').read() if os.path.exists(os.path.join(ROOT, dst)) else None
+        def _unfile():      # drop the trial copy, but keep a file that was already filed
+            if _prev is None:
+                if os.path.exists(os.path.join(ROOT, dst)):
+                    os.remove(os.path.join(ROOT, dst))
+            else:
+                open(os.path.join(ROOT, dst), 'wb').write(_prev)
         p = run([PY, os.path.join(TOOLS, 'keep.py'), '--no-list', src, dst] + vas)
         ready = p.stdout.startswith('READY')
         if not ready and opts.get('--merge'):
-            os.remove(os.path.join(ROOT, dst)) if os.path.exists(os.path.join(ROOT, dst)) else None
+            _unfile()
             if opts.get('--dry-run'):
                 print('dry run: not ready alone; would try a merge (submissions/merge/)')
                 return OK
             return submit_merge(src, vas, meta, as_json)
         if not ready:
-            os.remove(os.path.join(ROOT, dst)) if os.path.exists(os.path.join(ROOT, dst)) else None
+            _unfile()
             hint = ('if it matches only next to a function that is already integrated (TAKEN in check), '
                     'submit with --merge; if the listed VAs are file-static helpers whose caller does not '
                     'match yet, submit with --with-caller <caller VA>' if 'MISSING' in p.stdout else '')
@@ -1389,13 +1396,13 @@ def _cmd_submit(a):
             why, warn = None, 'integration pre-check could not run: %s' % e
             print(warn)
         if why:
-            os.remove(os.path.join(ROOT, dst))
+            _unfile()
             hint = 'fix it, e.g. make out-of-line helpers plain __forceinline or macros, then submit again'
             out({'error': 'would not integrate', 'detail': why, 'next': hint}, as_json,
                 'Matches, but would not integrate: %s\nnext: %s' % (why, hint))
             return FAILED
         if opts.get('--dry-run'):
-            os.remove(os.path.join(ROOT, dst))
+            _unfile()
             out({'dry_run': True, 'kind': 'match', 'vas': vas}, as_json,
                 'dry run: READY and passes the integration pre-check; would file %s' % dst)
             return OK

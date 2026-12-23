@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4NetworkOccupant/SUB12222137_0061BDD0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cISC4NetworkOccupant_0061BDD0@@6B@ .rdata$00AA7DB8
+S ??_7cSC4NetworkOccupant_0061BDD0@@6BcS3DModelInstanceBase_0061BDD0@@@ .rdata$00AA7F10
+S ??_7cSC4NetworkOccupant_0061BDD0@@6BcS3DModelInstanceBasic_0061BDD0@@@ .rdata$00AA7F5C
+S ??_7cSC4NetworkOccupant_0061BDD0@@6BcPropertyBase1_0061BDD0@@@ .rdata$00AA7F60
+S ??_7cSC4NetworkOccupant_0061BDD0@@6BcPropertyBase0_0061BDD0@@@ .rdata$00AA7F78
+S ??_7cSC4NetworkOccupant_0061BDD0@@6BcOccupantInterface1_0061BDD0@@@ .rdata$00AA7FDC
+S ??_7cSC4NetworkOccupant_0061BDD0@@6BcOccupantInterface0_0061BDD0@@@ .rdata$00AA7FF8
+S ??_7cSC4NetworkOccupant_0061BDD0@@6B@ .rdata$00AA8080
+S ??_8cSC4NetworkOccupant_0061BDD0@@7B@ .rdata$00AA81C4
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cS3DModelInstanceBase_0061BDD0@@6B@
+R ?d0_0061BDD0@cSC4NetworkOccupant_0061BDD0@@$4PPPPPPPM@A@AEXXZ

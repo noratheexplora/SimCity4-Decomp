@@ -1,1 +1,0 @@
-00916EAA	noratheexplora	b125: only the place of the shared '0' block is left (original keeps the copy of the first array case and jumps into the Char case's lea ecx; ours keeps the last), the rest of the rel is the jump table. Tried: RZChar as its own case, count == 0 first (0.205), Char read as uint8_t: no change. Written from the binary only.

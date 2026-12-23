@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4EffectsManager/SUB12222137_005922A0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?erase@?$vector@UcEffectComponent_005922A0@@V?$allocator@UcEffectComponent_005922A0@@@_STL@@@_STL@@QAEPAUcEffectComponent_005922A0@@PAU3@0@Z

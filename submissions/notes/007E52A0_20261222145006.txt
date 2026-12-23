@@ -1,1 +1,0 @@
-007E52A0	noratheexplora	Real vector<{uint, cRZString}> instantiation with the repo's cRZString.h (0.686: string copy ctor stays a call) and with inline string ctors + novtable interface (0.565, 297 B), element as struct and as std::pair: same result; __uninitialized_copy/_fill_n stay out of line. Nothing new against the 0.065 hand draft. Written from the binary only.

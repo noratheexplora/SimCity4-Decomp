@@ -1,1 +1,0 @@
-0080AB90	noratheexplora	Rewritten on real interfaces, 0.028 -> 0.004. Lever: default-constructed cRZAutoRefCount assigned in if/else keeps the retest and the inline early return. Left: after the border block x (edi) is reloaded before height (ebp); tried border locals swapped or inline, x/y order, sum order, permuter 60 s: none. Written from the binary only.

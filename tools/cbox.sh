@@ -45,7 +45,11 @@ ensure() {
 # start the job server once per container (one docker exec -d) when its heartbeat is stale
 serve() {
   hb="$D/buildroot/try/q/heartbeat"
-  if [ -z "$(find "$hb" -mmin -1 2>/dev/null)" ]; then
+  # (23 Dec) if the heartbeat stays stale (file locked, server hung), start at most one server a minute:
+  # a server per compile filled the memory with job servers.
+  tried="$D/work/.cserve_try"
+  if [ -z "$(find "$hb" -mmin -1 2>/dev/null)" ] && [ -z "$(find "$tried" -mmin -1 2>/dev/null)" ]; then
+    touch "$tried"
     ensure
     mkdir -p "$D/buildroot/try/q"
     cp "$D/tools/cserve.ps1" "$D/buildroot/try/cserve.ps1"

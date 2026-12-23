@@ -1,0 +1,70 @@
+# COMDATs of src/game/_unsorted/SUB12222137_0044EED0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_03IMLOALHE@low?$AA@ .rdata$00A82BC0
+S ??_C@_08BEHKFNNO@disabled?$AA@ .rdata$00A86D90
+S ??_C@_0P@NMFPDLNF@AutoZoomChange?$AA@ .rdata$00A86DF8
+S ??_C@_0M@PHMGKGIP@CPUPriority?$AA@ .rdata$00A86E08
+S ??_C@_08BNHHHDGN@CPUCount?$AA@ .rdata$00A86E14
+S ??_C@_07MPMJBOHF@UserDir?$AA@ .rdata$00A86E20
+S ??_C@_03FMDJEINH@RDD?$AA@ .rdata$00A86E28
+S ??_C@_03DAGEMKNE@sim?$AA@ .rdata$00A86E2C
+S ??_C@_05LLDJOKNO@music?$AA@ .rdata$00A86E30
+S ??_C@_05MHNANJII@sound?$AA@ .rdata$00A86E40
+S ??_C@_05KNIAAKIP@audio?$AA@ .rdata$00A86E48
+S ??_C@_07FKOHLIIJ@directx?$AA@ .rdata$00A86E54
+S ??_C@_02KIIGLGOP@dx?$AA@ .rdata$00A86E5C
+S ??_C@_04ODODHOMI@soft?$AA@ .rdata$00A86E60
+S ??_C@_06BKLEJAEP@opengl?$AA@ .rdata$00A86E68
+S ??_C@_01LPLHEDKD@d?$AA@ .rdata$00A86E70
+S ??_C@_01JEJKBAGA@g?$AA@ .rdata$00A86E74
+S ??_C@_08EOLBFHPE@?$CFux?$CFux?$CFu?$AA@ .rdata$00A86E80
+S ??_C@_03MNOLJCIH@IME?$AA@ .rdata$00A86E8C
+S ??_C@_07KBAMPNJK@verbose?$AA@ .rdata$00A86E90
+S ??_C@_0BC@EPCCIFHH@ExceptionHandling?$AA@ .rdata$00A86E98
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?fill@_STL@@YAXPAD0ABD@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PBD@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@II@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD000U?$_Eq_traits@V?$char_traits@D@_STL@@@0@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ID@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
+R ?resize@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXID@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ??0cRZString@@QAE@ABV0@II@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ??_C@_05LNKCELPI@radio?$AA@
+R ??_C@_01HHGOMJKL@l?$AA@
+R ??_C@_01NOFIACDB@w?$AA@
+R ??_C@_01INIBCBCB@f?$AA@
+R ??_C@_07MHHIKOPA@enabled?$AA@
+R ??_C@_02LIELOMNJ@on?$AA@
+R ??_C@_03MCADLMAF@off?$AA@

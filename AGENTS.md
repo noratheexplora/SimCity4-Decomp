@@ -235,7 +235,7 @@ to redo them:
 - Use real class members and real types: a field of the class, not
   `*(T*)((char*)this + 0x34)` or `*(T*)(p + off)`. Name padding after its offset
   (`pad_0x94`) instead of `p94`. If a member must sit at an offset, add
-  `static_assert(offsetof(C, m) == 0x34, "")`.
+  `static_assert(offsetof(C, m) == 0x34, "")` (cl 13.10 has no `static_assert`: define a one-line macro in the file, for example `#define SC4_ASSERT(c) typedef char sc4_assert_[(c) ? 1 : -1]`).
 - Call virtuals through a declared class with a named virtual, not a cast function
   pointer read from a vtable offset. Name placeholder slots after their offset
   (`vfn_0x30`) when you do not know what they do, and keep the slot count and order.

@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSC4WeatherSimulator/SUB12222137_00728C40_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cWeatherInterface_0x04_00728C40@@6B@
+R ??_7cIGZMessageTarget2_00728C40@@6B@
+R ??_7cIGZSerializable_00728C40@@6B@
+R ??_7cSC4WeatherSimulator_00728C40@@6BcIGZSerializable_00728C40@@@
+R ??_7cSC4WeatherSimulator_00728C40@@6BcIGZMessageTarget2_00728C40@@@
+R ??_7cSC4WeatherSimulator_00728C40@@6BcWeatherInterface_0x04_00728C40@@@
+R ??_7cSC4WeatherSimulator_00728C40@@6BcISC4WeatherSimulator_00728C40@@@
+R ?QueryInterface@cSC4WeatherSimulator_00728C40@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4WeatherSimulator_00728C40@@W3AEIXZ
+R ?Release@cSC4WeatherSimulator_00728C40@@W3AEIXZ
+R ?QueryInterface@cSC4WeatherSimulator_00728C40@@W7AE_NIPAPAX@Z
+R ?AddRef@cSC4WeatherSimulator_00728C40@@W7AEIXZ
+R ?Release@cSC4WeatherSimulator_00728C40@@W7AEIXZ
+R ?QueryInterface@cSC4WeatherSimulator_00728C40@@WM@AE_NIPAPAX@Z
+R ?AddRef@cSC4WeatherSimulator_00728C40@@WM@AEIXZ
+R ?Release@cSC4WeatherSimulator_00728C40@@WM@AEIXZ

@@ -1,0 +1,14 @@
+# COMDATs of src/game/_unsorted/SUB12222137_005DDEC0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cFocusWatcher_005DCAD0@@6B@ .rdata$00AA2B5C
+R ??_7cSC4FlagOccupantFilter_005DCAD0@@6BcIGZSerializable_005DCAD0@@@
+R ??_7cSC4FlagOccupantFilter_005DCAD0@@6BcISC4OccupantFilter_005DCAD0@@@
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@ABV0@@Z
+R ?QueryInterface@cSC4OccupantFilter_005DCAD0@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4OccupantFilter_005DCAD0@@W3AEIXZ
+R ?Release@cSC4OccupantFilter_005DCAD0@@W3AEIXZ
+R ?CombineViews_005DCAD0@@YAPAVcIGZBuffer@@PAPAV1@@Z
+R __real@3f000000

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cGZWinColorPicker2/SUB12222137_00664FA0_M.cpp placed at their original addresses (tools/check.py)
+S __real@3f747652 .rdata$00AAD674
+R _atan2f
+R __real@3f800000
+R __real@00000000

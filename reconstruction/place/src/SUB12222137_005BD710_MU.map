@@ -1,0 +1,7 @@
+# COMDATs of src/game/_unsorted/SUB12222137_005BD710_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSequenceEffect_005BD710@@6BcRZRefCount@@@ .rdata$00AA1064
+S ??_7cSequenceEffect_005BD710@@6BcIEffectUnknown_005BD710@@@ .rdata$00AA1078
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cIEffectUnknown_005BD710@@6B@
+R ??1?$cRZAutoRefCount@UcIGZUnknown@@@@QAE@XZ
+R ??_EcSequenceEffect_005BD710@@W3AEPAXI@Z

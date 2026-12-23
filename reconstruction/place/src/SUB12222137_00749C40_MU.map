@@ -1,0 +1,11 @@
+# COMDATs of src/game/std/SUB12222137_00749C40_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40490fdb .rdata$00AB3B70
+L __real@40490fdb
+S __real@40c90fdb .rdata$00AB3B74
+L __real@40c90fdb
+R _atan2f
+R ?atan2@@YAMMM@Z
+R __real@4f800000
+R ?_M_advance@?$_Deque_iterator_base@I@_STL@@QAEXH@Z
+R __real@3fc90fdb
+N __real@3fc90fdb __real@3fc90fdb$00AA8D30

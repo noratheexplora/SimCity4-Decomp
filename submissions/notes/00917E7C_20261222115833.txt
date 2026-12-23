@@ -1,1 +1,0 @@
-00917E7C	noratheexplora	b125 agent b: 12 forms of the length sum (two statements, int casts, operand order, &out[n] - buffer, own strlen declaration, inline wrapper, separate pathLength): cl always evaluates the strlen call before out - buffer; permuter 60 s (1339 variants) no gain. instruction-order residue. Written from the binary only.

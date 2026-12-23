@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cHitResourceFactory/SUB12222137_00942F24_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_05BFDCPAGB@Track?$AA@ .rdata$00AD4638
+R ??_7cSndValue_00942F24@@6B@
+R ??0?$cRZAutoRefCount@VcSndHitListMap_00942F24@@@@QAE@PAVcSndHitListMap_00942F24@@@Z
+R ??0?$cRZAutoRefCount@VcSndKeyedTrack_00942F24@@@@QAE@PAVcSndKeyedTrack_00942F24@@@Z
+R ??0?$cRZAutoRefCount@VcSndPropertyMap28_00942F24@@@@QAE@PAVcSndPropertyMap28_00942F24@@@Z
+R ??0?$cRZAutoRefCount@VcSndTrackMap_00942F24@@@@QAE@PAVcSndTrackMap_00942F24@@@Z
+R ??_7?$tSndValue_00942F24@I$0OLGBOEPH@@@6B@

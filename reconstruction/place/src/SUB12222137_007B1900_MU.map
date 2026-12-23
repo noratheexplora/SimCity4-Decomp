@@ -1,0 +1,23 @@
+# COMDATs of src/game/cSC4WinRegionScreen/SUB12222137_007B1900_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0O@ECLGLGOE@region_global?$AA@ .rdata$00AB94BC
+S ??_C@_08GCEHDLGL@LoadCity?$AA@ .rdata$00AB94CC
+S ??_C@_0L@EOMFBOPH@LoadRegion?$AA@ .rdata$00AB94D8
+S ??_C@_0BE@NGEFLKNA@SetExpandedToolTips?$AA@ .rdata$00AB94E4
+S ??_C@_0L@MPLMNLJB@ScrollDown?$AA@ .rdata$00AB94F8
+S ??_C@_0P@DANBBFLO@ScrollDownStop?$AA@ .rdata$00AB9504
+S ??_C@_0N@CNCDJDFL@ScrollUpStop?$AA@ .rdata$00AB9514
+S ??_C@_08OGGCAKGN@ScrollUp?$AA@ .rdata$00AB9524
+S ??_C@_0M@MCMPJMPA@ScrollRight?$AA@ .rdata$00AB9530
+S ??_C@_0BA@LMDNEIBF@ScrollRightStop?$AA@ .rdata$00AB953C
+S ??_C@_0P@HJCNBNOJ@ScrollLeftStop?$AA@ .rdata$00AB954C
+S ??_C@_0L@DNLIEDKI@ScrollLeft?$AA@ .rdata$00AB955C
+S ??_C@_0BB@CNCBAHGO@RegionBitmapLoad?$AA@ .rdata$00AB9568
+S ??_C@_08CHDOLENP@QuitGame?$AA@ .rdata$00AB957C
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cRegionBackdropWin_007B1900@@6B@
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ??_C@_06FMBNCPDL@Cancel?$AA@
+R __real@3f000000
+R __real@3b800000
+N __real@3b800000 __real@3b800000$00AA6E60

@@ -1,0 +1,52 @@
+# COMDATs of src/game/cSC4ConfigRuleManager/SUB12222137_007D13C0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0L@LBCEOKHI@two?5stages?$AA@ .rdata$00ABB3AC
+S ??_C@_0BC@CBBIKLPO@standard?5hardware?$AA@ .rdata$00ABB3B8
+S ??_C@_0P@CJNECOPK@UseSecondStage?$AA@ .rdata$00ABB3CC
+S ??_C@_0N@PLCJCBGE@RenderDecals?$AA@ .rdata$00ABB3DC
+S ??_C@_0O@MJALNGOO@RenderShadows?$AA@ .rdata$00ABB3EC
+S ??_C@_0BD@BPEKKNAP@RenderCloudsAndFog?$AA@ .rdata$00ABB3FC
+S ??_C@_0BC@IKEANPCG@standard?5software?$AA@ .rdata$00ABB410
+S ??_C@_0BH@MBGLLHGK@Using?5fallback?5rules?4?6?$AA@ .rdata$00ABB424
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??_7cIGZString@@6B@
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ?_M_insert_overflow@?$vector@UtRuleFlag_007D13C0@@V?$allocator@UtRuleFlag_007D13C0@@@_STL@@@_STL@@IAEXPAUtRuleFlag_007D13C0@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UtRuleNumber_007D13C0@@V?$allocator@UtRuleNumber_007D13C0@@@_STL@@@_STL@@IAEXPAUtRuleNumber_007D13C0@@ABU3@ABU__false_type@2@I_N@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
+R ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ??0cRZString@@QAE@ABV0@II@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ??0tConfigRule_007D13C0@@QAE@XZ
+R ??_C@_07CIFAGBMG@unknown?$AA@
+R ??1tConfigRule_007D13C0@@QAE@XZ
+R ??0tConfigRule_007D13C0@@QAE@ABU0@@Z
+R ?erase@?$vector@UtConfigRule_007D13C0@@V?$allocator@UtConfigRule_007D13C0@@@_STL@@@_STL@@QAEPAUtConfigRule_007D13C0@@PAU3@0@Z
+R ?_M_insert_overflow@?$vector@UtConfigRule_007D13C0@@V?$allocator@UtConfigRule_007D13C0@@@_STL@@@_STL@@IAEXPAUtConfigRule_007D13C0@@ABU3@ABU__false_type@2@I_N@Z

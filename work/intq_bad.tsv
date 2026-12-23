@@ -92,3 +92,6 @@ sub12161046_0078C8C0_m	39afac25a43994900c2944185f6a5b45a56fe591	first difference
 sub12192322_00A729A0_mu	9ec1df5f6a15579b198b9ceabac8c231eabb3a65	first difference: .text 0x00567082 in obj\src\MB_00567080_MUU.obj:(.text$00567080)+0x2 PRECHECK DIFFERENT
 sub12220154_006A1A40_mu	56b39ede097cc66ba67469318248f9fae5592765	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
 sub12220154_005A0D40_mu	ecd9a734a6b8cb354ec15c2f448574051ccc8531	first difference: .text 0x00407A6D in obj\libs\collate.obj:(.text$00407A50)+0x1D PRECHECK DIFFERENT
+sub12222137_00451260_mu	cf380c4b89c41d16c9e7a9a13ec999f1db5a467a	DB97f_namedlist.obj : error LNK2001: unresolved external symbol "public: virtual void * __thiscall cRZString::`vector deleting destructor'(unsigned int)" (??_EcRZString@@UAEPAXI@Z) DBSetFieldVariant.obj : error LNK2001: unresolved external symbol "public: virtual void * __thiscall cRZString::`vector
+sub12222137_0097D345_mu	b7142ac754fd8ed62456fd486ca1878b5ac73f08	DIFFERENT (file sizes 7524352 / 7524352)
+sub12222137_0097D4A8_mu	0e5e7c64ed0dabb4085198553d4687c76721efcc	DIFFERENT (file sizes 7524352 / 7524352)

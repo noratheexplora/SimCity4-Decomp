@@ -1,0 +1,6 @@
+# COMDATs of src/game/cDib/SUB12222137_008F3640_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0P@IPMOAJBM@DrawDibRealize?$AA@ .rdata$00ACC960
+S ??_C@_0N@GIIEHCFF@DrawDibClose?$AA@ .rdata$00ACC970
+S ??_C@_0M@IANCMLH@DrawDibDraw?$AA@ .rdata$00ACC980
+S ??_C@_0M@EJNNNEOJ@DrawDibOpen?$AA@ .rdata$00ACC98C
+S ??_C@_0M@LFKFALEL@msvfw32?4dll?$AA@ .rdata$00ACC998
