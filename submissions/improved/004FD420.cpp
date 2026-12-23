@@ -12,8 +12,10 @@ struct cS3DVector3
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+	cS3DVector3 operator*(float f) const { cS3DVector3 product(*this); product *= f; return product; }
+	// a loop over the components: the binary keeps the factor on the x87 stack after the last product
+	cS3DVector3 &operator*=(float f) { for (int i = 0; i < 3; ++i) (*this)[i] *= f; return *this; }
+	float &operator[](int i) { return (&x)[i]; }
 	float Dot(const cS3DVector3 &o) const { return x * o.x + (y * o.y + z * o.z); }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
 	float LengthSquared() const { return x * x + (y * y + z * z); }
@@ -80,8 +82,8 @@ void cSC4Airplane::SetOrientation(const cS3DVector3 &newDirection)
 	rotation.SetRotationBetween(DAT_00b09904, direction);
 	float sine = (float)sqrt(1.0f - rotation.w * rotation.w);
 	float angle = (float)acos(rotation.w) * 2.0f;
-	float scale = fabs(sine) < 0.0001f ? 1.0f : 1.0f / sine;
-	if (rotation.axis.y * scale > 0.0f)
+	cS3DVector3 axis = rotation.axis * (fabs(sine) < 0.0001f ? 1.0f : 1.0f / sine);
+	if (axis.y > 0.0f)
 		angle = -angle;
 	heading = angle;
 }
