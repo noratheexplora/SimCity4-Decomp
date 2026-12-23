@@ -1,0 +1,1 @@
+00744760	noratheexplora	fi (b126): expanded GetNeighbors (integrated 00741710) fixes the x copy and the mask in dl: 0.052, equal size. Left: only the stack slots of the vertex array pointer (0x10) and the widened mask (0x14) are swapped. Tried local array pointers (0.061), int mask (0.398), loop variables per loop, an altitude accessor (all 0.052). Written from the binary only.

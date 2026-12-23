@@ -1,0 +1,1 @@
+005EE800	noratheexplora	fi (b126): draft facts rechecked against the asm (offsets, vtable slots, 0.0 double constant, pi/2 factor): correct. Plain Euler forms without the draft's double copies of cos/sin: float args with cosf/sinf 0.573, double args 0.590 (456 B against 440). Left: x87 operand order and spills only. Written from the binary only.
