@@ -41,7 +41,7 @@ struct tShoreObject
 class cSTEWaterRipple
 {
 public:
-	void CreateShoreObject(const std::deque<int> &cells);
+	void CreateShoreObject(const std::deque<long> &cells);
 
 private:
 	uint8_t pad_0x00[0x2c];         // TODO(layout): not used here
@@ -51,11 +51,11 @@ private:
 };
 
 #pragma code_seg(".text$00761A00")
-void cSTEWaterRipple::CreateShoreObject(const std::deque<int> &cells)
+void cSTEWaterRipple::CreateShoreObject(const std::deque<long> &cells)
 {
 	mShoreObjects.push_back(tShoreObject());
 	tShoreObject &shore = mShoreObjects.back();
-	for (std::deque<int>::const_iterator it = cells.begin(), end = cells.end(); it != end; ++it)
+	for (std::deque<long>::const_iterator it = cells.begin(), end = cells.end(); it != end; ++it)
 	{
 		cS3DVector2 position;
 		position.x = (*it % mCellCountX) * 16.0f;
