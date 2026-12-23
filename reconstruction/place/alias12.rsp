@@ -1,3 +1,5 @@
+"/alternatename:?Erase@cMapRec@@QAEXUSetIt@@@Z=?erase@?$_Rb_tree@IU?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@2@@Z"
+"/alternatename:?Erase@cRZString@@UAEAAVcIGZString@@II@Z$F=?Erase@cRZString@@UAEAAVcIGZString@@II@Z"
 "/alternatename:?Erase@cRZStringF@@UAEAAVcIGZString@@II@Z=?Erase@cRZString@@UAEAAVcIGZString@@II@Z"
 "/alternatename:?Erase@cScopeVec@@QAEPAPAUcIScope@@PAPAU2@0@Z=?erase@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEPAEPAE0@Z"
 "/alternatename:?Erase@cSet121@@QAEXUSetIt121@@@Z=?erase@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@2@@Z"
@@ -943,6 +945,3 @@
 "/alternatename:?F5daef0@G38E@@QAEXH@Z=??4?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
 "/alternatename:?F5dbc40_118@@YAHPAUG118R_005DBDC0@@IH@Z=?FUN_005dbc40@@YAHPAHII@Z"
 "/alternatename:?F5e55e0_007795A0@@YAPAXH@Z=?G20NewArray@@YAPAXI@Z"
-"/alternatename:?F5e5620@@YAXI@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
-"/alternatename:?F5e5620@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
-"/alternatename:?F5e5620_00801ED0@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"

@@ -1,3 +1,6 @@
+"/alternatename:?CaptureMouse@ListX@@QAEXXZ=?WinMgrCall29@cGZWin@@QAE_NXZ"
+"/alternatename:?CaptureMouse@TE@@QAEXXZ=?WinMgrCall29@cGZWin@@QAE_NXZ"
+"/alternatename:?CaptureMouse@cGZWin@@QAE_NXZ=?WinMgrCall29@cGZWin@@QAE_NXZ"
 "/alternatename:?CaptureMouse@cGZWinLineInput@@QAE_NXZ=?WinMgrCall29@cGZWin@@QAE_NXZ"
 "/alternatename:?CaptureMouse@cGZWinListBox@@QAE_NXZ=?WinMgrCall29@cGZWin@@QAE_NXZ"
 "/alternatename:?CaptureMouse@cGZWinPanel@@QAE_NXZ=?WinMgrCall29@cGZWin@@QAE_NXZ"
@@ -823,5 +826,3 @@
 "/alternatename:?Cp_00589AF0@T005AB920_005AB920@@QAEXPAU1@@Z=?FUN_00589af0_00589AF0@@YIPAIPAIH0@Z"
 "/alternatename:?Cp_0058DBA0@T0058E120_0058E120@@QAEXPAU1@@Z=?F@S376h_0058DBA0@@QAEPAU1@PBU1@@Z"
 "/alternatename:?Cp_005DAEF0@T005DB070_005DB070@@QAEXPAU1@@Z=??4?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
-"/alternatename:?Cp_005DAEF0@T005DB0C0_005DB0C0@@QAEXPAU1@@Z=??4?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
-"/alternatename:?Cp_005DB110@G239E_005DB6F0@@QAEXABU1@@Z=??0?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE@ABV01@@Z"

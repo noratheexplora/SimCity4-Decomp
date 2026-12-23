@@ -1,4 +1,3 @@
-/INCLUDE:??_C@_0BC@MPBIENGO@columngridenabled?$AA@
 /INCLUDE:??_C@_0BC@MPNENLAD@kUseVertexBuffers?$AA@
 /INCLUDE:??_C@_0BC@NCCHFIAO@Go?5To?53D?5View?5?$CIG?$CJ?$AA@
 /INCLUDE:??_C@_0BC@NIAMKDHJ@?5?$FLhandling?5event?$FN?$AA@
@@ -1891,3 +1890,4 @@
 /INCLUDE:?AddRef@cGZMessageServer@@WBM@AEIXZ
 /INCLUDE:?AddRef@cGZPersistDBSerialRecordBase@@W3AEIXZ
 /INCLUDE:?AddRef@cGZPersistDBSerialRecordBase@@WBM@AEIXZ
+/INCLUDE:?AddRef@cGZPersistDBSerialRecordBase@@WCM@AEIXZ

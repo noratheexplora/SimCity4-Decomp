@@ -119,7 +119,9 @@ during a long one. Functions get integrated all the time; with a stale checkout
 - `submit` accepts a file when every VA you list is MATCH (it writes a
   match-only copy to `submissions/match/`), or when you improved `rel` on
   the current best draft (`submissions/improved/`). Commit that file and
-  open a pull request; several submissions in one PR are fine. `submit`
+  open a pull request, never a draft: if the files are ready to submit, open a
+  normal pull request; if they are not, do not open one yet. Several
+  submissions in one PR are fine. `submit`
   rejects files that use `__asm`, `_emit` or `volatile`, and runs the
   integrator's pre-check, so an accepted file is ready to merge. If the
   recorded best draft is wrong code (it scores well but does something
