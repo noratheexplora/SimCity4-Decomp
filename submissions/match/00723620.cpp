@@ -129,7 +129,7 @@ public:
 	virtual void GetCellBounds(cCellRect &bounds);   // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void GetSize(int &x, int &z);   // +0x54
+	virtual void GetLotCell(int &x, int &z);   // +0x54
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
@@ -250,7 +250,7 @@ struct cRoute   // 0x20 bytes
 	std::list<cRouteLink> links;
 	std::list<cRoutePath> paths;
 	uint16_t field_0x18, field_0x1a;
-	uint8_t sizeX, sizeZ;
+	uint8_t lotX, lotZ;
 	bool field_0x1e;
 };
 typedef std::list<cRoute> RouteList;
@@ -295,10 +295,10 @@ void cSC4TrafficSimulator::AddRoute(cISC4Occupant *occupant)
 	route.field_0x18 = 0;
 	route.field_0x1a = 0;
 	route.field_0x1e = false;
-	int sizeX, sizeZ;
-	occupant->GetSize(sizeX, sizeZ);
-	route.sizeX = sizeX;
-	route.sizeZ = sizeZ;
+	int lotX, lotZ;
+	occupant->GetLotCell(lotX, lotZ);
+	route.lotX = lotX;
+	route.lotZ = lotZ;
 
 	bool found[3];
 	found[0] = false;
