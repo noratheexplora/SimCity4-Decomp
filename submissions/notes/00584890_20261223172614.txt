@@ -1,0 +1,1 @@
+00584890	noratheexplora	Read again, not compiled: the draft is on declared types and has the original's code; the only difference is register allocation (this in ebp, zero and then the manager in edi, bool in ebx), which the earlier notes already covered with about 20 forms. Written from the binary only.
