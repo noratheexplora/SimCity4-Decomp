@@ -31,9 +31,22 @@ struct sCellCode
 	bool isAssigned;             // +0x04
 	bool isFree;                 // +0x05, no piece of the rule stands on the cell
 };
+// The game's vector takes the fill value of resize() by reference and indexes its start pointer directly
+// (same declaration as in submissions/match/00492CC0.cpp and the integrated files of 0x004E2120 and 0x006574A0).
+template <class T> struct cGameVector : std::vector<T>
+{
+	T &operator[](size_type n) { return _M_start[n]; }
+	void resize(size_type newSize, const T &value = T())
+	{
+		if (newSize < size())
+			erase(begin() + newSize, end());
+		else
+			insert(end(), newSize - size(), value);
+	}
+};
 struct cCellGrid
 {
-	std::vector<uint8_t> cells;
+	cGameVector<uint8_t> cells;
 	int width;                   // +0x0c
 };
 
