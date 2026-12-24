@@ -1,0 +1,1 @@
+004E3920	noratheexplora	Return forms (one result variable, shared exit, member returned at the end, hit test inverted, body in an inline member: not inlined) all give the same this/occ swap esi/edi (0.354). The permuter only removes it by testing wealth 3..6 before the zone test, which is not the order of the original. register residue. Written from the binary only.
