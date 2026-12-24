@@ -1,0 +1,1 @@
+00737870	noratheexplora	b127: the filed form is a plain improvement (0.372 -> 0.321). That the driver call behind SetTexColor (0x7D30B0) reads four floats is inferred from the frame (colour and strength lie side by side and 0x7D30B0 passes the pointer on), not read from the driver's body. Written from the binary only.
