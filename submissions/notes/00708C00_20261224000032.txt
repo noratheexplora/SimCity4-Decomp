@@ -1,0 +1,1 @@
+00708C00	noratheexplora	batch127 fa: storing the building helper's code only when it is a rejection (int reason = CheckBuilding(lot); if (reason != 0x1b) result = reason;) gives 0.225: the outer iterator goes to memory, as in the single-body forms. One compile, no other new idea; not continued. Written from the binary only.
