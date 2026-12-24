@@ -40,27 +40,22 @@ struct Body2
 	char pad_0x28[0x6c - 0x28];
 	Rotation2 rotation;     // +0x6c
 };
+inline Vec2 operator*(const Rotation2 &r, const Vec2 &v) { return Vec2(r.c * v.x - r.s * v.y, r.s * v.x + r.c * v.y); }
 Vec2 FindDeepestCorner(const Body2 *body, const Vec2 &axis, const Body2 *other);   // 0x005BA080
 Vec2 RelativeVelocity(const Body2 *a, const Body2 *b, const Vec2 &point);          // 0x005BA180
 #pragma code_seg(".text$005BA2F0")
 bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2 *point)
 {
-	float deltaX = b->position.x - a->position.x;
-	float deltaY = b->position.y - a->position.y;
-	Rotation2 inverse;
-	inverse = a->rotation.Inverse();
-	Vec2 offset;
-	offset.x = inverse.c * deltaX - inverse.s * deltaY;
-	offset.y = deltaY * inverse.c + inverse.s * deltaX;
+	Vec2 offset = a->rotation.Inverse() * (b->position - a->position);
 	Rotation2 turn = a->rotation.Inverse() * b->rotation;
-	float minusSine = -turn.s;
-	if (fabs(offset.x) - (fabs(minusSine * b->halfSize.y) + (float)fabs(turn.c * b->halfSize.x) + a->halfSize.x) > 0.0f)
+	Vec2 axisY = turn.AxisY();
+	if (fabs(offset.x) - (fabs(axisY.x * b->halfSize.y) + (float)fabs(turn.c * b->halfSize.x) + a->halfSize.x) > 0.0f)
 		return false;
-	if (fabs(offset.y) - (fabs(turn.s * b->halfSize.x) + (float)fabs(turn.c * b->halfSize.y) + a->halfSize.y) > 0.0f)
+	if (fabs(offset.y) - (fabs(turn.s * b->halfSize.x) + (float)fabs(axisY.y * b->halfSize.y) + a->halfSize.y) > 0.0f)
 		return false;
-	if (fabs(turn.c * offset.x + turn.s * offset.y) - (fabs(turn.s) * a->halfSize.y + (float)fabs(turn.c) * a->halfSize.x + b->halfSize.x) > 0.0f)
+	if (fabs(Dot(turn.AxisX(), offset)) - (fabs(turn.s) * a->halfSize.y + (float)fabs(turn.c) * a->halfSize.x + b->halfSize.x) > 0.0f)
 		return false;
-	if (fabs(minusSine * offset.x + turn.c * offset.y) - (fabs(minusSine) * a->halfSize.x + (float)fabs(turn.c) * a->halfSize.y + b->halfSize.y) > 0.0f)
+	if (fabs(Dot(axisY, offset)) - (fabs(axisY.x) * a->halfSize.x + (float)fabs(axisY.y) * a->halfSize.y + b->halfSize.y) > 0.0f)
 		return false;
 	Vec2 corner0 = FindDeepestCorner(a, a->rotation.AxisX(), b);
 	Vec2 corner1 = FindDeepestCorner(a, a->rotation.AxisY(), b);
