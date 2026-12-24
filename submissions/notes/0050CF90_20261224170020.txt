@@ -1,0 +1,1 @@
+0050CF90	noratheexplora	b128: vector components through operator[] everywhere: 0.018 -> 0.009. Left: where direction.y = 0 is stored, and the copy of walk->direction loads x, y, z before it stores x. Written from the binary only.

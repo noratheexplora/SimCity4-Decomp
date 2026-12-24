@@ -1,0 +1,1 @@
+005B71E0	noratheexplora	b128: vector components read through operator[] everywhere: 0.014 -> 0.005. Left: x is stored to the particle before z at 005B74A6. Written from the binary only.
