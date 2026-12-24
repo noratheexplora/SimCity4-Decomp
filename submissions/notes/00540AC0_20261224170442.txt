@@ -1,0 +1,1 @@
+00540AC0	noratheexplora	b128: matrix * vector sums grouped m1*y + (m2*z + m0*x) as in integrated 00580D20/005BE4E0 plus operator[] reads: 0.048 -> 0.010, both loops exact. Left: the sum order of the stop point only (binary z, y, x) and test bl,bl two instructions early. No change: matrix constructor, TransformInPlace, stop from points[0] or *begin(). Written from the binary only.

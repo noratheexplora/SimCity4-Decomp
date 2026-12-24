@@ -35,18 +35,18 @@ struct cS3DMatrix3
 	// as in the matched 005682F0
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q.y * q.y + q.y * q.y;
-		float xx = q.x * q.x + q.x * q.x;
-		float zz = q.z * q.z + q.z * q.z;
+		float yy = q[1] * q[1] + q[1] * q[1];
+		float xx = q[0] * q[0] + q[0] * q[0];
+		float zz = q[2] * q[2] + q[2] * q[2];
 		rows[2][2] = 1.0f - xx - yy;
 		rows[1][1] = 1.0f - xx - zz;
 		rows[0][0] = 1.0f - yy - zz;
-		float xz = q.z * q.x + q.z * q.x;
-		float xy = q.y * q.x + q.y * q.x;
-		float xw = q.x * w + q.x * w;
-		float yz = q.z * q.y + q.z * q.y;
-		float yw = q.y * w + q.y * w;
-		float zw = q.z * w + q.z * w;
+		float xz = q[2] * q[0] + q[2] * q[0];
+		float xy = q[1] * q[0] + q[1] * q[0];
+		float xw = q[0] * w + q[0] * w;
+		float yz = q[2] * q[1] + q[2] * q[1];
+		float yw = q[1] * w + q[1] * w;
+		float zw = q[2] * w + q[2] * w;
 		rows[0][1] = xy + zw;
 		rows[0][2] = xz - yw;
 		rows[1][0] = xy - zw;
@@ -117,7 +117,7 @@ public:
 extern cISTETerrain *DAT_00b43cf4;
 inline float GetDepth(cISTETerrain *terrain, const cS3DVector3 &position)
 {
-	return terrain->GetSeaLevel() - terrain->GetAltitude(position.x, position.z);
+	return terrain->GetSeaLevel() - terrain->GetAltitude(position[0], position[2]);
 }
 class cSC4Watercraft
 {
@@ -209,9 +209,9 @@ bool cSC4Watercraft::SinkTick()
 				depth = 0.0f;
 			float sinkStart = maxSinkAngle * 0.6f;
 			float sunk = (turned - sinkStart) / sinkStart;
-			cS3DVector3 drawPosition(transform.position.x, 0.0f, transform.position.z);
-			drawPosition.y = DAT_00b43cf4->GetSeaLevel() - sunk * depth;
-			position.y = DAT_00b43cf4->GetSeaLevel() - depth * progress;
+			cS3DVector3 drawPosition(transform.position[0], 0.0f, transform.position[2]);
+			drawPosition[1] = DAT_00b43cf4->GetSeaLevel() - sunk * depth;
+			position[1] = DAT_00b43cf4->GetSeaLevel() - depth * progress;
 			transform.SetPosition(drawPosition);
 			lastPosition = currentPosition;
 			currentPosition = position;

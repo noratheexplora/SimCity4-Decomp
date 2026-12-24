@@ -48,9 +48,9 @@ inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 }
 inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
-	return cS3DVector3(v[0] * a.m[0][0] + v[1] * a.m[1][0] + v[2] * a.m[2][0],
-	                   v[0] * a.m[0][1] + v[1] * a.m[1][1] + v[2] * a.m[2][1],
-	                   v[0] * a.m[0][2] + v[1] * a.m[1][2] + v[2] * a.m[2][2]);
+	return cS3DVector3(v[0] * a.m[0][0] + (v[1] * a.m[1][0] + v[2] * a.m[2][0]),
+	                   v[0] * a.m[0][1] + (v[1] * a.m[1][1] + v[2] * a.m[2][1]),
+	                   v[0] * a.m[0][2] + (v[1] * a.m[1][2] + v[2] * a.m[2][2]));
 }
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
@@ -183,7 +183,5 @@ void cAreaEffect::SetTransforms(const cS3DTransform &local, const cS3DTransform 
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005BC3B0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005BC3B0

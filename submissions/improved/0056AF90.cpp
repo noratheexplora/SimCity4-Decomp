@@ -12,8 +12,8 @@ struct cS3DVector3
 	float x, y, z;
 	cS3DVector3() : x(DAT_00b22a80), y(DAT_00b22a80), z(DAT_00b22a80) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
+	cS3DVector3(const cS3DVector3 &other) : x(other[0]), y(other[1]), z(other[2]) {}
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
@@ -24,10 +24,10 @@ struct cS3DVector3
 };
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
-inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a[0] + b[0], a[1] + b[1], a[2] + b[2]); }
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
-	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+	return cS3DVector3(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]);
 }
 struct cS3DMatrix3
 {
@@ -222,12 +222,12 @@ bool cSC4Watercraft::RunOut(float dt)
 			up = transform.rotation * up;
 			cS3DVector3 position;
 			position = currentPosition + currentDirection * (speed * (dt * slideRate));
-			if (DAT_00b43cec->PositionIsInBounds(position.x, position.z))
+			if (DAT_00b43cec->PositionIsInBounds(position[0], position[2]))
 			{
 				int cellX = -1, cellZ = -1;
-				DAT_00b43cec->PositionToCell(position.x, position.z, &cellX, &cellZ);
-				position.y = DAT_00b43cf4->GetCellAltitude(cellX, cellZ);
-				if (fabs(position.y - currentPosition.y) < maxStep)
+				DAT_00b43cec->PositionToCell(position[0], position[2], &cellX, &cellZ);
+				position[1] = DAT_00b43cf4->GetCellAltitude(cellX, cellZ);
+				if (fabs(position[1] - currentPosition.y) < maxStep)
 				{
 					transform.Reset();
 					GetTransform(&transform);
@@ -294,7 +294,5 @@ bool cSC4Watercraft::RunOut(float dt)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0056AF90
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0056AF90

@@ -106,13 +106,13 @@ bool cSTETerrainView3D::Pick(const cS3DVector3 &origin, const cS3DVector3 &direc
 	cS3DVector3 low = { 0.0f, -32768.0f, 0.0f };
 	cS3DVector3 high = { gTerrainSizeX, 32768.0f, gTerrainSizeZ };
 	cS3DVector3 hit;
-	hit.x = origin.x;
-	hit.y = origin.y;
-	hit.z = origin.z;
+	hit[0] = origin.x;
+	hit[1] = origin.y;
+	hit[2] = origin.z;
 	if (RayIntersectsBox(origin, direction, low, high, hit))
 	{
-		float startX = (gTerrainSizeX * 0.5f > hit.x ? hit.x + 4.0f : hit.x - 4.0f) * gCellsPerMeter;
-		float startZ = (gTerrainSizeZ * 0.5f > hit.z ? hit.z + 4.0f : hit.z - 4.0f) * gCellsPerMeter;
+		float startX = (gTerrainSizeX * 0.5f > hit[0] ? hit[0] + 4.0f : hit[0] - 4.0f) * gCellsPerMeter;
+		float startZ = (gTerrainSizeZ * 0.5f > hit[2] ? hit[2] + 4.0f : hit[2] - 4.0f) * gCellsPerMeter;
 		bool isMostlyAlongZ = fabs(direction.z) > fabs(direction.x);
 		const cTerrainVertex *vertices = terrain->vertices;
 		cLineIterator line;
