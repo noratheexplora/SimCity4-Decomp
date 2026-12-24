@@ -2,14 +2,17 @@
 #include <list>
 #include <vector>
 #include "cRZAutoRefCount.h"
+// The root interface has no vtable stores in this object (see gzcom.h; as in the integrated 0x007AEDD0).
+#define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"
 
-// As cIGZString.h.
-class cIGZString : public cIGZUnknown
+// codegen-only: a copy of cIGZString.h with novtable added, as in the integrated 0x007AEDD0, because the original
+// constructors store only the cRZString vtable.
+class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -199,10 +202,9 @@ struct sRegionCityInfo
 	std::list<cRZAutoRefCount<cIGZUnknown> > list_0x70;
 	std::vector<sCityTile> vector_0x74;
 
+	// copy constructor (0x007AE7B0) and destructor (0x007ADA00) are the implicit ones
 	sRegionCityInfo() : field_0x68(-1), field_0x6c(-1) {}
-	sRegionCityInfo(const sRegionCityInfo &other);                     // 0x007AE7B0
 	int GetEdge() const { return 1 << size; }
-	~sRegionCityInfo();                                                // 0x007ADA00
 };
 
 class cSC4WinRegionView
@@ -314,4 +316,3 @@ void cSC4WinRegionScreen::PutCitiesInView()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 007B13C0
