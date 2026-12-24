@@ -454,7 +454,9 @@ void cSC4NetworkTool::InsertNetworkOccupant(cSC4NetworkCellInfo &cell, const tSo
 								}
 								float steepnessA = Steepness(normalA);
 								float steepnessB = Steepness(normalB);
-								offset.y = occupant->GetAltitude(offset.x + position.x, offset.z + position.z) - position.y - std::max(steepnessA, steepnessB) * 0.65f;
+								const float &steepness = std::max(steepnessA, steepnessB);
+								offset.y = occupant->GetAltitude(offset.x + position.x, offset.z + position.z) - position.y;
+								offset.y -= steepness * 0.65f;
 								modelOccupant->SetSecondaryModel(modelID, angle, offset);
 							}
 						}
