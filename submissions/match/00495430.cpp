@@ -60,12 +60,12 @@ struct cS3DMatrix3
 	// codegen-only: forced (tested: as a plain member cl calls it, rel 0.298)
 	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
 	{
-		float cosX = (float)cos(angleX);
-		float sinX = (float)sin(angleX);
-		float cosY = (float)cos(angleY);
-		float sinY = (float)sin(angleY);
-		float cosZ = (float)cos(angleZ);
-		float sinZ = (float)sin(angleZ);
+		float cosX = cosf(angleX);
+		float sinX = sinf(angleX);
+		float cosY = cosf(angleY);
+		float sinY = sinf(angleY);
+		float cosZ = cosf(angleZ);
+		float sinZ = sinf(angleZ);
 		float cosXsinY = cosX * sinY;
 		float sinXsinY = sinX * sinY;
 		m[0][0] = cosZ * cosY;
@@ -271,4 +271,3 @@ void cSC4ModelMaker::UpdateResourcesForOccupant(cISC4Occupant *occupant, int zoo
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00495430
