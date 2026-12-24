@@ -1,0 +1,1 @@
+0048E170	noratheexplora	b127ua: std::list tasks at +0x74 with empty(), early return against nested body, 'bool stop' local to case 0: 0.256 / 0.256 / 0.413, none better than 0.171. Left as before: constant 2 in ebx with the lock's reference spilled to [esp+0x14] in the original, imm8 and ebx = lock in ours. Written from the binary only.
