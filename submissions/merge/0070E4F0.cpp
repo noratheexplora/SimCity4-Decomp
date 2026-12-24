@@ -273,7 +273,7 @@ private:
 #pragma code_seg(".text$0068BF80")
 __declspec(noinline) bool cSC4LimitTimer::IsExpired() const
 {
-	return mLimit - ReadTimeStamp() <= 0;
+	return mLimit - ReadTimeStamp() < 0;
 }
 #pragma code_seg()
 
