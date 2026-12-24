@@ -1,0 +1,1 @@
+00556460	noratheexplora	Also tried on the 0.024 form: path and segment as one two-field struct puts both in their original slots (0x20/0x24) but moves this, the car iterator, occupant and path id (0.055); with the direct assignment it is 0.358. Written from the binary only.

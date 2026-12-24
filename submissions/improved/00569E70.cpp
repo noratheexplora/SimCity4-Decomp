@@ -19,7 +19,7 @@ struct cS3DVector3
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
 	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
 	float Length() const { return Length(x, y, z); }
-	void Normalize() { *this *= DAT_00b0a18c / Length(); }
+	void Normalize() { float factor = DAT_00b0a18c / Length(); x = factor * x; y = factor * y; z = factor * z; }
 };
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
