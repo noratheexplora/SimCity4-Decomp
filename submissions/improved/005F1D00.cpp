@@ -148,23 +148,25 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 		}
 		buffer->Release();
 	}
-	float labelHeight = camera->ToWorld(14.0f);
+
+	float pixelHeight = camera->ToWorld(14.0f);
 	float offset = camera->ToWorld(9.0f);
 	float pitch = camera->pitch;
-	labelHeight /= cosf(camera->pitch);
+	float labelHeight = pixelHeight / cosf(camera->pitch);
 	float width = (float)area.right;
 	float halfWidth = camera->ToWorld(width) * 0.5f;
 	float top = height - labelHeight - offset / cosf(pitch);
 	float texel = 1.0f / size;
+
 	mVertices[0].x = -halfWidth;
 	mVertices[0].y = top;
 	mVertices[0].z = 0.01f;
-	mVertices[0].u = texel * 0.0f;
-	mVertices[0].v = texel * 0.0f;
+	mVertices[0].u = area.left * texel;
+	mVertices[0].v = area.top * texel;
 	mVertices[1].x = -halfWidth;
 	mVertices[1].y = top - labelHeight;
 	mVertices[1].z = 0.01f;
-	mVertices[1].u = texel * 0.0f;
+	mVertices[1].u = area.left * texel;
 	mVertices[1].v = area.bottom * texel;
 	mVertices[2].x = halfWidth;
 	mVertices[2].y = top - labelHeight;
@@ -175,11 +177,12 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 	mVertices[3].y = top;
 	mVertices[3].z = 0.01f;
 	mVertices[3].u = width * texel;
-	mVertices[3].v = texel * 0.0f;
+	mVertices[3].v = area.top * texel;
+
+
 	font->SetState(fontState);
 	font->Release();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: text width declared unsigned (the original compares signed) and the string object padded to 0x20 bytes (cRZString is 0x14); rewritten on cRZString, font, buffer and vertex classes
 // improves: 005F1D00
