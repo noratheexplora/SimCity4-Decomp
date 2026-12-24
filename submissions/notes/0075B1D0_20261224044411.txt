@@ -1,0 +1,1 @@
+0075B1D0	noratheexplora	b127 second pass: the matched body of 0075B010 visible in the same file changes nothing (rel 0.007); continue instead of &&, const runs with const_iterator, while (++i < rowCount) in the second loop: identical bytes; no run reference: worse (0.077). Left: the reload order of rows and rowIndex at the end of the outer loop. Written from the binary only.
