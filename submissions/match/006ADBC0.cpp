@@ -1,0 +1,97 @@
+#include "cRZString.h"
+
+// Names inferred; types as in the matched GetChanceOfStrike (006AD950) of the same class.
+class cISCPropertyHolder;
+struct SC4Percentage { float value; SC4Percentage() : value(0) {} };
+struct sStationInfo { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
+#define V(n) virtual void vfn_##n();
+#define V4(n) V(n##0) V(n##1) V(n##2) V(n##3)
+#define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
+class cISC4Occupant { public: V4(a) V(b) V(c) virtual cISCPropertyHolder *AsPropertyHolder(); };
+class cISC4BuildingDevelopmentSimulator { public: V16(a) V16(b) V16(c) V(d) V(e) V(f) virtual bool GetStation(cISCPropertyHolder *holder, unsigned long type, sStationInfo *info); };
+class cIGZDate { public: V16(a) V4(b) V4(c) V(d) V(e) virtual unsigned long DayNumber(); };
+class cISC4Simulator { public: V4(a) V(b) V(c) V(d) virtual cIGZDate *GetSimDate(); };
+class cISC4City { public: V16(a) V16(b) V16(c) V(d) V(e) virtual cISC4Simulator *GetSimulator(); };
+class cISC4News
+{
+public:
+	V4(a) V4(b) V(c) V(d)
+	virtual void PostBegin(const cRZString &text, cISC4Occupant *occupant, int option);   // +0x28
+	V(e)
+	virtual void PostEnd(const cRZString &text, cISC4Occupant *occupant);                 // +0x30
+};
+class cISC4App { public: V16(a) V16(b) V4(c) V4(d) V4(e) V(h) V(i) V(j) virtual cISC4News *GetNews(); };
+class cRZRandom { public: float Uniform(double low, double high); int field_0x00; };
+class cSC4ResponseCurve { public: float GetOutputValue(float x); };
+extern SC4Percentage gFull;      // 0xB0D28C
+extern const char *gStrikeText;  // 0xB0D288
+extern cISC4App *gApp;           // 0xB43CEC
+bool GetPropertyValue(cISCPropertyHolder *holder, unsigned long id, unsigned long *value);
+void SetPropertyValue(cISCPropertyHolder *holder, unsigned long id, unsigned long value);
+
+class cSC4FireProtectionSimulator
+{
+public:
+	char pad_0x00[0x18];
+	cRZRandom random;
+	char pad_0x1c[0x6c - 0x1c];
+	cISC4City *city;
+	int field_0x70;
+	cISC4BuildingDevelopmentSimulator *stations;
+	char pad_0x78[0xb0 - 0x78];
+	unsigned long type;
+	char pad_0xb4[0xec - 0xb4];
+	SC4Percentage minimumStrength;
+	cSC4ResponseCurve curve;
+	char pad_0xf1[0x104 - 0xf1];
+	unsigned long strikeLength;
+	bool UpdateStrike(cISC4Occupant *station);
+};
+#pragma code_seg(".text$006ADBC0")
+bool cSC4FireProtectionSimulator::UpdateStrike(cISC4Occupant *station)
+{
+	unsigned long today = city->GetSimulator()->GetSimDate()->DayNumber();
+	unsigned long oldStart = 0;
+	GetPropertyValue(station->AsPropertyHolder(), 0xeaa69f83, &oldStart);
+	unsigned long start = oldStart;
+	if (start != 0)
+	{
+		if (today - start > strikeLength)
+			start = 0;
+		else
+		{
+			SC4Percentage strength = gFull;
+			sStationInfo info;
+			if (stations->GetStation(station->AsPropertyHolder(), type, &info))
+				strength = info.strength;
+			if (strength.value >= minimumStrength.value)
+				start = 0;
+		}
+	}
+	else
+	{
+		SC4Percentage strength = gFull;
+		sStationInfo info;
+		if (stations->GetStation(station->AsPropertyHolder(), type, &info))
+			strength = info.strength;
+		float chance = curve.GetOutputValue(strength.value * 100.0f);
+		if (random.Uniform(0.0, 100.0) < chance)
+			start = today;
+	}
+	if (start != oldStart)
+	{
+		SetPropertyValue(station->AsPropertyHolder(), 0xeaa69f83, start);
+		cISC4News *news = gApp->GetNews();
+		if (news)
+		{
+			if (start != 0)
+				news->PostBegin(gStrikeText, station, 0);
+			else
+				news->PostEnd(gStrikeText, station);
+		}
+		return true;
+	}
+	return false;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
