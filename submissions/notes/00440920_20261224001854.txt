@@ -1,0 +1,1 @@
+00440920	noratheexplora	b127 ta: SpiralIterator with the fields of the integrated 00440850 (x0,y0,x,y,bounds,cw,dir,state) and a visible Reset (0043FE10) body: 0.092, same ebx/edi swap of right and top; Reset taking a point by value 0.196, SetArea(Rect by value) 0.36-0.40, local rectangle copy 0.286, ?: clamps 0.411. Written from the binary only.

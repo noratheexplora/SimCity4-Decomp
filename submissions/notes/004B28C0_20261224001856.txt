@@ -1,0 +1,1 @@
+004B28C0	noratheexplora	b127 ta: real std::vector with a 3-argument element constructor, back(), user copy constructor, nested value struct with default constructor, vector reference: all 0.302-0.312 (zero kept in edi, end of storage in ebx), v[v.size()-1] 0.531. Same for clone 004B2970 (not compiled). Written from the binary only.

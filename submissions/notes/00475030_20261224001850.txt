@@ -1,0 +1,1 @@
+00475030	noratheexplora	b127 ta: clone of 00474F70, see its note: typed root node, smart pointer member, visible walk and callback bodies do not move the load from edx to eax there; not compiled separately. Written from the binary only.
