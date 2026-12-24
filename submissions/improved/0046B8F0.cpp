@@ -25,7 +25,7 @@ struct cS3DVector3
 
 // cS3DMatrix3 as in 0055E550, cS3DTransform as in 0058F720
 // codegen-only: __forceinline on the two constructors and RotateY, taken over from there (cl leaves calls to the plain
-// members there; not tested again in this file)
+// members there; plain forms tested here too: worse)
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
