@@ -1,17 +1,17 @@
 #include <string>
 #include <ctype.h>
 // The game's STLport copies char* ranges with a __copy byte loop, not memmove.
-// codegen-only: byte-wise string range copy and novtable string interfaces, as in 0x00678000 (novtable tested: needed; the trait was not tested alone)
+// codegen-only: byte-wise string range copy (plain form tested: needed)
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
-class __declspec(novtable) cIGZUnknownNV
+class cIGZUnknownNV
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
 };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
+class cIGZString : public cIGZUnknownNV
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -158,31 +158,36 @@ void cCommandParser::ExpandVariables(cRZString &text)
 		result.append(text, pos, start - pos);
 		if (start == std::string::npos)
 			break;
-		pos = start + 1;
-		if (pos < text.size() && text[pos] == '{')
-			start = pos++;
-		while (pos < text.size())
+		uint32_t end = start + 1;
+		if (end < text.size() && text[end] == '{')
 		{
-			char c = text[pos];
+			++start;
+			++end;
+		}
+		while (end < text.size())
+		{
+			char c = text[end];
 			if (!isalpha(c) && !isdigit(c) && c != '_' && c != ':')
 				break;
-			++pos;
+			++end;
 		}
-		cRZString name(text, start + 1, pos - start - 1);
+		cRZString name(text, start + 1, end - start - 1);
 		const char *value = GetVariable(name.c_str());
 		if (!value)
 			throw cParseError("Unknown variable: '%s'", name.c_str());
 
 		// a value next to other text is put in parentheses when it stands between separators
-		const bool wrap = (start != 0 || pos != text.size())
+		const bool wrap = (start != 0 || end != text.size())
 			&& (start == 0 || DAT_00b46970.find(text[start - 1]) != std::string::npos)
-			&& (pos == text.size() || DAT_00b46970.find(text[pos]) != std::string::npos);
+			&& (end == text.size() || DAT_00b46970.find(text[end]) != std::string::npos);
 		if (wrap)
 			result += "(";
 		result += value;
 		if (wrap)
 			result += ")";
 
+		// the original stores the position here, before the test for the closing brace
+		pos = end;
 		if (pos < text.size() && text[pos] == '}')
 			++pos;
 	}
