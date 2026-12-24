@@ -174,6 +174,8 @@ inline void FreeParticle(tModelParticle *particle)
 
 struct tParticlesDescription
 {
+	unsigned int AddRef();
+	unsigned int Release();                                     // 0x005B1C80, not virtual
 	unsigned char pad_0x000[0x160];
 	std::string childEffectName;                                // +0x160
 };
@@ -203,7 +205,7 @@ private:
 	int field_0x14;
 	int mActiveParticles;                                       // +0x18
 	unsigned char pad_0x01c[0x24 - 0x1c];
-	const tParticlesDescription *mDescription;                  // +0x24
+	cRZAutoRefCount<tParticlesDescription> mDescription;        // +0x24, released by the destructor 0x005A62B0
 	unsigned char pad_0x028[0xc4 - 0x28];
 	cS3DTransform mTransform;                                   // +0xc4
 	unsigned char pad_0x0fc[0x18c - 0xfc];

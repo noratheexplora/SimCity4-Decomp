@@ -1,15 +1,17 @@
 // cSC4ParticlesEffect::RenderActiveParticlesVB (vtable 0x00AA0EA0, slot 17): writes one quad per particle into the primitive
 // pool and draws them. Member names are taken from what this function does with them; classes as in 0x005B2B50 and 0x005A6520.
-// codegen-only: the __forceinline marks; the original expands the box Add and the curve lookups (plain forms tested in
-// 0x005B8DC0 and 0x005A6520).
+// codegen-only: the __forceinline marks; the original expands the box Add, the curve lookups (plain forms tested in 0x005B8DC0 and
+// 0x005A6520) and TransformPoint (stays a call here as a plain member).
 #include <list>
 #include <vector>
 #include <math.h>
+#include "cRZAutoRefCount.h"
 #pragma intrinsic(sqrt, sin, cos)
 
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
+extern float DAT_00b0a664;                                     // 1.0f, the w of a vector made from three components
 extern float DAT_00b22d70;                                     // fill value of an unset vector component (see 0x005B2B50)
 
 struct cS3DVector3
@@ -23,10 +25,12 @@ struct cS3DVector3
 	inline cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 	inline cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
+	float operator[](int i) const { return (&x)[i]; }
 };
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
+inline cS3DVector3 operator*(float factor, const cS3DVector3 &v) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
 inline cS3DVector3 operator*(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x * b.x, a.y * b.y, a.z * b.z); }
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
@@ -47,7 +51,16 @@ struct cS3DTransform
 	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	inline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
+	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
+};
+
+struct cS3DVector4
+{
+	float x, y, z, w;
+
+	cS3DVector4() : x(DAT_00b22d70), y(DAT_00b22d70), z(DAT_00b22d70), w(DAT_00b22d70) {}
+	cS3DVector4 &operator=(const cS3DVector3 &v) { x = v[0]; y = v[1]; z = v[2]; w = DAT_00b0a664; return *this; }
+	float operator[](int i) const { return (&x)[i]; }
 };
 
 inline float Max(float a, float b) { return a > b ? a : b; }
@@ -92,17 +105,17 @@ inline int FloorToInt(float value)
 	return result;
 }
 
-// value of a curve with evenly spaced points at a position from 0 to 1 (as in 0x005A6520)
+// value of a curve with evenly spaced points at a position from 0 to 1
 __forceinline float EvaluateCurve(const std::vector<float> &curve, float position)
 {
 	unsigned int last = curve.size() - 1;
 	if (last == 0)
 		return curve[0];
-	float scaled = position * last;
-	unsigned int index = FloorToInt(scaled);
-	float fraction = scaled - index;
-	if (fraction > 0.0f)
-		return (curve[index + 1] - curve[index]) * fraction + curve[index];
+	position *= last;
+	unsigned int index = FloorToInt(position);
+	position -= index;
+	if (position > 0.0f)
+		return curve[index] + (curve[index + 1] - curve[index]) * position;
 	return curve[index];
 }
 // the number of its last point is worked out once for all particles
@@ -110,11 +123,11 @@ __forceinline cS3DVector3 EvaluateCurve(const std::vector<cS3DVector3> &curve, u
 {
 	if (last == 0)
 		return curve[0];
-	float scaled = position * last;
-	unsigned int index = FloorToInt(scaled);
-	float fraction = scaled - index;
-	if (fraction > 0.0f)
-		return curve[index] * (1.0f - fraction) + curve[index + 1] * fraction;
+	position *= last;
+	unsigned int index = FloorToInt(position);
+	position -= index;
+	if (position > 0.0f)
+		return (1.0f - position) * curve[index] + position * curve[index + 1];
 	return curve[index];
 }
 
@@ -142,7 +155,16 @@ struct tWarpWave
 	cS3DVector3 phase;
 	cS3DVector3 amplitude;
 };
-void ApplyWarp(float time, const std::vector<tWarpWave> &waves, cS3DVector3 *position);   // 0x005AC070
+// Moves a position along a sum of sine waves. Its body was visible to the caller below: the binary keeps the description
+// pointer in a register across the call.
+#pragma code_seg(".text$005AC070")
+void ApplyWarp(float time, const std::vector<tWarpWave> &waves, cS3DVector3 *position)
+{
+	cS3DVector3 start(*position);
+	for (std::vector<tWarpWave>::const_iterator wave = waves.begin(); wave != waves.end(); ++wave)
+		*position += wave->amplitude * static_cast<float>(sin(time * wave->frequency + Dot(wave->phase, start)));
+}
+#pragma code_seg()
 
 struct cSC4EffectsParticle
 {
@@ -159,8 +181,13 @@ struct cSC4EffectsParticle
 	cS3DVector3 color;                                          // +0x38
 };
 
-struct tParticlesDescription
+// reference-counted without virtual calls
+class cSC4ParticlesDescription
 {
+public:
+	uint32_t AddRef();
+	uint32_t Release();                                         // 0x005B1C80
+
 	uint8_t pad_0x000[0x14];
 	float warpSpeed;                                            // +0x14
 	uint8_t pad_0x018[0x74 - 0x18];
@@ -222,7 +249,7 @@ private:
 	std::list<cSC4EffectsParticle *> mActiveParticles;          // +0x14
 	int mActiveCount;                                           // +0x18
 	uint8_t pad_0x01c[0x24 - 0x1c];
-	const tParticlesDescription *mDescription;                  // +0x24
+	cRZAutoRefCount<cSC4ParticlesDescription> mDescription;     // +0x24
 	cSC4PrimitivePool mPrimitivePool;                           // +0x28
 	cSC4Texture *mTexture;                                      // +0x68
 	uint32_t field_0x06c;
@@ -255,44 +282,44 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 	for (std::list<cSC4EffectsParticle *>::iterator it = mActiveParticles.begin(); it != mActiveParticles.end(); ++it)
 	{
 		const cSC4EffectsParticle *particle = *it;
-		const tParticlesDescription *description = mDescription;
 		float age = particle->age / particle->lifetime;
-		cS3DVector3 color(EvaluateCurve(description->colorCurve, lastColor, age) * particle->color);
-		float alpha = EvaluateCurve(description->alphaCurve, age) * (particle->alpha * mAlpha);
-		float aspect = EvaluateCurve(description->aspectCurve, age) * particle->aspect;
-		float size = EvaluateCurve(description->sizeCurve, age) * particle->size;
-		float rotation = EvaluateCurve(description->rotationCurve, age) * particle->rotation + description->rotationOffset;
+		cS3DVector4 color;
+		color = EvaluateCurve(mDescription->colorCurve, lastColor, age) * particle->color;
+		color.w = EvaluateCurve(mDescription->alphaCurve, age) * (particle->alpha * mAlpha);
+		float aspect = EvaluateCurve(mDescription->aspectCurve, age) * particle->aspect;
+		float size = EvaluateCurve(mDescription->sizeCurve, age) * particle->size;
+		float rotation = EvaluateCurve(mDescription->rotationCurve, age) * particle->rotation + mDescription->rotationOffset;
 		cS3DVector3 position(particle->position);
 
-		if (description->twist != 0.0)
+		if (mDescription->twist != 0.0)
 		{
 			cS3DVector3 center(mEmitterTransform.position);
 			cS3DVector3 offset(position - center);
-			float angle = offset.y * description->twist;
+			float angle = offset.y * mDescription->twist;
 			float cosine = cos(angle);
 			float sine = sin(angle);
 			position.x = offset.x * cosine - offset.z * sine + center.x;
 			position.z = offset.x * sine + offset.z * cosine + center.z;
 		}
-		if (!description->warpWaves.empty())
+		if (!mDescription->warpWaves.empty())
 			ApplyWarp(mDescription->warpSpeed * mCyclePosition, mDescription->warpWaves, &position);
 
 		cS3DVector3 up(mViewUp);
 		cS3DVector3 right(mViewRight);
-		if (description->stretchLength != 0.0)
+		if (mDescription->stretchLength != 0.0)
 		{
 			// turn the quad into the direction of movement on the screen
 			float speedUp = Dot(particle->velocity, mViewUp);
 			float speedRight = Dot(particle->velocity, mViewRight);
 			float speed = sqrt(speedRight * speedRight + speedUp * speedUp);
 			float inverse = 1.0 / speed;
-			float sine = speedUp * inverse;
-			float cosine = speedRight * inverse;
-			cS3DVector3 direction(up * sine + right * cosine);
-			right = right * sine - up * cosine;
+			speedUp *= inverse;
+			speedRight *= inverse;
+			cS3DVector3 direction(up * speedUp + right * speedRight);
+			right = right * speedUp - up * speedRight;
 			up = direction;
-			if (speed > description->stretchLength)
-				up *= speed / description->stretchLength;
+			if (speed > mDescription->stretchLength)
+				up *= speed / mDescription->stretchLength;
 		}
 		if (size > mQuality->maxParticleSize)
 			size = mQuality->maxParticleSize;
@@ -316,10 +343,10 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 		cS3DVector3 corner(position - (right + up) * 0.5f);
 
 		tColor vertexColor;
-		vertexColor.red = UnitToByte(color.x);
-		vertexColor.green = UnitToByte(color.y);
-		vertexColor.blue = UnitToByte(color.z);
-		vertexColor.alpha = UnitToByte(alpha);
+		vertexColor.red = UnitToByte(color[0]);
+		vertexColor.green = UnitToByte(color[1]);
+		vertexColor.blue = UnitToByte(color[2]);
+		vertexColor.alpha = UnitToByte(color[3]);
 		mBounds.Add(position);
 		if (!(vertexColor.alpha < 0.01))
 		{
@@ -346,3 +373,4 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005B3DA0
+// needs-merge-with: src/game/_unsorted/SUB12182206_005AC070_MU.cpp
