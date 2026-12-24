@@ -1,0 +1,1 @@
+0079CA90	noratheexplora	b127: grid and font members as smart pointers, data by const reference, size added to gridWidth/gridHeight before SetSize, unsigned selection: all identical (0.047). Left: gridWidth and data swap edi/ebx in the tail (original: lea eax,[edi+0x1a], then edi is reused for this+4). Register residue. Written from the binary only.
