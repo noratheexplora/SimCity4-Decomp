@@ -1,0 +1,1 @@
+005E5180	noratheexplora	The body is right: real std::vector<std::vector<unsigned char> > &, rows = size(), columns = grid[0].size(), for (level = start; level < last; ++level). It checks as MATCH (116 B) as soon as the static helper 005E4C50 above it takes the grid in ebx, see the note there. Not fileable before the helper matches. Written from the binary only.

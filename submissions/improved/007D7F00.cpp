@@ -57,6 +57,13 @@ private:
 	bool mShadowsEnabled;                // +0x1d4
 };
 
+inline void StoreColor(const cS3DVector3 &color, unsigned char *red, unsigned char *green, unsigned char *blue)
+{
+	*red = ColorToByte(color.x);
+	*green = ColorToByte(color.y);
+	*blue = ColorToByte(color.z);
+}
+
 #pragma code_seg(".text$007D7F00")
 void cSC4LightingManager::GetTerrainVertexColors(int z, int x, int count, const cS3DVector3 *normals, int normalStride,
 	unsigned char *colors, int colorStride)
@@ -68,6 +75,7 @@ void cSC4LightingManager::GetTerrainVertexColors(int z, int x, int count, const 
 		cS3DVector3 position(x * mCellSize, 0.0f, z * mCellSize);
 		for (int i = 0; i < count; ++i)
 		{
+			unsigned char *pixel = colors + i * colorStride;
 			float floorLight = (position - mFloorLightPosition).Dot(mFloorLightDirection);
 			floorLight = floorLight * floorLight;
 			float shadowDepth = GetShade(x + i, z) - GetHeight(x + i, z);
@@ -77,13 +85,9 @@ void cSC4LightingManager::GetTerrainVertexColors(int z, int x, int count, const 
 				color = GetColor(*reinterpret_cast<const cS3DVector3 *>(normal));
 			float wallLight = 1.0f - floorLight;
 			cS3DVector3 wallColor = color * wallLight;
-			colors[i * colorStride + 0] = ColorToByte(wallColor.x);
-			colors[i * colorStride + 1] = ColorToByte(wallColor.y);
-			colors[i * colorStride + 2] = ColorToByte(wallColor.z);
+			StoreColor(wallColor, &pixel[0], &pixel[1], &pixel[2]);
 			cS3DVector3 floorColor = mFloorLightColor * floorLight + color * mTerrainTint;
-			colors[i * colorStride + 3] = ColorToByte(floorColor.x);
-			colors[i * colorStride + 4] = ColorToByte(floorColor.y);
-			colors[i * colorStride + 5] = ColorToByte(floorColor.z);
+			StoreColor(floorColor, &pixel[3], &pixel[4], &pixel[5]);
 			position.x += mCellSize;
 			normal += normalStride;
 		}
@@ -92,18 +96,16 @@ void cSC4LightingManager::GetTerrainVertexColors(int z, int x, int count, const 
 	{
 		for (int i = 0; i < count; ++i)
 		{
+			unsigned char *pixel = colors + i * colorStride;
 			color = GetColor(*reinterpret_cast<const cS3DVector3 *>(normal));
-			colors[i * colorStride + 0] = ColorToByte(color.x);
-			colors[i * colorStride + 1] = ColorToByte(color.y);
-			colors[i * colorStride + 2] = ColorToByte(color.z);
+			StoreColor(color, &pixel[0], &pixel[1], &pixel[2]);
 			cS3DVector3 floorColor = color * mTerrainTint;
-			colors[i * colorStride + 3] = ColorToByte(floorColor.x);
-			colors[i * colorStride + 4] = ColorToByte(floorColor.y);
-			colors[i * colorStride + 5] = ColorToByte(floorColor.z);
+			StoreColor(floorColor, &pixel[3], &pixel[4], &pixel[5]);
 			normal += normalStride;
 		}
 	}
 }
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 007D7F00
