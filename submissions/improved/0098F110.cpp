@@ -451,9 +451,9 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 				cRZRect clip;
 				if (clip.Intersect(source, tileRect))
 				{
+					cBlitVertex *vertex = &vertices[quads * 4];
 					int32_t offsetX = clip.left - tiles[k].x;
 					int32_t offsetY = clip.top - tiles[k].y;
-					cBlitVertex *vertex = &vertices[quads * 4];
 					int32_t width = clip.Width();
 					int32_t height = clip.Height();
 					float u0 = tiles[k].u + offsetX;
