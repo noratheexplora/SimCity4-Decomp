@@ -1,0 +1,1 @@
+004CB140	noratheexplora	Not compiled this time (read only): the list head's address goes only to a virtual call (slot +0x74) and to 0x421760, so the only body that could be made visible is the list destructor 0x421760; not tested. Six earlier attempts are on record. Written from the binary only.
