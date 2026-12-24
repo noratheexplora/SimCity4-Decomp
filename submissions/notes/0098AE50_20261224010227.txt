@@ -1,0 +1,1 @@
+0098AE50	noratheexplora	b127 tk: 13 forms of the tail and the failure exits: total/avail overwritten in place and returned, ternary either way round, one result variable, flat early returns, combined create test. In-place 'if (wantFree) total = avail; return total;' and the ternary are both rel 0 with the same single jne to the shared epilogue. Written from the binary only.

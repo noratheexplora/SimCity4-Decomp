@@ -1,0 +1,1 @@
+009AC960	noratheexplora	b127 tk: Find() of the matched sibling 009ACA52 gives this/map/slot registers (8 differences left): the original keeps the new entry only in its stack slot [ebp-4] and reloads it for ->format, ours holds it in edi. Passing &entry itself with a format local gives that reload but swaps ebx/edi for this and the slot. Written from the binary only.

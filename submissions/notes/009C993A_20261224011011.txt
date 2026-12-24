@@ -1,0 +1,1 @@
+009C993A	noratheexplora	b127 tk: obj134 as cRZAutoRefCount or raw pointer read directly in every place (0.4, ebx = 0 from entry), reference to the member, test on the member then a local copy, inline SetImage(image, area) helper on the scroll bar: none gives lea ebp,&obj134; mov ebx,[ebp]; all others equal the recorded 22 differences. Written from the binary only.
