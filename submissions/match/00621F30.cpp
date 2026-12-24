@@ -6,7 +6,7 @@ extern uint8_t DAT_00aa8328[];
 
 // The three Rotate members below were visible to the original compiler: it loads several fields of the local "rotated"
 // before the first store into the vector although their address was passed on. Their bodies are written from their own
-// code (0x621380 not byte-verified; 0x621680 and 0x621180 as in the integrated files).
+// code (0x621380 as in its own match, 0x621680 and 0x621180 as in the integrated files).
 // codegen-only: __declspec(noinline) on them, the original calls all three.
 struct sEdgeFlags
 {
@@ -14,14 +14,17 @@ struct sEdgeFlags
 	sEdgeFlags() : value(0) {}
 	sEdgeFlags(const sEdgeFlags &o) : value(o.value) {}
 	uint8_t Get(int edge) const { return (uint8_t)(value >> (edge * 8)); }
-	void Set(int edge, uint8_t flags) { value = (value & ~(0xff << (edge * 8))) | (flags << (edge * 8)); }
+	void Set(int edge, uint8_t flags)
+	{
+		int shift = (edge % 4) * 8;
+		value &= ~(0xffu << shift);
+		value |= (uint32_t)flags << shift;
+	}
 	__declspec(noinline) void Rotate(int rotation, sEdgeFlags *out) const   // 0x00621380
 	{
 		out->value = 0;
-		out->Set(rotation % 4, Get(0));
-		out->Set((rotation + 1) % 4, Get(1));
-		out->Set((rotation + 2) % 4, Get(2));
-		out->Set((rotation + 3) % 4, Get(3));
+		for (int edge = 0; edge < 4; ++edge)
+			out->Set(rotation + edge, Get(edge));
 	}
 };
 struct sPieceIndex
