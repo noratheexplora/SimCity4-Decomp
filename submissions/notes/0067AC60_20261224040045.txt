@@ -1,0 +1,1 @@
+0067AC60	noratheexplora	b127: filed with the plain if (**text == '(') (0.191); a switch with only case '(' and default gives 0.150 but has no other support in the binary.
