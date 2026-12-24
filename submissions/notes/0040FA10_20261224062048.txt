@@ -1,0 +1,1 @@
+0040FA10	noratheexplora	batch127 oa: MATCH. Range test as inline IsHeadValid() with if (index >= size) return false; in each arm and one return true at the end (return index < size; in each arm gives setb/test). The noinline mark on the reader constructor was not needed. Written from the binary only.
