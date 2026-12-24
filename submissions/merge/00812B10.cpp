@@ -6,6 +6,7 @@
 // out each overload group in reverse).
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include <list>
 #include <vector>
 #include <stdarg.h>
 #include <stdlib.h>
@@ -299,10 +300,18 @@ void RZSplitPath(const char *path, char *drive, char *directory, char *name, cha
 extern "C" long __cdecl time(long *result);
 extern "C" int __cdecl _vsnprintf(char *buffer, size_t count, const char *format, va_list arguments);
 
+struct Token
+{
+	cRZString name;
+	int value;
+};
+typedef std::list<Token> TokenList;
+
 class cFTPConnection
 {
 public:
 	bool GetFile(const cRZString *remotePath, const cRZString *localPath);
+	bool GetDirectoryListing(const cRZString *path, TokenList *list);
 private:
 	enum { kStateReady = 2, kStateBusy = 4 };
 	enum { kModeDefault = 200, kModeASCII = 201, kModeEBCDIC = 202, kModeBinary = 203 };
@@ -312,6 +321,7 @@ private:
 	bool SendCommand(const cRZString &command);                     // 0x00812290
 	bool WaitForReply(int *replyClass, int *replyCode);                 // 0x00813D30
 	bool ReadReply(int *replyClass, int *replyCode, bool *complete);    // 0x00812BA0
+	bool ParseDirectory(const cRZString &text, TokenList &list);    // 0x00816230
 	void CloseListenSocket();                                       // 0x00811F00
 	void CloseDataSocket();                                         // 0x00811F90
 	bool SendData(cRZINetSocket &socket, const char *data, uint32_t count);   // 0x00811DA0
@@ -345,6 +355,7 @@ private:
 	cRZString mThreadPath;          // +0xa18
 	char pad_0xa2c[0xa40 - 0xa2c];
 	const cRZString *mThreadSecondPath;   // +0xa40
+	TokenList *mThreadList;         // +0xa44
 };
 
 #pragma code_seg(".text$00812AA0")
@@ -585,6 +596,149 @@ bool cFTPConnection::GetFile(const cRZString *remotePath, const cRZString *local
 	return ok;
 }
 #pragma code_seg()
+
+#pragma code_seg(".text$008163D0")
+bool cFTPConnection::GetDirectoryListing(const cRZString *path, TokenList *list)
+{
+	cRZFile file;
+	cRZINetSocketAddress address(0, 0);
+	TokenList localList;
+
+	if (mState != 2)
+	{
+		mThreadRunning = false;
+		return false;
+	}
+	if (mThreaded && !mThreadRunning && mListener)
+	{
+		mThreadRunning = true;
+		mState = 4;
+		mOperation = 0x6f;
+		mThreadPath = *path;
+		mThreadList = list;
+		cRZThread thread;
+		thread.Begin(GetFileThread, this);
+		return true;
+	}
+
+	mState = 4;
+	mOperation = 0x6f;
+	mStep = 501;
+	mBytesTransferred = 0;
+	TokenList *entries = list ? list : &localList;
+	mStartTime = time(0);
+	mPath = *path;
+	char lastChar = mPath[mPath.size() - 1];
+	if (lastChar == '\\' || lastChar == '/')
+		mPath.erase(mPath.size() - 1, 1);
+
+	int replyClass;
+	int replyCode;
+	bool ok = OpenControlConnection();
+	if (ok)
+		ok = ListenForData();
+	if (ok)
+	{
+		if (mCurrentMode != kModeASCII)
+		{
+			mStep = 502;
+			mCommand = "TYPE A\r\n";
+			{
+				cRZString command(mCommand);
+				ok = SendCommand(command);
+			}
+			if (ok)
+			{
+				mStep = 507;
+				if (WaitForReply(&replyClass, &replyCode) && replyClass == 2)
+					mCurrentMode = kModeASCII;
+				else
+					ok = false;
+			}
+		}
+		if (ok)
+		{
+			mStep = 503;
+			mListenSocket.GetLocalAddress(address);
+			FormatString(mCommand, "PORT %d,%d,%d,%d,%d,%d\r\n", address.GetAddressByte(0), address.GetAddressByte(1),
+				address.GetAddressByte(2), address.GetAddressByte(3), address.GetPortByte(0), address.GetPortByte(1));
+			{
+				cRZString command(mCommand);
+				ok = SendCommand(command);
+			}
+			if (ok)
+			{
+				mStep = 507;
+				if (WaitForReply(&replyClass, &replyCode) && replyClass == 2)
+				{
+					mStep = 504;
+					FormatString(mCommand, "LIST %s\r\n", mPath.c_str());
+					{
+						cRZString command(mCommand);
+						ok = SendCommand(command);
+					}
+					if (ok)
+					{
+						bool done;
+						mStep = 507;
+						do
+						{
+							ok = ReadReply(&replyClass, &replyCode, &done);
+						} while (ok && !done);
+						if (ok && replyClass == 1)
+						{
+							mStep = 507;
+							if (mListenSocket.Accept(mDataSocket, done) && done)
+							{
+								CloseListenSocket();
+								uint32_t length = mBuffer.size();
+								while (mDataSocket.WaitForData(mTimeout))
+								{
+									if (!mDataSocket.Receive(mBuffer.begin() + mBytesTransferred, length) || length == 0)
+										break;
+									mBytesTransferred += length;
+									if (mBytesTransferred == mBuffer.size())
+									{
+										length = 0x100;
+										mBuffer.resize(mBytesTransferred + length);
+									}
+								}
+								mBuffer.resize(mBytesTransferred);
+								CloseDataSocket();
+								mStep = 507;
+								if (WaitForReply(&replyClass, &replyCode) && replyClass == 2)
+								{
+									cRZString text(mBuffer);
+									ok = ParseDirectory(text, *entries);
+								}
+								else
+									ok = false;
+							}
+							else
+								ok = false;
+						}
+						else
+							ok = false;
+					}
+				}
+				else
+					ok = false;
+			}
+		}
+	}
+
+	mThreadRunning = false;
+	mState = 2;
+	mOperation = 100;
+	mStep = 500;
+	if (mListenSocket.IsOpen())
+		mListenSocket.Close();
+	if (mDataSocket.IsOpen())
+		mDataSocket.Close();
+	Notify(0x57386930, 0, this, 0, entries, ok ? 1 : 0, 0);
+	return ok;
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/_unsorted/GM1719_00814F60_MU.cpp
-// merge-vas: 00812B10 00814560
+// merge-vas: 00812B10 00814560 008163D0
