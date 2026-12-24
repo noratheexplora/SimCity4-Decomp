@@ -1,0 +1,1 @@
+0095A250	noratheexplora	b127ri: fragment of the 0x1626/0x1627 loops with the bag as a real std::vector (operator[], begin()[i], const, by reference) or vector of pairs: same code as the begin/end struct; the fragment uses eax+ecx*8 and does not reproduce the byte offset in a stack slot, so it cannot decide the operand order. No whole compile. Written from the binary only.
