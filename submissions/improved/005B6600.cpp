@@ -6,11 +6,13 @@
 #include <vector>
 #pragma intrinsic(sqrt)
 
+extern float DAT_00b22d70;                                     // fill value of an unset vector component (see 0x5B2B50)
+
 struct cS3DVector3
 {
 	float x, y, z;
 
-	cS3DVector3() {}
+	cS3DVector3() : x(DAT_00b22d70), y(DAT_00b22d70), z(DAT_00b22d70) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -22,15 +24,15 @@ struct cS3DVector3
 };
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
 
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(a.rows[0].x * v.x + a.rows[0].y * v.y + a.rows[0].z * v.z,
-	                   a.rows[1].x * v.x + a.rows[1].y * v.y + a.rows[1].z * v.z,
-	                   a.rows[2].x * v.x + a.rows[2].y * v.y + a.rows[2].z * v.z);
+	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
 }
 
 struct cS3DTransform
@@ -54,16 +56,15 @@ struct cS3DVector4
 	cS3DVector4(const cS3DVector4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
+inline float Dot(const cS3DVector4 &a, const cS3DVector4 &b) { return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w; }
+
 struct cS3DMatrix4
 {
 	cS3DVector4 rows[4];
 };
 __forceinline cS3DVector4 operator*(const cS3DMatrix4 &a, const cS3DVector4 &v)
 {
-	return cS3DVector4(a.rows[0].x * v.x + a.rows[0].y * v.y + a.rows[0].z * v.z + a.rows[0].w * v.w,
-	                   a.rows[1].x * v.x + a.rows[1].y * v.y + a.rows[1].z * v.z + a.rows[1].w * v.w,
-	                   a.rows[2].x * v.x + a.rows[2].y * v.y + a.rows[2].z * v.z + a.rows[2].w * v.w,
-	                   a.rows[3].x * v.x + a.rows[3].y * v.y + a.rows[3].z * v.z + a.rows[3].w * v.w);
+	return cS3DVector4(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v), Dot(a.rows[3], v));
 }
 extern cS3DMatrix4 DAT_00b22d78;                                // the Hermite basis, in .data
 

@@ -1,6 +1,6 @@
 // cSC4ParticlesEffect: sets up one new particle. Member names are taken from what this function does with them.
-// codegen-only: the two __forceinline helpers below; with every helper plain cl leaves calls (1340 B, rel 0.319),
-// the original expands them. The other seven were tested and need no keyword.
+// codegen-only: the two __forceinline marks; plain TransformPoint stays a call (0.116), plain RandomPointInBox too.
+// The original expands both.
 #include <math.h>
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
@@ -9,30 +9,34 @@ typedef unsigned int uint32_t;
 extern float DAT_00b0a660;   // 1 / (2 pi)
 extern float DAT_00b0a664;   // 1.0f
 
+extern float DAT_00b22d70;   // fill value of an unset vector component, see 0x5B2B50
+
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() {}
+
+	cS3DVector3() : x(DAT_00b22d70), y(DAT_00b22d70), z(DAT_00b22d70) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
 	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
 	float LengthSquared() const { return x * x + y * y + z * z; }
 };
+inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
+
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
-	cS3DVector3 operator*(const cS3DVector3 &v) const
-	{
-		return cS3DVector3(rows[0].x * v.x + rows[0].y * v.y + rows[0].z * v.z,
-		                   rows[1].x * v.x + rows[1].y * v.y + rows[1].z * v.z,
-		                   rows[2].x * v.x + rows[2].y * v.y + rows[2].z * v.z);
-	}
 };
+inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
+{
+	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
+}
+
 struct cS3DTransform
 {
 	uint8_t changeCount;
@@ -40,15 +44,10 @@ struct cS3DTransform
 	cS3DMatrix3 rotation;   // 0x04
 	cS3DVector3 position;   // 0x28
 	float scale;            // 0x34
-	__forceinline void TransformPoint(cS3DVector3 &v) const
-	{
-		v.Set(rotation.rows[0].x * v.x + rotation.rows[0].y * v.y + rotation.rows[0].z * v.z,
-		      rotation.rows[1].x * v.x + rotation.rows[1].y * v.y + rotation.rows[1].z * v.z,
-		      rotation.rows[2].x * v.x + rotation.rows[2].y * v.y + rotation.rows[2].z * v.z);
-		v *= scale;
-		v += position;
-	}
+
+	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
 };
+
 class cRZRandom
 {
 public:
@@ -59,6 +58,7 @@ extern cRZRandom DAT_00b22df8;
 inline float RandomInRange(float low, float high) { return (float)DAT_00b22df8.RandomDoubleRangeUniform(low, high); }
 // 1 plus or minus a relative variation
 inline float RandomVariation(float variation) { return RandomInRange(1.0f - variation, 1.0f + variation); }
+inline float RandomSymmetric(float limit) { return RandomInRange(-limit, limit); }
 struct tFloatRange
 {
 	float low, high;
@@ -70,10 +70,11 @@ struct cS3DBox3
 };
 __forceinline cS3DVector3 RandomPointInBox(const cS3DBox3 &box)
 {
-	float x = RandomInRange(box.min.x, box.max.x);
-	float y = RandomInRange(box.min.y, box.max.y);
-	float z = RandomInRange(box.min.z, box.max.z);
-	return cS3DVector3(x, y, z);
+	cS3DVector3 point;
+	point.x = RandomInRange(box.min.x, box.max.x);
+	point.y = RandomInRange(box.min.y, box.max.y);
+	point.z = RandomInRange(box.min.z, box.max.z);
+	return point;
 }
 // one word of behaviour flags, as in 0x005B71E0
 struct tEffectFlags
@@ -163,7 +164,6 @@ public:
 	char pad_0x1ec[0x200 - 0x1ec];
 	cS3DBox3 emitBox;                              // 0x200
 };
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 #pragma code_seg(".text$005B7580")
 // sets up a new particle: random position and velocity, moved from the emitter's space to the world
@@ -195,18 +195,17 @@ void cSC4ParticlesEffect::EmitParticle(tParticle *particle)
 	if ((description->flags & heightEmitFlags_005B7580).Any() && !PlaceByHeight(particle))
 		return;
 
-	desc = description;
-	if (desc->flags.Test(5))
+	if (description->flags.Test(5))
 	{
 		// moves the particle ahead by half of its stretched length
 		float stretch = 1.0f;
-		if (desc->stretchLength != 0.0f)
+		if (description->stretchLength != 0.0f)
 		{
 			float screenY = Dot(particle->velocity, screenAxes[1]);
 			float screenX = Dot(particle->velocity, screenAxes[0]);
-			stretch = sqrtf(screenX * screenX + screenY * screenY) / desc->stretchLength;
+			stretch = sqrtf(screenX * screenX + screenY * screenY) / description->stretchLength;
 		}
-		particle->position += particle->velocity * 0.5f * stretch * desc->sizeCurve[0] * (DAT_00b0a664 / speed);
+		particle->position += particle->velocity * 0.5f * stretch * description->sizeCurve[0] * (DAT_00b0a664 / speed);
 	}
 	particle->field_0x18 = 0;
 	particle->size = RandomVariation(description->sizeVariation) * field_0x1e4 * sizeFactor;
@@ -215,12 +214,8 @@ void cSC4ParticlesEffect::EmitParticle(tParticle *particle)
 	particle->field_0x38 = RandomVariation(description->field_0x7c);
 	particle->field_0x3c = RandomVariation(description->field_0x80);
 	particle->field_0x40 = RandomVariation(description->field_0x84);
-	desc = description;
-	if (desc->rotationVariation > 0.0f)
-	{
-		float variation = desc->rotationVariation;   // (read once, used for both limits)
-		particle->rotation = RandomInRange(-variation, variation);
-	}
+	if (description->rotationVariation > 0.0f)
+		particle->rotation = RandomSymmetric(description->rotationVariation);
 	else
 		particle->rotation = 1.0f;
 	if (!(description->field_0x08 & 1))

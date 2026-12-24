@@ -1,41 +1,42 @@
 // Adds one triangle of a mesh as a particle: the particle sits at the triangle's centre and the corners are kept
 // relative to it, all in world space. Member names are taken from what this function does with them.
-// codegen-only: the three __forceinline marks; the original expands the transform code everywhere, plain forms stay calls
-// (tested in 0x005BC3B0, which uses the same transform class).
+// codegen-only: the four __forceinline marks; the original expands the transform code everywhere, plain forms stay calls
+// (tested in 0x005A9150, which uses the same transform class).
 #include <vector>
+
+extern float DAT_00b22d40;                                     // fill value of an unset vector component (see 0x5A6340)
 
 struct cS3DVector3
 {
 	float x, y, z;
 
-	cS3DVector3() {}
+	cS3DVector3() : x(DAT_00b22d40), y(DAT_00b22d40), z(DAT_00b22d40) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 };
+inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
 
 // divides by loading 1.0f from .data, it is never folded
 extern float DAT_00b0a57c;
-inline cS3DVector3 operator/(const cS3DVector3 &v, float divisor) { return v * (DAT_00b0a57c / divisor); }
+inline cS3DVector3 operator/(const cS3DVector3 &v, float divisor) { float inverse = DAT_00b0a57c / divisor; return v * inverse; }
 
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 
-	cS3DMatrix3(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
+	__forceinline cS3DMatrix3(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
 	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(a.rows[0].x * v.x + a.rows[0].y * v.y + a.rows[0].z * v.z,
-	                   a.rows[1].x * v.x + a.rows[1].y * v.y + a.rows[1].z * v.z,
-	                   a.rows[2].x * v.x + a.rows[2].y * v.y + a.rows[2].z * v.z);
+	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
 }
 
 struct cS3DTransform
@@ -59,7 +60,7 @@ struct cS3DVector2
 {
 	float x, y;
 
-	cS3DVector2() {}
+	cS3DVector2() : x(0.0f), y(0.0f) {}
 	cS3DVector2(float ax, float ay) : x(ax), y(ay) {}
 	cS3DVector2(const cS3DVector2 &o) : x(o.x), y(o.y) {}
 	cS3DVector2 &operator=(const cS3DVector2 &o) { x = o.x; y = o.y; return *this; }
