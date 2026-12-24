@@ -124,13 +124,6 @@ struct FireSim : B0, B1, Starter, Base3 {
 		GetPropUInt_5FD480(occ->GetProps(), 0x29244db5, &flammable);
 		return flammable;
 	}
-	// codegen-only: __forceinline, cl calls the plain member here (801 B); the original has it inline
-	__forceinline void GetBoundsInCity(Occ *occ, Rect &bounds)
-	{
-		Rect city = { 0, 0, width - 1, height - 1 };
-		occ->GetBounds(&bounds);
-		bounds.Intersect(bounds, city);
-	}
 };
 #pragma code_seg(".text$0057A7D0")
 bool FireSim::StartFire(Occ *occ, bool force, unsigned long id, bool first)
@@ -138,21 +131,24 @@ bool FireSim::StartFire(Occ *occ, bool force, unsigned long id, bool first)
 	unsigned long type = occ->GetType();
 	if (!force && !g_sim->IsDisasterAllowed() && g_sim->IsPaused())
 		return false;
-	if (type != 0x74758926 && type != 0xa823821e && type != 0x278128a0)
-		return false;
 	Vec3 pos;
-	if (GetFlammability(occ) <= 0)
-		return false;
-	if (!force)
+	bool canBurn = (type == 0x74758926 || type == 0xa823821e || type == 0x278128a0) && GetFlammability(occ) > 0;
+	if (canBurn && !force)
 	{
 		Rect bounds;
-		GetBoundsInCity(occ, bounds);
+		{
+			Rect city = { 0, 0, width - 1, height - 1 };
+			occ->GetBounds(&bounds);
+			bounds.Intersect(bounds, city);
+		}
 		int cellsX = bounds.x1 - bounds.x0 + 1;
 		int cellsZ = bounds.y1 - bounds.y0 + 1;
 		int coverage = g_dens->Get()->Count(bounds.x0, bounds.y0, cellsX, cellsZ);
 		if (RoundToInt(chance.Eval((float)coverage)) > 0)
-			return false;
+			canBurn = false;
 	}
+	if (!canBurn)
+		return false;
 	bool burning = false;
 	GetPropBool_5FD390(occ->GetProps(), 0x69dbebe1, &burning);
 	if (burning)
@@ -201,4 +197,3 @@ bool FireSim::StartFire(Occ *occ, bool force, unsigned long id, bool first)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0057A7D0
