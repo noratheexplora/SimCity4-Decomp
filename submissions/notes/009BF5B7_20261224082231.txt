@@ -1,0 +1,1 @@
+009BF5B7	noratheexplora	b127: MATCH. Real class and callee bodies of matched SetText (009C04FE); the character count is a named local before the slot 70 call, because the original loads the vtable after RZCharCount returns; that freed ebx for the window pointer. Written from the binary only.
