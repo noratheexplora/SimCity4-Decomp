@@ -322,8 +322,8 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 			occupant->GetOccupiedCell(x, z);
 			for (int side = 0; side < 4; ++side)
 			{
-				uint32_t neighborZ = DAT_00aa83a0[side] + z;
 				uint32_t neighborX = DAT_00aa8390[side] + x;
+				uint32_t neighborZ = DAT_00aa83a0[side] + z;
 				if (neighborX < mCellCountX && neighborZ < mCellCountZ)
 				{
 					cRZAutoRefCount<cISC4NetworkOccupant> neighbor;
@@ -453,8 +453,8 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 		for (std::hash_set<uint32_t>::iterator it = cellsToSolve.begin(); it != cellsToSolve.end(); ++it)
 		{
 			uint32_t cell = *it;
-			uint32_t x = cell & 0xffff;
 			uint32_t z = cell >> 16;
+			uint32_t x = cell & 0xffff;
 			tCellRect area;
 			area.left = x > 2 ? x - 2 : 0;
 			area.right = x + 2;
