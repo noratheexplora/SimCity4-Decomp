@@ -1,0 +1,1 @@
+006BABC0	noratheexplora	b127 zh: not worked: needs the body of the file-static helper 006BA7B0 (keeps ecx) in the same file, as earlier notes say. Written from the binary only.
