@@ -13,6 +13,14 @@ struct Vec3
 };
 inline Vec3 operator+(const Vec3 &a, const Vec3 &b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline Vec3 operator*(const Vec3 &a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
+struct Vec2
+{
+    float x, y;
+    Vec2() {}
+    Vec2(float px, float py) : x(px), y(py) {}
+    Vec2(const Vec2 &o) : x(o.x), y(o.y) {}
+    Vec2 &operator=(const Vec2 &o) { x = o.x; y = o.y; return *this; }
+};
 struct Matrix3
 {
     float m[3][3];
@@ -40,33 +48,24 @@ struct Matrix3
 };
 inline Vec3 operator*(const Matrix3 &r, const Vec3 &v)
 {
-    return Vec3(r.m[0][0] * v.x + r.m[0][1] * v.y + r.m[0][2] * v.z,
-                r.m[1][0] * v.x + r.m[1][1] * v.y + r.m[1][2] * v.z,
-                r.m[2][0] * v.x + r.m[2][1] * v.y + r.m[2][2] * v.z);
+    return Vec3(r.m[0][2] * v.z + (r.m[0][1] * v.y + r.m[0][0] * v.x), r.m[1][2] * v.z + (r.m[1][1] * v.y + r.m[1][0] * v.x), r.m[2][2] * v.z + (r.m[2][1] * v.y + r.m[2][0] * v.x));
 }
 __forceinline Matrix3 operator*(const Matrix3 &a, const Matrix3 &b)
 {
-    return Matrix3(Vec3(a.m[0][0] * b.m[0][0] + a.m[0][1] * b.m[1][0] + a.m[0][2] * b.m[2][0],
-                        a.m[0][0] * b.m[0][1] + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1],
-                        a.m[0][0] * b.m[0][2] + a.m[0][1] * b.m[1][2] + a.m[0][2] * b.m[2][2]),
-                   Vec3(a.m[1][0] * b.m[0][0] + a.m[1][1] * b.m[1][0] + a.m[1][2] * b.m[2][0],
-                        a.m[1][0] * b.m[0][1] + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1],
-                        a.m[1][0] * b.m[0][2] + a.m[1][1] * b.m[1][2] + a.m[1][2] * b.m[2][2]),
-                   Vec3(a.m[2][0] * b.m[0][0] + a.m[2][1] * b.m[1][0] + a.m[2][2] * b.m[2][0],
-                        a.m[2][0] * b.m[0][1] + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1],
-                        a.m[2][0] * b.m[0][2] + a.m[2][1] * b.m[1][2] + a.m[2][2] * b.m[2][2]));
+    return Matrix3(Vec3(a.m[0][1] * b.m[1][0] + (a.m[0][2] * b.m[2][0] + a.m[0][0] * b.m[0][0]), a.m[0][1] * b.m[1][1] + (a.m[0][2] * b.m[2][1] + a.m[0][0] * b.m[0][1]), a.m[0][1] * b.m[1][2] + (a.m[0][2] * b.m[2][2] + a.m[0][0] * b.m[0][2])), Vec3(a.m[1][1] * b.m[1][0] + (a.m[1][2] * b.m[2][0] + a.m[1][0] * b.m[0][0]), a.m[1][1] * b.m[1][1] + (a.m[1][2] * b.m[2][1] + a.m[1][0] * b.m[0][1]), a.m[1][1] * b.m[1][2] + (a.m[1][2] * b.m[2][2] + a.m[1][0] * b.m[0][2])), Vec3(a.m[2][1] * b.m[1][0] + (a.m[2][2] * b.m[2][0] + a.m[2][0] * b.m[0][0]), a.m[2][1] * b.m[1][1] + (a.m[2][2] * b.m[2][1] + a.m[2][0] * b.m[0][1]), a.m[2][1] * b.m[1][2] + (a.m[2][2] * b.m[2][2] + a.m[2][0] * b.m[0][2])));
 }
 struct cS3DTransform
 {
     unsigned char serial;   // +0x0, change counter, not copied
-    bool valid;             // +0x1
+    unsigned char valid;             // +0x1
     Matrix3 rotation;       // +0x4
     Vec3 position;          // +0x28
     float scale;            // +0x34
     cS3DTransform() {}
-    __forceinline cS3DTransform(const cS3DTransform &o) : rotation(o.rotation), position(o.position), scale(o.scale) { valid = o.valid; }
+    __forceinline cS3DTransform(const cS3DTransform &o) : serial(0), rotation(o.rotation), position(o.position), scale(o.scale) { valid = o.valid; }
     __forceinline cS3DTransform &operator=(const cS3DTransform &o)
     {
+        ++serial;
         rotation = o.rotation;
         position = o.position;
         scale = o.scale;
@@ -74,11 +73,25 @@ struct cS3DTransform
         return *this;
     }
     __forceinline Vec3 Apply(const Vec3 &p) const { return position + (rotation * p) * scale; }
-    __forceinline void Compose(const cS3DTransform &local)
+    // the other transform is applied first
+    __forceinline cS3DTransform &operator*=(const cS3DTransform &local)
     {
-        position = Apply(local.position);
-        rotation = rotation * local.rotation;
-        scale *= local.scale;
+        if (local.valid)
+        {
+            if (valid)
+            {
+                position = Apply(local.position);
+                rotation = rotation * local.rotation;
+                scale *= local.scale;
+                valid |= local.valid;
+                ++serial;
+            }
+            else
+            {
+                *this = local;
+            }
+        }
+        return *this;
     }
 };
 inline int RoundDown(float value)
@@ -154,7 +167,7 @@ public:
     char pad_0x34[0x3c];
     int decal;                      // +0x70
     char pad_0x74[0x70];
-    float x, z;                     // +0xe4
+    Vec2 position;                  // +0xe4, ground position (world x, z)
     float scale;                    // +0xec
     float rotation;                 // +0xf0
     float field_0xf4;
@@ -172,19 +185,8 @@ void cSC4DecalEffect::SetTransforms(const cS3DTransform &local, const cS3DTransf
     if (!screenSpace)
     {
         cS3DTransform world(parent);
-        if (local.valid)
-        {
-            if (world.valid)
-            {
-                world.Compose(local);
-            }
-            else
-            {
-                world = local;
-            }
-        }
-        x = world.position.x;
-        z = world.position.z;
+        world *= local;
+        position = Vec2(world.position.x, world.position.z);
         scale = world.scale * scaleFactor;
         Vec3 side = world.rotation.Column(0);   // as in the matched RotateY of 004C2660
         rotation = (float)atan2(-side.z, side.x) * DAT_00b0a210;
@@ -194,10 +196,9 @@ void cSC4DecalEffect::SetTransforms(const cS3DTransform &local, const cS3DTransf
             info.x = 0.0f;
             info.z = 0.0f;
             decalManager->GetDecalInfo(decal, info);
-            info.x = x;
-            info.z = z;
-            float sample = SampleCurve(description.scaleCurve, 0.0f);
-            info.scale = field_0x10c * scale * sample;
+            info.x = position.x;
+            info.z = position.y;
+            info.scale = field_0x10c * scale * SampleCurve(description.scaleCurve, 0.0f);
             info.rotation = SampleCurve(description.rotationCurve, 0.0f) * rotationFactor + rotation;
             decalManager->SetDecalInfo(decal, info);
         }
