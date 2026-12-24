@@ -1,0 +1,1 @@
+00585C20	noratheexplora	b126: no non-virtual callee outside the mesh builder (0x800F10-0x8014D0, another file) gets the address of a local, so there is no body to make visible. Box constructor with an initialiser list low(x0, y0, z0), high(x1, y1, z1): same 0.019, same spots; Box(const Vec3 &, const Vec3 &) from two temporaries: 0.375. Written from the binary only.

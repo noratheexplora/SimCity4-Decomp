@@ -1,0 +1,1 @@
+00592A10	noratheexplora	b126: AsPPVoid (0x4F20A0) given as a visible body, alone and together with a real std::vector<cRZAutoRefCount<cISC4Effect> > for cheatEffects (resize 0x4C1390 stays a call): same rel 0.006, same two spots. No non-virtual callee gets the address of 'prop' besides AsPPVoid. Written from the binary only.
