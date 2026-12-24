@@ -5,9 +5,9 @@
 #include <map>
 #include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+class cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 
-class __declspec(novtable) cIGZString : public cIGZUnknown
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
