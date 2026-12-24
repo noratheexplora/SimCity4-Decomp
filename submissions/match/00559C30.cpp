@@ -61,7 +61,7 @@ class cSC4Train
 {
 public:
 	V64 V64 V1 V1 V1
-	virtual void SetTile(cISC4NetworkOccupant *tile, uint32_t pathKey, int arg);   // +0x20c
+	virtual bool StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart);   // +0x20c
 	V16 V16 V4 V1 V1 V1
 	virtual void ChooseExit(cISC4NetworkOccupant *tile, int arg, uint8_t *direction, int flag);   // +0x2ac
 
@@ -110,7 +110,7 @@ bool cSC4Train::EnterNextTile(int arg)
 			nextPath = paths->GetPath(key, 0);
 		if (nextPath)
 		{
-			SetTile(next, key, 1);
+			StartTrip(next, key, true);
 			int x;
 			next->GetCell(&x, &arg);
 			manager->AddTrain(this, x, arg);
