@@ -1,0 +1,1 @@
+005500D0	noratheexplora	Batch 127tc: 0x220 as a call returning a 4-byte class by value and 0x84 taking it by const reference: 0.119-0.163, the dword of frame moves (no push ecx slot reuse as in the original), worse than the int out parameter (0.082). The vtable load of this before the 0x1ec load is still open. Written from the binary only.
