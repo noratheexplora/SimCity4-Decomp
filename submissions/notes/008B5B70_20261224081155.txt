@@ -1,0 +1,1 @@
+008B5B70	noratheexplora	b127 sl: MATCH. cRZAutoRefCount members at +0x38/+0x3c/+0x40, the command result in its own int (the script vtable is loaded after the call), and ++resultCount written after each of the four pushes instead of once behind the if (cl merges them; once = 754 B, 0.204; once per if/else arm = 0.200). novtable marks not needed. Written from the binary only.
