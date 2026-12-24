@@ -1,0 +1,1 @@
+009CDC6D	noratheexplora	b127zg: plain Shutdown() is a direct call; base pointer or reference local, inline base accessor, inline base method: 0.130; inline AsIGZWin through the second base stays best (0.083). Left: vptr read through ecx in the original, esi in ours. Written from the binary only.

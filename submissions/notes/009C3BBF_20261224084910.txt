@@ -1,0 +1,1 @@
+009C3BBF	noratheexplora	b127zg: about 10 plain spellings (ternary, float or int locals, stepwise *= and /=, one result variable, double) 0.030 to 0.206; permuter 60 s (738 compiled): no gain. Left: the count member is loaded after the first fild in the original, before it in ours. Written from the binary only.
