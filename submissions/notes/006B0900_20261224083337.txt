@@ -1,0 +1,1 @@
+006B0900	noratheexplora	b127 zc: real std::map find plus a score table scores[16][16] at +0x50 fixes the address order (0.041). Left: the converted byte is stored one instruction later than the original (after pop esi) in every return form (division or factor, float local, early return, result variable). Written from the binary only.
