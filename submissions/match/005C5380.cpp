@@ -75,8 +75,8 @@ cSC4CellRegion::cSC4CellRegion(const tCellRect &cells, bool fill)
 }
 inline void cSC4CellRegion::AddRect(const tCellRect &cells, bool value)
 {
-	tCellRect bounds(std::min(mBounds.left, cells.left), std::min(mBounds.top, cells.top),
-		std::max(mBounds.right, cells.right), std::max(mBounds.bottom, cells.bottom));
+	tCellRect bounds(std::min(cells.left, mBounds.left), std::min(cells.top, mBounds.top),
+		std::max(cells.right, mBounds.right), std::max(cells.bottom, mBounds.bottom));
 	if (bounds.left != mBounds.left || bounds.top != mBounds.top || bounds.right != mBounds.right || bounds.bottom != mBounds.bottom)
 	{
 		cRZCellMapBool grown(bounds.right - bounds.left + 1, bounds.bottom - bounds.top + 1, false);
