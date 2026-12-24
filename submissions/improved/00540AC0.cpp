@@ -7,10 +7,11 @@
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
+extern float DAT_00b228c4;   // (initial value of a point's coordinates)
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() {}
+	cS3DVector3() : x(DAT_00b228c4), y(DAT_00b228c4), z(DAT_00b228c4) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
@@ -24,7 +25,7 @@ struct cS3DVector3
 
 struct cS3DMatrix3
 {
-	cS3DVector3 rows[3];
+	float m[3][3];
 	// codegen-only: __forceinline, the original expands it; as a plain inline member cl leaves the call (tested)
 	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
 	{
@@ -36,33 +37,32 @@ struct cS3DMatrix3
 		float sinZ = (float)sin(angleZ);
 		float sinYcosX = sinY * cosX;
 		float sinYsinX = sinY * sinX;
-		rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
-		rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
-		rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
+		m[0][0] = cosZ * cosY; m[0][1] = -(sinZ * cosY); m[0][2] = sinY;
+		m[1][0] = sinYsinX * cosZ + sinZ * cosX; m[1][1] = cosZ * cosX - sinYsinX * sinZ; m[1][2] = -(cosY * sinX);
+		m[2][0] = sinZ * sinX - sinYcosX * cosZ; m[2][1] = sinYcosX * sinZ + cosZ * sinX; m[2][2] = cosY * cosX;
 	}
 	void MirrorX()
 	{
-		rows[0].x = -rows[0].x;
-		rows[1].x = -rows[1].x;
-		rows[2].x = -rows[2].x;
+		m[0][0] = -m[0][0];
+		m[1][0] = -m[1][0];
+		m[2][0] = -m[2][0];
 	}
 	cS3DVector3 Transform(const cS3DVector3 &v) const
 	{
 		return cS3DVector3(
-			v.z * rows[2].x + v.y * rows[1].x + v.x * rows[0].x,
-			v.z * rows[2].y + v.y * rows[1].y + v.x * rows[0].y,
-			v.z * rows[2].z + v.y * rows[1].z + v.x * rows[0].z);
+			m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z,
+			m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z,
+			m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z);
 	}
 };
 
-extern float DAT_00b228c4;   // (initial value of a point's coordinates)
 
 class cISC4Occupant
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void GetPosition(cS3DVector3 *position);   // +0x20
+	virtual void GetPosition(float *position);   // +0x20
 };
 
 class cISC4NetworkOccupant
@@ -208,7 +208,7 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 {
 	cSC4PathInfo *copy = new cSC4PathInfo;
 	occupant->GetPieceId();
-	cS3DVector3 point(DAT_00b228c4, DAT_00b228c4, DAT_00b228c4);
+	cS3DVector3 point;
 	bool mirrored = occupant->IsMirrored();
 	uint8_t rotation = occupant->GetRotation();
 
@@ -217,9 +217,9 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 	if (mirrored)
 		matrix.MirrorX();
 
-	cS3DVector3 occupantPosition;
-	occupant->AsOccupant()->GetPosition(&occupantPosition);
-	cS3DVector3 offset = occupantPosition;
+	float occupantPosition[3];
+	occupant->AsOccupant()->GetPosition(occupantPosition);
+	cS3DVector3 offset(occupantPosition[0], occupantPosition[1], occupantPosition[2]);
 
 	bool driveOnRight = true;
 	cIGZDriveSideSource *source = FUN_00913d7a()->GetSource(0);
@@ -266,7 +266,7 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 			{
 				path->length = 0.0f;
 				path->flags = source.flags;
-				cS3DVector3 previous(DAT_00b228c4, DAT_00b228c4, DAT_00b228c4);
+				cS3DVector3 previous;
 				int pointCount = source.points.size();
 				path->points.reserve(pointCount);
 				if (reversed)
@@ -368,5 +368,6 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 	return copy;
 }
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00540AC0

@@ -234,6 +234,15 @@ inline void CreateSegment(cRZAutoRefCount<cIGZPersistDBSegment> &segment, uint32
 	cIGZCOM *com = RZGetCOM();
 	com->GetClassObject(clsid, 0x656b8f0c, segment.AsPPVoid());
 }
+// codegen-only: with plain inline the helper stays a call; the binary expands it in both loops (two release paths, one loop back edge)
+__forceinline void LoadDatabaseFile(const cIGZString &path)
+{
+	cRZAutoRefCount<cIGZPersistDBSegment> segment;
+	CreateSegment(segment, 0x86d4a89);
+	if (FindFileStartingOffset(path, true) == (uint32_t)-1)
+		return;
+	MountSegment(segment, path);
+}
 #pragma code_seg(".text$004572B0")
 bool cSC4App::LoadPlugins()
 {
@@ -296,11 +305,7 @@ bool cSC4App::LoadPlugins()
 		RZGetFileExtension(*it, extension);
 		if (!extension.IsEqual(datExtension, false))
 		{
-			cRZAutoRefCount<cIGZPersistDBSegment> segment;
-			CreateSegment(segment, 0x86d4a89);
-			if (FindFileStartingOffset(*it, true) == (uint32_t)-1)
-				continue;
-			MountSegment(segment, *it);
+			LoadDatabaseFile(*it);
 		}
 	}
 	GetSkuSpecificDirectory(directory);
@@ -321,11 +326,7 @@ bool cSC4App::LoadPlugins()
 		RZGetFileExtension(*it, extension);
 		if (!extension.IsEqual(datExtension, false))
 		{
-			cRZAutoRefCount<cIGZPersistDBSegment> segment;
-			CreateSegment(segment, 0x86d4a89);
-			if (FindFileStartingOffset(*it, true) == (uint32_t)-1)
-				continue;
-			MountSegment(segment, *it);
+			LoadDatabaseFile(*it);
 		}
 	}
 	GetUserPluginDirectory(directory);
@@ -354,5 +355,6 @@ bool cSC4App::LoadPlugins()
 	return resourceManager->GetSegmentCount() >= 3;
 }
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 004572B0
