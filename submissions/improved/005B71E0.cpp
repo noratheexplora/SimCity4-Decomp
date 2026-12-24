@@ -3,6 +3,7 @@ typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
 // cSC4ParticlesEffect: put a new particle on the terrain, or reject it (member names inferred from the use).
+extern const float gOne;                    // 0xB0A664 (1.0f)
 struct cS3DVector3
 {
 	float x, y, z;
@@ -12,6 +13,7 @@ struct cS3DVector3
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 	cS3DVector3 &operator-=(const cS3DVector3 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
+	cS3DVector3 &operator/=(float s) { return *this *= gOne / s; }
 	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
 };
 struct cS3DMatrix3
@@ -28,7 +30,6 @@ inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 	                   v.x * a.rows[0].y + (v.y * a.rows[1].y + v.z * a.rows[2].y),
 	                   v.x * a.rows[0].z + (v.y * a.rows[1].z + v.z * a.rows[2].z));
 }
-extern const float gOne;                    // 0xB0A664 (1.0f)
 struct cS3DTransform
 {
 	unsigned char changeCount;              // +0x00
@@ -43,13 +44,7 @@ struct cS3DTransform
 		result *= scale;
 		result += position;
 	}
-	__forceinline void InverseTransformPoint(const cS3DVector3 &v, cS3DVector3 &result) const
-	{
-		result = v;
-		result -= position;
-		result *= gOne / scale;
-		result = result * rotation;
-	}
+	__forceinline void InverseTransformPoint(cS3DVector3 &v) const { v -= position; v /= scale; v = v * rotation; }   // as in 005B8DC0
 };
 // Bit set. The one-word array is inferred: the original shifts the word and tests bit 0,
 // and it keeps the masked copy in memory, which a plain uint32_t member does not give.
@@ -105,22 +100,16 @@ public:
 	float baseAltitude;                     // +0x1fc
 	cS3DVector3 emitBoxMin;                 // +0x200
 	cS3DVector3 emitBoxMax;                 // +0x20c
-	bool PlaceParticle(sParticle *particle);
-};
-#pragma code_seg(".text$005B71E0")
-bool cSC4ParticlesEffect::PlaceParticle(sParticle *particle)
-{
-	cS3DVector3 localPosition(particle->position);
-	cS3DVector3 position;
-	transform.TransformPoint(localPosition, position);
-	if (position.x >= 0.0f && position.z >= 0.0f && position.x < citySizeX && position.z < citySizeZ)
+	__forceinline bool AcceptsPosition(const cS3DVector3 &position, float &altitude) const
 	{
-		float altitude = terrain->GetAltitude(position.x, position.z);
+		if (!(position.x >= 0.0f && position.z >= 0.0f && position.x < citySizeX && position.z < citySizeZ))
+			return false;
+		altitude = terrain->GetAltitude(position.x, position.z);
 		if (description->flags.Test(16))
 		{
 			float height = altitude - baseAltitude;
 			if (height < description->minAltitude || height > description->maxAltitude)
-				goto reject;
+				return false;
 		}
 		if ((description->flags & gZoneTestFlags).Any())
 		{
@@ -134,27 +123,41 @@ bool cSC4ParticlesEffect::PlaceParticle(sParticle *particle)
 			else
 				wrongZone = zoneType != 0x80;
 			if (wrongZone)
-				goto reject;
+				return false;
 		}
-		if (description->flags.Test(14))
-		{
-			position.y = altitude;
-			if (description->flags.Test(15) && altitude < baseAltitude)
-				position.y = baseAltitude;
-		}
-		else if (description->flags.Test(15))
-			position.y = baseAltitude;
-		else
-			return true;
-		position.y += gParticleRandom.RandomDoubleRangeUniform(emitBoxMin.y, emitBoxMax.y);
-		transform.InverseTransformPoint(position, position);
-		particle->position = position;
 		return true;
 	}
-reject:
-	particle->alive = false;
-	return false;
+	bool PlaceParticle(sParticle *particle);
+};
+#pragma code_seg(".text$005B71E0")
+bool cSC4ParticlesEffect::PlaceParticle(sParticle *particle)
+{
+	cS3DVector3 localPosition(particle->position);
+	cS3DVector3 position;
+	transform.TransformPoint(localPosition, position);
+	float altitude;
+	if (!AcceptsPosition(position, altitude))
+	{
+		particle->alive = false;
+		return false;
+	}
+	if (description->flags.Test(14))
+	{
+		position.y = altitude;
+		if (description->flags.Test(15) && altitude < baseAltitude)
+			position.y = baseAltitude;
+	}
+	else if (description->flags.Test(15))
+		position.y = baseAltitude;
+	else
+		return true;
+	position.y += gParticleRandom.RandomDoubleRangeUniform(emitBoxMin.y, emitBoxMax.y);
+	transform.InverseTransformPoint(position);
+	particle->position = position;
+	return true;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 005B71E0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005B71E0
