@@ -1,0 +1,1 @@
+00546A10	noratheexplora	batch126 ne: jump table read: case 5 goes to the default block, 7 to the end, 2 and 3 share, 4 and 9 fall through. One body per case label (case 5 and default separate) 0.443, all labels with their own body 0.468: cl still does not merge default into case 6 the way the original does. Written from the binary only.
