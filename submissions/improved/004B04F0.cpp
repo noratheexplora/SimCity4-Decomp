@@ -53,6 +53,7 @@ struct cSC4View
 {
 	char pad_0x00[0x3ec];
 	tWorldRect visibleArea;   // 0x3ec
+	tWorldRect GetVisibleArea() const { return visibleArea; }
 };
 struct cTileInfo
 {
@@ -90,7 +91,7 @@ private:
 bool cSC4TrafficNetworkMap::HandleViewChanged()
 {
 	tCellRect previous = visibleCells;
-	tWorldRect area = view->visibleArea;
+	tWorldRect area = view->GetVisibleArea();
 	int x, z;
 	DAT_00b43cec->PositionToCell(area.left, area.top, &x, &z);
 	visibleCells.left = x;
@@ -114,8 +115,8 @@ bool cSC4TrafficNetworkMap::HandleViewChanged()
 					uint32_t key = entry->key;
 					if (key)
 					{
-						tTrafficMap::iterator it = entries.find(key);
-						if (it != entries.end())
+						tTrafficMap::iterator it;
+						if ((it = entries.find(key)) != entries.end())
 							UpdateEntry(key, it);
 					}
 				}

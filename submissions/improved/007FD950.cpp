@@ -5,14 +5,15 @@ struct cS3DVector3
 {
 	float x, y, z;
 	cS3DVector3() {}
+	cS3DVector3(const cS3DVector3 &src) : x(src.x), y(src.y), z(src.z) {}
 	cS3DVector3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
 	void Normalize() { float scale = DAT_00b0e324 / Length(); x *= scale; y *= scale; z *= scale; }
 	float Length() const { return sqrtf(x * x + y * y + z * z); }
 	cS3DVector3 Cross(const cS3DVector3 &b) const { return cS3DVector3(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x); }
 };
 inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3 operator*(float scale, const cS3DVector3 &v) { return cS3DVector3(scale * v.x, scale * v.y, scale * v.z); }
-inline cS3DVector3 Normalized(const cS3DVector3 &v) { return (DAT_00b0e324 / v.Length()) * v; }
+inline cS3DVector3 operator*(const cS3DVector3 &v, float scale) { return cS3DVector3(v.x * scale, v.y * scale, v.z * scale); }
+inline cS3DVector3 Normalized(const cS3DVector3 &v) { return v * (DAT_00b0e324 / v.Length()); }
 
 // (the class name is not known: a node with its own transform at 0x34)
 class cS3DTransformNode

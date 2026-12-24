@@ -327,6 +327,8 @@ static __declspec(noinline) bool LookupDriverVersion(sDeviceIdentifier *identifi
 	char systemDirectory[0x104];
 	char findData[0x140];
 	GetSystemDirectoryA(systemDirectory, 0x104);
+	uint32_t length;
+	uint32_t *info;
 	std::string path;
 	for (int i = 0; i < 3; ++i)
 	{
@@ -338,6 +340,7 @@ static __declspec(noinline) bool LookupDriverVersion(sDeviceIdentifier *identifi
 			path += extensions[j];
 			if (FindFirstFileA(path.c_str(), findData) != (void *)-1)
 			{
+				info = 0;
 				bool found = false;
 				int size = GetFileVersionInfoSizeA(path.c_str(), 0);
 				if (size > 0)
@@ -345,8 +348,6 @@ static __declspec(noinline) bool LookupDriverVersion(sDeviceIdentifier *identifi
 					char *data = new char[size];
 					if (GetFileVersionInfoA(identifier->driver, 0, size, data))
 					{
-						uint32_t length;
-						uint32_t *info = 0;
 						if (VerQueryValueA(data, "\\", (void **)&info, &length) && info)
 						{
 							identifier->driverVersionHigh = info[2];
@@ -491,4 +492,5 @@ void cSoftwareDriver::Init()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 008E2660
+// helpers-match: 008E2470 (file-static; integrated with their caller 008E2660 once it matches)
+// improves: 008E2470 008E2660

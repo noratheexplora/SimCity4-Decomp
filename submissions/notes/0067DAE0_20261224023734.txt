@@ -1,0 +1,1 @@
+0067DAE0	noratheexplora	b127 zz: not reached; the hint of the 2026-12-04 note (vector of id and smart pointer pairs, visible bodies of 0x77C420, 0x5FE940, 0x5FF5D0) is still untried. Written from the binary only.
