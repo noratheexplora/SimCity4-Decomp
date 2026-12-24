@@ -1,0 +1,1 @@
+006197F0	noratheexplora	b128 am: 0.0625 is a variable in .data (00B0B384), not a literal; reading it as a static float changes nothing (0.179). x -= origin with one result variable 0.179, slopes chosen in the arms with one common sum 0.380. Left: the original keeps the middle corner height and h0 on the x87 stack to the end of the dx <= dz arm. Written from the binary only.
