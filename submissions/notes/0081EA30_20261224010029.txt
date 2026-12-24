@@ -1,0 +1,1 @@
+0081EA30	noratheexplora	b127 th: not compiled. Everything but the byte swap of 0xc364 (mov to memory, bswap, back to memory, shr 16) matches per the earlier notes; that is the inline assembly helper of DBSetFieldVariant.cpp and the function is not in work/gx/asmok.txt, so it needs an owner decision. Written from the binary only.

@@ -1,0 +1,1 @@
+007D4A80	noratheexplora	b127 th: smart pointer members, index buffer struct with a base member, an inline setter for the base: all the same 0.041; element by value 0.510. Left: edx for ecx in the base load, eax for edx in the prims load. Written from the binary only.
