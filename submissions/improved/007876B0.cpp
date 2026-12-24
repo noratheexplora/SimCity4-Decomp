@@ -424,9 +424,14 @@ struct cSC4BudgetStartFunding
 	cSC4FundingRate funding;
 	cRZAutoRefCount<cISC4DepartmentBudget> department;
 };
-// codegen-only: declared without its body, the binary calls the copy at 0x0077E550
-// for both uses here; with the header's body cl expands the first one
-template <> void std::vector<cSC4BudgetSliderItem>::push_back(const cSC4BudgetSliderItem& item);
+// codegen-only: push_back is the copy at 0x0077E550, a noinline member with a visible body, because the binary
+// calls it for both uses here while the zero register and the slots show that cl knew its body; with the
+// container's own push_back cl expands the first use, with a declaration only the slots move (rel 0.127)
+class cSC4BudgetSliderItems : public std::vector<cSC4BudgetSliderItem>
+{
+public:
+	__declspec(noinline) void push_back(const cSC4BudgetSliderItem& item) { std::vector<cSC4BudgetSliderItem>::push_back(item); }
+};
 class cSC4SubBudgetWindow
 {
 public:
@@ -439,7 +444,7 @@ public:
 	uint32_t budgetKind;        // 0x20
 	uint32_t budgetID;          // 0x24
 	int periodMode;             // 0x28
-	std::vector<cSC4BudgetSliderItem> sliderItems;       // 0x2c
+	cSC4BudgetSliderItems sliderItems;       // 0x2c
 	std::vector<cSC4BudgetStartFunding> startFundings;   // 0x38
 	char pad_0x44[0x3c];
 	int curY;                   // 0x80
