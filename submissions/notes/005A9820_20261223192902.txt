@@ -1,0 +1,1 @@
+005A9820	noratheexplora	Next step, not compiled (compile cap reached): .local/work/005A9820/005A9820_next.cpp gives the vector classes their true default constructors (cS3DVector3 fills from DAT_00b22d40, cS3DVector2 zero, as 0x5A6340 shows). In the sibling 005A9150 that alone fixed the same term order residue (0.080 to MATCH). Written from the binary only.

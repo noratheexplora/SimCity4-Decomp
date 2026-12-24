@@ -1,0 +1,1 @@
+005C0740	noratheexplora	Also tried: plain sums on rows[3] 0.111, the same with the true default constructors 0.111, in-place TransformPoint as in 005A9150 0.239 (the by-value form is right here). Written from the binary only. Filed with plain sums in the matrix products as in 0x005A9150; sums grouped after the x87 additions give 0.067 in 005BC3B0 and 0.073 to 0.076 in 005C0740.
