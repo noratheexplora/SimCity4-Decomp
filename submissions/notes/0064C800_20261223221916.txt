@@ -1,0 +1,1 @@
+0064C800	noratheexplora	Second pass: real std::vector for the floor and the two walls: still 0.012 with the same two scheduling places. With std::hash_map::find for the two texture lookups and a for loop over walls[k]: 0.208 (other registers in the lookups). The callee 0x007D3140 is in the draw context's own file, no sign that its body was visible. Written from the binary only.

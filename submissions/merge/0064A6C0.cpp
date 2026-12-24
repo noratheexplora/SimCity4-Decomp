@@ -74,6 +74,14 @@ public:
 	virtual void QueryInterface();
 	virtual uint32_t AddRef();
 };
+struct tWireModelEntry                                          // 0x10 bytes
+{
+	int field_0x00, field_0x04;
+	cISC4WireModel *model;                                      // +0x08
+	int field_0x0c;
+};
+typedef std::vector<tWireModelEntry> tWireModelList;
+
 struct tPoleConnection                                          // 0x2c bytes
 {
 	cSC4PowerPoleOccupant *pole;                                // +0x00, holds a reference
@@ -93,8 +101,24 @@ class cSC4PowerPoleOccupant : public cISC4PowerPoleOccupant
 {
 public:
 	void ConnectWires(cSC4PowerPoleOccupant *other);            // 0x0064D510
+	void ConnectTo(cSC4PowerPoleOccupant *other, const tWireModelList *models);
 	bool GetCorners(char direction, cS3DVector3 *corners);  // 0x00649BA0
 	void GetControlPoints(cS3DVector3 start, cS3DVector3 end, cS3DVector3 &fromControl, cS3DVector3 &toControl, uint32_t &count);   // 0x0064A6C0
+	// 0x0064B6E0, written after its integrated file (not byte-verified here). Its body is visible in the original: ConnectTo
+	// keeps the list head and the vector members of the connection in registers across the calls that follow.
+	void AddWireModels(tPoleConnection *connection, const tWireModelList *models)
+	{
+		if (models)
+		{
+			int count = models->size();
+			for (int i = 0; i < count; ++i)
+			{
+				cISC4WireModel *model = (*models)[i].model;
+				model->AddRef();
+				connection->models.push_back(model);
+			}
+		}
+	}
 private:
 	char pad_0x04[4];
 	cISC4Occupant mOccupant;                                    // +0x08, TODO(layout): the occupant interface, a base in the original
@@ -110,8 +134,8 @@ private:
 };
 
 // The bodies of GetCorners (0x00649BA0, integrated), EvaluateWire (0x006493B0, not byte-verified) and GetControlPoints
-// (0x0064A6C0, matched) are visible in the original: ConnectWires loads the next component
-// of a corner before it stores the previous one, although the arrays and vectors were passed to these functions by address.
+// (0x0064A6C0, matched) are visible in the original: the two functions that connect wires load the next component
+// of a corner before they store the previous one, although the arrays and vectors were passed to these functions by address.
 #pragma code_seg(".text$006493B0")
 // A cubic curve through two end points and two control points; the first point is not written (not byte-verified).
 void EvaluateWire(const cS3DVector3 &from, const cS3DVector3 &fromControl, const cS3DVector3 &toControl,
@@ -223,6 +247,70 @@ void cSC4PowerPoleOccupant::ConnectWires(cSC4PowerPoleOccupant *other)
 }
 #pragma code_seg()
 
+#pragma code_seg(".text$0064E3E0")
+// Connects this pole to another one unless they are connected already. The pole of the lower cell
+// (row by row) builds the wires.
+void cSC4PowerPoleOccupant::ConnectTo(cSC4PowerPoleOccupant *other, const tWireModelList *models)
+{
+	if (!other)
+		return;
+	uint32_t cellX, cellZ;
+	other->GetCell(&cellX, &cellZ);
+	// end() is read once (0x0064E410)
+	for (std::vector<tPoleConnection>::iterator it = mConnections.begin(), last = mConnections.end(); it != last; ++it)
+	{
+		if (it->cellX == cellX && it->cellZ == cellZ)
+			return;
+	}
+	uint32_t ownX = (int)(mPosition.x / DAT_00b46760);
+	uint32_t ownZ = (int)(mPosition.z / DAT_00b4675c);
+	if (cellX == ownX && cellZ == ownZ)
+		return;
+
+	char direction = GetDirection(ownX, ownZ, cellX, cellZ);
+	bool ownsWires = ownZ < cellZ || (ownZ == cellZ && ownX < cellX);
+
+	tPoleConnection connection;
+	connection.ownsWires = ownsWires;
+	connection.field_0x08 = false;
+	connection.pole = other;
+	other->AddRef();
+	connection.cellX = cellX;
+	connection.cellZ = cellZ;
+	bool overWater = DAT_00b43cf4->CellHasWater(mCellX, mCellZ) || DAT_00b43cf4->CellHasWater(cellX, cellZ);
+
+	if (ownsWires)
+	{
+		cS3DVector3 otherAnchors[4];
+		cS3DVector3 ownAnchors[4];
+		GetCorners(direction, ownAnchors);
+		other->GetCorners(direction, otherAnchors);
+		for (int i = 0; i < 4; ++i)
+		{
+			cS3DVector3 startTangent;
+			cS3DVector3 endTangent;
+			uint32_t count;
+			GetControlPoints(ownAnchors[i], otherAnchors[i], startTangent, endTangent, count);
+			tWirePoints points;
+			points.resize(count);
+			points[0] = ownAnchors[i];
+			EvaluateWire(ownAnchors[i], startTangent, endTangent, otherAnchors[i], &points[1], count - 1);
+			connection.wires.push_back(points);
+			if (overWater)
+			{
+				tWirePoints waterPoints;
+				waterPoints.resize(3);
+				EvaluateWire(ownAnchors[i], startTangent, endTangent, otherAnchors[i], &waterPoints[0], 3);
+				connection.waterWires.push_back(waterPoints);
+			}
+		}
+		AddWireModels(&connection, models);
+		mOccupant.SendChange(0x99ef1145, 0);
+	}
+	mChanged = true;
+	mConnections.push_back(connection);
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4PowerPoleOccupant/GM1706_00649BA0_MU.cpp
-// merge-vas: 0064A6C0 0064D510
+// merge-vas: 0064A6C0 0064D510 0064E3E0
