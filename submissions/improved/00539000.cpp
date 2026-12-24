@@ -46,7 +46,7 @@ struct Matrix3
 		                   m[2][0] * v.x + m[2][1] * v.y + m[2][2] * v.z);
 	}
 };
-__forceinline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
+inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
 struct FlightParameters
 {
 	char pad_0x0[0x64];
