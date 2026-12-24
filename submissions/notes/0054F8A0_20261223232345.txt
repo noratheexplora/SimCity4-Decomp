@@ -1,0 +1,1 @@
+0054F8A0	noratheexplora	batch127 rb: no gain (0.022). bool instead of char types, && chain, bool or returning DestroyAutomaton: same 6 lines; early returns with two Destroy calls 0.135, Destroy in both else arms 0.066, ready flag 0.210, inverted nesting 0.168. Left as before: al/cl of the lane store, push esi against mov ecx in DestroyAutomaton. Written from the binary only.
