@@ -1,0 +1,1 @@
+006C3D50	noratheexplora	batch127-tf: register/order residue. Permuter .local/prm/pat_prm.py --time 60, 2529 variants compiled: no gain over 2 strict lines. Left: mov ecx,esi before push eax / push edi in the last virtual call, same residue as 0069ED30. Written from the binary only.

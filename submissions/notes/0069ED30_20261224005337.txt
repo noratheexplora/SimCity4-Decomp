@@ -1,0 +1,1 @@
+0069ED30	noratheexplora	batch127-tf: inline helper FillMap(map, thing, kind) 0.584, member helper 0.307, smart pointer member / getter / local pointer 0.405: all worse than thing-> written twice (0.099). Left: order of mov ecx,edi and push eax after the nested virtual call, same residue as 006C3D50. Permuter did not run (it found no block). Written from the binary only.

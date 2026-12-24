@@ -1,0 +1,1 @@
+006D6780	noratheexplora	batch127-tf: compiled as /Os (pragma) to explain the xor eax,eax idx store and the unaligned loop head: rel 0.691, so it is not a size-optimised function. Left: idx = 0 stored through eax and no alignment padding at the loop head. Written from the binary only.
