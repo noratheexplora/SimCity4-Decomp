@@ -1,0 +1,1 @@
+00821C69	noratheexplora	b127 ue: not a function: the entry is 0x821C60 (its 9-byte head is the ledger row 00821C60), the constructor cRZURL::cRZURL(const cRZString &url), 436 B in all. Written on the class of 008216E0 (first string built from url, the others empty) it is a byte MATCH at 00821C60. Written from the binary only.
