@@ -1,0 +1,1 @@
+00811A70	noratheexplora	batch 127 vd: simple copy written in both arms (n <= tail first) is not merged by cl (0.277-0.356, 320-328 B); early return 0 with the split returning inside the else arm 0.457; ternary total + 'rd < wr || n <= tail' 0.598. n >> 1 (sar without cdq) is right. Left: wrap test block out of line, late push edi. Written from the binary only.
