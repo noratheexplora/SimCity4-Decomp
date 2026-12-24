@@ -1,0 +1,1 @@
+0070E2B0	noratheexplora	b127 zd: correct 64-bit form filed (rel 0.297, the 0.257 draft truncated the difference to 32 bits). Left: rdtsc stands in line in the original, so the saved this register and the call differ. Written from the binary only.

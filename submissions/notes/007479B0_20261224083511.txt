@@ -1,0 +1,1 @@
+007479B0	noratheexplora	b127 zd: not compiled again. The conversion of brush->strength after PadRectangle is mov eax,[edi+0x18]; mov [arg],eax; fld; fistp dword; mov ebp,[arg] with a nop before the loop: an in-line fistp helper, which C++ (int) cannot give (_ftol2 call). Not on asmok.txt. Rest of the draft agrees. Written from the binary only.
