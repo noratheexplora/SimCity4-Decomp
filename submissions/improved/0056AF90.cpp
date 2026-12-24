@@ -1,0 +1,282 @@
+//@@block 0056AF90
+// cSC4Watercraft: one step of a boat that is running out (time in the state against its limit): it slides over the
+// terrain first, then turns about its last direction until the largest turn is reached (member names inferred).
+#include <math.h>
+#pragma intrinsic(sin, cos, sqrt, acos, fabs)
+extern const float DAT_00b0a18c;     // numerator of the vector normalisation (1.0f)
+extern float DAT_00b22a80;           // default fill value of an unset vector component
+struct cS3DVector3
+{
+	float x, y, z;
+	cS3DVector3() : x(DAT_00b22a80), y(DAT_00b22a80), z(DAT_00b22a80) {}
+	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
+	// codegen-only: __forceinline (here and below), because with plain inline cl leaves calls that the original does not have
+	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
+	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	__forceinline void Normalize() { *this *= DAT_00b0a18c / Length(); }
+};
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
+inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
+{
+	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+}
+struct cS3DMatrix3
+{
+	float m[9];
+	// SetRotation and SetAxisAngle as in the matched 005682F0
+	__forceinline void SetRotation(const cS3DVector3 &q, float w)
+	{
+		float yy = q.y * q.y + q.y * q.y;
+		float xx = q.x * q.x + q.x * q.x;
+		float zz = q.z * q.z + q.z * q.z;
+		m[8] = 1.0f - xx - yy;
+		m[4] = 1.0f - xx - zz;
+		m[0] = 1.0f - yy - zz;
+		float xz = q.z * q.x + q.z * q.x;
+		float xy = q.y * q.x + q.y * q.x;
+		float xw = q.x * w + q.x * w;
+		float yz = q.z * q.y + q.z * q.y;
+		float yw = q.y * w + q.y * w;
+		float zw = q.z * w + q.z * w;
+		m[1] = xy + zw;
+		m[2] = xz - yw;
+		m[3] = xy - zw;
+		m[5] = yz + xw;
+		m[6] = yw + xz;
+		m[7] = yz - xw;
+	}
+	__forceinline void SetAxisAngle(const cS3DVector3 &axis, float angle)
+	{
+		angle *= -0.5f;
+		cS3DVector3 q(axis);
+		q *= DAT_00b0a18c / axis.Length();
+		q *= (float)sin(angle);
+		SetRotation(q, (float)cos(angle));
+	}
+	void SetColumn(int i, const cS3DVector3 &v) { m[i] = v.x; m[3 + i] = v.y; m[6 + i] = v.z; }
+};
+__forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
+{
+	return cS3DVector3(a.m[0] * v.x + a.m[1] * v.y + a.m[2] * v.z,
+		a.m[3] * v.x + a.m[4] * v.y + a.m[5] * v.z,
+		a.m[6] * v.x + a.m[7] * v.y + a.m[8] * v.z);
+}
+struct cS3DTransform
+{
+	unsigned char changeCount;
+	unsigned char changeFlags;       // 1 moved, 4 rotated
+	cS3DMatrix3 rotation;            // +0x04
+	cS3DVector3 position;            // +0x28
+	float scale;                     // +0x34
+	__forceinline cS3DTransform() : position(0.0f, 0.0f, 0.0f)
+	{
+		rotation.SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		rotation.SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		rotation.SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
+		scale = 1.0f;
+		changeFlags = 0;
+		changeCount = 0;
+	}
+	__forceinline void SetPosition(const cS3DVector3 &newPosition) { position = newPosition; changeFlags |= 1; ++changeCount; }
+	__forceinline void SetDirection(const cS3DVector3 &direction, const cS3DVector3 &up)
+	{
+		cS3DVector3 forward(direction);
+		forward.Normalize();
+		cS3DVector3 right(Cross(up, forward));
+		right.Normalize();
+		cS3DVector3 newUp(Cross(forward, right));
+		rotation.SetColumn(0, right);
+		rotation.SetColumn(1, newUp);
+		rotation.SetColumn(2, forward);
+		changeFlags |= 4;
+		++changeCount;
+	}
+};
+class cISTETerrain
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual float GetCellAltitude(int x, int z);                                    // +0x48
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void GetNormal(float x, float z, cS3DVector3 *normal);                  // +0x6c
+};
+class cISC4City
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
+	virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0();
+	virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4();
+	virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8();
+	virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec();
+	virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100();
+	virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114();
+	virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128();
+	virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c();
+	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150();
+	virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164();
+	virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
+	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);          // +0x17c
+	virtual void vfn_0x180(); virtual void vfn_0x184();
+	virtual bool PositionIsInBounds(float x, float z);                              // +0x188
+};
+extern cISTETerrain *DAT_00b43cf4;
+extern cISC4City *DAT_00b43cec;
+class cSC4Watercraft
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void GetTransform(cS3DTransform *transform);                            // +0x30
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
+	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8();
+	virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
+	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0();
+	virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4();
+	virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8();
+	virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
+	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120();
+	virtual void vfn_0x124(); virtual void vfn_0x128();
+	virtual void SetTransform(const cS3DTransform *transform);                      // +0x12c
+	virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140();
+	virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154();
+	virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
+	virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c();
+	virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18c();
+	virtual void vfn_0x190(int, int);                                               // +0x190
+	virtual void vfn_0x194(); virtual void vfn_0x198(); virtual void vfn_0x19c(); virtual void vfn_0x1a0(); virtual void vfn_0x1a4();
+	virtual void vfn_0x1a8(); virtual void vfn_0x1ac();
+	void ApplyLean(cS3DTransform *transform);                                       // 0x005682F0
+	bool RunOut(float dt);
+
+	char pad_0x004[0x58 - 0x04];
+	cS3DVector3 direction;                            // +0x58
+	char pad_0x064[0x2c0 - 0x64];
+	float timeInState;                                // +0x2c0
+	float turned;                                     // +0x2c4
+	char pad_0x2c8[2];
+	bool sliding;                                     // +0x2ca
+	char pad_0x2cb[0x2dc - 0x2cb];
+	float speed, turnRate;                            // +0x2dc
+	int field_0x2e4;
+	cS3DVector3 lastPosition, currentPosition;        // +0x2e8
+	cS3DVector3 lastDirection, currentDirection;      // +0x300
+	char pad_0x318[0x354 - 0x318];
+	float slideRate;                                  // +0x354
+	char pad_0x358[0x398 - 0x358];
+	float runOutTime;                                 // +0x398
+	int field_0x39c;
+	float slideFriction;                              // +0x3a0
+	float maxTurn;                                    // +0x3a4
+	float maxSlope;                                   // +0x3a8
+	float maxStep;                                    // +0x3ac
+};
+#pragma code_seg(".text$0056AF90")
+bool cSC4Watercraft::RunOut(float dt)
+{
+	if (timeInState >= runOutTime)
+		return false;
+	if (sliding && runOutTime * 0.5f > timeInState)
+	{
+		bool moved = false;
+		cS3DVector3 back(-currentDirection);
+		cS3DVector3 normal;
+		DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &normal);
+		back.Normalize();
+		normal.Normalize();
+		if (acos(Dot(back, normal)) > maxSlope)
+		{
+			speed *= slideFriction;
+			cS3DVector3 up;
+			{
+				cS3DTransform lean;
+				ApplyLean(&lean);
+				cS3DVector3 terrainNormal;
+				DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &terrainNormal);
+				up = lean.rotation * terrainNormal;
+			}
+			cS3DVector3 position(currentPosition + currentDirection * (dt * slideRate * speed));
+			if (DAT_00b43cec->PositionIsInBounds(position.x, position.z))
+			{
+				int cellX = -1, cellZ = -1;
+				DAT_00b43cec->PositionToCell(position.x, position.z, &cellX, &cellZ);
+				position.y = DAT_00b43cf4->GetCellAltitude(cellX, cellZ);
+				if (fabs(position.y - currentPosition.y) < maxStep)
+				{
+					cS3DTransform transform;
+					GetTransform(&transform);
+					transform.SetPosition(position);
+					transform.SetDirection(currentDirection, up);
+					SetTransform(&transform);
+					lastPosition = currentPosition;
+					currentPosition = position;
+					direction = currentDirection;
+					vfn_0x190(1, 1);
+					vfn_0x1a0();
+					vfn_0x1ac();
+					moved = true;
+				}
+			}
+		}
+		if (!moved)
+			sliding = false;
+	}
+	if (timeInState < runOutTime)
+	{
+		float progress = timeInState / runOutTime;
+		float turn;
+		if (sliding && runOutTime * 0.5f > timeInState)
+			turn = progress * maxTurn - turned;
+		else
+			turn = maxTurn * 2.5f * progress - turned;
+		turned += turn;
+		if (turned < maxTurn)
+		{
+			cS3DTransform transform;
+			GetTransform(&transform);
+			cS3DVector3 heading(currentDirection);
+			cS3DVector3 up;
+			DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &up);
+			cS3DMatrix3 rotation;
+			rotation.SetAxisAngle(lastDirection, turned);
+			up = rotation * up;
+			up.Normalize();
+			rotation.SetAxisAngle(cS3DVector3(0.0f, 1.0f, 0.0f), turn);
+			heading = rotation * heading;
+			heading.Normalize();
+			transform.SetPosition(currentPosition);
+			transform.SetDirection(heading, up);
+			SetTransform(&transform);
+			currentDirection = heading;
+			direction = currentDirection;
+			vfn_0x190(1, 1);
+			vfn_0x1a0();
+			vfn_0x1ac();
+			return true;
+		}
+	}
+	return false;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0056AF90
