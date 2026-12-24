@@ -3,6 +3,7 @@
 #include <math.h>
 #include <map>
 #include <vector>
+#include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #pragma intrinsic(sqrt, sin, cos)
 // codegen-only: __forceinline only where a plain inline function stays a call (tested one by one); the binary expands all of them
@@ -20,11 +21,18 @@ struct cS3DVector3
 	float &operator[](int i) { return (&x)[i]; }
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (*this)[i] *= factor; return *this; }
 	void Normalize() { *this *= DAT_00b0a8bc / Length(); }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
 	cS3DVector3 Normalized() const { float inverse = DAT_00b0a8bc / Length(); return cS3DVector3(x * inverse, y * inverse, z * inverse); }
 };
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
+
+// 16 bytes, passed by value: the copy keeps an unused fourth slot after the axis (type name inferred)
+struct cS3DAxisAngle
+{
+	cS3DVector3 axis;
+	float angle;
+};
 
 struct cS3DMatrix3
 {
@@ -74,10 +82,10 @@ struct cS3DMatrix3
 		m[2][0] = xz + yw;
 		m[2][1] = yz - xw;
 	}
-	__forceinline void SetAxisAngle(cS3DVector3 axis, float angle)
+	__forceinline void SetAxisAngle(cS3DAxisAngle turn)
 	{
-		float halfAngle = angle * -0.5f;
-		cS3DVector3 q(axis);
+		float halfAngle = turn.angle * -0.5f;
+		cS3DVector3 q(turn.axis);
 		q.Normalize();
 		q *= sin(halfAngle);
 		SetRotation(q, cos(halfAngle));
@@ -131,10 +139,10 @@ struct cS3DTransform
 		flags = o.flags;
 		return *this;
 	}
-	__forceinline void Rotate(const cS3DVector3 &axis, float angle)
+	__forceinline void Rotate(const cS3DAxisAngle &axisAngle)
 	{
 		cS3DMatrix3 turn;
-		turn.SetAxisAngle(axis, angle);
+		turn.SetAxisAngle(axisAngle);
 		rotation = rotation * turn;
 		flags |= kHasRotation;
 		++changeCount;
@@ -206,14 +214,15 @@ class cModelInstance
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **object);
-	SLOT(0x4) SLOT(0x8) SLOT(0xc) SLOT4(0x1) SLOT(0x20)
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	SLOT(0xc) SLOT4(0x1) SLOT(0x20)
 	virtual void GetTransform(cS3DTransform &transform);       // +0x24
 };
 struct tEffectKey
 {
 	cS3DVector3 position;
-	cS3DVector3 axis;
-	float angle;
+	cS3DAxisAngle rotation;
 };
 struct tEffectTrack
 {
@@ -222,8 +231,9 @@ struct tEffectTrack
 };
 struct tModelEffect
 {
-	cISC4VisualEffect *effect;
+	cRZAutoRefCount<cISC4VisualEffect> effect;   // smart pointer as in 005E7580 and 005E82D0
 	tEffectTrack *track;
+	cRZString name;                              // compared in 005E7750
 };
 
 
@@ -234,20 +244,20 @@ public:
 	SLOT(0x4) SLOT(0x8) SLOT(0xc)
 	virtual bool Update(int time, const cS3DVector3 *colour, float intensity);
 
-	cModelInstance *mModel;                      // +0x4
+	cRZAutoRefCount<cModelInstance> mModel;      // +0x4; a plain pointer is loaded a second time
 	std::map<cRZString, tModelEffect> mEffects;  // +0x8
 };
 
 #pragma code_seg(".text$005E6B40")
 bool cSC4ModelRegEffects::Update(int time, const cS3DVector3 *colour, float intensity)
 {
-	if (mModel && mEffects.size())
+	if (mModel && !mEffects.empty())
 	{
 		cS3DTransform modelTransform;
 		mModel->GetTransform(modelTransform);
-		cAnimatedModel *animated = 0;
+		cRZAutoRefCount<cAnimatedModel> animated;
 		int frame = 0;
-		if (mModel->QueryInterface(0xa818edd8, (void **)&animated))
+		if (mModel->QueryInterface(0xa818edd8, animated.AsPPVoid()))
 			frame = animated->GetFrame();
 		for (std::map<cRZString, tModelEffect>::iterator it = mEffects.begin(); it != mEffects.end(); ++it)
 		{
@@ -259,17 +269,16 @@ bool cSC4ModelRegEffects::Update(int time, const cS3DVector3 *colour, float inte
 					const tEffectKey *key = it->second.track->GetKey(frame);
 					if (key)
 					{
-						local.Rotate(key->axis, key->angle);
+						local.Rotate(key->rotation);
 						local.SetPosition(key->position);
 					}
 				}
-				it->second.effect->SetTransform(modelTransform * local);
+				cS3DTransform world(modelTransform * local);
+				it->second.effect->SetTransform(world);
 				cS3DVector3 shade(intensity * colour->x, intensity * colour->y, intensity * colour->z);
 				it->second.effect->SetParameter(15, &shade, 1);
 			}
 		}
-		if (animated)
-			animated->Release();
 	}
 	return true;
 }
