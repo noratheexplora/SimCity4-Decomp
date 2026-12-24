@@ -31,18 +31,22 @@ inline Vec3 operator*(const Matrix3 &r, const Vec3 &v)
                 r.row[1].z * v.z + (r.row[1].x * v.x + r.row[1].y * v.y),
                 r.row[2].z * v.z + (r.row[2].x * v.x + r.row[2].y * v.y));
 }
-__forceinline Matrix3 operator*(const Matrix3 &a, const Matrix3 &b)
+// The three products of each component are added in the order of the binary.
+inline Vec3 operator*(const Vec3 &v, const Matrix3 &m)
 {
-    return Matrix3(Vec3(a.row[0].y * b.row[1].x + (a.row[0].z * b.row[2].x + a.row[0].x * b.row[0].x),
-                        a.row[0].x * b.row[0].y + (a.row[0].z * b.row[2].y + a.row[0].y * b.row[1].y),
-                        a.row[0].z * b.row[2].z + (a.row[0].y * b.row[1].z + a.row[0].x * b.row[0].z)),
-                   Vec3(a.row[1].y * b.row[1].x + (a.row[1].z * b.row[2].x + a.row[1].x * b.row[0].x),
-                        a.row[1].x * b.row[0].y + (a.row[1].z * b.row[2].y + a.row[1].y * b.row[1].y),
-                        a.row[1].z * b.row[2].z + (a.row[1].y * b.row[1].z + a.row[1].x * b.row[0].z)),
-                   Vec3(a.row[2].y * b.row[1].x + (a.row[2].z * b.row[2].x + a.row[2].x * b.row[0].x),
-                        a.row[2].x * b.row[0].y + (a.row[2].z * b.row[2].y + a.row[2].y * b.row[1].y),
-                        a.row[2].z * b.row[2].z + (a.row[2].y * b.row[1].z + a.row[2].x * b.row[0].z)));
+    Vec3 result;
+    result.x = v.x * m.row[0].x;
+    result.x += v.z * m.row[2].x;
+    result.x += v.y * m.row[1].x;
+    result.y = v.y * m.row[1].y;
+    result.y += v.z * m.row[2].y;
+    result.y += v.x * m.row[0].y;
+    result.z = v.x * m.row[0].z;
+    result.z += v.y * m.row[1].z;
+    result.z += v.z * m.row[2].z;
+    return result;
 }
+__forceinline Matrix3 operator*(const Matrix3 &a, const Matrix3 &b) { return Matrix3(a.row[0] * b, a.row[1] * b, a.row[2] * b); }
 struct cS3DTransform
 {
     unsigned char serial;   // +0x0, change counter, not copied

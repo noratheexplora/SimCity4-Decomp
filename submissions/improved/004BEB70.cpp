@@ -152,10 +152,10 @@ bool cSC4ViewInputControlPlaceLot::GetAutomaticFacingAndCellCoverage(cISC4LotCon
     int bestScore = -1000;
     cCellRect bestCells(-1000, -1000, -1000, -1000);
     cCellRect currentCells(-1000, -1000, -1000, -1000);
-    cS3DVector3 bestPosition(position);
-    cS3DVector3 currentPosition(position);
     int bestFacing = 0;
     int currentScore = 0;
+    cS3DVector3 bestPosition(position);
+    cS3DVector3 currentPosition(position);
     cISC4LotManager *lotManager = g_b43d08;
     for (int i = 0; i <= 3; ++i)
     {

@@ -1,0 +1,1 @@
+0057D4C0	noratheexplora	b127 ol: MATCH. inline City() called twice in the SetBounds argument list (as in the matched 0x00610120) loads the global once into ecx and copies it to edi; the result pointer is 0 from the start and set before a break (early xor ebp,ebp); SpiralIterator class as in 0x006BB3B0. Written from the binary only.
