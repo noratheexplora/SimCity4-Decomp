@@ -1,0 +1,1 @@
+004AE030	noratheexplora	b127 za: real types (tile info list, uint8_t, enum tPathType, const) with for (; info && !found;) 0.287, found = call + break 0.311, early return on empty list 0.380; draft form stays 0.083 (ebx/ebp swap of the two last call arguments). Permuter 60 s: nothing. Written from the binary only.
