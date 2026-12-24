@@ -3,6 +3,7 @@ typedef unsigned int uint32_t;
 struct tCellRect
 {
 	int left, top, right, bottom;
+	tCellRect() {}
 	tCellRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 	int Width() const { return right - left + 1; }
 	int Height() const { return bottom - top + 1; }
@@ -172,15 +173,19 @@ struct cCellIterator
 	int x, z;
 	int step;
 	tCellRect bounds;
-	// codegen-only: __forceinline, the plain constructor stays a call in 0x72E520; the original expands it
-	__forceinline cCellIterator(const tCellRect &area, int startX, int startZ) : step(1), bounds(area)
+	cCellIterator() : step(1) {}
+	void SetBounds(int left, int top, int right, int bottom)
 	{
+		bounds = tCellRect(left, top, right, bottom);
 		if (bounds.right < bounds.left)
 			bounds.right = bounds.left;
 		if (bounds.bottom < bounds.top)
 			bounds.bottom = bounds.top;
-		x = startX;
-		z = startZ;
+	}
+	void SetPosition(int newX, int newZ)
+	{
+		x = newX;
+		z = newZ;
 		state = 0;
 		if (!bounds.Contains(x, z))
 			state = 2;
@@ -210,7 +215,9 @@ struct cCellIterator
 // Updates the lots in a region and shows the cells that have none.
 void cSC4ZoneDeveloper::UpdateRegion(const cSC4CellRegion &region)
 {
-	cCellIterator cell(tCellRect(region.mBounds.left, region.mBounds.top, region.mBounds.right, region.mBounds.bottom), region.mBounds.left, region.mBounds.top);
+	cCellIterator cell;
+	cell.SetBounds(region.mBounds.left, region.mBounds.top, region.mBounds.right, region.mBounds.bottom);
+	cell.SetPosition(region.mBounds.left, region.mBounds.top);
 	bool changed = false;
 	cSC4CellRegion emptyCells(region.mBounds, false);
 	bool updateAll = field_0x50->vfn_0xb8();
@@ -237,4 +244,3 @@ void cSC4ZoneDeveloper::UpdateRegion(const cSC4CellRegion &region)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0072B180

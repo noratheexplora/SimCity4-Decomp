@@ -11,8 +11,6 @@ struct Vec3
     Vec3(const Vec3 &o) : x(o.x), y(o.y), z(o.z) {}
     Vec3 &operator=(const Vec3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-inline Vec3 operator+(const Vec3 &a, const Vec3 &b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline Vec3 operator*(const Vec3 &a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
 struct Vec2
 {
     float x, y;
@@ -44,16 +42,41 @@ struct Matrix3
         m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
         return *this;
     }
+    Vec3 Row(int i) const { return Vec3(m[i][0], m[i][1], m[i][2]); }
     Vec3 Column(int i) const { return Vec3(m[0][i], m[1][i], m[2][i]); }
 };
+inline Vec3 operator+(const Vec3 &a, const Vec3 &b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline Vec3 operator*(const Vec3 &a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
+// The three products of each component are added in the order of the binary, here and in the matrix product.
 inline Vec3 operator*(const Matrix3 &r, const Vec3 &v)
 {
-    return Vec3(r.m[0][2] * v.z + (r.m[0][1] * v.y + r.m[0][0] * v.x), r.m[1][2] * v.z + (r.m[1][1] * v.y + r.m[1][0] * v.x), r.m[2][2] * v.z + (r.m[2][1] * v.y + r.m[2][0] * v.x));
+    Vec3 result;
+    result.x = r.m[0][1] * v.y;
+    result.x += r.m[0][0] * v.x;
+    result.x += r.m[0][2] * v.z;
+    result.y = r.m[1][1] * v.y;
+    result.y += r.m[1][0] * v.x;
+    result.y += r.m[1][2] * v.z;
+    result.z = r.m[2][1] * v.y;
+    result.z += r.m[2][0] * v.x;
+    result.z += r.m[2][2] * v.z;
+    return result;
 }
-__forceinline Matrix3 operator*(const Matrix3 &a, const Matrix3 &b)
+inline Vec3 operator*(const Vec3 &v, const Matrix3 &b)
 {
-    return Matrix3(Vec3(a.m[0][1] * b.m[1][0] + (a.m[0][2] * b.m[2][0] + a.m[0][0] * b.m[0][0]), a.m[0][1] * b.m[1][1] + (a.m[0][2] * b.m[2][1] + a.m[0][0] * b.m[0][1]), a.m[0][1] * b.m[1][2] + (a.m[0][2] * b.m[2][2] + a.m[0][0] * b.m[0][2])), Vec3(a.m[1][1] * b.m[1][0] + (a.m[1][2] * b.m[2][0] + a.m[1][0] * b.m[0][0]), a.m[1][1] * b.m[1][1] + (a.m[1][2] * b.m[2][1] + a.m[1][0] * b.m[0][1]), a.m[1][1] * b.m[1][2] + (a.m[1][2] * b.m[2][2] + a.m[1][0] * b.m[0][2])), Vec3(a.m[2][1] * b.m[1][0] + (a.m[2][2] * b.m[2][0] + a.m[2][0] * b.m[0][0]), a.m[2][1] * b.m[1][1] + (a.m[2][2] * b.m[2][1] + a.m[2][0] * b.m[0][1]), a.m[2][1] * b.m[1][2] + (a.m[2][2] * b.m[2][2] + a.m[2][0] * b.m[0][2])));
+    Vec3 result;
+    result.x = v.x * b.m[0][0];
+    result.x += v.z * b.m[2][0];
+    result.x += v.y * b.m[1][0];
+    result.y = v.y * b.m[1][1];
+    result.y += v.z * b.m[2][1];
+    result.y += v.x * b.m[0][1];
+    result.z = v.x * b.m[0][2];
+    result.z += v.y * b.m[1][2];
+    result.z += v.z * b.m[2][2];
+    return result;
 }
+__forceinline Matrix3 operator*(const Matrix3 &a, const Matrix3 &b) { return Matrix3(a.Row(0) * b, a.Row(1) * b, a.Row(2) * b); }
 struct cS3DTransform
 {
     unsigned char serial;   // +0x0, change counter, not copied
@@ -155,6 +178,12 @@ struct DecalDescription
     std::vector<float> scaleCurve;       // +0x1c
     bool TracksTransform() const { return (flags >> 6) & 1; }
 };
+__forceinline cS3DTransform operator*(const cS3DTransform &parent, const cS3DTransform &local)
+{
+    cS3DTransform result(parent);
+    result *= local;
+    return result;
+}
 class cSC4DecalEffect
 {
 public:
@@ -184,8 +213,7 @@ void cSC4DecalEffect::SetTransforms(const cS3DTransform &local, const cS3DTransf
 {
     if (!screenSpace)
     {
-        cS3DTransform world(parent);
-        world *= local;
+        cS3DTransform world(parent * local);
         position = Vec2(world.position.x, world.position.z);
         scale = world.scale * scaleFactor;
         Vec3 side = world.rotation.Column(0);   // as in the matched RotateY of 004C2660
@@ -205,6 +233,5 @@ void cSC4DecalEffect::SetTransforms(const cS3DTransform &local, const cS3DTransf
     }
 }
 #pragma code_seg()
-
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00582600
