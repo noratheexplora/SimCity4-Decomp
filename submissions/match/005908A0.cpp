@@ -20,7 +20,6 @@ struct cS3DVector3
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
-
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
@@ -38,7 +37,7 @@ struct cS3DTransform
 	float scale;                                                // +0x34
 
 	// codegen-only: expanded in the original, the plain form stays a call here (0.482)
-	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
+	__forceinline cS3DVector3 TransformPoint(const cS3DVector3 &point) const { cS3DVector3 result(rotation * point); result *= scale; result += position; return result; }
 };
 
 struct cS3DVector2
@@ -95,6 +94,8 @@ extern cISC4EffectSoundPlayer *gEffectSoundPlayer;              // 0x00B43DD0
 
 struct cSC4SequenceEffect
 {
+	cS3DVector3 GetPosition() const { return position; }
+
 	char pad_0x00[0x20];
 	int descIndex;                                              // +0x20
 	char pad_0x24[0x34 - 0x24];
@@ -130,21 +131,23 @@ private:
 void cSC4EffectsManager::StartSequence(cSC4SequenceEffect *effect)
 {
 	const cSequenceDesc &desc = sequences[effect->descIndex];
-	cS3DVector3 position(effect->position);
-	effect->transform.TransformPoint(position);
+	cS3DVector3 position(effect->transform.TransformPoint(effect->GetPosition()));
 	effect->soundID = 0;
 	for (std::vector<cSequenceEntry>::const_iterator entry = desc.entries.begin(); entry != desc.entries.end(); ++entry)
 	{
 		if (entry->Has(cSequenceEntry::kSound))
 		{
-			cISC4EffectSoundPlayer *player = gEffectSoundPlayer;
 			if (entry->Has(cSequenceEntry::kPositioned))
 			{
+				cISC4EffectSoundPlayer *player = gEffectSoundPlayer;
 				cS3DVector2 ground(position.x, position.z);
 				effect->soundID = player->Play(&sounds[entry->index], &ground);
 			}
 			else
+			{
+				cISC4EffectSoundPlayer *player = gEffectSoundPlayer;
 				effect->soundID = player->Play(&sounds[entry->index], 0);
+			}
 		}
 		else if (entry->Has(cSequenceEntry::kAnimation))
 		{
@@ -166,7 +169,4 @@ void cSC4EffectsManager::StartSequence(cSC4SequenceEffect *effect)
 	}
 }
 #pragma code_seg()
-
-
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005908A0
