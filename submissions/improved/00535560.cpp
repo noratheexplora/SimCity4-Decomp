@@ -43,7 +43,7 @@ struct cS3DQuaternion
 			// opposite directions: any axis will do; (0, x, -y) is what the binary computes, although it is not at a right angle
 			axis.Set(0.0f, from.x, -from.y);
 			w = 0.0f;
-			if (axis.LengthSquared() < 1e-8f)
+			if (axis.LengthSquared() < 0.0001f * 0.0001f)
 				axis.Set(-from.z, 0.0f, from.x);
 			axis.Normalize();
 		}
