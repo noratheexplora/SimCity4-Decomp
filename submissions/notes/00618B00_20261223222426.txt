@@ -1,0 +1,1 @@
+00618B00	noratheexplora	Read only this time (one compile of the recorded version). The relatives 0x006175C0, 0x00617980 and 0x00618030 are the clippers' own polygon functions and give no new type for this function. The difference is still the scratch register rotation in the textured case and two late stores in the plain case.
