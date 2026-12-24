@@ -93,8 +93,7 @@ public:
 bool cSC4NetworkConstructionCrew::Step(int *x, int *z, int *dx, int *dz, bool *stepX, bool *stepZ, unsigned int target)
 {
     bool reached = false;
-    tCellPoint *point = &points[target];
-    if (*x == point->x && *z == point->z)
+    if (*x == points[target].x && *z == points[target].z)
         reached = true;
     else
     {

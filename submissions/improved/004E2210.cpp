@@ -53,15 +53,21 @@ public:
 	virtual bool QueryInterface(unsigned long iid, void **object); virtual unsigned long AddRef(); virtual unsigned long Release();
 	virtual bool DoEvent(void *event);
 };
+struct SC4Percentage
+{
+	SC4Percentage() : v(0.0f) {}
+	SC4Percentage(float value) : v(value) {}
+	float v;
+};
 class cISC4AudioAEMS
 {
 public:
 	virtual bool QueryInterface(unsigned long iid, void **object); virtual unsigned long AddRef(); virtual unsigned long Release();
 	virtual bool LoadSoundBank(const cGZPersistResourceKey &key); virtual bool UnloadSoundBank(int bank);
 	virtual int StartSound(int a, int b); virtual bool EndSound(int a);
-	virtual bool SetParamVelocity(float value);    // +0x1C
-	virtual bool SetParamThrottle(float value);    // +0x20
-	virtual bool SetParamWobble(float value);      // +0x24
+	virtual bool SetParamVelocity(SC4Percentage value);    // +0x1C
+	virtual bool SetParamThrottle(SC4Percentage value);    // +0x20
+	virtual bool SetParamWobble(SC4Percentage value);      // +0x24
 };
 class cIGZMessageTarget2
 {
@@ -79,7 +85,7 @@ public:
 };
 
 extern bool gbInitialized;                       // 0x00B21938
-static float gDefaultParam = 0.0f;               // 0x00B2193C (read in Init only, never written)
+extern SC4Percentage DAT_00b2193c;               // lowest value (0.0)
 extern cISC4App *gpSC4App;                       // 0x00B43C94
 extern cIGZMessageServer2 *gpMessageServer;      // 0x00B43CCC
 void OnSoundCallback();                          // 0x004E13E0
@@ -125,9 +131,10 @@ bool cSC4AudioAEMSEventSystem::Init()
 		gbInitialized = true;
 		for (unsigned int i = 0; i < system->mHandles.size(); i++)
 			system->mHandles[i] = 0;
-		SetParamVelocity(gDefaultParam);
-		SetParamThrottle(gDefaultParam);
-		SetParamWobble(gDefaultParam);
+		SC4Percentage lowest = DAT_00b2193c;
+		SetParamVelocity(lowest);
+		SetParamThrottle(lowest);
+		SetParamWobble(lowest);
 		cAudioSettings *settings = gpSC4App->GetAudioSettings();
 		if (settings->enabled)
 			mVolume = settings->volume * (1.0f / 1024.0f);
@@ -141,9 +148,10 @@ bool cSC4AudioAEMSEventSystem::Init()
 			return false;
 		}
 		mOptions.callback = OnSoundCallback;
-		if (SNDSYS_setoptions(&mOptions) < 0
-			|| SNDSYS_init(mWorkspace.begin(), mWorkspace.size(), 0x72B00) < 0
-			|| SNDSYS_start(0, (int)mSampleRate, mChannels, 0, 0) < 0)
+		bool started = SNDSYS_setoptions(&mOptions) >= 0
+			&& SNDSYS_init(mWorkspace.begin(), mWorkspace.size(), 0x72B00) >= 0
+			&& SNDSYS_start(0, (int)mSampleRate, mChannels, 0, 0) >= 0;
+		if (!started)
 		{
 			Shutdown();
 			return false;
