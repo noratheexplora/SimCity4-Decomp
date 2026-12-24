@@ -16,14 +16,16 @@ struct cS3DVector3
 	// as in 00569E70: a loop over the components
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Normalize() { *this *= DAT_00b0a078 / Length(); }
+	const float &operator[](int i) const { return (&x)[i]; }
+	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
+	float Length() const { return Length(x, y, z); }
+	void Normalize() { float factor = DAT_00b0a078 / Length(); x = factor * x; y = factor * y; z = factor * z; }
 };
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-// codegen-only: __forceinline on the two constructors, SetRotation, Rotate and the two products; plain (each tested alone in
+// codegen-only: __forceinline on the two constructors, SetRotation, SetAxisAngle, Rotate and the two products; plain (each tested alone in
 // this file) they stay calls that the original does not have.
 struct cS3DMatrix3
 {
@@ -71,10 +73,19 @@ struct cS3DMatrix3
 		rows[2].x = yw + xz;
 		rows[2].y = yz - xw;
 	}
+	// as in the matched 005682F0
+	__forceinline void SetAxisAngle(const cS3DVector3 &axis, float angle)
+	{
+		angle *= -0.5f;
+		cS3DVector3 q(axis);
+		q.Normalize();
+		q *= (float)sin(angle);
+		SetRotation(q, (float)cos(angle));
+	}
 	// turns the matrix about an axis
-	void Rotate(cS3DVector3 axis, float angle);
+	void Rotate(const cS3DVector3 &axis, float angle);
 };
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 __forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
 	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
@@ -83,21 +94,18 @@ __forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
 	return cS3DVector3(
-		v.x * a.rows[0].x + v.y * a.rows[1].x + v.z * a.rows[2].x,
-		v.x * a.rows[0].y + v.y * a.rows[1].y + v.z * a.rows[2].y,
-		v.x * a.rows[0].z + v.y * a.rows[1].z + v.z * a.rows[2].z);
+		v[0] * a.rows[0][0] + v[1] * a.rows[1][0] + v[2] * a.rows[2][0],
+		v[0] * a.rows[0][1] + v[1] * a.rows[1][1] + v[2] * a.rows[2][1],
+		v[0] * a.rows[0][2] + v[1] * a.rows[1][2] + v[2] * a.rows[2][2]);
 }
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
 	return cS3DMatrix3(a.rows[0] * b, a.rows[1] * b, a.rows[2] * b);
 }
-__forceinline void cS3DMatrix3::Rotate(cS3DVector3 axis, float angle)
+__forceinline void cS3DMatrix3::Rotate(const cS3DVector3 &axis, float angle)
 {
-	angle *= -0.5f;
-	axis.Normalize();
-	axis *= (float)sin(angle);
 	cS3DMatrix3 rotation;
-	rotation.SetRotation(axis, (float)cos(angle));
+	rotation.SetAxisAngle(axis, angle);
 	*this = *this * rotation;
 }
 class cISC4DirectedModel                               // the turret and the gun; only slot 2 is known here
@@ -170,5 +178,7 @@ bool cSC4Tank::Tick(float time, int unused)
 	return true;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0054B7C0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0054B7C0

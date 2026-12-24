@@ -14,17 +14,15 @@ struct cS3DVector3
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	cS3DVector3 &operator/=(float divisor) { float factor = DAT_00b0a18c / divisor; x *= factor; y *= factor; z *= factor; return *this; }
+	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	float Length() const;
-	__forceinline void Normalize() { *this /= Length(); }
+	float Length() const { return Length(x, y, z); }
+	__forceinline void Normalize() { float factor = DAT_00b0a18c / Length(); x = factor * x; y = factor * y; z = factor * z; }
 };
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
-inline float cS3DVector3::Length() const { return (float)sqrt(x * x + y * y + z * z); }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
@@ -79,7 +77,9 @@ struct cS3DTransform
 	cS3DMatrix3 rotation;            // +0x04
 	cS3DVector3 position;            // +0x28
 	float scale;                     // +0x34
-	__forceinline cS3DTransform()
+	__forceinline cS3DTransform() { Reset(); }
+	// also called by itself before GetTransform, as in the matched 00495430
+	__forceinline void Reset()
 	{
 		rotation.SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
 		rotation.SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
@@ -215,16 +215,13 @@ bool cSC4Watercraft::RunOut(float dt)
 		if (acos(Dot(back, normal)) > maxSlope)
 		{
 			speed *= slideFriction;
+			cS3DTransform transform;
+			ApplyLean(&transform);
 			cS3DVector3 up;
-			{
-				cS3DTransform lean;
-				ApplyLean(&lean);
-				cS3DVector3 terrainNormal;
-				DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &terrainNormal);
-				up = lean.rotation * terrainNormal;
-			}
+			DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &up);
+			up = transform.rotation * up;
 			cS3DVector3 position;
-			position = currentPosition + currentDirection * (dt * slideRate * speed);
+			position = currentPosition + currentDirection * (speed * (dt * slideRate));
 			if (DAT_00b43cec->PositionIsInBounds(position.x, position.z))
 			{
 				int cellX = -1, cellZ = -1;
@@ -232,7 +229,7 @@ bool cSC4Watercraft::RunOut(float dt)
 				position.y = DAT_00b43cf4->GetCellAltitude(cellX, cellZ);
 				if (fabs(position.y - currentPosition.y) < maxStep)
 				{
-					cS3DTransform transform;
+					transform.Reset();
 					GetTransform(&transform);
 					transform.SetPosition(position);
 					transform.SetDirection(currentDirection, up);
@@ -272,13 +269,15 @@ bool cSC4Watercraft::RunOut(float dt)
 			{
 				cS3DTransform rotation;
 				rotation.SetRotation(lastDirection, turned);
-				up = rotation.rotation * up * rotation.scale;
+				up = rotation.rotation * up;
+				up *= rotation.scale;
 			}
 			up.Normalize();
 			{
 				cS3DTransform rotation;
 				rotation.SetRotation(cS3DVector3(0.0f, 1.0f, 0.0f), turn);
-				heading = rotation.rotation * heading * rotation.scale;
+				heading = rotation.rotation * heading;
+				heading *= rotation.scale;
 			}
 			heading.Normalize();
 			transform.SetPosition(currentPosition);
@@ -295,5 +294,7 @@ bool cSC4Watercraft::RunOut(float dt)
 	return false;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0056AF90
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0056AF90
