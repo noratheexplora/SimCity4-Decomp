@@ -31,23 +31,23 @@ bool cSC4DynamicParticleSystem::Update(SC4DrawContext *context)
 	cISTETerrain *terrain = DAT_00b43cf8;
 	for (std::list<tParticle>::iterator it = mParticles.begin(), end = mParticles.end(); it != end; ++it)
 	{
-		const tPosition *position = it->mPosition;
-		if (position)
+		tParticle &particle = *it;
+		if (particle.mPosition)
 		{
 			cS3DVector3 normal;
-			terrain->GetNormal(position->x, position->z, &normal);
-			if (it->mObject)
+			terrain->GetNormal(particle.mPosition->x, particle.mPosition->z, &normal);
+			if (particle.mObject)
 			{
 				tMaterialState state;
-				it->mObject->GetMaterialState(state);
-				it->mObject->SetTransform(it->mTransform);
+				particle.mObject->GetMaterialState(state);
+				particle.mObject->SetTransform(particle.mTransform);
 				state.flags &= ~2;
 				state.alpha = 255.0f;
 				state.red = 1.0f;
 				state.green = 1.0f;
 				state.blue = 1.0f;
-				it->mObject->SetMaterialState(state);
-				it->mObject->Draw(context, 0);
+				particle.mObject->SetMaterialState(state);
+				particle.mObject->Draw(context, 0);
 			}
 		}
 	}
@@ -56,4 +56,3 @@ bool cSC4DynamicParticleSystem::Update(SC4DrawContext *context)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00583C10
