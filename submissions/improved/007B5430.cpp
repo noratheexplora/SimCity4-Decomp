@@ -43,8 +43,7 @@ struct cS3DTransform
 	cS3DMatrix3 rotation;            // +0x04
 	cS3DVector3 position;            // +0x28
 	float scale;                     // +0x34
-	// codegen-only: __forceinline, plain form tested alone (rel 0.492: cl leaves a call that the original does not have)
-	__forceinline cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
+	cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
 	void SetIdentity()
 	{
 		rotation.SetIdentity();

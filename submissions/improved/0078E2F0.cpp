@@ -1,7 +1,54 @@
 // nSC4UI::GenericNotificationDialog, version that returns the pressed button (0x0078E2F0)
 #include "gzcom.h"
 #include "cIGZString.h"
-#include "cRZAutoRefCount.h"
+
+
+// As cRZAutoRefCount.h, with the old pointer read inside the test: the inlined winProc = 0 at 0078E4C2 tests the pointer,
+// copies it and tests the copy again. The matched body at 0x005447B0 fits both forms.
+template <class T> class cRZAutoRefCount
+{
+public:
+	cRZAutoRefCount() : p(0) {}
+	cRZAutoRefCount(T *q) : p(q)
+	{
+		if (p)
+			p->AddRef();
+	}
+	~cRZAutoRefCount()
+	{
+		if (p)
+			p->Release();
+	}
+	cRZAutoRefCount &operator=(T *q)
+	{
+		if (q != p)
+		{
+			T *old = p;
+			if (q)
+				q->AddRef();
+			p = q;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	T *operator->() const { return p; }
+	operator T *() const { return p; }
+	// for QueryInterface(): releases the current object first
+	void **AsPPVoid()
+	{
+		if (p)
+		{
+			T *old = p;
+			p = 0;
+			old->Release();
+		}
+		return (void **)&p;
+	}
+
+	T *p;
+};
+
 
 struct cGZPersistResourceKey
 {
