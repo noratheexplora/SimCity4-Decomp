@@ -1,0 +1,1 @@
+00549A50	noratheexplora	Second round, same 4 instructions at 0054A013. No change (0.007): operator* and *= taking float by value, a named step with the by-value operator, one expression mSprayPoint + sprayTarget * step. Worse: inline Lerp(from, to, float t) in vector or component form (0.082, 2040 B), sprayTarget *= step by value (0.218). Written from the binary only.
