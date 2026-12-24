@@ -1,0 +1,1 @@
+009DA106	noratheexplora	Not compiled again. The original has right-left-w at 0x1000000 and in the default arm, right-w-left at 0x8000000; the integrated siblings 009C6305 and 009BE239 show that cl can make end-i-begin from a plain size() - i, depending on how often begin was read before. See 009BE614. Written from the binary only.
