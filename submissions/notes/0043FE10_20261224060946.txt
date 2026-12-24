@@ -1,0 +1,1 @@
+0043FE10	noratheexplora	Batch 127 nv: MATCH. Each arm of if (clockwise == 1) sets all four of ringX, ringZ, direction, alongX (cl moves the two common stores in front of the branch, and the extra uses of 1 put it in ebx); steps = 0 before the if. The integrated 0043FE80 of the same class writes its arms in full too. Written from the binary only.
