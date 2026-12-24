@@ -1,0 +1,1 @@
+00512260	noratheexplora	b126 ia: hash containers as real std::hash_set<unsigned int> (default constructor, 100 buckets): same code, 0.021, 8 instructions; the 100 in ecx and the place of 'or edx,-1' unchanged. Written from the binary only.
