@@ -487,6 +487,10 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 	case kStatePlants:
 	{
 		__int64 totalCost = mPlantCost;
+		__int64 cost;
+		float costFactor;
+		int baseCost;
+		float funding;
 		std::list<cPowerPlantEntry>::iterator end = mPlants.end();
 		for (std::list<cPowerPlantEntry>::iterator it = mPlants.begin(); it != end; ++it)
 		{
@@ -498,10 +502,10 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 				GetCellForPosition(position.x, position.z, cellX, cellZ);
 				UpdatePowerGrid(cellX, cellZ);
 			}
-			__int64 cost = 0;
-			float costFactor = 0.0f;
-			int baseCost = 0;
-			float funding = 0.0f;
+			cost = 0;
+			costFactor = 0.0f;
+			baseCost = 0;
+			funding = 0.0f;
 			cISCPropertyHolder *holder = (*it).second->AsPropertyHolder();
 			GetFloatProperty(holder, 0xc910b4ce, costFactor);
 			GetInt64Property(holder, 0x2a58d350, cost);

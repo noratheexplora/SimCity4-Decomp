@@ -66,10 +66,9 @@ void AllocateTerrainBuffers()
 	if (!gQuadIndices)
 		gQuadIndices = new short[gIndicesPerStrip];
 	int index = 0;
-	int corner;
-	uint32_t cell;
-	for (cell = 0, corner = 0; cell < gCellsPerStrip; cell++, corner += 4)
+	for (uint32_t cell = 0; cell < gCellsPerStrip; cell++)
 	{
+		int corner = cell * 4;
 		gStripIndices[index++] = cell;
 		gStripIndices[index++] = cell + gVerticesX;
 		gStripIndices[index++] = gVerticesX + cell + 1;
