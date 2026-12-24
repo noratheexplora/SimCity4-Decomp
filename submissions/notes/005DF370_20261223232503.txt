@@ -1,0 +1,1 @@
+005DF370	noratheexplora	b127 rc: no change (0.027). Set() by value or reference 0.031, whole Vec3 assignment 0.071, += 0.1f afterwards 0.040, float * 16.0f 0.127, ++right and ++bottom first 0.218, heights last 0.067. Left: register/order residue in the final bounds block. Written from the binary only.
