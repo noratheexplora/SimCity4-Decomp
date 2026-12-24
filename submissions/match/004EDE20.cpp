@@ -13,6 +13,7 @@ public:
 	}
 	T *operator->() const { return p; }
 	operator T *() const { return p; }
+	// codegen-only: __forceinline (a plain inline Reset is called out of line in DoMessage, tested)
 	__forceinline void Reset()
 	{
 		if (p)
