@@ -153,8 +153,7 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 	float offset = camera->ToWorld(9.0f);
 	float pitch = camera->pitch;
 	float labelHeight = pixelHeight / cosf(camera->pitch);
-	float width = (float)area.right;
-	float halfWidth = camera->ToWorld(width) * 0.5f;
+	float halfWidth = camera->ToWorld((float)area.right) * 0.5f;
 	float top = height - labelHeight - offset / cosf(pitch);
 	float texel = 1.0f / size;
 
@@ -171,12 +170,12 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 	mVertices[2].x = halfWidth;
 	mVertices[2].y = top - labelHeight;
 	mVertices[2].z = 0.01f;
-	mVertices[2].u = width * texel;
+	mVertices[2].u = area.right * texel;
 	mVertices[2].v = area.bottom * texel;
 	mVertices[3].x = halfWidth;
 	mVertices[3].y = top;
 	mVertices[3].z = 0.01f;
-	mVertices[3].u = width * texel;
+	mVertices[3].u = area.right * texel;
 	mVertices[3].v = area.top * texel;
 
 
@@ -184,5 +183,6 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 	font->Release();
 }
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005F1D00
