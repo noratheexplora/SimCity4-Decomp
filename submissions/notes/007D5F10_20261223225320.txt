@@ -1,0 +1,1 @@
+007D5F10	noratheexplora	Read only: none of the known causes fits (identity already through SetColumn). Left as before: push edi/lea edi,[esi+0x54] late, store order at 0xc3 and 0xe8. Written from the binary only.
