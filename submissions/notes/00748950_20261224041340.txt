@@ -1,0 +1,1 @@
+00748950	noratheexplora	Batch 127: while instead of for and nested ifs instead of early returns give the identical code (0.179, this/brush node still swapped ebx/ebp); permuter 60 s, 508 compiles: no gain. Register residue. Written from the binary only.
