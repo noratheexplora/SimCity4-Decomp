@@ -1,0 +1,148 @@
+//@@block 0057D4C0
+#define VP_(a,b) a##b
+#define VP(a,b) VP_(a,b)
+#define V1 virtual void VP(vslot,__COUNTER__)();
+#define V4 V1 V1 V1 V1
+#define V16 V4 V4 V4 V4
+class cISC4Occupant {
+public:
+    V16 V4 V1 V1
+    virtual bool IsOccupantGroup(unsigned long group);   // +0x58
+};
+class cISC4OccupantGrid {
+public:
+    V4 V4 V4 V1 V1
+    virtual cISC4Occupant **GetCell(int x, int z);        // +0x38
+};
+class cISC4City {
+public:
+    V16 V16 V4 V4
+    virtual cISC4OccupantGrid *GetOccupantGrid();         // +0xa0
+    V16 V16 V16 V4
+    virtual int GetCellCountX();                          // +0x174
+    virtual int GetCellCountZ();                          // +0x178
+};
+extern cISC4City *gCity;
+struct cRZRect { int left, top, right, bottom; cRZRect() {} cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {} };
+// Walks the cells around a start cell in square rings (0x0043FE10, 0x00440850).
+class SpiralIterator
+{
+public:
+	SpiralIterator()
+	{
+		area.left = 0x80000000;
+		area.top = 0x80000000;
+		area.right = 0x7fffffff;
+		area.bottom = 0x7fffffff;
+		clockwise = true;
+		ring = 0;
+		Reset(0, 0);
+	}
+	void SetBounds(cRZRect bounds)
+	{
+		area = bounds;
+		if (area.right < area.left)
+			area.right = area.left;
+		if (area.bottom < area.top)
+			area.bottom = area.top;
+		if (state != 1)
+			field_0x21 = true;
+	}
+	void Reset(int startX, int startZ);   // 0x0043FE10
+	bool GetNext(int *cellX, int *cellZ); // 0x00440850
+	void NextSide();                      // 0x00440420
+
+	int x, z;
+	int sideX, sideZ;                   // +0x08
+	cRZRect area;                       // +0x10
+	bool clockwise;                     // +0x20
+	bool field_0x21;
+	int step;                           // +0x24
+	unsigned char state;                // +0x28, 2: finished
+	unsigned char alongX;               // +0x29
+	unsigned char sides;                // +0x2a
+	int ring;                           // +0x2c
+};
+
+// Visible callee (integrated at 0x00440850; copy not byte-verified here): cl sees that the pointers are not kept,
+// so x and z stay in registers over every other call.
+bool SpiralIterator::GetNext(int *cellX, int *cellZ)
+{
+	if (state == 2)
+		return false;
+	if (state == 0)
+	{
+		state = 1;
+	}
+	else
+	{
+		if (alongX != 0)
+		{
+			if (step > 0)
+			{
+				if (++x > area.right) x = sideX;
+				if (x != sideX) goto done;
+			}
+			else
+			{
+				if (--x < area.left) x = sideX;
+				if (x != sideX) goto done;
+			}
+		}
+		else if (step > 0)
+		{
+			if (++z > area.bottom) z = sideZ;
+			if (z != sideZ) goto done;
+		}
+		else
+		{
+			if (--z < area.top) z = sideZ;
+			if (z != sideZ) goto done;
+		}
+		NextSide();
+	}
+done:
+	if (sides == 0xf)
+	{
+		state = 2;
+		return false;
+	}
+	*cellX = x;
+	*cellZ = z;
+	return true;
+}
+
+class cSC4DisasterInstanceRiot {
+public:
+    cISC4Occupant *FindNearestRoadTile(int *px, int *pz);
+};
+#pragma code_seg(".text$0057D4C0")
+cISC4Occupant *cSC4DisasterInstanceRiot::FindNearestRoadTile(int *px, int *pz)
+{
+	int x = *px;
+	int z = *pz;
+	cISC4OccupantGrid *grid = gCity->GetOccupantGrid();
+	SpiralIterator it;
+	cISC4City *city = gCity;
+	it.SetBounds(cRZRect(0, 0, city->GetCellCountX() - 1, city->GetCellCountZ() - 1));
+	it.Reset(x, z);
+	while (it.ring < 8)
+	{
+		cISC4Occupant **cell = grid->GetCell(x, z);
+		if (cell)
+		{
+			cISC4Occupant *occupant = *cell;
+			if (occupant->IsOccupantGroup(0) || occupant->IsOccupantGroup(3) || occupant->IsOccupantGroup(6))
+			{
+				*px = x;
+				*pz = z;
+				return occupant;
+			}
+		}
+		it.GetNext(&x, &z);
+	}
+	return 0;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0057D4C0
