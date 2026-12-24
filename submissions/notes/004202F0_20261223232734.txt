@@ -1,0 +1,1 @@
+004202F0	noratheexplora	batch127: still 0.020, registers of top/left in the SetOrtho call. 0x648F00 only returns true, so it is not SetIdentity (Init in my variants, same bytes). Worse: visible body of SetOrtho (0.174), visible body of 0x648F00 (0.027), memberwise operator= on the rect (0.237). Same: a local for the camera, unsigned canvas sizes. Written from the binary only.
