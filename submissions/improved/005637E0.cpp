@@ -21,6 +21,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual float GetAltitude(float x, float z);   // +0x34
 };
+extern float DAT_00b0a134;   // 3.0, extra height of one key group
 extern cISTETerrain *DAT_00b43cf4;
 extern cS3DVector3 DAT_00b229b8[4][4];   // direction of travel by entry and exit edge
 class SC4TrainJunctionView
@@ -43,7 +44,7 @@ void SC4TrainJunctionView::MakeArrow(tPathVertex *vertices, const cS3DVector3 &p
 		height = ahead.y;
 	height += mHeightOffset;
 	if ((key & 0xf000000) == 0x7000000)
-		height += 3.0f;
+		height += DAT_00b0a134;
 
 	cS3DVector3 corner = position + right * 12.0f * 0.5f;
 	vertices[0].x = corner.x;
@@ -76,4 +77,5 @@ void SC4TrainJunctionView::MakeArrow(tPathVertex *vertices, const cS3DVector3 &p
 #pragma code_seg()
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: the extra height of one key group is the global float 0xB0A134 (3.0, the rail lift the integrated caller 0x564BE0 also reads), not a literal 3.0f
 // improves: 005637E0
