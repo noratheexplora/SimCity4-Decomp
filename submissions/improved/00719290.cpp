@@ -71,31 +71,6 @@ struct cISC4CommuteServer { V16 V4 virtual void RemoveListener(cIGZMessageTarget
 struct cISC4View { V16 V16 V16 V1 V1 virtual cISC4CommuteServer *vfn_0xc8(); };
 extern cISC4View *gB43CEC;
 
-template <class T> inline void ReleaseAndClear(T *&object)
-{
-	if (object)
-	{
-		object->Release();
-		object = 0;
-	}
-}
-template <class T> inline void ShutdownAndClear(T *&service)
-{
-	if (service)
-	{
-		service->Shutdown();
-		service->Release();
-		service = 0;
-	}
-}
-template <class T> inline void DeleteAndClear(T *&object)
-{
-	if (object)
-	{
-		delete object;
-		object = 0;
-	}
-}
 
 // fixed-size block allocator: 2 KB pages, the page header holds a free list and a use count
 struct MemoryPage { MemoryPage *next, *prev; void *freeList; int useCount; };
@@ -110,10 +85,9 @@ struct PathNode {
 		MemoryPage *page = reinterpret_cast<MemoryPage *>(reinterpret_cast<uint32_t>(block) & 0xfffff800);
 		*static_cast<void **>(block) = page->freeList;
 		page->freeList = block;
-		int useCount = --page->useCount;
-		if (useCount == 0)
+		if (--page->useCount == 0)
 			gMemoryPages.ReleasePage(page);
-		else if (useCount == 0x4000003f)
+		else if (page->useCount == 0x4000003f)
 			gMemoryPages.ReturnPage(page);
 	}
 };
@@ -178,14 +152,52 @@ bool cSC4TrafficSimulator::Shutdown()
 	if (initialized)
 	{
 		initialized = false;
-		ReleaseAndClear(object_0x1c);
-		ReleaseAndClear(object_0x14);
-		ShutdownAndClear(service_0x30);
-		ShutdownAndClear(service_0x34);
-		ShutdownAndClear(service_0x38);
-		ShutdownAndClear(service_0x3c);
-		ShutdownAndClear(service_0x40);
-		ShutdownAndClear(service_0x44);
+		if (object_0x1c)
+		{
+			object_0x1c->Release();
+			object_0x1c = 0;
+		}
+		if (object_0x14)
+		{
+			object_0x14->Release();
+			object_0x14 = 0;
+		}
+		if (service_0x30)
+		{
+			service_0x30->Shutdown();
+			service_0x30->Release();
+			service_0x30 = 0;
+		}
+		if (service_0x34)
+		{
+			service_0x34->Shutdown();
+			service_0x34->Release();
+			service_0x34 = 0;
+		}
+		if (service_0x38)
+		{
+			service_0x38->Shutdown();
+			service_0x38->Release();
+			service_0x38 = 0;
+		}
+		if (service_0x3c)
+		{
+			service_0x3c->Shutdown();
+			service_0x3c->Release();
+			service_0x3c = 0;
+		}
+		if (service_0x40)
+		{
+			service_0x40->Shutdown();
+			service_0x40->Release();
+			service_0x40 = 0;
+		}
+		if (service_0x44)
+		{
+			service_0x44->Shutdown();
+			service_0x44->Release();
+			service_0x44 = 0;
+		}
 		if (!services_0x164.empty())
 		{
 			for (uint32_t i = 0; i < services_0x164.size(); i++)
@@ -196,12 +208,37 @@ bool cSC4TrafficSimulator::Shutdown()
 			}
 			services_0x164.resize(0);
 		}
-		ShutdownAndClear(service_0x170);
-		ShutdownAndClear(service_0x48);
-		ShutdownAndClear(service_0x174);
+		if (service_0x170)
+		{
+			service_0x170->Shutdown();
+			service_0x170->Release();
+			service_0x170 = 0;
+		}
+		if (service_0x48)
+		{
+			service_0x48->Shutdown();
+			service_0x48->Release();
+			service_0x48 = 0;
+		}
+		if (service_0x174)
+		{
+			service_0x174->Shutdown();
+			service_0x174->Release();
+			service_0x174 = 0;
+		}
 		field_0x4c.clear();
-		ShutdownAndClear(service_0x700);
-		ShutdownAndClear(service_0x704);
+		if (service_0x700)
+		{
+			service_0x700->Shutdown();
+			service_0x700->Release();
+			service_0x700 = 0;
+		}
+		if (service_0x704)
+		{
+			service_0x704->Shutdown();
+			service_0x704->Release();
+			service_0x704 = 0;
+		}
 		if (!pathNodes.empty())
 		{
 			int rowCount = pathNodes.size();
@@ -223,18 +260,54 @@ bool cSC4TrafficSimulator::Shutdown()
 		pathNodes.clear();
 		delete buffer_0x58;
 		buffer_0x58 = 0;
-		DeleteAndClear(buffer_0x6fc);
-		ReleaseAndClear(object_0x724);
-		ReleaseAndClear(object_0x728);
+		if (buffer_0x6fc)
+		{
+			delete buffer_0x6fc;
+			buffer_0x6fc = 0;
+		}
+		if (object_0x724)
+		{
+			object_0x724->Release();
+			object_0x724 = 0;
+		}
+		if (object_0x728)
+		{
+			object_0x728->Release();
+			object_0x728 = 0;
+		}
 		for (network = networks.begin(); network != networks.end(); ++network)
 			network->second.object->Release();
 		networks.clear();
-		DeleteAndClear(buffer_0x818);
-		ReleaseAndClear(object_0x830);
-		ReleaseAndClear(object_0x834);
-		DeleteAndClear(listener);
-		DeleteAndClear(buffer_0x910);
-		DeleteAndClear(tileList);
+		if (buffer_0x818)
+		{
+			delete buffer_0x818;
+			buffer_0x818 = 0;
+		}
+		if (object_0x830)
+		{
+			object_0x830->Release();
+			object_0x830 = 0;
+		}
+		if (object_0x834)
+		{
+			object_0x834->Release();
+			object_0x834 = 0;
+		}
+		if (listener)
+		{
+			delete listener;
+			listener = 0;
+		}
+		if (buffer_0x910)
+		{
+			delete buffer_0x910;
+			buffer_0x910 = 0;
+		}
+		if (tileList)
+		{
+			delete tileList;
+			tileList = 0;
+		}
 		if (messageServer)
 		{
 			messageServer->RemoveNotification(this, 0xc2c09554);

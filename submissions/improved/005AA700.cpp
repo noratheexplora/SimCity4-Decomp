@@ -54,9 +54,9 @@ struct cMesh
 class cIModel
 {
 public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
+	virtual bool QueryInterface(uint32_t id, void **out);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	virtual uint32_t GetMeshCount();          // 0x0c
 	virtual cMesh *GetMesh(uint32_t index);   // 0x10
 };
@@ -65,6 +65,16 @@ void __cdecl GatherElements(uint32_t count, const char *vertices, cS3DVector3 *d
 
 extern float DAT_00b22d40;   // initial value of an unset component
 
+template <class T> class cRZAutoRefCount
+{
+public:
+	cRZAutoRefCount() : p(0) {}
+	~cRZAutoRefCount() { if (p) p->Release(); }
+	T *operator->() const { return p; }
+	T &operator*() const { return *p; }
+	operator T *() const { return p; }
+	T *p;
+};
 class cModelInstance
 {
 public:
@@ -75,7 +85,7 @@ public:
 	int field_0x0c0;
 	cS3DTransform transform;    // 0x0c4
 	char pad_0x0fc[0x254 - 0xfc];
-	cIModel *model;             // 0x254
+	cRZAutoRefCount<cIModel> model;             // 0x254
 	int field_0x258;
 	cS3DVector3 sortPoint;      // 0x25c
 	char pad_0x268[0x278 - 0x268];

@@ -126,7 +126,7 @@ bool cSC4Tank::TranslatePlayerDriveCommands(cPlayerDriveCommands* c, float dt)
 			cS3DVector3 heading = direction;
 			heading[1] = 0.0f;
 			heading.Normalize();
-			float a = (float)acos((double)heading.Dot(toTarget));
+			float a = (float)acos((double)heading[0] * toTarget[0] + heading[1] * toTarget[1] + heading[2] * toTarget[2]);
 			if (toTarget[2] * heading[0] - heading[2] * toTarget[0] > 0.0f)
 			{
 				a = 6.2831855f - a;

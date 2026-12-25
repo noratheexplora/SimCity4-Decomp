@@ -128,10 +128,8 @@ bool cSCStringDetokenizer::Detokenize(const cIGZString &source, cIGZString &resu
 	bool converted = true;
 	cRZString text(source.Data(), source.Strlen());
 	cRZString expanded;
-	// Start of the text that is not copied yet; also takes the end of the current token. The original keeps both in
-	// one register, which holds the zero from before the strings are built.
-	uint32_t position = text.find('#');
-	uint32_t start = 0;
+	uint32_t start = 0;   // start of the text that is not copied yet; also takes the end of the current token
+	uint32_t position = text.find('#', start);
 	if (position < text.size())
 	{
 		// "##" becomes a zero byte, turned back into '#' at the end
