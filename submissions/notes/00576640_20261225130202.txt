@@ -1,0 +1,1 @@
+00576640	noratheexplora	b129: r = side + r (whole object, with and without copy constructor, operator=, step as its own float) 136 lines and more; swapped sums inside operator+= no effect. Still 38. Written from the binary only.

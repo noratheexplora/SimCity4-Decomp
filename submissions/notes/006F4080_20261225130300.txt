@@ -1,0 +1,1 @@
+006F4080	noratheexplora	b129: in the removal loop wanted as its own local, continue form, int skip: no effect (70 lines); compare through a signed difference 109; --freeCount before the bit clear 165. Written from the binary only.
