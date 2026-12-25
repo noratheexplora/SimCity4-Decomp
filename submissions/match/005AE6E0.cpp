@@ -423,8 +423,7 @@ void cSC4ModelBasedParticlesEffect::UpdateActiveParticles()
 		if (particle->effect && particle->effect->IsRunning())
 		{
 			float age = particle->age / particle->lifeTime;
-			float size = EvaluateCurve(mDescription->sizeCurve, age);
-			size *= particle->size * 0.02;
+			float size = EvaluateCurve(mDescription->sizeCurve, age) * particle->size * 0.02;
 			cS3DTransform transform;
 			ComputeParticleTransform(particle, age, size, &position, transform);
 			cISC4VisualEffect *effect = particle->effect;
