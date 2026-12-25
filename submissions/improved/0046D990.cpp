@@ -4,6 +4,7 @@
 #include <math.h>
 #include <list>
 #include <map>
+#include <set>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sin, cos, sqrt, atan2)
@@ -22,19 +23,23 @@ struct cS3DVector2
 	float x, y;
 	cS3DVector2() {}
 	cS3DVector2(float x_, float y_) : x(x_), y(y_) {}
+	cS3DVector2 &operator=(const cS3DVector2 &v) { x = v.x; y = v.y; return *this; }
 	cS3DVector2 operator-(const cS3DVector2 &v) const { return cS3DVector2(x - v.x, y - v.y); }
 	cS3DVector2 operator*(float factor) const { return cS3DVector2(x * factor, y * factor); }
+	float Length() const { float sum = x * x; sum += y * y; return (float)sqrt(sum); }
 	cS3DVector2 &operator+=(const cS3DVector2 &v) { x += v.x; y += v.y; return *this; }
 };
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(gUnsetComponent), y(gUnsetComponent), z(gUnsetComponent) {}
+	cS3DVector3() { for (int i = 0; i < 3; i++) (&x)[i] = gUnsetComponent; }
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &v) : x(v.x), y(v.y), z(v.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
 	cS3DVector3 &operator+=(const cS3DVector3 &v) { x += v.x; y += v.y; z += v.z; return *this; }
 	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
+	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
+	float Length() const { float sum = x * x; sum += y * y; sum += z * z; return (float)sqrt(sum); }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
@@ -45,7 +50,7 @@ inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x 
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
-	cS3DMatrix3() {}
+	__forceinline cS3DMatrix3() {}
 	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	void SetIdentity()
 	{
@@ -53,7 +58,7 @@ struct cS3DMatrix3
 		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
 		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
-	// codegen-only: forced as in 007FB6B0, a plain member is left as a call
+	// codegen-only: forced as in 007FB6B0
 	__forceinline void SetRotation(float x, float y, float z)
 	{
 		float cosX = (float)cos(x), sinX = (float)sin(x);
@@ -67,10 +72,15 @@ struct cS3DMatrix3
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
+	cS3DVector3 r;
+	for (int i = 0; i < 3; ++i)
+		r[i] = Dot(a.rows[i], v);
+	return r;
 }
 
 // as in 0046B8F0 and 005B4B90
+// codegen-only: __forceinline on the two constructors, SetRotation and TransformPoint (as in 0046B8F0 and 005A9150), the plain
+// members are left as calls
 struct cS3DTransform
 {
 	uint8_t changeCount;
@@ -78,7 +88,7 @@ struct cS3DTransform
 	cS3DMatrix3 rotation;                                 // +0x04
 	cS3DVector3 position;                                 // +0x28
 	float scale;                                          // +0x34
-	cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
+	__forceinline cS3DTransform() : changeCount(0), changeFlags(0), position(0.0f, 0.0f, 0.0f), scale(1.0f) { SetIdentity(); }
 	void SetIdentity()
 	{
 		rotation.SetIdentity();
@@ -87,18 +97,32 @@ struct cS3DTransform
 		changeFlags = 0;
 		changeCount = 0;
 	}
+	void Translate(const cS3DVector3 &offset)
+	{
+		position += offset;
+		changeFlags |= 1;
+		changeCount++;
+	}
 	void SetPosition(const cS3DVector3 &place)
 	{
 		position = place;
 		changeFlags |= 1;
 		changeCount++;
 	}
-	void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
+	__forceinline void SetRotation(float x, float y, float z)
+	{
+		rotation.SetRotation(x, y, z);
+		changeFlags |= 4;
+		changeCount++;
+	}
+	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
 };
 
 struct SC4Rect
 {
 	int left, top, right, bottom;
+	SC4Rect() {}
+	SC4Rect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
 };
 struct cClipRect : public SC4Rect
 {
@@ -135,7 +159,7 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual bool HasFlag(uint32_t flag);                  // +0x7c
 };
-class cISC4AnimatedModel;
+class cISC4AnimatedModel : public cIGZUnknown {};
 class cS3DModelProcessor;
 struct cMarkerTexture { uint32_t *texture; };
 
@@ -157,7 +181,7 @@ struct cDispatchMarker                                    // as in 0046F240
 	uint32_t frame;                                       // +0xf4
 	float opacity;                                        // +0xf8
 	uint32_t flags;                                       // +0xfc
-	cIGZUnknown *model;                                   // +0x100
+	cRZAutoRefCount<cISC4AnimatedModel> model;                                  // +0x100
 	float blinkTime;                                      // +0x104
 	float blinkPeriod;                                    // +0x108
 	cS3DModelProcessor *modelProcessor;                   // +0x10c
@@ -257,7 +281,7 @@ private:
 	cRenderState mShadowState[2];                         // +0x1c
 	cMarkerTexture *mTypeTextures[7];                     // +0x2c
 	tMarkers mMarkers;                                    // +0x48
-	std::map<int, int> mSuppressedTypes;                  // +0x54
+	std::set<int> mSuppressedTypes;                 // +0x54
 	uint32_t mMaxCounts[7];                               // +0x60
 	uint32_t mCounts[7];                                  // +0x7c
 	int field_0x98;
@@ -348,14 +372,14 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 			}
 			if (!marker.IsVisible() || !marker.IsActive())
 				continue;
-			if (mSuppressedTypes.find(marker.type) != mSuppressedTypes.end())
+			std::set<int>::iterator suppressed = mSuppressedTypes.lower_bound(marker.type);
+			if (suppressed != mSuppressedTypes.end() && !(marker.type < *suppressed))
 				continue;
 			if (marker.type == 4 && hidesType4)
 				continue;
-			uint32_t count = counts[marker.type];
-			if (count >= mMaxCounts[marker.type])
+			if (counts[marker.type] >= mMaxCounts[marker.type])
 				continue;
-			counts[marker.type] = count + 1;
+			counts[marker.type]++;
 			if (!marker.IsFadingOut())
 			{
 				cRZAutoRefCount<cISC4Automaton> automaton;
@@ -389,7 +413,7 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				std::map<cISC4Occupant *, uint8_t>::iterator found = iconsOfOccupant.find(occupant);
 				uint8_t icon = 1;
 				if (found == iconsOfOccupant.end())
-					iconsOfOccupant.insert(std::map<cISC4Occupant *, uint8_t>::value_type(occupant, 1));
+					iconsOfOccupant.insert(std::map<cISC4Occupant *, uint8_t>::value_type(occupant, icon));
 				else
 					icon = ++found->second;
 				camera->ProjectPointToViewportCoordinates2D(place);
@@ -427,25 +451,25 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				if (topLeft.x < screen.left)
 				{
 					topLeft.x = (float)screen.left;
-					bottomRight.x = screen.left + width;
+					bottomRight.x = topLeft.x + width;
 					inside = false;
 				}
 				else if (bottomRight.x > screen.right)
 				{
 					bottomRight.x = (float)screen.right;
-					topLeft.x = screen.right - width;
+					topLeft.x = bottomRight.x - width;
 					inside = false;
 				}
 				if (topLeft.y < screen.top)
 				{
 					topLeft.y = (float)screen.top;
-					bottomRight.y = screen.top + height;
+					bottomRight.y = topLeft.y + height;
 					inside = false;
 				}
 				else if (bottomRight.y > screen.bottom)
 				{
 					bottomRight.y = (float)screen.bottom;
-					topLeft.y = screen.bottom - height;
+					topLeft.y = bottomRight.y - height;
 					inside = false;
 				}
 			}
@@ -465,7 +489,7 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				// move the icon towards the centre of the window until it overlaps nothing
 				cS3DVector2 position((float)rect.left + gIconRadius, (float)rect.top + gIconRadius);
 				cS3DVector2 offset = centre - position;
-				float length = (float)sqrt(offset.x * offset.x + offset.y * offset.y);
+				float length = offset.Length();
 				float limit = 1.75f * length;
 				cS3DVector2 direction = offset * (gUnitLength / length);
 				cClipRect hit;
@@ -519,11 +543,12 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				marker.position = middle;
 
 				// the arrow points at the vehicle
-				cS3DVector2 heading(place.x - middle.x, place.y - middle.y);
-				heading = heading * (gUnitLength / (float)sqrt(heading.x * heading.x + heading.y * heading.y));
+				cS3DVector3 heading(place.x - middle.x, place.y - middle.y, 0.0f);
+				heading = heading * (gUnitLength / heading.Length());
 				float angle = (float)atan2(-heading.x, heading.y);
-				cS3DMatrix3 rotation;
-				rotation.SetRotation(0.0f, 0.0f, angle);
+				cS3DTransform arrowTransform;
+				arrowTransform.SetRotation(0.0f, 0.0f, angle);
+				arrowTransform.Translate(middle);
 				cBillboardVertex arrow[4];
 				arrow[0].Set(-32.0f, -32.0f, 0.0f, 0.0f, 0.0f);
 				arrow[1].Set(-32.0f, 32.0f, 0.0f, 0.0f, 1.0f);
@@ -539,9 +564,9 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				for (int i = 0; i < 4; i++)
 				{
 					cS3DVector3 corner(arrow[i].x, arrow[i].y, arrow[i].z);
-					corner = rotation * corner;
-					arrow[i].x = corner.x + middle.x;
-					arrow[i].y = corner.y + middle.y;
+					arrowTransform.TransformPoint(corner);
+					arrow[i].x = corner.x;
+					arrow[i].y = corner.y;
 					icon[i].x += middle.x;
 					icon[i].y += middle.y;
 				}
@@ -613,6 +638,5 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the search for a free icon place tested an uninitialised hit rectangle, made the first overlap test last and never set right and bottom from the current position (0046E4A0..0046E524 sets all four edges, then calls 0046B830 before reading the hit group); after a fade-out the call to 0046C600 was dead code behind continue (0046DC7A calls it before Release)
 // improves: 0046D990
 // needs-merge-with: src/game/cSC4DispatchVehicleView/GM1741_0046B830_MU.cpp

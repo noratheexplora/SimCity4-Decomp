@@ -22,9 +22,9 @@ struct cS3DVector3
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
 	cS3DVector3 operator*(const float &f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
+	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 	float LengthSquared() const { return x * x + y * y + z * z; }
 	float Length() const { return (float)sqrt(LengthSquared()); }
 };
