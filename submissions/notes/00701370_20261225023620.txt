@@ -1,0 +1,1 @@
+00701370	noratheexplora	Without the jump table 8 lines differ: in all four cases the inner loop loads rect[0] before rect[2], the original the other way round. No effect or worse: reversed comparison, loop variables declared outside, rect as a struct with or without Width()/Height(), pre-increment, x <= right - 1, float pair as a struct. Written from the binary only.
