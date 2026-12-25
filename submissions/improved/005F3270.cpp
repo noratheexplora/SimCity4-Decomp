@@ -59,7 +59,7 @@ struct sGridCell
 class cItemGrid
 {
 public:
-	bool Insert(cGridItem *item, unsigned short flags);
+	bool Insert(cGridItem *item, unsigned flags);
 private:
 	int mItemCount;
 	int field_0x04, field_0x08, field_0x0c;
@@ -67,7 +67,7 @@ private:
 	std::vector<std::vector<sGridCell> > mCells;            // +0x14
 };
 #pragma code_seg(".text$005F3270")
-bool cItemGrid::Insert(cGridItem *item, unsigned short flags)
+bool cItemGrid::Insert(cGridItem *item, unsigned flags)
 {
 	bool inserted = false;
 	int x2 = item->cells.x2, y2 = item->cells.y2, x1 = item->cells.x1, y1 = item->cells.y1;
