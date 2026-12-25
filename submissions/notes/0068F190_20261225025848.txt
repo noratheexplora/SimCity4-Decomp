@@ -1,0 +1,1 @@
+0068F190	noratheexplora	dh (b128): the 1.0 default of GetDepartmentFunding as an extern float global (0x00A81228), ?: / if forms in place and five more bodies of the inline helper: plain inline stays a call (23), any expanded form swaps this from edi to ebp in the whole function (472-506). Written from the binary only.
