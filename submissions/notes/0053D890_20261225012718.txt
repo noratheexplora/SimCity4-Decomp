@@ -1,0 +1,1 @@
+0053D890	noratheexplora	Seven lines left, all around fst/fstp of half - travelled. Matches only when the normalised vector passes through one more by-value inline function. No effect: about 45 forms of Normalized(), Normalize() by value or reference, division operators, a local for the remaining length, += and the order of the sum. Written from the binary only.
