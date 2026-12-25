@@ -1,4 +1,3 @@
-//@@block 005694B0
 // cSC4Watercraft::DoFollowingTick: a boat that is towed turns towards the stern of its leader and is pulled along behind it.
 #include <math.h>
 #pragma intrinsic(sqrt, sin, cos, acos)
@@ -97,7 +96,7 @@ public:
 	virtual void SetPosition(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
 	virtual float GetRadius();                                                             // +0x44
 
-	cS3DVector3 GetSternPosition();     // 0x00567A50: lastPosition - lastDirection * GetRadius()
+	cS3DVector3 GetSternPosition();     // 0x00567A50
 	cS3DVector3 GetBowPosition();       // 0x00567AB0: lastPosition + lastDirection * GetRadius()
 	bool DoFollowingTick(float elapsed);
 
@@ -115,6 +114,13 @@ public:
 	char pad_0x318[0x3dc - 0x318];
 	float turnSpeed;                    // +0x3dc, degrees per time unit
 };
+
+#pragma code_seg(".text$00567A50")
+cS3DVector3 cSC4Watercraft::GetSternPosition()
+{
+	return lastPosition - lastDirection * GetRadius();
+}
+#pragma code_seg()
 
 #pragma code_seg(".text$005694B0")
 bool cSC4Watercraft::DoFollowingTick(float elapsed)
@@ -148,7 +154,7 @@ bool cSC4Watercraft::DoFollowingTick(float elapsed)
 		position += pull;
 		cS3DMatrix3 rotation;
 		rotation.SetIdentity();
-		rotation.RotateY(angle * 0.01745329f);
+		rotation.RotateY(angle * 0.017453292f);
 		direction = rotation * direction;
 		SetPosition(&position, &direction);
 		previousPosition = lastPosition;
@@ -160,4 +166,5 @@ bool cSC4Watercraft::DoFollowingTick(float elapsed)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005694B0
+// merge-into: src/game/_unsorted/GM1525_00567A50_MU.cpp
+// merge-vas: 005694B0
