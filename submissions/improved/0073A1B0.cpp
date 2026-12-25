@@ -128,10 +128,10 @@ struct cS3DMatrix4
 };
 __forceinline cS3DVector4 operator*(const cS3DVector4 &row, const cS3DMatrix4 &m)
 {
-	return cS3DVector4(row[1] * m.rows[1][0] + (row[2] * m.rows[2][0] + row[0] * m.rows[0][0]) + row[3] * m.rows[3][0],
-	                   row[1] * m.rows[1][1] + (row[2] * m.rows[2][1] + row[0] * m.rows[0][1]) + row[3] * m.rows[3][1],
-	                   row[1] * m.rows[1][2] + (row[2] * m.rows[2][2] + row[0] * m.rows[0][2]) + row[3] * m.rows[3][2],
-	                   row[1] * m.rows[1][3] + (row[2] * m.rows[2][3] + row[0] * m.rows[0][3]) + row[3] * m.rows[3][3]);
+	return cS3DVector4(row.y * m.rows[1][0] + (row.z * m.rows[2][0] + row.x * m.rows[0][0]) + row.w * m.rows[3][0],
+	                   row.y * m.rows[1][1] + (row.z * m.rows[2][1] + row.x * m.rows[0][1]) + row.w * m.rows[3][1],
+	                   row.y * m.rows[1][2] + (row.z * m.rows[2][2] + row.x * m.rows[0][2]) + row.w * m.rows[3][2],
+	                   row.y * m.rows[1][3] + (row.z * m.rows[2][3] + row.x * m.rows[0][3]) + row.w * m.rows[3][3]);
 }
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {
@@ -262,11 +262,11 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 
 	if (decal.rotation != 0.0f)
 	{
-		float x = decal.position.x;
-		float y = decal.position.y;
 		float angle = decal.rotation * 6.2831855f;
 		float cosine = (float)cos(angle);
 		float sine = (float)sin(angle);
+		float x = decal.position.x;
+		float y = decal.position.y;
 		cS3DMatrix4 rotation;
 		rotation.SetIdentity();
 		rotation.rows[0].x = cosine;
