@@ -1,0 +1,1 @@
+00971CC7	noratheexplora	b127 sl: MATCH. Bodies of the key comparison operators (00431180, 00662810, 0096D895) visible in the key structs, as in the matched 00971A55; that alone fixed the esi/edi choice. Same declarations are worth a try on 00971178. novtable on the lock holder is needed (plain: 802 B, one extra vtable store). Written from the binary only.

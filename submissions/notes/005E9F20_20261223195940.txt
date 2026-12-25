@@ -1,0 +1,1 @@
+005E9F20	noratheexplora	for (unsigned i = 0, count = v.size(); i < count; ++i) in the three loops: 0.071 -> filed. i < v.size() without the count 0.250. Left: register choice only, building types begin in eax (orig ecx) and the levels test loaded in ecx (orig eax). Written from the binary only.

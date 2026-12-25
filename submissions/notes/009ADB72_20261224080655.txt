@@ -1,0 +1,1 @@
+009ADB72	noratheexplora	b127 sj: twin of 009AD9DB, not compiled separately in this round; everything in the note of 009AD9DB of the same day holds here (only esi/edi swapped, count and end against row; the inner loop decides it; visible bodies of Method9ACC5A and CopyCellData change nothing). Written from the binary only.

@@ -1,0 +1,1 @@
+00568C10	noratheexplora	b127 vh: std::list<void *> and std::list<unsigned long> with the cast inside if (*it): both null tests folded (0.061). The dead xor esi,esi stays the only difference of the filed form (0.007). No other function that uses the list at +0x44 with its element type was found. Written from the binary only.

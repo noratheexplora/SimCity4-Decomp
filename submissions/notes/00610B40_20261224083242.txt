@@ -1,0 +1,1 @@
+00610B40	noratheexplora	b127 zc: real vector of 16-byte entries with return inside the loop, assignment to the parameter, inline Matches/Translate methods and an inline walk (8 forms): 0.179 or worse than the recorded 0.107. Left as before: registers pushed before the empty-range jump, base loaded into eax first. Written from the binary only.

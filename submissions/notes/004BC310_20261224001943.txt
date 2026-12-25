@@ -1,0 +1,1 @@
+004BC310	noratheexplora	Smart pointer city at +0x2c (Shutdown 004BC190, Init 004BC670) and a real cRZString name; with the marked-cell list at +0x68 as the std::vector that integrated 004BC4D0 declares the rel stays 0.021 (0.021-0.064). Three separate pointers there match byte for byte, but contradict 004BC4D0, so that form is not filed. Written from the binary only.

@@ -1,0 +1,1 @@
+00947220	noratheexplora	b127ri: a fragment of the first half reproduces the residue; 11 forms (const int & and pointer byte helpers, struct with Lo()/Hi(), named mask, inline LowMod, results stored straight into outX/outY, array element, long, %% 256) all keep r in ebx with movzx eax,bh. Register residue, same as 00948719. Written from the binary only.

@@ -1,0 +1,1 @@
+0080AB90	noratheexplora	Tried on top of the 0.004 version: border arguments written out (width - 1, height - 1) 0.007, inline frame helper 0.348, height declared before width 0.138, y before x 0.125, size[1] before size[0] 0.007. Left as before: x (edi) is reloaded before height (ebp) after the border block. Written from the binary only.

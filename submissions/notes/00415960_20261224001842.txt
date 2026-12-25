@@ -1,0 +1,1 @@
+00415960	noratheexplora	b127 ta: base call through a cSC4AdvisorBase * local, a reference to *this, inline member that sets mBC and calls the base, inline Pass() returning true, comma and || true forms: all 0.037, same 4 lines (mov ecx,esi before push edi in the two case bodies; 004138E0 has the same order, 004169E0 has it the other way round). Written from the binary only.

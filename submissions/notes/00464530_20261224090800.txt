@@ -1,0 +1,1 @@
+00464530	noratheexplora	b127 zh: read only, no new form: the notes already cover int and float element copies; not compiled. Written from the binary only.

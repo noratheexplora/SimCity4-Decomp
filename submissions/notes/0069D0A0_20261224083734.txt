@@ -1,0 +1,1 @@
+0069D0A0	noratheexplora	b127 zc: real interfaces, map operator[] on unsigned long, return in the block, holder initialised at the top, inline helpers for the map store and for the whole registration (7 forms): 0.077 each. Left: holder gets ebx and instance edi, the original the reverse (same in 004A4210). Written from the binary only.

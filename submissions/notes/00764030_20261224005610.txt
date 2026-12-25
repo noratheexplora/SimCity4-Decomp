@@ -1,0 +1,1 @@
+00764030	noratheexplora	batch127 tg: read only, no compile: the notes already cover the real smart pointer, the key constructor and the static_cast forms; lea ebp,[esi+8] ahead of the vptr stores still has no source cause. Written from the binary only.

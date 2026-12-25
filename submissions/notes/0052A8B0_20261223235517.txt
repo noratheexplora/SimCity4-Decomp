@@ -1,0 +1,1 @@
+0052A8B0	noratheexplora	batch127 sa: eight fragment forms of the loop body (continue, two && tests, result assigned in the arm and tested after it, ternary, ||, own bool, store before or after OnSituationStarted) never hoist the vtable load above the drive test. Written from the binary only.

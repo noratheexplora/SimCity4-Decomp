@@ -1,0 +1,1 @@
+0073D850	noratheexplora	b127 zj: still 0.003, one store (distance of the second walk loop, 0073DC5E). Also without effect: float depth local or the shared vertex pointer in both walk loops. Worse: position stepped in the for header (0.008), early break on depth < 30 (0.014). Written from the binary only.

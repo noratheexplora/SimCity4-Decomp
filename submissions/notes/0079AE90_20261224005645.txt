@@ -1,0 +1,1 @@
+0079AE90	noratheexplora	b127 th: zone as an enum, a SetFlag(flag, on) helper, a Redraw() helper, SetHoverZone returning bool and everything written out per branch all give the same 0.050; one changed flag 0.296, old zone compared at the end 0.493. Left: the zone 2 block has mov/or/mov for flags |= 1 and is not merged with the first block. Written from the binary only.

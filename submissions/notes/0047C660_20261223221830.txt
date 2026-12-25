@@ -1,0 +1,1 @@
+0047C660	noratheexplora	Real std::vector for the list of ids and for the 0x34-byte entries, smart pointer members at +0x160 and +0x190: all still 0.005, only the store of -1 to the index comes 9 instructions later than in the binary. An inline search that takes the index by reference: 0.187. Not refiled. Written from the binary only.

@@ -1,0 +1,1 @@
+009CD92E	noratheexplora	Rewritten on models/GZWinCore.h: raw image pointer 0.089, cRZAutoRefCount image member 0.407 (image cached in edi), smart pointer only for the nested call 0.182, named handle 0.126. Left: the original loads image (nested receiver) before member6C and keeps cmp [image],0 as a memory compare. Written from the binary only.

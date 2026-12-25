@@ -1,0 +1,1 @@
+00761140	noratheexplora	b127 zz: five more whole forms, all 0.036 with the same three swaps: direction locals declared at the top before or beside the previous ones, math.h acosf/sqrtf, member operator[] with Dot over indices, y term first in both helpers. cl puts these operands in its own order whatever the source says. Written from the binary only.

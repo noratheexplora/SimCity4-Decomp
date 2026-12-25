@@ -1,0 +1,1 @@
+00709200	noratheexplora	batch127 re: order of the declarations (declined, demand, iterator, shift) and reading profile.x / .z / .demand directly are all worse (0.077-0.284), z before x the same 0.026; the profile pointer stays in esi instead of ebp. Written from the binary only.

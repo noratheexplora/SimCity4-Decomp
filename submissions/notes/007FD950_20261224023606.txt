@@ -1,0 +1,1 @@
+007FD950	noratheexplora	b127 zz: 0.158 -> 0.030: user-written copy constructor of the vector (x copied with fld) and v * scale (vector first) in Normalized. Left: only the order of the two fstp of the first column (0x38, 0x44) against the loads of the next one. Rotation as a matrix class member 0.110, operator*= 0.050; permuter 60 s: nothing. Written from the binary only.

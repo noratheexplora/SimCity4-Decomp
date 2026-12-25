@@ -1,0 +1,1 @@
+005DD180	noratheexplora	b127 rc: no change (0.025). Four int locals, copy construction, height first, const locals no effect; unsigned 0.033, GetArea() called twice 0.229. Written from the binary only.

@@ -1,0 +1,1 @@
+00800120	noratheexplora	batch127 qh: rebuilt on the row based Matrix4 and the 007FF580 body of submissions/improved/007FFF10.cpp: same residue 0.007 (worldPoint->z stored after x in the original, before it in ours). An in-place void rotate gives the same; scaling written as Vec3 * (1 / w) 0.092. Permuter 60 s: nothing usable. Order residue. Written from the binary only.

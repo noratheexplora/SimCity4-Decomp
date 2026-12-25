@@ -1,0 +1,1 @@
+004B5D80	noratheexplora	b127 za: real cISC4App options struct, bool parameter, two separate tests with break: still 0.039 (vtable of the second save call in eax, original edx); index form 0.109, options->ids[i] with break 0.290. Permuter 60 s: only a cast to unsigned short on the stored id, which is wrong code. Written from the binary only.

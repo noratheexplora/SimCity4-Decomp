@@ -1,0 +1,1 @@
+009B0575	noratheexplora	Coordinator: the combined candidate of helper sj (src fields left, top, bottom, right plus the written-out width test rect24.right - rect24.left != imageRect.right - imageRect.left) compiles to 246 B, rel 0.302: worse than the record 0.172. The original loads imageRect.top first, then drawX. Written from the binary only.

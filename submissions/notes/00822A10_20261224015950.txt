@@ -1,0 +1,1 @@
+00822A10	noratheexplora	b127 vh: Default flags instead of o2: same (0.022), so the flags line is not needed. cRZString('/', 1) under default flags: 0.037, the constructor of the string is still called. The immediate 0x2f in the binary points to the (count, char) constructor. Written from the binary only.

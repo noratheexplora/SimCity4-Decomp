@@ -1,0 +1,1 @@
+00744F90	noratheexplora	b127 zd: also std::vector for the vertices (+0x6c), with the written-out and the reference form: 0.059, same listing. Written from the binary only.

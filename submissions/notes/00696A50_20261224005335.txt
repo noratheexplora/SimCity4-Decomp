@@ -1,0 +1,1 @@
+00696A50	noratheexplora	batch127-tf: request built from aggregate initialiser, from a const Entry & constructor, and list declared after it: all 0.028; member-wise constructor 0.092, list first 0.110, entry copied by value 0.425. Left: push 0xc of the list head allocation between the field loads and stores. Written from the binary only.

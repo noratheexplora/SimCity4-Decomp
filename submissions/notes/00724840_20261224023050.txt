@@ -1,0 +1,1 @@
+00724840	noratheexplora	b127 zz: same rotation (0.072) with bounds = area in the constructor body and with an inline Reset(newX, newZ) as in 0x0060C860; member-by-member copy of the rectangle is worse (0.184). The same constructor is byte-exact in 0x0049D390 and 0x0072E520, so it is not the cause. Written from the binary only.

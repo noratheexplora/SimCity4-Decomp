@@ -1,0 +1,1 @@
+009C1E6D	noratheexplora	b127 tk: right computed inside the inline setter (left, top, width, bottom), setter taking references, position/size setter, char gutter local, -x + GetW(): sub still before the left store or worse. Instruction order residue. Written from the binary only.

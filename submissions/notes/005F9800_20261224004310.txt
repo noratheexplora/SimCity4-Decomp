@@ -1,0 +1,1 @@
+005F9800	noratheexplora	b127 td: 8 more forms (cRZAutoRefCount assigned or a holder with a constructor, inline Retain() and Create() helpers, bool result, base-class pointer): 0.026 at the right size with the null path still jump-threaded to the end; cRZAutoRefCount 0.241. Written from the binary only.

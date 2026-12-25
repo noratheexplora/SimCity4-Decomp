@@ -1,0 +1,1 @@
+00570DF0	noratheexplora	b127 sa: side result, not worked: a rewrite on the real types of submissions/improved/005736A0.cpp with the matched 0056FD60 visible compiles to 664 of 684 B, rel 0.041 at the first try (.local/work/sa/sa_c6.cpp); recorded draft 0.009 on scaffolding. Written from the binary only.

@@ -1,0 +1,1 @@
+0042C0E0	noratheexplora	Three more plain forms, no gain: (*it).second / (*it).first and int locals give the same 0.002 (order of the two spills 0x42C35C/0x42C360 only); smart pointer declared between the two reads 0.010. Written from the binary only.

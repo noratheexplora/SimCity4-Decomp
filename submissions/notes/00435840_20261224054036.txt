@@ -1,0 +1,1 @@
+00435840	noratheexplora	batch127 lb: MATCH. Stop search = rectangle with a visible Normalize (0x4312E0) and two named points; Notify written in both arms of the arrival test and newTravelType set once after the distance test; named bool for the two snapToNearestRoadTile calls (without it the failure block goes first, 0.039). Written from the binary only.

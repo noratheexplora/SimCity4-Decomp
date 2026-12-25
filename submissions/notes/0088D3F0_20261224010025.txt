@@ -1,0 +1,1 @@
+0088D3F0	noratheexplora	b127 th: inline Unpack() returning the colour struct plus Pack() 0.128; reference outputs, Pack(v >> 1, v >> 1, v), 16-bit pixel and one written sum all drop the doubled masks (0.53-0.55), so the struct is needed. Left: eax/ecx swap of the two masks. Written from the binary only.

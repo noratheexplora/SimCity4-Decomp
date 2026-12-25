@@ -1,0 +1,1 @@
+008E3F30	noratheexplora	b128 bc: triage only, nothing compiled. The draft and the older notes name a published clipping routine, and none of the five sibling clippers (008E3170 008E4F10 008E6460 008E7460 008E8610) is matched, so there is no in-game source form to copy; left as it is.

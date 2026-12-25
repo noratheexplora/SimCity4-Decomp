@@ -1,0 +1,1 @@
+0070F0A0	noratheexplora	Rewrite on real types (std::list<tTrip>, vector<vector<uint8_t>> grid data, rect with Contains()): 0.007 -> 0.003. The inline Contains(x, z) of 0x0071E7E0 gives the reload order left, top in the type loop. Left: SIB operand order [esi+edx] of cells[x] in the fill loop. Written from the binary only.

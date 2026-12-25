@@ -1,0 +1,1 @@
+007BD200	noratheexplora	Again only the slot of index (ours cityID 0x40, original create 0x44). New forms, all worse or equal: the second half in an inline method taking the directory string (454, 441, 444 B), the whole second block in an inline method (cl calls it), an inline GetAlbumDirectoryName (cl calls it); own block puts index at 0x3c. Written from the binary only.

@@ -1,0 +1,1 @@
+004C92A0	noratheexplora	b128 am: not retried: the x87 value of the first call stays live over the call of 004C4160, which itself makes virtual calls; only a call-free body reproduces it (earlier note). Written from the binary only.

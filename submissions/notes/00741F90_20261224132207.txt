@@ -1,0 +1,1 @@
+00741F90	noratheexplora	b128 am: SC4Rect<int>&, VertexAt(x, y) and a SetLocked(bool) method on the flags (bit-field 0.325, |= and &= on the 16-bit word through a reference 0.325, method on the vertex 0.403): same registers as before. Left: this stays in ecx, lock in dl and x in esi in the original; ours moves this to esi. Written from the binary only.

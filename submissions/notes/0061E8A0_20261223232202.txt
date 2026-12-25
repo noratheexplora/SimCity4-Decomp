@@ -1,0 +1,1 @@
+0061E8A0	noratheexplora	The three calls with unused results as named locals change nothing. Named x + 1 and z + 1 in the vertex height block give 0.140, z + 1 alone 0.069 (rotation block right, but the sine and cosine slots move). The register rotation from 0061EEB4 on is still open. Written from the binary only.

@@ -1,0 +1,1 @@
+0080B730	noratheexplora	b127 th: vector class with Length() summing x, y, z and in-place Normalize(), components stored one by one gives the same 0.056; whole vector copied to *out 0.351, products stored directly 0.310, operator* or operator/ returning by value 0.405. Left: fld y; fmul s in the original, fld s; fmul y in ours. Written from the binary only.

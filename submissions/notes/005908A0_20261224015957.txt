@@ -1,0 +1,1 @@
+005908A0	noratheexplora	b127 vh: Dot as x + (y + z): 0.053; rows and vector through operator[] in the matrix product: 0.053. The y product still comes first in the x row. Same residue as before (0.042). Written from the binary only.

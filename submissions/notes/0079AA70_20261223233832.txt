@@ -1,0 +1,1 @@
+0079AA70	noratheexplora	b127: rectangle constructors, Set(), copy plus Offset(), x read into a local, y step as y + xf8 + xfc, y + (xfc + xf8), canvas member as smart pointer: 0.024 at best (hand-stored draft), constructors 0.040. Left unchanged: dst.left store position and the +0xFC/+0xF8 load order. Written from the binary only.

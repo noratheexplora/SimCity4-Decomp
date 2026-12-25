@@ -1,0 +1,1 @@
+005C0740	noratheexplora	One rewrite on real types (std::vector of 0x44-byte child with cS3DTransform + cRZAutoRefCount, by-value operator* that copies the parent and applies *=): 0.076 with equal size. Left: only the order of the additions in the matrix products (x87 operand order); plain sums 0.105. Written from the binary only.

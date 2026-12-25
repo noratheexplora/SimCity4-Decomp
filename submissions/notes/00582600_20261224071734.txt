@@ -1,0 +1,1 @@
+00582600	noratheexplora	Tested by the coordinator: one copy 'Vec3 center = world.position; position = Vec2(center.x, center.z)' (form of matched 00585190) gives no change with the += rows (0.009, 792 B); see also the constructor-row form with the same copy. Left: the scaled z. Written from the binary only.

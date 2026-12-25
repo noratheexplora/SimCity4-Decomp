@@ -1,0 +1,1 @@
+008E18E0	noratheexplora	b127 rh: ten fragment forms of the rotation loop: bufs[i].swap(bufs[i + 1]) alone gives the original base/index order, so the swap comes from the context in this function. In the full function no change from early returns instead of nested ifs; count - 1 in its own variable 0.033; the loop as an inline member 0.465. Written from the binary only.

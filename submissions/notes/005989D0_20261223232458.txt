@@ -1,0 +1,1 @@
+005989D0	noratheexplora	b127 rc: no change (0.018). float rows[3][3] 0.027, operator*(const float &) 0.060, implicit operator= 0.339, front * c - up * s 0.474; no copy constructor, const float &operator[] and const locals no effect. Left: register/order residue, fcos one integer load later. Written from the binary only.

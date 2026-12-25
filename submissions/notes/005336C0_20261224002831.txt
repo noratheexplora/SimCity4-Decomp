@@ -1,0 +1,1 @@
+005336C0	noratheexplora	batch127-tb: read only, not compiled: the notes already list every form of the switch that would move the default block. Written from the binary only.

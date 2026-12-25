@@ -1,0 +1,1 @@
+00978E35	noratheexplora	gc: clean version with std::vector<uint8_t> pixels(size), indexed loops and no pitch/size struct with a forced-inline constructor: 0.408 (708 B), not filed. Left: this in ebx, the first return false in place, done and ok slots swapped, rle size in edi. Written from the binary only.

@@ -1,0 +1,1 @@
+0099E62D	noratheexplora	ref as a class derived from cRZAutoRefCount<cIGZWinMessageFilter> with the out-of-line copy constructor 00966956, find() given ref or ref.p: same listing, ref and the erase() result still swapped (-0x14/-0x10). Written from the binary only.

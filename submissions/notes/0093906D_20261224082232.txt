@@ -1,0 +1,1 @@
+0093906D	noratheexplora	b127: MATCH. Early 'if (it == end) return true;' instead of a nested block: the string destructors then stand on two paths, which keeps the cRZString vtable constant in ebx and spills the list pointer. The support for that form is the register and slot choice. Written from the binary only.

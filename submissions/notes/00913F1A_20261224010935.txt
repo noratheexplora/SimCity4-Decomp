@@ -1,0 +1,1 @@
+00913F1A	noratheexplora	b127 tj: 7 more whole forms (unsigned index, count in the for header, count read before the switch string, size() in the condition, while loop, characters compared without a local, nested ifs): 0.112 at best (226 B). Left as before: the original keeps count in edi and the index in [ebp-4]; ours the reverse. Written from the binary only.

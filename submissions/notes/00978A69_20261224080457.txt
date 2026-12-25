@@ -1,0 +1,1 @@
+00978A69	noratheexplora	Coordinator: the 0.028 version (last copy loop as if (n) do .. while (--n)) is held, not filed: the loop form has no support besides the generated code. The recorded draft stays the start file.

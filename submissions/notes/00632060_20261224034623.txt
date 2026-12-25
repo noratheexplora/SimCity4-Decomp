@@ -1,0 +1,1 @@
+00632060	noratheexplora	Tried on the 0.114 rewrite: base height in two statements (0.116), count before columns (0.121), ShadeSlope arguments written out in every call (0.242). Observation: the original gives slopeRow the lowest slot (0x14, before row and this), so its source refers to slopeRow more often than ours. Written from the binary only.

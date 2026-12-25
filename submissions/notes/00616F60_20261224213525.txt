@@ -1,0 +1,1 @@
+00616F60	noratheexplora	b128 ce: twin of 00617980 (same source, 0x14 byte vertex), worked there only; see its note of the same day: nextPlanes named in pass 2 and both indices read first in pass 1 are right, ebx/ebp swap left. Written from the binary only.

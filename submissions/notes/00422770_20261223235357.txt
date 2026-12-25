@@ -1,0 +1,1 @@
+00422770	noratheexplora	batch127 sa: a single result variable with one return at the end does push ebp in the prologue, but keeps the result in a stack byte (sub esp,8) and is worse; if (eventId) around the event block leaves ebp late. Written from the binary only.

@@ -1,0 +1,1 @@
+0096C1E1	noratheexplora	b127 tj: not compiled again. The notes already cover the block-placement forms (shared fail label, duplicated blocks, && chain, loops); left as before: the original keeps the Reset()/ok = false block right after the QueryInterface test, ours moves it to the end. Written from the binary only.
