@@ -58,6 +58,15 @@ struct cSC4LotConfiguration
 	char pad_0x9c[0x18];
 	std::vector<sNetworkEdge> edges;                   // +0xb4
 };
+template <class T> class cRZAutoRefCount
+{
+public:
+	cRZAutoRefCount() : p(0) {}
+	~cRZAutoRefCount() { if (p) p->Release(); }
+	T *operator->() const { return p; }
+	operator T *() const { return p; }
+	T *p;
+};
 class cSC4WinLotConfigurationEditor
 {
 public:
@@ -76,7 +85,7 @@ public:
 	}
 
 	char pad_0x04[0x134];
-	cIGZWin *window;                                   // +0x138
+	cRZAutoRefCount<cIGZWin> window;                                   // +0x138
 	char pad_0x13c[0x54];
 	cSC4LotConfiguration *lotConfiguration;            // +0x190
 	char pad_0x194[0x18];
@@ -125,13 +134,13 @@ void cSC4WinLotConfigurationEditor::UpdateControls()
 			int right = area.right + 6;
 			if (context->BeginDraw(kDrawLines))
 			{
-				int inner = area.top + 6;
-				context->DrawLine(area.right, area.top, right, inner, black, 1);
-				context->DrawLine(right, inner, right, bottom, black, 1);
+				int innerTop = area.top + 6;
+				context->DrawLine(area.right, area.top, right, innerTop, black, 1);
+				context->DrawLine(right, innerTop, right, bottom, black, 1);
 				context->DrawLine(area.right, bottom - 6, right, bottom, black, 1);
-				inner = area.left + 6;
-				context->DrawLine(area.left, area.bottom, inner, bottom, black, 1);
-				context->DrawLine(inner, bottom, right, bottom, black, 1);
+				int innerLeft = area.left + 6;
+				context->DrawLine(area.left, area.bottom, innerLeft, bottom, black, 1);
+				context->DrawLine(innerLeft, bottom, right, bottom, black, 1);
 				context->DrawLine(right - 6, area.bottom, right, bottom, black, 1);
 				context->EndDraw(kDrawLines);
 			}

@@ -231,7 +231,7 @@ public:
 	virtual void vfn_0x10();
 	virtual cISC4SimGridS16 *GetPollutionGrid(int kind);   // +0x14
 };
-class cISC4PoliceSimulator
+class cISC4CrimeSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -299,9 +299,9 @@ public:
 	virtual bool GetActiveDisaster(int index, cISC4DisasterInstance **disaster, int &cellX, int &cellZ);   // +0x44
 };
 extern cISC4DisasterManager *gpDisasterManager;            // 0x00B43D3C
-extern cISC4PoliceSimulator *gpPoliceSimulator;            // 0x00B43D60
+extern cISC4AuraSimulator *gpAuraSimulator;                // 0x00B43D60
 extern cISC4BudgetSimulator *gpBudgetSimulator;            // 0x00B43D64
-extern cISC4AuraSimulator *gpAuraSimulator;                // 0x00B43D70
+extern cISC4CrimeSimulator *gpCrimeSimulator;              // 0x00B43D70
 extern cISC4PollutionSimulator *gpPollutionSimulator;      // 0x00B43D9C
 extern cISC4ResidentialSimulator *gpResidentialSimulator;  // 0x00B43DA4
 extern cISC4TrafficSimulator *gpTrafficSimulator;          // 0x00B43DA8
@@ -504,28 +504,25 @@ void cSC4MySim::UpdateTripVariables(int newState, int oldState, uint32_t newFlag
 	{
 		SetTableFlag(mLua, "trip_in_transit", newState == 2);
 		SetTableFlag(mLua, "trip_at_location", newState == 3);
-		if (newState == 3)
+		// a switch: the binary tests newState == 3 again below on the path that already failed it
+		switch (newState)
 		{
+		case 3:
 			if (mDispatch->IsAtWork())
 			{
 				if (mPlace == 1)
 				{
 					mPlace = 2;
 					vfn_0xA0();
-					UpdateQuickVariables();
 				}
 				else
 				{
 					mPlace = 2;
 					FUN_00426ea0();
-					UpdateQuickVariables();
 				}
 			}
 			else if (mDispatch->IsAtHome())
-			{
 				mPlace = 3;
-				UpdateQuickVariables();
-			}
 			else
 			{
 				if (field_0x248 != 0 && field_0x245 && IsAtLocation(mDispatch->GetTripLocation()))
@@ -534,8 +531,8 @@ void cSC4MySim::UpdateTripVariables(int newState, int oldState, uint32_t newFlag
 					field_0x248->vfn_0x2C(4);
 					field_0x268.Restart();
 				}
-				UpdateQuickVariables();
 			}
+			UpdateQuickVariables();
 		}
 		if (newState == 2)
 			SetTableLocation("destination_subject", mLua, mDispatch->GetTripLocation().occupant);
@@ -569,8 +566,8 @@ void cSC4MySim::UpdateTripVariables(int newState, int oldState, uint32_t newFlag
 	cLocation location(mDispatch->GetLocation());
 	if (force)
 		location.SetCell(0, 0);
+	cISC4CrimeSimulator *crimeSim = gpCrimeSimulator;
 	cISC4AuraSimulator *aura = gpAuraSimulator;
-	cISC4PoliceSimulator *police = gpPoliceSimulator;
 	cISC4PollutionSimulator *pollution = gpPollutionSimulator;
 	cISC4ResidentialSimulator *residential = gpResidentialSimulator;
 	CellRect area;
@@ -578,7 +575,7 @@ void cSC4MySim::UpdateTripVariables(int newState, int oldState, uint32_t newFlag
 	area.top = location.cells.top - (mNeighborhoodSize / 2);
 	area.right = location.cells.left + (mNeighborhoodSize / 2);
 	area.bottom = location.cells.top + (mNeighborhoodSize / 2);
-	if (!traffic || !pollution || !aura)
+	if (!traffic || !pollution || !crimeSim)
 		return;
 	int cellX, cellZ;
 	int value;   // the cell is read before the Lua state is loaded
@@ -609,7 +606,7 @@ void cSC4MySim::UpdateTripVariables(int newState, int oldState, uint32_t newFlag
 		pollutionGrid->WorldToCell(location.x, location.z, cellX, cellZ);
 		value = pollutionGrid->GetCellValue(cellX, cellZ);
 		SetTableNumber("trip_pollution_garbage", mLua, value);
-		cISC4SimGridU8 *crime = police->GetCrimeGrid();
+		cISC4SimGridU8 *crime = crimeSim->GetCrimeGrid();
 		crime->WorldToCell(location.x, location.z, cellX, cellZ);
 		value = crime->GetCellValue(cellX, cellZ);
 		SetTableNumber("trip_crime", mLua, value);
@@ -727,5 +724,6 @@ void cSC4MySim::UpdateTripVariables(int newState, int oldState, uint32_t newFlag
 // helpers-match: 00425A80 (file-static; integrated with their caller 00427770 once it matches)
 // needs-merge-with: src/game/cSC4MyStreetSim/SUB12132125_0043E0E0_MU.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: the aura and crime simulator globals (0xB43D60, 0xB43D70) were swapped, so the crime value was read from the aura simulator's slot and the mayor rating from the crime simulator's
 // improves: 00427770
 // needs-merge-with: src/game/cSC4MyStreetSim/SUB12132125_0043E0E0_MU.cpp
