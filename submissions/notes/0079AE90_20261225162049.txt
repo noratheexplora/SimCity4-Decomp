@@ -1,0 +1,1 @@
+0079AE90	noratheexplora	b129 db: 14 more forms (returns in each branch, nested, early return in the setter, unsigned zone, bit-field flag, SetFlag, forceinline, swapped stores): 4 rows at best, as before. Written from the binary only.
