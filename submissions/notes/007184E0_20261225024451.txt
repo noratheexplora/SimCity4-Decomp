@@ -1,0 +1,1 @@
+007184E0	noratheexplora	batch128 df: left: load of the second rectangle field (z0) in the struct copy. Tried without effect: accessor by reference and by value, assignment, two-point struct, array, rounding helper forms, cell conversion helper, casts, division by 16, conversion function by value and by reference (229 combinations). Written from the binary only.

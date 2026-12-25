@@ -249,8 +249,8 @@ void cSC4DispatchVehicleView::Update3DModelIndicator(int visible, cDispatchMarke
 	int zoom, rotation;
 	DAT_00b43dd8->GetZoomAndRotation(zoom, rotation);
 	marker->model->SetZoomAndRotation(zoom, rotation);
-	position.y += 10.0f;
-	position.y += marker->height * 0.5f;
+	position[1] += 10.0f;
+	position[1] += (float)(marker->height * 0.5f);
 	{
 		cS3DTransform transform;
 		marker->model->GetTransform(transform);
@@ -268,4 +268,3 @@ void cSC4DispatchVehicleView::Update3DModelIndicator(int visible, cDispatchMarke
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0046B8F0

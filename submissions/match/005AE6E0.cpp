@@ -249,7 +249,7 @@ struct tWarpWave                                                // 0x1c bytes
 };
 // 0x005AC070, body from the integrated source (SUB12182206_005AC070_MU.cpp), not byte-verified here.
 // codegen-only: visible, so that cl knows that the address of the position goes no further.
-void ApplyWarp(float time, const std::vector<tWarpWave> &waves, cS3DVector3 *position)
+inline void ApplyWarp(float time, const std::vector<tWarpWave> &waves, cS3DVector3 *position)
 {
 	cS3DVector3 start(*position);
 	for (const tWarpWave *wave = waves.begin(); wave != waves.end(); ++wave)
@@ -347,8 +347,7 @@ private:
 };
 
 // 0x005ACA30, visible body, see above.
-#pragma code_seg(".text$005ACA30")
-void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
+inline void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
 {
 	cS3DTransform local;
 	local.SetScale(scale);
@@ -412,7 +411,6 @@ void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *par
 	transform = result;
 	mBounds.Add(transform.position);
 }
-#pragma code_seg()
 
 #pragma code_seg(".text$005AE6E0")
 void cSC4ModelBasedParticlesEffect::UpdateActiveParticles()
@@ -425,7 +423,7 @@ void cSC4ModelBasedParticlesEffect::UpdateActiveParticles()
 		if (particle->effect && particle->effect->IsRunning())
 		{
 			float age = particle->age / particle->lifeTime;
-			float size = (float)(EvaluateCurve(mDescription->sizeCurve, age) * particle->size * 0.02);
+			float size = EvaluateCurve(mDescription->sizeCurve, age) * particle->size * 0.02;
 			cS3DTransform transform;
 			ComputeParticleTransform(particle, age, size, &position, transform);
 			cISC4VisualEffect *effect = particle->effect;
@@ -453,3 +451,4 @@ void cSC4ModelBasedParticlesEffect::UpdateActiveParticles()
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005AE6E0
+// submitted: noratheexplora; model Claude Opus 5.6

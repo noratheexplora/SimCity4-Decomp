@@ -1,0 +1,1 @@
+0063B340	noratheexplora	batch128 df: left: esi/edi swap (first run against run index) in the first record. Tried without effect: operand order, offsets as array or point, run range as array or point, unsigned run fields, continue form; += (78 lines), getters (26 lines) and run declared after pending (20 lines) are worse; opeq finds no place. Written from the binary only.

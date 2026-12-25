@@ -6,12 +6,13 @@ struct cPathNode
     unsigned short cell;    // x in the high byte, z in the low byte
     unsigned short pad_0x2;
     cPathNode *previous;
-    void GetCell(unsigned int &x, unsigned int &z) const
-    {
-        x = cell >> 8;
-        z = cell & 0xff;
-    }
 };
+
+inline void UnpackCell(unsigned short cell, unsigned int &x, unsigned int &z)
+{
+    x = cell >> 8;
+    z = cell & 0xff;
+}
 
 class cSC4WaterPathFinder
 {
@@ -111,22 +112,19 @@ void cSC4WaterPathFinder::EncodePath(cPathNode *last, std::vector<unsigned char>
         }
         std::vector<void *>::iterator it = nodes.begin();
         node = static_cast<cPathNode *>(*it++);
-        unsigned char steps = 0;
-        out.push_back(steps);
+        out.push_back(0);
         unsigned int x, z;
-        node->GetCell(x, z);
-        steps = (unsigned char)x;
-        out.push_back(steps);
-        steps = (unsigned char)z;
-        out.push_back(steps);
-        steps = 0;
+        UnpackCell(node->cell, x, z);
+        out.push_back((unsigned char)x);
+        out.push_back((unsigned char)z);
+        unsigned char steps = 0;
         unsigned char packed[0x100];
         while (it != nodes.end())
         {
             node = static_cast<cPathNode *>(*it);
             unsigned int previousX = x;
             unsigned int previousZ = z;
-            node->GetCell(x, z);
+            UnpackCell(node->cell, x, z);
             short dx = (short)(x - previousX);
             short dz = (short)(z - previousZ);
             int direction;

@@ -350,7 +350,8 @@ bool cSC4CitySituationManager::RebuildTargetCoverage()
 						cellArea.right = cellArea.left + 1;
 						cellArea.top = it->z;
 						cellArea.bottom = cellArea.top + 1;
-						decal->vfn_0x30(12, cellArea, 4);
+						cISTETerrainDecal *newDecal = decal;
+						newDecal->vfn_0x30(12, cellArea, 4);
 						decal->vfn_0x0c(0);
 						cellDecals.insert(tCellDecalMap::value_type(*it, decal));
 					}
@@ -366,4 +367,3 @@ bool cSC4CitySituationManager::RebuildTargetCoverage()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0052C4E0

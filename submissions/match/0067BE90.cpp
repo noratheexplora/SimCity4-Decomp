@@ -1,11 +1,10 @@
 #include <string>
 #include <vector>
-#include <algorithm>
 #include "gzcom.h"
 
-// (game-code lineage: the interface's base has no vtable store either)
-class cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class cIGZString : public cIGZUnknownNV
+// codegen-only: novtable, no constructor or destructor of the string stores a base vtable in the binary (without it: 0.185)
+class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+class __declspec(novtable) cIGZString : public cIGZUnknownNV
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -90,15 +89,26 @@ protected:
 	uint32_t refCount;
 };
 
-class cSCParseError                                             // 0x1c bytes
+class cIGZExceptionBase
 {
 public:
-	cSCParseError(int code, const char *format, ...);           // 0x0067A180
-	cSCParseError(const char *format, ...);                     // 0x0067A250
-	virtual ~cSCParseError();
-	int code;
-	cRZString message;
+	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
+	virtual void vfn_0x00();
 };
+namespace nSCRes
+{
+class cParseError : public cIGZExceptionBase   // vtable 0x00AA0328
+{
+public:
+	cParseError(const char *format, ...);     // 0x0067A250
+	cParseError(const cParseError &other);    // 0x0059BD70
+	~cParseError();                           // 0x005998C0
+	int code;            // 0x04
+	cRZString message;   // 0x08
+};
+}
+using nSCRes::cParseError;
+
 extern const std::string kCommentMark;                          // 0x00B479D8
 extern const std::string kBlanks;                               // 0x00B479E4
 extern const std::string kQuotes;                               // 0x00B479F0
@@ -107,22 +117,12 @@ extern const std::string kCloseBrackets;                        // 0x00B47A08
 extern const cRZString kWordEnds;                               // 0x00B47A38
 extern const cRZString kSeparators;                             // 0x00B47A4C
 
+// 0x0067B3B0 (near miss, not matched yet): its body is visible here because the original compiler saw it, the caller
+// keeps the vector's pointers in registers after the call. inline only so that this file does not define it.
 // splits a line into words; a bracketed or quoted part is one word without its delimiters
-#include <stdarg.h>
-extern "C" int __cdecl _vsnprintf(char *, unsigned int, const char *, va_list);
-extern char sParseErrorText[0x800];
-cSCParseError::cSCParseError(const char *format, ...) : code(1)
+inline int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 {
-	va_list args;
-	va_start(args, format);
-	_vsnprintf(sParseErrorText, 0x800, format, args);
-	message.std::string::operator=(sParseErrorText);
-}
-// 0x0067B3B0, visible body (not byte-verified here)
-#pragma code_seg(".text$0067B3B0")
-int SplitWords(std::vector<cRZString> &words, const cRZString &line)
-{
-	uint32_t pos = 0;
+	int pos = 0;
 	uint32_t end = line.find(kCommentMark);
 	words.clear();
 	while (pos < end)
@@ -144,7 +144,7 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 				closeAt = line.find(close, closeAt + 1);
 				openAt = line.find(open, openAt + 1);
 				if (closeAt >= end)
-					throw cSCParseError(6, "Missing end bracket");
+					throw cParseError("Missing end bracket");
 			} while (openAt < closeAt);
 			words.back().assign(line, pos + 1, closeAt - pos - 1);
 			pos = closeAt + 1;
@@ -153,19 +153,20 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 		{
 			for (;;)
 			{
-				pos = line.find_first_of(kWordEnds, start);
-				words.back().assign(line, start, pos - start);
-				if (pos >= end)
+				uint32_t wordEnd = line.find_first_of(kWordEnds, start);
+				pos = wordEnd;
+				words.back().assign(line, start, wordEnd - start);
+				if (wordEnd >= end)
 					return words.size();
-				if (kSeparators.find(line[pos]) < end)
+				if (kSeparators.find(line[wordEnd]) < end)
 					break;
-				if (kQuotes.find(line[pos]) < end)
+				if (kQuotes.find(line[wordEnd]) < end)
 				{
-					uint32_t quote = pos;
-					pos = line.find(line[quote], quote + 1);
-					if (pos >= end)
-						throw cSCParseError(5, "Missing end quote");
-					words.back().assign(line, quote + 1, pos - quote - 1);
+					uint32_t quoteEnd = line.find(line[wordEnd], wordEnd + 1);
+					pos = quoteEnd;
+					if (quoteEnd >= end)
+						throw cParseError("Missing end quote");
+					words.back().assign(line, wordEnd + 1, quoteEnd - wordEnd - 1);
 				}
 				start = pos + 1;
 			}
@@ -173,32 +174,29 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 	}
 	return words.size();
 }
-#pragma code_seg()
-float ParseFloat(const cRZString &text);                        // 0x0067BBA0
-extern float kUnsetCoordinate;                                  // 0x00B479B0
-struct cS3DVector3
+struct cRZColorF
 {
-	float x, y, z;
-	explicit cS3DVector3(float value) : x(value), y(value), z(value) {}
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
+	cRZColorF() {}
+	cRZColorF(float red, float green, float blue, float alpha) : r(red), g(green), b(blue), a(alpha) {}
+	float r, g, b, a;
 };
-#pragma code_seg(".text$0067C060")
-cS3DVector3 ParseVector3(const cRZString &text)
+float ArgumentToFloat(const cRZString &argument);           // 0x0067BBA0
+
+#pragma code_seg(".text$0067BE90")
+// three or four numbers: red, green, blue and alpha (1 when missing)
+cRZColorF ArgumentToColor(const cRZString &argument)
 {
 	std::vector<cRZString> words;
-	SplitWords(words, text);
-	if (words.size() > 3)
-		throw cSCParseError("Too many components for a Vector3");
-	cS3DVector3 result(kUnsetCoordinate);
-	if (!words.empty())
-		result.x = ParseFloat(words[0]);
-	if (words.size() > 1)
-		result.y = ParseFloat(words[1]);
-	if (words.size() > 2)
-		result.z = ParseFloat(words[2]);
-	return result;
+	SplitWords(words, argument);
+	int count = words.size();
+	if (count != 3 && count != 4)
+		throw cParseError("Wrong number of color components");
+	float channels[4];
+	channels[0] = ArgumentToFloat(words[0]);
+	channels[1] = ArgumentToFloat(words[1]);
+	channels[2] = ArgumentToFloat(words[2]);
+	channels[3] = count == 4 ? ArgumentToFloat(words[3]) : 1.0f;
+	return cRZColorF(channels[0], channels[1], channels[2], channels[3]);
 }
 #pragma code_seg()
-
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0067C060
