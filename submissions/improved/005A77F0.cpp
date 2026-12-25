@@ -271,9 +271,8 @@ void cSC4GeometrySourcedParticlesEffect::RenderBufferedParticles(SC4DrawContext 
 		remaining -= count;
 		mPrimitivePools[0].Clear();
 		mPrimitivePools[0].AddIndices(count);
-		// a value of its own: the binary works it out before it loads mVertexBuffer
-		int vertexCount = mPrimitivePools[0].VerticesPerPrimitive() * count;
-		tParticleVertex *vertices = mVertexBuffer->Lock(0, vertexCount);
+		// worked out before the binary loads mVertexBuffer
+		tParticleVertex *vertices = mVertexBuffer->Lock(0, mPrimitivePools[0].VerticesPerPrimitive() * count);
 		if (!vertices)
 			return;
 		__try
@@ -348,3 +347,4 @@ void cSC4GeometrySourcedParticlesEffect::RenderBufferedParticles(SC4DrawContext 
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// improves: 005A77F0
