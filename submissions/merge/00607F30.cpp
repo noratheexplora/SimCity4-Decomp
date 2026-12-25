@@ -32,8 +32,6 @@ public:
 
 struct tCellPoint
 {
-    // Memberwise: the binary takes the element's address for each copied point.
-    tCellPoint(const tCellPoint &other) : x(other.x), z(other.z) {}
     int x;
     int z;
 };
@@ -119,14 +117,16 @@ int cSC4NetworkConstructionCrew::CreateCrewsForSegment(int first, int last, tOcc
     InitCrew(&crew1);
     InitCrew(&crew2);
 
-    tCellPoint &begin = points[segments[first].first];
-    tCellPoint &end = points[segments[last].first];
-    int dx = end.x - begin.x;
-    int dz = end.z - begin.z;
+    int beginX = points[segments[first].first].x;
+    int beginZ = points[segments[first].first].z;
+    int endX = points[segments[last].first].x;
+    int endZ = points[segments[last].first].z;
+    int dx = endX - beginX;
+    int dz = endZ - beginZ;
     if (dx != 0)
-        dx /= abs(dx);
+        dx /= abs(endX - beginX);
     if (dz != 0)
-        dz /= abs(dz);
+        dz /= abs(endZ - beginZ);
 
     if (dx != 0 && dz != 0)
     {
@@ -158,31 +158,32 @@ int cSC4NetworkConstructionCrew::CreateCrewsForSegment(int first, int last, tOcc
                 {
                     tOccupantList::iterator it;
                     it = FindOccupant(occupants, points[j].x, points[j].z);
-                    if (it == occupants->end())
-                        continue;
-                    cISC4NetworkOccupant *occupant = *it;
-                    if (points[j].x == x1 && points[j].z == z1)
+                    if (it != occupants->end())
                     {
-                        occupant->AddRef();
-                        MarkOccupantUnderConstruction(occupant);
-                        crew1.occupants.push_back(occupant);
-                        crew1.occupantCount++;
-                        progress = true;
-                        done1 = Step(&x1, &z1, &dx, &dz, &stepX1, &stepZ1, target);
-                    }
-                    if (points[j].x == x2 && points[j].z == z2)
-                    {
-                        occupant->AddRef();
-                        MarkOccupantUnderConstruction(occupant);
-                        crew2.occupants.push_back(occupant);
-                        crew2.occupantCount++;
-                        progress = true;
-                        done2 = Step(&x2, &z2, &dx, &dz, &stepX2, &stepZ2, target);
-                    }
-                    if (progress)
-                    {
-                        occupant->Release();
-                        occupants->erase(it);
+                        cISC4NetworkOccupant *occupant = *it;
+                        if (points[j].x == x1 && points[j].z == z1)
+                        {
+                            occupant->AddRef();
+                            MarkOccupantUnderConstruction(occupant);
+                            crew1.occupants.push_back(occupant);
+                            crew1.occupantCount++;
+                            progress = true;
+                            done1 = Step(&x1, &z1, &dx, &dz, &stepX1, &stepZ1, target);
+                        }
+                        if (points[j].x == x2 && points[j].z == z2)
+                        {
+                            occupant->AddRef();
+                            MarkOccupantUnderConstruction(occupant);
+                            crew2.occupants.push_back(occupant);
+                            crew2.occupantCount++;
+                            progress = true;
+                            done2 = Step(&x2, &z2, &dx, &dz, &stepX2, &stepZ2, target);
+                        }
+                        if (progress)
+                        {
+                            occupant->Release();
+                            occupants->erase(it);
+                        }
                     }
                 }
             }
@@ -225,7 +226,6 @@ int cSC4NetworkConstructionCrew::CreateCrewsForSegment(int first, int last, tOcc
     return last + 1;
 }
 #pragma code_seg()
-// needs-merge-with: src/game/cSC4NetworkConstructionCrew/SUB12081157_00605AC0_MU.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00607F30
-// needs-merge-with: src/game/cSC4NetworkConstructionCrew/SUB12081157_00605AC0_MU.cpp
+// merge-into: src/game/cSC4NetworkConstructionCrew/SUB12081157_00605AC0_MU.cpp
+// merge-vas: 00607F30
