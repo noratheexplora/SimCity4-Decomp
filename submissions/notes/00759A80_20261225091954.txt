@@ -1,0 +1,1 @@
+00759A80	noratheexplora	b128: two instructions left (after the tail vertex loop the original reloads ebp = z before edi = count). Without effect: declaration order of triangles/first/count/vertices/cellVertices, z or x at function level, while loop, count as uint32_t, parameter types of DrawPrims, continue guard, colour by reference. Written from the binary only.
