@@ -1,0 +1,1 @@
+007482C0	noratheexplora	A named local for the column of the texture table gives a match, but nothing in the binary shows it; held. The table is [][32][16] as in 0074D5A0. No effect: 2-D index without the local, row pointer, return type, unsigned level. Written from the binary only.

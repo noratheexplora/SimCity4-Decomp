@@ -1,0 +1,1 @@
+005140A0	noratheexplora	A by-value constructor (int, int) for the pair at +0x7c/+0x80 puts the load of 0xB09970 in the right place, but the scratch registers after +0xa4 then rotate by one (36). Vector constructors for +0x64..+0x78 do not change that. Written from the binary only.

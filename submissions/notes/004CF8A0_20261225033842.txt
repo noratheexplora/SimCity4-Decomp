@@ -1,0 +1,1 @@
+004CF8A0	noratheexplora	2026-12-25: MATCHES when the Printf stands in an inline helper that takes the simulator as a parameter (PrintPipes(st, g_b43d94); the ecx -> esi copy is that parameter), but only with __forceinline and the helper is used once, so held (.local/keep/batch128/agentdl/held). 25 forms without the helper: 6 at best. Written from the binary only.

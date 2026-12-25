@@ -1,0 +1,1 @@
+009701FD	noratheexplora	2026-12-25: still 8 (edx against ecx for the key copy of the open-record pair). Tried: AddOpenRecord(key, shell) of the integrated siblings inline (116) and forced (18), shell local, record->AddRef, pair with a non-const key, key copy constructor forms, insert with a hint. Written from the binary only.

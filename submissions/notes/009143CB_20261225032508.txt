@@ -1,0 +1,1 @@
+009143CB	noratheexplora	Matches when the term is read through a reference (cRZString lowered(searchTerm); lowered.MakeLower(); const cRZString &term = lowered;), held because nothing in the binary shows the reference. Inline helpers for the compare loop: 76-130; visible cRZString bodies: no effect. Written from the binary only.

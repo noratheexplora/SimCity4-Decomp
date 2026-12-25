@@ -1,0 +1,1 @@
+00712400	noratheexplora	One SIB pair left (grid[i][j], 0x7124CD). No effect: return types of the stream setters, loop counters shared or declared at the top, getters, Cell(x, z) accessor, begin() forms, row or element references, inline Write members for the route, step and 4x4 blocks; inline functions for the hash_set loops are worse (124-179). Written from the binary only.
