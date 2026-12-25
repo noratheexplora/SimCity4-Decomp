@@ -26,10 +26,10 @@ void Resample(char *dest, int destPitch, char *source, int sourcePitch, int dest
 	int tapsY = ((int)ceil(4.0f / filterY) + 1) & ~1;
 	int stepX = (int)(65536.0f / scaleX);
 	int stepY = (int)(65536.0f / scaleY);
-	int startX = (stepX >> 1) - ((tapsX >> 1) << 16) + 0x8000;
+	std::vector<unsigned long> pixels(std::max(sourceWidth, destWidth));
 	int positionY = (stepY >> 1) - ((tapsX >> 1) << 16) + 0x8000;
 	int nextRow = -tapsY;
-	std::vector<unsigned long> pixels(std::max(sourceWidth, destWidth));
+	int startX = (stepX >> 1) - ((tapsX >> 1) << 16) + 0x8000;
 	std::vector<unsigned long> buffer(tapsX);
 	std::vector<std::vector<unsigned long> > rows(tapsY);
 	std::vector<unsigned long> weightsX(tapsX << 4);

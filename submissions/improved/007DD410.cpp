@@ -77,13 +77,13 @@ void cSC4PathView::DrawPath(SC4DrawContext *context, tPath *path)
 		tVertex *vertex = vertices;
 		float scale = path->textureScale / (halfWidth * 2.0f);
 		context->SetRenderState(plainState);
+		int index = 0;
 		cS3DVector3 current, previous, beforePrevious, left, right;
 		std::deque<cS3DVector3>::iterator it = path->points.begin();
-		int index = 0;
-		std::deque<cS3DVector3>::iterator last = path->points.end();
 		float distance = 0.0f;
 		cS3DVector3 along(0.0f, 0.0f, 0.0f);
 		float offset = 0.0f;
+		std::deque<cS3DVector3>::iterator last = path->points.end();
 		for (; it != last; ++it, ++index)
 		{
 			beforePrevious = previous;

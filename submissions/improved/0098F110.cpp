@@ -298,11 +298,12 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 		return false;
 	}
 
+	uint32_t colorKey;
 	if (drawDirect)
 	{
-		uint32_t pitch = surface->GetPitch();
 		bool hasColorKey = surface->HasColorKey();
-		uint32_t colorKey = 0;
+		uint32_t pitch = surface->GetPitch();
+		colorKey = 0;
 		uint8_t *bits = surface->GetBits();
 		if (hasColorKey)
 			surface->GetColorKey(&colorKey);
@@ -455,8 +456,8 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 					int32_t offsetX = clip.left - tiles[k].x;
 					int32_t offsetY = clip.top - tiles[k].y;
 					int32_t width = clip.Width();
-					int32_t height = clip.Height();
 					float u0 = tiles[k].u + offsetX;
+					int32_t height = clip.Height();
 					float v0 = tiles[k].v + offsetY;
 					float u1 = tiles[k].u + offsetX + width;
 					float v1 = tiles[k].v + offsetY + height;
@@ -509,5 +510,4 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the draft asks the graphics system (this) for the texture cache instead of the surface, gives the vertex vector a buffer of 0x5F0 instead of 0x600 bytes, and shares one variable for the fade and texture interfaces
 // improves: 0098F110

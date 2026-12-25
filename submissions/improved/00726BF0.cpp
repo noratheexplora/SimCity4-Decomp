@@ -108,18 +108,18 @@ void cSC4WeatherSimulator::SimulateMoisture(const cCellRect &area)
 {
 	terrain->GetCellCountX();
 	terrain->GetCellCountZ();
-	uint32_t countX = moisture.size();
 	uint32_t countZ = moisture[0].size();
+	uint32_t countX = moisture.size();
 
 	// the area itself, and with the borders the two smoothing steps need
 	int left = std::max<int>(0, area.left);
 	int top = std::max<int>(0, area.top);
 	uint32_t right = std::min<int>(countX, area.right);
 	uint32_t bottom = std::min<int>(countZ, area.bottom);
+	uint32_t bottom2 = std::min<int>(countZ, bottom + 2);
 	int left2 = std::max<int>(0, left - 2);
 	int top2 = std::max<int>(0, top - 2);
 	uint32_t right2 = std::min<int>(countX, right + 2);
-	uint32_t bottom2 = std::min<int>(countZ, bottom + 2);
 	int left4 = std::max<int>(0, left - 4);
 	int top4 = std::max<int>(0, top - 4);
 	uint32_t right4 = std::min<int>(countX, right + 4);
@@ -235,12 +235,12 @@ void cSC4WeatherSimulator::SimulateMoisture(const cCellRect &area)
 		{
 			if (tileRow[z] == 255)
 				continue;
-			uint32_t sum = 0;
 			float previousX = before[z];
 			float nextX = after[z];
 			float previousZ = center[z > 0 ? z - 1 : z];
 			float smoothHeight = center[z];
 			float nextZ = center[z < countZ - 1 ? z + 1 : z];
+			uint32_t sum = 0;
 			float height = heights[x * countZ + z];
 			float curveX = nextX + previousX - 2.0f * smoothHeight;
 			float curveZ = previousZ + nextZ - 2.0f * smoothHeight;

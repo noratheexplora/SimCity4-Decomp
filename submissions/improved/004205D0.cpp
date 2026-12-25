@@ -111,8 +111,8 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 			{
 				cIGZPersistResourceManager *resourceManager = DAT_00b43ca8;
 				imageID = newImageID;
-				image = 0;
 				secondID = newSecondID;
+				image = 0;
 				secondImage = 0;
 				cGZPersistResourceKey largeKey(0x5ad0e817, 0xbadb57f1, imageID + 0x100);
 				cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, imageID);
@@ -155,5 +155,4 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: when the lookup of the second large-model key fails the original falls through to the plain key; the draft skipped it
 // improves: 004205D0

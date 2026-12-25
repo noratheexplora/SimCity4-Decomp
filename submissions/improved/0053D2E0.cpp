@@ -56,8 +56,8 @@ int cSC4PathInfoFactory::SnapToPath(cS3DVector3 &position, const cPathPoints *pa
 			stepX = step[0] * scale;
 			stepZ = step[2] * scale;
 		}
-		cS3DVector2 lineStart(position[0] + stepZ, position[2] - stepX);
 		cS3DVector2 lineEnd(position[0] - stepZ, position[2] + stepX);
+		cS3DVector2 lineStart(position[0] + stepZ, position[2] - stepX);
 		cS3DVector2 segmentStart(previous.x, previous.z);
 		cS3DVector2 segmentEnd(point->x, point->z);
 		cS3DVector2 crossing;
