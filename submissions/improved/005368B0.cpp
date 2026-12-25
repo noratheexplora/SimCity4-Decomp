@@ -5,13 +5,6 @@ extern float g_zero_b22898;         // 0x00B22898
 extern const float g_one_b09b34;    // 0x00B09B34 (1.0f)
 inline float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
 // codegen-only: __forceinline only where a plain inline function stays a call (each tested alone in this source); the original expands them
-inline void Normalize(float &x, float &y, float &z)
-{
-	float inverse = g_one_b09b34 / ::Length(x, y, z);
-	x *= inverse;
-	y *= inverse;
-	z *= inverse;
-}
 struct cS3DVector3
 {
 	float x, y, z;
@@ -19,43 +12,57 @@ struct cS3DVector3
 	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3() : x(g_zero_b22898), y(g_zero_b22898), z(g_zero_b22898) {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
 	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
 	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
 	float Dot(const cS3DVector3 &o) const { return x * o[0] + y * o[1] + z * o[2]; }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o[2] - z * o[1], z * o[0] - x * o[2], x * o[1] - y * o[0]); }
 	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
+	void Normalize()
+	{
+		float inverse = g_one_b09b34 / Length();
+		x *= inverse;
+		y *= inverse;
+		z *= inverse;
+	}
 	// makes a unit vector and returns the old length
 	__forceinline float NormalizeLength()
 	{
 		float length = Length();
 		if (length > 0.0f)
-			*this *= g_one_b09b34 / length;
+		{
+			float inverse = g_one_b09b34 / length;
+			x *= inverse;
+			y *= inverse;
+			z *= inverse;
+		}
 		return length;
 	}
 };
+inline float ToRadians(float tenths) { return (float)(tenths * 0.0017453292f); }
 inline double Square(double value) { return value * value; }
 struct cS3DQuaternion
 {
-	cS3DVector3 v;
-	float w;
+	float x, y, z, w;
 	cS3DQuaternion() {}
 	// turn around an axis
 	void SetRotation(const cS3DVector3 &axis, float angle)
 	{
-		float sine = (float)sin(angle * 0.5f);
-		float cosine = (float)cos(angle * 0.5f);
+		double half = angle * 0.5f;
+		float sine = (float)sin(half);
+		float cosine = (float)cos(half);
 		w = cosine;
-		v = axis * sine;
+		x = axis.x * sine;
+		y = axis.y * sine;
+		z = axis.z * sine;
 	}
-	cS3DQuaternion(const cS3DQuaternion &o) : v(o.v), w(o.w) {}
-	cS3DQuaternion &operator=(const cS3DQuaternion &o) { v = o.v; w = o.w; return *this; }
 	void Normalize()
 	{
-		float inverse = 1.0f / (float)sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + w * w);
+		float inverse = 1.0f / (float)sqrt(x * x + (y * y + (z * z + w * w)));
 		w *= inverse;
-		v *= inverse;
+		x *= inverse;
+		y *= inverse;
+		z *= inverse;
 	}
 };
 struct Matrix3
@@ -75,15 +82,15 @@ struct Matrix3
 	}
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
-		float xx = (float)Square(q.v[0]) * 2.0f;
-		float xy = q.v[1] * q.v[0] * 2.0f;
-		float xz = q.v[2] * q.v[0] * 2.0f;
-		float xw = q.w * q.v[0] * 2.0f;
-		float yy = (float)Square(q.v[1]) * 2.0f;
-		float yz = q.v[2] * q.v[1] * 2.0f;
-		float yw = q.w * q.v[1] * 2.0f;
-		float zz = (float)Square(q.v[2]) * 2.0f;
-		float zw = q.w * q.v[2] * 2.0f;
+		float xx = (float)(Square(q.x) * 2.0);
+		float xy = q.y * q.x * 2.0f;
+		float xz = q.z * q.x * 2.0f;
+		float xw = q.w * q.x * 2.0f;
+		float yy = (float)(Square(q.y) * 2.0);
+		float yz = q.z * q.y * 2.0f;
+		float yw = q.y * q.w * 2.0f;
+		float zz = (float)(Square(q.z) * 2.0);
+		float zw = q.w * q.z * 2.0f;
 		m[0] = 1.0f - (yy + zz); m[1] = xy - zw; m[2] = xz + yw;
 		m[3] = xy + zw; m[4] = 1.0f - (xx + zz); m[5] = yz - xw;
 		m[6] = xz - yw; m[7] = yz + xw; m[8] = 1.0f - (xx + yy);
@@ -110,12 +117,6 @@ struct cS3DTransform
 	cS3DVector3 Rotate(const cS3DVector3 &v) const { return rotation * v; }
 	__forceinline cS3DVector3 InverseRotate(const cS3DVector3 &v) const { return rotation.TransposedMultiply(v) * (g_one_b09b34 / scale); }
 };
-__forceinline cS3DVector3 Rotate(const cS3DQuaternion &q, const cS3DVector3 &v)
-{
-	cS3DTransform transform;
-	transform.SetRotation(q);
-	return transform.Rotate(v);
-}
 struct FlightPose
 {
 	char pad_0x0[0x24];
@@ -200,14 +201,16 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 	{
 		cS3DVector3 goal(toGoal[0], 0.0f, toGoal[2]);
 		FlightBody *state = body;
-		Normalize(goal[0], goal[1], goal[2]);
+		goal.Normalize();
 		cS3DQuaternion turn;
-		turn.SetRotation(cS3DVector3(0.0f, 1.0f, 0.0f), state->heading * 0.0017453292f * 0.5f);
+		turn.SetRotation(cS3DVector3(0.0f, 1.0f, 0.0f), ToRadians(state->heading) * 0.5f);
 		turn.Normalize();
+		cS3DTransform transform;
+		transform.SetRotation(turn);
 		cS3DVector3 forward = direction;
-		forward = Rotate(turn, forward);
+		forward = transform.rotation * forward;
 		forward[1] = 0.0f;
-		Normalize(forward[0], forward[1], forward[2]);
+		forward.Normalize();
 		float cosine = forward.Dot(goal);
 		cS3DVector3 side = forward.Cross(goal);
 		float sine = side.Length();
@@ -221,12 +224,11 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 			drift[1] = 0.0f;
 			drift = state->pose->transform.InverseRotate(drift);
 			pitch = rotor->pitch;
-			float limit = dt * 100.0f;
-			StepTowards(&pitch, drift[0] * 10.0f, limit);
+			StepTowards(&pitch, drift[0] * 10.0f, dt * 100.0f);
 			collective = -rotor->collective;
-			StepTowards(&collective, drift[2] * -10.0f, limit);
+			StepTowards(&collective, drift[2] * -10.0f, dt * 100.0f);
 			yaw = rotor->yaw;
-			StepTowards(&yaw, drift[0] * -1.0f, limit);
+			StepTowards(&yaw, drift[0] * -1.0f, dt * 100.0f);
 			rotor->pitch = pitch;
 			rotor->collective = -collective;
 			rotor->yaw = yaw;
@@ -279,8 +281,6 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 	ApplyControls(newPitch, newCollective);
 }
 #pragma code_seg()
-// needs-merge-with: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
-// needs-merge-with: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005368B0
 // needs-merge-with: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp

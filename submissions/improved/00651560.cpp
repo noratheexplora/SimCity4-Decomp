@@ -143,16 +143,17 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 	for (int i = 0, crossingCount = crossings.size(); i < crossingCount; i++)
 	{
 		std::vector<int> &tiles = crossings[i];
-		int tileCount = tiles.size();
 		std::vector<int> found;
+		int tileCount = tiles.size();
 		for (int j = 0; j < tileCount; j++)
 		{
-			int index = 0;
 			std::vector<cPoleInfo>::iterator pole = poles.begin();
 			std::vector<cPoleInfo>::iterator end = poles.end();
+			int tile = tiles[j];
+			int index = 0;
 			while (pole != end)
 			{
-				if ((placing || !pole->occupant) && tiles[j] == pole->tile)
+				if ((placing || !pole->occupant) && pole->tile == tile)
 				{
 					found.push_back(index);
 					pole = end;
@@ -164,10 +165,10 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 				index++;
 			}
 		}
-		for (int a = 0; a < found.size(); a++)
+		for (int a = 0; a < (int)found.size(); a++)
 		{
 			int first = found[a];
-			for (int b = 0; b < found.size(); b++)
+			for (int b = 0; b < (int)found.size(); b++)
 			{
 				cPoleInfo *from = &poles[first];
 				cPoleInfo *to = &poles[found[b]];
@@ -203,7 +204,7 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			{
 				connection.first = pole->split.first;
 				connection.second = pole->occupant;
-				connection.first->AddRef();
+				pole->split.first->AddRef();
 				pole->occupant->AddRef();
 				released.push_back(connection);
 			}
@@ -221,7 +222,7 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			{
 				connection.first = pole->split.second;
 				connection.second = pole->occupant;
-				connection.first->AddRef();
+				pole->split.second->AddRef();
 				pole->occupant->AddRef();
 				released.push_back(connection);
 			}
@@ -311,7 +312,11 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 	{
 		if (pole->isNew)
 			occupantManager->InsertOccupant(pole->occupant, 0);
-		if (!placing)
+		if (placing)
+		{
+			pole->occupant->InsertAllPowerLineOccupants();
+		}
+		else
 		{
 			pole->occupant->SetState(3, 0);
 			if (pole->isNew)
@@ -319,10 +324,6 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			else
 				reusedPoles.push_back(pole->occupant);
 			pole->occupant->AddRef();
-		}
-		else
-		{
-			pole->occupant->InsertAllPowerLineOccupants();
 		}
 		pole->occupant->Release();
 		pole->occupant = 0;
