@@ -1,0 +1,1 @@
+00986A50	noratheexplora	b128 ed: the 3 rows left are the same as in 00986E80. Colour key in an own scope, struct, array, inline getter, holder class, format at function level or per arm: no gain. With the key read into format.code only the key slot (orig esp+0x14) is wrong. Written from the binary only.

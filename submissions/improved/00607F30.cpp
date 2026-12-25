@@ -158,32 +158,31 @@ int cSC4NetworkConstructionCrew::CreateCrewsForSegment(int first, int last, tOcc
                 {
                     tOccupantList::iterator it;
                     it = FindOccupant(occupants, points[j].x, points[j].z);
-                    if (it != occupants->end())
+                    if (it == occupants->end())
+                        continue;
+                    cISC4NetworkOccupant *occupant = *it;
+                    if (points[j].x == x1 && points[j].z == z1)
                     {
-                        cISC4NetworkOccupant *occupant = *it;
-                        if (points[j].x == x1 && points[j].z == z1)
-                        {
-                            occupant->AddRef();
-                            MarkOccupantUnderConstruction(occupant);
-                            crew1.occupants.push_back(occupant);
-                            crew1.occupantCount++;
-                            progress = true;
-                            done1 = Step(&x1, &z1, &dx, &dz, &stepX1, &stepZ1, target);
-                        }
-                        if (points[j].x == x2 && points[j].z == z2)
-                        {
-                            occupant->AddRef();
-                            MarkOccupantUnderConstruction(occupant);
-                            crew2.occupants.push_back(occupant);
-                            crew2.occupantCount++;
-                            progress = true;
-                            done2 = Step(&x2, &z2, &dx, &dz, &stepX2, &stepZ2, target);
-                        }
-                        if (progress)
-                        {
-                            occupant->Release();
-                            occupants->erase(it);
-                        }
+                        occupant->AddRef();
+                        MarkOccupantUnderConstruction(occupant);
+                        crew1.occupants.push_back(occupant);
+                        crew1.occupantCount++;
+                        progress = true;
+                        done1 = Step(&x1, &z1, &dx, &dz, &stepX1, &stepZ1, target);
+                    }
+                    if (points[j].x == x2 && points[j].z == z2)
+                    {
+                        occupant->AddRef();
+                        MarkOccupantUnderConstruction(occupant);
+                        crew2.occupants.push_back(occupant);
+                        crew2.occupantCount++;
+                        progress = true;
+                        done2 = Step(&x2, &z2, &dx, &dz, &stepX2, &stepZ2, target);
+                    }
+                    if (progress)
+                    {
+                        occupant->Release();
+                        occupants->erase(it);
                     }
                 }
             }
@@ -226,6 +225,7 @@ int cSC4NetworkConstructionCrew::CreateCrewsForSegment(int first, int last, tOcc
     return last + 1;
 }
 #pragma code_seg()
+// needs-merge-with: src/game/cSC4NetworkConstructionCrew/SUB12081157_00605AC0_MU.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00607F30
 // needs-merge-with: src/game/cSC4NetworkConstructionCrew/SUB12081157_00605AC0_MU.cpp

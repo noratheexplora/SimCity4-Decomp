@@ -19,7 +19,7 @@ struct cIGZAllocatorService {
 	virtual void Free(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService;   // 0xB207E4
+extern cIGZAllocatorService *gOccupantListAllocService;   // 0xB207E4
 
 template <class T> class ListAlloc
 {
@@ -35,16 +35,16 @@ public:
 	const_pointer address(const_reference x) const { return &x; }
 	static cIGZAllocatorService *Service()
 	{
-		if (gListAllocService == 0)
+		if (gOccupantListAllocService == 0)
 		{
 			AllocHold hold;
 			hold.p = 0;
 			cIGZFramework *framework = RZGetFramework();
 			if (framework)
 				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService = hold.p;
+			gOccupantListAllocService = hold.p;
 		}
-		return gListAllocService;
+		return gOccupantListAllocService;
 	}
 	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
 	void deallocate(T *p, size_type) { Service()->Free(p); }
@@ -100,7 +100,8 @@ struct sNetworkCell
 struct cSC4NetworkTool
 {
 	char pad_0x000[0x364];
-	int slopeLimit;              // +0x364
+	int networkType;              // +0x364
+	int GetNetworkType() const { return networkType; }
 	sNetworkCell *GetCell(uint32_t packedCell);   // 0x633220
 };
 inline uint32_t PackCell(int x, int z) { return (z << 16) + x; }
@@ -115,24 +116,34 @@ struct sRulePiece
 };
 struct sRulePlacement { int x, z; uint8_t pieceKey; };
 
-struct cSharedArray
+// two-dimensional array with one allocation per row, vtable 0xA86364
+class cCellGrid
 {
-	uint32_t count;
-	char pad_0x08[8];
-	void **items;
-	virtual ~cSharedArray();
-};
-inline cSharedArray::~cSharedArray()   // vtable 0xA86364
-{
-	if (items)
+public:
+	~cCellGrid()
 	{
-		for (uint32_t i = 0; i < count; ++i)
-			FreeObject(items[i]);
-		FreeObject(items);
+		if (rows)
+		{
+			for (uint32_t row = 0; row < rowCount; ++row)
+				delete[] rows[row];
+			delete[] rows;
+		}
 	}
-}
-struct sNetworkSurface { char pad_0x00[0x10]; cSharedArray rows; void operator delete(void *p) { FreeObject(p); } };
-bool BuildNetworkSurface(std::vector<sCell> &cells, sNetworkSurface **surface, const sCell &origin, std::set<cRZAutoRefCount<cISC4Occupant> > &blockers, int slopeLimit);   // 0x61F7C0
+	virtual void vfn_0x00();
+
+private:
+	uint32_t rowCount;     // +0x04
+	uint32_t columnCount;
+	uint32_t field_0x0c;
+	char **rows;           // +0x10
+};
+struct tDemolishResult { tDemolishResult() : field_0x00(0), field_0x04(0) {} int field_0x00, field_0x04; };
+struct cDemolitionRegion
+{
+	char pad_0x00[0x10];
+	cCellGrid cells;   // +0x10
+};
+bool ComputeDemolition(std::vector<sCell> &cells, cDemolitionRegion **region, tDemolishResult *result, std::set<cRZAutoRefCount<cISC4Occupant> > &blockers, int networkType);   // 0x61F7C0
 
 struct cIntRule
 {
@@ -156,56 +167,55 @@ int cIntRule::Test(int x, int z, cSC4NetworkTool *tool)
 	for (std::vector<sRulePlacement>::iterator placement = placements.begin(), lastPlacement = placements.end(); placement != lastPlacement; ++placement)
 	{
 		const sRulePiece &piece = pieces.find(placement->pieceKey)->second;
-		if (!piece.isIgnored)
+		if (piece.isIgnored)
+			continue;
+		int cellZ = placement->z + z;
+		int cellX = placement->x + x;
+		sNetworkCell *cell = tool->GetCell(PackCell(cellX, cellZ));
+		if (!cell)
+			return 2;
+		if (piece.isIntersection)
 		{
-			int cellZ = placement->z + z;
-			int cellX = placement->x + x;
-			sNetworkCell *cell = tool->GetCell(PackCell(cellX, cellZ));
-			if (!cell)
-				return 2;
-			if (piece.isIntersection)
+			bool hasOccupant = cell->occupant && cell->occupant->HasNetworkFlag(0x100000);
+			if (hasOccupant || cell->isIntersection)
 			{
-				bool hasOccupant = cell->occupant && cell->occupant->HasNetworkFlag(0x100000);
-				if (hasOccupant || cell->isIntersection)
-				{
-					if (!allowOccupant)
-						return 1;
-					if (hasOccupant)
-					{
-						int occupantX, occupantZ;
-						cell->occupant->GetCell(&occupantX, &occupantZ);
-						if (occupantX != anchor.x + x || occupantZ != anchor.z + z)
-							return 1;
-					}
-				}
-				if (cell->isLocked && !cell->isIntersection)
+				if (!allowOccupant)
 					return 1;
-			}
-			uint32_t matched = 0;
-			uint32_t streetEdges = 0;
-			for (int i = 0; i < 2; ++i)
-			{
-				signed char network = piece.networks[i];
-				if (network >= 0)
+				if (hasOccupant)
 				{
-					if (network == 10)
-						streetEdges = piece.edges[i].value;
-					uint32_t networkBit = kNetworkBits[network];
-					if (!(cell->networks & networkBit))
+					int occupantX, occupantZ;
+					cell->occupant->GetCell(&occupantX, &occupantZ);
+					if (occupantX != anchor.x + x || occupantZ != anchor.z + z)
 						return 1;
-					matched |= networkBit;
-					if ((cell->edges[network] ^ piece.edges[i].value) & piece.edges[i].mask)
-						return 2;
 				}
 			}
-			if (!piece.allowOtherNetworks && (cell->networks & ~matched & 0x1fff))
+			if (cell->isLocked && !cell->isIntersection)
 				return 1;
-			if ((matched & 0x400) && !piece.isIntersection)
+		}
+		uint32_t matched = 0;
+		uint32_t streetEdges = 0;
+		for (int i = 0; i < 2; ++i)
+		{
+			signed char network = piece.networks[i];
+			if (network >= 0)
 			{
-				uint8_t required = (((streetEdges & 0x3030303) + 0x3030303) & 0x4040404) * 0xc30c30 >> 24;
-				if ((cell->crossings ^ rotationMask) & required)
+				if (network == 10)
+					streetEdges = piece.edges[i].value;
+				uint32_t networkBit = kNetworkBits[network];
+				if (!(cell->networks & networkBit))
+					return 1;
+				matched |= networkBit;
+				if ((cell->edges[network] ^ piece.edges[i].value) & piece.edges[i].mask)
 					return 2;
 			}
+		}
+		if (!piece.allowOtherNetworks && (cell->networks & ~matched & 0x1fff))
+			return 1;
+		if ((matched & 0x400) && !piece.isIntersection)
+		{
+			uint8_t required = (((streetEdges & 0x3030303) + 0x3030303) & 0x4040404) * 0xc30c30 >> 24;
+			if ((cell->crossings ^ rotationMask) & required)
+				return 2;
 		}
 	}
 	if (newCells.empty())
@@ -229,13 +239,12 @@ int cIntRule::Test(int x, int z, cSC4NetworkTool *tool)
 		}
 		cells.push_back(sCell(cellX, cellZ));
 	}
-	sNetworkSurface *surface = 0;
-	sCell origin;
+	cDemolitionRegion *region = 0;
+	tDemolishResult result;
 	std::set<cRZAutoRefCount<cISC4Occupant> > blockers;
-	bool built = BuildNetworkSurface(cells, &surface, origin, blockers, tool->slopeLimit);
-	delete surface;
-	return built ? 0 : 1;
+	bool computed = ComputeDemolition(cells, &region, &result, blockers, tool->GetNetworkType());
+	delete region;
+	return computed ? 0 : 1;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00609A00

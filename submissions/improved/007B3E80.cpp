@@ -54,7 +54,9 @@ public:
 inline int FloorDiv(int value, int divisor)
 {
 	int quotient = value / divisor;
-	if (value >= 0 || quotient * divisor == value)
+	if (value >= 0)
+		return quotient;
+	if (quotient * divisor == value)
 		return quotient;
 	return quotient - 1;
 }
@@ -91,11 +93,10 @@ void cSC4TiledScrollingCanvas::ScrollTo(int x, int y)
 			it->dirty = true;
 	}
 	firstColumn = column;
-	firstRow = row;
 	offsetX = x - column * tileWidth;
+	firstRow = row;
 	offsetY = y - row * tileHeight;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft uses volatile, frees the new tile buffer instead of the old one and computes the offsets with the sign reversed
 // improves: 007B3E80

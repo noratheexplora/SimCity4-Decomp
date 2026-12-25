@@ -1,5 +1,5 @@
-#include <string.h>
 #include <vector>
+#include <numeric>
 #define SLOT(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 struct CellRect { int left, top, right, bottom; };
@@ -95,13 +95,9 @@ void PaintOccupantAverages(ByteGrid &colors, const ByteGrid &values, int zeroVal
 			occupant->GetCellBounds(&bounds);
 			int cellCount = (bounds.right - bounds.left + 1) * (bounds.bottom - bounds.top + 1);
 			int sum = 0;
-			int x;
-			for (x = bounds.left; x <= bounds.right; ++x)
+			for (int x = bounds.left; x <= bounds.right; ++x)
 			{
-				const char *value = values[x].begin() + bounds.top;
-				const char *end = values[x].begin() + bounds.bottom + 1;
-				for (; value != end; ++value)
-					sum += *value;
+				sum = std::accumulate(values[x].begin() + bounds.top, values[x].begin() + bounds.bottom + 1, sum);
 			}
 			int average;
 			if (sum < 0)
@@ -116,13 +112,12 @@ void PaintOccupantAverages(ByteGrid &colors, const ByteGrid &values, int zeroVal
 				if (average == 0)
 					average = 1;
 			}
-			char color = zeroValue + average;
-			for (x = bounds.left; x <= bounds.right; ++x)
+			for (int x = bounds.left; x <= bounds.right; ++x)
 			{
-				char *first = colors[x].begin() + bounds.top;
-				char *last = colors[x].begin() + bounds.bottom + 1;
-				if (first != last)
-					memset(first, color, last - first);
+				char color = zeroValue + average;
+				char *end = colors[x].begin() + bounds.bottom + 1;
+				for (char *cell = colors[x].begin() + bounds.top; cell != end; ++cell)
+					*cell = color;
 			}
 		}
 	}
@@ -131,4 +126,3 @@ void PaintOccupantAverages(ByteGrid &colors, const ByteGrid &values, int zeroVal
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 007A00B0
