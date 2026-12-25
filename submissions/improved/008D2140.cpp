@@ -38,29 +38,18 @@ static void __stdcall WriteBlock16(u16 *dst, const u16 *tab, u32 idx, int pitch)
 }
 #pragma code_seg()
 
-// Anchor: keeps the file-static WriteBlock16 referenced (its real callers are near misses).
-template<int N> struct cF170DxtAnchor
-{
-	static __declspec(noinline) void Run(u16 *dst, const u16 *tab, u32 idx, int pitch)
-	{
-		WriteBlock16(dst, tab, idx, pitch);
-	}
-};
-template struct cF170DxtAnchor<0>;
-
 #pragma code_seg(".text$008D2140")
 // (5 a + 11 b) / 16 per 4-bit channel, two channels at a time
 #define MIX_HI(a, b) ((((a) & 0xf0f0) * 11 + ((b) & 0xf0f0) * 5 + 0x8080) >> 4)
 #define MIX_LO(a, b) ((((a) & 0x0f0f) * 11 + ((b) & 0x0f0f) * 5 + 0x0808) >> 4)
-void BlockProc8D2140(void *a, void *c, void *b, int srcPitch, int blocksW, int blocksH)
+void BlockProc8D2140(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch, int blocksW, int blocksH)
 {
 	if (blocksW == 0 || blocksH == 0)
 		return;
-	u8 *dst = (u8 *)a;
-	sBlk *src = (sBlk *)b;
-	int pitch = (int)c;
+	u16 *dst = dstPixels;
+	const sBlk *src = blocks;
+	int srcSkip = srcPitch - blocksW;
 	int dstSkip = (pitch - blocksW * 2) * 4;
-	int srcSkip = (srcPitch - blocksW) * 8;
 	do
 	{
 		int n = blocksW;
@@ -75,10 +64,8 @@ void BlockProc8D2140(void *a, void *c, void *b, int srcPitch, int blocksW, int b
 			{
 				u32 p = col[0];
 				u32 q = col[1];
-				u32 x1 = MIX_HI(p, q);
-				col[2] = ((MIX_LO(p, q) ^ x1) & 0x0f0f) ^ x1;
-				u32 x2 = MIX_HI(q, p);
-				col[3] = ((MIX_LO(q, p) ^ x2) & 0x0f0f) ^ x2;
+				col[2] = (MIX_HI(p, q) & 0xf0f0) + (MIX_LO(p, q) & 0x0f0f);
+				col[3] = (MIX_HI(q, p) & 0xf0f0) + (MIX_LO(q, p) & 0x0f0f);
 			}
 			else
 			{
@@ -87,12 +74,12 @@ void BlockProc8D2140(void *a, void *c, void *b, int srcPitch, int blocksW, int b
 				col[2] = (q | p) - (((p >> 1) ^ (q >> 1)) & 0x7777);
 				col[3] = 0;
 			}
-			WriteBlock16((u16 *)dst, col, src->idx, pitch);
-			dst += 8;
+			WriteBlock16(dst, col, src->idx, pitch);
+			dst += 4;
 			src++;
 		} while (--n);
-		src = (sBlk *)((u8 *)src + srcSkip);
-		dst += dstSkip;
+		src += srcSkip;
+		dst = (u16 *)((u8 *)dst + dstSkip);
 	} while (--blocksH);
 }
 #pragma code_seg()
