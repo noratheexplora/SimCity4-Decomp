@@ -48,14 +48,13 @@ bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2
 {
 	Vec2 offset = a->rotation.Inverse() * (b->position - a->position);
 	Rotation2 turn = a->rotation.Inverse() * b->rotation;
-	Vec2 axisY = turn.AxisY();
-	if (fabs(offset.x) - (fabs(axisY.x * b->halfSize.y) + (float)fabs(turn.c * b->halfSize.x) + a->halfSize.x) > 0.0f)
+	if (fabsf(offset.x) - (fabsf(turn.AxisY().x * b->halfSize.y) + (float)fabsf(turn.c * b->halfSize.x) + a->halfSize.x) > 0.0f)
 		return false;
-	if (fabs(offset.y) - (fabs(turn.s * b->halfSize.x) + (float)fabs(axisY.y * b->halfSize.y) + a->halfSize.y) > 0.0f)
+	if (fabsf(offset.y) - (fabsf(turn.s * b->halfSize.x) + (float)fabsf(turn.AxisY().y * b->halfSize.y) + a->halfSize.y) > 0.0f)
 		return false;
-	if (fabs(Dot(turn.AxisX(), offset)) - (fabs(turn.s) * a->halfSize.y + (float)fabs(turn.c) * a->halfSize.x + b->halfSize.x) > 0.0f)
+	if (fabsf(Dot(turn.AxisX(), offset)) - (fabsf(turn.s) * a->halfSize.y + (float)fabsf(turn.c) * a->halfSize.x + b->halfSize.x) > 0.0f)
 		return false;
-	if (fabs(Dot(axisY, offset)) - (fabs(axisY.x) * a->halfSize.x + (float)fabs(axisY.y) * a->halfSize.y + b->halfSize.y) > 0.0f)
+	if (fabsf(Dot(turn.AxisY(), offset)) - (fabsf(turn.AxisY().x) * a->halfSize.x + (float)fabsf(turn.AxisY().y) * a->halfSize.y + b->halfSize.y) > 0.0f)
 		return false;
 	Vec2 corner0 = FindDeepestCorner(a, a->rotation.AxisX(), b);
 	Vec2 corner1 = FindDeepestCorner(a, a->rotation.AxisY(), b);
@@ -63,7 +62,7 @@ bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2
 	Vec2 corner3 = FindDeepestCorner(b, b->rotation.AxisY(), a);
 	float nearest = 1e37f;
 	Vec2 axis;
-	if (fabs(Dot(corner0 - a->position, a->rotation.AxisY())) <= a->halfSize.y)
+	if (fabsf(Dot(corner0 - a->position, a->rotation.AxisY())) <= a->halfSize.y)
 	{
 		float depth = Dot(corner0 - a->position, a->rotation.AxisX());
 		axis = a->rotation.AxisX();
@@ -71,16 +70,16 @@ bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2
 		{
 			*point = corner0;
 			*normal = a->rotation.AxisX();
-			nearest = (float)fabs(depth);
+			nearest = (float)fabsf(depth);
 		}
 	}
-	if (fabs(Dot(corner1 - a->position, a->rotation.AxisX())) <= a->halfSize.x)
+	if (fabsf(Dot(corner1 - a->position, a->rotation.AxisX())) <= a->halfSize.x)
 	{
 		float depth = Dot(corner1 - a->position, a->rotation.AxisY());
 		axis = a->rotation.AxisY();
 		if (DotReference(axis, RelativeVelocity(a, b, corner1)) * depth <= 0.0f)
 		{
-			float distance = (float)fabs(depth);
+			float distance = (float)fabsf(depth);
 			if (distance < nearest)
 			{
 				nearest = distance;
@@ -89,13 +88,13 @@ bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2
 			}
 		}
 	}
-	if (fabs(Dot(corner2 - b->position, b->rotation.AxisY())) <= b->halfSize.y)
+	if (fabsf(Dot(corner2 - b->position, b->rotation.AxisY())) <= b->halfSize.y)
 	{
 		float depth = Dot(corner2 - b->position, b->rotation.AxisX());
 		axis = b->rotation.AxisX();
 		if (DotReference(axis, RelativeVelocity(a, b, corner2)) * depth >= 0.0f)
 		{
-			float distance = (float)fabs(depth);
+			float distance = (float)fabsf(depth);
 			if (distance < nearest)
 			{
 				nearest = distance;
@@ -104,13 +103,13 @@ bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2
 			}
 		}
 	}
-	if (fabs(Dot(corner3 - b->position, b->rotation.AxisX())) <= b->halfSize.x)
+	if (fabsf(Dot(corner3 - b->position, b->rotation.AxisX())) <= b->halfSize.x)
 	{
 		float depth = Dot(corner3 - b->position, b->rotation.AxisY());
 		axis = b->rotation.AxisY();
 		if (DotReference(axis, RelativeVelocity(a, b, corner3)) * depth >= 0.0f)
 		{
-			float distance = (float)fabs(depth);
+			float distance = (float)fabsf(depth);
 			if (distance < nearest)
 			{
 				nearest = distance;

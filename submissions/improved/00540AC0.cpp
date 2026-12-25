@@ -14,9 +14,9 @@ struct cS3DVector3
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3() : x(DAT_00b228c4), y(DAT_00b228c4), z(DAT_00b228c4) {}
-	cS3DVector3(const cS3DVector3 &other) : x(other[0]), y(other[1]), z(other[2]) {}
+	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
+	cS3DVector3 &operator=(const cS3DVector3 &other) { (*this)[0] = other[0]; (*this)[1] = other[1]; (*this)[2] = other[2]; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	cS3DVector3 operator+(const cS3DVector3 &other) const { return cS3DVector3(x + other[0], y + other[1], z + other[2]); }
 	cS3DVector3 &operator+=(const cS3DVector3 &other) { x += other[0]; y += other[1]; z += other[2]; return *this; }
@@ -31,12 +31,12 @@ struct cS3DMatrix3
 	// codegen-only: __forceinline, the original expands it; as a plain inline member cl leaves the call (tested)
 	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
 	{
-		float cosX = (float)cos(angleX);
-		float sinX = (float)sin(angleX);
-		float cosY = (float)cos(angleY);
-		float sinY = (float)sin(angleY);
-		float cosZ = (float)cos(angleZ);
-		float sinZ = (float)sin(angleZ);
+		float cosX = cosf(angleX);
+		float sinX = sinf(angleX);
+		float cosY = cosf(angleY);
+		float sinY = sinf(angleY);
+		float cosZ = cosf(angleZ);
+		float sinZ = sinf(angleZ);
 		float sinYcosX = sinY * cosX;
 		float sinYsinX = sinY * sinX;
 		m[0][0] = cosZ * cosY; m[0][1] = -(sinZ * cosY); m[0][2] = sinY;
@@ -51,7 +51,11 @@ struct cS3DMatrix3
 	}
 	cS3DVector3 Transform(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(m[1][0] * v[1] + (m[2][0] * v[2] + m[0][0] * v[0]), m[1][1] * v[1] + (m[2][1] * v[2] + m[0][1] * v[0]), m[1][2] * v[1] + (m[2][2] * v[2] + m[0][2] * v[0]));
+		cS3DVector3 result;
+		result[0] = m[0][0] * v[0] + m[1][0] * v[1] + m[2][0] * v[2];
+		result[1] = m[0][1] * v[0] + m[1][1] * v[1] + m[2][1] * v[2];
+		result[2] = m[0][2] * v[0] + m[1][2] * v[1] + m[2][2] * v[2];
+		return result;
 	}
 };
 

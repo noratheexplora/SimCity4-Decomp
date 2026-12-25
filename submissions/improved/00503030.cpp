@@ -1,6 +1,8 @@
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
+extern const float DAT_00b098f4;                      // 1.0f
 extern float DAT_00b21b00;                            // the value of an unset coordinate
+// codegen-only: the __forceinline marks here (Normalize, operators, Clamp, Lerp); the binary has them expanded, without a mark cl calls them (each tested alone)
 struct cS3DVector3
 {
 	float x, y, z;
@@ -9,16 +11,16 @@ struct cS3DVector3
 	cS3DVector3() {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	__forceinline void Normalize()
+	{
+		float inv = DAT_00b098f4 / (float)sqrt(x * x + y * y + z * z);
+		(*this)[0] *= inv;
+		(*this)[1] *= inv;
+		(*this)[2] *= inv;
+	}
 };
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-__forceinline float Length(float a, float b, float c) { return (float)sqrt(a * a + b * b + c * c); }
-__forceinline void Normalize(cS3DVector3 &v)
-{
-	float inv = 1.0f / Length(v.x, v.y, v.z);
-	v.x *= inv;
-	v.y *= inv;
-	v.z *= inv;
-}
 __forceinline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 __forceinline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 __forceinline cS3DVector3 operator*(const cS3DVector3 &a, float s) { return cS3DVector3(a.x * s, a.y * s, a.z * s); }
@@ -123,7 +125,7 @@ bool cSC4Airplane::AI_Land(float dt)
 			passed = true;
 		// the binary builds the direction in place in one of these two vectors and passes its address
 		cS3DVector3 *direction;
-		if (Length(fromStart.z, fromStart.y, fromStart.x) < 200.0f || passed)
+		if (fromStart.Length() < 200.0f || passed)
 		{
 			fromStart.x = before.x - landStart.x;
 			fromStart.y = before.y - landStart.y;
@@ -214,17 +216,15 @@ bool cSC4Airplane::AI_Land(float dt)
 					position = Lerp(position, target, blend);
 				}
 				direction = runwayEnd - approach[3];
-				float inv = 1.0f / Length(direction.x, direction.z, direction.y);
-				direction.x *= inv;
-				direction.y *= inv;
-				direction.z *= inv;
+				direction.Normalize();
 				forward = Lerp(forward, direction, blend);
-				Normalize(forward);
-				cS3DVector3 heading(forward.x, 0.0f, forward.z);
-				Normalize(heading);
-				float speed = Dot(heading, velocity);
-				velocity.x = heading[0] * speed;
-				velocity.z = heading[2] * speed;
+				forward.Normalize();
+				direction = cS3DVector3(forward.x, 0.0f, forward.z);
+				direction.Normalize();
+				float speed = Dot(direction, velocity);
+				cS3DVector3 alongRunway = direction * speed;
+				velocity.x = alongRunway.x;
+				velocity.z = alongRunway.z;
 			}
 			if (Dot(runwayEnd - position, velocity) < 0.0f && Dot(approach[3] - position, velocity) < 0.0f)
 				landState = kLandStart;
@@ -237,23 +237,22 @@ bool cSC4Airplane::AI_Land(float dt)
 	{
 		if (state > 1)
 			SetAirplaneState(1);
-		if (Length(velocity.x, velocity.y, velocity.z) > 10.0f)
+		if (velocity.Length() > 10.0f)
 		{
 			AI_Stop(dt);
 			return false;
 		}
 		{
 			cS3DVector3 toParking = parkingPosition - position;
-			if (Length(toParking.x, toParking.z, toParking.y) < 5.0f)
+			if (toParking.Length() < 5.0f)
 			{
 				if (AI_Stop(dt))
 					return true;
 				break;
 			}
 		}
-		cS3DVector3 runway = runwayEnd - approach[3];
-		float inv = 1.0f / Length(runway.x, runway.z, runway.y);
-		direction = runway * inv;
+		direction = runwayEnd - approach[3];
+		direction.Normalize();
 		float along = Dot(parkingPosition - position, direction);
 		if (fabsf(along) > 10.0f)
 		{
@@ -268,7 +267,6 @@ bool cSC4Airplane::AI_Land(float dt)
 	return false;
 }
 #pragma code_seg()
-// needs-merge-with: src/game/cSC4Airplane/GM96_004FD750_M.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00503030
 // needs-merge-with: src/game/cSC4Airplane/GM96_004FD750_M.cpp
