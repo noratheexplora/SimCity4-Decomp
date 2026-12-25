@@ -1,0 +1,1 @@
+007479B0	noratheexplora	b129 dc: With the inline fld/fistp helper of the integrated ColorHsvRgb.cpp (FistB) it is a MATCH; that helper is __asm and the address is not on asmok.txt, so the exact file is held for the maintainer. The recorded draft needs nothing else. Written from the binary only.
