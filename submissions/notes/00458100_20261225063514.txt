@@ -1,0 +1,1 @@
+00458100	noratheexplora	b128 dx: 0.089 stays. Twelve more exit structures on the clean rewrite (three separate returns, one positive condition with nested or flat Lookup, else-if chain, explicit return at the end, flags in a local): the last string destructor is always expanded. Written from the binary only.

@@ -1,0 +1,1 @@
+006B5F20	noratheexplora	b128 dx: 26 lines left on the batch 126 rewrite, unchanged: for (;;) with break or return, nested or early-return IsExpired(), x and z outside the loop, MoveTo with an inline Contains()/IsOutside() member or turned compares. The jmp before the loop of case 18 is only longer alignment padding. Written from the binary only.
