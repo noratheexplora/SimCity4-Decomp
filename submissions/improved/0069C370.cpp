@@ -214,25 +214,21 @@ void CalculateMaxCapacity()
 					{
 						const sSize3 *size = exemplar->GetProperties()->GetResourceProperty(0x27812810)->GetModel()->GetSize();
 						const cLotConfiguration *position = lot->GetConfiguration();
-						float left, top, right, bottom, halfX, halfZ;
+						float left, top, right, bottom;
 						switch (position->orientation)
 						{
 							case 1:
 							case 3:
-								halfX = size->z * 0.5f;
-								left = position->x - halfX;
-								halfZ = size->x * 0.5f;
-								right = position->x + halfX;
-								top = position->z - halfZ;
-								bottom = position->z + halfZ;
+								left = position->x - size->z * 0.5f;
+								right = position->x + size->z * 0.5f;
+								top = position->z - size->x * 0.5f;
+								bottom = position->z + size->x * 0.5f;
 								break;
 							default:
-								halfX = size->x * 0.5f;
-								left = position->x - halfX;
-								halfZ = size->z * 0.5f;
-								right = position->x + halfX;
-								top = position->z - halfZ;
-								bottom = position->z + halfZ;
+								left = position->x - size->x * 0.5f;
+								right = position->x + size->x * 0.5f;
+								top = position->z - size->z * 0.5f;
+								bottom = position->z + size->z * 0.5f;
 								break;
 						}
 						left += 0.001f;
