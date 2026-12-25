@@ -64,15 +64,15 @@ struct cS3DMatrix3
 	__forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &o) const
 	{
 		return cS3DMatrix3(
-			cS3DVector3(rows[0].x * o.rows[0].x + rows[0].y * o.rows[1].x + rows[0].z * o.rows[2].x,
-			            rows[0].x * o.rows[0].y + rows[0].y * o.rows[1].y + rows[0].z * o.rows[2].y,
-			            rows[0].x * o.rows[0].z + rows[0].y * o.rows[1].z + rows[0].z * o.rows[2].z),
-			cS3DVector3(rows[1].x * o.rows[0].x + rows[1].y * o.rows[1].x + rows[1].z * o.rows[2].x,
-			            rows[1].x * o.rows[0].y + rows[1].y * o.rows[1].y + rows[1].z * o.rows[2].y,
-			            rows[1].x * o.rows[0].z + rows[1].y * o.rows[1].z + rows[1].z * o.rows[2].z),
-			cS3DVector3(rows[2].x * o.rows[0].x + rows[2].y * o.rows[1].x + rows[2].z * o.rows[2].x,
-			            rows[2].x * o.rows[0].y + rows[2].y * o.rows[1].y + rows[2].z * o.rows[2].y,
-			            rows[2].x * o.rows[0].z + rows[2].y * o.rows[1].z + rows[2].z * o.rows[2].z));
+			cS3DVector3(rows[0].y * o.rows[1].x + (rows[0].z * o.rows[2].x + rows[0].x * o.rows[0].x),
+			            rows[0].y * o.rows[1].y + (rows[0].z * o.rows[2].y + rows[0].x * o.rows[0].y),
+			            rows[0].y * o.rows[1].z + (rows[0].z * o.rows[2].z + rows[0].x * o.rows[0].z)),
+			cS3DVector3(rows[1].y * o.rows[1].x + (rows[1].z * o.rows[2].x + rows[1].x * o.rows[0].x),
+			            rows[1].y * o.rows[1].y + (rows[1].z * o.rows[2].y + rows[1].x * o.rows[0].y),
+			            rows[1].y * o.rows[1].z + (rows[1].z * o.rows[2].z + rows[1].x * o.rows[0].z)),
+			cS3DVector3(rows[2].y * o.rows[1].x + (rows[2].z * o.rows[2].x + rows[2].x * o.rows[0].x),
+			            rows[2].y * o.rows[1].y + (rows[2].z * o.rows[2].y + rows[2].x * o.rows[0].y),
+			            rows[2].y * o.rows[1].z + (rows[2].z * o.rows[2].z + rows[2].x * o.rows[0].z)));
 	}
 };
 // codegen-only: __forceinline, tested alone as a plain function: 0.791 instead of 0.525
@@ -212,9 +212,9 @@ bool cSC4LightingManager::CalcShadowProjection(unsigned int count, const cS3DVec
 	if (determinant < 0.01)
 		return false;
 	float factor = 1.0f / determinant;
-	sums.rows[0] = cS3DVector3(column0.x * factor, column1.x * factor, column2.x * factor);
-	sums.rows[1] = cS3DVector3(column0.y * factor, column1.y * factor, column2.y * factor);
-	sums.rows[2] = cS3DVector3(column0.z * factor, column1.z * factor, column2.z * factor);
+	sums.rows[0] = cS3DVector3(column0[0] * factor, column1.x * factor, column2.x * factor);
+	sums.rows[1] = cS3DVector3(column0[1] * factor, column1.y * factor, column2.y * factor);
+	sums.rows[2] = cS3DVector3(column0[2] * factor, column1.z * factor, column2.z * factor);
 	cS3DVector3 u = sums * sumU;
 	cS3DVector3 v = sums * sumV;
 
@@ -229,5 +229,4 @@ bool cSC4LightingManager::CalcShadowProjection(unsigned int count, const cS3DVec
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: recorded draft is raw decompiler output with a wrong signature (int *__fastcall with 7 parameters); the original is bool cSC4LightingManager::CalcShadowProjection(count, points, texCoords, transform, matrix), __thiscall with ret 0x14
 // improves: 007D8C80

@@ -17,7 +17,7 @@ struct cS3DVector3
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
+	static float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
 	float Length() const { return Length(x, y, z); }
 	void Normalize() { float factor = DAT_00b0a078 / Length(); x = factor * x; y = factor * y; z = factor * z; }
 };
@@ -156,8 +156,8 @@ bool cSC4Tank::Tick(float time, int unused)
 		cS3DVector3 side(-direction.z, 0.0f, direction.x);
 		cS3DVector3 up;
 		up = Cross(side, direction);
-		cS3DVector3 turretDirection(direction);
 		cS3DMatrix3 turretRotation;
+		cS3DVector3 turretDirection(direction);
 		turretRotation.SetIdentity();
 		turretRotation.Rotate(up, turretAngle);
 		turretRotation.Rotate(side, gunElevation * 0.5f);
@@ -178,7 +178,5 @@ bool cSC4Tank::Tick(float time, int unused)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0054B7C0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0054B7C0

@@ -11,7 +11,7 @@ struct cS3DVector3
 	cS3DVector3() {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
 	// a loop over the components, as in 004FD420
 	cS3DVector3 &operator*=(float f) { for (int i = 0; i < 3; ++i) (*this)[i] *= f; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
@@ -167,7 +167,7 @@ cS3DVector3 cSC4Airplane::ComputeForce(const cS3DVector3 &velocity, const cS3DVe
 	up = turn.rotation * up;
 	turn.SetAxisAngle(forward, rollAngle);
 	up = turn.rotation * up;
-	cS3DVector3 front = forward.Normalized();
+	const cS3DVector3 &front = forward.Normalized();
 	cS3DVector3 side = Cross(up, front).Normalized();
 	up = Cross(front, side);
 	cS3DMatrix3 orientation;
@@ -187,13 +187,13 @@ cS3DVector3 cSC4Airplane::ComputeForce(const cS3DVector3 &velocity, const cS3DVe
 		liftFactor = (liftAtStall - liftAtZero) / stallAngle * attack + liftAtZero;
 	else
 		liftFactor = (liftAtRightAngle - liftAtStall) * (attack - stallAngle) / (1.5707964f - stallAngle) + liftAtStall;
-	cS3DVector3 lift = Cross(wing, direction) * (liftFactor * pressure);
 	float thrust = maxThrust * controls.throttle;
+	cS3DVector3 lift = Cross(wing, direction) * (liftFactor * pressure);
 	if (state <= 1 && controls.throttle < 0.0f && Dot(heading, velocity) < 0.0f)
 		thrust = 0.0f;
 	cS3DVector3 push = heading * thrust;
-	float drag = (attack * attack + 0.1f) * pressure * dragFactor;
 	float extraDrag = 0.0f;
+	float drag = (attack * attack + 0.1f) * pressure * dragFactor;
 	if (state <= 1 && lift.y < -weight)
 		extraDrag = (1.0f - lift.y * (-1.0f / weight)) * mass * currentSpeed * 0.1f;
 	return lift + cS3DVector3(0.0f, weight, 0.0f) + push + direction * -(drag + extraDrag);
