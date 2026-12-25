@@ -1,0 +1,1 @@
+0062A5C0	noratheexplora	b129 ff: no gain, 0.090 stays (324 lines strict). +0x364 read through a getter as in the matched 00609A00: 321 lines; auto2 150 s: 319. Last loop and slot order unchanged. Written from the binary only.
