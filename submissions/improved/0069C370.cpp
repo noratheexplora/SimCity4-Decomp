@@ -221,16 +221,16 @@ void CalculateMaxCapacity()
 							case 3:
 								halfX = size->z * 0.5f;
 								left = position->x - halfX;
-								right = position->x + halfX;
 								halfZ = size->x * 0.5f;
+								right = position->x + halfX;
 								top = position->z - halfZ;
 								bottom = position->z + halfZ;
 								break;
 							default:
 								halfX = size->x * 0.5f;
 								left = position->x - halfX;
-								right = position->x + halfX;
 								halfZ = size->z * 0.5f;
+								right = position->x + halfX;
 								top = position->z - halfZ;
 								bottom = position->z + halfZ;
 								break;
@@ -268,7 +268,5 @@ void CalculateMaxCapacity()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0069C370
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0069C370

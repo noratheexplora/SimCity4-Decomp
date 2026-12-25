@@ -130,16 +130,14 @@ void cSC4DepartmentBudget::DistributeFunding()
 				fullTotal += entry.fullAmount;
 			}
 		}
-		float level = funding;
-		int count = entries.size();
 		float total = (float)fullTotal;
-		int remaining = (int)floor(total * level + 0.5f) - (int)amountTotal;
+		int remaining = (int)floor(total * funding + 0.5f) - (int)amountTotal;
 		int openTotal = fullTotal;
-		int openCount = count;
+		int openCount = entries.size();
 		float ratio = (float)remaining / total;
 		while (remaining != 0 && openCount != 0)
 		{
-			for (int i = 0; i < count; ++i)
+			for (int i = 0; i < entries.size(); ++i)
 			{
 				FundedItem &entry = entries[i];
 				if (!entry.atLimit)
@@ -189,7 +187,7 @@ void cSC4DepartmentBudget::DistributeFunding()
 			if (lineItem->IsLocalFundingItem())
 				lineItem->SetCurrentExpenses(0);
 		}
-		for (int i = 0; i < count; ++i)
+		for (int i = 0; i < entries.size(); ++i)
 		{
 			budget->ChangeBudgetItemLocalFunding(entries[i].object, entries[i].item.index, (float)entries[i].amount / entries[i].fullAmount);
 			cSC4LineItem *lineItem = lineItems[entries[i].item.lineItemId];
