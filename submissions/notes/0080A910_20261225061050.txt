@@ -1,0 +1,1 @@
+0080A910	noratheexplora	No gain: 17 more forms of the alpha read (copy-constructed pixel class, full ARGB4444 helper, inline add by value and by reference, division, wider masks) and flags o2/si2/g6 all keep the 16-bit load. Flags o1: 0.708. Written from the batch 128 dv pass, from the binary only.

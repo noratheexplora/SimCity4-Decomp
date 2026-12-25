@@ -1,0 +1,1 @@
+0069E010	noratheexplora	No gain: this in ebx (original ebp). 16 more forms (iterator and end declarations, manager loaded after begin, cached end in the first loop, guard returns, zeroing constructor of the property value) and opeq: 38 lines stays. Written from the batch 128 dv pass, from the binary only.
