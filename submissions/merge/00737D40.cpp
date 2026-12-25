@@ -62,7 +62,7 @@ public:
 	virtual void vfn_0x0c() = 0;
 	virtual void vfn_0x10() = 0;
 	virtual bool GetTexture(uint32_t id, cOverlayTexture **texture) = 0;             // +0x14
-	virtual void vfn_0x18() = 0;
+	virtual bool GetMaskTexture(uint32_t id, cOverlayTexture **texture) = 0;         // +0x18
 	virtual void vfn_0x1c() = 0;
 	virtual void GetTextureInfo(cOverlayTexture *texture, tTextureInfo &info) = 0;   // +0x20
 };
@@ -180,6 +180,7 @@ inline bool IsOne(const float &value)
 }
 struct tDecal                                        // 0x30 bytes
 {
+	tDecal() : heightScale(1.0f), uScale(1.0f), vScale(1.0f), offset(0.0f), field_0x24(0.0f) {}
 	int HasScale() const { return !(IsOne(uScale) && IsOne(vScale)); }
 
 	int next;
@@ -246,7 +247,9 @@ public:
 	char pad_0x04[0x15 - 4];
 	bool field_0x15;
 	uint8_t layer;                                   // +0x16
-	char pad_0x17[0x68 - 0x17];
+	char pad_0x17;
+	int field_0x18;                                  // +0x18
+	char pad_0x1c[0x68 - 0x1c];
 	float cellsPerMetre;                             // +0x68
 	char pad_0x6c[0x78 - 0x6c];
 	cRZRect bounds;                                  // +0x78
@@ -288,7 +291,7 @@ void cSTEOverlayManager::AddOverlay(int index)
 }
 #pragma code_seg()
 // 0x0073A1B0, not matched yet (its best draft): visible here, as is the body of tSlotPool::Add, because the caller
-// 0x0073B170 stores the decal in the order that shows that neither function keeps its address.
+// 0x0073AF80 stores the decal in the order that shows that neither function keeps its address.
 // Builds the texture transform of a decal from its position, size, aspect ratio and rotation, gives it to the overlay
 // of the decal (or to the eight overlays of a ring decal) and updates the cells the overlay covers.
 inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
@@ -312,8 +315,7 @@ inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 		float angle = decal.rotation * 6.2831855f;
 		float cosine = (float)cos(angle);
 		float sine = (float)sin(angle);
-		float x = decal.position.x;
-		float y = decal.position.y;
+		tVec2 center = decal.position;
 		cS3DMatrix4 rotation;
 		rotation.SetIdentity();
 		rotation.rows[0].x = cosine;
@@ -321,8 +323,8 @@ inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 		rotation.rows[2].x = -sine;
 		rotation.rows[2].z = cosine;
 		// keeps the centre of the decal in place
-		rotation.rows[3].x = y * sine + x * (1.0 - cosine);
-		rotation.rows[3].z = y * (1.0 - cosine) - x * sine;
+		rotation.rows[3].x = center.y * sine + center.x * (1.0 - cosine);
+		rotation.rows[3].z = center.y * (1.0 - cosine) - center.x * sine;
 		transform = rotation * transform;
 		if (!decal.HasScale())
 		{
@@ -362,6 +364,39 @@ inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 			overlay.cells.Intersect(bounds, cells);
 	}
 }
+#pragma code_seg(".text$0073AF80")
+int cSTEOverlayManager::AddDecal(cIOverlayResource *resource, cOverlayTexture *texture, const tVec2 &position, float size, float rotation)
+{
+	if (!texture && !resource)
+		return -1;
+	tDecal decal;
+	decal.position = position;
+	decal.size = size;
+	decal.rotation = rotation;
+	if (texture)
+	{
+		tTextureInfo info;
+		textures->GetTextureInfo(texture, info);
+		decal.aspectRatio = (float)info.size.height / (float)info.size.width;
+	}
+	else
+	{
+		tSize extent;
+		resource->GetSize(extent);
+		decal.aspectRatio = (float)extent.height / (float)extent.width;
+	}
+	tOverlay overlay;
+	overlay.texture = texture;
+	overlay.resource = resource;
+	overlay.SetFlag(0x10, true);
+	overlay.SetFlag(0x80, true);
+	decal.overlay = overlays.Add(overlay);
+	UpdateDecal(decal, false);
+	AddOverlay(decal.overlay);
+	return decals.Add(decal) | 0x80000000;
+}
+#pragma code_seg()
+
 #pragma code_seg(".text$0073B170")
 int cSTEOverlayManager::AddRingDecal(uint32_t textureId, const tVec2 &position, float size, float rotation)
 {
@@ -373,11 +408,6 @@ int cSTEOverlayManager::AddRingDecal(uint32_t textureId, const tVec2 &position, 
 	decal.position = position;
 	decal.size = size;
 	decal.rotation = rotation;
-	decal.heightScale = 1.0f;
-	decal.uScale = 1.0f;
-	decal.vScale = 1.0f;
-	decal.offset = 0.0f;
-	decal.field_0x24 = 0.0f;
 	tTextureInfo info;
 	textures->GetTextureInfo(texture, info);
 	decal.aspectRatio = (float)info.size.height / (float)info.size.width;
@@ -398,4 +428,4 @@ int cSTEOverlayManager::AddRingDecal(uint32_t textureId, const tVec2 &position, 
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSTEOverlayManager/GM83_00738A10_M.cpp
-// merge-vas: 00737D40 0073B170
+// merge-vas: 00737D40 0073AF80 0073B170
