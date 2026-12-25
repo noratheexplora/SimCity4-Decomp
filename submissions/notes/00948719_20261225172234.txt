@@ -1,0 +1,1 @@
+00948719	noratheexplora	Eighteen more forms, no change (15 rows): random number as long, uint32 with casts, struct, union with bytes or bitfields, class with Byte(n), shared mask constant, divisors as locals, startX/startY reused, y first (28), shift in place (28). The random number always stays in ebx. Written from the binary only.

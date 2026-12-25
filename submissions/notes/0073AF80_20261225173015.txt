@@ -1,0 +1,1 @@
+0073AF80	noratheexplora	Copy assignment of the smart pointer in the four forms of matched files (self test, member or old pointer first, delegating): no change. Written from the binary only.
