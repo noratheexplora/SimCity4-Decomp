@@ -1,4 +1,5 @@
 // cSC4RigidBodySimulator2D: box against box collision test (separating axes, then the nearest contact).
+// The two callees are above the caller because the original compiler saw their bodies.
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Vec2
@@ -9,6 +10,10 @@ struct Vec2
 	Vec2(const Vec2 &o) : x(o.x), y(o.y) {}
 	Vec2 &operator=(const Vec2 &o) { x = o.x; y = o.y; return *this; }
 	Vec2 operator-(const Vec2 &o) const { return Vec2(x - o.x, y - o.y); }
+	Vec2 operator-() const { return Vec2(-x, -y); }
+	Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
+	Vec2 operator*(float f) const { return Vec2(x * f, y * f); }
+	Vec2 Perp() const { return Vec2(-y, x); }
 };
 inline float Dot(Vec2 a, Vec2 b) { return a.x * b.x + a.y * b.y; }
 inline float DotReference(const Vec2 &a, const Vec2 &b) { return a.x * b.x + a.y * b.y; }
@@ -41,8 +46,37 @@ struct Body2
 	Rotation2 rotation;     // +0x6c
 };
 inline Vec2 operator*(const Rotation2 &r, const Vec2 &v) { return Vec2(r.c * v.x - r.s * v.y, r.s * v.x + r.c * v.y); }
-Vec2 FindDeepestCorner(const Body2 *body, const Vec2 &axis, const Body2 *other);   // 0x005BA080
-Vec2 RelativeVelocity(const Body2 *a, const Body2 *b, const Vec2 &point);          // 0x005BA180
+// The corner of other that lies deepest in body along axis.
+#pragma code_seg(".text$005BA080")
+Vec2 FindDeepestCorner(const Body2 *body, const Vec2 &axis, const Body2 *other)
+{
+	float distance = DotReference(other->position - body->position, axis);
+	float width = other->halfSize.x;
+	Vec2 across = other->rotation.AxisX() * width;
+	float height = other->halfSize.y;
+	Vec2 along = other->rotation.AxisY() * height;
+	if (DotReference(across, axis) * distance > 0.0f)
+		across = -across;
+	if (DotReference(along, axis) * distance > 0.0f)
+		along = -along;
+	Vec2 corner = across + other->position + along;
+	return corner;
+}
+#pragma code_seg()
+
+// The velocity of b against a at a point both bodies touch.
+#pragma code_seg(".text$005BA180")
+Vec2 RelativeVelocity(const Body2 *a, const Body2 *b, const Vec2 &point)
+{
+	Vec2 armA = point - a->position;
+	Vec2 armB = point - b->position;
+	Vec2 velocityA = a->velocity + armA.Perp() * a->spin;
+	Vec2 velocityB = b->velocity + armB.Perp() * b->spin;
+	Vec2 velocity = velocityB - velocityA;
+	return velocity;
+}
+#pragma code_seg()
+
 #pragma code_seg(".text$005BA2F0")
 bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2 *point)
 {
@@ -123,3 +157,6 @@ bool __cdecl TestForCollision(const Body2 *a, const Body2 *b, Vec2 *normal, Vec2
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005BA2F0
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 005BA2F0
+// needs-merge-with: src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp
