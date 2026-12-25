@@ -1,0 +1,1 @@
+009A7E52	noratheexplora	2026-12-25: still 10 (switch value in ecx, original edx). Tried: case 1 break / missing / default, wrap instead of early return, item read through p every time, item before the gutters, getters, Deflate helper by values and by pointer (35, 79), HasFlag (40), fill block as one inline member (253). Written from the binary only.

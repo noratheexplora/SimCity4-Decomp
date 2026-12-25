@@ -1,0 +1,1 @@
+00947220	noratheexplora	2026-12-25: still 10. Tried: IsFree(column, row) for the four repeated tests (86), mask as a local, bytes through inline functions, % 256u, r shared with lastRow / lastColumn / count / pick / size, one-element array. Written from the binary only.
