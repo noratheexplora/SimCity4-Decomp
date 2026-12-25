@@ -17,6 +17,7 @@ struct cS3DVector3
 	cS3DVector3() {}
 	cS3DVector3(float x, float y, float z) : x(x), y(y), z(z) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other[0]), y(other[1]), z(other[2]) {}
+	void Set(float a, float b, float c) { x = a; y = b; z = c; }
 
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
 	cS3DVector3 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
@@ -225,9 +226,7 @@ bool cSC4Automaton::DoRandomWalkTick(float elapsed)
 			angle = angle - params->turnMinimum * 6.2831855f;
 		else
 			angle = angle + params->turnMinimum * 6.2831855f;
-		walk->direction[0] = (float)cos(angle);
-		walk->direction[1] = 0.0f;
-		walk->direction[2] = (float)sin(angle);
+		walk->direction.Set((float)cos(angle), 0.0f, (float)sin(angle));
 	}
 
 	cS3DVector3 direction = walk->direction;
@@ -248,5 +247,7 @@ bool cSC4Automaton::DoRandomWalkTick(float elapsed)
 	return true;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0050CF90
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0050CF90

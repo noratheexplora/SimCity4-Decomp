@@ -1,0 +1,1 @@
+0050CF90	noratheexplora	b129 fc: 0.009 -> 0.006: walk->direction.Set(cos, 0, sin) puts the y store before fcos. Left: the copy of walk->direction loads z before it stores x. No effect: 7 copy constructor forms, operator=, getters by value or reference, declaration order, auto2, ptrget. Written from the binary only.
