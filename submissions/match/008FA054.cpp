@@ -201,10 +201,11 @@ bool cB::AddCookie(const sEntry94 *cookie, const cRZString *url)
 		std::string host;
 		RZCopyToStd(urlHost, &host);
 		// a cookie domain needs at least 3 characters, an inner dot and no trailing dot
-		if (cookie->s3.size() < 3
-			|| (cookie->s3.size() != 0 && cookie->s3[cookie->s3.size() - 1] == '.')
-			|| cookie->s3.find('.', 0) >= cookie->s3.size()
-			|| (cookie->s3[0] == '.' && cookie->s3.find('.', 1) >= cookie->s3.size()))
+		if (cookie->s3.size() < 3)
+			return false;
+		if ((cookie->s3.size() != 0 && cookie->s3[cookie->s3.size() - 1] == '.') || cookie->s3.find('.', 0) >= cookie->s3.size())
+			return false;
+		if (cookie->s3[0] == '.' && cookie->s3.find('.', 1) >= cookie->s3.size())
 			return false;
 		if (cookie->s3.size() == 0)
 			return false;
@@ -234,4 +235,3 @@ bool cB::AddCookie(const sEntry94 *cookie, const cRZString *url)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 008FA054
