@@ -6,9 +6,10 @@
 typedef unsigned int uint32_t;
 struct tCellPoint
 {
-	int x, z;
 	tCellPoint() {}
-	tCellPoint(const tCellPoint &src) : x(src.x), z(src.z) {}
+	tCellPoint(const tCellPoint &src) { x = src.x; z = src.z; }
+	tCellPoint &operator=(const tCellPoint &src) { x = src.x; z = src.z; return *this; }
+	int x, z;
 	tCellPoint(int cellX, int cellZ) : x(cellX), z(cellZ) {}
 	tCellPoint operator+(const tCellPoint &other) const { return tCellPoint(x + other.x, z + other.z); }
 	tCellPoint operator-(const tCellPoint &other) const { return tCellPoint(x - other.x, z - other.z); }
