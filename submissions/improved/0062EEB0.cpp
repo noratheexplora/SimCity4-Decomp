@@ -178,8 +178,7 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 	{
 		if (!exemplar->AsPropertyHolder()->HasProperty(0xabe1b5a3))
 		{
-			float lowest = *MinElement(cell->cornerHeights, cell->cornerHeights + 4);
-			occupant->vfn_0x110(lowest - rules->baseHeight);
+			occupant->vfn_0x110(*MinElement(cell->cornerHeights, cell->cornerHeights + 4) - rules->baseHeight);
 		}
 		exemplar->Release();
 	}
@@ -231,7 +230,11 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 					middle[i].z = low[i].z;
 				}
 				for (int i = 0; i < 4; ++i)
-					middle[i].y = std::min(high[i].y, (float)(ground - 0.01));
+					{
+						float limit = ground;
+						limit -= 0.01;
+						middle[i].y = std::min(high[i].y, limit);
+					}
 				if ((high[0].y + high[1].y + high[2].y + high[3].y) * 0.25f > ground)
 					AddSupportColumnToOccupant(occupant, high, middle, false);
 				AddSupportColumnToOccupant(occupant, middle, low, false);

@@ -33,7 +33,7 @@ class cISC4NetworkOccupant : public cIGZUnknown
 {
 public:
 	SLOTS16(vfn_a) SLOTS16(vfn_b) SLOTS16(vfn_c) SLOTS4(vfn_d) SLOTS4(vfn_e)
-	virtual void GetCell(int &x, int &z);   // +0xec
+	virtual void GetCell(uint32_t &x, uint32_t &z);   // +0xec
 };
 class cSC4NetworkOccupantWithPreBuiltModel : public cIGZUnknown
 {
@@ -41,12 +41,20 @@ public:
 	cISC4NetworkOccupant *GetOtherEnd();   // 0x00647570, returns the member at +0x1d0
 };
 
-// two bits a side (name inferred). A class of its own: the original reads the byte again in Set() after Get() in both phases.
-struct tSideBits
+struct tOneWayDirections
 {
 	uint8_t bits;
-	int Get(int side) const { return (bits >> (side * 2)) & 3; }
-	void Set(int side, uint8_t value) { bits = (bits & ~(3 << (side * 2))) + (value << (side * 2)); }
+	tOneWayDirections(uint8_t directions) : bits(directions) {}
+	tOneWayDirections() : bits(0) {}
+	uint8_t Get(int side) const { return (bits >> (side * 2)) & 3; }
+	void Set(int side, uint8_t value) { int shift = side * 2; bits = (bits & ~(3 << shift)) + (value << shift); }
+};
+struct tEdgeFlags
+{
+	uint32_t flags;
+	tEdgeFlags() : flags(0) {}
+	int CountSides() const { return ((((flags & 0x7070707) + 0x7070707) & 0x8080808) * 0x1010101) >> 27; }
+	uint8_t GetEdge(int side) const { return (uint8_t)(flags >> (side * 8)); }
 };
 struct tCellInfo
 {
@@ -55,9 +63,9 @@ struct tCellInfo
 	cISC4Occupant *occupant;    // +0x0c
 	bool visited;               // +0x10
 	char pad_0x11[7];
-	uint32_t edgeFlags[13];     // +0x18
+	tEdgeFlags edgeFlags[13];     // +0x18
 	int field_0x4c;
-	tSideBits oneWaySides;      // +0x50
+	tOneWayDirections oneWaySides;      // +0x50
 	char pad_0x51;
 	bool field_0x52;
 	char pad_0x53[4];
@@ -117,29 +125,29 @@ void cSC4NetworkTool::ResolveOneWayConflicts(int networkType)
 				cell->changed = true;
 				mChangedCells.insert((it->z << 16) + it->x);
 			}
-			int sideCount = ((((cell->edgeFlags[networkType] & 0x7070707) + 0x7070707) & 0x8080808) * 0x1010101) >> 27;
+			int sideCount = cell->edgeFlags[networkType].CountSides();
 			if (sideCount >= 1 && sideCount <= 2)
 			{
 				// a long piece (bridge, tunnel) continues at its other end
 				int jumpSide = -1;
-				int jumpX, jumpZ;
+				cPoint jump;
 				if (cell->occupant && cell->occupant->HasNetworkFlag(0x80000))
 				{
 					cSC4NetworkOccupantWithPreBuiltModel *piece = 0;
 					if (cell->occupant->QueryInterface(0x8a4bd52b, (void **)&piece))
 					{
 						// the original copies both results to a second pair of slots
-						int x, z;
+						uint32_t x, z;
 						piece->GetOtherEnd()->GetCell(x, z);
-						jumpX = x;
-						jumpZ = z;
-						if (jumpX < it->x)
+						jump.x = x;
+						jump.z = z;
+						if (jump.x < it->x)
 							jumpSide = 0;
-						else if (jumpZ < it->z)
+						else if (jump.z < it->z)
 							jumpSide = 1;
-						else if (jumpX > it->x)
+						else if (jump.x > it->x)
 							jumpSide = 2;
-						else if (jumpZ > it->z)
+						else if (jump.z > it->z)
 							jumpSide = 3;
 					}
 					if (piece)
@@ -157,8 +165,8 @@ void cSC4NetworkTool::ResolveOneWayConflicts(int networkType)
 						int z = kSideZ_00AA8B84[side] + it->z;
 						if (side == jumpSide)
 						{
-							x = jumpX;
-							z = jumpZ;
+							x = jump.x;
+							z = jump.z;
 						}
 						if ((uint32_t)x < mCityWidth && (uint32_t)z < mCityHeight)
 						{
@@ -189,7 +197,7 @@ void cSC4NetworkTool::ResolveOneWayConflicts(int networkType)
 						if (target)
 						{
 							tCellSide reached(target->position, (to - 2) & 3);
-							target->oneWaySides.Set(reached.side, direction);
+							target->oneWaySides.Set((to - 2) & 3, direction);
 							next.push_back(reached);
 						}
 					}
@@ -211,7 +219,7 @@ void cSC4NetworkTool::ResolveOneWayConflicts(int networkType)
 			int directions[4] = { 0 };
 			for (int i = 0; i < 4; ++i)
 			{
-				int side = ((cell->edgeFlags[networkType] >> (i * 8)) + i) & 3;
+				int side = ((cell->edgeFlags[networkType].flags >> (i * 8)) + i) & 3;
 				int direction = cell->oneWaySides.Get(i);
 				if (direction)
 				{
