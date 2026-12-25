@@ -1,0 +1,1 @@
+005D6FF0	noratheexplora	b129 fw: skipped without a compile: the function is recognisably a published ray and triangle intersection routine, so it stays out of the binary-only lane. The one difference is as before the operand order of one product (e1[2] * t[0]), rel 0.004. Written from the binary only.
