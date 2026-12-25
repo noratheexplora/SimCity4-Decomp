@@ -5,6 +5,7 @@
 #include <string.h>
 #include <string>
 #include "cIGZString.h"
+#include "cRZAutoRefCount.h"
 
 class cRZString : public cIGZString, public std::string
 {
@@ -137,6 +138,20 @@ public:
 private:
 	uint32_t data[5];
 };
+// (the game's vector takes the resize value by reference)
+template <class T> class cGameVector : public std::vector<T>
+{
+public:
+	void resize(size_type n, const T &fill)
+	{
+		if (n < size())
+			erase(begin() + n, end());
+		else
+			insert(end(), n - size(), fill);
+	}
+	void resize(size_type n) { resize(n, T()); }
+};
+
 class cIGZCommandArgument
 {
 public:
@@ -172,8 +187,8 @@ public:
 	virtual void vfn_0x28();
 	virtual bool HasArgument(int index, const char *text, int flags);   // +0x2c, index -2: at any position
 	virtual void vfn_0x30();
-	virtual uint32_t GetFirstArgument();                  // +0x34, 0xffffffff: none
-	virtual uint32_t GetNextArgument(uint32_t index);     // +0x38
+	virtual uint32_t GetFirstIndex();               // +0x34, -1: no argument
+	virtual uint32_t GetNextIndex(uint32_t index);  // +0x38
 };
 class cIGZCommandResult
 {
@@ -254,23 +269,16 @@ public:
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual void RemoveOccupants(std::list<uint32_t, ListAlloc<uint32_t> > *occupants);   // +0xc0
 };
-class cOccupantCollector
+class cOccupantCollector : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04();
-	virtual uint32_t Release();                                                        // +0x08
+	virtual bool QueryInterface(uint32_t iid, void **out);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	void *operator new(size_t size);                                                   // 0x005E55E0
-	cOccupantCollector(const std::vector<cRZString> *arguments);                        // 0x005EB850
+	cOccupantCollector(const cGameVector<cRZString> *arguments);                        // 0x005EB850
 	void Collect(std::list<uint32_t, ListAlloc<uint32_t> > *occupants, int limit);     // 0x005E9EE0
 	char pad_0x04[0x44];
-};
-class cOccupantCollectorRef
-{
-public:
-	cOccupantCollectorRef() : p(0) {}
-	~cOccupantCollectorRef() { if (p) p->Release(); }
-	cOccupantCollectorRef &operator=(cOccupantCollector *object);                      // 0x005447B0
-	cOccupantCollector *p;
 };
 class cIGZGraphicDevice
 {
@@ -299,11 +307,9 @@ struct cGZPersistResourceKey
 	uint32_t type, group, instance;
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 };
-class cIGZPersistDBSegment
+class cIGZPersistDBSegment : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04();
-	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
@@ -313,14 +319,6 @@ public:
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual bool ReadRecord(const cGZPersistResourceKey &key, char *buffer, uint32_t *size);   // +0x70
-};
-class cSegmentRef
-{
-public:
-	cSegmentRef() : p(0) {}
-	~cSegmentRef() { if (p) p->Release(); }
-	void **AsPPVoid();      // 0x004F20A0
-	cIGZPersistDBSegment *p;
 };
 class cIGZPersistResourceManager
 {
@@ -377,11 +375,14 @@ class cRZDate
 {
 public:
 	cRZDate();              // 0x0091307C
+	virtual void NameOfDayString(cRZString &out, uint32_t format) const;
+	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
+	virtual void DateString(cRZString &out, uint32_t format) const;
 	uint32_t Year();        // 0x009128A3
 	uint32_t DayOfMonth();  // 0x00912BEB
 	uint32_t Month();       // 0x0091286F
-private:
-	uint32_t data[6];
+protected:
+	uint32_t dateCode;
 };
 class cRZTime
 {
@@ -424,21 +425,7 @@ bool CopyFile(cRZString *from, cRZString *to);                            // 0x0
 bool ReadText(cRZString *path, cRZString *text);                          // 0x005FAB10
 void FormatString(cRZString *text, const char *format, ...);              // 0x0090F574
 bool RunScript(cRZString *path, cRZString *arguments, int flags, bool wait);   // 0x005C6E80
-#include <vector>
-// the game's vector::resize takes the fill value by const reference, the build's STLport by value
-class cStringVector : public std::vector<cRZString>
-{
-public:
-	void resize(uint32_t count, const cRZString &value)
-	{
-		if (count < size())
-			erase(begin() + count, end());
-		else
-			insert(end(), count - size(), value);
-	}
-	void resize(uint32_t count) { resize(count, cRZString()); }
-};
-void JoinArguments(cStringVector *values, cRZString *text);       // 0x005C4C80
+void JoinArguments(cGameVector<cRZString> *values, cRZString *text);       // 0x005C4C80
 bool FileExists(cRZString *path);                                         // 0x00919E96
 void PostMouse(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, int flags);   // 0x005F98C0
 void SendMouse(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, int flags);   // 0x005F98F0
@@ -467,11 +454,11 @@ public:
 	cRZRandom mRandom;                                   // +0x30
 };
 
-// appends the text of every argument from "first" on
 #pragma code_seg(".text$005C8830")
-static __declspec(noinline) void CollectArguments(cStringVector *values, cIGZCommandArguments *arguments, uint32_t first)
+// Appends the arguments from index "first" on to values. (register argument: values in esi)
+static __declspec(noinline) void CollectArguments(cGameVector<cRZString> *values, cIGZCommandArguments *arguments, uint32_t first)
 {
-	for (uint32_t index = arguments->GetFirstArgument(); index != 0xffffffff; index = arguments->GetNextArgument(index))
+	for (uint32_t index = arguments->GetFirstIndex(); index != (uint32_t)-1; index = arguments->GetNextIndex(index))
 	{
 		if (index >= first)
 		{
@@ -480,7 +467,6 @@ static __declspec(noinline) void CollectArguments(cStringVector *values, cIGZCom
 		}
 	}
 }
-#pragma code_seg()
 
 #pragma code_seg(".text$005C8B30")
 bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
@@ -494,7 +480,8 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 		{
 			cRZString path;
 			arguments->GetArgument(0)->GetString(&path);
-			if (!SaveScreen(&path, !arguments->GetArgument(1)->GetBool()))
+			bool visible = arguments->GetArgument(1)->GetBool();
+			if (!SaveScreen(&path, !visible))
 				result->SetStatus(2);
 			return true;
 		}
@@ -519,9 +506,9 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 			{
 				ShellExecute(&text, &text);
 				result->SetStatus(0);
-				return true;
 			}
-			result->SetStatus(2);
+			else
+				result->SetStatus(2);
 			return true;
 		}
 		case 0x0bbef8a5:
@@ -633,7 +620,7 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 				cRZTime time;
 				FormatString(&timeText, "%u:%.2u:%.2u", time.Hour(), time.Minute(), time.Second());
 				if (!text.empty())
-					text.push_back(' ');
+					text.std::string::operator+=(' ');
 				text.std::string::operator+=(timeText);
 			}
 			result->SetValue(0, cRZVariant(text));
@@ -678,19 +665,19 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 		}
 		case 0x6bcecfce:
 		{
-			uint32_t count = 0;
 			bool done = false;
+			uint32_t count = 0;
 			if (gCity)
 			{
 				cISC4OccupantManager *manager = gOccupantManager;
 				if (manager)
 				{
-					cStringVector values;
+					cGameVector<cRZString> values;
 					std::list<uint32_t, ListAlloc<uint32_t> > occupants;
-					cOccupantCollectorRef collector;
+					cRZAutoRefCount<cOccupantCollector> collector;
 					CollectArguments(&values, arguments, 0);
 					collector = new cOccupantCollector(&values);
-					collector.p->Collect(&occupants, -1);
+					collector->Collect(&occupants, -1);
 					count = occupants.size();
 					manager->RemoveOccupants(&occupants);
 					done = true;
@@ -735,7 +722,7 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 				arguments->GetArgument(0)->GetString(&path);
 				if (FileExists(&path))
 				{
-					cStringVector values;
+					cGameVector<cRZString> values;
 					cRZString text;
 					CollectArguments(&values, arguments, 1);
 					JoinArguments(&values, &text);
@@ -745,17 +732,18 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 				else
 				{
 					cGZPersistResourceKey key(arguments->GetArgument(0)->GetUint32(), arguments->GetArgument(1)->GetUint32(), arguments->GetArgument(2)->GetUint32());
-					cSegmentRef segment;
-					if (gResourceManager->FindDBSegment(key, segment.AsPPVoid()))
+					cIGZPersistResourceManager *manager = gResourceManager;
+					cRZAutoRefCount<cIGZPersistDBSegment> segment;
+					if (manager->FindDBSegment(key, segment.AsPPVoid()))
 					{
-						uint32_t size = segment.p->GetRecordSize(key);
+						uint32_t size = segment->GetRecordSize(key);
 						if (size)
 						{
 							cRZString data(size);
-							segment.p->ReadRecord(key, data.begin(), &size);
+							segment->ReadRecord(key, data.begin(), &size);
 							cRZString keyText;
 							FormatString(&data, "0x%08x 0x%08x 0x%08x", key.type, key.group, key.instance);
-							cStringVector values;
+							cGameVector<cRZString> values;
 							cRZString text;
 							CollectArguments(&values, arguments, 3);
 							JoinArguments(&values, &text);
@@ -848,7 +836,8 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 		{
 			if (arguments->HasArgument(0, "frames", 0))
 			{
-				Wait(arguments->GetArgument(1)->GetUint32(), 0);
+				uint32_t frames = arguments->GetArgument(1)->GetUint32();   // called before the 0 is pushed
+				Wait(frames, 0);
 				return true;
 			}
 			cIGZCommandArgument *argument;
@@ -908,7 +897,8 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 			arguments->GetArgument(0)->GetString(&text);
 			if (text.size())
 			{
-				ShellExecute(&text, &text, !arguments->GetArgument(1)->GetBool());
+				bool async = arguments->GetArgument(1)->GetBool();
+				ShellExecute(&text, &text, !async);
 				result->SetStatus(0);
 			}
 			else
@@ -1007,6 +997,9 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 	return true;
 }
 #pragma code_seg()
+
+
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // helpers-match: 005C8830 (file-static; integrated with their caller 005C8B30 once it matches)
-// improves: 005C8830
+// improves: 005C8830 005C8B30
