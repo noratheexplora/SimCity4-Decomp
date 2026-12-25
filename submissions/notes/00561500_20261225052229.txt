@@ -1,0 +1,1 @@
+00561500	noratheexplora	b128 ds: name string of the second loop as a named local (46), walked with a pointer, indexed twice: worse; effect assigned: same 31. Left: end of storage add in place vs lea in the cRZString constructor of the second loop, then an eax/ecx/edx rotation. Written from the binary only.

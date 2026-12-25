@@ -1,0 +1,1 @@
+004B04F0	noratheexplora	b128 ds: tested tCell record, inline ToCell wrappers (pointers, references, by value result, tVec2 argument), x/z scopes and order, area by reference, inline GetVisibleCells member in 7 forms, global cached: none below 27 strict lines. Left: &x kept in ebp over both calls with area.right spilled and the vtable in edi. Written from the binary only.
