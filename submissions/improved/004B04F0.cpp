@@ -49,6 +49,8 @@ public:
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
 };
 extern cISTETerrainView *DAT_00b43cec;
+// inferred accessor: with a plain read of the global the reloads around both calls come out in another order
+inline cISTETerrainView *GetCity() { return DAT_00b43cec; }
 struct cSC4View
 {
 	char pad_0x00[0x3ec];
@@ -93,10 +95,10 @@ bool cSC4TrafficNetworkMap::HandleViewChanged()
 	tCellRect previous = visibleCells;
 	tWorldRect area = view->GetVisibleArea();
 	int x, z;
-	DAT_00b43cec->PositionToCell(area.left, area.top, &x, &z);
+	GetCity()->PositionToCell(area.left, area.top, &x, &z);
 	visibleCells.left = x;
 	visibleCells.top = z;
-	DAT_00b43cec->PositionToCell(area.right, area.bottom, &x, &z);
+	GetCity()->PositionToCell(area.right, area.bottom, &x, &z);
 	visibleCells.right = x;
 	visibleCells.bottom = z;
 	visibleCells.Inflate(5);
