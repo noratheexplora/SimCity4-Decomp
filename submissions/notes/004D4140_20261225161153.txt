@@ -1,0 +1,1 @@
+004D4140	noratheexplora	b129 fo: scans only (vector class spellings where they apply, ctorgreedy, igreedy, vecloop, mergeloc): no usable gain. Written from the binary only.
