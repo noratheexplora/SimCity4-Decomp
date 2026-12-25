@@ -1,0 +1,192 @@
+#include <math.h>
+#include <vector>
+#include "cRZAutoRefCount.h"
+#pragma intrinsic(sqrt)
+
+#define VP_(a,b) a##b
+#define VP(a,b) VP_(a,b)
+#define V1 virtual void VP(vslot_,__COUNTER__)();
+#define V4 V1 V1 V1 V1
+#define V16 V4 V4 V4 V4
+#define V64 V16 V16 V16 V16
+
+extern float DAT_00b216f8;          // fill value of an unset vector component
+extern const float DAT_00b0986c;    // 1.0f
+
+struct cS3DVector3
+{
+	float x, y, z;
+	float &operator[](int i) { return (&x)[i]; }
+	const float &operator[](int i) const { return (&x)[i]; }
+	cS3DVector3() {}
+	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { (*this)[0] = o[0]; (*this)[1] = o[1]; (*this)[2] = o[2]; return *this; }
+	cS3DVector3 &operator*=(const float &f) { (*this)[0] *= f; (*this)[1] *= f; (*this)[2] *= f; return *this; }
+	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3((*this)[0] - o[0], (*this)[1] - o[1], (*this)[2] - o[2]); }
+	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
+	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
+	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3((*this)[1] * o[2] - (*this)[2] * o[1], (*this)[2] * o[0] - (*this)[0] * o[2], (*this)[0] * o[1] - (*this)[1] * o[0]); }
+	float Length() const { return (float)sqrt((*this)[2] * (*this)[2] + (*this)[1] * (*this)[1] + (*this)[0] * (*this)[0]); }
+	void Normalize() { *this *= DAT_00b0986c / Length(); }
+};
+struct cS3DPlane { cS3DVector3 normal; float distance; };
+
+bool RayIntersectsPlane(const cS3DVector3 *origin, const cS3DVector3 *direction, const cS3DPlane *plane, cS3DVector3 *hit);    // 005D7360
+float LengthOfLineSquared(const cS3DVector3 *from, const cS3DVector3 *to);                                                     // 005D6F90
+
+class cSC43DRender
+{
+public:
+	V16 V1 V1
+	virtual void PickTerrain(int screenX, int screenY, float *x, float *z);    // +0x48
+};
+class cSC4CameraControl
+{
+public:
+	char pad_0x0[0xc];
+	int mZoom;                      // +0x0c
+	char pad_0x10[0x3c - 0x10];
+	cS3DVector3 mEyePosition;       // +0x3c
+	cS3DVector3 mTargetPosition;    // +0x48
+	char pad_0x54[0x6c - 0x54];
+	cS3DVector3 mUp;                // +0x6c
+};
+class cSC4App
+{
+public:
+	V64 V16 V4 V4 V4 V1
+	virtual int GetCenterX();       // +0x174
+	virtual int GetCenterY();       // +0x178
+};
+class cISTETerrain
+{
+public:
+	V16 V4 V4 V4 V1
+	virtual float GetWaterLevel();  // +0x74
+};
+extern cSC43DRender *DAT_00b43d0c;
+extern cSC4CameraControl *DAT_00b43dd8;
+extern cSC4App *DAT_00b43cec;
+extern cISTETerrain *DAT_00b43cf4;
+extern const float DAT_00b21a20[];  // height of the listener above the ground for each zoom
+
+class cIGZSoundListener
+{
+public:
+	V1 virtual unsigned long AddRef(); virtual unsigned long Release(); V4
+	virtual void SetPosition(float x, float y, float z);                                                    // +0x1c
+	V1
+	virtual void SetOrientation(float frontX, float frontY, float frontZ, float topX, float topY, float topZ);    // +0x24
+};
+class cIGZSoundSystem
+{
+public:
+	V1 virtual unsigned long AddRef(); virtual unsigned long Release();
+	virtual cIGZSoundListener *GetListener();       // +0x0c
+};
+
+class cRZMessage2Standard
+{
+public:
+	cRZMessage2Standard();                          // 009134D6
+	V1
+	virtual unsigned long AddRef();
+	virtual unsigned long Release();
+	V1 V1
+	virtual void SetType(unsigned long type);       // +0x14
+	V4 V1
+	virtual void SetData1(void *data);              // +0x2c
+	V16 V4 V1
+	virtual void SetSender(void *sender);           // +0x84
+	char pad_0x4[0x28];
+};
+class cIGZMessageServer2
+{
+public:
+	V4
+	virtual void MessageSend(cRZMessage2Standard *message, int flags);    // +0x10
+};
+
+class cSC4AudioListener
+{
+public:
+	virtual int QueryInterface(unsigned long id, void **out);
+	bool Update();
+
+	char pad_0x4[8];
+	cS3DVector3 mPosition;                  // +0x0c
+	cS3DVector3 mNearPoint;                 // +0x18
+	cS3DVector3 mTargetPosition;            // +0x24
+	cS3DVector3 mLastEyePosition;           // +0x30
+	std::vector<float> mZoomValues[3];      // +0x3c
+	std::vector<float> mMoveThresholds;     // +0x60
+	unsigned long mValue0x6c;
+	unsigned long mValue0x70;
+	cIGZSoundSystem *mpSoundSystem;         // +0x74
+	cIGZMessageServer2 *mpMessageServer;    // +0x78
+};
+
+#pragma code_seg(".text$004F14B0")
+bool cSC4AudioListener::Update()
+{
+	cSC43DRender *view = DAT_00b43d0c;
+	if (!view)
+		return false;
+	cSC4CameraControl *camera = DAT_00b43dd8;
+	if (!camera)
+		return true;
+
+	int zoom = camera->mZoom;
+	const cS3DVector3 &cameraPosition = camera->mEyePosition;
+	cS3DVector3 target, up, right;
+	cS3DVector3 eye(cameraPosition);
+	up = camera->mUp;
+	target = camera->mTargetPosition;
+	if (zoom < 2)
+	{
+		float x, z;
+		cSC4App *app = DAT_00b43cec;
+		view->PickTerrain(app->GetCenterX(), app->GetCenterY(), &x, &z);
+		target[0] = x * 0.5f;
+		target[2] = z * 0.5f;
+	}
+	cS3DVector3 direction(target - eye);
+	direction.Normalize();
+	right = direction.Cross(up);
+	float waterLevel = DAT_00b43cf4->GetWaterLevel();
+	if (target[1] < waterLevel)
+	{
+		cS3DPlane plane;
+		plane.normal = cS3DVector3(0.0f, 1.0f, 0.0f);
+		plane.distance = -waterLevel;
+		RayIntersectsPlane(&eye, &direction, &plane, &target);
+	}
+	float height = DAT_00b21a20[zoom];
+	mPosition = target;
+	mPosition[1] = target[1] + height;
+	mNearPoint = target - direction * height;
+	direction = target - mPosition;
+	direction.Normalize();
+	up = right.Cross(direction);
+	up.Normalize();
+	mTargetPosition = target;
+	right = -up;
+	cS3DVector3 position;
+	position = mPosition;
+	mpSoundSystem->GetListener()->SetOrientation(direction[0], direction[1], direction[2], right[0], right[1], right[2]);
+	mpSoundSystem->GetListener()->SetPosition(position[0], position[1], position[2]);
+	if (mMoveThresholds[camera->mZoom] < LengthOfLineSquared(&mLastEyePosition, &cameraPosition))
+	{
+		mLastEyePosition = cameraPosition;
+		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard);
+		message->SetType(0x8a4a69c7);
+		message->SetSender(this);
+		message->SetData1(&mPosition);
+		mpMessageServer->MessageSend(message, 0);
+	}
+	return true;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 004F14B0

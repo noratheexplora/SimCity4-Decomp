@@ -1,0 +1,1 @@
+00690E80	noratheexplora	Two lines left (reload order of the two totals before the store). They match only when g->a = a or g->b = b goes through a non-natural value-returning helper. No effect: inline setters by value or reference, one or two setters, getters in the comparison. Written from the binary only.

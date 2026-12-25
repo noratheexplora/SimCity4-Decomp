@@ -201,4 +201,5 @@ bool cSC4ViewInputControlPlaceLot::GetAutomaticFacingAndCellCoverage(cISC4LotCon
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: the default constructor of the loop's center vector was empty: the original fills it from the global fill value
 // improves: 004BEB70

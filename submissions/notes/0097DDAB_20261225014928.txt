@@ -1,0 +1,1 @@
+0097DDAB	noratheexplora	Frame order only: type and colors swap their two dword slots (original type 0x54, colors 0x5b). No effect: all 36 declaration orders, declarations moved between scopes, one declaration per variable, other names, order of the type tests, palette, offset and mask declarations. Written from the binary only.

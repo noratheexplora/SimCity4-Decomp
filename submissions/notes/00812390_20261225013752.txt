@@ -1,0 +1,1 @@
+00812390	noratheexplora	Not worked further: the port constant 21 goes through a stack slot (store, load, bswap, store, load, shr 16) and the add esp after each allocation is not merged, the shape cl gives around an inline-asm byte swap helper. Needs a decision about __asm, not another rewrite. Written from the binary only.
