@@ -4,8 +4,8 @@
 #pragma intrinsic(sin, cos, sqrt)
 extern const float DAT_00b0a18c;     // numerator of the vector normalisation (1.0f)
 extern float DAT_00b22a80;           // default fill value of an unset vector component
-// codegen-only: every __forceinline in this file; each was compiled alone as a plain inline function and stays a call or moves
-// the frame (0.043 to 0.61 instead of 0.034).
+// codegen-only: every __forceinline in this file; each was compiled alone as a plain inline function: left as a call (0.53 to 0.61)
+// or, for the two default constructors, a different frame (0.009 and 0.041).
 struct cS3DVector3
 {
 	float x, y, z;
@@ -35,18 +35,18 @@ struct cS3DMatrix3
 	// as in the matched 005682F0
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q.y * q.y + q.y * q.y;
-		float xx = q.x * q.x + q.x * q.x;
-		float zz = q.z * q.z + q.z * q.z;
+		float yy = 2.0f * (q.y * q.y);
+		float xx = 2.0f * (q.x * q.x);
+		float zz = 2.0f * (q.z * q.z);
 		rows[2][2] = 1.0f - xx - yy;
 		rows[1][1] = 1.0f - xx - zz;
 		rows[0][0] = 1.0f - yy - zz;
-		float xz = q.z * q.x + q.z * q.x;
-		float xy = q.y * q.x + q.y * q.x;
-		float xw = q.x * w + q.x * w;
-		float yz = q.z * q.y + q.z * q.y;
-		float yw = q.y * w + q.y * w;
-		float zw = q.z * w + q.z * w;
+		float xz = 2.0f * (q.z * q.x);
+		float xy = 2.0f * (q.y * q.x);
+		float xw = 2.0f * (q.x * w);
+		float yz = 2.0f * (q.z * q.y);
+		float yw = 2.0f * (q.y * w);
+		float zw = 2.0f * (q.z * w);
 		rows[0][1] = xy + zw;
 		rows[0][2] = xz - yw;
 		rows[1][0] = xy - zw;
@@ -59,14 +59,19 @@ struct cS3DMatrix3
 	{
 		angle *= -0.5f;
 		cS3DVector3 q(axis);
-		q.Normalize();
+		float length = axis.Length();   // as in the matched 005CBE10
+		q *= DAT_00b0a18c / length;
 		q *= (float)sin(angle);
 		SetRotation(q, (float)cos(angle));
 	}
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
+	cS3DVector3 result;
+	result[0] = Dot(a.rows[0], v);
+	result[1] = Dot(a.rows[1], v);
+	result[2] = Dot(a.rows[2], v);
+	return result;
 }
 struct cS3DTransform
 {
@@ -150,4 +155,3 @@ void cSC4Watercraft::ApplyPitch(cS3DTransform *transform)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00569E70

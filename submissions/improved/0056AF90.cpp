@@ -21,34 +21,36 @@ struct cS3DVector3
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
 	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	// as in the matched 00569E70 of the same class
+	void Normalize() { float factor = DAT_00b0a18c / Length(x, y, z); x = factor * x; y = factor * y; z = factor * z; }
 };
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a[0] + b[0], a[1] + b[1], a[2] + b[2]); }
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
-	return cS3DVector3(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]);
+	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3() {}
-	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	// as in the matched 005682F0
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v[0]; rows[1][i] = v[1]; rows[2][i] = v[2]; }
+	// as in the matched 005CBE10 and 00569E70
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q.y * q.y + q.y * q.y;
-		float xx = q.x * q.x + q.x * q.x;
-		float zz = q.z * q.z + q.z * q.z;
+		float yy = 2.0f * (q.y * q.y);
+		float xx = 2.0f * (q.x * q.x);
+		float zz = 2.0f * (q.z * q.z);
 		rows[2][2] = 1.0f - xx - yy;
 		rows[1][1] = 1.0f - xx - zz;
 		rows[0][0] = 1.0f - yy - zz;
-		float xz = q.z * q.x + q.z * q.x;
-		float xy = q.y * q.x + q.y * q.x;
-		float xw = q.x * w + q.x * w;
-		float yz = q.z * q.y + q.z * q.y;
-		float yw = q.y * w + q.y * w;
-		float zw = q.z * w + q.z * w;
+		float xz = 2.0f * (q.z * q.x);
+		float xy = 2.0f * (q.y * q.x);
+		float xw = 2.0f * (q.x * w);
+		float yz = 2.0f * (q.z * q.y);
+		float yw = 2.0f * (q.y * w);
+		float zw = 2.0f * (q.z * w);
 		rows[0][1] = xy + zw;
 		rows[0][2] = xz - yw;
 		rows[1][0] = xy - zw;
@@ -56,12 +58,12 @@ struct cS3DMatrix3
 		rows[2][0] = yw + xz;
 		rows[2][1] = yz - xw;
 	}
-	// as in the matched 005682F0
+	// as in the matched 005682F0 of the same class
 	__forceinline void SetAxisAngle(const cS3DVector3 &axis, float angle)
 	{
 		angle *= -0.5f;
 		cS3DVector3 q(axis);
-		q *= DAT_00b0a18c / cS3DVector3::Length(axis.x, axis.y, axis.z);
+		q *= DAT_00b0a18c / axis.Length();
 		q *= (float)sin(angle);
 		SetRotation(q, (float)cos(angle));
 	}
@@ -95,13 +97,14 @@ struct cS3DTransform
 	}
 	__forceinline void SetRotation(const cS3DVector3 &axis, float angle) { rotation.SetAxisAngle(axis, angle); changeFlags |= 4; ++changeCount; }
 	__forceinline void SetPosition(const cS3DVector3 &newPosition) { position = newPosition; changeFlags |= 1; ++changeCount; }
+	// as in the matched 00569E70
 	__forceinline void SetDirection(const cS3DVector3 &direction, const cS3DVector3 &up)
 	{
 		cS3DVector3 forward(direction);
-		forward /= forward.Length();
+		forward.Normalize();
 		cS3DVector3 right;
 		right = Cross(up, forward);
-		right /= right.Length();
+		right.Normalize();
 		cS3DVector3 newUp(Cross(forward, right));
 		rotation.SetColumn(0, right);
 		rotation.SetColumn(1, newUp);

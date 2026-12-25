@@ -1,7 +1,23 @@
 struct tForwardTag { tForwardTag() {} };
 struct tEqualTraits { tEqualTraits() {} };
+
+const char *__cdecl Search(const char *first, const char *last, const char *patternFirst, const char *patternLast, tEqualTraits equal);   // 0x004426C0
+
+#pragma code_seg(".text$005C2380")
+// last place of the pattern in the range, `last` when there is none
 const char *__cdecl FindEnd(const char *first, const char *last, const char *patternFirst, const char *patternLast,
-	const tForwardTag &, const tForwardTag &, tEqualTraits);   // 0x005C2380
+	const tForwardTag &, const tForwardTag &, tEqualTraits equal)
+{
+	if (patternFirst == patternLast)
+		return last;
+	const char *result = last;
+	const char *found = Search(first, last, patternFirst, patternLast, equal);
+	for (; found != last; found = Search(found + 1, last, patternFirst, patternLast, equal))
+		result = found;
+	return result;
+}
+#pragma code_seg()
+
 template <class T> inline const T &Min(const T &a, const T &b) { return b < a ? b : a; }
 class cString
 {
@@ -19,6 +35,7 @@ inline const char *FindLast(const char *first, const char *last, const char *pat
 {
 	return FindEnd(first, last, patternFirst, patternLast, Category(first), Category(patternFirst), equal);
 }
+
 #pragma code_seg(".text$005C23E0")
 unsigned int cString::rfind(const char *pattern, unsigned int position, unsigned int count) const
 {
@@ -33,6 +50,6 @@ unsigned int cString::rfind(const char *pattern, unsigned int position, unsigned
 	return result != last ? result - first : npos;
 }
 #pragma code_seg()
-#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005C23E0
+// merge-into: src/game/_unsorted/GM176_005C2380_M.cpp
+// merge-vas: 005C23E0

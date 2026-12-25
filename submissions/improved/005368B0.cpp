@@ -12,9 +12,11 @@ struct cS3DVector3
 	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3() : x(g_zero_b22898), y(g_zero_b22898), z(g_zero_b22898) {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
 	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
-	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+	// a loop over the components, as in the matched 00535560 of the same class
+	cS3DVector3 &operator*=(float s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
 	float Dot(const cS3DVector3 &o) const { return x * o[0] + y * o[1] + z * o[2]; }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o[2] - z * o[1], z * o[0] - x * o[2], x * o[1] - y * o[0]); }
 	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
@@ -40,29 +42,26 @@ struct cS3DVector3
 	}
 };
 inline float ToRadians(float tenths) { return (float)(tenths * 0.0017453292f); }
-inline double Square(double value) { return value * value; }
+// layout as in the matched 00535560
 struct cS3DQuaternion
 {
-	float x, y, z, w;
-	cS3DQuaternion() {}
+	cS3DVector3 axis;
+	float w;
 	// turn around an axis
-	void SetRotation(const cS3DVector3 &axis, float angle)
+	void SetRotation(const cS3DVector3 &a, float angle)
 	{
 		double half = angle * 0.5f;
 		float sine = (float)sin(half);
 		float cosine = (float)cos(half);
 		w = cosine;
-		x = axis.x * sine;
-		y = axis.y * sine;
-		z = axis.z * sine;
+		axis = a;
+		axis *= sine;
 	}
 	void Normalize()
 	{
-		float inverse = 1.0f / (float)sqrt(x * x + (y * y + (z * z + w * w)));
+		float inverse = 1.0f / (float)sqrt(axis.x * axis.x + (axis.y * axis.y + (axis.z * axis.z + w * w)));
 		w *= inverse;
-		x *= inverse;
-		y *= inverse;
-		z *= inverse;
+		axis *= inverse;
 	}
 };
 struct Matrix3
@@ -70,9 +69,11 @@ struct Matrix3
 	float m[9];
 	cS3DVector3 operator*(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(m[0] * v[0] + (m[1] * v[1] + m[2] * v[2]),
-		                   m[3] * v[0] + (m[4] * v[1] + m[5] * v[2]),
-		                   m[6] * v[0] + (m[7] * v[1] + m[8] * v[2]));
+		cS3DVector3 result;
+		result[0] = m[0] * v[0] + (m[1] * v[1] + m[2] * v[2]);
+		result[1] = m[3] * v[0] + (m[4] * v[1] + m[5] * v[2]);
+		result[2] = m[6] * v[0] + (m[7] * v[1] + m[8] * v[2]);
+		return result;
 	}
 	cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
@@ -80,17 +81,18 @@ struct Matrix3
 		                   m[1] * v[0] + m[4] * v[1] + m[7] * v[2],
 		                   m[2] * v[0] + m[5] * v[1] + m[8] * v[2]);
 	}
+	// doubled products as in the matched 005CBE10 and 00569E70
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
-		float xx = (float)(Square(q.x) * 2.0);
-		float xy = q.y * q.x * 2.0f;
-		float xz = q.z * q.x * 2.0f;
-		float xw = q.w * q.x * 2.0f;
-		float yy = (float)(Square(q.y) * 2.0);
-		float yz = q.z * q.y * 2.0f;
-		float yw = q.y * q.w * 2.0f;
-		float zz = (float)(Square(q.z) * 2.0);
-		float zw = q.w * q.z * 2.0f;
+		float xx = 2.0f * (q.axis.x * q.axis.x);
+		float xy = 2.0f * (q.axis.y * q.axis.x);
+		float xz = 2.0f * (q.axis.z * q.axis.x);
+		float xw = 2.0f * (q.w * q.axis.x);
+		float yy = 2.0f * (q.axis.y * q.axis.y);
+		float yz = 2.0f * (q.axis.z * q.axis.y);
+		float yw = 2.0f * (q.axis.y * q.w);
+		float zz = 2.0f * (q.axis.z * q.axis.z);
+		float zw = 2.0f * (q.w * q.axis.z);
 		m[0] = 1.0f - (yy + zz); m[1] = xy - zw; m[2] = xz + yw;
 		m[3] = xy + zw; m[4] = 1.0f - (xx + zz); m[5] = yz - xw;
 		m[6] = xz - yw; m[7] = yz + xw; m[8] = 1.0f - (xx + yy);
@@ -209,6 +211,7 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 		transform.SetRotation(turn);
 		cS3DVector3 forward = direction;
 		forward = transform.rotation * forward;
+		forward *= transform.scale;
 		forward[1] = 0.0f;
 		forward.Normalize();
 		float cosine = forward.Dot(goal);

@@ -14,15 +14,15 @@ extern const float DAT_00b23178;      // fill value of an unset vector component
 struct cS3DVector3
 {
 	float x, y, z;
+
 	cS3DVector3() : x(DAT_00b23178), y(DAT_00b23178), z(DAT_00b23178) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (*this)[i] *= factor; return *this; }
-	void Normalize() { float scale = DAT_00b0a8bc / Length(); x *= scale; y *= scale; z *= scale; }
+	float &operator[](int i) { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
-	cS3DVector3 Normalized() const { float inverse = DAT_00b0a8bc / Length(); return cS3DVector3(x * inverse, y * inverse, z * inverse); }
 };
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
@@ -36,88 +36,80 @@ struct cS3DAxisAngle
 
 struct cS3DMatrix3
 {
-	float m[3][3];
+	cS3DVector3 rows[3];
 
-	cS3DMatrix3() {}
-	cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2)
-	{
-		m[0][0] = row0.x; m[0][1] = row0.y; m[0][2] = row0.z;
-		m[1][0] = row1.x; m[1][1] = row1.y; m[1][2] = row1.z;
-		m[2][0] = row2.x; m[2][1] = row2.y; m[2][2] = row2.z;
-	}
-	cS3DMatrix3(const cS3DMatrix3 &o) { *this = o; }
-	cS3DMatrix3 &operator=(const cS3DMatrix3 &o)
-	{
-		m[0][0] = o.m[0][0]; m[0][1] = o.m[0][1]; m[0][2] = o.m[0][2];
-		m[1][0] = o.m[1][0]; m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2];
-		m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
-		return *this;
-	}
+	__forceinline cS3DMatrix3() {}
+	__forceinline cS3DMatrix3(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
+	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
+	__forceinline cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v[0]; rows[1][i] = v[1]; rows[2][i] = v[2]; }
 	void SetIdentity()
 	{
-		m[0][0] = 1.0f; m[1][0] = 0.0f; m[2][0] = 0.0f;
-		m[0][1] = 0.0f; m[1][1] = 1.0f; m[2][1] = 0.0f;
-		m[0][2] = 0.0f; m[1][2] = 0.0f; m[2][2] = 1.0f;
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
-	cS3DVector3 Row(int i) const { return cS3DVector3(m[i][0], m[i][1], m[i][2]); }
 	// from the quaternion (q, w), as in 005682F0
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q.y * q.y * 2.0f;
-		float xx = q.x * q.x * 2.0f;
-		float zz = q.z * q.z * 2.0f;
-		m[2][2] = 1.0f - xx - yy;
-		m[1][1] = 1.0f - xx - zz;
-		m[0][0] = 1.0f - yy - zz;
-		float xz = q.z * q.x * 2.0f;
-		float xy = q.y * q.x * 2.0f;
-		float xw = q.x * w * 2.0f;
-		float yz = q.z * q.y * 2.0f;
-		float yw = q.y * w * 2.0f;
-		float zw = q.z * w * 2.0f;
-		m[0][1] = xy + zw;
-		m[0][2] = xz - yw;
-		m[1][0] = xy - zw;
-		m[1][2] = yz + xw;
-		m[2][0] = xz + yw;
-		m[2][1] = yz - xw;
+		float yy = 2.0f * (q.y * q.y);
+		float xx = 2.0f * (q.x * q.x);
+		float zz = 2.0f * (q.z * q.z);
+		rows[2].z = 1.0f - xx - yy;
+		rows[1].y = 1.0f - xx - zz;
+		rows[0].x = 1.0f - yy - zz;
+		float xz = 2.0f * (q.z * q.x);
+		float xy = 2.0f * (q.y * q.x);
+		float xw = 2.0f * (q.x * w);
+		float yz = 2.0f * (q.z * q.y);
+		float yw = 2.0f * (q.y * w);
+		float zw = 2.0f * (q.z * w);
+		rows[0].y = xy + zw;
+		rows[0].z = xz - yw;
+		rows[1].x = xy - zw;
+		rows[1].z = yz + xw;
+		rows[2].x = xz + yw;
+		rows[2].y = yz - xw;
 	}
 	__forceinline void SetAxisAngle(cS3DAxisAngle turn)
 	{
 		float halfAngle = turn.angle * -0.5f;
 		cS3DVector3 q(turn.axis);
-		q.Normalize();
-		q *= sin(halfAngle);
-		SetRotation(q, cos(halfAngle));
+		q *= DAT_00b0a8bc / q.Length();
+		q *= (float)sin(halfAngle);
+		SetRotation(q, (float)cos(halfAngle));
 	}
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(a.m[0][0] * v.x + (a.m[0][1] * v.y + a.m[0][2] * v.z),
-	                   a.m[1][0] * v.x + (a.m[1][1] * v.y + a.m[1][2] * v.z),
-	                   a.m[2][0] * v.x + (a.m[2][1] * v.y + a.m[2][2] * v.z));
+	return cS3DVector3(a.rows[0].x * v.x + (a.rows[0].y * v.y + a.rows[0].z * v.z),
+	                   a.rows[1].x * v.x + (a.rows[1].y * v.y + a.rows[1].z * v.z),
+	                   a.rows[2].x * v.x + (a.rows[2].y * v.y + a.rows[2].z * v.z));
 }
-inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
+inline cS3DVector3 RowTimesMatrix(const cS3DVector3 &row, const cS3DMatrix3 &b)
 {
-	return cS3DVector3(v.x * a.m[0][0] + v.y * a.m[1][0] + v.z * a.m[2][0],
-	                   v.x * a.m[0][1] + v.y * a.m[1][1] + v.z * a.m[2][1],
-	                   v.x * a.m[0][2] + v.y * a.m[1][2] + v.z * a.m[2][2]);
+	return cS3DVector3(row.x * b.rows[0][0] + row.y * b.rows[1][0] + row.z * b.rows[2][0],
+	                   row.x * b.rows[0][1] + row.y * b.rows[1][1] + row.z * b.rows[2][1],
+	                   row.x * b.rows[0][2] + row.y * b.rows[1][2] + row.z * b.rows[2][2]);
 }
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
-	return cS3DMatrix3(a.Row(0) * b, a.Row(1) * b, a.Row(2) * b);
+	return cS3DMatrix3(RowTimesMatrix(a.rows[0], b), RowTimesMatrix(a.rows[1], b), RowTimesMatrix(a.rows[2], b));
 }
 
+// as in the matched 005ADD50
 struct cS3DTransform
 {
-	enum { kHasPosition = 1, kHasScale = 2, kHasRotation = 4 };
-	unsigned char changeCount;
-	unsigned char flags;                 // 0 while it is the identity
-	cS3DMatrix3 rotation;                // +0x04
-	cS3DVector3 position;                // +0x28
-	float scale;                         // +0x34
+	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
 
-	__forceinline cS3DTransform()
+	unsigned char changeCount;
+	unsigned char flags;                                        // 0 while it is the identity
+	cS3DMatrix3 rotation;                                       // +0x04
+	cS3DVector3 position;                                       // +0x28
+	float scale;                                                // +0x34
+
+	__forceinline cS3DTransform() { SetIdentity(); }
+	void SetIdentity()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -125,11 +117,7 @@ struct cS3DTransform
 		flags = 0;
 		changeCount = 0;
 	}
-	__forceinline cS3DTransform(const cS3DTransform &o)
-		: changeCount(0), rotation(o.rotation), position(o.position), scale(o.scale)
-	{
-		flags = o.flags;
-	}
+	__forceinline cS3DTransform(const cS3DTransform &o) : changeCount(0), rotation(o.rotation), position(o.position), scale(o.scale) { flags = o.flags; }
 	__forceinline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount;
@@ -139,23 +127,23 @@ struct cS3DTransform
 		flags = o.flags;
 		return *this;
 	}
+	void SetPosition(cS3DVector3 newPosition)
+	{
+		position = newPosition;
+		flags |= kTranslated;
+		++changeCount;
+	}
 	__forceinline void Rotate(const cS3DAxisAngle &axisAngle)
 	{
 		cS3DMatrix3 turn;
 		turn.SetAxisAngle(axisAngle);
 		rotation = rotation * turn;
-		flags |= kHasRotation;
+		flags |= kRotated;
 		++changeCount;
 	}
-	void SetPosition(cS3DVector3 newPosition)
-	{
-		position = newPosition;
-		flags |= kHasPosition;
-		++changeCount;
-	}
-	__forceinline cS3DVector3 TransformPoint(const cS3DVector3 &point) const { return (rotation * point) * scale + position; }
+	__forceinline cS3DVector3 TransformPoint(const cS3DVector3 &point) const { return rotation * point * scale + position; }
 	// the other transform is applied first
-	__forceinline cS3DTransform &operator*=(const cS3DTransform &o)
+	__forceinline void Multiply(const cS3DTransform &o)
 	{
 		if (o.flags)
 		{
@@ -170,13 +158,13 @@ struct cS3DTransform
 			else
 				*this = o;
 		}
-		return *this;
 	}
 };
+
 __forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransform &b)
 {
 	cS3DTransform result(a);
-	result *= b;
+	result.Multiply(b);
 	return result;
 }
 
