@@ -119,9 +119,10 @@ struct cS3DVector3
 	void Normalize() { *this *= gVectorOne / Length(x, y, z); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	void SetNormalized(const cS3DVector3 &v) { float f = gVectorOne / ::Length(v.x, v.y, v.z); x = v.x * f; y = v.y * f; z = v.z * f; }
+	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it (50 differing lines -> 278)
+	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; Normalize(); }
 };
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return cS3DVector3(b[2] * a[1] - b[1] * a[2], b[0] * a[2] - b[2] * a[0], b[1] * a[0] - b[0] * a[1]);
@@ -416,7 +417,7 @@ bool cSC4Helicopter::Init()
 							orientation.SetRotationBetween(up, mUp);
 						cS3DTransform transform;
 						transform.SetRotation(orientation);
-						offset = transform.rotation * offset;
+						offset = transform.rotation * offset * transform.scale;
 						mPosition -= offset;
 					}
 				}
@@ -458,5 +459,7 @@ bool cSC4Helicopter::Init()
 	return true;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0053A410
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0053A410

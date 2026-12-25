@@ -1,119 +1,136 @@
 // cSC4Helicopter: turn the light beam towards a point (class shapes inferred; offsets from the asm).
 #include <math.h>
 #pragma intrinsic(sqrt)
+#define VP_(a,b) a##b
+#define VP(a,b) VP_(a,b)
+#define V1 virtual void VP(vslot,__COUNTER__)();
+#define V4 V1 V1 V1 V1
+#define V16 V4 V4 V4 V4
 extern float g_zero_b22898;         // 0x00B22898
 extern const float g_one_b09b34;    // 0x00B09B34 (1.0f)
-inline float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
-// codegen-only: __forceinline only where a plain inline function stays a call (each tested alone in this source); the original expands them
+// codegen-only: __forceinline on SetNormalized, SetRotationBetween, both SetRotation and Interpolate: the original expands them; each plain
+// form was compiled alone here and stays a call (225 differing lines -> 348 to 965).
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(g_zero_b22898), y(g_zero_b22898), z(g_zero_b22898) {}
+	cS3DVector3() {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
+	float &operator[](int i) { return (&x)[i]; }
+	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
+	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
-	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
+	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
+	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+	float Dot(const cS3DVector3 &o) const { return z * o.z + y * o.y + x * o.x; }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
-	float LengthSquared() const { return x * x + y * y + z * z; }
-	void Normalize() { *this *= g_one_b09b34 / Length(x, y, z); }
+	float LengthSquared() const { return x * x + (y * y + z * z); }
+	float Length() const { return (float)sqrt(LengthSquared()); }
+	void Normalize() { *this *= g_one_b09b34 / Length(); }
+	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; Normalize(); }
 };
-inline double Square(double value) { return value * value; }
+extern const cS3DVector3 g_down_b09b58;   // 0x00B09B58
 struct cS3DQuaternion
 {
-	cS3DVector3 v;
+	cS3DVector3 axis;
 	float w;
 	cS3DQuaternion() {}
-	cS3DQuaternion(const cS3DVector3 &v_, float w_) : v(v_), w(w_) {}
-	cS3DQuaternion(const cS3DQuaternion &o) : v(o.v), w(o.w) {}
-	cS3DQuaternion &operator=(const cS3DQuaternion &o) { v = o.v; w = o.w; return *this; }
-	cS3DQuaternion operator-() const { return cS3DQuaternion(-v, -w); }
-	float Dot(const cS3DQuaternion &o) const { return v.x * o.v.x + v.y * o.v.y + v.z * o.v.z + w * o.w; }
+	cS3DQuaternion(const cS3DVector3 &axis_, float w_) : axis(axis_), w(w_) {}
+	cS3DQuaternion(const cS3DQuaternion &o) : axis(o.axis), w(o.w) {}
+	cS3DQuaternion &operator=(const cS3DQuaternion &o) { axis = o.axis; w = o.w; return *this; }
+	cS3DQuaternion operator-() const { return cS3DQuaternion(-axis, -w); }
+	float Dot(const cS3DQuaternion &o) const { return axis.Dot(o.axis) + w * o.w; }
 	void Normalize()
 	{
-		float inverse = 1.0f / (float)sqrt(v.x * v.x + (v.y * v.y + v.z * v.z) + w * w);
+		float inverse = 1.0f / (float)sqrt(axis.x * axis.x + (axis.y * axis.y + (axis.z * axis.z + w * w)));
 		w *= inverse;
-		v *= inverse;
+		axis *= inverse;
 	}
-	// rotation that turns one unit vector into another
+	// by value, as 005368B0 shows too: the binary squares a copy of each component (fld st(0); fmulp)
+	float operator[](int i) const { return (&axis.x)[i]; }
+	// Shortest rotation that turns one direction into the other, expanded in 004FD420 and 00535560 too.
 	__forceinline void SetRotationBetween(const cS3DVector3 &from, const cS3DVector3 &to)
 	{
 		float cosine = from.Dot(to);
 		if (cosine >= 0.9999f)
 		{
-			v.Set(0.0f, 0.0f, 0.0f);
+			axis.x = axis.y = axis.z = 0.0f;
 			w = 1.0f;
 		}
 		else if (cosine <= -0.9999f)
 		{
 			w = 0.0f;
-			v.Set(0.0f, from.x, -from.y);
-			if (from.x * from.x + v.z * v.z < 1e-8f)
-				v.Set(-from.z, 0.0f, from.x);
-			v.Normalize();
+			axis.Set(0.0f, from.x, -from.y);
+			// the binary squares from.x read from the source vector and the negated from.y
+			if (from.x * from.x + axis.z * axis.z < 0.0001f * 0.0001f)
+				axis.Set(-from.z, 0.0f, from.x);
+			axis.Normalize();
 		}
 		else
 		{
-			v = from.Cross(to);
-			v.Normalize();
-			v *= (float)sqrt((1.0f - cosine) * 0.5f);
-			w = (float)sqrt((cosine + 1.0f) * 0.5f);
+			axis.SetNormalized(from.Cross(to));
+			axis *= (float)sqrt((1.0f - cosine) * 0.5f);
+			w = (float)sqrt((1.0f + cosine) * 0.5f);
 		}
 	}
+
 };
-struct Matrix3
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + (a.y * b.y + a.z * b.z); }
+// layout and identity as in the matched 005AE6E0 and 00569E70
+struct cS3DMatrix3
 {
-	float m[9];
-	cS3DVector3 operator*(const cS3DVector3 &v) const
+	cS3DVector3 rows[3];
+	cS3DMatrix3() {}
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	void SetIdentity()
 	{
-		return cS3DVector3(m[0] * v.x + m[1] * v.y + m[2] * v.z,
-		                   m[3] * v.x + m[4] * v.y + m[5] * v.z,
-		                   m[6] * v.x + m[7] * v.y + m[8] * v.z);
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
+	cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(::Dot(rows[0], v), ::Dot(rows[1], v), ::Dot(rows[2], v)); }
 	cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(m[0] * v.x + m[3] * v.y + m[6] * v.z,
-		                   m[1] * v.x + m[4] * v.y + m[7] * v.z,
-		                   m[2] * v.x + m[5] * v.y + m[8] * v.z);
+		return cS3DVector3(rows[0].x * v[0] + rows[1].x * v[1] + rows[2].x * v[2],
+		                   rows[0].y * v[0] + rows[1].y * v[1] + rows[2].y * v[2],
+		                   rows[0].z * v[0] + rows[1].z * v[1] + rows[2].z * v[2]);
 	}
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
-		float xx = (float)Square(q.v.x) * 2.0f;
-		float xy = q.v.y * q.v.x * 2.0f;
-		float xz = q.v.z * q.v.x * 2.0f;
-		float xw = q.w * q.v.x * 2.0f;
-		float yy = (float)Square(q.v.y) * 2.0f;
-		float yz = q.v.z * q.v.y * 2.0f;
-		float yw = q.w * q.v.y * 2.0f;
-		float zz = (float)Square(q.v.z) * 2.0f;
-		float zw = q.w * q.v.z * 2.0f;
-		m[0] = 1.0f - (yy + zz); m[1] = xy - zw; m[2] = xz + yw;
-		m[3] = xy + zw; m[4] = 1.0f - (xx + zz); m[5] = yz - xw;
-		m[6] = xz - yw; m[7] = yz + xw; m[8] = 1.0f - (xx + yy);
+		float xx = q[0] * q[0] * 2.0f;
+		float xy = q[1] * q[0] * 2.0f;
+		float xz = q[2] * q[0] * 2.0f;
+		float xw = q[3] * q[0] * 2.0f;
+		float yy = q[1] * q[1] * 2.0f;
+		float yz = q[2] * q[1] * 2.0f;
+		float yw = q[3] * q[1] * 2.0f;
+		float zz = q[2] * q[2] * 2.0f;
+		float zw = q[3] * q[2] * 2.0f;
+		rows[0].x = 1.0f - (yy + zz); rows[0].y = xy - zw; rows[0].z = xz + yw;
+		rows[1].x = xy + zw; rows[1].y = 1.0f - (xx + zz); rows[1].z = yz - xw;
+		rows[2].x = xz - yw; rows[2].y = yz + xw; rows[2].z = 1.0f - (xx + yy);
 	}
 };
 struct cS3DTransform
 {
 	unsigned char serial;     // +0x0, change counter
 	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	Matrix3 rotation;         // +0x4
+	cS3DMatrix3 rotation;         // +0x4
 	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
-	cS3DTransform() : position(0.0f, 0.0f, 0.0f)
+	cS3DTransform()
 	{
-		rotation.m[0] = 1.0f; rotation.m[3] = 0.0f; rotation.m[6] = 0.0f;
-		rotation.m[1] = 0.0f; rotation.m[4] = 1.0f; rotation.m[7] = 0.0f;
-		rotation.m[2] = 0.0f; rotation.m[5] = 0.0f; rotation.m[8] = 1.0f;
+		rotation.SetIdentity();
 		scale = 1.0f;
-		position.x = 0.0f; position.y = 0.0f; position.z = 0.0f;
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
 		flags = 0;
 		serial = 0;
 	}
+	void SetPosition(const cS3DVector3 &p) { position = p; flags |= 1; serial++; }
+	__forceinline void SetRotation(const cS3DQuaternion &q) { rotation.SetRotation(q); flags |= 4; }
 };
 struct FlightPose
 {
@@ -136,14 +153,13 @@ struct cSpotlightEffect
 	V4 V4 V4 V1 V1 V1
 	virtual void GetTransform(cS3DTransform *transform);    // +0x3c
 };
-extern const cS3DVector3 g_down_b09b58;   // 0x00B09B58
 inline const float &Min(const float &a, const float &b) { return b < a ? b : a; }
 __forceinline cS3DQuaternion Interpolate(const cS3DQuaternion &from, const cS3DQuaternion &to, float amount)
 {
 	cS3DQuaternion target(to);
 	if (from.Dot(to) < 0.0f)
 		target = -to;
-	cS3DQuaternion result((target.v - from.v) * amount + from.v, (target.w - from.w) * amount + from.w);
+	cS3DQuaternion result((target.axis - from.axis) * amount + from.axis, (target.w - from.w) * amount + from.w);
 	result.Normalize();
 	return result;
 }
@@ -174,9 +190,9 @@ void cSC4Helicopter::AI_AimSpotlight(const cS3DVector3 &target, float dt)
 	direction.Normalize();
 	cS3DQuaternion wanted;
 	wanted.SetRotationBetween(g_down_b09b58, direction);
-	Matrix3 rotation;
-	rotation.SetRotation(Interpolate(current, wanted, Min(dt * 2.0f, 1.0f)));
-	beamDirection = rotation * g_down_b09b58;
+	cS3DTransform turned;
+	turned.SetRotation(Interpolate(current, wanted, Min(dt * 2.0f, 1.0f)));
+	beamDirection = turned.rotation * g_down_b09b58;
 	beamDirection = body->pose->transform.rotation.TransposedMultiply(beamDirection);
 }
 #pragma code_seg()
