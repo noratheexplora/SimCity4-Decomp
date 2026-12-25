@@ -1,4 +1,3 @@
-//@@block 00491230
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -36,13 +35,15 @@ struct cS3DBox
 	cS3DBox() : minimum(1.0f, 1.0f, 1.0f), maximum(0.0f, 0.0f, 0.0f) {}
 };
 
+// codegen-only: __forceinline on the two constructors and the two RotateY functions. Each one
+// alone as plain inline raises the strict distance from 177 to 198, 316, 293 and 298.
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3() {}
 	cS3DVector3 GetColumn(int i) const { return cS3DVector3((&rows[0].x)[i], (&rows[1].x)[i], (&rows[2].x)[i]); }
 	void SetColumn(int i, const cS3DVector3 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
-	__forceinline void SetIdentity()
+	void SetIdentity()
 	{
 		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
 		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
@@ -256,8 +257,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 	cRZAutoRefCount<cISC4BuildingOccupant> building(queriedBuilding);
 	if (queriedBuilding)
 		queriedBuilding->Release();
-	// The binary keeps the network comparison as a byte, tests it, and leaves through the
-	// building arm's exit: one flag and one shared return after the arms.
+	// The binary keeps the network comparison as a byte and tests it after the arms.
 	bool hasShadow = true;
 	uint32_t modelType;
 	if (building)
@@ -265,7 +265,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 		modelType = building->GetBuildingType();
 		bool noBuildingShadow = false;
 		if (GetPropertyValue(properties, 0xea3209f9, &noBuildingShadow) && noBuildingShadow)
-			hasShadow = false;
+			return false;
 	}
 	else
 	{
@@ -307,24 +307,23 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 		if (key.instance != 0)
 		{
 			cRZAutoRefCount<cS3DModel> model;
-			if (mResourceManager->GetResource(key, 0x9ad0e7e3, model.AsPPVoid(), 0, 0))
+			if (!mResourceManager->GetResource(key, 0x9ad0e7e3, model.AsPPVoid(), 0, 0))
+				continue;
+			model->GetMesh(0, mesh.AsPPVoid());
+			if (mesh && mesh->GetPartCount() != 0 && (allowMultipart || mesh->GetPartCount() == 1))
 			{
-				model->GetMesh(0, mesh.AsPPVoid());
-				if (mesh && mesh->GetPartCount() != 0 && (allowMultipart || mesh->GetPartCount() == 1))
-				{
-					model->GetBounds(&modelBounds);
-					if ((modelBounds.maximum.y - modelBounds.minimum.y) * mCameraControl->scale < DAT_00b43cc4->renderProperties->minShadowHeight)
-						return false;
-					break;
-				}
+				model->GetBounds(&modelBounds);
+				if ((modelBounds.maximum.y - modelBounds.minimum.y) * mCameraControl->scale < DAT_00b43cc4->renderProperties->minShadowHeight)
+					return false;
+				break;
 			}
 		}
 	}
 	if (modelZoom < 0)
 		return false;
 
-	cS3DVector3 position;
 	cS3DTransform transform;
+	cS3DVector3 position;
 	occupant->GetPosition(&position);
 	ApplyModelTransform(properties, viewIndependent, modelType, position, 0, transform);
 	transform.RotateY(-1.5707964f);

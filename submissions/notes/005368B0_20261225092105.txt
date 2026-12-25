@@ -1,0 +1,1 @@
+005368B0	noratheexplora	b128 el: no change (0.020). No effect: named fields against [] in operator=, Dot, Cross and TransposedMultiply. Worse: forward = rotation * forward * scale in one expression (42 lines), rotation * direction direct (77), no scale (101). Same three places left. Written from the binary only.
