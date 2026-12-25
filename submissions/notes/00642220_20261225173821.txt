@@ -1,0 +1,1 @@
+00642220	noratheexplora	b129 de: 46 more forms of the row span loop (float[2] rows, operator[] by value and reference with .x/.y mixes, conversion operator, X()/Y() getters, Length(), float index spellings, sum orders): all 24 counted rows as before, spans[i].x stays folded into the moving pointer. Written from the binary only.

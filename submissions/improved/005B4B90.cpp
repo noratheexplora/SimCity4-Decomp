@@ -244,6 +244,7 @@ public:
 
 	uint32_t field_0x00;
 	uint32_t field_0x04;
+	int GetVerticesPerPrimitive() const { return mVerticesPerPrimitive; }
 	int mVerticesPerPrimitive;                                  // +0x08
 	uint32_t pad_0x0c[13];
 };
@@ -349,7 +350,7 @@ void cSC4ParticlesEffect::RenderBufferedParticles(SC4DrawContext *context)
 		mPrimitivePool.Clear();
 		mPrimitivePool.AddIndices(count);
 		// worked out before the binary loads mVertexBuffer
-		tParticleVertex *vertices = mVertexBuffer->Lock(0, mPrimitivePool.mVerticesPerPrimitive * count);
+		tParticleVertex *vertices = mVertexBuffer->Lock(0, mPrimitivePool.GetVerticesPerPrimitive() * count);
 		if (!vertices)
 			return;
 		__try
@@ -450,6 +451,7 @@ void cSC4ParticlesEffect::RenderBufferedParticles(SC4DrawContext *context)
 		mBounds.Inflate(mDescription->sizeCurve[0]);
 }
 #pragma code_seg()
+// needs-merge-with: src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005B4B90
 // needs-merge-with: src/game/_unsorted/SUB12182206_005AC070_MU.cpp
