@@ -1,0 +1,1 @@
+008D1F80	noratheexplora	The plus form that solved its twin 008D2140 is worse here (0.176 against 0.023): the halves come out in swapped registers. Tried both orders of the terms, the halves and the two colour locals, and masks in locals (best 0.137). Written from the binary only.

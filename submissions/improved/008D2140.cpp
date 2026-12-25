@@ -48,8 +48,8 @@ void BlockProc8D2140(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch
 		return;
 	u16 *dst = dstPixels;
 	const sBlk *src = blocks;
-	int dstSkip = (pitch - blocksW * 2) * 4;
 	int srcSkip = srcPitch - blocksW;
+	int dstSkip = (pitch - blocksW * 2) * 4;
 	do
 	{
 		int n = blocksW;
