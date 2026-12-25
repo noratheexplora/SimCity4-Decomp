@@ -1,0 +1,1 @@
+006F70E0	noratheexplora	b128 dn: products without casts, swapped, inline Weigh/Mul/ValueAt helpers, running sum, bracketed sum, operator[] on the two grid triples, float result local: plain operand and cast forms stay at 2 rows, everything else 14-130. Written from the binary only.

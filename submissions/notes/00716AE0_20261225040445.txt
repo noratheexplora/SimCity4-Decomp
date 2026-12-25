@@ -1,0 +1,1 @@
+00716AE0	noratheexplora	b128 dn: value-or-default reads, clearing of a cell, speed conversion and 1/x as inline functions, std::min forms, bool cast, alone and in pairs (62 variants): always 12 rows. Written from the binary only.

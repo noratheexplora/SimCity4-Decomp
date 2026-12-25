@@ -1,0 +1,1 @@
+00917E7C	noratheexplora	b128 dn: 12 more forms of the length sum (assignment inside the condition, two statements with casts, subtracting the negative, prefixLength local, out initialised at its declaration): always the strlen call before out - buffer (9 rows). Written from the binary only.
