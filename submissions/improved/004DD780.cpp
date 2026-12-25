@@ -10,8 +10,7 @@
 template <class T> class cRZAutoRefCount
 {
 public:
-	// codegen-only: noinline, cl expands the plain constructor; the binary calls 0x004F20C0 at both places
-	__declspec(noinline) cRZAutoRefCount(T *object) : p(object)
+	cRZAutoRefCount(T *object) : p(object)
 	{
 		if (p)
 			p->AddRef();
@@ -46,9 +45,15 @@ class cRZCellMapBool
 public:
 	cRZCellMapBool(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
 	virtual ~cRZCellMapBool();
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-	void Set(uint32_t x, uint32_t z) { mColumns[x][z >> 5] |= 1 << (z & 31); }
-	void Clear(uint32_t x, uint32_t z) { mColumns[x][z >> 5] &= ~(1 << (z & 31)); }
+	bool GetValue(uint32_t x, uint32_t z) const { uint32_t index = z >> 5; uint32_t mask = 1 << (z & 31); return (mColumns[x][index] & mask) != 0; }
+	void SetValue(uint32_t x, uint32_t z, bool value)
+	{
+		uint32_t index = z >> 5;
+		if (value)
+			mColumns[x][index] |= 1 << (z & 31);
+		else
+			mColumns[x][index] &= ~(1 << (z & 31));
+	}
 
 	uint32_t mWidth, mHeight, mUnused;
 	uint32_t **mColumns;
@@ -65,9 +70,11 @@ public:
 			return mCells.GetValue(column, row);
 		return false;
 	}
-	void Include(int x, int z) { mCells.Set(x - mBounds.left, z - mBounds.top); }
-	// codegen-only: __forceinline, with the plain member one place stays a call; the binary expands it everywhere
-	__forceinline void Exclude(int x, int z) { mCells.Clear(x - mBounds.left, z - mBounds.top); }
+	void SetCell(int x, int z, bool value)
+	{
+		uint32_t column = x - mBounds.left, row = z - mBounds.top;
+		mCells.SetValue(column, row, value);
+	}
 
 	tCellRect mBounds;
 	cRZCellMapBool mCells;
@@ -258,13 +265,13 @@ public:
 private:
 	char pad_0x00c[0x18 - 0xc];
 	cIGZMessageServer2 *mMessageServer;                 // +0x18
-	cISC4City *mCity;                                   // +0x1c
-	cISC4OccupantManager *mOccupantManager;             // +0x20
-	cISTETerrain *mTerrain;                             // +0x24
+	cISC4City *mCity;                 // +0x1c
+	cISC4OccupantManager *mOccupantManager;                 // +0x20
+	cISTETerrain *mTerrain;                 // +0x24
 	uint32_t field_0x28;
-	cISC4BudgetSimulator *mBudget;                      // +0x2c
+	cISC4BudgetSimulator *mBudget;                 // +0x2c
 	char pad_0x030[0x48 - 0x30];
-	cISC4SimGrid *mZoneGrid;                            // +0x48
+	cISC4SimGrid *mZoneGrid;                 // +0x48
 	int mZoneCounts[kZoneTypeCount];                    // +0x4c
 	char pad_0x08c[0x11c - 0x8c];
 	int mMinimumSize[kZoneTypeCount];                   // +0x11c, read by 0x004DC460 as the members below
@@ -290,20 +297,17 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 
 	if (zoneType >= kZoneTypeCount)
 		zoneType = kZoneNone;
-	if (!anySize)
+	if (!anySize && (width < mMinimumSize[zoneType] || height < mMinimumSize[zoneType]))
 	{
-		if (width < mMinimumSize[zoneType] || height < mMinimumSize[zoneType])
-		{
-			reason = kTooSmall;
-			allowed = false;
-		}
-		else if (width > mMaximumSize[zoneType] || height > mMaximumSize[zoneType])
-		{
-			reason = kTooLarge;
-			allowed = false;
-		}
+		reason = kTooSmall;
+		allowed = false;
 	}
-	if (allowed)
+	else if (!anySize && (width > mMaximumSize[zoneType] || height > mMaximumSize[zoneType]))
+	{
+		reason = kTooLarge;
+		allowed = false;
+	}
+	else
 	{
 		DAT_00b43d68->GetTerrain();
 		cISC4LotManager *lotManager = DAT_00b43d08;
@@ -324,7 +328,7 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 				{
 					if (zoneType != kZoneNone)
 					{
-						region.Exclude(x, z);
+						region.SetCell(x, z, false);
 						continue;
 					}
 					if (network->vfn_0x58(3))
@@ -340,14 +344,14 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 					}
 					if (zoneType != kZoneType12 && zoneType != kZoneNone)
 					{
-						region.Exclude(x, z);
+						region.SetCell(x, z, false);
 						continue;
 					}
 				}
 				if (test && zoneType != kZoneNone && zoneType != kZoneType15
 					&& DAT_00b43d68->GetTerrain()->GetSlope(tCellRect(x, z, x, z), true) > mMaximumSlope[zoneType])
 				{
-					region.Exclude(x, z);
+					region.SetCell(x, z, false);
 					continue;
 				}
 				cISC4Lot *lot = lotManager->GetLot(x, z, false);
@@ -366,7 +370,7 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 								allowed = false;
 								goto checked;
 							}
-							region.Exclude(x, z);
+							region.SetCell(x, z, false);
 							continue;
 						}
 					}
@@ -379,7 +383,7 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 							allowed = false;
 							goto checked;
 						}
-						region.Exclude(x, z);
+						region.SetCell(x, z, false);
 						continue;
 					}
 					cISC4LotConfiguration *configuration = lot->GetConfiguration();
@@ -388,7 +392,7 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 						cISC4Occupant *occupant = lot->GetOccupant();
 						if (test && occupant && !occupant->vfn_0x0c()->vfn_0x38(2))
 						{
-							region.Exclude(x, z);
+							region.SetCell(x, z, false);
 							continue;
 						}
 						if (std::find(lots.begin(), lots.end(), cRZAutoRefCount<cISC4Lot>(lot)) == lots.end())
@@ -447,35 +451,38 @@ checked:
 	}
 	if (allowed && execute)
 	{
-		if (!mBudget->WithdrawFunds(cost))
+		if (mBudget->WithdrawFunds(cost))
+		{
+			if (!changes.empty())
+			{
+				cSC4CellRegion *changed = new cSC4CellRegion(region.mBounds, false);
+				std::vector<std::vector<char> > &cells = *mZoneGrid->GetCells();
+				for (std::vector<tZonedCell>::iterator it = changes.begin(); it != changes.end(); ++it)
+				{
+					changed->SetCell(it->x, it->z, true);
+					cells[it->x][it->z] = zoneType;
+					mZoneCounts[it->oldZoneType]--;
+					mZoneCounts[zoneType]++;
+				}
+				DAT_00b43d00->ShowLots(1, &lots, testFlag, 0x2000, 0, 0, 0, 0);
+				DAT_00b43db0->SetZonedCells(changed, zoneType, test);
+
+				cSC4ZoneMessage *message = new cSC4ZoneMessage;
+				message->AddRef();
+				message->SetType(0x7699455);
+				message->SetData1(this);
+				message->SetSender(this);
+				message->SetData2(changed);
+				message->SetData3(zoneType);
+				message->SetData4(testFlag);
+				mMessageServer->MessageSend(message, 0);
+				message->Release();
+			}
+		}
+		else
 		{
 			allowed = false;
 			reason = kNotEnoughFunds;
-		}
-		else if (!changes.empty())
-		{
-			cSC4CellRegion *changed = new cSC4CellRegion(region.mBounds, false);
-			std::vector<std::vector<char> > &cells = *mZoneGrid->GetCells();
-			for (std::vector<tZonedCell>::iterator it = changes.begin(); it != changes.end(); ++it)
-			{
-				changed->Include(it->x, it->z);
-				cells[it->x][it->z] = zoneType;
-				mZoneCounts[it->oldZoneType]--;
-				mZoneCounts[zoneType]++;
-			}
-			DAT_00b43d00->ShowLots(1, &lots, testFlag, 0x2000, 0, 0, 0, 0);
-			DAT_00b43db0->SetZonedCells(changed, zoneType, test);
-
-			cSC4ZoneMessage *message = new cSC4ZoneMessage;
-			message->AddRef();
-			message->SetType(0x7699455);
-			message->SetData1(this);
-			message->SetSender(this);
-			message->SetData2(changed);
-			message->SetData3(zoneType);
-			message->SetData4(testFlag);
-			mMessageServer->MessageSend(message, 0);
-			message->Release();
 		}
 	}
 	if (costOut)
