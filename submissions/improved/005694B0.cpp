@@ -28,7 +28,7 @@ struct cS3DVector3
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
 	float LengthSquared() const { return x * x + y * y + z * z; }
 	float Length() const { return (float)sqrt(LengthSquared()); }
-	void Normalize() { *this *= DAT_00b0a18c / Length(); }
+	void Normalize() { float scale = DAT_00b0a18c / Length(); x *= scale; y *= scale; z *= scale; }
 };
 
 // same members as in the integrated 00546F30 and 0062D450
