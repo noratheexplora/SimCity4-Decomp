@@ -1,0 +1,1 @@
+009C1E6D	noratheexplora	b128 dp: one instruction pair left (store of left before 'sub eax,edx'). Set by const reference, SetMargins(width) subtracting inside, SetLeftTop + SetRightBottom, rect temporary, member stores through a reference, call written in both cases, right -= x: no gain. opeq, inlh nothing. Pure scheduling. Written from the binary only.
