@@ -1,0 +1,1 @@
+009143CB	noratheexplora	Batch 129: also matches when one index variable declared before the two loops is used in both (no reference needed). The original keeps the two counters in eax and ecx, which does not show one variable: held, not filed. Written from the binary only.
