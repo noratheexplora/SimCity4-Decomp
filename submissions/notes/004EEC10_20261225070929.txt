@@ -1,0 +1,1 @@
+004EEC10	noratheexplora	Typed rewrite tried again with nine forms (fail checks split or combined, one result variable, type in a local, position per case, QueryInterface result tested, AsPPVoid): best stays far above the goto draft; the shared failure block still lands after the final return instead of inside case 0x49e7b1e2. Not filed. Written from the binary only.

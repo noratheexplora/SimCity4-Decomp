@@ -3,30 +3,37 @@
 #include <ctype.h>
 #include "cRZString.h"
 
-class cSCParseError                                             // 0x1c bytes
+class cIGZExceptionBase                                         // name from the type descriptor 0x00B0A528
 {
 public:
-	cSCParseError(const char *format, ...);                     // 0x0067A250
-	virtual ~cSCParseError();
-	int code;
-	cRZString message;
+	virtual ~cIGZExceptionBase() {}
 };
+namespace nSCRes
+{
+class cParseError : public cIGZExceptionBase                    // 0x1c bytes, name from the type descriptor 0x00B0A548
+{
+public:
+	cParseError(const char *format, ...);                       // 0x0067A250
+	virtual ~cParseError();
+	int code;                                                   // +0x04
+	cRZString message;                                          // +0x08
+};
+}
 double EvalParentheses(const char **text);                      // 0x0067AC30
 void EvalTwoArguments(const char **text, double *first, double *second);   // 0x0067BAE0
 double EvalPositiveConstant(const char **text);                 // 0x00679DA0
 extern float gPi;                                               // 0x00B0D09C
 
-inline float ToRadians(double degrees) { return degrees * 0.017453292f; }
-inline float ToDegrees(double radians) { return radians * 57.29578f; }
+inline float ToRadians(double degrees) { return (float)degrees * 0.017453292f; }
+inline float ToDegrees(double radians) { return (float)radians * 57.29578f; }
 inline double Square(double x) { return x * x; }
-inline bool IsNumberStart(const char **text) { return isdigit(**text) || **text == '.'; }
 
 #pragma code_seg(".text$0067AC60")
 double EvalSignedNumber(const char **text)
 {
-	while (isspace(**text))
-		++*text;
-	if (!IsNumberStart(text))
+	for (; isspace(**text); ++*text)
+		;
+	if (!isdigit(**text) && **text != '.')
 	{
 		if (**text == '(')
 			return EvalParentheses(text);
@@ -102,13 +109,11 @@ double EvalSignedNumber(const char **text)
 				EvalTwoArguments(text, &y, &x);
 				return ToDegrees(atan2(y, x));
 			}
-			throw cSCParseError("Unknown function '%s'", name.ToChar());
+			throw nSCRes::cParseError("Unknown function '%s'", name.ToChar());
 		}
-		throw cSCParseError("Bad numerical expression");
+		throw nSCRes::cParseError("Bad numerical expression");
 	}
 	return EvalPositiveConstant(text);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the 'sqrt' arm returns before name.Free() (statement after return), so the name string is never freed; the original frees it (0x0067ADD0). Rewritten on the real cRZString with implicit destructors, real throw and no copy of the string's three pointers
-// improves: 0067AC60

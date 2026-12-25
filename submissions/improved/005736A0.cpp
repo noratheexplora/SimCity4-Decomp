@@ -539,7 +539,8 @@ void cSC4WatercraftManager::DoAnimationTick(uint32_t tick, float elapsed)
 							{
 								if (boat->path[step].x == other->path[otherStep].x && boat->path[step].z == other->path[otherStep].z)
 								{
-									if (priority == 0 && otherPriority == 0)
+									bool noPriority = priority == 0 && otherPriority == 0;
+									if (noPriority)
 										boat->SetState(0x49, 0, -1.0f, 0, 0, 0, 0);
 									else
 									{
@@ -670,5 +671,7 @@ void cSC4WatercraftManager::DoAnimationTick(uint32_t tick, float elapsed)
 	cSC4AutomataManager::DoAnimationTick(tick, elapsed);
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 005736A0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005736A0

@@ -1,0 +1,1 @@
+00546A10	noratheexplora	With 'case 6: SetAutomataFlag(2, true); break; default: SetAutomataFlag(0x4000, false); break;' and the two shared calls after the switch every other block is exact, also the type kept in edi; the first of the calls is not merged after its pushes. A second test of the type after the switch (if/else or ?:) keeps the compare. Written from the binary only.

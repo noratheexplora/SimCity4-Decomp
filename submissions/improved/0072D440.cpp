@@ -3,10 +3,10 @@ struct cISC4Lot { virtual void vfn_0x00(); virtual void AddRef(); virtual void R
 struct cRZRandom { unsigned RandomUint32Uniform(unsigned limit); };   // 0x009136B1
 extern cRZRandom gZoneRandom;                                         // 0x00B4B398
 struct cCellRegion { bool Includes(int x, int z); };                  // 0x00466610
-extern const long kFacing0;   // 0x00AB36C4
-extern const long kFacing1;   // 0x00AB36C8
-extern const long kFacing2;   // 0x00AB36CC
-extern const long kFacing3;   // 0x00AB36D0
+extern const unsigned int kFacing0;   // 0x00AB36C4
+extern const unsigned int kFacing1;   // 0x00AB36C8
+extern const unsigned int kFacing2;   // 0x00AB36CC
+extern const unsigned int kFacing3;   // 0x00AB36D0
 struct cSC4ZoneDeveloperBase
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -22,9 +22,9 @@ struct cISC4LotManager
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool CreateLot(int x, int z, int width, int depth, int facing, cISC4Lot **lot, int, int, int);   // +0x58
+	virtual bool CreateLot(int x, int z, int width, int depth, unsigned int facing, cISC4Lot **lot, int, int, int);   // +0x58
 };
-typedef std::list<long> FacingList;
+typedef std::list<unsigned int> FacingList;
 class cSC4ZoneDeveloper : public cSC4ZoneDeveloperBase, public cISC4LotManager
 {
 public:
@@ -39,6 +39,7 @@ public:
 	bool CreateLotToFaceRoad(int x, int z, int width, int depth, FacingList &facings, cISC4Lot **lot);   // 0x0072D200
 	bool IsCellAllowed(int x, int z);            // 0x0072A040
 	bool HasLotOnCell(int x, int z);             // 0x0072C050
+	// codegen-only: __forceinline; as plain inline cl keeps calls in some of the four loops (666 lines off)
 	__forceinline bool IsCellBlocked(int x, int z)
 	{
 		if (x < 0 || x >= cellCountX || z < 0 || z >= cellCountZ)
@@ -53,79 +54,70 @@ public:
 			return true;
 		return HasLotOnCell(x, z);
 	}
-	bool CreateLotRemnants(int x, int z, int width, int depth, int facing);
+	bool CreateLotRemnants(int x, int z, int width, int depth, unsigned int facing);
 };
-// body of 0x0072D200 visible: cl then knows that the facing list does not change (integrated separately; not byte-verified here)
+// 0x0072D200 (integrated): its visible body tells cl what happens to the list and to the result pointer
 #pragma code_seg(".text$0072D200")
 bool cSC4ZoneDeveloper::CreateLotToFaceRoad(int x, int z, int width, int depth, FacingList &facings, cISC4Lot **lot)
 {
 	if (facings.empty())
 	{
 		int facing = gZoneRandom.RandomUint32Uniform(4);
-		for (int i = 0; i < 4; ++i)
+		for (int i = 0; i < 4; i++)
 		{
 			facings.push_back(facing);
 			if (++facing > 3)
 				facing = 0;
 		}
 	}
+	int right = x + width - 1;
 	int bottom = z + depth - 1;
 	for (FacingList::iterator it = facings.begin(); it != facings.end(); ++it)
 	{
 		switch (*it)
 		{
-			case 0:
-				if (z > 0)
-				{
-					for (int i = x; i <= x + width - 1; ++i)
-						if (ExistsNetworkOfType(i, z - 1, 0xc49))
-							return CreateLot(x, z, width, depth, 0, lot, 0, 0, 0);
-				}
-				break;
-			case 2:
-				if (bottom < cellCountZ - 1)
-				{
-					for (int i = x; i <= x + width - 1; ++i)
-						if (ExistsNetworkOfType(i, bottom + 1, 0xc49))
-							return CreateLot(x, z, width, depth, 2, lot, 0, 0, 0);
-				}
-				break;
-			case 3:
-				if (x > 0)
-				{
-					for (int i = z; i <= bottom; ++i)
-						if (ExistsNetworkOfType(x - 1, i, 0xc49))
-							return CreateLot(x, z, width, depth, 3, lot, 0, 0, 0);
-				}
-				break;
-			case 1:
-			{
-				int right = x + width - 1;
-				if (right < cellCountX - 1)
-				{
-					for (int i = z; i <= bottom; ++i)
-						if (ExistsNetworkOfType(right + 1, i, 0xc49))
-							return CreateLot(x, z, width, depth, 1, lot, 0, 0, 0);
-				}
-				break;
-			}
+		case 0:
+			if (z > 0)
+				for (int i = x; i <= right; i++)
+					if (ExistsNetworkOfType(i, z - 1, 0xc49))
+						return CreateLot(x, z, width, depth, 0, lot, 0, 0, 0);
+			break;
+		case 2:
+			if (bottom < cellCountZ - 1)
+				for (int i = x; i <= right; i++)
+					if (ExistsNetworkOfType(i, bottom + 1, 0xc49))
+						return CreateLot(x, z, width, depth, 2, lot, 0, 0, 0);
+			break;
+		case 3:
+			if (x > 0)
+				for (int i = z; i <= bottom; i++)
+					if (ExistsNetworkOfType(x - 1, i, 0xc49))
+						return CreateLot(x, z, width, depth, 3, lot, 0, 0, 0);
+			break;
+		case 1:
+			if (right < cellCountX - 1)
+				for (int i = z; i <= bottom; i++)
+					if (ExistsNetworkOfType(right + 1, i, 0xc49))
+						return CreateLot(x, z, width, depth, 1, lot, 0, 0, 0);
+			break;
 		}
 	}
 	return CreateLot(x, z, width, depth, facings.front(), lot, 0, 0, 0);
 }
 #pragma code_seg(".text$0072D440")
-bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, int facing)
+bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, unsigned int facing)
 {
 	bool result = false;
 	int run = 0;
 	int right = x + width - 1;
 	int bottom = z + depth - 1;
 	cISC4Lot *lot = 0;
+	int row, column, cellX, cellZ;   // shared by all five loop pairs: their stack slots agree in the binary
 	if (zoneType >= 7 && zoneType <= 9)
 	{
-		for (int cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+		for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
 		{
-			for (int cellX = x, column = 0; column < width; ++column, ++cellX)
+			for (cellX = x, column = 0; column < width; ++column, ++cellX)
 			{
 				cISC4Lot *cellLot = 0;
 				FacingList facings;
@@ -142,10 +134,10 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, in
 		{
 			FacingList facings;
 			facings.push_back(kFacing3);
-			for (int cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+			for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
 			{
 				int start = x;
-				for (int cellX = x, column = 0; column < width; ++column, ++cellX)
+				for (cellX = x, column = 0; column < width; ++column, ++cellX)
 				{
 					if (IsCellBlocked(cellX, cellZ))
 					{
@@ -183,10 +175,10 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, in
 		{
 			FacingList facings;
 			facings.push_back(kFacing1);
-			for (int cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+			for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
 			{
 				int start = right;
-				for (int cellX = right, column = 0; column < width; ++column, --cellX)
+				for (cellX = right, column = 0; column < width; ++column, --cellX)
 				{
 					if (IsCellBlocked(cellX, cellZ))
 					{
@@ -224,10 +216,10 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, in
 		{
 			FacingList facings;
 			facings.push_back(kFacing0);
-			for (int cellX = x, column = 0; column < width; ++column, ++cellX)
+			for (cellX = x, column = 0; column < width; ++column, ++cellX)
 			{
 				int start = z;
-				for (int cellZ = z, row = 0; row < depth; ++row, ++cellZ)
+				for (cellZ = z, row = 0; row < depth; ++row, ++cellZ)
 				{
 					if (IsCellBlocked(cellX, cellZ))
 					{
@@ -265,10 +257,10 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, in
 		{
 			FacingList facings;
 			facings.push_back(kFacing2);
-			for (int cellX = x, column = 0; column < width; ++column, ++cellX)
+			for (cellX = x, column = 0; column < width; ++column, ++cellX)
 			{
 				int start = bottom;
-				for (int cellZ = bottom, row = 0; row < depth; ++row, --cellZ)
+				for (cellZ = bottom, row = 0; row < depth; ++row, --cellZ)
 				{
 					if (IsCellBlocked(cellX, cellZ))
 					{
@@ -308,3 +300,4 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, in
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0072D440
+// needs-merge-with: src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
