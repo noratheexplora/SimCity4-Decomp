@@ -1,0 +1,520 @@
+// cSC4WinMapView::SetMapView: switches the city map to the data view with the given number; 0 restores the plain map.
+// The view is described by an exemplar (group 0x690F693F) whose properties are read one by one (names inferred).
+#include <stddef.h>
+#include "cRZString.h"
+
+// the shared header version, with AsPPVoid()
+template <class T> class cRZAutoRefCount
+{
+public:
+	cRZAutoRefCount() : p(0) {}
+	cRZAutoRefCount(T *q) : p(q)
+	{
+		if (p)
+			p->AddRef();
+	}
+	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
+	{
+		if (p)
+			p->AddRef();
+	}
+	~cRZAutoRefCount()
+	{
+		if (p)
+			p->Release();
+	}
+	cRZAutoRefCount &operator=(T *q)
+	{
+		if (q != p)
+		{
+			T *old = p;
+			if (q)
+				q->AddRef();
+			p = q;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)   // 0x54DB10
+	{
+		if (this != &other)
+			*this = other.p;
+		return *this;
+	}
+	T *operator->() const { return p; }
+	operator T *() const { return p; }
+	// for QueryInterface(): releases the current object first
+	void **AsPPVoid()   // 0x4F20A0
+	{
+		if (p)
+		{
+			T *old = p;
+			p = 0;
+			old->Release();
+		}
+		return (void **)&p;
+	}
+
+	T *p;
+};
+
+
+#define VP_(a, b) a##b
+#define VP(a, b) VP_(a, b)
+#define V1 virtual void VP(vslot_, __COUNTER__)();
+#define V2 V1 V1
+#define V4 V2 V2
+#define V8 V4 V4
+#define V16 V8 V8
+
+struct cISC4Occupant;
+struct cISC4OccupantFilter : cIGZUnknown
+{
+	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
+	virtual bool vfn_0x10(uint32_t type);
+	virtual bool vfn_0x14(uint32_t type);
+};
+struct cISC4OccupantTypeFilter : cIGZUnknown
+{
+	virtual uint32_t vfn_0x0c(cISC4Occupant *occupant);
+	virtual bool vfn_0x10(cISC4Occupant *occupant);
+	virtual uint32_t vfn_0x14();
+};
+struct cSC4OccupantFilter : cISC4OccupantFilter, cISC4OccupantTypeFilter
+{
+	cSC4OccupantFilter();   // 0x5EA080
+	virtual bool QueryInterface(uint32_t iid, void **out);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual uint32_t vfn_0x0c(cISC4Occupant *occupant);
+	virtual bool vfn_0x10(cISC4Occupant *occupant);
+	virtual uint32_t vfn_0x14();
+	uint32_t refCount;
+};
+struct cPlainMapFilter : cSC4OccupantFilter   // vtables 0xA87FC0 and 0xA87FA8
+{
+	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
+	virtual bool vfn_0x10(uint32_t type);
+	virtual bool vfn_0x14(uint32_t type);
+};
+struct cDataMapFilter : cISC4OccupantFilter   // TODO(layout): 0x30 bytes, class name
+{
+	cDataMapFilter();                        // 0x0079FE60
+	void AddOccupantGroup(uint32_t group);   // 0x0079FB90
+	void AddOccupantType(uint32_t type);     // 0x007A12D0
+	void SetZoneFilter(bool enable);         // 0x0079E980
+	void SetNetworkFilter(bool enable);      // 0x0079E9E0
+	virtual bool QueryInterface(uint32_t iid, void **out);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
+	virtual bool vfn_0x10(uint32_t type);
+	virtual bool vfn_0x14(uint32_t type);
+	char pad_0x04[0x28];
+	bool field_0x2c;
+	bool field_0x2d;
+	bool field_0x2e;
+};
+
+class cIGZVariant
+{
+public:
+	V4
+	virtual uint32_t GetCount();                    // +0x10
+	V16 V16 V16 V2
+	virtual bool GetValString(cIGZString &value);   // +0xdc
+	V4 V2 V1
+	virtual const bool *RefBool();                  // +0xfc
+	V1
+	virtual const uint8_t *RefUint8();              // +0x104
+	V4 V2 V1
+	virtual const uint32_t *RefUint32();            // +0x124
+	V16 V8 V4 V1
+	virtual const uint32_t *RefUint32Array();       // +0x19c
+};
+class cISCProperty
+{
+public:
+	V4 V1
+	virtual cIGZVariant *GetPropertyValue();        // +0x14
+};
+class cISCPropertyHolder
+{
+public:
+	V8 V1
+	virtual cISCProperty *GetProperty(uint32_t id);   // +0x24
+};
+class cISCResExemplar : public cIGZUnknown
+{
+public:
+	V4
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x1c
+};
+struct cGZPersistResourceKey { uint32_t type, group, instance; };
+class cIGZPersistResourceManager
+{
+public:
+	V2 V1
+	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t flags, void *segment);   // +0x0c
+};
+class cView3D
+{
+public:
+	V16 V2 V1
+	virtual void SetOccupantFilter(cISC4OccupantFilter *&filter);   // +0x4c
+	V2 V1
+	virtual void SetViewMode(int mode);             // +0x5c
+};
+class cISTETerrainView
+{
+public:
+	V16 V16 V16 V16 V16 V4
+	virtual void SetZonesVisible(bool visible);     // +0x150
+	V1
+	virtual void SetUndergroundVisible(bool visible);   // +0x158
+};
+struct cDayState { uint8_t value; };   // (a class: the byte is passed from memory)
+class cISC4City
+{
+public:
+	V16 V1
+	virtual uint8_t GetDayState();                  // +0x44
+	virtual void SetDayState(cDayState state);      // +0x48
+};
+class cISC4Renderer
+{
+public:
+	V16 V16 V8 V4 V2 V1
+	virtual void SetGridVisible(bool visible);      // +0xbc
+};
+class cISC4App
+{
+public:
+	V16 V16 V4
+	virtual cISC4Renderer *GetRenderer();           // +0x90
+};
+class cIGZWin
+{
+public:
+	V16 V8 V8 V4 V1
+	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **out);   // +0x94
+	V16 V16 V16 V4 V2
+	virtual void InvalidateSelfAndParents();        // +0x170
+};
+class cIGZWinCheck : public cIGZUnknown
+{
+public:
+	virtual cIGZWin *AsIGZWin();                    // +0x0c
+	V4
+	virtual void SetPart(int part, int state);      // +0x20
+	virtual void Refresh();                         // +0x24
+};
+class cGZWin
+{
+public:
+	V8 V2 V1
+	virtual cIGZWin *AsIGZWin();                    // +0x2c
+	char pad_0x04[0x134 - 4];
+};
+class cMapListener : public cIGZUnknown
+{
+public:
+	virtual bool Init();                            // +0x0c
+	virtual bool Shutdown();                        // +0x10
+};
+class cIGZCOM
+{
+public:
+	V2 V1
+	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out);   // +0x0c
+};
+cIGZCOM *RZGetGZCOM();                              // 0x0090DDF1
+class cMarkedCellView
+{
+public:
+	void Clear();                                   // 0x007DCD00
+	void SetFilled(bool filled);                    // 0x007DC1C0
+};
+void ReadColors(uint32_t *colors, uint32_t count, const uint32_t *source, uint32_t sourceCount);   // 0x0078D520
+
+extern cView3D *gView;                              // 0x00B43DC4
+extern cISTETerrainView *gTerrainView;              // 0x00B43CF4
+extern cISC4City *DAT_00b43d14;
+extern cISC4App *gApp;                              // 0x00B43D68
+extern cIGZPersistResourceManager *gResourceManager;   // 0x00B43CA8
+
+class cSC4WinMapView
+{
+public:
+	bool SetMapView(uint32_t view);
+private:
+	void ClearHighlights();             // 0x0079FB20
+	void UpdateHighlights();            // 0x007A1A00
+	void Update();                      // 0x007A2F60
+	void UpdateLegend();                // 0x007A17B0
+
+	int pad_0x000[2];
+	cGZWin mWindow;                     // +0x008
+	cMarkedCellView *mMarkedCellView;   // +0x13c
+	bool mbMarkCells;
+	bool mbMarkedCellViewShown;
+	bool mbActive;                      // +0x142
+	int mMode;                          // +0x144
+	int mDemandView;                    // +0x148
+	uint32_t mColors[256];              // +0x14c
+	uint32_t mBlendedColors[256];       // +0x54c
+	bool mbQuantize;                    // +0x94c
+	bool mbHasSteps;                    // +0x94d
+	uint32_t mSteps;                    // +0x950
+	uint32_t mMaximumVolume;            // +0x954
+	uint64_t mUnsignedScale;            // +0x958
+	int64_t mSignedScale;               // +0x960
+	char pad_0x968[0x980 - 0x968];
+	uint32_t mHighlightMode;            // +0x980
+	cRZString mEffectName;              // +0x984
+	uint32_t mOutlineColor;             // +0x998
+	uint32_t mCircleColor;              // +0x99c
+	char pad_0x9a0[0x9ad - 0x9a0];
+	uint8_t mTravelTypes[8];            // +0x9ad
+	uint8_t mTravelTypeCount;           // +0x9b5
+	char pad_0x9b6[0x9cc - 0x9b6];
+	uint32_t mView;                     // +0x9cc
+	cRZAutoRefCount<cMapListener> mListener;   // +0x9d0
+};
+
+// The colour with each channel multiplied by its alpha.
+inline uint32_t MultiplyByAlpha(uint32_t color)
+{
+	uint32_t alpha = color >> 24;
+	return ((((color & 0xff0000) * alpha + 0x800000) >> 8) & 0xff0000)
+		+ ((((color & 0xff) * alpha + 0x80) >> 8) & 0xff)
+		+ ((((color & 0xff00) * alpha + 0x8000) >> 8) & 0xff00)
+		+ (color & 0xff000000);
+}
+
+#pragma code_seg(".text$007A49B0")
+bool cSC4WinMapView::SetMapView(uint32_t view)
+{
+	if (!mbActive)
+		return false;
+	if (view != 0)
+		view += 0x4a0b6800;
+	if (view == mView)
+		return true;
+	if (mListener)
+	{
+		mListener->Shutdown();
+		mListener = 0;
+	}
+	ClearHighlights();
+
+	if (view == 0)
+	{
+		cRZAutoRefCount<cISC4OccupantFilter> filter(new cPlainMapFilter());
+		cView3D *view3D = gView;
+		view3D->SetViewMode(1);
+		gTerrainView->SetUndergroundVisible(false);
+		gTerrainView->SetZonesVisible(true);
+		cISC4OccupantFilter *occupantFilter = filter;
+		view3D->SetOccupantFilter(occupantFilter);
+		cDayState dayState = { DAT_00b43d14->GetDayState() };
+		DAT_00b43d14->SetDayState(dayState);
+		gApp->GetRenderer()->SetGridVisible(false);
+		mMarkedCellView->Clear();
+		mMode = 0;
+		mbQuantize = false;
+		mbHasSteps = false;
+		mHighlightMode = 0;
+		mEffectName.clear();
+		UpdateHighlights();
+		Update();
+		cRZAutoRefCount<cIGZWinCheck> check;
+		if (mWindow.AsIGZWin()->GetChildAs(0x4203, 0xca318385, check.AsPPVoid()))
+		{
+			check->SetPart(1, 0);
+			check->Refresh();
+			check->AsIGZWin()->InvalidateSelfAndParents();
+		}
+		mView = 0;
+		return true;
+	}
+
+	cRZAutoRefCount<cISCResExemplar> exemplar;
+	cGZPersistResourceKey key = { 0x6534284a, 0x690f693f, view };
+	if (gResourceManager->GetResource(key, 0xa52160f5, (void **)&exemplar.p, 0, 0))
+	{
+		cRZAutoRefCount<cDataMapFilter> filter(new cDataMapFilter());
+		cISCPropertyHolder *properties = exemplar->AsPropertyHolder();
+
+		cISCProperty *property = properties->GetProperty(0x4a0b47e0);
+		bool showAll = true;
+		if (property)
+		{
+			cIGZVariant *value = property->GetPropertyValue();
+			const uint32_t *groups = value->RefUint32Array();
+			for (int count = value->GetCount(); count != 0; --count)
+			{
+				uint32_t group = *groups++;
+				if (group)
+					filter->AddOccupantGroup(group);
+			}
+			showAll = false;
+		}
+		if ((property = properties->GetProperty(0x4a0b47e1)) != 0)
+			showAll = *property->GetPropertyValue()->RefBool();
+		filter->field_0x2c = showAll;
+		filter->field_0x2e = true;
+		if ((property = properties->GetProperty(0x4a0b47e2)) != 0)
+		{
+			if (*property->GetPropertyValue()->RefBool())
+				filter->field_0x2e = false;
+		}
+		bool showGrid = false;
+		if ((property = properties->GetProperty(0x4a0b47f0)) != 0)
+			showGrid = *property->GetPropertyValue()->RefBool();
+		gApp->GetRenderer()->SetGridVisible(showGrid);
+
+		cView3D *view3D = gView;
+		int mode = 1;
+		if ((property = properties->GetProperty(0x4a0b47e3)) != 0)
+		{
+			switch (*property->GetPropertyValue()->RefUint32())
+			{
+			case 2: mode = 2; break;
+			case 1: mode = 3; break;
+			case 0: mode = 1; break;
+			}
+		}
+		view3D->SetViewMode(mode);
+		gTerrainView->SetUndergroundVisible(mode == 3);
+		gTerrainView->SetZonesVisible(mode == 1);
+		if ((property = properties->GetProperty(0x4a0b47f1)) != 0)
+		{
+			switch (*property->GetPropertyValue()->RefUint32())
+			{
+			case 2: mode = 2; break;
+			case 1: mode = 3; break;
+			case 0: mode = 1; break;
+			}
+		}
+		switch (mode)
+		{
+		case 3:
+			filter->field_0x2d = true;
+			filter->AddOccupantType(7);
+			filter->SetZoneFilter(true);
+			break;
+		case 2:
+			filter->field_0x2d = true;
+			filter->AddOccupantType(4);
+			filter->SetNetworkFilter(true);
+			break;
+		case 1:
+			filter->field_0x2d = true;
+			filter->AddOccupantType(4);
+			filter->AddOccupantType(7);
+			break;
+		}
+		if ((property = properties->GetProperty(0x6b7c5cdd)) != 0)
+		{
+			cIGZVariant *value = property->GetPropertyValue();
+			const uint32_t *types = value->RefUint32Array();
+			mTravelTypeCount = value->GetCount();
+			if (mTravelTypeCount > 8)
+				mTravelTypeCount = 8;
+			for (int i = 0; i < mTravelTypeCount; i++)
+				mTravelTypes[i] = types[i];
+		}
+		cISC4OccupantFilter *occupantFilter = filter;
+		view3D->SetOccupantFilter(occupantFilter);
+		cDayState dayState = { DAT_00b43d14->GetDayState() };
+		if ((property = properties->GetProperty(0x4a0b47e6)) != 0)
+			dayState.value = *property->GetPropertyValue()->RefUint8();
+		DAT_00b43d14->SetDayState(dayState);
+
+		if ((property = properties->GetProperty(0x4a0b47e4)) != 0)
+		{
+			cIGZVariant *value = property->GetPropertyValue();
+			ReadColors(mColors, 256, value->RefUint32Array(), value->GetCount());
+			uint32_t *color = mColors;
+			for (int count = 256 / 4; count != 0; --count, color += 4)
+			{
+				color[256] = MultiplyByAlpha(color[0]);
+				color[257] = MultiplyByAlpha(color[1]);
+				color[258] = MultiplyByAlpha(color[2]);
+				color[259] = MultiplyByAlpha(color[3]);
+			}
+		}
+		mMarkedCellView->Clear();
+		mMode = 0;
+		if ((property = properties->GetProperty(0x4a0b47e5)) != 0)
+			mMode = *property->GetPropertyValue()->RefUint32();
+		mMarkedCellView->SetFilled(mMode == 9 || mMode == 0x4c);
+		mDemandView = 1;
+		if ((property = properties->GetProperty(0x4a0b47ed)) != 0)
+			mDemandView = *property->GetPropertyValue()->RefUint32();
+		mbQuantize = false;
+		if ((property = properties->GetProperty(0x4a0b47e7)) != 0)
+			mbQuantize = *property->GetPropertyValue()->RefBool();
+		mbHasSteps = false;
+		if ((property = properties->GetProperty(0x4a0b47e8)) != 0)
+		{
+			mbHasSteps = true;
+			mSteps = *property->GetPropertyValue()->RefUint32();
+		}
+		mbQuantize |= mbHasSteps;
+		mUnsignedScale = 0x100;
+		mSignedScale = 0x100;
+		mMaximumVolume = 0x100;
+		if ((property = properties->GetProperty(0x4a0b47ec)) != 0)
+		{
+			uint32_t maximum = *property->GetPropertyValue()->RefUint32();
+			if (maximum > 1 && maximum < 0x1000000)
+			{
+				mUnsignedScale = (uint32_t)((uint64_t)0xffff00 / maximum);
+				mSignedScale = (int)((int64_t)0x7fff00 / (int)maximum);
+			}
+			mMaximumVolume = maximum;
+		}
+		mHighlightMode = 0;
+		if ((property = properties->GetProperty(0x4a0b47e9)) != 0)
+			mHighlightMode = *property->GetPropertyValue()->RefUint32();
+		mEffectName.clear();
+		if ((property = properties->GetProperty(0x4a0b47ea)) != 0)
+			property->GetPropertyValue()->GetValString(mEffectName);
+		mOutlineColor = 0;
+		mCircleColor = 0;
+		if ((property = properties->GetProperty(0x4a0b47ef)) != 0)
+			mOutlineColor = *property->GetPropertyValue()->RefUint32();
+		if ((property = properties->GetProperty(0x4a0b47ee)) != 0)
+			mCircleColor = *property->GetPropertyValue()->RefUint32();
+		if ((property = properties->GetProperty(0x4a0b47eb)) != 0)
+		{
+			uint32_t listenerClass = *property->GetPropertyValue()->RefUint32();
+			if (RZGetGZCOM()->GetClassObject(listenerClass, 0x8a175d6b, mListener.AsPPVoid()))
+				mListener->Init();
+		}
+		UpdateHighlights();
+		Update();
+
+		cRZAutoRefCount<cIGZWinCheck> check;
+		if (mWindow.AsIGZWin()->GetChildAs(0x4203, 0xca318385, check.AsPPVoid()))
+		{
+			check->SetPart(1, 0);
+			if ((property = properties->GetProperty(0x4a0b47f5)) != 0)
+			{
+				if (*property->GetPropertyValue()->RefBool())
+					check->SetPart(1, 1);
+			}
+			check->Refresh();
+			check->AsIGZWin()->InvalidateSelfAndParents();
+		}
+		mView = view;
+		UpdateLegend();
+		return true;
+	}
+	return false;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
