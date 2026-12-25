@@ -432,9 +432,10 @@ bool cSC4WinMiniMap::GZPaint()
 			if (mMapImage->Lock(0x8040))
 			{
 				// (the start of the row is computed before the two calls)
+				cIGZBuffer *image = mMapImage;
 				uint8_t *row = surface.bits + mCanvasArea.top * surface.pitch;
 				CopyMapImage(row + mCanvasArea.left * 2, surface.pitch,
-					mMapImage->GetBits(), mMapImage->GetPitch(), mCanvasArea.Width(), mCanvasArea.Height());
+					image->GetBits(), image->GetPitch(), mCanvasArea.Width(), mCanvasArea.Height());
 				mMapImage->Unlock(0x8040);
 			}
 		}

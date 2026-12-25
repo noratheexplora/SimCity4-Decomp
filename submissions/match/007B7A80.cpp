@@ -140,17 +140,8 @@ bool cSC4WinSnapshotTaker::Init()
 			if (mSizes.empty())
 			{
 				cIGZWin *parentWin = GetParentWin();
-				uint32_t width, height;
-				if (parentWin)
-				{
-					width = parentWin->GetW();
-					height = parentWin->GetH();
-				}
-				else
-				{
-					width = 640;
-					height = 480;
-				}
+				uint32_t width = parentWin ? parentWin->GetW() : 640;
+				uint32_t height = parentWin ? parentWin->GetH() : 480;
 				mSizes.push_back(cSnapshotSize(160, 120));
 				mSizes.push_back(cSnapshotSize(320, 240));
 				mSizes.push_back(cSnapshotSize(480, 360));
@@ -202,5 +193,3 @@ bool cSC4WinSnapshotTaker::Init()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the draft passes both cursor arguments to GetCursor(id) and one to SetCursor(cursor, update); the 0 belongs to the outer call
-// improves: 007B7A80

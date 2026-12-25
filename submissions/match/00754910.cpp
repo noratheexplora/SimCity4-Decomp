@@ -80,7 +80,8 @@ void cSTETerrainView3D::DrawTerrainLayer(SC4DrawContext *context, cSTETerrainTex
 	cells.right = std::min<int>(GetColumnCount(), cells.right);
 	firstRow = std::max<int>(firstRow, firstVisibleRow);
 	endRow = std::min<int>(endRow, lastVisibleRow);
-	for (int row = firstRow; row < endRow - 1; ++row)
+	int row;
+	for (row = firstRow; row < endRow - 1; ++row)
 	{
 		if (IsRowVisible(row))
 		{
@@ -88,10 +89,10 @@ void cSTETerrainView3D::DrawTerrainLayer(SC4DrawContext *context, cSTETerrainTex
 			int last = cells.right;
 			first = std::max<int>(first, GetFirstColumn(row));
 			last = std::min<int>(last, GetEndColumn(row));
-			--last;
-			int triangleCount = (last - first) * 2;
+			int endCell = last - 1;
+			int triangleCount = (endCell - first) * 2;
 			if (triangleCount > 0)
-				layer->DrawRowSpan(row, first, last);
+				layer->DrawRowSpan(row, first, endCell);
 		}
 	}
 	layer->EndDraw();
@@ -99,43 +100,41 @@ void cSTETerrainView3D::DrawTerrainLayer(SC4DrawContext *context, cSTETerrainTex
 	context->driver->QueryInterface(0x9cd86f9, (void **)&buffers);
 	uint32_t buffer = buffers->GetBufferForFormat(11);
 	void *vertices = 0;
-	int quadCount = 0;
-	for (; firstRow < endRow - 1; ++firstRow)
+	int triangleTotal = 0;
+	for (row = firstRow; row < endRow - 1; ++row)
 	{
-		if (IsRowVisible(firstRow))
+		if (IsRowVisible(row))
 		{
 			int first = cells.left;
 			int last = cells.right;
-			first = std::max<int>(first, GetFirstColumn(firstRow));
-			last = std::min<int>(last, GetEndColumn(firstRow));
+			first = std::max<int>(first, GetFirstColumn(row));
+			last = std::min<int>(last, GetEndColumn(row));
 			if (last > first)
 			{
-				int rowBase = (gCellCountX + 1) * firstRow;
-				int lastVertex = gCellVertexIndex[rowBase + last - 1];
+				int rowBase = (gCellCountX + 1) * row;
 				int firstVertex = gCellVertexIndex[rowBase + first];
+				int lastVertex = gCellVertexIndex[rowBase + last - 1];
 				if (firstVertex < lastVertex)
 				{
 					int vertexCount = (lastVertex - firstVertex) * 4;
 					if (vertices)
 					{
-						vertices = (quadCount + vertexCount / 2) * 3 <= gMaxQuadIndices ? buffers->LockMore(buffer, vertexCount) : 0;
-						if (vertices)
-						{
-							quadCount += vertexCount / 2;
-						}
-						else
+						vertices = (triangleTotal + vertexCount / 2) * 3 <= gMaxQuadIndices ? buffers->LockMore(buffer, vertexCount) : 0;
+						if (!vertices)
 						{
 							buffers->Unlock(buffer);
-							buffers->Draw(buffer, 0, quadCount * 3, gQuadIndices);
+							buffers->Draw(buffer, 0, triangleTotal * 3, gQuadIndices);
 						}
+						else
+							triangleTotal += vertexCount / 2;
 					}
 					if (!vertices)
 					{
 						vertices = buffers->Lock(buffer, vertexCount);
-						quadCount = vertexCount / 2;
+						triangleTotal = vertexCount / 2;
 					}
 					if (vertices)
-						memcpy(vertices, gRows[firstRow].vertices + firstVertex * 128, vertexCount * 32);
+						memcpy(vertices, gRows[row].vertices + firstVertex * 128, vertexCount * 32);
 				}
 			}
 		}
@@ -143,10 +142,9 @@ void cSTETerrainView3D::DrawTerrainLayer(SC4DrawContext *context, cSTETerrainTex
 	if (vertices)
 	{
 		buffers->Unlock(buffer);
-		buffers->Draw(buffer, 0, quadCount * 3, gQuadIndices);
+		buffers->Draw(buffer, 0, triangleTotal * 3, gQuadIndices);
 	}
 	buffers->Release();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00754910

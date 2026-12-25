@@ -84,6 +84,12 @@ private:
 	uint8_t pad_0x00[0x3c];
 };
 
+// Without a group every controller matches. The binary shares the ++it behind the removal block between both tests: an inline test.
+inline bool MatchesGroup(const cAutomataGroup *group, cISC4AutomataController *controller)
+{
+	return !group || std::find(group->controllerTypes.begin(), group->controllerTypes.end(), controller->GetType()) != group->controllerTypes.end();
+}
+
 class cSC4AutomataControllerManager
 {
 public:
@@ -111,7 +117,7 @@ bool cSC4AutomataControllerManager::RemoveControllers(const cAutomataGroup *grou
 		for (ControllerList::iterator it = members.begin(); it != members.end();)
 		{
 			cISC4AutomataController *controller = *it;
-			if (!group || std::find(group->controllerTypes.begin(), group->controllerTypes.end(), controller->GetType()) != group->controllerTypes.end())
+			if (MatchesGroup(group, controller))
 			{
 				cIGZMessageServer2 *server = DAT_00b43ccc;
 				cRZMessage2Standard *message = new cRZMessage2Standard;

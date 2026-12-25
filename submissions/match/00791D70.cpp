@@ -161,123 +161,8 @@ public:
 #pragma code_seg(".text$00791D70")
 bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 {
-	// (the four cases at the top are the ones in which the original expands the smart pointer calls)
 	switch (id)
 	{
-	case 0x0b85cf92:
-	case 0x2b85cf9f:
-	case 0x2b85cfaa:
-		{
-			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x0b85cf92, 0x8810, button.AsPPVoid()))
-			{
-				if (id == 0x0b85cf92)
-					button->ToggleOn();
-				else
-					button->ToggleOff();
-			}
-			if (mDialog->AsIGZWin()->GetChildAs(0x2b85cf9f, 0x8810, button.AsPPVoid()))
-			{
-				if (id == 0x2b85cf9f)
-					button->ToggleOn();
-				else
-					button->ToggleOff();
-			}
-			if (mDialog->AsIGZWin()->GetChildAs(0x2b85cfaa, 0x8810, button.AsPPVoid()))
-			{
-				if (id == 0x2b85cfaa)
-					button->ToggleOn();
-				else
-					button->ToggleOff();
-			}
-			break;
-		}
-	case 0x6a57da4e:
-		{
-			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4c, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4d, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4e, 0x8810, button.AsPPVoid()))
-				button->ToggleOn();
-			break;
-		}
-	case 0xea57da6f:
-		SetPreferenceOptions();
-		{
-			cRZAutoRefCount<cISC4App> app(gSC4App);
-			app->vfn_0x44();
-			app->SetVideoPreset(mPreset + 0xf0c);
-			app = 0;
-			cIGZMessageServer2 *server = gMessageServer;
-			cRZAutoRefCount<cIGZMessage2Standard> message(new cRZMessage2Standard());
-			message->SetType(0x231bbf91);
-			server->MessageSend(message, 0);
-			UpdateControls();
-		}
-		break;
-	case 0xea5e99d9:
-		{
-			cRZAutoRefCount<cISC4App> app(gSC4App);
-			if (app && mPreset)
-			{
-				app->vfn_0x50(mPreset + 0xf0c);
-				Apply();
-			}
-			break;
-		}
-	case 0x2ab6c376:
-		{
-			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c376, 0x8810, button.AsPPVoid()))
-				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c377, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			break;
-		}
-	case 0x2ab6c377:
-		{
-			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c376, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c377, 0x8810, button.AsPPVoid()))
-				button->ToggleOn();
-			break;
-		}
-	case 0x2ab6c373:
-		{
-			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
-				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			break;
-		}
-	case 0x2ab6c374:
-		{
-			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
-				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			break;
-		}
-	case 0x2ab6c375:
-		{
-			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
-				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
-				button->ToggleOn();
-			break;
-		}
 	case 0x6a57da48:
 		UpdateControls();
 		break;
@@ -334,6 +219,17 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 				button->ToggleOn();
 			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4e, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
+			break;
+		}
+	case 0x6a57da4e:
+		{
+			cRZAutoRefCount<cIGZWinBtn> button;
+			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4c, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4d, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4e, 0x8810, button.AsPPVoid()))
+				button->ToggleOn();
 			break;
 		}
 	case 0x6a57da4f:
@@ -445,8 +341,8 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 		{
 			mDialog->AsIGZWin()->GetParentWin()->GetChildWindowFromID(0x2a57cb83)->SetFlag(1, true);
 			mDialog->AsIGZWin()->GetParentWin()->GetChildWindowFromID(0x2a57cb84)->SetFlag(1, false);
-			return true;
 		}
+		else
 		{
 			cRZAutoRefCount<cISC4App> app(gSC4App);
 			app->vfn_0x44();
@@ -459,6 +355,109 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 			UpdateControls();
 		}
 		break;
+	case 0xea57da6f:
+		SetPreferenceOptions();
+		{
+			cRZAutoRefCount<cISC4App> app(gSC4App);
+			app->vfn_0x44();
+			app->SetVideoPreset(mPreset + 0xf0c);
+			app = 0;
+			cIGZMessageServer2 *server = gMessageServer;
+			cRZAutoRefCount<cIGZMessage2Standard> message(new cRZMessage2Standard());
+			message->SetType(0x231bbf91);
+			server->MessageSend(message, 0);
+			UpdateControls();
+		}
+		break;
+	case 0xea5e99d9:
+		{
+			cRZAutoRefCount<cISC4App> app(gSC4App);
+			if (app && mPreset)
+			{
+				app->vfn_0x50(mPreset + 0xf0c);
+				Apply();
+			}
+			break;
+		}
+	case 0x2ab6c373:
+		{
+			cRZAutoRefCount<cIGZWinBtn> button;
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
+				button->ToggleOn();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			break;
+		}
+	case 0x2ab6c374:
+		{
+			cRZAutoRefCount<cIGZWinBtn> button;
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
+				button->ToggleOn();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			break;
+		}
+	case 0x2ab6c375:
+		{
+			cRZAutoRefCount<cIGZWinBtn> button;
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
+				button->ToggleOn();
+			break;
+		}
+	case 0x2ab6c376:
+		{
+			cRZAutoRefCount<cIGZWinBtn> button;
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c376, 0x8810, button.AsPPVoid()))
+				button->ToggleOn();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c377, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			break;
+		}
+	case 0x2ab6c377:
+		{
+			cRZAutoRefCount<cIGZWinBtn> button;
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c376, 0x8810, button.AsPPVoid()))
+				button->ToggleOff();
+			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c377, 0x8810, button.AsPPVoid()))
+				button->ToggleOn();
+			break;
+		}
+	case 0x0b85cf92:
+	case 0x2b85cf9f:
+	case 0x2b85cfaa:
+		{
+			cRZAutoRefCount<cIGZWinBtn> button;
+			if (mDialog->AsIGZWin()->GetChildAs(0x0b85cf92, 0x8810, button.AsPPVoid()))
+			{
+				if (id == 0x0b85cf92)
+					button->ToggleOn();
+				else
+					button->ToggleOff();
+			}
+			if (mDialog->AsIGZWin()->GetChildAs(0x2b85cf9f, 0x8810, button.AsPPVoid()))
+			{
+				if (id == 0x2b85cf9f)
+					button->ToggleOn();
+				else
+					button->ToggleOff();
+			}
+			if (mDialog->AsIGZWin()->GetChildAs(0x2b85cfaa, 0x8810, button.AsPPVoid()))
+			{
+				if (id == 0x2b85cfaa)
+					button->ToggleOn();
+				else
+					button->ToggleOff();
+			}
+			break;
+		}
 	case 0xab81ded5:
 	case 0xab81ded6:
 	case 0xab81ded7:
@@ -492,4 +491,3 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00791D70

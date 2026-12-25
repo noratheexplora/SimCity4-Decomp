@@ -82,14 +82,11 @@ public:
 	void DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum(SC4DrawContext *context, cSTEVertBufExtn *vertexBuffer, cRZRect cells);
 
 private:
+	static int GetRowCount() { return gVertexCountZ; }
+	static int GetColumnCount() { return gVertexCountX; }
+	static int GetFirstColumn(int row) { return gVisibleRowStart[row]; }
+	static int GetEndColumn(int row) { return gVisibleRowEnd[row]; }
 	static bool IsRowVisible(int row) { return gRowIsVisible[row] || gRowIsVisible[row + 1]; }
-	// Expanded in both row loops: the binary copies left and right to their own slots before the first comparison.
-	static void GetVisibleSpan(int row, int left, int right, int &first, int &last)
-	{
-		first = std::max<int>(left, gVisibleRowStart[row]);
-		last = std::min<int>(right, gVisibleRowEnd[row]);
-	}
-
 	char pad_0x00[0x98];
 	uint32_t mFirstVisibleRow;       // +0x98
 	uint32_t mLastVisibleRow;        // +0x9c
@@ -102,61 +99,64 @@ void cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum(S
 		return;
 	DAT_00b4c8b4 = gSurfaceVertices;
 	vertexBuffer->SetIndices(gRowIndices, true);
-	int top = std::max(0, cells.top);
-	int bottom = std::min<int>(gVertexCountZ, cells.bottom);
+	int firstRow = std::max(0, cells.top);
+	int endRow = std::min<int>(GetRowCount(), cells.bottom);
 	cells.left = std::max(0, cells.left);
-	cells.right = std::min<int>(gVertexCountX, cells.right);
-	int firstRow = std::max<int>(top, mFirstVisibleRow);
-	int lastRow = std::min<int>(bottom, mLastVisibleRow) - 1;
+	cells.right = std::min<int>(GetColumnCount(), cells.right);
+	firstRow = std::max<int>(firstRow, mFirstVisibleRow);
+	endRow = std::min<int>(endRow, mLastVisibleRow);
 	int row;
-	for (row = firstRow; row < lastRow; ++row)
+	for (row = firstRow; row < endRow - 1; ++row)
 	{
 		if (IsRowVisible(row))
 		{
-			int first, last;
-			GetVisibleSpan(row, cells.left, cells.right, first, last);
-			--last;
-			if ((last - first) * 2 > 0)
-				vertexBuffer->DrawSpan(row, first, last);
+			int first = cells.left;
+			int last = cells.right;
+			first = std::max<int>(first, GetFirstColumn(row));
+			last = std::min<int>(last, GetEndColumn(row));
+			int endCell = last - 1;
+			int triangleCount = (endCell - first) * 2;
+			if (triangleCount > 0)
+				vertexBuffer->DrawSpan(row, first, endCell);
 		}
 	}
 	vertexBuffer->Flush();
-
 	cISGLVertexBufferExtension *extension;
 	context->driver->QueryInterface(0x9cd86f9, reinterpret_cast<void **>(&extension));
 	uint32_t buffer = extension->GetBufferForFormat(11);
 	void *vertices = 0;
-	int triangleCount = 0;
-	for (row = firstRow; row < lastRow; ++row)
+	int triangleTotal = 0;
+	for (row = firstRow; row < endRow - 1; ++row)
 	{
 		if (IsRowVisible(row))
 		{
-			int first, last;
-			GetVisibleSpan(row, cells.left, cells.right, first, last);
+			int first = cells.left;
+			int last = cells.right;
+			first = std::max<int>(first, GetFirstColumn(row));
+			last = std::min<int>(last, GetEndColumn(row));
 			if (last > first)
 			{
-				int rowStart = (gCellCountX + 1) * row;
-				int lastQuad = gQuadOfCell[rowStart + last - 1];
-				int firstQuad = gQuadOfCell[rowStart + first];
+				int rowBase = (gCellCountX + 1) * row;
+				int firstQuad = gQuadOfCell[rowBase + first];
+				int lastQuad = gQuadOfCell[rowBase + last - 1];
 				if (firstQuad < lastQuad)
 				{
 					int vertexCount = (lastQuad - firstQuad) * 4;
 					if (vertices)
 					{
-						int newCount = triangleCount + vertexCount / 2;
-						if (newCount * 3 <= gRowIndexCount && (vertices = extension->LockMore(buffer, vertexCount)) != 0)
-							triangleCount = newCount;
-						else
+						vertices = (triangleTotal + vertexCount / 2) * 3 <= gRowIndexCount ? extension->LockMore(buffer, vertexCount) : 0;
+						if (!vertices)
 						{
 							extension->Unlock(buffer);
-							extension->Draw(buffer, 0, triangleCount * 3, gQuadIndices);
-							vertices = 0;
+							extension->Draw(buffer, 0, triangleTotal * 3, gQuadIndices);
 						}
+						else
+							triangleTotal += vertexCount / 2;
 					}
 					if (!vertices)
 					{
 						vertices = extension->Lock(buffer, vertexCount);
-						triangleCount = vertexCount / 2;
+						triangleTotal = vertexCount / 2;
 					}
 					if (vertices)
 						memcpy(vertices, &gRows[row].quads[firstQuad], vertexCount * sizeof(cSurfaceVertex));
@@ -167,10 +167,9 @@ void cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum(S
 	if (vertices)
 	{
 		extension->Unlock(buffer);
-		extension->Draw(buffer, 0, triangleCount * 3, gQuadIndices);
+		extension->Draw(buffer, 0, triangleTotal * 3, gQuadIndices);
 	}
 	extension->Release();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 007545C0
