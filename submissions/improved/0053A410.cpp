@@ -116,7 +116,7 @@ struct cS3DVector3
 	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
 	__forceinline cS3DVector3 &operator-=(const cS3DVector3 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
 	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-	void Normalize() { *this *= gVectorOne / Length(x, y, z); }
+	void Normalize() { *this *= gVectorOne / static_cast<float>(sqrt(x * x + y * y + z * z)); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it (50 differing lines -> 278)
@@ -147,14 +147,14 @@ struct cS3DQuaternion
 
 	void Normalize()
 	{
-		float inverse = 1.0f / static_cast<float>(sqrt(axis.x * axis.x + (axis.y * axis.y + (axis.z * axis.z + w * w))));
+		float inverse = 1.0f / static_cast<float>(sqrt(axis.y * axis.y + (axis.z * axis.z + (w * w + axis.x * axis.x))));
 		w *= inverse;
 		axis *= inverse;
 	}
 	// Shortest rotation that turns one direction into the other, expanded in 004FD420 and 00535560 too.
 	__forceinline void SetRotationBetween(const cS3DVector3 &from, const cS3DVector3 &to)
 	{
-		float cosine = Dot(to, from);
+		float cosine = Dot(from, to);
 		if (cosine >= 0.9999f)
 		{
 			axis.x = axis.y = axis.z = 0.0f;
@@ -214,7 +214,7 @@ struct cS3DMatrix3
 	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
 	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(Dot(row[0], v), Dot(row[1], v), Dot(row[2], v));
+		return cS3DVector3(row[0].y * v.y + (row[0].x * v.x + row[0].z * v.z), row[1].y * v.y + (row[1].x * v.x + row[1].z * v.z), row[2].y * v.y + (row[2].x * v.x + row[2].z * v.z));
 	}
 };
 
@@ -226,6 +226,7 @@ struct cS3DTransform
 	cS3DMatrix3 rotation;     // +0x4
 	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
+	float GetScale() const { return scale; }
 	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
 	__forceinline cS3DTransform()
 	{
@@ -245,8 +246,9 @@ struct cAttachmentPoints
 	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
 	__forceinline const std::vector<cS3DVector3> *Find(const cRZString &name) const
 	{
-		std::map<cRZString, std::vector<cS3DVector3> >::const_iterator it = mPoints.find(name);
-		return it != mPoints.end() ? &it->second : 0;
+		const std::map<cRZString, std::vector<cS3DVector3> > &points = mPoints;
+		std::map<cRZString, std::vector<cS3DVector3> >::const_iterator it = points.find(name);
+		return it != points.end() ? &it->second : 0;
 	}
 };
 class cS3DModelResource
@@ -417,7 +419,7 @@ bool cSC4Helicopter::Init()
 							orientation.SetRotationBetween(up, mUp);
 						cS3DTransform transform;
 						transform.SetRotation(orientation);
-						offset = transform.rotation * offset * transform.scale;
+						offset = transform.rotation * offset * transform.GetScale();
 						mPosition -= offset;
 					}
 				}
@@ -459,7 +461,5 @@ bool cSC4Helicopter::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0053A410
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0053A410
