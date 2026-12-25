@@ -111,9 +111,9 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 	cS3DVector3 point;
 	cS3DVector3 nextPoint;
 	cS3DVector3 couplingPoint;
-	cPassedTiles::reverse_iterator tile = tiles.rend();
 	cPathPoints *carPath = path;
 	bool onPath = false;
+	cPassedTiles::reverse_iterator tile = tiles.rend();
 	float opacity = GetOpacity();
 	cISC4Occupant *carOccupant = occupant;
 	int carPathId = pathId;
@@ -129,8 +129,10 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 	{
 		cSC4TrailerVehicle *car = *it;
 		if (opacity < 1.0f && HasFlag(1))
+		{
 			car->SetOpacity(opacity, 0.01f);
-		car->vfn_0x14c(elapsed);
+			car->vfn_0x14c(elapsed);
+		}
 		cS3DVector3 rearEnd;
 		cS3DVector3 previousDirection;
 		previous->GetPosition(rearEnd);
@@ -164,11 +166,10 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 				cISC4NetworkOccupant *network = passedOccupant->AsNetworkOccupant();
 				if (!network)
 					continue;
-				cPathPoints *networkPath = network->GetPath(passed.pathId, 0);
-				if (!networkPath)
+				carPath = network->GetPath(passed.pathId, 0);
+				if (!carPath)
 					continue;
-				carPath = networkPath;
-				carSegment = networkPath->size() - 2;
+				carSegment = carPath->size() - 2;
 				onPath = true;
 				carOccupant = passedOccupant;
 				carPathId = passed.pathId;
@@ -188,4 +189,4 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00556460
+// fixes-bug: vfn_0x14c(elapsed) is called only for a fading car (inside the opacity test), not for every car

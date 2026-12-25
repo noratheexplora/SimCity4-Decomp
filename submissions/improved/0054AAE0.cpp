@@ -12,9 +12,15 @@ struct cS3DVector3
 	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
 	// codegen-only: __forceinline (here and below), because with plain inline cl leaves calls that the original does not have
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
 	cS3DVector3 Normalized() const { float inv = g_one_b0a078 / Length(); return cS3DVector3(x * inv, y * inv, z * inv); }
-	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+	void Normalize() { *this *= g_one_b0a078 / Length(); }
+	cS3DVector3 &operator*=(float s)
+	{
+		for (int i = 0; i < 3; ++i)
+			(*this)[i] *= s;
+		return *this;
+	}
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o[0], y - o[1], z - o[2]); }
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o[0], y + o[1], z + o[2]); }
 	__forceinline cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
@@ -27,6 +33,7 @@ inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b)
 	sum += a[1] * b[1];
 	return sum;
 }
+inline float DotM(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 __forceinline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return cS3DVector3(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]);
@@ -46,18 +53,18 @@ struct cS3DMatrix3
 	// the same body as in the matched 005682F0
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q[1] * q[1] + q[1] * q[1];
-		float xx = q[0] * q[0] + q[0] * q[0];
-		float zz = q[2] * q[2] + q[2] * q[2];
+		float yy = q.y * q.y + q.y * q.y;
+		float xx = q.x * q.x + q.x * q.x;
+		float zz = q.z * q.z + q.z * q.z;
 		m[2][2] = 1.0f - xx - yy;
 		m[1][1] = 1.0f - xx - zz;
 		m[0][0] = 1.0f - yy - zz;
-		float xz = q[2] * q[0] + q[2] * q[0];
-		float xy = q[1] * q[0] + q[1] * q[0];
-		float xw = q[0] * w + q[0] * w;
-		float yz = q[2] * q[1] + q[2] * q[1];
-		float yw = q[1] * w + q[1] * w;
-		float zw = q[2] * w + q[2] * w;
+		float xz = q.z * q.x + q.z * q.x;
+		float xy = q.y * q.x + q.y * q.x;
+		float xw = q.x * w + q.x * w;
+		float yz = q.z * q.y + q.z * q.y;
+		float yw = q.y * w + q.y * w;
+		float zw = q.z * w + q.z * w;
 		m[0][1] = xy + zw;
 		m[0][2] = xz - yw;
 		m[1][0] = xy - zw;
@@ -65,19 +72,19 @@ struct cS3DMatrix3
 		m[2][0] = yw + xz;
 		m[2][1] = yz - xw;
 	}
-	// unitAxis has length 1
-	__forceinline void SetAxisHalfAngle(const cS3DVector3 &unitAxis, float halfAngle)
+	__forceinline void SetAxisAngle(const cS3DVector3 &axis, float half)
 	{
-		cS3DVector3 q(unitAxis);
-		q *= (float)sin(halfAngle);
-		SetRotation(q, (float)cos(halfAngle));
+		cS3DVector3 q(axis.Normalized());
+		float sine = sin(half);
+		q *= sine;
+		SetRotation(q, (float)cos(half));
 	}
 };
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
-	return cS3DMatrix3(cS3DVector3(Dot(a.Row(0), b.Column(0)), Dot(a.Row(0), b.Column(1)), Dot(a.Row(0), b.Column(2))),
-	                   cS3DVector3(Dot(a.Row(1), b.Column(0)), Dot(a.Row(1), b.Column(1)), Dot(a.Row(1), b.Column(2))),
-	                   cS3DVector3(Dot(a.Row(2), b.Column(0)), Dot(a.Row(2), b.Column(1)), Dot(a.Row(2), b.Column(2))));
+	return cS3DMatrix3(cS3DVector3(DotM(a.Row(0), b.Column(0)), DotM(a.Row(0), b.Column(1)), DotM(a.Row(0), b.Column(2))),
+	                   cS3DVector3(DotM(a.Row(1), b.Column(0)), DotM(a.Row(1), b.Column(1)), DotM(a.Row(1), b.Column(2))),
+	                   cS3DVector3(DotM(a.Row(2), b.Column(0)), DotM(a.Row(2), b.Column(1)), DotM(a.Row(2), b.Column(2))));
 }
 __forceinline cS3DVector3 operator*(const cS3DMatrix3 &r, const cS3DVector3 &v)
 {
@@ -175,7 +182,7 @@ bool cSC4DrivenVehicle::TurnInPlace(uint32_t time)
 			GetSoundLoops()->Start(0x13);
 			cS3DMatrix3 identity(cS3DVector3(1.0f, 0.0f, 0.0f), cS3DVector3(0.0f, 1.0f, 0.0f), cS3DVector3(0.0f, 0.0f, 1.0f));
 			cS3DMatrix3 rotation;
-			rotation.SetAxisHalfAngle(axis.Normalized(), angle * -0.5f);
+			rotation.SetAxisAngle(axis, angle * -0.5f);
 			heading = identity * rotation * heading;
 			frontPosition = position + heading * GetLength() / 2.0f;
 			state->rearPosition = position - heading * GetLength() / 2.0f;

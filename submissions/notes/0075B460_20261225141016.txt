@@ -1,0 +1,1 @@
+0075B460	noratheexplora	b129 fg: terrain vertices at +0x6c as std::vector (pointer to first, begin()): same 86 lines; loop as for(;;) with break or comma while: same; row local or index loop: worse. In the binary the vector's start stays in esi beside the iterator copy in ebp. Written from the binary only.

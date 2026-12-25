@@ -1,4 +1,5 @@
-//@@block 00746F40
+// flags: o2
+#include <vector>
 // cSTETerrain::Weather: lets steep slopes slide down on the whole terrain, the pass of 0x00745DE0 for every vertex
 extern float DAT_00b0d5dc;      // maximum altitude (200.0)
 extern float DAT_00b0d5e0;      // minimum altitude (5.0)
@@ -69,8 +70,8 @@ public:
     char pad_0x3c[0x5c - 0x3c];
     unsigned int vertexCount_;      // 0x5c
     char pad_0x60[0x6c - 0x60];
-    cSTEVertex *vertices_;          // 0x6c
-    char pad_0x70[0x7c - 0x70];
+    std::vector<cSTEVertex> vertices_;   // 0x6c
+    int pad_0x78;
     float seaLevel_;                // 0x7c
     char pad_0x80[4];
     int neighbourOffsets_[8];  // 0x84
@@ -112,5 +113,7 @@ void cSTETerrain::Weather(int passCount)
     }
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 00746F40
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00746F40

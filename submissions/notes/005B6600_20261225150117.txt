@@ -1,0 +1,1 @@
+005B6600	noratheexplora	operator+, operator- and operator+= through operator[] (as in the matched 005ADD50): 20 -> 16 lines. Same residue as before: order in the first Hermite matrix product, powers popped after row 3. 36 header spellings (singles and pairs) tried. Written from the binary only.

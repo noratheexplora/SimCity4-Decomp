@@ -1,5 +1,5 @@
 // cSC4ParticlesEffect: sets up one new particle. Member names are taken from what this function does with them.
-// codegen-only: the two __forceinline marks; plain TransformPoint stays a call (0.116), plain RandomPointInBox too.
+// codegen-only: the two marks; plain TransformPoint stays a call (0.116), plain RandomPointInBox too.
 // The original expands both.
 #include <math.h>
 #include "cRZAutoRefCount.h"
@@ -36,7 +36,11 @@ struct cS3DMatrix3
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
+	cS3DVector3 result;
+	result.x = Dot(a.rows[0], v);
+	result.y = Dot(a.rows[1], v);
+	result.z = Dot(a.rows[2], v);
+	return result;
 }
 
 struct cS3DTransform
@@ -186,7 +190,7 @@ void cSC4ParticlesEffect::EmitParticle(tParticle *particle)
 	if (mDescription->explodeSpeed > 0.0f)
 	{
 		cS3DVector3 offset = particle->position - mDescription->explodeCenter;
-		float distanceSquared = offset.LengthSquared();
+		float distanceSquared = Dot(offset, offset);
 		if (!(distanceSquared < 0.0f) && !(fabsf(distanceSquared) < 0.0001f))
 			particle->velocity += offset * (mDescription->explodeSpeed / sqrtf(distanceSquared));
 	}
@@ -231,4 +235,3 @@ void cSC4ParticlesEffect::EmitParticle(tParticle *particle)
 #pragma code_seg()
 
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005B7580

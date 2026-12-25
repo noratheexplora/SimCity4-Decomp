@@ -297,9 +297,9 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 			if (!objects)
 				continue;
 
-			int objectCount = objects->size();
 			int freeCount = 0;
 			int placedCount = 0;
+			int objectCount = objects->size();
 			std::vector<bool> isFree;
 			isFree.reserve(objectCount);
 			isFree.assign(objectCount, false);

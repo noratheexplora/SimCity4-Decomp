@@ -40,12 +40,9 @@ void UnpackOffset(uint8_t packedOffset, signed char *x, signed char *z);  // 0x6
 // Orientation of one piece as seen from another one.
 inline int GetRelativeOrientation(int orientation, int reference)
 {
-	int relative;
 	if ((orientation ^ reference) & 0x80)
-		relative = orientation + reference;
-	else
-		relative = orientation - reference + 8;
-	return relative & 0x83;
+		return (orientation + reference) & 0x83;
+	return (orientation - reference + 8) & 0x83;
 }
 struct cSC4NetworkTool
 {
@@ -135,7 +132,7 @@ bool cSC4NetworkTool::RemoveUnsupportedPieces(std::vector<sPlacedPiece> &pieces)
 			if (!supported)
 			{
 				rejectedCells.insert(piece->cell);
-				for (std::vector<sPlacedPiece>::iterator later = piece + 1, end = pieces.end(); later != end; ++later)
+				for (std::vector<sPlacedPiece>::iterator end = pieces.end(), later = piece + 1; later != end; ++later)
 				{
 					sNetworkCell *cell = worldCache.GetCell(later->cell);
 					if (cell)
@@ -143,13 +140,14 @@ bool cSC4NetworkTool::RemoveUnsupportedPieces(std::vector<sPlacedPiece> &pieces)
 				}
 				pieces.erase(piece);
 				removedAny = true;
-				continue;
 			}
+			else
+				++piece;
 		}
-		++piece;
+		else
+			++piece;
 	}
 	return !removedAny;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00635290

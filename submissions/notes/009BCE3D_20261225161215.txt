@@ -1,0 +1,1 @@
+009BCE3D	noratheexplora	b129 db: helper calls that are not expanded (HeightOf(b)) make cl evaluate GetH() first, expanded ones do not; direct chains b->AsIGZWin()->GetH() without named windows give the same rows as the draft. Left as before: height of the window first in the a && b block only. Written from the binary only.

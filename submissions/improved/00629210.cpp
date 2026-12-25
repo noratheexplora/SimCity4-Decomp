@@ -6,8 +6,10 @@
 typedef unsigned int uint32_t;
 struct tCellPoint
 {
-	int x, z;
 	tCellPoint() {}
+	tCellPoint(const tCellPoint &src) { x = src.x; z = src.z; }
+	tCellPoint &operator=(const tCellPoint &src) { x = src.x; z = src.z; return *this; }
+	int x, z;
 	tCellPoint(int cellX, int cellZ) : x(cellX), z(cellZ) {}
 	tCellPoint operator+(const tCellPoint &other) const { return tCellPoint(x + other.x, z + other.z); }
 	tCellPoint operator-(const tCellPoint &other) const { return tCellPoint(x - other.x, z - other.z); }
@@ -89,9 +91,9 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 	int type = defaultNetworkType;
 	if (networkType >= 0)
 		type = networkType;
-	bool result = true;
 	state = 3;
 	failureReason = 0;
+	bool result = true;
 	tCellPoint from(Clamp(fromX, 0, cellCountX - 1), Clamp(fromZ, 0, cellCountZ - 1));
 	tCellPoint to(Clamp(toX, 0, cellCountX - 1), Clamp(toZ, 0, cellCountZ - 1));
 	steps.clear();

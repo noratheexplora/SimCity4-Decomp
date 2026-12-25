@@ -1,11 +1,14 @@
 // cSC4ModelBasedParticlesEffect::DestroyParticle (vtable 0x00AA0C10, slot 16)
 // Ends the effect that a particle carries, starts the "_death" effect at its place and returns the particle to the pool.
 // Member names are taken from what this function does with them; classes as in 0x005B2B50, 0x005BC3B0 and 0x005AF060.
-// codegen-only: the __forceinline marks; the original expands all of the transform code (tested in 0x005BC3B0).
+// codegen-only: the __forceinline marks; as plain inline functions the marked ones stay calls, the original expands them all.
+// The transform classes are those of the matched 0x005AE6E0.
 #include <string>
 #include "cRZAutoRefCount.h"
 
 extern float DAT_00b22d4c;                                     // fill value of an unset vector component
+
+typedef unsigned char uint8_t;
 
 struct cS3DVector3
 {
@@ -17,24 +20,25 @@ struct cS3DVector3
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
 	float &operator[](int i) { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 };
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
-
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + (a.y * b.y + a.z * b.z); }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 
 	__forceinline cS3DMatrix3() {}
+	cS3DMatrix3(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
+	inline cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
 	__forceinline cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
-	__forceinline cS3DMatrix3(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
-	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
+	cS3DVector3 GetColumn(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
 	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
+	inline void SetIdentity()
 	{
 		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
 		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
@@ -45,30 +49,35 @@ inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
 	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
 }
+__forceinline cS3DVector3 RowTimesMatrix(const cS3DVector3 &row, const cS3DMatrix3 &b)
+{
+	return cS3DVector3(Dot(row, b.GetColumn(0)), Dot(row, b.GetColumn(1)), Dot(row, b.GetColumn(2)));
+}
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
-	cS3DVector3 column0(b.rows[0].x, b.rows[1].x, b.rows[2].x);
-	cS3DVector3 column1(b.rows[0].y, b.rows[1].y, b.rows[2].y);
-	cS3DVector3 column2(b.rows[0].z, b.rows[1].z, b.rows[2].z);
-	return cS3DMatrix3(cS3DVector3(Dot(a.rows[0], column0), Dot(a.rows[0], column1), Dot(a.rows[0], column2)),
-		cS3DVector3(Dot(a.rows[1], column0), Dot(a.rows[1], column1), Dot(a.rows[1], column2)),
-		cS3DVector3(Dot(a.rows[2], column0), Dot(a.rows[2], column1), Dot(a.rows[2], column2)));
+	return cS3DMatrix3(RowTimesMatrix(a.rows[0], b), RowTimesMatrix(a.rows[1], b), RowTimesMatrix(a.rows[2], b));
 }
 
 struct cS3DTransform
 {
-	unsigned char changeCount;
-	unsigned char flags;                                        // 0 while it is the identity
+	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
+
+	uint8_t changeCount;
+	uint8_t flags;                                              // 0 while it is the identity
 	cS3DMatrix3 rotation;                                       // +0x04
 	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	__forceinline cS3DTransform() : changeCount(0), flags(0) { SetIdentity(); }
-	__forceinline cS3DTransform(const cS3DTransform &o)
-		: changeCount(0), rotation(o.rotation), position(o.position), scale(o.scale)
+	__forceinline cS3DTransform()
 	{
-		flags = o.flags;
+		rotation.SetIdentity();
+		scale = 1.0f;
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
+		flags = 0;
+		changeCount = 0;
 	}
+
+	__forceinline cS3DTransform(const cS3DTransform &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
 	__forceinline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount;
@@ -78,46 +87,31 @@ struct cS3DTransform
 		flags = o.flags;
 		return *this;
 	}
-	void SetIdentity()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		flags = 0;
-		changeCount = 0;
-	}
 	void SetPosition(const cS3DVector3 &newPosition)
 	{
 		position = newPosition;
-		flags |= 1;
+		flags |= kTranslated;
 		++changeCount;
 	}
-	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
-	// the other transform is applied first
-	__forceinline cS3DTransform &operator*=(const cS3DTransform &o)
+	__forceinline void Multiply(const cS3DTransform &o)
 	{
-		if (o.flags)
+		if (flags)
 		{
-			if (flags)
-			{
-				cS3DVector3 point(o.position);
-				TransformPoint(point);
-				position = point;
-				rotation = rotation * o.rotation;
-				scale *= o.scale;
-				flags |= o.flags;
-				++changeCount;
-			}
-			else
-				*this = o;
+			position = rotation * o.position * scale + position;
+			rotation = rotation * o.rotation;
+			scale *= o.scale;
+			flags |= o.flags;
+			++changeCount;
 		}
-		return *this;
+		else
+			*this = o;
 	}
 };
+
 __forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransform &b)
 {
 	cS3DTransform result(a);
-	result *= b;
+	result.Multiply(b);
 	return result;
 }
 
@@ -215,7 +209,7 @@ private:
 	bool mHasEffectParam;                                       // +0x26f
 	int mEffectParam;                                           // +0x270
 	unsigned char pad_0x274[4];
-	cSC4ModelBasedParticlesEffect *mNextEffect;                 // +0x278, takes over the particles that reach their age
+	cRZAutoRefCount<cSC4ModelBasedParticlesEffect> mNextEffect;                 // +0x278, takes over the particles that reach their age
 };
 
 #pragma code_seg(".text$005AF390")

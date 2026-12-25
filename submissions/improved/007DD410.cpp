@@ -72,9 +72,9 @@ void cSC4PathView::DrawPath(SC4DrawContext *context, tPath *path)
 	uint32_t color = path->color;
 	uint32_t vertexCount = path->points.size() * 2;
 	tVertex *vertices = static_cast<tVertex *>(operator new[](vertexCount * sizeof(tVertex)));
+	tVertex *vertex = vertices;
 	if (vertexCount >= 4)
 	{
-		tVertex *vertex = vertices;
 		float scale = path->textureScale / (halfWidth * 2.0f);
 		context->SetRenderState(plainState);
 		int index = 0;
@@ -112,10 +112,9 @@ void cSC4PathView::DrawPath(SC4DrawContext *context, tPath *path)
 		}
 		if (path->flags & tPath::kArrowAtEnd)
 			DrawArrow(context, current, previous, color);
-		CalcEnds(previous, current, left, right);
-		vertex->Set(left, color, along.Dot(left) + offset, 0.0f);
-		++vertex;
-		vertex->Set(right, color, along.Dot(right) + offset, 1.0f);
+		CalcEnds(current, previous, right, left);
+		vertex[0].Set(left, color, along.Dot(left) + offset, 0.0f);
+		vertex[1].Set(right, color, along.Dot(right) + offset, 1.0f);
 		if (path->texture)
 		{
 			context->SetRenderState(texturedState);
@@ -125,9 +124,10 @@ void cSC4PathView::DrawPath(SC4DrawContext *context, tPath *path)
 		context->DrawPrimitives(1, 10, vertexCount, vertices);
 		if (path->texture)
 			context->SetRenderState(plainState);
+		operator delete[](vertices);
 	}
-	operator delete[](vertices);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: after the loop CalcEnds got (previous, current, left, right); the original passes (current, previous, right, left); delete[] stands inside the block for 4 or more vertices
 // improves: 007DD410

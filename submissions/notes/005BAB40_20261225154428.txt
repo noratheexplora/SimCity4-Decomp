@@ -1,0 +1,1 @@
+005BAB40	noratheexplora	Still only fld max / fadd min. 26 forms: reference locals for the two bounds, Average/Sum helpers by value and by reference in both orders, / 2, 0.5f first, double, Max or Min by value (8 and 24), own Max/Min, float casts, operand order in Bottom()/Top(): 6 at best. Record stays 0.021. Written from the binary only.

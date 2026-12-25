@@ -348,7 +348,9 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 	if (SolveNetwork(2))
 	{
 		std::hash_set<unsigned long>::iterator cell, lastCell;
-		for (cell = mCells.begin(), lastCell = mCells.end(); lastCell != cell; ++cell)
+		cell = mCells.begin();
+		lastCell = mCells.end();
+		while (cell != lastCell)
 		{
 			cSC4NetworkCellInfo *info = mCache.GetCell(*cell);
 			cISC4UndergroundOccupant *occupant;
@@ -370,6 +372,7 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 					occupants.erase(found);
 				}
 			}
+			++cell;
 		}
 	}
 	else
@@ -429,5 +432,5 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 006588D0
-// needs-merge-with: src/game/cSC4UndergroundNetworkTool/GM1262_006584D0_M.cpp
+// merge-into: src/game/cSC4UndergroundNetworkTool/GM1262_006584D0_M.cpp
+// merge-vas: 006588D0

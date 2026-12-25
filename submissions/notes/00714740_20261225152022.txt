@@ -1,0 +1,1 @@
+00714740	noratheexplora	b129: 1 instruction left, the operand order in mov ecx,[edi+ecx+0xc] (00714903). No effect: std::vector<std::vector<unsigned char>> for the flag grid with operator[], At(x, z) or plain indexing, pointer arithmetic, local row pointer (3 lines), flag reference, x = x & ~bit. Written from the binary only.

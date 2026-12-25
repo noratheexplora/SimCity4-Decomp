@@ -121,9 +121,9 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 			{
 				int columns = cellCountX + 1;
 				int vertexStep[4] = { 0, columns, 1, -columns };
+				float z = (float)(cell.z << 4);
 				int vertex = cell.z * columns + cell.x;
 				float x = (float)(cell.x << 4);
-				float z = (float)(cell.z << 4);
 				bool flipped = terrain->IsCellSplitFlipped(cell.x, cell.z);
 				for (int j = 0; j < 4; j++)
 				{
@@ -203,8 +203,8 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 			for (int j = 0; j < 4; j++)
 			{
 				tCell corner = cells[i];
-				corner.x += kCornerCells[j][0];
 				corner.z += kCornerCells[j][1];
+				corner.x += kCornerCells[j][0];
 				ClampToRange(corner.x, cellCountX);
 				ClampToRange(corner.z, cellCountZ);
 				float x = corner.x * cellSizeX;
@@ -213,11 +213,10 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 				vertices[vertexCount + j].z = z;
 				int vertexX = FloorToInt(x * 0.0625f);
 				int vertexZ = FloorToInt(z * 0.0625f);
-				int vertex = vertexZ * (cellCountX + 1) + vertexX;
-				vertices[vertexCount + j].y = terrain->GetVertexAltitude(vertex);
+				vertices[vertexCount + j].y = terrain->GetVertexAltitude(vertexZ * (cellCountX + 1) + vertexX);
 				if (keepAboveWater)
 				{
-					float waterAltitude = terrain->GetVertexWaterAltitude(vertex);
+					float waterAltitude = terrain->GetVertexWaterAltitude(vertexZ * (cellCountX + 1) + vertexX);
 					if (waterAltitude > vertices[vertexCount + j].y)
 						vertices[vertexCount + j].y = waterAltitude;
 				}

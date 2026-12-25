@@ -1,6 +1,6 @@
 // Adds one triangle of a mesh as a particle: the particle sits at the triangle's centre and the corners are kept
 // relative to it, all in world space. Member names are taken from what this function does with them.
-// codegen-only: the four __forceinline marks; the original expands the transform code everywhere, plain forms stay calls
+// codegen-only: the four marks; the original expands the transform code everywhere, plain forms stay calls
 // (tested in 0x005A9150, which uses the same transform class).
 #include <vector>
 
@@ -15,8 +15,10 @@ struct cS3DVector3
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
+	float &operator[](int i) { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 };
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
@@ -155,4 +157,3 @@ void cSC4TriangleParticlesEffect::AddTriangle(const cS3DVector3 *vertices, const
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005A9820
