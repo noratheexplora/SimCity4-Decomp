@@ -46,58 +46,58 @@ extern Terr_561A30* g_terrain_561A30;
 extern OccMgr_561A30* g_occMgr_561A30;
 extern Map_561A30* g_map_561A30;
 #pragma code_seg(".text$00561A30")
-bool FUN_00561a30(int x, int y, Net3* net, unsigned w, unsigned h, int a6, int a7)
+bool FUN_00561a30(int x, int y, Net3* net, unsigned width, unsigned height, int cornerX, int cornerZ)
 {
-    if (x < 0 || y < 0 || (unsigned)x >= w || (unsigned)y >= h || g_terrain_561A30->Blocked(x, y))
+    if (x < 0 || y < 0 || (unsigned)x >= width || (unsigned)y >= height || g_terrain_561A30->Blocked(x, y))
         return false;
     OList_561A30 list;
-    Pt_561A30 pt;
-    pt.x = x;
-    pt.y = y;
-    if (g_occMgr_561A30->Query(&list, &pt, &pt, 0x2890d4de, -1)) {
+    Pt_561A30 position;
+    position.x = x;
+    position.y = y;
+    if (g_occMgr_561A30->Query(&list, &position, &position, 0x2890d4de, -1)) {
         bool found = false;
         Node_561A30* head = list.head;
         for (Node_561A30* it = head->next; it != head; it = it->next) {
-            Occ_561A30* oc = it->item;
+            Occ_561A30* other = it->item;
             ARef_561A30<Lot_561A30> lot;
-            if (oc->QI(0xa8c86142, (void**)&lot.p)) {
+            if (other->QI(0xa8c86142, (void**)&lot.p)) {
                 int lx, lz;
                 lot->GetXZ(&lx, &lz);
                 if (lx == x && lz == y)
                     found = true;
             }
-            oc->Release();
+            other->Release();
         }
         if (found)
             return false;
     }
-    Bld_561A30** pp = g_map_561A30->At(x, y);
-    Bld_561A30* b;
-    if (pp && (b = *pp) != 0 && b->Is(0x1f4f)) {
-        if (!b->F73())
-            return true;
-        Terr_561A30* t = g_terrain_561A30;
-        float top = b->Top(a6, a7);
-        if (t->Alt(a6, a7) + 1.0f < top)
-            return false;
+    Bld_561A30** cell = g_map_561A30->At(x, y);
+    Bld_561A30* building;
+    if (cell && (building = *cell) != 0 && building->Is(0x1f4f)) {
+        if (building->F73()) {
+            Terr_561A30* terrain = g_terrain_561A30;
+            float top = building->Top(cornerX, cornerZ);
+            if (terrain->Alt(cornerX, cornerZ) + 1.0f < top)
+                return false;
+        }
         return true;
     }
-    ARef_561A30<Lot_561A30> au;
-    if (g_occMgr_561A30->Has((void**)&au.p, x, y, 0x6a11bd2b))
+    ARef_561A30<Lot_561A30> blocker;
+    if (g_occMgr_561A30->Has((void**)&blocker.p, x, y, 0x6a11bd2b))
         return false;
-    Net3* s = net->Get(x, y, 0);
-    if (!s)
+    Net3* tile = net->Get(x, y, 0);
+    if (!tile)
         return true;
-    if (s->Lanes() <= 1 || s->Lanes() >= 5)
+    if (tile->Lanes() <= 1 || tile->Lanes() >= 5)
         return true;
-    if (s->Kind() == 7) {
-        Ent2_561A30* e2 = s->F48();
-        if (e2) {
-            BBox_561A30 bb;
-            e2->F3()->Bounds(&bb.mn, &bb.mx);
-            float dx = bb.mx.x - bb.mn.x;
-            float dy = bb.mx.y - bb.mn.y;
-            float dz = bb.mx.z - bb.mn.z;
+    if (tile->Kind() == 7) {
+        Ent2_561A30* occupant = tile->F48();
+        if (occupant) {
+            BBox_561A30 box;
+            occupant->F3()->Bounds(&box.mn, &box.mx);
+            float dx = box.mx.x - box.mn.x;
+            float dy = box.mx.y - box.mn.y;
+            float dz = box.mx.z - box.mn.z;
             if ((float)sqrt(dz * dz + dy * dy + dx * dx) > 10.0f)
                 return false;
         }
@@ -107,4 +107,3 @@ bool FUN_00561a30(int x, int y, Net3* net, unsigned w, unsigned h, int a6, int a
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00561A30
