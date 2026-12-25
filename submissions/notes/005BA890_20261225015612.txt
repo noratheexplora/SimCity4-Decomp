@@ -1,0 +1,1 @@
+005BA890	noratheexplora	SetLength keeps the square root in a local before dividing (fixes the two fxch). Left: the load of j before fnstsw in the j < 0 test. No effect: conditional expression, inline AddBias helpers, denominator or numerator local, constant forms, const reference parameters. Written from the binary only.
