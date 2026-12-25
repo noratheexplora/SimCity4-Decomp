@@ -1,0 +1,1 @@
+006CB9A0	noratheexplora	Two named locals for the last row and column (row first) give a match, but nothing in the binary shows them; held. No effect: named rectangle, two-corner constructor, fields filled one by one. Written from the binary only.
