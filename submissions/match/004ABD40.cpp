@@ -77,7 +77,6 @@ private:
 };
 typedef AutoRef_004ABD40<F6Ref> tItem_004ABD40;
 typedef std::list<tItem_004ABD40, ListAlloc_004ABD40<tItem_004ABD40> > tItemList_004ABD40;
-template <> tItemList_004ABD40::iterator tItemList_004ABD40::erase(tItemList_004ABD40::iterator position);   // 0x004216E0
 extern F6Sim *DAT_00b43cec;
 extern F6Reg *DAT_00b43c94;
 struct F6Sub { void FUN_004a8570(); };
