@@ -18,7 +18,7 @@ struct cS3DVector3
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
+	cS3DVector3 operator*(float f) const { cS3DVector3 result(*this); result *= f; return result; }
 	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float LengthSquared() const { return x * x + (y * y + z * z); }
@@ -170,6 +170,7 @@ public:
 };
 struct cS3DVector2
 {
+	void Set(float x_, float y_) { x = x_; y = y_; }
 	float x, y;
 	cS3DVector2(float x_, float y_) : x(x_), y(y_) {}
 	cS3DVector2 &operator=(const cS3DVector2 &o) { x = o.x; y = o.y; return *this; }
@@ -298,13 +299,12 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 	cS3DVector3 oldPosition = position;
 	bool result = cSC4Automaton::DoPlayerDriveTick(elapsed);
 	float impact;
-	uint32_t i;
 	if (result)
 	{
 		cPlayerDriveState *state = GetPlayerDriveState();
 		cAutomatonGroup *group = GetGroup();
-		cDriveParameters *parameters = 0;
-		if (group && (parameters = group->GetDriveParameters()) != 0)
+		cDriveParameters *parameters = group ? group->GetDriveParameters() : 0;
+		if (parameters)
 		{
 			if (state->field_0x60 > parameters->field_0x5c)
 				return true;
@@ -326,15 +326,12 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				overspeed += elapsed;
 				static float noise = parameters->maximumSpeed * 0.1f;
 				float range = overspeed / parameters->overspeedTime * noise;
-				state->targetSpeed = parameters->maximumSpeed - parameters->maximumSpeed * 0.1f + DAT_00b21d78.Rand(-range, range);
+				float variation = DAT_00b21d78.Rand(-range, range);
+				float maximumSpeed = parameters->maximumSpeed;
+				state->targetSpeed = maximumSpeed - maximumSpeed * 0.1f + variation;
 			}
 			float halfTime = parameters->overspeedTime * 0.5f;
-			float pitch;
-			if (halfTime > 0.0f)
-				pitch = overspeed / halfTime;
-			else
-				pitch = 0.0f;
-			GetSoundPlayer()->SetPitch(pitch);
+			GetSoundPlayer()->SetPitch(halfTime > 0.0f ? overspeed / halfTime : 0.0f);
 			if (overspeed == 0.0f)
 			{
 				float newSpeed = currentSpeed.GetCurrent();
@@ -359,7 +356,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 		bool switched = false;
 		if (state->switchTrack)
 		{
-			for (i = 0; i < GetLookAheadCount(); ++i)
+			for (uint32_t i = 0; i < GetLookAheadCount(); ++i)
 			{
 				if (!paths || !occupant)
 					break;
@@ -375,13 +372,13 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 					if (!next)
 						break;
 					paths = next->GetPathInfo();
-					int entry = ((uint8_t)key + 2) % 4;
-					for (; neighbor; neighbor = neighbor->next)
+					bool stop = true;
+					while (neighbor)
 					{
-						std::vector<uint32_t> keys = paths->GetPaths(side, end, entry, 0xff, 4.0f);
+						std::vector<uint32_t> keys = paths->GetPaths(side, end, ((uint8_t)key + 2) % 4, 0xff, 4.0f);
 						if (keys.size() > 1)
 						{
-							if (DAT_00b43d54->GetPathKey(next, entry) && DAT_00b43d54->SwitchPath(next))
+							if (DAT_00b43d54->GetPathKey(next, ((uint8_t)key + 2) % 4) && DAT_00b43d54->SwitchPath(next))
 							{
 								cSC4AudioSoundManager *audio = GetAudioSoundManager();
 								if (audio)
@@ -395,15 +392,18 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 								switched = true;
 							}
 							key = keys.front();
+							stop = switched;
 							break;
 						}
 						else if (keys.size() == 1)
 						{
 							key = keys.front();
+							stop = false;
 							break;
 						}
+						neighbor = neighbor->next;
 					}
-					if (!neighbor || switched)
+					if (stop)
 						break;
 					occupant = next;
 				}
@@ -417,10 +417,10 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 		else if (steps > 6)
 			steps = 6;
 		float newSpeed = currentSpeed.GetCurrent();
-		float step = elapsed / steps * newSpeed;
+		float step = newSpeed * (elapsed / steps);
 		cS3DVector3 newFront;
 		SetFlag(0x2000, 0);
-		for (i = 0; i < steps; ++i)
+		for (uint32_t i = 0; i < steps; ++i)
 		{
 			if (!AdvanceAlongPath(step, front, newFront, segment, path, distance) && !vfn_0x314(newDirection))
 			{
@@ -468,7 +468,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			follow->position = cS3DVector2(position.x, position.z);
 			follow->heading = -(float)atan2(direction.x, direction.z);
 			follow->height = follow->heightOffset + position.y;
-			follow->velocity = cS3DVector2(newSpeed * direction.x * 1000.0f, newSpeed * direction.z * 1000.0f);
+			follow->velocity.Set(newSpeed * direction.x * 1000.0f, newSpeed * direction.z * 1000.0f);
 		}
 		UpdateCars();
 	}

@@ -135,6 +135,8 @@ public:
 	virtual cSC43DCamera *GetCamera();                 // +0x20
 };
 extern cSC4ViewRenderer *gRenderer;                    // 0xB43DD0
+// by value: the binary loads the pointer before it pushes the arguments (same form as GetEffectsManager in 0x005AEF20)
+inline cSC4ViewRenderer *GetRenderer() { return gRenderer; }
 class cSC4Occupant
 {
 public:
@@ -186,14 +188,14 @@ void cSC4UndergroundConnectionOccupant::CreateGeometry()
 	if (description->facesCamera)
 	{
 		float yaw, pitch, screenPitch;
-		gRenderer->GetCamera()->GetAngles(&yaw, &pitch, &screenPitch);
+		GetRenderer()->GetCamera()->GetAngles(&yaw, &pitch, &screenPitch);
 		transform.RotateY(-yaw);
 	}
 	transform.SetColumn(3, cS3DVector4(position.x, topHeight, position.z, 1.0f));
 
 	modelTransform.SetIdentity();
 	int zoom, rotation;
-	gRenderer->GetCamera()->GetZoomAndRotation(&zoom, &rotation);
+	GetRenderer()->GetCamera()->GetZoomAndRotation(&zoom, &rotation);
 	modelTransform.RotateY(GetRotationAngle(rotation));
 	modelTransform.SetColumn(3, cS3DVector4(position.x, topHeight, position.z, 1.0f));
 

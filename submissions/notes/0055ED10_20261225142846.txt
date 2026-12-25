@@ -1,0 +1,1 @@
+0055ED10	noratheexplora	No gain, 130 lines stay. Tried on the classes of the matched 0055E550: direction copied before the matrix (385, cl then keeps it on the x87 stack), the turn as a helper by value, in place or by reference (385 to 691), implicit copy constructor or assignment of the vector (362 to 665), Dot rows, by-value subscript. Written from the binary only.
