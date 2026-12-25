@@ -316,6 +316,7 @@ static bool IsAreaFree(cISC4OccupantManager *manager, uint32_t networkFlags, int
 #pragma code_seg()
 
 #pragma code_seg(".text$0062FED0")
+// One plain test per line, each with its own exit: with the tests joined by || the stack slots of `ground` and the row limit swap.
 bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &waterDepth, float &height, int networkType)
 {
 	float firstSteepHeight = 0.0f;
@@ -326,10 +327,18 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 	int row;
 	for (row = firstRow; row > 1; --row)
 	{
-		if (mSegments[row].field_0x08 || mSegments[row - 1].field_0x08 || mSegments[row - 2].field_0x08
-			|| !IsAreaFree(mOccupantManager, mBlockingNetworks, mCells[mSegments[row].first].x, mCells[mSegments[row].first].z,
-				mCells[mSegments[row].last].x, mCells[mSegments[row].last].z)
-			|| !IsStraightRow(row, networkType))
+		if (mSegments[row].field_0x08 || mSegments[row - 1].field_0x08 || mSegments[row - 2].field_0x08)
+		{
+			lowestRow = row;
+			break;
+		}
+		if (!IsAreaFree(mOccupantManager, mBlockingNetworks, mCells[mSegments[row].first].x, mCells[mSegments[row].first].z,
+				mCells[mSegments[row].last].x, mCells[mSegments[row].last].z))
+		{
+			lowestRow = row;
+			break;
+		}
+		if (!IsStraightRow(row, networkType))
 		{
 			lowestRow = row;
 			break;
@@ -353,10 +362,18 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 	bool bankFound = false;
 	for (row = lastRow; row < highestRow; ++row)
 	{
-		if (mSegments[row].field_0x08 || mSegments[row + 1].field_0x08 || mSegments[row + 2].field_0x08
-			|| !IsAreaFree(mOccupantManager, mBlockingNetworks, mCells[mSegments[row].first].x, mCells[mSegments[row].first].z,
-				mCells[mSegments[row].last].x, mCells[mSegments[row].last].z)
-			|| !IsStraightRow(row, networkType))
+		if (mSegments[row].field_0x08 || mSegments[row + 1].field_0x08 || mSegments[row + 2].field_0x08)
+		{
+			highestRow = row;
+			break;
+		}
+		if (!IsAreaFree(mOccupantManager, mBlockingNetworks, mCells[mSegments[row].first].x, mCells[mSegments[row].first].z,
+				mCells[mSegments[row].last].x, mCells[mSegments[row].last].z))
+		{
+			highestRow = row;
+			break;
+		}
+		if (!IsStraightRow(row, networkType))
 		{
 			highestRow = row;
 			break;
@@ -524,4 +541,4 @@ void cSC4NetworkTool::IdentifyBridges(int &rowCount, int networkType)
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4NetworkTool/SUB12220616_0062F760_MU.cpp
-// merge-vas: 0062FDB0 00632830
+// merge-vas: 0062FDB0 00632830 0062FED0
