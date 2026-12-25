@@ -17,7 +17,7 @@ struct sDispatchVehicle                     // value of the map, node +0x14
 class cSC4DispatchVehicleView
 {
 public:
-    typedef std::map<int, sDispatchVehicle> VehicleMap;
+    typedef std::multimap<unsigned char, sDispatchVehicle> VehicleMap;
     void Sort(cIGZUnknown *target);
 
     char pad_0x00[0x48];
