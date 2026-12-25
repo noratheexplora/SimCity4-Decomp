@@ -1,0 +1,1 @@
+0071E2F0	noratheexplora	Batch 129 probe: reading occupant through an inline function at all 8 places gives distance 0, budget read through one at any single place gives 2, so firstCell's width is a side effect of the number of inline expansions earlier in the function; no supported form found for either (occupant is a plain parameter). Not filed. Written from the binary only.
