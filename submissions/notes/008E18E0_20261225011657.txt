@@ -1,0 +1,1 @@
+008E18E0	noratheexplora	Two lines left (one swapped address pair). Matches when either w && h or useList && !device->v13() is first stored in a bool local; the binary does not show which, so it is held. Written from the binary only.

@@ -1,0 +1,1 @@
+008DCD80	noratheexplora	Only the place of pop edi is left. It is right when dirtyB = 0 or dirtyC = 0 is an assignment through an inline function that returns the object. No effect: chained assignments (4), a struct with Set/Clear/constructor, an array with a loop, pointer or float members, an inline reset member. Written from the binary only.

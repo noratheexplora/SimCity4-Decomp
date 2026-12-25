@@ -5,23 +5,41 @@ extern const float g_done_b09930;
 struct cS3DVector3 {
     float x, y, z;
     cS3DVector3() {}
-    cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    cS3DVector3(const float &x_, const float &y_, const float &z_) : x(x_), y(y_), z(z_) {}
     float Length() const { return sqrtf(x * x + y * y + z * z); }
-    inline void Normalize() { float inv = g_one_b098f4 / Length(); x *= inv; y *= inv; z *= inv; }
-     float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
+    float Normalize()   // returns the old length
+    {
+        float length = Length();
+        float scale = g_one_b098f4 / length;
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        return length;
+    }
+    float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
 };
 struct cS3DVector2 {
     float x, y;
     cS3DVector2() {}
-    cS3DVector2(float x_, float y_) : x(x_), y(y_) {}
+    cS3DVector2(const float &x_, const float &y_) : x(x_), y(y_) {}
     float Length() const { return sqrtf(x * x + y * y); }
-    inline void Normalize() { float inv = g_one_b098f4 / Length(); x *= inv; y *= inv; }
+    float Normalize()   // returns the old length
+    {
+        float length = Length();
+        float scale = g_one_b098f4 / length;
+        x *= scale;
+        y *= scale;
+        return length;
+    }
 };
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
     return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
+inline float Clamp(const float &value, const float &low, const float &high)
+{
+    return value < low ? low : (value > high ? high : value);
+}
 float __cdecl PointDistanceToRay(const cS3DVector3 &point, const cS3DVector3 &origin, const cS3DVector3 &direction);   // 0x005D71F0
 float __cdecl PointSideOfRay2D(const cS3DVector2 &point, const cS3DVector2 &origin, const cS3DVector2 &direction);    // 0x005D6890
 struct cSC4Airplane {
@@ -71,4 +89,3 @@ int cSC4Airplane::AI_FollowRay(const cS3DVector3 &origin, const cS3DVector3 &dir
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00500680
