@@ -127,6 +127,30 @@ public:
 	int field_0x360;
 	int slopeLimit;                                   // +0x364
 };
+// codegen-only: the original compiler had the bodies of push_back (0x62C0F0) and of the copy constructor (0x6251F0) in view:
+// it drops the destructor of the temporary piece. Same bodies as in the header, noinline (rel 0.19 without).
+namespace std
+{
+#pragma code_seg(".text$006251F0")
+	template <> __declspec(noinline) vector<int>::vector(const vector<int> &other)
+		: _Vector_base<int, allocator<int> >(other.size(), other.get_allocator())
+	{
+		_M_finish = __uninitialized_copy(other.begin(), other.end(), _M_start, __true_type());
+	}
+#pragma code_seg(".text$0062C0F0")
+	template <> __declspec(noinline) void vector<tPlacedPiece>::push_back(const tPlacedPiece &value)
+	{
+		if (_M_finish != _M_end_of_storage._M_data)
+		{
+			_Construct(_M_finish, value);
+			++_M_finish;
+		}
+		else
+			_M_insert_overflow(_M_finish, value, __false_type(), 1, true);
+	}
+#pragma code_seg()
+}
+
 #pragma code_seg(".text$0062CD50")
 bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t pieceId, bool commit)
 {
@@ -164,7 +188,7 @@ bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t p
             point.z = it->z + z;
             cells.push_back(point);
         }
-        for (std::vector<tHighwayCell>::iterator it = highwayCells.begin(), end = highwayCells.end(); it != end; ++it)
+        for (std::vector<tHighwayCell>::iterator it = highwayCells.begin(); it != highwayCells.end(); ++it)
         {
             tNetworkCellInfo *info = GetCellInfo((it->z << 16) + it->x);
             if (!info || !info->occupied)
@@ -192,52 +216,53 @@ bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t p
     }
     vfn_0x11c(networkType);
     FUN_006384e0();
-    if (pieceInfo->CheckPlacement(x, z, this) == 0)
+    if (pieceInfo->CheckPlacement(x, z, this) != 0)
     {
-        FUN_0063b7f0(1);
-        FUN_006355c0();
-        if (FUN_00635cb0(networkType, 0) >= 1)
+        failureReason = 0xf0000007;
+        return false;
+    }
+    FUN_0063b7f0(1);
+    FUN_006355c0();
+    if (FUN_00635cb0(networkType, 0) < 1)
+    {
+        failureReason = 0xf0000007;
+        return false;
+    }
+    bool placed = false;
+    for (int pass = 0; pass < 3 && !placed; pass++)
+    {
+        placed = FUN_00637a80(pass) && PlaceNetworkType(networkType);
+    }
+    if (!placed)
+    {
+        placed = FUN_00637a80(3);
+        if (!placed)
         {
-            bool placed = false;
-            for (int pass = 0; pass < 3 && !placed; pass++)
-            {
-                placed = FUN_00637a80(pass) && PlaceNetworkType(networkType);
-            }
-            if (!placed)
-            {
-                placed = FUN_00637a80(3);
-                if (!placed)
-                {
-                    failureReason = 0xf0000006;
-                    return placed;
-                }
-                placed = PlaceNetworkType(defaultNetworkType);
-                if (!placed)
-                {
-                    failureReason = 0xf0000008;
-                    return placed;
-                }
-            }
-            if (buildForReal)
-            {
-                std::vector<void *> occupants;
-                vfn_0x118();
-                vfn_0xf0();
-                vfn_0xe4(&occupants);
-                FUN_00629cf0();
-                FUN_00629eb0(&occupants);
-            }
-            std::list<int> placedSegments;
-            GetSegments(&segments, &placedSegments, 0);
-            FUN_0062c4b0(&placedSegments);
-            PlayConstruction(&placedSegments, true);
-            return true;
+            failureReason = 0xf0000006;
+            return placed;
+        }
+        placed = PlaceNetworkType(defaultNetworkType);
+        if (!placed)
+        {
+            failureReason = 0xf0000008;
+            return placed;
         }
     }
-    failureReason = 0xf0000007;
-    return false;
+    if (buildForReal)
+    {
+        std::vector<void *> occupants;
+        vfn_0x118();
+        vfn_0xf0();
+        vfn_0xe4(&occupants);
+        FUN_00629cf0();
+        FUN_00629eb0(&occupants);
+    }
+    std::list<int> placedSegments;
+    GetSegments(&segments, &placedSegments, 0);
+    FUN_0062c4b0(&placedSegments);
+    PlayConstruction(&placedSegments, true);
+    return true;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: slopeGridOrigin (+0x220) is never set to (0, 0) before the call of 0061F7C0; the binary stores two zeros there
 // improves: 0062CD50

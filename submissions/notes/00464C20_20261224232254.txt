@@ -1,0 +1,1 @@
+00464C20	noratheexplora	b128: with a visible body of 004650C0 (its __copy) 3 lines remain of 6; the real std::vector<double> instantiation expands its helpers (317 B, 0.806) and would need three visible or declared callees from three integrated files (00464D70, 004650C0, 00464D90). Written from the binary only.

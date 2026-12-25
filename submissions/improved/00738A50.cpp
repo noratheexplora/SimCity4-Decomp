@@ -36,31 +36,40 @@ __forceinline cS3DVector4 Cross(const cS3DVector4 &a, const cS3DVector4 &b, cons
 	result.w = -Determinant(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
 	return result;
 }
-// codegen-only: __forceinline on Cross, on Inverse and on the two constructors; plain they stay calls, the binary has none.
+// codegen-only: __forceinline on Cross, on Invert, on the default constructor and on the assignment; plain they stay calls, the binary has none.
 struct cS3DMatrix4
 {
 	cS3DVector4 rows[4];
 
 	__forceinline cS3DMatrix4() {}
-	__forceinline cS3DMatrix4(const cS3DVector4 &a, const cS3DVector4 &b, const cS3DVector4 &c, const cS3DVector4 &d)
+	__forceinline cS3DMatrix4 &operator=(const cS3DMatrix4 &other)
+	{
+		rows[0] = other.rows[0];
+		rows[1] = other.rows[1];
+		rows[2] = other.rows[2];
+		rows[3] = other.rows[3];
+		return *this;
+	}
+	cS3DMatrix4(const cS3DVector4 &a, const cS3DVector4 &b, const cS3DVector4 &c, const cS3DVector4 &d)
 	{
 		rows[0] = a;
 		rows[1] = b;
 		rows[2] = c;
 		rows[3] = d;
 	}
-	__forceinline cS3DMatrix4 Inverse() const
+	__forceinline void Invert()
 	{
 		cS3DVector4 a = Cross(rows[1], rows[2], rows[3]);
 		cS3DVector4 b = -Cross(rows[0], rows[2], rows[3]);
 		cS3DVector4 c = Cross(rows[0], rows[1], rows[3]);
 		cS3DVector4 d = -Cross(rows[0], rows[1], rows[2]);
 		float scale = 1.0f / (rows[0].x * a.x + rows[0].y * a.y + rows[0].z * a.z + rows[0].w * a.w);
-		return cS3DMatrix4(
+		cS3DMatrix4 result(
 			cS3DVector4(scale * a.x, scale * b.x, scale * c.x, scale * d.x),
 			cS3DVector4(scale * a.y, scale * b.y, scale * c.y, scale * d.y),
 			cS3DVector4(scale * a.z, scale * b.z, scale * c.z, scale * d.z),
 			cS3DVector4(scale * a.w, scale * b.w, scale * c.w, scale * d.w));
+		*this = result;
 	}
 };
 
@@ -110,10 +119,10 @@ struct tOverlay                                      // 0xB4 bytes
 class cSTEOverlayManager
 {
 public:
-	void CollectVisible(std::vector<uint32_t> &indices);   // 0x00738390
-	void DrawDecals(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<uint32_t> &indices);         // 0x00736790
-	void DrawShadows(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<uint32_t> &indices);        // 0x00736BF0
-	void DrawShadowsRough(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<uint32_t> &indices);   // 0x00737870
+	void CollectVisible(std::vector<int> &indices);   // 0x00738390
+	void DrawDecals(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<int> &indices);         // 0x00736790
+	void DrawShadows(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<int> &indices);        // 0x00736BF0
+	void DrawShadowsRough(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<int> &indices);   // 0x00737870
 	void Render(SC4DrawContext *context);
 
 	char pad_0x00[0x15];
@@ -127,6 +136,29 @@ public:
 	std::vector<tOverlay> overlays;                  // +0x98
 };
 
+// codegen-only: the binary calls clear (0x413E30) and push_back (0x7EBD30) here; with the header's bodies cl expands both
+// (rel 0.66), so they stand here with the same bodies and noinline.
+namespace std
+{
+#pragma code_seg(".text$00413E30")
+	template <> __declspec(noinline) void vector<int>::clear()
+	{
+		erase(begin(), end());
+	}
+#pragma code_seg(".text$007EBD30")
+	template <> __declspec(noinline) void vector<int>::push_back(const int &value)
+	{
+		if (_M_finish != _M_end_of_storage._M_data)
+		{
+			_Construct(_M_finish, value);
+			++_M_finish;
+		}
+		else
+			_M_insert_overflow(_M_finish, value, __true_type(), 1, true);
+	}
+#pragma code_seg()
+}
+
 #pragma code_seg(".text$00738A50")
 void cSTEOverlayManager::Render(SC4DrawContext *context)
 {
@@ -136,10 +168,10 @@ void cSTEOverlayManager::Render(SC4DrawContext *context)
 	cS3DMatrix4 transform;
 	context->ResetModelViewTransform();
 	context->GetModelViewTransform(&transform);
-	transform = transform.Inverse();
+	transform.Invert();
 	int depthOffset = context->depthOffset;
 
-	static std::vector<uint32_t> visible;
+	static std::vector<int> visible;
 	if (!isStatic && usesQuadTree)
 		CollectVisible(visible);
 	else
@@ -177,6 +209,6 @@ void cSTEOverlayManager::Render(SC4DrawContext *context)
 	}
 }
 #pragma code_seg()
-
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00738A50
+// needs-merge-with: src/game/std/GM19_007EBD30_M.cpp src/game/std/GM268_00413E30_M.cpp

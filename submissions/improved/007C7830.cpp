@@ -1,9 +1,23 @@
 // cSC43DRender (007C7830): collects the models of the visible part of the model grid and draws them.
 #include <vector>
 
+extern "C" double fabs(double);
+#pragma intrinsic(fabs)
+
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
+
+struct cS3DVector3
+{
+	cS3DVector3() {}
+	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
+	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
+	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
+
+	float x, y, z;
+};
 
 struct cScreenRect { float left, top, right, bottom; };
 struct cDepthPlane { float x, y, z, offset; };
@@ -59,6 +73,8 @@ struct SC4QuadGridElement
 	int mColumn, mRow;                 // +0x08, the first cell that holds the element
 	int pad_0x10[2];
 	cIS3DModelInstance *mModel;        // +0x18
+	cS3DVector3 mBoundsMin;            // +0x1C
+	cS3DVector3 mBoundsMax;            // +0x28
 };
 
 struct SC4QuadGridQuadrant
@@ -67,13 +83,20 @@ struct SC4QuadGridQuadrant
 	uint16_t mFlags;                   // +0x0C, 1: some element is drawable
 };
 
+struct SC4QuadGridColumn
+{
+	SC4QuadGridQuadrant *mFirst;
+	SC4QuadGridQuadrant *mLast;
+	SC4QuadGridQuadrant *mEndOfStorage;
+};
+
 class SC4QuadGrid
 {
 public:
 	void GetCellRange(const cScreenRect &rect, int *left, int *top, int *right, int *bottom);   // 0x005F29C0
 
 	int pad_0x00[5];
-	std::vector<std::vector<SC4QuadGridQuadrant> > mColumns;   // +0x14
+	SC4QuadGridColumn *mColumns;      // +0x14
 };
 
 struct cModelDrawKey
@@ -105,6 +128,24 @@ private:
 	std::vector<cModelDrawKey> mDrawLists[3];         // +0x134, drawn in this order; only the first is sorted front to back
 };
 
+#pragma code_seg(".text$007C2EB0")
+// integrated (SUB12141141_007C2EB0_MU.cpp); its body stands in front of the caller, so cl knows that it does not keep the address of the key
+void cModelDrawKey::Set(SC4QuadGridElement *element, const cDepthPlane &plane)
+{
+	mModel = element->mModel;
+	cS3DVector3 center = (element->mBoundsMin + element->mBoundsMax) * 0.5f;
+	cS3DVector3 size = element->mBoundsMax - element->mBoundsMin;
+	float extentX = (float)fabs(size.x * plane.x);
+	float extentY = (float)fabs(size.y * plane.y);
+	float depth = (extentX + extentY + (float)fabs(size.z * plane.z)) * 0.5f;
+	depth += center.y * plane.y;
+	depth += center.x * plane.x;
+	depth += center.z * plane.z;
+	depth += plane.offset;
+	float bits = depth * 65535.0f + 12582912.0f;
+	mDepth = *(int *)&bits + 0xb4c00000;
+}
+
 #pragma code_seg(".text$007C7830")
 void cSC43DRender::DrawModels()
 {
@@ -131,7 +172,7 @@ void cSC43DRender::DrawModels()
 		{
 			for (int y = top; y <= bottom; ++y)
 			{
-				SC4QuadGridQuadrant &cell = grid->mColumns[x][y];
+				SC4QuadGridQuadrant &cell = grid->mColumns[x].mFirst[y];
 				if (!cell.mElements.empty() && (cell.mFlags & 1))
 				{
 					uint32_t cellFlags = cell.mFlags & ~1;
@@ -228,3 +269,4 @@ drawOverlays:
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 007C7830
+// needs-merge-with: src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp

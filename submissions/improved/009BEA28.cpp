@@ -1,5 +1,6 @@
 // flags: o1
 // cGZWinTextEdit::GZPaint: background, the visible lines with the selection, the caret and the outline.
+// MeasureLine (0x009BDB83, one instruction form off) stands above it: the original saw its body.
 #include <stddef.h>
 #include <time.h>
 #include <stdlib.h>
@@ -49,6 +50,7 @@ struct cIGZWinScrollbar : public FillTo<cIGZUnknown, 2>
 	virtual cIGZWin *AsIGZWin() = 0;   // 0x0C
 };
 
+uint32_t __cdecl RZNextCharLength(const char *text, uint32_t length, int32_t mode);   // 0x009106A9
 uint32_t __cdecl RZCountChars(const char *text, uint32_t length, int32_t mode);   // 0x009107D8
 void RZDrawBltEdge(cIGZWinDraw *draw, cIGZUnknown *image, cRZRect *source, cRZRect *target, bool flag);   // 0x008D8800
 void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
@@ -91,6 +93,48 @@ private:
 	uint8_t pad_0x1DC[0x228 - 0x1DC];
 	bool caretVisible;                             // 0x228
 };
+
+#pragma code_seg(".text$009BDB83")
+void cGZWinTextEdit::MeasureLine(uint32_t line, uint32_t scrollX, uint32_t *start, uint32_t *end, uint32_t *indent)
+{
+	uint32_t offset = 0;
+	uint32_t step = 0;
+	uint32_t width = 0;
+	uint32_t previousWidth = 0;
+	uint32_t length = GetLineLength(line);
+	uint32_t first = lines[line];
+	const char *lineText = text.c_str() + first;
+	if (scrollX > 0)
+	{
+		offset = step = RZNextCharLength(lineText, length, characterMode);
+		while (offset < length)
+		{
+			previousWidth = width;
+			width = font->GetTextWidth(lineText, offset);
+			if (width > scrollX)
+				break;
+			step = RZNextCharLength(lineText + offset, length - offset, characterMode);
+			offset += step;
+		}
+	}
+	*start = first - step + offset;
+	*indent = previousWidth - scrollX;
+	uint32_t last = *start;
+	if (last < first + length)
+	{
+		uint32_t room = textAreaWidth - *indent;
+		uint32_t begin = last - first;
+		uint32_t next = begin + RZNextCharLength(lineText + begin, length - begin, characterMode);
+		for (; next < length; next += RZNextCharLength(lineText + next, length - next, characterMode))
+		{
+			if (font->GetTextWidth(lineText + begin, next - begin) >= room)
+				break;
+		}
+		last = first + next;
+	}
+	*end = last;
+}
+#pragma code_seg()
 
 #pragma code_seg(".text$009BEA28")
 bool cGZWinTextEdit::GZPaint()
@@ -227,9 +271,8 @@ bool cGZWinTextEdit::GZPaint()
 				p = str->c_str();
 			else
 				p = str->c_str() + lines[caretLine];
-			int32_t left = rect24.left + gutterX;
-			int32_t cx = font->GetTextWidth(p, caretColumn) + (left - scrollX);
-			if (cx >= left)
+			int32_t cx = rect24.left + gutterX + font->GetTextWidth(p, caretColumn) - scrollX;
+			if (cx >= rect24.left + gutterX)
 			{
 				uint32_t cw = (lineHeight < 0x18) ? 1 : 2;
 				int32_t right = rect24.right;

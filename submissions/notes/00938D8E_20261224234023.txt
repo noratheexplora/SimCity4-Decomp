@@ -1,0 +1,1 @@
+00938D8E	noratheexplora	b128: rel 0, only the back-edges of loops 1 and 4 differ (original computes buf + size inside both loops, ours before them). No change with pointer, integer or array forms of the end, break/for/while forms, offset loops (7), index loops (7 to 9), or other flags. Written from the binary only.
