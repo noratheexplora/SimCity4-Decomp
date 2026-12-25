@@ -1,0 +1,1 @@
+005372F0	noratheexplora	b128 ej: not worked. Its matrix block (005379AB) has exactly the pattern solved in 005368B0, 00537B80 and 0053A410: take their classes (quaternion operator[] const by value, axis.x = axis.y = axis.z = 0.0f in SetRotationBetween, cS3DTransform with rows and SetIdentity through SetColumn, expanded Clamp) before anything else. Written from the binary only.

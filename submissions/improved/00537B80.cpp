@@ -8,11 +8,9 @@
 #define V16 V4 V4 V4 V4
 extern float g_zero_b22898;         // 0x00B22898
 extern const float g_one_b09b34;    // 0x00B09B34 (1.0f)
-// the products x * x and z * z square a value on the x87 stack (fld st(0); fmulp), as a square function does
-inline double Square(double value) { return value * value; }
 inline float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
-// codegen-only: __forceinline on Normalize, SetNormalized, the matrix products, SetRotationBetween and both SetRotation: the original
-// expands them, each plain form was compiled and is worse (strict distance 181 to 359 against 79).
+// codegen-only: __forceinline on Normalize, SetNormalized, both matrix products, the matrix constructor, SetRotationBetween and both
+// SetRotation: the original expands them; each plain form was compiled alone and is worse.
 struct cS3DVector3
 {
 	float x, y, z;
@@ -32,7 +30,7 @@ struct cS3DVector3
 	float LengthSquared() const { return x * x + y * y + z * z; }
 	float Length() const { return (float)sqrt(LengthSquared()); }
 	__forceinline void Normalize() { *this *= g_one_b09b34 / Length(); }
-	__forceinline void SetNormalized(const cS3DVector3 &v) { float f = g_one_b09b34 / ::Length(v.x, v.y, v.z); x = v.x * f; y = v.y * f; z = v.z * f; }
+	__forceinline void SetNormalized(const cS3DVector3 &v) { float f = g_one_b09b34 / ::Length(v.x, v.y, v.z); Set(v.x * f, v.y * f, v.z * f); }
 };
 extern const cS3DVector3 g_down_b09b58;   // 0x00B09B58
 struct cS3DQuaternion
@@ -40,13 +38,15 @@ struct cS3DQuaternion
 	cS3DVector3 axis;
 	float w;
 	cS3DQuaternion() {}
+	// by value, as 005368B0 shows too: the binary squares a copy of each component (fld st(0); fmulp)
+	float operator[](int i) const { return (&axis.x)[i]; }
 	// Shortest rotation that turns one direction into the other, expanded in 004FD420 and 00535560 too.
 	__forceinline void SetRotationBetween(const cS3DVector3 &from, const cS3DVector3 &to)
 	{
 		float cosine = from.Dot(to);
 		if (cosine >= 0.9999f)
 		{
-			axis.Set(0.0f, 0.0f, 0.0f);
+			axis.x = axis.y = axis.z = 0.0f;
 			w = 1.0f;
 		}
 		else if (cosine <= -0.9999f)
@@ -65,51 +65,56 @@ struct cS3DQuaternion
 			w = (float)sqrt((1.0f + cosine) * 0.5f);
 		}
 	}
+
 };
-inline float DotRow(float x, float y, float z, const float *row) { return row[2] * z + row[1] * y + x * row[0]; }
-struct Matrix3
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + (a.y * b.y + a.z * b.z); }
+// layout and identity as in the matched 005AE6E0 and 00569E70
+struct cS3DMatrix3
 {
-	float m[9];
-	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const
+	cS3DVector3 rows[3];
+	__forceinline cS3DMatrix3() {}
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	void SetIdentity()
 	{
-		return cS3DVector3(DotRow(v.x, v.y, v.z, &m[0]), DotRow(v.x, v.y, v.z, &m[3]), DotRow(v.x, v.y, v.z, &m[6]));
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
+	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(::Dot(rows[0], v), ::Dot(rows[1], v), ::Dot(rows[2], v)); }
 	__forceinline cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(m[0] * v[0] + m[3] * v[1] + m[6] * v[2],
-		                   m[1] * v[0] + m[4] * v[1] + m[7] * v[2],
-		                   m[2] * v[0] + m[5] * v[1] + m[8] * v[2]);
+		return cS3DVector3(rows[0].x * v[0] + rows[1].x * v[1] + rows[2].x * v[2],
+		                   rows[0].y * v[0] + rows[1].y * v[1] + rows[2].y * v[2],
+		                   rows[0].z * v[0] + rows[1].z * v[1] + rows[2].z * v[2]);
 	}
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
-		float xx = (float)Square(q.axis.x) * 2.0f;
-		float xy = q.axis.y * q.axis.x * 2.0f;
-		float xz = q.axis.z * q.axis.x * 2.0f;
-		float xw = q.w * q.axis.x * 2.0f;
-		float yy = (float)Square(q.axis.y) * 2.0f;
-		float yz = q.axis.z * q.axis.y * 2.0f;
-		float yw = q.w * q.axis.y * 2.0f;
-		float zz = (float)Square(q.axis.z) * 2.0f;
-		float zw = q.w * q.axis.z * 2.0f;
-		m[0] = 1.0f - (yy + zz); m[1] = xy - zw; m[2] = xz + yw;
-		m[3] = xy + zw; m[4] = 1.0f - (xx + zz); m[5] = yz - xw;
-		m[6] = xz - yw; m[7] = yz + xw; m[8] = 1.0f - (xx + yy);
+		float xx = q[0] * q[0] * 2.0f;
+		float xy = q[1] * q[0] * 2.0f;
+		float xz = q[2] * q[0] * 2.0f;
+		float xw = q[3] * q[0] * 2.0f;
+		float yy = q[1] * q[1] * 2.0f;
+		float yz = q[2] * q[1] * 2.0f;
+		float yw = q[3] * q[1] * 2.0f;
+		float zz = q[2] * q[2] * 2.0f;
+		float zw = q[3] * q[2] * 2.0f;
+		rows[0].x = 1.0f - (yy + zz); rows[0].y = xy - zw; rows[0].z = xz + yw;
+		rows[1].x = xy + zw; rows[1].y = 1.0f - (xx + zz); rows[1].z = yz - xw;
+		rows[2].x = xz - yw; rows[2].y = yz + xw; rows[2].z = 1.0f - (xx + yy);
 	}
 };
 struct cS3DTransform
 {
 	unsigned char serial;     // +0x0, change counter
 	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	Matrix3 rotation;         // +0x4
+	cS3DMatrix3 rotation;         // +0x4
 	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
-	cS3DTransform() : position(0.0f, 0.0f, 0.0f)
+	cS3DTransform()
 	{
-		rotation.m[0] = 1.0f; rotation.m[3] = 0.0f; rotation.m[6] = 0.0f;
-		rotation.m[1] = 0.0f; rotation.m[4] = 1.0f; rotation.m[7] = 0.0f;
-		rotation.m[2] = 0.0f; rotation.m[5] = 0.0f; rotation.m[8] = 1.0f;
+		rotation.SetIdentity();
 		scale = 1.0f;
-		position.x = 0.0f; position.y = 0.0f; position.z = 0.0f;
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
 		flags = 0;
 		serial = 0;
 	}
@@ -137,7 +142,7 @@ struct cMarker
 struct FlightPose
 {
 	char pad_0x0[0x28];
-	Matrix3 rotation;           // +0x28
+	cS3DMatrix3 rotation;       // +0x28
 };
 struct FlightBody
 {

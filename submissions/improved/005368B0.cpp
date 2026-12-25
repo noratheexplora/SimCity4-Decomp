@@ -17,6 +17,7 @@ struct cS3DVector3
 	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
 	// a loop over the components, as in the matched 00535560 of the same class
 	cS3DVector3 &operator*=(float s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
+	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float Dot(const cS3DVector3 &o) const { return x * o[0] + y * o[1] + z * o[2]; }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o[2] - z * o[1], z * o[0] - x * o[2], x * o[1] - y * o[0]); }
 	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
@@ -28,18 +29,7 @@ struct cS3DVector3
 		z *= inverse;
 	}
 	// makes a unit vector and returns the old length
-	__forceinline float NormalizeLength()
-	{
-		float length = Length();
-		if (length > 0.0f)
-		{
-			float inverse = g_one_b09b34 / length;
-			x *= inverse;
-			y *= inverse;
-			z *= inverse;
-		}
-		return length;
-	}
+
 };
 inline float ToRadians(float tenths) { return (float)(tenths * 0.0017453292f); }
 // layout as in the matched 00535560
@@ -47,6 +37,8 @@ struct cS3DQuaternion
 {
 	cS3DVector3 axis;
 	float w;
+	// by value: the binary squares a copy of the component (fld st(0); fmulp, and fst [mem]; fmul [mem] for z)
+	float operator[](int i) const { return (&axis.x)[i]; }
 	// turn around an axis
 	void SetRotation(const cS3DVector3 &a, float angle)
 	{
@@ -64,59 +56,62 @@ struct cS3DQuaternion
 		axis *= inverse;
 	}
 };
-struct Matrix3
+inline float DotRow(float x, float y, float z, const float *row) { return x * row[0] + (y * row[1] + z * row[2]); }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + (a.y * b.y + a.z * b.z); }
+// layout and identity as in the matched 005AE6E0 and 00569E70
+struct cS3DMatrix3
 {
-	float m[9];
-	cS3DVector3 operator*(const cS3DVector3 &v) const
+	cS3DVector3 rows[3];
+	__forceinline cS3DMatrix3() {}
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	void SetIdentity()
 	{
-		cS3DVector3 result;
-		result[0] = m[0] * v[0] + (m[1] * v[1] + m[2] * v[2]);
-		result[1] = m[3] * v[0] + (m[4] * v[1] + m[5] * v[2]);
-		result[2] = m[6] * v[0] + (m[7] * v[1] + m[8] * v[2]);
-		return result;
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
+	cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(::Dot(rows[0], v), ::Dot(rows[1], v), ::Dot(rows[2], v)); }
+
+
 	cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(m[0] * v[0] + m[3] * v[1] + m[6] * v[2],
-		                   m[1] * v[0] + m[4] * v[1] + m[7] * v[2],
-		                   m[2] * v[0] + m[5] * v[1] + m[8] * v[2]);
+		return cS3DVector3(rows[0].x * v[0] + rows[1].x * v[1] + rows[2].x * v[2],
+		                   rows[0].y * v[0] + rows[1].y * v[1] + rows[2].y * v[2],
+		                   rows[0].z * v[0] + rows[1].z * v[1] + rows[2].z * v[2]);
 	}
-	// doubled products as in the matched 005CBE10 and 00569E70
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
-		float xx = 2.0f * (q.axis.x * q.axis.x);
-		float xy = 2.0f * (q.axis.y * q.axis.x);
-		float xz = 2.0f * (q.axis.z * q.axis.x);
-		float xw = 2.0f * (q.w * q.axis.x);
-		float yy = 2.0f * (q.axis.y * q.axis.y);
-		float yz = 2.0f * (q.axis.z * q.axis.y);
-		float yw = 2.0f * (q.axis.y * q.w);
-		float zz = 2.0f * (q.axis.z * q.axis.z);
-		float zw = 2.0f * (q.w * q.axis.z);
-		m[0] = 1.0f - (yy + zz); m[1] = xy - zw; m[2] = xz + yw;
-		m[3] = xy + zw; m[4] = 1.0f - (xx + zz); m[5] = yz - xw;
-		m[6] = xz - yw; m[7] = yz + xw; m[8] = 1.0f - (xx + yy);
+		float xx = q[0] * q[0] * 2.0f;
+		float xy = q[1] * q[0] * 2.0f;
+		float xz = q[2] * q[0] * 2.0f;
+		float xw = q[3] * q[0] * 2.0f;
+		float yy = q[1] * q[1] * 2.0f;
+		float yz = q[2] * q[1] * 2.0f;
+		float yw = q[3] * q[1] * 2.0f;
+		float zz = q[2] * q[2] * 2.0f;
+		float zw = q[3] * q[2] * 2.0f;
+		rows[0].x = 1.0f - (yy + zz); rows[0].y = xy - zw; rows[0].z = xz + yw;
+		rows[1].x = xy + zw; rows[1].y = 1.0f - (xx + zz); rows[1].z = yz - xw;
+		rows[2].x = xz - yw; rows[2].y = yz + xw; rows[2].z = 1.0f - (xx + yy);
 	}
 };
 struct cS3DTransform
 {
 	unsigned char serial;     // +0x0, change counter
 	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	Matrix3 rotation;         // +0x4
+	cS3DMatrix3 rotation;         // +0x4
 	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
-	cS3DTransform() : position(0.0f, 0.0f, 0.0f)
+	__forceinline cS3DTransform()
 	{
-		rotation.m[0] = 1.0f; rotation.m[3] = 0.0f; rotation.m[6] = 0.0f;
-		rotation.m[1] = 0.0f; rotation.m[4] = 1.0f; rotation.m[7] = 0.0f;
-		rotation.m[2] = 0.0f; rotation.m[5] = 0.0f; rotation.m[8] = 1.0f;
+		rotation.SetIdentity();
 		scale = 1.0f;
-		position[0] = 0.0f; position[1] = 0.0f; position[2] = 0.0f;
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
 		flags = 0;
 		serial = 0;
 	}
+
 	__forceinline void SetRotation(const cS3DQuaternion &q) { rotation.SetRotation(q); flags |= 4; }
-	cS3DVector3 Rotate(const cS3DVector3 &v) const { return rotation * v; }
 	__forceinline cS3DVector3 InverseRotate(const cS3DVector3 &v) const { return rotation.TransposedMultiply(v) * (g_one_b09b34 / scale); }
 };
 struct FlightPose
@@ -159,7 +154,7 @@ struct Rotor
 	char pad_0x8[4];
 	float yaw;                      // +0xc
 };
-inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
+__forceinline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
 // Moves a control towards its target by at most "limit" (0x004FD600; the binary expands it at three of the six calls below).
 #pragma code_seg(".text$004FD600")
 static void StepTowards(float *control, float target, float limit)
@@ -202,10 +197,9 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 	if (distance > 0.0f)
 	{
 		cS3DVector3 goal(toGoal[0], 0.0f, toGoal[2]);
-		FlightBody *state = body;
 		goal.Normalize();
 		cS3DQuaternion turn;
-		turn.SetRotation(cS3DVector3(0.0f, 1.0f, 0.0f), ToRadians(state->heading) * 0.5f);
+		turn.SetRotation(cS3DVector3(0.0f, 1.0f, 0.0f), ToRadians(body->heading) * 0.5f);
 		turn.Normalize();
 		cS3DTransform transform;
 		transform.SetRotation(turn);
@@ -217,25 +211,27 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 		float cosine = forward.Dot(goal);
 		cS3DVector3 side = forward.Cross(goal);
 		float sine = side.Length();
-		cS3DVector3 motion = state->velocity * 0.3f;
+		cS3DVector3 motion = body->velocity * 0.3f;
 		motion[1] = 0.0f;
-		float speed = motion.NormalizeLength();
+		float speed = motion.Length();
+		if (speed > 0.0f)
+			motion.Normalize();
 		float forwardSpeed = motion.Dot(forward) * speed;
 		if ((float)fabs(motion.Dot(goal)) < 0.4f && speed > 2.0f)
 		{
-			cS3DVector3 drift = state->velocity * 0.3f;
+			cS3DVector3 drift = body->velocity * 0.3f;
 			drift[1] = 0.0f;
-			drift = state->pose->transform.InverseRotate(drift);
-			pitch = rotor->pitch;
-			StepTowards(&pitch, drift[0] * 10.0f, dt * 100.0f);
-			collective = -rotor->collective;
-			StepTowards(&collective, drift[2] * -10.0f, dt * 100.0f);
-			yaw = rotor->yaw;
-			StepTowards(&yaw, drift[0] * -1.0f, dt * 100.0f);
-			rotor->pitch = pitch;
-			rotor->collective = -collective;
-			rotor->yaw = yaw;
-			ApplyControls(pitch, collective);
+			drift = body->pose->transform.InverseRotate(drift);
+			float newPitch = rotor->pitch;
+			StepTowards(&newPitch, drift[0] * 10.0f, dt * 100.0f);
+			float newCollective = -rotor->collective;
+			StepTowards(&newCollective, drift[2] * -10.0f, dt * 100.0f);
+			float newYaw = rotor->yaw;
+			StepTowards(&newYaw, drift[0] * -1.0f, dt * 100.0f);
+			rotor->pitch = newPitch;
+			rotor->collective = -newCollective;
+			rotor->yaw = newYaw;
+			ApplyControls(newPitch, newCollective);
 			return;
 		}
 		if (side[1] > 0.0f)
