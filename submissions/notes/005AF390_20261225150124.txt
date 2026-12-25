@@ -1,0 +1,1 @@
+005AF390	noratheexplora	18 header spellings learned from 005A9820, 005B7580 and 005BC3B0 (operator[] in +=, copy and =, row product through a result vector): 4 lines stay. Written from the binary only.
