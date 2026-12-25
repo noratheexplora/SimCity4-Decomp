@@ -1,0 +1,1 @@
+00774070	noratheexplora	A match exists but is held: it needs the copy assignment of the smart pointer to test the member first while the pointer assignment keeps the old pointer first; all integrated copies of that class read the old pointer first in both, so nothing supports the split form. Left with the usual form: 0.040. Written from the binary only.
