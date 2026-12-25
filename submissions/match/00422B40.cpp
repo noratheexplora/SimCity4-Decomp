@@ -228,9 +228,9 @@ public:
 		if (&o != this)
 		{
 			T *q = o.p;
-			T *old = p;
-			if (q != old)
+			if (q != p)
 			{
+				T *old = p;
 				if (q)
 					q->AddRef();
 				p = q;
@@ -508,4 +508,3 @@ void cSC4AdvisorUtility::simulate_day_events()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00422B40

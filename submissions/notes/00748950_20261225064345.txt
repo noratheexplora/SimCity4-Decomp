@@ -1,0 +1,1 @@
+00748950	noratheexplora	b128 dy: this and the brush iterator still swapped between ebx and ebp. Without effect: flag test through an inline member (bool, int or byte), brush set as reference or pointer, inline radius getter, found flag, dz in a local, distance in one expression; last written as end() in the loop condition is worse. Written from the binary only.
