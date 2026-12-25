@@ -1,0 +1,1 @@
+009A0A17	noratheexplora	batch128 db: 14 forms compiled (rect by reference / const / copy constructed / assigned, declaration in the condition, drawing context or source rect in a local, inline getter for the image, bool arguments): never below 6 lines; the rect address stays in edx and the inner vtable load ahead of the pushes. Written from the binary only.

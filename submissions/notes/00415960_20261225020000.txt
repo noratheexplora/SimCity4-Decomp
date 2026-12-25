@@ -1,0 +1,1 @@
+00415960	noratheexplora	batch128 db: 13 result/flag forms compiled (handled flag with shared or separate tail call, || true, comma, result local, reference cast): none below 4; two forms with one shared call are 24-34. mov ecx,esi before push edi in the case bodies stays. Written from the binary only.
