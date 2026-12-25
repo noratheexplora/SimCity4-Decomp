@@ -1,0 +1,1 @@
+005A3FC0	noratheexplora	b129: 28 more forms for the last list (vector getters, at(), begin()[i], nested or derived vector, key pair, array of two values, string base class, stream operators, WriteString helper, reference to the vector inside the loop): always the same three address orders. Written from the binary only.
