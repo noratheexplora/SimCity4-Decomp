@@ -1,0 +1,1 @@
+00759A80	noratheexplora	b129 fb: not worked: only one pair of swapped reloads is left (0075A1A4). Written from the binary only.

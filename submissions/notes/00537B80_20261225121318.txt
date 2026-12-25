@@ -1,0 +1,1 @@
+00537B80	noratheexplora	b129 fb: no change (0.027). Quaternion by value in SetRotation: no effect on either member. Common header of the four helicopter functions: 29 lines at best. Written from the binary only.

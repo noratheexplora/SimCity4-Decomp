@@ -1,0 +1,1 @@
+00503030	noratheexplora	b129 fb: no change (0.040). Case 1 arms: vector subtraction, pointer set first, a call in each arm, negated and swapped conditions, -=: 88 to 157 lines against 46. z of the direction at 3c: subtraction with a named result, copy and -=, operator[], written copy constructor, chained Normalize: 46 or worse. Written from the binary only.
