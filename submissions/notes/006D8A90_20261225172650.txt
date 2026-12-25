@@ -1,0 +1,1 @@
+006D8A90	noratheexplora	b129 de: 33 more whole-function forms (order inside Grow, Grow(dx, dz), a clamp method, assignment instead of the copy constructor, constructor and SetArea store orders, order of the first locals, while/for forms, clamp order): 2 rows at best, the two reloads at the loop end stay swapped. Written from the binary only.
