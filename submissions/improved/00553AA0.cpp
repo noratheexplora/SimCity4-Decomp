@@ -1,3 +1,4 @@
+#include <deque>
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
@@ -37,42 +38,20 @@ struct tLookaheadTile                                // 12 bytes, ten in each no
 	int pathId;
 	bool isLast;
 };
-// A deque of tiles. Declared here, as the path in submissions/merge/00437500.cpp: the binary calls begin()
-// and operator++ and copies the returned iterator as a plain struct, the repository's <deque> expands both.
-struct tLookaheadIterator
+typedef std::deque<tLookaheadTile> cLookaheadTiles;
+typedef cLookaheadTiles::iterator tLookaheadIterator;
+// codegen-only: the two specialisations. The binary calls begin() (0x006C5FE0) and operator++ (0x00504C40). Tested:
+// without the begin() declaration 72 differing lines, without noinline 158, operator++ only declared 138, both 12. The body of operator++ is visible because the caller
+// keeps the current element in a register although the iterator's address is passed to it.
+namespace _STL
 {
-	tLookaheadTile *current, *first, *last;
-	tLookaheadTile **node;
-
-	tLookaheadTile &operator*() const { return *current; }
-	tLookaheadTile *operator->() const { return current; }
-	bool operator!=(const tLookaheadIterator &other) const { return current != other.current; }
-	// The body is visible: the caller keeps `current` in a register although the iterator's address is
-	// passed here. codegen-only: noinline, cl expands the plain member, the binary calls 0x00504C40.
-	__declspec(noinline) tLookaheadIterator &operator++()
-	{
-		++current;
-		if (current == last)
-		{
-			++node;
-			first = *node;
-			last = first + 10;
-			current = first;
-		}
-		return *this;
-	}
-};
-class cLookaheadTiles
+template <> cLookaheadTiles::iterator cLookaheadTiles::begin();
+template <> __declspec(noinline) cLookaheadTiles::iterator &cLookaheadTiles::iterator::operator++()
 {
-public:
-	tLookaheadIterator begin();                      // 0x006C5FE0
-	tLookaheadIterator end() { return finish; }
-	tLookaheadTile &front() { return *start; }
-	bool empty() const { return finish.current == start.current; }
-	void pop_front();                                // 0x00553720
-
-	tLookaheadIterator start, finish;
-};
+	_M_increment();
+	return *this;
+}
+}
 
 class cSC4TrafficAutomaton                           // slot offsets as in submissions/match/00558510.cpp
 {
@@ -169,5 +148,7 @@ bool cSC4TrafficAutomaton::ChooseNewDestination()
 	return found;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 00553AA0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00553AA0

@@ -1,0 +1,1 @@
+009D2577	noratheexplora	b128 dt: slot rows are this ([ebp-4]) against the spilled item, a consequence of the register choice, no wrong variable. Moving the area computation into an inline function of the item (by reference, by value, forceinline) is worse (166-202 lines against 160). Written from the binary only.

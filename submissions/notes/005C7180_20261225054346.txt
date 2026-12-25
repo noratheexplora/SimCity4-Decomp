@@ -1,0 +1,1 @@
+005C7180	noratheexplora	b128 dt: slot row is a false alarm (order of the two pushes). opeq, inlh and 11 forms of the other cases (conditional SetResult, AsPPVoid, results used directly, loop form, bool SetValue) do not move the register rotation of case 0x4ba12ce5 or are worse. Written from the binary only.

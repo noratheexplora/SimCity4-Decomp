@@ -1,0 +1,1 @@
+004FB380	noratheexplora	b128 dt: slot row is a consequence of the x87 copy order, no wrong variable. 32 forms (constructors by value or reference, copy constructor, operator[] assignment, SetDirection, rotation by value, declarations in the block), opeq, inlh, permuter 45 s: nothing below 28 lines. Written from the binary only.
