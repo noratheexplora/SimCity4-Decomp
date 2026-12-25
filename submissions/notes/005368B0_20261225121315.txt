@@ -1,0 +1,1 @@
+005368B0	noratheexplora	b129 fb: no change (0.020). Quaternion by value in SetRotation: 26 -> 47 lines on the transform, 30 on the matrix. Common header of the four helicopter functions: 40 lines at best. Written from the binary only.

@@ -1,0 +1,1 @@
+007A79B0	noratheexplora	b129: smart pointer for mCanvas and mBuffer (mBuffer worse, 59), renderer and view read through inline getters, view not named, next as (i + 1) & 3, loop variables per loop: no gain, edi/ebp exchange stays. Written from the binary only.

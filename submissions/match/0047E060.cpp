@@ -135,11 +135,11 @@ void cSC4WinLotConfigurationEditor::UpdateControls()
 			if (context->BeginDraw(kDrawLines))
 			{
 				int innerTop = area.top + 6;
-				context->DrawLine(area.right, area.top, right, innerTop, black, 1);
+				context->DrawLine(area.right, area.top, right, area.top + 6, black, 1);
 				context->DrawLine(right, innerTop, right, bottom, black, 1);
 				context->DrawLine(area.right, bottom - 6, right, bottom, black, 1);
 				int innerLeft = area.left + 6;
-				context->DrawLine(area.left, area.bottom, innerLeft, bottom, black, 1);
+				context->DrawLine(area.left, area.bottom, area.left + 6, bottom, black, 1);
 				context->DrawLine(innerLeft, bottom, right, bottom, black, 1);
 				context->DrawLine(right - 6, area.bottom, right, bottom, black, 1);
 				context->EndDraw(kDrawLines);
@@ -176,4 +176,3 @@ void cSC4WinLotConfigurationEditor::UpdateControls()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0047E060

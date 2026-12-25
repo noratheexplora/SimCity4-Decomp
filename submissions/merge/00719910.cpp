@@ -176,6 +176,8 @@ inline unsigned long CellKey(uint8_t z, uint8_t x, uint8_t layer, uint8_t return
 	return ((((returnTrip << 8) | layer) << 8 | x) << 8) | z;
 }
 inline uint16_t StopKey(uint8_t x, int z) { return (x << 8) | z; }   // as in 0x006D91B0
+// inferred overload (found by trial): with StopKey(nextCell) at the one use the key is built with movzx cx
+inline uint16_t StopKey(const tRouteCell &cell) { return StopKey(cell.x, cell.z); }
 
 class cSC4TrafficSimulator
 {
@@ -395,7 +397,7 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 					tripCost += amount * costPerStop;
 					if (tripDirection == 2)
 						stop.countNext += count;
-					tTransitStopMap::iterator other = transitStops.find(StopKey(nextCell.x, nextCell.z));
+					tTransitStopMap::iterator other = transitStops.find(StopKey(nextCell));
 					if (other != transitStops.end())
 					{
 						tTransitStop &otherStop = *other->second;
@@ -450,8 +452,6 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 	totalJunctionCost += junctionCost;
 }
 #pragma code_seg()
-// needs-merge-with: src/game/_unsorted/PRM_0070D780_M.cpp
-// needs-merge-with: src/game/_unsorted/PRM_0070D780_M.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00719910
-// needs-merge-with: src/game/_unsorted/PRM_0070D780_M.cpp
+// merge-into: src/game/_unsorted/PRM_0070D780_M.cpp
+// merge-vas: 00719910

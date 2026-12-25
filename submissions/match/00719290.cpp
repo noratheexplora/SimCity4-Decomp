@@ -21,7 +21,7 @@ struct cIGZAllocatorService {
 	virtual void Free(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService;   // 0xB207DC
+extern cIGZAllocatorService *gListAllocService_00B207DC;   // 0xB207DC
 
 template <class T> class ListAlloc
 {
@@ -37,16 +37,16 @@ public:
 	const_pointer address(const_reference x) const { return &x; }
 	static cIGZAllocatorService *Service()
 	{
-		if (gListAllocService == 0)
+		if (gListAllocService_00B207DC == 0)
 		{
 			AllocHold hold;
 			hold.p = 0;
 			cIGZFramework *framework = RZGetFramework();
 			if (framework)
 				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService = hold.p;
+			gListAllocService_00B207DC = hold.p;
 		}
-		return gListAllocService;
+		return gListAllocService_00B207DC;
 	}
 	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
 	void deallocate(T *p, size_type) { Service()->Free(p); }
@@ -113,6 +113,9 @@ private:
 	int field_0x10;
 	cIGZUnknown *object_0x14;
 	cIGZMessageServer2 *messageServer;                // +0x18
+	// inferred accessor: the reads in Shutdown need an inline function (plain field: one operand pair differs);
+	// Init (0x0071E7E0) and 0x0070F460 match with it as well as without
+	cIGZMessageServer2 *GetMessageServer() const { return messageServer; }
 	cIGZUnknown *object_0x1c;
 	char pad_0x20[0x10];
 	cIGZSystemService *service_0x30, *service_0x34, *service_0x38, *service_0x3c, *service_0x40, *service_0x44, *service_0x48;
@@ -308,18 +311,18 @@ bool cSC4TrafficSimulator::Shutdown()
 			delete tileList;
 			tileList = 0;
 		}
-		if (messageServer)
+		if (GetMessageServer())
 		{
-			messageServer->RemoveNotification(this, 0xc2c09554);
-			messageServer->RemoveNotification(this, 0x8dac3e7);
-			messageServer->RemoveNotification(this, 0x99ef1142);
-			messageServer->RemoveNotification(this, 0x99ef1143);
-			messageServer->RemoveNotification(this, 0x26d31ec1);
-			messageServer->RemoveNotification(this, 0xe8bda2e7);
-			messageServer->RemoveNotification(this, 0xc53d10aa);
-			messageServer->RemoveNotification(this, 0x8a0d15da);
-			messageServer->RemoveNotification(this, 0xea0d163e);
-			messageServer->Release();
+			GetMessageServer()->RemoveNotification(this, 0xc2c09554);
+			GetMessageServer()->RemoveNotification(this, 0x8dac3e7);
+			GetMessageServer()->RemoveNotification(this, 0x99ef1142);
+			GetMessageServer()->RemoveNotification(this, 0x99ef1143);
+			GetMessageServer()->RemoveNotification(this, 0x26d31ec1);
+			GetMessageServer()->RemoveNotification(this, 0xe8bda2e7);
+			GetMessageServer()->RemoveNotification(this, 0xc53d10aa);
+			GetMessageServer()->RemoveNotification(this, 0x8a0d15da);
+			GetMessageServer()->RemoveNotification(this, 0xea0d163e);
+			GetMessageServer()->Release();
 			messageServer = 0;
 		}
 		cISC4CommuteServer *commuteServer = gB43CEC->vfn_0xc8();
@@ -339,4 +342,3 @@ bool cSC4TrafficSimulator::Shutdown()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00719290

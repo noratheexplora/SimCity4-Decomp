@@ -1,6 +1,7 @@
 #include <vector>
 #include <list>
 #include <set>
+#include <hash_set>
 #include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 struct cIGZUnknown
@@ -56,7 +57,7 @@ struct tGrid                                          // vtable 0xA86364
 		}
 	}
 };
-struct tSlopeGrid
+struct cDemolitionRegion
 {
 	int field_0x00[4];
 	tGrid grid;                                       // +0x10
@@ -71,7 +72,13 @@ struct cSC4NetworkPieceInfo
 	int CheckPlacement(int x, int z, cSC4NetworkTool *tool);   // 0x609A00, 0 = accepted
 };
 cSC4NetworkPieceInfo *GetPieceInfo(uint32_t pieceId);          // 0x625380
-bool BuildSlopeGrid(const std::vector<tCellPoint> *cells, tSlopeGrid **grid, tCellPoint *origin, std::set<cRZAutoRefCount<cIGZUnknown> > *skipped, int slopeLimit);   // 0x61F7C0
+struct tDemolishResult
+{
+	int field_0x00, field_0x04;
+	tDemolishResult() : field_0x00(0), field_0x04(0) {}
+	void Clear() { field_0x00 = 0; field_0x04 = 0; }
+};
+bool ComputeDemolition(const std::vector<tCellPoint> &cells, cDemolitionRegion **region, tDemolishResult *result, std::set<cRZAutoRefCount<cIGZUnknown> > &blockers, int networkType);   // 0x61F7C0
 void PlayConstruction(std::list<int> *segments, bool);         // 0x605B30
 
 class cSC4NetworkTool
@@ -90,6 +97,7 @@ public:
 	virtual void vfn_0x11c(int networkType);
 	bool InsertIsolatedHighwayIntersection(int x, int z, uint32_t pieceId, bool commit);
 	tNetworkCellInfo *GetCellInfo(int cellKey);       // 0x633220
+	tNetworkCellInfo *GetCellInfo(int x, int z) { return GetCellInfo((z << 16) + x); }
 	void FUN_006384e0();
 	void FUN_0063b7f0(int);
 	void FUN_006355c0();
@@ -110,7 +118,7 @@ public:
 	int cellCount;                                    // +0x78
 	int field_0x7c;                                   // +0x7c
 	char pad_0x80[4];
-	tHashTable cellTable;                             // +0x84
+	std::hash_set<unsigned long> cellTable;                             // +0x84
 	std::vector<tPathStep> segments;                  // +0x98
 	char pad_0xa4[0xcc - 0xa4];
 	std::vector<tPlacedPiece> pieces;                 // +0xcc
@@ -119,16 +127,16 @@ public:
 	std::vector<tHighwayCell> highwayCells;           // +0xf0
 	char pad_0xfc[0x20c - 0xfc];
 	uint32_t failureReason;                           // +0x20c
-	tSlopeGrid *slopeGrid;                            // +0x210
+	cDemolitionRegion *demolitionRegion;                            // +0x210
 	char pad_0x214[0x220 - 0x214];
-	tCellPoint slopeGridOrigin;                       // +0x220
+	tDemolishResult demolishResult;                   // +0x220
 	char pad_0x228[0x35c - 0x228];
 	int defaultNetworkType;                           // +0x35c
 	int field_0x360;
-	int slopeLimit;                                   // +0x364
+	int networkType;                                   // +0x364
 };
 // codegen-only: the original compiler had the bodies of push_back (0x62C0F0) and of the copy constructor (0x6251F0) in view:
-// it drops the destructor of the temporary piece. Same bodies as in the header, noinline (rel 0.19 without).
+// it drops the destructor of the temporary piece. Same bodies as in the header, noinline (132 instead of 6 rows differ without).
 namespace std
 {
 #pragma code_seg(".text$006251F0")
@@ -154,7 +162,7 @@ namespace std
 #pragma code_seg(".text$0062CD50")
 bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t pieceId, bool commit)
 {
-    cellTable.Clear();
+    cellTable.clear();
     segments.clear();
     worldCache.Clear();
     pieces.clear();
@@ -162,7 +170,7 @@ bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t p
     placedPoints.clear();
     buildForReal = commit;
     cSC4NetworkPieceInfo *pieceInfo = GetPieceInfo(pieceId);
-    int networkType = pieceInfo->GetNetworkType();
+    int pieceNetworkType = pieceInfo->GetNetworkType();
     pieces.push_back(tPlacedPiece());
     tPlacedPiece &piece = pieces.back();
     piece.x = x;
@@ -188,9 +196,9 @@ bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t p
             point.z = it->z + z;
             cells.push_back(point);
         }
-        for (std::vector<tHighwayCell>::iterator it = highwayCells.begin(); it != highwayCells.end(); ++it)
+        for (std::vector<tHighwayCell>::iterator it = highwayCells.begin(), end = highwayCells.end(); it != end; ++it)
         {
-            tNetworkCellInfo *info = GetCellInfo((it->z << 16) + it->x);
+            tNetworkCellInfo *info = GetCellInfo(it->x, it->z);
             if (!info || !info->occupied)
             {
                 point.x = it->x;
@@ -198,23 +206,23 @@ bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t p
                 cells.push_back(point);
             }
         }
-        delete slopeGrid;
-        slopeGrid = 0;
-        std::set<cRZAutoRefCount<cIGZUnknown> > skipped;
-        slopeGridOrigin = tCellPoint(0, 0);
-        if (!BuildSlopeGrid(&cells, &slopeGrid, &slopeGridOrigin, &skipped, slopeLimit))
+        delete demolitionRegion;
+        demolitionRegion = 0;
+        std::set<cRZAutoRefCount<cIGZUnknown> > blockers;
+        demolishResult.Clear();
+        if (!ComputeDemolition(cells, &demolitionRegion, &demolishResult, blockers, networkType))
         {
             return false;
         }
     }
     int count = cellCount;
-    AdjustCellCount(&count, networkType, 1);
+    AdjustCellCount(&count, pieceNetworkType, 1);
     if (count < cellCount)
     {
         failureReason = 0xf0000002;
         return false;
     }
-    vfn_0x11c(networkType);
+    vfn_0x11c(pieceNetworkType);
     FUN_006384e0();
     if (pieceInfo->CheckPlacement(x, z, this) != 0)
     {
@@ -223,7 +231,7 @@ bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t p
     }
     FUN_0063b7f0(1);
     FUN_006355c0();
-    if (FUN_00635cb0(networkType, 0) < 1)
+    if (FUN_00635cb0(pieceNetworkType, 0) < 1)
     {
         failureReason = 0xf0000007;
         return false;
@@ -231,7 +239,7 @@ bool cSC4NetworkTool::InsertIsolatedHighwayIntersection(int x, int z, uint32_t p
     bool placed = false;
     for (int pass = 0; pass < 3 && !placed; pass++)
     {
-        placed = FUN_00637a80(pass) && PlaceNetworkType(networkType);
+        placed = FUN_00637a80(pass) && PlaceNetworkType(pieceNetworkType);
     }
     if (!placed)
     {

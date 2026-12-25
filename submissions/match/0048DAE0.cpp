@@ -146,21 +146,19 @@ void cSC4ModelBackgroundLoader::StartLoading(int newZoom, int newRotation, const
 	const float cellsPerPixel[5] = { 0.166015625f, 0.0888671875f, 0.044921875f, 0.01953125f, 0.009765625f };
 	cellsAcross = (int)((float)width * cellsPerPixel[newZoom]);
 	filter->SetZoomRotation(newZoom, newRotation);
-	if (DAT_00b43dd8)
+	if (!DAT_00b43dd8)
+		return;
+	tLoadTask task;
+	task.cells = cells;
+	task.center = center;
+	tasks.push_back(task);
+	PostCommand(kLoadStart);
+	if (threadState == 2)
 	{
-		tLoadTask task;
-		task.center = center;
-		task.cells = cells;
-		tasks.push_back(task);
-		PostCommand(kLoadStart);
-		if (threadState == 2)
-		{
-			thread.vfn_0x14();
-			thread.vfn_0x1c();
-			threadState = 1;
-		}
+		thread.vfn_0x14();
+		thread.vfn_0x1c();
+		threadState = 1;
 	}
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0048DAE0

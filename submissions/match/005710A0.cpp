@@ -85,10 +85,10 @@ public:
 	virtual int GetCellCountZ() = 0;                                             // +0x178
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
 };
-class cISC4NeighborConnection
+class cISC4NeighborConnection : public cIGZUnknown
 {
 public:
-	V4 V1 V1
+	V1 V1 V1
 	virtual void GetEdgeCell(int *cellX, int *cellZ) = 0;   // +0x18
 };
 // list of smart pointers, constructor and destructor are calls in the original
@@ -97,7 +97,7 @@ struct cNeighborConnectionList
 	struct cNode
 	{
 		cNode *next, *prev;
-		cISC4NeighborConnection *connection;
+		cRZAutoRefCount<cISC4NeighborConnection> connection;
 	};
 	cNeighborConnectionList();    // 0x004124F0
 	~cNeighborConnectionList();   // 0x00411F80
@@ -115,17 +115,17 @@ public:
 	V16 V16 V1
 	virtual bool FindRoute(int fromX, int fromZ, int toX, int toZ, cRoute *route) = 0;   // +0x84
 };
-class cRZRandom
+class cRZRandomMT
 {
 public:
-	double RandomDoubleUniform();   // 0x00913A29
+	double Rand();   // 0x00913A29
 };
 class cIGZMessageTarget2;
 
 extern cISC4City *DAT_00b43cec;
 extern cISC4RegionManager *DAT_00b43d8c;
 extern cISC4SeaportSimulator *DAT_00b43da8;
-extern cRZRandom *DAT_00b22a78;
+extern cRZRandomMT *DAT_00b22a78;
 extern int DAT_00b0a164;   // cells next to the map's edge where no boat may start
 
 struct cDispatchRequest
@@ -191,7 +191,7 @@ bool cSC4WatercraftManager::Launch(cDispatchRequest *request, int arg1, uint32_t
 		automaton->SetState(0x4e, 0, -1.0f, 0, 0, 0, 0);
 		float duration = 30000.0f;
 		if (DAT_00b22a78)
-			duration = ((float)DAT_00b22a78->RandomDoubleUniform() + 1.0f) * 30000.0f;
+			duration = ((float)DAT_00b22a78->Rand() + 1.0f) * 30000.0f;
 		automaton->SetState(0x4c, 0, duration, 0, 0, 0, 0);
 
 		int startX, startZ;
@@ -200,12 +200,11 @@ bool cSC4WatercraftManager::Launch(cDispatchRequest *request, int arg1, uint32_t
 		DAT_00b43d8c->GetConnections(9, &connections);
 		for (cNeighborConnectionList::cNode *node = connections.head->next; node != connections.head; node = node->next)
 		{
-			cISC4NeighborConnection *connection = node->connection;
-			if (connection)
+			if (node->connection)
 			{
 				cRoute route;
 				int edgeX, edgeZ;
-				connection->GetEdgeCell(&edgeX, &edgeZ);
+				node->connection->GetEdgeCell(&edgeX, &edgeZ);
 				if (edgeX < 0)
 					edgeX++;
 				if (edgeX == DAT_00b43cec->GetCellCountX())
@@ -237,4 +236,3 @@ bool cSC4WatercraftManager::Launch(cDispatchRequest *request, int arg1, uint32_t
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005710A0

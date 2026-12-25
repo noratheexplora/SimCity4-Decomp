@@ -165,8 +165,8 @@ class cRZTimer
 public:
 	cRZTimer(int units);
 	~cRZTimer();
-	void Reset();
-	void Start();
+	void Reset();                // 0x0088FF0A
+	void Start();                // 0x0089058F
 	void Stop();                // 0x008905F0
 	void Restart();             // 0x008905C4
 	uint32_t GetElapsedTime();
@@ -638,166 +638,18 @@ protected:
 	cRZAutoRefCountW3<cIGZUnknown> object4140;   // +0x4140
 };
 
-#pragma code_seg(".text$00947220")
-bool cClass3C1CF59E::PickFreeCell(int32_t &outX, int32_t &outY)
-{
-	int32_t r = random->RandomUint32();
-	int32_t startX = ((r >> 8) & 0xFF) % data->width;
-	int32_t startY = (r & 0xFF) % data->height;
-	for (outX = startX; outX < data->width; outX++)
-	{
-		for (outY = startY; outY < data->height; outY++)
-		{
-			if (cells[outX][outY]->Check() && !IsInRange(outX, outY) && !cells[outX][outY]->flag2D)
-				return true;
-		}
-		for (outY = 0; outY < startY; outY++)
-		{
-			if (cells[outX][outY]->Check() && !IsInRange(outX, outY) && !cells[outX][outY]->flag2D)
-				return true;
-		}
-	}
-	for (outX = 0; outX < startX; outX++)
-	{
-		for (outY = startY; outY < data->height; outY++)
-		{
-			if (cells[outX][outY]->Check() && !IsInRange(outX, outY) && !cells[outX][outY]->flag2D)
-				return true;
-		}
-		for (outY = 0; outY < startY; outY++)
-		{
-			if (cells[outX][outY]->Check() && !IsInRange(outX, outY) && !cells[outX][outY]->flag2D)
-				return true;
-		}
-	}
 
-	int32_t firstColumn = x - radiusX;
-	int32_t firstRow = y - radiusY;
-	if (firstColumn < 0)
-		firstColumn = 0;
-	if (firstRow < 0)
-		firstRow = 0;
-	int32_t lastColumn = radiusX + x;
-	int32_t lastRow = radiusY + y;
-	if (lastColumn >= data->width)
-		lastColumn = data->width - 1;
-	if (lastRow >= data->height)
-		lastRow = data->height - 1;
-	int32_t size = (lastRow - firstRow + 1) * (lastColumn - firstColumn + 1);
-	int32_t *xs = new int32_t[size];
-	int32_t *ys = new int32_t[size];
-	uint32_t count = 0;
-	for (outX = firstColumn; outX <= lastColumn; outX++)
-	{
-		for (outY = firstRow; outY <= lastRow; outY++)
-		{
-			if (cells[outX][outY]->Check() && cells[outX][outY]->cellData->chance != 20 && !cells[outX][outY]->flag2D)
-			{
-				xs[count] = outX;
-				ys[count] = outY;
-				count++;
-			}
-		}
-	}
-	if (count == 0)
-		return false;
-	uint32_t pick = random->RandomUint32() % count;
-	outX = xs[pick];
-	outY = ys[pick];
-	return true;
-}
 
-#pragma code_seg(".text$00948719")
-bool cClass3C1CF59E::FindBestCell(int32_t &outX, int32_t &outY, int32_t type)
-{
-	int32_t best = 0;
-	std::list<int32_t> candidates;
-	int32_t r = random->RandomUint32();
-	int32_t firstColumn = GetFirstColumn();
-	int32_t firstRow = GetFirstRow();
-	int32_t lastColumn = GetLastColumn();
-	int32_t lastRow = GetLastRow();
-	int32_t startX = ((r >> 8) & 0xFF) % (2 * radiusX + 1) + x - radiusX;
-	int32_t startY = (r & 0xFF) % (2 * radiusY + 1) + y - radiusY;
-	if (startX < 0)
-		startX = 0;
-	if (startY < 0)
-		startY = 0;
-	if (startX >= data->width)
-		startX = data->width - 1;
-	if (startY >= data->height)
-		startY = data->height - 1;
-	int32_t i, j;
-	for (i = startX; i <= lastColumn; i++)
-	{
-		for (j = startY; j <= lastRow; j++)
-		{
-			IsInRange(i, j);
-			int32_t rating = RateCell(i, j, type);
-			if (rating > best)
-			{
-				outX = i;
-				best = rating;
-				outY = j;
-				cells[i][j]->IsPlaying();
-			}
-		}
-		for (j = firstRow; j < startY; j++)
-		{
-			IsInRange(i, j);
-			int32_t rating = RateCell(i, j, type);
-			if (rating > best)
-			{
-				outX = i;
-				best = rating;
-				outY = j;
-				cells[i][j]->IsPlaying();
-			}
-		}
-	}
-	for (i = firstColumn; i < startX; i++)
-	{
-		for (j = startY; j <= lastRow; j++)
-		{
-			IsInRange(i, j);
-			int32_t rating = RateCell(i, j, type);
-			if (rating > best)
-			{
-				outX = i;
-				best = rating;
-				outY = j;
-				cells[i][j]->IsPlaying();
-			}
-		}
-		for (j = firstRow; j < startY; j++)
-		{
-			IsInRange(i, j);
-			int32_t rating = RateCell(i, j, type);
-			if (rating > best)
-			{
-				outX = i;
-				best = rating;
-				outY = j;
-				cells[i][j]->IsPlaying();
-			}
-		}
-	}
-	if (type == 3 && best < 2)
-		candidates.size();
-	return best != 0;
-}
 
-static int32_t gTickA8;        // 0x00B634A8
-static uint32_t gTickNow;      // 0x00B634B4
-static int32_t gTickB8;        // 0x00B634B8
-static int32_t gTickBC;        // 0x00B634BC
-static int32_t gTickC0;        // 0x00B634C0
-static int32_t gTickCC;        // 0x00B634CC
-
-inline bool CanRetry(int32_t type, int32_t chance) { return type && chance == 0x13; }
 #pragma code_seg(".text$00947F58")
 void cClass3C1CF59E::OnTick(uint32_t)
 {
+	static int32_t gTickA8;        // 0x00B634A8
+	static uint32_t gTickNow;      // 0x00B634B4
+	static int32_t gTickB8;        // 0x00B634B8
+	static int32_t gTickBC;        // 0x00B634BC
+	static int32_t gTickC0;        // 0x00B634C0
+	static int32_t gTickCC;        // 0x00B634CC
 	int32_t limitA = Unknown63();
 	int32_t limitB = Unknown64();
 	int32_t type = 0;
@@ -823,7 +675,7 @@ void cClass3C1CF59E::OnTick(uint32_t)
 			if (now > 0x5265C00)
 			{
 				value40 = value3C = value44 = data->value34;
-				timer->Reset();
+				timer->Start();
 				timer->GetElapsedTime();
 				break;
 			}
@@ -849,29 +701,29 @@ void cClass3C1CF59E::OnTick(uint32_t)
 			int32_t diff = CountPlaying() - CountFlagged();
 			if (value3C == data->value34 - 1 || value3C == data->value34 - 6)
 			{
-				bool c = true;
+				ok = true;
 				if (value4088 == 0)
-					c = false;
+					ok = false;
 				if (diff >= limitB)
-					c = false;
+					ok = false;
 				if (flag21)
-					c = false;
+					ok = false;
 				if (fading)
-					c = false;
-				if (c && diff < limitB)
+					ok = false;
+				if (ok && diff < limitB)
 				{
-					bool r = FindBestCell(px, py, type);
+					ok = FindBestCell(px, py, type);
 					gTickBC++;
-					if (!r && CanRetry(type, chance))
-						r = FindBestCell(px, py, type);
-					if (!r && CanRetry(type, chance))
-						r = FindBestCell(px, py, type);
-					if (!r && diff < limitA)
+					if (!ok && type && chance == 0x13)
+						ok = FindBestCell(px, py, type);
+					if (!ok && type && chance == 0x13)
+						ok = FindBestCell(px, py, type);
+					if (!ok && diff < limitA)
 					{
-						r = FindBestCell(px, py, type);
+						ok = FindBestCell(px, py, type);
 						gTickBC++;
 					}
-					if (r)
+					if (ok)
 					{
 						cBDDA72DDCellObj *cell = cells[px][py];
 						if (CanStart(cell))
@@ -904,4 +756,3 @@ void cClass3C1CF59E::OnTick(uint32_t)
 
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00947F58
