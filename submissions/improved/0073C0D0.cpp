@@ -71,12 +71,14 @@ struct cS3DVector4
 	float x, y, z, w;
 	cS3DVector4() : x(DAT_00b4b3c8), y(DAT_00b4b3c8), z(DAT_00b4b3c8), w(DAT_00b4b3c8) {}
 	cS3DVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
+	float &operator[](int i) { return (&x)[i]; }
+	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector4(const cS3DVector4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
 inline float Dot(const cS3DVector4 &a, const cS3DVector4 &b)
 {
-	return a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 }
 struct cS3DMatrix4
 {
@@ -88,7 +90,12 @@ struct cS3DMatrix4
 __forceinline cS3DVector4 MultiplyRow(const cS3DVector4 &row, const cS3DVector4 &columnX, const cS3DVector4 &columnY,
                                       const cS3DVector4 &columnZ, const cS3DVector4 &columnW)
 {
-	return cS3DVector4(Dot(row, columnX), Dot(row, columnY), Dot(row, columnZ), Dot(row, columnW));
+	cS3DVector4 result;
+	result[0] = Dot(row, columnX);
+	result[1] = Dot(row, columnY);
+	result[2] = Dot(row, columnZ);
+	result[3] = Dot(row, columnW);
+	return result;
 }
 
 class cISC4ShadowProjector
@@ -168,12 +175,18 @@ template <class T> struct tSlotPool
 	int Add(const T &value);                         // 0x0073AEC0, 0x00739EC0, 0x00739FC0
 };
 
+// passed by value as a class: the binary loads the 8 into eax before the push (name inferred)
+struct tOverlayFlags
+{
+	uint32_t value;
+	tOverlayFlags(uint32_t bits) : value(bits) {}
+};
 class cSTEOverlayManager
 {
 public:
 	virtual void vfn_0x00() = 0;
 	// flags 8 marks a shadow
-	int AddStaticOverlay(cOverlayTexture *texture, const cRZRect &cells, const cS3DMatrix4 &transform, uint32_t flags);   // 0x0073B8A0
+	int AddStaticOverlay(cOverlayTexture *texture, const cRZRect &cells, const cS3DMatrix4 &transform, tOverlayFlags flags);   // 0x0073B8A0
 	void GetShadowCells(const cS3DVector3 &lightDirection, int vertexCount, const cS3DVector3 *vertices,
 	                    const cS3DBox3 &bounds, cRZRect &cells);                          // 0x007354E0
 	int AddShadow(cOverlayTexture *texture, int vertexCount, const cS3DVector3 *vertices, const tVec2 *textureCoords,
@@ -216,7 +229,7 @@ int cSTEOverlayManager::AddShadow(cOverlayTexture *texture, int vertexCount, con
 		projector->GetLightDirection(lightDirection);
 		GetShadowCells(lightDirection, vertexCount, vertices, bounds, cells);
 	}
-	int index = AddStaticOverlay(texture, cells, transform, 8);
+	int index = AddStaticOverlay(texture, cells, transform, tOverlayFlags(8));
 	cS3DVector4 row3;
 	cS3DVector4 row2;
 	if (index != -1)
@@ -236,14 +249,15 @@ int cSTEOverlayManager::AddShadow(cOverlayTexture *texture, int vertexCount, con
 		cS3DVector4 columnY(0.0f, 1.0f, 0.0f, 0.0f);
 		cS3DVector4 columnZ(0.0f, 0.0f, 1.0f, 0.0f);
 		cS3DVector4 columnW(0.0f, 0.0f, 0.0f, 1.0f);
-		columnX.x = 1.0f / high.x;
-		columnX.w = 0.25 - columnX.x * low.x;
-		columnY.y = 1.0f / high.y;
-		columnY.w = 0.25 - columnY.y * low.y;
+		columnX[0] = 1.0f / high.x;
+		columnY[1] = 1.0f / high.y;
+		columnX[3] = 0.25 - columnX[0] * low.x;
+		columnY[3] = 0.25 - columnY[1] * low.y;
 		// row 3 is computed first in the binary
 		row3 = MultiplyRow(transform.rows[3], columnX, columnY, columnZ, columnW);
 		row2 = MultiplyRow(transform.rows[2], columnX, columnY, columnZ, columnW);
-		cS3DVector4 row1 = MultiplyRow(transform.rows[1], columnX, columnY, columnZ, columnW);
+		cS3DVector4 row1;
+		row1 = MultiplyRow(transform.rows[1], columnX, columnY, columnZ, columnW);
 		cS3DVector4 row0 = MultiplyRow(transform.rows[0], columnX, columnY, columnZ, columnW);
 		cS3DMatrix4 &atlasTransform = overlays.slots[index].atlasTransform;
 		atlasTransform.rows[0] = row0;

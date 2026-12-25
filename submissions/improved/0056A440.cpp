@@ -5,7 +5,7 @@
 extern const float DAT_00b0a18c;     // numerator of the vector normalisation (1.0f)
 extern float DAT_00b22a80;           // default fill value of an unset vector component
 // codegen-only: every __forceinline in this file; each was compiled as a plain inline function alone in this file and gives a
-// call or another frame (0.269 to 0.749 instead of 0.175).
+// call or another frame (0.269 to 0.749 instead of 0.175 when tested).
 struct cS3DVector3
 {
 	float x, y, z;
@@ -13,13 +13,12 @@ struct cS3DVector3
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
+	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
 	cS3DVector3 &operator/=(float divisor) { float factor = DAT_00b0a18c / divisor; x *= factor; y *= factor; z *= factor; return *this; }
 	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
 	float Length() const;
-	void Normalize() { *this /= Length(); }
 };
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 inline float cS3DVector3::Length() const { return (float)sqrt(x * x + y * y + z * z); }
@@ -61,7 +60,8 @@ struct cS3DMatrix3
 		cS3DVector3 q(axis);
 		q *= DAT_00b0a18c / cS3DVector3::Length(axis.x, axis.y, axis.z);
 		q *= (float)sin(angle);
-		SetRotation(q, (float)cos(angle));
+		float w = (float)cos(angle);
+		SetRotation(q, w);
 	}
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
@@ -90,10 +90,10 @@ struct cS3DTransform
 	__forceinline void SetDirection(const cS3DVector3 &direction, const cS3DVector3 &up)
 	{
 		cS3DVector3 forward(direction);
-		forward.Normalize();
+		forward /= forward.Length();
 		cS3DVector3 right;
 		right = Cross(up, forward);
-		right.Normalize();
+		right /= right.Length();
 		cS3DVector3 newUp(Cross(forward, right));
 		rotation.SetColumn(0, right);
 		rotation.SetColumn(1, newUp);
@@ -185,7 +185,7 @@ bool cSC4Watercraft::SinkTick()
 			up = rotation.rotation * up;
 			up *= rotation.scale;
 		}
-		up.Normalize();
+		up /= up.Length();
 		cS3DVector3 heading;
 		{
 			cS3DTransform rotation;
@@ -197,10 +197,10 @@ bool cSC4Watercraft::SinkTick()
 			heading = rotation.rotation * heading;
 			heading *= rotation.scale;
 		}
-		heading.Normalize();
+		heading /= heading.Length();
 		transform.SetDirection(heading, up);
 		currentDirection = transform.rotation * currentDirection;
-		currentDirection.Normalize();
+		currentDirection /= currentDirection.Length();
 		if (maxSinkAngle * 0.6f < turned)
 		{
 			cS3DVector3 position(currentPosition.x, 0.0f, currentPosition.z);

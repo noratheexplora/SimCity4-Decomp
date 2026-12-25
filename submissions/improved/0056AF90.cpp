@@ -14,13 +14,13 @@ struct cS3DVector3
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other[0]), y(other[1]), z(other[2]) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
+	cS3DVector3 &operator/=(float divisor) { float factor = DAT_00b0a18c / divisor; x *= factor; y *= factor; z *= factor; return *this; }
 	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	float Length() const { return Length(x, y, z); }
-	__forceinline void Normalize() { float factor = DAT_00b0a18c / Length(); x = factor * x; y = factor * y; z = factor * z; }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 };
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
@@ -68,7 +68,11 @@ struct cS3DMatrix3
 };
 __forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
+	cS3DVector3 result;
+	result[0] = Dot(a.rows[0], v);
+	result[1] = Dot(a.rows[1], v);
+	result[2] = Dot(a.rows[2], v);
+	return result;
 }
 struct cS3DTransform
 {
@@ -94,10 +98,10 @@ struct cS3DTransform
 	__forceinline void SetDirection(const cS3DVector3 &direction, const cS3DVector3 &up)
 	{
 		cS3DVector3 forward(direction);
-		forward.Normalize();
+		forward /= forward.Length();
 		cS3DVector3 right;
 		right = Cross(up, forward);
-		right.Normalize();
+		right /= right.Length();
 		cS3DVector3 newUp(Cross(forward, right));
 		rotation.SetColumn(0, right);
 		rotation.SetColumn(1, newUp);
@@ -210,8 +214,8 @@ bool cSC4Watercraft::RunOut(float dt)
 		cS3DVector3 back(-currentDirection);
 		cS3DVector3 normal;
 		DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &normal);
-		back.Normalize();
-		normal.Normalize();
+		back /= back.Length();
+		normal /= normal.Length();
 		if (acos(Dot(back, normal)) > maxSlope)
 		{
 			speed *= slideFriction;
@@ -272,14 +276,15 @@ bool cSC4Watercraft::RunOut(float dt)
 				up = rotation.rotation * up;
 				up *= rotation.scale;
 			}
-			up.Normalize();
+			up /= up.Length();
 			{
 				cS3DTransform rotation;
-				rotation.SetRotation(cS3DVector3(0.0f, 1.0f, 0.0f), turn);
+				cS3DVector3 worldUp(0.0f, 1.0f, 0.0f);
+				rotation.SetRotation(worldUp, turn);
 				heading = rotation.rotation * heading;
 				heading *= rotation.scale;
 			}
-			heading.Normalize();
+			heading /= heading.Length();
 			transform.SetPosition(currentPosition);
 			transform.SetDirection(heading, up);
 			SetTransform(&transform);
