@@ -1,7 +1,7 @@
 // cSC4GeometrySourcedParticlesEffect::RenderActiveParticles (vtable 0x00AA0B88, slot 17): draws the source geometry while it is
 // whole, later its triangles as particles, one primitive pool for each texture. Member names are taken from what this function
-// does with them; transform and triangle classes as in 0x005A9150 and 0x005BC3B0, curves and bounds as in 0x005B3DA0.
-// codegen-only: the __forceinline marks; the original expands every transform, vector and curve function (plain forms tested in
+// does with them; transform classes as in the matched 0x005AE6E0 and 0x005A9150, curves and bounds as in 0x005B3DA0.
+// codegen-only: the marks; the original expands every transform, vector and curve function (plain forms tested in
 // 0x005A9150, 0x005BC3B0 and 0x005A6520).
 #include <list>
 #include <vector>
@@ -18,13 +18,13 @@ struct cS3DVector3
 {
 	float x, y, z;
 	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 
 	cS3DVector3() : x(DAT_00b22d40), y(DAT_00b22d40), z(DAT_00b22d40) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
+	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
 	inline cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
 };
@@ -36,39 +36,30 @@ inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x 
 
 struct cS3DMatrix3
 {
-	float m[3][3];
+	cS3DVector3 rows[3];
 
-	cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2)
-	{
-		m[0][0] = row0.x; m[0][1] = row0.y; m[0][2] = row0.z;
-		m[1][0] = row1.x; m[1][1] = row1.y; m[1][2] = row1.z;
-		m[2][0] = row2.x; m[2][1] = row2.y; m[2][2] = row2.z;
-	}
-	cS3DMatrix3(const cS3DMatrix3 &o) { *this = o; }
-	cS3DMatrix3 &operator=(const cS3DMatrix3 &o)
-	{
-		m[0][0] = o.m[0][0]; m[0][1] = o.m[0][1]; m[0][2] = o.m[0][2];
-		m[1][0] = o.m[1][0]; m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2];
-		m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
-		return *this;
-	}
-	cS3DVector3 Row(int i) const { return cS3DVector3(m[i][0], m[i][1], m[i][2]); }
+	__forceinline cS3DMatrix3() {}
+	cS3DMatrix3(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
+	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
+	__forceinline cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
 };
-inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
+__forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(a.m[0][0] * v[0] + a.m[0][1] * v[1] + a.m[0][2] * v[2],
-	                   a.m[1][0] * v[0] + a.m[1][1] * v[1] + a.m[1][2] * v[2],
-	                   a.m[2][0] * v[0] + a.m[2][1] * v[1] + a.m[2][2] * v[2]);
+	return cS3DVector3(a.rows[0].x * v.x + a.rows[0].y * v.y + a.rows[0].z * v.z,
+	                   a.rows[1].x * v.x + a.rows[1].y * v.y + a.rows[1].z * v.z,
+	                   a.rows[2].x * v.x + a.rows[2].y * v.y + a.rows[2].z * v.z);
 }
-inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
+inline cS3DVector3 RowTimesMatrix(const cS3DVector3 &row, const cS3DMatrix3 &b)
 {
-	return cS3DVector3(v[0] * a.m[0][0] + v[1] * a.m[1][0] + v[2] * a.m[2][0],
-	                   v[0] * a.m[0][1] + v[1] * a.m[1][1] + v[2] * a.m[2][1],
-	                   v[0] * a.m[0][2] + v[1] * a.m[1][2] + v[2] * a.m[2][2]);
+	cS3DVector3 result;
+	result.x = row.x * b.rows[0][0] + row.y * b.rows[1][0] + row.z * b.rows[2][0];
+	result.y = row.x * b.rows[0][1] + row.y * b.rows[1][1] + row.z * b.rows[2][1];
+	result.z = row.x * b.rows[0][2] + row.y * b.rows[1][2] + row.z * b.rows[2][2];
+	return result;
 }
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
-	return cS3DMatrix3(a.Row(0) * b, a.Row(1) * b, a.Row(2) * b);
+	return cS3DMatrix3(RowTimesMatrix(a.rows[0], b), RowTimesMatrix(a.rows[1], b), RowTimesMatrix(a.rows[2], b));
 }
 
 struct cS3DTransform
@@ -79,11 +70,7 @@ struct cS3DTransform
 	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	__forceinline cS3DTransform(const cS3DTransform &o)
-		: changeCount(0), rotation(o.rotation), position(o.position), scale(o.scale)
-	{
-		flags = o.flags;
-	}
+	__forceinline cS3DTransform(const cS3DTransform &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
 	__forceinline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount;
@@ -93,30 +80,31 @@ struct cS3DTransform
 		flags = o.flags;
 		return *this;
 	}
-	__forceinline cS3DVector3 TransformPoint(const cS3DVector3 &point) const { return (rotation * point) * scale + position; }
-	// the other transform is applied first
-	__forceinline cS3DTransform &operator*=(const cS3DTransform &o)
+	cS3DVector3 GetPosition() const { return position; }
+	// this = this * o
+	__forceinline void Multiply(const cS3DTransform &o)
 	{
 		if (o.flags)
 		{
 			if (flags)
 			{
-				position = TransformPoint(o.position);
+				position = rotation * o.position * scale + position;
 				rotation = rotation * o.rotation;
-				scale *= o.scale;
 				flags |= o.flags;
+				scale *= o.scale;
 				++changeCount;
 			}
 			else
 				*this = o;
 		}
-		return *this;
 	}
+	void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
 };
+
 __forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransform &b)
 {
 	cS3DTransform result(a);
-	result *= b;
+	result.Multiply(b);
 	return result;
 }
 
@@ -386,9 +374,9 @@ void cSC4GeometrySourcedParticlesEffect::RenderActiveParticles(SC4DrawContext *c
 		mBounds.Add(position);
 
 		tColor vertexColor;
-		vertexColor.red = UnitToByte(color.x);
-		vertexColor.green = UnitToByte(color.y);
-		vertexColor.blue = UnitToByte(color.z);
+		vertexColor.red = UnitToByte(color[0]);
+		vertexColor.green = UnitToByte(color[1]);
+		vertexColor.blue = UnitToByte(color[2]);
 		vertexColor.alpha = UnitToByte(alpha);
 		vertices[0].position = position + up;
 		vertices[0].color = vertexColor;

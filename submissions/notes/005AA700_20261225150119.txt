@@ -1,0 +1,1 @@
+005AA700	noratheexplora	Header spellings that solved 005A9820 and 005B7580 (operator[] in Dot, +, +=, copy; singles and pairs, 16 forms): no change, 4 lines stay. Written from the binary only.

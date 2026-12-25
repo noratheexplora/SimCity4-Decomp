@@ -1,75 +1,65 @@
 // SetTransforms of an effect with a cell area (vtable 0x00AA0FF8, slot 3): keeps the world position of the effect and,
 // when it enters another cell, works out the range of cells its area covers. Member names are taken from what this
-// function does with them.
+// function does with them; vector, matrix and transform classes are those of the matched 0x005AE6E0, TransformPoint as in 0x005A9150.
+// codegen-only: the __forceinline marks; without any one of them cl leaves a call that the original expands.
 #include <algorithm>
 
-// codegen-only: the __forceinline marks in this file; without all of them cl leaves calls in the transform code, the
-// original expands every one. Each was tested alone in a shortened copy of the function: without it one call or more is left.
+typedef unsigned char uint8_t;
+
+extern float DAT_00b22d4c;                                     // fill value of an unset vector component (see 0x005B2B50)
+
 struct cS3DVector3
 {
 	float x, y, z;
 
-	cS3DVector3() {}
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
+	cS3DVector3() : x(DAT_00b22d4c), y(DAT_00b22d4c), z(DAT_00b22d4c) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
+	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
+	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+	float &operator[](int i) { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 };
 inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a[0] + b[0], a[1] + b[1], a[2] + b[2]); }
 inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 
 struct cS3DMatrix3
 {
-	float m[3][3];
+	cS3DVector3 rows[3];
 
-	cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2)
-	{
-		m[0][0] = row0.x; m[0][1] = row0.y; m[0][2] = row0.z;
-		m[1][0] = row1.x; m[1][1] = row1.y; m[1][2] = row1.z;
-		m[2][0] = row2.x; m[2][1] = row2.y; m[2][2] = row2.z;
-	}
-	cS3DMatrix3(const cS3DMatrix3 &o) { *this = o; }
-	cS3DMatrix3 &operator=(const cS3DMatrix3 &o)
-	{
-		m[0][0] = o.m[0][0]; m[0][1] = o.m[0][1]; m[0][2] = o.m[0][2];
-		m[1][0] = o.m[1][0]; m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2];
-		m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
-		return *this;
-	}
-	cS3DVector3 Row(int i) const { return cS3DVector3(m[i][0], m[i][1], m[i][2]); }
+	__forceinline cS3DMatrix3() {}
+	cS3DMatrix3(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
+	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
+	__forceinline cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
 };
-// sums grouped as in integrated 0x00580D20, 0x005819E0 and 0x005BE4E0, which hold the same transform code
-inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
+__forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(a.m[0][1] * v[1] + (a.m[0][2] * v[2] + a.m[0][0] * v[0]),
-	                   a.m[1][1] * v[1] + (a.m[1][2] * v[2] + a.m[1][0] * v[0]),
-	                   a.m[2][1] * v[1] + (a.m[2][2] * v[2] + a.m[2][0] * v[0]));
+	return cS3DVector3(a.rows[0].x * v.x + a.rows[0].y * v.y + a.rows[0].z * v.z,
+	                   a.rows[1].x * v.x + a.rows[1].y * v.y + a.rows[1].z * v.z,
+	                   a.rows[2].x * v.x + a.rows[2].y * v.y + a.rows[2].z * v.z);
 }
-inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
+inline cS3DVector3 RowTimesMatrix(const cS3DVector3 &row, const cS3DMatrix3 &b)
 {
-	return cS3DVector3(v[0] * a.m[0][0] + (v[1] * a.m[1][0] + v[2] * a.m[2][0]),
-	                   v[0] * a.m[0][1] + (v[1] * a.m[1][1] + v[2] * a.m[2][1]),
-	                   v[0] * a.m[0][2] + (v[1] * a.m[1][2] + v[2] * a.m[2][2]));
+	return cS3DVector3(row.x * b.rows[0][0] + row.y * b.rows[1][0] + row.z * b.rows[2][0],
+	                   row.x * b.rows[0][1] + row.y * b.rows[1][1] + row.z * b.rows[2][1],
+	                   row.x * b.rows[0][2] + row.y * b.rows[1][2] + row.z * b.rows[2][2]);
 }
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
-	return cS3DMatrix3(a.Row(0) * b, a.Row(1) * b, a.Row(2) * b);
+	return cS3DMatrix3(RowTimesMatrix(a.rows[0], b), RowTimesMatrix(a.rows[1], b), RowTimesMatrix(a.rows[2], b));
 }
 
 struct cS3DTransform
 {
-	unsigned char changeCount;
-	unsigned char flags;                                        // 0 while it is the identity
+	uint8_t changeCount;
+	uint8_t flags;                                              // 0 while it is the identity
 	cS3DMatrix3 rotation;                                       // +0x04
 	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	__forceinline cS3DTransform(const cS3DTransform &o)
-		: changeCount(0), rotation(o.rotation), position(o.position), scale(o.scale)
-	{
-		flags = o.flags;
-	}
+	__forceinline cS3DTransform(const cS3DTransform &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
 	__forceinline cS3DTransform &operator=(const cS3DTransform &o)
 	{
 		++changeCount;
@@ -79,28 +69,25 @@ struct cS3DTransform
 		flags = o.flags;
 		return *this;
 	}
-	__forceinline cS3DVector3 TransformPoint(const cS3DVector3 &point) const
-	{
-		return position + (rotation * point) * scale;
-	}
-	// the other transform is applied first
-	__forceinline cS3DTransform &operator*=(const cS3DTransform &o)
+	cS3DVector3 GetPosition() const { return position; }
+	// this = this * o
+	__forceinline void Multiply(const cS3DTransform &o)
 	{
 		if (o.flags)
 		{
 			if (flags)
 			{
-				position = TransformPoint(o.position);
+				position = rotation * o.position * scale + position;
 				rotation = rotation * o.rotation;
-				scale *= o.scale;
 				flags |= o.flags;
+				scale *= o.scale;
 				++changeCount;
 			}
 			else
 				*this = o;
 		}
-		return *this;
 	}
+	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
 };
 
 // value rounded down (as in 0x005A6520, where the plain form stays a call)
@@ -159,8 +146,8 @@ private:
 void cAreaEffect::SetTransforms(const cS3DTransform &local, const cS3DTransform &parent)
 {
 	cS3DTransform transform(parent);
-	transform *= local;
-	mPosition = transform.position;
+	transform.Multiply(local);
+	mPosition = transform.GetPosition();
 
 	int cellX = FloorToInt(mPosition.x * 0.0625f);
 	int cellZ = FloorToInt(mPosition.z * 0.0625f);
@@ -171,14 +158,14 @@ void cAreaEffect::SetTransforms(const cS3DTransform &local, const cS3DTransform 
 		mCellChanged = true;
 		if (mDescription->count > 0)
 		{
-			cS3DVector3 corner0(mDescription->sizeX * -16.0f, 0.0f, mDescription->sizeZ * -16.0f);
-			cS3DVector3 corner1(mDescription->sizeX * 16.0f, 0.0f, mDescription->sizeZ * 16.0f);
-			cS3DVector3 low(transform.TransformPoint(corner0));
-			cS3DVector3 high(transform.TransformPoint(corner1));
-			mMinCellX = FloorToInt(std::min(low.x, high.x) * 0.0625f);
-			mMaxCellX = FloorToInt(std::max(low.x, high.x) * 0.0625f);
-			mMinCellZ = FloorToInt(std::min(low.z, high.z) * 0.0625f);
-			mMaxCellZ = FloorToInt(std::max(low.z, high.z) * 0.0625f);
+			cS3DVector3 low(mDescription->sizeX * -16.0f, 0.0f, mDescription->sizeZ * -16.0f);
+			cS3DVector3 high(mDescription->sizeX * 16.0f, 0.0f, mDescription->sizeZ * 16.0f);
+			transform.TransformPoint(low);
+			transform.TransformPoint(high);
+			mMinCellX = FloorToInt(std::min(low[0], high[0]) * 0.0625f);
+			mMaxCellX = FloorToInt(std::max(low[0], high[0]) * 0.0625f);
+			mMinCellZ = FloorToInt(std::min(low[2], high[2]) * 0.0625f);
+			mMaxCellZ = FloorToInt(std::max(low[2], high[2]) * 0.0625f);
 		}
 	}
 }

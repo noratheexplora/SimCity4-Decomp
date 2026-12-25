@@ -1,0 +1,1 @@
+005B71E0	noratheexplora	Result vector in matrix * vector: no change (2 lines); operator[] const by value 189 lines. 6 forms. Written from the binary only.
