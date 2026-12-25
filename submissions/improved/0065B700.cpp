@@ -22,8 +22,8 @@ struct cS3DVector4
 	float x, y, z, w;
 	cS3DVector4() {}
 	cS3DVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
-	cS3DVector4(const cS3DVector4 &o) : x(o[0]), y(o[1]), z(o[2]), w(o.w) {}
-	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o[0]; y = o[1]; z = o[2]; w = o.w; return *this; }
+	cS3DVector4(const cS3DVector4 &o) : x(o[0]), y(o[1]), z(o[2]), w(o[3]) {}
+	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o[0]; y = o[1]; z = o[2]; w = o[3]; return *this; }
 	float operator[](int i) const { return (&x)[i]; }
 	float &operator[](int i) { return (&x)[i]; }
 };
@@ -92,7 +92,7 @@ struct cS3DMatrix4
 {
 	cS3DVector4 rows[4];
 	cS3DMatrix4() {}
-	void SetRow(int i, float x, float y, float z, float w) { rows[i][0] = x; rows[i][1] = y; rows[i][2] = z; rows[i][3] = w; }
+	void SetRow(int i, float x, float y, float z, float w) { rows[i].x = x; rows[i].y = y; rows[i].z = z; rows[i].w = w; }
 	__forceinline cS3DMatrix4(const cS3DVector4 &row0, const cS3DVector4 &row1, const cS3DVector4 &row2, const cS3DVector4 &row3)
 	{
 		rows[0] = row0;

@@ -1,0 +1,1 @@
+0075B460	noratheexplora	batch 128 cf: 0.167 unchanged, registers only (original this esi, 0 ebx, row iterator edi/ebp; ours this ebx, 0 edi). 108 variants (iterator scope, const_iterator, cached end, row local, span reference, while loop, declaration order, index forms, no vertices local, one and two at a time) all give strict distance 86 or worse. Written from the binary only.
