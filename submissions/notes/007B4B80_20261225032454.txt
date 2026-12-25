@@ -1,0 +1,1 @@
+007B4B80	noratheexplora	One SIB pair left (0x7B4BE7). No effect: point constructor in list, body or reference form, GetCenter with out parameters, copy constructor and operator= of the point, += forms of the rectangle edges; CenterX/CenterY 105, origin in two ints 174. Written from the binary only.

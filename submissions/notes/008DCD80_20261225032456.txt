@@ -1,0 +1,1 @@
+008DCD80	noratheexplora	Place of pop edi left. No effect: __int64 pair, array with loop or indices, one setter for the three members, inline reset returning a value, int or uint32_t, inline TileCount; one-float class 12, point or vector constructor 5-9, memset 8. Written from the binary only.

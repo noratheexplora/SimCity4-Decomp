@@ -1,0 +1,1 @@
+0046AA20	noratheexplora	The 1.0 of the normalisation at 0x46AB98 is a variable in .data (0x00B07F68), not a literal: declare it extern (the distance stays 2). Left: test ecx,ecx against the store of count + 1. No effect: steps local, casts, inline Divide, Length() of delta. Normalize() members 195-232. Written from the binary only.

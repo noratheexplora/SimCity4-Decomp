@@ -1,0 +1,1 @@
+004C0430	noratheexplora	Not retried in this round, see the batch127 note: mov [esi+0x12c],edi one place early. Written from the binary only.
