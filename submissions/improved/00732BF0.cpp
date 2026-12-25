@@ -110,7 +110,7 @@ typedef std::hashtable<uint32_t, uint32_t, std::hash<uint32_t>, std::_Identity<u
 	std::allocator<uint32_t> > BuildingTable;
 // codegen-only: two members of the building set's table declared without bodies, because the original calls both
 // out of line in the loop over the families (0x00829BC0 at 0x00733047, 0x004B0390 at 0x00733067) and cl expands
-// them here when it sees the bodies (tested in this file: 49 differing lines with both, 284 without).
+// them here when it sees the bodies (tested in this file: 2 differing lines with both, 248 without).
 namespace std
 {
 template <> void BuildingTable::_M_initialize_buckets(size_t count);
@@ -171,13 +171,13 @@ private:
 void cSC4ZoneDeveloper::ChooseLotSize(cSC4CellRegion *region)
 {
 	int32_t density = GetZoneDensity(mZoneType);
-	int32_t centerX = (region->mBounds.left + region->mBounds.right) / 2;
-	int32_t centerZ = (region->mBounds.top + region->mBounds.bottom) / 2;
 
 	cISC4TractDeveloper *bestDeveloper = 0;
 	int32_t bestDesirability = 0;
 	int32_t bestDemand = 0;
 	bool isShallow = false;
+	int32_t centerX = (region->mBounds.left + region->mBounds.right) / 2;
+	int32_t centerZ = (region->mBounds.top + region->mBounds.bottom) / 2;
 	switch (mZoneType)
 	{
 	case 1:
@@ -317,7 +317,8 @@ void cSC4ZoneDeveloper::ChooseLotSize(cSC4CellRegion *region)
 				std::hash_set<uint32_t>::iterator building;
 				for (building = buildings.begin(); building != buildings.end(); ++building)
 				{
-					const sBuildingRecord *record = mDevelopmentSimulator->GetBuildingRecord(*building);
+					uint32_t buildingID = *building;
+					const sBuildingRecord *record = mDevelopmentSimulator->GetBuildingRecord(buildingID);
 					if (record->purpose == bestDeveloper->GetPurpose() && record->wealth == bestDeveloper->GetWealth())
 					{
 						int32_t capacity = record->capacity;

@@ -1,0 +1,1 @@
+00495B00	noratheexplora	b128 eg: 9 forms, all still 47 lines or worse: UpdateScreen in both arms, early return in either arm, inverted test, nested test of useBackgroundLoader, member-wise progress copy, the changed flag set in each arm. Left: the shared tail sits after the background loader arm in the original, after the list arm in ours. Written from the binary only.

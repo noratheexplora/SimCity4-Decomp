@@ -9,13 +9,18 @@ extern float DAT_00b230b0;                           // start value of the vecto
 struct cS3DVector3
 {
 	float x, y, z;
+	float &operator[](int i) { return (&x)[i]; }
+	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3() : x(DAT_00b230b0), y(DAT_00b230b0), z(DAT_00b230b0) {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 struct tBounds
 {
 	cS3DVector3 min, max;
+	tBounds &operator=(const tBounds &other) { max = other.max; min = other.min; return *this; }
 	bool Differs(const tBounds &other) const;        // 0x005E1400
 	// adds the cell that starts at x or z along the wall
 	// codegen-only: __forceinline, with plain inline cl leaves three calls, the binary has none
@@ -131,21 +136,20 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 			int count = 0;
 			bool alongX = mSide == 0 || mSide == 2;
 			float next = altitudes->GetHeight(mLeft, mTop);
-			int left = mLeft;
 			int top = mTop;
-			float x = left * 16;
+			float x = mLeft * 16;
 			float z = top * 16;
 			int cell, end, line;
 			if (alongX)
 			{
-				cell = left;
+				cell = mLeft;
 				line = top;
 				end = mRight;
 			}
 			else
 			{
 				cell = top;
-				line = left;
+				line = mLeft;
 				end = mBottom;
 			}
 			tBounds bounds;
@@ -155,23 +159,24 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 			{
 				bounds.min.x = FLT_MAX;
 				bounds.max.x = -FLT_MAX;
-				bounds.min.z = z + 0.001f;
-				bounds.max.z = z + 0.002f;
+				bounds.min.z = top * 16 + 0.001f;
+				bounds.max.z = top * 16 + 0.002f;
 			}
 			else
 			{
 				bounds.min.z = FLT_MAX;
 				bounds.max.z = -FLT_MAX;
-				bounds.min.x = x + 0.001f;
-				bounds.max.x = x + 0.002f;
+				bounds.min.x = mLeft * 16 + 0.001f;
+				bounds.max.x = mLeft * 16 + 0.002f;
 			}
-			for (; cell < end; cell++)
+			for (; cell < end;)
 			{
+				int nextCell = cell + 1;
 				float first = next;
 				if (alongX)
-					next = altitudes->GetHeight(cell + 1, line);
+					next = altitudes->GetHeight(nextCell, line);
 				else
-					next = altitudes->GetHeight(line, cell + 1);
+					next = altitudes->GetHeight(line, nextCell);
 				if ((base < first || base < next)
 				    && !(alongX ? IsCovered(cell, line, lots, altitudes) : IsCovered(line, cell, lots, altitudes)))
 				{
@@ -282,6 +287,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 					x += 16.0f;
 				else
 					z += 16.0f;
+				cell = nextCell;
 			}
 			if (mWallCount)
 			{
@@ -306,14 +312,13 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 			}
 			else
 			{
-				mWorldBounds.min.x = mLeft * 16;
-				mWorldBounds.min.y = altitudes->GetHeight(mLeft, mTop);
-				mWorldBounds.min.z = mTop * 16;
-				mWorldBounds.max.x = mWorldBounds.min.x + 1.0f;
-				mWorldBounds.max.y = mWorldBounds.min.y + 1.0f;
-				mWorldBounds.max.z = mWorldBounds.min.z + 1.0f;
-				mBounds.max = mWorldBounds.max;
-				mBounds.min = mWorldBounds.min;
+				mWorldBounds.min[0] = mLeft * 16;
+				mWorldBounds.min[1] = altitudes->GetHeight(mLeft, mTop);
+				mWorldBounds.min[2] = mTop * 16;
+				mWorldBounds.max[0] = mWorldBounds.min[0] + 1.0f;
+				mWorldBounds.max[1] = mWorldBounds.min[1] + 1.0f;
+				mWorldBounds.max[2] = mWorldBounds.min[2] + 1.0f;
+				mBounds = mWorldBounds;
 				*visible = false;
 			}
 		}
@@ -330,7 +335,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 		int vertexCount = mVertices.size();
 		for (int i = 0; i < vertexCount; i++)
 		{
-			cS3DVector3 position = mVertices[i].position;
+			cS3DVector3 position(mVertices[i].position.x, mVertices[i].position.y, mVertices[i].position.z);
 			uint8_t red, green, blue;
 			lighting->GetLight(position, normal, red, green, blue);
 			mVertices[i].red = red;
@@ -344,4 +349,3 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005E1BC0
-// cleaner: real wall model, vertex and bounds types instead of offset macros

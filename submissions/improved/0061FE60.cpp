@@ -33,7 +33,8 @@ public:
 		unsigned int flags, bool mirror, float heightOffset, bool ignoreTerrain);
 };
 
-// codegen-only: __forceinline because the plain inline form stays a call here (tested); the original has the block four times
+// codegen-only: __forceinline because the plain inline form stays a call (tested in this file: 151 bytes against 752);
+// the original has the block four times and no call.
 __forceinline void SetVertex(sTileVertex &vertex, unsigned char &cornerId, int corner, const sCell &cell, unsigned int color,
 	unsigned int flags, bool mirror)
 {
@@ -49,9 +50,9 @@ __forceinline void SetVertex(sTileVertex &vertex, unsigned char &cornerId, int c
 		u ^= 1;
 	if (flags & kRotateTexture)
 	{
-		int oldU = u;
+		int newV = u ^ 1;
 		u = v;
-		v = oldU ^ 1;
+		v = newV;
 	}
 	if (flags & kFlipTexture)
 	{
@@ -67,10 +68,10 @@ void cSC4NetworkPreview::SetVertexPositions(sTileQuad *quad, const sCell &cell, 
 	unsigned int flags, bool mirror, float heightOffset, bool ignoreTerrain)
 {
 	const int *corners = DAT_00aa82d0[DAT_00b43cf4->GetFirstCorner(cell.x, cell.z)];
-	SetVertex(quad->vertices[0], quad->corners[0], corners[0], cell, color, flags, mirror);
-	SetVertex(quad->vertices[1], quad->corners[1], corners[1], cell, color, flags, mirror);
-	SetVertex(quad->vertices[2], quad->corners[2], corners[2], cell, color, flags, mirror);
-	SetVertex(quad->vertices[3], quad->corners[3], corners[3], cell, color, flags, mirror);
+	for (int i = 0; i < 4; i++)
+	{
+		SetVertex(quad->vertices[i], quad->corners[i], corners[i], cell, color, flags, mirror);
+	}
 	quad->heightOffset = heightOffset;
 	SetVertexHeights(quad, cell, minHeights, ignoreTerrain);
 }
