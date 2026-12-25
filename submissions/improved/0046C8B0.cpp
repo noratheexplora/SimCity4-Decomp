@@ -1,450 +1,432 @@
-//@@block 0046C8B0
+// cSC4DispatchVehicleView, 0x0046C8B0 (names inferred): builds the texture of a dispatched vehicle (its number as text, or its
+// icon) and the corners of the two rectangles that are drawn above it, turned towards the camera.
 #include <math.h>
-#include <string>
-#include "gzcom.h"
+#include <set>
+#include <map>
+#include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#pragma intrinsic(sin, cos, atan2)
 
-#define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-
-// a copy of models/RZString.h whose Sprintf returns the string: the original passes the result of the call on
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual cIGZString &Sprintf(const char *format, ...) = 0;
-};
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();                                          // 0x00578390, called here
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual cIGZString &Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
-
-extern float gUnsetComponent;                             // 0x00B21600, fill value of an unset vector component
-
+extern float DAT_00b21600;                  // fill value of an unset vector component
 struct cS3DVector3
 {
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3() : x(gUnsetComponent), y(gUnsetComponent), z(gUnsetComponent) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &v) : x(v.x), y(v.y), z(v.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
-	cS3DVector3 operator+(const cS3DVector3 &v) const { return cS3DVector3(x + v.x, y + v.y, z + v.z); }
-	cS3DVector3 operator-(const cS3DVector3 &v) const { return cS3DVector3(x - v.x, y - v.y, z - v.z); }
-	cS3DVector3 operator*(float scale) const { return cS3DVector3(x * scale, y * scale, z * scale); }
+    float x, y, z;
+    cS3DVector3() : x(DAT_00b21600), y(DAT_00b21600), z(DAT_00b21600) {}
+    cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+    cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+    cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
+    cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
+    cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
+    cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float &operator[](int i) { return (&x)[i]; }
+    const float &operator[](int i) const { return (&x)[i]; }
+    float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
 };
-
-// codegen-only: __forceinline on the constructor and RotateY, the plain inline forms (tested) leave calls
+// codegen-only: the __forceinline marks of cS3DMatrix3 and cS3DTransform (each one tested: with plain functions cl leaves calls)
 struct cS3DMatrix3
 {
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3() {}
-	cS3DVector3 GetColumn(int i) const { return cS3DVector3((&rows[0].x)[i], (&rows[1].x)[i], (&rows[2].x)[i]); }
-	void SetColumn(int i, const cS3DVector3 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
-	void SetIdentity()
-	{
-		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	__forceinline void RotateY(float angle)
-	{
-		float c = (float)cos(angle);
-		float s = (float)sin(angle);
-		cS3DVector3 side = GetColumn(0);
-		cS3DVector3 front = GetColumn(2);
-		SetColumn(0, side * c - front * s);
-		SetColumn(2, side * s + front * c);
-	}
-	cS3DVector3 operator*(const cS3DVector3 &v) const
-	{
-		return cS3DVector3(v.x * rows[0].x + v.y * rows[0].y + v.z * rows[0].z,
-			v.x * rows[1].x + v.y * rows[1].y + v.z * rows[1].z,
-			v.x * rows[2].x + v.y * rows[2].y + v.z * rows[2].z);
-	}
+    cS3DVector3 rows[3];
+    __forceinline cS3DMatrix3() {}
+    void SetIdentity()
+    {
+        SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+        SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+        SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
+    }
+    cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(rows[0].Dot(v), rows[1].Dot(v), rows[2].Dot(v)); }
+    cS3DVector3 Column(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
+    void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+    __forceinline void RotateY(float angle)
+    {
+        float cosine = (float)cos(angle);
+        float sine = (float)sin(angle);
+        cS3DVector3 side = Column(0);
+        cS3DVector3 front = Column(2);
+        SetColumn(0, side * cosine - front * sine);
+        SetColumn(2, side * sine + front * cosine);
+    }
 };
-
-struct cGZBufferColorType
+struct cS3DTransform
 {
-	int type;
-	int bitsPerPixel;
-	cGZBufferColorType(int type_);                        // 0x0044A490
-	cGZBufferColorType(const cGZBufferColorType &other) : type(other.type), bitsPerPixel(other.bitsPerPixel) {}
+    unsigned char changeCount;
+    unsigned char changeFlags;              // 1: moved, 2: scaled, 4: rotated
+    cS3DMatrix3 rotation;                   // +0x04
+    cS3DVector3 position;                   // +0x28
+    float scale;                            // +0x34
+    __forceinline cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
+    void SetIdentity()
+    {
+        rotation.SetIdentity();
+        scale = 1.0f;
+        position = cS3DVector3(0.0f, 0.0f, 0.0f);
+        changeFlags = 0;
+        changeCount = 0;
+    }
+    // the scale is left out: 1 here, and with the product cl leaves one more copy of y in the loop below
+    __forceinline cS3DVector3 TransformPoint(const cS3DVector3 &v) const
+    {
+        cS3DVector3 result(rotation * v);
+        result += position;
+        return result;
+    }
+    __forceinline void RotateY(float angle)
+    {
+        rotation.RotateY(angle);
+        changeFlags |= 4;
+        changeCount++;
+    }
 };
 
+class cISC4Occupant;
+cIGZString &RZStringSprintf(cIGZString &text, const char *format, ...);                 // 0x0090F574
+class cISC4AnimatedModel : public virtual cIGZUnknown
+{
+};
+class cS3DModelProcessor;
+class cISC4ViewCamera
+{
+public:
+    void GetZoomAndRotation(int &zoom, int &rotation);          // 0x007F66A0
+    float ViewportUnitsToWorldUnits(float units);               // 0x007F6690
+    char pad_0x00[0x18];
+    float pitch;                            // +0x18
+    char pad_0x1c[0x38];
+    cS3DVector3 direction;                  // +0x54
+};
+struct cGZPixelFormat
+{
+    int type;
+    int bitsPerPixel;
+    cGZPixelFormat(int type);               // 0x0044A490
+    cGZPixelFormat(const cGZPixelFormat &o) : type(o.type), bitsPerPixel(o.bitsPerPixel) {}
+};
 class cIGZBuffer : public cIGZUnknown
 {
 public:
-	virtual bool Init(int width, int height, cGZBufferColorType colorType);   // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool Lock(uint32_t flags);                    // +0x18
-	virtual bool Unlock(uint32_t flags);                  // +0x1c
-	virtual void vfn_0x20();
-	virtual int GetWidth();                               // +0x24
-	virtual int GetHeight();                              // +0x28
-	virtual void vfn_0x2c();
-	V4(3)
-	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void Fill(uint32_t color, int);               // +0x48
+    virtual bool Init(uint32_t width, uint32_t height, cGZPixelFormat format);              // +0x0c
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool Lock(uint32_t flags);      // +0x18
+    virtual bool Unlock(uint32_t flags);    // +0x1c
+    virtual void vfn_0x20();
+    virtual int Width();                    // +0x24
+    virtual int Height();                   // +0x28
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Fill(uint32_t color, int); // +0x48
 };
-
-class cIGZGraphicSystemInterface : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(cIGZBuffer **buffer);       // +0x0c
-};
-extern cIGZGraphicSystemInterface *gGraphicSystem;        // 0x00B43C9C
-
-class cISC4TextureManager;
-extern cISC4TextureManager *gTextureManager;              // 0x00B43CA4
-void ReleaseTexture(cISC4TextureManager *manager, uint32_t texture);                             // 0x00604690
-void CreateTexture(cIGZBuffer *buffer, cISC4TextureManager *manager, uint32_t *texture, int count, int, int, int);   // 0x006046D0
-int NextPowerOfTwo(int value);                            // 0x006046B0
-
 class cIGZFont : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x0c();
-	V4(1) V4(2)
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual int GetStyle();                               // +0x3c
-	virtual void SetStyle(int style);                     // +0x40
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	V4(5) V4(6) V4(7) V4(8)
-	virtual void vfn_0x90();
-	virtual int GetTextHeight(const char *text, uint32_t length);   // +0x94
-	virtual void vfn_0x98(); virtual void vfn_0x9c();
-	V4(a) V4(b)
-	virtual int GetTextWidth(const char *text, uint32_t length);    // +0xc0
-	virtual void vfn_0xc4(); virtual void vfn_0xc8();
-	virtual void DrawText(cIGZBuffer *buffer, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t flags, int, int);   // +0xcc
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual int GetStyle();                 // +0x3c
+    virtual void SetStyle(int style);       // +0x40
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
+    virtual int TextHeight(const char *text, uint32_t length);  // +0x94
+    virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
+    virtual int TextWidth(const char *text, uint32_t length);   // +0xc0
+    virtual void vfn_0xc4(); virtual void vfn_0xc8();
+    virtual void DrawText(cIGZBuffer *buffer, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t background, int, int); // +0xcc
 };
-
-class cIGZFontService : public cIGZUnknown
+class cIGZFontManager : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cIGZFont *GetFont(uint32_t id);               // +0x14
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual cIGZFont *GetFont(uint32_t id); // +0x14
 };
-cIGZFontService *RZGetFontService();                      // 0x00913C72
-
+cIGZFontManager *RZGetFontManager();        // 0x00913C72
+class cIGZGraphicSystem : public cIGZUnknown
+{
+public:
+    virtual bool CreateBuffer(cIGZBuffer *&buffer);             // +0x0c
+};
+class cIGZImageFactory : public cIGZUnknown
+{
+public:
+    virtual void vfn_0x0c();
+    virtual bool CreateImage(const cIGZString &name, cIGZBuffer *&image, int);              // +0x10
+};
+class cIGZComponentSystem : public cIGZUnknown
+{
+public:
+    virtual bool GetClassObject(uint32_t classId, uint32_t iid, void **object);             // +0x0c
+};
+cIGZComponentSystem *RZGetComponentSystem();                    // 0x0090DDF1
 struct cGZPersistResourceKey
 {
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
+    uint32_t type, group, instance;
+    cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 };
-
-class cIGZImage : public cIGZUnknown
+class cIGZImageResource : public cIGZUnknown
 {
 public:
-	virtual cIGZBuffer *GetBuffer();                      // +0x0c
+    virtual cIGZBuffer *GetImage();         // +0x0c
 };
-
 class cIGZPersistResourceManager : public cIGZUnknown
 {
 public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t, void *);   // +0x0c
+    virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t, void *);           // +0x0c
 };
-extern cIGZPersistResourceManager *gResourceManager;      // 0x00B43CA8
+class cIGZGDriver;
+void DeleteTexture(cIGZGDriver *driver, uint32_t texture);      // 0x00604690
+void CreateTexture(cIGZBuffer *image, cIGZGDriver *driver, uint32_t *texture, int, int, int, int);                       // 0x006046D0
+int NextPowerOf2(int size);                 // 0x006046B0
 
-class cIGZImageLoader : public cIGZUnknown
+extern cIGZGraphicSystem *DAT_00b43c9c;
+extern cIGZGDriver *DAT_00b43ca4;
+extern cIGZPersistResourceManager *DAT_00b43ca8;
+extern cISC4ViewCamera *DAT_00b43dd8;
+extern float DAT_00a88170[];                // height of the rectangle above the ground for each zoom
+
+struct cRZRect
 {
-public:
-	virtual void vfn_0x0c();
-	virtual bool LoadBuffer(const cIGZString &fileName, cIGZBuffer **buffer, int colorType);   // +0x10
+    int left, top, right, bottom;
+    cRZRect() {}
+    cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
+    cRZRect(const cRZRect &o) : left(o.left), top(o.top), right(o.right), bottom(o.bottom) {}
 };
-
-class cIGZComLibrary : public cIGZUnknown
+struct sIconVertex
 {
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // +0x0c
+    float x, y, z, u, v;
 };
-cIGZComLibrary *RZGetComLibrary();                        // 0x0090DDF1
 
-class cSC4Camera   // TODO(layout): only the members used here
+struct sDispatchVehicle                     // 0x110 bytes
 {
-public:
-	void GetZoomAndRotation(int &zoom, int &rotation);    // 0x007F66A0
-	float ScreenToWorld(float pixels);                    // 0x007F6690
+    sDispatchVehicle();                     // 0x0046C5A0
 
-	char pad_0x00[0x18];
-	float pitch;                                          // +0x18
-	char pad_0x1c[0x38];
-	cS3DVector3 direction;                                // +0x54
+    bool HasFlag(uint32_t flag) const { return (flags & flag) != 0; }
+
+    uint32_t id;
+    uint32_t type;                          // +0x04, also the key
+    cISC4Occupant *occupant;                // +0x08
+    uint32_t texture;                       // +0x0c
+    uint32_t imageId;                       // +0x10
+    uint32_t iconId;                        // +0x14
+    cRZString iconName;                     // +0x18
+    uint32_t color;                         // +0x2c
+    sIconVertex iconVertices[4];            // +0x30
+    sIconVertex vertices[4];                // +0x80
+    float width;                            // +0xd0
+    float height;                           // +0xd4
+    cRZRect screenRect;                     // +0xd8
+    cS3DVector3 position;                   // +0xe8
+    uint32_t iconState;                     // +0xf4
+    float alpha;                            // +0xf8
+    uint32_t flags;                         // +0xfc
+    cRZAutoRefCount<cISC4AnimatedModel> model;                  // +0x100
+    float field_0x104;
+    float field_0x108;
+    cS3DModelProcessor *processor;          // +0x10c
 };
-extern cSC4Camera *gCamera;                               // 0x00B43DD8
-
-struct cBillboardVertex
-{
-	cS3DVector3 position;
-	float u, v;
-	void Set(float x, float y, float z, float u_, float v_) { position[0] = x; position[1] = y; position[2] = z; u = u_; v = v_; }
-};
-
-struct cDispatchMarker
-{
-	enum { kIconOnly = 3, kIconStrip = 4 };
-
-	uint32_t id;                                          // +0x00
-	int type;                                             // +0x04
-	char pad_0x08[4];
-	uint32_t texture;                                     // +0x0c
-	int callNumber;                                       // +0x10
-	uint32_t iconInstance;                                // +0x14
-	cRZString iconFile;                                   // +0x18
-	char pad_0x2c[4];
-	cBillboardVertex front[4];                            // +0x30, the number or the frame of the strip
-	cBillboardVertex back[4];                             // +0x80
-	float width, height;                                  // +0xd0
-	char pad_0xd8[0x1c];
-	uint8_t frame;                                        // +0xf4
-	char pad_0xf5[7];
-	uint32_t flags;                                       // +0xfc
-
-	bool ShowsFront() const { return (flags >> 1) & 1; }
-	bool IsHidden() const { return (flags >> 6) & 1; }
-};
-
-extern const float kMarkerOffsets[6];                     // 0x00A88170, in pixels per zoom level
-
 class cSC4DispatchVehicleView
 {
 public:
-	void BuildCallNumberDisplay(cDispatchMarker &marker);
+    typedef std::multimap<uint8_t, sDispatchVehicle> VehicleMap;
+    void UpdateVertices(sDispatchVehicle &vehicle);             // 0x0046C8B0
+    void Sort(cISC4Occupant *occupant);                         // 0x0046C600
+
+    char pad_0x00[0x2c];
+    uint32_t colors[7];                     // +0x2c
+    VehicleMap vehicles;                    // +0x48
+    std::set<int> hidden;                   // +0x54
+    uint32_t maxCount[7];                   // +0x60
+    uint32_t count[7];                      // +0x7c
 };
-
 #pragma code_seg(".text$0046C8B0")
-void cSC4DispatchVehicleView::BuildCallNumberDisplay(cDispatchMarker &marker)
+void cSC4DispatchVehicleView::UpdateVertices(sDispatchVehicle &vehicle)
 {
-	int left = 0;
-	int right = 1;
-	int height = 1;
-	int textureSize = 32;
-	float frontDepth, backDepth;
-	cIGZBuffer *buffer;
-	cIGZGraphicSystemInterface *graphicSystem = gGraphicSystem;
-	cSC4Camera *camera = gCamera;
+    int left = 0;
+    int right = 1;
+    int height = 1;
+    int textureSize = 32;
+    float imageZ, iconZ;
+    cIGZBuffer *image;
+    cIGZGraphicSystem *graphics = DAT_00b43c9c;
+    cISC4ViewCamera *camera = DAT_00b43dd8;
+    if (vehicle.HasFlag(0x40))
+        return;
+    if (vehicle.texture != 0)
+    {
+        DeleteTexture(DAT_00b43ca4, vehicle.texture);
+        vehicle.texture = 0;
+    }
+    if (vehicle.type != 3 && vehicle.type != 4)
+    {
+        if (vehicle.HasFlag(0x02))
+        {
+            cRZString text;
+            cIGZFont *font = RZGetFontManager()->GetFont(0x68963c4c);
+            font->AddRef();
+            int oldStyle = font->GetStyle();
+            font->SetStyle(3);
+            text = RZStringSprintf(text, "%d", vehicle.imageId);
+            right = font->TextWidth(text.c_str(), text.size());
+            height = font->TextHeight(text.c_str(), text.size());
+            if (right > 32 || height > 32)
+            {
+                if (right > height)
+                    textureSize = NextPowerOf2(right);
+                else
+                    textureSize = NextPowerOf2(height);
+            }
+            if (graphics != 0)
+            {
+                if (graphics->CreateBuffer(image))
+                {
+                    if (image->Init(textureSize, textureSize, cGZPixelFormat(9)))
+                    {
+                        if (image->Lock(0x8001))
+                        {
+                            image->Fill(0, 0);
+                            image->Unlock(0x8001);
+                        }
+                        font->DrawText(image, 0, 0, text.c_str(), text.size(), 0xff000000, 0x8000000, 0, 0);
+                        if (DAT_00b43ca4 != 0)
+                            CreateTexture(image, DAT_00b43ca4, &vehicle.texture, 1, 0, 0, 0);
+                    }
+                    image->Release();
+                }
+            }
+            font->SetStyle(oldStyle);
+            font->Release();
+            vehicle.width = (float)right;
+            vehicle.height = 14.0f;
+            iconZ = 0.3f;
+            imageZ = 0.0f;
+        }
+        else
+        {
+            vehicle.width = 0.0f;
+            vehicle.height = 0.0f;
+            imageZ = 0.0f;
+            iconZ = 0.0f;
+        }
+    }
+    else
+    {
+        cIGZImageResource *resource = 0;
+        if (vehicle.iconId != 0)
+        {
+            if (!DAT_00b43ca8->GetResource(cGZPersistResourceKey(0x856ddbac, 0x46a006b0, vehicle.iconId), 0x6f1568e, (void **)&resource, 0, 0))
+                return;
+            image = resource->GetImage();
+        }
+        else
+        {
+            cIGZImageFactory *factory;
+            RZGetComponentSystem()->GetClassObject(0xa2ffb5d3, 0x2ffbb60, (void **)&factory);
+            if (factory == 0)
+                return;
+            factory->CreateImage(vehicle.iconName, image, 8);
+            factory->Release();
+            if (image == 0)
+                return;
+        }
+        if (DAT_00b43ca4 != 0)
+            CreateTexture(image, DAT_00b43ca4, &vehicle.texture, 1, 0, 0, 0);
+        right = image->Width();
+        height = image->Height();
+        image->Release();
+        if (resource != 0)
+            resource->Release();
+        if (vehicle.type == 4)
+        {
+            vehicle.width = 35.0f;
+            vehicle.height = 35.0f;
+            textureSize = NextPowerOf2(right);
+            right = (int)(right * 0.25f);
+            float frameWidth = (float)right;
+            float frameLeft = frameWidth * (uint8_t)vehicle.iconState;
+            left = (int)frameLeft;
+            right = (int)(frameLeft + frameWidth);
+            iconZ = 0.3f;
+            imageZ = 0.0f;
+        }
+        else
+        {
+            vehicle.width = 32.0f;
+            vehicle.height = 32.0f;
+            textureSize = 64;
+            imageZ = 0.3f;
+            iconZ = 0.0f;
+        }
+    }
 
-	if (marker.IsHidden())
-		return;
-	uint32_t &texture = marker.texture;
-	if (texture)
-	{
-		ReleaseTexture(gTextureManager, texture);
-		texture = 0;
-	}
+    int zoom, rotation;
+    camera->GetZoomAndRotation(zoom, rotation);
+    float bottom = camera->ViewportUnitsToWorldUnits(DAT_00a88170[zoom]);
+    bottom = bottom / (float)cos(camera->pitch);
+    float imageWidth = camera->ViewportUnitsToWorldUnits(64.0f);
+    float imageHeight = imageWidth / (float)cos(camera->pitch);
+    float halfImageWidth = imageWidth * 0.5f;
+    float halfImageHeight = imageHeight * 0.5f;
+    float iconHeight = camera->ViewportUnitsToWorldUnits((float)height);
+    float halfIconWidth = camera->ViewportUnitsToWorldUnits((float)(right - left)) * 0.5f;
+    float halfIconHeight = iconHeight / (float)cos(camera->pitch) * 0.5f;
+    float texel = 1.0f / (float)textureSize;
+    if (vehicle.HasFlag(0x02))
+    {
+        vehicle.iconVertices[0].x = -halfIconWidth;
+        vehicle.iconVertices[0].y = halfIconHeight + halfImageHeight + bottom;
+        vehicle.iconVertices[0].z = iconZ;
+        vehicle.iconVertices[0].u = left * texel;
+        vehicle.iconVertices[0].v = 0 * texel;
+        vehicle.iconVertices[1].x = -halfIconWidth;
+        vehicle.iconVertices[1].y = halfImageHeight + bottom - halfIconHeight;
+        vehicle.iconVertices[1].z = iconZ;
+        vehicle.iconVertices[1].u = left * texel;
+        vehicle.iconVertices[1].v = (float)height * texel;
+        vehicle.iconVertices[2].x = halfIconWidth;
+        vehicle.iconVertices[2].y = halfImageHeight + bottom - halfIconHeight;
+        vehicle.iconVertices[2].z = iconZ;
+        vehicle.iconVertices[2].u = right * texel;
+        vehicle.iconVertices[2].v = (float)height * texel;
+        vehicle.iconVertices[3].x = halfIconWidth;
+        vehicle.iconVertices[3].y = halfIconHeight + halfImageHeight + bottom;
+        vehicle.iconVertices[3].z = iconZ;
+        vehicle.iconVertices[3].u = right * texel;
+        vehicle.iconVertices[3].v = 0 * texel;
+    }
+    vehicle.vertices[0].x = -halfImageWidth;
+    vehicle.vertices[0].y = imageHeight + bottom;
+    vehicle.vertices[0].z = imageZ;
+    vehicle.vertices[0].u = 0.0f;
+    vehicle.vertices[0].v = 0.0f;
+    vehicle.vertices[1].x = -halfImageWidth;
+    vehicle.vertices[1].y = bottom;
+    vehicle.vertices[1].z = imageZ;
+    vehicle.vertices[1].u = 0.0f;
+    vehicle.vertices[1].v = 1.0f;
+    vehicle.vertices[2].x = halfImageWidth;
+    vehicle.vertices[2].y = bottom;
+    vehicle.vertices[2].z = imageZ;
+    vehicle.vertices[2].u = 1.0f;
+    vehicle.vertices[2].v = 1.0f;
+    vehicle.vertices[3].x = halfImageWidth;
+    vehicle.vertices[3].y = imageHeight + bottom;
+    vehicle.vertices[3].z = imageZ;
+    vehicle.vertices[3].u = 1.0f;
+    vehicle.vertices[3].v = 0.0f;
 
-	if (marker.type != cDispatchMarker::kIconOnly && marker.type != cDispatchMarker::kIconStrip)
-	{
-		if (marker.ShowsFront())
-		{
-			cRZString text;
-			cIGZFont *font = RZGetFontService()->GetFont(0x68963c4c);
-			font->AddRef();
-			int oldStyle = font->GetStyle();
-			font->SetStyle(3);
-			text = text.Sprintf("%d", marker.callNumber);
-			right = font->GetTextWidth(text.data(), text.size());
-			height = font->GetTextHeight(text.data(), text.size());
-			if (right > 32 || height > 32)
-			{
-				if (right > height)
-					textureSize = NextPowerOfTwo(right);
-				else
-					textureSize = NextPowerOfTwo(height);
-			}
-			if (graphicSystem && graphicSystem->CreateBuffer(&buffer))
-			{
-				if (buffer->Init(textureSize, textureSize, cGZBufferColorType(9)))
-				{
-					if (buffer->Lock(0x8001))
-					{
-						buffer->Fill(0, 0);
-						buffer->Unlock(0x8001);
-					}
-					font->DrawText(buffer, 0, 0, text.data(), text.size(), 0xff000000, 0x8000000, 0, 0);
-					if (gTextureManager)
-						CreateTexture(buffer, gTextureManager, &texture, 1, 0, 0, 0);
-				}
-				buffer->Release();
-			}
-			font->SetStyle(oldStyle);
-			font->Release();
-			marker.width = right;
-			marker.height = 14.0f;
-			frontDepth = 0.3f;
-			backDepth = 0.0f;
-		}
-		else
-		{
-			marker.width = 0.0f;
-			marker.height = 0.0f;
-			backDepth = 0.0f;
-			frontDepth = 0.0f;
-		}
-	}
-	else
-	{
-		cIGZImage *image = 0;
-		if (marker.iconInstance)
-		{
-			if (!gResourceManager->GetResource(cGZPersistResourceKey(0x856ddbac, 0x46a006b0, marker.iconInstance), 0x6f1568e, (void **)&image, 0, 0))
-				return;
-			buffer = image->GetBuffer();
-		}
-		else
-		{
-			cIGZImageLoader *loader;
-			RZGetComLibrary()->GetClassObject(0xa2ffb5d3, 0x2ffbb60, (void **)&loader);
-			if (!loader)
-				return;
-			loader->LoadBuffer(marker.iconFile, &buffer, 8);
-			loader->Release();
-			if (!buffer)
-				return;
-		}
-		if (gTextureManager)
-			CreateTexture(buffer, gTextureManager, &texture, 1, 0, 0, 0);
-		right = buffer->GetWidth();
-		height = buffer->GetHeight();
-		buffer->Release();
-		if (image)
-			image->Release();
-
-		if (marker.type == cDispatchMarker::kIconStrip)
-		{
-			// four frames side by side
-			marker.width = 35.0f;
-			marker.height = 35.0f;
-			textureSize = NextPowerOfTwo(right);
-			float frameWidth = (int)(right * 0.25f);
-			float frameLeft = marker.frame * frameWidth;
-			left = (int)frameLeft;
-			right = (int)(frameLeft + frameWidth);
-			frontDepth = 0.3f;
-			backDepth = 0.0f;
-		}
-		else
-		{
-			marker.width = 32.0f;
-			marker.height = 32.0f;
-			textureSize = 64;
-			backDepth = 0.3f;
-			frontDepth = 0.0f;
-		}
-	}
-
-	int zoom, rotation;
-	camera->GetZoomAndRotation(zoom, rotation);
-	// screen sizes turned into world sizes; vertical ones are stretched by the camera's pitch
-	float flatOffset = camera->ScreenToWorld(kMarkerOffsets[zoom]);
-	float offset = flatOffset / (float)cos(camera->pitch);
-	float backWidth = camera->ScreenToWorld(64.0f);
-	float backHeight = backWidth / (float)cos(camera->pitch);
-	float backHalfWidth = backWidth * 0.5f;
-	float textHeight = height;
-	float backHalfHeight = backHeight * 0.5f;
-	float frontHeight = camera->ScreenToWorld(textHeight);
-	float frontHalfWidth = camera->ScreenToWorld(right - left) * 0.5f;
-	float frontHalfHeight = frontHeight / (float)cos(camera->pitch) * 0.5f;
-	float texelSize = 1.0f / textureSize;
-
-	if (marker.ShowsFront())
-	{
-		marker.front[0].Set(-frontHalfWidth, frontHalfHeight + backHalfHeight + offset, frontDepth, left * texelSize, texelSize * 0.0f);
-		marker.front[1].Set(-frontHalfWidth, backHalfHeight + offset - frontHalfHeight, frontDepth, left * texelSize, textHeight * texelSize);
-		marker.front[2].Set(frontHalfWidth, backHalfHeight + offset - frontHalfHeight, frontDepth, right * texelSize, textHeight * texelSize);
-		marker.front[3].Set(frontHalfWidth, frontHalfHeight + backHalfHeight + offset, frontDepth, right * texelSize, texelSize * 0.0f);
-	}
-	marker.back[0].Set(-backHalfWidth, backHeight + offset, backDepth, 0.0f, 0.0f);
-	marker.back[1].Set(-backHalfWidth, offset, backDepth, 0.0f, 1.0f);
-	marker.back[2].Set(backHalfWidth, offset, backDepth, 1.0f, 1.0f);
-	marker.back[3].Set(backHalfWidth, backHeight + offset, backDepth, 1.0f, 0.0f);
-
-	// turn both quads towards the camera
-	cS3DMatrix3 facing;
-	facing.SetIdentity();
-	facing.RotateY((float)atan2(-camera->direction.x, -camera->direction.z));
-	for (int i = 0; i < 4; ++i)
-	{
-		cS3DVector3 corner = marker.back[i].position;
-		corner = facing * corner;
-		marker.back[i].position = corner;
-		if (marker.ShowsFront())
-		{
-			cS3DVector3 frontCorner = marker.front[i].position;
-			frontCorner = facing * frontCorner;
-			marker.front[i].position = frontCorner;
-		}
-	}
+    cS3DTransform transform;
+    transform.RotateY((float)atan2(-camera->direction.x, -camera->direction.z));
+    for (int i = 0; i < 4; i++)
+    {
+        cS3DVector3 corner;
+        corner = cS3DVector3(vehicle.vertices[i].x, vehicle.vertices[i].y, vehicle.vertices[i].z);
+        corner = transform.TransformPoint(corner);
+        vehicle.vertices[i].x = corner.x;
+        vehicle.vertices[i].y = corner.y;
+        vehicle.vertices[i].z = corner.z;
+        if (vehicle.HasFlag(0x02))
+        {
+            cS3DVector3 iconCorner;
+            iconCorner = cS3DVector3(vehicle.iconVertices[i].x, vehicle.iconVertices[i].y, vehicle.iconVertices[i].z);
+            iconCorner = transform.TransformPoint(iconCorner);
+            vehicle.iconVertices[i].x = iconCorner.x;
+            vehicle.iconVertices[i].y = iconCorner.y;
+            vehicle.iconVertices[i].z = iconCorner.z;
+        }
+    }
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
