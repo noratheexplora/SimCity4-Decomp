@@ -157,7 +157,6 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 					terrain->GetWaterDepths(&cells, &waterDepths[0][0], 16, 1);
 					for (int z = 0; z < 16; z++)
 					{
-						int normalZ = cellZ + z;
 						for (int x = 0; x < 16; x++)
 						{
 							float altitude = altitudes[z][x] - seaLevel;
@@ -165,7 +164,7 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 							Vec3 normal(0.0f, 1.0f, 0.0f);
 							if (altitude >= 0.0f)
 							{
-								terrain->GetCellNormal(cellX + x, normalZ, &normal);
+								terrain->GetCellNormal(cellX + x, cellZ + z, &normal);
 								float normalY = normal[1] * 0.4f;
 								float scale = kOne / (float)sqrt(normal[0] * normal[0] + normal[2] * normal[2] + normalY * normalY);
 								normal[0] *= scale;

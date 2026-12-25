@@ -268,18 +268,18 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 			collective = Clamp(forwardSpeed * -10.0f, -100.0f, 100.0f);
 	}
 	float newPitch = rotor->pitch;
-	float limit = dt * 100.0f;
-	StepTowards(&newPitch, pitch, limit);
+	StepTowards(&newPitch, pitch, dt * 100.0f);
 	float newCollective = -rotor->collective;
-	StepTowards(&newCollective, collective, limit);
+	StepTowards(&newCollective, collective, dt * 100.0f);
 	float newYaw = rotor->yaw;
-	StepTowards(&newYaw, yaw, limit);
+	StepTowards(&newYaw, yaw, dt * 100.0f);
 	rotor->pitch = newPitch;
 	rotor->collective = -newCollective;
 	rotor->yaw = Clamp(newYaw, -100.0f, 100.0f);
 	ApplyControls(newPitch, newCollective);
 }
 #pragma code_seg()
+// needs-merge-with: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
 // needs-merge-with: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005368B0

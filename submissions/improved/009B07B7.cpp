@@ -1187,7 +1187,10 @@ bool cGZWinBtn::GetMinMaxInfo(cRZRect *info)
         {
             info->left = imageRect.Width();
             info->top = imageRect.bottom - imageRect.top;
-            info->right = info->left > 0 ? info->left : 0x7FFFFFFF;
+            if (info->left > 0)
+            	info->right = info->left;
+            else
+            	info->right = 0x7FFFFFFF;
             info->bottom = info->top > 0 ? info->top : 0x7FFFFFFF;
         }
         break;

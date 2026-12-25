@@ -147,13 +147,12 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		std::vector<int> found;
 		for (int j = 0; j < tileCount; j++)
 		{
-			int tile = tiles[j];
-			std::vector<cPoleInfo>::iterator pole = poles.begin();
 			int index = 0;
+			std::vector<cPoleInfo>::iterator pole = poles.begin();
 			std::vector<cPoleInfo>::iterator end = poles.end();
 			while (pole != end)
 			{
-				if ((placing || !pole->occupant) && pole->tile == tile)
+				if ((placing || !pole->occupant) && tiles[j] == pole->tile)
 				{
 					found.push_back(index);
 					pole = end;
@@ -165,11 +164,10 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 				index++;
 			}
 		}
-		int foundCount = found.size();
-		for (int a = 0; a < foundCount; a++)
+		for (int a = 0; a < found.size(); a++)
 		{
 			int first = found[a];
-			for (int b = 0; b < foundCount; b++)
+			for (int b = 0; b < found.size(); b++)
 			{
 				cPoleInfo *from = &poles[first];
 				cPoleInfo *to = &poles[found[b]];
@@ -297,13 +295,12 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			{
 				if (link->wires > 0)
 				{
-					std::vector<cWire> &wires = wireGroups[link->wires];
-					for (int i = 0, wireCount = wires.size(); i < wireCount; i++)
+					for (int i = 0, wireCount = wireGroups[link->wires].size(); i < wireCount; i++)
 					{
-						if (wires[i].line)
+						if (wireGroups[link->wires][i].line)
 						{
-							wires[i].line->Release();
-							wires[i].line = 0;
+							wireGroups[link->wires][i].line->Release();
+							wireGroups[link->wires][i].line = 0;
 						}
 					}
 				}
@@ -314,11 +311,7 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 	{
 		if (pole->isNew)
 			occupantManager->InsertOccupant(pole->occupant, 0);
-		if (placing)
-		{
-			pole->occupant->InsertAllPowerLineOccupants();
-		}
-		else
+		if (!placing)
 		{
 			pole->occupant->SetState(3, 0);
 			if (pole->isNew)
@@ -326,6 +319,10 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			else
 				reusedPoles.push_back(pole->occupant);
 			pole->occupant->AddRef();
+		}
+		else
+		{
+			pole->occupant->InsertAllPowerLineOccupants();
 		}
 		pole->occupant->Release();
 		pole->occupant = 0;
