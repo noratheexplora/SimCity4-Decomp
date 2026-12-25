@@ -20,7 +20,7 @@ struct cS3DVector3
 	cS3DVector3() : x(kVectorDefault), y(kVectorDefault), z(kVectorDefault) {}
 	cS3DVector3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
 	__forceinline bool operator==(const cS3DVector3 &other) const
 	{
 		return (float)fabs(x - other.x) < 0.0001f && (float)fabs(y - other.y) < 0.0001f && (float)fabs(z - other.z) < 0.0001f;
@@ -33,10 +33,7 @@ struct cS3DVector3
 	// The binary adds the squares in the order x, z, y in all four places.
 	float LengthSquared() const
 	{
-		float sum = x * x;
-		sum += z * z;
-		sum += y * y;
-		return sum;
+		return (x * x + z * z) + y * y;
 	}
 	__forceinline float Length() const { return (float)sqrt(LengthSquared()); }
 	__forceinline void Normalize()
@@ -51,6 +48,8 @@ struct cS3DVector3
 			*this *= length / (float)sqrt(lengthSquared);
 		}
 	}
+	float &operator[](int i) { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 	float x, y, z;
 };
 

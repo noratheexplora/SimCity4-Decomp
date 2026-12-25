@@ -16,13 +16,12 @@ struct Vec3
     float &operator[](int i) { return (&x)[i]; }
     Vec3 &operator-=(const Vec3 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
     Vec3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-    float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+    float Length() const { return (float)sqrt((x * x + z * z) + y * y); }
 };
 inline Vec3 Cross(const Vec3 &a, const Vec3 &b) { return Vec3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x); }
 struct Matrix3
 {
     Vec3 rows[3];
-    // codegen-only: __forceinline because plain inline can leave a call; the original expands it (as in 0x005DA710)
     inline Matrix3() {}
     Matrix3 &operator=(const Matrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
     void SetColumn(int column, const Vec3 &v) { rows[0][column] = v.x; rows[1][column] = v.y; rows[2][column] = v.z; }
@@ -84,9 +83,9 @@ void cSC4ParticlesEffect::SetTarget(const Vec3 &target)
         direction *= DAT_00b0a664 / distance;
     }
     Vec3 side(-direction[2], 0.0f, direction[0]);
-    float sideLength = side.Length();
     Matrix3 basis;
     basis.SetColumn(0, direction);
+    float sideLength = side.Length();
     if (sideLength > 0.0f)
     {
         Vec3 axis = side * (DAT_00b0a664 / sideLength);
