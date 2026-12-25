@@ -1,0 +1,1 @@
+005EE800	noratheexplora	b128 ds: Euler matrix written with float, double and mixed cosine/sine locals and products (14 forms): old mixed form stays best (25 lines). Original keeps cz/sz as float copies on the x87 stack and cx/sx in memory. Written from the binary only.

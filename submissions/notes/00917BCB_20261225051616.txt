@@ -1,0 +1,1 @@
+00917BCB	noratheexplora	b128 ds: walking the parameter itself (path += 2) gives inc/inc and rel 0.081. Left: *q read once at the loop test and shared with c (al, stored to c's slot), q kept in edi for the last two lengths. *q used directly, const/ref/outer c, do-while, min helpers by value/reference: not better. Written from the binary only.
