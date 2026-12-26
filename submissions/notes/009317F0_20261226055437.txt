@@ -1,0 +1,1 @@
+009317F0	noratheexplora	b130 hj: 12 more forms, still 12 lines: switch arms ending in break instead of return, stride steps in the for header, pre-increment, 4-byte store without the value local, and pairs of these. Worse: source pointer copied inside each case (0.284), destination stepped before source (0.151). Written from the binary only.
