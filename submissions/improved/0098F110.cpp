@@ -216,7 +216,7 @@ private:
 	uint16_t buf[96];
 };
 
-class cGfxDriverBase
+class cIGZGraphicSystem2D
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -233,10 +233,23 @@ public:
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
 	virtual bool Blit(cIGZSurface *surface, const cRZRect &source, const cRZRect &dest);   // 0x0098F110
+};
+
+// The blit interface is the base at +0x20, so the override gets the address of that base.
+class cGZGraphicSystemHead
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **outPtr);
+	uint8_t pad_0x04[0x20 - 4];
+};
+class cGfxDriverBase : public cGZGraphicSystemHead, public cIGZGraphicSystem2D
+{
+public:
+	virtual bool Blit(cIGZSurface *surface, const cRZRect &source, const cRZRect &dest);   // 0x0098F110, slot 13 of the second base
 
 private:
 	uint8_t pad_0x04[0x80 - 4];
-	bool stretchDirect;      // +0x80: stretch in the direct path
+	bool stretchDirect;      // +0x80 of the second base: stretch in the direct path
 	bool drawDirect;         // +0x81: BitBlt instead of textured quads
 	uint8_t pad_0x82[0xec - 0x82];
 	bool blendDisabled;      // +0xec
@@ -298,12 +311,11 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 		return false;
 	}
 
-	uint32_t colorKey;
 	if (drawDirect)
 	{
-		bool hasColorKey = surface->HasColorKey();
 		uint32_t pitch = surface->GetPitch();
-		colorKey = 0;
+		bool hasColorKey = surface->HasColorKey();
+		uint32_t colorKey = 0;
 		uint8_t *bits = surface->GetBits();
 		if (hasColorKey)
 			surface->GetColorKey(&colorKey);
@@ -446,9 +458,9 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 			{
 				cRZRect tileRect;
 				tileRect.left = tiles[k].x;
-				tileRect.right = tiles[k].x + tiles[k].width;
+				tileRect.right = tileRect.left + tiles[k].width;
 				tileRect.top = tiles[k].y;
-				tileRect.bottom = tiles[k].y + tiles[k].height;
+				tileRect.bottom = tileRect.top + tiles[k].height;
 				cRZRect clip;
 				if (clip.Intersect(source, tileRect))
 				{
@@ -456,8 +468,8 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 					int32_t offsetX = clip.left - tiles[k].x;
 					int32_t offsetY = clip.top - tiles[k].y;
 					int32_t width = clip.Width();
-					float u0 = tiles[k].u + offsetX;
 					int32_t height = clip.Height();
+					float u0 = tiles[k].u + offsetX;
 					float v0 = tiles[k].v + offsetY;
 					float u1 = tiles[k].u + offsetX + width;
 					float v1 = tiles[k].v + offsetY + height;

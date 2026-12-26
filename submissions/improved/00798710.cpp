@@ -254,9 +254,12 @@ inline int Clamp(const int& value, const int& low, const int& high)
 		return low;
 	return Min(high, value);
 }
-// The function overrides a virtual of the window interface, the second base of
-// cSC4WinCalloutBox: offsets are from that interface (+4 in the whole object).
-class cSC4WinCalloutBase
+class cISC4WinCalloutBox
+{
+public:
+	virtual void vfn_0x00();
+};
+class cGZWin
 {
 public:
 	virtual void vfn_0x00();
@@ -271,13 +274,152 @@ public:
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
 	virtual cIGZWin* GetMainWindow();   // 0x2c
-};
-class cSC4WinCalloutBox : public cSC4WinCalloutBase
-{
-public:
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual void vfn_0x7c();
+	virtual void vfn_0x80();
+	virtual void vfn_0x84();
+	virtual void vfn_0x88();
+	virtual void vfn_0x8c();
+	virtual void vfn_0x90();
+	virtual void vfn_0x94();
+	virtual void vfn_0x98();
+	virtual void vfn_0x9c();
+	virtual void vfn_0xa0();
+	virtual void vfn_0xa4();
+	virtual void vfn_0xa8();
+	virtual void vfn_0xac();
+	virtual void vfn_0xb0();
+	virtual void vfn_0xb4();
+	virtual void vfn_0xb8();
+	virtual void vfn_0xbc();
+	virtual void vfn_0xc0();
+	virtual void vfn_0xc4();
+	virtual void vfn_0xc8();
+	virtual void vfn_0xcc();
+	virtual void vfn_0xd0();
+	virtual void vfn_0xd4();
+	virtual void vfn_0xd8();
+	virtual void vfn_0xdc();
+	virtual void vfn_0xe0();
+	virtual void vfn_0xe4();
+	virtual void vfn_0xe8();
+	virtual void vfn_0xec();
+	virtual void vfn_0xf0();
+	virtual void vfn_0xf4();
+	virtual void vfn_0xf8();
+	virtual void vfn_0xfc();
+	virtual void vfn_0x100();
+	virtual void vfn_0x104();
+	virtual void vfn_0x108();
+	virtual void vfn_0x10c();
+	virtual void vfn_0x110();
+	virtual void vfn_0x114();
+	virtual void vfn_0x118();
+	virtual void vfn_0x11c();
+	virtual void vfn_0x120();
+	virtual void vfn_0x124();
+	virtual void vfn_0x128();
+	virtual void vfn_0x12c();
+	virtual void vfn_0x130();
+	virtual void vfn_0x134();
+	virtual void vfn_0x138();
+	virtual void vfn_0x13c();
+	virtual void vfn_0x140();
+	virtual void vfn_0x144();
+	virtual void vfn_0x148();
+	virtual void vfn_0x14c();
+	virtual void vfn_0x150();
+	virtual void vfn_0x154();
+	virtual void vfn_0x158();
+	virtual void vfn_0x15c();
+	virtual bool GZPaint();   // 0x160
+	virtual void vfn_0x164();
+	virtual void vfn_0x168();
+	virtual void vfn_0x16c();
+	virtual void vfn_0x170();
+	virtual void vfn_0x174();
+	virtual void vfn_0x178();
+	virtual void vfn_0x17c();
+	virtual void vfn_0x180();
+	virtual void vfn_0x184();
+	virtual void vfn_0x188();
+	virtual void vfn_0x18c();
+	virtual void vfn_0x190();
+	virtual void vfn_0x194();
+	virtual void vfn_0x198();
+	virtual void vfn_0x19c();
+	virtual void vfn_0x1a0();
+	virtual void vfn_0x1a4();
+	virtual void vfn_0x1a8();
+	virtual void vfn_0x1ac();
+	virtual void vfn_0x1b0();
+	virtual void vfn_0x1b4();
+	virtual void vfn_0x1b8();
+	virtual void vfn_0x1bc();
+	virtual void vfn_0x1c0();
+	virtual void vfn_0x1c4();
+	virtual void vfn_0x1c8();
+	virtual void vfn_0x1cc();
+	virtual void vfn_0x1d0();
+	virtual void vfn_0x1d4();
+	virtual void vfn_0x1d8();
+	virtual void vfn_0x1dc();
+	virtual void vfn_0x1e0();
+	virtual void vfn_0x1e4();
+	virtual void vfn_0x1e8();
+	virtual void vfn_0x1ec();
+	virtual void vfn_0x1f0();
+	virtual void vfn_0x1f4();
+	virtual void vfn_0x1f8();
+	virtual void vfn_0x1fc();
+	virtual void vfn_0x200();
+	virtual void vfn_0x204();
+	virtual void vfn_0x208();
+	virtual void vfn_0x20c();
+	virtual void vfn_0x210();
+	virtual void vfn_0x214();
+	virtual void vfn_0x218();
+	virtual void vfn_0x21c();
+	virtual void vfn_0x220();
+	virtual void vfn_0x224();
+	virtual void vfn_0x228();
+	virtual void vfn_0x22c();
+	virtual void vfn_0x230();
+	virtual void vfn_0x234();
+	virtual void vfn_0x238();
+	virtual void vfn_0x23c();
+	virtual void vfn_0x240();
+	virtual void vfn_0x244();
+	virtual void vfn_0x248();
+	virtual void vfn_0x24c();
+	virtual void vfn_0x250();
 	char pad_0x04[0x68];
 	cIGZCanvas* canvas;                          // 0x6c
 	char pad_0x70[0x68];
+};
+// The window is the second base, so this override gets the address of that base
+// in ecx; the offsets below count from the window base (+4 in the whole object).
+class cSC4WinCalloutBox : public cISC4WinCalloutBox, public cGZWin
+{
+public:
 	cRZRect limits;                              // 0xd8
 	cRZPoint anchor;                             // 0xe8
 	cRZString title;                             // 0xf0
@@ -306,10 +448,10 @@ public:
 	int titleBottom;                             // 0x1a8
 	float gaugeLevel;                            // 0x1ac
 
-	bool DoPaint();
+	virtual bool GZPaint();
 };
 #pragma code_seg(".text$00798710")
-bool cSC4WinCalloutBox::DoPaint()
+bool cSC4WinCalloutBox::GZPaint()
 {
     int X = 16;
     int Y = 16;
@@ -330,7 +472,7 @@ bool cSC4WinCalloutBox::DoPaint()
     {
         cRZRect titleArea;
         cRZRect textArea;
-        int width = -marginX * 2 - limits.top + limits.bottom;
+        int width = limits.Height() - marginX * 2;
         titleArea.Set(0, 0, 0, 0);
         textArea.Set(0, 0, 0, 0);
         textWidth = 0;
@@ -370,7 +512,10 @@ bool cSC4WinCalloutBox::DoPaint()
         else
             gaugeArea.Set(0, 0, 0, 0);
         boxWidth = textWidth + marginX * 2 + iconWidth;
-        boxHeight = textHeight < iconHeight ? iconHeight + marginY * 2 : textHeight + marginY * 2;
+        if (textHeight < iconHeight)
+            boxHeight = iconHeight + marginY * 2;
+        else
+            boxHeight = textHeight + marginY * 2;
         textHeight += 2;
         if (!textBuffer || (int)textBuffer->Width() != boxWidth || (int)textBuffer->Height() != boxHeight)
         {
@@ -383,9 +528,8 @@ bool cSC4WinCalloutBox::DoPaint()
         {
             if (textBuffer->Lock(0x8010) && frameImage)
             {
-                cRZRect source;
-                cRZRect dest;
-                int upper = titleBottom - (boxHeight - textHeight) / 2;
+                int offset = (boxHeight - textHeight) / 2;
+                int upper = titleBottom - offset;
                 int lower = textHeight - upper;
                 if (upper > 0)
                 {
@@ -422,8 +566,9 @@ bool cSC4WinCalloutBox::DoPaint()
     {
         cRZRect tail;
         int anchorX = anchor.x;
-        int above = anchor.y - limits.top;
-        int below = limits.bottom - anchor.y;
+        int anchorY = anchor.y;
+        int above = anchorY - limits.top;
+        int below = limits.bottom - anchorY;
         int before = anchorX - limits.left;
         int after = limits.right - anchorX;
         int newSide;
@@ -453,25 +598,17 @@ bool cSC4WinCalloutBox::DoPaint()
                 if (boxHeight < X * 3 / 2)
                     boxHeight = X * 3 / 2;
                 int half = X / 2;
-                int left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
-                int right = left + boxWidth;
-                int top = anchorMargin.top - boxHeight + anchor.y;
-                int bottom = top + boxHeight;
-                boxArea.left = left;
-                boxArea.top = top;
-                boxArea.bottom = bottom;
-                boxArea.right = right;
+                boxArea.left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
+                boxArea.right = boxArea.left + boxWidth;
+                boxArea.top = anchorMargin.top - boxHeight + anchorY;
+                boxArea.bottom = boxArea.top + boxHeight;
                 totalArea = boxArea;
                 totalArea.bottom += Y * 3 / 2;
                 int inset = half + X;
-                int high = right - inset;
-                if (anchorX < left + inset)
-                    anchorX = left + inset;
-                else if (anchorX > high)
-                    anchorX = high;
+                anchorX = Clamp(anchorX, boxArea.left + inset, boxArea.right - inset);
                 tail.left = anchorX - half;
                 tail.right = tail.left + X;
-                tail.top = Y / 2 - Y + bottom;
+                tail.top = Y / 2 - Y + boxArea.bottom;
                 tail.bottom = tail.top + Y * 2;
                 break;
             }
@@ -482,25 +619,17 @@ bool cSC4WinCalloutBox::DoPaint()
                 if (boxHeight < X * 3 / 2)
                     boxHeight = X * 3 / 2;
                 int half = X / 2;
-                int left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
-                int right = left + boxWidth;
-                int top = anchor.y + anchorMargin.bottom;
-                int bottom = top + boxHeight;
-                boxArea.left = left;
-                boxArea.top = top;
-                boxArea.bottom = bottom;
-                boxArea.right = right;
+                boxArea.left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
+                boxArea.right = boxArea.left + boxWidth;
+                boxArea.top = anchorY + anchorMargin.bottom;
+                boxArea.bottom = boxArea.top + boxHeight;
                 totalArea = boxArea;
                 totalArea.top += Y * -3 / 2;
                 int inset = half + X;
-                int high = right - inset;
-                if (anchorX < left + inset)
-                    anchorX = left + inset;
-                else if (anchorX > high)
-                    anchorX = high;
+                anchorX = Clamp(anchorX, boxArea.left + inset, boxArea.right - inset);
                 tail.left = anchorX - half;
                 tail.right = tail.left + X;
-                tail.bottom = Y / 2 + top;
+                tail.bottom = Y / 2 + boxArea.top;
                 tail.top = tail.bottom - Y * 2;
                 break;
             }
@@ -508,19 +637,15 @@ bool cSC4WinCalloutBox::DoPaint()
             {
                 if (boxHeight < X * 2)
                     boxHeight = X * 2;
-                int left = anchorX + anchorMargin.left - boxWidth;
-                int right = left + boxWidth;
-                int top = Clamp(anchor.y - boxHeight / 2, limits.top, limits.bottom - boxHeight);
-                int bottom = top + boxHeight;
-                boxArea.left = left;
-                boxArea.top = top;
-                boxArea.bottom = bottom;
-                boxArea.right = right;
+                boxArea.left = anchorX + anchorMargin.left - boxWidth;
+                boxArea.right = boxArea.left + boxWidth;
+                boxArea.top = Clamp(anchorY - boxHeight / 2, limits.top, limits.bottom - boxHeight);
+                boxArea.bottom = boxArea.top + boxHeight;
                 totalArea = boxArea;
                 totalArea.right += X * 3 / 2;
-                int anchorY = Clamp(anchor.y, top + Y, bottom - Y);
+                anchorY = Clamp(anchorY, boxArea.top + Y, boxArea.bottom - Y);
                 tail.top = anchorY - X / 2;
-                tail.left = right - X + X / 2;
+                tail.left = boxArea.right - X + X / 2;
                 tail.right = tail.left + X * 2;
                 tail.bottom = tail.top + Y;
                 break;
@@ -529,19 +654,15 @@ bool cSC4WinCalloutBox::DoPaint()
             {
                 if (boxHeight < X * 2)
                     boxHeight = X * 2;
-                int left = anchorX + anchorMargin.right;
-                int right = left + boxWidth;
-                int top = Clamp(anchor.y - boxHeight / 2, limits.top, limits.bottom - boxHeight);
-                int bottom = top + boxHeight;
-                boxArea.left = left;
-                boxArea.top = top;
-                boxArea.bottom = bottom;
-                boxArea.right = right;
+                boxArea.left = anchorX + anchorMargin.right;
+                boxArea.right = boxArea.left + boxWidth;
+                boxArea.top = Clamp(anchorY - boxHeight / 2, limits.top, limits.bottom - boxHeight);
+                boxArea.bottom = boxArea.top + boxHeight;
                 totalArea = boxArea;
                 totalArea.left += X * -3 / 2;
-                int anchorY = Clamp(anchor.y, top + Y, bottom - Y);
+                anchorY = Clamp(anchorY, boxArea.top + Y, boxArea.bottom - Y);
                 tail.top = anchorY - X / 2;
-                tail.right = left + X / 2;
+                tail.right = boxArea.left + X / 2;
                 tail.left = tail.right - X * 2;
                 tail.bottom = tail.top + Y;
                 break;
@@ -561,7 +682,7 @@ bool cSC4WinCalloutBox::DoPaint()
         tail.Offset(-totalArea.left, -totalArea.top);
         uint32_t upperHeight = titleBottom - Y;
         uint32_t lowerHeight = box.Height() - titleBottom - Y;
-        if (!boxBuffer || totalArea.Width() != (int)boxBuffer->Width() || totalArea.Height() != (int)boxBuffer->Height())
+        if (!boxBuffer || (int)boxBuffer->Width() != totalArea.Width() || (int)boxBuffer->Height() != totalArea.Height())
         {
             if (service)
                 service->CreateBuffer(boxBuffer.AsPP());
@@ -571,35 +692,27 @@ bool cSC4WinCalloutBox::DoPaint()
         if (boxBuffer && boxBuffer->Lock(0x8010))
         {
             boxBuffer->Fill(0, 0);
-            cRZRect source;
-            cRZRect dest;
             if (frameImage)
             {
                 if (upperHeight > 0)
                 {
-                    int middle = box.top + titleBottom;
-                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y, X, Y * 2), &cRZRect(box.left, box.top + Y, box.left + X, middle), 0, 0, 0);
-                    int right = box.right - X;
-                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y, X * 4, Y * 2), &cRZRect(right, box.top + Y, box.right, middle), 0, 0, 0);
-                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y, X * 2, Y * 2), &cRZRect(box.left + X, box.top + Y, right, middle), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y, X, Y * 2), &cRZRect(box.left, box.top + Y, box.left + X, box.top + upperHeight + Y), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y, X * 4, Y * 2), &cRZRect(box.right - X, box.top + Y, box.right, box.top + upperHeight + Y), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y, X * 2, Y * 2), &cRZRect(box.left + X, box.top + Y, box.right - X, box.top + upperHeight + Y), 0, 0, 0);
                 }
                 if (lowerHeight > 0)
                 {
-                    int middle = box.bottom - lowerHeight - Y;
-                    int bottom = box.bottom - Y;
-                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y * 2, X, Y * 3), &cRZRect(box.left, middle, box.left + X, bottom), 0, 0, 0);
-                    int right = box.right - X;
-                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y * 2, X * 4, Y * 3), &cRZRect(right, middle, box.right, bottom), 0, 0, 0);
-                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 2, X * 2, Y * 3), &cRZRect(box.left + X, middle, right, bottom), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y * 2, X, Y * 3), &cRZRect(box.left, box.bottom - lowerHeight - Y, box.left + X, box.bottom - Y), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y * 2, X * 4, Y * 3), &cRZRect(box.right - X, box.bottom - lowerHeight - Y, box.right, box.bottom - Y), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 2, X * 2, Y * 3), &cRZRect(box.left + X, box.bottom - lowerHeight - Y, box.right - X, box.bottom - Y), 0, 0, 0);
                 }
                 boxBuffer->Draw(frameImage, &cRZRect(0, 0, X, Y), &cRZRect(box.left, box.top, box.left + X, box.top + Y), 0);
                 int right = box.right - X;
                 boxBuffer->Draw(frameImage, &cRZRect(X * 3, 0, X * 4, Y), &cRZRect(right, box.top, box.right, box.top + Y), 0);
-                int bottom = box.bottom - Y;
-                boxBuffer->Draw(frameImage, &cRZRect(0, Y * 3, X, Y * 4), &cRZRect(box.left, bottom, box.left + X, box.bottom), 0);
-                boxBuffer->Draw(frameImage, &cRZRect(X * 3, Y * 3, X * 4, Y * 4), &cRZRect(right, bottom, box.right, box.bottom), 0);
+                boxBuffer->Draw(frameImage, &cRZRect(0, Y * 3, X, Y * 4), &cRZRect(box.left, box.bottom - Y, box.left + X, box.bottom), 0);
+                boxBuffer->Draw(frameImage, &cRZRect(X * 3, Y * 3, X * 4, Y * 4), &cRZRect(right, box.bottom - Y, box.right, box.bottom), 0);
                 RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, 0, X * 2, Y), &cRZRect(box.left + X, box.top, right, box.top + Y), 0, 0, 0);
-                RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 3, X * 2, Y * 4), &cRZRect(box.left + X, bottom, right, box.bottom), 0, 0, 0);
+                RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 3, X * 2, Y * 4), &cRZRect(box.left + X, box.bottom - Y, right, box.bottom), 0, 0, 0);
                 switch (side)
                 {
                     case 1:
@@ -642,45 +755,26 @@ bool cSC4WinCalloutBox::DoPaint()
     {
         cRZRect area = totalArea;
         area.Offset(offsetX, offsetY);
-        cRZRect dest = area;
-        canvas->Draw(boxBuffer, boxBuffer->GetArea(), &dest);
-        if (iconImage)
-        {
-            cRZRect area;
-            area.left = boxArea.left + marginX;
-            area.right = area.left + iconImage->Width();
-            area.top = (boxArea.Height() - iconHeight) / 2 + boxArea.top;
-            area.bottom = area.top + iconImage->Height();
-            area.Offset(offsetX, offsetY);
-            cRZRect dest = area;
-            canvas->Draw(iconImage, iconImage->GetArea(), &dest);
-        }
+        canvas->Draw(boxBuffer, boxBuffer->GetArea(), &cRZRect(area));
     }
-    else
+    if (iconImage)
     {
-        if (iconImage)
-        {
-            cRZRect area;
-            area.left = boxArea.left + marginX;
-            area.right = area.left + iconImage->Width();
-            area.top = (boxArea.Height() - iconHeight) / 2 + boxArea.top;
-            area.bottom = area.top + iconImage->Height();
-            area.Offset(offsetX, offsetY);
-            cRZRect dest = area;
-            canvas->Draw(iconImage, iconImage->GetArea(), &dest);
-        }
+        cRZRect area;
+        area.left = boxArea.left + marginX;
+        area.right = area.left + iconImage->Width();
+        area.top = (boxArea.Height() - iconHeight) / 2 + boxArea.top;
+        area.bottom = area.top + iconImage->Height();
+        area.Offset(offsetX, offsetY);
+        canvas->Draw(iconImage, iconImage->GetArea(), &cRZRect(area));
     }
     if (gaugeImage)
     {
-        cRZRect source;
         cRZRect area = gaugeArea;
         area.Offset(boxArea.left + marginX + iconWidth, boxArea.top + marginX);
         area.Offset(offsetX, offsetY);
-        source.Set(0, gaugeImage->Height() / 2, gaugeImage->Width(), gaugeImage->Height() / 2 + area.Height());
-        canvas->DrawStretched(gaugeImage, &source, &area, 0, 0);
+        canvas->DrawStretched(gaugeImage, &cRZRect(0, gaugeImage->Height() / 2, gaugeImage->Width(), gaugeImage->Height() / 2 + area.Height()), &area, 0, 0);
         area.right = area.left + (int)(area.Width() * gaugeLevel);
-        source.Set(0, 0, gaugeImage->Width(), area.Height());
-        canvas->DrawStretched(gaugeImage, &source, &area, 0, 0);
+        canvas->DrawStretched(gaugeImage, &cRZRect(0, 0, gaugeImage->Width(), area.Height()), &area, 0, 0);
     }
     return true;
 }
