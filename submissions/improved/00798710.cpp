@@ -19,6 +19,7 @@ struct cRZRect
 	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 	void Set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
 	void Offset(int dx, int dy) { left += dx; right += dx; top += dy; bottom += dy; }
+	void MoveTo(int x, int y) { int dx = x - left; int dy = y - top; Offset(dx, dy); }
 	int Width() const { return right - left; }
 	int Height() const { return bottom - top; }
 	bool operator!=(const cRZRect& o) const { return left != o.left || top != o.top || right != o.right || bottom != o.bottom; }
@@ -246,13 +247,14 @@ public:
 	virtual const cRZPoint* GetAreaAbsolute();   // 0xc8
 };
 cIGZGraphicService* RZGetGraphicService();     // 0x00913C1A
-bool RZDrawBltTiled(cIGZBuffer* buffer, cIGZBuffer* source, const cRZRect* tile, const cRZRect* area, int offsetX, int offsetY, const cRZRect* clip);   // 0x008D8BC0
-inline int Min(int a, int b) { return b > a ? a : b; }
+bool RZDrawBltTiled(cIGZBuffer* buffer, cIGZBuffer* source, const cRZRect* tile, const cRZRect* area, const cRZRect* clip, int offsetX, int offsetY);   // 0x008D8BC0
 inline int Clamp(const int& value, const int& low, const int& high)
 {
 	if (value < low)
 		return low;
-	return Min(high, value);
+	if (value > high)
+		return high;
+	return value;
 }
 class cISC4WinCalloutBox
 {
@@ -470,11 +472,9 @@ bool cSC4WinCalloutBox::GZPaint()
     }
     if (flags & 1)
     {
-        cRZRect titleArea;
-        cRZRect textArea;
+        cRZRect titleArea(0, 0, 0, 0);
+        cRZRect textArea(0, 0, 0, 0);
         int width = limits.Height() - marginX * 2;
-        titleArea.Set(0, 0, 0, 0);
-        textArea.Set(0, 0, 0, 0);
         textWidth = 0;
         textHeight = 0;
         if (static_cast<cIGZString&>(title).Strlen() > 0)
@@ -545,12 +545,12 @@ bool cSC4WinCalloutBox::GZPaint()
                 uint32_t color = textBuffer->MakeColor(0, 0, 0);
                 if (static_cast<cIGZString&>(title).Strlen() > 0)
                 {
-                    titleArea.Offset(-titleArea.left, -titleArea.top);
+                    titleArea.MoveTo(0, 0);
                     titleFont->DrawTextParagraph(textBuffer, &titleArea, static_cast<cIGZString&>(title).ToChar(), static_cast<cIGZString&>(title).Strlen(), 0, color, 0x8000000, 0, 0);
                 }
                 if (static_cast<cIGZString&>(text).Strlen() > 0)
                 {
-                    textArea.Offset(-textArea.left, -textArea.top);
+                    textArea.MoveTo(0, 0);
                     if (static_cast<cIGZString&>(title).Strlen() > 0)
                         textArea.Offset(0, titleArea.Height() + 4);
                     if (gaugeImage)
@@ -749,12 +749,13 @@ bool cSC4WinCalloutBox::GZPaint()
     }
     flags = 0;
     const cRZPoint* origin = GetParentWin()->GetAreaAbsolute();
-    int offsetX = -origin->x;
-    int offsetY = -origin->y;
+    cRZPoint offset;
+    offset.x = -origin->x;
+    offset.y = -origin->y;
     if (boxBuffer)
     {
         cRZRect area = totalArea;
-        area.Offset(offsetX, offsetY);
+        area.Offset(offset.x, offset.y);
         canvas->Draw(boxBuffer, boxBuffer->GetArea(), &cRZRect(area));
     }
     if (iconImage)
@@ -764,14 +765,14 @@ bool cSC4WinCalloutBox::GZPaint()
         area.right = area.left + iconImage->Width();
         area.top = (boxArea.Height() - iconHeight) / 2 + boxArea.top;
         area.bottom = area.top + iconImage->Height();
-        area.Offset(offsetX, offsetY);
+        area.Offset(offset.x, offset.y);
         canvas->Draw(iconImage, iconImage->GetArea(), &cRZRect(area));
     }
     if (gaugeImage)
     {
         cRZRect area = gaugeArea;
         area.Offset(boxArea.left + marginX + iconWidth, boxArea.top + marginX);
-        area.Offset(offsetX, offsetY);
+        area.Offset(offset.x, offset.y);
         canvas->DrawStretched(gaugeImage, &cRZRect(0, gaugeImage->Height() / 2, gaugeImage->Width(), gaugeImage->Height() / 2 + area.Height()), &area, 0, 0);
         area.right = area.left + (int)(area.Width() * gaugeLevel);
         canvas->DrawStretched(gaugeImage, &cRZRect(0, 0, gaugeImage->Width(), area.Height()), &area, 0, 0);
