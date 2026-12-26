@@ -1,0 +1,1 @@
+007C1670	noratheexplora	b130 jb: for the zero store at 0x20: size locals (uint32) or the four float sizes set to 0 at the top: no store; result kept in a bool 43 rows; address getter that releases first 44. Left as before. Written from the binary only.
