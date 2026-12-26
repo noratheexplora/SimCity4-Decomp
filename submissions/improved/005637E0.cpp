@@ -1,3 +1,4 @@
+// flags: o2
 // SC4TrainJunctionView: the quad of an arrow behind the end of a path
 // (names inferred; the class is that of the integrated caller 0x564BE0)
 struct cS3DVector3
@@ -53,28 +54,27 @@ void SC4TrainJunctionView::MakeArrow(tPathVertex *vertices, const cS3DVector3 &p
 	vertices[0].u = 0.0f;
 	vertices[0].v = 0.0f;
 
-	corner += direction * 12.0f;
-	vertices[1].x = corner.x;
+	cS3DVector3 end = corner + direction * 12.0f;
+	vertices[1].x = end.x;
 	vertices[1].y = height;
-	vertices[1].z = corner.z;
+	vertices[1].z = end.z;
 	vertices[1].u = 0.0f;
 	vertices[1].v = 1.0f;
 
-	corner -= right * 12.0f;
-	vertices[2].x = corner.x;
+	end -= right * 12.0f;
+	vertices[2].x = end.x;
 	vertices[2].y = height;
-	vertices[2].z = corner.z;
+	vertices[2].z = end.z;
 	vertices[2].u = 1.0f;
 	vertices[2].v = 1.0f;
 
-	corner -= direction * 12.0f;
-	vertices[3].x = corner.x;
+	end -= direction * 12.0f;
+	vertices[3].x = end.x;
 	vertices[3].y = height;
-	vertices[3].z = corner.z;
+	vertices[3].z = end.z;
 	vertices[3].u = 1.0f;
 	vertices[3].v = 0.0f;
 }
-#pragma code_seg()
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005637E0
