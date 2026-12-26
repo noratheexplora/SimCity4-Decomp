@@ -1,0 +1,1 @@
+00653640	noratheexplora	Batch 129: see 0x00648A90 (twin): the operand order of the second sum stays. Written from the binary only.

@@ -1,0 +1,1 @@
+005539A0	noratheexplora	Batch 129: 30 forms (empty/size/begin-end test, direct call on v[i], index local, reference, at()): same 5 rows; the original loads the picked element into ecx and its vtable into edx, ours goes through eax. Written from the binary only.
