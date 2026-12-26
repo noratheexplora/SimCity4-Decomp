@@ -34,8 +34,8 @@ public:
 	typedef bool (cSTETerrain::*tBrushFn)(int vertex, tBrushFnInfo *info);
 	void ApplyBrushAtLocation(const cGrayScaleImage *image, int vertexX, int vertexZ, float size, float angle, tBrushFn brushFn, tBrushFnInfo *info, cRZRect *changedArea);
 private:
-	// codegen-only: in-class noinline copy of integrated 0x740BB0 (not byte-verified here), declared only: 0.297 against
-	// 0.194. The body is visible to the caller in the binary: the slot of firstZ, whose address is passed, is reused.
+	// codegen-only: in-class noinline copy of integrated 0x740BB0 (same bytes as the original there), declared only: 0.279 against
+	// 0.182. The body is visible to the caller in the binary: the slot of firstZ, whose address is passed, is reused.
 	__declspec(noinline) void ComputeSpansForRectangle(const cS3DVector2 *corners, int *firstX, int *lastX, int *firstZ, int *lastZ)
 	{
 		*firstZ = 0x7fffffff;
@@ -83,17 +83,15 @@ void cSTETerrain::ApplyBrushAtLocation(const cGrayScaleImage *image, int vertexX
 {
 	unsigned int width = image->width;
 	unsigned int height = image->height;
-	float imageWidth = width;
-	float halfWidth = imageWidth * 0.5f;
-	float imageHeight = height;
-	float halfHeight = imageHeight * 0.5f;
+	float halfWidth = width * 0.5f;
+	float halfHeight = height * 0.5f;
 	const unsigned char *pixels = *image->pixels;
-	float metersPerPixel = size / imageWidth;
+	float metersPerPixel = size / width;
 	float pixelsPerCell = 16.0f / metersPerPixel;
 	float cosine = static_cast<float>(cos(angle));
 	float sine = static_cast<float>(sin(angle));
 	cS3DVector2 center(vertexX * 16.0f, vertexZ * 16.0f);
-	float extentZ = imageHeight * metersPerPixel;
+	float extentZ = height * metersPerPixel;
 	cS3DVector2 corners[4];
 	ComputeRectAroundPt(corners, center, size, extentZ, angle);
 	tSpans spans;
@@ -138,5 +136,4 @@ void cSTETerrain::ApplyBrushAtLocation(const cGrayScaleImage *image, int vertexX
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: recorded draft passes a second uninitialised rectangle to ComputeSpansForRectangle, adds halfHeight after the row instead of before it and steps the row offset too early; size and extentZ are two float arguments, not a vector
 // improves: 00742180

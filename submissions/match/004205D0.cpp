@@ -1,3 +1,5 @@
+// cSC4AdvisorUIImageWinProc::LoadModels (vtable +0x2c, called by ForceMood 0x420140): loads the two head models of the
+// advisor for the current mood, or drops them.
 #include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 // Virtual slots without a known role are named after their vtable offset.
@@ -64,6 +66,8 @@ template <> class cRZAutoRefCount<cIS3DModelInstance>
 {
 public:
 	cRZAutoRefCount &operator=(const cRZAutoRefCount &other);                  // 0x420220
+	// codegen-only: compares with p itself; the form of cRZAutoRefCount.h (old pointer read first) was tested and differs;
+	// the matched 0x422B40 uses the same form
 	cRZAutoRefCount &operator=(cIS3DModelInstance *q)
 	{
 		if (q != p)
@@ -86,7 +90,7 @@ public:
 class cSC4AdvisorUIImageWinProc
 {
 public:
-	void Load(bool load);
+	void LoadModels(bool load);
 	char pad_0x00[0x10];
 	int mood;                                                                // +0x10
 	uint32_t imageID;                                                        // +0x14
@@ -98,7 +102,7 @@ public:
 	int advisor;                                                             // +0x44
 };
 #pragma code_seg(".text$004205D0")
-void cSC4AdvisorUIImageWinProc::Load(bool load)
+void cSC4AdvisorUIImageWinProc::LoadModels(bool load)
 {
 	if (load)
 	{
@@ -114,9 +118,10 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 				image = 0;
 				secondID = newSecondID;
 				secondImage = 0;
+				// the stores of the type and group (0x4206a9 to 0x4206d3) give this order
 				cGZPersistResourceKey largeKey(0x5ad0e817, 0xbadb57f1, imageID + 0x100);
-				cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, imageID);
 				cGZPersistResourceKey secondLargeKey(0x5ad0e817, 0xbadb57f1, secondID + 0x100);
+				cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, imageID);
 				cGZPersistResourceKey secondKey(0x5ad0e817, 0xbadb57f1, secondID);
 				cRZAutoRefCount<cISC4ModelResource> resource;
 				if (DAT_00b20d50 && resourceManager->GetResource(largeKey, 0x9ad0e7e3, resource.AsPPVoid(), 0, 0))
@@ -154,6 +159,4 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 	}
 }
 #pragma code_seg()
-// fixes-bug: secondID was stored before the old image is released; the binary stores it (0x420666) after that Release call
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 004205D0
