@@ -130,19 +130,20 @@ void cSC4DepartmentBudget::DistributeFunding()
 				fullTotal += entry.fullAmount;
 			}
 		}
+		float level = funding;
 		float total = (float)fullTotal;
-		int remaining = (int)floor(total * funding + 0.5f) - (int)amountTotal;
+		int count = entries.size();
+		int remaining = (int)floor(total * level + 0.5f) - (int)amountTotal;
 		int openTotal = fullTotal;
-		int openCount = entries.size();
+		int openCount = count;
 		float ratio = (float)remaining / total;
 		while (remaining != 0 && openCount != 0)
 		{
 			for (int i = 0; i < (int)entries.size(); ++i)
 			{
-				FundedItem &entry = entries[i];
-				if (!entry.atLimit)
+				if (!entries[i].atLimit)
 				{
-					int fullAmount = entry.fullAmount;
+					int fullAmount = entries[i].fullAmount;
 					float share = fullAmount * ratio;
 					int change;
 					if (remaining < 0)
@@ -150,11 +151,11 @@ void cSC4DepartmentBudget::DistributeFunding()
 						change = FastFloor(share);
 						if (change < remaining)
 							change = remaining;
-						int amount = entry.amount;
+						int amount = entries[i].amount;
 						if (change + amount < 0)
 						{
 							change = -amount;
-							entry.atLimit = true;
+							entries[i].atLimit = true;
 							--openCount;
 							openTotal -= fullAmount;
 						}
@@ -164,16 +165,16 @@ void cSC4DepartmentBudget::DistributeFunding()
 						change = FastCeil(share);
 						if (change > remaining)
 							change = remaining;
-						int amount = entry.amount;
-						if (change + amount > entry.maximumAmount)
+						int amount = entries[i].amount;
+						if (change + amount > entries[i].maximumAmount)
 						{
-							change = entry.maximumAmount - amount;
-							entry.atLimit = true;
+							change = entries[i].maximumAmount - amount;
+							entries[i].atLimit = true;
 							--openCount;
 							openTotal -= fullAmount;
 						}
 					}
-					entry.amount += change;
+					entries[i].amount += change;
 					remaining -= change;
 					if (remaining == 0)
 						break;
@@ -196,5 +197,7 @@ void cSC4DepartmentBudget::DistributeFunding()
 	}
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 006AB340
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 006AB340
