@@ -196,8 +196,9 @@ void cSC4NetworkTool::ResolveOneWayConflicts(int networkType)
 						cell->oneWaySides.Set(to, direction);
 						if (target)
 						{
-							tCellSide reached(target->position, (to - 2) & 3);
-							target->oneWaySides.Set((to - 2) & 3, direction);
+							int opposite = (to - 2) & 3;
+							tCellSide reached(target->position, opposite);
+							target->oneWaySides.Set(opposite, direction);
 							next.push_back(reached);
 						}
 					}
@@ -236,7 +237,8 @@ void cSC4NetworkTool::ResolveOneWayConflicts(int networkType)
 							tCellInfo *neighbour = GetCell((z << 16) + x);
 							if (neighbour)
 							{
-								neighbour->oneWaySides.Set((side - 2) & 3, 0);
+								int opposite = (side - 2) & 3;
+								neighbour->oneWaySides.Set(opposite, 0);
 								if (!neighbour->changed)
 								{
 									neighbour->changed = true;

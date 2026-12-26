@@ -104,24 +104,23 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int stepsAlongX, int
 	spans.resize(mRowCount + 1);
 	gRowsAlongX_00B464F0 = stepsAlongX != 0;
 	bool lastStepWasX = true;
-	cSpan *span = &spans[row];
-	span->low = 100000;
-	span->high = -100000;
+	spans[row].low = 100000;
+	spans[row].high = -100000;
 	for (;;)
 	{
 		if (gRowsAlongX_00B464F0)
 		{
-			if (x < span->low)
-				span->low = x;
-			if (x > span->high)
-				span->high = x;
+			if (x < spans[row].low)
+				spans[row].low = x;
+			if (x > spans[row].high)
+				spans[row].high = x;
 		}
 		else
 		{
-			if (z < span->low)
-				span->low = z;
-			if (z > span->high)
-				span->high = z;
+			if (z < spans[row].low)
+				spans[row].low = z;
+			if (z > spans[row].high)
+				spans[row].high = z;
 		}
 		if ((x == end.x && z == end.z) || row == mRowCount)
 			break;
@@ -169,9 +168,8 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int stepsAlongX, int
 		if (!sameRow)
 		{
 			row++;
-			span = &spans[row];
-			span->low = 100000;
-			span->high = -100000;
+			spans[row].low = 100000;
+			spans[row].high = -100000;
 		}
 	}
 	int widen;
@@ -312,14 +310,9 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int stepsAlongX, int
 			if (occupant->QueryInterface(0xa821ef94, network.AsPPVoid()))
 			{
 				unsigned int flags = network->GetNetworkFlags(networkType);
-				if (hasFlagsA || (flags & 0x4000400))
-					hasFlagsA = true;
-				else
-					hasFlagsA = false;
-				if (hasFlagB || (flags & 0x20000))
-					hasFlagB = true;
-				if (hasFlagsC || (flags & 0x4040404))
-					hasFlagsC = true;
+				hasFlagsA = hasFlagsA || (flags & 0x4000400);
+				hasFlagB = hasFlagB || (flags & 0x20000);
+				hasFlagsC = hasFlagsC || (flags & 0x4040404);
 			}
 		}
 		if ((hasFlagsC || mRowCount <= field_0x074) && found1 != found2)
