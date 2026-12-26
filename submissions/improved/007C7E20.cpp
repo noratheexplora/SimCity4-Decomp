@@ -12,10 +12,10 @@ struct cS3DVector3
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
 	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
 };
+inline cS3DVector3 operator-(cS3DVector3 a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline cS3DVector3 operator*(cS3DVector3 a, float factor) { return cS3DVector3(a.x * factor, a.y * factor, a.z * factor); }
 struct cS3DVector4
 {
 	float x, y, z, w;
@@ -24,6 +24,7 @@ struct cS3DVector4
 	cS3DVector4(const cS3DVector3 &v, float aw = DAT_00b0dc20) : x(v.x), y(v.y), z(v.z), w(aw) {}
 	cS3DVector4(const cS3DVector4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+	cS3DVector4 &operator=(cS3DVector3 v) { x = v.x; y = v.y; z = v.z; w = DAT_00b0dc20; return *this; }
 	cS3DVector4 &operator-=(const cS3DVector4 &o) { x -= o.x; y -= o.y; z -= o.z; w -= o.w; return *this; }
 	cS3DVector4 operator+(const cS3DVector4 &o) const { return cS3DVector4(x + o.x, y + o.y, z + o.z, w + o.w); }
 	cS3DVector4 operator-(const cS3DVector4 &o) const { return cS3DVector4(x - o.x, y - o.y, z - o.z, w - o.w); }
@@ -34,7 +35,7 @@ struct cS3DVector4
 struct cPlane
 {
 	float a, b, c, d;
-	cS3DVector4 GetNormal() const { return cS3DVector4(cS3DVector3(a, b, c), 0.0f); }
+	cS3DVector4 GetNormal() const { return cS3DVector4(a, b, c, 0.0f); }
 	float Distance(const cS3DVector4 &p) const { return a * p.x + b * p.y + c * p.z + d * p.w; }
 };
 
@@ -71,25 +72,26 @@ bool cSC43DRender::PickTerrainAround(const cS3DVector3 &origin, const cS3DVector
 		return false;
 
 	std::vector<cS3DVector4> points(2);
-	points[0] = cS3DVector4(origin);
-	points[1] = cS3DVector4(origin - direction * (origin.y / direction.y));
+	points[0] = origin;
+	points[1] = origin - direction * (origin.y / direction.y);
 
+	int width = mTerrain->GetCellCountX() * 16;
+	int depth = mTerrain->GetCellCountZ() * 16;
 	cPlane planes[4] =
 	{
 		{ 1.0f, 0.0f, 0.0f, -0.01f },
 		{ 0.0f, 0.0f, 1.0f, -0.01f },
-		{ -1.0f, 0.0f, 0.0f, mTerrain->GetCellCountX() * 16 - 0.01f },
-		{ 0.0f, 0.0f, -1.0f, mTerrain->GetCellCountZ() * 16 - 0.01f }
+		{ -1.0f, 0.0f, 0.0f, width - 0.01f },
+		{ 0.0f, 0.0f, -1.0f, depth - 0.01f }
 	};
-	cS3DVector4 to;
 	for (int side = 0; side < 4; ++side)
 	{
 		const cPlane &plane = planes[side];
 		cS3DVector4 normal = plane.GetNormal();
 		for (unsigned int i = 0; i < points.size() - 1; ++i)
 		{
-			to = points[i + 1];
 			cS3DVector4 from = points[i];
+			cS3DVector4 to = points[i + 1];
 			float fromDistance = plane.Distance(from);
 			float toDistance = plane.Distance(to);
 			if (fromDistance < 0.0f)
@@ -109,23 +111,22 @@ bool cSC43DRender::PickTerrainAround(const cS3DVector3 &origin, const cS3DVector
 				++i;
 			}
 		}
-		cS3DVector4 &last = points.back();
-		if (plane.Distance(last) < 0.0f)
-			last -= normal * (normal.Dot(last) + plane.d);
+		if (plane.Distance(points.back()) < 0.0f)
+			points.back() -= normal * (normal.Dot(points.back()) + plane.d);
 	}
 
 	bool found = false;
+	unsigned int piece = 0;
 	unsigned int count = points.size() - 2;
-	unsigned int piece;
-	for (piece = 0; piece < count; ++piece)
+	for (; piece < count; ++piece)
 	{
 		cS3DVector4 way = points[piece + 1] - points[piece];
 		if (PickTerrain(points[piece].AsVector3(), way.AsVector3(), hit, false, options))
 		{
-			cS3DVector3 end = points[piece + 1].AsVector3();
 			cS3DVector3 start = points[piece].AsVector3();
+			cS3DVector3 end = points[piece + 1].AsVector3();
 			cS3DVector3 place = hit;
-			if ((end - start).Dot(place - end) <= 0.0f)
+			if ((place - end).Dot(end - start) <= 0.0f)
 			{
 				found = true;
 				break;
