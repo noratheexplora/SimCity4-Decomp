@@ -743,7 +743,7 @@
 "/alternatename:?CalcMousePos@cGZWinSpinner@@QAE_NPAHHH@Z=?CalcMousePos@cGZWinSpinner_009C4840@@QAE_NPAHHH@Z"
 "/alternatename:?CalcRecycling@F6Sim@@QAEXXZ=?CalculateRecyclingCenterEffect@cSC4PollutionSimulator_006E6DA0@@QAEXXZ"
 "/alternatename:?CalcSizes_009D8343@cRW_009D8343@@QAEXXZ=?CalcSizes@cRW@@QAEXXZ"
-"/alternatename:?CalcStringTextureSize_005D8150@cSC4GlyphTextureManager_005D8150@@QAEXABUcIGZString@@PAUcIGZFont_005D8150@@PAG2@Z=_sub_005D7B90"
+"/alternatename:?CalcStringTextureSize_005D8150@cSC4GlyphTextureManager_005D8150@@QAEXABUcIGZString@@PAUcIGZFont_005D8150@@PAG2@Z=?CalcStringTextureSize_005D7B90@G140Z_Mgr_005D7B90@@QAEXPAVcIGZString@@PAVcIGZFont_005D7B90@@PAH2@Z"
 "/alternatename:?CalcTextPos@cGZWinText@@QAEXXZ=_sub_009C1E6D"
 "/alternatename:?CalcZoom@L_4f1@@QAEXXZ=?Calc@G171_L_004F18C0@@QAEXXZ"
 "/alternatename:?Calc_005F4250@G128X_006C5F80@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
@@ -969,4 +969,3 @@
 "/alternatename:?Chk_00919E96_004DF680@@YADPAX@Z=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?ChooseNewDestination@cSC4EmergencyVehicle@@QAE_NXZ=_sub_00553AA0"
 "/alternatename:?ChooseRandomOccupant_00528360@cSC4CitySituationManager_00528360@@QAEPAUcISC4Occupant_00528360@@PAV?$list@PAUcISC4Occupant_00528360@@V?$ListAlloc_00528360@PAUcISC4Occupant_00528360@@@@@_STL@@@Z=?Choose@G137Mgr_00526380@@QAEIPAPAUG137Node_00526380@@@Z"
-"/alternatename:?ChunkAlloc147@@YAPADIAAH@Z=?ChunkAlloc@d14NodeAlloc@@SAPADIAAH@Z"

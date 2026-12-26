@@ -1,1 +1,0 @@
-0086C390	alfrothull	b1226: vc6 Miles line + /G5 same, + /G6 worse; pragma optimize a/w/p/s tried on vc6 and cl7.1: no gain (vc6 0.415, G6 0.463, s 0.60; cl7.1 stays 0.027, s 0.50). vc6 with the table as a struct member or struct array still strength-reduces. /G3 and /G4 not testable (flagcheck allowlist). Left: loop-align nop.

@@ -36155,3 +36155,8 @@
 00000000 X ?clear@?$_List_base@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAEXXZ  # src/o1/std/F146_loglist.cpp
 00000000 X ?erase@?$list@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsLogMsg@@U?$_Nonconst_traits@UsLogMsg@@@_STL@@@2@U32@@Z  # src/o1/std/F146_loglist.cpp
 00000000 X ??0StringStorage_008940A7@@QAE@IH@Z  # src/o1/std/SUB12262213_008940A7_MU.cpp
+00000000 X ?CalcStringTextureSize_005D7B90@G140Z_Mgr_005D7B90@@QAEXPAVcIGZString@@PAVcIGZFont_005D7B90@@PAH2@Z  # src/game/cSC4GlyphTextureManager/SUB12262222_005D7B90_MU.cpp
+00000000 X ?HideEvenTriangle@cSTETerrain_00741830@@QAEXII_N@Z  # src/game/cSTETerrain/SUB12262222_00741830_MU.cpp
+00000000 X ?HideOddTriangle@cSTETerrain_00741890@@QAEXII_N@Z  # src/game/cSTETerrain/SUB12262222_00741890_MU.cpp
+00000000 X ?HideTerrainCell@cSTETerrain_007418F0@@QAEXII_N@Z  # src/game/cSTETerrain/SUB12262222_007418F0_MU.cpp
+00000000 X ?OpScale_008664F0_008664F0@@YAXPAUOpNode_008664F0@@@Z  # src/vc6/_unsorted/SUB12262222_008664F0_MU.cpp

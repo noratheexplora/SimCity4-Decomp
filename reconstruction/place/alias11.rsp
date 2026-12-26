@@ -1,3 +1,4 @@
+"/alternatename:?CreateScrollbars@cTEOuter@@QAE_N_N0@Z=?CreateScrollbars@cTEOuter_009BE477@@QAE_N_N0@Z"
 "/alternatename:?CreateSerial_004A7200@@YAIXZ=?G96Serial_005DBD40@@YAIXZ"
 "/alternatename:?CreateShoreObject_00761B70@cSTEWaterRipple_00761B70@@QAEXABV?$deque@JV?$allocator@J@_STL@@@_STL@@@Z=?CreateShoreObject@cSTEWaterRipple_00761A00@@QAEXABV?$deque@JV?$allocator@J@_STL@@@_STL@@@Z"
 "/alternatename:?CreateSplash@G994_App@@QAE_NXZ=?F@G168_004E0CB0@@QAE_NXZ"
@@ -1093,4 +1094,3 @@
 "/alternatename:?DoClose@D4Ch@@QAEXXZ=?Close@G77_0047C150@@QAEXXZ"
 "/alternatename:?DoCloseRecord@cGZDBSegmentPackedFile@@UAE_NPAVcIGZPersistDBRecord@@@Z=_sub_00971991"
 "/alternatename:?DoCloseRecord@cPersistMgr@@UAE_NPAVcIGZPersistDBRecord@@@Z=?F60@tMgr@@QAE_NPAVcIGZPersistResource@@@Z"
-"/alternatename:?DoCreateNewRecord@cDirFiles@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z=?F3@tX@@QAE_NII@Z"

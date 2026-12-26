@@ -38090,3 +38090,8 @@
 00934573 2F text  # ??0sLogMsg@@QAE@ABU0@@Z  src/o1/std/F146_loglist.cpp
 0093460F 21 text  # ?_M_create_node@?$list@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@IAEPAU?$_List_node@UsLogMsg@@@2@ABUsLogMsg@@@Z  src/o1/std/F146_loglist.cpp
 008940A7 26 text  # ??0StringStorage_008940A7@@QAE@IH@Z  src/o1/std/SUB12262213_008940A7_MU.cpp
+005D7B90 6F text  # ?CalcStringTextureSize_005D7B90@G140Z_Mgr_005D7B90@@QAEXPAVcIGZString@@PAVcIGZFont_005D7B90@@PAH2@Z  src/game/cSC4GlyphTextureManager/SUB12262222_005D7B90_MU.cpp
+00741830 56 text  # ?HideEvenTriangle@cSTETerrain_00741830@@QAEXII_N@Z  src/game/cSTETerrain/SUB12262222_00741830_MU.cpp
+00741890 56 text  # ?HideOddTriangle@cSTETerrain_00741890@@QAEXII_N@Z  src/game/cSTETerrain/SUB12262222_00741890_MU.cpp
+007418F0 56 text  # ?HideTerrainCell@cSTETerrain_007418F0@@QAEXII_N@Z  src/game/cSTETerrain/SUB12262222_007418F0_MU.cpp
+008664F0 60 text  # ?OpScale_008664F0_008664F0@@YAXPAUOpNode_008664F0@@@Z  src/vc6/_unsorted/SUB12262222_008664F0_MU.cpp
