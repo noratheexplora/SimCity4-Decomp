@@ -1,0 +1,1 @@
+00624FD0	noratheexplora	The list holds cISC4NetworkOccupant, not cISC4Occupant: +0x50 is SetUsable(bool), +0x2C ClearNetworkFlag(0x4000); +0x120 is InsertNetworkOccupant, +0x124 GetNetworkVertexHt, +0x128 GetNetworkHeightForTerrainHeight(float) const. Corrected: same code, 0.015. Left: fld tolerance; fadd height as before. Written from the binary only.

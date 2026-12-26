@@ -1,0 +1,1 @@
+004CF8A0	noratheexplora	Interfaces: 0xA821EF94 is cISC4NetworkOccupant and slot 22 is IsOfType(eNetworkType), not cISC4Occupant; 0xB43D94 is the PlumbingSimulator, slot 0x4c GetNumDistressedPipes. Not compiled with these names (read from the tables only); 0.014 stays. Written from the binary only.

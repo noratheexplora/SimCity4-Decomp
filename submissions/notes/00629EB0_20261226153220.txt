@@ -1,0 +1,1 @@
+00629EB0	noratheexplora	The occupant is cISC4NetworkOccupant (PieceId +0x5C, GetRotationAndFlip +0x68), not cISC4Occupant: corrected, same code, 0.014. int, long and unsigned for the cell points, loop variables, x, z and the key (9 mixes): 0.014 (all unsigned 0.030). Left as before: the low z is stored and read back into ebp. Written from the binary only.

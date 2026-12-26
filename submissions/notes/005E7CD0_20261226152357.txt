@@ -1,0 +1,1 @@
+005E7CD0	noratheexplora	b130 jq: iid 0xa818edd8 is cIS3DModelInstanceAnimated (same slot, no code change). Component loop in operator*= as in the matched 005CBE10: same 0.056; indexed operator*= or normalising in place 0.080; product by index or by dot of columns 0.558. Term order stays. Written from the binary only.
