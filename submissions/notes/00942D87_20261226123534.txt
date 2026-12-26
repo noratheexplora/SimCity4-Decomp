@@ -1,0 +1,1 @@
+00942D87	noratheexplora	b130 jk: options loop in the else arm with one common return, equal arm first, std::string operator!=, result in a local, arms swapped: 30 to 100 rows, the slots of expected and of the name temporary stay swapped. Written from the binary only.
