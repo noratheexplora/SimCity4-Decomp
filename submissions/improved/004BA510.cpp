@@ -201,8 +201,22 @@ bool cSC4ViewInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifiers
 		cISelectable *object = 0;
 		bool isDoubleClick = mClickTimer.IsRunning() && mClickTimer.GetElapsed() < 500;
 		if (!isDoubleClick)
-		{
 			mClickTimer.Restart();
+		else
+		{
+			mClickTimer.Stop();
+			cISelectable *selected = manager->GetSelected();
+			PlaceSelected();
+			void *panel = manager->Open(selected);
+			if (panel)
+			{
+				DAT_00b43cec->GetViewWindow()->ShowPanel(panel);
+				SendNotification(0x49f10111, selected, 0, 0, 0, 0);
+			}
+			result = true;
+		}
+		if (!isDoubleClick)
+		{
 			if (PickObject(x, y, &object))
 			{
 				if (object != manager->GetSelected())
@@ -259,19 +273,6 @@ bool cSC4ViewInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifiers
 					}
 				}
 			}
-		}
-		else
-		{
-			mClickTimer.Stop();
-			cISelectable *selected = manager->GetSelected();
-			PlaceSelected();
-			void *panel = manager->Open(selected);
-			if (panel)
-			{
-				DAT_00b43cec->GetViewWindow()->ShowPanel(panel);
-				SendNotification(0x49f10111, selected, 0, 0, 0, 0);
-			}
-			result = true;
 		}
 	}
 	vfn_0x70(0);
