@@ -1,0 +1,1 @@
+007FC0A0	noratheexplora	Inline bool SelectInstance(index) (stores currentIndex, compares, stores key.instance) called from F compiles to the same 19 rows as the record (0.196); nested ifs with one result local 0.388, key rebuilt by a constructor 0.519. Left: table pointer in edx (ours ecx). Written from the binary only.

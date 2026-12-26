@@ -1,0 +1,1 @@
+005348C0	noratheexplora	batch130 hk: exact when the result of LocationIsInBounds is kept in a bool and tested twice (if (inBounds) { building roof }, then surface = inBounds ? GetAltitude : GetSeaLevel). Held, not filed: the binary has only one test and the ebx/ebp swap flips with any extra use (see b128). Written from the binary only.
