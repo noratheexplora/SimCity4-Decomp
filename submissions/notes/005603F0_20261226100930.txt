@@ -1,0 +1,1 @@
+005603F0	noratheexplora	b130 iy: triage only. Dummy visible bodies of 9 callees, GetCurrent 0x004FA960 among them: no effect (75 rows). Written from the binary only.
