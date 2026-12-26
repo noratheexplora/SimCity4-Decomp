@@ -17,7 +17,7 @@ template <class T> class cRZCellMap;
 template <> class cRZCellMap<bool>
 {
 public:
-	// codegen-only: visible bodies. Bodies of the class template as in 0x4422A0 and 0x441AA0 (not byte-verified): they are visible to every user in the binary,
+	// codegen-only: visible bodies. Bodies of the class template as in 0x4422A0 and 0x441AA0 (both compile to the bytes of the binary): they are visible to every user in the binary,
 	// which keeps no store of the old map for the local whose address the constructor receives.
 	cRZCellMap(uint32_t width, uint32_t height, const bool &value) : mWidth(width), mHeight(height)
 	{
@@ -39,19 +39,20 @@ public:
 	}
 	void Fill(const bool &value)
 	{
-		if (value)
-		{
-			for (uint32_t x = 0; x < mWidth; ++x)
-				for (uint32_t i = 0; i < mWordCount; ++i)
-					mColumns[x][i] = 0xffffffff;
-		}
-		else
+		if (!value)
 		{
 			for (uint32_t x = 0; x < mWidth; ++x)
 				for (uint32_t i = 0; i < mWordCount; ++i)
 					mColumns[x][i] = 0;
 		}
+		else
+		{
+			for (uint32_t x = 0; x < mWidth; ++x)
+				for (uint32_t i = 0; i < mWordCount; ++i)
+					mColumns[x][i] = 0xffffffff;
+		}
 	}
+
 	bool Get(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
 	void Set(uint32_t x, uint32_t z)
 	{

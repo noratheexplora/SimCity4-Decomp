@@ -19,7 +19,7 @@ bool FUN_0065b040();
 
 // 0x0048C290, visible but not inlined.
 // codegen-only: noinline copy of the constructor; the plain header form (inlined at the call) and
-// a bodiless declaration were tested. Not byte-verified here.
+// a bodiless declaration were tested. The body compiles to the bytes of the binary.
 template <> __declspec(noinline) std::vector<float>::vector(size_type n)
 	: _Vector_base<float, allocator<float> >(n, allocator<float>())
 {

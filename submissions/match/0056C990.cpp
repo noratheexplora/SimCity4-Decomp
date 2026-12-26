@@ -10,13 +10,19 @@ extern float gVectorInit;            // 0x00B22A80
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(gVectorInit), y(gVectorInit), z(gVectorInit) {}
+	cS3DVector3() {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { (*this)[0] = o[0]; (*this)[1] = o[1]; (*this)[2] = o[2]; return *this; }
+	float &operator[](int i) { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
+	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	float Length() const;
 };
+inline float cS3DVector3::Length() const { return (float)sqrt(x * x + y * y + z * z); }
 
 class cISC4OccupantModel
 {
@@ -115,39 +121,40 @@ public:
 	}
 	void Reset(int x, int z);            // 0x0043FE10
 	void NextRing();                     // 0x00440420
-	// 0x00440850, visible body (copied from the integrated source, not byte-verified here): the original keeps cell values
+	// 0x00440850, visible body (compiles to the bytes of the binary): the original keeps cell values
 	// in registers although their addresses went to this call; with only the declaration the rel is 0.378
 	bool GetNext(int &cellX, int &cellZ)
 	{
 		if (state == 2)
 			return false;
 		if (state == 0)
+		{
 			state = 1;
+		}
 		else
 		{
 			if (alongX != 0)
 			{
 				if (direction > 0)
 				{
-					if (++x > range.right)
-						x = ringX;
+					if (++x > range.right) x = ringX;
+					if (x != ringX) goto done;
 				}
-				else if (--x < range.left)
-					x = ringX;
-				if (x != ringX)
-					goto done;
+				else
+				{
+					if (--x < range.left) x = ringX;
+					if (x != ringX) goto done;
+				}
+			}
+			else if (direction > 0)
+			{
+				if (++z > range.bottom) z = ringZ;
+				if (z != ringZ) goto done;
 			}
 			else
 			{
-				if (direction > 0)
-				{
-					if (++z > range.bottom)
-						z = ringZ;
-				}
-				else if (--z < range.top)
-					z = ringZ;
-				if (z != ringZ)
-					goto done;
+				if (--z < range.top) z = ringZ;
+				if (z != ringZ) goto done;
 			}
 			NextRing();
 		}
@@ -161,6 +168,7 @@ public:
 		cellZ = z;
 		return true;
 	}
+
 
 	int x, z;
 	int ringX, ringZ;
@@ -178,42 +186,52 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual bool CanCreateGroup(unsigned long type);                                   // +0x78
 
-	// 0x00568CE0, visible in the original; written from its assembly (not byte-verified: the recorded draft is at 0.386)
+	// 0x00568CE0, visible in the original; same source as submissions/match/00568CE0.cpp, compiles to the bytes of the binary
 	bool GetDockPoint(cISC4Occupant *dock, cS3DVector3 &position, cS3DVector3 &direction, bool alongSide)
 	{
 		if (!dock)
 			return false;
 		dock->GetPosition(&position);
 		position.y = gTerrain->GetSeaLevel();
-		cS3DVector3 directions[4] = { cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f),
+		cS3DVector3 facings[4] = { cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f),
 			cS3DVector3(0.0f, 0.0f, -1.0f), cS3DVector3(1.0f, 0.0f, 0.0f) };
 		cRZAutoRefCount<cISC4BuildingOccupant> building;
-		if (!dock->QueryInterface(0xe9793a65, (void **)&building.p) || !building.p)
-			return false;
-		int orientation = building->GetCompletionPercent();
-		cS3DVector3 minimum, maximum;
-		building->AsOccupant()->GetBoundingBox(&minimum, &maximum);
-		cS3DVector3 front = directions[orientation];
-		direction = front;
-		float length;
-		if ((float)fabs(direction.x) > (float)fabs(direction.z))
-			length = maximum.x - minimum.x;
-		else
-			length = maximum.z - minimum.z;
-		front = front * (1.0f / front.Length());
-		direction = front;
-		cS3DVector3 offset;
-		if (alongSide)
+		if (dock->QueryInterface(0xe9793a65, (void **)&building.p) && building.p)
 		{
-			cS3DVector3 side(direction.z, 0.0f, -direction.x);
-			side = side * (1.0f / side.Length());
-			offset = side * (length * 0.333333f);
+			int orientation = building->GetCompletionPercent();
+			cS3DVector3 low, high;
+			building->AsOccupant()->GetBoundingBox(&low, &high);
+			cS3DVector3 facing = facings[orientation];
+			direction = facing;
+			float width;
+			if (fabs(direction.x) > fabs(direction.z))
+				width = high.x - low.x;
+			else
+				width = high.z - low.z;
+			float inverse = 1.0f / facing.Length();
+			float normalX = facing.x * inverse;
+			direction[0] = normalX;
+			float normalY = facing.y * inverse;
+			direction[1] = normalY;
+			float normalZ = facing.z * inverse;
+			direction[2] = normalZ;
+			if (alongSide)
+			{
+				facing = -cS3DVector3(-direction.z, 0.0f, direction.x);
+				facing = facing * (1.0f / facing.Length());
+				width *= 1.0f / 3.0f;
+				position += facing * width;
+			}
+			else
+			{
+				width *= 0.5f;
+				position += cS3DVector3(normalX, normalY, normalZ) * width;
+			}
+			return true;
 		}
-		else
-			offset = front * (length * 0.5f);
-		position += offset;
-		return true;
+		return false;
 	}
+
 	unsigned short GetWaterBodyAt(cISC4Occupant *occupant);                            // 0x00567CE0
 	bool ClearToLaunchBoat(int cellX, int cellZ, int radius);                          // 0x00568FD0
 	bool GetRandomCreationPoint(unsigned long type, const cS3DVector3 &nearPosition, float minDistance, float maxDistance,
@@ -235,8 +253,8 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 	cISC4Occupant *occupant = gCity->GetLotManager()->GetOccupantAt(nearPosition);
 	if (occupant)
 	{
-		cS3DVector3 dockDirection;
-		cS3DVector3 dockPosition;
+		cS3DVector3 dockDirection(gVectorInit, gVectorInit, gVectorInit);
+		cS3DVector3 dockPosition(gVectorInit, gVectorInit, gVectorInit);
 		bool found = false;
 		FerryStationMap::iterator station = ferryStations.find(cRZAutoRefCount<cISC4Occupant>(occupant));
 		if (station != ferryStations.end())
@@ -284,7 +302,7 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 	bool found = false;
 	while (cells.GetNext(cellX, cellZ))
 	{
-		cS3DVector3 cellPosition;
+		cS3DVector3 cellPosition(gVectorInit, gVectorInit, gVectorInit);
 		gCity->CellCenterToPosition(cellX, cellZ, cellPosition.x, cellPosition.z);
 		if (!occupant && (cellPosition - nearPosition).Length() < minDistance)
 			continue;

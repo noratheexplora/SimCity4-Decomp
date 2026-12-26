@@ -65,7 +65,7 @@ class cRandomCellIterator
 public:
 	void Reset(bool reshuffle);   // 0x0049D1C0
 
-	// Body of 0x0049CB10 after its integrated source (not byte-verified here), as in 006EE110 and 006F6A70.
+	// Body of 0x0049CB10, compiles to the bytes of the binary; used as in 006EE110 and 006F6A70.
 	// The body is visible here: with a declaration only, cl keeps the tract coordinates in memory (tested: 0.526).
 	bool GetNext(int32_t *x, int32_t *z)
 	{
@@ -73,12 +73,10 @@ public:
 			return false;
 		if (!mbUseStep)
 		{
-			int32_t size = mCells.end() - mCells.begin();
-			int32_t i = mIndex;
-			if (i < size)
+			int32_t size = mCells.size();
+			if (mIndex < size)
 			{
-				mIndex = i + 1;
-				uint16_t cell = mCells[i];
+				uint16_t cell = mCells[mIndex++];
 				*x = (uint8_t)(cell >> 8);
 				*z = (uint8_t)cell;
 				if (mIndex == size)

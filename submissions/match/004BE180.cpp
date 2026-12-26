@@ -24,7 +24,7 @@ public:
 		if (mCount != -1 && mHeap)
 			FreeObject(mHeap);
 	}
-	T *Allocate(uint32_t count)                           // 0x0048EE50 (not byte-verified)
+	T *Allocate(uint32_t count)                           // 0x0048EE50, compiles to the bytes of the binary
 	{
 		if (mCount == -1)
 		{
