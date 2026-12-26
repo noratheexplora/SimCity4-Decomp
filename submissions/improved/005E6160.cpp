@@ -63,18 +63,18 @@ struct cS3DMatrix3
 	// from the quaternion (q, w), as in 005682F0
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q.y * q.y * 2.0f;
-		float xx = q.x * q.x * 2.0f;
-		float zz = q.z * q.z * 2.0f;
+		float yy = 2.0f * (q.y * q.y);
+		float xx = 2.0f * (q.x * q.x);
+		float zz = 2.0f * (q.z * q.z);
 		m[2][2] = 1.0f - xx - yy;
 		m[1][1] = 1.0f - xx - zz;
 		m[0][0] = 1.0f - yy - zz;
-		float xz = q.z * q.x * 2.0f;
-		float xy = q.y * q.x * 2.0f;
-		float xw = q.x * w * 2.0f;
-		float yz = q.z * q.y * 2.0f;
-		float yw = q.y * w * 2.0f;
-		float zw = q.z * w * 2.0f;
+		float xz = 2.0f * (q.z * q.x);
+		float xy = 2.0f * (q.y * q.x);
+		float xw = 2.0f * (q.x * w);
+		float yz = 2.0f * (q.z * q.y);
+		float yw = 2.0f * (q.y * w);
+		float zw = 2.0f * (q.z * w);
 		m[0][1] = xy + zw;
 		m[0][2] = xz - yw;
 		m[1][0] = xy - zw;
@@ -93,9 +93,9 @@ struct cS3DMatrix3
 };
 inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(a.m[0][0] * v.x + a.m[0][1] * v.y + a.m[0][2] * v.z,
-	                   a.m[1][0] * v.x + a.m[1][1] * v.y + a.m[1][2] * v.z,
-	                   a.m[2][0] * v.x + a.m[2][1] * v.y + a.m[2][2] * v.z);
+	return cS3DVector3(a.m[0][0] * v.x + (a.m[0][1] * v.y + a.m[0][2] * v.z),
+	                   a.m[1][0] * v.x + (a.m[1][1] * v.y + a.m[1][2] * v.z),
+	                   a.m[2][0] * v.x + (a.m[2][1] * v.y + a.m[2][2] * v.z));
 }
 inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
