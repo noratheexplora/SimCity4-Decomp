@@ -22,10 +22,23 @@ public:
 	}
 	void resize(size_t newSize) { resize(newSize, T()); }
 };
+// the fill value is stored once more in a slot nobody reads: the components are a small class, as in 005EE360
+struct cVectorComponent
+{
+	float value;
+	cVectorComponent() {}
+	cVectorComponent &operator=(const cVectorComponent &other)
+	{
+		value = other.value;
+		return *this;
+	}
+};
 struct cS3DVector3
 {
-	float x, y, z;
-	cS3DVector3() : x(kUndefined), y(kUndefined), z(kUndefined) {}
+	cVectorComponent x, y, z;
+	explicit cS3DVector3(cVectorComponent value) { Fill(value); }
+	cS3DVector3() { x = kUndefined; y = kUndefined; z = kUndefined; }
+	void Fill(cVectorComponent value) { for (int i = 0; i < 3; ++i) (&x)[i] = value; }
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other)
 	{
@@ -36,19 +49,19 @@ struct cS3DVector3
 	}
 	void operator+=(const cS3DVector3 &other)
 	{
-		x += other.x;
-		y += other.y;
-		z += other.z;
+		x.value += other.x.value;
+		y.value += other.y.value;
+		z.value += other.z.value;
 	}
 	void operator/=(float divisor)
 	{
 		float factor = kOne / divisor;
-		x *= factor;
-		y *= factor;
-		z *= factor;
+		x.value *= factor;
+		y.value *= factor;
+		z.value *= factor;
 	}
-	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
-	static float kUndefined;                                     // 0xB4E714
+	float Length() const { return (float)sqrt(z.value * z.value + y.value * y.value + x.value * x.value); }
+	static cVectorComponent kUndefined;                                   // 0xB4E714
 	static float kOne;                                           // 0xB0E378, 1.0f
 };
 class cS3DVertexBuffer                                           // as in 008038D0
@@ -79,7 +92,6 @@ public:
 class cS3DMesh
 {
 public:
-	const cRZAutoRefCount<cS3DPrimitiveBuffer> &GetPrimitiveBuffer() const { return primitiveBuffer; }
 	int field_0x0, field_0x4;
 	cRZAutoRefCount<cS3DPrimitiveBuffer> primitiveBuffer;                        // +0x08
 };
@@ -89,6 +101,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual cS3DMesh *GetMesh(uint32_t index);                   // +0x10
 };
+
 class cS3DTriangleIterator
 {
 public:
@@ -118,30 +131,30 @@ private:
 void cS3DNormalBuilder::CreateVertexNormals()
 {
 	cS3DTriangleIterator triangles;
-	cS3DVector3 a, b, c;
+	int corners[3];
+	cS3DVector3 points[3];
 	cRZVector<float> weights;
 	normals.clear();
 	normals.resize(buffers.size());
 	for (uint32_t i = 0; i < normals.size(); ++i)
 	{
 		uint32_t count = buffers[i]->count;
-		normals[i].resize(count);
+		normals[i].resize(count, cS3DVector3(cS3DVector3::kUndefined));
 		weights.resize(count);
 		std::fill(weights.begin(), weights.end(), 0.0f);
 		cS3DVertexBuffer *buffer = buffers[i];
 		char *data = buffer->data;
 		int stride = buffer->stride;
-		for (uint32_t primitive = 0; primitive < GetMeshSet()->GetMesh(i)->GetPrimitiveBuffer()->GetPrimitives().size(); ++primitive)
+		for (uint32_t primitive = 0; primitive < GetMeshSet()->GetMesh(i)->primitiveBuffer->primitives.size(); ++primitive)
 		{
-			int corners[3];
 			triangles.Init(GetMeshSet()->GetMesh(i), primitive);
 			while (triangles.GetNext(corners))
 			{
-				a = *reinterpret_cast<cS3DVector3 *>(data + corners[0] * stride);
-				b = *reinterpret_cast<cS3DVector3 *>(data + corners[1] * stride);
-				c = *reinterpret_cast<cS3DVector3 *>(data + corners[2] * stride);
+				points[0] = *reinterpret_cast<cS3DVector3 *>(data + corners[0] * stride);
+				points[1] = *reinterpret_cast<cS3DVector3 *>(data + corners[1] * stride);
+				points[2] = *reinterpret_cast<cS3DVector3 *>(data + corners[2] * stride);
 				cS3DVector3 normal;
-				ComputeTriangleNormal(&a, &b, &c, &normal);
+				ComputeTriangleNormal(&points[0], &points[1], &points[2], &normal);
 				normals[i][corners[0]] += normal;
 				normals[i][corners[1]] += normal;
 				normals[i][corners[2]] += normal;
@@ -160,6 +173,5 @@ void cS3DNormalBuilder::CreateVertexNormals()
 	}
 }
 #pragma code_seg()
-// fixes-bug: the old draft calls Init and Next of the triangle iterator 4 bytes into the object the constructor built; the binary uses the same address for the constructor, Init, Next and the destructor
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00803370
