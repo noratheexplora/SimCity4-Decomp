@@ -1,0 +1,1 @@
+0076A9D0	noratheexplora	Batch 130 hn: six more forms: inline member for the 0x11 body (bool or void; cl does not expand it, 0.22 to 0.24), inline bool OnRefresh() { Validate(); return true; } and break to a return true after the switch with default: return false (both still only the jump of case 0xa2bf8ad5 to 76AA54 instead of 76AA7D). Written from the binary only.
