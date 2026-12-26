@@ -1,5 +1,5 @@
 // flags: o1
-// Font rasteriser: TrueType-style hinting interpreter instruction handlers (names inferred).
+// Font rasteriser: TrueType-style hinting interpreter instruction handlers (names inferred, FreeType 1.x style).
 #define M(T, p, off) (*(T *)((char *)(p) + (off)))
 struct Zone {
 	int *curX;            // +0
