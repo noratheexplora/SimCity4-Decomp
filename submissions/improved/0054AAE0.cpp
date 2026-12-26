@@ -10,7 +10,12 @@ struct cS3DVector3
 	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
+	cS3DVector3 &operator=(const cS3DVector3 &o)
+	{
+		for (int i = 0; i < 3; ++i)
+			(*this)[i] = o[i];
+		return *this;
+	}
 	// codegen-only: __forceinline (here and below), because with plain inline cl leaves calls that the original does not have
 	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
 	cS3DVector3 Normalized() const { float inv = g_one_b0a078 / Length(); return cS3DVector3(x * inv, y * inv, z * inv); }

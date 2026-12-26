@@ -5,11 +5,10 @@
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sin, cos, sqrt)
 extern const float DAT_00b0a078;     // numerator of the vector normalisation (1.0f)
-extern float DAT_00b22920;           // fill value of an unset vector component
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(DAT_00b22920), y(DAT_00b22920), z(DAT_00b22920) {}
+	cS3DVector3() {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
