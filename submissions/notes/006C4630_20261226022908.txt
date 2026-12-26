@@ -1,0 +1,1 @@
+006C4630	noratheexplora	batch129 rb: 270 whole-function forms (nine for the bool and its two tests, eight for the level clamp and exits, a separate condition variable, unsigned result): best stays 30 strict, the recorded draft. Condition stays in ebx and the bool is spilled in ours, the reverse in the original. Written from the binary only.
