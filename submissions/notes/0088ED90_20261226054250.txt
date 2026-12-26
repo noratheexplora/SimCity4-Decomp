@@ -1,0 +1,1 @@
+0088ED90	noratheexplora	batch130 hg: the constant 0xffff0000 in the listing is made by cl from (red & 0xff0000) with | 0xff000000 after it. The nested pixel sum that solves the 16 bit siblings gives 7 rows here and 5 in the twin 0088EE80; the flat sum of the record (3 rows) stays best. Written from the binary only.
