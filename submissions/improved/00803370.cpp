@@ -13,33 +13,18 @@ typedef unsigned int uint32_t;
 template <class T> class cRZVector : public std::vector<T>
 {
 public:
-	void resize(size_t newSize, const T &value)
+	void resize(size_t newSize, const T &value = T())
 	{
 		if (newSize < size())
 			erase(begin() + newSize, end());
 		else
 			insert(end(), newSize - size(), value);
 	}
-	void resize(size_t newSize) { resize(newSize, T()); }
-};
-// the fill value is stored once more in a slot nobody reads: the components are a small class, as in 005EE360
-struct cVectorComponent
-{
-	float value;
-	cVectorComponent() {}
-	cVectorComponent &operator=(const cVectorComponent &other)
-	{
-		value = other.value;
-		return *this;
-	}
 };
 struct cS3DVector3
 {
-	cVectorComponent x, y, z;
-	explicit cS3DVector3(cVectorComponent value) { Fill(value); }
-	cS3DVector3() { x = kUndefined; y = kUndefined; z = kUndefined; }
-	void Fill(cVectorComponent value) { for (int i = 0; i < 3; ++i) (&x)[i] = value; }
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
+	float x, y, z;
+	cS3DVector3() : x(kUndefined), y(kUndefined), z(kUndefined) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other)
 	{
 		x = other.x;
@@ -49,34 +34,39 @@ struct cS3DVector3
 	}
 	void operator+=(const cS3DVector3 &other)
 	{
-		x.value += other.x.value;
-		y.value += other.y.value;
-		z.value += other.z.value;
+		x += other.x;
+		y += other.y;
+		z += other.z;
 	}
 	void operator/=(float divisor)
 	{
 		float factor = kOne / divisor;
-		x.value *= factor;
-		y.value *= factor;
-		z.value *= factor;
+		x *= factor;
+		y *= factor;
+		z *= factor;
 	}
-	float Length() const { return (float)sqrt(z.value * z.value + y.value * y.value + x.value * x.value); }
-	static cVectorComponent kUndefined;                                   // 0xB4E714
+	float Length() const { return (float)sqrt(z * z + y * y + x * x); }
+	static float kUndefined;                                     // 0xB4E714
 	static float kOne;                                           // 0xB0E378, 1.0f
-};
-class cS3DVertexBuffer                                           // as in 008038D0
-{
-public:
-	int format;                                                  // +0x00
-	uint16_t stride;                                             // +0x04
-	uint16_t count;                                              // +0x06
-	char *data;                                                  // +0x08, begin of a vector
 };
 template <class T> class cRZAutoRefCount
 {
 public:
+	cRZAutoRefCount() : pointer(0) {}
+	cRZAutoRefCount(const cRZAutoRefCount &source) : pointer(source.pointer) { if (pointer) pointer->AddRef(); }
+	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
 	T *operator->() const { return pointer; }
+	operator T *() const { return pointer; }
 	T *pointer;
+};
+class cS3DVertexBuffer                                           // as in 008038D0
+{
+public:
+	void AddRef(); void Release();
+	int format;                                                  // +0x00
+	uint16_t stride;                                             // +0x04
+	uint16_t count;                                              // +0x06
+	char *data;                                                  // +0x08, begin of a vector
 };
 struct sPrimitive
 {
@@ -85,6 +75,7 @@ struct sPrimitive
 class cS3DPrimitiveBuffer
 {
 public:
+	void AddRef(); void Release();
 	const std::vector<sPrimitive> &GetPrimitives() const { return primitives; }
 	int field_0x0;
 	std::vector<sPrimitive> primitives;                          // +0x04
@@ -101,7 +92,6 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual cS3DMesh *GetMesh(uint32_t index);                   // +0x10
 };
-
 class cS3DTriangleIterator
 {
 public:
@@ -123,7 +113,7 @@ private:
 	cIS3DMeshSet * GetMeshSet() const { return meshSet; }
 	cIS3DMeshSet *meshSet;                                       // +0x04
 	int field_0x08;
-	std::vector<cS3DVertexBuffer *> buffers;                     // +0x0c
+	std::vector<cRZAutoRefCount<cS3DVertexBuffer> > buffers;                     // +0x0c
 	char pad_0x18[0x24 - 0x18];
 	cRZVector<cRZVector<cS3DVector3> > normals;                  // +0x24
 };
@@ -139,7 +129,7 @@ void cS3DNormalBuilder::CreateVertexNormals()
 	for (uint32_t i = 0; i < normals.size(); ++i)
 	{
 		uint32_t count = buffers[i]->count;
-		normals[i].resize(count, cS3DVector3(cS3DVector3::kUndefined));
+		normals[i].resize(count);
 		weights.resize(count);
 		std::fill(weights.begin(), weights.end(), 0.0f);
 		cS3DVertexBuffer *buffer = buffers[i];
