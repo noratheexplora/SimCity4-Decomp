@@ -434,13 +434,13 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 		do
 			changed = SmoothCells(mWorkGrid->GetData(), mWorkGrid->GetTractCountX(), mWorkGrid->GetTractCountZ());
 		while (changed != 0 && slice.Step());
-		if (changed != 0)
-			finished = false;
-		else
+		if (changed == 0)
 		{
 			CombineMaps(mMaps[0], mWorkGrid, CombineCell_006F6F80, 0);
 			mState = kStartMap1;
 		}
+		else
+			finished = false;
 		break;
 	}
 
@@ -463,13 +463,13 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 		do
 			changed = SmoothCells(mWorkGrid->GetData(), mWorkGrid->GetTractCountX(), mWorkGrid->GetTractCountZ());
 		while (changed != 0 && slice.Step());
-		if (changed != 0)
-			finished = false;
-		else
+		if (changed == 0)
 		{
 			CombineMaps(mMaps[1], mWorkGrid, CombineCell_006F6F80, 0);
 			mState = kStartMap2;
 		}
+		else
+			finished = false;
 		break;
 	}
 
@@ -492,9 +492,7 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 		do
 			changed = SmoothCells(mWorkGrid->GetData(), mWorkGrid->GetTractCountX(), mWorkGrid->GetTractCountZ());
 		while (changed != 0 && slice.Step());
-		if (changed != 0)
-			finished = false;
-		else
+		if (changed == 0)
 		{
 			CombineMaps(mMaps[2], mWorkGrid, CombineCell_006F6F80, 0);
 			mWorkGrid->Shutdown();
@@ -502,6 +500,8 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 			mWorkGrid = 0;
 			mState = kPrepareCells;
 		}
+		else
+			finished = false;
 		break;
 	}
 
@@ -524,13 +524,13 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 				UpdateCell(&mCoverage, x, z);
 		}
 		while (mCellIterator.state != 2 && slice.Step());
-		if (mCellIterator.state != 2)
-			finished = false;
-		else
+		if (mCellIterator.state == 2)
 		{
 			finished = true;
 			mState = kCellsDone;
 		}
+		else
+			finished = false;
 		break;
 	}
 	case kCellsDone:
@@ -626,6 +626,8 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 		mState = kFinished;
 		break;
 	}
+	default:
+		break;
 	}
 	return finished;
 }
