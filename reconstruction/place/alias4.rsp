@@ -1,3 +1,5 @@
+"/alternatename:??0cRZCriticalSection_00813D70@@QAE@XZ=??0cRZCriticalSection@@QAE@XZ"
+"/alternatename:??0cRZDate475_00476280@@QAE@ABVcIGZDate_00476280@@@Z=??0cRZDate@@QAE@ABVcIGZDate@@@Z"
 "/alternatename:??0cRZDate475_00476520@@QAE@ABUcIGZDate_00476520@@@Z=??0cRZDate@@QAE@ABVcIGZDate@@@Z"
 "/alternatename:??0cRZDate_0078C340@@QAE@XZ=??0cRZDate@@QAE@XZ"
 "/alternatename:??0cRZDate_00A79235_00A79235@@QAE@II@Z=??0cRZDate@@QAE@II@Z"
@@ -973,6 +975,3 @@
 "/alternatename:??1DataRegistryPtr_0068DEC0@@QAE@XZ=?F_00424E70@G119_S_00411870_00424E70@@QAEXXZ"
 "/alternatename:??1Date_703C50_00703C50@@QAE@XZ=??1cGZDate@@UAE@XZ"
 "/alternatename:??1Desc_G3A0_005833A0@@QAE@XZ=?FUN_00583130@@YIXH@Z"
-"/alternatename:??1Dir_00497CF0_00497CF0@@QAE@XZ=??1cRZDirectory@@QAE@XZ"
-"/alternatename:??1DmBase@@QAE@XZ=?Dtor_005781E0@G334_005781E0@@QAEXXZ"
-"/alternatename:??1DmVar@@QAE@XZ=??1cRZVariant@@UAE@XZ"

@@ -1,15 +1,15 @@
 // flags: o1
-class cMpegBitReader_00A67541 {
+class cMpegBitReader_00A67541_00A67579 {
 public:
-    unsigned GetBit();
-    void Rewind(unsigned bytes);
+    unsigned GetBit_00A67579();
+    void Rewind_00A67579(unsigned bytes);
     void RewindBits(unsigned bits);
     int field_0x0;
     unsigned pos, bitsLeft, cache;
     unsigned char buf[0x1000];
 };
 #pragma code_seg(".text$00A67579")
-void cMpegBitReader_00A67541::RewindBits(unsigned bits)
+void cMpegBitReader_00A67541_00A67579::RewindBits(unsigned bits)
 {
     bitsLeft += bits;
     pos -= bitsLeft >> 3;

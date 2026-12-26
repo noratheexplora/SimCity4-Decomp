@@ -1,7 +1,7 @@
 // flags: o1
 extern float DAT_00afd4c8[2][32];
 #pragma code_seg(".text$00A69004")
-void __stdcall SetIntensityStereo(unsigned position, unsigned scale, unsigned index, float gains[][576])
+void __stdcall SetIntensityStereo_00A69004(unsigned position, unsigned scale, unsigned index, float gains[][576])
 {
     if (position == 0) {
         gains[0][index] = 1.0f;

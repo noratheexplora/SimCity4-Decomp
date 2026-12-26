@@ -797,6 +797,7 @@
 "/alternatename:?AllocateBlock_009EC1A0@WideString_009EC1A0@@QAEXI@Z=?F@G45K@@QAEXI@Z"
 "/alternatename:?AllocateBlock_009EC620@CharStringBase_009EC620@@QAEXI@Z=?F@S376a_00407E50@@QAEXI@Z"
 "/alternatename:?AllocateBlock_009EC6A0@D12StrR_009EC6A0@@QAEXI@Z=?F@G45K@@QAEXI@Z"
+"/alternatename:?AllocateHead@cRingListOwner_00A7E990_00A77070@@QAEPAUcRingNode_00A7E990_00A77070@@XZ=?F238_007C2E10@@YAPAUP238_007C2E10@@XZ"
 "/alternatename:?AllocateItem_0076FDB0@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:?AllocateItem_007EAEB0@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:?AllocateItem_007EC980@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
@@ -994,4 +995,3 @@
 "/alternatename:?Asg@GM55V_00588420@@QAEPAU1@PBU1@@Z=??4V_1307_462_00464430_00464430@@QAEAAU0@ABU0@@Z"
 "/alternatename:?Asg@S578@@QAEXHHPAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Asg@Sub_007D03A0@@QAEXIIPAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
-"/alternatename:?Asg_00408A70@Str_3670@@QAEAAU1@PAD0ABUFT_3670@@@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"

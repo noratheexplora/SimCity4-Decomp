@@ -1,3 +1,5 @@
+"/alternatename:?Compact@Pool_004F6620_004F6620@@QAEXI@Z=?ReturnBlock@cPoolRing@@QAEXPAUcPoolNode@@@Z"
+"/alternatename:?Compact@Pool_006489F0@@QAEXPAX@Z=?ReturnBlock@cPoolRing@@QAEXPAUcPoolNode@@@Z"
 "/alternatename:?Compact@Pool_006535A0@@QAEXPAX@Z=?ReturnBlock@cPoolRing@@QAEXPAUcPoolNode@@@Z"
 "/alternatename:?CompactDatabase@cGZDBSegmentPackedFile@@UAE_NXZ=?CompactDatabase@cGZDBSegmentPackedFile_00972233@@UAE_NXZ"
 "/alternatename:?Compare2@?$tSndValue@H$0MCGEHBC@@@UBEHABVcSndValue@@@Z=?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z"
@@ -933,4 +935,3 @@
 "/alternatename:?D433550@X160_43_00433D70@@QAEXXZ=??1?$deque@UG251E_00433550@@V?$allocator@UG251E_00433550@@@_STL@@@_STL@@QAE@XZ"
 "/alternatename:?D4495c0@P6689@@QAEXXZ=?F@G118_S_004495C0@@QAEXXZ"
 "/alternatename:?D456a20@T4D@@QAEXXZ=??1?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAE@XZ"
-"/alternatename:?D473ec0@H57AB@@QAEXXZ=?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@@_STL@@@_STL@@QAEXXZ"

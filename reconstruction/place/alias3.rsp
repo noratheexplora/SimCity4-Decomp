@@ -768,6 +768,7 @@
 "/alternatename:??0W331_0080CC50@@QAE@XZ=??0G1281D_F1C0@@QAE@XZ"
 "/alternatename:??0W_286_0062A1D0@@QAE@ABU0@@Z=??0V121_00459E80_00459E80@@QAE@ABU0@@Z"
 "/alternatename:??0W_46A_0046ACE0@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
+"/alternatename:??0WideString_009EE1B0@@QAE@ABU0@@Z=??0?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAE@ABV01@@Z"
 "/alternatename:??0Win_00799DD0@@QAE@XZ=??0cGZWin@@QAE@XZ"
 "/alternatename:??0Win_7B_007B0C00@@QAE@XZ=??0cGZWin@@QAE@XZ"
 "/alternatename:??0X0053FFD0_gm1554@@QAE@ABU0@@Z=@FUN_0050bcb0@12"
@@ -1203,5 +1204,3 @@
 "/alternatename:??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection78_00923367@@@Z=??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z"
 "/alternatename:??0cRZCriticalSectionHolder_00922974@@QAE@AAVcRZCriticalSection78_00922974@@@Z=??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z"
 "/alternatename:??0cRZCriticalSectionHolder_00922A66@@QAE@AAVcRZCriticalSection78_00922A66@@@Z=??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z"
-"/alternatename:??0cRZCriticalSection_00813D70@@QAE@XZ=??0cRZCriticalSection@@QAE@XZ"
-"/alternatename:??0cRZDate475_00476280@@QAE@ABVcIGZDate_00476280@@@Z=??0cRZDate@@QAE@ABVcIGZDate@@@Z"

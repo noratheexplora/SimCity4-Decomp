@@ -12,9 +12,9 @@ toolchain, and the progress data that the numbers below come from.
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 2,814.6 KB of 4,328.3 KB | **65.03%** | 17,900 of 19,561 |
-| Game code near or better | 3,651.3 KB | 84.36% | 18,968 |
-| Whole executable integrated | 4,288.3 KB of 6,449.9 KB | 66.49% | 32,635 of 35,646 |
+| **Game code integrated** | 2,814.6 KB of 4,328.3 KB | **65.03%** | 17,901 of 19,561 |
+| Game code near or better | 3,651.4 KB | 84.36% | 18,969 |
+| Whole executable integrated | 4,289.0 KB of 6,449.9 KB | 66.50% | 32,655 of 35,646 |
 
 "Integrated" counts functions merged into the source tree plus 33.2 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -24,9 +24,9 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 65.03% | 84.36% | 12.4 | 836.7 | 567.1 | 104.2 | 5.7 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 65.03% | 84.36% | 12.4 | 836.7 | 567.1 | 104.2 | 5.6 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 72.80% | 86.09% | 18.4 | 198.6 | 161.4 | 43.9 | 0.2 | 2.6 |
-| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 61.48% | 64.20% | 2.5 | 17.0 | 6.6 | 197.6 | 20.1 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 61.58% | 64.29% | 2.5 | 17.0 | 6.7 | 197.5 | 19.4 | 0.0 |
 
 ### Map of the binary
 
@@ -42,7 +42,7 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 ### Where the work is
 
-Game code that is not integrated yet, by status (1,526.1 KB in all):
+Game code that is not integrated yet, by status (1,526.0 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -50,7 +50,7 @@ Game code that is not integrated yet, by status (1,526.1 KB in all):
 | Near | a few bytes off; usually the cheapest wins | 1,068 | 266 | 836.7 | 54.83% |
 | Draft | compiles, larger differences | 489 | 181 | 567.1 | 37.16% |
 | Rough | first pass, structure only | 97 | 39 | 104.2 | 6.83% |
-| Not started | no attempt yet | 7 | 2 | 5.7 | 0.37% |
+| Not started | no attempt yet | 6 | 2 | 5.6 | 0.37% |
 
 ### By function size (game code)
 
@@ -58,7 +58,7 @@ Cells are functions / KB.
 
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft | Rough | Not started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| < 64 B | 7,457 | 188.1 | 99.48% | 7,397 / 186.8 | 30 / 0.3 | 9 / 0.3 | 3 / 0.1 | 13 / 0.4 | 5 / 0.2 |
+| < 64 B | 7,457 | 188.1 | 99.52% | 7,398 / 186.9 | 30 / 0.3 | 9 / 0.3 | 3 / 0.1 | 13 / 0.4 | 4 / 0.1 |
 | 64-255 B | 7,626 | 1,015.6 | 94.51% | 7,263 / 957.3 | 19 / 2.5 | 257 / 42.4 | 71 / 11.3 | 16 / 2.1 |  |
 | 256-1023 B | 3,721 | 1,666.0 | 74.55% | 2,904 / 1,234.4 | 18 / 7.6 | 536 / 278.6 | 234 / 130.0 | 29 / 15.3 |  |
 | 1-4 KB | 714 | 1,218.1 | 33.87% | 265 / 410.6 | 1 / 1.9 | 250 / 427.7 | 159 / 294.9 | 38 / 81.6 | 1 / 1.3 |
@@ -96,7 +96,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4MySim` | 64 | 27.3 | 60.01% | 10.9 | 6.1 | 4.9 | 0.0 |
 | `cSTEOverlayManager` | 46 | 15.1 | 27.76% | 10.9 | 1.0 | 9.8 | 0.1 |
 
-<sub>Last updated 2026-12-23 (newest date in the progress data).</sub>
+<sub>Last updated 2026-12-26 (newest date in the progress data).</sub>
 
 ## Building
 
