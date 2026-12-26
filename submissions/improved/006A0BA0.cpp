@@ -26,7 +26,11 @@ protected:
     unsigned long refCount;
 };
 void* GZNew(unsigned n);
-struct cGZPersistResourceKey { unsigned long type, group, instance; };
+struct cGZPersistResourceKey
+{
+    cGZPersistResourceKey() : type(0), group(0), instance(0) {}
+    unsigned long type, group, instance;
+};
 struct cISCPropertyHolder;
 struct cISCResExemplar {
     virtual void a0(); virtual void a1(); virtual void Release(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6();
@@ -37,39 +41,22 @@ struct cIGZPersistResourceManager {
     virtual bool GetResource(const cGZPersistResourceKey& k, unsigned long iid, void** out, int a, int b);
 };
 extern cIGZPersistResourceManager* gResMgr;
-struct LongVec { long* b; long* e; long* c; LongVec() : b(0), e(0), c(0) {} };
 bool GetPropertyValue(cISCPropertyHolder* p, unsigned long id, cIGZString& s);        // 5fd570
-bool GetPropertyValue(cISCPropertyHolder* p, unsigned long id, LongVec& v);           // 5fd5b0
+bool GetPropertyValue(cISCPropertyHolder* p, unsigned long id, cGZPersistResourceKey& v);           // 5fd5b0
 bool GetPropertyValue(cISCPropertyHolder* p, unsigned long id, std::vector<unsigned char>& v);  // 5ffb40
 bool GetPropertyValue(cISCPropertyHolder* p, unsigned long id, unsigned char& v);      // 5fd3c0
 bool GetPropertyValue(cISCPropertyHolder* p, unsigned long id, float& v);              // 5fd4f0
 bool SC4LoadExemplarString(cIGZString& s, unsigned long group, unsigned long instance, unsigned long id, int f);
-struct CrimeTypeBase {};
-struct CrimeType : CrimeTypeBase {
+struct CrimeType {
     unsigned long id;
     cRZString name;
     unsigned long mask18, mask1c, mask20, mask24;
-    LongVec m28;
+    cGZPersistResourceKey m28;
     unsigned char m34, m35;
     float m38;
-    __forceinline CrimeType() {}
     void* operator new(unsigned n) { return GZNew(n); }
 };
-struct CTVec {
-    CrimeTypeBase** b; CrimeTypeBase** e; CrimeTypeBase** c;
-    void grow(CrimeTypeBase** pos, CrimeTypeBase* const& x, char* a, unsigned n, bool f);
-    unsigned size() const { return e - b; }
-    __forceinline void push_back(CrimeTypeBase* const& x) {
-        if (e != c) {
-            if (e) *e = x;
-            ++e;
-        } else {
-            char a;
-            grow(e, x, &a, 1, true);
-        }
-    }
-};
-extern CTVec gCrimeTypes;
+extern std::vector<CrimeType*> gCrimeTypes;
 #pragma code_seg(".text$0069FCF0")
 static __declspec(noinline) void ParseFilterData(const std::vector<unsigned char>& v, unsigned long& out)
 {
@@ -106,9 +93,9 @@ void cSC4CrimeSimulator::LoadCrimeTypeFromExemplar(const cGZPersistResourceKey& 
         CrimeType* ct = 0;
         for (unsigned i = 0; i < gCrimeTypes.size(); i++)
         {
-            if (((CrimeType*)gCrimeTypes.b[i])->id == inst)
+            if (gCrimeTypes[i]->id == inst)
             {
-                ct = (CrimeType*)gCrimeTypes.b[i];
+                ct = gCrimeTypes[i];
                 break;
             }
         }
@@ -145,6 +132,5 @@ void cSC4CrimeSimulator::LoadCrimeTypeFromExemplar(const cGZPersistResourceKey& 
     }
 }
 #pragma code_seg()
-// cleaner: clean rewrite without volatile (best draft relies on volatile); helper ParseFilterData 0069FCF0 matches
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 006A0BA0
