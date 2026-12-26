@@ -1,0 +1,1 @@
+00748950	noratheexplora	No gain. getval, getpair, dperm, refscan, ctorgreedy and igreedy on the clean 0.179 draft find nothing: this and the brush node stay swapped between ebx and ebp. The scans were each limited to 100-120 s. Written from the binary only.
