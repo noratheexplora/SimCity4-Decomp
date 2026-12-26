@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <vector>
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
@@ -8,31 +9,24 @@ extern "C" double __cdecl fabs(double);
 extern float DAT_00b0d684;   // 1.0f
 extern float DAT_00b0d620;   // 0.3f, smallest y of a face normal that is not a cliff
 
-// by value: the components are loaded z, y, x and stay on the x87 stack until after the root (0x00743C9F)
-inline float VectorLength(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
 
 struct cS3DVector3
 {
 	float x, y, z;
 	cS3DVector3() {}
 	cS3DVector3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	// read through the index operator: the original loads the components back from memory after storing them
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3 &operator=(const cS3DVector3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
 	cS3DVector3 &operator+=(const cS3DVector3 &v) { x += v.x; y += v.y; z += v.z; return *this; }
 	cS3DVector3 Cross(const cS3DVector3 &v) const
 	{
 		return cS3DVector3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
 	}
-	float Length() const { return VectorLength((*this)[0], (*this)[1], (*this)[2]); }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 	void Normalize()
 	{
-		float scale = DAT_00b0d684 / Length();
-		(*this)[0] = scale * (*this)[0];
-		(*this)[1] = scale * (*this)[1];
-		(*this)[2] = scale * (*this)[2];
+		*this *= DAT_00b0d684 / Length();
 	}
+	cS3DVector3 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
 };
 
 struct cRZRect { int left, top, right, bottom; };
@@ -240,7 +234,7 @@ void cSTETerrain::CalculateNormalsAndAssignCliffTextures(const cRZRect &region)
 		if (z >= region.top)
 		{
 			uint32_t vertex = mVertexCountX * z + region.left;
-			for (int x = region.left; x <= region.right; ++x)
+			for (int x = region.left; x <= region.right; ++x, ++vertex)
 			{
 				cS3DVector3 sum(0.0f, 0.0f, 0.0f);
 				if (x > 0)
@@ -267,16 +261,15 @@ void cSTETerrain::CalculateNormalsAndAssignCliffTextures(const cRZRect &region)
 					sum = cS3DVector3(1.0f, 1.0f, 1.0f);
 				sum.Normalize();
 				mVertices[vertex].normal = sum;
-				++vertex;
+
 			}
 		}
 
-		cS3DVector3 *swap = current;
-		current = previous;
-		previous = swap;
+		std::swap(current, previous);
 	}
 }
 #pragma code_seg()
+// needs-merge-with: src/game/cSTETerrain/SUB12100147_00740900_MU.cpp src/game/std/GM1522_007409B0_MU.cpp
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00743B60
 // needs-merge-with: src/game/cSTETerrain/SUB12100147_00740900_MU.cpp src/game/std/GM1522_007409B0_MU.cpp
