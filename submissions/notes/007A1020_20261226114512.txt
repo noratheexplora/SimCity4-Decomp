@@ -1,0 +1,1 @@
+007A1020	noratheexplora	b130: 28 more forms: the whole loop, one row or only the two push_backs as an inline helper (pointer or reference parameters), grid member functions, iterator row, while loop, reference constants: 4 rows stays best. Written from the binary only.
