@@ -28,10 +28,10 @@ void __cdecl DecodeDXT3to1555(uint16_t *dstPixels, int dpitch, const uint16_t *s
 			{
 				uint32_t a = pal[0];
 				b = pal[1];
-				uint32_t g0 = a & 0x83e0;
 				uint32_t g1 = b & 0x83e0;
-				uint32_t rb0 = a & 0x7c1f;
+				uint32_t g0 = a & 0x83e0;
 				uint32_t rb1 = b & 0x7c1f;
+				uint32_t rb0 = a & 0x7c1f;
 				uint32_t g = (g0 * 21 + g1 * 11 + 0x80200) >> 5;
 				uint32_t rb = (rb0 * 21 + rb1 * 11 + 0x4010) >> 5;
 				pal[2] = (uint16_t)(((rb ^ g) & 0x7c1f) ^ g);

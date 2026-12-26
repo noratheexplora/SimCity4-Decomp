@@ -179,6 +179,7 @@ private:
 	char pad_0x04[0x18];
 	cI3DView *mView;                // +0x1c
 	char pad_0x20[0xc];
+	int GetDispatchType() const { return mDispatchType; }
 	int mDispatchType;              // +0x2c
 	char pad_0x30[4];
 	int mDragOffsetX, mDragOffsetY; // +0x34
@@ -247,9 +248,9 @@ bool cSC4ViewInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifiers
 						selected->GetPlacement()->SetPosition(&position);
 						PlaceSelected();
 					}
-					else if (DAT_00b43d04 && DAT_00b43d04->CanDispatch(mDispatchType, position.x, position.z))
+					else if (DAT_00b43d04 && DAT_00b43d04->CanDispatch(GetDispatchType(), position.x, position.z))
 					{
-						result = Dispatch(mDispatchType, &position, true);
+						result = Dispatch(GetDispatchType(), &position, true);
 						if (result)
 						{
 							vfn_0x70(0);
