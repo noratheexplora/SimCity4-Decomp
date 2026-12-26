@@ -1,0 +1,1 @@
+005BBC10	noratheexplora	b129 dg: cosine declared before sine gives 5 rows (11 before); 279 forms of the extents (size getters, sum orders, constructor, helper returning a vector) do not get lower. Written from the binary only.

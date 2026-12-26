@@ -1,0 +1,1 @@
+005D71F0	noratheexplora	b129 dg: about 3,100 forms (vector class members, scalar LengthSquared and Length helpers, Dot on references, values or six floats, all sum orders): none below 20 rows, except the squares written as x*x + (y*y + z*z) in the draft form, 14 rows. Written from the binary only.
