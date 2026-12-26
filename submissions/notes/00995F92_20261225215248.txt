@@ -1,0 +1,1 @@
+00995F92	noratheexplora	Scan of 384 plain forms (early return or nested, result initialised or not / bool / own per arm, context initialised or not, test spellings, ?: for the action, release in each arm, order of the two declarations), then climb and getval: best stays 2 lines, the zero register set after instead of before the ImmGetContext call. Written from the binary only.
