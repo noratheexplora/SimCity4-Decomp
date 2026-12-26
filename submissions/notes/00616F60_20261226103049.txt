@@ -1,0 +1,1 @@
+00616F60	noratheexplora	b130 ix: triage. Dummy bodies for the callees change nothing (same as the twin 00617980); only the ebx/ebp swap is left. Written from the binary only.

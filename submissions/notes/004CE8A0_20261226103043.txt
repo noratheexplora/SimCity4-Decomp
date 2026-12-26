@@ -1,0 +1,1 @@
+004CE8A0	noratheexplora	b130 ix: triage. The remaining code difference is one load of the power simulator (after the altitude call in the original); giving its two eligible direct callees visible dummy bodies does not change the listing. Written from the binary only.

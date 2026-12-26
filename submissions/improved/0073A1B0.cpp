@@ -262,11 +262,10 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 
 	if (decal.rotation != 0.0f)
 	{
+		tVec2 center(decal.position);
 		float angle = decal.rotation * 6.2831855f;
 		float cosine = (float)cos(angle);
 		float sine = (float)sin(angle);
-		float x = decal.position.x;
-		float y = decal.position.y;
 		cS3DMatrix4 rotation;
 		rotation.SetIdentity();
 		rotation.rows[0].x = cosine;
@@ -274,13 +273,13 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 		rotation.rows[2].x = -sine;
 		rotation.rows[2].z = cosine;
 		// keeps the centre of the decal in place
-		rotation.rows[3].x = y * sine + x * (1.0 - cosine);
-		rotation.rows[3].z = y * (1.0 - cosine) - x * sine;
+		rotation.rows[3].x = center.y * sine + center.x * (1.0 - cosine);
+		rotation.rows[3].z = center.y * (1.0 - cosine) - center.x * sine;
 		transform = rotation * transform;
 		if (!decal.HasScale())
 		{
-			float absCosine = fabs(cosine);
-			float absSine = fabs(sine);
+			double absCosine = fabs(cosine);
+			double absSine = fabs(sine);
 			half.x *= absSine * aspect + absCosine;
 			half.y *= absSine * inverseAspect + absCosine;
 		}
@@ -316,5 +315,7 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 	}
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 0073A1B0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0073A1B0

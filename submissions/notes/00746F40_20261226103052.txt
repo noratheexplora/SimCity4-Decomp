@@ -1,0 +1,1 @@
+00746F40	noratheexplora	b130 ix: triage. No direct calls, so no callee body can matter; base and index order in 15 rows left, as in the open twin 00745DE0, where it turns with unrelated changes. Written from the binary only.

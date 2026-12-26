@@ -47,10 +47,16 @@ struct cSliceRate
 	int adjust;
 };
 
+__int64 ReadTimeStamp();                                // rdtsc, expanded in the binary
+extern float DAT_00b0a83c;                              // processor ticks per millisecond
 class cTickTimer
 {
 public:
-	bool Expired();
+	// 0x68BF80. codegen-only: noinline, the binary calls it at 0x6B6997; plain, cl expands this body (as in the matched 0070F460).
+	// Not byte-verified: the original reads the time stamp counter in line.
+	__declspec(noinline) bool Expired() { return deadline - ReadTimeStamp() < 0; }
+	// 0x68BF50, not byte-verified for the same reason
+	void Start(int milliseconds) { __int64 now = ReadTimeStamp(); deadline = now + (__int64)(milliseconds * DAT_00b0a83c); }
 private:
 	__int64 deadline;
 };
@@ -58,8 +64,41 @@ private:
 class cTimeSlice
 {
 public:
-	cTimeSlice(int milliseconds, cSliceRate *rate);
-	~cTimeSlice();
+	// 0x68CC20 and 0x68B960 (not byte-verified here). codegen-only: the two bodies and that of Expired are visible, so cl knows that the
+	// slice does not escape; in case 18 the binary then keeps the callback in ebp and the capacity rows in ebx. Declared only, they swap.
+	cTimeSlice(int milliseconds, cSliceRate *sliceRate)
+	{
+		timer.Start(milliseconds);
+		count = 0;
+		rate = sliceRate;
+		step = sliceRate->step;
+		expired = false;
+	}
+	~cTimeSlice()
+	{
+		int checks = count >> 10;
+		if (checks != 0)
+		{
+			if (checks > 20)
+			{
+				if (++rate->adjust >= 16)
+				{
+					rate->adjust = 0;
+					if (rate->step > 1)
+						rate->step >>= 1;
+				}
+			}
+			else if (checks < 5)
+			{
+				if (--rate->adjust <= -4)
+				{
+					rate->adjust = 0;
+					if (rate->step < 0x400)
+						rate->step *= 2;
+				}
+			}
+		}
+	}
 	bool IsExpired()
 	{
 		count += step;
