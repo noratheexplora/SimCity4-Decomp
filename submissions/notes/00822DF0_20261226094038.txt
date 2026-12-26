@@ -1,0 +1,1 @@
+00822DF0	noratheexplora	b130 it: triage only, nothing new. All that is left is the expanded one-character temporary (alloc(2), '/', 0, free without null test) of *path = "/", a library form (see 00822A10). Written from the binary only.

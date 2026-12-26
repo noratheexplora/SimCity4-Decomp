@@ -44,8 +44,6 @@ extern bool DAT_00b07efd;
 extern int DAT_00b07f00;
 void RegisterDBSegmentCallback(cRZString* tag, cRZString* value);
 inline bool StrEq(const cRZString* a, const cRZString& b) { return *static_cast<const std::string*>(a) == b; }
-inline bool StrEqC(const cRZString* a, const char* b) { return *static_cast<const std::string*>(a) == b; }
-inline const std::string* AsStd(const cRZString* a) { return a; }
 inline bool Skip8(unsigned char m) { return (m & 8) && DAT_00b07efd; }
 #pragma code_seg(".text$00458100")
 void RegisterDBSegmentCallback(cRZString* tag, cRZString* value)
@@ -63,11 +61,10 @@ void RegisterDBSegmentCallback(cRZString* tag, cRZString* value)
         groups.push_back(*value);
         for (i = 0; i < 4; i++) {
             if (*static_cast<std::string*>(value) == DAT_00b07f08[i]) {
+                DAT_00b21448 |= 1 << i;
                 break;
             }
         }
-        if (i < 4)
-            DAT_00b21448 |= 1 << i;
         return;
     }
     if (StrEq(tag, endGroup)) {
