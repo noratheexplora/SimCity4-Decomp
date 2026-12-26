@@ -175,6 +175,9 @@ bool cGZDBSegmentPackedFile_005D3DE0::SaveObjects()
 						// size and checksum are filled in after the object is written
 						stream->SetUint32(0);
 						stream->SetUint32(0);
+						// objectId: the binary loads the ID before the stream pointer (0x005D3F8B). object->first or (*object).first as the
+						// argument, a reference to it and a reference to the pair all load it after the stream; only a copy of its own matches.
+						// The matched reader of this class, LoadIndex (0x005D38D0), reads such values into locals too, but its calls require that.
 						uint32_t objectId = object->first;
 						stream->SetUint32(objectId);
 						bool failed = false;
