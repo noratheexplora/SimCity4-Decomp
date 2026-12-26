@@ -1,0 +1,1 @@
+006D6780	noratheexplora	Seven more forms of the iterator's Next() (result set to 0 first, bool with an out reference, one Set(index) for constructor and block change, n = 0 at the declaration) and the endless loop with break: the same 6 rows or worse. Written from the binary only.
