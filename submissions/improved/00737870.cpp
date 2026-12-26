@@ -3,39 +3,52 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
+// Vector, matrix and overlay record as in the sibling 0x00737D40
+extern float DAT_00b4b3c8;                           // start value of the vectors
+
 struct cS3DVector4
 {
 	float x, y, z, w;
-	cS3DVector4() {}
-	cS3DVector4 &operator=(const cS3DVector4 &o)
-	{
-		x = o.x;
-		y = o.y;
-		z = o.z;
-		w = o.w;
-		return *this;
-	}
+	cS3DVector4() : x(DAT_00b4b3c8), y(DAT_00b4b3c8), z(DAT_00b4b3c8), w(DAT_00b4b3c8) {}
 	cS3DVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
+	cS3DVector4(const cS3DVector4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+	float operator[](int i) const { return (&x)[i]; }
+	float &operator[](int i) { return (&x)[i]; }
 };
 struct cS3DMatrix4
 {
-	cS3DVector4 row[4];
+	cS3DVector4 rows[4];
 	cS3DMatrix4() {}
-	// codegen-only: __forceinline (the plain form is called, not expanded).
-	__forceinline cS3DMatrix4(const cS3DVector4 &a, const cS3DVector4 &b, const cS3DVector4 &c, const cS3DVector4 &d) { row[0] = a; row[1] = b; row[2] = c; row[3] = d; }
+	// codegen-only: __forceinline (the plain form is called, not expanded)
+	__forceinline cS3DMatrix4(const cS3DVector4 &row0, const cS3DVector4 &row1, const cS3DVector4 &row2, const cS3DVector4 &row3)
+	{
+		rows[0] = row0;
+		rows[1] = row1;
+		rows[2] = row2;
+		rows[3] = row3;
+	}
+	cS3DMatrix4 &operator=(const cS3DMatrix4 &o)
+	{
+		rows[0] = o.rows[0];
+		rows[1] = o.rows[1];
+		rows[2] = o.rows[2];
+		rows[3] = o.rows[3];
+		return *this;
+	}
 };
-// codegen-only: __forceinline (the plain form is called, not expanded).
-__forceinline cS3DVector4 operator*(const cS3DVector4 &v, const cS3DMatrix4 &m)
+// codegen-only: __forceinline (the plain form is called, not expanded)
+__forceinline cS3DVector4 operator*(const cS3DVector4 &row, const cS3DMatrix4 &m)
 {
-	return cS3DVector4(v.x * m.row[0].x + (v.y * m.row[1].x + v.z * m.row[2].x) + v.w * m.row[3].x,
-		v.x * m.row[0].y + (v.y * m.row[1].y + v.z * m.row[2].y) + v.w * m.row[3].y,
-		v.x * m.row[0].z + (v.y * m.row[1].z + v.z * m.row[2].z) + v.w * m.row[3].z,
-		v.x * m.row[0].w + v.y * m.row[1].w + v.z * m.row[2].w + v.w * m.row[3].w);
+	return cS3DVector4(row.x * m.rows[0][0] + row.y * m.rows[1][0] + row.z * m.rows[2][0] + row.w * m.rows[3][0],
+	                   row.x * m.rows[0][1] + row.y * m.rows[1][1] + row.z * m.rows[2][1] + row.w * m.rows[3][1],
+	                   row.x * m.rows[0][2] + row.y * m.rows[1][2] + row.z * m.rows[2][2] + row.w * m.rows[3][2],
+	                   row.x * m.rows[0][3] + row.y * m.rows[1][3] + row.z * m.rows[2][3] + row.w * m.rows[3][3]);
 }
-// codegen-only: __forceinline (the plain form is called, not expanded).
+// codegen-only: __forceinline (the plain form is called, not expanded)
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {
-	return cS3DMatrix4(a.row[0] * b, a.row[1] * b, a.row[2] * b, a.row[3] * b);
+	return cS3DMatrix4(a.rows[0] * b, a.rows[1] * b, a.rows[2] * b, a.rows[3] * b);
 }
 
 class cISGLDriver
@@ -124,7 +137,6 @@ public:
 	virtual cISC4LightingManager *GetLightingManager() = 0;
 };
 extern cISC43DRender *g3DRender;             // 0x00B43DD0
-extern float gDefaultShadow;                 // 0x00B4B3C8
 
 struct tRenderState { int pad_0x00[2]; };
 class SC4DrawContext
@@ -145,38 +157,41 @@ public:
 	cISGLDriver *driver;                                   // +0x30
 };
 
-struct tOverlay
+struct cRZRect { int left, top, right, bottom; };
+struct tOverlay                                      // 0xB4 bytes
 {
-	int link;
-	uint32_t flags;                                        // +0x04
-	char pad_0x08[4];
-	float rect[20];                                        // +0x0c
-	cS3DMatrix4 texTransform;                              // +0x5c
-	char pad_0x9c[0xb4 - 0x9c];
+	int next;
+	uint32_t flags;                                  // +0x04
+	uint8_t drawMode;                                // +0x08
+	short field_0x0a;
+	cRZRect cells;                                   // +0x0c
+	cS3DMatrix4 textureTransform;                     // +0x1c
+	cS3DMatrix4 inverseTransform;                     // +0x5c
+	float alpha;                                     // +0x9c
+	float color[3];                                  // +0xa0
+	void *texture;                                   // +0xac, counted reference
+	void *resource;                                  // +0xb0, counted reference
 };
 
-// Overlays in one array; the free ones are linked, a used one has the link -1 (see FUN_007388C0 of this class).
-template <class T> struct tPool
+// A pool of slots; both list ends are -1 when it is empty.
+template <class T> struct tSlotPool
 {
-	bool IsUsed(uint32_t index) const { return items[index].link == -1; }
-	T &operator[](uint32_t index) { return items[index]; }
-
-	std::vector<T> items;
-	uint32_t firstFree;                                    // +0x0c
-	uint32_t lastFree;                                     // +0x10
+	std::vector<T> slots;
+	int firstFree;
+	int lastFree;
 };
 
 class cSTEOverlayManager
 {
 public:
-	void DrawRect(SC4DrawContext *context, const float *rect);   // 0x00735720
+	void DrawRect(SC4DrawContext *context, const cRZRect &cells);   // 0x00735720
 	void DrawShadowsRough(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<uint32_t> &indices);
 
 	char pad_0x00[0x24];
 	tRenderState *renderStates;                            // +0x24
 	char pad_0x28[0x38 - 0x28];
 	char shadowCombiner[0x60];                             // +0x38
-	tPool<tOverlay> overlays;                              // +0x98
+	tSlotPool<tOverlay> overlays;                              // +0x98
 	char pad_0xac[0xd4 - 0xac];
 	int **shadowTextures;                                  // +0xd4
 	int pad_0xd8;
@@ -191,7 +206,7 @@ void cSTEOverlayManager::DrawShadowsRough(const cS3DMatrix4 &viewTransform, SC4D
 	context->SetRenderState(renderStates[4]);
 	bool wasEnabled = context->driver->IsEnabled(7);
 	context->driver->Enable(7);
-	cS3DVector4 color(gDefaultShadow, gDefaultShadow, gDefaultShadow, gDefaultShadow);
+	cS3DVector4 color;
 	float alpha;
 	g3DRender->GetLightingManager()->GetShadowSettings(color.w, alpha, color);
 	context->SetTexColor(color);
@@ -213,13 +228,13 @@ void cSTEOverlayManager::DrawShadowsRough(const cS3DMatrix4 &viewTransform, SC4D
 	for (uint32_t i = 0; i < indices.size(); ++i)
 	{
 		uint32_t index = indices[i];
-		if (overlays.IsUsed(index))
+		if (overlays.slots[index].next == -1)
 		{
-			const tOverlay &overlay = overlays[index];
+			const tOverlay &overlay = overlays.slots[index];
 			if ((overlay.flags & 9) == 9)
 			{
-				context->SetTexTransform4(viewTransform * overlay.texTransform, 0);
-				DrawRect(context, overlay.rect);
+				context->SetTexTransform4(viewTransform * overlay.inverseTransform, 0);
+				DrawRect(context, overlay.cells);
 				++drawnCount;
 			}
 		}
