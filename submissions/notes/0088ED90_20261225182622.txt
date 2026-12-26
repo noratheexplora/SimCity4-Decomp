@@ -1,0 +1,1 @@
+0088ED90	noratheexplora	b129 dg: 720 combinations of channel forms, masks, assignment orders and sums (also for the twin 0088EE80): best is the present 3 rows. Order residue. Written from the binary only.

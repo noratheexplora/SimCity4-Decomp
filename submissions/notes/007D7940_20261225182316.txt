@@ -1,0 +1,1 @@
+007D7940	noratheexplora	b129 dg: 190 combinations of vector class forms and statements, and 64 forms of a clean rewrite with the true bodies of 007D6A00 and 007D6950 visible: the load of position.z before the subtraction and the store of y after the push do not come. Best stays 4 rows. Written from the binary only.
