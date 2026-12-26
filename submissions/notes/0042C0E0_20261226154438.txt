@@ -1,0 +1,1 @@
+0042C0E0	noratheexplora	b130 jr: true names (city slot 71 GetMySimAgentSimulator, cISC4MySimBalloonAdvice) change no code; map keys as uint32_t with int or uint32_t values 0.007, make_pair 0.007, value_type in the insert 0.002 (same two spills), pair copied from the iterator 0.065, reference to the state 0.020. Written from the binary only.

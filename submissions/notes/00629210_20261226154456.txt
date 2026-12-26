@@ -1,0 +1,1 @@
+00629210	noratheexplora	b130 js: 17 further forms of the deltaX arm (components, post-increment, Set, inline append helper by value/reference/components, helper returning the sign point, zeroing default constructor, 64-bit cost member at +0x220 as in 0062CD50): the zero of directions[0].z stays in edx, 0.005. Written from the binary only.

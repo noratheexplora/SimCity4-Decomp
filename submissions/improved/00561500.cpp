@@ -2,6 +2,7 @@
 #include <new>
 #include <stddef.h>
 #include <string>
+#include <vector>
 #include "gzcom.h"
 
 // codegen-only: novtable, the binary has no base vtable store where the cRZString is built in line; the plain cRZString.h was tested and stores it
@@ -140,7 +141,8 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
-class cISC4DispatchOccupant
+class cISCPropertyHolder;
+class cISC4Occupant
 {
 public:
 	virtual void vfn_0x00();
@@ -149,9 +151,9 @@ public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual uint32_t GetBudgetItem(uint32_t id);
+	virtual cISCPropertyHolder *AsPropertyHolder();
 };
-typedef std::list<cISC4DispatchOccupant *, ListAlloc<cISC4DispatchOccupant *> > OccupantList;
+typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
 
 class cISC4DepartmentBudget
 {
@@ -182,9 +184,9 @@ public:
 	virtual void vfn_0x5c();
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
-	virtual float *GetFunding(uint32_t item);
+	virtual const float &GetLocalFundingPercent(cISCPropertyHolder *holder, uint32_t lineItem) const;
 	virtual void vfn_0x6c();
-	virtual bool HasItem(uint32_t item);
+	virtual bool IsLocallyFundedObjectInDepartment(cISCPropertyHolder *holder, uint32_t lineItem) const;
 };
 class cISC4BudgetSimulator
 {
@@ -219,7 +221,7 @@ public:
 	virtual void vfn_0x6c();
 	virtual cISC4DepartmentBudget *GetDepartmentBudget(uint32_t id);
 };
-class cISC4DispatchManager
+class cISC4ResidentialSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -269,9 +271,9 @@ public:
 	virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
-	virtual void GetStations(OccupantList *stations, int flag);
+	virtual void GetSchoolBuildings(OccupantList &schools, std::vector<uint32_t> *buildingTypes);
 	virtual void vfn_0xc0();
-	virtual void GetVehicleStops(OccupantList *stops, int flag);
+	virtual void GetHospitalBuildings(OccupantList &hospitals, std::vector<uint32_t> *buildingTypes);
 };
 class cISC4City
 {
@@ -344,10 +346,10 @@ public:
 	virtual void vfn_0x104();
 	virtual void vfn_0x108();
 	virtual void vfn_0x10c();
-	virtual cISC4DispatchManager *GetDispatchManager();
+	virtual cISC4ResidentialSimulator *GetResidentialSimulator();
 };
-class cEffectDescription;
-class cIVehicleEffect
+struct tControllerTemplate;
+class cISC4AutomataController
 {
 public:
 	virtual void vfn_0x00();
@@ -368,9 +370,9 @@ public:
 	virtual void vfn_0x3c();
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();
-	virtual void SetActive(bool active);
+	virtual void Activate(bool active);
 };
-class cIVehicleEffectManager
+class cISC4AutomataScriptSystem
 {
 public:
 	virtual void vfn_0x00();
@@ -390,9 +392,31 @@ public:
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual cEffectDescription *FindDescription(const cRZString &name);
-	virtual cIVehicleEffect *GetEffect(cISC4DispatchOccupant *owner, cEffectDescription *description);
-	virtual cIVehicleEffect *GetEffect2(cISC4DispatchOccupant *owner, const cRZString &name);
+	virtual tControllerTemplate *GetControllerTemplate(const cRZString &name);
+};
+class cISC4AutomataControllerManager
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual cISC4AutomataController *GetController(cISC4Occupant *owner, const tControllerTemplate *controllerTemplate);
+	virtual cISC4AutomataController *GetControllerByName(cISC4Occupant *owner, const cRZString &name);
 };
 
 extern cISC4City *DAT_00b43cec;
@@ -406,57 +430,58 @@ public:
 	bool HandleFundsChanged();
 private:
 	char pad_0x00[0xa80];
-	cIVehicleEffectManager *mDescriptions;
-	cIVehicleEffectManager *mEffects;
+	cISC4AutomataScriptSystem *mScriptSystem;
+	cISC4AutomataControllerManager *mControllerManager;
 };
 
 #pragma code_seg(".text$00561500")
 bool cSC4VehicleManager::HandleFundsChanged()
 {
-	cISC4DispatchManager *dispatch = DAT_00b43cec->GetDispatchManager();
-	bool funded;	// one slot for both loops in the binary
+	cISC4ResidentialSimulator *residential = DAT_00b43cec->GetResidentialSimulator();
+	bool funded;	// one slot for both loops
 	cISC4BudgetSimulator *budget = DAT_00b43cec->GetBudgetSimulator();
-	if (dispatch && budget)
-	{
-		cEffectDescription *description;
-		cRZString name(DAT_00b0a0d0);
-		description = mDescriptions->FindDescription(name);
-		if (description)
+	if (residential == 0 || budget == 0)
+		return true;
+		tControllerTemplate *controllerTemplate;
 		{
-			OccupantList stops;
-			dispatch->GetVehicleStops(&stops, 0);
+			cRZString templateName(DAT_00b0a0d0);
+			controllerTemplate = mScriptSystem->GetControllerTemplate(templateName);
+		}
+		if (controllerTemplate)
+		{
+			OccupantList hospitals;
+			residential->GetHospitalBuildings(hospitals, 0);
 			cISC4DepartmentBudget *department = budget->GetDepartmentBudget(0xaa538cb3);
-			for (OccupantList::iterator it = stops.begin(); it != stops.end(); ++it)
+			for (OccupantList::const_iterator it = hospitals.begin(); it != hospitals.end(); ++it)
 			{
-				cISC4DispatchOccupant *stop = *it;
-				funded = department->HasItem(stop->GetBudgetItem(0xea56549e));
+				cISC4Occupant *hospital = *it;
+				funded = department->IsLocallyFundedObjectInDepartment(hospital->AsPropertyHolder(), 0xea56549e);
 				if (funded)
-					funded = *department->GetFunding(stop->GetBudgetItem(0xea56549e)) > DAT_00b22974;
-				cIVehicleEffect *effect = mEffects->GetEffect(stop, description);
-				if (effect)
-					effect->SetActive(funded);
-				stop->Release();
+					funded = department->GetLocalFundingPercent(hospital->AsPropertyHolder(), 0xea56549e) > DAT_00b22974;
+				cISC4AutomataController *controller = mControllerManager->GetController(hospital, controllerTemplate);
+				if (controller)
+					controller->Activate(funded);
+				hospital->Release();
 			}
 		}
-		OccupantList stations;
-		dispatch->GetStations(&stations, 0);
+		OccupantList schools;
+		residential->GetSchoolBuildings(schools, 0);
 		cISC4DepartmentBudget *department = budget->GetDepartmentBudget(0x4a538cc6);
-		for (OccupantList::iterator it = stations.begin(); it != stations.end(); ++it)
+		for (OccupantList::const_iterator it = schools.begin(); it != schools.end(); ++it)
 		{
-			cISC4DispatchOccupant *station = *it;
-			funded = department->HasItem(station->GetBudgetItem(0x4a5654ba));
+			cISC4Occupant *school = *it;
+			funded = department->IsLocallyFundedObjectInDepartment(school->AsPropertyHolder(), 0x4a5654ba);
 			if (funded)
-				funded = *department->GetFunding(station->GetBudgetItem(0x4a5654ba)) > DAT_00b22974;
+				funded = department->GetLocalFundingPercent(school->AsPropertyHolder(), 0x4a5654ba) > DAT_00b22974;
 			const char *name;
 			for (int i = 0; (name = DAT_00b0a0bc[i]) != 0; ++i)
 			{
-				cIVehicleEffect *effect = mEffects->GetEffect2(station, cRZString(name));
-				if (effect)
-					effect->SetActive(funded);
+				cISC4AutomataController *controller = mControllerManager->GetControllerByName(school, cRZString(name));
+				if (controller)
+					controller->Activate(funded);
 			}
-			station->Release();
+			school->Release();
 		}
-	}
 	return true;
 }
 #pragma code_seg()
