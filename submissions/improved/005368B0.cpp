@@ -262,7 +262,11 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 		}
 		if (cosine > 0.0f || speed < 5.0f)
 		{
-			collective = Clamp((distance / time - forwardSpeed) * 0.2f - rotor->collective, forwardSpeed * -10.0f, (1.0f - sine) * 50.0f);
+			// both limits are computed before the value in the binary (slots 0x10 and 0x18)
+			float maxCollective = (1.0f - sine) * 50.0f;
+			float minCollective = forwardSpeed * -10.0f;
+			collective = (distance / time - forwardSpeed) * 0.2f - rotor->collective;
+			collective = Clamp(collective, minCollective, maxCollective);
 			collective = Clamp(collective, -100.0f, 100.0f);
 		}
 		else if (forwardSpeed > 5.0f)

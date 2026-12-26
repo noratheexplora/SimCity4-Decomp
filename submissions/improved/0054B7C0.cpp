@@ -13,11 +13,10 @@ struct cS3DVector3
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	// as in 00569E70: a loop over the components
-	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
+	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	static float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
+	static float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
 	float Length() const { return Length(x, y, z); }
 	void Normalize() { float factor = DAT_00b0a078 / Length(); x = factor * x; y = factor * y; z = factor * z; }
 };
@@ -54,18 +53,18 @@ struct cS3DMatrix3
 	// as in the matched 005682F0
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q.y * q.y + q.y * q.y;
-		float xx = q.x * q.x + q.x * q.x;
-		float zz = q.z * q.z + q.z * q.z;
+		float yy = 2.0f * (q.y * q.y);
+		float xx = 2.0f * (q.x * q.x);
+		float zz = 2.0f * (q.z * q.z);
 		rows[2].z = 1.0f - xx - yy;
 		rows[1].y = 1.0f - xx - zz;
 		rows[0].x = 1.0f - yy - zz;
-		float xz = q.z * q.x + q.z * q.x;
-		float xy = q.y * q.x + q.y * q.x;
-		float xw = q.x * w + q.x * w;
-		float yz = q.z * q.y + q.z * q.y;
-		float yw = q.y * w + q.y * w;
-		float zw = q.z * w + q.z * w;
+		float xz = 2.0f * (q.z * q.x);
+		float xy = 2.0f * (q.y * q.x);
+		float xw = 2.0f * (q.x * w);
+		float yz = 2.0f * (q.z * q.y);
+		float yw = 2.0f * (q.y * w);
+		float zw = 2.0f * (q.z * w);
 		rows[0].y = xy + zw;
 		rows[0].z = xz - yw;
 		rows[1].x = xy - zw;
@@ -88,7 +87,11 @@ struct cS3DMatrix3
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 __forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
+	cS3DVector3 result;   // as in the matched 00569E70
+	result[0] = Dot(a.rows[0], v);
+	result[1] = Dot(a.rows[1], v);
+	result[2] = Dot(a.rows[2], v);
+	return result;
 }
 // row vector times matrix
 inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
