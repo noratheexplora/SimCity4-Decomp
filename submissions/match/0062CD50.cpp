@@ -130,13 +130,22 @@ public:
 	int field_0x360;
 	int networkType;                                   // +0x364
 };
-// 0x6251F0, visible but not inlined.
-// codegen-only: noinline copy of the copy constructor, same body as in the header: with it the destructor of the temporary
-// piece goes away as in the original (130 rows differ with the plain header form). Not byte-verified here.
-template <> __declspec(noinline) std::vector<int>::vector(const std::vector<int> &other)
+// Copy constructor of std::vector<int>, 0x006251F0 (already merged as GM1588_006251F0_MU.cpp). This body compiles to the
+// same 120 bytes as the binary, which copies with a loop (the header here calls memmove). It has to be visible: with the
+// header form or a declaration only, 0062CD50 does not match (0.108). The function reaches it
+// only through push_back (0x0062C0F0).
+template <> std::vector<int>::vector(const std::vector<int> &other)
 	: _Vector_base<int, allocator<int> >(other.size(), other.get_allocator())
 {
-	_M_finish = __uninitialized_copy(other.begin(), other.end(), _M_start, __true_type());
+	const int *source = other._M_start;
+	int *target = _M_start;
+	for (int count = other._M_finish - other._M_start; count > 0; --count)
+	{
+		*target = *source;
+		++source;
+		++target;
+	}
+	_M_finish = target;
 }
 
 #pragma code_seg(".text$0062CD50")
