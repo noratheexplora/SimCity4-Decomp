@@ -1,0 +1,1 @@
+00942D87	noratheexplora	b129: expected and the temporary of the name are in each other's stack slots, and ours destroys the name temporary after storing only its vtable pointer. 11 forms of the test and the permuter (60 s): nothing. Written from the binary only.
