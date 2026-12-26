@@ -1,0 +1,1 @@
+0064AD90	noratheexplora	b130 he: sin(angleY) written inline at its three uses (so that cl keeps one double value on the x87 stack) instead of a local: 0.228-0.237, worse than the filed 0.152; commuted products with the held double sinY: no change (0.021). Written from the binary only.
