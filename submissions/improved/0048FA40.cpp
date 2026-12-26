@@ -24,6 +24,8 @@ struct cS3DVector3
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
+	float &operator[](int i) { return (&x)[i]; }
 	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 	// codegen-only: forced, the original expands every call (tested plain: worse)
 	__forceinline void Normalize() { float inverse = g_one_b0947c / Length(); x *= inverse; y *= inverse; z *= inverse; }
@@ -32,15 +34,14 @@ inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-struct Matrix3
+struct cS3DMatrix3
 {
-	float m[3][3];
-	Matrix3() {}
+	cS3DVector3 rows[3];
 	void SetColumns(const cS3DVector3 &a, const cS3DVector3 &b, const cS3DVector3 &c)
 	{
-		m[0][0] = a.x; m[0][1] = b.x; m[0][2] = c.x;
-		m[1][0] = a.y; m[1][1] = b.y; m[1][2] = c.y;
-		m[2][0] = a.z; m[2][1] = b.z; m[2][2] = c.z;
+		rows[0].Set(a.x, b.x, c.x);
+		rows[1].Set(a.y, b.y, c.y);
+		rows[2].Set(a.z, b.z, c.z);
 	}
 	// codegen-only: forced (tested: as a plain member cl calls it)
 	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
@@ -51,24 +52,18 @@ struct Matrix3
 		float sinY = (float)sin(angleY);
 		float cosZ = (float)cos(angleZ);
 		float sinZ = (float)sin(angleZ);
-		float cosXsinY = cosX * sinY;
-		float sinXsinY = sinX * sinY;
-		m[0][0] = cosZ * cosY;
-		m[0][1] = -(sinZ * cosY);
-		m[0][2] = sinY;
-		m[1][0] = cosZ * sinXsinY + sinZ * cosX;
-		m[1][1] = cosZ * cosX - sinXsinY * sinZ;
-		m[1][2] = -(cosY * sinX);
-		m[2][0] = sinZ * sinX - cosXsinY * cosZ;
-		m[2][1] = cosXsinY * sinZ + cosZ * sinX;
-		m[2][2] = cosY * cosX;
+		float sinYcosX = sinY * cosX;
+		float sinYsinX = sinY * sinX;
+		rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
+		rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
+		rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
 	}
 };
 struct cS3DTransform
 {
 	unsigned char serial;     // +0x0, change counter
 	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	Matrix3 rotation;         // +0x4
+	cS3DMatrix3 rotation;       // +0x4
 	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
 	// codegen-only: forced, as in 00495430
@@ -149,7 +144,8 @@ void cSC4ModelMaker::FindModelTransform(void *properties, bool useRotation, int 
 		cISC4NetworkOccupant *network = g_b43d54->GetNetworkOccupant(position, 0x1f4f, 1);
 		if (network || !terrain->vfn_0x134(position->x, position->z))
 		{
-			cS3DVector3 up;
+			// three plain values: unlike origin, the binary keeps no by-value copy of the fill value here
+			cS3DVector3 up(DAT_00b216f8.value, DAT_00b216f8.value, DAT_00b216f8.value);
 			if (network)
 			{
 				up = network->GetNormal(position->x, position->z);
