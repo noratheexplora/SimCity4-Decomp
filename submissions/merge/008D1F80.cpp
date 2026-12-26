@@ -38,11 +38,30 @@ static void __stdcall WriteBlock16(u16 *dst, const u16 *tab, u32 idx, int pitch)
 }
 #pragma code_seg()
 
-#pragma code_seg(".text$008D2140")
-// (5 a + 11 b) / 16 per 4-bit channel, two channels at a time
-#define MIX_HI(a, b) ((((a) & 0xf0f0) * 11 + ((b) & 0xf0f0) * 5 + 0x8080) >> 4)
-#define MIX_LO(a, b) ((((a) & 0x0f0f) * 11 + ((b) & 0x0f0f) * 5 + 0x0808) >> 4)
-void BlockProc8D2140(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch, int blocksW, int blocksH)
+// 565 to 1555, opaque
+inline u16 To1555(u16 color)
+{
+	return (u16)(((color >> 1) & 0x7fe0) + (color & 0x1f) + 0x8000);
+}
+
+// 21/32 of a and 11/32 of b
+inline u16 Mix1555(u16 a, u16 b)
+{
+	u32 greenB = b & 0x83e0;
+	u32 greenA = a & 0x83e0;
+	u32 redBlueB = b & 0x7c1f;
+	u32 redBlueA = a & 0x7c1f;
+	return (u16)((((greenA * 21 + greenB * 11 + 0x80200) >> 5) & 0x83e0) + (((redBlueA * 21 + redBlueB * 11 + 0x4010) >> 5) & 0x7c1f));
+}
+
+// mean of a and b, per channel
+inline u16 Average1555(u32 a, u32 b)
+{
+	return (u16)((a | b) - (((a ^ b) >> 1) & 0x3def));
+}
+
+#pragma code_seg(".text$008D1F80")
+void BlockProc8D1F80(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch, int blocksW, int blocksH)
 {
 	if (blocksW == 0 || blocksH == 0)
 		return;
@@ -56,22 +75,16 @@ void BlockProc8D2140(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch
 		do
 		{
 			u16 col[4];
-			u16 c0 = src->c0;
-			col[0] = ((c0 >> 4) & 0xf00) + ((c0 >> 3) & 0xf0) + ((c0 >> 1) & 0xf) + 0xf000;
-			u16 c1 = src->c1;
-			col[1] = ((c1 >> 4) & 0xf00) + ((c1 >> 3) & 0xf0) + ((c1 >> 1) & 0xf) + 0xf000;
-			if (c0 > c1)
+			col[0] = To1555(src->c0);
+			col[1] = To1555(src->c1);
+			if (src->c0 > src->c1)
 			{
-				u32 p = col[0];
-				u32 q = col[1];
-				col[2] = (MIX_HI(p, q) & 0xf0f0) + (MIX_LO(p, q) & 0x0f0f);
-				col[3] = (MIX_HI(q, p) & 0xf0f0) + (MIX_LO(q, p) & 0x0f0f);
+				col[2] = Mix1555(col[0], col[1]);
+				col[3] = Mix1555(col[1], col[0]);
 			}
 			else
 			{
-				u32 q = col[1];
-				u32 p = col[0];
-				col[2] = (q | p) - (((p >> 1) ^ (q >> 1)) & 0x7777);
+				col[2] = Average1555(col[0], col[1]);
 				col[3] = 0;
 			}
 			WriteBlock16(dst, col, src->idx, pitch);
@@ -84,5 +97,5 @@ void BlockProc8D2140(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 008D2140
-// needs-merge-with: src/game/_unsorted/F170_dxtblk.cpp
+// merge-into: src/game/_unsorted/F170_dxtblk.cpp
+// merge-vas: 008D1F80
