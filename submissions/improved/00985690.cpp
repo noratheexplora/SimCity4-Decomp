@@ -64,23 +64,16 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 		int32_t bitsPerPixel = pixelFormat.bitsPerPixel;
 		if (bitsPerPixel == 16 || bitsPerPixel == 24 || bitsPerPixel == 32)
 		{
-			// (one variable each for the whole drawing part: weight and errorAdj keep their stack slots in both
-			// loops, 0x98597E/0x985B45 and 0x985902/0x985AB4)
-			int32_t temp, deltaX, deltaY, stepX;
+			int32_t deltaX, deltaY, stepX;
 			uint16_t errorAcc, errorAdj, previous;
-			uint32_t weight;
-			uint32_t pitch16 = buffer->GetPitch() >> 1;
+			int32_t pitch16 = buffer->GetPitch() >> 1;
 			uint16_t *bits16 = static_cast<uint16_t *>(buffer->GetBits());
 			uint32_t *bits32 = reinterpret_cast<uint32_t *>(bits16);
 			int32_t pitch32 = pitch16 / 2;
 			if (y0 == y1)
 			{
 				if (x0 > x1)
-					{
-						temp = x0;
-						x0 = x1;
-						x1 = temp;
-					}
+					std::swap(x0, x1);
 				deltaX = x1 - x0;
 				if (bitsPerPixel == 16)
 				{
@@ -100,11 +93,7 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 			else if (x0 == x1)
 			{
 				if (y0 > y1)
-					{
-						temp = y0;
-						y0 = y1;
-						y1 = temp;
-					}
+					std::swap(y0, y1);
 				deltaY = y1 - y0;
 				if (bitsPerPixel == 16)
 				{
@@ -125,16 +114,8 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 			{
 				if (y0 > y1)
 				{
-					{
-						temp = y0;
-						y0 = y1;
-						y1 = temp;
-					}
-					{
-						temp = x0;
-						x0 = x1;
-						x1 = temp;
-					}
+					std::swap(x0, x1);
+					std::swap(y0, y1);
 				}
 				if (bitsPerPixel == 16)
 					bits16[y0 * pitch16 + x0] = color;
@@ -176,6 +157,7 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 					errorAcc = 0;
 					if (deltaY > deltaX)
 					{
+						uint32_t weight;
 						errorAdj = (static_cast<uint32_t>(deltaX) << 16) / static_cast<uint32_t>(deltaY);
 						while (--deltaY)
 						{
@@ -225,6 +207,7 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 					}
 					else
 					{
+						uint32_t weight;
 						errorAdj = (static_cast<uint32_t>(deltaY) << 16) / static_cast<uint32_t>(deltaX);
 						while (--deltaX)
 						{
@@ -287,4 +270,5 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: the 16-bit pitch is a signed int: the original halves it with cdq/sub/sar, the draft with an unsigned shift
 // improves: 00985690
