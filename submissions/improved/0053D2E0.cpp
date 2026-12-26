@@ -19,15 +19,9 @@ struct cS3DVector3
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	float LengthSquared() const { return x * x + y * y + z * z; }
+	double LengthSquared() const { return x * x + y * y + z * z; }
+	double Length() const { return sqrt(LengthSquared()); }
 };
-inline float Distance(const cS3DVector3 &a, const cS3DVector3 &b)
-{
-	float dx = a.x - b.x;
-	float dy = a.y - b.y;
-	float dz = a.z - b.z;
-	return sqrt(dy * dy + (dz * dz + dx * dx));
-}
 typedef std::vector<cS3DVector3> cPathPoints;
 bool SegmentsIntersect(const cS3DVector2 &start1, const cS3DVector2 &end1, const cS3DVector2 &start2, const cS3DVector2 &end2, cS3DVector2 &point);   // 0x005D74D0
 float Distance(const cS3DVector2 &a, const cS3DVector2 &b);        // 0x005D6FC0
@@ -44,6 +38,7 @@ int cSC4PathInfoFactory::SnapToPath(cS3DVector3 &position, const cPathPoints *pa
 	cPathPoints::const_iterator point = path->begin();
 	cS3DVector3 previous(*point);
 	int index = 0;
+	bool found = false;
 	for (++point; point != path->end(); ++point, ++index)
 	{
 		cS3DVector3 step(*point - previous);
@@ -69,21 +64,23 @@ int cSC4PathInfoFactory::SnapToPath(cS3DVector3 &position, const cPathPoints *pa
 			float crossingLength = Distance(segmentStart, crossing);
 			float part = segmentLength < 0.0001f ? 0.0f : crossingLength / segmentLength;
 			position[1] = (point->y - previous.y) * part + previous.y;
-			return index;
+			found = true;
+			break;
 		}
 		previous = *point;
 	}
-	float startDistance = Distance(position, path->front());
-	float endDistance = Distance(position, path->back());
-	if (endDistance >= startDistance)
+	if (!found)
 	{
-		position = path->front();
-		index = 0;
-	}
-	else
-	{
-		position = path->back();
-		index = path->size() - 2;
+		if ((position - path->front()).Length() <= (position - path->back()).Length())
+		{
+			position = path->front();
+			index = 0;
+		}
+		else
+		{
+			position = path->back();
+			index = path->size() - 2;
+		}
 	}
 	return index;
 }
