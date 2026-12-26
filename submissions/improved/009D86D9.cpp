@@ -134,207 +134,209 @@ private:
 #pragma code_seg(".text$009D86D9")
 bool cGZWinScrollbar2::GZPaint()
 {
-	if (layoutFlags & 2)
-		UpdateLayout();
-	cRZRect firstArrow, lastArrow;
-	if (!arrowSkin && !trackSkin && !thumbSkin)
-	{
-		cRZRect thumb, track;
-		if (!vertical)
-		{
-			firstArrow.Set(0, 0, arrowSize, area.Height());
-			lastArrow.Set(area.Width() - arrowSize, 0, area.Width(), area.Height());
-			track.Set(arrowSize, 0, area.Width() - arrowSize, area.Height());
-			thumb.Set(arrowSize + thumbPosition, 0, thumbSize + arrowSize + thumbPosition, area.Height());
-		}
-		else
-		{
-			lastArrow.Set(0, 0, area.Width(), arrowSize);
-			firstArrow.Set(0, area.Height() - arrowSize, area.Width(), area.Height());
-			track.Set(0, arrowSize, area.Width(), area.Height() - arrowSize);
-			thumb.Set(0, arrowSize + thumbPosition, area.Width(), thumbSize + arrowSize + thumbPosition);
-		}
-		uint32_t color = 0xFFC8C8FF;
-		if (!(flags & 2))
-		{
-			color = 0xFF808080;
-			RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
-			RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
-		}
-		else if (hoverPart == kPartFirstArrow)
-		{
-			RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
-			if (pressedPart == kPartFirstArrow)
-				RZDrawBevelRect(member6C, &lastArrow, 0xFFB4B4FF, false, 1);
-			else
-				RZDrawBevelRect(member6C, &lastArrow, 0xFFDCDCFF, true, 1);
-		}
-		else if (hoverPart == kPartLastArrow)
-		{
-			RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
-			if (pressedPart == kPartLastArrow)
-				RZDrawBevelRect(member6C, &firstArrow, 0xFFB4B4FF, false, 1);
-			else
-				RZDrawBevelRect(member6C, &firstArrow, 0xFFDCDCFF, true, 1);
-		}
-		else
-		{
-			RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
-			RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
-		}
-		member6C->SetColor(0xFF646482);
-		float points[6];
-		points[0] = (float)(lastArrow.Width() / 2 + lastArrow.left);
-		points[1] = (float)(lastArrow.top + lastArrow.Height() / 4);
-		points[2] = (float)(lastArrow.left + lastArrow.Width() / 4);
-		points[3] = (float)(lastArrow.bottom - lastArrow.Height() / 4);
-		points[4] = (float)(lastArrow.right - lastArrow.Width() / 4);
-		points[5] = (float)(lastArrow.bottom - lastArrow.Height() / 4);
-		member6C->FillPolygon(6, points, 3);
-		points[0] = (float)(firstArrow.Width() / 2 + firstArrow.left);
-		points[1] = (float)(firstArrow.bottom - firstArrow.Height() / 4);
-		points[2] = (float)(firstArrow.right - firstArrow.Width() / 4);
-		points[3] = (float)(firstArrow.top + firstArrow.Height() / 4);
-		points[4] = (float)(firstArrow.left + firstArrow.Width() / 4);
-		points[5] = (float)(firstArrow.top + firstArrow.Height() / 4);
-		member6C->FillPolygon(6, points, 3);
-		member6C->SetColor(0xFF9696BE);
-		member6C->FillRect(&track);
-		if (!(flags & 2))
-		{
-			member6C->SetColor(0xFFBEBEBE);
-			member6C->FillRect(&thumb);
-		}
-		else if (pressedPart == kPartThumb)
-			RZDrawBevelRect(member6C, &thumb, 0xFFB4B4FF, false, 1);
-		else if (hoverPart == kPartThumb)
-			RZDrawBevelRect(member6C, &thumb, 0xFFDCDCFF, true, 1);
-		else
-			RZDrawBevelRect(member6C, &thumb, 0xFFC8C8FF, true, 1);
-	}
-	else if (!vertical)
-	{
-		if (arrowSkin)
-		{
-			int32_t frame = arrowSkin->GetHeight() >> 2;
-			cRZRect source(0, 0, arrowSize, frame);
-			cRZRect target(source);
-			int32_t first, last;
-			if (!(flags & 2))
-			{
-				first = 0;
-				last = 0;
-			}
-			else if (hoverPart == kPartFirstArrow)
-			{
-				last = frame;
-				first = (pressedPart == kPartFirstArrow) ? frame * 3 : frame * 2;
-			}
-			else if (hoverPart == kPartLastArrow)
-			{
-				first = frame;
-				last = (pressedPart == kPartLastArrow) ? frame * 3 : frame * 2;
-			}
-			else
-			{
-				first = frame;
-				last = frame;
-			}
-			source.MoveTo(0, first);
-			member6C->Blit(arrowSkin, &source, &target);
-			int32_t size = arrowSize;
-			source.MoveTo(size, last);
-			target.MoveTo(area.Width() - size, 0);
-			member6C->Blit(arrowSkin, &source, &target);
-		}
-		if (trackSkin)
-		{
-			int32_t width = trackSkin->GetWidth();
-			int32_t height = trackSkin->GetHeight();
-			member6C->Blit(trackSkin, &cRZRect(0, 0, trackCap, height), &cRZRect(arrowSize, 0, arrowSize + trackCap, height));
-			member6C->Blit(trackSkin, &cRZRect(width - trackCap, 0, width, height), &cRZRect(area.Width() - arrowSize - trackCap, 0, area.Width() - arrowSize, height));
-			member6C->Draw39(trackSkin, &cRZRect(trackCap, 0, width - trackCap, height), &cRZRect(arrowSize + trackCap, 0, area.Width() - arrowSize - trackCap, height), 0, 0);
-		}
-		if (thumbSkin)
-		{
-			int32_t width = thumbSkin->GetWidth();
-			int32_t frame = thumbSkin->GetHeight() >> 2;
-			int32_t offset;
-			if (!(flags & 2))
-				offset = 0;
-			else if (pressedPart == kPartThumb)
-				offset = frame * 3;
-			else if (hoverPart == kPartThumb)
-				offset = frame * 2;
-			else
-				offset = frame;
-			member6C->Blit(thumbSkin, &cRZRect(0, offset, thumbCap, offset + frame), &cRZRect(arrowSize + thumbPosition, 0, arrowSize + thumbCap + thumbPosition, frame));
-			member6C->Blit(thumbSkin, &cRZRect(width - thumbCap, offset, width, offset + frame), &cRZRect(arrowSize - thumbCap + thumbPosition + thumbSize, 0, arrowSize + thumbPosition + thumbSize, frame));
-			member6C->Draw39(thumbSkin, &cRZRect(thumbCap, offset, width - thumbCap, offset + frame), &cRZRect(arrowSize + thumbCap + thumbPosition, 0, arrowSize - thumbCap + thumbPosition + thumbSize, frame), 0, 0);
-		}
-	}
-	else
-	{
-		if (arrowSkin)
-		{
-			int32_t frame = arrowSkin->GetWidth() >> 2;
-			cRZRect source(0, 0, frame, arrowSize);
-			cRZRect target(source);
-			int32_t first, last;
-			if (!(flags & 2))
-			{
-				first = 0;
-				last = 0;
-			}
-			else if (hoverPart == kPartFirstArrow)
-			{
-				last = frame;
-				first = (pressedPart == kPartFirstArrow) ? frame * 3 : frame * 2;
-			}
-			else if (hoverPart == kPartLastArrow)
-			{
-				first = frame;
-				last = (pressedPart == kPartLastArrow) ? frame * 3 : frame * 2;
-			}
-			else
-			{
-				first = frame;
-				last = frame;
-			}
-			source.MoveTo(first, 0);
-			member6C->Blit(arrowSkin, &source, &target);
-			int32_t size = arrowSize;
-			source.MoveTo(last, size);
-			target.MoveTo(0, area.Height() - size);
-			member6C->Blit(arrowSkin, &source, &target);
-		}
-		if (trackSkin)
-		{
-			int32_t width = trackSkin->GetWidth();
-			int32_t height = trackSkin->GetHeight();
-			member6C->Blit(trackSkin, &cRZRect(0, 0, width, trackCap), &cRZRect(0, arrowSize, width, arrowSize + trackCap));
-			member6C->Blit(trackSkin, &cRZRect(0, height - trackCap, width, height), &cRZRect(0, area.Height() - arrowSize - trackCap, width, area.Height() - arrowSize));
-			member6C->Draw39(trackSkin, &cRZRect(0, trackCap, width, height - trackCap), &cRZRect(0, arrowSize + trackCap, width, area.Height() - arrowSize - trackCap), 0, 0);
-		}
-		if (thumbSkin)
-		{
-			int32_t frame = thumbSkin->GetWidth() >> 2;
-			int32_t height = thumbSkin->GetHeight();
-			int32_t offset;
-			if (!(flags & 2))
-				offset = 0;
-			else if (pressedPart == kPartThumb)
-				offset = frame * 3;
-			else if (hoverPart == kPartThumb)
-				offset = frame * 2;
-			else
-				offset = frame;
-			member6C->Blit(thumbSkin, &cRZRect(offset, 0, offset + frame, thumbCap), &cRZRect(0, arrowSize + thumbPosition, frame, arrowSize + thumbCap + thumbPosition));
-			member6C->Blit(thumbSkin, &cRZRect(offset, height - thumbCap, offset + frame, height), &cRZRect(0, arrowSize - thumbCap + thumbPosition + thumbSize, frame, arrowSize + thumbPosition + thumbSize));
-			member6C->Draw39(thumbSkin, &cRZRect(offset, thumbCap, offset + frame, height - thumbCap), &cRZRect(0, arrowSize + thumbCap + thumbPosition, frame, thumbSize - thumbCap + arrowSize + thumbPosition), 0, 0);
-		}
-	}
-	return true;
+    if (layoutFlags & 2)
+        UpdateLayout();
+    cRZRect firstArrow, lastArrow;
+    if (!arrowSkin && !trackSkin && !thumbSkin)
+    {
+        cRZRect thumb, track;
+        if (!vertical)
+        {
+            firstArrow.Set(0, 0, arrowSize, area.Height());
+            lastArrow.Set(area.Width() - arrowSize, 0, area.Width(), area.Height());
+            track.Set(arrowSize, 0, area.Width() - arrowSize, area.Height());
+            thumb.Set(arrowSize + thumbPosition, 0, thumbSize + arrowSize + thumbPosition, area.Height());
+        }
+        else
+        {
+            lastArrow.Set(0, 0, area.Width(), arrowSize);
+            firstArrow.Set(0, area.Height() - arrowSize, area.Width(), area.Height());
+            track.Set(0, arrowSize, area.Width(), area.Height() - arrowSize);
+            thumb.Set(0, arrowSize + thumbPosition, area.Width(), thumbSize + arrowSize + thumbPosition);
+        }
+        uint32_t color = 0xFFC8C8FF;
+        if (!(flags & 2))
+        {
+            color = 0xFF808080;
+            RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
+            RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
+        }
+        else if (hoverPart == kPartFirstArrow)
+        {
+            RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
+            if (pressedPart == kPartFirstArrow)
+                RZDrawBevelRect(member6C, &lastArrow, 0xFFB4B4FF, false, 1);
+            else
+                RZDrawBevelRect(member6C, &lastArrow, 0xFFDCDCFF, true, 1);
+        }
+        else if (hoverPart == kPartLastArrow)
+        {
+            RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
+            if (pressedPart == kPartLastArrow)
+                RZDrawBevelRect(member6C, &firstArrow, 0xFFB4B4FF, false, 1);
+            else
+                RZDrawBevelRect(member6C, &firstArrow, 0xFFDCDCFF, true, 1);
+        }
+        else
+        {
+            RZDrawBevelRect(member6C, &firstArrow, color, true, 1);
+            RZDrawBevelRect(member6C, &lastArrow, color, true, 1);
+        }
+        member6C->SetColor(0xFF646482);
+        float points[6];
+        points[0] = (float)(lastArrow.Width() / 2 + lastArrow.left);
+        points[1] = (float)(lastArrow.top + lastArrow.Height() / 4);
+        points[2] = (float)(lastArrow.left + lastArrow.Width() / 4);
+        points[3] = (float)(lastArrow.bottom - lastArrow.Height() / 4);
+        points[4] = (float)(lastArrow.right - lastArrow.Width() / 4);
+        points[5] = (float)(lastArrow.bottom - lastArrow.Height() / 4);
+        member6C->FillPolygon(6, points, 3);
+        points[0] = (float)(firstArrow.Width() / 2 + firstArrow.left);
+        points[1] = (float)(firstArrow.bottom - firstArrow.Height() / 4);
+        points[2] = (float)(firstArrow.right - firstArrow.Width() / 4);
+        points[3] = (float)(firstArrow.top + firstArrow.Height() / 4);
+        points[4] = (float)(firstArrow.left + firstArrow.Width() / 4);
+        points[5] = (float)(firstArrow.top + firstArrow.Height() / 4);
+        member6C->FillPolygon(6, points, 3);
+        member6C->SetColor(0xFF9696BE);
+        member6C->FillRect(&track);
+        if (!(flags & 2))
+        {
+            member6C->SetColor(0xFFBEBEBE);
+            member6C->FillRect(&thumb);
+        }
+        else if (pressedPart == kPartThumb)
+            RZDrawBevelRect(member6C, &thumb, 0xFFB4B4FF, false, 1);
+        else if (hoverPart == kPartThumb)
+            RZDrawBevelRect(member6C, &thumb, 0xFFDCDCFF, true, 1);
+        else
+            RZDrawBevelRect(member6C, &thumb, 0xFFC8C8FF, true, 1);
+        return true;
+    }
+    else if (!vertical)
+    {
+        if (arrowSkin)
+        {
+            int32_t frame = arrowSkin->GetHeight() >> 2;
+            cRZRect source(0, 0, arrowSize, frame);
+            cRZRect target(source);
+            int32_t first, last;
+            if (!(flags & 2))
+            {
+                first = 0;
+                last = 0;
+            }
+            else if (hoverPart == kPartFirstArrow)
+            {
+                last = frame;
+                first = (pressedPart == kPartFirstArrow) ? frame * 3 : frame * 2;
+            }
+            else if (hoverPart == kPartLastArrow)
+            {
+                first = frame;
+                last = (pressedPart == kPartLastArrow) ? frame * 3 : frame * 2;
+            }
+            else
+            {
+                first = frame;
+                last = frame;
+            }
+            source.MoveTo(0, first);
+            member6C->Blit(arrowSkin, &source, &target);
+            int32_t size = arrowSize;
+            source.MoveTo(size, last);
+            target.MoveTo(area.Width() - size, 0);
+            member6C->Blit(arrowSkin, &source, &target);
+        }
+        if (trackSkin)
+        {
+            int32_t width = trackSkin->GetWidth();
+            int32_t height = trackSkin->GetHeight();
+            member6C->Blit(trackSkin, &cRZRect(0, 0, trackCap, height), &cRZRect(arrowSize, 0, arrowSize + trackCap, height));
+            member6C->Blit(trackSkin, &cRZRect(width - trackCap, 0, width, height), &cRZRect(area.Width() - arrowSize - trackCap, 0, area.Width() - arrowSize, height));
+            member6C->Draw39(trackSkin, &cRZRect(trackCap, 0, width - trackCap, height), &cRZRect(arrowSize + trackCap, 0, area.Width() - arrowSize - trackCap, height), 0, 0);
+        }
+        if (thumbSkin)
+        {
+            int32_t width = thumbSkin->GetWidth();
+            int32_t frame = thumbSkin->GetHeight() >> 2;
+            int32_t offset;
+            if (!(flags & 2))
+                offset = 0;
+            else if (pressedPart == kPartThumb)
+                offset = frame * 3;
+            else if (hoverPart == kPartThumb)
+                offset = frame * 2;
+            else
+                offset = frame;
+            member6C->Blit(thumbSkin, &cRZRect(0, offset, thumbCap, offset + frame), &cRZRect(arrowSize + thumbPosition, 0, arrowSize + thumbCap + thumbPosition, frame));
+            member6C->Blit(thumbSkin, &cRZRect(width - thumbCap, offset, width, offset + frame), &cRZRect(arrowSize - thumbCap + thumbPosition + thumbSize, 0, arrowSize + thumbPosition + thumbSize, frame));
+            member6C->Draw39(thumbSkin, &cRZRect(thumbCap, offset, width - thumbCap, offset + frame), &cRZRect(arrowSize + thumbCap + thumbPosition, 0, arrowSize - thumbCap + thumbPosition + thumbSize, frame), 0, 0);
+        }
+        return true;
+    }
+    else
+    {
+        if (arrowSkin)
+        {
+            int32_t frame = arrowSkin->GetWidth() >> 2;
+            cRZRect source(0, 0, frame, arrowSize);
+            cRZRect target(source);
+            int32_t first, last;
+            if (!(flags & 2))
+            {
+                first = 0;
+                last = 0;
+            }
+            else if (hoverPart == kPartFirstArrow)
+            {
+                last = frame;
+                first = (pressedPart == kPartFirstArrow) ? frame * 3 : frame * 2;
+            }
+            else if (hoverPart == kPartLastArrow)
+            {
+                first = frame;
+                last = (pressedPart == kPartLastArrow) ? frame * 3 : frame * 2;
+            }
+            else
+            {
+                first = frame;
+                last = frame;
+            }
+            source.MoveTo(first, 0);
+            member6C->Blit(arrowSkin, &source, &target);
+            int32_t size = arrowSize;
+            source.MoveTo(last, size);
+            target.MoveTo(0, area.Height() - size);
+            member6C->Blit(arrowSkin, &source, &target);
+        }
+        if (trackSkin)
+        {
+            int32_t width = trackSkin->GetWidth();
+            int32_t height = trackSkin->GetHeight();
+            member6C->Blit(trackSkin, &cRZRect(0, 0, width, trackCap), &cRZRect(0, arrowSize, width, arrowSize + trackCap));
+            member6C->Blit(trackSkin, &cRZRect(0, height - trackCap, width, height), &cRZRect(0, area.Height() - arrowSize - trackCap, width, area.Height() - arrowSize));
+            member6C->Draw39(trackSkin, &cRZRect(0, trackCap, width, height - trackCap), &cRZRect(0, arrowSize + trackCap, width, area.Height() - arrowSize - trackCap), 0, 0);
+        }
+        if (thumbSkin)
+        {
+            int32_t frame = thumbSkin->GetWidth() >> 2;
+            int32_t height = thumbSkin->GetHeight();
+            int32_t offset;
+            if (!(flags & 2))
+                offset = 0;
+            else if (pressedPart == kPartThumb)
+                offset = frame * 3;
+            else if (hoverPart == kPartThumb)
+                offset = frame * 2;
+            else
+                offset = frame;
+            member6C->Blit(thumbSkin, &cRZRect(offset, 0, offset + frame, thumbCap), &cRZRect(0, arrowSize + thumbPosition, frame, arrowSize + thumbCap + thumbPosition));
+            member6C->Blit(thumbSkin, &cRZRect(offset, height - thumbCap, offset + frame, height), &cRZRect(0, arrowSize - thumbCap + thumbPosition + thumbSize, frame, arrowSize + thumbPosition + thumbSize));
+            member6C->Draw39(thumbSkin, &cRZRect(offset, thumbCap, offset + frame, height - thumbCap), &cRZRect(0, arrowSize + thumbCap + thumbPosition, frame, thumbSize - thumbCap + arrowSize + thumbPosition), 0, 0);
+        }
+        return true;
+    }
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
