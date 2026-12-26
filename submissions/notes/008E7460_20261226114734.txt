@@ -1,0 +1,1 @@
+008E7460	noratheexplora	b130 ji: unsigned conversion of the two colour products: no change; otherwise as 008E6460. Written from the binary only.

@@ -1,0 +1,1 @@
+00468410	noratheexplora	b130 ji: permuter 60 s on the file with the setter form and the scan with visible callees and plain locals: nothing; the two reloads at 0x0046887F stay swapped. Written from the binary only.

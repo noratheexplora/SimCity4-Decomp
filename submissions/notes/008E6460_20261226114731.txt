@@ -1,0 +1,1 @@
+008E6460	noratheexplora	b130 ji: no change from /G5 /G6 /G7, from an unsigned conversion of the colour product, or from the plain-form scans. The side passes still load gRastFlags into a free register before the test. Written from the binary only.
