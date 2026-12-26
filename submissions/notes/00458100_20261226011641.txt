@@ -1,0 +1,1 @@
+00458100	noratheexplora	Batch 129: 0.089 to 0.051 with one guard for the last flag test. Left: in the original the first loop sets the flag inside its body and the last string destructor (0x00414250) is called at the end of the function; ours expands it there. About 1,100 forms of both loops, the endings and inline helpers for them. Written from the binary only.
