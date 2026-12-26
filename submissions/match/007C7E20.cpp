@@ -73,6 +73,8 @@ bool cSC43DRender::PickTerrainAround(const cS3DVector3 &origin, const cS3DVector
 		return false;
 
 	std::vector<cS3DVector4> points(2);
+	// The listing shows the copies of origin and direction in the second line. The copy in the first line is inferred:
+	// without it 33 rows differ.
 	points[0] = cS3DVector3(origin);
 	points[1] = cS3DVector3(origin) - cS3DVector3(direction) * (origin.y / direction.y);
 

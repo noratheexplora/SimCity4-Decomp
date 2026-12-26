@@ -18,7 +18,7 @@ struct cS3DVector3
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float f) const { cS3DVector3 result(*this); result *= f; return result; }
+	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
 	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float LengthSquared() const { return x * x + (y * y + z * z); }
@@ -298,7 +298,6 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 {
 	cS3DVector3 oldPosition = position;
 	bool result = cSC4Automaton::DoPlayerDriveTick(elapsed);
-	float impact;
 	if (result)
 	{
 		cPlayerDriveState *state = GetPlayerDriveState();
@@ -331,7 +330,8 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				state->targetSpeed = maximumSpeed - maximumSpeed * 0.1f + variation;
 			}
 			float halfTime = parameters->overspeedTime * 0.5f;
-			GetSoundPlayer()->SetPitch(halfTime > 0.0f ? overspeed / halfTime : 0.0f);
+			float pitch = halfTime > 0.0f ? overspeed / halfTime : 0.0;
+			GetSoundPlayer()->SetPitch(pitch);
 			if (overspeed == 0.0f)
 			{
 				float newSpeed = currentSpeed.GetCurrent();
@@ -447,7 +447,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			state->rearDirection = along;
 			state->frontDirection = along;
 			cS3DVector3 hitPosition;
-			impact = 1.0f;
+			float impact = 1.0f;
 			if (TestCollision(hitPosition, impact))
 			{
 				if (parameters)
@@ -476,5 +476,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 	return result;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 005591A0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005591A0
