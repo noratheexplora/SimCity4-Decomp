@@ -1,0 +1,1 @@
+0088FF4E	noratheexplora	Rewritten with two clock tables (overhead, five units per tick, five ticks per unit: ns, us, ms, s, min) and an inline SetFrequency(). Left: cpuid; rdtsc expanded in the second loop (inline asm, not on asmok.txt), and the order of the period copy among the five x87 values. Written from the binary only.

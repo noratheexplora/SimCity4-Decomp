@@ -125,7 +125,9 @@ bool cSC4Airplane::AI_Land(float dt)
 			passed = true;
 		// the binary builds the direction in place in one of these two vectors and passes its address
 		cS3DVector3 *direction;
-		if (fromStart.Length() < 200.0f || passed)
+		if (fromStart.Length() < 200.0f)
+			passed = true;
+		if (passed)
 		{
 			fromStart.x = before.x - landStart.x;
 			fromStart.y = before.y - landStart.y;
