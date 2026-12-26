@@ -276,7 +276,7 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 	}
 
 	uint32_t format, type;
-	uint32_t bytesPerPixel = 1;
+	uint32_t bytesPerPixel;
 	bool hasAlpha = true;
 	switch (surface->GetFormat().format)
 	{
@@ -306,6 +306,7 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 	case 2:
 		format = 5;
 		type = 1;
+		bytesPerPixel = 1;
 		break;
 	default:
 		return false;
@@ -457,9 +458,9 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 			for (uint32_t k = 0; k < tileCount; ++k)
 			{
 				cRZRect tileRect;
+				tileRect.top = tiles[k].y;
 				tileRect.left = tiles[k].x;
 				tileRect.right = tileRect.left + tiles[k].width;
-				tileRect.top = tiles[k].y;
 				tileRect.bottom = tileRect.top + tiles[k].height;
 				cRZRect clip;
 				if (clip.Intersect(source, tileRect))
