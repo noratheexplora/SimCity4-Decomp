@@ -1,0 +1,1 @@
+00727E80	noratheexplora	Scan of 800 compiled plain forms: copy constructor forms (none, body, with operator=), true body of 0x00726780 visible (also noinline), three spellings of operator<, value copy, early return, explicit argument copy. Best stays 2 lines: the int of the by-value argument is stored last instead of first. Written from the binary only.
