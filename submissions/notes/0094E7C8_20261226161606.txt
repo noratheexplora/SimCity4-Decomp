@@ -1,0 +1,1 @@
+0094E7C8	noratheexplora	b130 jz: an inline reader ReadBool(bag, id) that holds the 0xF019 read and its own w gives 0.078, the call written in both arms 0.014, ?: 0.006. The matched and integrated readers in the same file show no bool local at such a call. Written from the binary only.

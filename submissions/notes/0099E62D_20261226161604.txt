@@ -1,0 +1,1 @@
+0099E62D	noratheexplora	b130 jz: tried the function-level iterator 'it' for the erase() result (0.017), as the loop variable (0.025) and for the find() result (0.025), and ref default-built then assigned (0.028). Still the slots of ref and the erase() result. Written from the binary only.

@@ -1,0 +1,1 @@
+009A8D6D	noratheexplora	b130 jz: byte search over the exe: the shape 'load through the register, test, and/or, store through the register with a shared store' occurs only at 009A8EB4, so no sibling shows its source form. No new compile. Written from the binary only.
