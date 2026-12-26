@@ -15,6 +15,7 @@ struct cS3DVector3
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+	void Negate() { x = -x; y = -y; z = -z; }
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 struct tBounds
@@ -136,22 +137,11 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 			int count = 0;
 			bool alongX = mSide == 0 || mSide == 2;
 			float next = altitudes->GetHeight(mLeft, mTop);
-			int top = mTop;
 			float x = mLeft * 16;
-			float z = top * 16;
-			int cell, end, line;
-			if (alongX)
-			{
-				cell = mLeft;
-				line = top;
-				end = mRight;
-			}
-			else
-			{
-				cell = top;
-				line = mLeft;
-				end = mBottom;
-			}
+			float z = mTop * 16;
+			int start = alongX ? mLeft : mTop;
+			int end = alongX ? mRight : mBottom;
+			int line = alongX ? mTop : mLeft;
 			tBounds bounds;
 			bounds.min.y = base;
 			bounds.max.y = base;
@@ -159,8 +149,8 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 			{
 				bounds.min.x = FLT_MAX;
 				bounds.max.x = -FLT_MAX;
-				bounds.min.z = top * 16 + 0.001f;
-				bounds.max.z = top * 16 + 0.002f;
+				bounds.min.z = mTop * 16 + 0.001f;
+				bounds.max.z = mTop * 16 + 0.002f;
 			}
 			else
 			{
@@ -169,32 +159,30 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 				bounds.min.x = mLeft * 16 + 0.001f;
 				bounds.max.x = mLeft * 16 + 0.002f;
 			}
-			for (; cell < end;)
+			for (int cell = start; cell < end; cell++)
 			{
-				int nextCell = cell + 1;
 				float first = next;
 				if (alongX)
-					next = altitudes->GetHeight(nextCell, line);
+					next = altitudes->GetHeight(cell + 1, line);
 				else
-					next = altitudes->GetHeight(line, nextCell);
+					next = altitudes->GetHeight(line, cell + 1);
 				if ((base < first || base < next)
 				    && !(alongX ? IsCovered(cell, line, lots, altitudes) : IsCovered(line, cell, lots, altitudes)))
 				{
-					float low = base - 0.2f;
-					if (first > low)
+					if (first > base - 0.2f)
 					{
-						mWallCount++;
-						if (next > low)
+						if (next > base - 0.2f)
 						{
+							mWallCount++;
 							if (mVertices.size() < count + 6)
 								mVertices.resize(count + 6);
 							mVertices[count].position.x = x;
-							mVertices[count].position.y = low;
+							mVertices[count].position.y = base - 0.2f;
 							mVertices[count].position.z = z;
 							mVertices[count].u = (alongX ? mVertices[count].position.x : mVertices[count].position.z) * mInverseCellSize;
 							mVertices[count].v = mVertices[count].position.y * mInverseCellSize;
 							mVertices[count + 1].position.x = alongX ? x + 16.0f : x;
-							mVertices[count + 1].position.y = low;
+							mVertices[count + 1].position.y = base - 0.2f;
 							mVertices[count + 1].position.z = alongX ? z : z + 16.0f;
 							mVertices[count + 1].u = (alongX ? mVertices[count + 1].position.x : mVertices[count + 1].position.z) * mInverseCellSize;
 							mVertices[count + 1].v = mVertices[count + 1].position.y * mInverseCellSize;
@@ -210,7 +198,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 							mVertices[count].u = (alongX ? mVertices[count].position.x : mVertices[count].position.z) * mInverseCellSize;
 							mVertices[count].v = mVertices[count].position.y * mInverseCellSize;
 							mVertices[count + 1].position.x = alongX ? x + 16.0f : x;
-							mVertices[count + 1].position.y = low;
+							mVertices[count + 1].position.y = base - 0.2f;
 							mVertices[count + 1].position.z = alongX ? z : z + 16.0f;
 							mVertices[count + 1].u = (alongX ? mVertices[count + 1].position.x : mVertices[count + 1].position.z) * mInverseCellSize;
 							mVertices[count + 1].v = mVertices[count + 1].position.y * mInverseCellSize;
@@ -228,11 +216,11 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 						}
 						else
 						{
-							int newCount = count + 3;
-							if (mVertices.size() < newCount)
-								mVertices.resize(newCount);
+							mWallCount++;
+							if (mVertices.size() < count + 3)
+								mVertices.resize(count + 3);
 							mVertices[count].position.x = x;
-							mVertices[count].position.y = low;
+							mVertices[count].position.y = base - 0.2f;
 							mVertices[count].position.z = z;
 							mVertices[count].u = (alongX ? mVertices[count].position.x : mVertices[count].position.z) * mInverseCellSize;
 							mVertices[count].v = mVertices[count].position.y * mInverseCellSize;
@@ -246,7 +234,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 							mVertices[count + 2].position.z = z;
 							mVertices[count + 2].u = (alongX ? mVertices[count + 2].position.x : mVertices[count + 2].position.z) * mInverseCellSize;
 							mVertices[count + 2].v = mVertices[count + 2].position.y * mInverseCellSize;
-							count = newCount;
+							count += 3;
 							if (bounds.max.y < first)
 								bounds.max.y = first;
 							if (bounds.min.y > next)
@@ -254,19 +242,18 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 							bounds.ExtendAlong(alongX, x, z);
 						}
 					}
-					else if (next > low)
+					else if (next > base - 0.2f)
 					{
 						mWallCount++;
-						int newCount = count + 3;
-						if (mVertices.size() < newCount)
-							mVertices.resize(newCount);
+						if (mVertices.size() < count + 3)
+							mVertices.resize(count + 3);
 						mVertices[count].position.x = x;
 						mVertices[count].position.y = first - 0.2f;
 						mVertices[count].position.z = z;
 						mVertices[count].u = (alongX ? mVertices[count].position.x : mVertices[count].position.z) * mInverseCellSize;
 						mVertices[count].v = mVertices[count].position.y * mInverseCellSize;
 						mVertices[count + 1].position.x = alongX ? x + 16.0f : x;
-						mVertices[count + 1].position.y = low;
+						mVertices[count + 1].position.y = base - 0.2f;
 						mVertices[count + 1].position.z = alongX ? z : z + 16.0f;
 						mVertices[count + 1].u = (alongX ? mVertices[count + 1].position.x : mVertices[count + 1].position.z) * mInverseCellSize;
 						mVertices[count + 1].v = mVertices[count + 1].position.y * mInverseCellSize;
@@ -275,7 +262,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 						mVertices[count + 2].position.z = alongX ? z : z + 16.0f;
 						mVertices[count + 2].u = (alongX ? mVertices[count + 2].position.x : mVertices[count + 2].position.z) * mInverseCellSize;
 						mVertices[count + 2].v = mVertices[count + 2].position.y * mInverseCellSize;
-						count = newCount;
+						count += 3;
 						if (bounds.min.y > first)
 							bounds.min.y = first;
 						if (bounds.max.y < next)
@@ -287,7 +274,6 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 					x += 16.0f;
 				else
 					z += 16.0f;
-				cell = nextCell;
 			}
 			if (mWallCount)
 			{
@@ -303,11 +289,11 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 				}
 				if (mWorldBounds.Differs(bounds))
 					changed = true;
-				cS3DVector3 offset(-bounds.min.x, -bounds.min.y, -bounds.min.z);
 				mWorldBounds = bounds;
 				mBounds = bounds;
-				mBounds.min += offset;
-				mBounds.max += offset;
+				bounds.min.Negate();
+				mBounds.min += bounds.min;
+				mBounds.max += bounds.min;
 				*visible = true;
 			}
 			else
@@ -327,9 +313,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 	{
 		cS3DVector3 normal;
 		GetSideDirection(normal, mSide);
-		normal.x = -normal.x;
-		normal.y = -normal.y;
-		normal.z = -normal.z;
+		normal.Negate();
 		if (!lighting)
 			lighting = DAT_00b43ddc;
 		int vertexCount = mVertices.size();
