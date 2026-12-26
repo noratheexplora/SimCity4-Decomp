@@ -1,0 +1,1 @@
+0064BFD0	noratheexplora	batch130 iw: only read, no new form. The same pop pair (fstp st(2); fstp st(0) after the last use) stands in exact 0051BAB0, there from two plain named floats dx, dz inside a loop; exact 00569E70 has Dot over subscripts. Both kinds are already in the notes above without effect here. Written from the binary only.

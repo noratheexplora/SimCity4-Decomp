@@ -1,0 +1,1 @@
+00576640	noratheexplora	batch130 iw: point class tried as the matched classes write it: float m[2] with subscripts (as 007AB130/00753E00) without copy members: same 38 rows; with copy constructor and operator=: 154 rows; component[2] with X()/Y() (as 007CC290): 196 rows. Left as before: ours loads r before side, and the order of the first block. Written from the binary only.
