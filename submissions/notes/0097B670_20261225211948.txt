@@ -1,0 +1,1 @@
+0097B670	noratheexplora	b129 gj: not worked: the draft is the text of a published STL header member (insert_unique with a hint), so it was only compared with the listing. Left: the comparison of the next node with the header in the last branch (original loads both into registers and pushes the node from its slot). Written from the binary only.
