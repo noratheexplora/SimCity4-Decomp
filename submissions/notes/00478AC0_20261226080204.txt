@@ -1,0 +1,1 @@
+00478AC0	noratheexplora	b130 id: no gain. The clean form (0.444) differs from the listing in one place only when registers and slots are ignored: _M_insert_overflow is expanded in the third bit loop; candidate for the STLport 4.5.3 test. Written from the binary only.

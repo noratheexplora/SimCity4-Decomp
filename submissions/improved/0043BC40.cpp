@@ -554,127 +554,127 @@ bool cSC4MySimPool::Import(uint32_t &count)
 	filePath = userDirectory + gMySimsFileName;
 	cRZFile *file = new cRZFile(filePath);
 	file->AddRef();
-	if (file->Open(2, 1, 1) && file->Write(&DAT_00a85aa0, sizeof(DAT_00a85aa0)))
-	{
-		for (int userData = 1; userData <= 99; ++userData)
-		{
-			cRZString userDataPath;
-			cRZString exportPath;
-			std::list<cRZString> publishedFiles;
-			cRZDirectory exportDirectory(cRZString(), false, false, false);
+	if (!file->Open(2, 1, 1) || !file->Write(&DAT_00a85aa0, sizeof(DAT_00a85aa0)))
+		return false;
 
-			if (userData == 1)
-				userDataPath.Sprintf("%s%sUserData", GetTheSimsPath().ToChar(), "\\");
-			else
-				userDataPath.Sprintf("%s%sUserData%d", GetTheSimsPath().ToChar(), "\\", userData);
-			if (!cRZDirectory::DoesDirectoryExist(userDataPath))
+	for (int userData = 1; userData <= 99; ++userData)
+	{
+		cRZString userDataPath;
+		cRZString exportPath;
+		std::list<cRZString> publishedFiles;
+		cRZDirectory exportDirectory(cRZString(), false, false, false);
+
+		if (userData == 1)
+			userDataPath.Sprintf("%s%sUserData", GetTheSimsPath().ToChar(), "\\");
+		else
+			userDataPath.Sprintf("%s%sUserData%d", GetTheSimsPath().ToChar(), "\\", userData);
+		if (!cRZDirectory::DoesDirectoryExist(userDataPath))
+			continue;
+
+		exportPath = userDataPath + "\\" + "Export" + "\\";
+		exportDirectory.ChangeDirectory(exportPath, true);
+		exportDirectory.SetNewDirectoryEntryFilter("*.pub", true);
+		exportDirectory.ReadDirectoryFileEntriesIntoStringList(publishedFiles);
+		for (std::list<cRZString>::iterator it = publishedFiles.begin(); it != publishedFiles.end(); ++it)
+		{
+			cRZString publishedPath;
+			cRZString iniPath;
+			cRZString description;
+			uint32_t memberCount = 0;
+			cRZString familyName;
+
+			publishedPath = exportDirectory.GetDirectoryPath() + *it;
+			iniPath = publishedPath.Left(publishedPath.size() - 4) + ".ini";
+			if (!DecodeFile(publishedPath, iniPath))
 				continue;
 
-			exportPath = userDataPath + "\\" + "Export" + "\\";
-			exportDirectory.ChangeDirectory(exportPath, true);
-			exportDirectory.SetNewDirectoryEntryFilter("*.pub", true);
-			exportDirectory.ReadDirectoryFileEntriesIntoStringList(publishedFiles);
-			for (std::list<cRZString>::iterator it = publishedFiles.begin(); it != publishedFiles.end(); ++it)
+			cRZIniFile *ini = new cRZIniFile(iniPath);
+			if (!ini)
 			{
-				cRZString publishedPath;
-				cRZString iniPath;
-				cRZString description;
-				uint32_t memberCount = 0;
-				cRZString familyName;
-
-				publishedPath = exportDirectory.GetDirectoryPath() + *it;
-				iniPath = publishedPath.Left(publishedPath.size() - 4) + ".ini";
-				if (!DecodeFile(publishedPath, iniPath))
-					continue;
-
-				cRZIniFile *ini = new cRZIniFile(iniPath);
-				if (!ini)
-				{
-					cRZFile::Remove(iniPath);
-					continue;
-				}
-				if (!ini->ReadString("FamilyDescription", "WebPages", description))
-				{
-					ini->vfn_0x14();
-					delete ini;
-					continue;
-				}
-				RZConvertFromSystemEncoding(&description, -1, &description);
-				if (description.EndsWith("/", 1))
-					description.Resize(description.size() - 1);
-
-				cRZString faceDirectory(userDataPath + "\\" + "Web Pages" + "\\" + description + "\\" + "FamilyGFX" + "\\");
-				cRZPathParts facePath(faceDirectory);
-				facePath.SetExtension(".jpg", false);
-				ini->ReadInteger("FamilyInfo", "sims_family_nummembers", memberCount);
-				ini->ReadString("FamilyInfo", "sims_family_name", familyName);
-				RZConvertFromSystemEncoding(&familyName, -1, &familyName);
-
-				for (uint32_t member = 1; member <= memberCount; ++member)
-				{
-					cRZString key;
-					cRZString name;
-					cRZString gender;
-					cRZString zodiac;
-					cRZString faceName;
-					cRZString bitmapName;
-					uint32_t guid;
-
-					key.Sprintf("sims_familymember%d_name", member);
-					if (!ini->ReadString("FamilyInfo", key, name))
-						continue;
-					RZConvertFromSystemEncoding(&name, -1, &name);
-					key.Sprintf("sims_familymember%d_gender", member);
-					if (!ini->ReadString("FamilyInfo", key, gender))
-						continue;
-					RZConvertFromSystemEncoding(&gender, -1, &gender);
-					key.Sprintf("sims_familymember%d_zodiac", member);
-					if (!ini->ReadString("FamilyInfo", key, zodiac))
-						continue;
-					RZConvertFromSystemEncoding(&zodiac, -1, &zodiac);
-					zodiac.MakeLower();
-					key.Sprintf("sims_familymember%d_guid", member);
-					if (!ini->ReadInteger("FamilyInfo", key, guid))
-						continue;
-
-					faceName.Sprintf("family%d_face", member);
-					facePath.SetName(faceName, false);
-					bitmapName.Sprintf("%s_%x", name.ToChar(), guid);
-					bitmapPath.SetName(bitmapName, false);
-					if (!ConvertFacePicture(imageService, facePath.GetFullPath(), bitmapPath.GetFullPath()))
-						continue;
-
-					name += " ";
-					name += familyName;
-					uint8_t length = name.size();
-					file->Write(&length, 1);
-					file->Write(name.ToChar(), length);
-					uint8_t value = gender.IsEqual(&maleText, false);
-					file->Write(&value, 1);
-					value = FUN_0043aff0(zodiac);
-					file->Write(&value, 1);
-					length = bitmapName.size();
-					file->Write(&length, 1);
-					file->Write(bitmapName.ToChar(), length);
-					++count;
-				}
+				cRZFile::Remove(iniPath);
+				continue;
+			}
+			if (!ini->ReadString("FamilyDescription", "WebPages", description))
+			{
 				ini->vfn_0x14();
 				delete ini;
-				cRZFile::Remove(iniPath);
+				continue;
 			}
-		}
-		file->Close();
-		file->Release();
-		imageService->Release();
-		if (count > 0)
-		{
-			if (mImportedMySimsLoaded)
+			RZConvertFromSystemEncoding(&description, -1, &description);
+			if (description.EndsWith("/", 1))
+				description.Resize(description.size() - 1);
+
+			cRZString faceDirectory(userDataPath + "\\" + "Web Pages" + "\\" + description + "\\" + "FamilyGFX" + "\\");
+			cRZPathParts facePath(faceDirectory);
+			facePath.SetExtension(".jpg", false);
+			ini->ReadInteger("FamilyInfo", "sims_family_nummembers", memberCount);
+			ini->ReadString("FamilyInfo", "sims_family_name", familyName);
+			RZConvertFromSystemEncoding(&familyName, -1, &familyName);
+
+			for (uint32_t member = 1; member <= memberCount; ++member)
 			{
-				mImportedMySims.clear();
-				mImportedMySimsLoaded = false;
+				cRZString key;
+				cRZString name;
+				cRZString gender;
+				cRZString zodiac;
+				cRZString faceName;
+				cRZString bitmapName;
+				uint32_t guid;
+
+				key.Sprintf("sims_familymember%d_name", member);
+				if (!ini->ReadString("FamilyInfo", key, name))
+					continue;
+				RZConvertFromSystemEncoding(&name, -1, &name);
+				key.Sprintf("sims_familymember%d_gender", member);
+				if (!ini->ReadString("FamilyInfo", key, gender))
+					continue;
+				RZConvertFromSystemEncoding(&gender, -1, &gender);
+				key.Sprintf("sims_familymember%d_zodiac", member);
+				if (!ini->ReadString("FamilyInfo", key, zodiac))
+					continue;
+				RZConvertFromSystemEncoding(&zodiac, -1, &zodiac);
+				zodiac.MakeLower();
+				key.Sprintf("sims_familymember%d_guid", member);
+				if (!ini->ReadInteger("FamilyInfo", key, guid))
+					continue;
+
+				faceName.Sprintf("family%d_face", member);
+				facePath.SetName(faceName, false);
+				bitmapName.Sprintf("%s_%x", name.ToChar(), guid);
+				bitmapPath.SetName(bitmapName, false);
+				if (!ConvertFacePicture(imageService, facePath.GetFullPath(), bitmapPath.GetFullPath()))
+					continue;
+
+				name += " ";
+				name += familyName;
+				uint8_t length = name.size();
+				file->Write(&length, 1);
+				file->Write(name.ToChar(), length);
+				uint8_t value = gender.IsEqual(&maleText, false);
+				file->Write(&value, 1);
+				value = FUN_0043aff0(zodiac);
+				file->Write(&value, 1);
+				length = bitmapName.size();
+				file->Write(&length, 1);
+				file->Write(bitmapName.ToChar(), length);
+				++count;
 			}
-			return true;
+			ini->vfn_0x14();
+			delete ini;
+			cRZFile::Remove(iniPath);
 		}
+	}
+	file->Close();
+	file->Release();
+	imageService->Release();
+	if (count > 0)
+	{
+		if (mImportedMySimsLoaded)
+		{
+			mImportedMySims.clear();
+			mImportedMySimsLoaded = false;
+		}
+		return true;
 	}
 	return false;
 }
