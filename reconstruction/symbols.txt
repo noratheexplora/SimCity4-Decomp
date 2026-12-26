@@ -52520,3 +52520,4 @@
 009206F6 F ?RZGetCurrentThreadId@@YAXPAI@Z
 009345A2 F ?pop_front@?$list@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAEXXZ
 009348CE F ?push_back@?$list@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAEXABUsLogMsg@@@Z
+00894060 F ?Alloc@StringStorage_008940A7@@QAEXIHABUAllocationTag_008940A7@@@Z

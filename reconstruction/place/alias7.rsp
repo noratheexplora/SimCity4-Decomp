@@ -974,6 +974,7 @@
 "/alternatename:?Alloc@Pool_005FE7F0@@QAEPAUNode_005FE7F0@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Alloc@Pool_006157B0@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
 "/alternatename:?Alloc@Pool_6150D0@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
+"/alternatename:?Alloc@StringStorage_008940A7@@QAEXIHABUAllocationTag_008940A7@@@Z=?Alloc@d23Str@@QAEXIHH@Z"
 "/alternatename:?Alloc@cChunkPool@@QAEXI@Z=_sub_0090D494"
 "/alternatename:?Alloc@cPoolA@@QAEII@Z=_sub_0090D494"
 "/alternatename:?Alloc@cPoolB@@QAEII@Z=_sub_0090D6AB"
@@ -1010,5 +1011,3 @@
 "/alternatename:?Alloc_00497CF0_00497CF0@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:?Alloc_004AE3E0_00A71BF0@Tree_004AE3E0_0090D056_00A8FE7C_00A71BF0@@QAEPAUTNode_si2_00A71BF0@@XZ=?F238_004AE3E0@@YAPAUP238_004AE3E0@@XZ"
 "/alternatename:?Alloc_004AE3E0_00A71BF0@Tree_004AE3E0_0090D056_00AA9D14_00A71BF0@@QAEPAUTNode_si2_00A71BF0@@XZ=?F238_004AE3E0@@YAPAUP238_004AE3E0@@XZ"
-"/alternatename:?Alloc_004E4040@V_004E40A0@@QAEPAUE_004E40A0@@IPAU2@0@Z=?Fn_004E4040@G276_004E4040_A_004E4040@@QAEPAUG276_004E4040_E_004E4040@@IPAU2@0@Z"
-"/alternatename:?Alloc_004EDAA0_004EDAA0@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
