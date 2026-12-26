@@ -1,0 +1,1 @@
+007F9F50	noratheexplora	Third look, no gain (stays 0.058): SetLength with a named scale and three member products gives the same bytes; with an early return 0.062. Left as in the earlier notes: eye and ratio on the x87 stack, product order in the plane sums. Written from the binary only.
