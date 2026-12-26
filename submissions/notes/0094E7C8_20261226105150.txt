@@ -1,0 +1,1 @@
+0094E7C8	noratheexplora	b130 jd: an inline helper bool ToBool(uint32_t) around w in SetD(w != 0, MakeColor(..)) also gives a MATCH, like the bool local; held, nothing in the binary shows a helper. Colour in a local first 0.010, w > 0 0.008. Written from the binary only.
