@@ -311,366 +311,378 @@ public:
 #pragma code_seg(".text$00798710")
 bool cSC4WinCalloutBox::DoPaint()
 {
-	int X = 16;
-	int Y = 16;
-	int iconWidth = 0;
-	int iconHeight = 0;
-	cIGZGraphicService* service = RZGetGraphicService();
-	if (frameImage)
-	{
-		X = frameImage->Width() / 5;
-		Y = frameImage->Height() / 5;
-	}
-	if (iconImage)
-	{
-		iconWidth = iconImage->Width() + 4;
-		iconHeight = iconImage->Height();
-	}
-	if (flags & 1)
-	{
-		cRZRect titleArea;
-		cRZRect textArea;
-		int width = -marginX * 2 - limits.top + limits.bottom;
-		titleArea.Set(0, 0, 0, 0);
-		textArea.Set(0, 0, 0, 0);
-		textWidth = 0;
-		textHeight = 0;
-		if (static_cast<cIGZString&>(title).Strlen() > 0)
-		{
-			if (titleFont->Measure(static_cast<cIGZString&>(title).ToChar(), static_cast<cIGZString&>(title).Strlen(), &titleArea, 0, 250, width))
-			{
-				textWidth = titleArea.Width() + 4;
-				textHeight = titleArea.Height();
-			}
-		}
-		titleBottom = textHeight + marginY + 3;
-		if (static_cast<cIGZString&>(text).Strlen() > 0)
-		{
-			if (textFont->Measure(static_cast<cIGZString&>(text).ToChar(), static_cast<cIGZString&>(text).Strlen(), &textArea, 0, 250, width))
-			{
-				if (textWidth < textArea.Width())
-					textWidth = textArea.Width();
-				if (textHeight > 0)
-					textHeight += 4;
-				textHeight += textArea.Height();
-			}
-		}
-		if (gaugeImage)
-		{
-			uint32_t gaugeWidth = gaugeImage->Width() * gaugeCount;
-			uint32_t gaugeHeight = gaugeImage->Height() / 2;
-			if ((uint32_t)textWidth < gaugeWidth)
-				textWidth = gaugeWidth;
-			textHeight += gaugeHeight + 8;
-			gaugeArea.left = (textWidth - gaugeWidth) / 2;
-			gaugeArea.right = gaugeArea.left + gaugeWidth;
-			gaugeArea.top = titleArea.Height() + 4;
-			gaugeArea.bottom = gaugeArea.top + gaugeHeight;
-		}
-		else
-			gaugeArea.Set(0, 0, 0, 0);
-		boxWidth = textWidth + marginX * 2 + iconWidth;
-		boxHeight = textHeight < iconHeight ? iconHeight + marginY * 2 : textHeight + marginY * 2;
-		textHeight += 2;
-		if (!textBuffer || (int)textBuffer->Width() != boxWidth || (int)textBuffer->Height() != boxHeight)
-		{
-			if (service)
-				service->CreateBuffer(textBuffer.AsPP());
-			if (textBuffer)
-				textBuffer->Init(textWidth, textHeight, cGZBufferFormat(1, 0));
-		}
-		if (textBuffer)
-		{
-			if (textBuffer->Lock(0x8010) && frameImage)
-			{
-				cRZRect source;
-				cRZRect dest;
-				int upper = titleBottom - (boxHeight - textHeight) / 2;
-				int lower = textHeight - upper;
-				if (upper > 0)
-				{
-					RZDrawBltTiled(textBuffer, frameImage, &cRZRect(X, Y, X * 2, Y * 2), &cRZRect(0, 0, textWidth, upper), 0, 0, 0);
-				}
-				if (lower > 0)
-				{
-					RZDrawBltTiled(textBuffer, frameImage, &cRZRect(X, Y * 2, X * 2, Y * 3), &cRZRect(0, textHeight - lower, textWidth, textHeight), 0, 0, 0);
-				}
-			}
-			if (titleFont->BeginDraw(textBuffer))
-			{
-				uint32_t color = textBuffer->MakeColor(0, 0, 0);
-				if (static_cast<cIGZString&>(title).Strlen() > 0)
-				{
-					titleArea.Offset(-titleArea.left, -titleArea.top);
-					titleFont->Draw(textBuffer, &titleArea, static_cast<cIGZString&>(title).ToChar(), static_cast<cIGZString&>(title).Strlen(), 0, color, 0x8000000, 0, 0);
-				}
-				if (static_cast<cIGZString&>(text).Strlen() > 0)
-				{
-					textArea.Offset(-textArea.left, -textArea.top);
-					if (static_cast<cIGZString&>(title).Strlen() > 0)
-						textArea.Offset(0, titleArea.Height() + 4);
-					if (gaugeImage)
-						textArea.Offset(0, gaugeArea.Height() + 4);
-					textFont->Draw(textBuffer, &textArea, static_cast<cIGZString&>(text).ToChar(), static_cast<cIGZString&>(text).Strlen(), 0, color, 0x8000000, 0, 0);
-				}
-				titleFont->EndDraw(textBuffer);
-			}
-		}
-		flags |= 6;
-	}
-	if (flags & 2)
-	{
-		cRZRect tail;
-		int anchorX = anchor.x;
-		int above = anchor.y - limits.top;
-		int below = limits.bottom - anchor.y;
-		int before = anchorX - limits.left;
-		int after = limits.right - anchorX;
-		int newSide;
-		if (before < X && above > X && below > X)
-			newSide = 2;
-		else if (after < X && above > X && below > X)
-			newSide = 0;
-		else if (above > boxHeight - anchorMargin.top)
-			newSide = 1;
-		else if (below > anchorMargin.bottom + boxHeight)
-			newSide = 3;
-		else if (before > boxWidth - anchorMargin.left)
-			newSide = 0;
-		else
-			newSide = after > anchorMargin.right + boxWidth ? 2 : 1;
-		if (side != newSide)
-		{
-			side = (uint8_t)newSide;
-			flags |= 4;
-		}
-		switch (side)
-		{
-		case 1:
-		{
-			if (boxWidth < X * 3)
-				boxWidth = X * 3;
-			if (boxHeight < X * 3 / 2)
-				boxHeight = X * 3 / 2;
-			int half = X / 2;
-			int left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
-			int right = left + boxWidth;
-			int top = anchorMargin.top - boxHeight + anchor.y;
-			int bottom = top + boxHeight;
-			boxArea.left = left;
-			boxArea.top = top;
-			boxArea.bottom = bottom;
-			boxArea.right = right;
-			totalArea = boxArea;
-			totalArea.bottom += Y * 3 / 2;
-			int inset = half + X;
-			int low = left + inset;
-			int high = right - inset;
-			if (anchorX < low)
-				anchorX = low;
-			else if (anchorX > high)
-				anchorX = high;
-			tail.left = anchorX - half;
-			tail.right = tail.left + X;
-			tail.top = Y / 2 - Y + bottom;
-			tail.bottom = tail.top + Y * 2;
-			break;
-		}
-		case 3:
-		{
-			if (boxWidth < X * 3)
-				boxWidth = X * 3;
-			if (boxHeight < X * 3 / 2)
-				boxHeight = X * 3 / 2;
-			int half = X / 2;
-			int left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
-			int right = left + boxWidth;
-			int top = anchor.y + anchorMargin.bottom;
-			int bottom = top + boxHeight;
-			boxArea.left = left;
-			boxArea.top = top;
-			boxArea.bottom = bottom;
-			boxArea.right = right;
-			totalArea = boxArea;
-			totalArea.top += Y * -3 / 2;
-			int inset = half + X;
-			int low = left + inset;
-			int high = right - inset;
-			if (anchorX < low)
-				anchorX = low;
-			else if (anchorX > high)
-				anchorX = high;
-			tail.left = anchorX - half;
-			tail.right = tail.left + X;
-			tail.bottom = Y / 2 + top;
-			tail.top = tail.bottom - Y * 2;
-			break;
-		}
-		case 0:
-		{
-			if (boxHeight < X * 2)
-				boxHeight = X * 2;
-			int left = anchorX + anchorMargin.left - boxWidth;
-			int right = left + boxWidth;
-			int top = Clamp(anchor.y - boxHeight / 2, limits.top, limits.bottom - boxHeight);
-			int bottom = top + boxHeight;
-			boxArea.left = left;
-			boxArea.top = top;
-			boxArea.bottom = bottom;
-			boxArea.right = right;
-			totalArea = boxArea;
-			totalArea.right += X * 3 / 2;
-			int anchorY = Clamp(anchor.y, top + Y, bottom - Y);
-			tail.top = anchorY - X / 2;
-			tail.left = right - X + X / 2;
-			tail.right = tail.left + X * 2;
-			tail.bottom = tail.top + Y;
-			break;
-		}
-		case 2:
-		{
-			if (boxHeight < X * 2)
-				boxHeight = X * 2;
-			int left = anchorX + anchorMargin.right;
-			int right = left + boxWidth;
-			int top = Clamp(anchor.y - boxHeight / 2, limits.top, limits.bottom - boxHeight);
-			int bottom = top + boxHeight;
-			boxArea.left = left;
-			boxArea.top = top;
-			boxArea.bottom = bottom;
-			boxArea.right = right;
-			totalArea = boxArea;
-			totalArea.left += X * -3 / 2;
-			int anchorY = Clamp(anchor.y, top + Y, bottom - Y);
-			tail.top = anchorY - X / 2;
-			tail.right = left + X / 2;
-			tail.left = tail.right - X * 2;
-			tail.bottom = tail.top + Y;
-			break;
-		}
-		}
-		if (tailArea != tail)
-		{
-			tailArea = tail;
-			flags |= 4;
-		}
-	}
-	if (flags & 4)
-	{
-		cRZRect box = boxArea;
-		cRZRect tail = tailArea;
-		box.Offset(-totalArea.left, -totalArea.top);
-		tail.Offset(-totalArea.left, -totalArea.top);
-		uint32_t upperHeight = titleBottom - Y;
-		uint32_t lowerHeight = box.Height() - titleBottom - Y;
-		if (!boxBuffer || totalArea.Width() != (int)boxBuffer->Width() || totalArea.Height() != (int)boxBuffer->Height())
-		{
-			if (service)
-				service->CreateBuffer(boxBuffer.AsPP());
-			if (boxBuffer)
-				boxBuffer->Init(totalArea.Width(), totalArea.Height(), cGZBufferFormat(1, 0));
-		}
-		if (boxBuffer && boxBuffer->Lock(0x8010))
-		{
-			boxBuffer->Fill(0, 0);
-			cRZRect source;
-			cRZRect dest;
-			if (frameImage)
-			{
-				if (upperHeight > 0)
-				{
-					int middle = box.top + upperHeight + Y;
-					RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y, X, Y * 2), &cRZRect(box.left, box.top + Y, box.left + X, middle), 0, 0, 0);
-					int right = box.right - X;
-					RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y, X * 4, Y * 2), &cRZRect(right, box.top + Y, box.right, middle), 0, 0, 0);
-					RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y, X * 2, Y * 2), &cRZRect(box.left + X, box.top + Y, right, middle), 0, 0, 0);
-				}
-				if (lowerHeight > 0)
-				{
-					int middle = box.bottom - lowerHeight - Y;
-					int bottom = box.bottom - Y;
-					RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y * 2, X, Y * 3), &cRZRect(box.left, middle, box.left + X, bottom), 0, 0, 0);
-					int right = box.right - X;
-					RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y * 2, X * 4, Y * 3), &cRZRect(right, middle, box.right, bottom), 0, 0, 0);
-					RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 2, X * 2, Y * 3), &cRZRect(box.left + X, middle, right, bottom), 0, 0, 0);
-				}
-				boxBuffer->Draw(frameImage, &cRZRect(0, 0, X, Y), &cRZRect(box.left, box.top, box.left + X, box.top + Y), 0);
-				int right = box.right - X;
-				boxBuffer->Draw(frameImage, &cRZRect(X * 3, 0, X * 4, Y), &cRZRect(right, box.top, box.right, box.top + Y), 0);
-				int bottom = box.bottom - Y;
-				boxBuffer->Draw(frameImage, &cRZRect(0, Y * 3, X, Y * 4), &cRZRect(box.left, bottom, box.left + X, box.bottom), 0);
-				boxBuffer->Draw(frameImage, &cRZRect(X * 3, Y * 3, X * 4, Y * 4), &cRZRect(right, bottom, box.right, box.bottom), 0);
-				RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, 0, X * 2, Y), &cRZRect(box.left + X, box.top, right, box.top + Y), 0, 0, 0);
-				RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 3, X * 2, Y * 4), &cRZRect(box.left + X, bottom, right, box.bottom), 0, 0, 0);
-				switch (side)
-				{
-				case 1:
-				{
-					boxBuffer->Draw(frameImage, &cRZRect(X * 4, Y * 2, X * 5, Y * 4), &tail, 0);
-					break;
-				}
-				case 3:
-				{
-					boxBuffer->Draw(frameImage, &cRZRect(X * 4, 0, X * 5, Y * 2), &tail, 0);
-					break;
-				}
-				case 0:
-				{
-					boxBuffer->Draw(frameImage, &cRZRect(X * 2, Y * 4, X * 4, Y * 5), &tail, 0);
-					break;
-				}
-				case 2:
-				{
-					boxBuffer->Draw(frameImage, &cRZRect(0, Y * 4, X * 2, Y * 5), &tail, 0);
-					break;
-				}
-				}
-			}
-			cRZRect textArea;
-			textArea.left = box.left + marginX + iconWidth;
-			textArea.right = textArea.left + textWidth;
-			textArea.top = (boxArea.Height() - textHeight) / 2 + box.top;
-			textArea.bottom = textArea.top + textHeight;
-			if (textBuffer)
-				boxBuffer->Draw(textBuffer, textBuffer->GetArea(), &textArea, 0);
-			boxBuffer->Unlock(0x8010);
-		}
-	}
-	flags = 0;
-	const cRZPoint* origin = GetMainWindow()->GetOrigin();
-	int offsetX = -origin->x;
-	int offsetY = -origin->y;
-	if (boxBuffer)
-	{
-		cRZRect area = totalArea;
-		area.Offset(offsetX, offsetY);
-		cRZRect dest = area;
-		canvas->Draw(boxBuffer, boxBuffer->GetArea(), &dest);
-	}
-	if (iconImage)
-	{
-		cRZRect area;
-		area.left = boxArea.left + marginX;
-		area.right = area.left + iconImage->Width();
-		area.top = (boxArea.Height() - iconHeight) / 2 + boxArea.top;
-		area.bottom = area.top + iconImage->Height();
-		area.Offset(offsetX, offsetY);
-		cRZRect dest = area;
-		canvas->Draw(iconImage, iconImage->GetArea(), &dest);
-	}
-	if (gaugeImage)
-	{
-		cRZRect source;
-		cRZRect area = gaugeArea;
-		area.Offset(boxArea.left + marginX + iconWidth, boxArea.top + marginX);
-		area.Offset(offsetX, offsetY);
-		source.Set(0, gaugeImage->Height() / 2, gaugeImage->Width(), gaugeImage->Height() / 2 + area.Height());
-		canvas->DrawStretched(gaugeImage, &source, &area, 0, 0);
-		area.right = area.left + (int)(area.Width() * gaugeLevel);
-		source.Set(0, 0, gaugeImage->Width(), area.Height());
-		canvas->DrawStretched(gaugeImage, &source, &area, 0, 0);
-	}
-	return true;
+    int X = 16;
+    int Y = 16;
+    int iconWidth = 0;
+    int iconHeight = 0;
+    cIGZGraphicService* service = RZGetGraphicService();
+    if (frameImage)
+    {
+        X = frameImage->Width() / 5;
+        Y = frameImage->Height() / 5;
+    }
+    if (iconImage)
+    {
+        iconWidth = iconImage->Width() + 4;
+        iconHeight = iconImage->Height();
+    }
+    if (flags & 1)
+    {
+        cRZRect titleArea;
+        cRZRect textArea;
+        int width = -marginX * 2 - limits.top + limits.bottom;
+        titleArea.Set(0, 0, 0, 0);
+        textArea.Set(0, 0, 0, 0);
+        textWidth = 0;
+        textHeight = 0;
+        if (static_cast<cIGZString&>(title).Strlen() > 0)
+        {
+            if (titleFont->Measure(static_cast<cIGZString&>(title).ToChar(), static_cast<cIGZString&>(title).Strlen(), &titleArea, 0, 250, width))
+            {
+                textWidth = titleArea.Width() + 4;
+                textHeight = titleArea.Height();
+            }
+        }
+        titleBottom = textHeight + marginY + 3;
+        if (static_cast<cIGZString&>(text).Strlen() > 0)
+        {
+            if (textFont->Measure(static_cast<cIGZString&>(text).ToChar(), static_cast<cIGZString&>(text).Strlen(), &textArea, 0, 250, width))
+            {
+                if (textWidth < textArea.Width())
+                    textWidth = textArea.Width();
+                if (textHeight > 0)
+                    textHeight += 4;
+                textHeight += textArea.Height();
+            }
+        }
+        if (gaugeImage)
+        {
+            uint32_t gaugeWidth = gaugeImage->Width() * gaugeCount;
+            uint32_t gaugeHeight = gaugeImage->Height() / 2;
+            if ((uint32_t)textWidth < gaugeWidth)
+                textWidth = gaugeWidth;
+            textHeight += gaugeHeight + 8;
+            gaugeArea.left = (textWidth - gaugeWidth) / 2;
+            gaugeArea.right = gaugeArea.left + gaugeWidth;
+            gaugeArea.top = titleArea.Height() + 4;
+            gaugeArea.bottom = gaugeArea.top + gaugeHeight;
+        }
+        else
+            gaugeArea.Set(0, 0, 0, 0);
+        boxWidth = textWidth + marginX * 2 + iconWidth;
+        boxHeight = textHeight < iconHeight ? iconHeight + marginY * 2 : textHeight + marginY * 2;
+        textHeight += 2;
+        if (!textBuffer || (int)textBuffer->Width() != boxWidth || (int)textBuffer->Height() != boxHeight)
+        {
+            if (service)
+                service->CreateBuffer(textBuffer.AsPP());
+            if (textBuffer)
+                textBuffer->Init(textWidth, textHeight, cGZBufferFormat(1, 0));
+        }
+        if (textBuffer)
+        {
+            if (textBuffer->Lock(0x8010) && frameImage)
+            {
+                cRZRect source;
+                cRZRect dest;
+                int upper = titleBottom - (boxHeight - textHeight) / 2;
+                int lower = textHeight - upper;
+                if (upper > 0)
+                {
+                    RZDrawBltTiled(textBuffer, frameImage, &cRZRect(X, Y, X * 2, Y * 2), &cRZRect(0, 0, textWidth, upper), 0, 0, 0);
+                }
+                if (lower > 0)
+                {
+                    RZDrawBltTiled(textBuffer, frameImage, &cRZRect(X, Y * 2, X * 2, Y * 3), &cRZRect(0, textHeight - lower, textWidth, textHeight), 0, 0, 0);
+                }
+            }
+            if (titleFont->BeginDraw(textBuffer))
+            {
+                uint32_t color = textBuffer->MakeColor(0, 0, 0);
+                if (static_cast<cIGZString&>(title).Strlen() > 0)
+                {
+                    titleArea.Offset(-titleArea.left, -titleArea.top);
+                    titleFont->Draw(textBuffer, &titleArea, static_cast<cIGZString&>(title).ToChar(), static_cast<cIGZString&>(title).Strlen(), 0, color, 0x8000000, 0, 0);
+                }
+                if (static_cast<cIGZString&>(text).Strlen() > 0)
+                {
+                    textArea.Offset(-textArea.left, -textArea.top);
+                    if (static_cast<cIGZString&>(title).Strlen() > 0)
+                        textArea.Offset(0, titleArea.Height() + 4);
+                    if (gaugeImage)
+                        textArea.Offset(0, gaugeArea.Height() + 4);
+                    textFont->Draw(textBuffer, &textArea, static_cast<cIGZString&>(text).ToChar(), static_cast<cIGZString&>(text).Strlen(), 0, color, 0x8000000, 0, 0);
+                }
+                titleFont->EndDraw(textBuffer);
+            }
+        }
+        flags |= 6;
+    }
+    if (flags & 2)
+    {
+        cRZRect tail;
+        int anchorX = anchor.x;
+        int above = anchor.y - limits.top;
+        int below = limits.bottom - anchor.y;
+        int before = anchorX - limits.left;
+        int after = limits.right - anchorX;
+        int newSide;
+        if (before < X && above > X && below > X)
+            newSide = 2;
+        else if (after < X && above > X && below > X)
+            newSide = 0;
+        else if (above > boxHeight - anchorMargin.top)
+            newSide = 1;
+        else if (below > anchorMargin.bottom + boxHeight)
+            newSide = 3;
+        else if (before > boxWidth - anchorMargin.left)
+            newSide = 0;
+        else
+            newSide = after > anchorMargin.right + boxWidth ? 2 : 1;
+        if (side != newSide)
+        {
+            side = (uint8_t)newSide;
+            flags |= 4;
+        }
+        switch (side)
+        {
+            case 1:
+            {
+                if (boxWidth < X * 3)
+                    boxWidth = X * 3;
+                if (boxHeight < X * 3 / 2)
+                    boxHeight = X * 3 / 2;
+                int half = X / 2;
+                int left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
+                int right = left + boxWidth;
+                int top = anchorMargin.top - boxHeight + anchor.y;
+                int bottom = top + boxHeight;
+                boxArea.left = left;
+                boxArea.top = top;
+                boxArea.bottom = bottom;
+                boxArea.right = right;
+                totalArea = boxArea;
+                totalArea.bottom += Y * 3 / 2;
+                int inset = half + X;
+                int high = right - inset;
+                if (anchorX < left + inset)
+                    anchorX = left + inset;
+                else if (anchorX > high)
+                    anchorX = high;
+                tail.left = anchorX - half;
+                tail.right = tail.left + X;
+                tail.top = Y / 2 - Y + bottom;
+                tail.bottom = tail.top + Y * 2;
+                break;
+            }
+            case 3:
+            {
+                if (boxWidth < X * 3)
+                    boxWidth = X * 3;
+                if (boxHeight < X * 3 / 2)
+                    boxHeight = X * 3 / 2;
+                int half = X / 2;
+                int left = Clamp(anchorX - boxWidth / 2, limits.left, limits.right - boxWidth);
+                int right = left + boxWidth;
+                int top = anchor.y + anchorMargin.bottom;
+                int bottom = top + boxHeight;
+                boxArea.left = left;
+                boxArea.top = top;
+                boxArea.bottom = bottom;
+                boxArea.right = right;
+                totalArea = boxArea;
+                totalArea.top += Y * -3 / 2;
+                int inset = half + X;
+                int high = right - inset;
+                if (anchorX < left + inset)
+                    anchorX = left + inset;
+                else if (anchorX > high)
+                    anchorX = high;
+                tail.left = anchorX - half;
+                tail.right = tail.left + X;
+                tail.bottom = Y / 2 + top;
+                tail.top = tail.bottom - Y * 2;
+                break;
+            }
+            case 0:
+            {
+                if (boxHeight < X * 2)
+                    boxHeight = X * 2;
+                int left = anchorX + anchorMargin.left - boxWidth;
+                int right = left + boxWidth;
+                int top = Clamp(anchor.y - boxHeight / 2, limits.top, limits.bottom - boxHeight);
+                int bottom = top + boxHeight;
+                boxArea.left = left;
+                boxArea.top = top;
+                boxArea.bottom = bottom;
+                boxArea.right = right;
+                totalArea = boxArea;
+                totalArea.right += X * 3 / 2;
+                int anchorY = Clamp(anchor.y, top + Y, bottom - Y);
+                tail.top = anchorY - X / 2;
+                tail.left = right - X + X / 2;
+                tail.right = tail.left + X * 2;
+                tail.bottom = tail.top + Y;
+                break;
+            }
+            case 2:
+            {
+                if (boxHeight < X * 2)
+                    boxHeight = X * 2;
+                int left = anchorX + anchorMargin.right;
+                int right = left + boxWidth;
+                int top = Clamp(anchor.y - boxHeight / 2, limits.top, limits.bottom - boxHeight);
+                int bottom = top + boxHeight;
+                boxArea.left = left;
+                boxArea.top = top;
+                boxArea.bottom = bottom;
+                boxArea.right = right;
+                totalArea = boxArea;
+                totalArea.left += X * -3 / 2;
+                int anchorY = Clamp(anchor.y, top + Y, bottom - Y);
+                tail.top = anchorY - X / 2;
+                tail.right = left + X / 2;
+                tail.left = tail.right - X * 2;
+                tail.bottom = tail.top + Y;
+                break;
+            }
+        }
+        if (tailArea != tail)
+        {
+            tailArea = tail;
+            flags |= 4;
+        }
+    }
+    if (flags & 4)
+    {
+        cRZRect box = boxArea;
+        cRZRect tail = tailArea;
+        box.Offset(-totalArea.left, -totalArea.top);
+        tail.Offset(-totalArea.left, -totalArea.top);
+        uint32_t upperHeight = titleBottom - Y;
+        uint32_t lowerHeight = box.Height() - titleBottom - Y;
+        if (!boxBuffer || totalArea.Width() != (int)boxBuffer->Width() || totalArea.Height() != (int)boxBuffer->Height())
+        {
+            if (service)
+                service->CreateBuffer(boxBuffer.AsPP());
+            if (boxBuffer)
+                boxBuffer->Init(totalArea.Width(), totalArea.Height(), cGZBufferFormat(1, 0));
+        }
+        if (boxBuffer && boxBuffer->Lock(0x8010))
+        {
+            boxBuffer->Fill(0, 0);
+            cRZRect source;
+            cRZRect dest;
+            if (frameImage)
+            {
+                if (upperHeight > 0)
+                {
+                    int middle = box.top + titleBottom;
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y, X, Y * 2), &cRZRect(box.left, box.top + Y, box.left + X, middle), 0, 0, 0);
+                    int right = box.right - X;
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y, X * 4, Y * 2), &cRZRect(right, box.top + Y, box.right, middle), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y, X * 2, Y * 2), &cRZRect(box.left + X, box.top + Y, right, middle), 0, 0, 0);
+                }
+                if (lowerHeight > 0)
+                {
+                    int middle = box.bottom - lowerHeight - Y;
+                    int bottom = box.bottom - Y;
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(0, Y * 2, X, Y * 3), &cRZRect(box.left, middle, box.left + X, bottom), 0, 0, 0);
+                    int right = box.right - X;
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X * 3, Y * 2, X * 4, Y * 3), &cRZRect(right, middle, box.right, bottom), 0, 0, 0);
+                    RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 2, X * 2, Y * 3), &cRZRect(box.left + X, middle, right, bottom), 0, 0, 0);
+                }
+                boxBuffer->Draw(frameImage, &cRZRect(0, 0, X, Y), &cRZRect(box.left, box.top, box.left + X, box.top + Y), 0);
+                int right = box.right - X;
+                boxBuffer->Draw(frameImage, &cRZRect(X * 3, 0, X * 4, Y), &cRZRect(right, box.top, box.right, box.top + Y), 0);
+                int bottom = box.bottom - Y;
+                boxBuffer->Draw(frameImage, &cRZRect(0, Y * 3, X, Y * 4), &cRZRect(box.left, bottom, box.left + X, box.bottom), 0);
+                boxBuffer->Draw(frameImage, &cRZRect(X * 3, Y * 3, X * 4, Y * 4), &cRZRect(right, bottom, box.right, box.bottom), 0);
+                RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, 0, X * 2, Y), &cRZRect(box.left + X, box.top, right, box.top + Y), 0, 0, 0);
+                RZDrawBltTiled(boxBuffer, frameImage, &cRZRect(X, Y * 3, X * 2, Y * 4), &cRZRect(box.left + X, bottom, right, box.bottom), 0, 0, 0);
+                switch (side)
+                {
+                    case 1:
+                    {
+                        boxBuffer->Draw(frameImage, &cRZRect(X * 4, Y * 2, X * 5, Y * 4), &tail, 0);
+                        break;
+                    }
+                    case 3:
+                    {
+                        boxBuffer->Draw(frameImage, &cRZRect(X * 4, 0, X * 5, Y * 2), &tail, 0);
+                        break;
+                    }
+                    case 0:
+                    {
+                        boxBuffer->Draw(frameImage, &cRZRect(X * 2, Y * 4, X * 4, Y * 5), &tail, 0);
+                        break;
+                    }
+                    case 2:
+                    {
+                        boxBuffer->Draw(frameImage, &cRZRect(0, Y * 4, X * 2, Y * 5), &tail, 0);
+                        break;
+                    }
+                }
+            }
+            cRZRect textArea;
+            textArea.left = box.left + marginX + iconWidth;
+            textArea.right = textArea.left + textWidth;
+            textArea.top = (boxArea.Height() - textHeight) / 2 + box.top;
+            textArea.bottom = textArea.top + textHeight;
+            if (textBuffer)
+                boxBuffer->Draw(textBuffer, textBuffer->GetArea(), &textArea, 0);
+            boxBuffer->Unlock(0x8010);
+        }
+    }
+    flags = 0;
+    const cRZPoint* origin = GetMainWindow()->GetOrigin();
+    int offsetX = -origin->x;
+    int offsetY = -origin->y;
+    if (boxBuffer)
+    {
+        cRZRect area = totalArea;
+        area.Offset(offsetX, offsetY);
+        cRZRect dest = area;
+        canvas->Draw(boxBuffer, boxBuffer->GetArea(), &dest);
+        if (iconImage)
+        {
+            cRZRect area;
+            area.left = boxArea.left + marginX;
+            area.right = area.left + iconImage->Width();
+            area.top = (boxArea.Height() - iconHeight) / 2 + boxArea.top;
+            area.bottom = area.top + iconImage->Height();
+            area.Offset(offsetX, offsetY);
+            cRZRect dest = area;
+            canvas->Draw(iconImage, iconImage->GetArea(), &dest);
+        }
+    }
+    else
+    {
+        if (iconImage)
+        {
+            cRZRect area;
+            area.left = boxArea.left + marginX;
+            area.right = area.left + iconImage->Width();
+            area.top = (boxArea.Height() - iconHeight) / 2 + boxArea.top;
+            area.bottom = area.top + iconImage->Height();
+            area.Offset(offsetX, offsetY);
+            cRZRect dest = area;
+            canvas->Draw(iconImage, iconImage->GetArea(), &dest);
+        }
+    }
+    if (gaugeImage)
+    {
+        cRZRect source;
+        cRZRect area = gaugeArea;
+        area.Offset(boxArea.left + marginX + iconWidth, boxArea.top + marginX);
+        area.Offset(offsetX, offsetY);
+        source.Set(0, gaugeImage->Height() / 2, gaugeImage->Width(), gaugeImage->Height() / 2 + area.Height());
+        canvas->DrawStretched(gaugeImage, &source, &area, 0, 0);
+        area.right = area.left + (int)(area.Width() * gaugeLevel);
+        source.Set(0, 0, gaugeImage->Width(), area.Height());
+        canvas->DrawStretched(gaugeImage, &source, &area, 0, 0);
+    }
+    return true;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
