@@ -1,0 +1,1 @@
+005BA2F0	noratheexplora	b129 dg: 252 combinations of getters for the half sizes (by value, per axis, by reference), getters for sine and cosine, seven forms of the dot product in tests 3 and 4 and three spellings of the turn terms: best stays 4 rows (turn.c * offset.x before turn.s * offset.y in test 3). Written from the binary only.

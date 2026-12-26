@@ -106,9 +106,9 @@ void cSC4CellRegion::Grow(int corners)
 	--bounds.top;
 	++bounds.right;
 	++bounds.bottom;
-	cSC4CellRegion grown(bounds, false);
 	int offsetX = mBounds.left - bounds.left;
 	int offsetZ = mBounds.top - bounds.top;
+	cSC4CellRegion grown(bounds, false);
 	for (int x = 0, lastX = mBounds.right - mBounds.left; x <= lastX; ++x)
 	{
 		for (int z = 0, lastZ = mBounds.bottom - mBounds.top; z <= lastZ; ++z)

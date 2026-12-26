@@ -193,6 +193,7 @@ public:
 	void AddIndices(int count);                                 // 0x005EC850
 	const uint16_t *GetIndices();                               // 0x004ABAD0
 	int GetIndexCount();                                        // 0x0080BC00
+	int VerticesPerPrimitive() const { return mVerticesPerPrimitive; }
 
 	uint32_t field_0x00;
 	uint32_t field_0x04;
@@ -271,7 +272,7 @@ void cSC4GeometrySourcedParticlesEffect::RenderBufferedParticles(SC4DrawContext 
 		mPrimitivePools[0].Clear();
 		mPrimitivePools[0].AddIndices(count);
 		// worked out before the binary loads mVertexBuffer
-		tParticleVertex *vertices = mVertexBuffer->Lock(0, mPrimitivePools[0].mVerticesPerPrimitive * count);
+		tParticleVertex *vertices = mVertexBuffer->Lock(0, mPrimitivePools[0].VerticesPerPrimitive() * count);
 		if (!vertices)
 			return;
 		__try

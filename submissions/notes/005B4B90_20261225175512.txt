@@ -1,0 +1,1 @@
+005B4B90	noratheexplora	b129 df: GetVerticesPerPrimitive() in the Lock call fixes that place without the local (0.033 -> 0.025). The 17 pairs of x87 operand order do not react to any single getter, to 75 declaration orders or to the header spellings of fl_forms.py. Written from the binary only.

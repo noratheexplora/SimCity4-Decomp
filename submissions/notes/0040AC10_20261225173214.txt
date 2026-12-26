@@ -1,0 +1,1 @@
+0040AC10	noratheexplora	b129: matches with a second 'return 0;' right after target->Cancel(). It is redundant there (the function returns 0 anyway) and only moves a load and a pop; held: .local/keep/batch129/agentfv/held/0040AC10_redundant_return.cpp. Written from the binary only.

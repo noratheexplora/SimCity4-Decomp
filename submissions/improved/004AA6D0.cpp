@@ -65,34 +65,48 @@ struct tCell
 struct tCellRect
 {
 	int left, top, right, bottom;
+	tCellRect() {}
+	tCellRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
+	int Width() const { return right - left + 1; }
+	int Height() const { return bottom - top + 1; }
 };
 
-// Bit map of cells.
+// One bit per cell, a column of 32-bit words for each x.
 class cRZCellMapBool
 {
 public:
 	cRZCellMapBool(uint32_t width, uint32_t height, const bool &fill);   // 0x004422A0
 	virtual ~cRZCellMapBool()
 	{
-		if (mData)
+		if (mColumns)
 		{
 			for (uint32_t i = 0; i < mWidth; i++)
-				delete[] mData[i];
-			delete[] mData;
+				delete[] mColumns[i];
+			delete[] mColumns;
 		}
 	}
-	void Clear(uint32_t x, uint32_t z) { mData[x][z >> 5] &= ~(1 << (z & 31)); }
-private:
+	void SetValue(uint32_t x, uint32_t z, bool value)
+	{
+		uint32_t index = z >> 5;
+		if (value)
+			mColumns[x][index] |= 1 << (z & 31);
+		else
+			mColumns[x][index] &= ~(1 << (z & 31));
+	}
+
 	uint32_t mWidth, mHeight, mWordCount;
-	uint32_t **mData;
+	uint32_t **mColumns;
 };
 class cSC4CellRegion
 {
 public:
-	cSC4CellRegion(const tCellRect &cells, bool fill)
-		: mBounds(cells), mCells(cells.right - cells.left + 1, cells.bottom - cells.top + 1, fill) {}
-	void Clear(int x, int z) { mCells.Clear(x - mBounds.left, z - mBounds.top); }
-private:
+	cSC4CellRegion(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells(bounds.Width(), bounds.Height(), fill) {}
+	void SetCell(int x, int z, bool value)
+	{
+		uint32_t column = x - mBounds.left, row = z - mBounds.top;
+		mCells.SetValue(column, row, value);
+	}
+
 	tCellRect mBounds;
 	cRZCellMapBool mCells;
 };
@@ -319,8 +333,11 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 	int index = 0;
 	for (ChangeIterator it = mChanges.begin(); it != mChanges.end(); ++it, ++index)
 	{
-		if (it->isAdding && (it->network == 3 || it->network == 12 || it->network == 8))
+		if (it->isAdding)
 		{
+			const sConnectionChange &change = *it;
+			if (change.network != 3 && change.network != 12 && change.network != 8)
+				continue;
 			bool half = ++halfCount % 2 == 0;
 			isFirstHalf[index] = half;
 			if (it->x >= 0 && it->z <= lastZ)
@@ -336,6 +353,7 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 	{
 		int x = it->x;
 		int z = it->z;
+		int network = it->network;
 		int side;
 		int startX, startZ, endX, endZ;
 		if (x < 0)
@@ -373,8 +391,10 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 		uint32_t edgeMask = 0xff << (side * 8);
 		uint32_t edgeFlags = 2 << (side * 8);
 		int cellCount = 1;
-		int toolKind;
-		switch (it->network)
+		// codegen-only: start value and one test after the switch instead of a default case; cl threads the test away. Only the block order
+		// of the original (all cases behind the default call) speaks for it; with the call in a default case rel is 0.373.
+		int toolKind = -1;
+		switch (network)
 		{
 		case 1:
 			toolKind = 1;
@@ -411,8 +431,10 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 			toolKind = 7;
 			cellCount = 2;
 			break;
-		default:
-			region->AddConnection(it->network, x, z, isIncoming[index]);
+		}
+		if (toolKind < 0)
+		{
+			region->AddConnection(network, x, z, isIncoming[index]);
 			continue;
 		}
 
@@ -453,7 +475,7 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 								occupantManager->GetOccupantByType(&occupant, cellX, cellZ, 0x2890d4de);
 								if (occupant)
 								{
-									cells.Clear(cellX, cellZ);
+									cells.SetCell(cellX, cellZ, false);
 									occupant->Release();
 								}
 								else
@@ -462,13 +484,13 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 									occupantManager->GetOccupantByType(&otherOccupant, cellX, cellZ, 0x0990b2ea);
 									if (otherOccupant)
 									{
-										cells.Clear(cellX, cellZ);
+										cells.SetCell(cellX, cellZ, false);
 										otherOccupant->Release();
 									}
 								}
 							}
 							else if (lots->GetLot(cellX, cellZ))
-								cells.Clear(cellX, cellZ);
+								cells.SetCell(cellX, cellZ, false);
 						}
 					}
 					cRZAutoRefCount<cSC4ConnectionFilter> filter(new cSC4ConnectionFilter(cellCount));

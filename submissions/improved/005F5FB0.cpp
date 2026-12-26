@@ -104,35 +104,35 @@ struct cTextVertex
 {
 	float x, y, z, u, v;
 };
-// Inferred: inline helpers that take the vertex array and an index (the binary reads the vector's begin once per vertex and
-// indexes it for every component). Names of the helpers and of the members of the class are guesses.
-inline void SetVertex(cColorVertex *vertices, int index, float x, float y, float z, uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha)
+// Inferred: inline helpers that fill one vertex (with them the text loop of the binary comes out exactly).
+// Names of the helpers and of the members of the class are guesses.
+inline void SetVertex(cColorVertex &vertex, float x, float y, float z, uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha)
 {
-	vertices[index].x = x;
-	vertices[index].y = y;
-	vertices[index].z = z;
-	vertices[index].red = red;
-	vertices[index].green = green;
-	vertices[index].blue = blue;
-	vertices[index].alpha = alpha;
+	vertex.x = x;
+	vertex.y = y;
+	vertex.z = z;
+	vertex.red = red;
+	vertex.green = green;
+	vertex.blue = blue;
+	vertex.alpha = alpha;
 }
-inline void SetVertex(cTextVertex *vertices, int index, float x, float y, float z, float u, float v)
+inline void SetVertex(cTextVertex &vertex, float x, float y, float z, float u, float v)
 {
-	vertices[index].x = x;
-	vertices[index].y = y;
-	vertices[index].z = z;
-	vertices[index].u = u;
-	vertices[index].v = v;
+	vertex.x = x;
+	vertex.y = y;
+	vertex.z = z;
+	vertex.u = u;
+	vertex.v = v;
 }
 struct cSignQuad
 {
 	cTextVertex vertices[4];
 	void Set(float left, float top, float right, float bottom)
 	{
-		SetVertex(vertices, 0, left, top, 0.0f, 0.0f, 0.0f);
-		SetVertex(vertices, 1, left, bottom, 0.0f, 0.0f, 1.0f);
-		SetVertex(vertices, 2, right, bottom, 0.0f, 1.0f, 1.0f);
-		SetVertex(vertices, 3, right, top, 0.0f, 1.0f, 0.0f);
+		SetVertex(vertices[0], left, top, 0.0f, 0.0f, 0.0f);
+		SetVertex(vertices[1], left, bottom, 0.0f, 0.0f, 1.0f);
+		SetVertex(vertices[2], right, bottom, 0.0f, 1.0f, 1.0f);
+		SetVertex(vertices[3], right, top, 0.0f, 1.0f, 0.0f);
 	}
 	void Turn()
 	{
@@ -316,10 +316,10 @@ void cSC4SignpostOccupant::RebuildModel()
 	uint8_t green = kBoardColors[colorIndex][1];
 	uint8_t blue = kBoardColors[colorIndex][2];
 	uint8_t alpha = kBoardColors[colorIndex][3];
-	SetVertex(mBoard, 0, textLeft, textTop, 0.0f, red, green, blue, alpha);
-	SetVertex(mBoard, 1, textLeft, textBottom, 0.0f, red, green, blue, alpha);
-	SetVertex(mBoard, 2, textRight, textBottom, 0.0f, red, green, blue, alpha);
-	SetVertex(mBoard, 3, textRight, textTop, 0.0f, red, green, blue, alpha);
+	SetVertex(mBoard[0], textLeft, textTop, 0.0f, red, green, blue, alpha);
+	SetVertex(mBoard[1], textLeft, textBottom, 0.0f, red, green, blue, alpha);
+	SetVertex(mBoard[2], textRight, textBottom, 0.0f, red, green, blue, alpha);
+	SetVertex(mBoard[3], textRight, textTop, 0.0f, red, green, blue, alpha);
 
 	mFrame[0].Set(textLeft, textTop, textRight, textBottom);
 	mFrame[1].Set(left, top, textLeft, textTop);
@@ -346,10 +346,10 @@ void cSC4SignpostOccupant::RebuildModel()
 		mLines[i]->GetTextureArea(&area);
 		mLines[i]->GetSize(&size);
 		lineRight += camera->PixelsToWorld((float)size.width) * scale;
-		SetVertex(&mTextVertices[0], vertex++, lineLeft, textTop, 0.0f, area.left, area.top);
-		SetVertex(&mTextVertices[0], vertex++, lineLeft, textBottom, 0.0f, area.left, area.bottom);
-		SetVertex(&mTextVertices[0], vertex++, lineRight, textBottom, 0.0f, area.right, area.bottom);
-		SetVertex(&mTextVertices[0], vertex++, lineRight, textTop, 0.0f, area.right, area.top);
+		SetVertex(mTextVertices[vertex++], lineLeft, textTop, 0.0f, area.left, area.top);
+		SetVertex(mTextVertices[vertex++], lineLeft, textBottom, 0.0f, area.left, area.bottom);
+		SetVertex(mTextVertices[vertex++], lineRight, textBottom, 0.0f, area.right, area.bottom);
+		SetVertex(mTextVertices[vertex++], lineRight, textTop, 0.0f, area.right, area.top);
 		lineLeft = lineRight;
 	}
 
@@ -358,10 +358,10 @@ void cSC4SignpostOccupant::RebuildModel()
 		float gap = camera->PixelsToWorld(2.0f);
 		lineLeft += gap;
 		lineRight += camera->PixelsToWorld(2.0f) * scale + gap;
-		SetVertex(mCaret, 0, lineLeft, textTop, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
-		SetVertex(mCaret, 1, lineLeft, textBottom, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
-		SetVertex(mCaret, 2, lineRight, textBottom, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
-		SetVertex(mCaret, 3, lineRight, textTop, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
+		SetVertex(mCaret[0], lineLeft, textTop, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
+		SetVertex(mCaret[1], lineLeft, textBottom, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
+		SetVertex(mCaret[2], lineRight, textBottom, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
+		SetVertex(mCaret[3], lineRight, textTop, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
 	}
 
 	mTransform.ClearScale();

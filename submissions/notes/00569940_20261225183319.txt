@@ -1,0 +1,1 @@
+00569940	noratheexplora	b129 dg: 720 combinations of Length sums (all orders, brackets, Square template), five Normalize bodies, Rotate and operator* parameter forms: best 17 rows against 19, x87 order only, not filed. Written from the binary only.

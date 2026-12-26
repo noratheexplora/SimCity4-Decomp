@@ -1,0 +1,1 @@
+005F9000	noratheexplora	b129 ga: about 700 products (holder constructor forms, declaration order of holder and result, separate or joined key tests, inline IsKeyDown, inline service getter with out pointer, result test forms). Holder at the top with a second p = 0 has all instructions; the first zero store stays after the load of GetKeyState. Written from the binary only.

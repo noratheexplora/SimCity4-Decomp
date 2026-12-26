@@ -51,7 +51,7 @@ public:
 	int columns, rows;                               // +0x30
 };
 
-inline int FloorDiv(int value, int divisor)
+inline int FloorDiv(const int &value, const int &divisor)
 {
 	int quotient = value / divisor;
 	if (value >= 0)

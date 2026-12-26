@@ -1,0 +1,1 @@
+004E3A10	noratheexplora	b129 ga: 192 products with wealth >= 7 (raw pointer or two holder forms, zone test written out or as inline helper, order of the cache stores, else if, !(w < 7), one joined condition): all 66 strict lines or more against 4 for the wealth > 6 draft (listings not looked at one by one; consistent with the known esi/edi swap). Written from the binary only.

@@ -32,19 +32,18 @@ inline cS3DVector3 operator*(const cS3DVector3 &v, float s) { return cS3DVector3
 // Loads its three arguments before it multiplies them.
 inline float GetVectorLength(float x, float y, float z)
 {
-	float sum = x * x;
-	sum += y * y;
-	sum += z * z;
-	return sqrtf(sum);
+	float squared = x * x + y * y + z * z;
+	return sqrtf(squared);
 }
 extern float kOne_00B0E31C;   // 1.0f
 
 inline void cS3DVector3::Normalize()
 {
-	float scale_length = GetVectorLength(x, y, z); 
-	x /= scale_length;
-	y /= scale_length;
-	z /= scale_length;
+	float length = GetVectorLength(x, y, z);
+	float scale = kOne_00B0E31C / length;
+	x = x * scale;
+	y = y * scale;
+	z = z * scale;
 }
 void CrossProduct_005D6F10(const cS3DVector3 &a, const cS3DVector3 &b, cS3DVector3 &result);
 
@@ -122,8 +121,8 @@ extern const float kZoomPitch_00ABCFD8[5];
 // Fast float to int conversions of the engine.
 inline int RoundToInt(float value)
 {
-	float biased = value + 12582912.0f;
-	return *reinterpret_cast<int *>(&biased) - 0x4b400000;
+	value += 12582912.0f;
+	return *reinterpret_cast<int *>(&value) - 0x4b400000;
 }
 // codegen-only: __forceinline because the plain inline function stays a call (tested alone in this file, rel 0.130); the original expands it.
 __forceinline int FloorToInt(float value)
@@ -207,9 +206,7 @@ void SC4ViewUtilities::Initialize(cSC4CameraControl *control)
 			control->GetViewportSize(&width, &height);
 			mWidth = width;
 			mHeight = height;
-			mViewportSize[0] = (float)width;
-			mViewportSize[1] = (float)height;
-			mViewportSize[2] = 1.0f;
+			mViewportSize.Set((float)width, (float)height, 1.0f);
 			control->GetViewOffset(&mOffsetX, &mOffsetY);
 			camera->GetViewVolume(&mView.left, &mView.right, &mView.bottom, &mView.top, &mView.depth.nearZ, &mView.depth.farZ);
 			mWorldToScreen.x = mViewportSize[0] / (mView.right - mView.left);
@@ -332,4 +329,5 @@ void SC4ViewUtilities::Initialize(cSC4CameraControl *control)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: the three vector normalisations divided the literal 1.0 at 0xA81228; the binary reads the variable at 0xB0E31C there
 // improves: 007F83F0

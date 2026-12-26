@@ -133,6 +133,7 @@ extern cRZRandomMT DAT_00b21d78;
 struct tVehicleParameters
 {
 	char pad_0x00[0x4c];
+	float GetMaximumShakeSpeed() const { return maximumShakeSpeed; }
 	float maximumShakeSpeed;                                    // +0x4c
 	float shakeAngle;                                           // +0x50, in degrees
 };
@@ -235,10 +236,10 @@ bool cSC4Train::DoAnimationTick(int tick, float elapsed)
 		if (vehicleTemplate)
 		{
 			const tVehicleParameters *parameters = vehicleTemplate->GetParameters();
-			if (parameters && shakeSpeed < parameters->maximumShakeSpeed)
+			if (parameters && shakeSpeed < parameters->GetMaximumShakeSpeed())
 			{
 				// two values of their own: the binary finishes the quotient and the product before it multiplies them (0x00557DD5)
-				float fraction = shakeSpeed / parameters->maximumShakeSpeed;
+				float fraction = shakeSpeed / parameters->GetMaximumShakeSpeed();
 				float maximumAngle = DegreesToRadians(parameters->shakeAngle);
 				float limit = fraction * maximumAngle;
 				double upper = limit;

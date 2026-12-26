@@ -1,0 +1,1 @@
+00600810	noratheexplora	b129 fx: 0.027 stays (strict 18). 28 forms of the last append tested: end() - start - begin(), iterators, substr, text.size() as the count, start against size() by iterators or !=; the size is still taken from ebx, and other library headers in front change nothing. append(begin() + start, end()) with an iterator test gives 24. Written from the binary only.

@@ -1,0 +1,1 @@
+006046D0	noratheexplora	b129 de: the pixel address again: 45 forms (inline helper with coordinates, rectangle or image, unsigned/long members, getters, index forms, shift, bytes per pixel, const and void pointers) leave the operand order (original: rect->top in edx, then imul by the pitch); helpers cost 16 rows and more. Written from the binary only.

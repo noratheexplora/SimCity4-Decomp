@@ -1,0 +1,1 @@
+00691E20	noratheexplora	b129 de: 17 more forms of the tax statements (difficulty and factor as locals, factor order, /1200, float tax, casts, reference to the group entry, value reused): 2 rows at best, mov ebp,edx stays before the load of mCity. Written from the binary only.

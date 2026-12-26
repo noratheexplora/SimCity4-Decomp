@@ -1,0 +1,1 @@
+0065B700	noratheexplora	b129 dg: 108 forms of the matrix product (rows times matrix, SetRow, SetColumn, element by element in both orders, 16 values; three groupings; Vec4 constructor by initialiser, body, reference): none below the filed 130 rows. A constructor with only w by reference gives 102 rows, not filed (no reason for one parameter alone). Written from the binary only.

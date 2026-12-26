@@ -107,6 +107,7 @@ public:
 	void CreateVertexNormals();
 private:
 	void *model;                                                 // +0x00
+	cIS3DMeshSet * GetMeshSet() const { return meshSet; }
 	cIS3DMeshSet *meshSet;                                       // +0x04
 	int field_0x08;
 	std::vector<cS3DVertexBuffer *> buffers;                     // +0x0c
@@ -128,12 +129,12 @@ void cS3DNormalBuilder::CreateVertexNormals()
 		weights.resize(count);
 		std::fill(weights.begin(), weights.end(), 0.0f);
 		cS3DVertexBuffer *buffer = buffers[i];
-		int stride = buffer->stride;
 		char *data = buffer->data;
-		for (uint32_t primitive = 0; primitive < meshSet->GetMesh(i)->GetPrimitiveBuffer()->GetPrimitives().size(); ++primitive)
+		int stride = buffer->stride;
+		for (uint32_t primitive = 0; primitive < GetMeshSet()->GetMesh(i)->GetPrimitiveBuffer()->GetPrimitives().size(); ++primitive)
 		{
 			int corners[3];
-			triangles.Init(meshSet->GetMesh(i), primitive);
+			triangles.Init(GetMeshSet()->GetMesh(i), primitive);
 			while (triangles.GetNext(corners))
 			{
 				a = *reinterpret_cast<cS3DVector3 *>(data + corners[0] * stride);
@@ -159,6 +160,6 @@ void cS3DNormalBuilder::CreateVertexNormals()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
 // fixes-bug: the old draft calls Init and Next of the triangle iterator 4 bytes into the object the constructor built; the binary uses the same address for the constructor, Init, Next and the destructor
+// submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00803370

@@ -65,7 +65,7 @@ struct IndexBuffer
 	static void *operator new(size_t size) { return AllocateMeshObject(size); }
 	static void operator delete(void *p, size_t size) { FreeMeshObject(p, size); }
 	void AddRef() { ++references; }
-	__forceinline void Release() { if (references > 1) --references; else delete this; }
+	void Release() { if (references > 1) --references; else delete this; }
 };
 struct VertexBuffer
 {
@@ -79,7 +79,7 @@ struct VertexBuffer
 	static void *operator new(size_t size) { return AllocateMeshObject(size); }
 	static void operator delete(void *p, size_t size) { FreeMeshObject(p, size); }
 	void AddRef() { ++references; }
-	__forceinline void Release() { if (references > 1) --references; else delete this; }
+	void Release() { if (references > 1) --references; else delete this; }
 };
 struct Primitive
 {
@@ -140,6 +140,7 @@ struct TexturedClipper                   // 0x50 bytes
 	char pad_0x38[0x14];
 	bool heightOnly;                     // +0x4C
 	TexturedClipper(const TexturedClipper &other);                               // 0x6183C0
+	void SetSource(const char *source, unsigned int size) { vertices = source; stride = size; }
 	~TexturedClipper();                                                          // 0x6164E0
 	static void operator delete(void *p) { FreeClipper(p); }
 	void Clear();                                                                // 0x616430
@@ -155,6 +156,7 @@ struct PlainClipper                      // 0x50 bytes
 	ClipIndices clippedIndices;          // +0x2C
 	char pad_0x38[0x14];
 	bool heightOnly;                     // +0x4C
+	void SetSource(const char *source, unsigned int size) { vertices = source; stride = size; }
 	~PlainClipper();                                                             // 0x6162F0
 	static void operator delete(void *p) { FreeClipper(p); }
 	void Clear();                                                                // 0x6163D0
@@ -231,8 +233,7 @@ void cClippedModel::Clip(const Vec3 *low, const Vec3 *high, bool heightOnly)
 		Primitive *primitive = GetPrimitive(i);
 		int rangeCount = primitive->ranges->ranges.size();
 		RangeBuffer *newRanges = new RangeBuffer;
-		RangeVector &ranges = newRanges->ranges;
-		ranges = primitive->ranges->ranges;
+				newRanges->ranges = primitive->ranges->ranges;
 		IndexBuffer *oldIndices = primitive->indices;
 		VertexBuffer *oldVertices = primitive->vertices;
 		VertexBuffer *newVertices = new VertexBuffer(oldVertices->format);
@@ -244,14 +245,13 @@ void cClippedModel::Clip(const Vec3 *low, const Vec3 *high, bool heightOnly)
 			{
 				TexturedClipper clipper(*AcquireTexturedClipper());
 				clipper.box.low = *low;
-				clipper.heightOnly = heightOnly;
-				clipper.vertices = &oldVertices->vertices[0];
 				clipper.box.high = *high;
-				clipper.stride = oldVertices->stride;
+				clipper.heightOnly = heightOnly;
+				clipper.SetSource(&oldVertices->vertices[0], oldVertices->stride);
 				clipper.clippedIndices.reserve(12);
 				clipper.clippedVertices.reserve(12);
-				if (!ranges.empty())
-					ranges.resize(clipper.Clip(&ranges[0], indices, rangeCount));
+				if (!newRanges->ranges.empty())
+					newRanges->ranges.resize(clipper.Clip(&newRanges->ranges[0], indices, rangeCount));
 				newVertices->count = clipper.TakeResult(newVertices->vertices, newIndices->indices);
 				ReleaseClipper(&clipper);
 			}
@@ -263,12 +263,11 @@ void cClippedModel::Clip(const Vec3 *low, const Vec3 *high, bool heightOnly)
 				clipper->box.low = *low;
 				clipper->box.high = *high;
 				clipper->heightOnly = heightOnly;
-				clipper->vertices = &oldVertices->vertices[0];
-				clipper->stride = oldVertices->stride;
+				clipper->SetSource(&oldVertices->vertices[0], oldVertices->stride);
 				clipper->clippedIndices.reserve(12);
 				clipper->clippedVertices.reserve(12);
-				if (!ranges.empty())
-					ranges.resize(clipper->Clip(&ranges[0], indices, rangeCount));
+				if (!newRanges->ranges.empty())
+					newRanges->ranges.resize(clipper->Clip(&newRanges->ranges[0], indices, rangeCount));
 				newVertices->count = clipper->TakeResult(newVertices->vertices, newIndices->indices);
 				ReleaseClipper(clipper);
 			}
@@ -285,5 +284,7 @@ void cClippedModel::Clip(const Vec3 *low, const Vec3 *high, bool heightOnly)
 	}
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 00618B00
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00618B00

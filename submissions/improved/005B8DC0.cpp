@@ -20,6 +20,7 @@ struct cS3DVector3
 	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
 	float operator[](int i) const { return (&x)[i]; }            // by value, as in 0x005B4B90
+	float &operator[](int i) { return (&x)[i]; }
 	__forceinline cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
 	__forceinline cS3DVector3 &operator-=(const cS3DVector3 &o) { x -= o[0]; y -= o[1]; z -= o[2]; return *this; }
 	__forceinline cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
@@ -27,8 +28,8 @@ struct cS3DVector3
 	__forceinline float LengthSquared() const { return x * x + y * y + z * z; }
 	float Length() const { return sqrt(x * x + y * y + z * z); }
 };
-__forceinline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b.x + a[1] * b.y + a[2] * b.z; }
+__forceinline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { float x = v.x * factor; float y = v.y * factor; float z = v.z * factor; return cS3DVector3(x, y, z); }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 struct cS3DMatrix3
 {
@@ -41,9 +42,10 @@ inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 // the binary reads the vector again from memory for each column, member reads would be kept in temporaries
 __forceinline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
-	return cS3DVector3(v[0] * a.rows[0][0] + v[1] * a.rows[1][0] + v[2] * a.rows[2][0],
-	                   v[0] * a.rows[0][1] + v[1] * a.rows[1][1] + v[2] * a.rows[2][1],
-	                   v[0] * a.rows[0][2] + v[1] * a.rows[1][2] + v[2] * a.rows[2][2]);
+	float x = v[0] * a.rows[0][0] + v[1] * a.rows[1][0] + v[2] * a.rows[2][0];
+	float y = v[0] * a.rows[0][1] + v[1] * a.rows[1][1] + v[2] * a.rows[2][1];
+	float z = v[0] * a.rows[0][2] + v[1] * a.rows[1][2] + v[2] * a.rows[2][2];
+	return cS3DVector3(x, y, z);
 }
 
 struct cS3DTransform
@@ -128,6 +130,7 @@ public:
 	float terrainKillChance;                                    // +0x150
 	float waterKillChance;                                      // +0x154
 
+	float GetRepelStrength() const { return repelStrength; }
 	bool HasFlag(int bit) const { return (flags >> bit) & 1; }
 };
 
@@ -196,9 +199,9 @@ bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, cons
 				ahead /= 10.0f;
 			ahead += particle->position;
 			mTransform.TransformPoint(ahead);
-			if (ahead.x > 0.0f && ahead.z > 0.0f && ahead.x < mCitySizeX && ahead.z < mCitySizeZ)
+			if (ahead[0] > 0.0f && ahead[2] > 0.0f && ahead[0] < mCitySizeX && ahead[2] < mCitySizeZ)
 			{
-				float height = ahead.y - terrain->GetHeight(0, ahead.x, ahead.z);
+				float height = ahead[1] - terrain->GetHeight(0, ahead[0], ahead[2]);
 				if (height < mDescription->repelMinimumHeight)
 				{
 					terrain->Release();
@@ -207,31 +210,28 @@ bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, cons
 				if (height < mDescription->repelHeight)
 				{
 					cS3DVector3 normal;
-					normal = terrain->GetNormal(0, ahead.x, ahead.z);
-					float depth = mDescription->repelHeight - height;
-					cS3DVector3 push(normal * (depth * depth));
-					push.y *= mDescription->repelLift;
+					normal = terrain->GetNormal(0, ahead[0], ahead[2]);
+					cS3DVector3 push(normal * ((mDescription->repelHeight - height) * (mDescription->repelHeight - height)));
+					push[1] *= mDescription->repelLift;
 					if (mDescription->HasFlag(23))
 					{
 						// turns the velocity that all particles share, its length stays the same
 						float oldLengthSquared = mSharedVelocity.LengthSquared();
-						mSharedVelocity += push * (deltaTime * mDescription->repelStrength);
+						mSharedVelocity += push * (deltaTime * mDescription->GetRepelStrength());
 						float newLengthSquared = mSharedVelocity.LengthSquared();
 						if (newLengthSquared > 0.0f)
 							mSharedVelocity *= sqrtf(oldLengthSquared) / sqrtf(newLengthSquared);
 					}
 					else
-						velocity += push * (deltaTime * mDescription->repelStrength);
+						velocity += push * (deltaTime * mDescription->GetRepelStrength());
 				}
 			}
 		}
 		else
 		{
-			float x = worldPosition->x;
-			float z = worldPosition->z;
 			if (mDescription->bounce == 0.0f)
 			{
-				float height = mTerrain->GetAltitude(x, z);
+				float height = mTerrain->GetAltitude((*worldPosition)[0], (*worldPosition)[2]);
 				if (mDescription->HasFlag(9) || height > worldPosition->y)
 				{
 					particle->position = *worldPosition;
@@ -244,11 +244,10 @@ bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, cons
 						velocity += normal * speed;
 				}
 			}
-			else if ((*worldPosition)[1] < mTerrain->GetSurfaceAltitude(x, z))
+			else if (mTerrain->GetSurfaceAltitude((*worldPosition)[0], (*worldPosition)[2]) > (*worldPosition)[1])
 			{
-				// read again after the call, into the same two slots
-				x = worldPosition->x;
-				z = worldPosition->z;
+				float x = worldPosition->x;
+				float z = worldPosition->z;
 				float height = mTerrain->GetAltitude(x, z);
 				if (mHasTerrainEffect)
 					TriggerEffect("_terrain", cS3DVector3(worldPosition->x, height, worldPosition->z));
