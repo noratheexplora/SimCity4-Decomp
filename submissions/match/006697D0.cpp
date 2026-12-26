@@ -67,7 +67,7 @@ public:
 class cISCResExemplar : public cIGZUnknown {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder *AsPropertyHolder();               // +0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();               // +0x1c
 };
 class cISCResCohort : public cIGZUnknown {
 public:
@@ -123,7 +123,7 @@ public:
 	virtual void vfn_0x23c(); virtual void vfn_0x240(); virtual void vfn_0x244(); virtual void vfn_0x248();
 	virtual void vfn_0x24c(); virtual void vfn_0x250(); virtual void vfn_0x254(); virtual void vfn_0x258();
 	virtual void vfn_0x25c(); virtual void vfn_0x260(); virtual void vfn_0x264(); virtual void vfn_0x268();
-	virtual void Refresh(bool redraw);                            // +0x26c
+	virtual void updateView(bool redraw);                            // +0x26c
 	void removeProperty();
 private:
 	cIGZWinMgr *mWinMgr;                                          // +0x04
@@ -169,7 +169,7 @@ void cSCExemplarResourceView::removeProperty()
 		if (isCohort)
 			holder = cohort->AsPropertyHolder();
 		else
-			holder = exemplar->AsPropertyHolder();
+			holder = exemplar->AsISCPropertyHolder();
 		cISCPropertyList *properties;
 		if (holder->GetPropertyList(&properties))
 		{
@@ -181,7 +181,7 @@ void cSCExemplarResourceView::removeProperty()
 					if (isCohort)
 						removed = cohort->AsPropertyHolder()->RemoveProperty(property->GetPropertyID(), false);
 					else
-						removed = exemplar->AsPropertyHolder()->RemoveProperty(property->GetPropertyID(), false);
+						removed = exemplar->AsISCPropertyHolder()->RemoveProperty(property->GetPropertyID(), false);
 					property->Release();
 				}
 			}
@@ -201,7 +201,7 @@ void cSCExemplarResourceView::removeProperty()
 	if (removed)
 	{
 		mIsModified = true;
-		Refresh(true);
+		updateView(true);
 	}
 }
 #pragma code_seg()

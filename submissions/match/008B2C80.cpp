@@ -6,7 +6,7 @@
 
 
 // the breakpoint list box (+0x130 of the window)
-class cIGZWinListBox : public cIGZUnknown
+class cIGZWinGrid : public cIGZUnknown
 {
 public:
 	virtual void vfn_0xc();
@@ -104,7 +104,7 @@ public:
 	virtual void vfn_0x17c();
 	virtual void vfn_0x180();
 	virtual void vfn_0x184();
-	virtual void Clear();   // +0x188
+	virtual void ClearAllCells();   // +0x188
 	virtual void vfn_0x18c();
 	virtual void vfn_0x190();
 	virtual void vfn_0x194();
@@ -118,7 +118,7 @@ public:
 	virtual void vfn_0x1b4();
 	virtual void vfn_0x1b8();
 	virtual void vfn_0x1bc();
-	virtual void SetCellText(int column, int row, const char *text, int length, int one, int zero);   // +0x1c0
+	virtual void SetCellTextValue(int column, int row, const char *text, int length, int one, int zero);   // +0x1c0
 };
 
 // walks the lines of a script: Next() advances start past the previous line and measures the next one
@@ -166,13 +166,13 @@ struct cLuaScriptLineReader
 class cDbgWinX
 {
 public:
-	void Fn8B2C80(cIGZWinListBox *grid, cRZString *script);   // ReadScriptDataIntoGrid
+	void Fn8B2C80(cIGZWinGrid *grid, cRZString *script);   // ReadScriptDataIntoGrid
 };
 
 #pragma code_seg(".text$008B2C80")
-void cDbgWinX::Fn8B2C80(cIGZWinListBox *grid, cRZString *script)
+void cDbgWinX::Fn8B2C80(cIGZWinGrid *grid, cRZString *script)
 {
-	grid->Clear();
+	grid->ClearAllCells();
 	if (!script->empty())
 	{
 		cLuaScriptLineReader reader(script);
@@ -184,9 +184,9 @@ void cDbgWinX::Fn8B2C80(cIGZWinListBox *grid, cRZString *script)
 			while (line.find_first_of("\r\n") != std::string::npos)
 				line.resize(line.size() - 1);
 			if (line.size() != 0)
-				grid->SetCellText(2, row, line.data(), line.size(), 1, 0);
+				grid->SetCellTextValue(2, row, line.data(), line.size(), 1, 0);
 			number.Sprintf("%u", row + 1);
-			grid->SetCellText(0, row, number.data(), number.size(), 1, 0);
+			grid->SetCellTextValue(0, row, number.data(), number.size(), 1, 0);
 			row++;
 		}
 	}

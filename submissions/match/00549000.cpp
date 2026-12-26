@@ -136,26 +136,26 @@ public:
 class cISC4OccupantFilter : public cIGZUnknown
 {
 };
-class cAutomatonTarget : public cIGZUnknown      // interface 0x69d25c60
+class cISC4FireOccupant : public cIGZUnknown      // interface 0x69d25c60
 {
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual int IsActive();                      // +0x14
+	virtual int GetTarget();                     // +0x14
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
-	virtual void AddThreat(int amount);          // +0x30
+	virtual void SetHosed(int change);          // +0x30
 };
-class cBuildingTarget : public cIGZUnknown       // interface 0xabf98cb3
+class cISC4ToxicOccupant : public cIGZUnknown       // interface 0xabf98cb3
 {
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void AddThreat(int amount);          // +0x14
+	virtual void SetHosed(int change);          // +0x14
 	virtual bool IsActive();                     // +0x18
 };
 typedef std::list<cRZAutoRefCount<cISC4Occupant>, ListAlloc<cRZAutoRefCount<cISC4Occupant> > > cOccupantList;
@@ -194,7 +194,7 @@ public:
 	virtual void GetPosition(cS3DVector3 &position);      // +0x1c
 
 	// 0x00547AD0 and 0x00547B50, same logic as their integrated sources
-	void SetAutomatonTarget(cAutomatonTarget *target, bool ordered)
+	void SetAutomatonTarget(cISC4FireOccupant *target, bool ordered)
 	{
 		int threat = 2;
 		if (mode == 2)
@@ -202,12 +202,12 @@ public:
 		else if (ordered)
 			threat = 3;
 		if (automatonTarget)
-			automatonTarget->AddThreat(-threat);
+			automatonTarget->SetHosed(-threat);
 		automatonTarget = target;
 		if (automatonTarget)
-			automatonTarget->AddThreat(threat);
+			automatonTarget->SetHosed(threat);
 	}
-	void SetBuildingTarget(cBuildingTarget *target, bool ordered)
+	void SetBuildingTarget(cISC4ToxicOccupant *target, bool ordered)
 	{
 		int threat = 2;
 		if (mode == 2)
@@ -215,10 +215,10 @@ public:
 		else if (ordered)
 			threat = 3;
 		if (buildingTarget)
-			buildingTarget->AddThreat(-threat);
+			buildingTarget->SetHosed(-threat);
 		buildingTarget = target;
 		if (buildingTarget)
-			buildingTarget->AddThreat(threat);
+			buildingTarget->SetHosed(threat);
 	}
 	bool FindTarget(const cS3DVector3 *position);
 
@@ -227,8 +227,8 @@ public:
 	int field_0x274;
 	unsigned char mode;                                   // +0x278
 	char pad_0x279[0x290 - 0x279];
-	cRZAutoRefCount<cAutomatonTarget> automatonTarget;    // +0x290
-	cRZAutoRefCount<cBuildingTarget> buildingTarget;      // +0x294
+	cRZAutoRefCount<cISC4FireOccupant> automatonTarget;    // +0x290
+	cRZAutoRefCount<cISC4ToxicOccupant> buildingTarget;      // +0x294
 	cRZAutoRefCount<cISC4OccupantFilter> automatonFilter; // +0x298
 	cRZAutoRefCount<cISC4OccupantFilter> buildingFilter;  // +0x29c
 	int targetCount;                                      // +0x2a0
@@ -239,7 +239,7 @@ bool cTargetSeeker::FindTarget(const cS3DVector3 *position)
 {
 	bool ordered = position != 0;
 	bool found = false;
-	if (automatonTarget && !automatonTarget->IsActive())
+	if (automatonTarget && !automatonTarget->GetTarget())
 		SetAutomatonTarget(0, false);
 	if (buildingTarget && !buildingTarget->IsActive())
 		SetBuildingTarget(0, false);
@@ -266,8 +266,8 @@ bool cTargetSeeker::FindTarget(const cS3DVector3 *position)
 	cS3DVector3 view;
 	view = camera->GetPosition() - from;
 	view.Normalize();
-	cRZAutoRefCount<cAutomatonTarget> automaton;
-	cRZAutoRefCount<cBuildingTarget> building;
+	cRZAutoRefCount<cISC4FireOccupant> automaton;
+	cRZAutoRefCount<cISC4ToxicOccupant> building;
 	cRZAutoRefCount<cISC4OccupantManager> manager(DAT_00b43cec->GetOccupantManager());
 
 	if (manager->GetOccupants(occupants, low, high, automatonFilter, -1))
@@ -276,7 +276,7 @@ bool cTargetSeeker::FindTarget(const cS3DVector3 *position)
 		{
 			cISC4Occupant *occupant = *it;
 			bool active = false;
-			if (occupant->QueryInterface(0x69d25c60, automaton.AsPPVoid()) && automaton->IsActive())
+			if (occupant->QueryInterface(0x69d25c60, automaton.AsPPVoid()) && automaton->GetTarget())
 				active = true;
 			automaton = 0;
 			if (active)

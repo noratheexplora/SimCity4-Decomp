@@ -42,7 +42,7 @@ public:
 	}
 };
 
-class cSC4AirTrafficManager
+class cISC4AircraftManager
 {
 public:
 	void GetRunwayEnds(int32_t airport, cPointVector &ends);   // 0x4FC7B0
@@ -52,25 +52,25 @@ public:
 #define VFN virtual void VFN_NAME(vfn_, __COUNTER__)();
 #define VFN4 VFN VFN VFN VFN
 #define VFN16 VFN4 VFN4 VFN4 VFN4
-class cISC4App
+class cISC4City
 {
 public:
 	VFN16 VFN16 VFN4 VFN4 VFN4 VFN
-	virtual cSC4AirTrafficManager *GetAirTrafficManager();     // +0xb4
+	virtual cISC4AircraftManager *GetAircraftManager();     // +0xb4
 };
 class cRZRandom
 {
 public:
 	int32_t RandWeighted(int32_t count, const double *weights);   // 0x913AD3
 };
-extern cISC4App *DAT_00b43cec;
+extern cISC4City *DAT_00b43cec;
 extern cRZRandom *DAT_00b21af4;
 
 class cSC4Airplane
 {
 public:
 	VFN4 VFN4 VFN4 VFN
-	virtual void SetDone(int32_t state);                       // +0x34
+	virtual void Remove(int32_t state);                       // +0x34
 	float EvaluateClearance(const cS3DVector3 &position, const cS3DVector3 &direction);   // 0x4FD790
 	void PickRunwayDirection(int32_t airport, cS3DVector3 &start, cS3DVector3 &direction, bool landing);
 
@@ -84,7 +84,7 @@ public:
 #pragma code_seg(".text$00502520")
 void cSC4Airplane::PickRunwayDirection(int32_t airport, cS3DVector3 &start, cS3DVector3 &direction, bool landing)
 {
-	cSC4AirTrafficManager *manager = DAT_00b43cec->GetAirTrafficManager();
+	cISC4AircraftManager *manager = DAT_00b43cec->GetAircraftManager();
 	cPointVector ends;
 	manager->GetRunwayEnds(airport, ends);
 	int32_t count = ends.size();
@@ -115,7 +115,7 @@ void cSC4Airplane::PickRunwayDirection(int32_t airport, cS3DVector3 &start, cS3D
 		mRunwayFarEnd = ends[second];
 		return;
 	}
-	SetDone(0);
+	Remove(0);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

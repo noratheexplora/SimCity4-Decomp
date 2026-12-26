@@ -76,35 +76,28 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISCPropertyHolder *AsISCPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C();
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x24();
+	virtual void GetBoundingBox(cS3DVector3 *minimum, cS3DVector3 *maximum);   // +0x28
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual uint32_t GetTransitBlockCount();   // +0x8C
+	virtual uint32_t vfn_0x8C();   // +0x8C
 };
 
-class cISC4Model
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void GetBoundingBox(cS3DVector3 *minimum, cS3DVector3 *maximum);   // +0x28
-};
 
-class cISC4BuildingOccupant
+class cISC4PropOccupant
 {
 public:
 	virtual void vfn_0x00();
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
-	virtual cISC4Model *GetModel();   // +0x0C
+	virtual cISC4Occupant *AsOccupant();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20();
 	virtual int GetOrientation();   // +0x24
@@ -181,7 +174,7 @@ public:
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40();
-	virtual float GetSpeed();   // +0x44
+	virtual float GetRadius();   // +0x44
 	virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
@@ -192,7 +185,7 @@ public:
 	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
 	virtual void vfn_0xCC();
-	virtual void SetState(int state, int, float duration, int, int, int, int);   // +0xD0
+	virtual void PushState(int state, int, float duration, int, int, int, int);   // +0xD0
 	void SetCourses(cFerryCourse outbound, cFerryCourse inbound, bool start);   // 0x0056F670
 	bool TruncatePath(int stepIndex);                                          // 0x0056D5F0
 	uint8_t pad_0x004[0x2a4 - 4];
@@ -231,7 +224,7 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void GetFerryTrips(std::list<cFerryTrip> &trips);   // +0x7C
+	virtual void GetFerryRoutesInUse(std::list<cFerryTrip> &trips);   // +0x7C
 };
 
 class cISC4City
@@ -325,12 +318,12 @@ protected:
 		position->y = DAT_00b43cf4->GetSeaLevel();
 		cS3DVector3 directions[4] = { cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f),
 			cS3DVector3(0.0f, 0.0f, -1.0f), cS3DVector3(1.0f, 0.0f, 0.0f) };
-		cRZAutoRefCount<cISC4BuildingOccupant> building;
+		cRZAutoRefCount<cISC4PropOccupant> building;
 		if (!dock->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&building.p)) || !building.p)
 			return false;
 		int orientation = building->GetOrientation();
 		cS3DVector3 minimum, maximum;
-		building->GetModel()->GetBoundingBox(&minimum, &maximum);
+		building->AsOccupant()->GetBoundingBox(&minimum, &maximum);
 		cS3DVector3 front = directions[orientation];
 		*direction = front;
 		float length;
@@ -389,7 +382,7 @@ void cSC4WatercraftManager::CreateFerryCourses(cFerryStationMap::iterator statio
 	if (!trip->boat)
 		speed = 1.0f;
 	else
-		speed = trip->boat->GetSpeed();
+		speed = trip->boat->GetRadius();
 	cS3DVector3 direction, position;
 	GetDockPosition((*station).second.dock, &position, &direction, false);
 	outbound->active = true;

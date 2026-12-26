@@ -114,15 +114,16 @@ struct cISC4Advice
     virtual bool CheckFlags(int);
 };
 
-struct cIGZWin
+// the flipper control of the ticker window; its interface is not identified
+struct cNewsTickerFlipper
 {
     virtual void vfn_0x00();
     virtual void vfn_0x04();
     virtual void vfn_0x08();
     virtual void vfn_0x0c();
     virtual void vfn_0x10();
-    virtual void ShowWindow(int);
-    virtual void InvalidateWindow(unsigned long);
+    virtual void vfn_0x14(int);
+    virtual void vfn_0x18(unsigned long);
     virtual void vfn_0x1c();
 };
 
@@ -172,7 +173,7 @@ class cSC4NewsTickerWinProc
 {
 public:
     char pad_0x00[0x3c];
-    cIGZWin *win;
+    cNewsTickerFlipper *flipper;
     std::list<AdviceRef> messages;
     char pad_0x44[8];
     AdviceRef shown[3];
@@ -198,10 +199,10 @@ void cSC4NewsTickerWinProc::DoFlipperMessage()
 
     shownCount = 0;
     changed = 0;
-    if (win)
+    if (flipper)
     {
-        win->vfn_0x1c();
-        win->InvalidateWindow(0x14416265);
+        flipper->vfn_0x1c();
+        flipper->vfn_0x18(0x14416265);
         for (i = 0; i < 3; i++)
         {
             if (shown[i])
@@ -301,7 +302,7 @@ show:
         }
         if (needsShow)
         {
-            win->ShowWindow(1);
+            flipper->vfn_0x14(1);
             needsShow = 0;
         }
     }

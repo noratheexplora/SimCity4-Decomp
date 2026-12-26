@@ -65,17 +65,17 @@ struct cGroupMember
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cRiotMap
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1
-	virtual int *GetCell(int cellX, int cellZ);        // +0x38
+	virtual int *SafeGetTileInfoAtCell(int cellX, int cellZ);        // +0x38
 
 	// An expanded test: in the binary the failure block follows it directly. With the condition written out in the
 	// caller (||, nested or separate ifs) cl moves that block to the end of the function.
 	bool HasRiot(int cellX, int cellZ)
 	{
-		int *cell = GetCell(cellX, cellZ);
+		int *cell = SafeGetTileInfoAtCell(cellX, cellZ);
 		return cell && *cell;
 	}
 };
@@ -83,7 +83,7 @@ class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cRiotMap *GetRiotMap();                    // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                    // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -166,7 +166,7 @@ bool cSC4Pedestrian::DoRiotFollowerTick(float dt)
 	// both coordinates are converted before the map is asked for
 	int cellX = (int)(position[0] * 0.0625f);
 	int cellZ = (int)(position[2] * 0.0625f);
-	if (!DAT_00b43cec->GetRiotMap()->HasRiot(cellX, cellZ))
+	if (!DAT_00b43cec->GetTrafficNetwork()->HasRiot(cellX, cellZ))
 	{
 		Remove(0);
 		return false;

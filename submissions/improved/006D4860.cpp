@@ -58,8 +58,8 @@ struct cISC4EdgeEffect {
     virtual cISC4EffectNode *GetNode();                                                                   // +0xc
     V4 V1 V1 virtual void SetDirection(long dir);                                                         // +0x28
 };
-struct cISC4EffectManager {
-    V4 V4 V4 V1 V1 V1 virtual bool CreateEffect(uint32_t type, cISC4EdgeEffect **out);                    // +0x3c
+struct cISC4PropManager {
+    V4 V4 V4 V1 V1 V1 virtual bool CreateProp(uint32_t type, cISC4EdgeEffect **out);                    // +0x3c
     V1 V1 V1 virtual void AddNode(cISC4EffectNode *node);                                                 // +0x4c
 };
 struct cISTETerrain { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };                         // +0x34
@@ -73,7 +73,7 @@ struct cISC4ConnectionOwner { V16 V4 V1 V1 virtual void AddConnection(struct cSC
 struct cSC4NeighborConnection {
     V1 virtual uint32_t AddRef();                                                                         // +0x4
     virtual uint32_t Release();                                                                           // +0x8
-    V4 V1 V1 virtual cISC4ConnectionOwner *GetOwner();                                                    // +0x24
+    V4 V1 V1 virtual cISC4ConnectionOwner *GetCityOnOtherSideOfConnection();                                                    // +0x24
     char pad_0x4[0x20];
     long type;          // 0x24
     long x;             // 0x28
@@ -122,7 +122,7 @@ public:
 };
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
-extern cISC4EffectManager *DAT_00b43d10;
+extern cISC4PropManager *DAT_00b43d10;
 extern cISTETerrain *DAT_00b43cf4;
 void __cdecl FUN_006ce820(long x, long z, long *cityX, long *cityZ, long *unused);
 
@@ -155,13 +155,13 @@ void cSC4NeighborsSimulator::CreateConnection(long type, long x, long z, bool fl
         conn->cityX = cityX;
         conn->cityZ = cityZ;
     }
-    cISC4ConnectionOwner *owner = conn->GetOwner();
+    cISC4ConnectionOwner *owner = conn->GetCityOnOtherSideOfConnection();
     if (owner)
         owner->AddConnection(conn, true);
 
     if (type != 9)
     {
-        cISC4EffectManager *effects = DAT_00b43d10;
+        cISC4PropManager *effects = DAT_00b43d10;
         cS3DVector3 pos;
         pos.x = 0.0f;
         pos.y = 0.0f;
@@ -192,7 +192,7 @@ void cSC4NeighborsSimulator::CreateConnection(long type, long x, long z, bool fl
             pos.y += 15.5f;
 
         cISC4EdgeEffect *effect = 0;
-        if (effects->CreateEffect(0x29f10000, &effect))
+        if (effects->CreateProp(0x29f10000, &effect))
         {
             effect->GetNode()->SetPosition(pos);
             effect->SetDirection(dir);

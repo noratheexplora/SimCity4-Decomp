@@ -148,12 +148,12 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool DoMessage(void *msg);
-	virtual int Request(void *);
+	virtual int LoadFileDocument(void *, void *, int, void *);
 	virtual int LoadHTTPDocument(cRZURL &url, cIGZUnknown *target, int preference, void *userData, bool allowCache);
 	virtual int LoadFTPDocument(void *, void *, int, void *);
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void SendJobResult(cIGZUnknown *target, sElem *job);   // +0x3c
+	virtual void SendJobResultNotification(cIGZUnknown *target, sElem *job);   // +0x3c
 
 	char pad_0x4[0x2c - 4];   // TODO(layout): the other interfaces
 	int jobCount;                       // +0x2c
@@ -218,7 +218,7 @@ int cGZWWWSystem::LoadHTTPDocument(cRZURL &url, cIGZUnknown *target, int prefere
 				cached.i40 = 0;
 				cached.client = 0;
 				lock.Unlock();
-				SendJobResult(target, &cached);
+				SendJobResultNotification(target, &cached);
 				target->Release();
 				return cached.id;
 			}

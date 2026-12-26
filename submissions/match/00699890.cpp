@@ -16,7 +16,7 @@ class cISC4Demand
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2)
-	virtual float GetValue();                             // +0x30
+	virtual float QueryActiveDemandValue();                             // +0x30
 };
 class cISC4Developer
 {
@@ -32,7 +32,7 @@ class cIGZDate
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT(60) SLOT(64)
-	virtual unsigned int DateNumber();                     // +0x68
+	virtual unsigned int DayNumber();                     // +0x68
 };
 class cISC4Simulator
 {
@@ -85,13 +85,13 @@ void cSC4BuildingDevelopmentSimulator::ScheduleDevelopment()
 		cISC4Developer *developer = it->second;
 		if (developer->GetDeveloperType() != 5)
 		{
-			int demand = (int)developer->GetDemand()->GetValue();
+			int demand = (int)developer->GetDemand()->QueryActiveDemandValue();
 			if (demand < -20)
 				total += mDemandBias - demand;
 			nextSites[developer] = developer->GetSites()->begin();
 		}
 	}
-	unsigned int today = DAT_00b43d5c->GetSimDate()->DateNumber();
+	unsigned int today = DAT_00b43d5c->GetSimDate()->DayNumber();
 	bool more;
 	do
 	{
@@ -101,7 +101,7 @@ void cSC4BuildingDevelopmentSimulator::ScheduleDevelopment()
 			cISC4Developer *developer = it->second;
 			if (developer->GetDeveloperType() != 5)
 			{
-				int demand = (int)developer->GetDemand()->GetValue();
+				int demand = (int)developer->GetDemand()->QueryActiveDemandValue();
 				if (demand < -20)
 				{
 					if (pick < mDemandBias - demand)
@@ -130,7 +130,7 @@ void cSC4BuildingDevelopmentSimulator::ScheduleDevelopment()
 			cISC4Developer *developer = it->second;
 			if (developer->GetDeveloperType() != 5)
 			{
-				int demand = (int)developer->GetDemand()->GetValue();
+				int demand = (int)developer->GetDemand()->QueryActiveDemandValue();
 				if (demand < -20 && nextSites[developer] != developer->GetSites()->end())
 				{
 					more = true;

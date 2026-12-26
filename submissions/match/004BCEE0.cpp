@@ -26,25 +26,25 @@ public:
 	V64 V16 V4 V4 V4 V2 V1
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
 	V1
-	virtual void CellToPosition(int cellX, int cellZ, float *x, float *z) = 0;   // +0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z) = 0;   // +0x184
 };
 
-class cISC4Occupant
+class cISC4NetworkOccupant
 {
 public:
 	V32 V4 V2
-	virtual unsigned GetEdgeFlags(int network) = 0;   // +0x98, one byte per edge
+	virtual unsigned GetEdgeTypesFlag(int network) = 0;   // +0x98, one byte per edge
 };
 
-class cISC4OccupantGrid
+class cISC4TrafficNetwork
 {
 public:
 	V4 V2 V1
-	virtual cISC4Occupant *GetOccupant(cS3DVector3 *pos, unsigned type, int which) = 0;   // +0x1c
+	virtual cISC4NetworkOccupant *GetOccupant(cS3DVector3 *pos, unsigned type, int which) = 0;   // +0x1c
 };
 
 extern cISC4City *DAT_00b43cec;
-extern cISC4OccupantGrid *DAT_00b43d54;
+extern cISC4TrafficNetwork *DAT_00b43d54;
 
 #pragma code_seg(".text$004BCEE0")
 // chooses the orientation for a piece on a network 6 tile and moves the position
@@ -54,7 +54,7 @@ void __stdcall FUN_004bcee0(cS3DVector3 *pos, int *orientation)
 	*orientation = 1;
 	int cellX, cellZ;
 	DAT_00b43cec->PositionToCell(pos->x, pos->z, &cellX, &cellZ);
-	cISC4Occupant *occupant = DAT_00b43d54->GetOccupant(pos, 0x40, 1);
+	cISC4NetworkOccupant *occupant = DAT_00b43d54->GetOccupant(pos, 0x40, 1);
 	if (!occupant)
 		return;
 
@@ -63,7 +63,7 @@ void __stdcall FUN_004bcee0(cS3DVector3 *pos, int *orientation)
 	int cornerCount = 0;
 	bool isOpen[4];
 	int edge[4];
-	unsigned flags = occupant->GetEdgeFlags(6);
+	unsigned flags = occupant->GetEdgeTypesFlag(6);
 	for (int i = 0; i < 4; i++)
 	{
 		isOpen[i] = (flags >> 2) & 1;
@@ -153,7 +153,7 @@ void __stdcall FUN_004bcee0(cS3DVector3 *pos, int *orientation)
 		offset.x = 8.0f;
 		offset.z = -8.0f;
 	}
-	DAT_00b43cec->CellToPosition(cellX, cellZ, &pos->x, &pos->z);
+	DAT_00b43cec->CellCenterToPosition(cellX, cellZ, &pos->x, &pos->z);
 	*pos += offset;
 }
 #pragma code_seg()

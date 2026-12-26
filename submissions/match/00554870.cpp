@@ -68,7 +68,7 @@ public:
 	};
 
 	V16 V4 V4 V4 V1 V1 V1
-	virtual bool HasFlag(int flag);                             // +0x7c
+	virtual bool CheckAutomataFlag(int flag);                             // +0x7c
 	V16 V16 V16 V16 V16 V16 V16 V16 V4 V1 V1
 	virtual bool ChooseLookaheadTiles();                        // +0x298
 	virtual bool ChooseLookaheadTileByDensity(const tLookaheadNode &from, tLookaheadNode &next);   // +0x29c
@@ -111,7 +111,7 @@ bool cSC4TrafficAutomaton::ChooseLookaheadTiles()
 		chosen = false;
 		if (last.occupant)
 		{
-			if (!HasFlag(0x40))
+			if (!CheckAutomataFlag(0x40))
 				chosen = ChooseLookaheadTileByDensity(last, next);
 			else
 				chosen = ChooseLookaheadTileByRoute(last, next);

@@ -63,7 +63,7 @@ struct cTimeBudget
 	}
 };
 
-class cISC4Occupant
+class cISC4TrafficSource
 {
 public:
 	virtual bool QueryInterface(uint32_t id, void **object);
@@ -101,9 +101,9 @@ public:
 	SLOT(00)
 	virtual uint32_t AddRef();
 	SLOT(08) SLOT(0c)
-	virtual cISC4Occupant *AsOccupant();                // +0x10
+	virtual cISC4TrafficSource *AsTrafficSource();                // +0x10
 	SLOT(14) SLOT(18) SLOT(1c) SLOT4(2) SLOT4(3) SLOT4(4) SLOT(50)
-	virtual void GetCell(int &x, int &z);               // +0x54
+	virtual void GetLocation(int &x, int &z);               // +0x54
 };
 class cISC4TransitObject
 {
@@ -111,7 +111,7 @@ public:
 	SLOT(00)
 	virtual uint32_t AddRef();
 	SLOT(08) SLOT(0c)
-	virtual cISC4Occupant *AsOccupant();                // +0x10
+	virtual cISC4TrafficSource *vfn_0x10();                // +0x10
 	SLOT(14)
 	virtual void GetCell(int &x, int &z);               // +0x18
 };
@@ -121,7 +121,7 @@ class cOccupantQueue
 public:
 	// In-class copy of 0x007107F0 (integrated, not byte-verified here): the occupant pointer stays in a register over
 	// unrelated calls in the binary although its address is passed, so the body was visible.
-	bool GetNext(cISC4Occupant **occupant, short &x, short &z)
+	bool GetNext(cISC4TrafficSource **occupant, short &x, short &z)
 	{
 		int cellX, cellZ;
 		if (!mLotsDone)
@@ -129,10 +129,10 @@ public:
 			if (mLots->lots && mLots->current != mLots->lots->end())
 			{
 				cISC4Lot *lot = *mLots->current++;
-				lot->GetCell(cellX, cellZ);
+				lot->GetLocation(cellX, cellZ);
 				x = cellX;
 				z = cellZ;
-				*occupant = lot->AsOccupant();
+				*occupant = lot->AsTrafficSource();
 				lot->AddRef();
 				return true;
 			}
@@ -144,7 +144,7 @@ public:
 			object->GetCell(cellX, cellZ);
 			x = cellX;
 			z = cellZ;
-			*occupant = object->AsOccupant();
+			*occupant = object->vfn_0x10();
 			object->AddRef();
 			++mCurrent;
 			return true;
@@ -163,7 +163,7 @@ class cSC4TrafficSimulator
 public:
 	bool WorkOnConfirmTrips(const cSC4LimitTimer &timer);
 private:
-	void ConfirmTrips(cISC4Occupant *occupant);         // 0x0071D920
+	void ConfirmTrips(cISC4TrafficSource *occupant);         // 0x0071D920
 	char pad_0x000[0x83c];
 	int mConfirmX;                                      // +0x83c
 	int mConfirmZ;                                      // +0x840
@@ -177,7 +177,7 @@ bool cSC4TrafficSimulator::WorkOnConfirmTrips(const cSC4LimitTimer &timer)
 {
 	static cTimeSlice slice;
 	cTimeBudget budget(timer, &slice);
-	cRZAutoRefCount<cISC4Occupant> occupant;
+	cRZAutoRefCount<cISC4TrafficSource> occupant;
 
 	while (!budget.IsExpired())
 	{

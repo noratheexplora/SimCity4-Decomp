@@ -55,11 +55,11 @@ struct cGZPersistResourceKey
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 };
 class cS3DTextureBinding { public: int Release(); };   // 0x8090E0
-class cITextureManager   // TODO(layout): slot names
+class cITextureBindingFactory
 {
 public:
 	V4 V2
-	virtual void GetTexture(const cGZPersistResourceKey &key, cS3DTextureBinding **binding);   // +0x18
+	virtual void GetBinding(const cGZPersistResourceKey &key, cS3DTextureBinding **binding);   // +0x18
 };
 class cIGZFramework
 {
@@ -69,17 +69,17 @@ public:
 };
 cIGZFramework *RZGetFramework();                       // 0x8793EC
 // holds the texture manager service
-struct cTextureManagerPtr
+struct cTextureBindingFactoryPtr
 {
-	cITextureManager *object;
-	cTextureManagerPtr() : object(0)
+	cITextureBindingFactory *object;
+	cTextureBindingFactoryPtr() : object(0)
 	{
 		cIGZFramework *framework = RZGetFramework();
 		if (framework)
 			framework->GetSystemService(0x1ac0e11a, 0xfac0e219, reinterpret_cast<void **>(&object));
 	}
-	~cTextureManagerPtr();                             // 0x4495C0
-	cITextureManager *operator->() const { return object; }
+	~cTextureBindingFactoryPtr();                             // 0x4495C0
+	cITextureBindingFactory *operator->() const { return object; }
 };
 class cSC4UndergroundConnectionOccupant;
 class cIModelInstance   // TODO(layout): slot names
@@ -111,11 +111,11 @@ public:
 	V8
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 };
-class cISTETerrain
+class cSC4UndergroundOccupant
 {
 public:
 	V64 V32
-	virtual void GetHeights(float *slopeX, float *slopeZ, cS3DVector3 *position, float *height);   // +0x180
+	virtual void GetQueryData(float *slopeX, float *slopeZ, cS3DVector3 *position, float *height);   // +0x180
 };
 bool __cdecl FindBuildingAtCell(int cellX, int cellZ, cISC4Occupant **occupant);   // 0x655750
 
@@ -137,18 +137,18 @@ struct tPieceDescription
 	float depth;                                       // +0x2c
 };
 struct cRenderBase { virtual void vfn_0x00(); };
-class cSC4ViewRenderer
+class cISC43DRender
 {
 public:
 	V16 V8 V4 V2 V1
-	virtual void Invalidate(cRenderBase *object, int what);   // +0x7c
+	virtual void ChangeModel(cRenderBase *object, int what);   // +0x7c
 };
-extern cSC4ViewRenderer *gRenderer;                    // 0xB43DD0
+extern cISC43DRender *g3DRender;                    // 0xB43DD0
 class cSC4Occupant
 {
 public:
 	V32 V8 V2
-	virtual void GetBounds(cS3DVector3 *low, cS3DVector3 *high);   // +0xa8
+	virtual void vfn_0xA8(cS3DVector3 *low, cS3DVector3 *high);   // +0xa8
 	char pad_0x04[0x2b];
 	unsigned char flags;                               // +0x2f
 	char pad_0x30[0xc];
@@ -165,7 +165,7 @@ public:
 	char pad_0xa0[0x18];
 	cS3DTextureBinding *pieceTexture;                  // +0xb8
 	std::vector<tVertex> vertices;                     // +0xbc
-	cISTETerrain *terrain;                             // +0xc8
+	cSC4UndergroundOccupant *undergroundOccupant;                             // +0xc8
 	cISC4Occupant *building;                           // +0xcc
 	char pad_0xd0[0x40];
 	cS3DMatrix4 transform;                             // +0x110
@@ -201,8 +201,8 @@ void cSC4UndergroundConnectionOccupant::CreatePieceModel()
 
 	cGZPersistResourceKey textureKey(0x7ab50e44, 0x1abe787d, 0);
 	textureKey.instance = description->mainTexture;
-	cTextureManagerPtr textures;
-	textures->GetTexture(textureKey, &pieceTexture);
+	cTextureBindingFactoryPtr textures;
+	textures->GetBinding(textureKey, &pieceTexture);
 
 	vertices.clear();
 	for (uint32_t i = 0; i < description->vertexCount; ++i)
@@ -243,10 +243,10 @@ void cSC4UndergroundConnectionOccupant::CreatePieceModel()
 		}
 		for (uint32_t i = 0; i < description->edgeCount; ++i)
 			vertices[description->topVertices[i]].position.y = 0.0f;
-		if (terrain)
+		if (undergroundOccupant)
 		{
 			float slopeX, slopeZ, height;
-			terrain->GetHeights(&slopeX, &slopeZ, &center, &height);
+			undergroundOccupant->GetQueryData(&slopeX, &slopeZ, &center, &height);
 			bottomHeight = height;
 		}
 		else
@@ -302,15 +302,15 @@ void cSC4UndergroundConnectionOccupant::CreatePieceModel()
 	textureKey.type = 0x7ab50e44;
 	textureKey.group = 0x891b0e1a;
 	textureKey.instance = description->alternateTexture;
-	textures->GetTexture(textureKey, &secondTexture);
+	textures->GetBinding(textureKey, &secondTexture);
 	textureKey.instance = description->texture;
-	textures->GetTexture(textureKey, &sideTexture);
+	textures->GetBinding(textureKey, &sideTexture);
 	if (!boundsSet)
 	{
 		boundsSet = true;
-		GetBounds(&low, &high);
+		vfn_0xA8(&low, &high);
 		if (flags & 2)
-			gRenderer->Invalidate(this, 3);
+			g3DRender->ChangeModel(this, 3);
 	}
 }
 #pragma code_seg()

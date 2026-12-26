@@ -54,7 +54,7 @@ public:
 	virtual void DrawTiled(cIGZBuffer *image, const cRZRect *src, const cRZRect *dst, int32_t offsetX, int32_t offsetY);   // +0x9c
 	virtual void EndDrawing();   // +0xa0
 };
-class cTiledDrawSource_008D8BC0 : public cIGZUnknown   // TODO(layout): only the slots used here
+class cIGZBufferDrawTarget : public cIGZUnknown   // TODO(layout): only the slots used here
 {
 public:
 	virtual void vfn_0x0c();
@@ -96,7 +96,7 @@ bool RZDrawBltTiled(cIGZWinDraw *draw, cIGZBuffer *image, const cRZRect *src, co
 		return true;
 	}
 
-	cRZAutoRefCount<cTiledDrawSource_008D8BC0> source;
+	cRZAutoRefCount<cIGZBufferDrawTarget> source;
 	if (draw->QueryInterface(0xab300b2b, source.AsPPVoid()))
 	{
 		cTiledDraw_008D8BC0 *tiled = source->GetDraw();

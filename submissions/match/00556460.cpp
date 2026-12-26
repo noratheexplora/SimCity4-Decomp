@@ -32,30 +32,30 @@ typedef std::vector<cS3DVector3> cPathPoints;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4NetworkOccupant
+class cISC4PathInfo
 {
 public:
 	V1 V1 V1
 	virtual cPathPoints *GetPath(int pathId, int);                              // +0x0c
 };
-class cISC4Occupant
+class cISC4NetworkOccupant
 {
 public:
 	V16 V16 V16 V1
-	virtual cISC4NetworkOccupant *AsNetworkOccupant();                          // +0xc4
+	virtual cISC4PathInfo *GetPathInfo();                          // +0xc4
 };
-class cISC4AutomataManager;
+class cISC4TrafficNetwork;
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4AutomataManager *GetAutomataManager();                         // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                         // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 
 struct tPassedTile                                   // sixteen in each node of the deque
 {
-	cISC4Occupant *occupant;
+	cISC4NetworkOccupant *occupant;
 	int pathId;
 };
 typedef std::deque<tPassedTile> cPassedTiles;
@@ -70,20 +70,20 @@ public:
 	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	virtual float GetRadius();                                                  // +0x44
 	V4 V4 V4 V1
-	virtual bool HasFlag(int flag);                                             // +0x7c
+	virtual bool CheckAutomataFlag(int flag);                                             // +0x7c
 	virtual float GetOpacity();                                                 // +0x80
 	virtual void SetOpacity(float opacity, float step);                         // +0x84
 	V16 V16 V16 V1
 	virtual void vfn_0x14c(float elapsed);
 	V16 V16 V16
-	virtual void SetPath(cISC4Occupant *occupant, int pathId, cPathPoints *path, bool);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, int pathId, cPathPoints *path, bool);   // +0x210
 	V16 V16 V4 V4 V4 V1
-	virtual void SetFrontPosition(const cS3DVector3 &position);                 // +0x2c8
-	virtual const cS3DVector3 &GetFrontDirection();                             // +0x2cc
-	virtual void SetFrontDirection(const cS3DVector3 &direction);               // +0x2d0
+	virtual void SetPathPos(const cS3DVector3 &position);                 // +0x2c8
+	virtual const cS3DVector3 &GetPrevOrient();                             // +0x2cc
+	virtual void SetPrevOrient(const cS3DVector3 &direction);               // +0x2d0
 	V16 V1
 	// where the path between two of its points is at the distance of the coupling from a vehicle's rear end
-	virtual bool FindCouplingPoint(const cS3DVector3 &rearEnd, const cS3DVector3 &point, const cS3DVector3 &nextPoint,
+	virtual bool FindPointOnPathSegment(const cS3DVector3 &rearEnd, const cS3DVector3 &point, const cS3DVector3 &nextPoint,
 		cS3DVector3 &couplingPoint);                                        // +0x318
 
 	void TickFollowingCars(float elapsed);
@@ -91,7 +91,7 @@ public:
 	char pad_0x004[0x7c - 4];
 	float length;                       // +0x7c
 	char pad_0x080[0x1ec - 0x80];
-	cISC4Occupant *occupant;            // +0x1ec
+	cISC4NetworkOccupant *occupant;            // +0x1ec
 	int field_0x1f0;
 	int pathId;                         // +0x1f4
 	cPathPoints *path;                  // +0x1f8
@@ -107,7 +107,7 @@ public:
 #pragma code_seg(".text$00556460")
 void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 {
-	DAT_00b43cec->GetAutomataManager();
+	DAT_00b43cec->GetTrafficNetwork();
 	cS3DVector3 point;
 	cS3DVector3 nextPoint;
 	cS3DVector3 couplingPoint;
@@ -115,7 +115,7 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 	bool onPath = false;
 	cPassedTiles::reverse_iterator tile = tiles.rend();
 	float opacity = GetOpacity();
-	cISC4Occupant *carOccupant = occupant;
+	cISC4NetworkOccupant *carOccupant = occupant;
 	int carPathId = pathId;
 	unsigned int carSegment;
 	if (carPath)
@@ -128,7 +128,7 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 	for (std::vector<cSC4TrailerVehicle *>::iterator it = cars.begin(); it != cars.end(); ++it)
 	{
 		cSC4TrailerVehicle *car = *it;
-		if (opacity < 1.0f && HasFlag(1))
+		if (opacity < 1.0f && CheckAutomataFlag(1))
 		{
 			car->SetOpacity(opacity, 0.01f);
 			car->vfn_0x14c(elapsed);
@@ -145,7 +145,7 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 			if (carPath && carSegment < carPath->size())
 			{
 				point = (*carPath)[carSegment];
-				if (FindCouplingPoint(rearEnd, point, nextPoint, couplingPoint))
+				if (FindPointOnPathSegment(rearEnd, point, nextPoint, couplingPoint))
 					break;
 			}
 			if (carSegment > 0)
@@ -160,13 +160,13 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 				if (tile == tiles.rend())
 					continue;
 				tPassedTile &passed = *(tile.base() - 1);   // the binary adds -1 with the full index arithmetic (0x005567BD)
-				cISC4Occupant *passedOccupant = passed.occupant;
+				cISC4NetworkOccupant *passedOccupant = passed.occupant;
 				if (!passedOccupant)
 					continue;
-				cISC4NetworkOccupant *network = passedOccupant->AsNetworkOccupant();
-				if (!network)
+				cISC4PathInfo *pathInfo = passedOccupant->GetPathInfo();
+				if (!pathInfo)
 					continue;
-				carPath = network->GetPath(passed.pathId, 0);
+				carPath = pathInfo->GetPath(passed.pathId, 0);
 				if (!carPath)
 					continue;
 				carSegment = carPath->size() - 2;
@@ -176,17 +176,16 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 			}
 			nextPoint = point;
 		}
-		car->SetFrontPosition(couplingPoint);
+		car->SetPathPos(couplingPoint);
 		car->SetPath(carOccupant, carPathId, carPath, true);
 		cS3DVector3 direction = nextPoint - point;
 		direction.Normalize();
-		direction = (direction + car->GetFrontDirection()) * 0.5f;
+		direction = (direction + car->GetPrevOrient()) * 0.5f;
 		cS3DVector3 center = couplingPoint - direction * (length * 0.5f);   // stored completely before the first push (0x005569D6)
 		car->MoveTo(center, direction);
-		car->SetFrontDirection(direction);
+		car->SetPrevOrient(direction);
 		previous = car;
 	}
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: vfn_0x14c(elapsed) is called only for a fading car (inside the opacity test), not for every car

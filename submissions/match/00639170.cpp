@@ -72,7 +72,7 @@ public:
     virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
     virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
     virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108();
-    virtual bool IsCellReserved(int x, int z, int networkType);   // 0x10c
+    virtual bool CheckForReservedTiles_2(int x, int z, int networkType);   // 0x10c
     virtual void CheckForReservedTiles(int& stepIndex, int networkType, bool skipSteps);
 protected:
     char pad_0x4[0x50];                  // TODO(layout): only the members used here are known
@@ -93,7 +93,7 @@ void cSC4NetworkTool::CheckForReservedTiles(int &stepIndex, int networkType, boo
             {
                 for (unsigned int cell = mSpans[i].first; cell <= mSpans[i].last; ++cell)
                 {
-                    if (IsCellReserved(mCells[cell].x, mCells[cell].z, networkType))
+                    if (CheckForReservedTiles_2(mCells[cell].x, mCells[cell].z, networkType))
                     {
                         stepIndex = i;
                         return;
@@ -104,7 +104,7 @@ void cSC4NetworkTool::CheckForReservedTiles(int &stepIndex, int networkType, boo
     }
     for (std::vector<NetworkStep>::iterator step = mSteps.begin(), last = mSteps.end(); step != last; ++step)
     {
-        if (IsCellReserved(step->x, step->z, step->type))
+        if (CheckForReservedTiles_2(step->x, step->z, step->type))
         {
             stepIndex = 0;
             return;

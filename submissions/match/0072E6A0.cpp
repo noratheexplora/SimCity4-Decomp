@@ -114,21 +114,21 @@ struct cRZMessage2Standard : cIGZMessage2Standard
 	cRZMessage2Standard();                          // 0x9134D6
 	char pad_0x4[0x28];
 };
-struct cIGZMessageServer2 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void MessageSend(cIGZMessage2Standard *message, int flag); };   // +0x10
-struct cISC4Occupant
+struct cIGZMessageServer2 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void MessagePost(cIGZMessage2Standard *message, int flag); };   // +0x10
+struct cISC4Lot
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBounds(cRZRect &rect);   // +0x38
+	virtual void GetBoundingRect(cRZRect &rect);   // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int vfn_0x5c();
+	virtual int GetFacing();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual int vfn_0x7c();
+	virtual int GetZoneType();
 };
 struct OccupantFilter { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual bool Accepts(int kind); };                    // +0x34
-struct OccupantRemover { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void RemoveOccupant(cISC4Occupant *occupant); };   // +0x60
-struct RegionListener { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void RegionChanged(int, cSC4CellRegion *region, int, int, int, int, int, int, int, int, int); };   // +0x18
-extern RegionListener *gRegionListener;   // 0xB43D00
-struct OccupantColumn { cISC4Occupant **cells; int pad_0x4; int pad_0x8; };   // TODO(layout): one std::vector per column
+struct OccupantRemover { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void RemoveOccupant(cISC4Lot *lot); };   // +0x60
+struct cISC4Demolition { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void DemolishRegion(int, cSC4CellRegion *region, int, int, int, int, int, int, int, int, int); };   // +0x18
+extern cISC4Demolition *gDemolition;   // 0xB43D00
+struct OccupantColumn { cISC4Lot **cells; int pad_0x4; int pad_0x8; };   // TODO(layout): one std::vector per column
 struct cSC4OccupantGrid
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -152,7 +152,7 @@ void cSC4OccupantGrid::ClearRegion(cSC4CellRegion *region, bool mark)
 	message->AddRef();
 	message->SetType(0x49d968c4);
 	message->SetData1(1);
-	messageServer->MessageSend(message, 0);
+	messageServer->MessagePost(message, 0);
 	message->Release();
 
 	cScanningIterator iterator;
@@ -165,16 +165,16 @@ void cSC4OccupantGrid::ClearRegion(cSC4CellRegion *region, bool mark)
 	{
 		if (!region->Contains(x, z))
 			continue;
-		cISC4Occupant *occupant = columns[x].cells[z];
-		if (occupant)
+		cISC4Lot *lot = columns[x].cells[z];
+		if (lot)
 		{
 			cRZRect rect;
-			occupant->GetBounds(rect);
-			int type = occupant->vfn_0x5c();
-			currentKind = occupant->vfn_0x7c();
+			lot->GetBoundingRect(rect);
+			int type = lot->GetFacing();
+			currentKind = lot->GetZoneType();
 			if (filter->Accepts(currentKind) || currentKind == 11 || currentKind == 12)
 			{
-				remover.RemoveOccupant(occupant);
+				remover.RemoveOccupant(lot);
 				RedrawArea(rect.left, rect.top, rect.right - rect.left + 1, rect.bottom - rect.top + 1, type);
 			}
 			currentKind = 0;
@@ -186,13 +186,13 @@ void cSC4OccupantGrid::ClearRegion(cSC4CellRegion *region, bool mark)
 		}
 	}
 	if (marked)
-		gRegionListener->RegionChanged(1, &markedCells, 1, 1, 0, 0, 0, 0, 0, 0, 0);
+		gDemolition->DemolishRegion(1, &markedCells, 1, 1, 0, 0, 0, 0, 0, 0, 0);
 
 	message = new cRZMessage2Standard;
 	message->AddRef();
 	message->SetType(0x49d968c4);
 	message->SetData1(0);
-	messageServer->MessageSend(message, 0);
+	messageServer->MessagePost(message, 0);
 	message->Release();
 }
 #pragma code_seg()

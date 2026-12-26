@@ -38,7 +38,7 @@ private:
 	char pad_0x14[0x1c];
 };
 
-class cIGZDebugRegistry : public cIGZUnknown
+class cISC4App : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -107,9 +107,9 @@ public:
 	virtual void vfn_0x108();
 	virtual void vfn_0x10c();
 	virtual void vfn_0x110();
-	virtual void AddCallback(int (*callback)(), int argument);	// 0x114
+	virtual void RegisterShutdownCallbackFunction(int (*callback)(), int argument);	// 0x114
 };
-class cISC4SubscriberList : public cIGZUnknown
+class cISC4Simulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -128,7 +128,7 @@ public:
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();
 	virtual void vfn_0x48();
-	virtual void Register(cIGZMessageTarget2 *target, int kind, const cRZString &name, int priority);	// 0x4c
+	virtual void AddAgent(cIGZMessageTarget2 *target, int kind, const cRZString &name, int priority);	// 0x4c
 };
 class cIGZMessageServer2 : public cIGZUnknown
 {
@@ -173,12 +173,12 @@ public:
 	virtual void vfn_0x84();
 	virtual cIGZUnknown *GetOccupantManager();	// 0x88
 };
-class cISC4SerializerList : public cIGZUnknown
+class cISC4PropDeveloper : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void Add(cIGZSerializable *object);	// 0x14
+	virtual void AddPropRequester(cIGZSerializable *object);	// 0x14
 };
 class cISC4SimGrid : public cIGZUnknown
 {
@@ -260,13 +260,13 @@ private:
 	int field_0x40;
 };
 
-extern cIGZDebugRegistry *DAT_00b43c94;
-extern cISC4SubscriberList *DAT_00b43d5c;
+extern cISC4App *DAT_00b43c94;
+extern cISC4Simulator *DAT_00b43d5c;
 extern cIGZMessageServer2 *DAT_00b43ccc;
 extern cISC4City *DAT_00b43cec;
 extern cIGZUnknown *DAT_00b43d90;
 extern cIGZUnknown *DAT_00b43d98;
-extern cISC4SerializerList *DAT_00b43db8;
+extern cISC4PropDeveloper *DAT_00b43db8;
 extern bool DAT_00b48618;
 
 int FUN_006a13e0();
@@ -310,16 +310,16 @@ bool cSC4CrimeSimulator::Init()
 		if (!DAT_00b48618)
 		{
 			DAT_00b48618 = true;
-			DAT_00b43c94->AddCallback(FUN_006a13e0, 0);
+			DAT_00b43c94->RegisterShutdownCallbackFunction(FUN_006a13e0, 0);
 			FUN_006a1450();
 		}
 		FUN_006a07a0();
 
-		cISC4SubscriberList *subscribers = DAT_00b43d5c;
+		cISC4Simulator *subscribers = DAT_00b43d5c;
 		cRZString name("cSC4CrimeSimulator");
-		subscribers->Register(this, 4, name, 2);
-		subscribers->Register(this, 6, name, 2);
-		subscribers->Register(this, 10, name, 2);
+		subscribers->AddAgent(this, 4, name, 2);
+		subscribers->AddAgent(this, 6, name, 2);
+		subscribers->AddAgent(this, 10, name, 2);
 
 		if (!mMessageServer)
 		{
@@ -377,7 +377,7 @@ bool cSC4CrimeSimulator::Init()
 			area.right = mGrid_0x5c->GetCellCountX() - 1;
 			area.bottom = bottom;
 			mCells.SetArea(area);
-			DAT_00b43db8->Add(this);
+			DAT_00b43db8->AddPropRequester(this);
 		}
 		field_0x80 = 0;
 		field_0x84 = 0;

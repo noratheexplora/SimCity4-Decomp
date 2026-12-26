@@ -10,8 +10,8 @@ public:
 	virtual bool QueryInterface(unsigned int iid, void **out);
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
-	virtual bool Init();
-	virtual bool Shutdown();
+	virtual bool vfn_0x0C();
+	virtual bool vfn_0x10();
 	virtual int GetType();
 };
 

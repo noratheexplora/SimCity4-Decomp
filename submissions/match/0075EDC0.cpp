@@ -6,14 +6,14 @@ struct cGZPersistResourceKey {
     unsigned int instance;
 };
 struct cS3DPoint_0075EDC0 { float x, y, z; };
-class cISC4PropOccupant_0075EDC0 {
+class cISC4PropOccupantTerrainDecal_0075EDC0 {
 public:
     virtual void vfn_0x00_0075EDC0();
     virtual unsigned int AddRef();                                   // +0x04
     virtual void vfn_0x08_0075EDC0();
-    virtual void SetTexture(const cGZPersistResourceKey &key, float size);   // +0x0c
+    virtual void SetDecalTexture(const cGZPersistResourceKey &key, float size);   // +0x0c
     virtual void vfn_0x10_0075EDC0();
-    virtual void SetAppearance(float opacity, float red, float green, float blue);   // +0x14
+    virtual void SetOpacityFade(float opacity, float red, float green, float blue);   // +0x14
 };
 class cSC4OccupantBase_0075EDC0 {
 public:
@@ -28,7 +28,7 @@ public:
     virtual void vfn_0x10_0075EDC0(); virtual void vfn_0x14_0075EDC0(); virtual void vfn_0x18_0075EDC0(); virtual void vfn_0x1C_0075EDC0(); virtual void vfn_0x20_0075EDC0();
     virtual void SetPosition(const cS3DPoint_0075EDC0 *position);    // +0x24
 };
-class cSC4PropOccupantTerrainDecal : public cISC4PropOccupant_0075EDC0, public cSC4OccupantBase_0075EDC0, public cISC4Occupant_0075EDC0 {
+class cSC4PropOccupantTerrainDecal : public cISC4PropOccupantTerrainDecal_0075EDC0, public cSC4OccupantBase_0075EDC0, public cISC4Occupant_0075EDC0 {
 public:
     cSC4PropOccupantTerrainDecal();                                  // 005EE360
     static void *operator new(unsigned int size);                    // 005ED6E0
@@ -81,8 +81,8 @@ void cSTEVolcanoLava::AddDecal(int x, int z)
         decal.occupant = new cSC4PropOccupantTerrainDecal;
         decal.occupant->AddRef();
         decal.occupant->Init();
-        decal.occupant->SetTexture(textureKey, DAT_00b0d774);
-        decal.occupant->SetAppearance(DAT_00b0d790, 0.0f, 0.0f, 1.0f);
+        decal.occupant->SetDecalTexture(textureKey, DAT_00b0d774);
+        decal.occupant->SetOpacityFade(DAT_00b0d790, 0.0f, 0.0f, 1.0f);
         cS3DPoint_0075EDC0 position;
         int vertexIndex = vertexCountX * z + x;
         position.x = x * cellSize;

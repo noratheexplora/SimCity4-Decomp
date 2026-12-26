@@ -127,7 +127,7 @@ struct tGeometryItem
 	unsigned char field_0x0a;                                    // +0x0a
 };
 
-class cISC4GeometrySource : public cIGZUnknown
+class cIS3DMeshAndMaterial : public cIGZUnknown
 {
 public:
 	virtual unsigned int GetItemCount();                    // +0x0c
@@ -138,9 +138,9 @@ public:
 
 // returned by value: the binary takes the new reference and releases the queried one before the first use
 // codegen-only: __forceinline, plain form tested here: it stays a call (0.178), the original expands it (as in 005AC890)
-__forceinline cRZAutoRefCount<cISC4GeometrySource> GetGeometrySource(cISC4Model *model)
+__forceinline cRZAutoRefCount<cIS3DMeshAndMaterial> GetGeometrySource(cISC4Model *model)
 {
-	cRZAutoRefCount<cISC4GeometrySource> source;
+	cRZAutoRefCount<cIS3DMeshAndMaterial> source;
 	model->QueryInterface(0x26a68448, source.AsPPVoid());
 	return source;
 }
@@ -194,7 +194,7 @@ void cSC4ModelBasedParticlesEffect::SetModel(unsigned int modelID)
 			else
 				mModelSize = size.y > size.z ? size.y : size.z;
 
-			cRZAutoRefCount<cISC4GeometrySource> geometry = GetGeometrySource(mModel);
+			cRZAutoRefCount<cIS3DMeshAndMaterial> geometry = GetGeometrySource(mModel);
 			if (geometry && geometry->GetItemCount() > 0)
 			{
 				for (unsigned int i = 0; i < geometry->GetItemCount(); ++i)

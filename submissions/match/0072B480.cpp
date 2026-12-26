@@ -31,7 +31,7 @@ struct cISC4LotConfiguration
 	virtual void GetSize(int *width, int *depth);     // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual const std::vector<sLotObject> *GetObjects();   // +0x5c
+	virtual const std::vector<sLotObject> *GetLotConfigurationObjectArray();   // +0x5c
 };
 struct cISC4City
 {
@@ -119,7 +119,7 @@ int cSC4ZoneDeveloper::CheckPlacement(sCellRect lotCells, int rotation, cISC4Lot
 {
 	bool blocked5 = false;
 	bool blocked6 = false;
-	const std::vector<sLotObject> &objects = *lot->GetObjects();
+	const std::vector<sLotObject> &objects = *lot->GetLotConfigurationObjectArray();
 	int width, depth;
 	lot->GetSize(&width, &depth);
 	for (uint32_t i = 0; i < objects.size(); ++i)

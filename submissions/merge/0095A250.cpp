@@ -472,9 +472,9 @@ public:
 	PAD PAD
 	virtual cGridWindow *AsIGZWin();                                          // +0x14
 	PAD4
-	virtual void SetFlagBits(uint32_t flag);                                  // +0x28
+	virtual void SetFlag(uint32_t flag);                                  // +0x28
 	PAD
-	virtual void ClearFlagBits(uint32_t flag);                                // +0x30
+	virtual void ClearFlag(uint32_t flag);                                // +0x30
 	PAD PAD
 	virtual void SetDefaultFont(void *font);                                  // +0x3c
 	PAD
@@ -503,9 +503,9 @@ public:
 	PAD4 PAD4
 	virtual bool SetCellFormat(int column, int row, const cGridCellFormat *format);   // +0x154
 	PAD4 PAD4 PAD4 PAD4 PAD4 PAD4 PAD PAD
-	virtual bool SetCellText(int column, int row, const char *text, uint32_t length, int copy, bool flag);   // +0x1c0
+	virtual bool SetCellTextValue(int column, int row, const char *text, uint32_t length, int copy, bool flag);   // +0x1c0
 	PAD
-	virtual bool SetCellImage(int column, int row, cImgObj *image, int count);   // +0x1c8
+	virtual bool SetCellBitmap(int column, int row, cImgObj *image, int count);   // +0x1c8
 };
 
 // a variant that holds an interface
@@ -578,9 +578,9 @@ public:
 		if (GetPropSInt(bag, id, &value)) \
 		{ \
 			if (value) \
-				grid->SetFlagBits(flag); \
+				grid->SetFlag(flag); \
 			else \
-				grid->ClearFlagBits(flag); \
+				grid->ClearFlag(flag); \
 		} \
 	}
 
@@ -663,10 +663,10 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 		if (GetPropSInt(bag, 0x160F, &value))
 		{
 			if (value)
-				grid->SetFlagBits(4);
+				grid->SetFlag(4);
 			else
 			{
-				grid->ClearFlagBits(4);
+				grid->ClearFlag(4);
 				grid->AsIGZWin()->InvalidateSelfAndParents();
 			}
 		}
@@ -724,9 +724,9 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 					{
 						cell.text.Sprintf("%s", name.c_str());
 						if (flags & 0x80000)
-							grid->SetCellText(column, row, cell.text.ToChar(), cell.text.size(), 1, true);
+							grid->SetCellTextValue(column, row, cell.text.ToChar(), cell.text.size(), 1, true);
 						else
-							grid->SetCellText(column, row, cell.text.ToChar(), cell.text.size(), 1, false);
+							grid->SetCellTextValue(column, row, cell.text.ToChar(), cell.text.size(), 1, false);
 					}
 					else
 					{
@@ -737,7 +737,7 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 							cImgObj *image = LoadImg(cell.group, cell.instance);
 							if (image)
 							{
-								grid->SetCellImage(column, row, image, 1);
+								grid->SetCellBitmap(column, row, image, 1);
 								image->Release();
 							}
 						}
@@ -747,9 +747,9 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 							if (NameOfImage(cell.group, cell.instance, &imageName))
 							{
 								if (flags & 0x80000)
-									grid->SetCellText(column, row, imageName.ToChar(), imageName.Strlen(), 1, true);
+									grid->SetCellTextValue(column, row, imageName.ToChar(), imageName.Strlen(), 1, true);
 								else
-									grid->SetCellText(column, row, imageName.ToChar(), imageName.Strlen(), 1, false);
+									grid->SetCellTextValue(column, row, imageName.ToChar(), imageName.Strlen(), 1, false);
 							}
 						}
 					}

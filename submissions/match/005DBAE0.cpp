@@ -8,7 +8,7 @@ public:
 	virtual unsigned int Release();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual bool GetBool(bool &value);           // +0x14
+	virtual bool GetUint8(bool &value);          // +0x14 (GetUint8 in the interface; the caller reads a bool)
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
@@ -43,7 +43,7 @@ cIGZIStream &operator>>(cIGZIStream &stream, FlagTable &table)
 			for (unsigned int row = 0; row < rowCount; ++row)
 			{
 				bool value;
-				stream.GetBool(value);
+				stream.GetUint8(value);
 				table[column][row] = value;
 			}
 		}

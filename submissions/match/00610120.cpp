@@ -136,23 +136,23 @@ public:
 	virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c();
 	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164();
 	virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual int32_t GetCellCountX();                             // +0x174
-	virtual int32_t GetCellCountZ();                             // +0x178
+	virtual int32_t CellCountX();                             // +0x174
+	virtual int32_t CellCountZ();                             // +0x178
 };
 extern cISC4City *gCity;                                         // 0x00B43CEC
 inline cISC4City *City() { return gCity; }
 
-class cISC4LotConfiguration : public cIGZUnknown
+class cNetworkLotPiece : public cIGZUnknown                      // neutral name, the class is not known
 {
 public:
 	virtual void vfn_0x0c();
-	virtual uint32_t GetID();                                    // +0x10
+	virtual uint32_t vfn_0x10();                                 // +0x10, compared with the ID below
 };
 struct cNetworkLotConfiguration
 {
 	int field_0x00;
 	int field_0x04;
-	cRZAutoRefCount<cISC4LotConfiguration> configuration;        // +0x08
+	cRZAutoRefCount<cNetworkLotPiece> configuration;        // +0x08
 	uint32_t configurationID;                                    // +0x0c
 };
 
@@ -204,7 +204,7 @@ public:
 
 private:
 	std::hash_map<unsigned short, cNetworkLotConfiguration *> mLots;                          // +0x0c
-	std::hash_map<unsigned long, std::vector<cISC4LotConfiguration *> > mConfigurations;      // +0x20
+	std::hash_map<unsigned long, std::vector<cNetworkLotPiece *> > mConfigurations;      // +0x20
 	char pad_0x34[4];
 	cSC4CellWalker mWalker;                                      // +0x38
 	char pad_0x58[0x70 - 0x58];
@@ -224,7 +224,7 @@ bool cSC4NetworkLotManager::Init()
 		gMessageServer->AddNotification(this, 0xe8bda2e7);
 		gMessageServer->AddNotification(this, 0x69247dc8);
 
-		mWalker.SetBounds(cSC4CellRect(0, 0, City()->GetCellCountX() - 1, City()->GetCellCountZ() - 1));
+		mWalker.SetBounds(cSC4CellRect(0, 0, City()->CellCountX() - 1, City()->CellCountZ() - 1));
 		mWalker.SetPosition(0, 0);
 		LoadAllConfigurations();
 
@@ -233,13 +233,13 @@ bool cSC4NetworkLotManager::Init()
 		{
 			cNetworkLotConfiguration *entry = (*lot).second;
 			bool found = false;
-			for (std::hash_map<unsigned long, std::vector<cISC4LotConfiguration *> >::iterator family = mConfigurations.begin(); family != mConfigurations.end(); ++family)
+			for (std::hash_map<unsigned long, std::vector<cNetworkLotPiece *> >::iterator family = mConfigurations.begin(); family != mConfigurations.end(); ++family)
 			{
-				std::vector<cISC4LotConfiguration *> &configurations = (*family).second;
-				for (std::vector<cISC4LotConfiguration *>::iterator p = configurations.begin(), last = configurations.end(); p != last; ++p)   // (the end has its own slot)
+				std::vector<cNetworkLotPiece *> &configurations = (*family).second;
+				for (std::vector<cNetworkLotPiece *>::iterator p = configurations.begin(), last = configurations.end(); p != last; ++p)   // (the end has its own slot)
 				{
-					cISC4LotConfiguration *configuration = *p;
-					if (configuration->GetID() == entry->configurationID)
+					cNetworkLotPiece *configuration = *p;
+					if (configuration->vfn_0x10() == entry->configurationID)
 					{
 						entry->configuration = configuration;
 						found = true;

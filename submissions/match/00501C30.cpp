@@ -151,7 +151,7 @@ class cISTETerrain
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual bool LocationIsInCity(float x, float z);                                     // +0x2c
+	virtual bool LocationIsInBounds(float x, float z);                                     // +0x2c
 };
 struct cCityObject { char pad_0x000[0xa98]; int32_t occupantType; };
 class cISC4City
@@ -208,7 +208,7 @@ public:
 #pragma code_seg(".text$00501C30")
 void cSC4Airplane::DetectCollisions()
 {
-	if (!DAT_00b43cf4->LocationIsInCity(mPosition.x, mPosition.z))
+	if (!DAT_00b43cf4->LocationIsInBounds(mPosition.x, mPosition.z))
 		return;
 	cS3DVector3 minimum, maximum;
 	GetBoundingBox(minimum, maximum);

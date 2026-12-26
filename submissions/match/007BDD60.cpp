@@ -40,7 +40,7 @@ public:
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
 	virtual void vfn_0x58();
-	virtual void BringToFront();                              // +0x5c
+	virtual void PullToFront();                              // +0x5c
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
 	virtual void vfn_0x68();
@@ -86,8 +86,8 @@ public:
 	virtual void vfn_0x108();
 	virtual void vfn_0x10c();
 	virtual void vfn_0x110();
-	virtual void ShowModal();                                 // +0x114
-	virtual void Show();                                      // +0x118
+	virtual void ShowWindow();                                 // +0x114
+	virtual void HideWindow();                                      // +0x118
 };
 
 class cSC4WinSnapshotAlbum
@@ -143,10 +143,10 @@ cSC4WinSnapshotAlbum *cSC4WinSnapshotTaker::ShowSnapshotAlbum(bool show, bool mo
 			if (window)
 			{
 				if (modal)
-					window->ShowModal();
+					window->ShowWindow();
 				else
-					window->Show();
-				window->BringToFront();
+					window->HideWindow();
+				window->PullToFront();
 			}
 			if (file)
 			{

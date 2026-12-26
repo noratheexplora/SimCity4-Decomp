@@ -45,9 +45,9 @@ struct cGZMessage {
 };
 struct cMessageServer { V1 V1 V1 virtual void Post(cGZMessage*); };
 struct cViewTool { V4 V1 V1 virtual char On(); };
-struct cViewManager { V16 V16 V4 V4 V1 V1 V1 virtual cViewTool* A(); virtual cViewTool* B(); };
+struct cISC4City { V16 V16 V4 V4 V1 V1 V1 virtual cViewTool* A(); virtual cViewTool* B(); };
 struct cSimClock { V4 V4 V1 V1 virtual unsigned Secs(); V1 V1 virtual unsigned Ticks(); };
-extern cViewManager* DAT_00b43cec;
+extern cISC4City* DAT_00b43cec;
 extern cMessageServer* DAT_00b43ccc;
 struct cAnimControllerManager {
     char pad0[0x18]; cSimClock* mClock; cControllerSet mControllers; char pad1[0x34 - 0x1d]; tControllerTime mNow; tControllerTime mLast;

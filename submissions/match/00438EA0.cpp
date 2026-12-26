@@ -196,11 +196,13 @@ public:
 class cIGZWin
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b) SLOT4(c) SLOT4(d)
-	virtual void MoveTo(int x, int y);               // +0xe0
+	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34)
+	virtual void ChildAdd(cIGZWin *window);                // +0x38
+	SLOT(3c) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b) SLOT4(c) SLOT4(d)
+	virtual void GZWinMoveTo(int x, int y);               // +0xe0
 	SLOT(e4) SLOT(e8) SLOT(ec) SLOT4(f) SLOT4(10) SLOT(110)
-	virtual void Show();                             // +0x114
-	virtual void Hide();                             // +0x118
+	virtual void ShowWindow();                             // +0x114
+	virtual void HideWindow();                             // +0x118
 };
 class cIGZWinOwner                                   // window implementation with an embedded cIGZWin
 {
@@ -208,13 +210,7 @@ public:
 	SLOT(0) SLOT(4) SLOT(8)
 	virtual cIGZWin *AsWin();                        // +0x0c
 };
-class cIGZWinMgr
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34)
-	virtual void AddWindow(cIGZWin *window);         // +0x38
-};
-extern cIGZWinMgr *gMainWindow;                      // 0xB43DC8
+extern cIGZWin *gMainWindow;                      // 0xB43DC8
 
 class cSC4WinCalloutBox : public cIGZUnknown
 {
@@ -296,11 +292,11 @@ public:
 };
 extern cISC4LotManager *gLotManager;                 // 0xB43D08
 
-class cISC43DRender
+class cISC4View3DWin
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT(90)
-	virtual bool Pick(int x, int y, cISC4PickedOccupant *&occupant);   // +0x94
+	virtual bool PickOccupant(int x, int y, cISC4PickedOccupant *&occupant);   // +0x94
 };
 // loads an image resource and holds it
 class cImageHolder
@@ -351,7 +347,7 @@ class cSC4ViewInputControl
 public:
 	bool OnMouseMove(int x, int y, uint32_t modifiers);
 	char pad_0x00[0x1c];
-	cISC43DRender *renderer;                         // +0x1c
+	cISC4View3DWin *view;                             // +0x1c
 	char pad_0x20[8];
 	cQueryTarget *target;                            // +0x28
 	cAutoRef<cISC4BuildingOccupant> highlighted;     // +0x2c
@@ -370,7 +366,7 @@ bool cSC4ViewInputControl::OnMouseMove(int x, int y, uint32_t modifiers)
 	cAutoRef<cISC4PickedOccupant> picked;
 	cAutoRef<cISC4BuildingOccupant> building;
 	cRZString name;
-	if (renderer->Pick(x, y, picked.p) && picked->GetType() == 0x278128a0
+	if (view->PickOccupant(x, y, picked.p) && picked->GetType() == 0x278128a0
 		&& picked->QueryInterface(0x87dda3a9, building.AsPPVoid())
 		&& filter
 		&& building->vfn_0x24().value >= kMinCondition && building->vfn_0x2c() != 1)
@@ -385,9 +381,9 @@ bool cSC4ViewInputControl::OnMouseMove(int x, int y, uint32_t modifiers)
 		building->GetName(name);
 		if (ready)
 		{
-			invalidCursor->Hide();
-			validCursor->AsWin()->MoveTo(x - cursorOffsetX, y - cursorOffsetY);
-			validCursor->AsWin()->Show();
+			invalidCursor->HideWindow();
+			validCursor->AsWin()->GZWinMoveTo(x - cursorOffsetX, y - cursorOffsetY);
+			validCursor->AsWin()->ShowWindow();
 			if (highlighted)
 			{
 				highlighted->AsOccupant()->SetHighlight(oldHighlight, 0);
@@ -402,8 +398,8 @@ bool cSC4ViewInputControl::OnMouseMove(int x, int y, uint32_t modifiers)
 				callout->vfn_0x2c(0xa85f1a83);
 				callout->vfn_0x28(0xa52f5c6);
 				callout->vfn_0x30(0);
-				cIGZWinMgr *mainWindow = gMainWindow;
-				mainWindow->AddWindow(callout->AsWin());
+				cIGZWin *mainWindow = gMainWindow;
+				mainWindow->ChildAdd(callout->AsWin());
 				cRZRect pointerArea(-cursorOffsetX, -1000, cursorOffsetX, 28);
 				callout->SetPointerArea(pointerArea);
 			}
@@ -418,15 +414,15 @@ bool cSC4ViewInputControl::OnMouseMove(int x, int y, uint32_t modifiers)
 			target->info.GetText(building, text);
 			callout->SetText(text);
 			callout->PointAt(cRZPoint(x + 1, y));
-			callout->AsWin()->Show();
+			callout->AsWin()->ShowWindow();
 			return true;
 		}
 	}
-	validCursor->AsWin()->Hide();
-	invalidCursor->MoveTo(x - cursorOffsetX, y - cursorOffsetY);
-	invalidCursor->Show();
+	validCursor->AsWin()->HideWindow();
+	invalidCursor->GZWinMoveTo(x - cursorOffsetX, y - cursorOffsetY);
+	invalidCursor->ShowWindow();
 	if (callout)
-		callout->AsWin()->Hide();
+		callout->AsWin()->HideWindow();
 	if (highlighted)
 	{
 		highlighted->AsOccupant()->SetHighlight(oldHighlight, 0);

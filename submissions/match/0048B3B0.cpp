@@ -58,9 +58,9 @@ public:
 	SLOT4(0) SLOT(10) SLOT(14) SLOT(18)
 	virtual void GetSize(uint32_t &width, uint32_t &depth);                           // +0x1c
 	SLOT4(2) SLOT4(3) SLOT4(4) SLOT(50) SLOT(54) SLOT(58)
-	virtual std::vector<cSC4LotConfigurationObject> &GetObjects();                    // +0x5c
+	virtual std::vector<cSC4LotConfigurationObject> &GetLotConfigurationObjectArray();                    // +0x5c
 	SLOT4(6)
-	virtual IDVector *GetBuildingIDs();                                               // +0x70
+	virtual IDVector *GetRetainingWallIDArray();                                               // +0x70
 };
 class cISC4BuildingManager
 {
@@ -74,7 +74,7 @@ class cISC4PropManager
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24) SLOT(28)
-	virtual bool HasProp(uint32_t id);                                               // +0x2c
+	virtual bool IsPropFamilyTypeValid(uint32_t id);                                               // +0x2c
 };
 class cISC4FloraManager
 {
@@ -87,9 +87,9 @@ class cSC4LotConfigurationManager
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT(50) SLOT(54) SLOT(58)
 	virtual int FixLotConfiguration(cISC4LotConfiguration *configuration);            // +0x5c
-	virtual void GetBuildingBounds(const IDVector &ids, cBounds2 &bounds);            // +0x60
-	virtual void GetFloraBounds(const IDVector &ids, cBounds2 &bounds);                // +0x64
-	virtual void GetPropBounds(const IDVector &ids, cBounds2 &bounds);               // +0x68
+	virtual void GetMaxFootprintForBuildingFamilies(const IDVector &ids, cBounds2 &bounds);            // +0x60
+	virtual void GetMaxFootprintForFloraFamilies(const IDVector &ids, cBounds2 &bounds);                // +0x64
+	virtual void GetMaxFootprintForPropFamilies(const IDVector &ids, cBounds2 &bounds);               // +0x68
 
 	int pad_0x04[4];
 	cISC4BuildingManager *buildingManager;   // +0x14
@@ -104,7 +104,7 @@ int cSC4LotConfigurationManager::FixLotConfiguration(cISC4LotConfiguration *conf
 	configuration->GetSize(cellsX, cellsZ);
 	float width = (float)(cellsX * 16);
 	float depth = (float)(cellsZ * 16);
-	std::vector<cSC4LotConfigurationObject> &objects = configuration->GetObjects();
+	std::vector<cSC4LotConfigurationObject> &objects = configuration->GetLotConfigurationObjectArray();
 	for (uint32_t i = 0; i < objects.size(); ++i)
 	{
 		cSC4LotConfigurationObject &object = objects[i];
@@ -122,7 +122,7 @@ int cSC4LotConfigurationManager::FixLotConfiguration(cISC4LotConfiguration *conf
 					exists = buildingManager->HasBuilding(id);
 					break;
 				case 1:
-					exists = propManager->HasProp(id);
+					exists = propManager->IsPropFamilyTypeValid(id);
 					break;
 				case 4:
 					exists = floraManager->HasFlora(id);
@@ -158,13 +158,13 @@ int cSC4LotConfigurationManager::FixLotConfiguration(cISC4LotConfiguration *conf
 				switch (object.type)
 				{
 				case 0:
-					GetBuildingBounds(ids, modelBounds);
+					GetMaxFootprintForBuildingFamilies(ids, modelBounds);
 					break;
 				case 1:
-					GetPropBounds(ids, modelBounds);
+					GetMaxFootprintForPropFamilies(ids, modelBounds);
 					break;
 				case 4:
-					GetFloraBounds(ids, modelBounds);
+					GetMaxFootprintForFloraFamilies(ids, modelBounds);
 					break;
 				}
 				if (object.rotation == 1 || object.rotation == 3)
@@ -197,7 +197,7 @@ int cSC4LotConfigurationManager::FixLotConfiguration(cISC4LotConfiguration *conf
 			}
 		}
 	}
-	IDVector *buildingIDs = configuration->GetBuildingIDs();
+	IDVector *buildingIDs = configuration->GetRetainingWallIDArray();
 	if (buildingIDs)
 	{
 		cGZPersistResourceKey key;

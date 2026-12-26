@@ -28,12 +28,12 @@ public:
 	virtual void GetPosition(cS3DVector3 *position);    // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void GetDirection(cS3DVector3 *direction);  // +0x3c
+	virtual void GetOrientation(cS3DVector3 *direction);  // +0x3c
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool HasFlag(int flag);                     // +0x7c
+	virtual bool CheckAutomataFlag(int flag);                     // +0x7c
 };
 
 class cSC4CameraControl
@@ -72,7 +72,7 @@ public:
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual float GetDefaultAltitude();                 // +0x74
+	virtual float GetSeaLevel();                 // +0x74
 	virtual float GetWaterAltitude(float x, float z);   // +0x78
 };
 
@@ -136,7 +136,7 @@ void cSC4AutomataManager::UpdateCameraFollow(float milliseconds)
 {
 	float seconds = milliseconds * 0.001f;
 	float screenPart[6] = { 0.083333336f, 0.083333336f, 0.083333336f, 0.1f, 0.125f, 0.16666667f };
-	if (!gFollowedAutomaton || gFollowedAutomaton->HasFlag(0x8000000) || !g3DRender)
+	if (!gFollowedAutomaton || gFollowedAutomaton->CheckAutomataFlag(0x8000000) || !g3DRender)
 		return;
 	cSC4CameraControl *camera = g3DRender->GetCameraControl();
 	if (!camera)
@@ -148,13 +148,13 @@ void cSC4AutomataManager::UpdateCameraFollow(float milliseconds)
 	cS3DVector3 target(position);
 	cS3DVector3 velocity = (position - gFollowPosition) / seconds;
 	cS3DVector3 direction(gDefaultCoordinate, gDefaultCoordinate, gDefaultCoordinate);
-	gFollowedAutomaton->GetDirection(&direction);
+	gFollowedAutomaton->GetOrientation(&direction);
 	cS3DVector3 ahead = direction + position;
 
 	cISTETerrain *terrain = gTerrain;
 	bool inBounds = terrain->LocationIsInBounds(position.x, position.z);
-	float altitude = inBounds ? terrain->GetAltitude(position.x, position.z) : terrain->GetDefaultAltitude();
-	float waterAltitude = inBounds ? terrain->GetWaterAltitude(position.x, position.z) : terrain->GetDefaultAltitude();
+	float altitude = inBounds ? terrain->GetAltitude(position.x, position.z) : terrain->GetSeaLevel();
+	float waterAltitude = inBounds ? terrain->GetWaterAltitude(position.x, position.z) : terrain->GetSeaLevel();
 	cS3DVector3 ground(position.x, Max(altitude, waterAltitude), position.z);
 
 	cISC4View3DWin *view = gView;

@@ -351,7 +351,7 @@ class cIGZPersistDBSerialRecord : public cIGZUnknown
 class cIGZFile : public cIGZUnknown
 {
 public:
-	virtual bool Close() = 0;
+	virtual bool Open() = 0;
 };
 
 class cIGZDBSerialRecordAsIGZFile : public cIGZUnknown
@@ -373,7 +373,7 @@ public:
 	virtual bool SetDBSerialRecord(cIGZPersistDBSerialRecord *record);
 	virtual cIGZPersistDBSerialRecord *GetDBSerialRecord();
 	virtual cIGZFile *AsIGZFile();
-	virtual bool Close();                                             // 0x0096DCBC
+	virtual bool Open();                                             // 0x0096DCBC
 protected:
 	uint32_t refCount;
 	cIGZPersistDBSerialRecord *record;

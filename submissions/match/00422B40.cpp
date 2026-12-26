@@ -191,7 +191,7 @@ public:
 	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
-	virtual int32_t GetDealType() = 0;                    // +0x20
+	virtual int32_t GetType() = 0;                    // +0x20
 };
 
 // ---- cSC4Advisor (Mac: cSC4Advisor, 0x40D380-0x411000) and its derived class
@@ -447,7 +447,7 @@ void cSC4AdvisorUtility::simulate_day_events()
 				entry->advice->QueryInterface(0xea3848ba, dealAdvice.AsPPVoid());
 				dealAdvice->GetNDType();   // the original calls this here and drops the result
 				if (subject && subject->GetObject() && subject->GetObject()->QueryInterface(0x0773fef1, deal.AsPPVoid())
-					&& deal->GetDealType() == dealAdvice->GetNDType())
+					&& deal->GetType() == dealAdvice->GetNDType())
 				{
 					if (!entry->advice->CheckFlags(2))
 					{

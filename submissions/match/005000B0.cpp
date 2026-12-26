@@ -44,7 +44,7 @@ class cISTETerrain
 {
 public:
 	V16 V4 V1 V1
-	virtual float GetMaxHeight();       // +0x58
+	virtual float MaxHeight();       // +0x58
 };
 extern cISC4City *g35o_w;
 extern cISC4SeaLevel *g35o_m;
@@ -80,7 +80,7 @@ void cSC4Airplane::PlanApproach(const cS3DVector3 *position, const cS3DVector3 *
 	cISC4SeaLevel *sea = g35o_m;
 	cISTETerrain *terrain = g35o_t;
 	float waterHeight = sea->GetWaterHeight();
-	float landHeight = terrain->GetMaxHeight();
+	float landHeight = terrain->MaxHeight();
 	float needed = (Max(landHeight, waterHeight) - position->y) / mGlideSlope;
 	float distance;
 	if (needed < 500.0f)

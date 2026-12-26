@@ -8,7 +8,7 @@ void *GZNew(unsigned int size);   // 0x005E55E0
 class cISC4Occupant : public cIGZUnknown
 {
 public:
-	virtual bool IsInitialized();   // 0x0c
+	virtual bool vfn_0x0C();   // 0x0c
 	virtual bool Shutdown();        // 0x10
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
@@ -37,7 +37,7 @@ public:
 	virtual void vfn_0x74();
 	virtual void vfn_0x78();
 	virtual void vfn_0x7c();
-	virtual bool IsRegistered(int manager);   // 0x80
+	virtual bool IsFlagSet(int manager);   // 0x80
 };
 class cISC4OccupantUsage : public cIGZUnknown
 {
@@ -152,7 +152,7 @@ bool cOccupantGroupHandler::RemoveOccupants(cISC4PropertySource *source)
 			for (std::vector<cISC4Occupant *>::iterator it = occupants.begin(); it != end; ++it)
 			{
 				cISC4Occupant *occupant = *it;
-				if (mManager && occupant->IsRegistered(1))
+				if (mManager && occupant->IsFlagSet(1))
 					mManager->RemoveOccupant(occupant, 0, 0);
 				occupant->Shutdown();
 			}

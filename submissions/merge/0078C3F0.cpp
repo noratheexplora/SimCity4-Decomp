@@ -118,12 +118,12 @@ struct d26Date_00417730
 	uint32_t GetMinute() { return GetLocal() % 3600 / 60; }
 };
 typedef d26Date_00417730 cRZTime;
-class cISC4LocaleTimeFormatter
+class cIGZLanguageUtility
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void FormatTime(unsigned int hour, unsigned int minute, int second, cIGZString &text);
+	virtual void MakeTimeString(unsigned int hour, unsigned int minute, int second, cIGZString &text);
 };
 class cIGZLanguageManager
 {
@@ -136,13 +136,13 @@ public:
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual cISC4LocaleTimeFormatter *GetLanguageUtility(int language);
+	virtual cIGZLanguageUtility *GetLanguageUtility(int language);
 };
 class cIGZWinText
 {
 public:
 	virtual void vfn_0x00(); virtual unsigned int AddRef(); virtual unsigned int Release(); virtual void vfn_0x0c();
-	virtual void SetText(const cIGZString &text);
+	virtual void SetCaption(const cIGZString &text);
 };
 class cSC4TimeDisplayMiniWindowWinProc
 {
@@ -184,8 +184,8 @@ void cSC4TimeDisplayMiniWindowWinProc::UpdateTimeDisplay()
 		mShownTime = now;
 	}
 	cRZString text;
-	mLanguageManager->GetLanguageUtility(0)->FormatTime(mShownTime.GetHour(), mShownTime.GetMinute(), -1, text);
-	mTextWindow->SetText(text);
+	mLanguageManager->GetLanguageUtility(0)->MakeTimeString(mShownTime.GetHour(), mShownTime.GetMinute(), -1, text);
+	mTextWindow->SetCaption(text);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

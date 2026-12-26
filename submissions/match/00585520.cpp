@@ -101,15 +101,15 @@ struct cISTETerrain
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual float GetCellSize();                                 // +0x18
-	virtual int GetCellCountX();                                 // +0x1c
-	virtual int GetCellCountZ();                                 // +0x20
+	virtual float CellWidth();                                 // +0x18
+	virtual int CellCountX();                                 // +0x1c
+	virtual int CellCountZ();                                 // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual float GetAltitude(float x, float z);                 // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void GetNormal(float x, float z, Vec3 &normal);      // +0x6c
+	virtual void GetLerpedNormal(float x, float z, Vec3 &normal);      // +0x6c
 };
 extern cISTETerrain *gTerrain;       // 0x00B43CF8
 
@@ -176,8 +176,8 @@ void cSC4DynamicParticleSystem::Simulate(uint32_t microseconds)
 {
 	float elapsed = (float)microseconds * 1e-06f;
 	cISTETerrain *terrain = gTerrain;
-	float width = (float)terrain->GetCellCountX() * terrain->GetCellSize();
-	float depth = (float)terrain->GetCellCountZ() * terrain->GetCellSize();
+	float width = (float)terrain->CellCountX() * terrain->CellWidth();
+	float depth = (float)terrain->CellCountZ() * terrain->CellWidth();
 	if (elapsed > 0.1f)
 		elapsed = 0.1f;
 	simulator.RemoveDeadBodies();
@@ -199,7 +199,7 @@ void cSC4DynamicParticleSystem::Simulate(uint32_t microseconds)
 				continue;
 			}
 			Vec3 normal;
-			terrain->GetNormal(position.x, position.z, normal);
+			terrain->GetLerpedNormal(position.x, position.z, normal);
 			float ground = terrain->GetAltitude(position.x, position.z) + body->halfHeight;
 			if (ground > body->height)
 				body->height = ground;
@@ -237,7 +237,7 @@ void cSC4DynamicParticleSystem::Simulate(uint32_t microseconds)
 			continue;
 		const Vec2 &position = particle.body->position;
 		Vec3 normal;
-		terrain->GetNormal(position.x, position.z, normal);
+		terrain->GetLerpedNormal(position.x, position.z, normal);
 		particle.transform.Reset();
 		const Vec2 &direction = particle.body->heading;
 		Vec3 heading(-direction.z, 0.0f, direction.x);

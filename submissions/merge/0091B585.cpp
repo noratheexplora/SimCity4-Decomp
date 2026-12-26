@@ -318,6 +318,119 @@ bool cRZDirectory::DoesDirectoryExist(const cRZString &directory)
 	return DoesAnyEntryExistThatMatchesPattern(pattern);
 }
 
+#pragma code_seg(".text$0091BA22")
+bool cRZDirectory::ReadDirectoryEntries()
+{
+	cRZString pattern(path + entryFilter);
+	cRZDirectoryEntry entry;
+	bool foundParent = false;
+	bool foundCurrent = false;
+	dirEntries.erase(dirEntries.begin(), dirEntries.end());
+	entryCount = 0;
+
+	RZFileFindData *data = RZFileFindFirst(pattern);
+	if (!data)
+		return false;
+
+	entry.parent = this;
+	entry.name = data->name;
+	if (data->isDirectory)
+	{
+		entry.flags = 4;
+		if (!foundCurrent && entry.name == gRZCurrentDirName)
+		{
+			foundCurrent = true;
+			if (includeParentDotDir)
+			{
+				dirEntries.push_back(entry);
+				entryCount++;
+			}
+		}
+		else if (!foundParent && entry.name == gRZParentDirName)
+		{
+			foundParent = true;
+			if (includeCurrentDotDir)
+			{
+				dirEntries.push_back(entry);
+				entryCount++;
+			}
+		}
+		else
+		{
+			dirEntries.push_back(entry);
+			entryCount++;
+		}
+	}
+	else
+	{
+		entry.flags = 8;
+		dirEntries.push_back(entry);
+		entryCount++;
+	}
+	while (RZFileFindNext(data))
+	{
+		entry.name = data->name;
+		if (data->isDirectory)
+		{
+			entry.flags = 4;
+			if (!foundCurrent && entry.name == gRZCurrentDirName)
+			{
+				foundCurrent = true;
+				if (includeParentDotDir)
+				{
+					dirEntries.push_back(entry);
+					entryCount++;
+				}
+			}
+			else if (!foundParent && entry.name == gRZParentDirName)
+			{
+				foundParent = true;
+				if (includeCurrentDotDir)
+				{
+					dirEntries.push_back(entry);
+					entryCount++;
+				}
+			}
+			else
+			{
+				dirEntries.push_back(entry);
+				entryCount++;
+			}
+		}
+		else
+		{
+			entry.flags = 8;
+			dirEntries.push_back(entry);
+			entryCount++;
+		}
+	}
+	RZFileFindFinish(data);
+
+	if (includeCurrentDotDir && !foundParent && entryFilter == gRZAllEntriesPattern)
+	{
+		cRZString name(gRZParentDirName);
+		if (!DoesDirectoryListContainEntry(name))
+		{
+			entry.name = name;
+			entry.flags = 4;
+			dirEntries.push_front(entry);
+			entryCount++;
+		}
+	}
+	if (includeParentDotDir && !foundCurrent && entryFilter == gRZAllEntriesPattern)
+	{
+		cRZString name(gRZCurrentDirName);
+		if (!DoesDirectoryListContainEntry(cRZString(gRZCurrentDirName)))
+		{
+			entry.name = name;
+			entry.flags = 4;
+			dirEntries.push_front(entry);
+			entryCount++;
+		}
+	}
+	return true;
+}
+
 #pragma code_seg(".text$0091BCAD")
 bool cRZDirectory::ChangeDirectory(const cRZString &newPath, bool readDirEntriesImmediately)
 {

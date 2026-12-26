@@ -505,7 +505,7 @@ struct cGZRect
 };
 
 // interface 0x3AE8BAD2 of the tree list window (names inferred from what the reader passes)
-class cIGZWinTreeList
+class cIGZWinTreeView
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);   // +0x00
@@ -570,7 +570,7 @@ struct cTreeItem
 // (reads a tree list's properties; without `apply` it reads the images, the root texts and the items)
 void ApplyListTreeProps(cWinObj *win, PropBag *bag, bool apply)
 {
-	cRZAutoRefCount<cIGZWinTreeList> list;
+	cRZAutoRefCount<cIGZWinTreeView> list;
 	if (win->QueryInterface(0x3AE8BAD2, list.AsPPVoid()))
 	{
 		if (apply)

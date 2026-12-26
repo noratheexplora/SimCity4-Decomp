@@ -94,7 +94,7 @@ public:
 class cIGZWinTextEdit : public FillOn<cIGZWinTextEditSlot51, 9>
 {
 public:
-	virtual void IndexToLineColumn(uint32_t &line, uint32_t &column, uint32_t index) = 0;   // slot 61
+	virtual void GetLineAndColumnFromIndex(uint32_t &line, uint32_t &column, uint32_t index) = 0;   // slot 61
 	virtual void vfn_0xF8() = 0;
 	virtual void vfn_0xFC() = 0;
 	virtual void vfn_0x100() = 0;
@@ -103,7 +103,7 @@ public:
 	virtual void vfn_0x10C() = 0;
 	virtual void vfn_0x110() = 0;
 	virtual void vfn_0x114() = 0;
-	virtual void MoveCaretBy(int32_t characterCount) = 0;   // slot 70 (name inferred)
+	virtual void IncrementInsertionPosition(int32_t characterCount) = 0;   // slot 70 (name inferred)
 };
 
 class cGZWinTextEdit : public cGZWin, public cIGZWinTextEdit
@@ -112,7 +112,7 @@ public:
 	virtual void vfn_0x260() = 0;    // slot 152
 	virtual void vfn_0x264() = 0;
 	virtual void vfn_0x268() = 0;
-	virtual bool OnTextRejected(uint32_t reason) = 0;   // slot 155: 0 characters dropped, 1 text too long
+	virtual bool vfn_0x26C(uint32_t reason) = 0;   // slot 155: 0 characters dropped, 1 text too long
 
 	virtual uint32_t InsertText(const char *source, uint32_t length, uint32_t position);   // 0x009BF5B7
 
@@ -207,7 +207,7 @@ uint32_t cGZWinTextEdit::InsertText(const char *source, uint32_t length, uint32_
 	cRZString filtered(source, length);
 	uint32_t removed = RemoveUnsupportedCharacters(filtered);
 	if (FixBadCharacterComposition(filtered, text, position) + removed)
-		OnTextRejected(0);
+		vfn_0x26C(0);
 	uint32_t newLength = filtered.size();
 	if (newLength)
 	{
@@ -222,21 +222,21 @@ uint32_t cGZWinTextEdit::InsertText(const char *source, uint32_t length, uint32_
 					end += RZNextCharLength(source + end, newLength, characterSet);
 				newLength = end;
 			}
-			OnTextRejected(1);
+			vfn_0x26C(1);
 		}
 		if (lines.empty())
 			EnsureFirstLine();
 		text.insert(position, filtered.data(), newLength);
 		uint32_t characterCount = RZCharCount(filtered.data(), newLength, characterSet);
-		MoveCaretBy(characterCount);
+		IncrementInsertionPosition(characterCount);
 		if (vfn_0x10C_win(true))
 		{
 			if ((editFlags & 2) || position < text.size() || FindNewline(filtered.data(), newLength) >= 0)
 			{
 				uint32_t column;
-				IndexToLineColumn(position, column, position);
+				GetLineAndColumnFromIndex(position, column, position);
 				RebuildLines(position - 1);
-				IndexToLineColumn(selLine, selColumn, selIndex);
+				GetLineAndColumnFromIndex(selLine, selColumn, selIndex);
 				UpdateScrollbars(true);
 			}
 			RefreshView();

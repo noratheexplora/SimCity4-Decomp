@@ -61,14 +61,15 @@ public:
 template <class T, class U, cIGZAllocatorService *&s> inline bool operator==(const ListAlloc<T, s> &, const ListAlloc<U, s> &) { return true; }
 template <class T, class U, cIGZAllocatorService *&s> inline bool operator!=(const ListAlloc<T, s> &, const ListAlloc<U, s> &) { return false; }
 
+class cISCPropertyHolder;
 class cISC4NeighborConnection : public cIGZUnknown
 {
 public:
-	virtual uint32_t GetLocation();   // +0x0C
+	virtual cISCPropertyHolder *AsISCPropertyHolder();   // +0x0C
 	virtual void vfn_0x10();
-	virtual int GetNetworkType();   // +0x14
+	virtual int GetType();   // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual uint32_t GetNeighborCityID();   // +0x24
+	virtual uint32_t GetCityOnOtherSideOfConnection();   // +0x24
 };
 class cISC4RegionalCity : public cIGZUnknown {};
 extern cIGZAllocatorService *gConnectionListAllocator;   // 0x00B207DC
@@ -76,14 +77,14 @@ extern cIGZAllocatorService *gCityListAllocator;         // 0x00B207E0
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, ListAlloc<cRZAutoRefCount<cISC4NeighborConnection>, gConnectionListAllocator> > tConnectionList;
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc<cRZAutoRefCount<cISC4RegionalCity>, gCityListAllocator> > tCityList;
 
-class cISC4NetworkManager : public cIGZUnknown
+class cISC4NeighborsSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C();
-	virtual void GetAllNeighborConnections(tConnectionList &connections);   // +0x40
-	virtual void GetNeighborConnections(int network, tConnectionList &connections);   // +0x44
+	virtual void GetAllConnections(tConnectionList &connections);   // +0x40
+	virtual void GetConnectionsOfType(int network, tConnectionList &connections);   // +0x44
 	virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void GetAdjacentCities(tCityList &cities, int scope);   // +0x50
 	virtual void GetConnectedCities(tCityList &cities, int scope);   // +0x54
@@ -94,7 +95,7 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
-	virtual uint32_t GetConnectionVolume(uint32_t location, int kind);   // +0x54
+	virtual uint32_t GetTrafficArrived(cISCPropertyHolder *connection, int kind);   // +0x54
 };
 extern cISC4TrafficSimulator *DAT_00b43da8;
 
@@ -104,15 +105,21 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C();
-	virtual void AddToCap(float amount);   // +0x40
+	virtual void AddToSupplyValue(float amount);   // +0x40
 };
-// Both building counters of the city are read through the same slot.
-class cISC4CityCounter : public cIGZUnknown
+class cISC4SeaportDeveloper : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
-	virtual uint32_t GetCount();   // +0x34
+	virtual uint32_t vfn_0x34();
+};
+class cISC4AirportDeveloper : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
+	virtual uint32_t vfn_0x34();
 };
 class cISC4City : public cIGZUnknown
 {
@@ -130,8 +137,8 @@ public:
 	virtual void vfn_0xFC(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C(); virtual void vfn_0x110();
 	virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11C(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128();
 	virtual void vfn_0x12C();
-	virtual cISC4CityCounter *GetCounter_0x130();   // +0x130
-	virtual cISC4CityCounter *GetCounter_0x134();   // +0x134
+	virtual cISC4SeaportDeveloper *GetSeaportDeveloper();   // +0x130
+	virtual cISC4AirportDeveloper *GetAirportDeveloper();   // +0x134
 };
 
 // Member and method names are inferred from their use here: demand 0x3800 receives the first total,
@@ -145,7 +152,7 @@ private:
 	char pad_0x00[0x34];
 	cISC4City *mCity;   // +0x34
 	char pad_0x38[0x0c];
-	cISC4NetworkManager *mNetworkManager;   // +0x44
+	cISC4NeighborsSimulator *mNeighborsSimulator;   // +0x44
 	char pad_0x48[8];
 	std::map<unsigned long, cISC4Demand *> mDemands;   // +0x50
 	char pad_0x5c[0x4c];
@@ -169,11 +176,11 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 	mCommercialCap = 0.0f;
 
 	tConnectionList allConnections;
-	mNetworkManager->GetAllNeighborConnections(allConnections);
+	mNeighborsSimulator->GetAllConnections(allConnections);
 	for (tConnectionList::iterator it = allConnections.begin(); it != allConnections.end();)
 	{
 		cISC4NeighborConnection *connection = *it;
-		switch (connection->GetNetworkType())
+		switch (connection->GetType())
 		{
 		case 1:
 		case 2:
@@ -183,7 +190,7 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		case 12:
 		{
 			cISC4TrafficSimulator *trafficSimulator = DAT_00b43da8;
-			mIndustrialCap += trafficSimulator->GetConnectionVolume(connection->GetLocation(), 3);
+			mIndustrialCap += trafficSimulator->GetTrafficArrived(connection->AsISCPropertyHolder(), 3);
 			break;
 		}
 		}
@@ -192,24 +199,24 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 	mIndustrialCap *= mTrafficFactor;
 
 	tCityList connectedCities;
-	mNetworkManager->GetConnectedCities(connectedCities, 0);
+	mNeighborsSimulator->GetConnectedCities(connectedCities, 0);
 	int cityCount = connectedCities.size();
 
 	// A city reached by a better network is not counted again for the later ones.
 	tConnectionList connections3;
 	std::set<uint32_t> cities3;
-	mNetworkManager->GetNeighborConnections(3, connections3);
+	mNeighborsSimulator->GetConnectionsOfType(3, connections3);
 	for (tConnectionList::iterator it = connections3.begin(); it != connections3.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		cities3.insert(cityID);
 		++it;
 	}
 	tConnectionList connections12;
-	mNetworkManager->GetNeighborConnections(12, connections12);
+	mNeighborsSimulator->GetConnectionsOfType(12, connections12);
 	for (tConnectionList::iterator it = connections12.begin(); it != connections12.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		cities3.insert(cityID);
 		++it;
 	}
@@ -219,10 +226,10 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	tConnectionList connections8;
 	std::set<uint32_t> cities8;
-	mNetworkManager->GetNeighborConnections(8, connections8);
+	mNeighborsSimulator->GetConnectionsOfType(8, connections8);
 	for (tConnectionList::iterator it = connections8.begin(); it != connections8.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		if (cities3.find(cityID) == cities3.end())
 			cities8.insert(cityID);
 		++it;
@@ -233,10 +240,10 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	tConnectionList connections2;
 	std::set<uint32_t> cities2;
-	mNetworkManager->GetNeighborConnections(2, connections2);
+	mNeighborsSimulator->GetConnectionsOfType(2, connections2);
 	for (tConnectionList::iterator it = connections2.begin(); it != connections2.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		if (cities3.find(cityID) == cities3.end() || cities8.find(cityID) == cities8.end())
 			cities2.insert(cityID);
 		++it;
@@ -247,10 +254,10 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	tConnectionList connections10;
 	std::set<uint32_t> cities10;
-	mNetworkManager->GetNeighborConnections(10, connections10);
+	mNeighborsSimulator->GetConnectionsOfType(10, connections10);
 	for (tConnectionList::iterator it = connections10.begin(); it != connections10.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		if (cities3.find(cityID) == cities3.end() || cities8.find(cityID) == cities8.end() || cities2.find(cityID) == cities2.end())
 			cities10.insert(cityID);
 		++it;
@@ -261,10 +268,10 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	tConnectionList connections1;
 	std::set<uint32_t> cities1;
-	mNetworkManager->GetNeighborConnections(1, connections1);
+	mNeighborsSimulator->GetConnectionsOfType(1, connections1);
 	for (tConnectionList::iterator it = connections1.begin(); it != connections1.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		cities1.insert(cityID);
 		++it;
 	}
@@ -274,26 +281,26 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	tConnectionList connections7;
 	std::set<uint32_t> cities7;
-	mNetworkManager->GetNeighborConnections(7, connections7);
+	mNeighborsSimulator->GetConnectionsOfType(7, connections7);
 	for (tConnectionList::iterator it = connections7.begin(); it != connections7.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		cities7.insert(cityID);
 		++it;
 	}
 	tConnectionList connections11;
-	mNetworkManager->GetNeighborConnections(11, connections11);
+	mNeighborsSimulator->GetConnectionsOfType(11, connections11);
 	for (tConnectionList::iterator it = connections11.begin(); it != connections11.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		cities7.insert(cityID);
 		++it;
 	}
 	tConnectionList connections6;
-	mNetworkManager->GetNeighborConnections(6, connections6);
+	mNeighborsSimulator->GetConnectionsOfType(6, connections6);
 	for (tConnectionList::iterator it = connections6.begin(); it != connections6.end();)
 	{
-		uint32_t cityID = (*it)->GetNeighborCityID();
+		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
 		cities7.insert(cityID);
 		++it;
 	}
@@ -306,18 +313,18 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		+ logf(count1) * mConnectionWeights[1] + logf(count10) * mConnectionWeights[11]
 		+ logf(count8) * mConnectionWeights[6] + logf(count3) * mConnectionWeights[2]) * 1.44269504f;
 
-	float count_0x134 = mCity->GetCounter_0x134()->GetCount();
+	float count_0x134 = mCity->GetAirportDeveloper()->vfn_0x34();
 	mCommercialCap += count_0x134 * mCommercialFactor_0x134;
 	mIndustrialCap += count_0x134 * mIndustrialFactor_0x134;
-	float count_0x130 = mCity->GetCounter_0x130()->GetCount();
+	float count_0x130 = mCity->GetSeaportDeveloper()->vfn_0x34();
 	mIndustrialCap += count_0x130 * mIndustrialFactor_0x130;
 	mCommercialCap += count_0x130 * mCommercialFactor_0x130;
 
 	float industrialChange = mIndustrialCap - previousIndustrialCap;
-	mDemands[0x4800]->AddToCap(industrialChange);
-	mDemands[0x4900]->AddToCap(industrialChange);
+	mDemands[0x4800]->AddToSupplyValue(industrialChange);
+	mDemands[0x4900]->AddToSupplyValue(industrialChange);
 	float commercialChange = mCommercialCap - previousCommercialCap;
-	mDemands[0x3800]->AddToCap(commercialChange);
+	mDemands[0x3800]->AddToSupplyValue(commercialChange);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

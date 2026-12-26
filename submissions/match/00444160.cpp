@@ -74,13 +74,13 @@ public:
 	virtual bool MessageSend(cRZMessage2Standard *message);   // +0x0C
 };
 extern cIGZMessageServer2 *gMessageServer2;   // 0x00B43CCC
-class cISC4Service_00B43D5C : public cIGZUnknown
+class cISC4Simulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24();   // +0x24
 };
-extern cISC4Service_00B43D5C *gService_00B43D5C;
+extern cISC4Simulator *gService_00B43D5C;
 class cISC4App : public cIGZUnknown
 {
 public:
@@ -96,29 +96,47 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
+	virtual void SetText(cRZString *text);   // +0x64
+};
+class cIGZVariant : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0();
 	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
 	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8();
-	virtual bool GetLinkText(cRZString *text);   // +0xDC
+	virtual bool GetValString(cRZString &text) const;   // +0xDC
+};
+class cIGZWin;
+class cIGZWinGen : public cIGZUnknown
+{
+public:
+	virtual cIGZWin *AsIGZWin();   // +0x0C
+};
+class cIGZWinMgr : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
+	virtual bool GZWinMsgPost(uint32_t type, cIGZWin *window, uint32_t data);   // +0x24
 };
 class cIGZWin : public cIGZUnknown
 {
 public:
-	virtual cIGZWin *GetMainWindow();   // +0x0C
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cIGZWin *GetParentWindow();   // +0x18
-	virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual void vfn_0x24(uint32_t message, cIGZWin *window, uint32_t value);   // +0x24
-	virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual cIGZWinMgr *GetWindowManager();   // +0x18
+	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
-	virtual void SetText(cRZString *text);   // +0x64
+	virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // +0x8C
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // +0x8C
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4();
@@ -129,13 +147,13 @@ public:
 	virtual void vfn_0x11C(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12C(); virtual void vfn_0x130();
 	virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13C(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148();
 	virtual void vfn_0x14C(); virtual void vfn_0x150(); virtual void vfn_0x154();
-	virtual void RemoveChild(cIGZWin *window);   // +0x158
+	virtual void SetNotificationTarget(cIGZWin *window);   // +0x158
 	virtual void vfn_0x15C(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C(); virtual void vfn_0x170();
 	virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17C(); virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188();
 	virtual void vfn_0x18C(); virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void vfn_0x198(); virtual void vfn_0x19C(); virtual void vfn_0x1A0();
 	virtual void vfn_0x1A4(); virtual void vfn_0x1A8(); virtual void vfn_0x1AC(); virtual void vfn_0x1B0(); virtual void vfn_0x1B4(); virtual void vfn_0x1B8();
 	virtual void vfn_0x1BC(); virtual void vfn_0x1C0();
-	virtual bool GetInterface(uint32_t iid, void **object);   // +0x1C4
+	virtual bool GetParam(uint32_t key, cIGZVariant **variant);   // +0x1C4
 };
 
 // handles the sc4:// links of the tutorial texts
@@ -173,8 +191,8 @@ public:
 	void ShowExitDialog();              // 0x00441EE0
 private:
 	char pad_0x0C[4];
-	cRZAutoRefCount<cIGZWin> mpWindow;      // +0x10
-	cRZAutoRefCount<cIGZWin> mpTextWindow;  // +0x14
+	cRZAutoRefCount<cIGZWinGen> mpWindow;      // +0x10
+	cRZAutoRefCount<cISC4HTMLText> mpTextWindow;  // +0x14
 	char pad_0x18[0x24 - 0x18];
 	cRZAutoRefCount<cIGZWin> mpExitDialog;  // +0x24
 	char pad_0x28[0x3B - 0x28];
@@ -184,7 +202,7 @@ private:
 #pragma code_seg(".text$00444160")
 bool cSC4TutorialUIWinProc::DoWinProcMessage(cIGZWin *window, cGZWinMessage *message)
 {
-	if (window == mpWindow->GetMainWindow())
+	if (window == mpWindow->AsIGZWin())
 	{
 		cIGZString *link;
 		switch (message->type)
@@ -200,14 +218,14 @@ bool cSC4TutorialUIWinProc::DoWinProcMessage(cIGZWin *window, cGZWinMessage *mes
 		case 0xA2BF8AD5:
 			if (mpWindow)
 			{
-				cIGZWin *mainWindow = mpWindow->GetMainWindow();
+				cIGZWin *mainWindow = mpWindow->AsIGZWin();
 				if (mainWindow)
 				{
 					mainWindow->AddRef();
 					{
-						cRZAutoRefCount<cIGZWin> child(mainWindow->GetChildWindowFromID(0x4A383DA6));
+						cRZAutoRefCount<cIGZWin> child(mainWindow->GetChildWindowFromIDRecursive(0x4A383DA6));
 						if (child)
-							child->RemoveChild(mainWindow);
+							child->SetNotificationTarget(mainWindow);
 					}
 					mainWindow->Release();
 					return false;
@@ -227,7 +245,7 @@ bool cSC4TutorialUIWinProc::DoWinProcMessage(cIGZWin *window, cGZWinMessage *mes
 						if (message->data > 0x6AAEEC40 && message->data <= 0x6AAEEC43)
 						{
 							// a button of the exit dialog
-							mpExitDialog->GetParentWindow()->vfn_0x24(15, mpExitDialog, 1);
+							mpExitDialog->GetWindowManager()->GZWinMsgPost(15, mpExitDialog, 1);
 							mpExitDialog->HideWindow();
 							if (message->data == 0x6AAEEC41)
 							{
@@ -244,16 +262,16 @@ bool cSC4TutorialUIWinProc::DoWinProcMessage(cIGZWin *window, cGZWinMessage *mes
 						}
 						else
 						{
-							cIGZWin *mainWindow = mpWindow->GetMainWindow();
+							cIGZWin *mainWindow = mpWindow->AsIGZWin();
 							uint32_t id = message->data;
-							cIGZWin *button = mainWindow->GetChildWindowFromID(id);
+							cIGZWin *button = mainWindow->GetChildWindowFromIDRecursive(id);
 							if (button && mpTextWindow)
 							{
-								cISC4HTMLText *linkText = 0;
-								if (button->GetInterface(0x0A8FE6CB, reinterpret_cast<void **>(&linkText)))
+								cIGZVariant *linkText = 0;
+								if (button->GetParam(0x0A8FE6CB, &linkText))
 								{
 									cRZString text;
-									if (linkText->GetLinkText(&text))
+									if (linkText->GetValString(text))
 										mpTextWindow->SetText(&text);
 									linkText->Release();
 								}

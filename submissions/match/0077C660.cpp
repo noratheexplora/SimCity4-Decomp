@@ -144,7 +144,7 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90();
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
@@ -245,7 +245,7 @@ public:
 	virtual void vfn_0xa8();
 	virtual void vfn_0xac();
 	virtual void vfn_0xb0();
-	virtual void SetSound(int a, uint32_t id);   // 0xb4
+	virtual void SetSoundID(int a, uint32_t id);   // 0xb4
 };
 class cISC4Ordinance
 {
@@ -255,7 +255,7 @@ public:
 	virtual uint32_t Release();   // 0x08
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual __int64 GetMonthlyCost();   // 0x14
+	virtual __int64 GetCurrentMonthlyIncome();   // 0x14
 	virtual void vfn_0x18();
 	virtual const cRZString& GetName();   // 0x1c
 	virtual void vfn_0x20();
@@ -285,11 +285,11 @@ public:
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
-	virtual bool IsOrdinanceEnabled(uint32_t id);   // 0x20
+	virtual bool IsOrdinanceOn(uint32_t id);   // 0x20
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual uint32_t GetOrdinanceCount();   // 0x2c
-	virtual void GetOrdinanceIDs(uint32_t* ids, uint32_t* count);   // 0x30
+	virtual uint32_t GetOrdinanceAvailableCount();   // 0x2c
+	virtual void GetOrdinanceAvailableArray(uint32_t* ids, uint32_t* count);   // 0x30
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c();
@@ -353,19 +353,19 @@ void cSC4SubBudgetWindow::initOrdinanceBudget(cIGZWin* w)
 	cISC4OrdinanceSimulator* simulator = DAT_00b43d90;
 	long i;   // not the element type of rowItems: push_back copies it to a temporary (as in 0x0077ADA0)
 
-	ordinanceCount = simulator->GetOrdinanceCount();
+	ordinanceCount = simulator->GetOrdinanceAvailableCount();
 	ordinanceIDs = new uint32_t[ordinanceCount];
 	ordinanceFlags = new cSC4OrdinanceRowFlags[ordinanceCount];
-	simulator->GetOrdinanceIDs(ordinanceIDs, &ordinanceCount);
+	simulator->GetOrdinanceAvailableArray(ordinanceIDs, &ordinanceCount);
 	for (i = 0; i < ordinanceCount; i++)
 	{
-		simulator->GetOrdinanceByID(ordinanceIDs[i])->GetMonthlyCost();
+		simulator->GetOrdinanceByID(ordinanceIDs[i])->GetCurrentMonthlyIncome();
 		if (simulator->GetOrdinanceByID(ordinanceIDs[i])->IsIncomeOrdinance())
 			incomeRows++;
 		else
 			expenseRows++;
-		ordinanceFlags[i].available = simulator->IsOrdinanceEnabled(ordinanceIDs[i]);
-		ordinanceFlags[i].enabled = simulator->IsOrdinanceEnabled(ordinanceIDs[i]);
+		ordinanceFlags[i].available = simulator->IsOrdinanceOn(ordinanceIDs[i]);
+		ordinanceFlags[i].enabled = simulator->IsOrdinanceOn(ordinanceIDs[i]);
 	}
 	uint32_t incomeShown = incomeRows;
 	uint32_t expenseShown = expenseRows;
@@ -395,7 +395,7 @@ void cSC4SubBudgetWindow::initOrdinanceBudget(cIGZWin* w)
 		shown = 0;
 		for (i = 0; i < ordinanceCount; i++)
 		{
-			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetMonthlyCost();
+			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetCurrentMonthlyIncome();
 			if (simulator->GetOrdinanceByID(ordinanceIDs[i])->IsIncomeOrdinance())
 			{
 				if (shown < 9)
@@ -404,12 +404,12 @@ void cSC4SubBudgetWindow::initOrdinanceBudget(cIGZWin* w)
 					rowItems.push_back(i);
 					buttonID++;
 					add_image_button2(w, rowID, 0x22, incomeHeight, 0x140155b7, 0, 0);
-					w->GetChildWindowFromID(rowID)->SetNotificationTarget(w);
+					w->GetChildWindowFromIDRecursive(rowID)->SetNotificationTarget(w);
 					cIGZWinBtn* button;
-					if (w->GetChildWindowFromID(rowID++)->QueryInterface(0x8810, (void**)&button))
+					if (w->GetChildWindowFromIDRecursive(rowID++)->QueryInterface(0x8810, (void**)&button))
 					{
 						button->SetTipText(cRZString(cSLString(0x6a231eaa, 0xaa8713ea, 1)));
-						button->SetSound(0, 0x2a5c322b);
+						button->SetSoundID(0, 0x2a5c322b);
 						button->Release();
 						button = 0;
 					}
@@ -448,7 +448,7 @@ void cSC4SubBudgetWindow::initOrdinanceBudget(cIGZWin* w)
 		add_text(window, id++, width - 0x26, expenseHeight - rowHeight - 2, expenseCostLabel, 6, 0xaa0f4a9e, 0x44, 0x55, 0x66);
 		for (i = 0; i < ordinanceCount; i++)
 		{
-			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetMonthlyCost();
+			__int64 cost = simulator->GetOrdinanceByID(ordinanceIDs[i])->GetCurrentMonthlyIncome();
 			if (!simulator->GetOrdinanceByID(ordinanceIDs[i])->IsIncomeOrdinance())
 			{
 				if (shown < 9)
@@ -457,12 +457,12 @@ void cSC4SubBudgetWindow::initOrdinanceBudget(cIGZWin* w)
 					rowItems.push_back(i);
 					buttonID++;
 					add_image_button2(w, rowID, 0x22, expenseHeight, 0x140155b7, 0, 0);
-					w->GetChildWindowFromID(rowID)->SetNotificationTarget(w);
+					w->GetChildWindowFromIDRecursive(rowID)->SetNotificationTarget(w);
 					cIGZWinBtn* button;
-					if (w->GetChildWindowFromID(rowID++)->QueryInterface(0x8810, (void**)&button))
+					if (w->GetChildWindowFromIDRecursive(rowID++)->QueryInterface(0x8810, (void**)&button))
 					{
 						button->SetTipText(cRZString(cSLString(0x6a231eaa, 0xaa8713ea, 1)));
-						button->SetSound(0, 0x2a5c322b);
+						button->SetSoundID(0, 0x2a5c322b);
 						button->Release();
 						button = 0;
 					}
@@ -494,29 +494,29 @@ void cSC4SubBudgetWindow::initOrdinanceBudget(cIGZWin* w)
 		add_text(window, id++, width - 0x26, expenseHeight, text, 6, 0xea85d304, 0x77, 0, 0);
 	}
 	add_image_button2(w, 0xcd, 0xe, curY - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromID(0xcd)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0x1cd)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0xcd)->SetCaption(cRZString(cSLString(0x0a554ae8, 0x2a6cd8fd, 1)));
-	w->GetChildWindowFromID(0xcd)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0xcd)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0x1cd)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0xcd)->SetCaption(cRZString(cSLString(0x0a554ae8, 0x2a6cd8fd, 1)));
+	w->GetChildWindowFromIDRecursive(0xcd)->SetNotificationTarget(w);
 	add_image_button2(w, 0x6d, width - 0xc3, curY - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromID(0x6d)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0x16d)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromID(0x6d)->SetCaption(cRZString(cSLString(0x6a231eaa, 0x6a56b0bb, 1)));
-	w->GetChildWindowFromID(0x6d)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x6d)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0x16d)->SetSize(0xb4, 0x1e);
+	w->GetChildWindowFromIDRecursive(0x6d)->SetCaption(cRZString(cSLString(0x6a231eaa, 0x6a56b0bb, 1)));
+	w->GetChildWindowFromIDRecursive(0x6d)->SetNotificationTarget(w);
 	add_image_button2(w, 0x451, width - 0x21, incomeTop + 4, 0x140155cb, 0, 0);
-	w->GetChildWindowFromID(0x451)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x451)->SetNotificationTarget(w);
 	add_image_button2(w, 0x452, width - 0x21, incomeTop + rowHeight * 8 + 4, 0x140155cc, 0, 0);
-	w->GetChildWindowFromID(0x452)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x452)->SetNotificationTarget(w);
 	add_image_button2(w, 0x453, width - 0x21, expenseTop + 4, 0x140155cb, 0, 0);
-	w->GetChildWindowFromID(0x453)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x453)->SetNotificationTarget(w);
 	add_image_button2(w, 0x454, width - 0x21, expenseTop + rowHeight * 8 + 4, 0x140155cc, 0, 0);
-	w->GetChildWindowFromID(0x454)->SetNotificationTarget(w);
-	w->GetChildWindowFromID(0x451)->SetFlag(1, false);
+	w->GetChildWindowFromIDRecursive(0x454)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x451)->SetFlag(1, false);
 	if (incomeRows < 9)
-		w->GetChildWindowFromID(0x452)->SetFlag(1, false);
-	w->GetChildWindowFromID(0x453)->SetFlag(1, false);
+		w->GetChildWindowFromIDRecursive(0x452)->SetFlag(1, false);
+	w->GetChildWindowFromIDRecursive(0x453)->SetFlag(1, false);
 	if (expenseRows < 9)
-		w->GetChildWindowFromID(0x454)->SetFlag(1, false);
+		w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

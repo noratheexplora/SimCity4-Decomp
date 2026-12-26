@@ -163,7 +163,7 @@ private:
 class cISC4NetworkToolUI : public cIGZUnknown
 {
 public:
-	virtual bool Init();   // +0x0C
+	virtual bool Shutdown();   // +0x0C
 };
 class cISC4NetworkTool : public cIGZUnknown
 {
@@ -232,7 +232,7 @@ extern void *gCity;                                            // 0xB43CEC
 extern cISTETerrain *gTerrain;                                 // 0xB43CF4
 extern cISC4Demolition *gDemolition;                           // 0xB43D00
 extern cISC4ZoneManager *gZoneManager;                         // 0xB43D14
-extern cISC4LotConfigurationManager *gLotConfigurations;       // 0xB43D18
+extern cISC4LotConfigurationManager *gLotConfigurationManager;       // 0xB43D18
 extern cISC43DRender *g3DRender;                               // 0xB43DD0
 inline cSC4CameraControl *GetCameraControl() { return g3DRender ? g3DRender->GetCameraControl() : 0; }
 
@@ -263,7 +263,7 @@ bool cGZToolCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 		if (gCity)
 		{
 			uint32_t lotID = input[0].GetValUint32();
-			if (lotID && gLotConfigurations->GetLotConfiguration(lotID))
+			if (lotID && gLotConfigurationManager->GetLotConfiguration(lotID))
 			{
 				cRZAutoRefCount<cSC4ViewInputControlPlaceLot> tool(new cSC4ViewInputControlPlaceLot(0, lotID, 0, 0));
 				if (tool->Init())
@@ -443,7 +443,7 @@ bool cGZToolCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 						if (tool->GetUITool((cISC4NetworkToolUI **)toolUI.AsPPVoid()))
 						{
 							ImplementGUIDragOperation(cells.left, cells.top, cells.right, cells.bottom);
-							toolUI->Init();
+							toolUI->Shutdown();
 						}
 					}
 					else

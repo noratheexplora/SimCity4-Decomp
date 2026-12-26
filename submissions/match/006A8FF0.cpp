@@ -8,35 +8,36 @@ struct cISC4RegionalCity : cIGZUnknown
 	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual bool GetPosition(int &x, int &z);                       // +0x14
 	virtual void vfn_0x18();
-	virtual bool GetSize(int &x, int &z);                           // +0x1c
+	virtual bool GetCitySize(int &x, int &z);                           // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual float GetCapacity(unsigned long demandId);              // +0x40
+	virtual float GetTaxRate(unsigned long demandId);              // +0x40
 	virtual void vfn_0x44();
-	virtual int GetAvailable(unsigned long demandId);               // +0x48
-	virtual void AddDemand(unsigned long demandId, float amount);   // +0x4c
+	virtual int GetAllowableExtrapolation(unsigned long demandId);               // +0x48
+	virtual void ExtrapolateGrowth(unsigned long demandId, float amount);   // +0x4c
 };
 struct cISC4App_006A8FF0
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual cISC4RegionalCity *GetRegionalCity();                   // +0x90
 };
-struct cISC4DemandLimits
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual float GetLow();                                         // +0x20
-	virtual float GetHigh();                                        // +0x24
-};
 struct cISC4Demand
 {
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual float QuerySupplyValue();                               // +0x20
+	virtual float QueryDemandValue();                               // +0x24
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void AddToSupplyValue(float value);                     // +0x40
+};
+struct cDemandEntry   // neutral name, the class is not known
+{
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual int GetPurpose();                                       // +0x14
+	virtual int vfn_0x14();                                         // +0x14
 	virtual unsigned long GetId();                                  // +0x18
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void AddValue(float value);                             // +0x40
-	virtual void vfn_0x44();
-	virtual cISC4DemandLimits *GetLimits();                         // +0x48
+	virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual cISC4Demand *vfn_0x48();                          // +0x48
 };
-typedef std::map<unsigned long, cISC4Demand *> DemandMap;
+typedef std::map<unsigned long, cDemandEntry *> DemandMap;
 struct cISC4DemandSource
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
@@ -52,16 +53,16 @@ struct cISC4Date
 struct cISC4Simulator
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISC4Date *GetDate();                                   // +0x1c
+	virtual cISC4Date *GetSimDate();                                   // +0x1c
 };
-struct cISC4Statistics
+struct cISC4HistoryWarehouse
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void SetValue(unsigned long id, int value);             // +0x30
+	virtual void RecordHistoryData(unsigned long id, int value);             // +0x30
 };
 extern cISC4App_006A8FF0 *gSC4App_006A8FF0;                        // 0xB43C94
 extern cISC4Simulator *gSimulator;              // 0xB43D5C
-extern cISC4Statistics *gStatistics;     // 0xB43DC0
+extern cISC4HistoryWarehouse *gHistoryWarehouse;     // 0xB43DC0
 // orders the neighbour cities by the capacity stored in the map
 struct CapacityOrder
 {
@@ -91,7 +92,7 @@ void cSC4DemandSimulator::ExportDemand()
 		city->AddRef();
 	int cityX, cityZ, citySizeX, citySizeZ;
 	city->GetPosition(cityX, cityZ);
-	city->GetSize(citySizeX, citySizeZ);
+	city->GetCitySize(citySizeX, citySizeZ);
 	{
 		std::vector<cISC4RegionalCity *> sorted;
 		for (std::list<cISC4RegionalCity *>::iterator it = neighbors.begin(); it != neighbors.end(); ++it)
@@ -106,14 +107,14 @@ void cSC4DemandSimulator::ExportDemand()
 		DemandMap &demands = demandSource->GetDemands();
 		for (DemandMap::iterator demand = demands.begin(); demand != demands.end(); ++demand)
 		{
-			cISC4Demand *source = demand->second;
+			cDemandEntry *source = demand->second;
 			unsigned long id = source->GetId();
 			unsigned long lastExport = demandSource->GetLastExportDate(id);
-			unsigned long today = gSimulator->GetDate()->GetDayNumber();
+			unsigned long today = gSimulator->GetSimDate()->GetDayNumber();
 			if (today > lastExport && today - lastExport > 65)
 			{
-				cISC4DemandLimits *limits = source->GetLimits();
-				float remaining = limits->GetHigh() - limits->GetLow();
+				cISC4Demand *regionalDemand = source->vfn_0x48();
+				float remaining = regionalDemand->QueryDemandValue() - regionalDemand->QuerySupplyValue();
 				if (remaining >= 10.0f)
 				{
 					for (std::list<cISC4RegionalCity *>::iterator it = neighbors.begin(); it != neighbors.end(); ++it)
@@ -121,15 +122,15 @@ void cSC4DemandSimulator::ExportDemand()
 						cISC4RegionalCity *neighbor = *it;
 						int x, z, sizeX, sizeZ;
 						neighbor->GetPosition(x, z);
-						neighbor->GetSize(sizeX, sizeZ);
-						float capacity = neighbor->GetCapacity(id) * 3.0f;
+						neighbor->GetCitySize(sizeX, sizeZ);
+						float capacity = neighbor->GetTaxRate(id) * 3.0f;
 						order.capacity[neighbor] = capacity;
 					}
 					SortByCapacity(sorted.begin(), sorted.end(), order);
 					for (std::vector<cISC4RegionalCity *>::iterator it = sorted.begin(); it != sorted.end(); ++it)
 					{
 						cISC4RegionalCity *neighbor = *it;
-						int amount = neighbor->GetAvailable(id);
+						int amount = neighbor->GetAllowableExtrapolation(id);
 						if (amount > 1000.0f)
 							amount = 1000;
 						if (amount > remaining)
@@ -138,10 +139,10 @@ void cSC4DemandSimulator::ExportDemand()
 						if (amount >= 10.0f)
 						{
 							unsigned long exportId = id + 0x10000;
-							neighbor->AddDemand(id, exportAmount);
-							exported[exportId]->AddValue(exportAmount);
+							neighbor->ExtrapolateGrowth(id, exportAmount);
+							exported[exportId]->AddToSupplyValue(exportAmount);
 							remaining -= exportAmount;
-							switch (source->GetPurpose())
+							switch (source->vfn_0x14())
 							{
 							case 1: residential += amount; break;
 							case 2: commercial += amount; break;
@@ -156,10 +157,10 @@ void cSC4DemandSimulator::ExportDemand()
 				}
 			}
 		}
-		cISC4Statistics *statistics = gStatistics;
-		statistics->SetValue(0xaa772f1d, residential);
-		statistics->SetValue(0x6a774f64, commercial);
-		statistics->SetValue(0xca774f69, industrial);
+		cISC4HistoryWarehouse *statistics = gHistoryWarehouse;
+		statistics->RecordHistoryData(0xaa772f1d, residential);
+		statistics->RecordHistoryData(0x6a774f64, commercial);
+		statistics->RecordHistoryData(0xca774f69, industrial);
 	}
 	city->Release();
 }

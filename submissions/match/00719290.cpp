@@ -64,12 +64,13 @@ template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const L
 #define V16 V4 V4 V4 V4
 
 struct cIGZUnknown { V1 virtual uint32_t AddRef(); virtual uint32_t Release(); };
-struct cIGZSystemService : cIGZUnknown { V1 virtual bool Shutdown(); };   // +0x10
+// the simulators and managers of the city, as far as they share their first two methods (Init, Shutdown)
+struct cISC4CitySubsystem : cIGZUnknown { V1 virtual bool Shutdown(); };   // +0x10
 struct cIGZMessageTarget2 { V1 };
 struct cIGZMessageServer2 : cIGZUnknown { V1 V1 V1 virtual bool RemoveNotification(cIGZMessageTarget2 *target, uint32_t message); };   // +0x18
 struct cISC4CommuteServer { V16 V4 virtual void RemoveListener(cIGZMessageTarget2 *target); };   // +0x50
-struct cISC4View { V16 V16 V16 V1 V1 virtual cISC4CommuteServer *vfn_0xc8(); };
-extern cISC4View *gB43CEC;
+struct cISC4City { V16 V16 V16 V1 V1 virtual cISC4CommuteServer *vfn_0xc8(); };
+extern cISC4City *gB43CEC;
 
 
 // fixed-size block allocator: 2 KB pages, the page header holds a free list and a use count
@@ -118,7 +119,7 @@ private:
 	cIGZMessageServer2 *GetMessageServer() const { return messageServer; }
 	cIGZUnknown *object_0x1c;
 	char pad_0x20[0x10];
-	cIGZSystemService *service_0x30, *service_0x34, *service_0x38, *service_0x3c, *service_0x40, *service_0x44, *service_0x48;
+	cISC4CitySubsystem *service_0x30, *service_0x34, *service_0x38, *service_0x3c, *service_0x40, *service_0x44, *service_0x48;
 	std::vector<std::vector<int> > field_0x4c;
 	int *buffer_0x58;
 	char pad_0x5c[0x20];
@@ -129,11 +130,11 @@ private:
 	char pad_0xc8[0x40];
 	cRZAutoRefCount<TripRecorder> recorder;           // +0x108
 	char pad_0x10c[0x58];
-	std::vector<cIGZSystemService *> services_0x164;
-	cIGZSystemService *service_0x170, *service_0x174;
+	std::vector<cISC4CitySubsystem *> services_0x164;
+	cISC4CitySubsystem *service_0x170, *service_0x174;
 	char pad_0x178[0x584];
 	int *buffer_0x6fc;
-	cIGZSystemService *service_0x700, *service_0x704;
+	cISC4CitySubsystem *service_0x700, *service_0x704;
 	int field_0x708;
 	std::hash_map<uint32_t, NetworkEntry> networks;   // +0x70c
 	int field_0x720;

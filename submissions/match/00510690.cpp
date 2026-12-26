@@ -96,23 +96,23 @@ public:
 };
 cIGZCOM *RZGetFramework();                      // 0x0090DDF1
 
-class cISC4DisasterManager
+class cISC4CitySituationManager
 {
 public:
     V4(0) V4(1) V4(2) V4(3)
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual bool IsReservedExemplar(uint32_t id);
+    virtual bool IsSituationAvailable(uint32_t id);
     V4(5)
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-    virtual uint8_t GetReservedLimit();
-    virtual uint32_t GetReservedCount();
+    virtual uint8_t GetMaxCSI();
+    virtual uint32_t GetTrackedAutomataCount();
 };
 class cISC4City
 {
 public:
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(a) V4(b)
     virtual void vfn_0xc0();
-    virtual cISC4DisasterManager *GetReservingManager();
+    virtual cISC4CitySituationManager *GetCitySituationManager();
 };
 extern cISC4City *gCity;                        // 0x00B43CEC
 extern float gFadeInSeconds;                    // 0x00B21C84
@@ -148,8 +148,8 @@ cSC4Automaton *cSC4AutomataManager::CreateAutomaton(uint32_t group, uint32_t fla
     uint8_t priority = requestedPriority;
     if (priority < 0xff && gCity)
     {
-        cISC4DisasterManager *manager = gCity->GetReservingManager();
-        if (manager && manager->IsReservedExemplar(group) && manager->GetReservedCount() < manager->GetReservedLimit())
+        cISC4CitySituationManager *manager = gCity->GetCitySituationManager();
+        if (manager && manager->IsSituationAvailable(group) && manager->GetTrackedAutomataCount() < manager->GetMaxCSI())
             priority = 0xfe;
     }
     if (priority == 0 && !mAutomataEnabled)

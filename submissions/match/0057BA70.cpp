@@ -33,7 +33,7 @@ public:
 	virtual bool Init() = 0;
 	virtual void vfn_0x10() = 0;
 	virtual void vfn_0x14() = 0;
-	virtual void IgniteOccupant(cISC4Occupant *occupant, int, int, int) = 0;                                       // +0x18
+	virtual void Ignite(cISC4Occupant *occupant, int, int, int) = 0;                                       // +0x18
 	virtual void IgniteCell(unsigned long x, unsigned long z, bool, bool, unsigned long) = 0;                      // +0x1c
 	virtual void vfn_0x20() = 0;
 	virtual void QuickBurnCell(unsigned long x, unsigned long z) = 0;                                              // +0x24
@@ -50,7 +50,7 @@ public:
 	virtual bool Init();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual void IgniteOccupant(cISC4Occupant *occupant, int, int, int);
+	virtual void Ignite(cISC4Occupant *occupant, int, int, int);
 	virtual void IgniteCell(unsigned long x, unsigned long z, bool, bool, unsigned long);
 	virtual void vfn_0x20();
 	virtual void QuickBurnCell(unsigned long x, unsigned long z);

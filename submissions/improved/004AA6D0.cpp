@@ -118,12 +118,12 @@ public:
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual bool HasNetwork(int network);   // +0x58
+	virtual bool IsOfType(int network);   // +0x58
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8C(); virtual void vfn_0x90();
-	virtual void SetEdgeFlags(int network, uint32_t flags);   // +0x94
-	virtual uint32_t GetEdgeFlags(int network);   // +0x98
+	virtual void SetEdgeTypesFlag(int network, uint32_t flags);   // +0x94
+	virtual uint32_t GetEdgeTypesFlag(int network);   // +0x98
 };
 typedef cIGZUnknown cISC4Occupant;
 typedef std::list<cISC4Occupant *, cListAllocator<cISC4Occupant *> > OccupantList;
@@ -142,7 +142,7 @@ public:
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void ReleaseOccupants(OccupantList &occupants);   // +0xC0
 };
-class cISC4LotManager : public cIGZUnknown
+class cISC4TrafficNetwork : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
@@ -159,7 +159,7 @@ public:
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual void vfn_0x9C();
-	virtual cISC4LotManager *GetLotManager();   // +0xA0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();   // +0xA0
 	virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
 	virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8();
@@ -169,25 +169,25 @@ public:
 	virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13C(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148();
 	virtual void vfn_0x14C(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C(); virtual void vfn_0x160();
 	virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C(); virtual void vfn_0x170();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
-class cISC4Region : public cIGZUnknown
+class cISC4NeighborsSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void AddConnection(int network, int x, int z, bool isFirst);   // +0x18
-	virtual void RemoveConnection(int network, int x, int z);   // +0x1C
+	virtual void CreateConnection(int network, int x, int z, bool isFirst);   // +0x18
+	virtual void DeleteConnection(int network, int x, int z);   // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual int HasConnection(int network, int x, int z);   // +0x2C
+	virtual int FindConnection(int network, int x, int z);   // +0x2C
 };
 class cISC4NetworkTool : public cIGZUnknown
 {
 public:
-	virtual void Reset();   // +0x0C
-	virtual void Finish();   // +0x10
+	virtual void Init();   // +0x0C
+	virtual void Shutdown();   // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int DrawNetwork(int startX, int startZ, int endX, int endZ, bool a, bool b, bool c, int d);   // +0x1C
+	virtual int PlaceNetworkOccupants(int startX, int startZ, int endX, int endZ, bool a, bool b, bool c, int d);   // +0x1C
 };
 class cISC4NetworkToolManager : public cIGZUnknown
 {
@@ -199,7 +199,7 @@ class cISC4Demolition : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool ClearArea(bool notify, const cSC4CellRegion &region, bool flag, uint32_t flags, int a, cIGZUnknown *filter, int b, int c, int d, int e, int f);   // +0x18
+	virtual bool DemolishRegion(bool notify, const cSC4CellRegion &region, bool flag, uint32_t flags, int a, cIGZUnknown *filter, int b, int c, int d, int e, int f);   // +0x18
 };
 class cISC4ZoneManager : public cIGZUnknown
 {
@@ -258,7 +258,7 @@ extern cISC4City *gCity;                            // 0x00B43CEC
 extern cISC4Demolition *gDemolition;                // 0x00B43D00
 extern cISC4OccupantManager *gOccupantManager;      // 0x00B43D0C
 extern cISC4ZoneManager *gZoneManager;              // 0x00B43D14
-extern cISC4Region *gRegion;                        // 0x00B43D8C
+extern cISC4NeighborsSimulator *gNeighborsSimulator;                        // 0x00B43D8C
 
 // One change of a connection to a neighbour city.
 struct sConnectionChange
@@ -303,9 +303,9 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 	typedef std::vector<sConnectionChange>::iterator ChangeIterator;
 	cISC4OccupantManager *occupantManager = gOccupantManager;
 	cISC4City *city = gCity;
-	cISC4Region *region = gRegion;
-	int lastX = city->GetCellCountX() - 1;
-	int lastZ = city->GetCellCountZ() - 1;
+	cISC4NeighborsSimulator *region = gNeighborsSimulator;
+	int lastX = city->CellCountX() - 1;
+	int lastZ = city->CellCountZ() - 1;
 
 	// two changes of the same connection cancel out
 	for (ChangeIterator it = mChanges.begin(); it != mChanges.end(); )
@@ -434,7 +434,7 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 		}
 		if (toolKind < 0)
 		{
-			region->AddConnection(network, x, z, isIncoming[index]);
+			region->CreateConnection(network, x, z, isIncoming[index]);
 			continue;
 		}
 
@@ -444,11 +444,11 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 		tool->AddRef();
 		if (it->isAdding)
 		{
-			if (region->HasConnection(it->network, it->x, it->z) == 0)
+			if (region->FindConnection(it->network, it->x, it->z) == 0)
 			{
 				if (isFirstHalf[index])
 				{
-					cISC4LotManager *lots = gCity->GetLotManager();
+					cISC4TrafficNetwork *lots = gCity->GetTrafficNetwork();
 					tCellRect area;
 					area.left = startX;
 					area.top = startZ;
@@ -494,15 +494,15 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 						}
 					}
 					cRZAutoRefCount<cSC4ConnectionFilter> filter(new cSC4ConnectionFilter(cellCount));
-					gDemolition->ClearArea(true, cells, false, 1, 0, filter, 0, 0, 0, 0, 0);
-					tool->Reset();
+					gDemolition->DemolishRegion(true, cells, false, 1, 0, filter, 0, 0, 0, 0, 0);
+					tool->Init();
 					if (it->network == 4)
 						gZoneManager->PlaceZone(cells, 0, true, true, false, true, 0, 0, 0, 0);
 				}
-				region->AddConnection(it->network, it->x, it->z, isIncoming[index]);
+				region->CreateConnection(it->network, it->x, it->z, isIncoming[index]);
 				if (isFirstHalf[index])
 				{
-					tool->DrawNetwork(startX, startZ, endX, endZ, false, false, true, -1);
+					tool->PlaceNetworkOccupants(startX, startZ, endX, endZ, false, false, true, -1);
 
 					bool found = false;
 					OccupantList occupants;
@@ -518,7 +518,7 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 							break;
 						}
 						cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
-						if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->HasNetwork(toolKind))
+						if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->IsOfType(toolKind))
 						{
 							found = true;
 							break;
@@ -526,7 +526,7 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 					}
 					occupantManager->ReleaseOccupants(occupants);
 					if (!found)
-						region->RemoveConnection(it->network, it->x, it->z);
+						region->DeleteConnection(it->network, it->x, it->z);
 
 					uint32_t edges = 0;
 					OccupantList edgeOccupants;
@@ -534,11 +534,11 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 					for (OccupantList::iterator entry = edgeOccupants.begin(); entry != edgeOccupants.end(); ++entry)
 					{
 						cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
-						if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->HasNetwork(toolKind))
+						if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->IsOfType(toolKind))
 						{
-							uint32_t flags = networkOccupant->GetEdgeFlags(toolKind);
+							uint32_t flags = networkOccupant->GetEdgeTypesFlag(toolKind);
 							edges = flags & 0x04040404;
-							networkOccupant->SetEdgeFlags(toolKind, (flags & ~edgeMask) | edgeFlags);
+							networkOccupant->SetEdgeTypesFlag(toolKind, (flags & ~edgeMask) | edgeFlags);
 						}
 					}
 					gOccupantManager->ReleaseOccupants(edgeOccupants);
@@ -556,18 +556,18 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 						for (OccupantList::iterator entry = edgeOccupants.begin(); entry != edgeOccupants.end(); ++entry)
 						{
 							cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
-							if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->HasNetwork(toolKind))
-								networkOccupant->SetEdgeFlags(toolKind, (networkOccupant->GetEdgeFlags(toolKind) & ~edgeMask) | edgeFlags);
+							if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->IsOfType(toolKind))
+								networkOccupant->SetEdgeTypesFlag(toolKind, (networkOccupant->GetEdgeTypesFlag(toolKind) & ~edgeMask) | edgeFlags);
 						}
 						gOccupantManager->ReleaseOccupants(edgeOccupants);
 					}
-					tool->DrawNetwork(cell.x, cell.z, endX, endZ, false, false, true, -1);
+					tool->PlaceNetworkOccupants(cell.x, cell.z, endX, endZ, false, false, true, -1);
 				}
 			}
 		}
-		else if (region->HasConnection(it->network, it->x, it->z) != 0)
+		else if (region->FindConnection(it->network, it->x, it->z) != 0)
 		{
-			region->RemoveConnection(it->network, it->x, it->z);
+			region->DeleteConnection(it->network, it->x, it->z);
 
 			uint32_t edges = 0;
 			OccupantList edgeOccupants;
@@ -578,11 +578,11 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 			for (OccupantList::iterator entry = edgeOccupants.begin(); entry != edgeOccupants.end(); ++entry)
 			{
 				cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
-				if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->HasNetwork(toolKind))
+				if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->IsOfType(toolKind))
 				{
-					uint32_t flags = networkOccupant->GetEdgeFlags(toolKind);
+					uint32_t flags = networkOccupant->GetEdgeTypesFlag(toolKind);
 					edges = flags & 0x04040404;
-					networkOccupant->SetEdgeFlags(toolKind, flags & ~edgeMask);
+					networkOccupant->SetEdgeTypesFlag(toolKind, flags & ~edgeMask);
 				}
 			}
 			gOccupantManager->ReleaseOccupants(edgeOccupants);
@@ -600,15 +600,15 @@ void cSC4RegionalCity::ApplyConnectionChanges()
 				for (OccupantList::iterator entry = edgeOccupants.begin(); entry != edgeOccupants.end(); ++entry)
 				{
 					cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
-					if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->HasNetwork(toolKind))
-						networkOccupant->SetEdgeFlags(toolKind, networkOccupant->GetEdgeFlags(toolKind) & ~edgeMask);
+					if ((*entry)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid()) && networkOccupant->IsOfType(toolKind))
+						networkOccupant->SetEdgeTypesFlag(toolKind, networkOccupant->GetEdgeTypesFlag(toolKind) & ~edgeMask);
 				}
 				gOccupantManager->ReleaseOccupants(edgeOccupants);
 			}
-			tool->Reset();
-			tool->DrawNetwork(startX, startZ, startX, startZ, false, false, true, -1);
+			tool->Init();
+			tool->PlaceNetworkOccupants(startX, startZ, startX, startZ, false, false, true, -1);
 		}
-		tool->Finish();
+		tool->Shutdown();
 		tool->Release();
 	}
 	mChanges.clear();

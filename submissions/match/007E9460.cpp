@@ -48,7 +48,7 @@ public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
 	SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
 	SLOT4(0x10) SLOT4(0x11) SLOT4(0x12) SLOT4(0x13) SLOT(0x140) SLOT(0x144)
-	virtual cITutorial *GetTutorial();                                           // +0x148
+	virtual cITutorial *GetTutorialSystem();                                           // +0x148
 };
 extern cISC4City *gCity;                                                             // 0x00B43CEC
 
@@ -59,13 +59,13 @@ struct tGameSettings
 };
 extern tGameSettings *gGameSettings;                                                 // 0x00B43CD8
 
-class cISC4App
+class cEdgeScrollHost                                                                // neutral name, the class is not known
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2)
-	virtual bool IsFullScreen();                                                 // +0x30, the name is a guess
+	virtual bool vfn_0x30();
 };
-extern cISC4App *gSC4App;                                                            // 0x00B43C9C
+extern cEdgeScrollHost *gEdgeScrollHost;                                                            // 0x00B43C9C
 
 class cISC4View3DWin
 {
@@ -116,7 +116,7 @@ bool cSC4View3DWin::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 	bool allowScrolling = true;
 	if (gCity)
 	{
-		cITutorial *tutorial = gCity->GetTutorial();
+		cITutorial *tutorial = gCity->GetTutorialSystem();
 		if (tutorial && tutorial->IsActive())
 		{
 			if (!tutorial->FilterMousePosition(&x, &z, 0))
@@ -143,7 +143,7 @@ bool cSC4View3DWin::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 	cIViewInputControl *current = GetCurrentViewInputControl();
 	if (allowScrolling && gGameSettings->edgeScrolling)
 	{
-		if ((!current || !current->vfn_0x2c()) && (gSC4App->IsFullScreen() || (current && current->ShouldScroll())))
+		if ((!current || !current->vfn_0x2c()) && (gEdgeScrollHost->vfn_0x30() || (current && current->ShouldScroll())))
 		{
 			if (x <= 1)
 				edgeScrollX = -1;
@@ -155,7 +155,7 @@ bool cSC4View3DWin::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 				edgeScrollZ = z >= GetH() - 1 ? 1 : 0;
 			RecalcScrollVelocity();
 		}
-		else if (!gSC4App->IsFullScreen() && (edgeScrollX != 0 || edgeScrollZ != 0))
+		else if (!gEdgeScrollHost->vfn_0x30() && (edgeScrollX != 0 || edgeScrollZ != 0))
 		{
 			edgeScrollX = 0;
 			edgeScrollZ = 0;

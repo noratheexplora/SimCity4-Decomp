@@ -189,9 +189,9 @@ public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT(0x50)
 	virtual bool GetDebugFunctionalityEnabled();                    // +0x54
 	SLOT(0x58) SLOT(0x5c) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT(0xd0)
-	virtual void GetPluginDirectory(cIGZString &path, int index);   // +0xd4
+	virtual void GetDataDirectory(cIGZString &path, int index);   // +0xd4
 	SLOT(0xd8)
-	virtual void GetSkuSpecificDirectory(cIGZString &path);         // +0xdc
+	virtual void GetPluginDirectory(cIGZString &path);         // +0xdc
 	SLOT(0xe0)
 	virtual void vfn_0xe4(cIGZString &path);
 	SLOT(0xe8)
@@ -261,7 +261,7 @@ bool cSC4App::LoadPlugins()
 	std::list<cRZString> names;
 	names.clear();
 
-	GetPluginDirectory(directory, -1);
+	GetDataDirectory(directory, -1);
 	reader.SetNewDirectoryEntryFilter(datFilter, false);
 	reader.ChangeDirectory(directory, false);
 	reader.ReadFileNames(names);
@@ -274,7 +274,7 @@ bool cSC4App::LoadPlugins()
 	}
 	names.clear();
 
-	GetPluginDirectory(directory, 0);
+	GetDataDirectory(directory, 0);
 	reader.SetNewDirectoryEntryFilter(datFilter, false);
 	reader.ChangeDirectory(directory, false);
 	reader.ReadFileNames(names);
@@ -295,7 +295,7 @@ bool cSC4App::LoadPlugins()
 	}
 	names.clear();
 
-	GetSkuSpecificDirectory(directory);
+	GetPluginDirectory(directory);
 	if (!cRZDirectory::DoesDirectoryExist(directory))
 		MakeDirectoryTree(directory);
 	reader.SetNewDirectoryEntryFilter(allFilter, false);
@@ -308,7 +308,7 @@ bool cSC4App::LoadPlugins()
 			LoadDatabaseFile(*it);
 		}
 	}
-	GetSkuSpecificDirectory(directory);
+	GetPluginDirectory(directory);
 	{
 		cRZAutoRefCount<cIGZPersistDBSegment> segment;
 		CreateSegment(segment, 0x90f8619);

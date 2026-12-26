@@ -26,50 +26,50 @@ class cIGZPersistDBSerialRecord : public cIGZUnknown
 {
 public:
 	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord() = 0;
-	virtual void GetFields04() = 0;
-	virtual void GetFields05() = 0;
-	virtual void GetFields06() = 0;
-	virtual void GetFields07() = 0;
-	virtual void GetFields08() = 0;
-	virtual void GetFields09() = 0;
-	virtual void GetFields10() = 0;
-	virtual void GetFields11() = 0;
-	virtual void GetFields12() = 0;
-	virtual void GetFields13() = 0;
-	virtual void GetFields14() = 0;
-	virtual void GetFields15() = 0;
-	virtual void GetFields16() = 0;
-	virtual void GetFields17() = 0;
-	virtual void GetFields18() = 0;
-	virtual void GetFields19() = 0;
-	virtual void GetFields20() = 0;
-	virtual void GetFields21() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1C() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual void vfn_0x24() = 0;
+	virtual void vfn_0x28() = 0;
+	virtual void vfn_0x2C() = 0;
+	virtual void vfn_0x30() = 0;
+	virtual void vfn_0x34() = 0;
+	virtual void vfn_0x38() = 0;
+	virtual void vfn_0x3C() = 0;
+	virtual void vfn_0x40() = 0;
+	virtual void vfn_0x44() = 0;
+	virtual void vfn_0x48() = 0;
+	virtual void vfn_0x4C() = 0;
+	virtual void vfn_0x50() = 0;
+	virtual void vfn_0x54() = 0;
 	virtual void GetFields22() = 0;
-	virtual void GetFields23() = 0;
+	virtual void vfn_0x5C() = 0;
 	virtual void GetFieldString() = 0;
 	virtual void GetFieldResKey() = 0;
 	virtual void GetFieldVariant() = 0;
 	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual void SetFields28() = 0;
-	virtual void SetFields29() = 0;
-	virtual void SetFields30() = 0;
-	virtual void SetFields31() = 0;
-	virtual void SetFields32() = 0;
-	virtual void SetFields33() = 0;
-	virtual void SetFields34() = 0;
-	virtual void SetFields35() = 0;
-	virtual void SetFields36() = 0;
-	virtual void SetFields37() = 0;
-	virtual void SetFields38() = 0;
-	virtual void SetFields39() = 0;
-	virtual void SetFields40() = 0;
-	virtual void SetFields41() = 0;
-	virtual void SetFields42() = 0;
-	virtual void SetFields43() = 0;
-	virtual void SetFields44() = 0;
-	virtual void SetFields45() = 0;
+	virtual void vfn_0x70() = 0;
+	virtual void vfn_0x74() = 0;
+	virtual void vfn_0x78() = 0;
+	virtual void vfn_0x7C() = 0;
+	virtual void vfn_0x80() = 0;
+	virtual void vfn_0x84() = 0;
+	virtual void vfn_0x88() = 0;
+	virtual void vfn_0x8C() = 0;
+	virtual void vfn_0x90() = 0;
+	virtual void vfn_0x94() = 0;
+	virtual void vfn_0x98() = 0;
+	virtual void vfn_0x9C() = 0;
+	virtual void vfn_0xA0() = 0;
+	virtual void vfn_0xA4() = 0;
+	virtual void vfn_0xA8() = 0;
+	virtual void vfn_0xAC() = 0;
+	virtual void vfn_0xB0() = 0;
+	virtual void vfn_0xB4() = 0;
 	virtual void SetFields46() = 0;
-	virtual void SetFields47() = 0;
+	virtual void vfn_0xBC() = 0;
 	virtual void SetFieldString() = 0;
 	virtual void SetFieldResKey() = 0;
 	virtual void SetFieldVariant() = 0;
@@ -270,7 +270,7 @@ public:
 class cIGZPersistResourceKeyList : public cIGZUnknown
 {
 public:
-	virtual bool IsKeyInList(const cGZPersistResourceKey &key) = 0;
+	virtual bool vfn_0x0C(const cGZPersistResourceKey &key) = 0;
 	virtual bool Insert(const cGZPersistResourceKey &key) = 0;
 };
 
@@ -461,7 +461,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool IsKeyInList(const cGZPersistResourceKey &key);
+	virtual bool vfn_0x0C(const cGZPersistResourceKey &key);
 	virtual bool Insert(const cGZPersistResourceKey &key);
 	uint32_t unknown04[4];
 	uint32_t refCount;           // +0x14
@@ -503,7 +503,7 @@ public:
 	virtual bool EnableCompressionByGroup(uint32_t group, bool flag) = 0;
 	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key) = 0;
 	virtual void SetRecordCompressed(const cGZPersistResourceKey &key, bool flag, uint32_t size) = 0;
-	virtual uint32_t GetCompressedRecordSize(const cGZPersistResourceKey &key) = 0;
+	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key) = 0;
 	virtual bool AllocateSpace(uint32_t &offset, uint32_t size) = 0;
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize) = 0;
 	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size) = 0;
@@ -565,7 +565,7 @@ public:
 	virtual bool EnableCompressionByGroup(uint32_t group, bool flag);
 	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key);
 	virtual void SetRecordCompressed(const cGZPersistResourceKey &key, bool flag, uint32_t size);
-	virtual uint32_t GetCompressedRecordSize(const cGZPersistResourceKey &key);
+	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key);
 	virtual bool AllocateSpace(uint32_t &offset, uint32_t size);
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize);
 	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size);
@@ -593,7 +593,7 @@ public:
 	virtual bool DoWriteRecord(cGZPersistResourceKey const &key, void *data, uint32_t length);
 
 	// the packed file's own additions
-	virtual bool DoOpenRecordForWrite(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
+	virtual bool DoWriteRecord_2(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
 	virtual bool DoReadRecord(cGZPersistResourceKey const &key, cIGZString const &filename);
 	virtual bool DoWriteRecord(cGZPersistResourceKey const &key, cIGZString const &filename);
 	virtual bool GetModificationTime(uint32_t &creationTime, uint32_t &modificationTime);

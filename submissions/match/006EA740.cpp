@@ -17,7 +17,7 @@ struct cGZPersistResourceKey
 	uint32_t type, group, instance;
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 };
-class cIGZPersistResource : public cIGZUnknown
+class cISCResExemplar : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -29,7 +29,7 @@ public:
 class cIGZPersistResourceManager : public cIGZUnknown
 {
 public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZPersistResource **resource, uint32_t unknown, void *segment);   // 0x0c
+	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, cISCResExemplar **exemplar, uint32_t unknown, void *segment);   // 0x0c
 };
 extern cIGZPersistResourceManager *gResourceManager;   // 0x00B43CA8
 extern float gDefaultPortFactor;                       // 0x00B4A5A8
@@ -73,12 +73,12 @@ public:
 bool cSC4PortDeveloper::LoadPort(int index)
 {
 	bool ok = false;
-	cIGZPersistResource *resource = 0;
+	cISCResExemplar *exemplar = 0;
 	cIGZPersistResourceManager *manager = gResourceManager;
 	cGZPersistResourceKey key(0x6534284a, 0x67cd5fa1, mPortInstances[index]);
-	if (manager->GetResource(key, 0xa52160f5, &resource, 0, 0))
+	if (manager->GetResource(key, 0xa52160f5, &exemplar, 0, 0))
 	{
-		cISCPropertyHolder *properties = resource->AsISCPropertyHolder();
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
 		cPortTypeConfig *port = new cPortTypeConfig;
 		if (port)
 		{
@@ -86,7 +86,7 @@ bool cSC4PortDeveloper::LoadPort(int index)
 			mPorts.push_back(port);
 			ok = true;
 		}
-		resource->Release();
+		exemplar->Release();
 	}
 	return ok;
 }

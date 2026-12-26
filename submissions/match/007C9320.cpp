@@ -57,7 +57,7 @@ class cSC43DRender
 {
 public:
 	V16 V4 V4 V4 V1 V1
-	virtual bool RemoveModel(cIS3DModelInstance *model);                // +0x78
+	virtual bool MoveModel(cIS3DModelInstance *model);                // +0x78
 	bool ChangeModel(cIS3DModelInstance *model, int change);
 
 private:
@@ -73,7 +73,7 @@ bool cSC43DRender::ChangeModel(cIS3DModelInstance *model, int change)
 {
 	bool result = false;
 	if (change == 4)
-		return RemoveModel(model);
+		return MoveModel(model);
 
 	model->AddRef();
 	GridElement *element = model->GetElement();

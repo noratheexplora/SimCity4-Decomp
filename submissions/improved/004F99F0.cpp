@@ -31,7 +31,7 @@ struct Sound {
 };
 struct SoundNode { SoundNode *next; SoundNode *prev; Sound *sound; };
 struct AudioConfig { int pad_0x0; bool enabled; int volume; };
-struct AudioPrefs {
+struct cISC4App {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
@@ -42,9 +42,9 @@ struct AudioPrefs {
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
     virtual void vfn_0x90(); virtual void vfn_0x94();
-    virtual AudioConfig *GetConfig();   // +0x98
+    virtual AudioConfig *GetPreferences();   // +0x98
 };
-extern AudioPrefs *DAT_00b43c94;
+extern cISC4App *DAT_00b43c94;
 class cSC4AudioSoundManager {
 public:
     char pad_0x0[0x30];
@@ -81,7 +81,7 @@ bool cSC4AudioSoundManager::_HandleFocusChangeEvent(cIGZMessage2 *msg)
         else
             s->Resume();
     }
-    AudioConfig *cfg = DAT_00b43c94->GetConfig();
+    AudioConfig *cfg = DAT_00b43c94->GetPreferences();
     if (cfg->enabled && !lost)
         SetMusicVolume(cfg->volume);
     else

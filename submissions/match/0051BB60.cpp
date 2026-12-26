@@ -38,17 +38,17 @@ public:
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISTETerrain
+class cISC4TrafficNetwork
 {
 public:
 	V16 V1 V1
-	virtual float GetAltitude(float x, float z);                                      // +0x48
+	virtual float GetRoadAltitude(float x, float z);                                      // +0x48
 };
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISTETerrain *GetTerrain();                                               // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                                               // +0xa0
 	V4 V1 V1
 	virtual cSC4AutomataControllerManager *GetAutomataControllerManager();            // +0xbc
 };
@@ -66,9 +66,9 @@ class cISC4Automaton
 {
 public:
 	V4 V4 V1 V1
-	virtual void SetPosition(const cS3DVector3 &position);                            // +0x28
+	virtual void SetDestination(const cS3DVector3 &position);                            // +0x28
 	V1 V1
-	virtual void SetState(int state);                                                 // +0x34
+	virtual void Remove(int state);                                                 // +0x34
 	V16 V16 V1 V1
 	virtual cISC4AutomataSource *vfn_0xc0();                                          // +0xc0
 };
@@ -102,12 +102,12 @@ bool cSC4AutomataController::HandleStateTick(cISC4Automaton *automaton, int stat
 				source->GetPosition(position);
 				position += queue->direction * Max(source->vfn_0x44(), 1.0f);
 			}
-			position.y = DAT_00b43cec->GetTerrain()->GetAltitude(position.x, position.z);
-			automaton->SetPosition(position);
+			position.y = DAT_00b43cec->GetTrafficNetwork()->GetRoadAltitude(position.x, position.z);
+			automaton->SetDestination(position);
 		}
 		else
 		{
-			automaton->SetState(0);
+			automaton->Remove(0);
 			return true;
 		}
 	}

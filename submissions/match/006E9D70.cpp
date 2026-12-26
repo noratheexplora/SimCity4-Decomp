@@ -88,7 +88,7 @@ public:
 };
 extern cISC4LotManager *g_b43d08;
 
-class cISC4DepartmentService
+class cISC4DemandSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -100,10 +100,10 @@ public:
 	virtual void vfn_0x18();
 	virtual void vfn_0x1C(uint32_t owner, const uint32_t &itemId, const void *name);
 };
-extern cISC4DepartmentService *g_b43d74;
+extern cISC4DemandSimulator *g_b43d74;
 extern const char DAT_00b4a5a8[];
 
-class cISC4Demolition
+class cISC4ZoneManager
 {
 public:
 	virtual void vfn_0x00();
@@ -117,7 +117,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void DemolishRegion(cCellRegion &region, bool a, bool b, bool c, int d, bool e, bool f, int g, int h, int i);
+	virtual int PlaceZone(cCellRegion &region, int zone, bool a, bool b, bool c, bool d, bool e, __int64 *cost, long *count, void *lots);   // +0x2C
 };
 
 class cPortLot
@@ -172,12 +172,12 @@ public:
 	virtual void vfn_0x38();
 	virtual void vfn_0x3C();
 	virtual void vfn_0x40();
-	virtual void UpdateDemand();
+	virtual void UpdateBudget();
 	void removeLot(cPortLot *port);
 
 private:
 	uint8_t pad_0x04[0x1C];
-	cISC4Demolition *mDemolition;    // +0x20
+	cISC4ZoneManager *mZoneManager;    // +0x20
 	uint8_t pad_0x24[0x20];
 	std::list<cPortLot *> mPorts;    // +0x44
 };
@@ -186,7 +186,7 @@ private:
 void cSC4PortDeveloper::removeLot(cPortLot *port)
 {
 	cISC4Lot *lot = port->GetLot();
-	cISC4DepartmentService *departments = g_b43d74;
+	cISC4DemandSimulator *departments = g_b43d74;
 	departments->vfn_0x1C(lot->vfn_0xB8(0), port->GetBudgetItemId(), DAT_00b4a5a8);
 	port->mBudgetItemId = 0;
 
@@ -194,11 +194,11 @@ void cSC4PortDeveloper::removeLot(cPortLot *port)
 	lot->GetBoundingRect(bounds);
 	{
 		cCellRegion region(bounds, true);
-		mDemolition->DemolishRegion(region, false, true, true, 0, true, false, 0, 0, 0);
+		mZoneManager->PlaceZone(region, 0, true, true, false, true, false, 0, 0, 0);
 	}
 	mPorts.remove(port);
 	delete port;
-	UpdateDemand();
+	UpdateBudget();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

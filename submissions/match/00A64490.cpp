@@ -11,7 +11,7 @@ struct cRZRect
 };
 
 // the blit source image (interface 0x20732180)
-class cIGZBltImage : public cIGZUnknown
+class cIGZBuffer : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -36,10 +36,10 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Open();
+	virtual bool vfn_0x0C();
 	virtual bool Shutdown();
 	virtual void GetCanvasArea();
-	virtual void SetFormat();
+	virtual void vfn_0x18();
 	virtual void SetColorTable();
 	virtual void SetAlphaBlend();
 	virtual void SetBltModulate();
@@ -52,9 +52,9 @@ public:
 	virtual void Flush();
 	virtual void Suspend();
 	virtual void Resume();
-	virtual void OnKeyUp();
+	virtual void vfn_0x4C();
 	virtual void UnlockTarget();
-	virtual void Command();
+	virtual void vfn_0x54();
 	virtual void DisplayTerrainPickDebugString();
 	virtual void slot23();
 	virtual void HWInit();
@@ -62,10 +62,10 @@ public:
 	virtual void HWUpdateState();
 	virtual void HWSetViewport();
 	virtual void HWSetTransform();
-	virtual bool HWSetImage(cIGZBltImage *image);   // +0x74
+	virtual bool HWSetImage(cIGZBuffer *image);   // +0x74
 
 	uint8_t pad_0x04[0x24 - 4];   // TODO(layout)
-	cRZAutoRefCount<cIGZBltImage> image;   // +0x24
+	cRZAutoRefCount<cIGZBuffer> image;   // +0x24
 	float x;               // +0x28
 	float y;               // +0x2C
 	float scaleX;          // +0x30

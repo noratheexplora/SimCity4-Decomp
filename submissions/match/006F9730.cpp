@@ -8,7 +8,7 @@ struct Item;
 struct Vec { Item **b, **e, **c; unsigned size() const { return e - b; } Item *&operator[](unsigned i) { return b[i]; } };
 struct cSC4ResidentialSimulator {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual bool v6x(); virtual bool IsDisabled();
+    virtual bool v6x(); virtual bool HealthIsOnStrike();
     char pad[0xd4 - 4];
     char m134[0x1b4 - 0xd4];
     Vec v;
@@ -19,7 +19,7 @@ struct cSC4ResidentialSimulator {
 cS3DFloat cSC4ResidentialSimulator::ChanceOfHealthStrike()
 {
     cS3DFloat chance = g_b4af90;
-    if (IsDisabled())
+    if (HealthIsOnStrike())
         chance = g_b0d440;
     else
     {

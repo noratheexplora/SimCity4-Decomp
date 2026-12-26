@@ -178,7 +178,7 @@ public:
 class cISC4Lot : public cIGZUnknown
 {
 public:
-	virtual int GetID();   // +0x0c
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x0c
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual cISC4LotConfiguration *GetLotConfiguration();   // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
@@ -192,11 +192,11 @@ public:
 	virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual cISC4BuildingOccupant *GetBuilding();   // +0xc0
 	virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
-	virtual uint16_t GetCapacity(int developer, int flag);   // +0xd0
+	virtual uint16_t GetAvailableCapacity(int developer, int flag);   // +0xd0
 	virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8();
 	virtual int vfn_0xec();   // +0xec
 	virtual void vfn_0xf0(); virtual void vfn_0xf4();
-	virtual void GetPopulationShares(std::map<uint32_t, float> &shares);   // +0xf8
+	virtual void GetOccupancyByType(std::map<uint32_t, float> &shares);   // +0xf8
 };
 class cISC4LotManager
 {
@@ -244,7 +244,7 @@ class cISC4ZoneManager
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual uint32_t GetZone(int x, int z);   // +0x30
+	virtual uint32_t GetZoneType(int x, int z);   // +0x30
 };
 class cIGZAudio : public cIGZUnknown
 {
@@ -253,14 +253,14 @@ public:
 	virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void PlaySound(int count, uint32_t id, int a, int b, int c);   // +0x2c
 };
-class cISC4NetworkPiece : public cIGZUnknown
+class cISC4NetworkOccupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int GetPieceID();   // +0x5c
+	virtual int PieceId();   // +0x5c
 	virtual uint8_t GetRotation();   // +0x60
 	virtual char GetFlip();   // +0x64
 	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
@@ -277,7 +277,7 @@ public:
 	virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c();
 	virtual void GetModelInfo(uint32_t &id, cS3DVector3 &position, float *floorHeights, float &modelHeight);   // +0x180
 };
-class cISC4NetworkOccupant : public cISC4NetworkPiece, public cISC4Occupant
+class cISC4UndergroundOccupant3 : public cISC4NetworkOccupant, public cISC4Occupant
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
@@ -297,13 +297,13 @@ class cISC4TrafficSimulator
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISCGrid *GetVolumeMap();   // +0x20
+	virtual cISCGrid *GetAirPollutingTrafficMap();   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual cTrafficVolume *GetVolume(int x, int z, int travelType, int direction);   // +0x30
+	virtual cTrafficVolume *GetTrafficEdgeDensity(int x, int z, int travelType, int direction);   // +0x30
 	virtual cISCGrid *GetTripLengthMap();   // +0x34
-	virtual float GetMaximumTripLength();   // +0x38
+	virtual float GetTripScale();   // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual int GetJobs(int lot, int wealth);   // +0x50
+	virtual int GetMaxTripCapacity(cISCPropertyHolder *lot, int wealth);   // +0x50
 	virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual float GetCapacity(int type, int x, int z);   // +0x5c
 };
@@ -316,8 +316,8 @@ public:
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual float GetEducation(int x, int z);   // +0x8c
-	virtual float GetHealth(int x, int z);   // +0x90
+	virtual float GetCellEQ(int x, int z);   // +0x8c
+	virtual float GetCellHQ(int x, int z);   // +0x90
 };
 typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > tOccupantList;
 class cISC4OccupantManager
@@ -446,9 +446,9 @@ class cISC4LandValueSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual int GetWealth(int x, int z);   // +0x14
-	virtual uint8_t GetIntrinsicValue(int x, int z);   // +0x18
-	virtual cISCGrid *GetLandValueMap();   // +0x1c
+	virtual int GetLandValueType(int x, int z);   // +0x14
+	virtual uint8_t GetLandValue(int x, int z);   // +0x18
+	virtual cISCGrid *GetIntrinsicLandValueMap();   // +0x1c
 };
 class cISTETerrain
 {
@@ -465,26 +465,26 @@ public:
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48();
-	virtual bool IsPowered(int x, int z);   // +0x4c
+	virtual bool GetSupplyValue(int x, int z);   // +0x4c
 };
 class cISC4PollutionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual void GetAirPollution(int x, int z, int &value);   // +0x1c
-	virtual void GetWaterPollution(int x, int z, int &value);   // +0x20
-	virtual void GetGarbage(int x, int z, int &value);   // +0x24
+	virtual void GetAirValue(int x, int z, int &value);   // +0x1c
+	virtual void GetWaterValue(int x, int z, int &value);   // +0x20
+	virtual void GetGarbageValue(int x, int z, int &value);   // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual char GetRadiation(int x, int z);   // +0x40
+	virtual char IsRadioactive(int x, int z);   // +0x40
 };
 class cISC4FlammabilitySimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cISCGrid *GetFlammabilityMap();   // +0x14
+	virtual cISCGrid *GetFlammabilityGrid();   // +0x14
 };
-class cISC4LandfillSimulator
+class cISC4LandfillDeveloper
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -496,7 +496,7 @@ extern cISTETerrain *gTerrain;                              // 0x00B43CF4
 extern cISC4PowerSimulator *gPowerSimulator;                // 0x00B43DA0
 extern cISC4PollutionSimulator *gPollutionSimulator;        // 0x00B43D9C
 extern cISC4FlammabilitySimulator *gFlammabilitySimulator;  // 0x00B43D7C
-extern cISC4LandfillSimulator *gLandfillSimulator;          // 0x00B43D28
+extern cISC4LandfillDeveloper *gLandfillDeveloper;          // 0x00B43D28
 extern const char *gNetworkNames[6];                        // 0x00B0972C
 extern const char *gTravelTypeNames[9];                     // 0x00B09708
 class cISC4PopulationMap
@@ -533,18 +533,18 @@ public:
 	virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual T GetCell(int x, int z);                             // +0x1C
 };
-class cISC4DemandMaps
+class cISC4GrowthDeveloper
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual cISC4SimMap<int16_t> *GetDemandMap();                   // +0x34
+	virtual cISC4SimMap<int16_t> *GetDesirabilityMap();                   // +0x34
 	virtual cISC4SimMap<uint16_t> *GetCapacityMap();                // +0x38
 	virtual void vfn_0x3c();
-	virtual cISC4SimMap<uint16_t> *GetMaximumCapacityMap();         // +0x40
+	virtual cISC4SimMap<uint16_t> *GetMaxCapacityMap();         // +0x40
 };
-class cISC4DemandSimulator                                       // 0xB43D68
+class cISC4BuildingDevelopmentSimulator                                       // 0xB43D68
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -554,25 +554,25 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual cISC4DemandMaps *GetDemand(int purpose);             // +0x80
+	virtual cISC4GrowthDeveloper *GetDeveloper(int purpose);             // +0x80
 };
-extern cISC4DemandSimulator *gDemandSimulator;
+extern cISC4BuildingDevelopmentSimulator *gDemandSimulator;
 #pragma code_seg(".text$004CD820")
 void DescribeDemand(int x, int z, cRZString &description)
 {
-	cISC4DemandSimulator *simulator = gDemandSimulator;
+	cISC4BuildingDevelopmentSimulator *simulator = gDemandSimulator;
 	cRZString text;
-	switch (DAT_00b43d14->GetZone(x, z))
+	switch (DAT_00b43d14->GetZoneType(x, z))
 	{
 	case 4:
 	case 5:
 	case 6:
 	{
-		int16_t servicesLow = simulator->GetDemand(0x3110)->GetDemandMap()->GetCell(x, z);
-		int16_t servicesMedium = simulator->GetDemand(0x3120)->GetDemandMap()->GetCell(x, z);
-		int16_t servicesHigh = simulator->GetDemand(0x3130)->GetDemandMap()->GetCell(x, z);
-		int16_t officeMedium = simulator->GetDemand(0x3320)->GetDemandMap()->GetCell(x, z);
-		int16_t officeHigh = simulator->GetDemand(0x3330)->GetDemandMap()->GetCell(x, z);
+		int16_t servicesLow = simulator->GetDeveloper(0x3110)->GetDesirabilityMap()->GetCell(x, z);
+		int16_t servicesMedium = simulator->GetDeveloper(0x3120)->GetDesirabilityMap()->GetCell(x, z);
+		int16_t servicesHigh = simulator->GetDeveloper(0x3130)->GetDesirabilityMap()->GetCell(x, z);
+		int16_t officeMedium = simulator->GetDeveloper(0x3320)->GetDesirabilityMap()->GetCell(x, z);
+		int16_t officeHigh = simulator->GetDeveloper(0x3330)->GetDesirabilityMap()->GetCell(x, z);
 		text.Sprintf("Cs demand: d$:%d; d$$:%d; d$$$:%d\nCo demand d$$:%d; d$$$:%d\n",
 			servicesLow, servicesMedium, servicesHigh, officeMedium, officeHigh);
 		break;
@@ -581,18 +581,18 @@ void DescribeDemand(int x, int z, cRZString &description)
 	case 2:
 	case 3:
 	{
-		cISC4DemandMaps *demand = simulator->GetDemand(0x1010);
-		uint16_t lowMaximum = demand->GetMaximumCapacityMap()->GetCell(x, z);
+		cISC4GrowthDeveloper *demand = simulator->GetDeveloper(0x1010);
+		uint16_t lowMaximum = demand->GetMaxCapacityMap()->GetCell(x, z);
 		uint16_t lowCapacity = demand->GetCapacityMap()->GetCell(x, z);
-		int16_t low = demand->GetDemandMap()->GetCell(x, z);
-		demand = simulator->GetDemand(0x1020);
-		uint16_t mediumMaximum = demand->GetMaximumCapacityMap()->GetCell(x, z);
+		int16_t low = demand->GetDesirabilityMap()->GetCell(x, z);
+		demand = simulator->GetDeveloper(0x1020);
+		uint16_t mediumMaximum = demand->GetMaxCapacityMap()->GetCell(x, z);
 		uint16_t mediumCapacity = demand->GetCapacityMap()->GetCell(x, z);
-		int16_t medium = demand->GetDemandMap()->GetCell(x, z);
-		demand = simulator->GetDemand(0x1030);
-		uint16_t highMaximum = demand->GetMaximumCapacityMap()->GetCell(x, z);
+		int16_t medium = demand->GetDesirabilityMap()->GetCell(x, z);
+		demand = simulator->GetDeveloper(0x1030);
+		uint16_t highMaximum = demand->GetMaxCapacityMap()->GetCell(x, z);
 		uint16_t highCapacity = demand->GetCapacityMap()->GetCell(x, z);
-		int16_t high = demand->GetDemandMap()->GetCell(x, z);
+		int16_t high = demand->GetDesirabilityMap()->GetCell(x, z);
 		text.Sprintf("R demand mc$:%d, c$:%d, d$:%d\nR demand mc$$:%d, c$$:%d, d$$:%d\nR demand mc$$$:%d, c$$$:%d, d$$$:%d\n",
 			lowMaximum, lowCapacity, low, mediumMaximum, mediumCapacity, medium, highMaximum, highCapacity, high);
 		break;
@@ -601,22 +601,22 @@ void DescribeDemand(int x, int z, cRZString &description)
 	case 8:
 	case 9:
 	{
-		cISC4DemandMaps *demand = simulator->GetDemand(0x4100);
-		uint16_t resourceMaximum = demand->GetMaximumCapacityMap()->GetCell(x, z);
+		cISC4GrowthDeveloper *demand = simulator->GetDeveloper(0x4100);
+		uint16_t resourceMaximum = demand->GetMaxCapacityMap()->GetCell(x, z);
 		uint16_t resourceCapacity = demand->GetCapacityMap()->GetCell(x, z);
-		int16_t resource = demand->GetDemandMap()->GetCell(x, z);
-		demand = simulator->GetDemand(0x4200);
-		uint16_t dirtyMaximum = demand->GetMaximumCapacityMap()->GetCell(x, z);
+		int16_t resource = demand->GetDesirabilityMap()->GetCell(x, z);
+		demand = simulator->GetDeveloper(0x4200);
+		uint16_t dirtyMaximum = demand->GetMaxCapacityMap()->GetCell(x, z);
 		uint16_t dirtyCapacity = demand->GetCapacityMap()->GetCell(x, z);
-		int16_t dirty = demand->GetDemandMap()->GetCell(x, z);
-		demand = simulator->GetDemand(0x4300);
-		uint16_t manufacturingMaximum = demand->GetMaximumCapacityMap()->GetCell(x, z);
+		int16_t dirty = demand->GetDesirabilityMap()->GetCell(x, z);
+		demand = simulator->GetDeveloper(0x4300);
+		uint16_t manufacturingMaximum = demand->GetMaxCapacityMap()->GetCell(x, z);
 		uint16_t manufacturingCapacity = demand->GetCapacityMap()->GetCell(x, z);
-		int16_t manufacturing = demand->GetDemandMap()->GetCell(x, z);
-		demand = simulator->GetDemand(0x4400);
-		uint16_t highTechMaximum = demand->GetMaximumCapacityMap()->GetCell(x, z);
+		int16_t manufacturing = demand->GetDesirabilityMap()->GetCell(x, z);
+		demand = simulator->GetDeveloper(0x4400);
+		uint16_t highTechMaximum = demand->GetMaxCapacityMap()->GetCell(x, z);
 		uint16_t highTechCapacity = demand->GetCapacityMap()->GetCell(x, z);
-		int16_t highTech = demand->GetDemandMap()->GetCell(x, z);
+		int16_t highTech = demand->GetDesirabilityMap()->GetCell(x, z);
 		text.Sprintf("I Demand mc$:%d, c$:%d, d$:%d\nI Demand mc$$d:%d, c$$d:%d, d$$d:%d\nI Demand mc$$m:%d, c$$m:%d, d$$m:%d; mc$$$:%d, c$$$:%d, d$$$:%d\n",
 			resourceMaximum, resourceCapacity, resource, dirtyMaximum, dirtyCapacity, dirty,
 			manufacturingMaximum, manufacturingCapacity, manufacturing, highTechMaximum, highTechCapacity, highTech);
@@ -635,7 +635,7 @@ void DescribeLot(int x, int z, cRZString &description)
 	if (lot)
 	{
 		std::map<uint32_t, float> shares;
-		lot->GetPopulationShares(shares);
+		lot->GetOccupancyByType(shares);
 		for (std::map<uint32_t, float>::iterator it = shares.begin(); it != shares.end(); ++it)
 		{
 			uint32_t purpose = it->first;
@@ -657,7 +657,7 @@ void DescribeLot(int x, int z, cRZString &description)
 			case 0x4400: name = "Ih"; break;
 			}
 			cISC4Developer *developer = gDeveloperManager->GetDeveloper(purpose);
-			int capacity = lot->GetCapacity(developer->GetGroup(), 0);
+			int capacity = lot->GetAvailableCapacity(developer->GetGroup(), 0);
 			int population = developer->GetPopulationMap()->GetCell(x, z);
 			float occupancy = capacity > 0 ? population * 0.01f : 0.0f;
 			if (occupancy < 0.0f)
@@ -680,9 +680,9 @@ void DescribeCell(uint32_t zone, const cS3DVector3 &position, cRZString &descrip
 	DAT_00b43cec->PositionToCell(position.x, position.z, x, z);
 	cRZString text;
 	cISC4LandValueSimulator *landValueSimulator = gLandValueSimulator;
-	int landValue = landValueSimulator->GetLandValueMap()->GetCell(x, z);
-	int intrinsicValue = landValueSimulator->GetIntrinsicValue(x, z);
-	int wealth = landValueSimulator->GetWealth(x, z);
+	int landValue = landValueSimulator->GetIntrinsicLandValueMap()->GetCell(x, z);
+	int intrinsicValue = landValueSimulator->GetLandValue(x, z);
+	int wealth = landValueSimulator->GetLandValueType(x, z);
 	cRZString wealthName;
 	switch (wealth)
 	{
@@ -713,17 +713,17 @@ void DescribeCell(uint32_t zone, const cS3DVector3 &position, cRZString &descrip
 	int altitude = static_cast<int>(gTerrain->GetAltitude(position.x, position.z));
 	cISC4PowerSimulator *powerSimulator = gPowerSimulator;
 	cRZString powerName;
-	if (powerSimulator->IsPowered(x, z))
+	if (powerSimulator->GetSupplyValue(x, z))
 		powerName = "Powered";
 	else
 		powerName = "Unpowered";
 	cISC4PollutionSimulator *pollutionSimulator = gPollutionSimulator;
 	int air, water, garbage;
-	pollutionSimulator->GetAirPollution(x, z, air);
-	pollutionSimulator->GetWaterPollution(x, z, water);
-	pollutionSimulator->GetGarbage(x, z, garbage);
-	int flammability = gFlammabilitySimulator->GetFlammabilityMap()->GetCell(x, z);
-	int radioactive = pollutionSimulator->GetRadiation(x, z) != 0;
+	pollutionSimulator->GetAirValue(x, z, air);
+	pollutionSimulator->GetWaterValue(x, z, water);
+	pollutionSimulator->GetGarbageValue(x, z, garbage);
+	int flammability = gFlammabilitySimulator->GetFlammabilityGrid()->GetCell(x, z);
+	int radioactive = pollutionSimulator->IsRadioactive(x, z) != 0;
 	text.Sprintf("Zoned: %s\nLand Value %d:%d (%s)\nAlt: %d Flam: %d\n%s\nPollution: Air:%d Water:%d Garbage:%d Rad?:%d",
 		zoneName.c_str(), landValue, intrinsicValue, wealthName.c_str(), altitude, flammability, powerName.c_str(), air, water, garbage, radioactive);
 	if (zone == 14)
@@ -731,7 +731,7 @@ void DescribeCell(uint32_t zone, const cS3DVector3 &position, cRZString &descrip
 		cRZString line;
 		unsigned int used = 0;
 		unsigned int total = 0;
-		gLandfillSimulator->GetCapacity(used, total);
+		gLandfillDeveloper->GetCapacity(used, total);
 		line.Sprintf("Used landfill capacity: %.0f%%\n", static_cast<float>(used) / static_cast<float>(total));
 		text += line;
 	}
@@ -749,8 +749,8 @@ void DescribeCell(uint32_t zone, const cS3DVector3 &position, cRZString &descrip
 			capacities[i] = trafficSimulator->GetCapacity(i, x, z);
 		for (i = 0; i < 9; ++i)
 		{
-			cTrafficVolume *out = trafficSimulator->GetVolume(x, z, i, 0);
-			cTrafficVolume *back = trafficSimulator->GetVolume(x, z, i, 1);
+			cTrafficVolume *out = trafficSimulator->GetTrafficEdgeDensity(x, z, i, 0);
+			cTrafficVolume *back = trafficSimulator->GetTrafficEdgeDensity(x, z, i, 1);
 			volumes[i] = out->count + back->count;
 		}
 		// networkVolumes[5] is never set in the original either
@@ -784,7 +784,7 @@ void DescribeCell(uint32_t zone, const cS3DVector3 &position, cRZString &descrip
 		unsigned char tripLength = trafficSimulator->GetTripLengthMap()->GetCell(x, z);
 		if (tripLength != 0)
 		{
-			float length = trafficSimulator->GetMaximumTripLength() * tripLength * (1.0f / 255.0f);
+			float length = trafficSimulator->GetTripScale() * tripLength * (1.0f / 255.0f);
 			cRZString line;
 			line.Sprintf("Trip length(%.2f) ", length);
 			text += line;
@@ -796,10 +796,10 @@ void DescribeCell(uint32_t zone, const cS3DVector3 &position, cRZString &descrip
 	if (lot && lot->vfn_0xec() == 0)
 	{
 		cISC4TrafficSimulator *trafficSimulator = DAT_00b43da8;
-		int id = lot->GetID();
-		int lowWealthJobs = trafficSimulator->GetJobs(id, 0);
-		int mediumWealthJobs = trafficSimulator->GetJobs(id, 1);
-		int highWealthJobs = trafficSimulator->GetJobs(id, 2);
+		cISCPropertyHolder *lotProperties = lot->AsPropertyHolder();
+		int lowWealthJobs = trafficSimulator->GetMaxTripCapacity(lotProperties, 0);
+		int mediumWealthJobs = trafficSimulator->GetMaxTripCapacity(lotProperties, 1);
+		int highWealthJobs = trafficSimulator->GetMaxTripCapacity(lotProperties, 2);
 		cRZString line;
 		line.Sprintf("Jobs %d:%d:%d", lowWealthJobs, mediumWealthJobs, highWealthJobs);
 		text += line;
@@ -858,7 +858,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 		{
 			uint32_t type = occupant->GetType();
 			ShowOccupantSelected(occupant);
-			cRZAutoRefCount<cISC4NetworkPiece> piece;
+			cRZAutoRefCount<cISC4NetworkOccupant> piece;
 			if (occupant->QueryInterface(0xa821ef94, piece.AsPPVoid()))
 			{
 				ShowNetworkQuery(occupant);
@@ -887,7 +887,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 					occupant->GetPosition(center);
 					int cellX, cellZ;
 					DAT_00b43cec->PositionToCell(center.x, center.z, cellX, cellZ);
-					uint32_t zone = DAT_00b43d14->GetZone(cellX, cellZ);
+					uint32_t zone = DAT_00b43d14->GetZoneType(cellX, cellZ);
 					switch (zone)
 					{
 					case 11:
@@ -921,8 +921,8 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 			else if (type == 0xc772bf98)
 			{
 				positionKnown = true;
-				cISC4NetworkOccupant *network;
-				cISC4NetworkPiece *networkPiece;
+				cISC4UndergroundOccupant3 *network;
+				cISC4NetworkOccupant *networkPiece;
 				if (occupant->QueryInterface(0x4a10afc2, reinterpret_cast<void **>(&network)))
 				{
 					uint32_t id;
@@ -941,7 +941,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 				}
 				else if (occupant->QueryInterface(0xa821ef94, reinterpret_cast<void **>(&networkPiece)))
 				{
-					int id = networkPiece->GetPieceID();
+					int id = networkPiece->PieceId();
 					int rotation = networkPiece->GetRotation();
 					int flip = networkPiece->GetFlip() != 0;
 					occupant->GetPosition(position);
@@ -953,7 +953,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 					float capacity = traffic->GetCapacity(1, cellX, cellZ);
 					if (capacity == 0.0f)
 						capacity = traffic->GetCapacity(2, cellX, cellZ);
-					int volume = traffic->GetVolumeMap()->GetCell(cellX, cellZ) * 10;
+					int volume = traffic->GetAirPollutingTrafficMap()->GetCell(cellX, cellZ) * 10;
 					text.Sprintf(", traffic cap(%.0f) vol(%d) cong(%f)", capacity, volume, volume / capacity);
 					query += text;
 					if (dumpCell)
@@ -973,7 +973,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 			DAT_00b43cec->PositionToCell(position.x, position.z, cellX, cellZ);
 			if (!dialogShown)
 			{
-				uint32_t zone = DAT_00b43d14->GetZone(cellX, cellZ);
+				uint32_t zone = DAT_00b43d14->GetZoneType(cellX, cellZ);
 				switch (zone)
 				{
 				case 11:
@@ -1006,7 +1006,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 					lotName.Sprintf("%s_%08x", configurationName.c_str(), configuration->GetID());
 				}
 			}
-			uint32_t zone = DAT_00b43d14->GetZone(cellX, cellZ);
+			uint32_t zone = DAT_00b43d14->GetZoneType(cellX, cellZ);
 			if (!building)
 			{
 				tOccupantList occupants;
@@ -1041,7 +1041,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 			}
 			{
 				cRZString text;
-				text.Sprintf(" EQ: %f HQ: %f", GetResidentialSimulator()->GetEducation(cellX, cellZ), GetResidentialSimulator()->GetHealth(cellX, cellZ));
+				text.Sprintf(" EQ: %f HQ: %f", GetResidentialSimulator()->GetCellEQ(cellX, cellZ), GetResidentialSimulator()->GetCellHQ(cellX, cellZ));
 				extra += text;
 			}
 			{

@@ -167,7 +167,7 @@ public:
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
 	virtual void vfn_0xd4();
-	virtual bool IsValidCell(int32_t row, int32_t col);   // +0xd8
+	virtual bool IsCellWithinBounds(int32_t row, int32_t col);   // +0xd8
 
 	bool SetCellFont(int32_t row, int32_t col, cIGZUnknown *font);
 	void RequestRedraw();   // 0x009A5FAA
@@ -184,7 +184,7 @@ public:
 #pragma code_seg(".text$009AC741")
 bool cGZWinGrid::SetCellFont(int32_t column, int32_t row, cIGZUnknown *font)
 {
-	if (IsValidCell(column, row))
+	if (IsCellWithinBounds(column, row))
 	{
 		bool changed = false;
 		cGridCellEntry **slot = 0;

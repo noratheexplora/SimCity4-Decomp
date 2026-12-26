@@ -34,10 +34,10 @@ struct TrafficPathStep {
     int field_0x8;
 };
 typedef std::deque<TrafficPathStep> TrafficPath;
-struct cPathCrowding { V16 V4 V4 V1 V1 V1 virtual unsigned short GetCount(cISC4NetworkOccupant *occupant, unsigned long key); }; // +0x6c
-extern cPathCrowding *g_b43d54;
+struct cISC4TrafficNetwork { V16 V4 V4 V1 V1 V1 virtual unsigned short GetAutomataCountForLane(cISC4NetworkOccupant *occupant, unsigned long key); }; // +0x6c
+extern cISC4TrafficNetwork *g_b43d54;
 extern float g_crowdingWeight_b21d2c;
-__forceinline float GetCrowdingDistance(cISC4NetworkOccupant *occupant, unsigned long key) { return g_b43d54->GetCount(occupant, key) * g_crowdingWeight_b21d2c; }
+__forceinline float GetCrowdingDistance(cISC4NetworkOccupant *occupant, unsigned long key) { return g_b43d54->GetAutomataCountForLane(occupant, key) * g_crowdingWeight_b21d2c; }
 struct cSC4TrafficAutomaton {
     V16 V4 V4 V4 V1 V1 V1
     virtual bool CheckAutomataFlag(int flag);                                                // +0x7c

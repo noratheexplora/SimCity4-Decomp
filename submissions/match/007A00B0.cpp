@@ -3,11 +3,11 @@
 #define SLOT(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 struct CellRect { int left, top, right, bottom; };
-class cISC4Occupant
+class cISC4Lot
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34)
-	virtual void GetCellBounds(CellRect *bounds);   // +0x38
+	virtual void GetBoundingRect(CellRect *bounds);   // +0x38
 	SLOT(3c) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70) SLOT(74) SLOT(78)
 	virtual int GetZoneType();                      // +0x7c
 };
@@ -16,7 +16,7 @@ void RZSTLFree(void *p);                  // 0x90CF63
 void G84L_DelArr_005E5620(void *p);       // operator delete, 0x5E5620
 
 // A list that keeps track of the iterators that walk it, so that they survive a removal.
-struct OccupantNode { OccupantNode *next, *prev; cISC4Occupant *occupant; };
+struct OccupantNode { OccupantNode *next, *prev; cISC4Lot *occupant; };
 class cOccupantIterator;
 struct IteratorNode { IteratorNode *next, *prev; cOccupantIterator *iterator; };
 struct cTrackedOccupantList
@@ -27,7 +27,7 @@ struct cTrackedOccupantList
 class cOccupantIterator
 {
 public:
-	bool GetNext(cISC4Occupant *&occupant)
+	bool GetNext(cISC4Lot *&occupant)
 	{
 		if (!mList || mCurrent == mList->mOccupants)
 			return false;
@@ -60,7 +60,7 @@ private:
 	OccupantNode *mCurrent;
 	cTrackedOccupantList *mList;
 };
-class cISC4OccupantManager
+class cISC4LotManager
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34) SLOT(38)
@@ -74,7 +74,7 @@ public:
 	SLOT(170) SLOT(174) SLOT(178)
 };
 extern cISC4City *DAT_00b43cec;
-extern cISC4OccupantManager *DAT_00b43d08;
+extern cISC4LotManager *DAT_00b43d08;
 typedef std::vector<std::vector<char> > ByteGrid;
 
 #pragma code_seg(".text$007A00B0")
@@ -86,13 +86,13 @@ void PaintOccupantAverages(ByteGrid &colors, const ByteGrid &values, int zeroVal
 	city->vfn_0x174();
 	city->vfn_0x178();
 	cOccupantIterator *iterator = DAT_00b43d08->CreateIterator();
-	cISC4Occupant *occupant;
+	cISC4Lot *occupant;
 	while (iterator->GetNext(occupant))
 	{
 		if ((1 << occupant->GetZoneType()) & typeMask)
 		{
 			CellRect bounds;
-			occupant->GetCellBounds(&bounds);
+			occupant->GetBoundingRect(&bounds);
 			int cellCount = (bounds.right - bounds.left + 1) * (bounds.bottom - bounds.top + 1);
 			int sum = 0;
 			for (int x = bounds.left; x <= bounds.right; ++x)

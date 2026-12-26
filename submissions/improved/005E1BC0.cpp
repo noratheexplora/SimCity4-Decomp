@@ -56,7 +56,7 @@ class cISC4Lot
 {
 public:
 	SLOTS4(0) SLOTS4(1) SLOTS4(2) SLOTS4(3)
-	virtual float GetBaseHeight();                   // +0x40
+	virtual float GetAltitude();                   // +0x40
 };
 class cISC4LotManager
 {
@@ -132,7 +132,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 		{
 			if (!altitudes)
 				altitudes = DAT_00b43cf4;
-			float base = lot->GetBaseHeight();
+			float base = lot->GetAltitude();
 			int count = 0;
 			bool alongX = mSide == 0 || mSide == 2;
 			float next = altitudes->GetHeight(mLeft, mTop);

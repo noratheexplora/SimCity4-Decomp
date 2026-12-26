@@ -61,7 +61,7 @@ struct cISC4Occupant {
     virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void GetBounds(Vec3 *lo, Vec3 *hi);
+    virtual void GetBoundingBox(Vec3 *lo, Vec3 *hi);
 };
 struct cISC4OccupantFilter {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
@@ -138,7 +138,7 @@ bool cSC4OccupantManager::ForEachOccupantInBox(OccupantCallback callback, void *
                     if (filter && !filter->IsOccupantIncluded(occupant))
                         continue;
                     Box3 occBox;
-                    occupant->GetBounds(&occBox.lo, &occBox.hi);
+                    occupant->GetBoundingBox(&occBox.lo, &occBox.hi);
                     if (!BoxesOverlap(occBox.lo, occBox.hi, box.lo, box.hi))
                         continue;
                     occupant->AddRef();
@@ -173,7 +173,7 @@ bool cSC4OccupantManager::ForEachOccupantInBox(OccupantCallback callback, void *
                             if (filter && !filter->IsOccupantIncluded(occupant))
                                 continue;
                             Box3 occBox;
-                            occupant->GetBounds(&occBox.lo, &occBox.hi);
+                            occupant->GetBoundingBox(&occBox.lo, &occBox.hi);
                             if (!BoxesOverlapInline(occBox.lo, occBox.hi, box.lo, box.hi))
                                 continue;
                             occupant->AddRef();

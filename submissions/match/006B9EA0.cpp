@@ -23,16 +23,16 @@ public:
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual uint32_t GetData2();     // +0x38
-	virtual int GetIntData1();       // +0x3C
+	virtual int GetVoid2();       // +0x3C
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();
 	virtual void vfn_0x48();
-	virtual int GetIntData2();       // +0x4C
+	virtual int GetData3();       // +0x4C
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
 	virtual void vfn_0x58();
 	virtual void vfn_0x5C();
-	virtual int GetIntData3();       // +0x60
+	virtual int GetData4();       // +0x60
 };
 
 class cFunds
@@ -191,11 +191,11 @@ public:
 	virtual void vfn_0x168();
 	virtual void vfn_0x16C();
 	virtual void vfn_0x170();
-	virtual int GetCellCountX();     // +0x174
-	virtual int GetCellCountZ();     // +0x178
+	virtual int CellCountX();     // +0x174
+	virtual int CellCountZ();     // +0x178
 };
 
-class cISC4DateSource
+class cISC4View3DWin
 {
 public:
 	virtual void vfn_0x00();
@@ -222,7 +222,7 @@ public:
 	virtual void vfn_0x54();
 	virtual int vfn_0x58();
 };
-extern cISC4DateSource *DAT_00b43dc4;
+extern cISC4View3DWin *DAT_00b43dc4;
 
 class cISC4ZoneOccupant
 {
@@ -346,8 +346,8 @@ bool cSC4LandfillDeveloper::DoMessage(cIGZMessage2Standard *message)
 
 		case 0x07699455:
 		{
-			int data1 = message->GetIntData1();
-			FUN_006b9ac0(data1, message->GetIntData2());
+			int data1 = message->GetVoid2();
+			FUN_006b9ac0(data1, message->GetData3());
 			return true;
 		}
 
@@ -361,9 +361,9 @@ bool cSC4LandfillDeveloper::DoMessage(cIGZMessage2Standard *message)
 				cells.top = (corner2 >> 16) - 1;
 				cells.right = (unsigned short)corner1;
 				cells.bottom = (unsigned short)corner2;
-				int kind = message->GetIntData3();
-				int lastX = mCity->GetCellCountX() - 1;
-				int lastZ = mCity->GetCellCountZ() - 1;
+				int kind = message->GetData4();
+				int lastX = mCity->CellCountX() - 1;
+				int lastZ = mCity->CellCountZ() - 1;
 				if (cells.left < 0)
 					cells.left = 0;
 				if (cells.right > lastX)

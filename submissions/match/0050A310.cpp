@@ -66,7 +66,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void GetTransform(cS3DTransform *transform);   // +0x24
 };
-class cAutomatonModel : public virtual cISModelInstance
+class cIS3DModelInstance : public virtual cISModelInstance
 {
 public:
 	virtual void vfn_own_0x00();
@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8();
 	virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120();
 	virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144();
-	virtual cAutomatonModel *GetModel();   // +0x148
+	virtual cIS3DModelInstance *GetModelInstance();   // +0x148
 };
 
 // oriented footprint of an automaton on the ground
@@ -108,7 +108,7 @@ cOrientedFootprint::cOrientedFootprint(cISC4Automaton *automaton, cS3DVector3 po
 {
 	cS3DTransform transform;
 	cS3DBox3 box;
-	cISModelInstance *model = automaton->GetModel();
+	cISModelInstance *model = automaton->GetModelInstance();
 	if (model)
 	{
 		model->GetBoundingBox(&box);

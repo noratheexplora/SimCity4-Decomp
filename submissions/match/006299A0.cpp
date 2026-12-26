@@ -70,7 +70,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual void ClearDemolition();     // 0x44
+	virtual void ClearOccupantHighlights();     // 0x44
 
 	int32_t UpdateDemolition(int32_t count);
 
@@ -98,7 +98,7 @@ int32_t cSC4NetworkTool::UpdateDemolition(int32_t count)
 {
 	if (runCount == 0)
 	{
-		ClearDemolition();
+		ClearOccupantHighlights();
 		return 0;
 	}
 	std::vector<tCell> demolitionCells;

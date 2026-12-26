@@ -70,7 +70,7 @@ public:
 extern cIGZUnknown *DAT_00b43d1c;
 
 // interface 0x0A5EAA1A, the object that knows the ground of the city
-class cITerrainQuery : public cIGZUnknown
+class cISC4EffectMaps : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -82,11 +82,11 @@ public:
 };
 
 // asks an object for the interface; the caller owns the reference (the same helper is expanded in 0x005BCDD0)
-inline cITerrainQuery *QueryTerrain(cIGZUnknown *source)
+inline cISC4EffectMaps *QueryTerrain(cIGZUnknown *source)
 {
-	cRZAutoRefCount<cITerrainQuery> holder;
+	cRZAutoRefCount<cISC4EffectMaps> holder;
 	source->QueryInterface(0x0a5eaa1a, reinterpret_cast<void **>(&holder.p));
-	cITerrainQuery *terrain = holder;
+	cISC4EffectMaps *terrain = holder;
 	if (terrain)
 		terrain->AddRef();
 	return terrain;
@@ -100,9 +100,9 @@ public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30)
 	virtual float GetAltitude(float x, float z);                   // +0x34
 	SLOT(38) SLOT(3c) SLOT(40) SLOT(44) SLOT(48)
-	virtual float GetSurfaceAltitude(float x, float z);            // +0x4c
+	virtual float GetAltitudeAtNearestGrid(float x, float z);            // +0x4c
 	SLOT4(5) SLOT(60) SLOT(64) SLOT(68)
-	virtual void GetNormal(float x, float z, cS3DVector3 *normal);  // +0x6c
+	virtual void GetLerpedNormal(float x, float z, cS3DVector3 *normal);  // +0x6c
 };
 
 class cRZRandom
@@ -185,7 +185,7 @@ bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, cons
 		}
 	}
 
-	cITerrainQuery *terrain = QueryTerrain(DAT_00b43d1c);
+	cISC4EffectMaps *terrain = QueryTerrain(DAT_00b43d1c);
 	if (terrain)
 	{
 		if (mDescription->HasFlag(10))
@@ -238,13 +238,13 @@ bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, cons
 					particle->position.y = height;
 					mTransform.InverseTransformPoint(particle->position);
 					cS3DVector3 normal;
-					mTerrain->GetNormal(worldPosition->x, worldPosition->z, &normal);
+					mTerrain->GetLerpedNormal(worldPosition->x, worldPosition->z, &normal);
 					float speed = -Dot(velocity, normal);
 					if (speed > 0.0f)
 						velocity += normal * speed;
 				}
 			}
-			else if (mTerrain->GetSurfaceAltitude((*worldPosition)[0], (*worldPosition)[2]) > (*worldPosition)[1])
+			else if (mTerrain->GetAltitudeAtNearestGrid((*worldPosition)[0], (*worldPosition)[2]) > (*worldPosition)[1])
 			{
 				float x = worldPosition->x;
 				float z = worldPosition->z;
@@ -261,7 +261,7 @@ bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, cons
 				particle->position.y = height;
 				mTransform.InverseTransformPoint(particle->position);
 				cS3DVector3 normal;
-				mTerrain->GetNormal(worldPosition->x, worldPosition->z, &normal);
+				mTerrain->GetLerpedNormal(worldPosition->x, worldPosition->z, &normal);
 				normal = normal * mTransform.rotation;
 				velocity -= normal * (Dot(velocity, normal) * (mDescription->bounce + 1.0f));
 			}

@@ -25,7 +25,7 @@ class cIGZWin : public cIGZUnknown
 class cIGZFont : public Fill<0x94 / 4>
 {
 public:
-	virtual int32_t GetHeight(uint32_t a, uint32_t b);   // +0x94
+	virtual int32_t CharHeight(uint32_t a, uint32_t b);   // +0x94
 };
 class cIGZWinBMPImage : public Fill<0x2C / 4>
 {
@@ -69,26 +69,26 @@ class cIGZWinTextEdit : public cIGZUnknown
 {
 public:
 	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void SetMargins(int32_t l, int32_t t, int32_t r, int32_t b);   // +0x18
+	virtual void SetArea(int32_t l, int32_t t, int32_t r, int32_t b);   // +0x18
 	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void SetFont(cIGZFont *font);                    // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetColor(uint32_t which, uint32_t color);   // +0x30
-	virtual void SetCaretColor(uint32_t color);              // +0x34
+	virtual void SetFontColor(uint32_t color);              // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void SetSelectionColor(uint32_t color);          // +0x48
+	virtual void SetCaretColor(uint32_t color);          // +0x48
 	virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void SetBackgroundColor(uint32_t color);         // +0x54
+	virtual void SetFillColor(uint32_t color);         // +0x54
 	virtual void vfn_0x58();
-	virtual void SetBorderColor(uint32_t color);             // +0x5C
+	virtual void SetHighlightFillColor(uint32_t color);             // +0x5C
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual void SetTextColor(uint32_t which, uint32_t color);   // +0x94
+	virtual void SetOutlineUse(uint32_t which, uint32_t color);   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4();
 	virtual void vfn_0xa8();
-	virtual void SetReadOnlyStyle();                         // +0xAC
+	virtual void ResizeWindowForExactLineHeights();                         // +0xAC
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
 	virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
@@ -97,22 +97,22 @@ public:
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
 	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c();
 	virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c();
-	virtual void SetStyle130(uint32_t flags);                // +0x130
+	virtual void SetFlag(uint32_t flags);                // +0x130
 	virtual void vfn_0x134();
-	virtual void SetStyle138(uint32_t flags);                // +0x138
+	virtual void ClearFlag(uint32_t flags);                // +0x138
 };
 
 class cIGZWinOptGrp : public cIGZUnknown
 {
 public:
 	virtual void vfn_0xc(); virtual void vfn_0x10();
-	virtual void SetFlag(uint32_t flag, bool on);   // +0x14
+	virtual void SetOptGrpFlag(uint32_t flag, bool on);   // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50();
-	virtual void SetColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d);   // +0x54
+	virtual void SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d);   // +0x54
 };
 
 class cIGZWinBtn : public cIGZUnknown
@@ -120,16 +120,16 @@ class cIGZWinBtn : public cIGZUnknown
 public:
 	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void SetImage(uint32_t states, cIGZWinBMPImage *image, int32_t *rect);   // +0x30
+	virtual void SetStyle(uint32_t states, cIGZWinBMPImage *image, int32_t *rect);   // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void SetFont(cIGZFont *font);                    // +0x4C
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void SetColor(uint32_t which, uint32_t color);   // +0x5C
+	virtual void SetFontColor(uint32_t which, uint32_t color);   // +0x5C
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void SetAlignment(uint32_t align);               // +0x6C
+	virtual void SetCaptionStyle(uint32_t align);               // +0x6C
 	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void SetMargins(uint32_t x, uint32_t y);         // +0x78
+	virtual void SetGutters(uint32_t x, uint32_t y);         // +0x78
 };
 
 // the default implementations (the interface sits at +0xD8 of each, except the button)
@@ -230,7 +230,7 @@ public:
 	virtual void *GetFontMapping(uint32_t id);
 	virtual uint32_t GetFontMappingID(uint32_t id);
 	virtual void SetFontMapping(uint32_t id, void *font);
-	virtual void *GetKeyboardAccelerator();
+	virtual void *GetDoubleClickTimeMilliseconds();
 	virtual void SetDoubleClickTimeMilliseconds(uint32_t ms);
 	virtual bool CreateDefaultCtrl(uint32_t id, uint32_t riid, void **out);   // +0xA8
 };
@@ -347,15 +347,15 @@ bool cGZWinCtrlMgr::CreateDefaultCtrl(uint32_t id, uint32_t riid, void **out)
 		{
 			cIGZWinCtrlMgr *mgr = this;
 			edit->SetFont(mgr->SystemFont(0x68963C4C));
-			edit->SetStyle138(0x200);
-			edit->SetBackgroundColor(mgr->SystemColor(0xA8963FB2));
-			edit->SetBorderColor(mgr->SystemColor(0x88963FB4));
+			edit->ClearFlag(0x200);
+			edit->SetFillColor(mgr->SystemColor(0xA8963FB2));
+			edit->SetHighlightFillColor(mgr->SystemColor(0x88963FB4));
 			edit->SetColor(4, mgr->SystemColor(0x28963FBC));
 			uint32_t color = mgr->SystemColor(0x08963FB7);
 			edit->SetColor(0, color);
+			edit->SetFontColor(color);
 			edit->SetCaretColor(color);
-			edit->SetSelectionColor(color);
-			edit->SetTextColor(1, color);
+			edit->SetOutlineUse(1, color);
 		}
 		edit->Release();
 		return result;
@@ -372,10 +372,10 @@ bool cGZWinCtrlMgr::CreateDefaultCtrl(uint32_t id, uint32_t riid, void **out)
 		if (result)
 		{
 			cIGZWinCtrlMgr *mgr = this;
-			group->SetFlag(1, true);
-			group->SetFlag(4, false);
-			group->SetFlag(8, true);
-			group->SetColors(mgr->SystemColor(0xA8963FAD), mgr->SystemColor(0xA8963FAD),
+			group->SetOptGrpFlag(1, true);
+			group->SetOptGrpFlag(4, false);
+			group->SetOptGrpFlag(8, true);
+			group->SetOutlineColors(mgr->SystemColor(0xA8963FAD), mgr->SystemColor(0xA8963FAD),
 				mgr->SystemColor(0x08963FAF), mgr->SystemColor(0xA8963FAD));
 		}
 		group->Release();
@@ -393,13 +393,13 @@ bool cGZWinCtrlMgr::CreateDefaultCtrl(uint32_t id, uint32_t riid, void **out)
 				cIGZFont *font = SystemFont(0x68963C4C);
 				int32_t height;
 				if (font)
-					height = (int32_t)(font->GetHeight(0, 0) * 1.5f);
+					height = (int32_t)(font->CharHeight(0, 0) * 1.5f);
 				else
 					height = 16;
 				edit->SetFont(font);
-				edit->SetStyle130(0x200);
-				edit->SetMargins(0, 0, 16, height);
-				edit->SetReadOnlyStyle();
+				edit->SetFlag(0x200);
+				edit->SetArea(0, 0, 16, height);
+				edit->ResizeWindowForExactLineHeights();
 			}
 			edit->Release();
 		}
@@ -424,19 +424,19 @@ bool cGZWinCtrlMgr::CreateDefaultCtrl(uint32_t id, uint32_t riid, void **out)
 				image->GetRect(rect);
 			else
 			{
-				int32_t height = font ? font->GetHeight(0, 0) : 32;
+				int32_t height = font ? font->CharHeight(0, 0) : 32;
 				rect[0] = 0;
 				rect[1] = 0;
 				rect[2] = 0x80;
 				rect[3] = height;
 			}
 			button->SetFont(font);
-			button->SetColor(4, SystemColor(0x08963FB9));
-			button->SetColor(2, SystemColor(0x28963FBC));
-			button->SetColor(0, SystemColor(0x08963FB7));
-			button->SetAlignment(2);
-			button->SetMargins(2, 2);
-			button->SetImage(4, image, rect);
+			button->SetFontColor(4, SystemColor(0x08963FB9));
+			button->SetFontColor(2, SystemColor(0x28963FBC));
+			button->SetFontColor(0, SystemColor(0x08963FB7));
+			button->SetCaptionStyle(2);
+			button->SetGutters(2, 2);
+			button->SetStyle(4, image, rect);
 		}
 		button->Release();
 		return result;

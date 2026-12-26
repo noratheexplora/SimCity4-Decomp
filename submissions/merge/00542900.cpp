@@ -111,7 +111,7 @@ struct cS3DVector3
 	float x, y, z;
 };
 
-class cISC4Preferences
+class cIGZLanguageUtility
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -121,9 +121,9 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60();
-	virtual char GetDriveSide();   // +0x64
+	virtual char GetLanguageRoadDrivingSide();   // +0x64
 };
-class cISC4App
+class cIGZLanguageManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -136,9 +136,9 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual cISC4Preferences *GetPreferences(int create);   // +0x98
+	virtual cIGZLanguageUtility *GetLanguageUtility(int create);   // +0x98
 };
-cISC4App *RZGetApp();                                      // 0x00913D7A
+cIGZLanguageManager *RZGetLanguageManager();                                      // 0x00913D7A
 
 class cIGZPersistDBSerialRecord
 {
@@ -173,7 +173,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual void SetFlag(bool on);   // +0x44
+	virtual void SetUseElevationFlag(bool on);   // +0x44
 };
 
 // The game's vector resizes through a constant reference (0x004FC6B0).
@@ -300,9 +300,9 @@ bool cSC4PathInfoFactory::SerialRead(cIGZPersistResource &resource, cIGZPersistD
 		point.z = kInvalidCoordinate;
 		cS3DVector3 previous = point;
 		bool rightHandDrive = true;
-		cISC4Preferences *preferences = RZGetApp()->GetPreferences(0);
-		if (preferences)
-			rightHandDrive = preferences->GetDriveSide() == 1;
+		cIGZLanguageUtility *languageUtility = RZGetLanguageManager()->GetLanguageUtility(0);
+		if (languageUtility)
+			rightHandDrive = languageUtility->GetLanguageRoadDrivingSide() == 1;
 		if (!ReadString(record, &line, &bytesLeft) || line != cRZString(kPathFileHeader))
 			return false;
 		if (!ReadString(record, &line, &bytesLeft))
@@ -317,7 +317,7 @@ bool cSC4PathInfoFactory::SerialRead(cIGZPersistResource &resource, cIGZPersistD
 		}
 		if (!ReadUint(record, &hasFlag, &bytesLeft))
 			return false;
-		info.SetFlag(hasFlag != 0);
+		info.SetUseElevationFlag(hasFlag != 0);
 		for (uint32_t i = 0; i < pathCount; ++i)
 		{
 			uint32_t type;

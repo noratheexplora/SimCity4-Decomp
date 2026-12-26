@@ -62,7 +62,7 @@ public:
 	virtual void vfn_0x250(); virtual void vfn_0x254(); virtual void vfn_0x258(); virtual void vfn_0x25c();
 	virtual void vfn_0x260(); virtual void vfn_0x264(); virtual void vfn_0x268(); virtual void vfn_0x26c();
 	virtual void vfn_0x270();
-	virtual void AdjustPathPoint(cS3DVector3 *point);   // +0x274
+	virtual void OffsetPathPoint(cS3DVector3 *point);   // +0x274
 	bool InterpolateAlongPath(float distance, const cS3DVector3 &start, cS3DVector3 &position, int *index, const std::vector<cS3DVector3> *path, float *remaining);
 	char pad_0x4[0x1f4];
 	const std::vector<cS3DVector3> *mpPath;   // +0x1f8
@@ -100,7 +100,7 @@ bool cSC4TrafficAutomaton::InterpolateAlongPath(float distance, const cS3DVector
 	while (!done && (uint32_t)*index < last)
 	{
 		target = (*path)[*index + 1];
-		AdjustPathPoint(&target);
+		OffsetPathPoint(&target);
 		cS3DVector3 direction;
 		direction = target - position;
 		float length = direction.Length();

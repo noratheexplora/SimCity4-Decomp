@@ -15,12 +15,12 @@ public:
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual void GetBounds(float *low, float *high);               // +0x28
+	virtual void GetBoundingBox(float *low, float *high);               // +0x28
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
-	virtual void SendMessage(unsigned int message, unsigned int data);   // +0x3c
+	virtual void PostOccupantMessage(unsigned int message, unsigned int data);   // +0x3c
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();
 	virtual void vfn_0x48();
@@ -31,13 +31,13 @@ public:
 	virtual void vfn_0x5c();
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
-	virtual void SetCellRect(unsigned char *cells);                // +0x68: x0, z0, x1, z1; may change them
+	virtual void SetOccupantManagerBBox(unsigned char *cells);                // +0x68: x0, z0, x1, z1; may change them
 	virtual void vfn_0x6c();
 	virtual void vfn_0x70();
 	virtual void SetFlag(int flag);                                // +0x74
 	virtual void vfn_0x78();
 	virtual void vfn_0x7c();
-	virtual bool HasFlag(int flag);                                // +0x80
+	virtual bool IsFlagSet(int flag);                                // +0x80
 };
 
 // An entry is the occupant's address; bit 0 is set when the occupant covers a single cell.
@@ -91,7 +91,7 @@ private:
 bool cOccupantGrid::AddOccupant(cISC4Occupant *occupant, unsigned int messageData)
 {
 	bool added = false;
-	if (occupant && !occupant->HasFlag(1))
+	if (occupant && !occupant->IsFlagSet(1))
 	{
 		criticalSection.Lock();
 		occupant->AddRef();
@@ -102,7 +102,7 @@ bool cOccupantGrid::AddOccupant(cISC4Occupant *occupant, unsigned int messageDat
 			unsigned char rect[4];
 			{
 				float low[3], high[3];
-				occupant->GetBounds(low, high);
+				occupant->GetBoundingBox(low, high);
 				if (high[0] - low[0] > 1.0f)
 				{
 					low[0] += 0.1f;
@@ -119,7 +119,7 @@ bool cOccupantGrid::AddOccupant(cISC4Occupant *occupant, unsigned int messageDat
 				rect[1] = (unsigned char)cellZ;
 				PositionToCell8(high[0], high[2], &rect[2], &rect[3]);
 			}
-			occupant->SetCellRect(rect);
+			occupant->SetOccupantManagerBBox(rect);
 			bool singleCell = rect[2] <= rect[0] && rect[3] <= rect[1];
 			unsigned int entry = (unsigned int)occupant + singleCell;
 			for (int x = rect[0]; x <= rect[2]; x++)
@@ -149,7 +149,7 @@ bool cOccupantGrid::AddOccupant(cISC4Occupant *occupant, unsigned int messageDat
 		if (added)
 		{
 			occupant->SetFlag(1);
-			occupant->SendMessage(0x99ef1142, messageData);
+			occupant->PostOccupantMessage(0x99ef1142, messageData);
 		}
 		else
 			occupant->Release();

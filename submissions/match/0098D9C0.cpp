@@ -493,7 +493,7 @@ public:
 	virtual intptr_t GetSystemCanvasIdentifier();
 	// the canvas's own
 	virtual uint32_t FinalRelease();
-	virtual void CenterWindow(bool flag);
+	virtual void CenterWindowInRect(bool flag);
 	virtual int32_t GetW();
 	virtual int32_t GetH();
 	virtual int32_t GetL();
@@ -609,7 +609,7 @@ bool cGZCanvasW32::InitWindow(bool create)
 				c = 0;
 				if (ok)
 				{
-					CenterWindow(false);
+					CenterWindowInRect(false);
 					wheelMsg = RegisterWindowMessageA("MSWHEEL_ROLLMSG");
 					if (wheelMsg == 0)
 						wheelMsg = (uint32_t)-1;

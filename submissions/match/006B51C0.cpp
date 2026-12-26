@@ -58,7 +58,7 @@ struct cCellIterator
 	}
 };
 
-class cISC4BuildingOccupant
+class cISC4LotConfiguration
 {
 public:
 	virtual void vfn_0x00();
@@ -79,7 +79,7 @@ public:
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual cISC4BuildingOccupant *GetBuilding();
+	virtual cISC4LotConfiguration *GetLotConfiguration();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
@@ -154,7 +154,7 @@ public:
 	virtual tCellMap &GetCells();
 };
 
-class cISC4City
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -198,7 +198,7 @@ public:
 	virtual void vfn_0x98();
 	virtual int *vfn_0x9c(int kind);
 };
-extern cISC4City *DAT_00b43d68;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
 
 class cSC4GrowthDeveloper
 {
@@ -240,7 +240,7 @@ void cSC4GrowthDeveloper::UpdateLotCells(cISC4Lot *lot, int kind, bool add)
 			cells[x][z] += perCell;
 		else
 		{
-			cISC4BuildingOccupant *building = lot->GetBuilding();
+			cISC4LotConfiguration *building = lot->GetLotConfiguration();
 			if (building)
 				building->vfn_0x0c();
 			cells[x][z] = 0;
@@ -255,7 +255,7 @@ void cSC4GrowthDeveloper::UpdateLotCells(cISC4Lot *lot, int kind, bool add)
 		cells[lotX][lotZ] += remainder;
 	else
 	{
-		cISC4BuildingOccupant *building = lot->GetBuilding();
+		cISC4LotConfiguration *building = lot->GetLotConfiguration();
 		if (building)
 			building->vfn_0x0c();
 		cells[lotX][lotZ] = 0;

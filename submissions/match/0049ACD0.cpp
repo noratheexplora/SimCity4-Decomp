@@ -40,9 +40,9 @@ class cIGZWinMgr
 {
 public:
 	V16 V16 V4 V1
-	virtual void AddWindow(cSC4WinLotConfigurationEditor *window);          // +0x94
+	virtual void GZSetFocus(cSC4WinLotConfigurationEditor *window);          // +0x94
 	V4 V1 V1
-	virtual uint32_t MessageBox(const cIGZString &text, const cIGZString &title, uint32_t flags, int a, int b);   // +0xb0
+	virtual uint32_t GZMsgBox(const cIGZString &text, const cIGZString &title, uint32_t flags, int a, int b);   // +0xb0
 };
 extern cIGZWin *DAT_00b43dc8;
 cSC4WinLotConfigurationEditor *CreateWindowFromScript(const cGZPersistResourceKey &script, cIGZWin *parent, uint32_t classId);   // 0x005F9390
@@ -72,7 +72,7 @@ void cSC4WinNetworkLotChooser::DoRequestEditLotConfiguration(bool createNew)
 	}
 	else if (!createNew && IsSelectedLotBeingEdited())
 	{
-		windowManager->MessageBox(cRZString("The lot you are trying to edit is already open for editing."), cRZString("No can do"), 0x10000, 1, 0);
+		windowManager->GZMsgBox(cRZString("The lot you are trying to edit is already open for editing."), cRZString("No can do"), 0x10000, 1, 0);
 		return;
 	}
 	{   // a scope of its own: in the binary the two keys share their stack slots with the strings above
@@ -95,7 +95,7 @@ void cSC4WinNetworkLotChooser::DoRequestEditLotConfiguration(bool createNew)
 		cRZAutoRefCount<cSC4WinLotConfigurationEditor> editor;
 		editor.p = window;
 		editor->owner = this;
-		windowManager->AddWindow(editor);
+		windowManager->GZSetFocus(editor);
 		if (editor->LoadConfiguration(key))
 		{
 			editor->AddRef();
@@ -103,7 +103,7 @@ void cSC4WinNetworkLotChooser::DoRequestEditLotConfiguration(bool createNew)
 		}
 		else
 		{
-			windowManager->MessageBox(cRZString("Unable to open the lot for editing."), cRZString("No can do"), 0x10000, 1, 0);
+			windowManager->GZMsgBox(cRZString("Unable to open the lot for editing."), cRZString("No can do"), 0x10000, 1, 0);
 			parent->ChildRemove(editor);
 			editor->Shutdown();
 		}

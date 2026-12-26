@@ -35,7 +35,7 @@ struct cS3DPlane { cS3DVector3 normal; float distance; };
 bool RayIntersectsPlane(const cS3DVector3 *origin, const cS3DVector3 *direction, const cS3DPlane *plane, cS3DVector3 *hit);    // 005D7360
 float LengthOfLineSquared(const cS3DVector3 *from, const cS3DVector3 *to);                                                     // 005D6F90
 
-class cSC43DRender
+class cISC4OccupantManager
 {
 public:
 	V16 V1 V1
@@ -52,22 +52,22 @@ public:
 	char pad_0x54[0x6c - 0x54];
 	cS3DVector3 mUp;                // +0x6c
 };
-class cSC4App
+class cISC4City
 {
 public:
 	V64 V16 V4 V4 V4 V1
-	virtual int GetCenterX();       // +0x174
-	virtual int GetCenterY();       // +0x178
+	virtual int CellCountX();       // +0x174
+	virtual int CellCountZ();       // +0x178
 };
 class cISTETerrain
 {
 public:
 	V16 V4 V4 V4 V1
-	virtual float GetWaterLevel();  // +0x74
+	virtual float GetSeaLevel();  // +0x74
 };
-extern cSC43DRender *DAT_00b43d0c;
+extern cISC4OccupantManager *DAT_00b43d0c;
 extern cSC4CameraControl *DAT_00b43dd8;
-extern cSC4App *DAT_00b43cec;
+extern cISC4City *DAT_00b43cec;
 extern cISTETerrain *DAT_00b43cf4;
 extern const float DAT_00b21a20[];  // height of the listener above the ground for each zoom
 
@@ -98,14 +98,14 @@ public:
 	V4 V1
 	virtual void SetData1(void *data);              // +0x2c
 	V16 V4 V1
-	virtual void SetSender(void *sender);           // +0x84
+	virtual void SetIGZUnknown(void *sender);           // +0x84
 	char pad_0x4[0x28];
 };
 class cIGZMessageServer2
 {
 public:
 	V4
-	virtual void MessageSend(cRZMessage2Standard *message, int flags);    // +0x10
+	virtual void MessagePost(cRZMessage2Standard *message, int flags);    // +0x10
 };
 
 class cSC4AudioListener
@@ -130,7 +130,7 @@ public:
 #pragma code_seg(".text$004F14B0")
 bool cSC4AudioListener::Update()
 {
-	cSC43DRender *view = DAT_00b43d0c;
+	cISC4OccupantManager *view = DAT_00b43d0c;
 	if (!view)
 		return false;
 	cSC4CameraControl *camera = DAT_00b43dd8;
@@ -146,15 +146,15 @@ bool cSC4AudioListener::Update()
 	if (zoom < 2)
 	{
 		float x, z;
-		cSC4App *app = DAT_00b43cec;
-		view->PickTerrain(app->GetCenterX(), app->GetCenterY(), &x, &z);
+		cISC4City *app = DAT_00b43cec;
+		view->PickTerrain(app->CellCountX(), app->CellCountZ(), &x, &z);
 		target[0] = x * 0.5f;
 		target[2] = z * 0.5f;
 	}
 	cS3DVector3 direction(target - eye);
 	direction.Normalize();
 	right = direction.Cross(up);
-	float waterLevel = DAT_00b43cf4->GetWaterLevel();
+	float waterLevel = DAT_00b43cf4->GetSeaLevel();
 	if (target[1] < waterLevel)
 	{
 		cS3DPlane plane;
@@ -181,9 +181,9 @@ bool cSC4AudioListener::Update()
 		mLastEyePosition = cameraPosition;
 		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard);
 		message->SetType(0x8a4a69c7);
-		message->SetSender(this);
+		message->SetIGZUnknown(this);
 		message->SetData1(&mPosition);
-		mpMessageServer->MessageSend(message, 0);
+		mpMessageServer->MessagePost(message, 0);
 	}
 	return true;
 }

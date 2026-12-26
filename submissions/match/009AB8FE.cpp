@@ -170,7 +170,7 @@ public:
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
 	virtual void vfn_0xd4();
-	virtual bool IsValidCell(int32_t row, int32_t col);   // +0xd8
+	virtual bool IsCellWithinBounds(int32_t row, int32_t col);   // +0xd8
 
 	bool ClearCellFormat(int32_t column, int32_t row);
 	void RequestRedraw();   // 0x009A5FAA

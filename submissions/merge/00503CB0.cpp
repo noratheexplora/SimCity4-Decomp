@@ -92,7 +92,7 @@ public:
 	V16 V16 V16 V1
 	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
 };
-class cISC4OccupantManager
+class cISC4LotManager
 {
 public:
 	V4 V1
@@ -100,7 +100,7 @@ public:
 };
 extern cISTETerrain *DAT_00b43cf4;
 extern cISC4City *DAT_00b43cec;
-extern cISC4OccupantManager *DAT_00b43d08;
+extern cISC4LotManager *DAT_00b43d08;
 class cAutomataSoundManager
 {
 public:

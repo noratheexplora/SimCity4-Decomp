@@ -28,16 +28,16 @@ public:
 	virtual cPathSet *GetPaths();                    // +0xc4
 };
 
-class cTrafficSimulator
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual int *PathUse(cNetworkOccupant *occupant, int kind, uint32_t travelType, uint8_t exitEdge, uint32_t key);   // +0x4c
+	virtual int *GetLaneTick(cNetworkOccupant *occupant, int kind, uint32_t travelType, uint8_t exitEdge, uint32_t key);   // +0x4c
 };
 
-class cCity
+class cISC4City
 {
 public:
 	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -45,9 +45,9 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-	virtual cTrafficSimulator *GetTrafficSimulator();   // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();   // +0xa0
 };
-extern cCity *DAT_00b43cec;
+extern cISC4City *DAT_00b43cec;
 
 class cSC4PathAutomaton
 {
@@ -85,7 +85,7 @@ bool cSC4PathAutomaton::StartPath(cNetworkOccupant *occupant, uint32_t key, bool
 	bool started = false;
 	cPathSet *paths = occupant->GetPaths();
 	uint32_t pathKey = key;
-	cTrafficSimulator *traffic = DAT_00b43cec->GetTrafficSimulator();
+	cISC4TrafficNetwork *traffic = DAT_00b43cec->GetTrafficNetwork();
 	uint32_t travelType = (key >> 24) & 0xf;
 	uint8_t exitEdge = (uint8_t)(key >> 8);
 	if (paths)
@@ -102,7 +102,7 @@ bool cSC4PathAutomaton::StartPath(cNetworkOccupant *occupant, uint32_t key, bool
 		if (path && path->size() >= 2)
 		{
 			SetPath(occupant, pathKey, path, search);
-			*traffic->PathUse(occupant, mKind, travelType, exitEdge, key) = 0;
+			*traffic->GetLaneTick(occupant, mKind, travelType, exitEdge, key) = 0;
 			started = true;
 		}
 	}

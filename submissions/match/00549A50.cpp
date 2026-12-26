@@ -107,7 +107,7 @@ public:
 	virtual unsigned int AddRef();   // +0x04
 	virtual unsigned int Release();   // +0x08
 };
-class cISC4App
+class cISC4City
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -257,7 +257,7 @@ private:
 	float mStreamTime;                                  // +0x2B4
 	cS3DVector3 mSprayPoint;                            // +0x2B8
 };
-extern cISC4App *gSC4App;                               // 0x00B43CEC
+extern cISC4City *gCity;                               // 0x00B43CEC
 extern cISC4EffectsManager *gEffectsManager;            // 0x00B43D1C
 extern cRZRandom gRandom;                               // 0x00B21D78
 extern float gInvalidCoordinate;                        // 0x00B228F0
@@ -273,7 +273,7 @@ extern const char *gFoamSplashEffect;                   // 0x00B0A050
 bool cSC4SimFireCrew::DoAnimationTick(unsigned int time, float elapsed)
 {
 	bool result = DoBaseAnimationTick(time, elapsed);
-	cRZAutoRefCount<cIGZUnknownLike> holder(gSC4App->vfn_0xA0());
+	cRZAutoRefCount<cIGZUnknownLike> holder(gCity->vfn_0xA0());
 	bool spraying = mTruck->GetFlag(0x10) != 0;
 	if (!GetFlag(1) && (spraying || mTruck->GetState() == 5))
 	{

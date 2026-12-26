@@ -159,9 +159,9 @@ class cISCProperty_0067C590
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual uint32_t GetID();                                   // +0x0c
+	virtual uint32_t GetPropertyID();                                   // +0x0c
 	virtual void vfn_0x10_0067C590();
-	virtual cIGZVariant *GetValue();                            // +0x14
+	virtual cIGZVariant *GetPropertyValue();                            // +0x14
 };
 class cISCKeyProperty_0067C590                                           // interface 0xe52184ab of a property
 {
@@ -174,19 +174,19 @@ class cIGZPersistDBSerialRecord_0067C590
 {
 public:
 	virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual void vfn_0x14_0067C590(); virtual void vfn_0x18_0067C590(); virtual void vfn_0x1c_0067C590(); virtual void vfn_0x20_0067C590(); virtual void vfn_0x24_0067C590(); virtual void vfn_0x28_0067C590(); virtual void vfn_0x2c_0067C590(); virtual void vfn_0x30_0067C590(); virtual void vfn_0x34_0067C590(); virtual void vfn_0x38_0067C590(); virtual void vfn_0x3c_0067C590(); virtual void vfn_0x40_0067C590(); virtual void vfn_0x44_0067C590(); virtual void vfn_0x48_0067C590(); virtual void vfn_0x4c_0067C590(); virtual void vfn_0x50_0067C590(); virtual void vfn_0x54_0067C590(); virtual void vfn_0x58_0067C590(); virtual void vfn_0x5c_0067C590(); virtual void vfn_0x60_0067C590(); virtual void vfn_0x64_0067C590(); virtual void vfn_0x68_0067C590(); virtual void vfn_0x6c_0067C590();
-	virtual bool SetFieldVoid(const void *data, uint32_t size); // +0x70
-	virtual bool SetFieldBool(bool value);                      // +0x74
+	virtual bool SetFieldUint8(const void *data, uint32_t size); // +0x70
+	virtual bool SetFieldUint8_2(bool value);                      // +0x74
 	virtual void vfn_0x78_0067C590(); virtual void vfn_0x7c_0067C590(); virtual void vfn_0x80_0067C590(); virtual void vfn_0x84_0067C590(); virtual void vfn_0x88_0067C590(); virtual void vfn_0x8c_0067C590(); virtual void vfn_0x90_0067C590();
 	virtual bool SetFieldUint32(uint32_t value);                // +0x94
 	virtual void vfn_0x98_0067C590(); virtual void vfn_0x9c_0067C590(); virtual void vfn_0xa0_0067C590(); virtual void vfn_0xa4_0067C590(); virtual void vfn_0xa8_0067C590(); virtual void vfn_0xac_0067C590(); virtual void vfn_0xb0_0067C590(); virtual void vfn_0xb4_0067C590(); virtual void vfn_0xb8_0067C590(); virtual void vfn_0xbc_0067C590(); virtual void vfn_0xc0_0067C590();
-	virtual bool SetFieldKey(const sResourceKey_0067C590 &key);          // +0xc4
+	virtual bool SetFieldResKey(const sResourceKey_0067C590 &key);          // +0xc4
 	virtual bool SetFieldVariant(cIGZVariant *value);           // +0xc8
 };
-class cISCCohort_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual void vfn_0x14_0067C590(); virtual void vfn_0x18_0067C590(); virtual void vfn_0x1c_0067C590(); virtual void vfn_0x20_0067C590(); virtual void vfn_0x24_0067C590(); virtual void vfn_0x28_0067C590(); virtual void GetKey(sResourceKey_0067C590 &key); };   // +0x2c
-class cIGZPersistResource_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual uint32_t GetClassID(); };   // +0x14
-class cISCPropertyHolder_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual void vfn_0x14_0067C590(); virtual void vfn_0x18_0067C590(); virtual void vfn_0x1c_0067C590(); virtual void vfn_0x20_0067C590(); virtual cISCCohort_0067C590 *GetParentCohort(); };   // +0x24
+class cISCResExemplarCohort_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual void vfn_0x14_0067C590(); virtual void vfn_0x18_0067C590(); virtual void vfn_0x1c_0067C590(); virtual void vfn_0x20_0067C590(); virtual void vfn_0x24_0067C590(); virtual void vfn_0x28_0067C590(); virtual void GetKey(sResourceKey_0067C590 &key); };   // +0x2c
+class cIGZPersistResource_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual uint32_t GetType(); };   // +0x14
+class cISCResExemplar_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual void vfn_0x14_0067C590(); virtual void vfn_0x18_0067C590(); virtual void vfn_0x1c_0067C590(); virtual void vfn_0x20_0067C590(); virtual cISCResExemplarCohort_0067C590 *GetCohort(); };   // +0x24
 struct sPropertyEntry_0067C590 { uint32_t id; cISCProperty_0067C590 *property; };
-class cSCResExemplar_0067C590 : public cISCPropertyHolder_0067C590, public cIGZPersistResource_0067C590
+class cSCResExemplar_0067C590 : public cISCResExemplar_0067C590, public cIGZPersistResource_0067C590
 {
 public:
 	char pad_0x08[0x1c];                                        // TODO(layout)
@@ -253,7 +253,7 @@ static __declspec(noinline) bool WriteKeyText_0067C590(cIGZPersistDBSerialRecord
 	char buffer[512];
 	uint32_t type = key.type, instance = key.instance, group = key.group;
 	int length = sprintf(buffer, "%s=Key:{0x%08x,0x%08x,0x%08x}\r\n", name.c_str(), group, instance, type);
-	record.SetFieldVoid(buffer, length);
+	record.SetFieldUint8(buffer, length);
 	return true;
 }
 #pragma code_seg(".text$0067C5E0")
@@ -261,7 +261,7 @@ static __declspec(noinline) bool WriteUint32Text_0067C590(cIGZPersistDBSerialRec
 {
 	char buffer[512];
 	int length = sprintf(buffer, "%s=0x%08x\r\n", name.c_str(), value);
-	record.SetFieldVoid(buffer, length);
+	record.SetFieldUint8(buffer, length);
 	return true;
 }
 #pragma code_seg(".text$0067CDD0")
@@ -270,165 +270,165 @@ static __declspec(noinline) bool WritePropertyText_0067C590(cIGZPersistDBSerialR
 	char buffer[2048];
 	char text[128];
 	int length = sprintf(buffer, "0x%08x:{\"%s\"}=", id, name.c_str());
-	record.SetFieldVoid(buffer, length);
+	record.SetFieldUint8(buffer, length);
 	uint32_t count = value->GetCount();
 	switch (value->GetType())
 	{
 	case 1:
 		length = sprintf(buffer, "Bool:%d:{%s", count, *value->GetBool() ? "True" : "False");
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 2:
 		length = sprintf(buffer, "Uint8:%d:{0x%02x", count, *value->GetUint8());
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 3:
 		length = sprintf(buffer, "Sint8:%d:{0x%02x", count, *value->GetSint8());
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 4:
 		length = sprintf(buffer, "Uint16:%d:{0x%04x", count, *value->GetUint16());
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 5:
 		length = sprintf(buffer, "Sint16:%d:{0x%04x", count, *value->GetSint16());
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 6:
 		length = sprintf(buffer, "Uint32:%d:{0x%08x", count, *value->GetUint32());
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 7:
 		length = sprintf(buffer, "Sint32:%d:{0x%08x", count, *value->GetSint32());
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 8:
 	{
 		uint64_t number = *value->GetUint64();
 		length = sprintf(buffer, "Uint64:%d:{0x%08x%08x", count, static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 	}
 		break;
 	case 9:
 	{
 		uint64_t number = *value->GetUint64();
 		length = sprintf(buffer, "Sint64:%d:{0x%08x%08x", count, static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 	}
 		break;
 	case 10:
 		TrimTrailingZeros_0067C590(text, sprintf(text, "%f", *value->GetFloat32()));
 		length = sprintf(buffer, "Float32:%d:{%s", count, text);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	case 0x8001:
 		length = sprintf(buffer, "Bool:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "%s,", value->GetBools()[i] ? "True" : "False");
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			length = sprintf(buffer, "%s", value->GetBools()[i] ? "True" : "False");
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8002:
 		length = sprintf(buffer, "Uint8:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%02x,", value->GetUint8s()[i]);
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			length = sprintf(buffer, "0x%02x", value->GetUint8s()[i]);
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8003:
 		length = sprintf(buffer, "Sint8:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%02x,", value->GetSint8s()[i]);
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			length = sprintf(buffer, "0x%02x", value->GetSint8s()[i]);
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8004:
 		length = sprintf(buffer, "Uint16:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%04x,", value->GetUint16s()[i]);
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			length = sprintf(buffer, "0x%04x", value->GetUint16s()[i]);
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8005:
 		length = sprintf(buffer, "Sint16:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%04x,", value->GetSint16s()[i]);
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			length = sprintf(buffer, "0x%04x", value->GetSint16s()[i]);
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8006:
 		length = sprintf(buffer, "Uint32:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%08x,", value->GetUint32s()[i]);
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			length = sprintf(buffer, "0x%08x", value->GetUint32s()[i]);
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8007:
 		length = sprintf(buffer, "Sint32:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
 			for (i = 0; i < count - 1; ++i)
 			{
 				length = sprintf(buffer, "0x%08x,", value->GetSint32s()[i]);
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			length = sprintf(buffer, "0x%08x", value->GetSint32s()[i]);
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8008:
 		length = sprintf(buffer, "Uint64:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
@@ -436,16 +436,16 @@ static __declspec(noinline) bool WritePropertyText_0067C590(cIGZPersistDBSerialR
 			{
 				uint64_t number = value->GetUint64s()[i];
 				length = sprintf(buffer, "%08x%08x,", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			uint64_t number = value->GetUint64s()[i];
 			length = sprintf(buffer, "0x%08x%08x", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x8009:
 		length = sprintf(buffer, "Sint64:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
@@ -453,16 +453,16 @@ static __declspec(noinline) bool WritePropertyText_0067C590(cIGZPersistDBSerialR
 			{
 				uint64_t number = value->GetSint64s()[i];
 				length = sprintf(buffer, "%08x%08x,", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			uint64_t number = value->GetSint64s()[i];
 			length = sprintf(buffer, "0x%08x%08x", static_cast<uint32_t>(number >> 32), static_cast<uint32_t>(number));
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x800a:
 		length = sprintf(buffer, "Float32:%d:{", count);
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		if (count != 0)
 		{
 			uint32_t i;
@@ -470,11 +470,11 @@ static __declspec(noinline) bool WritePropertyText_0067C590(cIGZPersistDBSerialR
 			{
 				TrimTrailingZeros_0067C590(text, sprintf(text, "%f", value->GetFloat32s()[i]));
 				length = sprintf(buffer, "%s,", text);
-				record.SetFieldVoid(buffer, length);
+				record.SetFieldUint8(buffer, length);
 			}
 			TrimTrailingZeros_0067C590(text, sprintf(text, "%f", value->GetFloat32s()[i]));
 			length = sprintf(buffer, "%s", text);
-			record.SetFieldVoid(buffer, length);
+			record.SetFieldUint8(buffer, length);
 		}
 		break;
 	case 0x800e:
@@ -482,31 +482,31 @@ static __declspec(noinline) bool WritePropertyText_0067C590(cIGZPersistDBSerialR
 		cRZString string;
 		value->GetString(&string);
 		length = sprintf(buffer, "String:%d:{\"%s\"", 0, string.c_str());
-		record.SetFieldVoid(buffer, length);
+		record.SetFieldUint8(buffer, length);
 		break;
 	}
 	}
 	length = sprintf(buffer, "}\r\n");
-	record.SetFieldVoid(buffer, length);
+	record.SetFieldUint8(buffer, length);
 	return true;
 }
 #pragma code_seg(".text$00680030")
 bool cSCResExemplarFactory_0067C590::SerialWrite(cIGZPersistResource_0067C590 &resource, cIGZPersistDBSerialRecord_0067C590 &record)
 {
 	bool ok = false;
-	if (resource.GetClassID() == 0x6534284a)
+	if (resource.GetType() == 0x6534284a)
 	{
 		cSCResExemplar_0067C590 &exemplar = static_cast<cSCResExemplar_0067C590 &>(resource);
 		sResourceKey_0067C590 parentKey;
 		if (!textMode)
 		{
-			ok = record.SetFieldVoid(kBinaryExemplarTag, sizeof(kBinaryExemplarTag));
+			ok = record.SetFieldUint8(kBinaryExemplarTag, sizeof(kBinaryExemplarTag));
 			if (ok)
 			{
-				cISCCohort_0067C590 *parent = exemplar.GetParentCohort();
+				cISCResExemplarCohort_0067C590 *parent = exemplar.GetCohort();
 				if (parent)
 					parent->GetKey(parentKey);
-				ok = record.SetFieldKey(parentKey);
+				ok = record.SetFieldResKey(parentKey);
 				if (ok)
 				{
 					uint32_t count = exemplar.properties.size();
@@ -518,23 +518,23 @@ bool cSCResExemplarFactory_0067C590::SerialWrite(cIGZPersistResource_0067C590 &r
 						for (; ok && it != end; ++it)
 						{
 							cISCProperty_0067C590 *property = it->property;
-							ok = record.SetFieldUint32(property->GetID());
+							ok = record.SetFieldUint32(property->GetPropertyID());
 							cISCKeyProperty_0067C590 *keyProperty;
 							if (property->QueryInterface(0xe52184ab, (void **)&keyProperty))
 							{
 								if (ok)
 								{
-									ok = record.SetFieldBool(true);
+									ok = record.SetFieldUint8_2(true);
 									if (ok)
-										ok = record.SetFieldKey(keyProperty->GetKey());
+										ok = record.SetFieldResKey(keyProperty->GetKey());
 								}
 								keyProperty->Release();
 							}
 							else if (ok)
 							{
-								ok = record.SetFieldBool(false);
+								ok = record.SetFieldUint8_2(false);
 								if (ok)
-									ok = record.SetFieldVariant(property->GetValue());
+									ok = record.SetFieldVariant(property->GetPropertyValue());
 							}
 						}
 					}
@@ -543,10 +543,10 @@ bool cSCResExemplarFactory_0067C590::SerialWrite(cIGZPersistResource_0067C590 &r
 		}
 		else
 		{
-			ok = record.SetFieldVoid("EQZT1###\r\n", 10);
+			ok = record.SetFieldUint8("EQZT1###\r\n", 10);
 			if (ok)
 			{
-				cISCCohort_0067C590 *parent = exemplar.GetParentCohort();
+				cISCResExemplarCohort_0067C590 *parent = exemplar.GetCohort();
 				if (parent)
 					parent->GetKey(parentKey);
 				ok = WriteKeyText_0067C590(record, cRZString("ParentCohort"), parentKey);
@@ -562,9 +562,9 @@ bool cSCResExemplarFactory_0067C590::SerialWrite(cIGZPersistResource_0067C590 &r
 						{
 							cISCProperty_0067C590 *property = it->property;
 							cRZString name;
-							if (!GetPropertyReadableName_0067C590(property->GetID(), &name))
+							if (!GetPropertyReadableName_0067C590(property->GetPropertyID(), &name))
 								name.Assign("unknown");
-							ok = WritePropertyText_0067C590(record, property->GetID(), name, property->GetValue());
+							ok = WritePropertyText_0067C590(record, property->GetPropertyID(), name, property->GetPropertyValue());
 						}
 					}
 				}

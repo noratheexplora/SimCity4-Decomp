@@ -40,7 +40,7 @@ private:
 	T *object;
 };
 
-class cIGZSystemService : public cIGZUnknown
+class cISC4TutorialSystem : public cIGZUnknown
 {
 public:
 	virtual bool Init() = 0;
@@ -64,8 +64,8 @@ class cIGZCheatCodeManager : public cIGZUnknown
 public:
 	virtual bool RegisterCheatCode(unsigned long id, const void *name) = 0;
 	virtual bool UnregisterCheatCode(unsigned long id) = 0;
-	virtual bool AddNotification2(cIGZMessageTarget2 *target, unsigned long id) = 0;
-	virtual bool RemoveNotification2(cIGZMessageTarget2 *target, unsigned long id) = 0;
+	virtual bool AddNotification(cIGZMessageTarget2 *target, unsigned long id) = 0;
+	virtual bool RemoveNotification(cIGZMessageTarget2 *target, unsigned long id) = 0;
 };
 
 class cIGZMessageServer : public cIGZUnknown
@@ -86,7 +86,7 @@ public:
 extern cIGZCheatCodeManager *gpCheatCodeManager;   // 0x00B43CAC
 extern cIGZMessageServer *gpMessageServer;         // 0x00B43CCC
 
-class cSC4TutorialSystem : public cIGZSystemService, public cIGZMessageTarget, public cIGZMessageTarget2
+class cSC4TutorialSystem : public cISC4TutorialSystem, public cIGZMessageTarget, public cIGZMessageTarget2
 {
 public:
 	virtual bool Shutdown();
@@ -110,7 +110,7 @@ bool cSC4TutorialSystem::Shutdown()
 	cIGZCheatCodeManager *cheats = gpCheatCodeManager;
 	if (cheats)
 	{
-		cheats->RemoveNotification2(this, 0);
+		cheats->RemoveNotification(this, 0);
 		cheats->UnregisterCheatCode(0x6a382baf);
 	}
 	if (window)

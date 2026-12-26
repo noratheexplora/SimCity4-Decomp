@@ -379,11 +379,11 @@ struct sAdviceEntry
 	int32_t f4, f8, fc;
 };
 
-class cDateService : public cIGZUnknown
+class cISC4Simulator : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual class cICalendar *GetCalendar() = 0;         // +0x1C
+	virtual class cICalendar *GetSimDate() = 0;         // +0x1C
 };
 class cICalendar : public cIGZUnknown
 {
@@ -396,7 +396,7 @@ public:
 	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
 	virtual int32_t GetDay() = 0;                   // +0x68
 };
-extern cDateService *gDateService;   // 0x00B43D5C
+extern cISC4Simulator *gSimulator;   // 0x00B43D5C
 class cISC4AdviceSubjectX;
 class cAdvSysI : public cIGZUnknown
 {
@@ -564,7 +564,7 @@ public:
 	virtual void vfn_0x1C() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void vfn_0x2C() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual void vfn_0x3C() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0;
-	virtual sDisasterReport *GetReport() = 0;           // +0x48 (name inferred)
+	virtual sDisasterReport *GetDisasterCost() = 0;           // +0x48 (name inferred)
 };
 class cISC4City : public cIGZUnknown
 {
@@ -739,7 +739,7 @@ bool cSC4AdvisorSafety::DoMessage(cIGZMessage2 *msg2)
 	{
 		// read again here: the original loads the global a second time in this case
 		cAdvSysI *system = gAdvisorSys;
-		sDisasterReport *report = gCity->GetDisasterLayer()->GetReport();
+		sDisasterReport *report = gCity->GetDisasterLayer()->GetDisasterCost();
 		if (report)
 		{
 			double damagedBuildings = report->damagedBuildings;   // read before the first call, kept in its own slot

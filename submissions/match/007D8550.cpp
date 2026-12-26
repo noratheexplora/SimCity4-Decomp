@@ -56,7 +56,7 @@ struct cISC4NetworkOccupant : cIGZUnknown
 {
 	static const uint32_t kIID = 0xa821ef94;
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool HasAnyNetworkFlag(uint32_t flags);                   // +0x20
+	virtual bool HasNetworkFlag(uint32_t flags);                   // +0x20
 };
 struct cISC4Model
 {
@@ -109,7 +109,7 @@ bool cSC4LightingManager::GetModelLight(cISC4Model *model, cS3DVector3 *light)
 		{
 			uint32_t type = occupant->GetType();
 			cRZAutoRefCount<cISC4NetworkOccupant> network(GetNetworkOccupant(model->GetOwner()));
-			if (network && network->HasAnyNetworkFlag(0x40000))
+			if (network && network->HasNetworkFlag(0x40000))
 			{
 				normal = cS3DVector3(0.0f, 1.0f, 0.0f);
 				*light = Lerp(GetGlobalColor(normal), gWhite, 1.0 - shade) * tint;

@@ -9,7 +9,7 @@ public:
 	virtual unsigned long Release() = 0;
 };
 
-class cIQueryTarget : public cIUnknown {};         // interface 0xc12cea13
+class cIGZWinBMP : public cIUnknown {};         // interface 0xc12cea13
 
 class cIIndexSource : public cIUnknown              // interface 0xea563ab0
 {
@@ -213,7 +213,7 @@ public:
 
 struct sOccupantInfo { int type; };
 
-void __cdecl ShowQueryTarget(cIQueryTarget *target, int index);   // 0x004C5040
+void __cdecl ShowQueryTarget(cIGZWinBMP *target, int index);   // 0x004C5040
 
 #pragma code_seg(".text$004C6830")
 bool __stdcall QueryOccupantOfType22(cIOccupantLike *occupant, sOccupantInfo *info)
@@ -223,7 +223,7 @@ bool __stdcall QueryOccupantOfType22(cIOccupantLike *occupant, sOccupantInfo *in
 		cRZAutoRefCount<cIIndexSource> source;
 		if (occupant->GetInterface(0xea563ab0, source.AsPPVoid()))
 		{
-			cRZAutoRefCount<cIQueryTarget> target;
+			cRZAutoRefCount<cIGZWinBMP> target;
 			if (occupant->QueryInterface(0xc12cea13, target.AsPPVoid()))
 			{
 				ShowQueryTarget(target, *source->GetIndex());

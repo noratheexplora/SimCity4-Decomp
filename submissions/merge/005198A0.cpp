@@ -77,7 +77,7 @@ public:
 	SLOTS4(slotA)
 	virtual uint32_t GetType();                    // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetCells(tCellRect *cells);       // +0x2C
+	virtual void GetBoundingCityCells(tCellRect *cells);       // +0x2C
 	SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual bool IsOccupantGroup(uint32_t group);  // +0x58
 };
@@ -96,14 +96,18 @@ struct tCapacity { float value; tCapacity(); tCapacity(const tCapacity &); };
 class cISC4Lot
 {
 public:
-	SLOTS16(slotA) SLOTS16(slotB) SLOTS16(slotC) SLOTS4(slotD) SLOTS4(slotE) SLOTS4(slotF) virtual void vfn_0xF0();
-	virtual tCapacity GetCapacity();   // +0xF4
+	SLOTS16(slotA) SLOTS4(slotB) virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual int GetFacing();   // +0x5C
+	SLOTS16(slotC) SLOTS16(slotD) SLOTS4(slotE) virtual void vfn_0xF0();
+	virtual tCapacity GetOccupancy();   // +0xF4
 };
 class cISC4LotManager
 {
 public:
 	SLOTS4(slotA) virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISC4Lot *GetLot(int x, int z, int flags);   // +0x18
+	virtual void vfn_0x1C(); SLOTS4(slotB) virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
 };
 extern cISC4LotManager *gpLotManager;   // 0x00B43D08
 
@@ -114,46 +118,32 @@ public:
 	virtual bool HasAnyNetworkFlag(int networkFlags);   // +0x24
 };
 
-class cISC4OccupantType
-{
-public:
-	SLOTS16(slotA) SLOTS4(slotB) virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int GetFacing();   // +0x5C
-};
-
-class cISC4OccupantManager
-{
-public:
-	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4OccupantType *GetOccupantType(cISC4Occupant *occupant);   // +0x38
-};
-
-class cISC4NetworkManager
+class cISC4TrafficNetwork
 {
 public:
 	SLOTS4(slotA) SLOTS4(slotX) SLOTS4(slotY) virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4NetworkOccupant **GetNetworkOccupant(int x, int z);         // +0x38
+	virtual cISC4NetworkOccupant **SafeGetTileInfoAtCell(int x, int z);         // +0x38
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual float GetHeight(float x, float z);                                // +0x48
+	virtual float GetRoadAltitude(float x, float z);                                // +0x48
 	SLOTS16(slotB) SLOTS4(slotC) SLOTS4(slotD)
-	virtual bool IsOnNetwork(const cS3DVector3 &position, int networkFlags);  // +0xAC
+	virtual bool ConstrainPointToNetworkTile(const cS3DVector3 &position, int networkFlags);  // +0xAC
 };
 
-struct tAutomataWorld { char pad_0x00[8]; int owner; };
+struct cISC4AutomataControllerManager { char pad_0x00[8]; int owner; };
 
 class cISC4City
 {
 public:
 	SLOTS16(slotA) SLOTS16(slotB) virtual void vfn_0x80();
-	virtual cISC4OccupantManager *GetOccupantManager();             // +0x84
+	virtual cISC4LotManager *GetLotManager();             // +0x84
 	SLOTS4(slotC) virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual cISC4NetworkManager *GetNetworkManager();               // +0xA0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();               // +0xA0
 	SLOTS4(slotE) virtual void vfn_0xB4(); virtual void vfn_0xB8();
-	virtual tAutomataWorld *GetAutomataWorld();                     // +0xBC
+	virtual cISC4AutomataControllerManager *GetAutomataControllerManager();                     // +0xBC
 	SLOTS16(slotF) SLOTS4(slotG)
 	virtual cISC4ResidentialSimulator *GetResidentialSimulator();   // +0x110
 	SLOTS16(slotH) SLOTS4(slotI) SLOTS4(slotJ) SLOTS4(slotK) virtual void vfn_0x184();
-	virtual bool IsInCity(float x, float z);                        // +0x188
+	virtual bool LocationIsInBounds(float x, float z);                        // +0x188
 };
 extern cISC4City *gpCity;   // 0x00B43CEC
 
@@ -179,11 +169,11 @@ public:
 	virtual void vfn_0x00();
 	virtual void AddRef();   // +0x04
 	SLOTS16(slotA) SLOTS16(slotB) SLOTS4(slotC) virtual void vfn_0x98();
-	virtual void SetOwner(int *owner);   // +0x9C
+	virtual void AddCallback(int *owner);   // +0x9C
 	SLOTS4(slotD) SLOTS4(slotE) SLOTS4(slotF)
-	virtual void Start(int a, cSC4AutomataGenerator *generator, float time, int b, int c, int d, int e);   // +0xD0
+	virtual void PushState(int a, cSC4AutomataGenerator *generator, float time, int b, int c, int d, int e);   // +0xD0
 	virtual void vfn_0xD4(); virtual void vfn_0xD8();
-	virtual void StartOnPath(void *path, cSC4AutomataGenerator *generator);                                // +0xDC
+	virtual void PushBehavior(void *path, cSC4AutomataGenerator *generator);                                // +0xDC
 };
 class cSC4AutomataManager
 {
@@ -220,14 +210,14 @@ class cSC4AutomataGenerator
 {
 public:
 	SLOTS4(slotA) SLOTS4(slotB) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetCenter(cS3DVector3 *center);           // +0x2C
-	virtual bool HasFlag(int flag);                        // +0x30
+	virtual void GetPosition(cS3DVector3 *center);           // +0x2C
+	virtual bool CheckFlag(int flag);                        // +0x30
 	SLOTS4(slotC) virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void GetBoundingBox(tBoxCorner *low, tBoxCorner *high);   // +0x50
+	virtual void GetOccupantBoundingBox(tBoxCorner *low, tBoxCorner *high);   // +0x50
 	virtual void vfn_0x54();
-	virtual void GetBaseCenter(cS3DVector3 *center);       // +0x58
+	virtual void GetLotFacingPoint(cS3DVector3 *center);       // +0x58
 	SLOTS4(slotE) SLOTS4(slotF) virtual void vfn_0x7C();
-	virtual void *FindPath(float radius, const cS3DVector3 *position);   // +0x80
+	virtual void *GetBehaviorTemplate(float radius, const cS3DVector3 *position);   // +0x80
 
 	void Generate(int unused, float elapsed);
 
@@ -268,11 +258,11 @@ __forceinline int FloorToCell(float value)
 }
 void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int networkFlags)
 {
-	cISC4NetworkManager *networks = gpCity->GetNetworkManager();
+	cISC4TrafficNetwork *networks = gpCity->GetTrafficNetwork();
 	tGeneratorTemplate *settings = mTemplate;
 	tCellPoint cell;
 	tBoxCorner low, high;
-	GetBoundingBox(&low, &high);
+	GetOccupantBoundingBox(&low, &high);
 	cS3DVector2 flatLow, flatHigh;
 	flatLow.x = low.x;
 	flatLow.y = low.z;
@@ -293,15 +283,15 @@ void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int 
 	inner.top = FloorToCell((low.z - radius) * 0.0625f);
 	inner.right = FloorToCell((radius + high.x) * 0.0625f);
 	inner.bottom = FloorToCell((radius + high.z) * 0.0625f);
-	if (HasFlag(0x10) && mSource)
+	if (CheckFlag(0x10) && mSource)
 	{
-		cISC4OccupantManager *occupants = gpCity->GetOccupantManager();
-		if (occupants && mSource)
+		cISC4LotManager *lots = gpCity->GetLotManager();
+		if (lots && mSource)
 		{
-			cISC4OccupantType *type = occupants->GetOccupantType(mSource);
-			if (type)
+			cISC4Lot *lot = lots->GetOccupantLot(mSource);
+			if (lot)
 			{
-				switch (type->GetFacing())
+				switch (lot->GetFacing())
 				{
 				case 0:
 					outer.bottom = inner.bottom = FloorToCell((flatLow.y - radius) * 0.0625f);
@@ -324,7 +314,7 @@ void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int 
 	{
 		for (int x = outer.left; x <= outer.right; x++)
 		{
-			cISC4NetworkOccupant **network = networks->GetNetworkOccupant(x, z);
+			cISC4NetworkOccupant **network = networks->SafeGetTileInfoAtCell(x, z);
 			if (network && (*network)->HasAnyNetworkFlag(networkFlags))
 			{
 				if (x <= inner.left || x >= inner.right || z <= inner.top || z >= inner.bottom)
@@ -367,10 +357,10 @@ void cSC4AutomataGenerator::Generate(int, float elapsed)
 				else
 				{
 					tCellRect cells;
-					mSource->GetCells(&cells);
+					mSource->GetBoundingCityCells(&cells);
 					cISC4Lot *lot = gpLotManager->GetLot(cells.left, cells.top, 0);
 					if (lot)
-						count = FastRound(settings->rate * lot->GetCapacity().value);
+						count = FastRound(settings->rate * lot->GetOccupancy().value);
 				}
 			}
 			else
@@ -389,24 +379,24 @@ void cSC4AutomataGenerator::Generate(int, float elapsed)
 		count = std::min(count, kMaxPerCall);
 		cS3DVector3 center;
 		cS3DVector3 position;
-		tAutomataWorld *world = city->GetAutomataWorld();
+		cISC4AutomataControllerManager *world = city->GetAutomataControllerManager();
 		if (!world)
 			return;
-		if (HasFlag(0x10))
-			GetBaseCenter(&center);
+		if (CheckFlag(0x10))
+			GetLotFacingPoint(&center);
 		else
-			GetCenter(&center);
+			GetPosition(&center);
 		cS3DVector2 flatCenter(center.x, center.z);
 		std::vector<tCellPoint> networkCells;
 		int networkFlags = 0;
-		if (HasFlag(0x80))
+		if (CheckFlag(0x80))
 		{
 			networkFlags = 0xc49;
 			GetNetworkCells(&networkCells, 0xc49);
 			if (networkCells.empty())
 				return;
 		}
-		else if (HasFlag(0x800))
+		else if (CheckFlag(0x800))
 		{
 			networkFlags = 2;
 			GetNetworkCells(&networkCells, 2);
@@ -436,7 +426,7 @@ void cSC4AutomataGenerator::Generate(int, float elapsed)
 					position = direction * radius + cS3DVector3(hit.x, center.y, hit.y);
 				else
 					position = direction * radius + center;
-				if (city->IsInCity(position.x, position.z))
+				if (city->LocationIsInBounds(position.x, position.z))
 					position.y = gpTerrain->GetAltitude(position.x, position.z);
 				else
 					position.y = center.y;
@@ -466,9 +456,9 @@ void cSC4AutomataGenerator::Generate(int, float elapsed)
 						position.z = target.y + hit.y;
 					}
 				}
-				if (!gpCity->GetNetworkManager()->IsOnNetwork(position, networkFlags))
+				if (!gpCity->GetTrafficNetwork()->ConstrainPointToNetworkTile(position, networkFlags))
 					continue;
-				position.y = gpCity->GetNetworkManager()->GetHeight(position.x, position.z);
+				position.y = gpCity->GetTrafficNetwork()->GetRoadAltitude(position.x, position.z);
 				radius = (center - position).Length();
 			}
 			if (mGroup == 0 || mGroupCount >= mGroupLimit)
@@ -483,12 +473,12 @@ void cSC4AutomataGenerator::Generate(int, float elapsed)
 				automaton->AddRef();
 				mAutomatonCount++;
 				mGroupCount++;
-				automaton->SetOwner(&world->owner);
-				void *path = FindPath(radius, &position);
+				automaton->AddCallback(&world->owner);
+				void *path = GetBehaviorTemplate(radius, &position);
 				if (path)
-					automaton->StartOnPath(path, this);
+					automaton->PushBehavior(path, this);
 				else
-					automaton->Start(0, this, -1.0f, 0, 0, 0, 0);
+					automaton->PushState(0, this, -1.0f, 0, 0, 0, 0);
 				if (mGenerateLimit > 0 && ++mGeneratedCount >= mGenerateLimit)
 					break;
 			}

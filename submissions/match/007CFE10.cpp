@@ -223,7 +223,7 @@ public:
 	SLOTS4(0x1) SLOTS4(0x2) SLOTS4(0x3) SLOTS4(0x4) SLOTS4(0x5) SLOTS4(0x6) SLOTS4(0x7) SLOTS4(0x8)
 	virtual void vfn_0x90();
 	virtual void vfn_0x94();
-	virtual cGraphicsOptions *GetGraphicsOptions();   // +0x98
+	virtual cGraphicsOptions *GetPreferences();   // +0x98
 };
 extern cISC4App *DAT_00b43c94;
 
@@ -267,7 +267,7 @@ bool cSC4ConfigRuleManager::ParseConfigFile()
 	GetUserDirectory(&path);
 	path += "Graphics Options.sgr";
 	script->AddFile(path.ToChar(), false);
-	parser->SetVariable("prefsFirstTime", DAT_00b43c94->GetGraphicsOptions()->firstTime ? "1" : "0");
+	parser->SetVariable("prefsFirstTime", DAT_00b43c94->GetPreferences()->firstTime ? "1" : "0");
 
 	cardInfo->name = cardInfo->description;
 	bool parsed = script->Parse();

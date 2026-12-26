@@ -11,8 +11,8 @@ public:
     virtual bool QueryInterface(uint32_t riid, void **ppvObj);
     virtual uint32_t AddRef();
     virtual uint32_t Release();
-    virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
-    virtual bool IsOccupantTypeIncluded(uint32_t type);
+    virtual bool vfn_0x0C(cISC4Occupant *occupant);
+    virtual bool vfn_0x10(uint32_t type);
     virtual bool vfn_0x14(uint32_t);
 };
 
@@ -41,7 +41,7 @@ class cSC4OccupantTypesFilterHashed : public cSC4OccupantFilter   // vtables 0x0
 {
 public:
     virtual ~cSC4OccupantTypesFilterHashed();
-    virtual bool IsOccupantTypeIncluded(uint32_t type);
+    virtual bool vfn_0x10(uint32_t type);
     virtual bool Write(cIGZOStream &stream) const;
     virtual bool Read(cIGZIStream &stream);
     virtual uint32_t GetGZCLSID() const;

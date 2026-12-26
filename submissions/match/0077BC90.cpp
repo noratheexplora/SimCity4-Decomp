@@ -10,7 +10,7 @@ struct SC4Percentage
 	SC4Percentage(float newValue) : value(newValue) {}
 };
 
-class cISC4BuildingOccupant : public cIGZUnknown
+class cISC4Occupant : public cIGZUnknown
 {
 public:
 };
@@ -28,7 +28,7 @@ struct cSC4FundingInfo
 	uint8_t pad_0x38[8];
 };
 
-class cIBudgetSimulatorB43DA4
+class cISC4ResidentialSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -36,22 +36,22 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void SetFunding(cISC4BuildingOccupant *building, const SC4Percentage &staff, const SC4Percentage &equipment, bool isFirstGroup);   // +0x4C
+	virtual void SetOccupantFundingPercentages(cISC4Occupant *building, const SC4Percentage &staff, const SC4Percentage &equipment, bool isFirstGroup);   // +0x4C
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual bool vfn_0x68(cISC4BuildingOccupant *building, cSC4FundingInfo &info);   // +0x68
-	virtual bool vfn_0x6C(cISC4BuildingOccupant *building, cSC4FundingInfo &info);   // +0x6C
+	virtual bool vfn_0x68(cISC4Occupant *building, cSC4FundingInfo &info);   // +0x68
+	virtual bool vfn_0x6C(cISC4Occupant *building, cSC4FundingInfo &info);   // +0x6C
 };
 
-class cIBudgetSimulatorB43D98
+class cISC4PoliceSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void SetFunding(cISC4BuildingOccupant *building, const SC4Percentage &level);   // +0x20
+	virtual void SetStationFunding(cISC4Occupant *building, const SC4Percentage &level);   // +0x20
 };
 
-class cIBudgetSimulatorB43DA0
+class cISC4PowerSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -67,22 +67,22 @@ public:
 	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
 	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
-	virtual void SetFunding(cISC4BuildingOccupant *building, const SC4Percentage &level);   // +0xCC
+	virtual void SetPowerPlantFundingPercentage(cISC4Occupant *building, const SC4Percentage &level);   // +0xCC
 };
 
-class cIBudgetSimulatorB43D78
+class cISC4FireProtectionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20();
-	virtual void SetFunding(cISC4BuildingOccupant *building, const SC4Percentage &level);   // +0x24
+	virtual void SetStationFunding(cISC4Occupant *building, const SC4Percentage &level);   // +0x24
 };
 
-extern cIBudgetSimulatorB43D98 *DAT_00b43d98;
-extern cIBudgetSimulatorB43DA0 *DAT_00b43da0;
-extern cIBudgetSimulatorB43D78 *DAT_00b43d78;
-extern cIBudgetSimulatorB43DA4 *DAT_00b43da4;
+extern cISC4PoliceSimulator *DAT_00b43d98;
+extern cISC4PowerSimulator *DAT_00b43da0;
+extern cISC4FireProtectionSimulator *DAT_00b43d78;
+extern cISC4ResidentialSimulator *DAT_00b43da4;
 
 class cSC4SubBudgetWindow
 {
@@ -98,7 +98,7 @@ public:
 #pragma code_seg(".text$0077BC90")
 bool cSC4SubBudgetWindow::SetOccupantFundingLevel(cIGZUnknown *occupant, bool setEquipment, float percent)
 {
-	cRZAutoRefCount<cISC4BuildingOccupant> building;
+	cRZAutoRefCount<cISC4Occupant> building;
 	if (!occupant->QueryInterface(0x26BB767E, building.AsPPVoid()))
 		return false;
 
@@ -115,7 +115,7 @@ bool cSC4SubBudgetWindow::SetOccupantFundingLevel(cIGZUnknown *occupant, bool se
 					info.mEquipmentFunding = percent * 0.01f;
 				else
 					info.mStaffFunding = percent * 0.01f;
-				DAT_00b43da4->SetFunding(building, info.mStaffFunding, info.mEquipmentFunding, false);
+				DAT_00b43da4->SetOccupantFundingPercentages(building, info.mStaffFunding, info.mEquipmentFunding, false);
 				return true;
 			}
 		}
@@ -125,21 +125,21 @@ bool cSC4SubBudgetWindow::SetOccupantFundingLevel(cIGZUnknown *occupant, bool se
 			return false;
 		if (setEquipment)
 			return false;
-		DAT_00b43d98->SetFunding(building, percent * 0.01f);
+		DAT_00b43d98->SetStationFunding(building, percent * 0.01f);
 		return true;
 	case 0xEA567BC3:
 		if (!building)
 			return false;
 		if (setEquipment)
 			return false;
-		DAT_00b43d78->SetFunding(building, percent * 0.01f);
+		DAT_00b43d78->SetStationFunding(building, percent * 0.01f);
 		return true;
 	case 0xCA58E540:
 		if (!building)
 			return false;
 		if (setEquipment)
 			return false;
-		DAT_00b43da0->SetFunding(building, percent * 0.01f);
+		DAT_00b43da0->SetPowerPlantFundingPercentage(building, percent * 0.01f);
 		return true;
 	case 0xEA5654B6:
 		if (!building)
@@ -152,7 +152,7 @@ bool cSC4SubBudgetWindow::SetOccupantFundingLevel(cIGZUnknown *occupant, bool se
 					info.mEquipmentFunding = percent * 0.01f;
 				else
 					info.mStaffFunding = percent * 0.01f;
-				DAT_00b43da4->SetFunding(building, info.mStaffFunding, info.mEquipmentFunding, true);
+				DAT_00b43da4->SetOccupantFundingPercentages(building, info.mStaffFunding, info.mEquipmentFunding, true);
 				return true;
 			}
 		}

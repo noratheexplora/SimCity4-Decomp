@@ -86,11 +86,11 @@ public:
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void SetModelOffset(int32_t offset);                    // +0x4c
+	virtual void PlayAnim(int32_t offset);                    // +0x4c
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void SetFlag(uint32_t flag, bool on);                   // +0x78
+	virtual void SetAutomataFlag(uint32_t flag, bool on);                   // +0x78
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual bool AddCallback(cIGZMessageTarget2 *target);           // +0x9c
@@ -98,10 +98,10 @@ public:
 	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC();
 	virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
-	virtual const cAutomatonPathInfo *GetPathInfo();                // +0xe0
+	virtual const cAutomatonPathInfo *GetState();                // +0xe0
 	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
 	virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
-	virtual void SetOpacity(int32_t opacity);                       // +0x100
+	virtual void SetPriority(int32_t opacity);                       // +0x100
 };
 struct cS3DVector3 { float x, y, z; };
 class cISC4Occupant : public cIGZUnknown
@@ -318,7 +318,7 @@ bool cSC4MySimDispatch::switchTravel()
 			automaton->QueryInterface(0xa9b40f05, (void **)&vehicle.p);
 		const cAutomatonPathInfo *pathInfo = 0;
 		if (vehicle)
-			pathInfo = vehicle->GetPathInfo();
+			pathInfo = vehicle->GetState();
 		bool canDispatch = getFlag(13);
 		flagsToClear = 0x2002;
 		int32_t modelOffset = -1;
@@ -372,7 +372,7 @@ bool cSC4MySimDispatch::switchTravel()
 			{
 				if (modelOffset > 0)
 				{
-					vehicle->SetModelOffset(modelOffset);
+					vehicle->PlayAnim(modelOffset);
 					flagsToClear = 0x2002;
 				}
 			}
@@ -507,9 +507,9 @@ bool cSC4MySimDispatch::switchTravel()
 					{
 						cISC4Automaton *found = vehicle;
 						found->AddCallback(this);
-						found->SetFlag(0x1000000, true);
-						found->SetFlag(0x10000, true);
-						found->SetOpacity(0xff);
+						found->SetAutomataFlag(0x1000000, true);
+						found->SetAutomataFlag(0x10000, true);
+						found->SetPriority(0xff);
 						newTravelType = basicDispatchOnNewPathLeg(found, false);
 						if (newTravelType == 0xff)
 							flagsToSet = 0x40;

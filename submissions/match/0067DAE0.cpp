@@ -52,7 +52,7 @@ public:
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
 	virtual void vfn_0x20() = 0;
-	virtual cISCPropertyHolder *AsPropertyHolder() = 0;            // +0x24
+	virtual cISCPropertyHolder *GetCohort() = 0;            // +0x24
 };
 
 // smart pointer with a copy constructor and an assignment that tests for itself
@@ -130,7 +130,7 @@ void cSCResExemplar::CollectProperties(std::vector<tPropertyEntry> *result)
 	if (cohort)
 	{
 		cIGZPropertyEnumerator *list = 0;
-		if (cohort->AsPropertyHolder()->GetPropertyList(&list))
+		if (cohort->GetCohort()->GetPropertyList(&list))
 		{
 			while (list->Count() > 0)
 			{

@@ -60,12 +60,12 @@ public:
 	virtual void SetTransform(const cSTETransform &transform);        // +0x1c
 	virtual void SetCursorTransform(const cSTETransform &transform);  // +0x20
 };
-class cSC4View3DWin
+class cBrushScaleSource                                       // neutral name, the class is not known
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
 	SLOT4(c) SLOT4(d) SLOT4(e) SLOT(f0)
-	virtual float GetBrushSize(int brush);                    // +0xf4
+	virtual float vfn_0xf4(int brush);                         // +0xf4
 };
 class cSC4CameraControl
 {
@@ -84,7 +84,7 @@ public:
 	char pad_0x04[0x28];
 	int brush;                                                // +0x2c
 	char pad_0x30[0x2c];
-	cSC4View3DWin *view;                                      // +0x5c
+	cBrushScaleSource *scaleSource;                                      // +0x5c
 	char pad_0x60[0x30];
 	float brushScale;                                         // +0x90
 	char pad_0x94[0x54];
@@ -101,7 +101,7 @@ void cSC4ViewInputControlTerrainScrubber::SetCursorEchoPos(const cS3DVector3 &po
 	if (brushEcho)
 	{
 		cSTETransform transform;
-		transform.SetScale(view->GetBrushSize(brush) * brushScale);
+		transform.SetScale(scaleSource->vfn_0xf4(brush) * brushScale);
 		transform.SetTranslation(position);
 		brushEcho->SetCursorTransform(transform);
 		if (show)

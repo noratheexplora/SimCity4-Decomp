@@ -11,10 +11,10 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0C_0072D200(); virtual void vfn_0x10_0072D200();
-	virtual void SetType_0072D200(uint32_t type);           // +0x14
+	virtual void SetType(uint32_t type);           // +0x14
 	virtual void vfn_0x18_0072D200(); virtual void vfn_0x1C_0072D200(); virtual void vfn_0x20_0072D200(); virtual void vfn_0x24_0072D200();
 	virtual void vfn_0x28_0072D200();
-	virtual void SetData1_0072D200(uint32_t value);         // +0x2C
+	virtual void SetData1(uint32_t value);         // +0x2C
 private:
 	char pad_0x04[0x28];
 };
@@ -23,7 +23,7 @@ class cIGZMessageServer2_0072D200 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0072D200();
-	virtual void MessageSend_0072D200(cRZMessage2Standard_0072D200 *message, int flags);   // +0x10
+	virtual void MessagePost(cRZMessage2Standard_0072D200 *message, int flags);   // +0x10
 };
 
 class cISC4City_0072D200 : public cIGZUnknown
@@ -34,8 +34,8 @@ public:
 	SLOTS16_0072D200(slotA) SLOTS16_0072D200(slotB) SLOTS16_0072D200(slotC) SLOTS16_0072D200(slotD) SLOTS16_0072D200(slotE)
 	SLOTS4_0072D200(slotF) SLOTS4_0072D200(slotG)
 	virtual void slotH0_0072D200(); virtual void slotH1_0072D200();
-	virtual int GetCellCountX_0072D200();   // +0x174
-	virtual int GetCellCountZ_0072D200();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 
 template <class T> struct SC4Rect_0072D200

@@ -20,7 +20,7 @@ public:
 	virtual void vfn_0x40();	virtual void vfn_0x44();	virtual void vfn_0x48();	virtual void vfn_0x4c();
 	virtual void vfn_0x50();	virtual void vfn_0x54();	virtual void vfn_0x58();	virtual void vfn_0x5c();
 	virtual bool RegisterCtrlCreator(cIGZCtrlCreator *creator);     // +0x60
-	virtual bool UnregisterCtrlCreator(cIGZCtrlCreator *creator);   // +0x64 (name inferred)
+	virtual bool RemoveCtrlCreator(cIGZCtrlCreator *creator);   // +0x64 (name inferred)
 };
 
 class cGZWinCtrlMgr : public cIGZWinCtrlMgr
@@ -41,7 +41,7 @@ bool cGZWinCtrlMgr::RegisterCtrlCreator(cIGZCtrlCreator *creator)
 	void *known = 0;
 	if (!creator->QueryInterface(0xa2ed067f, &known))
 		return false;
-	UnregisterCtrlCreator(creator);
+	RemoveCtrlCreator(creator);
 	if (!creator->Init())
 		return false;
 	mCreators.push_front(creator);

@@ -594,38 +594,38 @@ public:
 };
 
 // the option group interface 0xA1336CC0 (names inferred from what the reader passes)
-class cGroupWindow
+class cIGZWinOptGrp
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
-	virtual cWinObj *GetWindow() = 0;                            // 0x0C
+	virtual cWinObj *AsIGZWin() = 0;                            // 0x0C
 	virtual void vfn_0x10() = 0;
-	virtual void SetFlag(uint32_t mask, bool value) = 0;         // 0x14
-	virtual void SetSpacing(int x, int y) = 0;                   // 0x18
+	virtual void SetOptGrpFlag(uint32_t mask, bool value) = 0;         // 0x14
+	virtual void SetGutters(int x, int y) = 0;                   // 0x18
 	virtual void vfn_0x1C() = 0;
-	virtual void SetCaption(void *text) = 0;                     // 0x20
-	virtual void SetToolTip(void *text) = 0;                     // 0x24
-	virtual void SetColor(uint32_t which, uint32_t color) = 0;   // 0x28
+	virtual void SetLabelFont(void *text) = 0;                     // 0x20
+	virtual void SetBtnFont(void *text) = 0;                     // 0x24
+	virtual void SetFontColor(uint32_t which, uint32_t color) = 0;   // 0x28
 	virtual void vfn_0x2C() = 0;
 	virtual void vfn_0x30() = 0;
 	virtual void vfn_0x34() = 0;
-	virtual void SelectOption(uint32_t index) = 0;               // 0x38
-	virtual void AddOption(uint32_t id, cRZString *name, uint32_t value, cImgObj *image, const int *rect) = 0;   // 0x3C
+	virtual void SetValue(uint32_t index) = 0;               // 0x38
+	virtual void OptBtnAdd(uint32_t id, cRZString *name, uint32_t value, cImgObj *image, const int *rect) = 0;   // 0x3C
 	virtual void vfn_0x40() = 0;
-	virtual void SetOptionPosition(uint32_t id, int x, int y) = 0;    // 0x44
-	virtual void SetOptionTextOffset(uint32_t id, int x, int y) = 0;  // 0x48
-	virtual bool GetOption(uint32_t id, cGroupOption **out) = 0;      // 0x4C
-	virtual void SetImage(cImgObj *image) = 0;                   // 0x50
-	virtual void SetBorderColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 0x54
+	virtual void OptBtnMoveTo(uint32_t id, int x, int y) = 0;    // 0x44
+	virtual void OptBtnSize(uint32_t id, int x, int y) = 0;  // 0x48
+	virtual bool GetOptBtn(uint32_t id, cGroupOption **out) = 0;      // 0x4C
+	virtual void SetBackBMP(cImgObj *image) = 0;                   // 0x50
+	virtual void SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 0x54
 	virtual void vfn_0x58() = 0;
 	virtual void vfn_0x5C() = 0;
 	virtual void vfn_0x60() = 0;
 	virtual void vfn_0x64() = 0;
 	virtual void vfn_0x68() = 0;
 	virtual void vfn_0x6C() = 0;
-	virtual void SetFill(uint32_t mode, uint32_t value) = 0;     // 0x70
+	virtual void SetAutoFillType(uint32_t mode, uint32_t value) = 0;     // 0x70
 };
 
 
@@ -637,7 +637,7 @@ public:
 // (reads an option group's properties; without `apply` it reads only the list of options)
 void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 {
-	cRZAutoRefCount<cGroupWindow> group;
+	cRZAutoRefCount<cIGZWinOptGrp> group;
 	if (win->QueryInterface(0xA1336CC0, group.AsPPVoid()))
 	{
 		if (apply)
@@ -645,30 +645,30 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 			{
 				uint32_t value;
 				if (GetPropUInt(bag, 0xF00, &value))
-					group->SetFlag(1, value == 1);
+					group->SetOptGrpFlag(1, value == 1);
 				if (GetPropUInt(bag, 0xF01, &value))
-					group->SetFlag(2, value == 1);
+					group->SetOptGrpFlag(2, value == 1);
 				if (GetPropUInt(bag, 0xF02, &value))
-					group->SetFlag(4, value == 1);
+					group->SetOptGrpFlag(4, value == 1);
 				if (GetPropUInt(bag, 0xF019, &value))
-					group->SetFlag(8, value == 1);
+					group->SetOptGrpFlag(8, value == 1);
 			}
 			int spacingX, spacingY;
 			if (GetPropInt2(bag, 0xF004, &spacingX, &spacingY))
-				group->SetSpacing(spacingX, spacingY);
+				group->SetGutters(spacingX, spacingY);
 			cRZString caption;
 			{
 				uint32_t value;
 				if (GetPropUInt(bag, 0xF03, &value))
 				{
-					group->SetCaption(RZGetBtnSvc()->GetText(value));
+					group->SetLabelFont(RZGetBtnSvc()->GetText(value));
 					SetCaptionId(win, value, 0);
 				}
 				else if (GetPropString(bag, &caption, 0xF03))
 					SetCaptionString(win, &caption, 0);
 				if (GetPropUInt(bag, 0xF04, &value))
 				{
-					group->SetToolTip(RZGetBtnSvc()->GetText(value));
+					group->SetBtnFont(RZGetBtnSvc()->GetText(value));
 					SetCaptionId(win, value, 1);
 				}
 				else if (GetPropString(bag, &caption, 0xF04))
@@ -676,15 +676,15 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 			}
 			uint32_t red, green, blue;
 			if (GetPropColor(bag, 0xF05, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
-				group->SetColor(0, RZGetGfxSys()->MakeColor(red, green, blue));
+				group->SetFontColor(0, RZGetGfxSys()->MakeColor(red, green, blue));
 			if (GetPropColor(bag, 0xF06, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
-				group->SetColor(1, RZGetGfxSys()->MakeColor(red, green, blue));
+				group->SetFontColor(1, RZGetGfxSys()->MakeColor(red, green, blue));
 			if (GetPropColor(bag, 0xF07, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
-				group->SetColor(2, RZGetGfxSys()->MakeColor(red, green, blue));
+				group->SetFontColor(2, RZGetGfxSys()->MakeColor(red, green, blue));
 			if (GetPropColor(bag, 0xF08, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
-				group->SetColor(3, RZGetGfxSys()->MakeColor(red, green, blue));
+				group->SetFontColor(3, RZGetGfxSys()->MakeColor(red, green, blue));
 			if (GetPropColor(bag, 0xF09, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
-				group->SetColor(4, RZGetGfxSys()->MakeColor(red, green, blue));
+				group->SetFontColor(4, RZGetGfxSys()->MakeColor(red, green, blue));
 			cRZString fontKey;
 			if (GetPropString(bag, &fontKey, 0xF0A))
 			{
@@ -692,7 +692,7 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 				sscanf(fontKey.c_str(), "{%x,%x}", &keyGroup, &keyInstance);
 				cRZString fontName;
 				if (NameOfImage(keyGroup, keyInstance, &fontName))
-					group->GetWindow()->SetName(&fontName);
+					group->AsIGZWin()->SetName(&fontName);
 				uint32_t key[2];
 				key[0] = keyGroup;
 				key[1] = keyInstance;
@@ -706,7 +706,7 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 				{
 					cImgObj *image = LoadImg(imageGroup, imageInstance);
 					if (image)
-						group->SetImage(image);
+						group->SetBackBMP(image);
 					SetParamPair(win, imageGroup, imageInstance, 0);
 					if (image)
 						image->Release();
@@ -718,7 +718,7 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 				if (sscanf(text.c_str(), "(%d,%d,%d)(%d,%d,%d)(%d,%d,%d)(%d,%d,%d)", &red1, &green1, &blue1,
 				                      &red2, &green2, &blue2, &red3, &green3, &blue3, &red4, &green4, &blue4) == 12)
 				{
-					group->SetBorderColors(RZGetGfxSys()->MakeColor(red1, green1, blue1),
+					group->SetOutlineColors(RZGetGfxSys()->MakeColor(red1, green1, blue1),
 					                      RZGetGfxSys()->MakeColor(red2, green2, blue2),
 					                      RZGetGfxSys()->MakeColor(red3, green3, blue3),
 					                      RZGetGfxSys()->MakeColor(red4, green4, blue4));
@@ -730,10 +730,10 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 				if (fill == 0xF0E)
 				{
 					if (GetPropUInt(bag, 0xF10, &fill))
-						group->SetFill(0, fill);
+						group->SetAutoFillType(0, fill);
 				}
 				else
-					group->SetFill(1, 0);
+					group->SetAutoFillType(1, 0);
 			}
 		}
 		else
@@ -770,9 +770,9 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 						rect[2] = right;
 						rect[3] = bottom;
 					}
-					group->AddOption(id, &name, value, image, rect);
+					group->OptBtnAdd(id, &name, value, image, rect);
 					cGroupOption *option = 0;
-					if (group->GetOption(id, &option))
+					if (group->GetOptBtn(id, &option))
 					{
 						SetParamPair(option->GetWindow(), imageGroup, imageInstance, 0);
 						option->Release();
@@ -790,7 +790,7 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 					static_cast<cTokenString &>(token).Assign(static_cast<cTokenString &>(text).SplitToken(":"));
 					sscanf(token.c_str(), "%d", &id);
 					if (sscanf(text.c_str(), "(%d,%d)", &x, &y) == 2)
-						group->SetOptionPosition(id, x, y);
+						group->OptBtnMoveTo(id, x, y);
 				}
 				if (bag->begin[i].id == 0xF12 && bag->begin[i].value->GetType() == 0x800E)
 				{
@@ -798,12 +798,12 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 					static_cast<cTokenString &>(token).Assign(static_cast<cTokenString &>(text).SplitToken(":"));
 					sscanf(token.c_str(), "%d", &id);
 					if (sscanf(text.c_str(), "(%d,%d)", &x, &y) == 2)
-						group->SetOptionTextOffset(id, x, y);
+						group->OptBtnSize(id, x, y);
 				}
 			}
 			uint32_t selected;
 			if (GetPropUInt(bag, 0x501, &selected))
-				group->SelectOption(selected);
+				group->SetValue(selected);
 			if (HasProp(bag, 0x304))
 			{
 				win->SetParam(0xDACF8F9C, new cVarBool(true));

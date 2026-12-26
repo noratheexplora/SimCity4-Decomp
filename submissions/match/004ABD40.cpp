@@ -64,8 +64,8 @@ struct F6Msg {
     V1 V1 V1 virtual void f14();
     V4 virtual int f19();
 };
-struct F6Sim { V16 V4 V1 V1 virtual char f22(); };
-struct F6Reg { V16 V16 V4 virtual void *f36(); };
+struct cISC4City { V16 V4 V1 V1 virtual char f22(); };
+struct cISC4App { V16 V16 V4 virtual void *f36(); };
 struct F6Ref { V1 virtual void AddRef(); virtual void Release(); };
 template <class T> class AutoRef_004ABD40
 {
@@ -77,11 +77,11 @@ private:
 };
 typedef AutoRef_004ABD40<F6Ref> tItem_004ABD40;
 typedef std::list<tItem_004ABD40, ListAlloc_004ABD40<tItem_004ABD40> > tItemList_004ABD40;
-extern F6Sim *DAT_00b43cec;
-extern F6Reg *DAT_00b43c94;
+extern cISC4City *DAT_00b43cec;
+extern cISC4App *DAT_00b43c94;
 struct F6Sub { void FUN_004a8570(); };
 struct F6City0 {
-    V16 V4 V4 virtual void f24(F6Sim *);
+    V16 V4 V4 virtual void f24(cISC4City *);
 };
 struct F6Target {
     V1 V1 V1 virtual char DoMessage(F6Msg *message);
@@ -98,14 +98,14 @@ struct F6City : F6City0, F6Target {
     void FUN_004a9580();
     void FUN_004a9220();
     void FUN_004aa6d0();
-    void FUN_004a9890(F6Sim *);
-    void FUN_004a9970(F6Sim *);
+    void FUN_004a9890(cISC4City *);
+    void FUN_004a9970(cISC4City *);
 };
 #pragma code_seg(".text$004ABD40")
 char F6City::DoMessage(F6Msg *message)
 {
     unsigned long type = message->f4();
-    F6Sim *sim = DAT_00b43cec;
+    cISC4City *sim = DAT_00b43cec;
     if (type != 0x26c63342 && (type != 0x26d31ec3 || sim != message->f10()))
     {
         void *currentCity = DAT_00b43c94->f36();

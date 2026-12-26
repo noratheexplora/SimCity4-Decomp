@@ -95,7 +95,7 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90();
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
@@ -180,34 +180,34 @@ void cSC4PickSimWinProc::SetScrollButtons()
 {
 	cIGZWin *window = dialog->GetOwner()->GetMainWindow();
 	cRZAutoRefCount<cIGZWin> button;
-	button = window->GetChildWindowFromID(0x12345100);
+	button = window->GetChildWindowFromIDRecursive(0x12345100);
 	button->SetFlag(1, false);
-	button = window->GetChildWindowFromID(0x12345101);
+	button = window->GetChildWindowFromIDRecursive(0x12345101);
 	button->SetFlag(1, false);
-	button = window->GetChildWindowFromID(0x12345102);
+	button = window->GetChildWindowFromIDRecursive(0x12345102);
 	button->SetFlag(1, false);
-	button = window->GetChildWindowFromID(0x12345103);
+	button = window->GetChildWindowFromIDRecursive(0x12345103);
 	button->SetFlag(1, false);
-	button = window->GetChildWindowFromID(0x12345104);
+	button = window->GetChildWindowFromIDRecursive(0x12345104);
 	button->SetFlag(1, false);
-	button = window->GetChildWindowFromID(0x12345105);
+	button = window->GetChildWindowFromIDRecursive(0x12345105);
 	button->SetFlag(1, false);
-	button = window->GetChildWindowFromID(0x12345000);
+	button = window->GetChildWindowFromIDRecursive(0x12345000);
 	button->SetFlag(1, true);
-	button = window->GetChildWindowFromID(0x12345001);
+	button = window->GetChildWindowFromIDRecursive(0x12345001);
 	button->SetFlag(1, true);
-	button = window->GetChildWindowFromID(0x12345002);
+	button = window->GetChildWindowFromIDRecursive(0x12345002);
 	button->SetFlag(1, true);
-	button = window->GetChildWindowFromID(0x12345003);
+	button = window->GetChildWindowFromIDRecursive(0x12345003);
 	button->SetFlag(1, true);
-	button = window->GetChildWindowFromID(0x12345004);
+	button = window->GetChildWindowFromIDRecursive(0x12345004);
 	button->SetFlag(1, true);
-	button = window->GetChildWindowFromID(0x12345005);
+	button = window->GetChildWindowFromIDRecursive(0x12345005);
 	button->SetFlag(1, true);
 
 	for (uint32_t i = 0; i < 6; i++)
 	{
-		button = window->GetChildWindowFromID(0x12345000 + i);
+		button = window->GetChildWindowFromIDRecursive(0x12345000 + i);
 		if (button)
 		{
 			char number[3];
@@ -216,11 +216,11 @@ void cSC4PickSimWinProc::SetScrollButtons()
 		}
 		if (selectedPage == firstPage + i)
 		{
-			button = window->GetChildWindowFromID(0x12345100 + i);
+			button = window->GetChildWindowFromIDRecursive(0x12345100 + i);
 			button->SetFlag(1, true);
-			button = window->GetChildWindowFromID(0x12345000 + i);
+			button = window->GetChildWindowFromIDRecursive(0x12345000 + i);
 			button->SetFlag(1, false);
-			button = window->GetChildWindowFromID(0x12345100 + i);
+			button = window->GetChildWindowFromIDRecursive(0x12345100 + i);
 			if (button)
 			{
 				char number[3];
@@ -232,57 +232,57 @@ void cSC4PickSimWinProc::SetScrollButtons()
 
 	if (firstPage)
 	{
-		button = window->GetChildWindowFromID(0x2a243dfa);
+		button = window->GetChildWindowFromIDRecursive(0x2a243dfa);
 		button->SetFlag(1, true);
 	}
 	else
 	{
-		button = window->GetChildWindowFromID(0x2a243dfa);
+		button = window->GetChildWindowFromIDRecursive(0x2a243dfa);
 		button->SetFlag(1, false);
 	}
 	if ((firstPage + 5) * 21 < simCount)
 	{
-		button = window->GetChildWindowFromID(0xca243e04);
+		button = window->GetChildWindowFromIDRecursive(0xca243e04);
 		button->SetFlag(1, true);
 	}
 	else
 	{
-		button = window->GetChildWindowFromID(0xca243e04);
+		button = window->GetChildWindowFromIDRecursive(0xca243e04);
 		button->SetFlag(1, false);
 	}
 	if (simCount <= 105)
 	{
-		button = window->GetChildWindowFromID(0x12345005);
+		button = window->GetChildWindowFromIDRecursive(0x12345005);
 		button->SetFlag(1, false);
-		button = window->GetChildWindowFromID(0x12345105);
+		button = window->GetChildWindowFromIDRecursive(0x12345105);
 		button->SetFlag(1, false);
 	}
 	if (simCount <= 84)
 	{
-		button = window->GetChildWindowFromID(0x12345004);
+		button = window->GetChildWindowFromIDRecursive(0x12345004);
 		button->SetFlag(1, false);
-		button = window->GetChildWindowFromID(0x12345104);
+		button = window->GetChildWindowFromIDRecursive(0x12345104);
 		button->SetFlag(1, false);
 	}
 	if (simCount <= 63)
 	{
-		button = window->GetChildWindowFromID(0x12345003);
+		button = window->GetChildWindowFromIDRecursive(0x12345003);
 		button->SetFlag(1, false);
-		button = window->GetChildWindowFromID(0x12345103);
+		button = window->GetChildWindowFromIDRecursive(0x12345103);
 		button->SetFlag(1, false);
 	}
 	if (simCount <= 42)
 	{
-		button = window->GetChildWindowFromID(0x12345002);
+		button = window->GetChildWindowFromIDRecursive(0x12345002);
 		button->SetFlag(1, false);
-		button = window->GetChildWindowFromID(0x12345102);
+		button = window->GetChildWindowFromIDRecursive(0x12345102);
 		button->SetFlag(1, false);
 	}
 	if (simCount <= 21)
 	{
-		button = window->GetChildWindowFromID(0x12345001);
+		button = window->GetChildWindowFromIDRecursive(0x12345001);
 		button->SetFlag(1, false);
-		button = window->GetChildWindowFromID(0x12345101);
+		button = window->GetChildWindowFromIDRecursive(0x12345101);
 		button->SetFlag(1, false);
 	}
 }

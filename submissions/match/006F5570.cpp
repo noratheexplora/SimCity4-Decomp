@@ -14,7 +14,7 @@ class cISC4ProtectionSimulator
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool GetStationUnits(cISC4Occupant *station, unsigned long *units, unsigned long *firstID, unsigned long *unitCount);   // +0x1c
+	virtual bool GetDispatchesAtStation(cISC4Occupant *station, unsigned long *units, unsigned long *firstID, unsigned long *unitCount);   // +0x1c
 	virtual void vfn_0x20();
 	virtual bool DispatchFromStation(cISC4Occupant *station, unsigned long *unitID);   // +0x24
 };
@@ -30,7 +30,7 @@ bool cSC4ProtectionSimulator::DispatchFromStation(cISC4Occupant *station, unsign
 	unsigned long unitCount;
 	unsigned long units;
 	unsigned long firstID = 0;
-	GetStationUnits(station, &units, &firstID, &unitCount);
+	GetDispatchesAtStation(station, &units, &firstID, &unitCount);
 	int used = 0;
 	for (unsigned long mask = 1; mask; mask <<= 1)
 		if (units & mask)

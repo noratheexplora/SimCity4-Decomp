@@ -7,51 +7,107 @@
 #define V4 V1 V1 V1 V1
 #define V8 V4 V4
 #define V16 V8 V8
+// the script interpreter's value stack (slots not used here are placeholders)
 class cIGZPropTable_84E0
 {
 public:
     V4 V1 V1
-    virtual int GetTable();                 // +0x18
-    virtual void vfn_0x1c(int a);           // +0x1c
+    virtual int GetTop();                       // 0x18
+    virtual void SetTop(int top);               // 0x1c
     V1 V1 V1
-    virtual void vfn_0x2c(int a);           // +0x2c
+    virtual void Pop(int count);                // 0x2c
     V8 V1 V1
-    virtual int vfn_0x58(int a);            // +0x58
-    V4 V4
-    virtual void SetValue(double v);        // +0x7c
+    virtual int ToInteger(int index);           // 0x58
+    V8 
+    virtual void PushNumber(double value);      // 0x7c
     V1
-    virtual void SetName(const char *name); // +0x84
+    virtual void PushString(const char *text);  // 0x84
     V1 V1 V1
-    virtual void SelectRow(int a);
-    virtual void SelectCol(int c);
+    virtual void GetGlobal(const char *name);   // 0x94
+    virtual void GetTable(int index);           // 0x98
     V16 V8 V1
-    virtual int RowCount(int c);
+    virtual int GetTableSize(int index);        // 0x100
     V4 V1 V1 V1
-    virtual bool IsValid(int c);
+    virtual bool IsTable(int index);            // 0x120
 };
 class cTablePropertyReader
 {
 public:
-    cTablePropertyReader(cIGZPropTable_84E0 *t, int a, int row);
-    int mTable;
+    cTablePropertyReader(cIGZPropTable_84E0 *state, const char *tableName, int row);
+    int mTop;
     int mRow;
-    cIGZPropTable_84E0 *mSrc;
+    cIGZPropTable_84E0 *mState;
     bool mValid;
     cRZString mName;
 };
 #pragma code_seg(".text$004084E0")
-cTablePropertyReader::cTablePropertyReader(cIGZPropTable_84E0 *t, int a, int row)
-    : mTable(t->GetTable()), mRow(row), mSrc(t), mValid(false)
+cTablePropertyReader::cTablePropertyReader(cIGZPropTable_84E0 *state, const char *tableName, int row)
+    : mTop(state->GetTop()), mRow(row), mState(state), mValid(false)
 {
-    t->SelectRow(a);
-    int n = t->RowCount(-1);
+    state->GetGlobal(tableName);
+    int n = state->GetTableSize(-1);
     mValid = mRow <= n && mRow >= 0;
     if (mValid && row)
     {
-        t->SetValue((double)row);
-        t->SelectCol(-2);
-        mValid = t->IsValid(-1);
+        state->PushNumber((double)row);
+        state->GetTable(-2);
+        mValid = state->IsTable(-1);
     }
+}
+#pragma code_seg()
+
+class cISC4Advisor_419D60
+{
+public:
+    V1 V1 V1
+    virtual void Init(int row);                 // 0x0c
+};
+class cSC4AdvisorSystem
+{
+public:
+    V4 V1 V1 V1
+    virtual cISC4Advisor_419D60 *GetAdvisor(int id);   // 0x1c
+    bool UpdateAdvisors();
+    void CreateAdvisor(int row);                // 0x004199B0
+
+    char pad_0x04[0x58 - 0x04];
+    cIGZPropTable_84E0 *mState;                 // 0x58
+};
+extern const char *DAT_00b07d08;   // name of the script table that lists the advisors
+#pragma code_seg(".text$00419D60")
+// reads the advisor table again: advisors that exist load their row, new ones are created
+bool cSC4AdvisorSystem::UpdateAdvisors()
+{
+    {
+        cTablePropertyReader table(mState, DAT_00b07d08, 0);
+        if (!table.mValid)
+            return false;
+        table.mState->SetTop(table.mTop);
+    }
+    mState->GetGlobal(DAT_00b07d08);
+    int count = mState->GetTableSize(-1);
+    mState->Pop(1);
+    for (int row = 1; row <= count; row++)
+    {
+        cTablePropertyReader reader(mState, DAT_00b07d08, row);
+        if (reader.mValid)
+        {
+            reader.mState->PushString("id");
+            reader.mState->GetTable(-2);
+            int id = reader.mState->ToInteger(-1);
+            reader.mState->Pop(1);
+            if (id)
+            {
+                cISC4Advisor_419D60 *advisor = GetAdvisor(id);
+                if (advisor)
+                    advisor->Init(row);
+                else
+                    CreateAdvisor(row);
+            }
+            reader.mState->SetTop(reader.mTop);
+        }
+    }
+    return true;
 }
 #pragma code_seg()
 
@@ -61,7 +117,7 @@ struct cIGZApp_004217C0
     virtual cIGZPropTable_84E0 *vfn_0x28();   // +0x28
 };
 extern cIGZApp_004217C0 *DAT_00b207c0;
-extern int DAT_00b07d38;                      // the advice table
+extern const char *DAT_00b07d38;              // name of the advice table
 
 class cAdvice_004217C0
 {
@@ -83,13 +139,13 @@ bool cAdvice_004217C0::Read(uint32_t id)
     cTablePropertyReader reader(source, DAT_00b07d38, mRow);
     if (!reader.mValid)
         return false;
-    cIGZPropTable_84E0 *table = reader.mSrc;
-    table->SetName("nd_type");
-    table->SelectCol(-2);
-    int type = table->vfn_0x58(-1);
-    table->vfn_0x2c(1);
+    cIGZPropTable_84E0 *table = reader.mState;
+    table->PushString("nd_type");
+    table->GetTable(-2);
+    int type = table->ToInteger(-1);
+    table->Pop(1);
     mType = type;
-    table->vfn_0x1c(reader.mTable);
+    table->SetTop(reader.mTop);
     return result;
 }
 #pragma code_seg()

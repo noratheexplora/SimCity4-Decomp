@@ -70,7 +70,7 @@ struct cGZPersistResourceKey
 class cISCPropertyHolder;
 
 // An object of a lot configuration.
-struct cLotConfigObject
+struct cISC4LotConfigurationObject
 {
 	uint8_t type;
 	uint8_t flags;
@@ -90,8 +90,8 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual std::vector<cLotConfigObject> &GetObjects();   // +0x5C
-	virtual cLotConfigObject *GetBuildingObject();   // +0x60
+	virtual std::vector<cISC4LotConfigurationObject> &GetLotConfigurationObjectArray();   // +0x5C
+	virtual cISC4LotConfigurationObject *GetPrimaryBuildingConfigurationObject();   // +0x60
 };
 class cISC4LotConfigurationManager
 {
@@ -105,7 +105,7 @@ class cISTETerrain
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float GetCellSize();   // +0x18
+	virtual float CellWidth();   // +0x18
 };
 class cISC4BuildingSelector
 {
@@ -130,7 +130,7 @@ public:
 	virtual bool IsOccupantGroup(uint32_t group);   // +0x58
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70();
-	virtual void SetOccupantFlags(uint32_t flags);   // +0x74
+	virtual void SetFlag(uint32_t flags);   // +0x74
 };
 class cISC4PreviewOccupant : public cIGZUnknown
 {
@@ -142,11 +142,11 @@ class cISC4PropManager
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual bool HasProp(uint32_t prop);   // +0x20
+	virtual bool IsPropTypeValid(uint32_t prop);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
 	virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual bool CreateProp(uint32_t prop, cISC4PreviewOccupant **occupant);   // +0x3C
-	virtual bool CreateBuilding(const cGZPersistResourceKey &key, void **occupant);   // +0x40
+	virtual bool CreateGenericProp(const cGZPersistResourceKey &key, void **occupant);   // +0x40
 };
 class cISC4PoliceSimulator
 {
@@ -156,23 +156,23 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual bool GetCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0x50
+	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0x50
 	virtual void vfn_0x54();
-	virtual bool IsStation(cISC4Occupant *occupant);   // +0x58
+	virtual bool IsPoliceStation(cISC4Occupant *occupant);   // +0x58
 };
-class cISC4FireSimulator
+class cISC4FireProtectionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool IsStation(cISC4Occupant *occupant);   // +0x1C
+	virtual bool IsFireStation(cISC4Occupant *occupant);   // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void vfn_0x50();
-	virtual bool GetCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0x54
+	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0x54
 };
-class cISC4CivicSimulator
+class cISC4ResidentialSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -187,9 +187,9 @@ public:
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
 	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
 	virtual void vfn_0xB0();
-	virtual bool GetCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0xB4
+	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0xB4
 };
-class cSC4CoverageOverlay
+class cISC4CoverageHelper
 {
 public:
 	void SetCategories(uint32_t categories);   // 0x007D1D10
@@ -211,9 +211,9 @@ public:
 	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
 	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void vfn_0xC0();
-	virtual cSC4CoverageOverlay *GetCoverageOverlay();   // +0xC4
+	virtual cISC4CoverageHelper *GetCoverageHelper();   // +0xC4
 };
-class cISC4LandfillSimulator
+class cISC4TrafficSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -224,7 +224,7 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual int GetLevel(uint32_t type);   // +0x80
+	virtual int GetFerryTerminalCount(uint32_t type);   // +0x80
 };
 struct cGZBufferFormat
 {
@@ -317,10 +317,10 @@ struct cPreviewProp
 };
 extern cISC4PropManager *DAT_00b43d10;
 extern cISTETerrain *DAT_00b43cf4;
-extern cISC4CivicSimulator *DAT_00b43da4;
-extern cISC4FireSimulator *DAT_00b43d78;
+extern cISC4ResidentialSimulator *DAT_00b43da4;
+extern cISC4FireProtectionSimulator *DAT_00b43d78;
 extern cISC4PoliceSimulator *DAT_00b43d98;
-extern cISC4LandfillSimulator *DAT_00b43da8;
+extern cISC4TrafficSimulator *DAT_00b43da8;
 extern cIGZGraphicSystem *DAT_00b43c9c;
 
 void SetPropertyValue(cISCPropertyHolder *properties, uint32_t property, int value);          // 0x005FE210
@@ -380,25 +380,25 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 	{
 		tBuildingSet buildings;
 		cGZPersistResourceKey key;
-		cLotConfigObject *object = configuration->GetBuildingObject();
+		cISC4LotConfigurationObject *object = configuration->GetPrimaryBuildingConfigurationObject();
 		if (object)
 		{
 			mBuildingOrientation = object->orientation;
 			mBuildingPosition = object->position;
-			mBuildingPosition.x -= terrain->GetCellSize() * width * 0.5f;
-			mBuildingPosition.z -= terrain->GetCellSize() * depth * 0.5f;
+			mBuildingPosition.x -= terrain->CellWidth() * width * 0.5f;
+			mBuildingPosition.z -= terrain->CellWidth() * depth * 0.5f;
 			for (std::vector<uint32_t>::iterator it = object->buildings.begin(); it != object->buildings.end(); ++it)
 				mpBuildings->AddFamily(buildings, *it);
 			if (!buildings.empty() && mpBuildings->GetBuildingKey(*buildings.begin(), key))
 			{
-				if (propManager->CreateBuilding(key, mBuilding.AsPPVoid()))
+				if (propManager->CreateGenericProp(key, mBuilding.AsPPVoid()))
 				{
 					// (the original loads all three simulators here, before the occupant is asked for)
-					cISC4FireSimulator *fire = DAT_00b43d78;
-					cISC4CivicSimulator *civic = DAT_00b43da4;
+					cISC4FireProtectionSimulator *fire = DAT_00b43d78;
+					cISC4ResidentialSimulator *civic = DAT_00b43da4;
 					cISC4PoliceSimulator *police = DAT_00b43d98;
 					cISC4Occupant *occupant = mBuilding->AsOccupant();
-					occupant->SetOccupantFlags(0x10);
+					occupant->SetFlag(0x10);
 					SetPropertyValue(occupant->AsPropertyHolder(), 0x029244db, 1);
 					SetPropertyValue(occupant->AsPropertyHolder(), 0x29f013e6, 1);
 					cPreviewMaterialValue transparency;
@@ -407,20 +407,20 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 					SetMaterialValue(mMaterials, transparency, 0);
 					mCoverageCategories = 0;
 					cISCPropertyHolder *properties = occupant->AsPropertyHolder();
-					if (police->IsStation(occupant))
+					if (police->IsPoliceStation(occupant))
 					{
 						mCoverageCategories |= 1;
 						float funding = 0.5f;
-						if (!police->GetCoverage(occupant, funding, mStrength, mRadius))
+						if (!police->GetOccupantCoverage(occupant, funding, mStrength, mRadius))
 							mRadius = 32.0f;
 						mBuildingEffect = "PlopMode_Police_Plop";
 						mInactiveEffect = "PlopMode_Police_Inactive";
 					}
-					if (fire->IsStation(occupant))
+					if (fire->IsFireStation(occupant))
 					{
 						mCoverageCategories |= 2;
 						float funding = 0.5f;
-						if (!fire->GetCoverage(occupant, funding, mStrength, mRadius))
+						if (!fire->GetOccupantCoverage(occupant, funding, mStrength, mRadius))
 							mRadius = 32.0f;
 						mBuildingEffect = "PlopMode_Fire_Plop";
 						mInactiveEffect = "PlopMode_Fire_Inactive";
@@ -430,7 +430,7 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 					{
 						mCoverageCategories |= 4;
 						float funding = 0.7f;
-						if (!civic->GetCoverage(occupant, funding, mStrength, mRadius))
+						if (!civic->GetOccupantCoverage(occupant, funding, mStrength, mRadius))
 							mRadius = 32.0f;
 						mBuildingEffect = "PlopMode_Health_Plop";
 						mInactiveEffect = "PlopMode_Health_Inactive";
@@ -439,13 +439,13 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 					{
 						mCoverageCategories |= 8;
 						float funding = 0.7f;
-						if (!civic->GetCoverage(occupant, funding, mStrength, mRadius))
+						if (!civic->GetOccupantCoverage(occupant, funding, mStrength, mRadius))
 							mRadius = 32.0f;
 						mBuildingEffect = "PlopMode_Education_Plop";
 						mInactiveEffect = "PlopMode_Education_Inactive";
 					}
-					mpView->GetCoverageOverlay()->SetCategories(mCoverageCategories);
-					mpView->GetCoverageOverlay()->Update();
+					mpView->GetCoverageHelper()->SetCategories(mCoverageCategories);
+					mpView->GetCoverageHelper()->Update();
 					if (occupant->IsOccupantGroup(0x1401))
 						mCursorKind = 0x0a;
 					else if (occupant->IsOccupantGroup(0x1302))
@@ -457,26 +457,26 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 						mMaxCount = 1;
 					uint8_t landfillType;
 					if (GetPropertyValue(properties, 0x0bd86fd3, landfillType))
-						mMaxCount = 16 - DAT_00b43da8->GetLevel(landfillType);
+						mMaxCount = 16 - DAT_00b43da8->GetFerryTerminalCount(landfillType);
 				}
 			}
 		}
 	}
 	// (the original keeps the vector's address in a stack slot over the loop)
-	std::vector<cLotConfigObject> &objects = configuration->GetObjects();
-	for (std::vector<cLotConfigObject>::iterator it = objects.begin(); it != objects.end(); ++it)
+	std::vector<cISC4LotConfigurationObject> &objects = configuration->GetLotConfigurationObjectArray();
+	for (std::vector<cISC4LotConfigurationObject>::iterator it = objects.begin(); it != objects.end(); ++it)
 	{
 		if (it->type == 1 && !(it->flags & 1) && it->buildings.size() == 1)
 		{
 			uint32_t propID = it->buildings[0];
-			if (propManager->HasProp(propID))
+			if (propManager->IsPropTypeValid(propID))
 			{
 				cISC4PreviewOccupant *prop = 0;
 				if (propManager->CreateProp(propID, &prop))
 				{
 					bool isShown = false;
 					cISC4Occupant *occupant = prop->AsOccupant();
-					occupant->SetOccupantFlags(0x10);
+					occupant->SetFlag(0x10);
 					GetPropertyValue(occupant->AsPropertyHolder(), 0x4a89fcf3, isShown);
 					if (isShown)
 					{
@@ -485,8 +485,8 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 						cPreviewProp preview;
 						preview.orientation = it->orientation;
 						preview.position = it->position;
-						preview.position.x -= terrain->GetCellSize() * width * 0.5f;
-						preview.position.z -= terrain->GetCellSize() * depth * 0.5f;
+						preview.position.x -= terrain->CellWidth() * width * 0.5f;
+						preview.position.z -= terrain->CellWidth() * depth * 0.5f;
 						preview.occupant = prop;
 						prop->AddRef();
 						mProps.push_back(preview);
@@ -505,8 +505,8 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 			cISTETerrain *footprintTerrain = DAT_00b43cf4;
 			uint32_t lotWidth, lotDepth;
 			configuration->GetSize(lotWidth, lotDepth);
-			lotWidth = (uint32_t)(footprintTerrain->GetCellSize() * lotWidth);
-			lotDepth = (uint32_t)(footprintTerrain->GetCellSize() * lotDepth);
+			lotWidth = (uint32_t)(footprintTerrain->CellWidth() * lotWidth);
+			lotDepth = (uint32_t)(footprintTerrain->CellWidth() * lotDepth);
 			uint32_t longest = std::max(lotWidth, lotDepth);
 			uint32_t size;
 			// (converted before the divisions, stored once after both branches)

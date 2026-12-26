@@ -240,7 +240,7 @@ public:
 	virtual int CellCountX() = 0;
 	virtual int CellCountZ() = 0;
 };
-class cDecalFactory
+class cISC4EffectsManager
 {
 public:
 	virtual void vfn_0x00() = 0;
@@ -250,11 +250,11 @@ public:
 	virtual void vfn_0x10() = 0;
 	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
-	virtual bool CreateDecal(uint32_t textureId, void **decal) = 0;
+	virtual bool CreateVisualEffect(uint32_t textureId, void **decal) = 0;
 };
 
 extern cISC4City *gCity;                  // 0x00B43CEC
-extern cDecalFactory *gDecalFactory;      // 0x00B43D1C
+extern cISC4EffectsManager *gEffectsManager;      // 0x00B43D1C
 extern uint32_t gTargetDecalId;           // 0x00B09AE0
 extern uint32_t gAreaTargetDecalId;       // 0x00B09AE8
 
@@ -328,7 +328,7 @@ bool cSC4CitySituationManager::RebuildTargetCoverage()
 		treatedCellCount = 0;
 		if (coverageCellCount > 0)
 		{
-			cDecalFactory *factory = gDecalFactory;
+			cISC4EffectsManager *factory = gEffectsManager;
 			if (factory)
 			{
 				cRZAutoRefCount<cISTETerrainDecal> decal;
@@ -343,7 +343,7 @@ bool cSC4CitySituationManager::RebuildTargetCoverage()
 					bounds.top = std::min<int>(bounds.top, it->z);
 					bounds.bottom = std::min<int>(bounds.bottom, it->z);   // the original takes the minimum here too
 					uint32_t textureId = situation->GetTargetType() == 6 ? gAreaTargetDecalId : gTargetDecalId;
-					if (factory->CreateDecal(textureId, decal.AsPPVoid()))
+					if (factory->CreateVisualEffect(textureId, decal.AsPPVoid()))
 					{
 						SC4Rect<int> cellArea;
 						cellArea.left = it->x;

@@ -126,8 +126,8 @@ public:
 	virtual void UnregisterCheatCode(uint32_t cheatID) = 0;                               // 0x10
 	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
-	virtual void AddNotification(cIGZMessageTarget *target, uint32_t messageID) = 0;      // 0x1c
-	virtual void RemoveNotification(cIGZMessageTarget *target, uint32_t messageID) = 0;   // 0x20
+	virtual void AddNotification2(cIGZMessageTarget *target, uint32_t messageID) = 0;      // 0x1c
+	virtual void RemoveNotification2(cIGZMessageTarget *target, uint32_t messageID) = 0;   // 0x20
 };
 class cISC4App : public cIGZUnknown
 {
@@ -150,7 +150,7 @@ public:
 	virtual void vfn_0x48() = 0;
 	virtual void vfn_0x4c() = 0;
 	virtual void vfn_0x50() = 0;
-	virtual bool IsDebugBuild() = 0;   // 0x54
+	virtual bool GetDebugFunctionalityEnabled() = 0;   // 0x54
 };
 class cISC4HotKeyManager : public cIGZUnknown
 {
@@ -397,9 +397,9 @@ bool cSC4EffectsManager::Shutdown()
 		static_cast<cIGZGrid &>(grid).Clear();
 		if (cIGZCheatCodeManager *cheats = DAT_00b43cac)
 		{
-			cheats->RemoveNotification(this, 0);
+			cheats->RemoveNotification2(this, 0);
 			cheats->UnregisterCheatCode(0x4921ff8e);
-			if (DAT_00b43c94->IsDebugBuild())
+			if (DAT_00b43c94->GetDebugFunctionalityEnabled())
 			{
 				cheats->UnregisterCheatCode(0x4921ff8d);
 				cheats->UnregisterCheatCode(0x4921ff8f);

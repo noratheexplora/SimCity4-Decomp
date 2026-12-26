@@ -150,7 +150,7 @@ class cIGZWinGrid : public cIGZUnknown
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
 	virtual cIGZWin *AsIGZWin();   // +0x14
-	virtual void Update();   // +0x18
+	virtual void Refresh();   // +0x18
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
@@ -159,10 +159,10 @@ public:
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8C();
-	virtual void SetFirstRow(int32_t row);   // +0x90
+	virtual void ScrollToRow(int32_t row);   // +0x90
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
-	virtual void SelectCell(int32_t column, int32_t row, bool select);   // +0xB0
+	virtual void AddCellToSelection(int32_t column, int32_t row, bool select);   // +0xB0
 	virtual void vfn_0xB4();
 	virtual void ClearSelection();   // +0xB8
 	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
@@ -178,20 +178,20 @@ public:
 	virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13C();
 	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14C();
 	virtual void vfn_0x150();
-	virtual void SetCellField(int32_t column, int32_t row, cFileBrowserField *field);   // +0x154
+	virtual void SetCellFormat(int32_t column, int32_t row, cFileBrowserField *field);   // +0x154
 	virtual void vfn_0x158(); virtual void vfn_0x15C(); virtual void vfn_0x160(); virtual void vfn_0x164();
 	virtual void vfn_0x168(); virtual void vfn_0x16C(); virtual void vfn_0x170(); virtual void vfn_0x174();
 	virtual void vfn_0x178(); virtual void vfn_0x17C(); virtual void vfn_0x180(); virtual void vfn_0x184();
-	virtual void ClearCells();   // +0x188
+	virtual void ClearAllCells();   // +0x188
 	virtual void vfn_0x18C(); virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void vfn_0x198();
 	virtual void vfn_0x19C();
 	virtual bool IsCellVisible(int32_t column, int32_t row);   // +0x1A0
 	virtual void vfn_0x1A4(); virtual void vfn_0x1A8(); virtual void vfn_0x1AC();
-	virtual void ScrollToCell(int32_t column, int32_t row);   // +0x1B0
+	virtual void SetFirstVisibleCell(int32_t column, int32_t row);   // +0x1B0
 	virtual void vfn_0x1B4(); virtual void vfn_0x1B8(); virtual void vfn_0x1BC();
-	virtual void SetCellText(int32_t column, int32_t row, const char *text, int32_t length, bool redraw, uint32_t format);   // +0x1C0
+	virtual void SetCellTextValue(int32_t column, int32_t row, const char *text, int32_t length, bool redraw, uint32_t format);   // +0x1C0
 	virtual void vfn_0x1C4();
-	virtual void SetCellImage(int32_t column, int32_t row, cIGZBuffer *image, bool redraw);   // +0x1C8
+	virtual void SetCellBitmap(int32_t column, int32_t row, cIGZBuffer *image, bool redraw);   // +0x1C8
 };
 
 // (one row of the list: 0x48 bytes)
@@ -332,7 +332,7 @@ bool cGZWinFileBrowser::UpdateFileList()
 	cRZDirectory directory(currentDirectory, true, false, false);
 
 	grid->ClearSelection();
-	grid->ClearCells();
+	grid->ClearAllCells();
 	ClearEntries();
 
 	if (IsFlagBitSet(kShowDirectories))
@@ -433,7 +433,7 @@ bool cGZWinFileBrowser::UpdateFileList()
 	for (std::vector<cBrowserEntryA *>::iterator entryIt = entries.begin(); entryIt != entries.end(); ++entryIt, ++row)
 	{
 		cBrowserEntryA *entry = *entryIt;
-		grid->SetCellField(gutterColumn.order, row, &iconField);
+		grid->SetCellFormat(gutterColumn.order, row, &iconField);
 		// (each case fills all three columns; the binary shows the shared tails merged)
 		switch (entry->type)
 		{
@@ -461,10 +461,10 @@ bool cGZWinFileBrowser::UpdateFileList()
 			if (iconColumn.visible)
 			{
 				if (entry->icon)
-					grid->SetCellImage(iconColumn.order, row, entry->icon, true);
+					grid->SetCellBitmap(iconColumn.order, row, entry->icon, true);
 				else if (iconBuffers[2])
-					grid->SetCellImage(iconColumn.order, row, iconBuffers[2], true);
-				grid->SetCellField(iconColumn.order, row, &iconField);
+					grid->SetCellBitmap(iconColumn.order, row, iconBuffers[2], true);
+				grid->SetCellFormat(iconColumn.order, row, &iconField);
 			}
 			if (typeColumn.visible)
 			{
@@ -476,16 +476,16 @@ bool cGZWinFileBrowser::UpdateFileList()
 					FitStringIntoWidth(text, typeColumn.width - 2, typeField.font);
 				else
 					FitStringIntoWidth(text, typeColumn.width - 2, defaultFont);
-				grid->SetCellText(typeColumn.order, row, text.data(), -1, true, 0);
-				grid->SetCellField(typeColumn.order, row, &typeField);
+				grid->SetCellTextValue(typeColumn.order, row, text.data(), -1, true, 0);
+				grid->SetCellFormat(typeColumn.order, row, &typeField);
 			}
 			text = entry->name;
 			if (nameField.font)
 				FitStringIntoWidth(text, nameColumn.width - 2, nameField.font);
 			else
 				FitStringIntoWidth(text, nameColumn.width - 2, defaultFont);
-			grid->SetCellText(nameColumn.order, row, text.data(), -1, true, 0);
-			grid->SetCellField(nameColumn.order, row, &nameField);
+			grid->SetCellTextValue(nameColumn.order, row, text.data(), -1, true, 0);
+			grid->SetCellFormat(nameColumn.order, row, &nameField);
 			break;
 
 		case kEntryDirectory:
@@ -512,46 +512,46 @@ bool cGZWinFileBrowser::UpdateFileList()
 			if (iconColumn.visible)
 			{
 				if (iconBuffers[1])
-					grid->SetCellImage(iconColumn.order, row, iconBuffers[1], true);
-				grid->SetCellField(iconColumn.order, row, &iconField);
+					grid->SetCellBitmap(iconColumn.order, row, iconBuffers[1], true);
+				grid->SetCellFormat(iconColumn.order, row, &iconField);
 			}
 			if (typeColumn.visible)
-				grid->SetCellField(typeColumn.order, row, &typeField);
+				grid->SetCellFormat(typeColumn.order, row, &typeField);
 			text = entry->name;
 			if (nameField.font)
 				FitStringIntoWidth(text, nameColumn.width - 2, nameField.font);
 			else
 				FitStringIntoWidth(text, nameColumn.width - 2, defaultFont);
-			grid->SetCellText(nameColumn.order, row, text.data(), -1, true, 0);
-			grid->SetCellField(nameColumn.order, row, &nameField);
+			grid->SetCellTextValue(nameColumn.order, row, text.data(), -1, true, 0);
+			grid->SetCellFormat(nameColumn.order, row, &nameField);
 			break;
 
 		case kEntryParentDirectory:
 			if (iconColumn.visible)
 			{
 				if (iconBuffers[0])
-					grid->SetCellImage(iconColumn.order, row, iconBuffers[0], true);
-				grid->SetCellField(iconColumn.order, row, &iconField);
+					grid->SetCellBitmap(iconColumn.order, row, iconBuffers[0], true);
+				grid->SetCellFormat(iconColumn.order, row, &iconField);
 			}
 			if (typeColumn.visible)
-				grid->SetCellField(typeColumn.order, row, &typeField);
+				grid->SetCellFormat(typeColumn.order, row, &typeField);
 			text = entry->name;
 			if (nameField.font)
 				FitStringIntoWidth(text, nameColumn.width - 2, nameField.font);
 			else
 				FitStringIntoWidth(text, nameColumn.width - 2, defaultFont);
-			grid->SetCellText(nameColumn.order, row, text.data(), -1, true, 0);
-			grid->SetCellField(nameColumn.order, row, &nameField);
+			grid->SetCellTextValue(nameColumn.order, row, text.data(), -1, true, 0);
+			grid->SetCellFormat(nameColumn.order, row, &nameField);
 			break;
 		}
 	}
 
 	grid->SetRowHeight(0, entries.size(), rowHeight);
-	grid->SetFirstRow(0);
-	grid->SelectCell(0, selectedRow, true);
-	grid->Update();
+	grid->ScrollToRow(0);
+	grid->AddCellToSelection(0, selectedRow, true);
+	grid->Refresh();
 	if (!grid->IsCellVisible(0, selectedRow))
-		grid->ScrollToCell(0, selectedRow);
+		grid->SetFirstVisibleCell(0, selectedRow);
 	if (!entries.empty())
 		SelectEntry(selectedRow);
 	return true;

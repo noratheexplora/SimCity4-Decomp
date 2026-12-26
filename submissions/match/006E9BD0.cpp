@@ -43,10 +43,10 @@ class cSC4PortDeveloper
 {
 public:
 	VFN4(0x0) VFN4(0x1) VFN4(0x2)
-	virtual uint32_t GetPortTraffic(cPortLot *port);      // +0x30
-	virtual void UpdateLot(cPortLot *port);               // +0x34
+	virtual uint32_t GetTripsForPort(cPortLot *port);      // +0x30
+	virtual void OnStageChange(cPortLot *port);               // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void UpdateDemand();                          // +0x44
+	virtual void UpdateBudget();                          // +0x44
 	bool GrowPorts();                                     // 0x006E9BD0
 	bool ReplaceLot(cPortLot *port, int lotType);         // 0x006E92A0
 private:
@@ -74,8 +74,8 @@ bool cSC4PortDeveloper::GrowPorts()
 				{
 					port->AdvanceStage();
 					mDemand->AddDemand(stage.demandType, stage.demandAmount);
-					UpdateLot(port);
-					UpdateDemand();
+					OnStageChange(port);
+					UpdateBudget();
 				}
 			}
 		}

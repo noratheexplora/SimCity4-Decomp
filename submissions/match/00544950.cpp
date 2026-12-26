@@ -36,18 +36,18 @@ public:
 	V1 V4 V4 V4 V16 V16
 	virtual cISC4Occupant *AsOccupant();                              // +0xc0
 };
-class cISC4PathNetwork
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual cISC4NetworkOccupant **GetNeighbour(cISC4NetworkOccupant *occupant, unsigned char edge, int kind, int side);   // +0x3c
-	virtual int IsNetworkOccupant(cISC4NetworkOccupant *occupant);                         // +0x40
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, unsigned char edge, int kind, int side);   // +0x3c
+	virtual int GetTileInfoByNetwork(cISC4NetworkOccupant *occupant);                         // +0x40
 };
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4PathNetwork *GetPathNetwork();                       // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                       // +0xa0
 	V16 V16 V16 V4 V1 V1
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
 };
@@ -77,7 +77,7 @@ class cSC4Pedestrian
 {
 public:
 	V16 V16 V16 V4 V4
-	virtual cSourceBuilding *GetSourceBuilding();                     // +0xe0
+	virtual cSourceBuilding *GetState();                     // +0xe0
 	V16 V4 V4 V4 V1 V1
 	virtual bool vfn_0x15c();
 	V16 V1
@@ -85,7 +85,7 @@ public:
 	V16 V4 V1 V1 V1
 	virtual void vfn_0x204(int arg);
 	V1
-	virtual bool SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, bool fromStart);   // +0x20c
+	virtual bool StartTrip(cISC4NetworkOccupant *occupant, unsigned int pathKey, bool fromStart);   // +0x20c
 	V1 V1
 	virtual bool vfn_0x218();
 	V1
@@ -120,10 +120,10 @@ bool cSC4Pedestrian::DoStrikeTick(int arg)
 	vfn_0x204(arg);
 	if (vfn_0x15c())
 	{
-		if (!GetSourceBuilding()->building || !GetSourceBuilding()->building->GetLot())
+		if (!GetState()->building || !GetState()->building->GetLot())
 			return false;
 		cS3DVector3 buildingPosition;
-		GetSourceBuilding()->building->GetPositionOrArea(&buildingPosition);
+		GetState()->building->GetPositionOrArea(&buildingPosition);
 		int cellX, cellZ;
 		DAT_00b43cec->PositionToCell(buildingPosition.x, buildingPosition.z, &cellX, &cellZ);
 		cCellRect area;
@@ -131,20 +131,20 @@ bool cSC4Pedestrian::DoStrikeTick(int arg)
 		if (lot)
 			lot->GetArea(&area);
 		else
-			GetSourceBuilding()->building->GetLot()->GetPositionOrArea(&area);
+			GetState()->building->GetLot()->GetPositionOrArea(&area);
 		area.left--;
 		area.top--;
 		area.right++;
 		area.bottom++;
 		bool moved = false;
-		cISC4PathNetwork *network = DAT_00b43cec->GetPathNetwork();
-		if (!vfn_0x2b8() || !occupant || !network->IsNetworkOccupant(occupant))
+		cISC4TrafficNetwork *network = DAT_00b43cec->GetTrafficNetwork();
+		if (!vfn_0x2b8() || !occupant || !network->GetTileInfoByNetwork(occupant))
 			return false;
 		unsigned int pathKey = GetPathKey();
 		unsigned int type;
 		unsigned char fromEdge, toEdge, lane;
 		DecodePathKey(pathKey, &type, &fromEdge, &toEdge, &lane);
-		cISC4NetworkOccupant **neighbour = network->GetNeighbour(occupant, toEdge, 0, 0);
+		cISC4NetworkOccupant **neighbour = network->GetTileInfoAtNeighborEdge(occupant, toEdge, 0, 0);
 		if (!neighbour)
 			return false;
 		cISC4NetworkOccupant *next = *neighbour;
@@ -161,7 +161,7 @@ bool cSC4Pedestrian::DoStrikeTick(int arg)
 			do
 			{
 				if (edge != fromEdge)
-					moved = SetPath(next, pathKey, true);
+					moved = StartTrip(next, pathKey, true);
 				edge = (edge + 1) % 4;
 				pathKey = EncodePathKey(type, fromEdge, edge, lane);
 				if (moved)
@@ -169,7 +169,7 @@ bool cSC4Pedestrian::DoStrikeTick(int arg)
 			} while (edge != toEdge);
 			return false;
 		}
-		SetPath(occupant, EncodePathKey(type, toEdge, fromEdge, lane), true);
+		StartTrip(occupant, EncodePathKey(type, toEdge, fromEdge, lane), true);
 		vfn_0x278();
 	}
 done:

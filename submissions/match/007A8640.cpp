@@ -8,8 +8,8 @@
 #define V64 V16 V16 V16 V16
 
 struct cS3DCamera { char pad_0x0[0x10c]; int m10c; };
-struct cISC4View3DWin { V16 virtual cS3DCamera *GetCamera(); };                        // +0x40
-struct cISC4City { V64 V16 V4 V4 V4 V1 virtual long SizeX(); virtual long SizeZ(); };  // +0x174, +0x178
+struct cISC43DRender { V16 virtual cS3DCamera *GetCameraControl(); };                        // +0x40
+struct cISC4City { V64 V16 V4 V4 V4 V1 virtual long CellCountX(); virtual long CellCountZ(); };  // +0x174, +0x178
 struct cISC4Occupant { V1 V1 virtual void Release(); };
 struct cSC4MiniMapFilter {
     int fa, fb;
@@ -37,7 +37,7 @@ template <class T> struct cRZAutoRefCount {
     operator T *() const { return ptr; }
 };
 extern "C" cISC4City *DAT_00b43cec;
-extern "C" cISC4View3DWin *DAT_00b43dd0;
+extern "C" cISC43DRender *DAT_00b43dd0;
 extern "C" cISC4OccupantManager *DAT_00b43d0c;
 extern "C" void FUN_005e5620(void *p);
 extern "C" void FUN_007a66f0(int a, void *pixels, unsigned long pitch, int width, int camera);
@@ -93,14 +93,14 @@ void cSC4WinMiniMap::Update()
     if (buffer && needsUpdate)
     {
         cISC4City *city = DAT_00b43cec;
-        long sizeX = city->SizeX();
-        long sizeZ = city->SizeZ();
+        long sizeX = city->CellCountX();
+        long sizeZ = city->CellCountZ();
         if (texture && (flags & 8))
         {
             if (texture->Lock(0x8040))
             {
                 cIGZTexture *t = texture;
-                int camera = DAT_00b43dd0->GetCamera()->m10c;
+                int camera = DAT_00b43dd0->GetCameraControl()->m10c;
                 int a = mf0;
                 FUN_007a66f0(a, t->GetPixels(), t->GetStride() >> 2, width, camera);
                 texture->Unlock(0x8040);
@@ -147,11 +147,11 @@ void cSC4WinMiniMap::Update()
                     }
                 }
             }
-            cISC4View3DWin *view = DAT_00b43dd0;
+            cISC43DRender *view = DAT_00b43dd0;
             if (texture)
-                FUN_007a67f0(mf0, buffer, m118, width, texture, view->GetCamera()->m10c);
+                FUN_007a67f0(mf0, buffer, m118, width, texture, view->GetCameraControl()->m10c);
             else
-                FUN_007a66f0(mf0, buffer, m118, width, view->GetCamera()->m10c);
+                FUN_007a66f0(mf0, buffer, m118, width, view->GetCameraControl()->m10c);
         }
         needsUpdate = false;
         Refresh();

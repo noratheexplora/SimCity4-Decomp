@@ -75,7 +75,7 @@ public:
 	virtual SC4Percentage vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2c();
-	virtual uint32_t GetPortTraffic(cPortLot *port);      // +0x30
+	virtual uint32_t GetTripsForPort(cPortLot *port);      // +0x30
 	virtual void vfn_0x34(cPortLot *port);
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c(cPortLot *port);
@@ -128,7 +128,7 @@ void cSC4PortDeveloper::doMonthlySimulation()
 			int state = lot->GetState();
 			if (lot->vfn_0x8c() != 1)
 			{
-				float satisfaction = port->GetSatisfaction(ratio, GetPortTraffic(port));
+				float satisfaction = port->GetSatisfaction(ratio, GetTripsForPort(port));
 				uint32_t used, capacity;
 				GetPortUsageValues(lot, &used, &capacity);
 				SC4Percentage usage = (float)used / (float)capacity;

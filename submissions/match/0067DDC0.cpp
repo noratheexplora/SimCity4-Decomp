@@ -70,14 +70,14 @@ class cISCPropertyHolder
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual bool GetProperties(cIGZQueue **properties);             // +0x10
+	virtual bool GetPropertyList(cIGZQueue **properties);             // +0x10
 };
 class cISCResExemplar
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual cISCPropertyHolder *AsPropertyHolder();                 // +0x24
+	virtual cISCPropertyHolder *GetCohort();                 // +0x24
 };
 
 struct cPropertyEntry
@@ -115,7 +115,7 @@ void cSCResExemplar::MergeProperties(cPropertyList *merged)
 	if (mParent)
 	{
 		cIGZQueue *properties = 0;
-		if (mParent->AsPropertyHolder()->GetProperties(&properties))
+		if (mParent->GetCohort()->GetPropertyList(&properties))
 		{
 			while (properties->Count() > 0)
 			{

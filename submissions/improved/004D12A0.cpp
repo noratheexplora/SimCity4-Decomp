@@ -182,40 +182,40 @@ class cISC4LotConfiguration_004CF2B0 : public cIGZUnknown
 {
 public:
 	virtual uint32_t GetID();   // +0x0c
-	virtual void GetName_004CF2B0(cRZString &name);   // +0x10
+	virtual void GetName(cRZString &name);   // +0x10
 };
 class cISC4Lot_004CF2B0 : public cIGZUnknown
 {
 public:
-	virtual int GetID();   // +0x0c
+	virtual cISCPropertyHolder_004CF2B0 *AsPropertyHolder();   // +0x0c
 	virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0();
-	virtual cISC4LotConfiguration_004CF2B0 *GetLotConfiguration_004CF2B0();   // +0x24
+	virtual cISC4LotConfiguration_004CF2B0 *GetLotConfiguration();   // +0x24
 	virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0();
-	virtual void GetBoundingRect_004CF2B0(cSC4CellRect_004CF2B0 &bounds);   // +0x38
+	virtual void GetBoundingRect(cSC4CellRect_004CF2B0 &bounds);   // +0x38
 	virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0(); 
 	virtual float GetSlope();   // +0x48
 	 virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0();
-	virtual void GetLocation_004CF2B0(int &x, int &z);   // +0x54
+	virtual void GetLocation(int &x, int &z);   // +0x54
 	virtual void GetSize(uint8_t &width, uint8_t &depth);   // +0x58
 	virtual int GetFacing();   // +0x5c
 	 virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0();
 	virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0(); virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0(); 
 	virtual int GetState();   // +0x84
 	virtual void vfn_0x88_004CF2B0(); 
-	virtual int GetCondition_004CF2B0();   // +0x8c
+	virtual int GetCondition();   // +0x8c
 	 virtual void vfn_0x90_004CF2B0(); virtual void vfn_0x94_004CF2B0(); virtual void vfn_0x98_004CF2B0(); virtual void vfn_0x9c_004CF2B0();
 	virtual void vfn_0xa0_004CF2B0(); 
-	virtual int GetFormerWealth_004CF2B0();   // +0xa4
+	virtual int GetOccupantWealth();   // +0xa4
 	 virtual void vfn_0xa8_004CF2B0(); virtual void vfn_0xac_004CF2B0(); virtual void vfn_0xb0_004CF2B0(); 
-	virtual int GetVacateReason_004CF2B0();   // +0xb4
+	virtual int GetVacateReason();   // +0xb4
 	virtual void vfn_0xb8_004CF2B0(); virtual void vfn_0xbc_004CF2B0();
-	virtual cISC4BuildingOccupant_004CF2B0 *GetBuilding_004CF2B0();   // +0xc0
+	virtual cISC4BuildingOccupant_004CF2B0 *GetBuilding();   // +0xc0
 	virtual void vfn_0xc4_004CF2B0(); virtual void vfn_0xc8_004CF2B0(); virtual void vfn_0xcc_004CF2B0();
-	virtual uint16_t GetCapacity(int developer, int flag);   // +0xd0
+	virtual uint16_t GetAvailableCapacity(int developer, int flag);   // +0xd0
 	virtual void vfn_0xd4_004CF2B0(); virtual void vfn_0xd8_004CF2B0(); virtual void vfn_0xdc_004CF2B0(); virtual void vfn_0xe0_004CF2B0(); virtual void vfn_0xe4_004CF2B0(); virtual void vfn_0xe8_004CF2B0();
-	virtual cISC4Lot_004CF2B0 *GetWorkplaceLot_004CF2B0();   // +0xec
+	virtual cISC4Lot_004CF2B0 *GetTravelDesignate();   // +0xec
 	virtual void vfn_0xf0_004CF2B0(); virtual void vfn_0xf4_004CF2B0();
-	virtual void GetPopulationShares(std::map<uint32_t, float> &shares);   // +0xf8
+	virtual void GetOccupancyByType(std::map<uint32_t, float> &shares);   // +0xf8
 	virtual void vfn_0xfc_004CF2B0();
 	virtual void GetJobs(float *jobs);   // +0x100
 };
@@ -237,7 +237,7 @@ public:
 	virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0(); virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0();
 	virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0();
 	virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0(); virtual void vfn_0x84_004CF2B0(); virtual void vfn_0x88_004CF2B0(); virtual void vfn_0x8c_004CF2B0();
-	virtual bool PickTerrain_004CF2B0(int x, int y, cS3DVector3_004CF2B0 &position, bool flag);   // +0x90
+	virtual bool PickTerrain(int x, int y, cS3DVector3_004CF2B0 &position, bool flag);   // +0x90
 };
 class cISC4City_004CF2B0
 {
@@ -258,16 +258,16 @@ public:
 	virtual void vfn_0x138_004CF2B0(); virtual void vfn_0x13c_004CF2B0(); virtual void vfn_0x140_004CF2B0(); virtual void vfn_0x144_004CF2B0(); virtual void vfn_0x148_004CF2B0(); virtual void vfn_0x14c_004CF2B0();
 	virtual void vfn_0x150_004CF2B0(); virtual void vfn_0x154_004CF2B0(); virtual void vfn_0x158_004CF2B0(); virtual void vfn_0x15c_004CF2B0(); virtual void vfn_0x160_004CF2B0(); virtual void vfn_0x164_004CF2B0();
 	virtual void vfn_0x168_004CF2B0(); virtual void vfn_0x16c_004CF2B0(); virtual void vfn_0x170_004CF2B0(); virtual void vfn_0x174_004CF2B0(); virtual void vfn_0x178_004CF2B0();
-	virtual void PositionToCell_004CF2B0(float x, float z, int &cellX, int &cellZ);   // +0x17c
+	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
 	virtual void vfn_0x180_004CF2B0();
-	virtual void CellToPosition_004CF2B0(int cellX, int cellZ, float &x, float &z);   // +0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
 };
 class cISC4ZoneManager_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
 	virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0();
-	virtual uint32_t GetZone_004CF2B0(int x, int z);   // +0x30
+	virtual uint32_t GetZoneType(int x, int z);   // +0x30
 };
 class cIGZAudio_004CF2B0 : public cIGZUnknown
 {
@@ -321,15 +321,15 @@ class cISC4TrafficSimulator_004CF2B0
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
 	virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0();
-	virtual cISCGrid_004CF2B0 *GetVolumeMap_004CF2B0();   // +0x20
-	virtual cISCGrid_004CF2B0 *GetCongestionVolumeMap_004CF2B0();   // +0x24
-	virtual cISCCongestionMap_004CF2B0 *GetCongestionMap_004CF2B0();   // +0x28
+	virtual cISCGrid_004CF2B0 *GetAirPollutingTrafficMap();   // +0x20
+	virtual cISCGrid_004CF2B0 *GetCommercialTrafficMap();   // +0x24
+	virtual cISCCongestionMap_004CF2B0 *GetCongestionMap();   // +0x28
 	 virtual void vfn_0x2c_004CF2B0();
-	virtual cTrafficVolume_004CF2B0 *GetVolume_004CF2B0(int x, int z, int travelType, int direction);   // +0x30
-	virtual cISCGrid_004CF2B0 *GetTripLengthMap_004CF2B0();   // +0x34
-	virtual float GetMaximumTripLength_004CF2B0();   // +0x38
+	virtual cTrafficVolume_004CF2B0 *GetTrafficEdgeDensity(int x, int z, int travelType, int direction);   // +0x30
+	virtual cISCGrid_004CF2B0 *GetTripLengthMap();   // +0x34
+	virtual float GetTripScale();   // +0x38
 	virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0(); virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0();
-	virtual int GetJobs_004CF2B0(int lot, int wealth);   // +0x50
+	virtual int GetMaxTripCapacity(cISCPropertyHolder_004CF2B0 *lot, int wealth);   // +0x50
 	virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0();
 	virtual float GetCapacity(int type, int x, int z);   // +0x5c
 };
@@ -342,8 +342,8 @@ public:
 	virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0(); virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0();
 	virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0();
 	virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0(); virtual void vfn_0x84_004CF2B0(); virtual void vfn_0x88_004CF2B0();
-	virtual float GetEducation_004CF2B0(int x, int z);   // +0x8c
-	virtual float GetHealth_004CF2B0(int x, int z);   // +0x90
+	virtual float GetCellEQ(int x, int z);   // +0x8c
+	virtual float GetCellHQ(int x, int z);   // +0x90
 };
 typedef std::list<cISC4Occupant_004CF2B0 *, ListAlloc_004CF2B0<cISC4Occupant_004CF2B0 *> > tOccupantList_004CF2B0;
 class cISC4OccupantManager_004CF2B0
@@ -407,7 +407,7 @@ public:
 	virtual void vfn_0xc0_004CF2B0(); virtual void vfn_0xc4_004CF2B0(); virtual void vfn_0xc8_004CF2B0(); virtual void vfn_0xcc_004CF2B0(); virtual void vfn_0xd0_004CF2B0(); virtual void vfn_0xd4_004CF2B0();
 	virtual void vfn_0xd8_004CF2B0(); virtual void vfn_0xdc_004CF2B0(); virtual void vfn_0xe0_004CF2B0(); virtual void vfn_0xe4_004CF2B0(); virtual void vfn_0xe8_004CF2B0(); virtual void vfn_0xec_004CF2B0();
 	virtual void vfn_0xf0_004CF2B0(); virtual void vfn_0xf4_004CF2B0(); virtual void vfn_0xf8_004CF2B0(); virtual void vfn_0xfc_004CF2B0(); virtual void vfn_0x100_004CF2B0();
-	virtual bool Pick_004CF2B0(int x, int y, cISC4OccupantFilter_004CF2B0 *filter, cISC4PickedObject_004CF2B0 **picked);   // +0x104
+	virtual bool Pick(int x, int y, cISC4OccupantFilter_004CF2B0 *filter, cISC4PickedObject_004CF2B0 **picked);   // +0x104
 };
 struct cBuildingInfo_004CF2B0
 {
@@ -447,11 +447,11 @@ class cISC4LandValueSimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
-	virtual int GetWealth_004CF2B0(int x, int z);   // +0x14
-	virtual uint8_t GetIntrinsicValue_004CF2B0(int x, int z);   // +0x18
-	virtual cISCGrid_004CF2B0 *GetLandValueMap_004CF2B0();   // +0x1c
+	virtual int GetLandValueType(int x, int z);   // +0x14
+	virtual uint8_t GetLandValue(int x, int z);   // +0x18
+	virtual cISCGrid_004CF2B0 *GetIntrinsicLandValueMap();   // +0x1c
 	virtual void vfn_0x20_004CF2B0();
-	virtual cISCFloatGrid_004CF2B0 *GetSlopeMap_004CF2B0();   // +0x24
+	virtual cISCFloatGrid_004CF2B0 *GetSlopeMap();   // +0x24
 };
 class cISTETerrain_004CF2B0
 {
@@ -459,7 +459,7 @@ public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
 	virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0();
 	virtual void vfn_0x30_004CF2B0();
-	virtual float GetAltitude_004CF2B0(float x, float z);   // +0x34
+	virtual float GetAltitude(float x, float z);   // +0x34
 };
 class cISC4PowerSimulator_004CF2B0
 {
@@ -468,26 +468,26 @@ public:
 	virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0();
 	virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0(); virtual void vfn_0x38_004CF2B0(); virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0();
 	virtual void vfn_0x48_004CF2B0();
-	virtual bool IsPowered_004CF2B0(int x, int z);   // +0x4c
+	virtual bool GetSupplyValue(int x, int z);   // +0x4c
 };
 class cISC4PollutionSimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
 	virtual void vfn_0x18_004CF2B0();
-	virtual void GetAirPollution_004CF2B0(int x, int z, int &value);   // +0x1c
-	virtual void GetWaterPollution_004CF2B0(int x, int z, int &value);   // +0x20
-	virtual void GetGarbage_004CF2B0(int x, int z, int &value);   // +0x24
+	virtual void GetAirValue(int x, int z, int &value);   // +0x1c
+	virtual void GetWaterValue(int x, int z, int &value);   // +0x20
+	virtual void GetGarbageValue(int x, int z, int &value);   // +0x24
 	virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0(); virtual void vfn_0x38_004CF2B0(); virtual void vfn_0x3c_004CF2B0();
-	virtual char GetRadiation_004CF2B0(int x, int z);   // +0x40
+	virtual char IsRadioactive(int x, int z);   // +0x40
 };
 class cISC4FlammabilitySimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
-	virtual cISCGrid_004CF2B0 *GetFlammabilityMap_004CF2B0();   // +0x14
+	virtual cISCGrid_004CF2B0 *GetFlammabilityGrid();   // +0x14
 };
-class cISC4LandfillSimulator_004CF2B0
+class cISC4LandfillDeveloper_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
@@ -499,7 +499,7 @@ extern cISTETerrain_004CF2B0 *gTerrain_004CF2B0;                              //
 extern cISC4PowerSimulator_004CF2B0 *gPowerSimulator_004CF2B0;                // 0x00B43DA0
 extern cISC4PollutionSimulator_004CF2B0 *gPollutionSimulator_004CF2B0;        // 0x00B43D9C
 extern cISC4FlammabilitySimulator_004CF2B0 *gFlammabilitySimulator_004CF2B0;  // 0x00B43D7C
-extern cISC4LandfillSimulator_004CF2B0 *gLandfillSimulator_004CF2B0;          // 0x00B43D28
+extern cISC4LandfillDeveloper_004CF2B0 *gLandfillDeveloper_004CF2B0;          // 0x00B43D28
 extern const char *gNetworkNames_004CF2B0[6];                        // 0x00B0972C
 extern const char *gTravelTypeNames_004CF2B0[9];                     // 0x00B09708
 class cISC4PopulationMap_004CF2B0
@@ -539,18 +539,18 @@ public:
 	virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0();
 	virtual T GetCell(int x, int z);                             // +0x1C
 };
-class cISC4DemandMaps_004CF2B0
+class cISC4GrowthDeveloper_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
 	virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0();
 	virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0();
-	virtual cISC4SimMap_004CF2B0<int16_t> *GetDemandMap_004CF2B0();                   // +0x34
+	virtual cISC4SimMap_004CF2B0<int16_t> *GetDesirabilityMap_004CF2B0();                   // +0x34
 	virtual cISC4SimMap_004CF2B0<uint16_t> *GetCapacityMap_004CF2B0();                // +0x38
 	virtual void vfn_0x3c_004CF2B0();
-	virtual cISC4SimMap_004CF2B0<uint16_t> *GetMaximumCapacityMap_004CF2B0();         // +0x40
+	virtual cISC4SimMap_004CF2B0<uint16_t> *GetMaxCapacityMap_004CF2B0();         // +0x40
 };
-class cISC4DemandSimulator_004CF2B0                                       // 0xB43D68
+class cISC4BuildingDevelopmentSimulator_004CF2B0                                       // 0xB43D68
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
@@ -560,9 +560,9 @@ public:
 	virtual void vfn_0x50_004CF2B0(); virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0(); virtual void vfn_0x60_004CF2B0();
 	virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0();
 	virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0();
-	virtual cISC4DemandMaps_004CF2B0 *GetDemand_004CF2B0(int purpose);             // +0x80
+	virtual cISC4GrowthDeveloper_004CF2B0 *GetDeveloper_004CF2B0(int purpose);             // +0x80
 };
-extern cISC4DemandSimulator_004CF2B0 *gDemandSimulator_004CF2B0;
+extern cISC4BuildingDevelopmentSimulator_004CF2B0 *gDemandSimulator_004CF2B0;
 #pragma code_seg()
 
 class cISCFloatGrid_004CF2B0
@@ -581,28 +581,28 @@ class cISC4RegionalCity_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0(); virtual void vfn_0x38_004CF2B0(); virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0(); virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0(); virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0(); virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0(); virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0();
-	virtual void GetName_004CF2B0(cRZString &name);   // +0x84
+	virtual void GetCityName(cRZString &name);   // +0x84
 };
-class cISC4NeighborManager_004CF2B0
+class cISC4NeighborsSimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0();
-	virtual cIGZUnknown *GetConnection_004CF2B0(int networkType, int x, int z);   // +0x2c
-	virtual cISC4RegionalCity_004CF2B0 *GetNeighborCity_004CF2B0(int x, int z);   // +0x30
+	virtual cIGZUnknown *FindConnection(int networkType, int x, int z);   // +0x2c
+	virtual cISC4RegionalCity_004CF2B0 *FindCityOnOtherSideOfConnection(int x, int z);   // +0x30
 };
-class cISC4CityInfo_004CF2B0
+class cIGZDate_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0(); virtual void vfn_0x38_004CF2B0(); virtual void vfn_0x3c_004CF2B0(); virtual void vfn_0x40_004CF2B0(); virtual void vfn_0x44_004CF2B0(); virtual void vfn_0x48_004CF2B0(); virtual void vfn_0x4c_004CF2B0(); virtual void vfn_0x50_004CF2B0(); virtual void vfn_0x54_004CF2B0(); virtual void vfn_0x58_004CF2B0(); virtual void vfn_0x5c_004CF2B0(); virtual void vfn_0x60_004CF2B0(); virtual void vfn_0x64_004CF2B0(); virtual void vfn_0x68_004CF2B0(); virtual void vfn_0x6c_004CF2B0(); virtual void vfn_0x70_004CF2B0(); virtual void vfn_0x74_004CF2B0(); virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0(); virtual void vfn_0x80_004CF2B0(); virtual void vfn_0x84_004CF2B0(); virtual void vfn_0x88_004CF2B0(); virtual void vfn_0x8c_004CF2B0(); virtual void vfn_0x90_004CF2B0(); virtual void vfn_0x94_004CF2B0(); virtual void vfn_0x98_004CF2B0(); virtual void vfn_0x9c_004CF2B0(); virtual void vfn_0xa0_004CF2B0();
-	virtual void GetCityName_004CF2B0(cRZString &name, int flag);   // +0xa4
+	virtual void DateString(cRZString &name, int flag);   // +0xa4
 };
-class cISC4App_004CF2B0
+class cISC4Simulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0();
-	virtual cISC4CityInfo_004CF2B0 *GetCityInfo_004CF2B0();   // +0x1c
+	virtual cIGZDate_004CF2B0 *GetSimDate();   // +0x1c
 };
-class cISC4WaterSimulator_004CF2B0
+class cISC4PlumbingSimulator_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0();
@@ -634,16 +634,16 @@ class cRZOFStream_004CF2B0   // 0x18 bytes
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0(); virtual void vfn_0x18_004CF2B0(); virtual void vfn_0x1c_004CF2B0(); virtual void vfn_0x20_004CF2B0(); virtual void vfn_0x24_004CF2B0(); virtual void vfn_0x28_004CF2B0(); virtual void vfn_0x2c_004CF2B0(); virtual void vfn_0x30_004CF2B0(); virtual void vfn_0x34_004CF2B0();
-	virtual void Write(const char *text);   // +0x38
+	virtual void SetRZCharStr(const char *text);   // +0x38
 	cRZOFStream_004CF2B0(const char *path, bool binary, bool b, bool c, bool append);   // 0x0092CEF6
 	~cRZOFStream_004CF2B0();                                                        // 0x0092B9C3
 	void Close();                                                                    // 0x0092BCF7
 private:
 	char pad_0x04[0x14];   // TODO(layout): integrated in o1/cRZOFStream
 };
-extern cISC4App_004CF2B0 *gApp_004CF2B0;                               // 0x00B43D5C
-extern cISC4WaterSimulator_004CF2B0 *gWaterSimulator_004CF2B0;         // 0x00B43D94
-extern cISC4NeighborManager_004CF2B0 *gNeighborManager_004CF2B0;       // 0x00B43D8C
+extern cISC4Simulator_004CF2B0 *gSimulator_004CF2B0;                               // 0x00B43D5C
+extern cISC4PlumbingSimulator_004CF2B0 *gPlumbingSimulator_004CF2B0;         // 0x00B43D94
+extern cISC4NeighborsSimulator_004CF2B0 *gNeighborsSimulator_004CF2B0;       // 0x00B43D8C
 void WriteDesirabilityEquation_004CF2B0(int x, int z, int purpose);     // 0x004C9520
 void PrintDevelopmentAttempts_004CF2B0(cSC4DevelopmentAttemptLog_004CF2B0 *log);   // 0x004CE440
 bool IsCellOutsideCity_004CF2B0(int x, int z, int flag);                // 0x006CE7A0
@@ -661,19 +661,19 @@ void DebugPrintf_004CF2B0(const char *format, ...)
 	FormatText_004CF2B0(text, 0x1ff, format, arguments);
 	text[0x1ff] = 0;
 	if (gDebugStream_004CF2B0)
-		gDebugStream_004CF2B0->Write(text);
+		gDebugStream_004CF2B0->SetRZCharStr(text);
 }
 #pragma code_seg(".text$004C6A60")
 // Writes the name of the neighbor city at the other end of a network connection.
 static __declspec(noinline) void PrintNeighborConnection_004CF2B0(int networkType, int x, int z)
 {
-	cISC4NeighborManager_004CF2B0 *neighborManager = gNeighborManager_004CF2B0;
-	if (IsCellOutsideCity_004CF2B0(x, z, 0) && neighborManager->GetConnection_004CF2B0(networkType, x, z))
+	cISC4NeighborsSimulator_004CF2B0 *neighborManager = gNeighborsSimulator_004CF2B0;
+	if (IsCellOutsideCity_004CF2B0(x, z, 0) && neighborManager->FindConnection(networkType, x, z))
 	{
 		cRZString cityName("SimNation");
-		cISC4RegionalCity_004CF2B0 *city = neighborManager->GetNeighborCity_004CF2B0(x, z);
+		cISC4RegionalCity_004CF2B0 *city = neighborManager->FindCityOnOtherSideOfConnection(x, z);
 		if (city)
-			city->GetName_004CF2B0(cityName);
+			city->GetCityName(cityName);
 		DebugPrintf_004CF2B0("-> %s ", cityName.c_str());
 	}
 }
@@ -687,7 +687,7 @@ void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 	if (lot)
 	{
 		std::map<uint32_t, float> shares;
-		lot->GetPopulationShares(shares);
+		lot->GetOccupancyByType(shares);
 		for (std::map<uint32_t, float>::iterator it = shares.begin(); it != shares.end(); ++it)
 		{
 			uint32_t purpose = it->first;
@@ -709,7 +709,7 @@ void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 			case 0x4400: name = "Ih"; break;
 			}
 			cISC4Developer_004CF2B0 *developer = gDeveloperManager_004CF2B0->GetDeveloper(purpose);
-			int capacity = lot->GetCapacity(developer->GetGroup(), 0);
+			int capacity = lot->GetAvailableCapacity(developer->GetGroup(), 0);
 			int population = developer->GetPopulationMap()->GetCell(x, z);
 			float occupancy = capacity > 0 ? population * 0.01f : 0.0f;
 			if (occupancy < 0.0f)
@@ -733,11 +733,11 @@ void DumpCellInfo_004CF2B0(int x, int z)
 	cRZOFStream_004CF2B0 stream("Query.txt", true, false, false, false);
 	gDebugStream_004CF2B0 = &stream;
 	cPosition_004CF2B0 position;
-	DAT_00b43cec_004CF2B0->CellToPosition_004CF2B0(x, z, position.x, position.z);
+	DAT_00b43cec_004CF2B0->CellCenterToPosition(x, z, position.x, position.z);
 	cSC4TractDeveloper_004CF2B0 *tractDeveloper = gDeveloperManager_004CF2B0->GetTractDeveloper_004CF2B0();
 
 	cRZString cityName;
-	gApp_004CF2B0->GetCityInfo_004CF2B0()->GetCityName_004CF2B0(cityName, 0);
+	gSimulator_004CF2B0->GetSimDate()->DateString(cityName, 0);
 	DebugPrintf_004CF2B0("\n");
 	DebugPrintf_004CF2B0("|-----------------------------------------------------------\n");
 	DebugPrintf_004CF2B0("| Query info for cell (%d, %d) on %s\n", x, z, cityName.c_str());
@@ -748,11 +748,11 @@ void DumpCellInfo_004CF2B0(int x, int z)
 	if (lot)
 	{
 		int lotX, lotZ;
-		lot->GetLocation_004CF2B0(lotX, lotZ);
+		lot->GetLocation(lotX, lotZ);
 		uint8_t width, depth;
 		lot->GetSize(width, depth);
 		cSC4CellRect_004CF2B0 bounds;
-		lot->GetBoundingRect_004CF2B0(bounds);
+		lot->GetBoundingRect(bounds);
 		lotBounds = bounds;
 
 		cRZString stateName;
@@ -769,7 +769,7 @@ void DumpCellInfo_004CF2B0(int x, int z)
 		}
 		if (state == 3 || state == 4)
 		{
-			switch (lot->GetCondition_004CF2B0())
+			switch (lot->GetCondition())
 			{
 			case 0: stateName += " new"; break;
 			case 1: stateName += " unpowered"; break;
@@ -791,11 +791,11 @@ void DumpCellInfo_004CF2B0(int x, int z)
 		}
 
 		cRZString configurationName("none");
-		cISC4LotConfiguration_004CF2B0 *configuration = lot->GetLotConfiguration_004CF2B0();
+		cISC4LotConfiguration_004CF2B0 *configuration = lot->GetLotConfiguration();
 		if (configuration)
 		{
 			cRZString name;
-			configuration->GetName_004CF2B0(name);
+			configuration->GetName(name);
 			configurationName.Sprintf("%s_%08x", name.c_str(), configuration->GetID());
 		}
 		DebugPrintf_004CF2B0("| Lot: (%d, %d) %dx%d, %s-facing, state: %s, configuration: %s\n", lotX, lotZ, width, depth, facing.c_str(), stateName.c_str(), configurationName.c_str());
@@ -803,14 +803,14 @@ void DumpCellInfo_004CF2B0(int x, int z)
 		if (state == 4)
 		{
 			cRZString wealth("unknown");
-			switch (lot->GetFormerWealth_004CF2B0())
+			switch (lot->GetOccupantWealth())
 			{
 			case 1: wealth = "low"; break;
 			case 2: wealth = "medium"; break;
 			case 3: wealth = "high"; break;
 			}
 			cRZString reason("unknown cause");
-			switch (lot->GetVacateReason_004CF2B0())
+			switch (lot->GetVacateReason())
 			{
 			case 1: reason = "low desirability"; break;
 			case 2: reason = "lack of power"; break;
@@ -853,17 +853,17 @@ void DumpCellInfo_004CF2B0(int x, int z)
 		}
 
 		cISC4TrafficSimulator_004CF2B0 *traffic = DAT_00b43da8_004CF2B0;
-		int lotID = lot->GetID();
-		int travelJobs1 = traffic->GetJobs_004CF2B0(lotID, 0);
-		int travelJobs2 = traffic->GetJobs_004CF2B0(lotID, 1);
-		int travelJobs3 = traffic->GetJobs_004CF2B0(lotID, 2);
+		cISCPropertyHolder_004CF2B0 *lotProperties = lot->AsPropertyHolder();
+		int travelJobs1 = traffic->GetMaxTripCapacity(lotProperties, 0);
+		int travelJobs2 = traffic->GetMaxTripCapacity(lotProperties, 1);
+		int travelJobs3 = traffic->GetMaxTripCapacity(lotProperties, 2);
 		float jobs[4];
 		lot->GetJobs(jobs);
-		cISC4Lot_004CF2B0 *workplace = lot->GetWorkplaceLot_004CF2B0();
+		cISC4Lot_004CF2B0 *workplace = lot->GetTravelDesignate();
 		if (workplace)
 		{
 			int workplaceX, workplaceZ;
-			workplace->GetLocation_004CF2B0(workplaceX, workplaceZ);
+			workplace->GetLocation(workplaceX, workplaceZ);
 			DebugPrintf_004CF2B0("| Jobs $%.1f $$%.1f $$$%.1f -> (%d, %d)\n", jobs[1], jobs[2], jobs[3], workplaceX, workplaceZ);
 		}
 		else
@@ -907,7 +907,7 @@ void DumpCellInfo_004CF2B0(int x, int z)
 	}
 	DAT_00b43d0c_004CF2B0->ReleaseOccupants_004CF2B0(buildings);
 
-	int zone = DAT_00b43d14_004CF2B0->GetZone_004CF2B0(x, z);
+	int zone = DAT_00b43d14_004CF2B0->GetZoneType(x, z);
 	cRZString zoneName("Unknown");
 	switch (zone)
 	{
@@ -929,12 +929,12 @@ void DumpCellInfo_004CF2B0(int x, int z)
 	case 15: zoneName = "Plopped Bldg"; break;
 	}
 	DebugPrintf_004CF2B0("| Zoned: %s\n", zoneName.c_str());
-	DebugPrintf_004CF2B0("| Altitude: %.1f\n", gTerrain_004CF2B0->GetAltitude_004CF2B0(position.x, position.z));
+	DebugPrintf_004CF2B0("| Altitude: %.1f\n", gTerrain_004CF2B0->GetAltitude(position.x, position.z));
 
 	cISC4LandValueSimulator_004CF2B0 *landValue = gLandValueSimulator_004CF2B0;
-	int mapValue = landValue->GetLandValueMap_004CF2B0()->GetCell(x, z);
-	int cellValue = landValue->GetIntrinsicValue_004CF2B0(x, z);
-	int wealth = landValue->GetWealth_004CF2B0(x, z);
+	int mapValue = landValue->GetIntrinsicLandValueMap()->GetCell(x, z);
+	int cellValue = landValue->GetLandValue(x, z);
+	int wealth = landValue->GetLandValueType(x, z);
 	cRZString wealthName;
 	switch (wealth)
 	{
@@ -943,14 +943,14 @@ void DumpCellInfo_004CF2B0(int x, int z)
 	case 3: wealthName = "High"; break;
 	}
 	DebugPrintf_004CF2B0("| Land value, intrinsic: %d, total: %d (%s)\n", mapValue, cellValue, wealthName.c_str());
-	DebugPrintf_004CF2B0("| Slope: %.1f\n", lot ? lot->GetSlope() : landValue->GetSlopeMap_004CF2B0()->GetCell(x, z));
-	DebugPrintf_004CF2B0("| Powered: %s\n", gPowerSimulator_004CF2B0->IsPowered_004CF2B0(x, z) ? "yes" : "no");
-	DebugPrintf_004CF2B0("| Watered: %s\n", gWaterSimulator_004CF2B0->IsWatered_004CF2B0(x, z) ? "yes" : "no");
+	DebugPrintf_004CF2B0("| Slope: %.1f\n", lot ? lot->GetSlope() : landValue->GetSlopeMap()->GetCell(x, z));
+	DebugPrintf_004CF2B0("| Powered: %s\n", gPowerSimulator_004CF2B0->GetSupplyValue(x, z) ? "yes" : "no");
+	DebugPrintf_004CF2B0("| Watered: %s\n", gPlumbingSimulator_004CF2B0->IsWatered_004CF2B0(x, z) ? "yes" : "no");
 	if (zone == 14)
 	{
 		uint32_t used = 0;
 		uint32_t total = 0;
-		gLandfillSimulator_004CF2B0->GetCapacity(used, total);
+		gLandfillDeveloper_004CF2B0->GetCapacity(used, total);
 		DebugPrintf_004CF2B0("| Landfill use: %d / %d = %.0f%%\n", used, total, (float)used / (float)total);
 	}
 
@@ -1001,16 +1001,16 @@ void DumpCellInfo_004CF2B0(int x, int z)
 	DAT_00b43d0c_004CF2B0->ReleaseOccupants_004CF2B0(networks);
 
 	cISC4TrafficSimulator_004CF2B0 *traffic = DAT_00b43da8_004CF2B0;
-	cISCCongestionMap_004CF2B0 *congestionMap = traffic->GetCongestionMap_004CF2B0();
-	cISCGrid_004CF2B0 *volumeMap = traffic->GetCongestionVolumeMap_004CF2B0();
+	cISCCongestionMap_004CF2B0 *congestionMap = traffic->GetCongestionMap();
+	cISCGrid_004CF2B0 *volumeMap = traffic->GetCommercialTrafficMap();
 	DebugPrintf_004CF2B0("| Traffic Volume: %d   Traffic Congestion: %d\n", volumeMap->GetCell(x, z), congestionMap->GetCell(x, z));
 	for (int travelType = 0; travelType <= 9; ++travelType)
 	{
-		const cTrafficVolume_004CF2B0 *volume = traffic->GetVolume_004CF2B0(x, z, travelType, 0);
+		const cTrafficVolume_004CF2B0 *volume = traffic->GetTrafficEdgeDensity(x, z, travelType, 0);
 		DebugPrintf_004CF2B0("| Edge Density Matrix for travel type %d (total = %d):\n", travelType, volume->count);
 		if (volume->count > 0.0f)
 		{
-			const cTrafficVolume_004CF2B0 *reverse = traffic->GetVolume_004CF2B0(x, z, travelType, 1);
+			const cTrafficVolume_004CF2B0 *reverse = traffic->GetTrafficEdgeDensity(x, z, travelType, 1);
 			for (int side = 0; side < 4; ++side)
 				DebugPrintf_004CF2B0("| %3d %3d %3d %3d     %3d %3d %3d %3d\n", volume->density[side][0], volume->density[side][1], volume->density[side][2], volume->density[side][3], reverse->density[side][0], reverse->density[side][1], reverse->density[side][2], reverse->density[side][3]);
 		}

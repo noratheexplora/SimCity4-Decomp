@@ -89,6 +89,7 @@ template <class T, class U> inline bool operator!=(const OccupantListAlloc<T> &,
 
 class cISCPropertyHolder;
 
+class cISC4LineItem;
 class cISC4DepartmentBudget
 {
 public:
@@ -97,9 +98,10 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
+	virtual cISC4LineItem *GetLineItem(uint32_t type);   // +0x50
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60();
-	virtual void SetExpense(cISCPropertyHolder *holder, __int64 cost, uint32_t purpose);   // +0x64
+	virtual void SetLocalFullFunding(cISCPropertyHolder *holder, __int64 cost, uint32_t purpose);   // +0x64
 };
 class cISC4LineItem
 {
@@ -141,19 +143,20 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual cISC4LineItem *GetLineItem(uint32_t type);   // +0x50
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual cISC4DepartmentBudget *GetDepartment(uint32_t department);   // +0x70
+	virtual cISC4DepartmentBudget *GetDepartmentBudget(uint32_t department);   // +0x70
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
-	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
+	virtual void vfn_0x84(); virtual void vfn_0x88();
+	virtual __int64 GetFunding(cISC4DepartmentBudget *department);   // +0x8C
+	virtual void vfn_0x90();
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0();
 	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0();
 	virtual void vfn_0xC4(); virtual void vfn_0xC8();
-	virtual bool GetItem(cISCPropertyHolder *holder, uint32_t purpose, cBudgetItem *item);   // +0xCC
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *holder, uint32_t purpose, cBudgetItem *item);   // +0xCC
 	virtual void vfn_0xD0();
-	virtual void SetItem(cISCPropertyHolder *holder, int line, __int64 cost);   // +0xD4
+	virtual void ChangeBudgetItemCost(cISCPropertyHolder *holder, int line, __int64 cost);   // +0xD4
 };
 extern cISC4BudgetSimulator *gBudgetSimulator;  // 0xB43D64
 
@@ -190,72 +193,65 @@ public:
 	virtual void vfn_0x1C();
 	virtual void GetPosition(cVector3 *position);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void SetPowered(int powered);   // +0x30
+	virtual void SetRemovalFlags(int powered);   // +0x30
 };
-class cISC4BuildingOccupant
+class cISC4NeighborConnection
 {
 public:
 	virtual void vfn_0x00();
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void GetCell(int *x, int *z);   // +0x18
+	virtual void GetConnectionCell(int *x, int *z);   // +0x18
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C();
-	virtual void SetPowered(int powered);   // +0x30
-	virtual void vfn_0x34();
-	virtual void SetHasPower(bool hasPower);   // +0x38
+	virtual void SetVisitedThisCycle(int visited);   // +0x30
+	virtual bool GetIsActive();   // +0x34
+	virtual void SetIsActive(bool active);   // +0x38
 };
-class cISC4PowerConsumer
+class cISC4RegionalCity;
+class cISC4NeighborDeal
 {
 public:
 	virtual void vfn_0x00();
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int GetType();   // +0x1C
+	virtual cISC4RegionalCity *GetCityOnOtherSideOfConnection();   // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual int GetCapacity();   // +0x28
+	virtual int GetAmount();   // +0x28
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C();
-	virtual int GetAmount();   // +0x50
-	virtual void SetAmount(int amount);   // +0x54
+	virtual int GetAmountUsed();   // +0x50
+	virtual void SetAmountUsed(int amount);   // +0x54
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
-	virtual void SetFlag(uint32_t flag, bool on);   // +0x94
+	virtual void SetFlags(uint32_t flag, bool on);   // +0x94
 };
 // the constructor calls at 0x00421A90 push no allocator argument, so the list type has its own default constructor
-class ConsumerList : public std::list<cRZAutoRefCount<cISC4PowerConsumer>, PowerListAlloc<cRZAutoRefCount<cISC4PowerConsumer> > > {};
-typedef std::list<cRZAutoRefCount<cISC4BuildingOccupant>, OccupantListAlloc<cRZAutoRefCount<cISC4BuildingOccupant> > > BuildingList;
+class DealList : public std::list<cRZAutoRefCount<cISC4NeighborDeal>, PowerListAlloc<cRZAutoRefCount<cISC4NeighborDeal> > > {};
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, OccupantListAlloc<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList;
 
-class cISC4Lot
+class cISC4NeighborsSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30();
-	virtual bool IsPowered();   // +0x34
-};
-class cISC4OccupantManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30();
-	virtual cISC4Lot *GetLot(cISC4BuildingOccupant *building);   // +0x34
+	virtual cISC4NeighborConnection *FindConnectionOnOtherSide(cISC4NeighborConnection *connection);   // +0x34
 	virtual void vfn_0x38();
-	virtual cISC4BuildingOccupant *GetNext(int kind, int type);   // +0x3C
+	virtual cISC4NeighborConnection *FindUnvisitedConnection(int type, cISC4RegionalCity *city);   // +0x3C
 	virtual void vfn_0x40();
-	virtual void GetBuildings(int kind, BuildingList *buildings);   // +0x44
+	virtual void GetConnectionsOfType(int type, ConnectionList *connections);   // +0x44
 	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void GetConsumers(uint32_t type, ConsumerList *consumers);   // +0x78
+	virtual void FindDeals(uint32_t type, DealList *deals);   // +0x78
+	virtual void MarkDealsDirty();   // +0x7C
 };
 class cISC4City
 {
@@ -284,47 +280,20 @@ public:
 	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C();
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C();
 	virtual void vfn_0x170();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 extern cISC4City *gCity;  // 0xB43CEC
-class cISC4Simulator
+class cISC4HistoryWarehouse
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual __int64 GetPowerExpenses(cISC4BudgetSimulator *budget);   // +0x8C
+	virtual void RecordHistoryData(uint32_t id, int value);   // +0x30
 };
-class cISC4HistoryRecorder
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void SetValue(uint32_t id, int value);   // +0x30
-};
-extern cISC4HistoryRecorder *gHistoryRecorder;  // 0xB43DC0
-class cISC4View
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void Refresh();   // +0x7C
-};
-extern cISC4View *gView;  // 0xB43D8C
+extern cISC4HistoryWarehouse *gHistoryWarehouse;  // 0xB43DC0
+extern cISC4NeighborsSimulator *gNeighborsSimulator;  // 0xB43D8C
 
 class cGZMessage
 {
@@ -345,7 +314,7 @@ class cIGZMessageServer2
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void MessageSend(cGZMessage *message, int flags);   // +0x10
+	virtual void MessagePost(cGZMessage *message, int flags);   // +0x10
 };
 extern cIGZMessageServer2 *gMessageServer;  // 0xB43CCC
 
@@ -362,7 +331,7 @@ class cISC4PowerSimulator
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10();
-	virtual void GetCellForPosition(float x, float z, int &cellX, int &cellZ);   // +0x14
+	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44();
@@ -371,7 +340,7 @@ public:
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
-	virtual bool HasPower(int x, int z);   // +0x94
+	virtual bool IsPowered(int x, int z);   // +0x94
 };
 
 class cSC4PowerSimulator : public cISC4PowerSimulator
@@ -383,17 +352,17 @@ private:
 	void ResetWireBits(const cCellRect *rect);                          // 0x006EB020
 	void UpdateRect(cCellRect *rect, cISC4Occupant *occupant);      // 0x006ED6E0
 	void UpdatePowerGrid(int x, int z);                                 // 0x006EE110
-	void GetConnectionCell(cISC4BuildingOccupant *building, int *x, int *z);  // 0x006EB280
+	void GetConnectionCell(cISC4NeighborConnection *connection, int *x, int *z);  // 0x006EB280
 	void UpdatePoweredLots();                                           // 0x006EBD00
 	void AgePowerPlant(cISC4Occupant *plant);                      // 0x006EC8F0
 
 	char pad_0x04[0x10];
 	bool mbInitialized;                      // +0x14
 	cISC4City *mCity;                        // +0x18
-	cISC4Simulator *mSimulator;              // +0x1C
-	cISC4BudgetSimulator *mBudget;           // +0x20
+	cISC4BudgetSimulator *mBudgetSimulator;  // +0x1C
+	cISC4DepartmentBudget *mPowerBudget;     // +0x20
 	char pad_0x24[0xc];
-	cISC4OccupantManager *mOccupantManager;  // +0x30
+	cISC4NeighborsSimulator *mNeighborsSimulator;  // +0x30
 	char pad_0x34[4];
 	int mPeriod;                             // +0x38
 	int field_0x3C, field_0x40, field_0x44, field_0x48, field_0x4C;
@@ -428,7 +397,7 @@ private:
 #pragma code_seg(".text$006EE960")
 void cSC4PowerSimulator::DoIdle(uint32_t)
 {
-	cISC4HistoryRecorder *history = gHistoryRecorder;
+	cISC4HistoryWarehouse *history = gHistoryWarehouse;
 	if (!mbInitialized)
 		return;
 	if (mbRectChanged)
@@ -437,7 +406,7 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 		UpdateRect(&mChangedRect, 0);
 		mbRectChanged = false;
 	}
-	ConsumerList::iterator it;   // one iterator for the consumer loops of all states: they share a stack slot
+	DealList::iterator it;   // one iterator for the deal loops of all states: they share a stack slot
 	switch (mState)
 	{
 	case kStateIdle:
@@ -458,18 +427,18 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 			mHistory[mPeriod][i] = 0;
 		}
 		{
-			ConsumerList consumers;
-			mOccupantManager->GetConsumers(0x4773ffe0, &consumers);
-			for (it = consumers.begin(); it != consumers.end(); ++it)
-				(*it)->SetAmount(0);
-			ConsumerList importers;
-			mOccupantManager->GetConsumers(0x4773ffe1, &importers);
-			for (it = importers.begin(); it != importers.end(); ++it)
-				(*it)->SetAmount(0);
-			BuildingList buildings;
-			mOccupantManager->GetBuildings(4, &buildings);
-			for (BuildingList::iterator it = buildings.begin(); it != buildings.end(); ++it)
-				(*it)->SetPowered(0);
+			DealList deals;
+			mNeighborsSimulator->FindDeals(0x4773ffe0, &deals);
+			for (it = deals.begin(); it != deals.end(); ++it)
+				(*it)->SetAmountUsed(0);
+			DealList importDeals;
+			mNeighborsSimulator->FindDeals(0x4773ffe1, &importDeals);
+			for (it = importDeals.begin(); it != importDeals.end(); ++it)
+				(*it)->SetAmountUsed(0);
+			ConnectionList connections;
+			mNeighborsSimulator->GetConnectionsOfType(4, &connections);
+			for (ConnectionList::iterator it = connections.begin(); it != connections.end(); ++it)
+				(*it)->SetVisitedThisCycle(0);
 		}
 		field_0x3C = 0;
 		field_0x40 = 0;
@@ -480,7 +449,7 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 		mAvailable = 0;
 		for (std::list<cPowerPlantEntry>::iterator it = mPlants.begin(); it != mPlants.end(); ++it)
 			(*it).first = 0;
-		ClearCellBits(mPoweredCells, mCity->GetCellCountX());
+		ClearCellBits(mPoweredCells, mCity->CellCountX());
 		field_0x2D9 = false;
 		mState = kStatePlants;
 		break;
@@ -501,7 +470,7 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 				cVector3 position;
 				(*it).second->GetPosition(&position);
 				int cellX, cellZ;
-				GetCellForPosition(position.x, position.z, cellX, cellZ);
+				PositionToCell(position.x, position.z, cellX, cellZ);
 				UpdatePowerGrid(cellX, cellZ);
 			}
 			cost = 0;
@@ -522,19 +491,19 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 				cost = (__int64)(curve.GetOutputValue(funding) * cost);
 				cISC4BudgetSimulator *budget = gBudgetSimulator;
 				cBudgetItem item;
-				if (budget->GetItem(holder, 0xca58e540, &item) && cost != item.cost)
+				if (budget->GetBudgetItemForPurpose(holder, 0xca58e540, &item) && cost != item.cost)
 				{
-					cISC4DepartmentBudget *department = budget->GetDepartment(item.department);
+					cISC4DepartmentBudget *department = budget->GetDepartmentBudget(item.department);
 					if (department)
 					{
-						department->SetExpense(holder, cost, 0xca58e540);
-						budget->SetItem(holder, item.line, cost);
+						department->SetLocalFullFunding(holder, cost, 0xca58e540);
+						budget->ChangeBudgetItemCost(holder, item.line, cost);
 					}
 				}
 			}
 			totalCost += plantCost;
 		}
-		mBudget->GetLineItem(1)->SetFullExpenses(totalCost);
+		mPowerBudget->GetLineItem(1)->SetFullExpenses(totalCost);
 		if (mbPlantsChanged)
 		{
 			field_0x308 = 0;
@@ -551,27 +520,27 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 	case kStateConsumers:
 	{
 		{
-			ConsumerList consumers;
-			consumers.clear();
-			mOccupantManager->GetConsumers(0x4773ffe0, &consumers);
-			for (it = consumers.begin(); it != consumers.end(); ++it)
+			DealList deals;
+			deals.clear();
+			mNeighborsSimulator->FindDeals(0x4773ffe0, &deals);
+			for (it = deals.begin(); it != deals.end(); ++it)
 			{
-				cISC4PowerConsumer *consumer = *it;
-				int type = consumer->GetType();
-				if (consumer->GetAmount() < consumer->GetCapacity())
+				cISC4NeighborDeal *deal = *it;
+				cISC4RegionalCity *city = deal->GetCityOnOtherSideOfConnection();
+				if (deal->GetAmountUsed() < deal->GetAmount())
 				{
-					cISC4BuildingOccupant *building = mOccupantManager->GetNext(4, type);
-					while (building)
+					cISC4NeighborConnection *connection = mNeighborsSimulator->FindUnvisitedConnection(4, city);
+					while (connection)
 					{
-						building->SetPowered(1);
-						cISC4Lot *lot = mOccupantManager->GetLot(building);
-						if (lot && lot->IsPowered())
+						connection->SetVisitedThisCycle(1);
+						cISC4NeighborConnection *otherSide = mNeighborsSimulator->FindConnectionOnOtherSide(connection);
+						if (otherSide && otherSide->GetIsActive())
 						{
 							int x, z;
-							GetConnectionCell(building, &x, &z);
+							GetConnectionCell(connection, &x, &z);
 							UpdatePowerGrid(x, z);
 						}
-						building = mOccupantManager->GetNext(4, type);
+						connection = mNeighborsSimulator->FindUnvisitedConnection(4, city);
 					}
 				}
 			}
@@ -586,7 +555,7 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 			cGZMessage *message = new cGZMessage;
 			message->AddRef();
 			message->SetType(0x6a07c2ee);
-			server->MessageSend(message, 0);
+			server->MessagePost(message, 0);
 			message->Release();
 		}
 		mState = kStateRecord;
@@ -600,39 +569,39 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 		mLast_0x44 = field_0x44;
 		mLast_0x48 = field_0x48;
 		mLast_0x4C = field_0x4C;
-		history->SetValue(0xaa11f7ce, field_0x3C);
-		history->SetValue(0x0ab2f224, field_0x44);
-		history->SetValue(0x4ab2f236, field_0x48);
-		history->SetValue(0xaa11f7d2, (int)((field_0x40 - field_0x48) * mConsumptionScale));
-		history->SetValue(0xaa11f7d5, (int)(field_0x4C * mConsumptionScale));
-		history->SetValue(0xaa11f7d8, field_0x3C - field_0x40);
+		history->RecordHistoryData(0xaa11f7ce, field_0x3C);
+		history->RecordHistoryData(0x0ab2f224, field_0x44);
+		history->RecordHistoryData(0x4ab2f236, field_0x48);
+		history->RecordHistoryData(0xaa11f7d2, (int)((field_0x40 - field_0x48) * mConsumptionScale));
+		history->RecordHistoryData(0xaa11f7d5, (int)(field_0x4C * mConsumptionScale));
+		history->RecordHistoryData(0xaa11f7d8, field_0x3C - field_0x40);
 		{
-			ConsumerList importers;
-			mOccupantManager->GetConsumers(0x4773ffe1, &importers);
-			for (it = importers.begin(); it != importers.end(); ++it)
+			DealList importDeals;
+			mNeighborsSimulator->FindDeals(0x4773ffe1, &importDeals);
+			for (it = importDeals.begin(); it != importDeals.end(); ++it)
 			{
-				cISC4PowerConsumer *importer = *it;
-				if (importer->GetAmount() < importer->GetCapacity())
-					importer->SetFlag(0x20, true);
+				cISC4NeighborDeal *importDeal = *it;
+				if (importDeal->GetAmountUsed() < importDeal->GetAmount())
+					importDeal->SetFlags(0x20, true);
 			}
 		}
-		gView->Refresh();
-		__int64 expenses = mSimulator->GetPowerExpenses(mBudget);
+		gNeighborsSimulator->MarkDealsDirty();
+		__int64 expenses = mBudgetSimulator->GetFunding(mPowerBudget);
 		if (field_0x40 > 0)
-			history->SetValue(0xaa11f7dc, (int)(expenses / field_0x40));
+			history->RecordHistoryData(0xaa11f7dc, (int)(expenses / field_0x40));
 		if (mCapacity > 0)
-			history->SetValue(0xaa11fb59, (int)((1.0 - (float)mUsed / mCapacity) * 100.0));
+			history->RecordHistoryData(0xaa11fb59, (int)((1.0 - (float)mUsed / mCapacity) * 100.0));
 		else
-			history->SetValue(0xaa11fb59, 0);
-		history->SetValue(0xaa120d5e, mHistory[mPeriod][1]);
-		history->SetValue(0xaa120d61, mHistory[mPeriod][2]);
-		history->SetValue(0xaa120d63, mHistory[mPeriod][3]);
-		history->SetValue(0xaa120d65, mHistory[mPeriod][4]);
-		history->SetValue(0xaa120d66, mHistory[mPeriod][5]);
-		history->SetValue(0xaa120d68, mHistory[mPeriod][6]);
-		history->SetValue(0xaa120d6a, mHistory[mPeriod][7]);
-		history->SetValue(0xaa120d6b, mHistory[mPeriod][8]);
-		history->SetValue(0xaa120d6d, mHistory[mPeriod][9]);
+			history->RecordHistoryData(0xaa11fb59, 0);
+		history->RecordHistoryData(0xaa120d5e, mHistory[mPeriod][1]);
+		history->RecordHistoryData(0xaa120d61, mHistory[mPeriod][2]);
+		history->RecordHistoryData(0xaa120d63, mHistory[mPeriod][3]);
+		history->RecordHistoryData(0xaa120d65, mHistory[mPeriod][4]);
+		history->RecordHistoryData(0xaa120d66, mHistory[mPeriod][5]);
+		history->RecordHistoryData(0xaa120d68, mHistory[mPeriod][6]);
+		history->RecordHistoryData(0xaa120d6a, mHistory[mPeriod][7]);
+		history->RecordHistoryData(0xaa120d6b, mHistory[mPeriod][8]);
+		history->RecordHistoryData(0xaa120d6d, mHistory[mPeriod][9]);
 		for (int i = 0; i < kFields; ++i)
 			mTotals[i] += mHistory[mPeriod][i];
 		if (field_0x3C <= field_0x40)
@@ -643,17 +612,17 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 		if (mAvailable < 0)
 			mAvailable = 0;
 		{
-			BuildingList buildings;
-			mOccupantManager->GetBuildings(4, &buildings);
-			for (BuildingList::iterator it = buildings.begin(); it != buildings.end(); ++it)
+			ConnectionList connections;
+			mNeighborsSimulator->GetConnectionsOfType(4, &connections);
+			for (ConnectionList::iterator it = connections.begin(); it != connections.end(); ++it)
 			{
 				int x, z;
-				cISC4BuildingOccupant *building = *it;
-				if (building)
+				cISC4NeighborConnection *connection = *it;
+				if (connection)
 				{
-					int maxX = gCity->GetCellCountX() - 1;
-					int maxZ = gCity->GetCellCountZ() - 1;
-					building->GetCell(&x, &z);
+					int maxX = gCity->CellCountX() - 1;
+					int maxZ = gCity->CellCountZ() - 1;
+					connection->GetConnectionCell(&x, &z);
 					if (x < 0)
 						x = 0;
 					if (z < 0)
@@ -663,7 +632,7 @@ void cSC4PowerSimulator::DoIdle(uint32_t)
 					if (z > maxZ)
 						z = maxZ;
 				}
-				(*it)->SetHasPower(HasPower(x, z));
+				(*it)->SetIsActive(IsPowered(x, z));
 			}
 		}
 		mState = kStateIdle;

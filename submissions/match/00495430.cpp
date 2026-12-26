@@ -138,7 +138,7 @@ public:
 	virtual int GetProperty(uint32_t id) = 0;
 };
 
-class cISC43DModelGroup
+class cISC43DPlaceableObject
 {
 public:
 	virtual void vfn_0x00() = 0;
@@ -153,10 +153,10 @@ public:
 	virtual void vfn_0x24() = 0;
 	virtual void vfn_0x28() = 0;
 	virtual void vfn_0x2c() = 0;
-	virtual uint32_t GetZoomMask() = 0;
-	virtual void SetZoomMask(uint32_t mask) = 0;
-	virtual uint32_t GetRotationMask() = 0;
-	virtual void SetRotationMask(uint32_t mask) = 0;
+	virtual uint32_t GetZoomLevelsCreatedFor() = 0;
+	virtual void SetZoomLevelsCreatedFor(uint32_t mask) = 0;
+	virtual uint32_t GetRotationsCreatedFor() = 0;
+	virtual void SetRotationsCreatedFor(uint32_t mask) = 0;
 };
 
 class cISC4Occupant
@@ -181,7 +181,7 @@ public:
 	virtual void vfn_0x40() = 0;
 	virtual void vfn_0x44() = 0;
 	virtual void vfn_0x48() = 0;
-	virtual cISC43DModelGroup *GetModelGroup() = 0;
+	virtual cISC43DPlaceableObject *GetPlaceableObject() = 0;
 };
 
 typedef std::vector<uint32_t> ResourceKey;
@@ -212,11 +212,11 @@ void cSC4ModelMaker::UpdateResourcesForOccupant(cISC4Occupant *occupant, int zoo
 	uint32_t rotationMask = 1 << rotation;
 	uint32_t groupZooms = 0;
 	uint32_t groupRotations = 0;
-	cRZAutoRefCount<cISC43DModelGroup> group(occupant->GetModelGroup());
+	cRZAutoRefCount<cISC43DPlaceableObject> group(occupant->GetPlaceableObject());
 	if (group)
 	{
-		groupZooms = group->GetZoomMask();
-		groupRotations = group->GetRotationMask();
+		groupZooms = group->GetZoomLevelsCreatedFor();
+		groupRotations = group->GetRotationsCreatedFor();
 		if ((groupZooms & zoomMask) && (rotationMask & groupRotations))
 			return;
 	}
@@ -264,8 +264,8 @@ void cSC4ModelMaker::UpdateResourcesForOccupant(cISC4Occupant *occupant, int zoo
 			transform.SetRotation(0.0f, -viewAngle, 0.0f);
 			model->SetTransform(&transform);
 		}
-		group->SetZoomMask(zoomMask);
-		group->SetRotationMask(rotationMask);
+		group->SetZoomLevelsCreatedFor(zoomMask);
+		group->SetRotationsCreatedFor(rotationMask);
 		return;
 	}
 }

@@ -3,7 +3,7 @@
 // and its rectangle and hand them to the scroll bar if there is one (an empty rectangle = the whole image).
 #include "models/GZWinCore.h"
 
-// (only the slots below are known)
+// (the class tables call the image a cIGZBuffer; that name is taken by GZWinCore.h, without slot 12)
 class cIGZScrollImage : public cIGZUnknown
 {
 public:
@@ -33,8 +33,8 @@ struct cScrollImageRect : public cRZRect
 class cGZWinGrid : public cGZWin
 {
 public:
-	virtual bool SetScrollBarImageVertical(cIGZScrollImage *image, const cRZRect &rect);
-	virtual bool SetScrollBarImageHorizontal(cIGZScrollImage *image, const cRZRect &rect);
+	virtual bool SetScrollBarImageVertical(cIGZScrollImage *image, const cRZRect &rect);     // TODO(layout): slot 136 of the interface
+	virtual bool SetScrollBarImageHorizontal(cIGZScrollImage *image, const cRZRect &rect);   // TODO(layout): slot 137 of the interface
 
 private:
 	char pad_0xd8[0x26c - 0xd8];

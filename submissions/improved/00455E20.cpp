@@ -217,10 +217,10 @@ class cSC4DBSegment
 public:
 	cSC4DBSegment();   // 0x005D3740
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cIGZPersistDBSegment *AsPersistDBSegment();   // +0x0C
+	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual bool Commit();                                // +0x28
+	virtual bool SaveClassObjects();                                // +0x28
 private:
 	char pad_0x004[0x1DC - 4];
 };
@@ -275,13 +275,13 @@ class cISC4City : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual cIGZString *GetCityName();                       // +0x14
+	virtual cIGZString *GetCitySerialNumber();                       // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void GetCitySaveFilePath(cRZString &path);         // +0x28
 	virtual void SetCitySaveFilePath(const cRZString &path);   // +0x2C
-	virtual void GetCityDirectory(cRZString &directory);       // +0x30
+	virtual void GetCityName(cRZString &directory);       // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void SetModified(bool modified);                   // +0x3C
+	virtual void SetCityNameChanged(bool modified);                   // +0x3C
 };
 class cISC4RegionalCity : public cIGZUnknown
 {
@@ -293,10 +293,10 @@ public:
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool GetSaveFilePath(cRZString &path);   // +0x7C
+	virtual bool GetCitySaveFilePath(cRZString &path);   // +0x7C
 };
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cListAllocator<cRZAutoRefCount<cISC4RegionalCity> > > RegionalCityList;
-class cISC4Region : public cIGZUnknown
+class cISC4NeighborsSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
@@ -304,9 +304,9 @@ public:
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C();
-	virtual void GetCities(RegionalCityList &cities, bool option);   // +0x50
+	virtual void GetAdjacentCities(RegionalCityList &cities, bool option);   // +0x50
 };
-extern cISC4Region *gRegion;   // 0x00B43D8C
+extern cISC4NeighborsSimulator *gNeighborsSimulator;   // 0x00B43D8C
 
 void SC4CreateCitySavePath(const cRZString &directory, cIGZString *cityName, cRZString &path);   // 0x005DC790
 void SC4SaveFileVersion(cIGZPersistDBSegment *segment);                                          // 0x005DBFA0
@@ -351,8 +351,8 @@ bool cSC4App::SaveCity(const cRZString &path, bool fastSave)
 		cRZString directory;
 		cRZString backupPath;
 		cRZString tempPath;
-		mpCity->GetCityDirectory(directory);
-		SC4CreateCitySavePath(directory, mpCity->GetCityName(), savePath);
+		mpCity->GetCityName(directory);
+		SC4CreateCitySavePath(directory, mpCity->GetCitySerialNumber(), savePath);
 		bool pathChanged = savePath != path;
 		mpCity->GetCitySaveFilePath(previousPath);
 		mpCity->SetCitySaveFilePath(savePath);
@@ -364,7 +364,7 @@ bool cSC4App::SaveCity(const cRZString &path, bool fastSave)
 			cRZString *saveName = new cRZString(savePath);
 			saveName->AddRef();
 			cSC4DBSegment *segmentFile = new cSC4DBSegment;
-			cIGZPersistDBSegment *segment = segmentFile->AsPersistDBSegment();
+			cIGZPersistDBSegment *segment = segmentFile->AsIGZPersistDBSegment();
 			segment->AddRef();
 			if (segment->Init())
 			{
@@ -424,7 +424,7 @@ bool cSC4App::SaveCity(const cRZString &path, bool fastSave)
 						}
 					}
 					if (saved)
-						saved = segmentFile->Commit();
+						saved = segmentFile->SaveClassObjects();
 					segment->Close();
 				}
 				segment->Shutdown();
@@ -437,7 +437,7 @@ bool cSC4App::SaveCity(const cRZString &path, bool fastSave)
 		CloseCitySegment();
 		if (saved)
 		{
-			mpCity->SetModified(false);
+			mpCity->SetCityNameChanged(false);
 			if (cRZFile::FileExists(savePath))
 			{
 				backupPath = savePath;
@@ -478,12 +478,12 @@ bool cSC4App::SaveCity(const cRZString &path, bool fastSave)
 	if (saved)
 	{
 		RegionalCityList cities;
-		gRegion->GetCities(cities, true);
+		gNeighborsSimulator->GetAdjacentCities(cities, true);
 		for (RegionalCityList::iterator it = cities.begin(); it != cities.end(); ++it)
 		{
 			cISC4RegionalCity *city = *it;
 			cRZString cityPath;
-			city->GetSaveFilePath(cityPath);
+			city->GetCitySaveFilePath(cityPath);
 			if (!cityPath.empty())
 				SC4UpdateRegionalCityFile(cityPath, city);
 		}

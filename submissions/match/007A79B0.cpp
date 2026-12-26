@@ -164,7 +164,7 @@ public:
 	virtual void vfn_0x1c();
 	virtual bool GetPosition(cS3DVector3 *position);   // 0x20
 };
-class cISC4VehicleControl : public cIGZUnknown
+class cISC4CitySituationManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -173,7 +173,7 @@ public:
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual cIDrivenVehicle *GetDrivenVehicle();   // 0x24
+	virtual cIDrivenVehicle *GetCurrentTarget();   // 0x24
 };
 class cISC4City : public cIGZUnknown
 {
@@ -224,7 +224,7 @@ public:
 	virtual void vfn_0xb8();
 	virtual void vfn_0xbc();
 	virtual void vfn_0xc0();
-	virtual cISC4VehicleControl *GetVehicleControl();   // 0xc4
+	virtual cISC4CitySituationManager *GetCitySituationManager();   // 0xc4
 	virtual void vfn_0xc8();
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
@@ -267,7 +267,7 @@ public:
 	virtual float SizeX();   // 0x164
 	virtual float SizeZ();   // 0x168
 };
-extern cISC43DRender *gRenderer;    // 0x00B43DD0
+extern cISC43DRender *g3DRender;    // 0x00B43DD0
 extern cIGZWin *gView3DWin;         // 0x00B43DC8
 extern cISC4City *gCity;            // 0x00B43CEC
 
@@ -452,7 +452,7 @@ bool cSC4WinMiniMap::GZPaint()
 		mCanvas->Unlock();
 	}
 
-	cISC43DRender *renderer = gRenderer;
+	cISC43DRender *renderer = g3DRender;
 	uint32_t rotation = renderer->GetCameraControl()->GetRotation();
 	if (mFlags & 4)
 	{
@@ -513,7 +513,7 @@ bool cSC4WinMiniMap::GZPaint()
 	if (mFlags & 0x10)
 	{
 		cISC4City *city = gCity;
-		cIDrivenVehicle *vehicle = city->GetVehicleControl()->GetDrivenVehicle();
+		cIDrivenVehicle *vehicle = city->GetCitySituationManager()->GetCurrentTarget();
 		if (vehicle)
 		{
 			cS3DVector3 position;

@@ -155,10 +155,10 @@ class cIGZCommandParameterSet_0045C1A0
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual cIGZVariant_0045C1A0 *GetParameter(int index);        // +0x14
-	virtual cIGZVariant_0045C1A0 *FindParameter(int index);       // +0x18
+	virtual cIGZVariant_0045C1A0 *GetParameter_2(int index);       // +0x18
 	virtual void SetParameter(int index, const cRZVariant_0045C1A0 &value);   // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void SetResult(int result);                           // +0x28
+	virtual void SetStatusParameterValue(int result);                           // +0x28
 };
 class cIGZMessage2_0045C1A0
 {
@@ -250,14 +250,14 @@ bool cSC4City_0045C1A0::DoMessage(cIGZMessage2_0045C1A0 *message)
 	}
 	case 0xabb5eaeb:
 	{
-		cIGZVariant_0045C1A0 *parameter = input->FindParameter(0);
+		cIGZVariant_0045C1A0 *parameter = input->GetParameter_2(0);
 		bool established = true;
 		if (parameter && !parameter->GetValBool())
 			established = false;
 		if (established)
 			SetEstablished(true);
 		else
-			output->SetResult(2);
+			output->SetStatusParameterValue(2);
 		break;
 	}
 	case 0xcbac4b3f:

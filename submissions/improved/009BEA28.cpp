@@ -28,7 +28,7 @@ struct cTEColor
 // the text edit interface at 0xD8
 struct cIGZWinTextEdit : public FillTo<cIGZUnknown, 62>
 {
-	virtual uint32_t GetLineLength(uint32_t line) = 0;   // 0xFC
+	virtual uint32_t GetCharacterCountOfLine(uint32_t line) = 0;   // 0xFC
 };
 
 struct cIGZTextFont : public FillTo<cIGZUnknown, 47>
@@ -101,7 +101,7 @@ void cGZWinTextEdit::MeasureLine(uint32_t line, uint32_t scrollX, uint32_t *star
 	uint32_t step = 0;
 	uint32_t width = 0;
 	uint32_t previousWidth = 0;
-	uint32_t length = GetLineLength(line);
+	uint32_t length = GetCharacterCountOfLine(line);
 	uint32_t first = lines[line];
 	const char *lineText = text.c_str() + first;
 	if (scrollX > 0)
@@ -201,7 +201,7 @@ bool cGZWinTextEdit::GZPaint()
 				uint32_t len;
 				if (!scrollH && (editFlags & 2) && !(editFlags & 0x200))
 				{
-					len = GetLineLength(line);
+					len = GetCharacterCountOfLine(line);
 					lineStart = lineOffset;
 					lineEnd = lineOffset + len;
 				}

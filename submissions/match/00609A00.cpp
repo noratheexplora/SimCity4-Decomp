@@ -58,14 +58,14 @@ template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const L
 void *AllocObject(uint32_t size);   // 0x5E55E0
 void FreeObject(void *p);           // 0x5E5620
 struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release(); };
-struct cISC4Occupant : cIGZUnknown
+struct cISC4NetworkOccupant : cIGZUnknown
 {
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual bool HasNetworkFlag(uint32_t flag);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118();
-	virtual void GetCell(int *x, int *z);         // +0x11c
+	virtual void GetComplexPieceOrigin(int *x, int *z);         // +0x11c
 };
-typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
+typedef std::list<cISC4NetworkOccupant *, ListAlloc<cISC4NetworkOccupant *> > OccupantList;
 struct cISC4OccupantFilter : cIGZUnknown { };
 struct cSC4NetworkORFilter : cISC4OccupantFilter { char pad_0x04[0xc]; cSC4NetworkORFilter(int networks); void *operator new(size_t n) { return AllocObject(n); } void operator delete(void *p) { FreeObject(p); } };   // 0x61F530
 struct cISC4OccupantManager
@@ -73,12 +73,12 @@ struct cISC4OccupantManager
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual bool GetOccupantAt(void **out, int x, int z, cISC4OccupantFilter *filter);   // +0x80
 };
-struct cISC4LotManager
+struct cISTETerrain
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual bool IsCellOccupied(int x, int z);    // +0x88
+	virtual bool CellHasWater(int x, int z);    // +0x88
 };
-extern cISC4LotManager *gLotManager;              // 0xB43CF4
+extern cISTETerrain *gTerrain;              // 0xB43CF4
 extern cISC4OccupantManager *gOccupantManager;    // 0xB43D0C
 extern const uint32_t kNetworkBits[13];           // 0xAA74F8
 extern const uint8_t kRotationMasks[];            // 0xAA752C
@@ -89,7 +89,7 @@ struct sNetworkCell
 {
 	char pad_0x00[8];
 	uint32_t networks;           // +0x08
-	cRZAutoRefCount<cISC4Occupant> occupant;   // +0x0c
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // +0x0c
 	char pad_0x10[8];
 	uint32_t edges[14];          // +0x18, indexed by network type
 	uint8_t crossings;           // +0x50
@@ -143,7 +143,7 @@ struct cDemolitionRegion
 	char pad_0x00[0x10];
 	cCellGrid cells;   // +0x10
 };
-bool ComputeDemolition(std::vector<sCell> &cells, cDemolitionRegion **region, tDemolishResult *result, std::set<cRZAutoRefCount<cISC4Occupant> > &blockers, int networkType);   // 0x61F7C0
+bool ComputeDemolition(std::vector<sCell> &cells, cDemolitionRegion **region, tDemolishResult *result, std::set<cRZAutoRefCount<cISC4NetworkOccupant> > &blockers, int networkType);   // 0x61F7C0
 
 struct cIntRule
 {
@@ -163,7 +163,7 @@ struct cIntRule
 int cIntRule::Test(int x, int z, cSC4NetworkTool *tool)
 {
 	uint8_t rotationMask = kRotationMasks[rotation];
-	cISC4LotManager *lotManager = gLotManager;
+	cISTETerrain *terrain = gTerrain;
 	for (std::vector<sRulePlacement>::iterator placement = placements.begin(), lastPlacement = placements.end(); placement != lastPlacement; ++placement)
 	{
 		const sRulePiece &piece = pieces.find(placement->pieceKey)->second;
@@ -184,7 +184,7 @@ int cIntRule::Test(int x, int z, cSC4NetworkTool *tool)
 				if (hasOccupant)
 				{
 					int occupantX, occupantZ;
-					cell->occupant->GetCell(&occupantX, &occupantZ);
+					cell->occupant->GetComplexPieceOrigin(&occupantX, &occupantZ);
 					if (occupantX != anchor.x + x || occupantZ != anchor.z + z)
 						return 1;
 				}
@@ -229,9 +229,9 @@ int cIntRule::Test(int x, int z, cSC4NetworkTool *tool)
 	{
 		int cellX = newCell->x + x;
 		int cellZ = newCell->z + z;
-		if (lotManager->IsCellOccupied(cellX, cellZ))
+		if (terrain->CellHasWater(cellX, cellZ))
 			return 1;
-		cISC4Occupant *occupant = 0;
+		cISC4NetworkOccupant *occupant = 0;
 		if (occupantManager->GetOccupantAt((void **)&occupant, cellX, cellZ, filter))
 		{
 			occupant->Release();
@@ -241,7 +241,7 @@ int cIntRule::Test(int x, int z, cSC4NetworkTool *tool)
 	}
 	cDemolitionRegion *region = 0;
 	tDemolishResult result;
-	std::set<cRZAutoRefCount<cISC4Occupant> > blockers;
+	std::set<cRZAutoRefCount<cISC4NetworkOccupant> > blockers;
 	bool computed = ComputeDemolition(cells, &region, &result, blockers, tool->GetNetworkType());
 	delete region;
 	return computed ? 0 : 1;

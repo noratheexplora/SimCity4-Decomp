@@ -136,7 +136,7 @@ public:
 	virtual void vfn_0xbc();
 	virtual void vfn_0xc0();
 	virtual void vfn_0xc4();
-	virtual void GetSelectionRect(cGridRect *rect);   // +0xC8
+	virtual void GetCellUsedRange(cGridRect *rect);   // +0xC8
 
 	void SortColumn(int32_t column, int32_t ascending, bool allSelected, tCellCompare compare);
 	void UpdateRows(int32_t first, int32_t count, int32_t flag);   // 0x009ACC5A
@@ -158,7 +158,7 @@ void cGZWinGrid::SortColumn(int32_t column, int32_t ascending, bool allSelected,
 	cCellPosList newSelection;
 	cGridRect range;
 	cGridRect visible;
-	GetSelectionRect(&range);
+	GetCellUsedRange(&range);
 	if (!compare)
 		compare = DefaultCellCompare;
 
@@ -242,7 +242,7 @@ void cGZWinGrid::SortColumn(int32_t column, int32_t ascending, bool allSelected,
 		}
 	}
 	selection = newSelection;
-	GetSelectionRect(&visible);
+	GetCellUsedRange(&visible);
 	range.Intersect(&range, &visible);
 	UpdateRows(range.top, range.bottom - range.top + 1, -1);
 	dirty = true;

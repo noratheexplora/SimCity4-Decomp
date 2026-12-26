@@ -301,16 +301,16 @@ class cISC4VisualEffect : public cIGZUnknown
 {
 public:
 };
-class cISC4VisualEffectCreator
+class cISC4EffectsManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual bool CreateEffect(const char *name, void **effect);   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
 };
-extern cISC4VisualEffectCreator *DAT_00b43d1c;
+extern cISC4EffectsManager *DAT_00b43d1c;
 // The global is read before the arguments of each call are evaluated.
-inline cISC4VisualEffectCreator *GetEffectCreator() { return DAT_00b43d1c; }
+inline cISC4EffectsManager *GetEffectCreator() { return DAT_00b43d1c; }
 class cISC4Occupant : public cIGZUnknown
 {
 public:
@@ -431,12 +431,12 @@ bool cSC4Helicopter::Init()
 		PlaceBody(mBody, mPosition);
 		SetUp(mUp);
 		mSearchlight = CreateAttachedEffect("fx_00_searchlight");
-		GetEffectCreator()->CreateEffect("copter_spotlight", mSpotlight.AsPPVoid());
+		GetEffectCreator()->CreateVisualEffect("copter_spotlight", mSpotlight.AsPPVoid());
 		mSearchlightDirection = cS3DVector3(0.0f, -1.0f, 1.0f);
 		mSearchlightDirection.Normalize();
 		mSpotlightTarget = mStartPosition;
-		GetEffectCreator()->CreateEffect("heli_closetoground", mGroundEffect.AsPPVoid());
-		GetEffectCreator()->CreateEffect("aircraftindicate", mIndicator.AsPPVoid());
+		GetEffectCreator()->CreateVisualEffect("heli_closetoground", mGroundEffect.AsPPVoid());
+		GetEffectCreator()->CreateVisualEffect("aircraftindicate", mIndicator.AsPPVoid());
 		if (mModels.size() != 0)
 		{
 			GetStillBlade()->SetParent(mModels[0]);

@@ -48,16 +48,16 @@ public:
 	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	virtual float GetRadius();                                                  // +0x44
 	V4 V4 V4
-	virtual void SetFlag(int flag, bool on);                                    // +0x78
-	virtual bool HasFlag(int flag);
+	virtual void SetAutomataFlag(int flag, bool on);                                    // +0x78
+	virtual bool CheckAutomataFlag(int flag);
 	V16 V1
 	virtual void SetLeader(cSC4TrailerVehicle *leader);                         // +0xc4
 	V16 V16 V16 V16 V16 V1 V1
 	virtual void SetPath(cISC4Occupant *occupant, int pathId, void *path, bool);  // +0x210
 	V4 V1 V1 V1
-	virtual const cS3DVector3 &GetFrontPosition();                              // +0x230
+	virtual const cS3DVector3 &GetPathPos();                              // +0x230
 	V16 V16 V1
-	virtual cSC4AutomataManager *GetAutomataManager();                            // +0x2b8
+	virtual cSC4AutomataManager *GetTrafficAutomataManager();                            // +0x2b8
 	bool AddCarAtEnd();
 	char pad_0x004[0x84 - 4];
 	unsigned long automataFlags;
@@ -76,12 +76,12 @@ bool cSC4TrailerVehicle::AddCarAtEnd()
 	cSC4TrailerVehicle *car = 0;
 	cSC4TrailerVehicle *last = cars.empty() ? this : cars.back();
 	float radius = last->GetRadius();
-	cS3DVector3 position = last->GetFrontPosition();
+	cS3DVector3 position = last->GetPathPos();
 	if (position.x < 0.0f || position.y < 0.0f || position.z < 0.0f)
 		return false;
 	if ((position - entryPosition).Length() >= radius + radius)
 	{
-		cSC4AutomataManager *manager = GetAutomataManager();
+		cSC4AutomataManager *manager = GetTrafficAutomataManager();
 		if (manager && !carTypes.empty())
 		{
 			unsigned long carType = carTypes[cars.size()];
@@ -89,7 +89,7 @@ bool cSC4TrailerVehicle::AddCarAtEnd()
 			if (created)
 			{
 				car = created;
-				car->SetFlag(2, false);
+				car->SetAutomataFlag(2, false);
 				car->SetLeader(last);
 				cS3DVector3 direction;
 				last->GetOrientation(direction);

@@ -18,7 +18,7 @@ struct cCellPosition { int x, y, z; };
 
 struct cISC4TrafficAutomaton {
     V1 V1 virtual unsigned long Release();
-    V64 V64 V4 V4 V4 V1 V1 virtual bool SetRoute(cRoute *route, int, int);      // +0x244
+    V64 V64 V4 V4 V4 V1 V1 virtual bool SetRouteInfo(cRoute *route, int, int);      // +0x244
 };
 struct cISC4Automaton {
     virtual bool QueryInterface(unsigned long iid, void **out);
@@ -27,7 +27,7 @@ struct cISC4Automaton {
     V1 V1 virtual cOccupant *AsOccupant();                                      // +0x14
     V4 V1 V1 V1 virtual void vfn_0x34(int);
     V4 V1 virtual void vfn_0x4c(int);
-    V4 V4 V1 V1 virtual void SetFlag(unsigned long flag, bool on);              // +0x78
+    V4 V4 V1 V1 virtual void SetAutomataFlag(unsigned long flag, bool on);              // +0x78
     virtual bool vfn_0x7c(int);
     V4 V4 virtual void vfn_0xa0(void *);
     V4 V4 V1 V1 virtual void vfn_0xcc(int, int, float, int, int, int, int);
@@ -178,15 +178,15 @@ int cSC4MySimDispatch::basicDispatch(cRoute *route, cISC4Automaton *candidate, b
             ok = createAutomaton(travelType, reinterpret_cast<cISC4Automaton **>(automaton.AsPPVoid()), &group, &modelType) != 0;
         if (automaton && ok)
         {
-            automaton->SetFlag(0x10000, true);
-            automaton->SetFlag(0x40, true);
-            automaton->SetFlag(0x200000, true);
-            automaton->SetFlag(0x1000000, true);
-            automaton->SetFlag(0x200, false);
-            automaton->SetFlag(0x2000, false);
-            automaton->SetFlag(0x100, flag);
-            automaton->SetFlag(0x40, !flag);
-            automaton->SetFlag(0x20, !flag);
+            automaton->SetAutomataFlag(0x10000, true);
+            automaton->SetAutomataFlag(0x40, true);
+            automaton->SetAutomataFlag(0x200000, true);
+            automaton->SetAutomataFlag(0x1000000, true);
+            automaton->SetAutomataFlag(0x200, false);
+            automaton->SetAutomataFlag(0x2000, false);
+            automaton->SetAutomataFlag(0x100, flag);
+            automaton->SetAutomataFlag(0x40, !flag);
+            automaton->SetAutomataFlag(0x20, !flag);
             automaton->vfn_0x100(0xff);
 
             cRZAutoRefCount<cISC4TrafficAutomaton> traffic;
@@ -202,7 +202,7 @@ int cSC4MySimDispatch::basicDispatch(cRoute *route, cISC4Automaton *candidate, b
                 }
                 else
                 {
-                    ok = traffic->SetRoute(route, 1, 0);
+                    ok = traffic->SetRouteInfo(route, 1, 0);
                     if (modelOffset >= 0)
                         automaton->vfn_0x4c(modelOffset);
                     automaton->vfn_0xcc(0, 0, -1.0f, 0, 0, 0, 0);

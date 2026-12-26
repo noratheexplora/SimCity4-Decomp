@@ -36,7 +36,7 @@ public:
 	virtual cIGZUnknown *GetIGZUnknown();   // 0x80
 };
 
-class cISC4AdviceMessage
+class cISC4Advice
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
@@ -45,9 +45,9 @@ public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual uint32_t GetSimID();   // 0x2c
+	virtual uint32_t GetAdvisorID();   // 0x2c
 };
-class cISC4Portrait
+class cISC4Advisor
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
@@ -62,7 +62,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual cISC4Portrait *GetPortrait();   // 0x0c
+	virtual cISC4Advisor *AsAdvisor();   // 0x0c
 };
 class cIMainWindowOwner
 {
@@ -98,8 +98,8 @@ public:
 	void FUN_0076F7C0();
 	void SetCurrentSim(int index, bool a, bool b);        // 0x00771940
 	void SetMySimMainWindow();                            // 0x007719F0
-	void FUN_0076EFB0(cISC4AdviceMessage *message);       // appends the message to the list
-	void FUN_0076EF40(cISC4AdviceMessage *message);
+	void FUN_0076EFB0(cISC4Advice *message);       // appends the message to the list
+	void FUN_0076EF40(cISC4Advice *message);
 	void updateBodyTextCtrl();                            // 0x00770740
 
 	char pad_0x08[0x10 - 0x08];
@@ -132,13 +132,13 @@ bool cSC4MySimWinProc::DoMessage(cIGZMessage2 *message)
 		break;
 	case 0x8a09fa64:
 		{
-			cRZAutoRefCount<cISC4AdviceMessage> advice;
+			cRZAutoRefCount<cISC4Advice> advice;
 			static_cast<cIGZMessage2Standard *>(message)->GetIGZUnknown()->QueryInterface(0x8a09f5f5, advice.AsPPVoid());
 			if (advice)
 			{
 				if (sims[currentSim])
 				{
-					if (advice->GetSimID() == sims[currentSim]->GetPortrait()->GetID())
+					if (advice->GetAdvisorID() == sims[currentSim]->AsAdvisor()->GetID())
 						FUN_0076EFB0(advice);
 				}
 			}
@@ -150,15 +150,15 @@ bool cSC4MySimWinProc::DoMessage(cIGZMessage2 *message)
 			cISC4MySim *sim = sims[currentSim];
 			if (!sim)
 				break;
-			if (sim->GetPortrait())
+			if (sim->AsAdvisor())
 			{
-				cRZAutoRefCount<cISC4AdviceMessage> advice;
+				cRZAutoRefCount<cISC4Advice> advice;
 				static_cast<cIGZMessage2Standard *>(message)->GetIGZUnknown()->QueryInterface(0x8a09f5f5, advice.AsPPVoid());
 				if (advice)
 				{
 					if (sims[currentSim])
 					{
-						if (advice->GetSimID() == sims[currentSim]->GetPortrait()->GetID())
+						if (advice->GetAdvisorID() == sims[currentSim]->AsAdvisor()->GetID())
 							FUN_0076EF40(advice);
 					}
 				}

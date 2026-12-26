@@ -79,7 +79,7 @@ public:
 	virtual void vfn_0x108();
 	virtual void vfn_0x10c();
 	virtual void vfn_0x110();
-	virtual void AddRenderCallback(void (*callback)(), int priority);   // 0x114
+	virtual void RegisterShutdownCallbackFunction(void (*callback)(), int priority);   // 0x114
 };
 class cIGZMessageServer
 {
@@ -91,7 +91,7 @@ public:
 	virtual void vfn_0x10();
 	virtual void AddNotification(void *target, uint32_t messageID);   // 0x14
 };
-class cISTEAltitudeMap
+class cISTETerrain
 {
 public:
 	virtual void vfn_0x00();
@@ -111,7 +111,7 @@ public:
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual void GetCellCornerHeights(int cellX, int cellZ, float *heights);   // 0x44
+	virtual void GetCellCornerAltitudes(int cellX, int cellZ, float *heights);   // 0x44
 };
 class cISC4City
 {
@@ -200,19 +200,19 @@ public:
 	virtual void vfn_0x144();
 	virtual void vfn_0x148();
 	virtual void vfn_0x14c();
-	virtual cISTEAltitudeMap *GetAltitudeMap();   // 0x150
+	virtual cISTETerrain *GetTerrain();   // 0x150
 	virtual void vfn_0x154();
 	virtual void vfn_0x158();
 	virtual void vfn_0x15c();
 	virtual void vfn_0x160();
 	virtual void vfn_0x164();
 	virtual void vfn_0x168();
-	virtual float GetCellWidth();   // 0x16c
-	virtual float GetCellDepth();   // 0x170
+	virtual float CellWidthX();   // 0x16c
+	virtual float CellWidthZ();   // 0x170
 	virtual void vfn_0x174();
 	virtual void vfn_0x178();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // 0x17c
-	virtual void CellToPosition(int cellX, int cellZ, float *x, float *z);   // 0x180
+	virtual void CellCornerToPosition(int cellX, int cellZ, float *x, float *z);   // 0x180
 };
 class cISC4NetworkTool
 {
@@ -220,11 +220,11 @@ public:
 	virtual void vfn_0x00();
 	virtual uint32_t AddRef();   // 0x04
 	virtual uint32_t Release();   // 0x08
-	virtual void Begin();   // 0x0c
-	virtual void End();   // 0x10
+	virtual void Init();   // 0x0c
+	virtual void Shutdown();   // 0x10
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual void AddConnection(int fromX, int fromZ, int toX, int toZ, int startEdge, int endEdge, int count, int limit);   // 0x1c
+	virtual void PlaceNetworkOccupants(int fromX, int fromZ, int toX, int toZ, int startEdge, int endEdge, int count, int limit);   // 0x1c
 };
 class cSC4NetworkToolManager
 {
@@ -356,7 +356,7 @@ bool cSC4UndergroundConnectionOccupant::Initialize(int newPieceID, int newRotati
 		gConnectionDrawContext = gDrawContext;
 		if (gDrawContext)
 			gDrawContext->AddRef();
-		gApp->AddRenderCallback(DrawConnections, 0);
+		gApp->RegisterShutdownCallbackFunction(DrawConnections, 0);
 	}
 	if (IsInitialized())
 		return true;
@@ -380,11 +380,11 @@ bool cSC4UndergroundConnectionOccupant::Initialize(int newPieceID, int newRotati
 	city->PositionToCell(position.x, position.z, &cellX, &cellZ);
 	connectionY = position.y - kConnectionDepth;
 	surfaceY = position.y;
-	city->GetAltitudeMap()->GetCellCornerHeights(cellX, cellZ, cornerHeights);
+	city->GetTerrain()->GetCellCornerAltitudes(cellX, cellZ, cornerHeights);
 	float x, z;
-	city->CellToPosition(cellX, cellZ, &x, &z);
-	int width = (int)city->GetCellWidth();
-	int depth = (int)city->GetCellDepth();
+	city->CellCornerToPosition(cellX, cellZ, &x, &z);
+	int width = (int)city->CellWidthX();
+	int depth = (int)city->CellWidthZ();
 	quad[0].x = x;
 	quad[0].y = cornerHeights[0] - kConnectionDepth;
 	quad[0].z = z;
@@ -443,9 +443,9 @@ bool cSC4UndergroundConnectionOccupant::Initialize(int newPieceID, int newRotati
 				cSC4NetworkToolManager *tools = GetNetworkToolManager();
 				cISC4NetworkTool *tool = tools->GetTool(GetToolType(), 0);
 				tool->AddRef();
-				tool->Begin();
-				tool->AddConnection(cellX, cellZ, cellX + offsets[i].x, cellZ + offsetZ, 0, 0, 1, -1);
-				tool->End();
+				tool->Init();
+				tool->PlaceNetworkOccupants(cellX, cellZ, cellX + offsets[i].x, cellZ + offsetZ, 0, 0, 1, -1);
+				tool->Shutdown();
 				tool->Release();
 			}
 		}

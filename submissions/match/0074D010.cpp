@@ -34,16 +34,16 @@ public:
 	SLOTS4(slot0) virtual void vfn_0x10();
 	virtual void GetPosition(int32_t *x, int32_t *z);             // +0x14
 	virtual void vfn_0x18();
-	virtual void GetSize(int32_t *x, int32_t *z);                 // +0x1C
+	virtual void GetCitySize(int32_t *x, int32_t *z);                 // +0x1C
 };
-class cISC4RegionApp
+class cISC4App
 {
 public:
 	SLOTS16(slotA) SLOTS16(slotB) virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual cISC4RegionalCityMap *GetRegion();                    // +0x8C
 	virtual cISC4RegionalCity *GetRegionalCity();                 // +0x90
 };
-extern cISC4RegionApp *DAT_00b43c94;
+extern cISC4App *DAT_00b43c94;
 
 void GetCityVertexRect(cISC4RegionalCity *city, SC4Rect<int32_t> *vertices);   // 0x007420F0
 
@@ -87,7 +87,7 @@ void cSTETerrain::GetNeighborEdgeHeights(tVertexHeights &heights, bool useDefaul
 	GetCityVertexRect(city, &vertexRect);
 	int32_t cityX, cityZ, sizeX, sizeZ;
 	city->GetPosition(&cityX, &cityZ);
-	city->GetSize(&sizeX, &sizeZ);
+	city->GetCitySize(&sizeX, &sizeZ);
 	float height = region->GetHeight();                           // own value on the x87 stack, dropped after the product
 	float defaultHeight = kDefaultHeightFactor_00B0D5E8 * height;
 	for (int32_t side = 0; side < 4; side++)

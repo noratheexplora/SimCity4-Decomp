@@ -98,12 +98,12 @@ struct Simulator {
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cIGZDate *GetSimDate();
 };
-struct App {
+struct cISC4Simulator {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void GetStartDate(cIGZDate &out);
 };
-extern App *DAT_00b43d5c;
+extern cISC4Simulator *DAT_00b43d5c;
 struct TextWin {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void SetText(const cIGZString &text);

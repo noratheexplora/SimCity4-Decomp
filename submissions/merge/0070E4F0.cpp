@@ -74,18 +74,18 @@ struct TOcc_00714E60 {
 };
 struct TLNode_00714E60 { TLNode_00714E60 *next, *prev; TOcc_00714E60 *obj; };
 struct TList_00714E60 { TLNode_00714E60 *h; void Clear(); };
-struct TCfg_00714E60 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+struct cISC4Demand_00714E60 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual float Get(); };
-struct TCfgMgr_00714E60 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual void s5(); virtual TCfg_00714E60 *Find(unsigned id, unsigned flags); };
-struct TOccMgr_00714E60 {
+struct cISC4DemandSimulator_00714E60 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+    virtual void s5(); virtual cISC4Demand_00714E60 *GetDemand(unsigned id, unsigned flags); };
+struct cISC4NeighborsSimulator_00714E60 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
-    virtual void GetOccupants(TList_00714E60 *l, int filter);
+    virtual void GetConnectedCities(TList_00714E60 *l, int filter);
 };
-extern TCfgMgr_00714E60 *g_B43D74_00714E60;
-extern TOccMgr_00714E60 *g_B43D8C_00714E60;
+extern cISC4DemandSimulator_00714E60 *g_B43D74_00714E60;
+extern cISC4NeighborsSimulator_00714E60 *g_B43D8C_00714E60;
 char __cdecl GetPropU32_00714E60(Holder_0070DE70 *h, unsigned id, int *out);
 struct TNode_00714E60 { int color; TNode_00714E60 *parent; TNode_00714E60 *left; TNode_00714E60 *right; unsigned short key; Holder_0070DE70 *val; };
 __forceinline void incp_00714E60(TNode_00714E60 *&p) {
@@ -163,14 +163,14 @@ void Traffic_00714E60::Run()
     head->next = head;
     head->prev = head;
     l.h = head;
-    TCfgMgr_00714E60 *cm = g_B43D74_00714E60;
+    cISC4DemandSimulator_00714E60 *cm = g_B43D74_00714E60;
     unsigned cap[3];
-    cap[0] = (int)cm->Find(0x2010, 0x10000)->Get();
-    cap[1] = (int)cm->Find(0x2020, 0x10000)->Get();
-    cap[2] = (int)cm->Find(0x2030, 0x10000)->Get();
+    cap[0] = (int)cm->GetDemand(0x2010, 0x10000)->Get();
+    cap[1] = (int)cm->GetDemand(0x2020, 0x10000)->Get();
+    cap[2] = (int)cm->GetDemand(0x2030, 0x10000)->Get();
     unsigned tot[3];
     tot[0] = 0; tot[1] = 0; tot[2] = 0;
-    g_B43D8C_00714E60->GetOccupants(&l, 0);
+    g_B43D8C_00714E60->GetConnectedCities(&l, 0);
     TLNode_00714E60 *end = l.h;
     TLNode_00714E60 *n;
     for (n = end->next; n != end; n = n->next) {

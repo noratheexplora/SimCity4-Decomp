@@ -104,7 +104,7 @@ public:
 private:
 	T *mPtr;
 };
-class cIGZAudioSystem
+class cIGZSndSys
 {
 public:
 	virtual void vfn_0x00();
@@ -118,7 +118,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void PlaySound(bool on, uint32_t id, int a, int b, int c);   // +0x2c
+	virtual void DoEvent(bool on, uint32_t id, int a, int b, int c);   // +0x2c
 };
 class cIGZFrameWork
 {
@@ -170,7 +170,7 @@ public:
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80();
-	virtual void SetItem(cISC4AdviceItem *item);   // +0x84
+	virtual void SetIGZUnknown(cISC4AdviceItem *item);   // +0x84
 	char pad_0x04[0x28];
 };
 class cIGZMessageServer2
@@ -179,8 +179,8 @@ public:
 	virtual void vfn_0x00();
 	virtual void vfn_0x04();
 	virtual void vfn_0x08();
-	virtual bool MessagePost(cRZMessage2Standard *message);   // +0x0c
-	virtual bool MessageSend(cRZMessage2Standard *message, int flags);   // +0x10
+	virtual bool MessageSend(cRZMessage2Standard *message);   // +0x0c
+	virtual bool MessagePost(cRZMessage2Standard *message, int flags);   // +0x10
 };
 extern cIGZMessageServer2 *DAT_00b43ccc;
 int __cdecl sscanf(const char *text, const char *format, ...);   // 0x009EF536
@@ -215,7 +215,7 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void SetDirty(bool dirty);   // +0x14
+	virtual void RebuildHTML(bool dirty);   // +0x14
 };
 class cSC4WinAdviceList : public cGZWinBase, public cISC4WinAdviceList
 {
@@ -230,12 +230,12 @@ bool cSC4WinAdviceList::DoMessage(cGZMessage *message)
 	if (message->type != 0xe4a85d91)   // a link was clicked
 		return cGZWinBase::DoMessage(message);
 	cRZString *link = message->link;
-	cRZAutoRefCount<cIGZAudioSystem> audio;
+	cRZAutoRefCount<cIGZSndSys> audio;
 	cIGZFrameWork *framework = RZGetFrameWork();
 	if (framework)
 		framework->GetSystemService(0x23cecba0, 0x106077d2, audio.AsPPVoid());
 	if (audio)
-		audio->PlaySound(true, 0x2a5c322b, 0, 0, 0);
+		audio->DoEvent(true, 0x2a5c322b, 0, 0, 0);
 	audio = 0;
 	if (link->BeginsWith("sc4://action/toggle?", 0x14))
 	{
@@ -251,10 +251,10 @@ bool cSC4WinAdviceList::DoMessage(cGZMessage *message)
 			update->SetType(0x426841a1);
 			update->SetData1(entry->item->GetType());
 			update->SetData2(entry->item->GetGroup());
-			DAT_00b43ccc->MessageSend(update, 0);
+			DAT_00b43ccc->MessagePost(update, 0);
 			update->Release();
 			entry->item->SetFlag(0x20, entry->expanded);
-			SetDirty(true);
+			RebuildHTML(true);
 		}
 		return false;
 	}
@@ -271,10 +271,10 @@ bool cSC4WinAdviceList::DoMessage(cGZMessage *message)
 			if (closed)
 				closed->AddRef();
 			closed->SetType(0xca09fa6c);
-			closed->SetItem(entry->item);
+			closed->SetIGZUnknown(entry->item);
 			closed->SetData1(0xca09fa6c);
-			DAT_00b43ccc->MessagePost(closed);
-			SetDirty(true);
+			DAT_00b43ccc->MessageSend(closed);
+			RebuildHTML(true);
 			closed->Release();
 		}
 		return false;

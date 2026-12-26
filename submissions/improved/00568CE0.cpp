@@ -19,27 +19,22 @@ struct cS3DVector3
 };
 extern const float g_b0a18c;   // 1.0f
 inline float cS3DVector3::Length() const { return (float)sqrt(z * z + y * y + x * x); }
-class cISC4Model
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void GetBoundingBox(cS3DVector3 *min, cS3DVector3 *max);   // +0x28
-};
-class cISC4BuildingOccupant
-{
-public:
-	virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
-	virtual cISC4Model *GetModel();        // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual int GetOrientation();          // +0x24
-};
 class cISC4Occupant
 {
 public:
 	virtual bool QueryInterface(unsigned iid, void **object);
 	virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
+	virtual void vfn_0x24();
+	virtual void GetBoundingBox(cS3DVector3 *min, cS3DVector3 *max);   // +0x28
+};
+class cISC4PropOccupant
+{
+public:
+	virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+	virtual cISC4Occupant *AsOccupant();        // +0x0c
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+	virtual int GetOrientation();          // +0x24
 };
 class cISC4WaterLevel
 {
@@ -60,12 +55,12 @@ bool __stdcall GetFrontPoint(cISC4Occupant *occupant, cS3DVector3 *position, cS3
 	occupant->GetPosition(position);
 	position->y = g_b43cf4->GetSeaLevel();
 	cS3DVector3 facings[4] = { cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f), cS3DVector3(0.0f, 0.0f, -1.0f), cS3DVector3(1.0f, 0.0f, 0.0f) };
-	cRZAutoRefCount<cISC4BuildingOccupant> building;
+	cRZAutoRefCount<cISC4PropOccupant> building;
 	if (occupant->QueryInterface(0xe9793a65, building.AsPPVoid()) && building)
 	{
 		int orientation = building->GetOrientation();
 		cS3DVector3 low, high;
-		building->GetModel()->GetBoundingBox(&low, &high);
+		building->AsOccupant()->GetBoundingBox(&low, &high);
 		cS3DVector3 facing = facings[orientation];
 		*direction = facing;
 		float width;

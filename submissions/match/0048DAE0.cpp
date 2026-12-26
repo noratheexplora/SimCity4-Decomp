@@ -64,7 +64,7 @@ struct tLoadTask
 };
 enum eLoadEvent { kLoadStart = 3 };
 
-class cIGZApp3D
+class cISC4VehicleManager
 {
 public:
 	VFN4(0x0) VFN4(0x1) VFN4(0x2)
@@ -78,16 +78,16 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetOption(int option);                    // +0x1c
 };
-class cISC4Renderer
+class cISC43DRender
 {
 public:
 	VFN4(0x0) VFN4(0x1)
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetViewSize(uint32_t &width, uint32_t &height);   // +0x2c
+	virtual void GetViewportSize(uint32_t &width, uint32_t &height);   // +0x2c
 };
-extern cIGZApp3D *DAT_00b43d44;
+extern cISC4VehicleManager *DAT_00b43d44;
 extern cISC4Preferences *DAT_00b43cc4;
-extern cISC4Renderer *DAT_00b43dd0;
+extern cISC43DRender *DAT_00b43dd0;
 extern void *DAT_00b43dd8;
 
 class cSC4ZoomRotationModelChangeOccupantFilter
@@ -142,7 +142,7 @@ void cSC4ModelBackgroundLoader::StartLoading(int newZoom, int newRotation, const
 	rotation = newRotation;
 	uint32_t width = 1024;
 	uint32_t height = 768;
-	DAT_00b43dd0->GetViewSize(width, height);
+	DAT_00b43dd0->GetViewportSize(width, height);
 	const float cellsPerPixel[5] = { 0.166015625f, 0.0888671875f, 0.044921875f, 0.01953125f, 0.009765625f };
 	cellsAcross = (int)((float)width * cellsPerPixel[newZoom]);
 	filter->SetZoomRotation(newZoom, newRotation);

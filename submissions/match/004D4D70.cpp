@@ -38,7 +38,7 @@ class cIGZWin : public cIGZUnknown
 {
 public:
 	V64 V2 V1
-	virtual void Refresh();                         // +0x118
+	virtual void HideWindow();                         // +0x118
 };
 class cQueryTip   // TODO(layout): slot names
 {
@@ -52,32 +52,32 @@ public:
 	V32 V4
 	virtual bool PickTerrain(int x, int y, cS3DVector3 *position, bool includeWater);   // +0x90
 	V4
-	virtual void HideToolTip(uint32_t id);          // +0xa4
+	virtual void ClearCursorText(uint32_t id);          // +0xa4
 };
 
 // The two kinds of occupant a click selects (interfaces 0xA9B40F05 and 0xE9793A65).
 class cISC4BuildingOccupant : public cIGZUnknown {};
 class cISC4PropOccupant : public cIGZUnknown {};
 
-class cISC4LotManager   // TODO(layout): names of the class and the slot
+class cISC4VehicleManager   // TODO(layout): names of the class and the slot
 {
 public:
 	V32 V2
-	virtual void SelectBuilding(cISC4BuildingOccupant *building);   // +0x88
+	virtual void SetCameraFollow(cISC4BuildingOccupant *building);   // +0x88
 };
-class cISC4PropManager   // TODO(layout): names of the class and the slot
+class cISC4TrafficNetwork   // TODO(layout): names of the class and the slot
 {
 public:
 	V32 V4 V1
-	virtual void SelectProp(cISC4PropOccupant *prop);               // +0x94
+	virtual void SwitchStoplightStates(cISC4PropOccupant *prop);               // +0x94
 };
 class cISC4City
 {
 public:
 	V32 V8
-	virtual cISC4PropManager *GetPropManager();     // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();     // +0xa0
 	V2
-	virtual cISC4LotManager *GetLotManager();       // +0xac
+	virtual cISC4VehicleManager *GetVehicleManager();       // +0xac
 	V32 V16 V2 V1
 	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
 };
@@ -219,7 +219,7 @@ public:
 	bool OnMouseDownL(int x, int y, uint32_t modifiers);
 
 	V16 V8 V4
-	virtual void EndInput(bool cancelled);          // +0x70, TODO(layout): name
+	virtual void PlayResultSound(bool cancelled);          // +0x70, TODO(layout): name
 	char pad_0x04[0x18];
 	cISC4View3DWin *view;                           // +0x1c
 	char pad_0x20[0x24];
@@ -237,8 +237,8 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 bool cSC4ViewInputControlQuery::OnMouseDownL(int x, int y, uint32_t modifiers)
 {
 	part.Hide();
-	view->HideToolTip(0x2a456cb1);
-	tip->GetWindow()->Refresh();
+	view->ClearCursorText(0x2a456cb1);
+	tip->GetWindow()->HideWindow();
 
 	cISC4BuildingOccupant *building = 0;
 	const uint32_t isLeft = modifiers & 1;
@@ -246,7 +246,7 @@ bool cSC4ViewInputControlQuery::OnMouseDownL(int x, int y, uint32_t modifiers)
 	{
 		if (PickBuilding(x, y, &building))
 		{
-			DAT_00b43cec->GetLotManager()->SelectBuilding(building);
+			DAT_00b43cec->GetVehicleManager()->SetCameraFollow(building);
 			building->Release();
 		}
 		else
@@ -271,7 +271,7 @@ bool cSC4ViewInputControlQuery::OnMouseDownL(int x, int y, uint32_t modifiers)
 	{
 		if (PickProp(x, y, &prop))
 		{
-			DAT_00b43cec->GetPropManager()->SelectProp(prop);
+			DAT_00b43cec->GetTrafficNetwork()->SwitchStoplightStates(prop);
 			prop->Release();
 		}
 	}
@@ -296,7 +296,7 @@ bool cSC4ViewInputControlQuery::OnMouseDownL(int x, int y, uint32_t modifiers)
 		selecting = false;
 		DescribeQuery(x, y, DAT_00b2185c, DAT_00b21870, DAT_00b21884, IsDebugQueryEnabled());
 	}
-	EndInput(false);
+	PlayResultSound(false);
 	return true;
 }
 #pragma code_seg()

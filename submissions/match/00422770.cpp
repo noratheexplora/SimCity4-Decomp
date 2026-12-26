@@ -384,11 +384,11 @@ struct sAdviceEntry
 	int32_t f4, f8, fc;
 };
 
-class cDateService : public cIGZUnknown
+class cISC4Simulator : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual class cICalendar *GetCalendar() = 0;         // +0x1C
+	virtual class cICalendar *GetSimDate() = 0;         // +0x1C
 };
 class cICalendar : public cIGZUnknown
 {
@@ -401,7 +401,7 @@ public:
 	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
 	virtual int32_t GetDay() = 0;                   // +0x68
 };
-extern cDateService *gDateService;   // 0x00B43D5C
+extern cISC4Simulator *gSimulator;   // 0x00B43D5C
 class cISC4AdviceSubjectX;
 class cAdvSysI : public cIGZUnknown
 {
@@ -548,7 +548,7 @@ public:
 	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0;
 	virtual float *GetFundingPercentage() = 0;          // +0x28
 };
-class cSvcB43D68 : public cIGZUnknown
+class cISC4BuildingDevelopmentSimulator : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
@@ -556,14 +556,14 @@ public:
 	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
 	virtual bool M14(void *x) = 0;   // +0x38
 };
-extern cSvcB43D68 *gSvcB43D68;   // 0x00B43D68
-class cISC4CivicSimI : public cIGZUnknown
+extern cISC4BuildingDevelopmentSimulator *gSvcB43D68;   // 0x00B43D68
+class cISC4CivicBuildingSimulator : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual const unsigned char *GetStatus(int guid) = 0;   // +0x18
+	virtual const unsigned char *GetConditionalBuildingStatus(int guid) = 0;   // +0x18
 };
-extern cISC4CivicSimI *gCivicSim;       // 0x00B43DB4
+extern cISC4CivicBuildingSimulator *gCivicBuildingSimulator;       // 0x00B43DB4
 // property-holder bool getter (0x005FD390)
 bool __cdecl GetPropBool(void *holder, uint32_t id, bool *out);
 // reference-counted pointer whose AsPPVoid is the shared out-of-line function at 0x004F20A0
@@ -588,7 +588,7 @@ public:
 	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
 	virtual uint32_t GetFlagsX() = 0;    // +0x38
 };
-class cISC4BudgetSimS : public cIGZUnknown
+class cISC4BudgetSimulator : public cIGZUnknown
 {
 public:
 	virtual void B03() = 0;
@@ -635,8 +635,8 @@ public:
 	virtual void B44() = 0;
 	virtual int64_t GetTotalMonthlyBondPayments() = 0;       // +0xB4
 };
-extern cISC4BudgetSimS *gBudgetSim;   // 0x00B43D64
-class cSvcB43D8C : public cIGZUnknown
+extern cISC4BudgetSimulator *gBudgetSim;   // 0x00B43D64
+class cISC4NeighborsSimulator : public cIGZUnknown
 {
 public:
 	virtual void N03() = 0;
@@ -668,10 +668,10 @@ public:
 	virtual void N29() = 0;
 	virtual void N30() = 0;
 	virtual void N31() = 0;
-	virtual int64_t GetNDIncome() = 0;    // +0x80
-	virtual int64_t GetNDExpense() = 0;   // +0x84
+	virtual int64_t GetTotalMonthlyNeighborDealIncome() = 0;    // +0x80
+	virtual int64_t GetTotalMonthlyNeighborDealExpense() = 0;   // +0x84
 };
-extern cSvcB43D8C *gSvcB43D8C;   // 0x00B43D8C
+extern cISC4NeighborsSimulator *gSvcB43D8C;   // 0x00B43D8C
 
 // raw red-black tree node/header (STLport _Rb_tree layout), for iteration the original inlined
 struct sRbNode
@@ -1080,12 +1080,12 @@ protected:
 	bool mC0;                                  // +0xC0
 };
 
-// event subject created by class 0x6A26D049; only the used slot
-class cISC4AdvisorEventSubject : public cIGZUnknown    // iid 0x6A26D050
+// created by class 0x6A26D049; only the used slot
+class cISC4AdviceSubject : public cIGZUnknown    // iid 0x6A26D050
 {
 public:
 	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
-	virtual void SetSubject(cIGZUnknown *subject) = 0;   // +0x1c
+	virtual void vfn_0x1c(cIGZUnknown *subject) = 0;   // +0x1c
 };
 
 #pragma code_seg(".text$00422770")
@@ -1130,9 +1130,9 @@ bool cSC4AdvisorUtility::DoMessage(cIGZMessage2 *message)
 		case 6: eventId = 0x4A383049; break;
 		default: return true;
 		}
-		cRZAutoRefCount<cISC4AdvisorEventSubject> subject;
+		cRZAutoRefCount<cISC4AdviceSubject> subject;
 		GZCOM()->GetClassObject(0x6A26D049, 0x6A26D050, subject.AsPPVoid());
-		subject->SetSubject(standardMessage->GetIGZUnknown());
+		subject->vfn_0x1c(standardMessage->GetIGZUnknown());
 		PushEvent(eventId, subject);
 		break;
 	}

@@ -52,7 +52,7 @@ public:
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
-	virtual bool RemoveChild(cIGZWin* child);   // 0x3c
+	virtual bool ChildRemove(cIGZWin* child);   // 0x3c
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();
 	virtual void vfn_0x48();
@@ -72,9 +72,9 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void** ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void** ppv);   // 0x94
 };
 class cIGZWinSlider
 {
@@ -84,32 +84,24 @@ public:
 	virtual uint32_t Release();   // 0x08
 	virtual void vfn_0x0c();
 	virtual int GetValue();   // 0x10
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
+};
+class cIGZWinCombo
+{
+public:
+	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
+	virtual uint32_t AddRef();   // 0x04
+	virtual uint32_t Release();   // 0x08
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5c();
-	virtual void SetValue(int v);   // 0x60
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void SetText(const cRZString& s, int a);   // 0x6c
-	virtual void SetRange(int lo, int hi);   // 0x70
+	virtual void RemoveString(int index);   // 0x60
+	virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void InsertString(const cRZString& text, int index);   // 0x6c
+	virtual void SetSelection(int index, int notify);   // 0x70
 	virtual void vfn_0x74();
-	virtual int GetPos();   // 0x78
+	virtual int GetSelection();   // 0x78
 };
 class cISC4BudgetItem
 {
@@ -174,7 +166,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void SetFunding(const cSC4FundingRate& funding, int a);   // 0x2c
+	virtual void SetFundingPercentage(const cSC4FundingRate& funding, int a);   // 0x2c
 };
 template <class T> class cRZAutoRefCount
 {
@@ -249,7 +241,7 @@ bool cSC4SubBudgetWindow::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, ui
 		case 0x1b:
 			if (panel)
 			{
-				win->RemoveChild(panel);
+				win->ChildRemove(panel);
 				panel = 0;
 			}
 			end_dialog(win, 0x42b7c353);
@@ -264,19 +256,19 @@ bool cSC4SubBudgetWindow::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, ui
 			{
 				if (rows[i].id == id)
 				{
-					cRZAutoRefCount<cIGZWinSlider> slider;
-					if (win->GetChildWindowFromID(id)->QueryInterface(0x412ce496, slider.AsPPVoid()))
+					cRZAutoRefCount<cIGZWinCombo> combo;
+					if (win->GetChildWindowFromIDRecursive(id)->QueryInterface(0x412ce496, combo.AsPPVoid()))
 					{
-						int pos = slider->GetPos();
+						int pos = combo->GetSelection();
 						cISC4BudgetItem* item = rows[i].item;
 						if (pos == 0)
 						{
 							if (item->GetFlags() & 2)
 							{
 								item->Begin();
-								slider->SetValue(pos);
-								slider->SetText(cRZString(cSLString(0x6a3ff01c, 0xca5793c0, 1)), 0);
-								slider->SetRange(0, 1);
+								combo->RemoveString(pos);
+								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0xca5793c0, 1)), 0);
+								combo->SetSelection(0, 1);
 								item->End(1, 1);
 							}
 						}
@@ -287,19 +279,19 @@ bool cSC4SubBudgetWindow::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, ui
 							if (item->GetPage() == 0 || (uint32_t)(item->GetStep() * pos) <= (uint32_t)item->GetMax())
 							{
 								item->SetPos(item->GetStep() * pos);
-								slider->SetValue(0);
-								slider->SetText(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
+								combo->RemoveString(0);
+								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
 							}
 							else
 							{
 								int n = item->GetMax() / item->GetPage() - item->GetMax() / item->GetStep() + pos;
 								item->SetPos(item->GetPage() * n);
-								slider->SetValue(0);
-								slider->SetText(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
+								combo->RemoveString(0);
+								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
 								item->SetPage(item->GetPage());
 							}
 						}
-						slider = 0;
+						combo = 0;
 					}
 				}
 			}
@@ -310,7 +302,7 @@ bool cSC4SubBudgetWindow::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, ui
 		case 0x887113a4:
 		{
 			cRZAutoRefCount<cIGZWinSlider> slider;
-			if (win->GetChildAs(id, 0x21325207, slider.AsPPVoid()))
+			if (win->GetChildAsRecursive(id, 0x21325207, slider.AsPPVoid()))
 			{
 				if (sHandlingSlider)
 					break;
@@ -334,7 +326,7 @@ bool cSC4SubBudgetWindow::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, ui
 						{
 							// read before the slider is asked for its value
 							cISC4DepartmentBudget* department = item.department;
-							department->SetFunding((float)slider->GetValue() * 0.01f, 0);
+							department->SetFundingPercentage((float)slider->GetValue() * 0.01f, 0);
 						}
 					}
 					UpdateValues(win);

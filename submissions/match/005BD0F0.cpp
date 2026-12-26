@@ -92,8 +92,8 @@ class cISC4City
 {
 public:
 	S16 S16 S16 S16 S16 S4 S4 S4 S1
-	virtual int GetCellCountX();       // +0x174
-	virtual int GetCellCountZ();       // +0x178
+	virtual int CellCountX();       // +0x174
+	virtual int CellCountZ();       // +0x178
 };
 class cISC4Demolition
 {
@@ -124,11 +124,11 @@ void cDemolitionEffect::Demolish()
 	cRZRect area(cellX, cellZ, cellX, cellZ);
 	area.Inflate(radius);
 	cISC4City *city = gCity_00B43CEC;
-	int lastZ = city->GetCellCountZ() - 1;
+	int lastZ = city->CellCountZ() - 1;
 	cRZRect bounds;
 	bounds.left = 0;
 	bounds.top = 0;
-	bounds.right = city->GetCellCountX() - 1;
+	bounds.right = city->CellCountX() - 1;
 	bounds.bottom = lastZ;
 	area.Intersect(bounds, area);
 	cCellRegion region(area, true);

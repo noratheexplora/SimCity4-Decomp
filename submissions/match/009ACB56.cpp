@@ -122,7 +122,7 @@ public:
 	virtual void vfn_0xcc_009ACB56();
 	virtual void vfn_0xd0_009ACB56();
 	virtual void vfn_0xd4_009ACB56();
-	virtual bool IsValidCell_009ACB56(int32_t row, int32_t col);   // +0xd8
+	virtual bool IsCellWithinBounds(int32_t row, int32_t col);   // +0xd8
 
 	bool Slot94(int32_t row, int32_t col, int32_t border, int32_t width);   // slot 94
 	void RequestRedraw_009ACB56();   // 0x009A5FAA
@@ -137,7 +137,7 @@ public:
 #pragma code_seg(".text$009ACB56")
 bool cGZWinGrid_009ACB56::Slot94(int32_t row, int32_t col, int32_t border, int32_t width)
 {
-	if (IsValidCell_009ACB56(row, col))
+	if (IsCellWithinBounds(row, col))
 	{
 		cGridCellEntry_009ACB56 **slot = cells.Find(row, col);
 		if (slot)

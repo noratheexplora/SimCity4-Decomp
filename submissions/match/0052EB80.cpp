@@ -30,13 +30,13 @@ public:
 	virtual uint32_t GetType();                      // +0x10
 	virtual void SetType(uint32_t type);             // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool HasData1();                         // +0x20, name is a guess
+	virtual bool GetHasData1();                         // +0x20, name is a guess
 	virtual uint32_t GetData1();                     // +0x24
 	virtual uint32_t vfn_0x28();                     // +0x28
 	virtual void SetData1(uint32_t value);           // +0x2C
 	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual uint32_t GetData2();                     // +0x38
-	virtual cIGZString *GetString2();                // +0x3C
+	virtual cIGZString *GetVoid2();                // +0x3C
 	virtual void SetData2(uint32_t value);           // +0x40
 	virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual int GetData3();                          // +0x4C
@@ -44,7 +44,7 @@ public:
 	virtual void SetData3(int value);                // +0x54
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual cIGZUnknown *GetObject();                // +0x80
+	virtual cIGZUnknown *GetIGZUnknown();                // +0x80
 };
 class cRZMessage2Standard : public cIGZMessage2Standard
 {
@@ -79,7 +79,7 @@ public:
 	int GetCount() const;                            // 0x913E8A
 	char pad_0x04[0x38];
 };
-class cISC4Situation : public cIGZUnknown {};
+class cISC4CitySituationAdvice : public cIGZUnknown {};
 class cISC4SituationProvider : public cIGZUnknown
 {
 public:
@@ -100,7 +100,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual bool MessagePost(cIGZMessage2Standard *message, int);   // +0x10
 };
-class cISC4Global0xB43DC4
+class cISC4View3DWin
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -119,7 +119,7 @@ public:
 };
 extern cIGZMessageServer2 *gMessageServer;                       // 0xB43CCC
 extern cISC4AdvisorSystem *gAdvisorSystem;                       // 0xB43D34
-extern cISC4Global0xB43DC4 *gGlobal0xB43DC4;                     // 0xB43DC4
+extern cISC4View3DWin *gGlobal0xB43DC4;                     // 0xB43DC4
 unsigned long __cdecl RZStrToUL(const char *text, char **end, int base);   // 0x9F038B
 class cISC4View : public cIGZUnknown
 {
@@ -163,13 +163,13 @@ public:
 	void vfn_0052E710(uint32_t);
 	void vfn_0052C020(uint32_t);
 	void vfn_00524CC0();
-	void vfn_0052A380(cISC4Situation *situation);
+	void vfn_0052A380(cISC4CitySituationAdvice *situation);
 	bool vfn_0052E300(int);
-	void vfn_00524DF0(cISC4Situation *situation);
+	void vfn_00524DF0(cISC4CitySituationAdvice *situation);
 	void vfn_00525330(int);
-	void vfn_0052E910(cISC4Situation *situation, uint32_t);
+	void vfn_0052E910(cISC4CitySituationAdvice *situation, uint32_t);
 	void vfn_0052A7D0(uint32_t);
-	void HandleSituationUntriggered(cISC4Situation *situation);   // 0x52A650
+	void HandleSituationUntriggered(cISC4CitySituationAdvice *situation);   // 0x52A650
 	void vfn_0052E670(uint32_t);
 	char pad_0x008[0x9f1 - 8];
 	bool field_0x9f1;
@@ -190,7 +190,7 @@ bool cSC4CitySituationManager::DoMessage(cIGZMessage2Standard *message)
 	case 0x230e27ac:
 		if (message->GetData1() == 0x8c4136db)
 		{
-			cRZCmdLine arguments(message->GetString2()->ToChar());
+			cRZCmdLine arguments(message->GetVoid2()->ToChar());
 			cRZString unused;
 			if (arguments.GetCount() >= 2)
 			{
@@ -245,7 +245,7 @@ bool cSC4CitySituationManager::DoMessage(cIGZMessage2Standard *message)
 				for (; it != end; ++it)
 				{
 					cIGZUnknown *object = *it;
-					cRZAutoRefCount<cISC4Situation> situation;
+					cRZAutoRefCount<cISC4CitySituationAdvice> situation;
 					if (object && object->QueryInterface(0x6beb1e8a, situation.AsPPVoid()))
 						vfn_0052A380(situation);
 				}
@@ -257,8 +257,8 @@ bool cSC4CitySituationManager::DoMessage(cIGZMessage2Standard *message)
 		break;
 	case 0x6bb350e4:
 	{
-		cIGZUnknown *object = message->GetObject();
-		cRZAutoRefCount<cISC4Situation> situation;
+		cIGZUnknown *object = message->GetIGZUnknown();
+		cRZAutoRefCount<cISC4CitySituationAdvice> situation;
 		if (object && object->QueryInterface(0x6beb1e8a, situation.AsPPVoid()))
 			vfn_00524DF0(situation);
 		break;
@@ -271,8 +271,8 @@ bool cSC4CitySituationManager::DoMessage(cIGZMessage2Standard *message)
 		break;
 	case 0x8a09fa64:
 	{
-		cIGZUnknown *object = message->GetObject();
-		cRZAutoRefCount<cISC4Situation> situation;
+		cIGZUnknown *object = message->GetIGZUnknown();
+		cRZAutoRefCount<cISC4CitySituationAdvice> situation;
 		if (object && object->QueryInterface(0x6beb1e8a, reinterpret_cast<void **>(&situation.p)))
 			vfn_0052A380(situation);
 		break;
@@ -282,8 +282,8 @@ bool cSC4CitySituationManager::DoMessage(cIGZMessage2Standard *message)
 		break;
 	case 0x8a09fa65:
 	{
-		cIGZUnknown *object = message->GetObject();
-		cRZAutoRefCount<cISC4Situation> situation;
+		cIGZUnknown *object = message->GetIGZUnknown();
+		cRZAutoRefCount<cISC4CitySituationAdvice> situation;
 		if (object && object->QueryInterface(0x6beb1e8a, situation.AsPPVoid()))
 			HandleSituationUntriggered(situation);
 		break;
@@ -295,12 +295,12 @@ bool cSC4CitySituationManager::DoMessage(cIGZMessage2Standard *message)
 		break;
 	case 0xebb67ef7:
 	{
-		cIGZUnknown *object = message->GetObject();
-		cRZAutoRefCount<cISC4Situation> situation;
+		cIGZUnknown *object = message->GetIGZUnknown();
+		cRZAutoRefCount<cISC4CitySituationAdvice> situation;
 		if (object)
 			object->QueryInterface(0x6beb1e8a, situation.AsPPVoid());
 		uint32_t id = 0;
-		if (message->HasData1())
+		if (message->GetHasData1())
 			id = message->vfn_0x28();
 		gGlobal0xB43DC4->vfn_0xe4();
 		if (field_0xa28)
@@ -311,7 +311,7 @@ bool cSC4CitySituationManager::DoMessage(cIGZMessage2Standard *message)
 	case 0xcc0d905f:
 		if (field_0x9f4 && field_0x9f4->vfn_0x3c(8))
 		{
-			cIGZUnknown *object = message->GetObject();
+			cIGZUnknown *object = message->GetIGZUnknown();
 			if (object)
 				field_0xa9c = object;
 		}

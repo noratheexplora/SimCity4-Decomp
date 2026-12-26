@@ -191,7 +191,7 @@ public:
 	virtual void PushBoolean(int value);   // +0xd4
 	virtual void PushLightUserData(void *p);   // +0xd8
 	virtual void vfn_0xdc();
-	virtual void NewTable();   // +0xe0
+	virtual void PushNewTable();   // +0xe0
 	virtual void vfn_0xe4();
 	virtual void vfn_0xe8();
 	virtual void vfn_0xec();
@@ -200,7 +200,7 @@ public:
 	virtual void vfn_0xf8();
 	virtual void vfn_0xfc();
 	virtual void vfn_0x100();
-	virtual void SetTable(int index);   // +0x104
+	virtual void RawSet(int index);   // +0x104
 };
 
 struct LuaThreadData
@@ -225,10 +225,10 @@ bool cGZLuaScriptServer::ScriptArgSetupThreadArguments(LuaThreadData *data)
 		return false;
 
 	thread->PushLightUserData(thread);
-	thread->NewTable();
+	thread->PushNewTable();
 	thread->PushNumber(0.0);
 	thread->PushString(data->scriptName.ToChar());
-	thread->SetTable(-3);
+	thread->RawSet(-3);
 
 	int count = 1;
 	cRZString &commandLine = data->commandLine;
@@ -263,18 +263,18 @@ bool cGZLuaScriptServer::ScriptArgSetupThreadArguments(LuaThreadData *data)
 				}
 				else
 					thread->PushString(value.ToChar());
-				thread->SetTable(-3);
+				thread->RawSet(-3);
 				thread->PushNumber((double)count);
 				count++;
 				thread->PushString(word.ToChar());
-				thread->SetTable(-3);
+				thread->RawSet(-3);
 			}
 		}
 	}
 	thread->PushString("count");
 	thread->PushNumber((double)count);
-	thread->SetTable(-3);
-	thread->SetTable(-10000);
+	thread->RawSet(-3);
+	thread->RawSet(-10000);
 	return true;
 }
 #pragma code_seg()

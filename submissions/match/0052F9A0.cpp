@@ -41,13 +41,13 @@ struct cISC4City_0052F9A0
     virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
     virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);
 };
-struct OccupantMap_0052F9A0
+struct cISC4TrafficNetwork_0052F9A0
 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual OccupantNode_0052F9A0 *GetFirst(int cellX, int cellZ);
+    virtual OccupantNode_0052F9A0 *SafeGetTileInfoAtCell(int cellX, int cellZ);
 };
 struct cSC4EmergencyVehicle_0052F9A0
 {
@@ -87,18 +87,18 @@ struct cSC4EmergencyVehicle_0052F9A0
     virtual void vfn_0x210(); virtual void vfn_0x214(); virtual void vfn_0x218(); virtual void vfn_0x21c();
     virtual void vfn_0x220(); virtual void vfn_0x224(); virtual void vfn_0x228(); virtual void vfn_0x22c();
     virtual void vfn_0x230(); virtual void vfn_0x234(); virtual void vfn_0x238();
-    virtual float *GetPosition();
+    virtual float *GetDispatchDestination();
     char pad_0x04[0x3c];
     float destinationX, destinationY, destinationZ; // +0x40
     bool CloseEnoughToDispatchDestination();
 };
 extern cISC4City_0052F9A0 *DAT_00b43cec;
-extern OccupantMap_0052F9A0 *DAT_00b43d54;
+extern cISC4TrafficNetwork_0052F9A0 *DAT_00b43d54;
 extern unsigned char DAT_00b21cb8;
 #pragma code_seg(".text$0052F9A0")
 bool cSC4EmergencyVehicle_0052F9A0::CloseEnoughToDispatchDestination()
 {
-    float *position = GetPosition();
+    float *position = GetDispatchDestination();
     float dx = position[0] - destinationX;
     float dy = position[1] - destinationY;
     float dz = position[2] - destinationZ;
@@ -107,7 +107,7 @@ bool cSC4EmergencyVehicle_0052F9A0::CloseEnoughToDispatchDestination()
     {
         int cellX, cellZ;
         DAT_00b43cec->PositionToCell(destinationX, destinationZ, &cellX, &cellZ);
-        for (OccupantNode_0052F9A0 *node = DAT_00b43d54->GetFirst(cellX, cellZ); node; node = node->next)
+        for (OccupantNode_0052F9A0 *node = DAT_00b43d54->SafeGetTileInfoAtCell(cellX, cellZ); node; node = node->next)
         {
             if (node->occupant->vfn_0x24(0x304))
             {

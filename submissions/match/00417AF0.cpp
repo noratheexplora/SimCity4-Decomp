@@ -120,7 +120,7 @@ public:
 	virtual double ToNumber(int index);   // +0x5C
 	virtual const char *ToString(int index);   // +0x60
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual cIGZString *ToStringObject(int index);   // +0x70
+	virtual cIGZString *ToUserTag(int index);   // +0x70
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
 	virtual void GetGlobal(const char *name);   // +0x94
@@ -134,10 +134,10 @@ public:
 	virtual void vfn_0xFC(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108();
 	virtual void vfn_0x10C(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118();
 	virtual void vfn_0x11C(); virtual void vfn_0x120();
-	virtual bool IsUserType(int index);   // +0x124
+	virtual bool IsUserData(int index);   // +0x124
 };
 
-class cISC4Building
+class cISC4AdviceSubject
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -156,11 +156,11 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual uint32_t GetAdvisorID();   // +0x2C
 	virtual void vfn_0x30();
-	virtual uint32_t GetLinkID();   // +0x34
+	virtual uint32_t GetSessionID();   // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
-	virtual cISC4Building *GetBuilding();   // +0x64
+	virtual cISC4AdviceSubject *GetEventSubject();   // +0x64
 };
 
 class cISC4Advisor
@@ -178,16 +178,16 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISC4Advisor *GetAdvisor(uint32_t advisorID);   // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual cISCLua *GetLua();   // +0x28
+	virtual cISCLua *GetScriptingContext();   // +0x28
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C();
-	virtual cISC4Advice *GetCurrentAdvice();   // +0x50
+	virtual cISC4Advice *GetContextAdvice();   // +0x50
 	virtual void vfn_0x54();
-	virtual int GetTag(int type);   // +0x58
+	virtual int GetDataTag(int type);   // +0x58
 };
 
-class cISC4MissionFailure
+class cISC4CitySituation
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -208,20 +208,20 @@ public:
 	virtual void GetMoney(int64_t &money);   // +0xCC
 };
 
-class cISC4Mission
+class cISC4CitySituationManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4MissionFailure *GetFailure();   // +0x18
+	virtual cISC4CitySituation *GetActiveSituation();   // +0x18
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual int CurrentTargetIndex();   // +0x28
-	virtual int TargetCount();   // +0x2C
-	virtual int RemainingTargetCount();   // +0x30
+	virtual int GetCurrentTargetIndex();   // +0x28
+	virtual int GetNumTargets();   // +0x2C
+	virtual int GetNumTargetsRemaining();   // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual cRZString GetTargetName();   // +0x40
-	virtual void GetMayorRating(float &current, float &change);   // +0x44
-	virtual void GetMoney(int64_t &money);   // +0x48
+	virtual cRZString GetCurrentTargetName();   // +0x40
+	virtual void GetSituationAura(float &current, float &change);   // +0x44
+	virtual void GetSituationMoney(int64_t &money);   // +0x48
 };
 
 class cISC4City
@@ -240,7 +240,7 @@ public:
 	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
 	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void vfn_0xC0();
-	virtual cISC4Mission *GetMission();   // +0xC4
+	virtual cISC4CitySituationManager *GetCitySituationManager();   // +0xC4
 };
 
 class cIGZLanguageUtility
@@ -378,13 +378,13 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	name.Trim();
 	if (name.IsEqual(&kTokenLinkID, false) || name.IsEqual(&kTokenSitLinkID, false))
 	{
-		cISC4Advice *advice = advisors->GetCurrentAdvice();
+		cISC4Advice *advice = advisors->GetContextAdvice();
 		uint32_t advisorID = 0;
 		uint32_t linkID = 0;
 		if (advice)
 		{
 			advisorID = advice->GetAdvisorID();
-			linkID = advice->GetLinkID();
+			linkID = advice->GetSessionID();
 		}
 		result.Sprintf(kLinkFormat, advisorID, linkID);
 		resolved = true;
@@ -393,9 +393,9 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
-				result = mission->GetTargetName();
+				result = mission->GetCurrentTargetName();
 				resolved = true;
 			}
 		}
@@ -404,9 +404,9 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
-				result.Sprintf("%d", mission->TargetCount());
+				result.Sprintf("%d", mission->GetNumTargets());
 				resolved = true;
 			}
 		}
@@ -415,9 +415,9 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
-				result.Sprintf("%d", mission->CurrentTargetIndex() + 1);
+				result.Sprintf("%d", mission->GetCurrentTargetIndex() + 1);
 				resolved = true;
 			}
 		}
@@ -426,9 +426,9 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
-				result.Sprintf("%d", mission->RemainingTargetCount());
+				result.Sprintf("%d", mission->GetNumTargetsRemaining());
 				resolved = true;
 			}
 		}
@@ -437,10 +437,10 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
 				float current, change;
-				mission->GetMayorRating(current, change);
+				mission->GetSituationAura(current, change);
 				result.Sprintf("%+.0f", change);
 				resolved = true;
 			}
@@ -450,9 +450,9 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
-				if (cISC4MissionFailure *failure = mission->GetFailure())
+				if (cISC4CitySituation *failure = mission->GetActiveSituation())
 				{
 					float current, change;
 					failure->GetMayorRating(current, change);
@@ -466,10 +466,10 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
 				int64_t money;
-				mission->GetMoney(money);
+				mission->GetSituationMoney(money);
 				result.Sprintf("%+d", money);
 				resolved = true;
 			}
@@ -479,9 +479,9 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	{
 		if (gpCity)
 		{
-			if (cISC4Mission *mission = gpCity->GetMission())
+			if (cISC4CitySituationManager *mission = gpCity->GetCitySituationManager())
 			{
-				if (cISC4MissionFailure *failure = mission->GetFailure())
+				if (cISC4CitySituation *failure = mission->GetActiveSituation())
 				{
 					int64_t money;
 					failure->GetMoney(money);
@@ -493,7 +493,7 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	}
 	else if (name.IsEqual(&kTokenAdvisor, false))
 	{
-		if (cISC4Advice *advice = advisors->GetCurrentAdvice())
+		if (cISC4Advice *advice = advisors->GetContextAdvice())
 		{
 			if (cISC4Advisor *advisor = advisors->GetAdvisor(advice->GetAdvisorID()))
 			{
@@ -508,9 +508,9 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 	}
 	else if (name.IsEqual(&kTokenBuildingInitialCost, false) || name.IsEqual(&kTokenBuildingMonthlyCost, false))
 	{
-		if (cISC4Advice *advice = advisors->GetCurrentAdvice())
+		if (cISC4Advice *advice = advisors->GetContextAdvice())
 		{
-			if (cISC4Building *building = advice->GetBuilding())
+			if (cISC4AdviceSubject *building = advice->GetEventSubject())
 			{
 				uint32_t cost = name.IsEqual(&kTokenBuildingInitialCost, false) ? building->InitialCost() : building->MonthlyCost();
 				MakeMoneyString(cost, result);
@@ -585,7 +585,7 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 		script += cRZString("=(");
 		script.Append(name);
 		script += cRZString(")");
-		cISCLua *lua = advisors->GetLua();
+		cISCLua *lua = advisors->GetScriptingContext();
 		if (lua->DoString(script.ToChar()) == 0)
 		{
 			int top = lua->GetTop();
@@ -623,11 +623,11 @@ bool ResolveAdviceToken(const cIGZString &token, cIGZString &result, void *conte
 				}
 				resolved = true;
 			}
-			else if (lua->IsUserType(-1))
+			else if (lua->IsUserData(-1))
 			{
-				if (lua->Tag(-1) == advisors->GetTag(1))
+				if (lua->Tag(-1) == advisors->GetDataTag(1))
 				{
-					cIGZString *text = lua->ToStringObject(-1);
+					cIGZString *text = lua->ToUserTag(-1);
 					result.Copy(*text);
 					resolved = true;
 				}

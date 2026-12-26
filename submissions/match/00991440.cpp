@@ -52,7 +52,7 @@ public:
 	virtual uint32_t CreateTexture(uint32_t format, uint32_t width, uint32_t height, uint32_t mipLevels, uint32_t flags) = 0;   // +0xF0
 };
 
-class cIGZTextureService : public cIGZUnknown
+class cIGZGraphicSystem2 : public cIGZUnknown
 {
 public:
 	virtual cIGZTextureManager *GetManager() = 0;   // +0x0C
@@ -116,7 +116,7 @@ bool cGfxSys::CreateTextures(uint32_t arg)
 		grid.Setup(size, 0x10, 0x100, 1);
 	}
 	cIGZUnknown *framework = RZGetFrameworkService();   // (the smart pointer is cleared after this call)
-	cRZAutoRefCount<cIGZTextureService> service;
+	cRZAutoRefCount<cIGZGraphicSystem2> service;
 	if (framework->QueryInterface(0xC47B747C, service.AsPPVoid()))
 	{
 		cIGZTextureManager *manager = service->GetManager();

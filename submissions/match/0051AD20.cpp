@@ -107,7 +107,7 @@ public:
 	virtual bool GetPosition(cS3DVector3 *pos);   // +0x20
 };
 
-class cISC4OccupantManager
+class cISC4LotManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -129,7 +129,7 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80();
-	virtual cISC4OccupantManager *GetOccupantManager();   // +0x84
+	virtual cISC4LotManager *GetLotManager();   // +0x84
 };
 extern cISC4City *gCity;   // 0x00B43CEC
 
@@ -202,7 +202,7 @@ public:
 #pragma code_seg(".text$0051AD20")
 cSC4AutomataController *cSC4AutomataControllerManager::AddControllerFromTemplate(cISC4Occupant *occupant, tControllerTemplate *controllerTemplate, const cS3DVector3 *position)
 {
-	cISC4OccupantManager *occupantManager = gCity->GetOccupantManager();
+	cISC4LotManager *occupantManager = gCity->GetLotManager();
 	cSC4AutomataController *controller = 0;
 	if (controllerTemplate)
 	{

@@ -74,7 +74,7 @@ struct cSequenceDesc                                            // 0x38 bytes
 	std::vector<cSequenceEntry> entries;                        // +0x14
 	char pad_0x20[0x38 - 0x20];
 };
-class cISC4EffectSoundPlayer
+class cISC43DRender
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -88,9 +88,9 @@ public:
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual void vfn_0xa0(); virtual void vfn_0xa4();
-	virtual int Play(const cSoundDesc *sound, const cS3DVector2 *position);   // +0xa8
+	virtual int StartScreenShake(const cSoundDesc *sound, const cS3DVector2 *position);   // +0xa8
 };
-extern cISC4EffectSoundPlayer *gEffectSoundPlayer;              // 0x00B43DD0
+extern cISC43DRender *g3DRender;              // 0x00B43DD0
 
 struct cSC4SequenceEffect
 {
@@ -139,14 +139,14 @@ void cSC4EffectsManager::StartSequence(cSC4SequenceEffect *effect)
 		{
 			if (entry->Has(cSequenceEntry::kPositioned))
 			{
-				cISC4EffectSoundPlayer *player = gEffectSoundPlayer;
+				cISC43DRender *player = g3DRender;
 				cS3DVector2 ground(position.x, position.z);
-				effect->soundID = player->Play(&sounds[entry->index], &ground);
+				effect->soundID = player->StartScreenShake(&sounds[entry->index], &ground);
 			}
 			else
 			{
-				cISC4EffectSoundPlayer *player = gEffectSoundPlayer;
-				effect->soundID = player->Play(&sounds[entry->index], 0);
+				cISC43DRender *player = g3DRender;
+				effect->soundID = player->StartScreenShake(&sounds[entry->index], 0);
 			}
 		}
 		else if (entry->Has(cSequenceEntry::kAnimation))

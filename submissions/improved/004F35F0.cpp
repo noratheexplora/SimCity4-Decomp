@@ -140,8 +140,8 @@ public:
 class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
-	virtual bool AddNotification(void *target, uint32_t type) = 0;
-	virtual bool MessageSend(cRZMessage2Standard *message, int flags) = 0;   // +0x10
+	virtual bool MessageSend(void *target, uint32_t type) = 0;
+	virtual bool MessagePost(cRZMessage2Standard *message, int flags) = 0;   // +0x10
 };
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
@@ -159,15 +159,15 @@ public:
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8)
 	SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf) SLOT(0x100) SLOT(0x104) SLOT(0x108)
-	virtual bool IsStateSet(int state) = 0;              // +0x10c
-	virtual void SetState(int state, int value) = 0;     // +0x110
+	virtual bool GetFlag(int state) = 0;              // +0x10c
+	virtual void SetFlag(int state, int value) = 0;     // +0x110
 };
 
 class cIGZWin : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT(0x90)
-	virtual bool GetChildAs(uint32_t childID, uint32_t iid, void **outPtr) = 0;   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t childID, uint32_t iid, void **outPtr) = 0;   // +0x94
 };
 
 class cISC4SoundPlayer : public cIGZUnknown
@@ -330,7 +330,7 @@ inline void UpdateExclusionList(int playlist)
 		}
 		message->SetVoid2(&info->excludedSongs);
 		message->SetData3(playListed);
-		gMessageServer->MessageSend(message, 0);
+		gMessageServer->MessagePost(message, 0);
 		message->Release();
 	}
 }
@@ -423,8 +423,8 @@ static __declspec(noinline) bool IsButtonChecked(cIGZWin *window, uint32_t butto
 	if (window)
 	{
 		cRZAutoRefCount<cIGZWinBtn> button;
-		if (window->GetChildAs(buttonID, 0x22ba0121, button.AsPPVoid()))
-			checked = button->IsStateSet(2);
+		if (window->GetChildAsRecursive(buttonID, 0x22ba0121, button.AsPPVoid()))
+			checked = button->GetFlag(2);
 		button = 0;
 	}
 	return checked;
@@ -435,8 +435,8 @@ static __declspec(noinline) void CheckButton(cIGZWin *window, uint32_t buttonID,
 	if (window)
 	{
 		cRZAutoRefCount<cIGZWinBtn> button;
-		if (window->GetChildAs(buttonID, 0x22ba0121, button.AsPPVoid()))
-			button->SetState(2, checked);
+		if (window->GetChildAsRecursive(buttonID, 0x22ba0121, button.AsPPVoid()))
+			button->SetFlag(2, checked);
 		button = 0;
 	}
 }
@@ -449,7 +449,7 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 	case 0x8a550c53:
 	{
 		cIGZWinSlider *slider = 0;
-		if (!window->GetChildAs(0x8a550c53, 0x21325207, (void **)&slider))
+		if (!window->GetChildAsRecursive(0x8a550c53, 0x21325207, (void **)&slider))
 			break;
 		int position = slider->GetValue();   // read before the slider is released
 		slider->Release();
@@ -461,7 +461,7 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 	case 0x8a550c51:
 	{
 		cIGZWinSlider *slider = 0;
-		if (!window->GetChildAs(0x8a550c51, 0x21325207, (void **)&slider))
+		if (!window->GetChildAsRecursive(0x8a550c51, 0x21325207, (void **)&slider))
 			break;
 		int position = slider->GetValue();   // read before the slider is released
 		slider->Release();
@@ -516,7 +516,7 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		message->AddRef();
 		message->SetType(0xaa611b6e);
 		message->SetVoid1(path);
-		gMessageServer->MessageSend(message, 0);
+		gMessageServer->MessagePost(message, 0);
 		message->Release();
 		return true;
 	}
@@ -537,7 +537,7 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		cIGZMessageServer2 *server = gMessageServer;   // loaded before the message is allocated
 		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard());
 		message->SetType(0x231bbf91);
-		server->MessageSend(message, 0);
+		server->MessagePost(message, 0);
 		EndDialog();
 		return true;
 	}
@@ -573,7 +573,7 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		cIGZMessageServer2 *server = gMessageServer;   // loaded before the message is allocated
 		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard());
 		message->SetType(0x231bbf91);
-		server->MessageSend(message, 0);
+		server->MessagePost(message, 0);
 		EndDialog();
 		break;
 	}

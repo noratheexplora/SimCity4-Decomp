@@ -95,7 +95,7 @@ class cISC4Occupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual uint32_t GetType();   // +0x14
+	virtual uint32_t IsInitialized();   // +0x14
 	virtual uint32_t vfn_0x18();   // +0x18
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
@@ -122,10 +122,10 @@ public:
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual int GetDistressLevel();   // +0x8C
+	virtual int GetCondition();   // +0x8C
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
 	virtual void vfn_0xA0();
-	virtual int GetWealthLevel();   // +0xA4
+	virtual int GetOccupantWealth();   // +0xA4
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
 	virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual cISC4BuildingOccupant *GetBuilding();   // +0xC0
@@ -209,12 +209,12 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual cISC4SimGridU8 *GetCongestionGrid();   // +0x28
+	virtual cISC4SimGridU8 *GetCongestionMap();   // +0x28
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C();
-	virtual float GetTripTimeRatio(int cellX, int cellZ, int tripType);   // +0x60
+	virtual float GetTravelTimeRatio(int cellX, int cellZ, int tripType);   // +0x60
 };
 class cISC4PollutionSimulator
 {
@@ -223,7 +223,7 @@ public:
 	virtual void vfn_0x10();
 	virtual cISC4SimGridS16 *GetPollutionGrid(int kind);   // +0x14
 };
-class cISC4PoliceSimulator
+class cISC4CrimeSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -236,7 +236,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual cISC4SimGridS8 *GetMayorRatingGrid();   // +0x30
+	virtual cISC4SimGridS8 *GetAuraGrid();   // +0x30
 };
 class cISC4ResidentialSimulator
 {
@@ -247,8 +247,8 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void vfn_0x50();
-	virtual bool GetEducationGrid(cISC4SimGridF32 **grid, int wealth, int age);   // +0x54
-	virtual bool GetHealthGrid(cISC4SimGridF32 **grid, int wealth, int age);   // +0x58
+	virtual bool GetAverageEQGrid(cISC4SimGridF32 **grid, int wealth, int age);   // +0x54
+	virtual bool GetAverageHQGrid(cISC4SimGridF32 **grid, int wealth, int age);   // +0x58
 };
 struct BuildingFunding
 {
@@ -272,33 +272,33 @@ public:
 	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
 	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
-	virtual bool GetBuildingFunding(uint32_t building, uint32_t line, BuildingFunding &funding);   // +0xCC
+	virtual bool GetBudgetItemForPurpose(uint32_t building, uint32_t line, BuildingFunding &funding);   // +0xCC
 };
 class cISC4DisasterInstance : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual uint32_t GetDisasterType();   // +0x14
+	virtual uint32_t GetID();   // +0x14
 };
-class cISC4DisasterManager
+class cISC4DisasterLayer
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual int GetActiveDisasterCount();   // +0x40
-	virtual bool GetActiveDisaster(int index, cISC4DisasterInstance **disaster, int &cellX, int &cellZ);   // +0x44
+	virtual int GetDisasterLocationCount();   // +0x40
+	virtual bool GetDisasterLocationByIndex(int index, cISC4DisasterInstance **disaster, int &cellX, int &cellZ);   // +0x44
 };
 
-extern cISC4DisasterManager *gpDisasterManager;            // 0x00B43D3C
-extern cISC4PoliceSimulator *gpPoliceSimulator;            // 0x00B43D70
+extern cISC4DisasterLayer *gpDisasterLayer;            // 0x00B43D3C
+extern cISC4CrimeSimulator *gpCrimeSimulator;            // 0x00B43D70
 extern cISC4BudgetSimulator *gpBudgetSimulator;            // 0x00B43D64
 extern cISC4AuraSimulator *gpAuraSimulator;                // 0x00B43D60
 extern cISC4PollutionSimulator *gpPollutionSimulator;      // 0x00B43D9C
 extern cISC4ResidentialSimulator *gpResidentialSimulator;  // 0x00B43DA4
 extern cISC4TrafficSimulator *gpTrafficSimulator;          // 0x00B43DA8
-extern cIGZUnknown *gpLotManager;                          // 0x00B43DB0
+extern cIGZUnknown *gpZoneDeveloper;                          // 0x00B43DB0
 
 class cISC4AdvisorSystem
 {
@@ -309,7 +309,7 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual int GetTag(int kind);   // +0x58
+	virtual int GetDataTag(int kind);   // +0x58
 };
 class cISC4City
 {
@@ -353,7 +353,7 @@ static __declspec(noinline) void SetTableString(const char *key, cIGZLua *lua, c
 {
 	lua->PushString(key);
 	text->AddRef();
-	lua->PushUserType(text, gpCity->GetAdvisorSystem()->GetTag(1));
+	lua->PushUserType(text, gpCity->GetAdvisorSystem()->GetDataTag(1));
 	lua->SetTable(-3);
 }
 #pragma code_seg()
@@ -400,7 +400,7 @@ void cSC4MySimDispatch::PushTripTable()
 	cLocation location;
 	location.SetByOccupant(mAgent->AsOccupant());
 
-	cISC4PoliceSimulator *police = gpPoliceSimulator;
+	cISC4CrimeSimulator *police = gpCrimeSimulator;
 	cISC4AuraSimulator *aura = gpAuraSimulator;
 	cISC4ResidentialSimulator *residential = gpResidentialSimulator;
 	cISC4TrafficSimulator *traffic = gpTrafficSimulator;
@@ -416,11 +416,11 @@ void cSC4MySimDispatch::PushTripTable()
 	int cellX, cellZ;
 	int value;   // the cell is read before the Lua state is loaded
 
-	cISC4SimGridU8 *congestion = traffic->GetCongestionGrid();
+	cISC4SimGridU8 *congestion = traffic->GetCongestionMap();
 	congestion->WorldToCell(location.x, location.z, cellX, cellZ);
 	value = congestion->GetCellValue(cellX, cellZ);
 	SetTableNumber("trip_traffic_congestion", mLua, value);
-	value = (int)traffic->GetTripTimeRatio(location.cells.left, location.cells.top, mTripType);
+	value = (int)traffic->GetTravelTimeRatio(location.cells.left, location.cells.top, mTripType);
 	SetTableNumber("trip_time_ratio", mLua, value);
 	SetTableNumber("trip_wait_length", mLua, 0);
 
@@ -442,25 +442,25 @@ void cSC4MySimDispatch::PushTripTable()
 	value = crime->GetCellValue(cellX, cellZ);
 	SetTableNumber("trip_crime", mLua, value);
 
-	cISC4SimGridS8 *mayorRating = aura->GetMayorRatingGrid();
+	cISC4SimGridS8 *mayorRating = aura->GetAuraGrid();
 	mayorRating->WorldToCell(location.x, location.z, cellX, cellZ);
 	value = mayorRating->GetCellValue(cellX, cellZ);
 	SetTableNumber("trip_mayor_rating", mLua, value);
 
 	cRZAutoRefCount<cISC4SimGridF32> education;
-	residential->GetEducationGrid(education.AsPtrPtr(), 0, 0);
+	residential->GetAverageEQGrid(education.AsPtrPtr(), 0, 0);
 	education->WorldToCell(location.x, location.z, cellX, cellZ);
 	value = (int)education->GetCellValue(cellX, cellZ);
 	SetTableNumber("trip_eq", mLua, value);
 
 	cRZAutoRefCount<cISC4SimGridF32> health;
-	residential->GetHealthGrid(health.AsPtrPtr(), 0, 0);
+	residential->GetAverageHQGrid(health.AsPtrPtr(), 0, 0);
 	health->WorldToCell(location.x, location.z, cellX, cellZ);
 	value = (int)health->GetCellValue(cellX, cellZ);
 	SetTableNumber("trip_hq", mLua, value);
 
 	cRZAutoRefCount<cISC4LotManager> lotManager;
-	gpLotManager->QueryInterface(0x681905bd, lotManager.AsPPVoid());
+	gpZoneDeveloper->QueryInterface(0x681905bd, lotManager.AsPPVoid());
 	LotList lots;
 	lotManager->GetLotsInRect(lots, area.left, area.top, area.right, area.bottom, 0);
 
@@ -479,14 +479,14 @@ void cSC4MySimDispatch::PushTripTable()
 		if (building)
 		{
 			++buildingCount;
-			int distress = lot->GetDistressLevel();
+			int distress = lot->GetCondition();
 			if (distress >= 4)
 				++distress3;
 			else if (distress >= 3)
 				++distress2;
 			else if (distress >= 2)
 				++distress1;
-			int wealth = lot->GetWealthLevel();
+			int wealth = lot->GetOccupantWealth();
 			if (wealth >= 3)
 				++highWealth;
 			else if (wealth >= 2)
@@ -513,7 +513,7 @@ void cSC4MySimDispatch::PushTripTable()
 		BuildingFunding funding;
 		cISC4Occupant *landmarkOccupant = landmark->AsOccupant();
 		cISC4BudgetSimulator *budget = gpBudgetSimulator;
-		budget->GetBuildingFunding(landmarkOccupant->vfn_0x18(), 0xaa59670c, funding);
+		budget->GetBudgetItemForPurpose(landmarkOccupant->vfn_0x18(), 0xaa59670c, funding);
 		SetTableNumber("trip_landmark_funding_p", mLua, (int)(funding.fraction * 100.0f));
 	}
 	else
@@ -522,8 +522,8 @@ void cSC4MySimDispatch::PushTripTable()
 		SetTableNumber("trip_landmark_funding_p", mLua, 0);
 	}
 
-	cISC4DisasterManager *disasters = gpDisasterManager;
-	int disasterCount = disasters->GetActiveDisasterCount();
+	cISC4DisasterLayer *disasters = gpDisasterLayer;
+	int disasterCount = disasters->GetDisasterLocationCount();
 	bool fireNearby = false;
 	bool riotNearby = false;
 	bool disasterNearby = false;
@@ -533,14 +533,14 @@ void cSC4MySimDispatch::PushTripTable()
 		{
 			cRZAutoRefCount<cISC4DisasterInstance> disaster;
 			int disasterX, disasterZ;
-			disasters->GetActiveDisaster(i, disaster.AsPtrPtr(), disasterX, disasterZ);
+			disasters->GetDisasterLocationByIndex(i, disaster.AsPtrPtr(), disasterX, disasterZ);
 			if (disasterX >= area.left && disasterZ >= area.top && disasterX <= area.right && disasterZ <= area.bottom)
 			{
 				disasterNearby = true;
 				if (!riotNearby)
-					riotNearby = disaster->GetDisasterType() == 0xca380b06;
+					riotNearby = disaster->GetID() == 0xca380b06;
 				if (!fireNearby)
-					fireNearby = disaster->GetDisasterType() == 0x621cda33;
+					fireNearby = disaster->GetID() == 0x621cda33;
 			}
 			if (disasterNearby && fireNearby && riotNearby)
 				break;

@@ -101,24 +101,24 @@ struct lua_State;
 struct cSCLua
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual int GetArgumentCount();            // +0x38
+	virtual int GetTop();            // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int GetValueType(int index);       // +0x5c
+	virtual int Type(int index);       // +0x5c
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual double GetNumber(int index);       // +0xa4
-	virtual bool GetBool(int index);           // +0xa8
-	virtual const char *GetString(int index);  // +0xac
+	virtual double ToNumber(int index);       // +0xa4
+	virtual bool ToBoolean(int index);           // +0xa8
+	virtual const char *ToString(int index);  // +0xac
 	virtual void vfn_0xb0(); virtual void vfn_0xb4();
-	virtual void *GetPointer(int index);       // +0xb8
+	virtual void *ToUserData(int index);       // +0xb8
 	virtual void vfn_0xbc();
-	virtual void PushNothing();                // +0xc0
+	virtual void PushNil();                // +0xc0
 	virtual void PushNumber(double value);     // +0xc4
 	virtual void vfn_0xc8();
 	virtual void PushString(const char *value);   // +0xcc
 	virtual void vfn_0xd0();
-	virtual void PushBool(bool value);         // +0xd4
+	virtual void PushBoolean(bool value);         // +0xd4
 	virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144();
-	virtual int GetBoundValueIndex(int n);     // +0x148
+	virtual int GetUpValueIndex(int n);     // +0x148
 };
 // The argument and result lists handed to the bound command.
 struct cIGZCommandParameters
@@ -135,7 +135,7 @@ struct cIGZCommandParameters
 struct cIGZCommandServer
 {
 	virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual int DoCommand(int commandId, cIGZCommandParameters *arguments, cIGZCommandParameters *results);   // +0x50
+	virtual int ExecuteCommand(int commandId, cIGZCommandParameters *arguments, cIGZCommandParameters *results);   // +0x50
 };
 struct sCommandEntry { int commandId; cRZString name; char pad_0x18[0x14]; };
 struct cGZLua5CommandGenerator
@@ -156,31 +156,31 @@ inline cSCLua *GetScriptObject(lua_State *state) { return reinterpret_cast<cSCLu
 int CallBoundCommand(lua_State *state)
 {
 	cSCLua *lua = GetScriptObject(state);
-	cGZLua5CommandGenerator *generator = static_cast<cGZLua5CommandGenerator *>(lua->GetPointer(lua->GetBoundValueIndex(2)));
-	void *script = lua->GetPointer(lua->GetBoundValueIndex(3));
+	cGZLua5CommandGenerator *generator = static_cast<cGZLua5CommandGenerator *>(lua->ToUserData(lua->GetUpValueIndex(2)));
+	void *script = lua->ToUserData(lua->GetUpValueIndex(3));
 	int resultCount = 0;
 	if (generator && generator->server && script == generator->script)
 	{
-		int index = (int)lua->GetNumber(lua->GetBoundValueIndex(1));
+		int index = (int)lua->ToNumber(lua->GetUpValueIndex(1));
 		if (index < (int)generator->commands.size() && index >= 0)
 		{
 			sCommandEntry &command = generator->commands[index];
 			generator->arguments->Clear(0);
 			generator->results->Clear(0);
-			int argumentCount = lua->GetArgumentCount();
+			int argumentCount = lua->GetTop();
 			for (int i = 1; i <= argumentCount; ++i)
 			{
 				cRZVariant value;
-				switch (lua->GetValueType(i))
+				switch (lua->Type(i))
 				{
 				case 1:
-					value.SetValBool(lua->GetBool(i));
+					value.SetValBool(lua->ToBoolean(i));
 					break;
 				case 3:
-					value.SetValFloat64(lua->GetNumber(i));
+					value.SetValFloat64(lua->ToNumber(i));
 					break;
 				case 4:
-					value.SetValString(cRZString(lua->GetString(i)));
+					value.SetValString(cRZString(lua->ToString(i)));
 					break;
 				default:
 					value.SetValFloat64(0.0);
@@ -188,7 +188,7 @@ int CallBoundCommand(lua_State *state)
 				}
 				generator->arguments->SetValue(i - 1, value);
 			}
-			int commandResult = generator->server->DoCommand(command.commandId, generator->arguments, generator->results);
+			int commandResult = generator->server->ExecuteCommand(command.commandId, generator->arguments, generator->results);
 			lua->PushNumber(commandResult);
 			resultCount = 1;
 			cRZString text;
@@ -203,7 +203,7 @@ int CallBoundCommand(lua_State *state)
 						switch (result->GetType())
 						{
 						case 1:
-							lua->PushBool(result->GetValBool());
+							lua->PushBoolean(result->GetValBool());
 							++resultCount;
 							break;
 						case 2: case 3: case 4: case 5: case 6: case 7: case 8:
@@ -220,7 +220,7 @@ int CallBoundCommand(lua_State *state)
 					}
 					else
 					{
-						lua->PushNothing();
+						lua->PushNil();
 						++resultCount;
 					}
 				}

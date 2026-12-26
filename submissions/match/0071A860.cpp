@@ -59,11 +59,11 @@ template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const L
 struct tNetworkConnections;
 class cISC4TransitSwitches;
 
-class cISC4NetworkPieces
+class cISC4PathInfo
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual int IsConnected(int networkMask, int side, int otherSide, int unknown1, int unknown2);   // +0x10
+	virtual int GetPath(int networkMask, int side, int otherSide, int unknown1, int unknown2);   // +0x10
 };
 
 class cISC4NetworkOccupant
@@ -74,12 +74,12 @@ public:
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1C();
-	virtual bool HasFlag(uint32_t flag);   // +0x20
+	virtual bool HasNetworkFlag(uint32_t flag);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40();
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual bool HasNetwork(int network);   // +0x58
+	virtual bool IsOfType(int network);   // +0x58
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
@@ -87,9 +87,9 @@ public:
 	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8();
 	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual void vfn_0xBC(); virtual void vfn_0xC0();
-	virtual cISC4NetworkPieces *GetPieces();   // +0xC4
+	virtual cISC4PathInfo *GetPathInfo();   // +0xC4
 	virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
-	virtual bool HasPath(int networkMask, int side, int otherSide);   // +0xD4
+	virtual bool PathConnectionExists(int networkMask, int side, int otherSide);   // +0xD4
 };
 
 struct cS3DVector3
@@ -272,12 +272,12 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual bool IsBridge(int x, int z);   // +0x40
+	virtual bool IsRoadDamaged(int x, int z);   // +0x40
 	void AddChangedArea(int x1, int z1, int x2, int z2);                    // 0070EB60
 	void RemoveConnection(uint32_t travelType, int x, int z);               // 0070FC70
 	tTravelCost *AddConnection(int travelType, int x, int z);               // 0070FB70
 	void AddPath(int x, int z, int fromSide, int toSide, int layer);        // 0070EAB0
-	void AddTransitStop(int x, int z, cISC4NetworkPieces *pieces, int side, int otherSide); // 00715940
+	void AddTransitStop(int x, int z, cISC4PathInfo *pieces, int side, int otherSide); // 00715940
 	void UpdateNetworkMap(int x1, int z1, int x2, int z2);                  // 0071A860
 
 	tCellLinks &Cell(int x, int z) { return cells[x << 8 | z]; }
@@ -389,10 +389,10 @@ void cSC4TrafficSimulator::UpdateNetworkMap(int x1, int z1, int x2, int z2)
 			bool carriesTraffic = false;
 			for (int i = 0; i < 13; i++)
 			{
-				if (kIsTrafficNetwork[i] && network->HasNetwork(i))
+				if (kIsTrafficNetwork[i] && network->IsOfType(i))
 					carriesTraffic = true;
 			}
-			if (network->HasFlag(0x200000))
+			if (network->HasNetworkFlag(0x200000))
 				carriesTraffic = false;
 			if (!carriesTraffic)
 			{
@@ -404,7 +404,7 @@ void cSC4TrafficSimulator::UpdateNetworkMap(int x1, int z1, int x2, int z2)
 			int cellX, cellZ;
 			occupant->GetPosition(position);
 			city->PositionToCell(position.x, position.z, &cellX, &cellZ);
-			cISC4NetworkPieces *networkPieces = 0;
+			cISC4PathInfo *networkPieces = 0;
 			tCellLinks &cell = Cell(cellX, cellZ);
 			for (int travelType = 0; travelType < 6; travelType++)
 			{
@@ -415,7 +415,7 @@ void cSC4TrafficSimulator::UpdateNetworkMap(int x1, int z1, int x2, int z2)
 					int sidePaths = 0;
 					for (int otherSide = 0; otherSide < 4; otherSide++)
 					{
-						if (network->HasPath(networkMask, side, otherSide))
+						if (network->PathConnectionExists(networkMask, side, otherSide))
 						{
 							pathCount++;
 							sidePaths++;
@@ -425,7 +425,7 @@ void cSC4TrafficSimulator::UpdateNetworkMap(int x1, int z1, int x2, int z2)
 								{
 									cell.paths[layer] |= 1 << (otherSide + side * 4);
 									if (layer == 1)
-										AddTransitStop(cellX, cellZ, network->GetPieces(), side, otherSide);
+										AddTransitStop(cellX, cellZ, network->GetPathInfo(), side, otherSide);
 								}
 							}
 						}
@@ -434,11 +434,11 @@ void cSC4TrafficSimulator::UpdateNetworkMap(int x1, int z1, int x2, int z2)
 					{
 						if (networkPieces == 0)
 						{
-							networkPieces = network->GetPieces();
+							networkPieces = network->GetPathInfo();
 							if (networkPieces == 0)
 								continue;
 						}
-						if (networkPieces->IsConnected(networkMask, side, 0xff, 0, 0))
+						if (networkPieces->GetPath(networkMask, side, 0xff, 0, 0))
 						{
 							pathCount++;
 							for (int layer = 0; layer < 9; layer++)
@@ -453,16 +453,16 @@ void cSC4TrafficSimulator::UpdateNetworkMap(int x1, int z1, int x2, int z2)
 				{
 					tTravelCost *cost = AddConnection(travelType, cellX, cellZ);
 					cost->pathCount = (uint8_t)pathCount;
-					if (travelType == 1 && IsBridge(cellX, cellZ))
+					if (travelType == 1 && IsRoadDamaged(cellX, cellZ))
 						cost->field_0x08 = bridgeCost;
 					else
 						cost->field_0x08 = 0;
-					if (network->HasFlag(0x40000))
+					if (network->HasNetworkFlag(0x40000))
 						cost->flags |= 1;
 					cost->network = 0xff;
 					for (int i = 0; i < 13; i++)
 					{
-						if ((kNetworkTravelTypes[i] & (1 << travelType)) && network->HasNetwork(i))
+						if ((kNetworkTravelTypes[i] & (1 << travelType)) && network->IsOfType(i))
 						{
 							if (i == 3)
 							{

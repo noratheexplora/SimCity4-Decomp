@@ -29,10 +29,10 @@ public:
 	virtual unsigned long AddRef();
 	virtual unsigned long Release();
 	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual unsigned long GetEffectID();              // +0x14, name inferred
+	virtual unsigned long GetTarget();              // +0x14, name inferred
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual unsigned long GetEffectKind();            // +0x34, name inferred
+	virtual unsigned long GetFamily();            // +0x34, name inferred
 };
 class cSC4FireOccupant : public cISC4FireOccupant, public cISC4Occupant
 {
@@ -40,15 +40,15 @@ public:
 	// inferred: the binary passes this + 4 without the null test of a pointer conversion
 	cISC4Occupant *AsOccupant() { return this; }
 };
-class cISC4EffectManager                                          // name inferred
+class cISC4DisasterLayer                                          // name inferred
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void StartEffect(void *owner, int, int, unsigned long effectID, int, int);   // +0x34, name inferred
+	virtual void RegisterDisasterLocation(void *owner, int, int, unsigned long effectID, int, int);   // +0x34, name inferred
 	virtual void vfn_0x38();
-	virtual bool StopEffect(void *owner, unsigned long effectID);   // +0x3C, name inferred
+	virtual bool UnregisterDisasterLocationByOccupant(void *owner, unsigned long effectID);   // +0x3C, name inferred
 };
 class cISC4City
 {
@@ -68,7 +68,7 @@ public:
 	virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100();
 	virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114();
 	virtual void vfn_0x118(); virtual void vfn_0x11c();
-	virtual cISC4EffectManager *GetEffectManager();   // +0x120, name inferred
+	virtual cISC4DisasterLayer *GetDisasterLayer();   // +0x120, name inferred
 };
 extern cISC4City *gCity;                                          // 0xB43CEC
 class cISC4OccupantManager
@@ -106,16 +106,16 @@ bool cSC4DisasterInstanceFire::RemoveFire(cSC4FireOccupant *fire)
 		if (*it == fire)
 		{
 			FUN_00579500(fire, false);
-			if (gCity->GetEffectManager()->StopEffect(effectOwner, fire->GetEffectID()))
+			if (gCity->GetDisasterLayer()->UnregisterDisasterLocationByOccupant(effectOwner, fire->GetTarget()))
 			{
-				unsigned long kind = fire->GetEffectKind();
+				unsigned long kind = fire->GetFamily();
 				FireList::iterator other = fires.begin();
 				for (; other != end; ++other)
 				{
 					cSC4FireOccupant *candidate = *other;
-					if (candidate != fire && candidate->GetEffectKind() == kind)
+					if (candidate != fire && candidate->GetFamily() == kind)
 					{
-						gCity->GetEffectManager()->StartEffect(effectOwner, 0, 0, candidate->GetEffectID(), field_0xc4, 0);
+						gCity->GetDisasterLayer()->RegisterDisasterLocation(effectOwner, 0, 0, candidate->GetTarget(), field_0xc4, 0);
 						break;
 					}
 				}

@@ -73,21 +73,21 @@ typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
 struct cISC4NetworkOccupant : cIGZUnknown
 {
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool HasFlag(uint32_t flag);	// +0x20
+	virtual bool HasNetworkFlag(uint32_t flag);	// +0x20
 	virtual bool HasAnyNetworkFlag(uint32_t flags);	// +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual uint32_t GetNetworkFlags();	// +0x30
+	virtual uint32_t GetNetworkFlag();	// +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
 	virtual void vfn_0x94();
-	virtual uint32_t GetEdgeFlags(int network);	// +0x98
+	virtual uint32_t GetEdgeTypesFlag(int network);	// +0x98
 	virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0();
 	virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8();
 	virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0();
 	virtual void vfn_0xe4(); virtual void vfn_0xe8();
-	virtual void GetCell(uint32_t &x, uint32_t &z);	// +0xec
+	virtual void GetOccupiedCell(uint32_t &x, uint32_t &z);	// +0xec
 };
 struct cISC4NetworkSurface : cIGZUnknown
 {
@@ -104,7 +104,7 @@ struct cISC4NetworkSurface : cIGZUnknown
 };
 struct cISC4OccupantFilter : cIGZUnknown
 {
-	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
+	virtual bool vfn_0x0C(cISC4Occupant *occupant);
 };
 // 0x10 bytes; constructor 0x0061F530, allocation 0x005E55E0
 struct cSC4NetworkORFilter : cISC4OccupantFilter
@@ -144,25 +144,25 @@ struct cISC4City : cIGZUnknown
 	virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140();
 	virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158();
 	virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual uint32_t GetCellCountX();	// +0x174
-	virtual uint32_t GetCellCountZ();	// +0x178
+	virtual uint32_t CellCountX();	// +0x174
+	virtual uint32_t CellCountZ();	// +0x178
 };
 struct cISTETerrain : cIGZUnknown
 {
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual float GetVertexAltitude(uint32_t x, uint32_t z);	// +0x38
+	virtual float GetAltitudeAtVertex(uint32_t x, uint32_t z);	// +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-	virtual float GetVertexWaterDepth(uint32_t x, uint32_t z);	// +0x84
+	virtual float GetWaterDepthAtVertex(uint32_t x, uint32_t z);	// +0x84
 	virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
 	virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
 	virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4();
 	virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114();
-	virtual bool IsCellSplitOtherWay(uint32_t x, uint32_t z);	// +0x118
+	virtual bool IsTriangulationFlipped(uint32_t x, uint32_t z);	// +0x118
 };
 struct cISC4BuildingInfo : cIGZUnknown
 {
@@ -174,7 +174,7 @@ struct cISC4BuildingInfo : cIGZUnknown
 };
 struct cISC4BuildingOccupant : cIGZUnknown
 {
-	virtual cISC4BuildingInfo *GetInfo();	// +0x0c
+	virtual cISC4BuildingInfo *AsOccupant();	// +0x0c
 };
 struct cISC4Lot : cIGZUnknown
 {
@@ -257,8 +257,8 @@ inline bool HasAtMostOneSide(uint32_t edges)
 // height of the land or of the water over it
 inline float GetSurfaceHeight(cISTETerrain *terrain, uint32_t x, uint32_t z)
 {
-	float depth = terrain->GetVertexWaterDepth(x, z);
-	return terrain->GetVertexAltitude(x, z) + (fabsf(depth) + depth) * 0.5f;
+	float depth = terrain->GetWaterDepthAtVertex(x, z);
+	return terrain->GetAltitudeAtVertex(x, z) + (fabsf(depth) + depth) * 0.5f;
 }
 
 #pragma code_seg(".text$0060ACD0")
@@ -270,8 +270,8 @@ void cSC4NetworkQuadBuilder::Build()
 	cRZAutoRefCount<cSC4NetworkORFilter> filter(new cSC4NetworkORFilter(0x1f4f));
 	manager->GetOccupants(&occupants, 0, 0, 0xc772bf98, -1);
 
-	uint32_t cellCountX = DAT_00b43cec->GetCellCountX();
-	uint32_t cellCountZ = DAT_00b43cec->GetCellCountZ();
+	uint32_t cellCountX = DAT_00b43cec->CellCountX();
+	uint32_t cellCountZ = DAT_00b43cec->CellCountZ();
 	// four quarters per cell, each: network slot + 1, then the cell of the occupant (x << 8, z << 16)
 	std::vector<uint32_t> grid(256 * 256 * 4);
 
@@ -283,20 +283,20 @@ void cSC4NetworkQuadBuilder::Build()
 		occupant->Release();
 		if (!network->HasAnyNetworkFlag(0x1f4f))
 			continue;
-		network->GetCell(x, z);
+		network->GetOccupiedCell(x, z);
 		uint32_t *cell = &grid[((x << 8) + z) * 4];
-		uint32_t flags = network->GetNetworkFlags() & 0x1f4f;
-		if (flags == 9 && HasAtMostOneSide(network->GetEdgeFlags(0)) && HasAtMostOneSide(network->GetEdgeFlags(3)))
+		uint32_t flags = network->GetNetworkFlag() & 0x1f4f;
+		if (flags == 9 && HasAtMostOneSide(network->GetEdgeTypesFlag(0)) && HasAtMostOneSide(network->GetEdgeTypesFlag(3)))
 			flags = 8;
 		for (uint32_t i = 0; i < 9; ++i)
 		{
 			uint32_t type = DAT_00aa76b8[i];
 			if (DAT_00aa7540[type] & flags)
 			{
-				uint32_t edges = network->GetEdgeFlags(type);
+				uint32_t edges = network->GetEdgeTypesFlag(type);
 				if (edges == 0)
 				{
-					if (network->HasFlag(0x100000))
+					if (network->HasNetworkFlag(0x100000))
 						continue;
 				}
 				else if ((edges & 0x04040404) == 0)
@@ -389,7 +389,7 @@ void cSC4NetworkQuadBuilder::Build()
 					if (lot)
 					{
 						cISC4BuildingOccupant *building = lot->GetBuilding();
-						if (building && !building->GetInfo()->IsInGroup(0x1509))
+						if (building && !building->AsOccupant()->IsInGroup(0x1509))
 							continue;
 					}
 					texture = mSeaportTexture;
@@ -406,7 +406,7 @@ void cSC4NetworkQuadBuilder::Build()
 						cISC4BuildingOccupant *building = lot->GetBuilding();
 						if (building)
 						{
-							cISC4BuildingInfo *info = building->GetInfo();
+							cISC4BuildingInfo *info = building->AsOccupant();
 							if (info->IsInGroup(0x1006))
 							{
 								texture = mBuildingTexture_0x1006;
@@ -465,7 +465,7 @@ void cSC4NetworkQuadBuilder::Build()
 				corners[3].y = GetSurfaceHeight(terrain, x, z + 1);
 				corners[4].x = corners[0].x + 8.0f;
 				corners[4].z = corners[0].z + 8.0f;
-				if (terrain->IsCellSplitOtherWay(x, z))
+				if (terrain->IsTriangulationFlipped(x, z))
 					corners[4].y = (corners[3].y + corners[1].y) * 0.5f;
 				else
 					corners[4].y = (corners[2].y + corners[0].y) * 0.5f;

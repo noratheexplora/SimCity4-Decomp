@@ -30,7 +30,7 @@ public:
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec();
 	virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
-	virtual void AltitudesChanged(int a, int b, const tVertexRect &rect, int flags);   // 0x110
+	virtual void RedisplayTerrain(int a, int b, const tVertexRect &rect, int flags);   // 0x110
 	virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120();
 	virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130();
 	virtual void vfn_0x134();
@@ -211,7 +211,7 @@ void cSTEVolcanoLava::DoLavaFlow(uint32_t elapsed)
 	FUN_0075f090();
 	if (changed.left <= changed.right && changed.top <= changed.bottom)
 	{
-		mTerrain->AltitudesChanged(1, 1, changed, 3);
+		mTerrain->RedisplayTerrain(1, 1, changed, 3);
 		if (++mChangeCount >= 100)
 		{
 			mTerrain->vfn_0x13c();

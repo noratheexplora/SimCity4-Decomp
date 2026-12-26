@@ -182,7 +182,7 @@ public:
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual void ForEachEntry(const cRZString &section, tEntryCallback callback, void *data);   // 0x34
+	virtual void EnumEntries(const cRZString &section, tEntryCallback callback, void *data);   // 0x34
 };
 struct tIntersectionReadContext
 {
@@ -202,7 +202,7 @@ void __cdecl ReadIntersectionRule(const cRZString *section, const cRZString *val
 	tIntersectionReadContext *context = static_cast<tIntersectionReadContext *>(data);
 	if (section->BeginsWith("Ordering", 8))
 	{
-		context->file->ForEachEntry(*section, ReadIntersectionOrderingEntries, context);
+		context->file->EnumEntries(*section, ReadIntersectionOrderingEntries, context);
 	}
 	else if (section->BeginsWith("HighwayIntersectionInfo_", 24))
 	{
@@ -216,7 +216,7 @@ void __cdecl ReadIntersectionRule(const cRZString *section, const cRZString *val
 		rule.sourceRuleIDs[3] = ruleID;
 		context->cellLayout.clear();
 		context->consLayout.clear();
-		context->file->ForEachEntry(*section, ReadIntersectionRuleEntry, context);
+		context->file->EnumEntries(*section, ReadIntersectionRuleEntry, context);
 		if (!context->cellLayout.empty())
 			rule.SetCellLayout(context->cellLayout);
 		if (!context->consLayout.empty())

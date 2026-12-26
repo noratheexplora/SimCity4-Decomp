@@ -28,13 +28,13 @@ private:
 	cRZCellMapBool mCells;
 };
 
-class cISC4Service_00B43D00
+class cISC4Demolition
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); 
-	virtual void HighlightRegion(int kind, const cSC4CellRegion *region, int, int flags, int, int, int, int, int, int, int);   // +0x18
+	virtual void DemolishRegion(int kind, const cSC4CellRegion *region, int, int flags, int, int, int, int, int, int, int);   // +0x18
 };
-extern cISC4Service_00B43D00 *gService_00B43D00;
+extern cISC4Demolition *gService_00B43D00;
 class cISC4LotManager
 {
 public:
@@ -82,12 +82,12 @@ private:
 #pragma code_seg(".text$0049C610")
 void cSC4WinNetworkLotEditor::Refresh3DView()
 {
-	cISC4Service_00B43D00 *highlighter = gService_00B43D00;
+	cISC4Demolition *highlighter = gService_00B43D00;
 	cISC4LotManager *lotManager = gLotManager;
 	if (mActive)
 	{
 		cSC4CellRegion region(cCellRect(0, 0, 3, 3), true);
-		highlighter->HighlightRegion(1, &region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
+		highlighter->DemolishRegion(1, &region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
 		lotManager->vfn_0x64(0, 0, 3, 3);
 		UpdateNetworkLotConfiguration();
 		mTarget->vfn_0x34(mConfiguration);
@@ -100,7 +100,7 @@ void cSC4WinNetworkLotEditor::Refresh3DView()
 	else
 	{
 		cSC4CellRegion region(cCellRect(0, 0, 3, 3), true);
-		highlighter->HighlightRegion(1, &region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
+		highlighter->DemolishRegion(1, &region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
 		lotManager->vfn_0x64(0, 0, 3, 3);
 	}
 }

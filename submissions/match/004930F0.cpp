@@ -96,17 +96,17 @@ public:
 	virtual void vfn_0x0c();
 	VFN4(0x1) VFN4(0x2) VFN4(0x3)
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual cIGZUnknown *GetModel();                      // +0x4c
+	virtual cIGZUnknown *GetPlaceableObject();                      // +0x4c
 };
 class cISC4OccupantFilter : public cIGZUnknown
 {
 public:
-	virtual bool IsOccupantIncluded(cISC4Occupant *occupant) = 0;
+	virtual bool vfn_0x0C(cISC4Occupant *occupant) = 0;
 };
 class cISC4OccupantTypeFilter : public cIGZUnknown
 {
 public:
-	virtual bool IsOccupantTypeIncluded(uint32_t type) = 0;
+	virtual bool vfn_0x0C_2(uint32_t type) = 0;
 	virtual void vfn_0x10() = 0;
 	virtual void vfn_0x14() = 0;
 };
@@ -117,8 +117,8 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
-	virtual bool IsOccupantTypeIncluded(uint32_t type);
+	virtual bool vfn_0x0C(cISC4Occupant *occupant);
+	virtual bool vfn_0x0C_2(uint32_t type);
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 private:
@@ -129,8 +129,8 @@ class cSC4OccupantTypeFilter : public cSC4OccupantFilter
 {
 public:
 	cSC4OccupantTypeFilter() {}
-	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
-	virtual bool IsOccupantTypeIncluded(uint32_t type);
+	virtual bool vfn_0x0C(cISC4Occupant *occupant);
+	virtual bool vfn_0x0C_2(uint32_t type);
 	std::vector<uint32_t> types;                          // +0x0c
 };
 typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
@@ -177,7 +177,7 @@ void cSC4ModelMaker::CameraMoved()
 			for (OccupantList::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
 			{
 				cISC4Occupant *occupant = *it;
-				cRZAutoRefCount<cIGZUnknown> model(occupant->GetModel());
+				cRZAutoRefCount<cIGZUnknown> model(occupant->GetPlaceableObject());
 				occupant->Release();
 			}
 		}

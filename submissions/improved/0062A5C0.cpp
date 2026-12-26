@@ -135,7 +135,7 @@ struct cISC4OccupantManager : cIGZUnknown
 struct cISTETerrain : cIGZUnknown
 {
 	SLOT16 SLOT4 SLOT1
-	virtual float GetSeaLevel();	// +0x60
+	virtual float MaxAllowedHeight();	// +0x60
 };
 
 class cRZMessage2Standard
@@ -165,9 +165,9 @@ class cSC4NetworkTool;
 struct cISC4NetworkManager : cIGZUnknown
 {
 	SLOT4 SLOT1
-	virtual void DemolishOccupant(cSC4NetworkTool *tool, cISC4Occupant *occupant, bool *cellRemains);	// +0x20
+	virtual void RemoveOrReplaceOccupant(cSC4NetworkTool *tool, cISC4Occupant *occupant, bool *cellRemains);	// +0x20
 	SLOT2 SLOT1
-	virtual void GetConnectedOccupants(cISC4NetworkOccupant *occupant, OccupantList &occupants, int, int);	// +0x30
+	virtual void GetAllIntersectionPieces(cISC4NetworkOccupant *occupant, OccupantList &occupants, int, int);	// +0x30
 };
 cISC4NetworkManager *GetNetworkManager();	// 0x602680
 
@@ -208,7 +208,7 @@ public:
 	SLOT16 SLOT16 SLOT16 SLOT2
 	virtual void DestroyOccupantsAndResolve(const std::vector<cISC4NetworkOccupant *> &occupants);	// +0xc8
 	SLOT4
-	virtual void GetSegments(std::vector<tPathStep> *steps, std::list<int> *segments, int);	// +0xdc
+	virtual void vfn_0xDC(std::vector<tPathStep> *steps, std::list<int> *segments, int);	// +0xdc
 
 	bool GetNetworkOccupant(uint32_t x, uint32_t z, cIGZUnknown *filter, void **networkOccupant)	// 0x624B70
 	{
@@ -368,7 +368,7 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 								if (neighbor->HasNetworkFlag(0x100000))
 								{
 									OccupantList connected;
-									GetNetworkManager()->GetConnectedOccupants(neighbor, connected, 0, 0);
+									GetNetworkManager()->GetAllIntersectionPieces(neighbor, connected, 0, 0);
 									for (OccupantList::iterator it = connected.begin(), end = connected.end(); it != end; ++it)
 									{
 										cISC4Occupant *part = *it;
@@ -402,7 +402,7 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 			if (flags & 0x100000)
 			{
 				OccupantList connected;
-				GetNetworkManager()->GetConnectedOccupants(occupant, connected, 0, 0);
+				GetNetworkManager()->GetAllIntersectionPieces(occupant, connected, 0, 0);
 				for (OccupantList::iterator it = connected.begin(), end = connected.end(); it != end; ++it)
 				{
 					cISC4Occupant *part = *it;
@@ -436,7 +436,7 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 				occupantManager->DestroyOccupant(occupant->AsOccupant(), 0, 0);
 			}
 			else
-				GetNetworkManager()->DemolishOccupant(this, occupant->AsOccupant(), &cellRemains);
+				GetNetworkManager()->RemoveOrReplaceOccupant(this, occupant->AsOccupant(), &cellRemains);
 			if (cellRemains)
 				cellsToSolve.insert((z << 16) + x);
 			else
@@ -449,7 +449,7 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 		mCells.clear();
 		mVertexHeights.Clear();
 		mSteps.clear();
-		mVertexHeights.Init(0, mTerrain->GetSeaLevel() + 20.0);
+		mVertexHeights.Init(0, mTerrain->MaxAllowedHeight() + 20.0);
 		for (std::hash_set<uint32_t>::iterator it = cellsToSolve.begin(); it != cellsToSolve.end(); ++it)
 		{
 			uint32_t cell = *it;
@@ -506,7 +506,7 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 		mCellCount = 0;
 		SolveNetwork(-1, true);
 		std::list<int> segments;
-		GetSegments(&mSteps, &segments, 0);
+		vfn_0xDC(&mSteps, &segments, 0);
 		for (std::hash_set<uint32_t>::iterator it = mCells.begin(); it != mCells.end(); ++it)
 		{
 			tCellPoint cell(*it);

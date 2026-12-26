@@ -55,19 +55,19 @@ class cISCResExemplarCohort : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual int GetParentKey();                                    // +0x18
-	virtual void SetParentKey(int parent, int);                    // +0x1c
+	virtual int GetParent();                                    // +0x18
+	virtual void SetParent(int parent, int);                    // +0x1c
 	virtual void vfn_0x20();
-	virtual cISCPropertyHolder *AsPropertyHolder();                // +0x24
+	virtual cISCPropertyHolder *AsISCPropertyHolder();                // +0x24
 };
 class cISCResExemplar : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder *AsPropertyHolder();                // +0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();                // +0x1c
 	virtual void vfn_0x20();
-	virtual int GetParentKey();                                    // +0x24
-	virtual void SetParentKey(int parent, int);                    // +0x28
+	virtual int GetCohort();                                    // +0x24
+	virtual void SetCohort(int parent, int);                    // +0x28
 };
 struct cGZPersistResourceKey
 {
@@ -76,8 +76,8 @@ struct cGZPersistResourceKey
 class cIGZPersistResourceManager : public cIGZUnknown
 {
 public:
-	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t riid, void **object, uint32_t, void *);   // +0x0c
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **object, uint32_t, void *);          // +0x10
+	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **object, uint32_t, void *);   // +0x0c
+	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t riid, void **object, uint32_t, void *);          // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual void vfn_0x34();
@@ -104,21 +104,21 @@ void cSCExemplarResourceView::ReloadProperties()
 		{
 			cISCResExemplarCohort *source = 0;
 			cISCResExemplarCohort *copy = 0;
-			bool loaded = resources->GetResource(key, 0x452160fb, (void **)&source, 0, 0);
+			bool loaded = resources->GetPrivateResource(key, 0x452160fb, (void **)&source, 0, 0);
 			if (loaded)
-				loaded = resources->GetPrivateResource(key, 0x452160fb, (void **)&copy, 0, 0);
+				loaded = resources->GetResource(key, 0x452160fb, (void **)&copy, 0, 0);
 			if (loaded)
 			{
-				copy->AsPropertyHolder()->RemoveAllProperties(0);
-				copy->SetParentKey(source->GetParentKey(), 0);
-				if (source->AsPropertyHolder()->GetPropertyList(&list))
+				copy->AsISCPropertyHolder()->RemoveAllProperties(0);
+				copy->SetParent(source->GetParent(), 0);
+				if (source->AsISCPropertyHolder()->GetPropertyList(&list))
 				{
 					for (int count = list->GetCount(); count > 0; --count)
 					{
 						cISCProperty *property;
 						if (list->GetNext(0x452160ec, &property))
 						{
-							copy->AsPropertyHolder()->AddProperty(property, false);
+							copy->AsISCPropertyHolder()->AddProperty(property, false);
 							property->Release();
 						}
 					}
@@ -140,21 +140,21 @@ void cSCExemplarResourceView::ReloadProperties()
 		{
 			cISCResExemplar *source = 0;
 			cISCResExemplar *copy = 0;
-			bool loaded = resources->GetResource(key, 0xa52160f5, (void **)&source, 0, 0);
+			bool loaded = resources->GetPrivateResource(key, 0xa52160f5, (void **)&source, 0, 0);
 			if (loaded)
-				loaded = resources->GetPrivateResource(key, 0xa52160f5, (void **)&copy, 0, 0);
+				loaded = resources->GetResource(key, 0xa52160f5, (void **)&copy, 0, 0);
 			if (loaded)
 			{
-				copy->AsPropertyHolder()->RemoveAllProperties(0);
-				copy->SetParentKey(source->GetParentKey(), 0);
-				if (source->AsPropertyHolder()->GetPropertyList(&list))
+				copy->AsISCPropertyHolder()->RemoveAllProperties(0);
+				copy->SetCohort(source->GetCohort(), 0);
+				if (source->AsISCPropertyHolder()->GetPropertyList(&list))
 				{
 					for (int count = list->GetCount(); count > 0; --count)
 					{
 						cISCProperty *property;
 						if (list->GetNext(0x452160ec, &property))
 						{
-							copy->AsPropertyHolder()->AddProperty(property, false);
+							copy->AsISCPropertyHolder()->AddProperty(property, false);
 							property->Release();
 						}
 					}

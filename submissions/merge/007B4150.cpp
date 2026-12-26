@@ -195,18 +195,18 @@ public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT(0x80) SLOT(0x84) SLOT(0x88)
 	virtual int GetLineHeight();                                 // +0x8c
 	SLOT4(0x9) SLOT4(0xa) SLOT4(0xb)
-	virtual int GetTextWidth(const char *text, uint32_t length); // +0xc0
+	virtual int GetStringWidth(const char *text, uint32_t length); // +0xc0
 	SLOT(0xc4)
-	virtual void FitText(cIGZString &text, uint32_t style, const cRZRect &area, int);   // +0xc8
-	virtual void DrawText(cIGZBuffer *target, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t background, int, int);   // +0xcc
+	virtual void FormatForEllipsis(cIGZString &text, uint32_t style, const cRZRect &area, int);   // +0xc8
+	virtual void DrawTextLine(cIGZBuffer *target, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t background, int, int);   // +0xcc
 };
-class cIGZFontService
+class cIGZWinCtrlMgr
 {
 public:
 	SLOT4(0x0) SLOT(0x10)
-	virtual cIGZFont *GetFont(int id);                           // +0x14
+	virtual cIGZFont *SystemFont(int id);                           // +0x14
 	SLOT(0x18) SLOT(0x1c) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT(0x80) SLOT(0x84) SLOT(0x88)
-	virtual uint32_t GetStyle(uint32_t id);                      // +0x8c
+	virtual uint32_t DefaultText(uint32_t id);                      // +0x8c
 };
 class cIGZFramework
 {
@@ -225,10 +225,10 @@ public:
 			framework->GetSystemService(0xc2c2eb0f, 0x22c2eb1f, reinterpret_cast<void **>(&service));
 	}
 	~cFontServicePtr();                                          // 0x007B24B0
-	cIGZFontService *operator->() const { return service; }
-	cIGZFontService *service;
+	cIGZWinCtrlMgr *operator->() const { return service; }
+	cIGZWinCtrlMgr *service;
 };
-class cIGZCanvas
+class cIGZDrawContext
 {
 public:
 	SLOT(0x00)
@@ -241,7 +241,7 @@ public:
 	virtual void vfn_0x58(int);
 	virtual void vfn_0x5c(int);
 	SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT(0x90) SLOT(0x94)
-	virtual void Draw(cIGZBuffer *image, const cRZRect &from, const cRZRect &to);   // +0x98
+	virtual void Blt(cIGZBuffer *image, const cRZRect &from, const cRZRect &to);   // +0x98
 };
 class cIGZCOM
 {
@@ -260,9 +260,9 @@ public:
 	SLOT4(0x9) SLOT(0xa0) SLOT(0xa4) SLOT(0xa8)
 	virtual bool vfn_0xac();
 	SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf) SLOT(0x100)
-	virtual int GetTutorialID();                                 // +0x104
+	virtual int GetTutorialGUID();                                 // +0x104
 	SLOT(0x108)
-	virtual bool IsEstablished();                                // +0x10c, the name is a guess
+	virtual bool IsTutorial();                                // +0x10c, the name is a guess
 };
 class cISC4Region
 {
@@ -270,7 +270,7 @@ public:
 	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
 	virtual cISC4RegionalCity **GetCity(int x, int z);           // +0x2c
 };
-class cISC4RegionManager
+class cISC4Nation
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
@@ -290,7 +290,7 @@ class cISC4App
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT(0x80) SLOT(0x84)
-	virtual cISC4RegionManager *GetRegionManager();              // +0x88
+	virtual cISC4Nation *GetNation();              // +0x88
 	SLOT(0x8c) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT(0xc0)
 	virtual cSC4TutorialRegistry *GetTutorialRegistry();         // +0xc4
 };
@@ -569,9 +569,9 @@ void cSC4WinRegionView::CenterPoint(const cRegionTile &tile, int &x, int &y) con
 inline void HideTutorialMayor(cISC4RegionalCity *city, cIGZString &mayorName)
 {
 	cSC4TutorialRegistry *tutorials = DAT_00b43c94->GetTutorialRegistry();
-	if (city->IsEstablished())
+	if (city->IsTutorial())
 	{
-		cTutorialItem *item = tutorials->GetItem(city->GetTutorialID());
+		cTutorialItem *item = tutorials->GetItem(city->GetTutorialGUID());
 		if (item && item->hidesMayorName)
 			mayorName.Resize(0);
 	}
@@ -618,18 +618,18 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 		area.MoveTo(tileX, tileY);
 		if (area.Intersect(area, target->GetArea()))
 		{
-			cISC4RegionalCity **city = DAT_00b43c94->GetRegionManager()->GetRegion(region)->GetCity(tile->cityX, tile->cityZ);
+			cISC4RegionalCity **city = DAT_00b43c94->GetNation()->GetRegion(region)->GetCity(tile->cityX, tile->cityZ);
 			if (city)
 			{
-				bool established = (*city)->IsEstablished();
+				bool established = (*city)->IsTutorial();
 				if ((established || (*city)->vfn_0xac()) && (tile != selectedTile || showSelectedName) && (established || showNames))
 				{
 					cFontServicePtr fonts;
 					int labelX = tile->labelX + tileX;
 					int labelY = tile->labelY + tileY;
 					// (signed arithmetic: the binary halves the first constant as a signed number, 0x7B450B)
-					cIGZFont *nameFont = fonts->GetFont((int)0x8a8cc984 - tile->size * 2);
-					cIGZFont *mayorFont = fonts->GetFont((int)0x8a8cc985 - tile->size * 2);
+					cIGZFont *nameFont = fonts->SystemFont((int)0x8a8cc984 - tile->size * 2);
+					cIGZFont *mayorFont = fonts->SystemFont((int)0x8a8cc985 - tile->size * 2);
 					target->MakeColor(0x3c, 0x53, 0x8c);
 					uint32_t color = target->MakeColor(0xde, 0xe8, 0xe3);
 					cRZString cityName;
@@ -640,19 +640,19 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 					const cRZRect &imageArea = tile->image->GetArea();
 					int maximumWidth = imageArea.Width() * 4 / 3;
 					cRZRect textArea(0, 0, maximumWidth, nameFont->GetLineHeight());
-					uint32_t style = fonts->GetStyle(0x5377be31);
-					nameFont->FitText(cityName, style, textArea, 0);
-					mayorFont->FitText(mayorName, style, textArea, 0);
-					int nameX = labelX - nameFont->GetTextWidth(cityName.data(), cityName.size()) / 2;
-					int mayorX = labelX - mayorFont->GetTextWidth(mayorName.data(), mayorName.size()) / 2;
+					uint32_t style = fonts->DefaultText(0x5377be31);
+					nameFont->FormatForEllipsis(cityName, style, textArea, 0);
+					mayorFont->FormatForEllipsis(mayorName, style, textArea, 0);
+					int nameX = labelX - nameFont->GetStringWidth(cityName.data(), cityName.size()) / 2;
+					int mayorX = labelX - mayorFont->GetStringWidth(mayorName.data(), mayorName.size()) / 2;
 					int nameY = labelY - nameFont->GetLineHeight();
 					int mayorY = mayorFont->GetLineHeight() + nameY;
-					nameFont->DrawText(target, nameX, nameY, cityName.data(), cityName.size(), color, 0x8000000, 0, 0);
-					mayorFont->DrawText(target, mayorX, mayorY, mayorName.data(), mayorName.size(), color, 0x8000000, 0, 0);
+					nameFont->DrawTextLine(target, nameX, nameY, cityName.data(), cityName.size(), color, 0x8000000, 0, 0);
+					mayorFont->DrawTextLine(target, mayorX, mayorY, mayorName.data(), mayorName.size(), color, 0x8000000, 0, 0);
 				}
 				if (displayMode)
 				{
-					cRZAutoRefCount<cIGZCanvas> canvas;
+					cRZAutoRefCount<cIGZDrawContext> canvas;
 					RZGetCOM()->GetClassObject(0x0ae6320e, 0x2ae63219, canvas.AsPPVoid());
 					canvas->SetTarget(target);
 					canvas->SetColor(0xffffffff);
@@ -663,7 +663,7 @@ void cSC4WinRegionView::RenderTile(cIGZBuffer *target, int x, int y)
 						cRZRect from = marker->image->GetArea();
 						cRZRect to = from;
 						to.Offset(marker->x - from.Width() / 2 - x, marker->y - from.Height() / 2 - y);
-						canvas->Draw(marker->image, from, to);
+						canvas->Blt(marker->image, from, to);
 					}
 				}
 			}

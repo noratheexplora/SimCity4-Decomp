@@ -48,7 +48,7 @@ class cSC4TrafficNetworkMap
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual cISC4NetworkOccupant **GetNeighbor(cISC4NetworkOccupant *occupant, uint8_t edge, int kind, int side);   // +0x3c
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t edge, int kind, int side);   // +0x3c
 };
 extern cSC4TrafficNetworkMap *DAT_00b43d54;
 
@@ -99,7 +99,7 @@ cSC4TrafficAutomaton *cSC4TrafficAutomaton::FindLeader()
 		{
 			uint8_t entryEdge = path.entryEdge;
 			uint32_t side = path.side & 0xf;
-			cISC4NetworkOccupant **neighbor = DAT_00b43d54->GetNeighbor(occupant, entryEdge, 0, side);
+			cISC4NetworkOccupant **neighbor = DAT_00b43d54->GetTileInfoAtNeighborEdge(occupant, entryEdge, 0, side);
 			if (neighbor)
 				return FindLeaderInTile(*neighbor, (((uint8_t)((entryEdge + 2) % 4) | (side << 16)) << 8) | 0xff, 0x0f00ff00, 0x0f00ff00);
 		}

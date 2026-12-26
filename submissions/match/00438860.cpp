@@ -62,7 +62,7 @@ public:
 	virtual void vfn_0xe8();
 	virtual void vfn_0xec();
 	virtual void vfn_0xf0();
-	virtual void GetMySimImageFolder(cRZString &folder);   // 0xf4
+	virtual void GetMySimDirectory(cRZString &folder);   // 0xf4
 };
 class cISC4City : public cIGZUnknown
 {
@@ -140,11 +140,11 @@ public:
 class cIGZBuffer : public cIGZUnknown
 {
 };
-class cIGZWinPicture : public cIGZUnknown
+class cIGZWinBMP : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
-	virtual void SetImage(cIGZBuffer *image);   // 0x10
+	virtual void SetBMP(cIGZBuffer *image);   // 0x10
 };
 class cIGZWin : public cIGZUnknown
 {
@@ -157,7 +157,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual cIGZWin *GetMainWindow();   // 0x2c
+	virtual cIGZWin *GetParentWin();   // 0x2c
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
@@ -181,14 +181,14 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin *GetChildWindow(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **object);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);   // 0x94
 	virtual void vfn_0x98();
 	virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
-	virtual int GetHeight();   // 0xa4
-	virtual int GetWidth();   // 0xa8
+	virtual int GetW();   // 0xa4
+	virtual int GetH();   // 0xa8
 	virtual void vfn_0xac();
 	virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
@@ -221,7 +221,7 @@ class cIGZWinOwner : public cIGZUnknown
 public:
 	virtual cIGZWin *AsWin();   // 0x0c
 };
-class cIGZCursorManager : public cIGZUnknown
+class cIGZWinMgr : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -258,9 +258,9 @@ public:
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual void vfn_0x94(cIGZWin *window);   // 0x94
+	virtual void GZSetFocus(cIGZWin *window);   // 0x94
 };
-cIGZCursorManager *RZGetCursorManager();   // 0x00913C46
+cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
 
 struct cGZPersistResourceKey
 {
@@ -362,16 +362,16 @@ bool cSC4MySimInputControl::Init(cSC4MySim *sim)
 	{
 		mySim = sim;
 		field_0x34 = DAT_00b43cec->vfn_0x11c();
-		RZGetCursorManager()->vfn_0x94(view->AsWin());
+		RZGetWinMgr()->GZSetFocus(view->AsWin());
 		if (!panel)
 		{
 			cGZPersistResourceKey script(0, 0x96a006b0, 0x6a9455c9);
 			if (SC4CreateWindowFromScript(script, view->AsWin(), 0x27df05be, 0x5386d516, panel.AsPPVoid()))
 			{
-				panelWidth = panel->AsWin()->GetWidth();
-				panelHalfHeight = panel->AsWin()->GetHeight() / 2;
+				panelWidth = panel->AsWin()->GetH();
+				panelHalfHeight = panel->AsWin()->GetW() / 2;
 				panel->AsWin()->SetFlag(0x200000, true);
-				frame = panel->AsWin()->GetMainWindow()->GetChildWindow(0x27df05bf);
+				frame = panel->AsWin()->GetParentWin()->GetChildWindowFromIDRecursive(0x27df05bf);
 				frame->SetFlag(0x200000, true);
 				uint32_t instance = sim->GetImageInstance();
 				cSLBuffer buffer(false);
@@ -381,18 +381,18 @@ bool cSC4MySimInputControl::Init(cSC4MySim *sim)
 				{
 					cRZString name(sim->GetImageName());
 					cRZString path;
-					DAT_00b43c94->GetMySimImageFolder(path);
+					DAT_00b43c94->GetMySimDirectory(path);
 					path.append(name.begin(), name.end());
 					buffer.SetFileName(path);
 					buffer.SetFormat(8);
 				}
 				if (buffer.Load())
 				{
-					cRZAutoRefCount<cIGZWinPicture> picture;
-					if (panel->AsWin()->GetChildAs(0xea9457ba, 0xc12cea13, picture.AsPPVoid()))
-						picture->SetImage(buffer.image);
-					if (frame->GetChildAs(0xea9457bb, 0xc12cea13, picture.AsPPVoid()))
-						picture->SetImage(buffer.image);
+					cRZAutoRefCount<cIGZWinBMP> picture;
+					if (panel->AsWin()->GetChildAsRecursive(0xea9457ba, 0xc12cea13, picture.AsPPVoid()))
+						picture->SetBMP(buffer.image);
+					if (frame->GetChildAsRecursive(0xea9457bb, 0xc12cea13, picture.AsPPVoid()))
+						picture->SetBMP(buffer.image);
 				}
 			}
 		}

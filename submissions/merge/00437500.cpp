@@ -38,10 +38,17 @@ class cISC4Occupant : public cIGZUnknown
 public:
 	virtual void vfn_0x0c() = 0;
 	virtual void vfn_0x10() = 0;
-	virtual cISC4Occupant *AsOccupant() = 0;   // 0x14
+	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
 	virtual void GetPosition(cS3DVector3 &position) = 0;   // 0x20
+};
+class cISC4Automaton : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual cISC4Occupant *AsOccupant() = 0;   // 0x14
 };
 // one step of the commute; type 0xfe marks a change of vehicle
 struct SwitchPathSegment
@@ -72,7 +79,7 @@ public:
 	SwitchPathSegment **map;
 	uint32_t mapSize;
 };
-class cISC4PathFollower : public cIGZUnknown   // interface 0x8b99ee7c
+class cISC4TrafficAutomaton : public cIGZUnknown   // interface 0x8b99ee7c
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -216,8 +223,8 @@ public:
 	virtual void vfn_0x234() = 0;
 	virtual void vfn_0x238() = 0;
 	virtual void vfn_0x23c() = 0;
-	virtual cPath *GetPath() = 0;   // 0x240
-	virtual void SetPath(const cPath &path, bool a, bool b) = 0;   // 0x244
+	virtual cPath *GetRouteInfo() = 0;   // 0x240
+	virtual void SetRouteInfo(const cPath &path, bool a, bool b) = 0;   // 0x244
 };
 class cIGZMessage2 : public cIGZUnknown
 {
@@ -229,7 +236,7 @@ public:
 	virtual void vfn_0x1c() = 0;
 	virtual void vfn_0x20() = 0;
 	virtual uint8_t GetByte() = 0;   // 0x24
-	virtual cISC4Occupant *GetOccupant() = 0;   // 0x28
+	virtual cISC4Automaton *GetAutomaton() = 0;   // 0x28
 	virtual void vfn_0x2c() = 0;
 	virtual void vfn_0x30() = 0;
 	virtual void vfn_0x34() = 0;
@@ -273,7 +280,7 @@ public:
 	virtual bool AddNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;      // 0x14
 	virtual bool RemoveNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;   // 0x18
 };
-class cISC4ViewControl : public cIGZUnknown
+class cISC4VehicleManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -344,7 +351,7 @@ struct cLocation
 };
 
 extern cIGZMessageServer2 *DAT_00b43ccc;
-extern cISC4ViewControl *DAT_00b43d44;
+extern cISC4VehicleManager *DAT_00b43d44;
 
 class cSC4MySimDispatch : public cRZUnknown, public cIGZMessageTarget2, public cIGZSerializable
 {
@@ -424,13 +431,13 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 		case 5:
 			if (state == 2 && !GetFlagBit16())
 			{
-				cRZAutoRefCount<cISC4PathFollower> follower;
+				cRZAutoRefCount<cISC4TrafficAutomaton> follower;
 				traveler->QueryInterface(0x8b99ee7c, follower.AsPPVoid());
-				cPath *path = follower->GetPath();
+				cPath *path = follower->GetRouteInfo();
 				if (path->size() > 1)
 				{
 					cPath rest(path->begin() + 1, path->end());
-					follower->SetPath(rest, true, false);
+					follower->SetRouteInfo(rest, true, false);
 				}
 				else
 				{
@@ -451,7 +458,7 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 			}
 			break;
 		case 9:
-			if (traveler && message->GetOccupant()->AsOccupant() == traveler)
+			if (traveler && message->GetAutomaton()->AsOccupant() == traveler)
 			{
 				if (current.occupant)
 				{
@@ -477,7 +484,7 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 			}
 			break;
 		case 2:
-			if (traveler && message->GetOccupant()->AsOccupant() == traveler)
+			if (traveler && message->GetAutomaton()->AsOccupant() == traveler)
 			{
 				if (GetFlagBit16())
 				{
@@ -513,7 +520,7 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 	case 0xa6b79601:
 	case 0xa6b79611:
 	{
-		cISC4ViewControl *view = DAT_00b43d44;   // read before field_0x10 is tested
+		cISC4VehicleManager *view = DAT_00b43d44;   // read before field_0x10 is tested
 		if (field_0x10 && !view->vfn_0x8c() && !view->vfn_0x34())
 		{
 			view->vfn_0x88(0);

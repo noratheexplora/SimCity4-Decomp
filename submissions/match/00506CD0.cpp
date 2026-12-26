@@ -74,7 +74,7 @@ public:
 	virtual void vfn_0xe4();
 	virtual void vfn_0xe8();
 	virtual void vfn_0xec();
-	virtual void UpdateVisibility(); // +0xf0
+	virtual void UpdateZoomAndRotation(); // +0xf0
 	bool HandleViewChanged();
 	char pad_0x04[0x10];
 	tRect_00506CD0 viewBounds;
@@ -86,7 +86,7 @@ bool cSC4AutomataManager_00506CD0::HandleViewChanged()
 	previousBounds = viewBounds;
 	viewBounds = DAT_00b43dd8->GetBounds();
 	viewBounds.Expand(64.0f);
-	UpdateVisibility();
+	UpdateZoomAndRotation();
 	return true;
 }
 #pragma code_seg()

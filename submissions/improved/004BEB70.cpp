@@ -17,17 +17,17 @@ struct cCellRect {
     cCellRect(long l, long t, long r, long b) : left(l), top(t), right(r), bottom(b) {}
 };
 struct cISC4LotConfiguration { V4 V1 V1 V1 virtual void GetSize(int *width, int *depth); };                  // +0x1c
-struct cISC4Occupant { V4 V4 V4 virtual unsigned long GetFlags(); };                                            // +0x30
-struct cISC4OccupantManager { V4 V4 virtual cISC4Occupant *GetOccupant(int x, int z, unsigned long mask, int flag); };   // +0x20
-struct cISC4City { V16 V16 V4 V4 virtual cISC4OccupantManager *GetOccupantManager(); };                         // +0xa0
-struct cISTETerrain { V4 V1 V1 virtual float GetCellSize(); virtual int GetCellCountX(); virtual int GetCellCountZ(); };                  // +0x1c, +0x20
-struct cISC4DemolitionManager { V4 V1 V1 virtual bool Demolish(int commit, cCellRect *cells, int arg3, int flags, int arg5, int arg6, int cost, int arg8, int arg9, int arg10, int arg11); };   // +0x18
+struct cISC4NetworkOccupant { V4 V4 V4 virtual unsigned long GetNetworkFlag(); };                                     // +0x30
+struct cISC4TrafficNetwork { V4 V4 virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, unsigned long mask, int flag); };   // +0x20
+struct cISC4City { V16 V16 V4 V4 virtual cISC4TrafficNetwork *GetTrafficNetwork(); };                         // +0xa0
+struct cISTETerrain { V4 V1 V1 virtual float CellWidth(); virtual int CellCountX(); virtual int CellCountZ(); };                  // +0x1c, +0x20
+struct cISC4Demolition { V4 V1 V1 virtual bool DemolishRegion(int commit, cCellRect *cells, int arg3, int flags, int arg5, int arg6, int cost, int arg8, int arg9, int arg10, int arg11); };   // +0x18
 struct cRZCellMapBase { virtual void Clear(); int fields[4]; ~cRZCellMapBase(); };                               // dtor 00441A60
 struct cRZCellMapBool : cRZCellMapBase { cRZCellMapBool(int width, int height, const bool &fill); virtual void Clear(); inline ~cRZCellMapBool() {} };   // 004422A0
 struct cLotConfigurationMap { V4 V4 virtual cISC4LotConfiguration *GetLotConfiguration(int lotID); };             // +0x20
 extern cISC4City *g_b43cec;
 extern cISTETerrain *g_b43cf4;
-extern cISC4DemolitionManager *g_b43d00;
+extern cISC4Demolition *g_b43d00;
 struct cISC4LotManager { V16 V4 V1 virtual int CheckPlacement(cCellRect cells, int facing, cISC4LotConfiguration *lot); };   // +0x54
 extern cISC4LotManager *g_b43d08;
 struct cSC4ViewInputControlPlaceLot {
@@ -54,7 +54,7 @@ struct cSC4ViewInputControlPlaceLot {
                 width = depth;
                 depth = swapped;
             }
-            float cellSize = terrain->GetCellSize();
+            float cellSize = terrain->CellWidth();
             if (width % 2 != 0)
             {
                 int cell = (int)(x * (1.0f / cellSize));
@@ -83,7 +83,7 @@ struct cSC4ViewInputControlPlaceLot {
                 cells.top = cell - depth / 2;
                 cells.bottom = depth / 2 + cell - 1;
             }
-            if (cells.left >= 0 && cells.right < terrain->GetCellCountX() && cells.top >= 0 && cells.bottom < terrain->GetCellCountZ())
+            if (cells.left >= 0 && cells.right < terrain->CellCountX() && cells.top >= 0 && cells.bottom < terrain->CellCountZ())
                 return true;
         }
         return false;
@@ -91,21 +91,21 @@ struct cSC4ViewInputControlPlaceLot {
     // codegen-only: body of 004BEAB0 (integrated) visible so cl knows cells is not written
     __declspec(noinline) bool CanDemolishLot(cISC4LotConfiguration *, const cS3DVector3 &, int, const cCellRect &cells, int cost)
     {
-        cISC4DemolitionManager *manager = g_b43d00;
+        cISC4Demolition *manager = g_b43d00;
         struct { bool fill; cCellRect cells; } area;
         area.fill = true;
         area.cells = cells;
         cRZCellMapBool map(cells.right - cells.left + 1, cells.bottom - cells.top + 1, area.fill);
-        return manager->Demolish(0, &area.cells, 1, controlType == 0xf2 ? 0x800 : 0x2800, 1, 0, cost, 0, 0, 0, 0);
+        return manager->DemolishRegion(0, &area.cells, 1, controlType == 0xf2 ? 0x800 : 0x2800, 1, 0, cost, 0, 0, 0, 0);
     }
     // codegen-only: body of 004BE5D0 (integrated) visible so cl knows cells and center are not written
     __declspec(noinline) int GetRoadAccessScore(const cCellRect &cells, cISC4LotConfiguration *lot, const cS3DVector3 &, int facing)
     {
         cISTETerrain *terrain = g_b43cf4;
-        cISC4OccupantManager *occupants = g_b43cec->GetOccupantManager();
+        cISC4TrafficNetwork *occupants = g_b43cec->GetTrafficNetwork();
         int score = 0;
-        int cellCountX = terrain->GetCellCountX();
-        int cellCountZ = terrain->GetCellCountZ();
+        int cellCountX = terrain->CellCountX();
+        int cellCountZ = terrain->CellCountZ();
         int width, depth;
         lot->GetSize(&width, &depth);
         if (facing == 1 || facing == 3)
@@ -126,10 +126,10 @@ struct cSC4ViewInputControlPlaceLot {
         {
             if (x >= 0 && z >= 0 && x < cellCountX && z < cellCountZ)
             {
-                cISC4Occupant *occupant = occupants->GetOccupant(x, z, 0x449, 1);
+                cISC4NetworkOccupant *occupant = occupants->FindNetworkTile(x, z, 0x449, 1);
                 if (occupant)
                 {
-                    unsigned long flags = occupant->GetFlags();
+                    unsigned long flags = occupant->GetNetworkFlag();
                     if (flags & 0x40)
                         score += 4;
                     else if (flags & 1)

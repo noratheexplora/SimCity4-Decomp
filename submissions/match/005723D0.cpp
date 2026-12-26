@@ -59,7 +59,7 @@ public:
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c();
-	virtual void SetPositionAndDirection(const cS3DVector3 &position, const cS3DVector3 &direction);   // 0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // 0x40
 };
 class cSC4Watercraft : public cISC4Automaton
 {
@@ -76,7 +76,7 @@ public:
 	char pad_0x2bc[0x2cc - 0x2bc];
 	bool field_0x2cc;   // 0x2cc
 };
-class cISC4View3DWin
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x00();
@@ -96,7 +96,7 @@ public:
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual const cRZRect &GetVisibleCells();   // 0x44
+	virtual const cRZRect &GetVisibleCellRect();   // 0x44
 };
 class cISTETerrain
 {
@@ -232,9 +232,9 @@ public:
 	virtual void vfn_0x178();
 	virtual void vfn_0x17c();
 	virtual void vfn_0x180();
-	virtual void CellToPosition(int cellX, int cellZ, float *x, float *z);   // 0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z);   // 0x184
 	virtual void vfn_0x188();
-	virtual bool IsValidCell(int cellX, int cellZ);   // 0x18c
+	virtual bool CellIsInBounds(int cellX, int cellZ);   // 0x18c
 };
 class cRZRandomMT
 {
@@ -243,7 +243,7 @@ public:
 };
 class cIGZMessageTarget2;
 
-extern cISC4View3DWin *DAT_00b43d54;
+extern cISC4TrafficNetwork *DAT_00b43d54;
 extern cISTETerrain *DAT_00b43cf4;
 extern cISC4City *DAT_00b43cec;
 extern cRZRandomMT *DAT_00b22a78;
@@ -287,11 +287,11 @@ public:
 inline void cSC4WatercraftManager::GetEdgeCells(int &edge, std::vector<cCell> &cells)
 {
 	edge %= 4;
-	cRZRect area = DAT_00b43d54->GetVisibleCells();
+	cRZRect area = DAT_00b43d54->GetVisibleCellRect();
 	cS3DVector3 center(0.0f, DAT_00b43cf4->GetSeaLevel(), 0.0f);
 	float top = (float)area.top;
 	float left = (float)area.left;
-	DAT_00b43cec->CellToPosition((int)(((float)area.right - left) * 0.5f + left), (int)(((float)area.bottom - top) * 0.5f + top), &center.x, &center.z);
+	DAT_00b43cec->CellCenterToPosition((int)(((float)area.right - left) * 0.5f + left), (int)(((float)area.bottom - top) * 0.5f + top), &center.x, &center.z);
 	int width = area.right - area.left;
 	int height = area.bottom - area.top;
 	int i;
@@ -341,20 +341,20 @@ void cSC4WatercraftManager::PopulateVisibleArea(float elapsed)
 		if (DAT_00b22a78 && DAT_00b22a78->RandomDoubleUniform() > 0.1f)
 			return;
 	}
-	cRZRect area = DAT_00b43d54->GetVisibleCells();
+	cRZRect area = DAT_00b43d54->GetVisibleCellRect();
 	cS3DVector3 center(0.0f, DAT_00b43cf4->GetSeaLevel(), 0.0f);
 	float top = (float)area.top;
 	float left = (float)area.left;
-	DAT_00b43cec->CellToPosition((int)(((float)area.right - left) * 0.5f + left), (int)(((float)area.bottom - top) * 0.5f + top), &center.x, &center.z);
+	DAT_00b43cec->CellCenterToPosition((int)(((float)area.right - left) * 0.5f + left), (int)(((float)area.bottom - top) * 0.5f + top), &center.x, &center.z);
 	std::vector<cCell> cells;
 	GetEdgeCells(DAT_00b22abc, cells);
 	DAT_00b22abc++;
 	for (uint32_t i = 0; i < cells.size(); i++)
 	{
-		if (DAT_00b43cec->IsValidCell(cells[i].x, cells[i].z) && ClearToLaunchBoat(cells[i].x, cells[i].z, 2))
+		if (DAT_00b43cec->CellIsInBounds(cells[i].x, cells[i].z) && ClearToLaunchBoat(cells[i].x, cells[i].z, 2))
 		{
 			cS3DVector3 position;
-			DAT_00b43cec->CellToPosition(cells[i].x, cells[i].z, &position.x, &position.z);
+			DAT_00b43cec->CellCenterToPosition(cells[i].x, cells[i].z, &position.x, &position.z);
 			position.y = DAT_00b43cf4->GetSeaLevel();
 			cISC4Automaton *automaton;
 			if (secondKind)
@@ -368,7 +368,7 @@ void cSC4WatercraftManager::PopulateVisibleArea(float elapsed)
 				float inverse = DAT_00b0a18c / direction.Length();
 				direction *= inverse;
 				timeSinceBoat = 0.0f;
-				automaton->SetPositionAndDirection(position, direction);
+				automaton->MoveTo(position, direction);
 				cSC4Watercraft *boat = static_cast<cSC4Watercraft *>(automaton);
 				boat->SetWaitTime(45000.0f);
 				boat->field_0x2cc = secondKind;

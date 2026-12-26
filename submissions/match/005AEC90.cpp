@@ -65,12 +65,12 @@ struct cISTEAnimation { virtual void vfn_0x00(); virtual void vfn_0x04(); virtua
 struct cRefCountBase { virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release(); };   // +0x08
 struct cInstanceData { int field_0x00; };
 struct cModelInstanceData : cInstanceData, virtual cRefCountBase {};
-struct cISC4EffectsManager { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual bool HasEffect(const char *name); };   // +0x14
+struct cISC4EffectsManager { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual bool HasVisualEffect(const char *name); };   // +0x14
 extern cISC4EffectsManager *gEffectsManager;                 // 0xB43D1C
 inline bool HasEffect(const cIGZString &name)
 {
 	cISC4EffectsManager *manager = gEffectsManager;
-	return manager->HasEffect(name.ToChar());
+	return manager->HasVisualEffect(name.ToChar());
 }
 class cS3DModelProcessor
 {
@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void SetDescription(cSC4ParticlesDescription *newDescription);   // +0x28, 0x5B7C90
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void SetModelId(uint32_t modelId);               // +0x54
+	virtual void vfn_0x54(uint32_t modelId);               // +0x54
 	char pad_0x04[0x20];
 	cRZAutoRefCount<cSC4ParticlesDescription> description;                   // +0x24
 	char pad_0x28[0x1f8];
@@ -127,9 +127,9 @@ void cSC4ModelBasedParticlesEffect::SetDescription(cSC4ParticlesDescription *new
 	if ((modelId != 0 && modelId != 0xffffffff) || !newDescription->modelIds.empty())
 	{
 		if (newDescription->modelIds.empty())
-			SetModelId(modelId);
+			vfn_0x54(modelId);
 		else
-			SetModelId(newDescription->modelIds[gParticleRandom.RandomUint32Uniform(newDescription->modelIds.size())]);
+			vfn_0x54(newDescription->modelIds[gParticleRandom.RandomUint32Uniform(newDescription->modelIds.size())]);
 		if (model)
 		{
 			if (description->HasDrawFlag(0))

@@ -101,7 +101,7 @@ class cISTETerrain
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT(20)
-	virtual void *GetCell(uint32_t x, uint32_t z);      // +0x24
+	virtual void *GetVertIndex(uint32_t x, uint32_t z);      // +0x24
 };
 class cISTETerrainListener
 {
@@ -252,12 +252,12 @@ void cSTETerrain::ApplyBrushComponents(tBrush *brush, tBrushStroke *stroke)
 			break;
 		case tBrushComponent::kRain:
 		{
-			void *cell = GetCell(x, z);
+			void *cell = GetVertIndex(x, z);
 			function = mWater->Rain(cell, &context, &cells, context.strength);
 			break;
 		}
 		case tBrushComponent::kSpring:
-			mWater->CreateSpring(GetCell(x, z));
+			mWater->CreateSpring(GetVertIndex(x, z));
 			break;
 		}
 		if (function)

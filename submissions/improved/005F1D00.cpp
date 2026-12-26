@@ -40,20 +40,20 @@ public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual int GetState();                                                 // +0x3c
-	virtual void SetState(int state);                                       // +0x40
+	virtual int GetAntialiasing();                                                 // +0x3c
+	virtual void SetAntialiasing(int state);                                       // +0x40
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual int GetTextHeight(const char *text, int length);                // +0x94
+	virtual int CharHeight(const char *text, int length);                // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4();
 	virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
 	virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual int GetTextWidth(const char *text, int length);                 // +0xc0
+	virtual int GetStringWidth(const char *text, int length);                 // +0xc0
 	virtual void vfn_0xc4(); virtual void vfn_0xc8();
-	virtual void DrawText(cIGZBuffer *buffer, int x, int y, const char *text, int length,
+	virtual void DrawTextLine(cIGZBuffer *buffer, int x, int y, const char *text, int length,
 		unsigned int color, unsigned int backColor, int flags, int extra);  // +0xcc
 };
 class cIGZWinFontManager
@@ -122,14 +122,14 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 	cIGZFont *font = RZ_WCM()->GetFont(0x68963c4c);
 	cSC4CameraScale *camera = DAT_00b43dd8;
 	font->AddRef();
-	int fontState = font->GetState();
-	font->SetState(3);
+	int fontState = font->GetAntialiasing();
+	font->SetAntialiasing(3);
 	static_cast<cIGZString &>(text) = *RZSprintf(&text, "%d", mCallNumber);
 	cTextRect area;
 	area.left = 0;
 	area.top = 0;
-	area.right = font->GetTextWidth(text.data(), text.size());
-	area.bottom = font->GetTextHeight(text.data(), text.size());
+	area.right = font->GetStringWidth(text.data(), text.size());
+	area.bottom = font->CharHeight(text.data(), text.size());
 	if (area.right > 32 || area.bottom > 32)
 		size = area.right > area.bottom ? GetNearestPowerOfTwo(area.right) : GetNearestPowerOfTwo(area.bottom);
 	mTexture.Release();
@@ -143,7 +143,7 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 				buffer->Fill(0, 0);
 				buffer->Unlock(0x8001);
 			}
-			font->DrawText(buffer, area.left, area.top, text.data(), text.size(), 0xff000000, 0x8000000, 0, 0);
+			font->DrawTextLine(buffer, area.left, area.top, text.data(), text.size(), 0xff000000, 0x8000000, 0, 0);
 			mTexture.Create(buffer);
 		}
 		buffer->Release();
@@ -179,7 +179,7 @@ void cSC4PylonOccupant::BuildCallNumberTexture(float, float height)
 	mVertices[3].v = area.top * texel;
 
 
-	font->SetState(fontState);
+	font->SetAntialiasing(fontState);
 	font->Release();
 }
 #pragma code_seg()

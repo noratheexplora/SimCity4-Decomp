@@ -7,7 +7,7 @@ struct cS3DMatrix3 { float m[9]; };
 struct cS3DTransform { bool mDirty, mDirty2; cS3DMatrix3 mRotation; float mTranslation[3]; float mScale; };
 struct tMaterialState { unsigned char flags; float red, green, blue, alpha; };
 class SC4DrawContext { public: void ResetShade(); };
-class cISTETerrain { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void GetNormal(float x, float z, cS3DVector3 *normal); };
+class cISTETerrain { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void GetLerpedNormal(float x, float z, cS3DVector3 *normal); };
 class cISC4DrawnObject
 {
 public:
@@ -35,7 +35,7 @@ bool cSC4DynamicParticleSystem::Update(SC4DrawContext *context)
 		if (particle.mPosition)
 		{
 			cS3DVector3 normal;
-			terrain->GetNormal(particle.mPosition->x, particle.mPosition->z, &normal);
+			terrain->GetLerpedNormal(particle.mPosition->x, particle.mPosition->z, &normal);
 			if (particle.mObject)
 			{
 				tMaterialState state;

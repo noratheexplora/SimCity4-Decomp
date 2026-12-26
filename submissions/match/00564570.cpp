@@ -75,7 +75,7 @@ public:
 };
 
 // interface 0xca318385
-class cIGZWinPart_CA318385 : public cIGZUnknown
+class cViewColorSink : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); V4(1)
@@ -83,7 +83,7 @@ public:
 };
 
 // interface 0x5386d516
-class cIGZWinPart_5386D516 : public cIGZUnknown
+class cIGZWinGen : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -101,7 +101,7 @@ public:
 	virtual int GetW();                             // +0xa4
 	virtual int GetH();                             // +0xa8
 	virtual void vfn_0xac(); V4(b) V4(c) V4(d)
-	virtual void MoveTo(int x, int y);              // +0xe0
+	virtual void GZWinMoveTo(int x, int y);              // +0xe0
 	virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec();
 	V4(f) V4(10)
 	virtual void vfn_0x110(); virtual void vfn_0x114();
@@ -191,20 +191,20 @@ void cSC4ViewInputControlPlayerDrive::ShowUI(uint32_t instance)
 						}
 					}
 
-					cRZAutoRefCount<cIGZWinPart_CA318385> button;
-					cRZAutoRefCount<cIGZWinPart_5386D516> part;
+					cRZAutoRefCount<cViewColorSink> colorSink;
+					cRZAutoRefCount<cIGZWinGen> part;
 					if (GetWindow()->QueryInterface(0x5386d516, part.AsPPVoid()))
 						part->SetWinProc(this);
-					if (GetWindow()->GetChildAs(0x0bc3b559, 0xca318385, button.AsPPVoid()))
-						button->vfn_0x20(0x11, 0x10);
-					GetWindow()->MoveTo((view->AsIGZWin()->GetW() - GetWindow()->GetW()) / 2, view->AsIGZWin()->GetH() - GetWindow()->GetH());
+					if (GetWindow()->GetChildAs(0x0bc3b559, 0xca318385, colorSink.AsPPVoid()))
+						colorSink->vfn_0x20(0x11, 0x10);
+					GetWindow()->GZWinMoveTo((view->AsIGZWin()->GetW() - GetWindow()->GetW()) / 2, view->AsIGZWin()->GetH() - GetWindow()->GetH());
 
 					CreateWindowFromScript(secondKey, view->AsIGZWin(), 0xec1a5cbf, 0x22ba0121, GetSecondWindow().AsPPVoid());
 					if (GetSecondWindow())
 					{
-						cRZAutoRefCount<cIGZWinPart_5386D516> secondPart;
+						cRZAutoRefCount<cIGZWinGen> secondPart;
 						GetSecondWindow()->vfn_0x118();
-						GetSecondWindow()->MoveTo((view->AsIGZWin()->GetW() - GetSecondWindow()->GetW()) / 2, view->AsIGZWin()->GetH() - GetSecondWindow()->GetH());
+						GetSecondWindow()->GZWinMoveTo((view->AsIGZWin()->GetW() - GetSecondWindow()->GetW()) / 2, view->AsIGZWin()->GetH() - GetSecondWindow()->GetH());
 						if (GetSecondWindow()->QueryInterface(0x5386d516, secondPart.AsPPVoid()))
 							secondPart->SetWinProc(this);
 					}

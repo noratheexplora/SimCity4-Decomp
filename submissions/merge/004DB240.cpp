@@ -166,17 +166,17 @@ public:
 
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cIHighlight
+class cISC4Occupant
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT(40)
 	virtual void SetHighlight(int type, int flags);     // +0x44
 };
-class cISC4Occupant
+class cISC4BuildingOccupant
 {
 public:
 	SLOT(00) SLOT(04) SLOT(08)
-	virtual cIHighlight *AsHighlight();                 // +0x0c
+	virtual cISC4Occupant *AsOccupant();                // +0x0c
 };
 class cISC4Lot
 {
@@ -187,7 +187,7 @@ public:
 	SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT(b0) SLOT(b4)
 	virtual void *vfn_0xb8(int index);
 	SLOT(bc)
-	virtual cISC4Occupant *GetOccupant();               // +0xc0
+	virtual cISC4BuildingOccupant *GetBuilding();       // +0xc0
 };
 typedef std::set<cRZAutoRefCount<cISC4Lot> > tLotSet;
 
@@ -210,11 +210,11 @@ class cISTETerrainView
 {
 public:
 	SLOT4(0) SLOT(10)
-	virtual void DrawCell(const tCellPoint &cell, const tZoneData &data, int a, int b, int c, bool d, int e);   // +0x14
+	virtual void MarkSelected(const tCellPoint &cell, const tZoneData &data, int a, int b, int c, bool d, int e);   // +0x14
 	SLOT(18)
-	virtual void DrawCells(const tCellRect &cells, int a, int b);   // +0x1c
+	virtual void MarkSelected_2(const tCellRect &cells, int a, int b);   // +0x1c
 	SLOT(20)
-	virtual void ClearCells();                          // +0x24
+	virtual void ClearCurrentSelections();                          // +0x24
 };
 class cISoundPlayer
 {
@@ -229,10 +229,10 @@ public:
 	virtual void SetCursorText(uint32_t id, int a, int b, const cIGZString *text, int c);   // +0xa0
 	virtual void ClearCursorText(uint32_t id);          // +0xa4
 	virtual void vfn_0xa8(int cost, int a);
-	virtual void SetCost(int cost);                     // +0xac
+	virtual void SetCostIndicator(int cost);                     // +0xac
 	virtual void vfn_0xb0(int a);
 };
-class cISC43DRender
+class cISC4ZoneDeveloper
 {
 public:
 	SLOT4(0) SLOT(10)
@@ -241,7 +241,7 @@ public:
 #undef SLOT4
 #undef SLOT
 
-extern cISC43DRender *gRender;                          // 0xB43DB0
+extern cISC4ZoneDeveloper *gRender;                          // 0xB43DB0
 extern uint32_t gZonePreviewSounds[];                   // 0xA92B80
 extern uint32_t gZoneFailedSounds[];                    // 0xA92C00
 
@@ -332,10 +332,10 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 	for (tLotSet::iterator it = mHighlightedLots.begin(); it != mHighlightedLots.end(); ++it)
 	{
 		cISC4Lot *lot = it->p;
-		cISC4Occupant *occupant = lot->GetOccupant();
+		cISC4BuildingOccupant *occupant = lot->GetBuilding();
 		if (occupant)
 		{
-			occupant->AsHighlight()->SetHighlight(5, 0);
+			occupant->AsOccupant()->SetHighlight(5, 0);
 			++lotCount;
 		}
 		else if (lot->vfn_0xb8(0))
@@ -355,8 +355,8 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 				mSoundPlayer->Play(1, sound, 0, 0, 0);
 		}
 		mZoneManager->vfn_0x38(mZoneType, &data);
-		mTerrainView->ClearCells();
-		mView->SetCost(static_cast<int>(cost));
+		mTerrainView->ClearCurrentSelections();
+		mView->SetCostIndicator(static_cast<int>(cost));
 
 		cRZString text;
 		if (lotCount)
@@ -383,13 +383,13 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 				for (cell.z = mRegion->mBounds.top; cell.z <= mRegion->mBounds.bottom; ++cell.z)
 					for (cell.x = mRegion->mBounds.left; cell.x <= mRegion->mBounds.right; ++cell.x)
 						if (mRegion->Contains(cell.x, cell.z))
-							mTerrainView->DrawCell(cell, data, 0, 0, 4, flag, 0);
+							mTerrainView->MarkSelected(cell, data, 0, 0, 4, flag, 0);
 			}
 			else
 			{
 				for (cell.z = mSelection.top; cell.z <= mSelection.bottom; ++cell.z)
 					for (cell.x = mSelection.left; cell.x <= mSelection.right; ++cell.x)
-						mTerrainView->DrawCell(cell, data, 0, 0, 4, flag, 0);
+						mTerrainView->MarkSelected(cell, data, 0, 0, 4, flag, 0);
 			}
 		}
 		else if (mZoneType == 14)
@@ -397,7 +397,7 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 			for (cell.z = mSelection.top; cell.z <= mSelection.bottom; ++cell.z)
 				for (cell.x = mSelection.left; cell.x <= mSelection.right; ++cell.x)
 					if (region.Contains(cell.x, cell.z))
-						mTerrainView->DrawCell(cell, data, 0, 0, 4, flag, 0);
+						mTerrainView->MarkSelected(cell, data, 0, 0, 4, flag, 0);
 		}
 		else
 			gRender->SetHighlightedCells(region, mZoneType, 0, 0);
@@ -410,7 +410,7 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 			if (sound)
 				mSoundPlayer->Play(1, sound, 0, 0, 0);
 		}
-		mTerrainView->DrawCells(mSelection, 0, 1);
+		mTerrainView->MarkSelected_2(mSelection, 0, 1);
 
 		cRZString text;
 		GetFailureReasonString(failureReason, &text);

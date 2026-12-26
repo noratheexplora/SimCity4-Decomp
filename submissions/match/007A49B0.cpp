@@ -149,7 +149,7 @@ class cISCResExemplar : public cIGZUnknown
 {
 public:
 	V4
-	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();   // +0x1c
 };
 struct cGZPersistResourceKey { uint32_t type, group, instance; };
 class cIGZPersistResourceManager
@@ -158,13 +158,13 @@ public:
 	V2 V1
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t flags, void *segment);   // +0x0c
 };
-class cView3D
+class cISC4View3DWin
 {
 public:
 	V16 V2 V1
-	virtual void SetOccupantFilter(cISC4OccupantFilter *&filter);   // +0x4c
+	virtual void SetCurrentViewFilterInfo(cISC4OccupantFilter *&filter);   // +0x4c
 	V2 V1
-	virtual void SetViewMode(int mode);             // +0x5c
+	virtual void SetCurrentViewLevel(int mode);             // +0x5c
 };
 class cISTETerrainView
 {
@@ -175,12 +175,12 @@ public:
 	virtual void SetUndergroundVisible(bool visible);   // +0x158
 };
 struct cDayState { uint8_t value; };   // (a class: the byte is passed from memory)
-class cISC4City
+class cISC4ZoneManager
 {
 public:
 	V16 V1
-	virtual uint8_t GetDayState();                  // +0x44
-	virtual void SetDayState(cDayState state);      // +0x48
+	virtual uint8_t GetDefaultZoneDisplayAlpha();                  // +0x44
+	virtual void SetZoneDisplayAlpha(cDayState state);      // +0x48
 };
 class cISC4Renderer
 {
@@ -188,7 +188,7 @@ public:
 	V16 V16 V8 V4 V2 V1
 	virtual void SetGridVisible(bool visible);      // +0xbc
 };
-class cISC4App
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	V16 V16 V4
@@ -198,11 +198,11 @@ class cIGZWin
 {
 public:
 	V16 V8 V8 V4 V1
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **out);   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **out);   // +0x94
 	V16 V16 V16 V4 V2
 	virtual void InvalidateSelfAndParents();        // +0x170
 };
-class cIGZWinCheck : public cIGZUnknown
+class cViewColorSink : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();                    // +0x0c
@@ -214,7 +214,7 @@ class cGZWin
 {
 public:
 	V8 V2 V1
-	virtual cIGZWin *AsIGZWin();                    // +0x2c
+	virtual cIGZWin *GetParentWin();                    // +0x2c
 	char pad_0x04[0x134 - 4];
 };
 class cMapListener : public cIGZUnknown
@@ -238,10 +238,10 @@ public:
 };
 void ReadColors(uint32_t *colors, uint32_t count, const uint32_t *source, uint32_t sourceCount);   // 0x0078D520
 
-extern cView3D *gView;                              // 0x00B43DC4
+extern cISC4View3DWin *gView3DWin;                              // 0x00B43DC4
 extern cISTETerrainView *gTerrainView;              // 0x00B43CF4
-extern cISC4City *DAT_00b43d14;
-extern cISC4App *gApp;                              // 0x00B43D68
+extern cISC4ZoneManager *DAT_00b43d14;
+extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator;                              // 0x00B43D68
 extern cIGZPersistResourceManager *gResourceManager;   // 0x00B43CA8
 
 class cSC4WinMapView
@@ -312,15 +312,15 @@ bool cSC4WinMapView::SetMapView(uint32_t view)
 	if (view == 0)
 	{
 		cRZAutoRefCount<cISC4OccupantFilter> filter(new cPlainMapFilter());
-		cView3D *view3D = gView;
-		view3D->SetViewMode(1);
+		cISC4View3DWin *view3D = gView3DWin;
+		view3D->SetCurrentViewLevel(1);
 		gTerrainView->SetUndergroundVisible(false);
 		gTerrainView->SetZonesVisible(true);
 		cISC4OccupantFilter *occupantFilter = filter;
-		view3D->SetOccupantFilter(occupantFilter);
-		cDayState dayState = { DAT_00b43d14->GetDayState() };
-		DAT_00b43d14->SetDayState(dayState);
-		gApp->GetRenderer()->SetGridVisible(false);
+		view3D->SetCurrentViewFilterInfo(occupantFilter);
+		cDayState dayState = { DAT_00b43d14->GetDefaultZoneDisplayAlpha() };
+		DAT_00b43d14->SetZoneDisplayAlpha(dayState);
+		gBuildingDevelopmentSimulator->GetRenderer()->SetGridVisible(false);
 		mMarkedCellView->Clear();
 		mMode = 0;
 		mbQuantize = false;
@@ -329,8 +329,8 @@ bool cSC4WinMapView::SetMapView(uint32_t view)
 		mEffectName.clear();
 		UpdateHighlights();
 		Update();
-		cRZAutoRefCount<cIGZWinCheck> check;
-		if (mWindow.AsIGZWin()->GetChildAs(0x4203, 0xca318385, check.AsPPVoid()))
+		cRZAutoRefCount<cViewColorSink> check;
+		if (mWindow.GetParentWin()->GetChildAsRecursive(0x4203, 0xca318385, check.AsPPVoid()))
 		{
 			check->SetPart(1, 0);
 			check->Refresh();
@@ -345,7 +345,7 @@ bool cSC4WinMapView::SetMapView(uint32_t view)
 	if (gResourceManager->GetResource(key, 0xa52160f5, (void **)&exemplar.p, 0, 0))
 	{
 		cRZAutoRefCount<cDataMapFilter> filter(new cDataMapFilter());
-		cISCPropertyHolder *properties = exemplar->AsPropertyHolder();
+		cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
 
 		cISCProperty *property = properties->GetProperty(0x4a0b47e0);
 		bool showAll = true;
@@ -373,9 +373,9 @@ bool cSC4WinMapView::SetMapView(uint32_t view)
 		bool showGrid = false;
 		if ((property = properties->GetProperty(0x4a0b47f0)) != 0)
 			showGrid = *property->GetPropertyValue()->RefBool();
-		gApp->GetRenderer()->SetGridVisible(showGrid);
+		gBuildingDevelopmentSimulator->GetRenderer()->SetGridVisible(showGrid);
 
-		cView3D *view3D = gView;
+		cISC4View3DWin *view3D = gView3DWin;
 		int mode = 1;
 		if ((property = properties->GetProperty(0x4a0b47e3)) != 0)
 		{
@@ -386,7 +386,7 @@ bool cSC4WinMapView::SetMapView(uint32_t view)
 			case 0: mode = 1; break;
 			}
 		}
-		view3D->SetViewMode(mode);
+		view3D->SetCurrentViewLevel(mode);
 		gTerrainView->SetUndergroundVisible(mode == 3);
 		gTerrainView->SetZonesVisible(mode == 1);
 		if ((property = properties->GetProperty(0x4a0b47f1)) != 0)
@@ -427,11 +427,11 @@ bool cSC4WinMapView::SetMapView(uint32_t view)
 				mTravelTypes[i] = types[i];
 		}
 		cISC4OccupantFilter *occupantFilter = filter;
-		view3D->SetOccupantFilter(occupantFilter);
-		cDayState dayState = { DAT_00b43d14->GetDayState() };
+		view3D->SetCurrentViewFilterInfo(occupantFilter);
+		cDayState dayState = { DAT_00b43d14->GetDefaultZoneDisplayAlpha() };
 		if ((property = properties->GetProperty(0x4a0b47e6)) != 0)
 			dayState.value = *property->GetPropertyValue()->RefUint8();
-		DAT_00b43d14->SetDayState(dayState);
+		DAT_00b43d14->SetZoneDisplayAlpha(dayState);
 
 		if ((property = properties->GetProperty(0x4a0b47e4)) != 0)
 		{
@@ -498,8 +498,8 @@ bool cSC4WinMapView::SetMapView(uint32_t view)
 		UpdateHighlights();
 		Update();
 
-		cRZAutoRefCount<cIGZWinCheck> check;
-		if (mWindow.AsIGZWin()->GetChildAs(0x4203, 0xca318385, check.AsPPVoid()))
+		cRZAutoRefCount<cViewColorSink> check;
+		if (mWindow.GetParentWin()->GetChildAsRecursive(0x4203, 0xca318385, check.AsPPVoid()))
 		{
 			check->SetPart(1, 0);
 			if ((property = properties->GetProperty(0x4a0b47f5)) != 0)

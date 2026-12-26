@@ -31,9 +31,9 @@ class cISC4BuildingOccupant
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual cISC4OccupantModel *GetModel();                                            // +0x0c
+	virtual cISC4OccupantModel *AsOccupant();                                            // +0x0c
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual int GetOrientation();                                                      // +0x24
+	virtual int GetCompletionPercent();                                                      // +0x24
 };
 struct cISC4Occupant
 {
@@ -41,7 +41,7 @@ struct cISC4Occupant
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void GetPosition(cS3DVector3 *position);                                   // +0x20
 };
-struct cISC4OccupantManager
+struct cISC4LotManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual cISC4Occupant *GetOccupantAt(const cS3DVector3 &position);                 // +0x14
@@ -51,19 +51,19 @@ struct cISC4City
 {
 	SLOTS4(0x0) SLOTS4(0x1) SLOTS4(0x2) SLOTS4(0x3) SLOTS4(0x4) SLOTS4(0x5) SLOTS4(0x6) SLOTS4(0x7)
 	virtual void vfn_0x80();
-	virtual cISC4OccupantManager *GetOccupantManager();                                // +0x84
+	virtual cISC4LotManager *GetLotManager();                                // +0x84
 	virtual void vfn_0x88(); virtual void vfn_0x8c();
 	SLOTS4(0x9) SLOTS4(0xa) SLOTS4(0xb) SLOTS4(0xc) SLOTS4(0xd) SLOTS4(0xe) SLOTS4(0xf)
 	SLOTS4(0x10) SLOTS4(0x11) SLOTS4(0x12) SLOTS4(0x13) SLOTS4(0x14) SLOTS4(0x15)
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
-	virtual float GetCellSize();                                                       // +0x16c
+	virtual float CellWidthX();                                                       // +0x16c
 	virtual void vfn_0x170();
-	virtual int GetCellCountX();                                                       // +0x174
-	virtual int GetCellCountZ();                                                       // +0x178
+	virtual int CellCountX();                                                       // +0x174
+	virtual int CellCountZ();                                                       // +0x178
 	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);             // +0x17c
 	virtual void vfn_0x180();
 	virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z);       // +0x184
-	virtual bool PositionIsInBounds(float x, float z);                                 // +0x188
+	virtual bool LocationIsInBounds(float x, float z);                                 // +0x188
 	virtual bool CellIsInBounds(int cellX, int cellZ);                                 // +0x18c
 };
 struct cISC4WaterMap
@@ -188,9 +188,9 @@ public:
 		cRZAutoRefCount<cISC4BuildingOccupant> building;
 		if (!dock->QueryInterface(0xe9793a65, (void **)&building.p) || !building.p)
 			return false;
-		int orientation = building->GetOrientation();
+		int orientation = building->GetCompletionPercent();
 		cS3DVector3 minimum, maximum;
-		building->GetModel()->GetBoundingBox(&minimum, &maximum);
+		building->AsOccupant()->GetBoundingBox(&minimum, &maximum);
 		cS3DVector3 front = directions[orientation];
 		direction = front;
 		float length;
@@ -230,7 +230,7 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 		return false;
 	unsigned short waterBody = 0;
 	cISC4WaterMap *waterMap = gTerrainSim->GetWaterMap();
-	cISC4Occupant *occupant = gCity->GetOccupantManager()->GetOccupantAt(nearPosition);
+	cISC4Occupant *occupant = gCity->GetLotManager()->GetOccupantAt(nearPosition);
 	if (occupant)
 	{
 		cS3DVector3 dockDirection;
@@ -241,7 +241,7 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 		{
 			GetDockPoint(station->second.dock, dockPosition, dockDirection, false);
 			cS3DVector3 offset = dockDirection * 2.0f;
-			dockPosition += offset * gCity->GetCellSize();
+			dockPosition += offset * gCity->CellWidthX();
 			waterBody = GetWaterBodyAt(station->first);
 			found = true;
 		}
@@ -252,7 +252,7 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 			{
 				GetDockPoint(dock->second, dockPosition, dockDirection, false);
 				cS3DVector3 offset = dockDirection * 2.0f;
-				dockPosition += offset * gCity->GetCellSize();
+				dockPosition += offset * gCity->CellWidthX();
 				waterBody = GetWaterBodyAt(dock->first);
 				found = true;
 			}
@@ -279,7 +279,7 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 	SpiralIterator cells;
 	cells.Reset(cellX, cellZ);
 	cISC4City *city = gCity;
-	cells.SetBounds(cCellRect(0, 0, city->GetCellCountX(), city->GetCellCountZ()));
+	cells.SetBounds(cCellRect(0, 0, city->CellCountX(), city->CellCountZ()));
 	bool found = false;
 	while (cells.GetNext(cellX, cellZ))
 	{
@@ -311,7 +311,7 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 		cellX = fallbackX;
 		cellZ = fallbackZ;
 	}
-	if (gCity->PositionIsInBounds((float)cellX, (float)cellZ))
+	if (gCity->LocationIsInBounds((float)cellX, (float)cellZ))
 	{
 		float x, z;
 		gCity->CellCenterToPosition(cellX, cellZ, x, z);

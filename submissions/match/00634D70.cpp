@@ -9,9 +9,9 @@ struct cISC4NetworkOccupant
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 	SLOTS4(slot0) SLOTS4(slot1) SLOTS4(slot2) SLOTS4(slot3) SLOTS4(slot4)
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual uint32_t GetPieceId();        // +0x5C
+	virtual uint32_t PieceId();        // +0x5C
 	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual uint8_t GetRotation();        // +0x68
+	virtual uint8_t GetRotationAndFlip();        // +0x68
 };
 struct tCellInfo
 {
@@ -151,8 +151,8 @@ nextRound:
 					{
 						neighbor = &copy;
 						copy.cellKey = neighborKey;
-						copy.pieceId = info->occupant->GetPieceId();
-						copy.rotation = info->occupant->GetRotation();
+						copy.pieceId = info->occupant->PieceId();
+						copy.rotation = info->occupant->GetRotationAndFlip();
 						isCopy = true;
 					}
 					if (neighbor && (info->field_0x53 || info->raised))

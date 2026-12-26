@@ -43,10 +43,10 @@ struct cIMsgServ { V4 V1 virtual bool AddNotification(cITarget*, unsigned); virt
 struct cIStrList { V4 V1 V1 virtual void Add(cRZString*); virtual void Remove(cRZString*); };                                    // +0x18/+0x1c
 struct cIPanel : cIRef { V4 V4 V1 virtual void Stop(); V1 V1 virtual bool IsRunning(); };                                         // +0x30/+0x3c
 struct cISub : cIRef { V4 V1 V1 V1 virtual void Detach(); };                                                                      // +0x28
-struct cIOpt { V16 V4 V4 V4 V1 V1 virtual bool Get(); };                                                         // +0x78
-struct cICity { V16 V16 V16 V1 virtual cIOpt* GetOptions(); };                                                                         // +0xc4
+struct cISC4CitySituationManager { V16 V4 V4 V4 V1 V1 virtual bool Get(); };                                                         // +0x78
+struct cISC4City { V16 V16 V16 V1 virtual cISC4CitySituationManager* GetCitySituationManager(); };                                                                         // +0xc4
 struct cIView;
-struct cIViewSvc { V16 V16 V1 virtual void Unregister(cIView*); };                                                                 // +0x84
+struct cISC43DRender { V16 V16 V1 virtual void RemoveViewObject(cIView*); };                                                                 // +0x84
 struct cIHost { V16 V16 virtual void Attach(cIRef*); V4 V4 virtual void Remove(unsigned); V4 V4 V4 V1 virtual void Show(int); }; // +0x80/+0xa4/+0xdc
 struct cICmdTable { struct Entry { unsigned id; int a, b; }; };
 struct cIUI { V4 V1 V1 virtual void Set(int); };                                                                                     // +0x18
@@ -73,8 +73,8 @@ cIUI* __cdecl FUN_00602640();
 cIStrList* __cdecl FUN_00913bee();
 void __cdecl FUN_00506910();
 
-extern cICity* DAT_00b43cec;
-extern cIViewSvc* DAT_00b43dd0;
+extern cISC4City* DAT_00b43cec;
+extern cISC43DRender* DAT_00b43dd0;
 extern cIMsgServ* DAT_00b43ccc;
 extern cICmdTable::Entry DAT_00b0a110[3];
 
@@ -144,7 +144,7 @@ bool cSC4ViewInputControlPlayerDrive::Shutdown()
             bool enabled = true;
             if (DAT_00b43cec)
             {
-                cIOpt* options = DAT_00b43cec->GetOptions();
+                cISC4CitySituationManager* options = DAT_00b43cec->GetCitySituationManager();
                 if (options)
                 {
                     enabled = options->Get();
@@ -199,7 +199,7 @@ bool cSC4ViewInputControlPlayerDrive::Shutdown()
         }
         if (view)
         {
-            DAT_00b43dd0->Unregister(view);
+            DAT_00b43dd0->RemoveViewObject(view);
             view->FUN_00563730();
             view = 0;
         }

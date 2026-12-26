@@ -97,7 +97,7 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
-class cIGZUnknownHolder : public cIGZUnknown
+class cISC4AdviceSubject : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
@@ -115,19 +115,19 @@ class cISC4GlobalVariables
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual void SetGlobal(const char *name, double value);   // +0x34
-	virtual void SetLocal(const char *name, double value, cIGZUnknownHolder *context);   // +0x38
+	virtual void SetLocal(const char *name, double value, cISC4AdviceSubject *context);   // +0x38
 };
-class cISC4BudgetLine
+class cISC4DepartmentBudget
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual const float &GetFunding();   // +0x28
+	virtual const float &GetFundingPercentage();   // +0x28
 };
 class cISC4BudgetSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual cISC4BudgetLine *GetLine(uint32_t id);   // +0x70
+	virtual cISC4DepartmentBudget *GetDepartmentBudget(uint32_t id);   // +0x70
 };
 class cISC4FlammabilitySimulator
 {
@@ -139,17 +139,17 @@ class cISC4Occupant : public cIGZUnknown
 {
 };
 typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
-class cISC4FireSimulator
+class cISC4FireProtectionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void GetStationFunding(cISC4Occupant *station, int *amount, float *fraction);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual float GetCoverage();   // +0x4c
-	virtual const float &GetCoverageFraction();   // +0x50
+	virtual float GetAverageCoverage();   // +0x4c
+	virtual const float &GetPercentCoverage();   // +0x50
 	virtual void vfn_0x54();
-	virtual void GetStations(OccupantList &stations);   // +0x58
-	virtual uint32_t GetStationCount();   // +0x5c
+	virtual void GetFireStations(OccupantList &stations);   // +0x58
+	virtual uint32_t GetFireStationCount();   // +0x5c
 };
 class cISC4PoliceSimulator
 {
@@ -157,12 +157,12 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetStationFunding(cISC4Occupant *station, int *amount, float *fraction);   // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual float GetCoverage();   // +0x48
-	virtual const float &GetCoverageFraction();   // +0x4c
+	virtual float GetAverageCoverage();   // +0x48
+	virtual const float &GetPercentCoverage();   // +0x4c
 	virtual void vfn_0x50();
-	virtual void GetStations(OccupantList &stations);   // +0x54
+	virtual void GetPoliceStations(OccupantList &stations);   // +0x54
 	virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual uint32_t GetStationCount();   // +0x60
+	virtual uint32_t GetPoliceStationCount();   // +0x60
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual int GetJailCapacity();   // +0x74
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
@@ -190,7 +190,7 @@ extern cISC4GlobalVariables *gGlobalVariables;        // 0xB207C0
 extern cISC4LotManager *gLotManager;                  // 0xB43D08
 extern cISC4OccupantManager *gOccupantManager;        // 0xB43D0C
 extern cISC4BudgetSimulator *gBudgetSimulator;        // 0xB43D64
-extern cISC4FireSimulator *gFireSimulator;            // 0xB43D78
+extern cISC4FireProtectionSimulator *gFireProtectionSimulator;            // 0xB43D78
 extern cISC4FlammabilitySimulator *gFlammabilitySimulator;   // 0xB43D7C
 extern cISC4PoliceSimulator *gPoliceSimulator;        // 0xB43D98
 
@@ -206,17 +206,17 @@ void cSC4AdvisorSafety::update_occupant_variables()
 	cISC4OccupantManager *occupantManager = gOccupantManager;
 	cISC4GlobalVariables *variables = gGlobalVariables;
 	cRZAutoRefCount<cIGZUnknown> object;
-	cRZAutoRefCount<cIGZUnknownHolder> context;
+	cRZAutoRefCount<cISC4AdviceSubject> context;
 
-	variables->SetGlobal("g_fire_funding_p", gBudgetSimulator->GetLine(0x28f55a9f)->GetFunding() * 100.0f);
-	variables->SetGlobal("g_fire_station_count", gFireSimulator->GetStationCount());
+	variables->SetGlobal("g_fire_funding_p", gBudgetSimulator->GetDepartmentBudget(0x28f55a9f)->GetFundingPercentage() * 100.0f);
+	variables->SetGlobal("g_fire_station_count", gFireProtectionSimulator->GetFireStationCount());
 	variables->SetGlobal("ga_flammability", gFlammabilitySimulator->GetAverageFlammability());
-	variables->SetGlobal("ga_fire_coverage", gFireSimulator->GetCoverage());
-	variables->SetGlobal("g_fire_coverage_p", gFireSimulator->GetCoverageFraction() * 100.0f);
+	variables->SetGlobal("ga_fire_coverage", gFireProtectionSimulator->GetAverageCoverage());
+	variables->SetGlobal("g_fire_coverage_p", gFireProtectionSimulator->GetPercentCoverage() * 100.0f);
 
 	OccupantList fireStations;
-	cISC4FireSimulator *fireSimulator = gFireSimulator;
-	fireSimulator->GetStations(fireStations);
+	cISC4FireProtectionSimulator *fireSimulator = gFireProtectionSimulator;
+	fireSimulator->GetFireStations(fireStations);
 	float lowestFunding = 100.0f;
 	{
 		cISC4Occupant *lowestFunded = 0;
@@ -260,16 +260,16 @@ void cSC4AdvisorSafety::update_occupant_variables()
 		}
 		variables->SetLocal("l_fire_station_no_roads", withoutRoad != 0, context);
 	}
-	variables->SetGlobal("g_police_funding_p", gBudgetSimulator->GetLine(0xa2963983)->GetFunding() * 100.0f);
+	variables->SetGlobal("g_police_funding_p", gBudgetSimulator->GetDepartmentBudget(0xa2963983)->GetFundingPercentage() * 100.0f);
 	variables->SetGlobal("g_jail_capacity", gPoliceSimulator->GetJailCapacity());
-	variables->SetGlobal("g_police_station_count", gPoliceSimulator->GetStationCount());
+	variables->SetGlobal("g_police_station_count", gPoliceSimulator->GetPoliceStationCount());
 	variables->SetGlobal("g_jail_count", gPoliceSimulator->GetJailCount());
-	variables->SetGlobal("ga_police_coverage", gPoliceSimulator->GetCoverage());
-	variables->SetGlobal("g_police_coverage_p", gPoliceSimulator->GetCoverageFraction() * 100.0f);
+	variables->SetGlobal("ga_police_coverage", gPoliceSimulator->GetAverageCoverage());
+	variables->SetGlobal("g_police_coverage_p", gPoliceSimulator->GetPercentCoverage() * 100.0f);
 
 	OccupantList policeStations;
 	cISC4PoliceSimulator *policeSimulator = gPoliceSimulator;
-	policeSimulator->GetStations(policeStations);
+	policeSimulator->GetPoliceStations(policeStations);
 	lowestFunding = 100.0f;
 	{
 		cISC4Occupant *lowestFunded = 0;

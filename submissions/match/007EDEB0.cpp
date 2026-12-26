@@ -221,7 +221,7 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void SetWinProc(cIGZWinProc *proc);   // 0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void SetBorder(const cGZRect *border);   // 0x2c
+	virtual void SetUserArea(const cGZRect *border);   // 0x2c
 };
 class cIGZBuffer : public cIGZUnknown
 {
@@ -240,24 +240,24 @@ class cIGZWinBtn : public cIGZUnknown
 public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
 	virtual void vfn_0x10();
-	virtual void SetStyleFlag(uint32_t flag, bool on);   // 0x14
+	virtual void SetBtnFlag(uint32_t flag, bool on);   // 0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void SetImage(int state, cIGZBuffer *image, int);   // 0x30
+	virtual void SetStyle(int state, cIGZBuffer *image, int);   // 0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual void SetCaption(const cIGZString &caption);   // 0x8c
+	virtual void SetTipText(const cIGZString &caption);   // 0x8c
 };
 class cIGZWinBMP : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void SetBitmap(cIGZBuffer *bitmap);   // 0x10
+	virtual void SetBMP(cIGZBuffer *bitmap);   // 0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetBitmapArea(const cGZRect *area);   // 0x20
+	virtual void SetImageArea(const cGZRect *area);   // 0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void SetFlag(int flag, bool on);   // 0x2c
+	virtual void SetWinBMPFlag(int flag, bool on);   // 0x2c
 };
 class cIGZWinCustom : public cIGZUnknown
 {
@@ -410,7 +410,7 @@ void cSC4View3DWin::AddGUI()
 		{
 			mainWindow->AddMessageFilter(this);
 			mainWindowGen->SetWinProc(0);
-			mainWindowGen->SetBorder(&cGZRect(0, 0, 0, 0));
+			mainWindowGen->SetUserArea(&cGZRect(0, 0, 0, 0));
 		}
 		uint32_t width = GetW();
 		uint32_t height = GetH();
@@ -433,10 +433,10 @@ void cSC4View3DWin::AddGUI()
 			cIGZBuffer *image = picture.image;
 			if (image)
 				image->SetTransparentColor(MakeFillColor(0xff, 0, 0xff));
-			button->SetImage(2, image, 0);
-			button->SetStyleFlag(0x20, true);
+			button->SetStyle(2, image, 0);
+			button->SetBtnFlag(0x20, true);
 			button->AsIGZWin()->SetFlag(4, true);
-			button->SetCaption(cRZString(cSLString(0x6a231eaa, 0x8a51545d, true)));
+			button->SetTipText(cRZString(cSLString(0x6a231eaa, 0x8a51545d, true)));
 			viewButton->SetNotificationTarget(mainWindow);
 			viewButton->SetID(0x43);
 			viewButton->GZWinMoveTo(0xc, GetH() - 0x1c);
@@ -474,7 +474,7 @@ void cSC4View3DWin::AddGUI()
 			window->QueryInterface(0x5386d516, reinterpret_cast<void **>(&menuWindowGens[i]));
 			window->AddMessageFilter(this);
 			menuWindowGens[i]->SetWinProc(emptyWinProc);
-			menuWindowGens[i]->SetBorder(&cGZRect(0, 0, 0, 0));
+			menuWindowGens[i]->SetUserArea(&cGZRect(0, 0, 0, 0));
 			PrepareWindow(window);
 			switch (i)
 			{
@@ -619,7 +619,7 @@ void cSC4View3DWin::AddGUI()
 	ChildAdd(statusPicture->AsIGZWin());
 
 	bitmapWindow = new cGZWinBMP;
-	bitmapWindow->SetFlag(6, true);
+	bitmapWindow->SetWinBMPFlag(6, true);
 	bitmapWindow->AsIGZWin()->SetFlag(0x200000, true);
 	bitmapWindow->AsIGZWin()->SetFlag(4, true);
 	bitmapWindow->AsIGZWin()->HideWindow();
@@ -628,8 +628,8 @@ void cSC4View3DWin::AddGUI()
 		bitmap->Init(0x80, 0x20, sBufferFormat(1, 0));
 		cGZRect area = *bitmap->GetArea();
 		area.MoveTo(0, 0);
-		bitmapWindow->SetBitmap(bitmap);
-		bitmapWindow->SetBitmapArea(&area);
+		bitmapWindow->SetBMP(bitmap);
+		bitmapWindow->SetImageArea(&area);
 	}
 	ChildAdd(bitmapWindow->AsIGZWin());
 

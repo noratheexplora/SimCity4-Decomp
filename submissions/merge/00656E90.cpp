@@ -156,14 +156,14 @@ public:
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
     virtual void GetShade(cColor4 *shade, const cS3DVector3 *normal);   // +0x5c
 };
-class cISC4LightingManager
+class cISC43DRender
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-    virtual cISC4Lighting *GetLighting();            // +0x24
+    virtual cISC4Lighting *GetLightingManager();            // +0x24
 };
-extern cISC4LightingManager *g_lightingManager_00B43DD0;
+extern cISC43DRender *g_lightingManager_00B43DD0;
 
 class SC4DrawContext
 {
@@ -299,7 +299,7 @@ int cSC4UndergroundConnectionOccupant::Draw(SC4DrawContext *context, bool select
                     GetNormalToTriangle(&corners[0], &corners[1], &corners[2], &normal);
                     normal *= g_one_00B0CFA0 / normal.Length();
                     cColor4 shade;
-                    g_lightingManager_00B43DD0->GetLighting()->GetShade(&shade, &normal);
+                    g_lightingManager_00B43DD0->GetLightingManager()->GetShade(&shade, &normal);
                     context->SetShade(&shade);
                     context->DrawPrims(1, 10, 4, &mMesh.list_0x20[i]);
                 }

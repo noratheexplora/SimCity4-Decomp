@@ -88,7 +88,7 @@ public:
 	SLOT(0xc) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
 	SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
 	SLOT4(0x10) SLOT4(0x11) SLOT4(0x12) SLOT4(0x13) SLOT4(0x14) SLOT4(0x15) SLOT4(0x16) SLOT(0x170) SLOT(0x174) SLOT(0x178)
-	virtual void WorldToCell(float x, float z, int *cellX, int *cellZ);  // +0x17c
+	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);  // +0x17c
 };
 class cLotConfiguration
 {
@@ -112,9 +112,9 @@ class cISTETerrain
 {
 public:
 	SLOT4(0x0) SLOT(0x10) SLOT(0x14)
-	virtual float GetCellSize();                               // +0x18
-	virtual int GetCellCountX();                               // +0x1c
-	virtual int GetCellCountZ();                               // +0x20
+	virtual float CellWidth();                               // +0x18
+	virtual int CellCountX();                               // +0x1c
+	virtual int CellCountZ();                               // +0x20
 };
 extern cISTETerrain *DAT_00b43cf4;
 typedef std::vector<cRZAutoRefCount<cISC4VisualEffect> > EffectVector;
@@ -152,7 +152,7 @@ bool cSC4ViewInputControlPlaceLot::GetLotCenterAndCellCoverage(int orientation, 
 			width = depth;
 			depth = temp;
 		}
-		float cellSize = terrain->GetCellSize();
+		float cellSize = terrain->CellWidth();
 		if (width % 2 != 0)
 		{
 			int cell = (int)(x * (1.0f / cellSize));
@@ -181,7 +181,7 @@ bool cSC4ViewInputControlPlaceLot::GetLotCenterAndCellCoverage(int orientation, 
 			cells->top = cell - depth / 2;
 			cells->bottom = depth / 2 + cell - 1;
 		}
-		if (cells->left >= 0 && cells->right < terrain->GetCellCountX() && cells->top >= 0 && cells->bottom < terrain->GetCellCountZ())
+		if (cells->left >= 0 && cells->right < terrain->CellCountX() && cells->top >= 0 && cells->bottom < terrain->CellCountZ())
 			return true;
 	}
 	return false;
@@ -218,8 +218,8 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 				{
 					tFloatRect area = (*constraints)[i].area;
 					cCellRect cells;
-					city->WorldToCell(area.minX + 8.0f, area.minZ + 8.0f, &cells.left, &cells.top);
-					city->WorldToCell(area.maxX + 8.0f, area.maxZ + 8.0f, &cells.right, &cells.bottom);
+					city->PositionToCell(area.minX + 8.0f, area.minZ + 8.0f, &cells.left, &cells.top);
+					city->PositionToCell(area.maxX + 8.0f, area.maxZ + 8.0f, &cells.right, &cells.bottom);
 					--cells.right;
 					--cells.bottom;
 					cCellRect rotated;
@@ -245,8 +245,8 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 				{
 					tFloatRect area = (*constraints)[i].area;
 					cCellRect cells;
-					city->WorldToCell(area.minX + 8.0f, area.minZ + 8.0f, &cells.left, &cells.top);
-					city->WorldToCell(area.maxX + 8.0f, area.maxZ + 8.0f, &cells.right, &cells.bottom);
+					city->PositionToCell(area.minX + 8.0f, area.minZ + 8.0f, &cells.left, &cells.top);
+					city->PositionToCell(area.maxX + 8.0f, area.maxZ + 8.0f, &cells.right, &cells.bottom);
 					--cells.right;
 					--cells.bottom;
 					cCellRect rotated;

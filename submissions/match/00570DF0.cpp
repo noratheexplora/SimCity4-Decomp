@@ -77,7 +77,7 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISCPropertyHolder *AsISCPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C();
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28();
@@ -87,7 +87,7 @@ public:
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual uint32_t GetTransitBlockCount();   // +0x8C
+	virtual uint32_t vfn_0x8C();   // +0x8C
 };
 
 class cISC4Model
@@ -105,10 +105,10 @@ public:
 	virtual void vfn_0x00();
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
-	virtual cISC4Model *GetModel();   // +0x0C
+	virtual cISC4Model *AsOccupant();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20();
-	virtual int GetOrientation();   // +0x24
+	virtual int GetCompletionPercent();   // +0x24
 };
 
 struct cRouteBytes : public std::vector<uint8_t> {};
@@ -180,8 +180,8 @@ public:
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C();
-	virtual void SetPositionAndDirection(cS3DVector3 *position, cS3DVector3 *direction);   // +0x40
-	virtual float GetSpeed();   // +0x44
+	virtual void MoveTo(cS3DVector3 *position, cS3DVector3 *direction);   // +0x40
+	virtual float GetRadius();   // +0x44
 	virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
@@ -192,7 +192,7 @@ public:
 	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
 	virtual void vfn_0xCC();
-	virtual void SetState(int state, int, float duration, int, int, int, int);   // +0xD0
+	virtual void PushState(int state, int, float duration, int, int, int, int);   // +0xD0
 	virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0();
 	virtual void vfn_0xE4(); virtual void vfn_0xE8();
 	virtual int vfn_0xEC();   // +0xEC
@@ -234,7 +234,7 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void GetFerryTrips(std::list<cFerryTrip> &trips);   // +0x7C
+	virtual void GetFerryRoutesInUse(std::list<cFerryTrip> &trips);   // +0x7C
 };
 
 class cISC4City
@@ -265,8 +265,8 @@ public:
 	virtual void vfn_0x148(); virtual void vfn_0x14C(); virtual void vfn_0x150(); virtual void vfn_0x154();
 	virtual void vfn_0x158(); virtual void vfn_0x15C(); virtual void vfn_0x160(); virtual void vfn_0x164();
 	virtual void vfn_0x168(); virtual void vfn_0x16C(); virtual void vfn_0x170();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
 	virtual void vfn_0x180();
 	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
@@ -345,15 +345,15 @@ bool cSC4WatercraftManager::LaunchFerry(cFerryStationMap::iterator from, cFerryS
 		(*from).second.dock->GetPosition(&dockPosition);
 		int cellX, cellZ;
 		DAT_00b43cec->PositionToCell(dockPosition.x, dockPosition.z, &cellX, &cellZ);
-		if (cellX < DAT_00b0a160 || cellX > DAT_00b43cec->GetCellCountX() - DAT_00b0a160
-			|| cellZ < DAT_00b0a160 || cellZ > DAT_00b43cec->GetCellCountZ() - DAT_00b0a160)
+		if (cellX < DAT_00b0a160 || cellX > DAT_00b43cec->CellCountX() - DAT_00b0a160
+			|| cellZ < DAT_00b0a160 || cellZ > DAT_00b43cec->CellCountZ() - DAT_00b0a160)
 			return false;
 	}
 	cSC4Watercraft *boat = CreateAutomaton(type, cS3DVector3(1.0f, 1.0f, 1.0f), 0x10002, cResourceKey(), 0, 0, 0);
 	if (boat)
 	{
 		if (boat->vfn_0xEC())
-			boat->SetState(0, 0, -1.0f, 0, 0, 0, 0);
+			boat->PushState(0, 0, -1.0f, 0, 0, 0, 0);
 		trip->boat = boat;
 		cFerryCourse outbound, inbound;
 		CreateFerryCourses(from, trip, &outbound, &inbound);
@@ -361,13 +361,13 @@ bool cSC4WatercraftManager::LaunchFerry(cFerryStationMap::iterator from, cFerryS
 		{
 			if (trip->boatIsReturning)
 			{
-				trip->boat->SetPositionAndDirection(&outbound.position, &outbound.direction);
+				trip->boat->MoveTo(&outbound.position, &outbound.direction);
 				trip->boat->SetCourses(outbound, inbound, true);
 				(*from).second.boats[0] = boat;
 			}
 			else
 			{
-				trip->boat->SetPositionAndDirection(&inbound.position, &inbound.direction);
+				trip->boat->MoveTo(&inbound.position, &inbound.direction);
 				trip->boat->SetCourses(inbound, outbound, true);
 				if (to != stations.end())
 					(*to).second.boats[0] = boat;

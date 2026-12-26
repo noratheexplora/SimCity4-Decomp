@@ -7,16 +7,16 @@
 #define V64 V16 V16 V16 V16
 struct VecD89 { float x, y, z; VecD89() {} VecD89(float a, float b, float c) : x(a), y(b), z(c) {}
     VecD89(const VecD89 &o) : x(o.x), y(o.y), z(o.z) {} VecD89 &operator-=(const VecD89 &b) { x -= b.x; y -= b.y; z -= b.z; return *this; } };
-struct InfoD89 { char pad[0x18]; int mode; };
-struct ViewD89 { V4 V4 V1 V1 virtual InfoD89 *Info(); V16 V16 V16 V1 virtual char Pick(int, int, VecD89 *, int, int); };
+struct cIGZDrawContext { char pad[0x18]; int mode; };
+struct cISC43DRender { V4 V4 V1 V1 virtual cIGZDrawContext *GetDrawContext(); V16 V16 V16 V1 virtual char Pick(int, int, VecD89 *, int, int); };
 struct OccD89 { V1 virtual void AddRef(); virtual void Release(); virtual int Id(); };
 struct OccMemD89 { OccD89 *ctor_005f8300(); };
-struct MgrD89 { V16 V1 V1 V1 virtual void Add(int); V4 V4 V1 virtual void Remove(int); };
+struct cISC4PropManager { V16 V1 V1 V1 virtual void Add(int); V4 V4 V1 virtual void RemovePropA(int); };
 struct CamXD89 { V1 V1 V1 V4 V1 virtual void GetPos(VecD89 *); };
 struct CamD89 { V1 V1 V1 virtual CamXD89 *Get(); };
 struct MsgD89 { V4 V4 V1 V1 V1 virtual void Send(unsigned, unsigned, int, int, int); };
-extern ViewD89 *DAT_00b43dd0;
-extern MgrD89 *DAT_00b43d10;
+extern cISC43DRender *DAT_00b43dd0;
+extern cISC4PropManager *DAT_00b43d10;
 extern MsgD89 *DAT_00b43cb8;
 extern float DAT_00b21830f;
 void *__cdecl FUN_005f7d80(unsigned);
@@ -53,16 +53,16 @@ bool ToolD89::OnMouseDownL(int x, int y, int keys)
         decal = memory ? ((OccMemD89 *)memory)->ctor_005f8300() : 0;
         if (decal)
             decal->AddRef();
-        MgrD89 *manager = DAT_00b43d10;
+        cISC4PropManager *manager = DAT_00b43d10;
         manager->Add(decal->Id());
         if (!DoEditLabelUI_004bd6b0(decal))
         {
-            MgrD89 *manager = DAT_00b43d10;
-            manager->Remove(decal->Id());
+            cISC4PropManager *manager = DAT_00b43d10;
+            manager->RemovePropA(decal->Id());
         }
         else
         {
-            int viewMode = DAT_00b43dd0->Info()->mode;
+            int viewMode = DAT_00b43dd0->GetDrawContext()->mode;
             mode = (viewMode == 0 || viewMode == 2);
             UpdateTextDecal_004bd320(position, decal);
             SetSelection_004bce80(decal);

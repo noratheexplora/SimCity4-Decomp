@@ -127,24 +127,24 @@ extern "C" void __cdecl FormatMoney(__int64 v, void* s);
 
 struct cIGZWin {
     V1 virtual void AddRef(); virtual void Release(); V1 V4 V4 V4 V16 V4
-    virtual char child(unsigned id, unsigned iid, void** out);
-    virtual char childR(unsigned id, unsigned iid, void** out);
+    virtual char GetChildAs(unsigned id, unsigned iid, void** out);
+    virtual char GetChildAsRecursive(unsigned id, unsigned iid, void** out);
 };
 struct cIGZWinTextWindow {
     V64 V4 V4 V1 V1
     virtual void setCaption(void* s);
 };
-struct cGaugeControl {
+struct cIGZWinKnob {
     V1 V1
     virtual void Release();
     V4 V1
-    virtual void setMin(float v);
+    virtual void SetMinValue(float v);
     V1
-    virtual void setMax(float v);
+    virtual void SetMaxValue(float v);
     V1
-    virtual void setVal(float v);
+    virtual void SetValue(float v);
 };
-struct cTextControl {
+struct cIGZWinText {
     V1 V1
     virtual void Release();
     virtual cIGZWinTextWindow* asWin();
@@ -193,21 +193,21 @@ struct cVehicleController {
 };
 struct cISTETerrain {
     V4 V4 V1 V1 V1
-    virtual char inBounds(float x, float z);
+    virtual char LocationIsInBounds(float x, float z);
     V1
-    virtual float alt(float x, float z);
+    virtual float GetAltitude(float x, float z);
     V4 V4 V4 V1 V1 V1
     virtual float sea();
 };
 struct cISC4BudgetSimulator {
     V4 V1 V1
-    virtual __int64 funds();
+    virtual __int64 GetTotalFunds();
 };
 struct cISC4City {
     V16 V16 V16 V4
-    virtual cISC4BudgetSimulator* budget();
+    virtual cISC4BudgetSimulator* GetBudgetSimulator();
     V16 V16 V4 V4 V1 V1
-    virtual void cell(float x, float z, int* a, int* b);
+    virtual void PositionToCell(float x, float z, int* a, int* b);
 };
 struct cISC4WaterGrid {
     V16 V1 V1
@@ -278,19 +278,19 @@ void cVehicleDashboard::Update()
         }
         if (mWindow)
         {
-            cRZAutoRefCount<cGaugeControl> gauge;
+            cRZAutoRefCount<cIGZWinKnob> gauge;
             cRZAutoRefCount<cIndicatorControl> indicator;
-            cRZAutoRefCount<cTextControl> caption;
+            cRZAutoRefCount<cIGZWinText> caption;
             if (vehicle)
             {
-                if (mWindow->child(0xebcb9403, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0xebcb9403, 0xbcbf1df, gauge.AsPPVoid()))
                 {
                     float sp = mController->speed();
-                    gauge->setMin(0.0f);
-                    gauge->setMax(mTopSpeed);
-                    gauge->setVal(sp);
+                    gauge->SetMinValue(0.0f);
+                    gauge->SetMaxValue(mTopSpeed);
+                    gauge->SetValue(sp);
                 }
-                if (mWindow->child(0x2bcb940b, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0x2bcb940b, 0xbcbf1df, gauge.AsPPVoid()))
                 {
                     float lo;
                     lo = vehicle->field_0x30;
@@ -312,19 +312,19 @@ void cVehicleDashboard::Update()
                             r = v;
                         }
                     }
-                    gauge->setMin(vehicle->field_0x30);
-                    gauge->setMax(vehicle->field_0x34);
-                    gauge->setVal(r);
+                    gauge->SetMinValue(vehicle->field_0x30);
+                    gauge->SetMaxValue(vehicle->field_0x34);
+                    gauge->SetValue(r);
                 }
-                if (mWindow->child(0x2bcbce68, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0x2bcbce68, 0xbcbf1df, gauge.AsPPVoid()))
                 {
                     float pos[3];
                     mController->getPos(pos);
                     cISTETerrain* t = gTerrain;
-                    char in = t->inBounds(pos[0], pos[2]);
+                    char in = t->LocationIsInBounds(pos[0], pos[2]);
                     if (in)
                     {
-                        t->alt(pos[0], pos[2]);
+                        t->GetAltitude(pos[0], pos[2]);
                     }
                     else
                     {
@@ -335,7 +335,7 @@ void cVehicleDashboard::Update()
                     {
                         if (in)
                         {
-                            h = t->alt(pos[0], pos[2]);
+                            h = t->GetAltitude(pos[0], pos[2]);
                         }
                         else
                         {
@@ -345,7 +345,7 @@ void cVehicleDashboard::Update()
                     else
                     {
                         int cx, cz;
-                        gCity->cell(pos[0], pos[2], &cx, &cz);
+                        gCity->PositionToCell(pos[0], pos[2], &cx, &cz);
                         if (in)
                         {
                             h = gWaterGrid->alt(cx, cz);
@@ -356,67 +356,67 @@ void cVehicleDashboard::Update()
                         }
                     }
                     float a = pos[1] - h;
-                    if (mWindow->child(0xec0ea996, 0x212cdc1f, caption.AsPPVoid()))
+                    if (mWindow->GetChildAs(0xec0ea996, 0x212cdc1f, caption.AsPPVoid()))
                     {
                         cRZString s;
                         FormatString(&s, "%.0f", (double)a);
                         caption->asWin()->setCaption(&s);
                     }
-                    gauge->setMin(0.0f);
-                    gauge->setMax(100.0f);
+                    gauge->SetMinValue(0.0f);
+                    gauge->SetMaxValue(100.0f);
                     while (a > 100.0f)
                     {
                         a -= 100.0f;
                     }
-                    gauge->setVal(a);
+                    gauge->SetValue(a);
                 }
-                if (mWindow->child(0x6bcbce73, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0x6bcbce73, 0xbcbf1df, gauge.AsPPVoid()))
                 {
-                    gauge->setMin(-0.5235988f);
-                    gauge->setMax(0.5235988f);
-                    gauge->setVal(vehicle->field_0x238);
+                    gauge->SetMinValue(-0.5235988f);
+                    gauge->SetMaxValue(0.5235988f);
+                    gauge->SetValue(vehicle->field_0x238);
                 }
-                if (mWindow->child(0x2bf98d69, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0x2bf98d69, 0xbcbf1df, gauge.AsPPVoid()))
                 {
-                    gauge->setMin(vehicle->field_0x248);
-                    gauge->setMax(vehicle->field_0x24c);
-                    gauge->setVal(vehicle->field_0x250);
+                    gauge->SetMinValue(vehicle->field_0x248);
+                    gauge->SetMaxValue(vehicle->field_0x24c);
+                    gauge->SetValue(vehicle->field_0x250);
                 }
-                if (mWindow->child(0xebf98d37, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0xebf98d37, 0xbcbf1df, gauge.AsPPVoid()))
                 {
-                    gauge->setMin(vehicle->field_0x254);
-                    gauge->setMax(vehicle->field_0x258);
-                    gauge->setVal(vehicle->field_0x25c);
+                    gauge->SetMinValue(vehicle->field_0x254);
+                    gauge->SetMaxValue(vehicle->field_0x258);
+                    gauge->SetValue(vehicle->field_0x25c);
                 }
-                if (mWindow->child(0x6c0ae7b1, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0x6c0ae7b1, 0xbcbf1df, gauge.AsPPVoid()))
                 {
-                    gauge->setMin(vehicle->field_0x23c);
-                    gauge->setMax(vehicle->field_0x240);
-                    gauge->setVal(vehicle->field_0x244);
+                    gauge->SetMinValue(vehicle->field_0x23c);
+                    gauge->SetMaxValue(vehicle->field_0x240);
+                    gauge->SetValue(vehicle->field_0x244);
                 }
-                if (mWindow->child(0x2c0c1c8c, 0xbcbf1df, gauge.AsPPVoid()))
+                if (mWindow->GetChildAs(0x2c0c1c8c, 0xbcbf1df, gauge.AsPPVoid()))
                 {
-                    gauge->setMin(vehicle->field_0x260);
-                    gauge->setMax(vehicle->field_0x264);
-                    gauge->setVal(vehicle->field_0x268);
+                    gauge->SetMinValue(vehicle->field_0x260);
+                    gauge->SetMaxValue(vehicle->field_0x264);
+                    gauge->SetValue(vehicle->field_0x268);
                 }
-                if (mWindow->child(0xc16c9b9, 0x8810, indicator.AsPPVoid()))
+                if (mWindow->GetChildAs(0xc16c9b9, 0x8810, indicator.AsPPVoid()))
                 {
                     indicator->f5(1, field_0x44);
                 }
-                if (mWindow->child(0xac0ea9db, 0x212cdc1f, caption.AsPPVoid()))
+                if (mWindow->GetChildAs(0xac0ea9db, 0x212cdc1f, caption.AsPPVoid()))
                 {
                     cRZString s;
-                    __int64 funds = gCity->budget()->funds();
+                    __int64 funds = gCity->GetBudgetSimulator()->GetTotalFunds();
                     FormatMoney(funds, &s);
                     caption->asWin()->setCaption(&s);
                 }
-                if (mWindow->childR(0x8c3923ae, 0x212cdc1f, caption.AsPPVoid()))
+                if (mWindow->GetChildAsRecursive(0x8c3923ae, 0x212cdc1f, caption.AsPPVoid()))
                 {
                     cRZString s;
                     FormatString(&s, "%d", vehicle->field_0x144 - vehicle->field_0x178);
                     caption->asWin()->setCaption(&s);
-                    if (mWindow->childR(0x6c3a0a6f, 0x8810, indicator.AsPPVoid()))
+                    if (mWindow->GetChildAsRecursive(0x6c3a0a6f, 0x8810, indicator.AsPPVoid()))
                     {
                         indicator->f9(vehicle->field_0x1ff);
                     }

@@ -60,28 +60,25 @@ public:
 	cS3DTransform *GetTransform();                      // 0x7FF0E0
 	char pad_0x04[0x1a4];
 };
-class cIGZCanvas
-{
-public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT(a0)
-	virtual short GetWidth();                           // +0xa4
-	virtual short GetHeight();                          // +0xa8
-};
-class cIGZGraphicSystem
+class cIGZWin;
+class cIGZWinMgr
 {
 public:
 	SLOT(0) SLOT(4) SLOT(8)
-	virtual cIGZCanvas *GetCanvas();                    // +0x0c
+	virtual cIGZWin *GetMainWindow();                   // +0x0c
 };
-cIGZGraphicSystem *FUN_00913c46();                // 0x913C46
+cIGZWinMgr *RZGetWinMgr();                        // 0x913C46
 class cIGZWin
 {
 public:
 	SLOT(0)
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT(c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b) SLOT(c0) SLOT(c4)
-	virtual const cRZRect &GetArea();                   // +0xc8
+	SLOT(c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT(a0)
+	virtual int GetW();                                         // +0xa4
+	virtual int GetH();                                         // +0xa8
+	SLOT(ac) SLOT4(b) SLOT(c0) SLOT(c4)
+	virtual const cRZRect &GetAreaAbsolute();                   // +0xc8
 };
 #include "cRZAutoRefCount.h"
 class cSC4AdvisorUIImageWinProc
@@ -93,7 +90,7 @@ public:
 	char pad_0x0d[0x1b];
 	cRZAutoRefCount<cIGZWin> window;                    // +0x28
 	cRZRect area;                                       // +0x2c
-	short canvasWidth, canvasHeight;                    // +0x3c
+	short screenWidth, screenHeight;                    // +0x3c
 	cRZAutoRefCount<cS3DCamera> camera;                 // +0x40
 	int field_0x44;
 	float projection[4][4];                             // +0x48
@@ -105,10 +102,10 @@ bool cSC4AdvisorUIImageWinProc::Init(cIGZWin *imageWindow)
 	{
 		initialized = true;
 		window = imageWindow;
-		area = imageWindow->GetArea();
-		cIGZCanvas *canvas = FUN_00913c46()->GetCanvas();
-		canvasWidth = canvas->GetWidth();
-		canvasHeight = canvas->GetHeight();
+		area = imageWindow->GetAreaAbsolute();
+		cIGZWin *mainWindow = RZGetWinMgr()->GetMainWindow();
+		screenWidth = mainWindow->GetW();
+		screenHeight = mainWindow->GetH();
 		camera = new cS3DCamera;
 		camera->SetIdentity();
 		camera->SetOrtho(0.0f, (float)(area.right - area.left), 0.0f, (float)(area.bottom - area.top), -400.0f, 400.0f);

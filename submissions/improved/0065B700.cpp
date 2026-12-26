@@ -144,8 +144,8 @@ class cISC4NetworkOccupant
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5)
-	virtual uint8_t GetOrientation();                      // +0x60
-	virtual bool IsMirrored();                             // +0x64
+	virtual uint8_t GetRotation();                      // +0x60
+	virtual bool GetFlip();                             // +0x64
 };
 class cISC4OccupantPlacement
 {
@@ -171,9 +171,9 @@ public:
 #pragma code_seg(".text$0065B700")
 void cSC4UndergroundOccupant::UpdateTransform()
 {
-	GetOrientation();
-	bool mirrored = IsMirrored();
-	float angle = GetRotationAngle(GetOrientation());
+	GetRotation();
+	bool mirrored = GetFlip();
+	float angle = GetRotationAngle(GetRotation());
 	transform.Reset();
 	transform.RotateY(angle);
 	cS3DMatrix4 local(transform.rotation, transform.position);

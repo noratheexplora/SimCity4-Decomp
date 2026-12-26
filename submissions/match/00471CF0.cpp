@@ -101,7 +101,7 @@ struct tMeshGroup
 };
 
 #define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-class cISC4Mesh : public cIGZUnknown                            // GZIID 0x26A68448
+class cIS3DMeshAndMaterial : public cIGZUnknown                            // GZIID 0x26A68448
 {
 public:
 	virtual uint32_t GetGroupCount();                           // +0x0c
@@ -124,7 +124,7 @@ class cISC4Occupant : public cIGZUnknown
 public:
 	SLOT(0c) SLOT(10) SLOT(14) SLOT(18) SLOT(1c) SLOT(20) SLOT(24) SLOT(28)
 	SLOT(2c) SLOT(30) SLOT(34) SLOT(38) SLOT(3c) SLOT(40) SLOT(44) SLOT(48)
-	virtual cISC4Model *GetModel();                             // +0x4c
+	virtual cISC4Model *GetPlaceableObject();                             // +0x4c
 };
 
 class cRZRandom
@@ -143,7 +143,7 @@ private:
 #pragma code_seg(".text$00471CF0")
 bool PlaceFlamesOnOccupant(uint32_t count, cISC4Occupant *occupant, cGameVector<tFlamePlacement> *placements)
 {
-	cRZAutoRefCount<cISC4Model> model(occupant->GetModel());
+	cRZAutoRefCount<cISC4Model> model(occupant->GetPlaceableObject());
 	if (model)
 	{
 		uint32_t partCount = model->GetPartCount();
@@ -160,7 +160,7 @@ bool PlaceFlamesOnOccupant(uint32_t count, cISC4Occupant *occupant, cGameVector<
 			for (uint32_t i = 0; i < partCount; i++)
 			{
 				parts[i]->GetTransform(&transforms[i]);
-				cISC4Mesh *mesh;
+				cIS3DMeshAndMaterial *mesh;
 				if (parts[i]->QueryInterface(0x26a68448, reinterpret_cast<void **>(&mesh)))
 				{
 					uint32_t groupCount = mesh->GetGroupCount();

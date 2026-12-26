@@ -92,11 +92,16 @@ class cIGZWinTextEditSlot51 : public Fill<51>
 public:
 	virtual uint32_t InsertText(const char *source, uint32_t length, uint32_t position) = 0;   // slot 51
 };
-class cIGZWinTextEdit : public FillOn<cIGZWinTextEditSlot51, 9>
+class cIGZWinTextEditSlot56 : public FillOn<cIGZWinTextEditSlot51, 4>
 {
 public:
-	virtual void IndexToLineColumn(uint32_t &line, uint32_t &column, uint32_t index) = 0;   // slot 61
-	virtual uint32_t FindText(const char *needle, uint32_t length, uint32_t position, bool forward) = 0;
+	virtual uint32_t FindText(const char *needle, uint32_t length, uint32_t position, bool forward) = 0;   // slot 56
+};
+class cIGZWinTextEdit : public FillOn<cIGZWinTextEditSlot56, 4>
+{
+public:
+	virtual void GetLineAndColumnFromIndex(uint32_t &line, uint32_t &column, uint32_t index) = 0;   // slot 61
+	virtual void vfn_0xF8() = 0;
 	virtual void vfn_0xFC() = 0;
 	virtual void vfn_0x100() = 0;
 	virtual void vfn_0x104() = 0;
@@ -104,7 +109,7 @@ public:
 	virtual void vfn_0x10C() = 0;
 	virtual void vfn_0x110() = 0;
 	virtual void vfn_0x114() = 0;
-	virtual void MoveCaretBy(int32_t characterCount) = 0;   // slot 70 (name inferred)
+	virtual void IncrementInsertionPosition(int32_t characterCount) = 0;   // slot 70 (name inferred)
 };
 
 class cGZWinTextEdit : public cGZWin, public cIGZWinTextEdit
@@ -113,7 +118,7 @@ public:
 	virtual void vfn_0x260() = 0;    // slot 152
 	virtual void vfn_0x264() = 0;
 	virtual void vfn_0x268() = 0;
-	virtual bool OnTextRejected(uint32_t reason) = 0;   // slot 155: 0 characters dropped, 1 text too long
+	virtual bool vfn_0x26C(uint32_t reason) = 0;   // slot 155: 0 characters dropped, 1 text too long
 
 	virtual uint32_t InsertText(const char *source, uint32_t length, uint32_t position);   // 0x009BF5B7
 

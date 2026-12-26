@@ -24,21 +24,21 @@ class cSC4PathFinder
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void SetFlags(int flags);               // +0x14
+	virtual void SetFlag(int flags);               // +0x14
 	virtual void vfn_0x18();
-	virtual void Reset();                           // +0x1c
+	virtual void ClearAllFlags();                           // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual int FindPath();                         // +0x5c
-	virtual uint32_t GetTravellers();               // +0x60
+	virtual uint32_t GetTrafficArrived();               // +0x60
 	virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void GetDestination(int *x, int *z);    // +0x6c
+	virtual void GetEndCell(int *x, int *z);    // +0x6c
 	virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual bool vfn_0x78();                        // true when no way back is needed
 	virtual void vfn_0x7c();
-	virtual void GetRoute(tCompressedRoute *route, uint32_t *travelTypes);   // +0x80
+	virtual void GetCompressedRoute(tCompressedRoute *route, uint32_t *travelTypes);   // +0x80
 
 	char pad_0x04[0xc];
 	tPathNode *path;                                // +0x10
@@ -215,23 +215,23 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 			return 0;
 		}
 		int destinationX, destinationZ;
-		finder->GetDestination(&destinationX, &destinationZ);
+		finder->GetEndCell(&destinationX, &destinationZ);
 		trip->destinationX = destinationX;
 		trip->destinationZ = destinationZ;
 		if (!search->needsReturnRoute)
 		{
-			finder->GetRoute(&trip->route, &trip->travelTypes);
+			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTravellers(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
 			search->state = tTripSearch::kFindRoute;
 			return result;
 		}
 		if (finder->vfn_0x78())
 		{
 			trip->isOneWay = true;
-			finder->GetRoute(&trip->route, &trip->travelTypes);
+			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTravellers(), finder->goal, trip->destinationX, trip->destinationZ, 2, trip->purpose);
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 2, trip->purpose);
 			search->state = tTripSearch::kFindRoute;
 			return result;
 		}
@@ -273,8 +273,8 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 			else
 				returnFinder->start = finder->goal;
 		}
-		returnFinder->Reset();
-		returnFinder->SetFlags(1);
+		returnFinder->ClearAllFlags();
+		returnFinder->SetFlag(1);
 		returnFinder->field_0x68 = finder->travellers;
 		returnFinder->destinationType = 3;
 		returnFinder->field_0x64 = finder->field_0x64;
@@ -285,7 +285,7 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 			returnFinder->parkingX = finder->parkingX;
 			returnFinder->parkingZ = finder->parkingZ;
 			returnFinder->parkingDirection = finder->parkingDirection;
-			returnFinder->SetFlags(8);
+			returnFinder->SetFlag(8);
 		}
 		search->state = tTripSearch::kFindReturnRoute;
 	}
@@ -295,14 +295,14 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 	search->state = tTripSearch::kFindRoute;
 	if (result == 0)
 		return 0;
-	finder->GetRoute(&trip->route, &trip->travelTypes);
+	finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
 	uint32_t returnTravelTypes;
-	returnFinder->GetRoute(&trip->returnRoute, &returnTravelTypes);
+	returnFinder->GetCompressedRoute(&trip->returnRoute, &returnTravelTypes);
 	trip->travelTypes |= returnTravelTypes;
 	if (!notApplied)
 	{
-		ApplyRoute(&trip->route, finder->GetTravellers(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
-		ApplyRoute(&trip->returnRoute, finder->GetTravellers(), finder->goal, trip->destinationX, trip->destinationZ, 1, trip->purpose);
+		ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
+		ApplyRoute(&trip->returnRoute, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 1, trip->purpose);
 	}
 	return result;
 }

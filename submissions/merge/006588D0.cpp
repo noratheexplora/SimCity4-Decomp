@@ -60,25 +60,25 @@ public:
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C();
-	virtual void SetVisible(bool visible);   // +0x50
+	virtual void SetUsable(bool visible);   // +0x50
 	virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual uint32_t GetPieceID();   // +0x5C
+	virtual uint32_t PieceId();   // +0x5C
 	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual bool IsFlipped();   // +0x68
+	virtual bool GetRotationAndFlip();   // +0x68
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual void GetEdgeHeights(float *heights);   // +0x88
+	virtual void GetVertexHeights(float *heights);   // +0x88
 	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual uint32_t GetConnections(int32_t networkType);   // +0x98
+	virtual uint32_t GetEdgeTypesFlag(int32_t networkType);   // +0x98
 	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8();
 	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual void vfn_0xBC();
 	virtual cIGZUnknown *AsOccupant();   // +0xC0
 	virtual void vfn_0xC4();
-	virtual void UpdateModel();   // +0xC8
+	virtual void ReleasePathInfo();   // +0xC8
 	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8();
 	virtual void vfn_0xDC(); virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8();
-	virtual void GetCell(int32_t *x, int32_t *z);   // +0xEC
+	virtual void GetOccupiedCell(int32_t *x, int32_t *z);   // +0xEC
 	virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
 	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11C();
@@ -102,7 +102,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual float GetVertexHeight(uint32_t vertex);   // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40();
-	virtual void GetCornerHeights(int32_t x, int32_t z, float *heights);   // +0x44
+	virtual void GetCellCornerAltitudes(int32_t x, int32_t z, float *heights);   // +0x44
 };
 extern cISTETerrain *gTerrain;   // 0x00B43CF4
 
@@ -295,13 +295,13 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 		float oldHeights[4], newHeights[4];
 		int32_t x, z;
 		occupant->GetTerrainHeights(oldHeights);
-		occupant->GetCell(&x, &z);
-		gTerrain->GetCornerHeights(x, z, newHeights);
+		occupant->GetOccupiedCell(&x, &z);
+		gTerrain->GetCellCornerAltitudes(x, z, newHeights);
 		if (!SameHeights(oldHeights, newHeights))
 		{
 			cSC4NetworkCellInfo info;
 			float edgeHeights[4];
-			occupant->GetEdgeHeights(edgeHeights);
+			occupant->GetVertexHeights(edgeHeights);
 			info.x = x;
 			info.z = z;
 			info.networkFlags = kNetworkTypeFlags[networkType];
@@ -314,7 +314,7 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 			info.unknown56 = false;
 			info.unknown57 = true;
 			info.unknown52 = false;
-			info.connections[mNetworkIndex] = occupant->GetConnections(networkType);
+			info.connections[mNetworkIndex] = occupant->GetEdgeTypesFlag(networkType);
 			info.UpdateConnectionMask();
 			for (int32_t i = 0; i < 4; i++)
 			{
@@ -334,8 +334,8 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 			unsigned long key = (z << 16) + x;
 			mCache.GetCell(key)->CopyFrom(info);
 			PlacedPiece piece;
-			piece.id = occupant->GetPieceID();
-			piece.flipped = occupant->IsFlipped();
+			piece.id = occupant->PieceId();
+			piece.flipped = occupant->GetRotationAndFlip();
 			mCells.insert(key);
 			piece.key = key;
 			mPieces.push_back(piece);
@@ -387,7 +387,7 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 			if (FindUndergroundOccupant(info->x, info->z, &occupant, GetNetworkType()))
 			{
 				float edgeHeights[4], heights[4];
-				occupant->GetEdgeHeights(edgeHeights);
+				occupant->GetVertexHeights(edgeHeights);
 				bool deepEnough = true;
 				for (int32_t i = 0; i < 4 && deepEnough; i++)
 				{
@@ -418,9 +418,9 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 	{
 		cISC4UndergroundOccupant *occupant = *it;
 		occupant->SetModelDirty(true);
-		occupant->SetVisible(false);
-		occupant->UpdateModel();
-		occupant->SetVisible(true);
+		occupant->SetUsable(false);
+		occupant->ReleasePathInfo();
+		occupant->SetUsable(true);
 		occupant->Release();
 	}
 	updated.clear();

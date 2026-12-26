@@ -7,7 +7,7 @@ class cIGZWinBtn : public cIGZUnknown
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c();
-	virtual bool IsChecked();   // 0x20
+	virtual bool IsOn();   // 0x20
 };
 class cIGZWin : public cIGZUnknown
 {
@@ -99,7 +99,7 @@ class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
-	virtual void MessageSend(cRZMessage2Standard *message, uint32_t flags);   // 0x10
+	virtual void MessagePost(cRZMessage2Standard *message, uint32_t flags);   // 0x10
 };
 class cISC4App : public cIGZUnknown
 {
@@ -161,35 +161,35 @@ bool cSC4GamePreferencesWinProc::HandleControlMessage(uint32_t control, void *)
 			cRZAutoRefCount<cIGZWinBtn> button;
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x4a7f19f2, 0x8810, button.AsPPVoid()))
 			{
-				if (button->IsChecked())
+				if (button->IsOn())
 					mPreferences->option_0xf08 = true;
 				else
 					mPreferences->option_0xf08 = false;
 			}
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x4a7f19f3, 0x8810, button.AsPPVoid()))
 			{
-				if (button->IsChecked())
+				if (button->IsOn())
 					mPreferences->option_0xf09 = true;
 				else
 					mPreferences->option_0xf09 = false;
 			}
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x4a7f19f4, 0x8810, button.AsPPVoid()))
 			{
-				if (button->IsChecked())
+				if (button->IsOn())
 					mPreferences->option_0x4ec = true;
 				else
 					mPreferences->option_0x4ec = false;
 			}
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x4a7f19f5, 0x8810, button.AsPPVoid()))
 			{
-				if (button->IsChecked())
+				if (button->IsOn())
 					mPreferences->option_0xf0b = true;
 				else
 					mPreferences->option_0xf0b = false;
 			}
 			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x4a7f19f6, 0x8810, button.AsPPVoid()))
 			{
-				if (button->IsChecked())
+				if (button->IsOn())
 					mPreferences->option_0xf0a = true;
 				else
 					mPreferences->option_0xf0a = false;
@@ -199,7 +199,7 @@ bool cSC4GamePreferencesWinProc::HandleControlMessage(uint32_t control, void *)
 		cIGZMessageServer2 *server = DAT_00b43ccc;
 		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard());
 		message->SetType(0x231bbf91);
-		server->MessageSend(message, 0);
+		server->MessagePost(message, 0);
 		cRZAutoRefCount<cISC4App> app(DAT_00b43c94);
 		app->vfn_0x44();
 		CloseDialog();

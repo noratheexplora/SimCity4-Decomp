@@ -22,7 +22,7 @@ struct G49 {
     V4 V4 V1
     virtual void s104();
 };
-struct H49 { V16 V16 V16 V16 V4 V1 virtual void s69(void *, int); };
+struct cISC4App { V16 V16 V16 V16 V4 V1 virtual void s69(void *, int); };
 struct F49 { void FUN_005ea080(); };
 // both classes as in the matched 0x00729900
 struct cCellRect
@@ -75,7 +75,7 @@ void *FUN_005e55e0(unsigned);
 G49 *FUN_00602600();
 void FUN_0049ca70(unsigned, int, int, int);
 extern bool DAT_00b21738;
-extern H49 *DAT_00b43c94;
+extern cISC4App *DAT_00b43c94;
 extern G49 *DAT_00b43cec;
 extern G49 *DAT_00b43d5c;
 extern G49 *DAT_00b43d00;

@@ -36,24 +36,24 @@ struct sNeighborConnection
 	int connectionType;
 	bool isSecondary;
 };
-class cISC4RegionalCity
+class cISC4NeighborsSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual int CheckConnection(int connectionType, int x, int z);   // +0x2c
-	virtual int GetNeighborCity(int x, int z);                 // +0x30
+	virtual int FindConnection(int connectionType, int x, int z);   // +0x2c
+	virtual int FindCityOnOtherSideOfConnection(int x, int z);                 // +0x30
 };
-class cISC4Simulator { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual bool IsLeftHandTraffic(); };   // +0x64
-class cISC4View { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual cISC4Simulator *GetOptions(int); };   // +0x98
-class cSC4ViewPtr                                                  // lock holder
+class cIGZLanguageUtility { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual bool GetLanguageRoadDrivingSide(); };   // +0x64
+class cIGZLanguageManager { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual cIGZLanguageUtility *GetLanguageUtility(int); };   // +0x98
+class cLanguageManagerPtr                                                  // lock holder
 {
 public:
-	cSC4ViewPtr();                                             // 0x00610800
-	~cSC4ViewPtr();                                            // 0x00610830
-	operator cISC4View *() const { return object; }
-	cISC4View *object;
+	cLanguageManagerPtr();                                             // 0x00610800
+	~cLanguageManagerPtr();                                            // 0x00610830
+	operator cIGZLanguageManager *() const { return object; }
+	cIGZLanguageManager *object;
 };
-extern cISC4RegionalCity *gRegionalCity;                           // 0xB43D8C
+extern cISC4NeighborsSimulator *gNeighborsSimulator;                           // 0xB43D8C
 extern sNetworkTypeInfo gNetworkTypes[];                           // 0xB452C8
 extern const int kSideOffsetX[4];                                  // 0xAA8390
 extern const int kSideOffsetZ[4];                                  // 0xAA83A0
@@ -65,7 +65,7 @@ class cSC4NetworkTool
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void SnapEndPoints(cSC4Point &from, cSC4Point &to, int flags, int networkType);   // +0x48
+	virtual void DrawNetworkLine(cSC4Point &from, cSC4Point &to, int flags, int networkType);   // +0x48
 	char pad_0x04[0x50];
 	std::vector<sCellRange> ranges;                            // +0x54
 	std::vector<cSC4Point> cells;                              // +0x60
@@ -87,14 +87,14 @@ public:
 #pragma code_seg(".text$00628BD0")
 bool cSC4NetworkTool::AttemptNeighborConnections(int flags, int type)
 {
-	cISC4RegionalCity *region = gRegionalCity;
+	cISC4NeighborsSimulator *region = gNeighborsSimulator;
 	const sNetworkTypeInfo &info = gNetworkTypes[type];
 	int width = info.width;
 	int length = info.length;
 	int lastPoint = dragPoints.size() - 2;
 	cSC4Point from(dragPoints[lastPoint]);
 	cSC4Point to(dragPoints[lastPoint + 1]);
-	SnapEndPoints(from, to, flags, type);
+	DrawNetworkLine(from, to, flags, type);
 	if (from.x != to.x || from.y != to.y)
 	{
 		int side = direction >> 1;
@@ -114,13 +114,13 @@ bool cSC4NetworkTool::AttemptNeighborConnections(int flags, int type)
 				if (side & 1)
 				{
 					const cSC4Point &lastCell = cells[ranges.back().last];
-					if (region->GetNeighborCity(cells[ranges.back().first].x, z) != region->GetNeighborCity(lastCell.x, z))
+					if (region->FindCityOnOtherSideOfConnection(cells[ranges.back().first].x, z) != region->FindCityOnOtherSideOfConnection(lastCell.x, z))
 						return false;
 				}
 				else
 				{
 					const cSC4Point &lastCell = cells[ranges.back().last];
-					if (region->GetNeighborCity(x, cells[ranges.back().first].y) != region->GetNeighborCity(x, lastCell.y))
+					if (region->FindCityOnOtherSideOfConnection(x, cells[ranges.back().first].y) != region->FindCityOnOtherSideOfConnection(x, lastCell.y))
 						return false;
 				}
 			}
@@ -147,7 +147,7 @@ bool cSC4NetworkTool::AttemptNeighborConnections(int flags, int type)
 			if (width > 1)
 			{
 				const cSC4Point &lastCell = cells[ranges.back().last];
-				if (region->GetNeighborCity(cells[ranges.back().first].x, z) != region->GetNeighborCity(lastCell.x, z))
+				if (region->FindCityOnOtherSideOfConnection(cells[ranges.back().first].x, z) != region->FindCityOnOtherSideOfConnection(lastCell.x, z))
 					return false;
 			}
 		}
@@ -156,15 +156,15 @@ bool cSC4NetworkTool::AttemptNeighborConnections(int flags, int type)
 		if (!diagonalMask || length <= 1)
 		{
 			int connectionType = kNeighborConnectionTypes[networkType];
-			region = gRegionalCity;
+			region = gNeighborsSimulator;
 			if (region && connectionType)
 			{
 				bool isSecondary = false;
 				if (connectionType == 3 || connectionType == 12 || connectionType == 8)
 				{
-					cISC4View *view = cSC4ViewPtr();
+					cIGZLanguageManager *languageManager = cLanguageManagerPtr();
 					isSecondary = x == cityWidth || z == -1;
-					if (!view->GetOptions(0)->IsLeftHandTraffic())
+					if (!languageManager->GetLanguageUtility(0)->GetLanguageRoadDrivingSide())
 						isSecondary = !isSecondary;
 				}
 
@@ -195,12 +195,12 @@ bool cSC4NetworkTool::AttemptNeighborConnections(int flags, int type)
 					}
 					if (x == -1 || x == cityWidth)
 					{
-						if (region->CheckConnection(connectionType, x, cells[i].y))
+						if (region->FindConnection(connectionType, x, cells[i].y))
 							return false;
 					}
 					else if (z == -1 || z == cityDepth)
 					{
-						if (region->CheckConnection(connectionType, cells[i].x, z))
+						if (region->FindConnection(connectionType, cells[i].x, z))
 							return false;
 					}
 				}

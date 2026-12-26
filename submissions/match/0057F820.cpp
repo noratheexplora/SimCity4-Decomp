@@ -10,7 +10,7 @@ struct cSC4DisasterInstance_Primary {
 };
 struct cISC4DisasterInstanceVolcano {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
-    virtual void vfn_0x10(); virtual void SetLocation(); virtual void GetLavaHeightByCityCell(); virtual int GetState();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual int GetPhase();
     virtual bool SetState(int state);
 };
 struct cIGZMessageTarget2_Volcano {

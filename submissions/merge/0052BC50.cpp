@@ -3,8 +3,8 @@ struct cSC4CitySituationManager_00a97e08_VT_00524660 {        // vtable 00a97e08
     virtual int slot0_00524660(int, int);   // +0x0
     virtual int slot1_00524660();   // +0x4
     virtual int slot2_00524660();   // +0x8
-    virtual int DoWinProcMessage_00524660(int, int);   // +0xc
-    virtual int DoWinMsg_00524660(int, int, int, int, int);   // +0x10
+    virtual int DoWinProcMessage(int, int);   // +0xc
+    virtual int DoWinMsg(int, int, int, int, int);   // +0x10
 };
 struct cSC4CitySituationManager_00a97e1c_VT_00524660 {        // vtable 00a97e1c, 6 slots (OpenSC4 ABI tables)
     virtual int slot0_00524660(int, int);   // +0x0
@@ -20,41 +20,41 @@ struct cSC4CitySituationManager_00a97e58_VT_00524660 {        // vtable 00a97e58
     virtual int Release();   // +0x8
     virtual int Init();   // +0xc
     virtual int Shutdown();   // +0x10
-    virtual int GetMissionSuccessCount_00524660(int);   // +0x14
-    virtual int GetActiveSituation_00524660();   // +0x18
-    virtual int GetCurrentStatus_00524660();   // +0x1c
-    virtual int GetActiveAuto_00524660();   // +0x20
-    virtual int GetCurrentTarget_00524660();   // +0x24
-    virtual int GetCurrentTargetIndex_00524660();   // +0x28
-    virtual int GetNumTargets_00524660();   // +0x2c
-    virtual int GetNumTargetsRemaining_00524660();   // +0x30
-    virtual int GetCurrentTimeLimitSeconds_00524660();   // +0x34
-    virtual int GetCurrentSituationTime_00524660();   // +0x38
-    virtual int GetCurrentTimeRemainingSeconds_00524660();   // +0x3c
-    virtual int GetCurrentTargetName_00524660(int);   // +0x40
-    virtual int GetSituationAura_00524660(int, int);   // +0x44
-    virtual int GetSituationMoney_00524660(int);   // +0x48
-    virtual int IsSituationAvailable_00524660(int);   // +0x4c
+    virtual int GetMissionSuccessCount(int);   // +0x14
+    virtual int GetActiveSituation();   // +0x18
+    virtual int GetCurrentStatus();   // +0x1c
+    virtual int GetActiveAuto();   // +0x20
+    virtual int GetCurrentTarget();   // +0x24
+    virtual int GetCurrentTargetIndex();   // +0x28
+    virtual int GetNumTargets();   // +0x2c
+    virtual int GetNumTargetsRemaining();   // +0x30
+    virtual int GetCurrentTimeLimitSeconds();   // +0x34
+    virtual int GetCurrentSituationTime();   // +0x38
+    virtual int GetCurrentTimeRemainingSeconds();   // +0x3c
+    virtual int vfn_0x40(int);   // +0x40
+    virtual int GetSituationAura(int, int);   // +0x44
+    virtual int GetSituationMoney(int);   // +0x48
+    virtual int IsSituationAvailable(int);   // +0x4c
     virtual int IsSituationAvailable_20_00524660(int);   // +0x50
-    virtual int InitiateSituationByGuid_00524660(int, int, int);   // +0x54
-    virtual int InitiateSituationForOccupant_00524660(int, int);   // +0x58
-    virtual int InitiateSituationByAutomataGroup_00524660(int, int, int);   // +0x5c
-    virtual int StartJoyride_00524660(int, int, int);   // +0x60
-    virtual int TreatAutomatonAsGroup_00524660(int, int);   // +0x64
-    virtual int SetMaxCSI_00524660(int);   // +0x68
-    virtual int GetMaxCSI_00524660();   // +0x6c
-    virtual int GetTrackedAutomataCount_00524660();   // +0x70
-    virtual int SetCSIVisible_00524660(int);   // +0x74
-    virtual int GetCSIVisible_00524660();   // +0x78
-    virtual int HandleTuningParametersChanged_00524660();   // +0x7c
-    virtual int CountdownIsInProgress_00524660();   // +0x80
-    virtual int ResetTutorials_00524660();   // +0x84
+    virtual int InitiateSituationByGuid(int, int, int);   // +0x54
+    virtual int InitiateSituationForOccupant(int, int);   // +0x58
+    virtual int InitiateSituationByAutomataGroup(int, int, int);   // +0x5c
+    virtual int StartJoyride(int, int, int);   // +0x60
+    virtual int TreatAutomatonAsGroup(int, int);   // +0x64
+    virtual int SetMaxCSI(int);   // +0x68
+    virtual int GetMaxCSI();   // +0x6c
+    virtual int GetTrackedAutomataCount();   // +0x70
+    virtual int SetCSIVisible(int);   // +0x74
+    virtual int GetCSIVisible();   // +0x78
+    virtual int HandleTuningParametersChanged();   // +0x7c
+    virtual int CountdownIsInProgress();   // +0x80
+    virtual int ResetTutorials();   // +0x84
     virtual int slot34_00524660(int);   // +0x88
-    virtual int InitiatePlayerDriveMode_00524660(int);   // +0x8c
-    virtual int InitiateSituation_00524660(int, int, int);   // +0x90
-    virtual int ActivateSituation_00524660();   // +0x94
-    virtual int DeactivateSituation_00524660();   // +0x98
-    virtual int EndSituation_00524660();   // +0x9c
+    virtual int InitiatePlayerDriveMode(int);   // +0x8c
+    virtual int InitiateSituation(int, int, int);   // +0x90
+    virtual int ActivateSituation();   // +0x94
+    virtual int DeactivateSituation();   // +0x98
+    virtual int EndSituation();   // +0x9c
 };
 struct cISC4CitySituationManager_VT_00524660 {        // interface of cSC4CitySituationManager, 40 slots (OpenSC4 ABI tables)
     virtual int QueryInterface(int, int);   // +0x0
@@ -101,18 +101,18 @@ struct cISC4CitySituationManager_VT_00524660 {        // interface of cSC4CitySi
 // ---- end generated types ----
 //@@block 00524660
 extern float DAT_00a97d78, DAT_00a97d74, DAT_00a97c24, DAT_00a97c28_00524660;
-struct cISC4Occupant_0052BC50 {
+struct cISC4CitySituationAdvice_0052BC50 {
 	virtual void v0_0052BC50(); virtual void v1_0052BC50(); virtual void v2_0052BC50(); virtual void v3_0052BC50(); virtual void v4_0052BC50(); virtual void v5_0052BC50(); virtual void v6_0052BC50();
-	virtual float GetRadius();          // +0x1c
+	virtual float GetSuccessDistance();   // +0x1c
 	virtual void v8_0052BC50(); virtual void v9_0052BC50();
-	virtual float GetHoldTime();        // +0x28
+	virtual float GetSuccessTimeout();        // +0x28
 	virtual void v11_0052BC50(); virtual void v12_0052BC50(); virtual void v13_0052BC50(); virtual void v14_0052BC50(); virtual void v15_0052BC50(); virtual void v16_0052BC50(); virtual void v17_0052BC50(); virtual void v18_0052BC50(); virtual void v19_0052BC50(); virtual void v20_0052BC50(); virtual void v21_0052BC50(); virtual void v22_0052BC50(); virtual void v23_0052BC50(); virtual void v24_0052BC50(); virtual void v25_0052BC50(); virtual void v26_0052BC50(); virtual void v27_0052BC50(); virtual void v28_0052BC50(); virtual void v29_0052BC50(); virtual void v30_0052BC50(); virtual void v31_0052BC50(); virtual void v32_0052BC50(); virtual void v33_0052BC50(); virtual void v34_0052BC50(); virtual void v35_0052BC50(); virtual void v36_0052BC50(); virtual void v37_0052BC50(); virtual void v38_0052BC50(); virtual void v39_0052BC50(); virtual void v40_0052BC50(); virtual void v41_0052BC50(); virtual void v42_0052BC50(); virtual void v43_0052BC50(); virtual void v44_0052BC50(); virtual void v45_0052BC50(); virtual void v46_0052BC50(); virtual void v47_0052BC50(); virtual void v48_0052BC50(); virtual void v49_0052BC50(); virtual void v50_0052BC50(); virtual void v51_0052BC50();
-	virtual float GetTargetDistance();  // +0xd0
+	virtual float GetActiveRadius();  // +0xd0
 };
 struct cSC4AdviceView_0052BC50 { void FlashIndicator(int indicator, int on, float period); };
 struct G84F_00524660_00524660 {
 	char pad_0x000[0x9f4];
-	cISC4Occupant_0052BC50 *situation;  // +0x9f4
+	cISC4CitySituationAdvice_0052BC50 *situation;  // +0x9f4
 	char pad_0x9f8[0xa2c - 0x9f8];
 	cSC4AdviceView_0052BC50 *view;      // +0xa2c
 	int indicator;                      // +0xa30
@@ -140,17 +140,17 @@ float G84F_00524660_00524660::M(float x)
 int G84F_00524660_00524660::CheckDistanceSuccess(float elapsed)
 {
 	int newStatus = status;
-	float distance = GetDistanceToTarget(false) - situation->GetTargetDistance();
+	float distance = GetDistanceToTarget(false) - situation->GetActiveRadius();
 	if (view)
 	{
 		if (indicator)
 			view->FlashIndicator(indicator, 1, M(distance));
 	}
-	if (distance < situation->GetRadius())
+	if (distance < situation->GetSuccessDistance())
 	{
 		timeAtTarget += elapsed;
 		float seconds = timeAtTarget * 0.001f;
-		if (situation->GetHoldTime() <= seconds)
+		if (situation->GetSuccessTimeout() <= seconds)
 			newStatus = 1;
 	}
 	else

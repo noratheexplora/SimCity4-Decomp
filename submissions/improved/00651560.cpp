@@ -31,7 +31,7 @@ class cISC4Occupant
 public:
 	SLOT(occ_0x00) SLOT(occ_0x04) SLOT(occ_0x08) SLOT(occ_0x0c) SLOT(occ_0x10) SLOT(occ_0x14) SLOT(occ_0x18) SLOT(occ_0x1c)
 	SLOT(occ_0x20) SLOT(occ_0x24) SLOT(occ_0x28) SLOT(occ_0x2c) SLOT(occ_0x30) SLOT(occ_0x34) SLOT(occ_0x38) SLOT(occ_0x3c) SLOT(occ_0x40)
-	virtual void SetState(int state, int value);                 // +0x44
+	virtual void SetHighlight(int state, int value);                 // +0x44
 };
 struct cWire;
 class cSC4PowerPoleOccupant : public cIPowerPole, public cISC4Occupant
@@ -108,7 +108,7 @@ public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
 	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c)
 	SLOT(0x40) SLOT(0x44)
-	virtual void PlanPath(const cCellPoint &from, const cCellPoint &to, int, int networkType);   // +0x48
+	virtual void DrawNetworkLine(const cCellPoint &from, const cCellPoint &to, int, int networkType);   // +0x48
 	void ComputePolePosition(int x, int z, cS3DVector3 &position);   // 0x0064EFE0
 	void LinkPoles(cPoleInfo *first, cPoleInfo *second, int wires);  // 0x0064FB40
 	void CreatePowerPole(cPoleInfo *pole);                       // 0x00650140
@@ -318,7 +318,7 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		}
 		else
 		{
-			pole->occupant->SetState(3, 0);
+			pole->occupant->SetHighlight(3, 0);
 			if (pole->isNew)
 				newPoles.push_back(pole->occupant);
 			else
@@ -342,7 +342,7 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		{
 			ReleasePoles();
 			wireGroups.clear();
-			PlanPath(cCellPoint(x1, z1), cCellPoint(x2, z2), 0, networkType);
+			DrawNetworkLine(cCellPoint(x1, z1), cCellPoint(x2, z2), 0, networkType);
 			field_0x78 = field_0x70;
 			DeterminePolePositions();
 			PlacePoles(false);

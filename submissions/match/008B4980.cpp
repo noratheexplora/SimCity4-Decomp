@@ -395,7 +395,7 @@ public:
 	virtual void vfn_0x1a4();
 	virtual void vfn_0x1a8();
 	virtual void vfn_0x1ac();
-	virtual uint32_t MakeNativeColor(int red, int green, int blue);   // 0x1b0
+	virtual uint32_t MakeFillColor(int red, int green, int blue);   // 0x1b0
 	virtual void vfn_0x1b4();
 	virtual void vfn_0x1b8();
 	virtual void vfn_0x1bc();
@@ -477,12 +477,12 @@ void cGZWinLuaScriptViewCallStack::RefreshView()
 			// the colour is a value of its own: the binary loads the grid only after the colour call
 			if (row == selected)
 			{
-				uint32_t color = MakeNativeColor(0, 0x88, 0xff);
+				uint32_t color = MakeFillColor(0, 0x88, 0xff);
 				grid->SetCellColors(0, row, true, color);
 			}
 			else
 			{
-				uint32_t color = MakeNativeColor(0xff, 0xff, 0xff);
+				uint32_t color = MakeFillColor(0xff, 0xff, 0xff);
 				grid->SetCellColors(0, row, true, color);
 			}
 		}

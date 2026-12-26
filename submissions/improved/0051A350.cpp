@@ -12,7 +12,7 @@ public:
 	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
-	virtual uint32_t GetType() = 0;      // +0x20
+	virtual uint32_t GetTemplate() = 0;      // +0x20
 };
 
 class cISC4Occupant : public cIGZUnknown
@@ -87,7 +87,7 @@ private:
 // Without a group every controller matches. The binary shares the ++it behind the removal block between both tests: an inline test.
 inline bool MatchesGroup(const cAutomataGroup *group, cISC4AutomataController *controller)
 {
-	return !group || std::find(group->controllerTypes.begin(), group->controllerTypes.end(), controller->GetType()) != group->controllerTypes.end();
+	return !group || std::find(group->controllerTypes.begin(), group->controllerTypes.end(), controller->GetTemplate()) != group->controllerTypes.end();
 }
 
 class cSC4AutomataControllerManager

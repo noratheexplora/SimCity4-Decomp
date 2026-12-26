@@ -139,7 +139,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool GetThumbnailPath(cIGZString &path);                   // +0x7c
+	virtual bool GetCitySaveFilePath(cIGZString &path);                   // +0x7c
 };
 
 // One city of the region: its corner and the exponent of its edge length.
@@ -161,9 +161,9 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cRZAutoRefCount<cISC4RegionalCity> *GetCity(int x, int z); // +0x2c
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void GetCityTiles(std::vector<sCityTile> &tiles);          // +0x5c
+	virtual void GetCityLocations(std::vector<sCityTile> &tiles);          // +0x5c
 };
-class cISC4RegionManager
+class cISC4Nation
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -176,7 +176,7 @@ class cISC4App
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual cISC4RegionManager *GetRegionManager();                    // +0x88
+	virtual cISC4Nation *GetNation();                    // +0x88
 };
 extern cISC4App *DAT_00b43c94;
 
@@ -248,9 +248,9 @@ template <class T> inline T **Out(cRZAutoRefCount<T> &reference) { return reinte
 #pragma code_seg(".text$007B13C0")
 void cSC4WinRegionScreen::PutCitiesInView()
 {
-	cISC4Region *region = DAT_00b43c94->GetRegionManager()->GetRegion(mRegionID);
+	cISC4Region *region = DAT_00b43c94->GetNation()->GetRegion(mRegionID);
 	std::vector<sCityTile> tiles;
-	region->GetCityTiles(tiles);
+	region->GetCityLocations(tiles);
 	std::sort(tiles.begin(), tiles.end(), cCityTileOrder());
 	for (std::vector<sCityTile>::iterator tile = tiles.begin(), end = tiles.end(); tile != end; ++tile)
 	{
@@ -270,7 +270,7 @@ void cSC4WinRegionScreen::PutCitiesInView()
 		{
 			cRZAutoRefCount<cISC4RegionalCity> regionalCity(entry->p);
 			cRZString path;
-			regionalCity->GetThumbnailPath(path);
+			regionalCity->GetCitySaveFilePath(path);
 			if (!path.empty())
 			{
 				bool loaded = LoadCityImages(path, Out(city.dayImage), Out(city.dayMask), Out(city.overlayImage), Out(city.overlayMask));

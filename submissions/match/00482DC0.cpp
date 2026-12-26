@@ -101,33 +101,33 @@ struct cIGZWin : cIGZUnknown
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual bool GetChildAs(uint32_t windowId, uint32_t iid, void **out);   // +0x90
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c(); virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18c(); virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void vfn_0x198(); virtual void vfn_0x19c(); virtual void vfn_0x1a0(); virtual void vfn_0x1a4(); virtual void vfn_0x1a8(); virtual void vfn_0x1ac(); virtual void vfn_0x1b0(); virtual void vfn_0x1b4(); virtual void vfn_0x1b8(); virtual void vfn_0x1bc(); virtual void vfn_0x1c0(); virtual void vfn_0x1c4(); virtual void vfn_0x1c8(); virtual void vfn_0x1cc();
-	virtual void AddTarget(void *target);   // +0x1d0
-	virtual void RemoveTarget(void *target);   // +0x1d4
+	virtual void AddMessageFilter(void *target);   // +0x1d0
+	virtual void RemoveMessageFilter(void *target);   // +0x1d4
 };
-struct cIGZWinMgr
+struct cModalWindowHost
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void RemoveWindow(cIGZWin *window);   // +0x18
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void AddWindow(cIGZWin *window, bool value);   // +0x28
 };
-struct cIGZWinModalHost
+struct cIGZWinMgr
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual void vfn_0x94(void *owner);   // +0x94
+	virtual void GZSetFocus(void *owner);   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual uint32_t RunModal(cIGZWin *window);   // +0xa4
+	virtual uint32_t DoModalWin(cIGZWin *window);   // +0xa4
 };
-struct cISC4PropFloraManager
+struct cISC4FloraSimulator
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void GetFamilies(std::vector<uint32_t> &ids);   // +0x20
 	virtual void vfn_0x24();
-	virtual void GetFlora(std::vector<uint32_t> &ids);   // +0x28
+	virtual void GetAllFloraFamilyTypes(std::vector<uint32_t> &ids);   // +0x28
 };
 extern cIGZWin *gMainWindow;                  // 0xB43DC8
-extern cIGZWinMgr *gWinMgr;                   // 0xB43CE0
-extern cISC4PropFloraManager *gPropFloraManager;   // 0xB43D80
+extern cModalWindowHost *gModalWindowHost;                   // 0xB43CE0
+extern cISC4FloraSimulator *gFloraSimulator;   // 0xB43D80
 extern std::hash_map<uint32_t, cRZString> gMappedStrings;   // 0xB216A4
 struct sResourceKey { uint32_t type, group, instance; sResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {} };
 cIGZWin *CreateWindowFromResource(const sResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x5F9390
@@ -137,7 +137,7 @@ inline bool Contains(const std::vector<uint32_t> &ids, uint32_t id)
 	return std::find(ids.begin(), ids.end(), id) != ids.end();
 }
 struct cSC4LotEditorTarget { virtual void vfn_0x00(); };
-struct cSC4LotEditorBase { virtual void vfn_0x00(); cIGZWinModalHost *host; char pad_0x08[0x120]; };
+struct cSC4LotEditorBase { virtual void vfn_0x00(); cIGZWinMgr *windowManager; char pad_0x08[0x120]; };
 struct cSC4WinLotConfigurationEditor : cSC4LotEditorBase, cSC4LotEditorTarget   // second base at +0x128
 {
 	// 0x47F950. Body of the callee (integrated in SUB12121206_0047F950_MU.cpp), so cl knows
@@ -170,9 +170,9 @@ bool cSC4WinLotConfigurationEditor::SelectFlora(std::vector<uint32_t> &chosen, c
 			int row = 0;
 			list->vfn_0x78(2, 0x20, 0);
 			list->DeleteAllRows();
-			cISC4PropFloraManager *manager = gPropFloraManager;
+			cISC4FloraSimulator *manager = gFloraSimulator;
 			std::vector<uint32_t> ids;
-			manager->GetFlora(ids);
+			manager->GetAllFloraFamilyTypes(ids);
 			if (!ids.empty())
 			{
 				for (uint32_t i = 0; i < ids.size(); i++)
@@ -206,12 +206,12 @@ bool cSC4WinLotConfigurationEditor::SelectFlora(std::vector<uint32_t> &chosen, c
 				}
 			}
 			list->vfn_0x20c(0, 0, 1, 0);
-			window->AddTarget(static_cast<cSC4LotEditorTarget *>(this));
-			gWinMgr->AddWindow(window, true);
-			uint32_t answer = host->RunModal(window);
-			gWinMgr->RemoveWindow(window);
-			host->vfn_0x94(this);
-			window->RemoveTarget(static_cast<cSC4LotEditorTarget *>(this));
+			window->AddMessageFilter(static_cast<cSC4LotEditorTarget *>(this));
+			gModalWindowHost->AddWindow(window, true);
+			uint32_t answer = windowManager->DoModalWin(window);
+			gModalWindowHost->RemoveWindow(window);
+			windowManager->GZSetFocus(this);
+			window->RemoveMessageFilter(static_cast<cSC4LotEditorTarget *>(this));
 			if (answer == 0x42b7c356)
 			{
 				cGZWinListSelection cells[32];

@@ -30,7 +30,7 @@ struct ModelMaterial {
     char pad[0xb]; unsigned char effectLevel; char pad1[4]; uint32_t id; char pad2[0xc]; uint32_t inst; TexturePtr tex;
     unsigned char b28, b29, b2a, b2b, b2c, b2d, b2e, b2f; uint32_t f30;
 };
-struct cIModelMaterials { V1 V1 virtual void Release(); virtual uint32_t Count(); V1 V1 virtual ModelMaterial *Get(uint32_t); };
+struct cIS3DMeshAndMaterial { V1 V1 virtual void Release(); virtual uint32_t Count(); V1 V1 virtual ModelMaterial *Get(uint32_t); };
 struct cISC4ModelInstance { virtual bool QI(uint32_t, void **); };
 struct cISC4ModelInstanceSet { V1 virtual void AddRef(); virtual void Release(); virtual uint32_t Count(); virtual void GetModels(cISC4ModelInstance **out, uint32_t *n); };
 struct ModelInstanceBuffer {
@@ -49,9 +49,10 @@ struct ModelInstanceBuffer {
 };
 struct cGZPersistResourceKey { uint32_t type, group, inst; };
 struct MaterialInfo { uint32_t group, inst; uint32_t extra[5]; };
-struct cIGZPersistResourceManager { V4 V1 V1 virtual bool Load(cGZPersistResourceKey *k, TexturePtr *t); V1 virtual void GetInfo(uint32_t id, MaterialInfo *info); };
-struct ResourceManagerPtr { cIGZPersistResourceManager *p; ResourceManagerPtr() : p(0) {} ~ResourceManagerPtr(); };
-struct cIGZFramework { V4 V1 virtual bool GetClassObject(uint32_t clsid, uint32_t iid, ResourceManagerPtr *out); };
+// interface 0xFAC0E219 of cS3DTextureBindingFactory
+struct cITextureBindingFactory { V4 V1 V1 virtual bool GetBinding(cGZPersistResourceKey *k, TexturePtr *t); V1 virtual void GetBindingInfo(uint32_t id, MaterialInfo *info); };
+struct TextureBindingFactoryPtr { cITextureBindingFactory *p; TextureBindingFactoryPtr() : p(0) {} ~TextureBindingFactoryPtr(); };
+struct cIGZFramework { V4 V1 virtual bool GetClassObject(uint32_t clsid, uint32_t iid, TextureBindingFactoryPtr *out); };
 cIGZFramework *RZGetFramework();
 struct SimulationClock { char pad[0x44]; uint32_t v; };
 struct cISC4App { char pad[0x24]; SimulationClock *p; };
@@ -67,7 +68,7 @@ static __declspec(noinline) bool ClearModelEffects(cISC4ModelInstanceSet *r)
         cISC4ModelInstance **data = sb.Init(n);
         r->GetModels(data, &n);
         for (uint32_t i = 0; i < n; i++) {
-            cIModelMaterials *l = 0;
+            cIS3DMeshAndMaterial *l = 0;
             if (data[i]->QI(0x26a68448, (void **)&l)) {
                 uint32_t m = l->Count();
                 for (uint32_t j = 0; j < m; j++) {
@@ -96,7 +97,7 @@ static __declspec(noinline) void SetModelEffect(cISC4ModelInstanceSet *r, cGZTex
         cISC4ModelInstance **data = sb.Init(n);
         r->GetModels(data, &n);
         for (uint32_t i = 0; i < n; i++) {
-            cIModelMaterials *l = 0;
+            cIS3DMeshAndMaterial *l = 0;
             if (data[i]->QI(0x26a68448, (void **)&l)) {
                 uint32_t m = l->Count();
                 for (uint32_t j = 0; j < m; j++) {
@@ -122,10 +123,10 @@ static __declspec(noinline) void SetModelEffect(cISC4ModelInstanceSet *r, cGZTex
 #pragma code_seg(".text$00490820")
 static __declspec(noinline) bool ApplyModelEffect(cISC4ModelInstanceSet *r, uint32_t base, unsigned char a, bool b)
 {
-    ResourceManagerPtr rm;
+    TextureBindingFactoryPtr factory;
     if (cIGZFramework *c = RZGetFramework())
-        c->GetClassObject(0x1ac0e11a, 0xfac0e219, &rm);
-    if (!rm.p)
+        c->GetClassObject(0x1ac0e11a, 0xfac0e219, &factory);
+    if (!factory.p)
         return false;
     uint32_t n = r->Count();
     bool changed = false;
@@ -134,7 +135,7 @@ static __declspec(noinline) bool ApplyModelEffect(cISC4ModelInstanceSet *r, uint
         cISC4ModelInstance **data = sb.Alloc(n);
         r->GetModels(data, &n);
         for (uint32_t i = 0; i < n; i++) {
-            cIModelMaterials *l = 0;
+            cIS3DMeshAndMaterial *l = 0;
             if (data[i]->QI(0x26a68448, (void **)&l)) {
                 uint32_t m = l->Count();
                 for (uint32_t j = 0; j < m; j++) {
@@ -143,14 +144,14 @@ static __declspec(noinline) bool ApplyModelEffect(cISC4ModelInstanceSet *r, uint
                         it->effectLevel = 1;
                         it->tex.Clear();
                         MaterialInfo info;
-                        rm.p->GetInfo(it->id, &info);
+                        factory.p->GetBindingInfo(it->id, &info);
                         if (info.inst != 0) {
                             TexturePtr t;
                             cGZPersistResourceKey k;
                             k.type = 0x7ab50e44;
                             k.group = info.group;
                             k.inst = info.inst + base;
-                            bool ok = rm.p->Load(&k, &t);
+                            bool ok = factory.p->GetBinding(&k, &t);
                             if (ok) {
                                 it->inst = info.inst + base;
                                 it->effectLevel = 2;
@@ -178,15 +179,14 @@ static __declspec(noinline) bool ApplyModelEffect(cISC4ModelInstanceSet *r, uint
 #pragma code_seg()
 
 struct cISCPropertyValue { V16 V16 V16 V4 V4 V4 V1 V1 V1 virtual char *GetString(); };
-struct cISCProperty { V4 V1 virtual cISCPropertyValue *GetValue(); };
+struct cISCProperty { V4 V1 virtual cISCPropertyValue *GetPropertyValue(); };
 struct cISCPropertyHolder { V4 V4 V1 virtual cISCProperty *GetProperty(uint32_t); };
-struct cISC4Occupant { virtual bool QI(uint32_t, void **); V4 V1 virtual cISCPropertyHolder *GetProperties(); V4 V4 V4 virtual cISC4ModelInstanceSet *GetModels(); };
-struct cISC4Lot { V1 V1 virtual void Release(); V4 V4 V4 V1 virtual bool IsPowered(); };
-struct cISC4BuildingOccupant { V1 V1 virtual void Release(); V16 V16 V16 V4 V4 V1 virtual bool IsPowered(); };
-struct cISC4Bounds { V4 V4 V1 V1 V1 virtual void GetRect(int *); };
-struct cISC4LotOccupant { V1 V1 virtual void Release(); virtual cISC4Bounds *GetBounds(); };
-struct cISC4LotCell { V16 V16 V16 virtual cISC4Lot *GetLot(); };
-struct cISC4LotManager { V4 V1 V1 virtual cISC4LotCell *GetCell(int, int, int); };
+struct cISC4Occupant { virtual bool QI(uint32_t, void **); V4 V1 virtual cISCPropertyHolder *AsPropertyHolder(); V4 virtual void GetBoundingCityCells(int *cells); V4 V1 V1 V1 virtual cISC4ModelInstanceSet *GetPlaceableObject(); };
+struct cISC4BuildingOccupant { V1 V1 virtual void Release(); V4 V4 V4 V1 virtual bool vfn_0x40(); };   // +0x40, used here as "is powered"
+struct cISC4NetworkOccupant { V1 V1 virtual void Release(); V16 V16 V16 V4 V4 V1 virtual bool IsLit(); };   // +0xf0
+struct cISC4PropOccupant { V1 V1 virtual void Release(); virtual cISC4Occupant *AsOccupant(); };
+struct cISC4Lot { V16 V16 V16 virtual cISC4BuildingOccupant *GetBuilding(); };
+struct cISC4LotManager { V4 V1 V1 virtual cISC4Lot *GetLot(int x, int z, int flags); };
 template <class T> struct cRZAutoRefCount {
     T *p;
     cRZAutoRefCount() : p(0) {}
@@ -207,9 +207,9 @@ struct cSC4ModelMaker {
 #pragma code_seg(".text$004933A0")
 bool cSC4ModelMaker::ApplyLotStateEffect(cISC4Occupant *occupant, int, int state, int)
 {
-    cRZAutoRefCount<cISC4ModelInstanceSet> models(occupant->GetModels());
+    cRZAutoRefCount<cISC4ModelInstanceSet> models(occupant->GetPlaceableObject());
     bool hasOwnEffect = false;
-    GetPropertyBool(occupant->GetProperties(), 0x9f00e59, &hasOwnEffect);
+    GetPropertyBool(occupant->AsPropertyHolder(), 0x9f00e59, &hasOwnEffect);
     if (hasOwnEffect)
         return true;
     cGZTexture *texture = 0;
@@ -242,27 +242,27 @@ bool cSC4ModelMaker::ApplyLotStateEffect(cISC4Occupant *occupant, int, int state
         break;
     case 0:
     {
-        cRZAutoRefCount<cISC4Lot> lot;
         cRZAutoRefCount<cISC4BuildingOccupant> building;
-        cRZAutoRefCount<cISC4LotOccupant> lotOccupant;
+        cRZAutoRefCount<cISC4NetworkOccupant> network;
+        cRZAutoRefCount<cISC4PropOccupant> prop;
         bool powered = false;
-        if (occupant->QI(0x87dda3a9, lot.AsPPVoid()))
-            powered = lot->IsPowered();
-        else if (occupant->QI(0xa821ef94, building.AsPPVoid()))
-            powered = building->IsPowered();
-        else if (occupant->QI(0xe9793a65, lotOccupant.AsPPVoid()))
+        if (occupant->QI(0x87dda3a9, building.AsPPVoid()))
+            powered = building->vfn_0x40();
+        else if (occupant->QI(0xa821ef94, network.AsPPVoid()))
+            powered = network->IsLit();
+        else if (occupant->QI(0xe9793a65, prop.AsPPVoid()))
         {
-            cISCProperty *property = occupant->GetProperties()->GetProperty(0x4a9f188b);
-            if (property && *property->GetValue()->GetString())
+            cISCProperty *property = occupant->AsPropertyHolder()->GetProperty(0x4a9f188b);
+            if (property && *property->GetPropertyValue()->GetString())
             {
                 int rect[4];
-                lotOccupant->GetBounds()->GetRect(rect);
-                cISC4LotCell *cell = lotManager->GetCell((rect[0] + rect[2]) >> 1, (rect[1] + rect[3]) >> 1, 0);
-                if (cell)
+                prop->AsOccupant()->GetBoundingCityCells(rect);
+                cISC4Lot *lot = lotManager->GetLot((rect[0] + rect[2]) >> 1, (rect[1] + rect[3]) >> 1, 0);
+                if (lot)
                 {
-                    cISC4Lot *cellLot = cell->GetLot();
-                    if (cellLot)
-                        powered = cellLot->IsPowered();
+                    cISC4BuildingOccupant *lotBuilding = lot->GetBuilding();
+                    if (lotBuilding)
+                        powered = lotBuilding->vfn_0x40();
                 }
             }
         }

@@ -106,4 +106,4 @@ bool FindRectangles(cISC4WeatherField *field, std::vector<cCellRect> &rects, uin
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: all three threshold tests are inverted in the recorded draft, and its clearing loop starts at x1 instead of x0
+// fixes-bug: the clearing loop of the recorded draft starts at x1 instead of x0

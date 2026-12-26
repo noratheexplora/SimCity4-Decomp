@@ -17,24 +17,24 @@ typedef std::vector<cS3DVector3> cPathPoints;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4NetworkOccupant                           // TODO(layout): vfn_ slots are not known
+class cISC4PathInfo                           // TODO(layout): vfn_ slots are not known
 {
 public:
 	V1 V1 V1
 	virtual cPathPoints *GetPath(int pathId, int);                              // +0x0c
 };
-class cISC4Occupant
+class cISC4NetworkOccupant
 {
 public:
 	virtual bool QueryInterface(uint32_t id, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	V1 V4 V16 V16 V4 V4 V1
-	virtual cISC4NetworkOccupant *AsNetworkOccupant();                          // +0xc4
+	virtual cISC4PathInfo *GetPathInfo();                          // +0xc4
 };
 struct tLookaheadTile                                // 12 bytes, ten in each node of the deque
 {
-	cRZAutoRefCount<cISC4Occupant> occupant;
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
 	int pathId;
 	bool isLast;
 };
@@ -59,22 +59,22 @@ public:
 	V4 V4 V4 V1
 	virtual void Remove(int);                                                   // +0x34
 	V16 V1
-	virtual bool HasFlag(int flag);                                             // +0x7c
+	virtual bool CheckAutomataFlag(int flag);                                             // +0x7c
 	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual void HandleArrival();                                               // +0x13c
+	virtual void HandleReachedRouteDestination();                                               // +0x13c
 	V4 V4
-	virtual bool IsAtStation();                                                 // +0x160
+	virtual bool GetSpecialRouteFlag();                                                 // +0x160
 	V16 V16 V4 V4 V1 V1
-	virtual void EnterTile(cISC4Occupant *occupant, int pathId, int);           // +0x20c
+	virtual void StartTrip(cISC4NetworkOccupant *occupant, int pathId, int);           // +0x20c
 	V4 V4
-	virtual const cS3DVector3 &GetPathPosition();                               // +0x230
+	virtual const cS3DVector3 &GetPathPos();                               // +0x230
 	V16 V4 V4
 	virtual bool ChooseNewDestination();                                        // +0x294
 	virtual void ChooseLookaheadTiles();                                        // +0x298
 	V1 V1
 	virtual bool ChooseBestPath(tLookaheadIterator tile, cS3DVector3 &position, int &pathId, int &cost);   // +0x2a4
 	V4
-	virtual void *GetAutomataManager();                                         // +0x2b8
+	virtual void *GetTrafficAutomataManager();                                         // +0x2b8
 
 	char pad_0x004[0x1e8 - 4];
 	uint8_t field_0x1e8;
@@ -90,9 +90,9 @@ public:
 bool cSC4TrafficAutomaton::ChooseNewDestination()
 {
 	bool found = false;
-	if (!GetAutomataManager())
+	if (!GetTrafficAutomataManager())
 		return false;
-	if (field_0x1ec && !HasFlag(0x2000))
+	if (field_0x1ec && !CheckAutomataFlag(0x2000))
 	{
 		ChooseLookaheadTiles();
 		if (!lookahead.empty())
@@ -112,7 +112,7 @@ bool cSC4TrafficAutomaton::ChooseNewDestination()
 			Remove(0);
 			return false;
 		}
-		cS3DVector3 position = path ? path->back() : GetPathPosition();
+		cS3DVector3 position = path ? path->back() : GetPathPos();
 		tLookaheadIterator it;
 		for (it = lookahead.begin(); it != lookahead.end(); ++it)
 		{
@@ -121,10 +121,10 @@ bool cSC4TrafficAutomaton::ChooseNewDestination()
 			{
 				it->pathId = pathId;
 				found = true;
-				cISC4NetworkOccupant *network = it->occupant->AsNetworkOccupant();
-				if (network)
+				cISC4PathInfo *pathInfo = it->occupant->GetPathInfo();
+				if (pathInfo)
 				{
-					cPathPoints *points = network->GetPath(pathId, 0);
+					cPathPoints *points = pathInfo->GetPath(pathId, 0);
 					if (points)
 						position = points->back();
 				}
@@ -135,11 +135,11 @@ bool cSC4TrafficAutomaton::ChooseNewDestination()
 		if (!lookahead.empty())
 		{
 			tLookaheadTile &next = lookahead.front();
-			EnterTile(next.occupant, next.pathId, 1);
+			StartTrip(next.occupant, next.pathId, 1);
 			if (next.isLast)
 			{
-				if (IsAtStation())
-					HandleArrival();
+				if (GetSpecialRouteFlag())
+					HandleReachedRouteDestination();
 				else
 					Remove(0);
 			}

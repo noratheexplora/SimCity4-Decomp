@@ -74,7 +74,7 @@ class cISC4City
 {
 public:
 	V64 V16 V16 V1 V1
-	virtual bool PositionIsInBounds(float x, float z);            // +0x188
+	virtual bool LocationIsInBounds(float x, float z);            // +0x188
 };
 class cRZRandomMT
 {
@@ -108,15 +108,15 @@ class cSC4Vehicle
 {
 public:
 	V4 V4 V4 V1
-	virtual void SetVisible(int visible);                         // +0x34
+	virtual void Remove(int visible);                         // +0x34
 	V1 V1
-	virtual void SetPosition(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
 	V4 V4 V4 V1 V1
-	virtual bool HasFlag(int flag);                               // +0x7c
+	virtual bool CheckAutomataFlag(int flag);                               // +0x7c
 	V1
 	virtual void SetOpacity(float opacity, float step);           // +0x84
 	V16 V4 V1 V1
-	virtual cPlummetState *GetPlummetState();                     // +0xe0
+	virtual cPlummetState *GetState();                     // +0xe0
 
 	bool DoPlummetTick(float elapsed);
 
@@ -130,9 +130,9 @@ public:
 bool cSC4Vehicle::DoPlummetTick(float elapsed)
 {
 	static float gravity = PerSecondSquared(-3.0f);
-	if (HasFlag(1))
+	if (CheckAutomataFlag(1))
 		return true;
-	cPlummetState *state = GetPlummetState();
+	cPlummetState *state = GetState();
 	if (state->rockTime > 0.0f)
 	{
 		state->rockTime -= elapsed;
@@ -149,7 +149,7 @@ bool cSC4Vehicle::DoPlummetTick(float elapsed)
 			state->rockSpeed = -state->rockSpeed;
 		}
 		newDirection *= DAT_00b0a0e8 / newDirection.Length();
-		SetPosition(0, &newDirection);
+		MoveTo(0, &newDirection);
 		return true;
 	}
 	else
@@ -167,13 +167,13 @@ bool cSC4Vehicle::DoPlummetTick(float elapsed)
 					state->splash->Release();
 					state->splash = 0;
 				}
-				SetVisible(0);
+				Remove(0);
 			}
 		}
-		if (!HasFlag(1))
+		if (!CheckAutomataFlag(1))
 		{
 			state->fallSpeed += gravity * elapsed;
-			if (DAT_00b43cec->PositionIsInBounds(newPosition[0], newPosition[2]))
+			if (DAT_00b43cec->LocationIsInBounds(newPosition[0], newPosition[2]))
 			{
 				float ground = DAT_00b43cf4->GetAltitude(newPosition[0], newPosition[2]);
 				float water = DAT_00b43cf4->GetWaterAltitude(newPosition[0], newPosition[2]);
@@ -194,14 +194,14 @@ bool cSC4Vehicle::DoPlummetTick(float elapsed)
 					else
 					{
 						state->sinkTime = 0.0f;
-						SetVisible(0);
+						Remove(0);
 					}
 				}
 			}
 			else
-				SetVisible(0);
+				Remove(0);
 		}
-		SetPosition(&newPosition, 0);
+		MoveTo(&newPosition, 0);
 	}
 	return true;
 }

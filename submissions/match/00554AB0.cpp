@@ -36,10 +36,10 @@ class cISC4PathInfo
 {
 public:
 	V4 V4 V1
-	virtual const cPathPoints *FindPath(int travelType, int fromEdge, unsigned char toEdge, cRZRandomMT &random,
+	virtual const cPathPoints *GetRandomPathWildcard(int travelType, int fromEdge, unsigned char toEdge, cRZRandomMT &random,
 		unsigned int &pathKey, int arg);                                        // +0x24
 	V4 V4 V4
-	virtual void GetStopPosition(const cPathPoints *path, cS3DVector3 &position);   // +0x58
+	virtual void GetPathMidpoint(const cPathPoints *path, cS3DVector3 &position);   // +0x58
 };
 class cISC4NetworkOccupant
 {
@@ -53,17 +53,17 @@ struct cTrafficCell
 	char pad_0x04[0x54 - 0x04];
 	cTrafficCell *next;                                                         // +0x54
 };
-class cISC4AutomataManager
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1
-	virtual cTrafficCell *GetTrafficCell(int cellX, int cellZ);                 // +0x38
+	virtual cTrafficCell *SafeGetTileInfoAtCell(int cellX, int cellZ);                 // +0x38
 };
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4AutomataManager *GetAutomataManager();                         // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                         // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 class cISC4TrafficManager
@@ -84,15 +84,15 @@ class cSC4TrafficAutomaton
 {
 public:
 	V16
-	virtual void SetPosition(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V4 V4 V4 V1
-	virtual void SetFlag(int flag, bool on);                                    // +0x78
+	virtual void SetAutomataFlag(int flag, bool on);                                    // +0x78
 	V1 V16 V16 V16 V4 V4 V1 V1
 	virtual void vfn_0x168(int);
 	V16 V16 V4 V4 V1
 	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cPathPoints *path, bool keepPosition);   // +0x210
 	V16 V16 V4 V4 V1
-	virtual cISC4TrafficManager *GetTrafficManager();                           // +0x2b8
+	virtual cISC4TrafficManager *GetTrafficAutomataManager();                           // +0x2b8
 
 	void ClearLookahead();                                                      // 0x00554640
 	bool BeginRoute(bool resume);
@@ -116,13 +116,13 @@ inline unsigned char GetEdge(int cellX, int cellZ, const tRouteStep &step)
 }
 bool cSC4TrafficAutomaton::BeginRoute(bool resume)
 {
-	cISC4AutomataManager *automataManager = DAT_00b43cec->GetAutomataManager();
-	cISC4TrafficManager *trafficManager = GetTrafficManager();
+	cISC4TrafficNetwork *automataManager = DAT_00b43cec->GetTrafficNetwork();
+	cISC4TrafficManager *trafficManager = GetTrafficAutomataManager();
 	if (!trafficManager)
 		return false;
 	ClearLookahead();
 	vfn_0x168(1);
-	SetFlag(0x2000, false);
+	SetAutomataFlag(0x2000, false);
 	if (resume)
 		return true;
 	unsigned int pathKey;
@@ -138,7 +138,7 @@ bool cSC4TrafficAutomaton::BeginRoute(bool resume)
 		step = route.front();
 		exitEdge = GetEdge(cellX, cellZ, step);
 	}
-	cTrafficCell *cell = automataManager->GetTrafficCell(cellX, cellZ);
+	cTrafficCell *cell = automataManager->SafeGetTileInfoAtCell(cellX, cellZ);
 	for (;;)
 	{
 		if (!cell)
@@ -149,7 +149,7 @@ bool cSC4TrafficAutomaton::BeginRoute(bool resume)
 			cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 			if (pathInfo)
 			{
-				const cPathPoints *path = pathInfo->FindPath(trafficManager->GetTravelType(this), 0xff, exitEdge, DAT_00b21d78, pathKey, 0);
+				const cPathPoints *path = pathInfo->GetRandomPathWildcard(trafficManager->GetTravelType(this), 0xff, exitEdge, DAT_00b21d78, pathKey, 0);
 				if (path)
 				{
 					SetPath(occupant, pathKey, path, true);
@@ -166,12 +166,12 @@ bool cSC4TrafficAutomaton::BeginRoute(bool resume)
 						direction = cS3DVector3(0.0f, 0.0f, 1.0f);
 					if (route.empty())
 					{
-						pathInfo->GetStopPosition(path, position);
-						SetFlag(4, true);
+						pathInfo->GetPathMidpoint(path, position);
+						SetAutomataFlag(4, true);
 					}
 					else
 						position = path->front();
-					SetPosition(position, direction);
+					MoveTo(position, direction);
 					return true;
 				}
 			}

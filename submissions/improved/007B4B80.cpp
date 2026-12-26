@@ -185,11 +185,11 @@ public:
     virtual void vfn_0x2c();
     virtual const cRZRect &GetArea();                            // +0x30
 };
-class cIGZWinBMP : public cIGZUnknown                            // iid 0x4A5D1208
+class cISC4WinAuraBar : public cIGZUnknown                            // iid 0x4A5D1208
 {
 public:
     virtual void SetBuffer(cIGZBuffer *buffer);                  // +0x0C
-    virtual void SetScale(double scale);                         // +0x10
+    virtual void vfn_0x10(double scale);                         // +0x10
 };
 class cSLBuffer
 {
@@ -209,7 +209,7 @@ class cISCResExemplar : public cIGZUnknown                       // iid 0xA52160
 {
 public:
     virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual cISCPropertyHolder *GetProperties();                 // +0x1C
+    virtual cISCPropertyHolder *AsISCPropertyHolder();                 // +0x1C
 };
 class cIGZPersistResourceManager : public cIGZUnknown            // 0xB43CA8
 {
@@ -237,10 +237,10 @@ public:
     virtual void GetMayorName(cIGZString &name);                 // +0x8C
     virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
     virtual void vfn_0xa4(); virtual void vfn_0xa8();
-    virtual bool IsEstablished();                                // +0xAC
+    virtual bool GetEstablished();                                // +0xAC
     virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0();
     virtual void vfn_0xc4();
-    virtual double GetFunds();                                   // +0xC8
+    virtual double GetBudget();                                   // +0xC8
 };
 class cIGZLanguage : public cIGZUnknown
 {
@@ -260,7 +260,7 @@ public:
     virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
-    virtual cIGZLanguage *GetLanguage(uint32_t id);              // +0x98
+    virtual cIGZLanguage *GetLanguageUtility(uint32_t id);              // +0x98
 };
 cIGZLanguageManager *RZGetLanguageManager();                     // 0x913D7A
 void MakeMoneyString(__int64 amount, cIGZString &text);          // 0x5F9AB0
@@ -311,7 +311,7 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
         cRZPoint center = area.Center();
         signpost->GZWinMoveTo(center.x - signpost->GetW() / 2, center.y - signpost->GetH());
     }
-    if (cityRef && (*cityRef)->IsEstablished())
+    if (cityRef && (*cityRef)->GetEstablished())
     {
         cRZAutoRefCount<cISC4RegionalCity> city(*cityRef);
         cRZString cityName;
@@ -340,7 +340,7 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
         {
             cIGZWin *debtWindow = signpost->GetChildWindowFromIDRecursive(0x4a552006);
             cRZString money;
-            double funds = city->GetFunds();
+            double funds = city->GetBudget();
             MakeMoneyString(static_cast<__int64>(funds), money);
             if (funds < 0.0 && debtWindow)
             {
@@ -356,7 +356,7 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
                 window->ShowWindow();
             }
         }
-        cIGZLanguage *language = RZGetLanguageManager()->GetLanguage(0);
+        cIGZLanguage *language = RZGetLanguageManager()->GetLanguageUtility(0);
         cRZString number;
         cIGZWin *residentialWindow = signpost->GetChildWindowFromIDRecursive(0x4a552003);
         if (residentialWindow)
@@ -385,7 +385,7 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
         cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0xc8e8f6c5);
         if (gResourceManager && gResourceManager->GetResource(key, 0xa52160f5, exemplar.AsPPVoid(), 0, 0))
         {
-            cISCPropertyHolder *properties = exemplar->GetProperties();
+            cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
             GetPropertyValue(properties, 0x6a9c7718, price);
         }
         cRZString money;
@@ -402,13 +402,13 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
                 window->SetFlag(2, false);
         }
     }
-    cRZAutoRefCount<cIGZWinBMP> picture;
-    if (signpost->GetChildAsRecursive(0x4a553000, 0x4a5d1208, picture.AsPPVoid()))
+    cRZAutoRefCount<cISC4WinAuraBar> auraBar;
+    if (signpost->GetChildAsRecursive(0x4a553000, 0x4a5d1208, auraBar.AsPPVoid()))
     {
-        picture->SetScale(scale);
+        auraBar->vfn_0x10(scale);
         cSLBuffer image(0, 0x46a006b0, 0x14416327, 9, 0);
         if (image.buffer)
-            picture->SetBuffer(image.buffer);
+            auraBar->SetBuffer(image.buffer);
     }
 }
 #pragma code_seg()

@@ -98,12 +98,12 @@ public:
 class cISTETerrain {
 public:
     V4 V1 V1 V1
-    virtual int GetCellCountX();    // 0x1c
-    virtual int GetCellCountZ();    // 0x20
+    virtual int CellCountX();    // 0x1c
+    virtual int CellCountZ();    // 0x20
     V4 V1
-    virtual float GetAltitude(int x, int z);    // 0x38
+    virtual float GetAltitudeAtVertex(int x, int z);    // 0x38
     V4 V1 V1
-    virtual float GetSeaLevel();    // 0x54
+    virtual float MinHeight();    // 0x54
 };
 
 class cSC43DRender {
@@ -126,7 +126,7 @@ public:
 #pragma code_seg(".text$007C4910")
 void cSC43DRender::UpdateVisibleTerrainMetrics()
 {
-    terrain_->GetSeaLevel();
+    terrain_->MinHeight();
     cS3DVector3 samples[5];
     int cx = viewportWidth_ / 2;
     int cy = viewportHeight_ / 2;
@@ -174,12 +174,12 @@ void cSC43DRender::UpdateVisibleTerrainMetrics()
         float best = 3.4028235e+38f;
         cS3DVector3 bestPoint(0.0f, 0.0f, 0.0f);
         cCellScanner scanner;
-        int cellsZ = terrain_->GetCellCountZ() / 4;
-        int cellsX = terrain_->GetCellCountX() / 4;
+        int cellsZ = terrain_->CellCountZ() / 4;
+        int cellsX = terrain_->CellCountX() / 4;
         scanner.SetRect(cRect(0, 0, cellsX, cellsZ));
         int i, j;
         while (scanner.NextBorder(&i, &j)) {
-            cS3DVector3 world((float)(i * 64), terrain_->GetAltitude(i * 4, j * 4), (float)(j * 64));
+            cS3DVector3 world((float)(i * 64), terrain_->GetAltitudeAtVertex(i * 4, j * 4), (float)(j * 64));
             cS3DVector3 projected(world);
             viewUtilities_->ProjectPointToViewportCoordinates(&projected.x);
             if (projected.x > 0.0f && (float)viewportWidth_ > projected.x &&

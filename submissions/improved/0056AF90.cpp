@@ -120,10 +120,10 @@ public:
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual float GetCellAltitude(int x, int z);                                    // +0x48
+	virtual float GetMaxSurfaceLevel(int x, int z);                                    // +0x48
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void GetNormal(float x, float z, cS3DVector3 *normal);                  // +0x6c
+	virtual void GetLerpedNormal(float x, float z, cS3DVector3 *normal);                  // +0x6c
 };
 class cISC4City
 {
@@ -149,7 +149,7 @@ public:
 	virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
 	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);          // +0x17c
 	virtual void vfn_0x180(); virtual void vfn_0x184();
-	virtual bool PositionIsInBounds(float x, float z);                              // +0x188
+	virtual bool LocationIsInBounds(float x, float z);                              // +0x188
 };
 extern cISTETerrain *DAT_00b43cf4;
 extern cISC4City *DAT_00b43cec;
@@ -216,7 +216,7 @@ bool cSC4Watercraft::RunOut(float dt)
 	{
 		cS3DVector3 back(-currentDirection);
 		cS3DVector3 normal;
-		DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &normal);
+		DAT_00b43cf4->GetLerpedNormal(currentPosition.x, currentPosition.z, &normal);
 		back /= back.Length();
 		normal /= normal.Length();
 		if (acos(Dot(back, normal)) > maxSlope)
@@ -225,15 +225,15 @@ bool cSC4Watercraft::RunOut(float dt)
 			cS3DTransform transform;
 			ApplyLean(&transform);
 			cS3DVector3 up;
-			DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &up);
+			DAT_00b43cf4->GetLerpedNormal(currentPosition.x, currentPosition.z, &up);
 			up = transform.rotation * up;
 			cS3DVector3 position;
 			position = currentPosition + currentDirection * (speed * (dt * slideRate));
-			if (DAT_00b43cec->PositionIsInBounds(position[0], position[2]))
+			if (DAT_00b43cec->LocationIsInBounds(position[0], position[2]))
 			{
 				int cellX = -1, cellZ = -1;
 				DAT_00b43cec->PositionToCell(position[0], position[2], &cellX, &cellZ);
-				position[1] = DAT_00b43cf4->GetCellAltitude(cellX, cellZ);
+				position[1] = DAT_00b43cf4->GetMaxSurfaceLevel(cellX, cellZ);
 				if (fabs(position[1] - currentPosition.y) < maxStep)
 				{
 					transform.Reset();
@@ -272,7 +272,7 @@ bool cSC4Watercraft::RunOut(float dt)
 			GetTransform(&transform);
 			cS3DVector3 heading(currentDirection);
 			cS3DVector3 up;
-			DAT_00b43cf4->GetNormal(currentPosition.x, currentPosition.z, &up);
+			DAT_00b43cf4->GetLerpedNormal(currentPosition.x, currentPosition.z, &up);
 			{
 				cS3DTransform rotation;
 				rotation.SetRotation(lastDirection, turned);

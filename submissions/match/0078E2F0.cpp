@@ -59,7 +59,7 @@ struct cGZPersistResourceKey
 };
 class cIGZWin;
 class cGZWinMessage;
-// Interface names and slot names follow submissions/match/00775CC0.cpp; Show, SetText and GetWindowProc-like names are guesses.
+// Interface names and slot names follow submissions/match/00775CC0.cpp; Show, SetCaption and GetWindowProc-like names are guesses.
 class cIGZWinProc : public cIGZUnknown
 {
 public:
@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
 	virtual void vfn_0x58();
-	virtual void Show();   // 0x5c
+	virtual void PullToFront();   // 0x5c
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
 	virtual void vfn_0x68();
@@ -103,7 +103,7 @@ public:
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 	virtual void vfn_0x98();
 	virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
@@ -122,9 +122,9 @@ public:
 	virtual void vfn_0xd4();
 	virtual void vfn_0xd8();
 	virtual void vfn_0xdc();
-	virtual void SetPosition(int x, int y);   // 0xe0
+	virtual void GZWinMoveTo(int x, int y);   // 0xe0
 };
-class cIGZWinDialog : public cIGZUnknown
+class cIGZWinGen : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -137,7 +137,7 @@ class cIGZWinText : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
-	virtual void SetText(const cIGZString &text);   // 0x10
+	virtual void SetCaption(const cIGZString &text);   // 0x10
 };
 class cIGZWinMgrOwner : public cIGZUnknown
 {
@@ -170,8 +170,8 @@ public:
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
 	virtual void vfn_0x58();
-	virtual void HideWindow(cIGZWin *window);   // 0x5c
-	virtual bool IsModal(cIGZWin *window);   // 0x60
+	virtual void DestroyWindow(cIGZWin *window);   // 0x5c
+	virtual bool IsWindowValid(cIGZWin *window);   // 0x60
 	virtual void vfn_0x64();
 	virtual void vfn_0x68();
 	virtual void vfn_0x6c();
@@ -183,14 +183,14 @@ public:
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
-	virtual cIGZWin *GetModalWindow();   // 0x90
-	virtual void EndModal(cIGZWin *window);   // 0x94
+	virtual cIGZWin *GZGetFocus();   // 0x90
+	virtual void GZSetFocus(cIGZWin *window);   // 0x94
 	virtual void vfn_0x98();
 	virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
-	virtual int DoModal(cIGZWin *window);   // 0xa4
+	virtual int DoModalWin(cIGZWin *window);   // 0xa4
 };
-class cIGZCanvasInput
+class cModalWindowHost
 {
 public:
 	virtual void vfn_0x00();
@@ -212,7 +212,7 @@ public:
 	virtual void vfn_0x10();
 	virtual bool GetSystemService(uint32_t service, uint32_t iid, void **ppv);   // 0x14
 };
-extern cIGZCanvasInput *DAT_00b43ce0;
+extern cModalWindowHost *DAT_00b43ce0;
 cIGZWinMgr *RZGetWindowManager();   // 0x00913C46
 cIGZFramework *RZGetFramework();    // 0x008793EC
 bool SC4IsAppReady();               // 0x005F9090, the name is a guess
@@ -265,30 +265,30 @@ int GenericNotificationDialog(uint32_t dialogKey, uint32_t dialogId)
 	{
 		cIGZWinMgr *windowManager = RZGetWindowManager();
 		cIGZWin *parent = cIGZWinMgrPtr()->GetMainWindow();
-		cIGZWin *previousModal = windowManager->GetModalWindow();
+		cIGZWin *previousModal = windowManager->GZGetFocus();
 		cGZPersistResourceKey key(0, 0x96a006b0, dialogKey);
 		cRZAutoRefCount<cIGZWin> dialog;
-		cRZAutoRefCount<cIGZWinDialog> dialogControl;
+		cRZAutoRefCount<cIGZWinGen> dialogControl;
 		cRZAutoRefCount<cIGZWinProc> winProc;
 		SC4CreateDialog(key, parent, dialogId, 0x22ba0121, dialog.AsPPVoid());
 		if (dialog)
 		{
 			cSC4AutoGamePause pause(false, false, true, true);
-			dialog->Show();
-			dialog->SetPosition((parent->GetW() - dialog->GetW()) / 2, (parent->GetH() - dialog->GetH()) / 3);
+			dialog->PullToFront();
+			dialog->GZWinMoveTo((parent->GetW() - dialog->GetW()) / 2, (parent->GetH() - dialog->GetH()) / 3);
 			if (dialog->QueryInterface(0x5386d516, dialogControl.AsPPVoid()))
 			{
 				winProc = new cNotificationWinProc;
 				dialogControl->SetWinProc(winProc);
 			}
 			DAT_00b43ce0->Push(dialog, 1);
-			int result = windowManager->DoModal(dialog);
+			int result = windowManager->DoModalWin(dialog);
 			DAT_00b43ce0->Pop(dialog);
 			dialogControl->SetWinProc(0);
 			winProc = 0;
-			windowManager->HideWindow(dialog);
-			if (windowManager->IsModal(previousModal))
-				windowManager->EndModal(previousModal);
+			windowManager->DestroyWindow(dialog);
+			if (windowManager->IsWindowValid(previousModal))
+				windowManager->GZSetFocus(previousModal);
 			return result;
 		}
 	}

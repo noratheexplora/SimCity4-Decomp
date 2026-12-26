@@ -129,7 +129,7 @@ struct tPlayerDriveParams
 	char pad_0x00[0x5c];
 	float timeLimit;                                      // +0x5c
 };
-class cSC4OccupantGroupTemplate
+class cISC4AutomataGroup
 {
 public:
 	tPlayerDriveParams *GetPlayerDriveParams();           // 0x0046B4A0
@@ -149,18 +149,18 @@ public:
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool HasFlag(uint32_t flag);   // +0x7c
+	virtual bool CheckAutomataFlag(uint32_t flag);   // +0x7c
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
 	virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
-	virtual tDriveState *GetDriveState();   // +0xe0
+	virtual tDriveState *GetState();   // +0xe0
 	virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0();
 	virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100();
 	virtual void vfn_0x104(); virtual void vfn_0x108();
-	virtual cSC4OccupantGroupTemplate *GetGroupTemplate();   // +0x10c
+	virtual cISC4AutomataGroup *GetAutomataGroup();   // +0x10c
 };
 class cISC4Occupant : public cIGZUnknown
 {
@@ -218,12 +218,12 @@ void cSC4DispatchVehicleView::Update3DModelIndicator(int visible, cDispatchMarke
 	float timeLeft = 0.0f;
 	if (marker->occupant->QueryInterface(0xa9b40f05, (void **)&automaton) && automaton)
 	{
-		tDriveState *driveState = automaton->GetDriveState();
-		cSC4OccupantGroupTemplate *groupTemplate = automaton->GetGroupTemplate();
+		tDriveState *driveState = automaton->GetState();
+		cISC4AutomataGroup *groupTemplate = automaton->GetAutomataGroup();
 		if (driveState && groupTemplate)
 		{
 			tPlayerDriveParams *params = groupTemplate->GetPlayerDriveParams();
-			if (automaton->HasFlag(0x8000000))
+			if (automaton->CheckAutomataFlag(0x8000000))
 				timeLeft = 1.0f;
 			else if (params && params->timeLimit != 0.0f)
 				timeLeft = (float)driveState->timeLeft / params->timeLimit;

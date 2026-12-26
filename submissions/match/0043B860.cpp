@@ -137,7 +137,7 @@ public:
 	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
 	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0();
 	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
-	virtual void GetUserDirectory(cIGZString &directory);   // +0xF4
+	virtual void GetMySimDirectory(cIGZString &directory);   // +0xF4
 };
 extern cISC4App *gSC4App;            // 0x00B43C94
 extern cRZString gMySimsFileName;    // 0x00B20E6C: "MySims.dat"
@@ -168,7 +168,7 @@ void cSC4MySimPool::LoadImportedMySims()
 	cRZString directory;
 	cRZString path;
 	cMySimTemplate mySim;
-	gSC4App->GetUserDirectory(directory);
+	gSC4App->GetMySimDirectory(directory);
 	path = directory + gMySimsFileName;
 	cRZFile *file = new cRZFile(path);
 	file->AddRef();
