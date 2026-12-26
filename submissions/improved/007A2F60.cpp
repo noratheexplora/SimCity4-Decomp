@@ -106,7 +106,7 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4();
 	virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
@@ -118,10 +118,10 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual cIGZWin *AsIGZWin();   // 0x2c
+	virtual cIGZWin *GetParentWin();   // 0x2c
 	char pad_0x04[0x130];
 };
-class cIGZWinBMP : public cIGZUnknown
+class cViewColorSink : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
@@ -138,30 +138,30 @@ public:
 cIGZFrameWork *RZGetFrameWork();   // 0x0090DDF1
 struct cCamera { char pad_0x00[0x10c]; int offset; };
 class cMarkedCellView;
-class cView3D
+class cISC43DRender
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual cCamera *GetCamera();   // 0x40
+	virtual cCamera *GetCameraControl();   // 0x40
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void AddOverlay(cMarkedCellView *view, int layer, int order);   // 0x80
+	virtual void AddViewObject(cMarkedCellView *view, int layer, int order);   // 0x80
 };
 class cISTETerrain
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float GetCellSize();   // 0x18
-	virtual int GetCellCountX();   // 0x1c
-	virtual int GetCellCountZ();   // 0x20
+	virtual float CellWidth();   // 0x18
+	virtual int CellCountX();   // 0x1c
+	virtual int CellCountZ();   // 0x20
 };
-class cCity
+class cISC4City
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -187,26 +187,26 @@ public:
 	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c();
 	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c();
 	virtual void vfn_0x160();
-	virtual float GetSizeX();   // 0x164
+	virtual float SizeX();   // 0x164
 	virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual int GetCellCountX();   // 0x174
-	virtual int GetCellCountZ();   // 0x178
+	virtual int CellCountX();   // 0x174
+	virtual int CellCountZ();   // 0x178
 };
-class cLandValueSim
+class cISC4LandValueSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cUint8Map *GetMap();   // 0x20
+	virtual cUint8Map *GetTotalLandValueMap();   // 0x20
 };
-class cDemandSim
+class cISC4PlumbingSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cUint8Map *GetMap();   // 0x1c
 };
-class cTreeSim
+class cISC4WeatherSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -214,26 +214,40 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void GetGrid(tUint8Grid **grid);   // 0x48
+	virtual void GetMoistureValueMapPtr(tUint8Grid **grid);   // 0x48
 };
-class cMapSim
+class cISC4FlammabilitySimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cUint8Map *GetMap();   // 0x14
+	virtual cUint8Map *GetFlammabilityGrid();   // 0x14
 };
-class cZoneSim
+class cISC4PoliceSimulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual cUint8Map *GetPolicePowerGrid();   // 0x14
+};
+class cISC4FireProtectionSimulator
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual cUint8Map *GetFireProtectionGrid();   // 0x14
+};
+class cISC4AuraSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual cSint8Map *GetZoneMap();   // 0x30
+	virtual cSint8Map *GetAuraGrid();   // 0x30
 	virtual void vfn_0x34();
-	virtual cSint16Map *GetWealthMap();   // 0x38
+	virtual cSint16Map *GetParkMap();   // 0x38
 };
-class cPowerSim
+class cISC4PowerSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -245,9 +259,9 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual cUint8Map *GetMap();   // 0x8c
+	virtual cUint8Map *GetPoweredGrid();   // 0x8c
 };
-class cResidentialSim
+class cISC4ResidentialSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -256,32 +270,32 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50();
-	virtual void GetFirstMap(cFloatMap **map, int *first, int *second);   // 0x54
-	virtual void GetSecondMap(cFloatMap **map, int *first, int *second);   // 0x58
+	virtual void GetAverageEQGrid(cFloatMap **map, int *first, int *second);   // 0x54
+	virtual void GetAverageHQGrid(cFloatMap **map, int *first, int *second);   // 0x58
 	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual cUint8Map *GetMap();   // 0xa4
+	virtual cUint8Map *GetAverageAgeMap();   // 0xa4
 };
-class cPollutionSim
+class cISC4PollutionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSint16Map *GetMap(int kind);   // 0x14
+	virtual cSint16Map *GetPollutionGrid(int kind);   // 0x14
 };
 struct cMapLabel { int x, z; int pad_0x08[2]; char text[12]; };   // TODO(layout): 28 bytes, the text is passed by address
-class cCrimeSim
+class cISC4CrimeSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cUint8Map *GetMap();   // 0x14
+	virtual cUint8Map *GetCrimeGrid();   // 0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void GetLabels(std::vector<cMapLabel> &labels);   // 0x2c
+	virtual void GetCrimeIncidentArray(std::vector<cMapLabel> &labels);   // 0x2c
 };
 class cFontManager
 {
@@ -310,23 +324,23 @@ public:
 private:
 	int pad_0x00[7];
 };
-class cTrafficSim
+class cISC4TrafficSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual cUint8Map *GetMap();   // 0x28
+	virtual cUint8Map *GetCongestionMap();   // 0x28
 	virtual void vfn_0x2c();
-	virtual const uint16_t *GetFlows(int row, int column, uint8_t travelType, bool evening);   // 0x30
+	virtual const uint16_t *GetTrafficEdgeDensity(int row, int column, uint8_t travelType, bool evening);   // 0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual bool IsNetworkCell(int row, int column);   // 0x40
+	virtual bool IsRoadDamaged(int row, int column);   // 0x40
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual float GetCapacity(int networkType, int row, int column);   // 0x5c
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void GetSelectedRoutes(std::list<cTrafficRoute> &routes);   // 0x7c
+	virtual void GetFerryRoutesInUse(std::list<cTrafficRoute> &routes);   // 0x7c
 };
 // the resize of the game takes the fill value by reference (0x00462130 gets the address of a zero)
 class cSint16Row : public std::vector<int16_t>
@@ -347,7 +361,7 @@ public:
 	virtual cSint16Map *GetDesirabilityMap();   // 0x34
 	virtual cUint16Map *GetPopulationMap();   // 0x38
 };
-class cDemandManager
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -366,7 +380,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetCellRect(cGZRect &rect);   // 0x2c
+	virtual void GetBoundingCityCells(cGZRect &rect);   // 0x2c
 };
 class cMapListener
 {
@@ -384,23 +398,23 @@ public:
 	void SetColors(const std::vector<uint32_t> &colors);      // 0x007DCCF0
 	void SetCellSize(float x, float z);                       // 0x007DC1D0
 };
-extern cView3D *gView;   // 0x00B43DD0
+extern cISC43DRender *g3DRender;   // 0x00B43DD0
 extern cISTETerrain *gTerrain;   // 0x00B43CF4
-extern cCity *gCity;   // 0x00B43CEC
-extern cLandValueSim *gLandValueSim;   // 0x00B43D88
-extern cDemandSim *gDemandSim;   // 0x00B43D94
-extern cTreeSim *gTreeSim;   // 0x00B43DAC
-extern cMapSim *gFireSim;   // 0x00B43D7C
-extern cMapSim *gHealthSim;   // 0x00B43D98
-extern cMapSim *gEducationSim;   // 0x00B43D78
-extern cZoneSim *gZoneSim;   // 0x00B43D60
-extern cPowerSim *gPowerSim;   // 0x00B43DA0
-extern cResidentialSim *gResidentialSim;   // 0x00B43DA4
-extern cPollutionSim *gPollutionSim;   // 0x00B43D9C
-extern cTrafficSim *gTrafficSim;   // 0x00B43DA8
-extern cCrimeSim *gCrimeSim;   // 0x00B43D70
+extern cISC4City *gCity;   // 0x00B43CEC
+extern cISC4LandValueSimulator *gLandValueSim;   // 0x00B43D88
+extern cISC4PlumbingSimulator *gPlumbingSimulator;   // 0x00B43D94
+extern cISC4WeatherSimulator *gWeatherSimulator;   // 0x00B43DAC
+extern cISC4FlammabilitySimulator *gFlammabilitySimulator;   // 0x00B43D7C
+extern cISC4PoliceSimulator *gPoliceSimulator;   // 0x00B43D98
+extern cISC4FireProtectionSimulator *gFireProtectionSimulator;   // 0x00B43D78
+extern cISC4AuraSimulator *gAuraSimulator;   // 0x00B43D60
+extern cISC4PowerSimulator *gPowerSim;   // 0x00B43DA0
+extern cISC4ResidentialSimulator *gResidentialSim;   // 0x00B43DA4
+extern cISC4PollutionSimulator *gPollutionSim;   // 0x00B43D9C
+extern cISC4TrafficSimulator *gTrafficSim;   // 0x00B43DA8
+extern cISC4CrimeSimulator *gCrimeSim;   // 0x00B43D70
 extern cFontManager *gFontManager;   // 0x00B43CD0
-extern cDemandManager *gDemandManager;   // 0x00B43D68
+extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator;   // 0x00B43D68
 void CopyWithOffset(cIGZBuffer *target, cIGZBuffer *source, int x, int z, int offset);             // 0x0079E600
 void DrawCircle(cIGZBuffer *target, float x, float z, float radius, uint32_t color);               // 0x0079E130
 void DrawOutline(cIGZBuffer *target, const cGZRect *rect, uint32_t color);                         // 0x0079E0C0
@@ -470,14 +484,14 @@ void cSC4WinMapView::Update()
 	mbUpdatePending = false;
 	if (mbMarkCells && mMarkedCellView && !mbMarkedCellViewShown)
 	{
-		gView->AddOverlay(mMarkedCellView, 5, 1000);
+		g3DRender->AddViewObject(mMarkedCellView, 5, 1000);
 		mbMarkedCellViewShown = true;
 	}
-	cRZAutoRefCount<cIGZWinBMP> picture;
-	if (mWindow.AsIGZWin()->GetChildAs(0x4203, 0xca318385, picture.AsPPVoid()))
+	cRZAutoRefCount<cViewColorSink> colorSink;
+	if (mWindow.GetParentWin()->GetChildAsRecursive(0x4203, 0xca318385, colorSink.AsPPVoid()))
 	{
 		cGZRect area;
-		picture->AsIGZWin()->GetArea(area);
+		colorSink->AsIGZWin()->GetArea(area);
 		const int width = area.right - area.left;
 		const int height = area.bottom - area.top;
 		if (mMode)
@@ -492,14 +506,14 @@ void cSC4WinMapView::Update()
 				break;
 			case 2:
 			{
-				cUint8Map *map = gLandValueSim->GetMap();
+				cUint8Map *map = gLandValueSim->GetTotalLandValueMap();
 				tUint8Grid *grid = map->GetData();
 				DisplayGrid(grid, buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 10:
 			{
-				cUint8Map *map = gDemandSim->GetMap();
+				cUint8Map *map = gPlumbingSimulator->GetMap();
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
@@ -507,29 +521,29 @@ void cSC4WinMapView::Update()
 			{
 				cISTETerrain *terrain = gTerrain;
 				tUint8Grid *grid;
-				gTreeSim->GetGrid(&grid);
+				gWeatherSimulator->GetMoistureValueMapPtr(&grid);
 				int rowCount = grid->size();
 				int columnCount = (*grid)[0].size();
-				rowCount = (int)((float)terrain->GetCellCountX() * terrain->GetCellSize() / rowCount);
-				columnCount = (int)((float)terrain->GetCellCountZ() * terrain->GetCellSize() / columnCount);
+				rowCount = (int)((float)terrain->CellCountX() * terrain->CellWidth() / rowCount);
+				columnCount = (int)((float)terrain->CellCountZ() * terrain->CellWidth() / columnCount);
 				DisplayGrid(grid, buffer, (float)rowCount, (float)columnCount);
 				break;
 			}
 			case 6:
 			{
-				cUint8Map *map = gFireSim->GetMap();
+				cUint8Map *map = gFlammabilitySimulator->GetFlammabilityGrid();
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 1:
 			{
-				cSint8Map *map = gZoneSim->GetZoneMap();
+				cSint8Map *map = gAuraSimulator->GetAuraGrid();
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 7:
 			{
-				cUint8Map *map = gPowerSim->GetMap();
+				cUint8Map *map = gPowerSim->GetPoweredGrid();
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
@@ -539,47 +553,47 @@ void cSC4WinMapView::Update()
 				cFloatMap *map;
 				int first, second;
 				if (mMode == 0x1b)
-					gResidentialSim->GetFirstMap(&map, &first, &second);
+					gResidentialSim->GetAverageEQGrid(&map, &first, &second);
 				else
-					gResidentialSim->GetSecondMap(&map, &first, &second);
+					gResidentialSim->GetAverageHQGrid(&map, &first, &second);
 				DisplayGrid(map->GetDataForWrite(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				map->Release();
 				break;
 			}
 			case 12:
 			{
-				cSint16Map *map = gZoneSim->GetWealthMap();
+				cSint16Map *map = gAuraSimulator->GetParkMap();
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 8:
 			{
-				cSint16Map *map = gPollutionSim->GetMap(0);
+				cSint16Map *map = gPollutionSim->GetPollutionGrid(0);
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 0x18:
 			{
-				cSint16Map *map = gPollutionSim->GetMap(1);
+				cSint16Map *map = gPollutionSim->GetPollutionGrid(1);
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 0x19:
 			{
-				cSint16Map *map = gPollutionSim->GetMap(2);
+				cSint16Map *map = gPollutionSim->GetPollutionGrid(2);
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 0x1a:
 			{
-				cSint16Map *map = gPollutionSim->GetMap(3);
+				cSint16Map *map = gPollutionSim->GetPollutionGrid(3);
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 9:
 			{
-				cTrafficSim *traffic = gTrafficSim;
-				cUint8Map *map = traffic->GetMap();
+				cISC4TrafficSimulator *traffic = gTrafficSim;
+				cUint8Map *map = traffic->GetCongestionMap();
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				DrawLegend(buffer);
 				if (mbMarkedCellViewShown)
@@ -593,7 +607,7 @@ void cSC4WinMapView::Update()
 					{
 						for (int column = 0; column < columnCount; ++column)
 						{
-							if (traffic->IsNetworkCell(row, column))
+							if (traffic->IsRoadDamaged(row, column))
 							{
 								cells.push_back(cCell(row, column));
 								colors.push_back(0);
@@ -617,7 +631,7 @@ void cSC4WinMapView::Update()
 			}
 			case 0x4c:
 			{
-				cTrafficSim *traffic = gTrafficSim;
+				cISC4TrafficSimulator *traffic = gTrafficSim;
 				cUint16Map *volumeMap = new cUint16Map(0x49b9e604);
 				volumeMap->AddRef();
 				volumeMap->Init();
@@ -648,7 +662,7 @@ void cSC4WinMapView::Update()
 				if (mTrafficView == 0x54)
 				{
 					std::list<cTrafficRoute> routes;
-					traffic->GetSelectedRoutes(routes);
+					traffic->GetFerryRoutesInUse(routes);
 					for (std::list<cTrafficRoute>::iterator it = routes.begin(); it != routes.end(); ++it)
 					{
 						cRouteCell cell;
@@ -722,7 +736,7 @@ void cSC4WinMapView::Update()
 								{
 									if (volume == 0)
 										volume = minimumVolume;
-									const uint16_t *flow = traffic->GetFlows(row, column, mTravelTypes[i], evening);
+									const uint16_t *flow = traffic->GetTrafficEdgeDensity(row, column, mTravelTypes[i], evening);
 									volume += flow[16];
 									flowX += (flow[2] - flow[8]) * 2 - flow[4] - flow[9] - flow[12] - flow[11] + flow[3] + flow[1] + flow[6] + flow[14];
 									flowZ += (flow[7] - flow[13]) * 2 - flow[9] - flow[12] - flow[1] - flow[14] + flow[4] + flow[3] + flow[11] + flow[6];
@@ -746,7 +760,7 @@ void cSC4WinMapView::Update()
 					{
 						for (int column = 0; column < columnCount; ++column)
 						{
-							if (traffic->IsNetworkCell(row, column))
+							if (traffic->IsRoadDamaged(row, column))
 							{
 								cells.push_back(cCell(row, column));
 								colors.push_back(0);
@@ -820,14 +834,14 @@ void cSC4WinMapView::Update()
 			}
 			case 4:
 			{
-				cCrimeSim *crime = gCrimeSim;
-				cUint8Map *map = crime->GetMap();
+				cISC4CrimeSimulator *crime = gCrimeSim;
+				cUint8Map *map = crime->GetCrimeGrid();
 				tUint8Grid *grid = map->GetData();
 				DisplayGrid(grid, buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				std::vector<cMapLabel> labels;
-				crime->GetLabels(labels);
+				crime->GetCrimeIncidentArray(labels);
 				const float pixels = (float)width;
-				const float scale = pixels / gCity->GetCellCountX();
+				const float scale = pixels / gCity->CellCountX();
 				cFontManager *fonts = gFontManager;
 				const uint32_t colorType = buffer->GetColorType().type;
 				const int count = labels.size();
@@ -836,7 +850,7 @@ void cSC4WinMapView::Update()
 					const cMapLabel &label = labels[i];
 					cRZAutoRefCount<cIGZBuffer> text;
 					fonts->DrawText(label.text, 1, text.AsPPVoid(), colorType);
-					CopyWithOffset(buffer, text, (int)(label.x * scale), (int)(label.z * scale), -gView->GetCamera()->offset);
+					CopyWithOffset(buffer, text, (int)(label.x * scale), (int)(label.z * scale), -g3DRender->GetCameraControl()->offset);
 				}
 				break;
 			}
@@ -846,11 +860,11 @@ void cSC4WinMapView::Update()
 			{
 				cUint8Map *map;
 				if (mMode == 3)
-					map = gHealthSim->GetMap();
+					map = gPoliceSimulator->GetPolicePowerGrid();
 				else if (mMode == 4)
-					map = gCrimeSim->GetMap();
+					map = gCrimeSim->GetCrimeGrid();
 				else if (mMode == 5)
-					map = gEducationSim->GetMap();
+					map = gFireProtectionSimulator->GetFireProtectionGrid();
 				else
 					break;
 				tUint8Grid *grid = map->GetData();
@@ -859,13 +873,13 @@ void cSC4WinMapView::Update()
 			}
 			case 0x1e:
 			{
-				cUint8Map *map = gResidentialSim->GetMap();
+				cUint8Map *map = gResidentialSim->GetAverageAgeMap();
 				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			default:
 			{
-				if (!gDemandManager)
+				if (!gBuildingDevelopmentSimulator)
 					return;
 				uint32_t demandID;
 				switch (mMode)
@@ -884,7 +898,7 @@ void cSC4WinMapView::Update()
 				case 0x4b: demandID = 0x4400; break;
 				default: return;
 				}
-				cDemand *demand = gDemandManager->GetDemand(demandID);
+				cDemand *demand = gBuildingDevelopmentSimulator->GetDemand(demandID);
 				if (!demand)
 					return;
 				const int kind = mbShowSources ? 6 : mDemandView;
@@ -938,17 +952,17 @@ void cSC4WinMapView::Update()
 			{
 				if (buffer->Lock(0x8040))
 				{
-					cCity *city = gCity;
+					cISC4City *city = gCity;
 					tHighlights::iterator end = mHighlights.end();
 					tHighlights::iterator it = mHighlights.begin();
-					const int columns = city->GetCellCountX();
-					const int rows = city->GetCellCountZ();
+					const int columns = city->CellCountX();
+					const int rows = city->CellCountZ();
 					for (; it != end; ++it)
 					{
 						if (it->first)
 						{
 							cGZRect rect;
-							it->first->GetCellRect(rect);
+							it->first->GetBoundingCityCells(rect);
 							rect.left = rect.left * width / columns;
 							rect.top = rect.top * height / rows;
 							rect.right = (rect.right + 1) * width / columns;
@@ -964,20 +978,20 @@ void cSC4WinMapView::Update()
 			{
 				tHighlights::iterator end = mHighlights.end();
 				tHighlights::iterator it = mHighlights.begin();
-				const float scale = (float)width / gCity->GetSizeX();
+				const float scale = (float)width / gCity->SizeX();
 				for (; it != end; ++it)
 				{
 					if (it->second.radius > 0.0f)
 						DrawCircle(buffer, it->second.x * scale, it->second.z * scale, it->second.radius * scale, mCircleColor);
 				}
 			}
-			picture->SetBuffer(buffer);
+			colorSink->SetBuffer(buffer);
 			if (mMode == 0x4c)
-				picture->Refresh();
+				colorSink->Refresh();
 			buffer->Release();
 		}
 		else
-			picture->SetBuffer(0);
+			colorSink->SetBuffer(0);
 		if (mListener)
 			mListener->OnUpdated();
 	}

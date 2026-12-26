@@ -92,8 +92,8 @@ public:
 	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c();
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c();
 	virtual void vfn_0x170();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 extern cISC4City *gCity;
 extern cISC4OccupantManager *gOccupantManager;
@@ -123,8 +123,8 @@ public:
 void *cSC4DisasterManagerPipeBurst::CreateRandomDisaster()
 {
 	cISC4City *city = gCity;
-	int countX = city->GetCellCountX();
-	int countZ = city->GetCellCountZ();
+	int countX = city->CellCountX();
+	int countZ = city->CellCountZ();
 	cRZRandom random(0xffffffff);
 	int startX = random.RandomUint32Uniform(countX);
 	int startZ = random.RandomUint32Uniform(countZ);

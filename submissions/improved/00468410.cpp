@@ -123,30 +123,30 @@ public:
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
 	virtual void vfn_0x34();
-	virtual bool IsSet(int flag);   // +0x38
+	virtual bool CanRemove(int flag);   // +0x38
 };
 class cISC4BuildingOccupant : public cIGZUnknown
 {
 public:
 	virtual cISC4Occupant *AsOccupant();   // +0x0C
 };
-class cISC4LotDeveloperState
+class cISC4LotConfiguration
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual bool IsLocked();   // +0x38
+	virtual bool IsCompatibleWithWater();   // +0x38
 };
 class cISC4Lot : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual cISC4LotDeveloperState *GetState();   // +0x24
+	virtual cISC4LotConfiguration *GetLotConfiguration();   // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBounds(SC4Rect<int> *bounds);   // +0x38
+	virtual void GetBoundingRect(SC4Rect<int> *bounds);   // +0x38
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void GetSize(uint8_t *width, uint8_t *depth);   // +0x58
@@ -155,14 +155,14 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual int GetZoneType();   // +0x7C
 	virtual void vfn_0x80();
-	virtual int GetPurpose();   // +0x84
+	virtual int GetState();   // +0x84
 	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
 	virtual void vfn_0x98();
-	virtual bool IsHistorical();   // +0x9C
+	virtual bool IsInDemolishableState();   // +0x9C
 	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
 	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual cISC4BuildingOccupant *GetBuilding();   // +0xC0
-	virtual void GetOccupants(tOccupantList *occupants);   // +0xC4
+	virtual void GetLotOccupants(tOccupantList *occupants);   // +0xC4
 };
 class cISC4LotManager
 {
@@ -269,7 +269,7 @@ public:
 	cRZAutoRefCount<cISC4OccupantFilter> mExtraFilter;        // +0x2C
 	cRZAutoRefCount<cISC4OccupantFilter> mOccupantFilter;     // +0x30
 };
-class cISC4View
+class cISC4View3DWin
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -277,11 +277,11 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void GetOccupantFilter(cISC4OccupantFilter **filter);   // +0x48
+	virtual void GetCurrentViewFilterInfo(cISC4OccupantFilter **filter);   // +0x48
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58_();   // +0x58
 };
-extern cISC4View *gView;   // 0x00B43DC4
+extern cISC4View3DWin *gView3DWin;   // 0x00B43DC4
 class cISC4City
 {
 public:
@@ -317,9 +317,9 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void RemoveLot(cISC4Lot *lot);   // +0x30
-	virtual void UnlinkLot(cISC4Lot *lot);   // +0x34
-	virtual void AbandonLot(cISC4Lot *lot, bool flag);   // +0x38
+	virtual void StartDemolishLot(cISC4Lot *lot);   // +0x30
+	virtual void EndDemolishLot(cISC4Lot *lot);   // +0x34
+	virtual void ExplodeLot(cISC4Lot *lot, bool flag);   // +0x38
 };
 class cISC4OccupantManager
 {
@@ -343,7 +343,7 @@ class cISC4NetworkManager
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void SetBatchMode(bool on);   // +0x1C
+	virtual void QueueRemovals(bool on);   // +0x1C
 };
 cISC4NetworkManager *GetNetworkManager();   // 0x00602680
 extern int gDemolishLotCellCost;            // 0x00B07F50
@@ -390,7 +390,7 @@ static __declspec(noinline) void RebuildLotCells(cISC4Lot *lot, bool clearZone, 
 	{
 		if ((flags & 0x800) || zoneType < 7 || zoneType > 9)
 			return;
-		lot->GetBounds(&bounds);
+		lot->GetBoundingRect(&bounds);
 		uint32_t facing = lot->GetFacing();
 		cISC4LotManager *lotManager = gLotManager;
 		lotManager->DeleteLot(lot);
@@ -410,7 +410,7 @@ static __declspec(noinline) void RebuildLotCells(cISC4Lot *lot, bool clearZone, 
 		return;
 	}
 
-	lot->GetBounds(&bounds);
+	lot->GetBoundingRect(&bounds);
 	cSC4CellRegion region(bounds, true);
 	zoneManager->PlaceZone(&region, 0, 1, 1, 0, 1, 1, 0, 0, 0);
 }
@@ -423,9 +423,9 @@ bool cSC4Demolition::DemolishRegion(bool demolish, cSC4CellRegion *region, uint3
 	bool showEffects = demolish && (flags & 0xff);
 	mRegion = region;
 
-	cISC4View *view = gView;
+	cISC4View3DWin *view = gView3DWin;
 	cISC4OccupantFilter *viewFilter = 0;
-	view->GetOccupantFilter(&viewFilter);
+	view->GetCurrentViewFilterInfo(&viewFilter);
 	view->vfn_0x58_();
 
 	bool ignoreViewFilter = privilege == 0 || (flags & 0x2000);
@@ -458,16 +458,16 @@ bool cSC4Demolition::DemolishRegion(bool demolish, cSC4CellRegion *region, uint3
 					cISC4BuildingOccupant *building = lot->GetBuilding();
 					bool demolishWholeLot;
 					if (building)
-						demolishWholeLot = lot->IsHistorical() && mFilter->IsOccupantIncluded(building->AsOccupant());
+						demolishWholeLot = lot->IsInDemolishableState() && mFilter->IsOccupantIncluded(building->AsOccupant());
 					else
 					{
-						int purpose = lot->GetPurpose();
+						int purpose = lot->GetState();
 						demolishWholeLot = (purpose == 6 || purpose == 1) && (!viewFilter || viewFilter->IsOccupantTypeIncluded(0x278128a0));
 					}
 					if (demolishWholeLot)
 					{
 						tOccupantList lotOccupants;
-						lot->GetOccupants(&lotOccupants);
+						lot->GetLotOccupants(&lotOccupants);
 						bool canDemolish = true;
 						mFilter->mOccupantFilter = 0;
 						for (tOccupantList::iterator it = lotOccupants.begin(); it != lotOccupants.end(); ++it)
@@ -502,7 +502,7 @@ bool cSC4Demolition::DemolishRegion(bool demolish, cSC4CellRegion *region, uint3
 							complete = false;
 						mOccupantManager->ReleaseOccupants(&lotOccupants);
 					}
-					else if (privilege == 1 && building && !building->AsOccupant()->IsSet(2))
+					else if (privilege == 1 && building && !building->AsOccupant()->CanRemove(2))
 						complete = false;
 				}
 
@@ -555,12 +555,12 @@ bool cSC4Demolition::DemolishRegion(bool demolish, cSC4CellRegion *region, uint3
 	if (showEffects && occupantCount > 0)
 		DoRegionEffect(flags, 0, occupantCount, region);
 	if (demolish)
-		GetNetworkManager()->SetBatchMode(true);
+		GetNetworkManager()->QueueRemovals(true);
 
 	for (std::list<cRZAutoRefCount<cISC4Lot> >::iterator lotIt = lots.begin(); lotIt != lots.end(); ++lotIt)
 	{
 		cISC4Lot *lot = *lotIt;
-		if (lot->GetPurpose() == 6)
+		if (lot->GetState() == 6)
 		{
 			uint8_t width, depth;
 			lot->GetSize(&width, &depth);
@@ -568,14 +568,14 @@ bool cSC4Demolition::DemolishRegion(bool demolish, cSC4CellRegion *region, uint3
 		}
 		if (demolish)
 		{
-			cISC4LotDeveloperState *state = lot->GetState();
-			if ((!state || !state->IsLocked()) && abandonLots)
-				mLotDeveloper->AbandonLot(lot, abandonFlag);
+			cISC4LotConfiguration *state = lot->GetLotConfiguration();
+			if ((!state || !state->IsCompatibleWithWater()) && abandonLots)
+				mLotDeveloper->ExplodeLot(lot, abandonFlag);
 			else
 			{
 				int zoneType = lot->GetZoneType();
-				mLotDeveloper->RemoveLot(lot);
-				mLotDeveloper->UnlinkLot(lot);
+				mLotDeveloper->StartDemolishLot(lot);
+				mLotDeveloper->EndDemolishLot(lot);
 				RebuildLotCells(lot, clearZone, flags, zoneType);
 			}
 		}
@@ -594,7 +594,7 @@ bool cSC4Demolition::DemolishRegion(bool demolish, cSC4CellRegion *region, uint3
 	if (demolish)
 	{
 		FinishDemolition(&occupants);
-		GetNetworkManager()->SetBatchMode(false);
+		GetNetworkManager()->QueueRemovals(false);
 	}
 	if (cost)
 		*cost = totalCost;

@@ -98,7 +98,7 @@ __forceinline cS3DVector4 MultiplyRow(const cS3DVector4 &row, const cS3DVector4 
 	return result;
 }
 
-class cISC4ShadowProjector
+class cISC4LightingManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -111,13 +111,13 @@ public:
 	                                 cS3DMatrix4 &transform);                                    // +0x44
 	virtual bool GetShadowCells(int vertexCount, const cS3DVector3 *vertices, const cS3DBox3 &bounds, cRZRect &cells);   // +0x48
 };
-class cISC4View
+class cISC43DRender
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual cISC4ShadowProjector *GetShadowProjector();                                          // +0x24
+	virtual cISC4LightingManager *GetLightingManager();                                          // +0x24
 };
 struct tGraphicOptions
 {
@@ -129,7 +129,7 @@ struct cSC4App
 	char pad_0x00[0x18];
 	tGraphicOptions *options;                        // +0x18
 };
-extern cISC4View *DAT_00b43dd0;
+extern cISC43DRender *DAT_00b43dd0;
 extern cSC4App *DAT_00b43cc4;
 
 struct tOverlay                                      // 0xB4 bytes
@@ -214,7 +214,7 @@ int cSTEOverlayManager::AddShadow(cOverlayTexture *texture, int vertexCount, con
 	if (!shadowsEnabled)
 		return -1;
 	cS3DMatrix4 transform;
-	cISC4ShadowProjector *projector = DAT_00b43dd0->GetShadowProjector();
+	cISC4LightingManager *projector = DAT_00b43dd0->GetLightingManager();
 	if (!projector->GetTextureTransform(vertexCount, vertices, textureCoords, arg6, transform))
 		return -1;
 	cRZRect cells;

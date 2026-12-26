@@ -28,7 +28,7 @@ class cISCProperty
 {
 public:
 	SLOT4(0x0) SLOT(0x10)
-	virtual cIGZVariant *GetValue();                      // +0x14
+	virtual cIGZVariant *GetPropertyValue();                      // +0x14
 };
 class cISCPropertyHolder
 {
@@ -51,14 +51,14 @@ public:
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppvObj, uint32_t param4, void *param5);   // +0x0c
 };
 class cSC4TractModel;
-class cSC4DevelopmentSimulator   // (as in the matched 0x004C9520)
+class cISC4BuildingDevelopmentSimulator   // (as in the matched 0x004C9520)
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
 	virtual cSC4TractModel *GetTractModel(int type);      // +0x80
 };
 extern cIGZPersistResourceManager *gResourceManager;   // 0x00B43CA8
-extern cSC4DevelopmentSimulator *gDevelopmentSimulator;   // 0x00B43D68
+extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator;   // 0x00B43D68
 bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t id, uint8_t &value);   // 0x005FD3C0
 void *AllocateItem(size_t size);                       // 0x005E55E0
 void FreeItem(void *item);                             // 0x005E5620
@@ -99,13 +99,13 @@ void cSC4LandValueSimulator::ReadSimulatorTunableValues()
 	{
 		cISCPropertyHolder *properties = resource->AsPropertyHolder();
 		GetPropertyValue(properties, 0x47e2c200, field_0x7c);
-		const uint8_t *pair = properties->GetProperty(0x47e2c300)->GetValue()->GetUint8Array();
+		const uint8_t *pair = properties->GetProperty(0x47e2c300)->GetPropertyValue()->GetUint8Array();
 		field_0x7d = pair[0];
 		field_0x7e = pair[1];
-		pair = properties->GetProperty(0x47e2c301)->GetValue()->GetUint8Array();
+		pair = properties->GetProperty(0x47e2c301)->GetPropertyValue()->GetUint8Array();
 		field_0x7f = pair[0];
 		field_0x80 = pair[1];
-		pair = properties->GetProperty(0x47e2c310)->GetValue()->GetUint8Array();
+		pair = properties->GetProperty(0x47e2c310)->GetPropertyValue()->GetUint8Array();
 		field_0x81 = pair[0];
 		field_0x82 = pair[1];
 		cISCProperty *property = properties->GetProperty(0x47e2c320);
@@ -120,12 +120,12 @@ void cSC4LandValueSimulator::ReadSimulatorTunableValues()
 			delete curve_0x84;
 			curve_0x84 = 0;
 		}
-		cIGZVariant *types = properties->GetProperty(0x47e2c330)->GetValue();
+		cIGZVariant *types = properties->GetProperty(0x47e2c330)->GetPropertyValue();
 		const uint32_t *typeArray = types->GetUint32Array();
-		const float *factors = properties->GetProperty(0x47e2c331)->GetValue()->GetFloatArray();
+		const float *factors = properties->GetProperty(0x47e2c331)->GetPropertyValue()->GetFloatArray();
 		for (uint32_t i = 0; i < types->GetCount(); i++)
 		{
-			cSC4DevelopmentSimulator *simulator = gDevelopmentSimulator;
+			cISC4BuildingDevelopmentSimulator *simulator = gBuildingDevelopmentSimulator;
 			int type = typeArray[i];
 			tractFactors[simulator->GetTractModel(type)] = factors[i];
 		}

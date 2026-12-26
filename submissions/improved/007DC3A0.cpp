@@ -11,28 +11,28 @@ struct tCell
 struct cISTETerrain
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual uint32_t GetCellCountX();                 // +0x1c
-	virtual uint32_t GetCellCountZ();                 // +0x20
+	virtual uint32_t CellCountX();                 // +0x1c
+	virtual uint32_t CellCountZ();                 // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual float GetVertexAltitude(int vertex);      // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual float GetVertexWaterAltitude(int vertex); // +0x7c
+	virtual float GetWaterLevel(int vertex); // +0x7c
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114();
-	virtual bool IsCellSplitFlipped(int x, int z);    // +0x118
+	virtual bool IsTriangulationFlipped(int x, int z);    // +0x118
 };
 struct cIGZUnknown
 {
 	virtual bool QueryInterface(uint32_t id, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
 };
 struct cISC4Occupant : cIGZUnknown {};
-struct cISC4BuildingOccupant : cIGZUnknown            // interface 0xA821EF94
+struct cISC4NetworkOccupant : cIGZUnknown            // interface 0xA821EF94
 {
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual uint32_t GetFlags();                      // +0x30
+	virtual uint32_t GetNetworkFlag();                      // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual bool vfn_0xa0();
 	virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
-	virtual float GetSurfaceAltitude(float x, float z);   // +0xe0
+	virtual float GetAltitude(float x, float z);   // +0xe0
 };
 struct cISC4OccupantManager
 {
@@ -101,8 +101,8 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 	unsigned short indices[1536];
 	cViewFrustum *frustum = context->frustum;
 	cISTETerrain *terrain = gTerrain;
-	uint32_t cellCountX = terrain->GetCellCountX();
-	uint32_t cellCountZ = terrain->GetCellCountZ();
+	uint32_t cellCountX = terrain->CellCountX();
+	uint32_t cellCountZ = terrain->CellCountZ();
 	int count = cells.size();
 	int vertexCount = 0;
 	int indexCount = 0;
@@ -124,7 +124,7 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 				float z = (float)(cell.z << 4);
 				int vertex = cell.z * columns + cell.x;
 				float x = (float)(cell.x << 4);
-				bool flipped = terrain->IsCellSplitFlipped(cell.x, cell.z);
+				bool flipped = terrain->IsTriangulationFlipped(cell.x, cell.z);
 				for (int j = 0; j < 4; j++)
 				{
 					vertices[vertexCount + j].x = x + kCornerOffsets[j][0];
@@ -133,7 +133,7 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 					vertices[vertexCount + j].y = terrain->GetVertexAltitude(vertex);
 					if (keepAboveWater)
 					{
-						float waterAltitude = terrain->GetVertexWaterAltitude(vertex);
+						float waterAltitude = terrain->GetWaterLevel(vertex);
 						if (waterAltitude > vertices[vertexCount + j].y)
 							vertices[vertexCount + j].y = waterAltitude;
 					}
@@ -145,19 +145,19 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 						cAutoRef<cISC4Occupant> occupant;
 						if (gOccupantManager->GetOccupant(&occupant.object, cell.x, cell.z, occupantKind))
 						{
-							cAutoRef<cISC4BuildingOccupant> building;
-							if (occupant->QueryInterface(0xa821ef94, (void **)&building.object))
+							cAutoRef<cISC4NetworkOccupant> networkOccupant;
+							if (occupant->QueryInterface(0xa821ef94, (void **)&networkOccupant.object))
 							{
 								float offset = 0.0f;
-								uint32_t flags = building->GetFlags();
-								if ((flags & 0x100000) && !building->vfn_0xa0())
+								uint32_t flags = networkOccupant->GetNetworkFlag();
+								if ((flags & 0x100000) && !networkOccupant->vfn_0xa0())
 									continue;
 								if (flags & 0x304)
 									offset = 15.5f;
 								for (int j = 0; j < 4; j++)
 								{
 									tVertex &corner = vertices[vertexCount + j];
-									corner.y = building->GetSurfaceAltitude(corner.x, corner.z) + offset;
+									corner.y = networkOccupant->GetAltitude(corner.x, corner.z) + offset;
 								}
 							}
 						}
@@ -216,7 +216,7 @@ void SC4MarkedCellView::DrawCells(SC4DrawContext *context, const uint32_t *color
 				vertices[vertexCount + j].y = terrain->GetVertexAltitude(vertexZ * (cellCountX + 1) + vertexX);
 				if (keepAboveWater)
 				{
-					float waterAltitude = terrain->GetVertexWaterAltitude(vertexZ * (cellCountX + 1) + vertexX);
+					float waterAltitude = terrain->GetWaterLevel(vertexZ * (cellCountX + 1) + vertexX);
 					if (waterAltitude > vertices[vertexCount + j].y)
 						vertices[vertexCount + j].y = waterAltitude;
 				}

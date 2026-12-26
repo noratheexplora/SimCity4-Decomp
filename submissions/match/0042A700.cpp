@@ -53,7 +53,7 @@ template <class T, class U> inline bool operator!=(const OccupantAlloc<T> &, con
 
 struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virtual void AddRef(); virtual void Release(); };
 struct cISC4Occupant : cIGZUnknown {};
-struct cISC4Residence : cIGZUnknown {};
+struct cISC4BuildingOccupant : cIGZUnknown {};
 typedef std::list<cISC4Occupant *, OccupantAlloc<cISC4Occupant *> > OccupantList;
 struct cISC4OccupantManager
 {
@@ -67,10 +67,10 @@ struct cSimPart8c : cIGZUnknown { virtual struct cSimWindow *GetWindow(); };
 struct cSimWindow { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); };
 struct cSimPart134 : cIGZUnknown { virtual struct cSimAgent *GetAgent(); };
 struct cSimAgent { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual bool vfn_0x80(int value); };
-struct cAgentManager { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void RemoveAgent(cSimAgent *agent); };
+struct cISC4PropManager { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void RemovePropA(cSimAgent *agent); };
 struct cRZRandom { int seed; uint32_t RandomUint32Uniform(uint32_t limit); };   // 0x9136B1
 extern cISC4City *DAT_00b43cec;
-extern cAgentManager *DAT_00b43d10;
+extern cISC4PropManager *DAT_00b43d10;
 extern char PTR_FUN_00a84b44, PTR_FUN_00a84b2c;
 void *FUN_005e55e0(unsigned);
 struct cFilterBase { void Construct(); };   // 0x5EA080
@@ -98,14 +98,14 @@ class cResidentBase                                  // second base, at +0xb0
 {
 public:
 	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool SetResidence(cISC4Residence *residence);
-	virtual bool CanMoveInto(cISC4Residence *residence, int a, int b);
+	virtual bool SetResidence(cISC4BuildingOccupant *residence);
+	virtual bool CanMoveInto(cISC4BuildingOccupant *residence, int a, int b);
 	// TODO(layout): the slot of this one is not known
 	virtual bool FindNewResidence();
 protected:
 	void LeaveResidence();
 	char pad_0x04[8];
-	cRZAutoRefCount<cISC4Residence> residence;      // +0xc
+	cRZAutoRefCount<cISC4BuildingOccupant> residence;      // +0xc
 	char pad_0x10[0x14];
 	cRZAutoRefCount<cIGZUnknown> f24;
 	char pad_0x28[0x64];
@@ -135,9 +135,9 @@ __forceinline void cResidentBase::LeaveResidence()
 		{
 			if (f134->GetAgent()->vfn_0x80(1))
 			{
-				cAgentManager *agents = DAT_00b43d10;
+				cISC4PropManager *agents = DAT_00b43d10;
 				if (agents)
-					agents->RemoveAgent(f134->GetAgent());
+					agents->RemovePropA(f134->GetAgent());
 			}
 			f134 = 0;
 		}
@@ -151,7 +151,7 @@ bool cSC4MySim::FindNewResidence()
 {
 	OccupantList occupants;
 	cISC4OccupantManager *manager = DAT_00b43cec->GetOccupantManager();
-	cISC4Residence *previous = residence;
+	cISC4BuildingOccupant *previous = residence;
 	cRZAutoRefCount<cIGZUnknown> filter(NewResidenceFilter());
 	if (manager->GetOccupants(&occupants, 0, 0, filter, -1))
 	{
@@ -168,7 +168,7 @@ bool cSC4MySim::FindNewResidence()
 			if (it == occupants.end())
 				it = occupants.begin();
 			cISC4Occupant *occupant = *it;   // read before the holder is cleared (0x0042A827, 0x0042A82F)
-			cRZAutoRefCount<cISC4Residence> candidate;
+			cRZAutoRefCount<cISC4BuildingOccupant> candidate;
 			if (occupant->QueryInterface(0x87dda3a9, candidate.AsPPVoid()))
 			{
 				if (CanMoveInto(candidate, 0, 0) && SetResidence(candidate))

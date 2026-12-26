@@ -190,7 +190,7 @@ struct cGZWinChildList
 class cIGZWinMessageFilter : public cIGZUnknown
 {
 public:
-	virtual bool FilterMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
+	virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
 };
 
 struct cGZPixelFormat
@@ -239,7 +239,7 @@ public:
 	virtual void Unused06() = 0;
 	virtual void Unused07() = 0;
 	virtual void Unused08() = 0;
-	virtual cIGZCursor *GetCursor(uint32_t id) = 0;   // slot 9
+	virtual cIGZCursor *vfn_0x24(uint32_t id) = 0;   // slot 9
 };
 
 // (only the slots used here)
@@ -251,22 +251,22 @@ public:
 	virtual void Unused05() = 0;
 	virtual void Unused06() = 0;
 	virtual void Unused07() = 0;
-	virtual void Present() = 0;   // slot 8
+	virtual void ExecutePlotStrategy() = 0;   // slot 8
 	virtual void Unused09() = 0;
 	virtual void Unused10() = 0;
 	virtual void Unused11() = 0;
 	virtual void Unused12() = 0;
 	virtual void Unused13() = 0;
 	virtual void Unused14() = 0;
-	virtual void PostMessage(cIGZWin *win, cGZMessage const &msg) = 0;   // slot 15
+	virtual void PostMessageToTarget(cIGZWin *win, cGZMessage const &msg) = 0;   // slot 15
 	virtual void Unused16() = 0;
 	virtual void Unused17() = 0;
 	virtual void Unused18() = 0;
 	virtual void Unused19() = 0;
-	virtual void RegisterWindow(cIGZWin *win) = 0;     // slot 20
-	virtual void UnregisterWindow(cIGZWin *win) = 0;   // slot 21
+	virtual void AddWindowToValidList(cIGZWin *win) = 0;     // slot 20
+	virtual void RemoveWindowFromValidList(cIGZWin *win) = 0;   // slot 21
 	virtual void Unknown22(cIGZWin *win) = 0;
-	virtual bool DeleteWindow(cIGZWin *win) = 0;   // slot 23
+	virtual bool DestroyWindow(cIGZWin *win) = 0;   // slot 23
 	virtual void IsWindowValid(cIGZWin *win) = 0;   // slot 24
 	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z) = 0;   // slot 25
 	virtual void Unused26() = 0;
@@ -280,7 +280,7 @@ public:
 	virtual void Unused34() = 0;
 	virtual void Unused35() = 0;
 	virtual cIGZWin *Unknown36() = 0;
-	virtual bool SetFocus(cIGZWin *win) = 0;   // slot 37
+	virtual bool GZSetFocus(cIGZWin *win) = 0;   // slot 37
 	virtual cIGZKeyboard *GetKeyboard() = 0;   // slot 38
 	virtual void Unused39() = 0;
 	virtual void Unused40() = 0;
@@ -303,7 +303,7 @@ public:
 	virtual void Unused11() = 0;
 	virtual void Unused12() = 0;
 	virtual void Unused13() = 0;
-	virtual bool ProcessMessage(cGZMessage const &msg) = 0;   // slot 14
+	virtual bool ProcessAccelerator(cGZMessage const &msg) = 0;   // slot 14
 };
 
 // (the graphics system and draw buffers make colours: slots 34 and 30)
@@ -471,9 +471,9 @@ public:
 	virtual int32_t GetR() const = 0;
 	virtual int32_t GetB() const = 0;
 	virtual void GetArea(cRZRect &rect) const = 0;
-	virtual const cRZRect *GetAreaPtr() const = 0;
+	virtual const cRZRect *GetArea() const = 0;
 	virtual void GetAreaAbsolute(cRZRect &rect) const = 0;
-	virtual const cRZRect *GetAreaAbsolutePtr() const = 0;
+	virtual const cRZRect *GetAreaAbsolute() const = 0;
 	virtual void SetW(int32_t width) = 0;
 	virtual void SetH(int32_t height) = 0;
 	virtual void SetSize(int32_t width, int32_t height) = 0;
@@ -505,7 +505,7 @@ public:
 	virtual void SetKeyEquivalent(uint32_t value) = 0;
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual void Slot083() = 0;
 	virtual void UpdateCursor() = 0;
 	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;
@@ -516,22 +516,22 @@ public:
 	virtual void Slot090() = 0;
 	virtual void InvalidateSelf() = 0;
 	virtual void InvalidateSelfAndParents() = 0;
-	virtual cIGZWinDraw *GetMember6C() = 0;
-	virtual void *GetMember68() = 0;
+	virtual cIGZWinDraw *GetDrawContext() = 0;
+	virtual void *GetBufferToDrawTo() = 0;
 	virtual void Slot095() = 0;
 	virtual void Slot095Recursive() = 0;
 	virtual void Slot097() = 0;
 	virtual void Slot097Recursive() = 0;
 	virtual void Slot099() = 0;
 	virtual bool Slot100(bool value) = 0;
-	virtual cIGZBuffer *GetDrawBuffer() = 0;
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;
 	virtual bool GetFillColor(uint32_t &color) = 0;
-	virtual uint32_t GetFillColorNative() = 0;
-	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
+	virtual uint32_t GetFillColor() = 0;
+	virtual void GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
 	virtual bool SetFillColor(uint32_t color) = 0;
 	virtual void SetFillColorNative(uint32_t color) = 0;
-	virtual void SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue) = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;
+	virtual void SetFillColor(uint8_t red, uint8_t green, uint8_t blue) = 0;
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue) = 0;
 	virtual void SetFadeEffectPeriod(int32_t a, int32_t b) = 0;
 	virtual void GetFadeEffectPeriod(int32_t &a, int32_t &b) = 0;
 	virtual void SetShadeColor(uint32_t color) = 0;
@@ -545,13 +545,13 @@ public:
 	virtual void CenterWindowInRect(const cRZRect &rect) = 0;
 	virtual void CenterWindowInRectPtr(const cRZRect *rect) = 0;
 	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y) = 0;
-	virtual uint32_t IsPointInArea(int32_t x, int32_t y) = 0;
+	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y) = 0;
 	virtual bool PlotComposite() = 0;
 	virtual bool PlotPresent() = 0;
-	virtual void SetFillColorPacked(uint32_t color) = 0;
-	virtual uint32_t GetFillColorPacked() = 0;
-	virtual uint32_t MakeColorFromPacked(uint32_t packed) = 0;
-	virtual uint32_t GetPackedColor(uint32_t color) = 0;
+	virtual void SetFillColorRGB(uint32_t color) = 0;
+	virtual uint32_t GetFillColorRGB() = 0;
+	virtual uint32_t ConvertPackedRGBToNative(uint32_t packed) = 0;
+	virtual uint32_t ConvertNativeToPackedRGB(uint32_t color) = 0;
 	virtual bool GZOnCharacter(uint8_t character) = 0;
 	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers) = 0;
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers) = 0;
@@ -567,9 +567,9 @@ public:
 	virtual bool GZOnMouseEnter(cIGZWin *previous) = 0;
 	virtual bool GZOnMouseExit(uint32_t data) = 0;
 	virtual bool GZOnCommand(uint32_t command, uint32_t data) = 0;
-	virtual bool SendMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
+	virtual bool SendMsg(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
 	virtual bool SendMsg(cIGZWin *win, cGZMessage const &msg) = 0;
-	virtual bool PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
+	virtual bool PostMsg(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
 	virtual bool PostMsg(cIGZWin *win, cGZMessage const &msg) = 0;
 	virtual ~cIGZWin() {}   // (slot 148)
 	virtual bool IsTransparentAt(int32_t x, int32_t y) = 0;
@@ -634,9 +634,9 @@ public:
 	virtual int32_t GetR() const;
 	virtual int32_t GetB() const;
 	virtual void GetArea(cRZRect &rect) const;
-	virtual const cRZRect *GetAreaPtr() const;
+	virtual const cRZRect *GetArea() const;
 	virtual void GetAreaAbsolute(cRZRect &rect) const;
-	virtual const cRZRect *GetAreaAbsolutePtr() const;
+	virtual const cRZRect *GetAreaAbsolute() const;
 	virtual void SetW(int32_t width);
 	virtual void SetH(int32_t height);
 	virtual void SetSize(int32_t width, int32_t height);
@@ -668,7 +668,7 @@ public:
 	virtual void SetKeyEquivalent(uint32_t value);
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers);
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers);
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual void Slot083();
 	virtual void UpdateCursor();
 	virtual void SetCursor(cIGZCursor *cursor, bool update);
@@ -679,22 +679,22 @@ public:
 	virtual void Slot090();
 	virtual void InvalidateSelf();
 	virtual void InvalidateSelfAndParents();
-	virtual cIGZWinDraw *GetMember6C();
-	virtual void *GetMember68();
+	virtual cIGZWinDraw *GetDrawContext();
+	virtual void *GetBufferToDrawTo();
 	virtual void Slot095();
 	virtual void Slot095Recursive();
 	virtual void Slot097();
 	virtual void Slot097Recursive();
 	virtual void Slot099();
 	virtual bool Slot100(bool value);
-	virtual cIGZBuffer *GetDrawBuffer();
+	virtual cIGZBuffer *GetPrivateBuffer();
 	virtual bool GetFillColor(uint32_t &color);
-	virtual uint32_t GetFillColorNative();
-	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue);
+	virtual uint32_t GetFillColor();
+	virtual void GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue);
 	virtual bool SetFillColor(uint32_t color);
 	virtual void SetFillColorNative(uint32_t color);
-	virtual void SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue);
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue);
+	virtual void SetFillColor(uint8_t red, uint8_t green, uint8_t blue);
+	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);
 	virtual void SetFadeEffectPeriod(int32_t a, int32_t b);
 	virtual void GetFadeEffectPeriod(int32_t &a, int32_t &b);
 	virtual void SetShadeColor(uint32_t color);
@@ -708,13 +708,13 @@ public:
 	virtual void CenterWindowInRect(const cRZRect &rect);
 	virtual void CenterWindowInRectPtr(const cRZRect *rect);
 	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y);
-	virtual uint32_t IsPointInArea(int32_t x, int32_t y);
+	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y);
 	virtual bool PlotComposite();
 	virtual bool PlotPresent();
-	virtual void SetFillColorPacked(uint32_t color);
-	virtual uint32_t GetFillColorPacked();
-	virtual uint32_t MakeColorFromPacked(uint32_t packed);
-	virtual uint32_t GetPackedColor(uint32_t color);
+	virtual void SetFillColorRGB(uint32_t color);
+	virtual uint32_t GetFillColorRGB();
+	virtual uint32_t ConvertPackedRGBToNative(uint32_t packed);
+	virtual uint32_t ConvertNativeToPackedRGB(uint32_t color);
 	virtual bool GZOnCharacter(uint8_t character);
 	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
@@ -730,9 +730,9 @@ public:
 	virtual bool GZOnMouseEnter(cIGZWin *previous);
 	virtual bool GZOnMouseExit(uint32_t data);
 	virtual bool GZOnCommand(uint32_t command, uint32_t data);
-	virtual bool SendMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
+	virtual bool SendMsg(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
 	virtual bool SendMsg(cIGZWin *win, cGZMessage const &msg);
-	virtual bool PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
+	virtual bool PostMsg(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
 	virtual bool PostMsg(cIGZWin *win, cGZMessage const &msg);
 	virtual ~cGZWin();
 	virtual bool IsTransparentAt(int32_t x, int32_t y);
@@ -1049,40 +1049,40 @@ class cIGZWinCombo : public cIGZUnknown
 public:
 	virtual cIGZWin *AsIGZWin() = 0;
 	virtual cIGZUnknown *GetLineInput() = 0;
-	virtual cIGZTEditX *GetTextEditAuto() = 0;
-	virtual void SetFlagBits(uint32_t flags) = 0;
+	virtual cIGZTEditX *GetTextEdit() = 0;
+	virtual void SetFlag(uint32_t flags) = 0;
 	virtual void SetFlags(uint32_t flags) = 0;
-	virtual void ClearFlagBits(uint32_t flags) = 0;
+	virtual void ClearFlag(uint32_t flags) = 0;
 	virtual uint32_t IsFlagSet(uint32_t flag) = 0;
 	virtual uint32_t GetFlags() = 0;
 	virtual void SetFont(cIGZUnknown *font) = 0;
 	virtual bool SetFontColor(int32_t index, uint32_t color) = 0;
 	virtual bool GetFontColor(int32_t index, uint32_t *color) = 0;
-	virtual uint32_t GetFontColorRaw(int32_t index) = 0;
+	virtual uint32_t GetFontColor(int32_t index) = 0;
 	virtual bool ClearFontColor(int32_t index) = 0;
 	virtual bool SetHighlightColor(uint32_t color) = 0;
 	virtual bool GetHighlightColor(uint32_t *color) = 0;
-	virtual bool SetHighlightAlpha(float alpha) = 0;
-	virtual bool GetHighlightAlpha(float *alpha) = 0;
+	virtual bool SetHighlightFillAlpha(float alpha) = 0;
+	virtual bool GetHighlightFillAlpha(float *alpha) = 0;
 	virtual bool GetEditable() = 0;
 	virtual bool SetEditable(bool editable) = 0;
-	virtual bool SetOutlineColor(uint32_t color) = 0;
-	virtual bool GetOutlineColor(uint32_t *color) = 0;
+	virtual bool SetDropDownOutlineColor(uint32_t color) = 0;
+	virtual bool GetDropDownOutlineColor(uint32_t *color) = 0;
 	virtual bool RemoveString(int32_t index) = 0;
-	virtual bool FindString(cIGZString *text, int32_t *index) = 0;
+	virtual bool vfn_0x64(cIGZString *text, int32_t *index) = 0;
 	virtual void RemoveAllStrings() = 0;
-	virtual bool AddString(cIGZString *text, int32_t index) = 0;
+	virtual bool InsertString(cIGZString *text, int32_t index) = 0;
 	virtual bool SetSelection(int32_t index, bool notify) = 0;
-	virtual bool GetSelectionText(int32_t *index, cIGZString *text) = 0;
+	virtual bool GetSelection(int32_t *index, cIGZString *text) = 0;
 	virtual int32_t GetSelection() = 0;
 	virtual bool GetStringFromIndex(int32_t index, cIGZString *text) = 0;
 	virtual bool GetIndexFromString(int32_t *index, cIGZString *text) = 0;
 	virtual bool SetComboDownArrow(cIGZUnknown *image, const cRZRect *rect) = 0;
 	virtual bool GetComboDownArrow(cIGZUnknown **image, cRZRect *rect) = 0;
-	virtual bool SetFieldA(int32_t value) = 0;
-	virtual bool GetFieldA(int32_t *value) = 0;
-	virtual bool SetBtnWidth(int8_t value) = 0;
-	virtual bool GetBtnWidth(int8_t *value) = 0;
+	virtual bool SetComboDownColor(int32_t value) = 0;
+	virtual bool GetComboDownColor(int32_t *value) = 0;
+	virtual bool SetBtnGutter(int8_t value) = 0;
+	virtual bool GetBtnGutter(int8_t *value) = 0;
 	virtual bool SetTextGutters(int8_t x, int8_t y) = 0;
 	virtual bool GetTextGutters(int8_t *x, int8_t *y) = 0;
 	virtual bool GetMinMaxInfo(int32_t *info) = 0;
@@ -1106,48 +1106,48 @@ public:
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);   // 0x009BC237
 	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
 	virtual ~cGZWinCombo();
-	virtual cIGZTEditX *GetTextEdit();
-	virtual bool CreateTextEdit();
-	virtual bool GetStringNode(int32_t index, void **node);
+	virtual cIGZTEditX *get_text_edit();
+	virtual bool create_text_edit();
+	virtual bool get_string_address_from_index(int32_t index, void **node);
 	virtual bool Layout(int32_t width, int32_t height);
-	virtual bool Open();   // 0x009CF3C8
-	virtual bool SendChanged();
+	virtual bool do_drop_down();   // 0x009CF3C8
+	virtual bool send_combo_changed_msg();
 	virtual cIGZWin *AsIGZWin();   // 0x0095BA6F
 	virtual cIGZUnknown *GetLineInput();   // 0x0092EC14
-	virtual cIGZTEditX *GetTextEditAuto();
-	virtual void SetFlagBits(uint32_t flags);
+	virtual cIGZTEditX *GetTextEdit();
+	virtual void SetFlag(uint32_t flags);
 	virtual void SetFlags(uint32_t flags);
-	virtual void ClearFlagBits(uint32_t flags);
+	virtual void ClearFlag(uint32_t flags);
 	virtual uint32_t IsFlagSet(uint32_t flag);   // 0x00999055
 	virtual uint32_t GetFlags();   // 0x009D7E63
 	virtual void SetFont(cIGZUnknown *font);
 	virtual bool SetFontColor(int32_t index, uint32_t color);
 	virtual bool GetFontColor(int32_t index, uint32_t *color);
-	virtual uint32_t GetFontColorRaw(int32_t index);
+	virtual uint32_t GetFontColor(int32_t index);
 	virtual bool ClearFontColor(int32_t index);
 	virtual bool SetHighlightColor(uint32_t color);
 	virtual bool GetHighlightColor(uint32_t *color);
-	virtual bool SetHighlightAlpha(float alpha);
-	virtual bool GetHighlightAlpha(float *alpha);
+	virtual bool SetHighlightFillAlpha(float alpha);
+	virtual bool GetHighlightFillAlpha(float *alpha);
 	virtual bool GetEditable();
 	virtual bool SetEditable(bool editable);
-	virtual bool SetOutlineColor(uint32_t color);
-	virtual bool GetOutlineColor(uint32_t *color);
+	virtual bool SetDropDownOutlineColor(uint32_t color);
+	virtual bool GetDropDownOutlineColor(uint32_t *color);
 	virtual bool RemoveString(int32_t index);
-	virtual bool FindString(cIGZString *text, int32_t *index);
+	virtual bool vfn_0x64(cIGZString *text, int32_t *index);
 	virtual void RemoveAllStrings();
-	virtual bool AddString(cIGZString *text, int32_t index);
+	virtual bool InsertString(cIGZString *text, int32_t index);
 	virtual bool SetSelection(int32_t index, bool notify);
-	virtual bool GetSelectionText(int32_t *index, cIGZString *text);
+	virtual bool GetSelection(int32_t *index, cIGZString *text);
 	virtual int32_t GetSelection();
 	virtual bool GetStringFromIndex(int32_t index, cIGZString *text);
 	virtual bool GetIndexFromString(int32_t *index, cIGZString *text);
 	virtual bool SetComboDownArrow(cIGZUnknown *image, const cRZRect *rect);
 	virtual bool GetComboDownArrow(cIGZUnknown **image, cRZRect *rect);
-	virtual bool SetFieldA(int32_t value);
-	virtual bool GetFieldA(int32_t *value);
-	virtual bool SetBtnWidth(int8_t value);
-	virtual bool GetBtnWidth(int8_t *value);
+	virtual bool SetComboDownColor(int32_t value);
+	virtual bool GetComboDownColor(int32_t *value);
+	virtual bool SetBtnGutter(int8_t value);
+	virtual bool GetBtnGutter(int8_t *value);
 	virtual bool SetTextGutters(int8_t x, int8_t y);
 	virtual bool GetTextGutters(int8_t *x, int8_t *y);
 	virtual bool GetMinMaxInfo(int32_t *info);

@@ -108,7 +108,7 @@ public:
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool IsType(unsigned type);
+    virtual bool IsOccupantGroup(unsigned type);
 };
 class cSC4StringSpecificationOccupantFilter_005E9F20
 {
@@ -141,7 +141,7 @@ bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occ
     {
         for (unsigned i = 0, count = buildingTypes.size(); i < count; ++i)
         {
-            if (occupant->IsType(buildingTypes[i]))
+            if (occupant->IsOccupantGroup(buildingTypes[i]))
             {
                 buildingOk = true;
                 break;

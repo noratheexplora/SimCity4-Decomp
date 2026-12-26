@@ -91,12 +91,12 @@ class cISC4Lot_004D5E30 : public cIGZUnknown
 {
 public:
 	V8 V2 V1
-	virtual void GetBounds(cRZRect &bounds) = 0;   // +0x38
+	virtual void GetBoundingRect(cRZRect &bounds) = 0;   // +0x38
 	virtual void GetCenter(float *center) = 0;   // +0x3c
 	V16 V8 V4 V2
 	virtual uint32_t GetBuildingType(int which) = 0;   // +0xb8
 	V8 V4
-	virtual cISC4Lot_004D5E30 *GetParentLot() = 0;   // +0xec
+	virtual cISC4Lot_004D5E30 *GetTravelDesignate() = 0;   // +0xec
 };
 
 class cIOccupantNamed_004D5E30 : public cIGZUnknown
@@ -113,19 +113,26 @@ public:
 	virtual cISC4Lot_004D5E30 *GetOccupantLot(cISC4Occupant_004D5E30 *occupant) = 0;   // +0x38
 };
 
-class cISC4LotRecord_004D5E30
+class cISC4SeaportDeveloper_004D5E30
 {
 public:
 	V8 V4
-	virtual bool GetValues(cISC4Lot_004D5E30 *lot, uint32_t *first, uint32_t *second) = 0;   // +0x30
+	virtual bool vfn_0x30(cISC4Lot_004D5E30 *lot, uint32_t *first, uint32_t *second) = 0;   // +0x30
+};
+
+class cISC4AirportDeveloper_004D5E30
+{
+public:
+	V8 V4
+	virtual bool vfn_0x30(cISC4Lot_004D5E30 *lot, uint32_t *first, uint32_t *second) = 0;   // +0x30
 };
 
 class cISC4City_004D5E30
 {
 public:
 	V64 V8 V4
-	virtual cISC4LotRecord_004D5E30 *GetRecord130() = 0;   // +0x130
-	virtual cISC4LotRecord_004D5E30 *GetRecord134() = 0;   // +0x134
+	virtual cISC4SeaportDeveloper_004D5E30 *GetSeaportDeveloper() = 0;   // +0x130
+	virtual cISC4AirportDeveloper_004D5E30 *GetAirportDeveloper() = 0;   // +0x134
 	V16 V1
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
 };
@@ -141,7 +148,7 @@ class cISC4BuildingDevelopmentSimulator_004D5E30
 {
 public:
 	V16 V8 V4 V2
-	virtual int GetRating(uint32_t profile, int wealth) = 0;   // +0x78
+	virtual int GetDeveloperType(uint32_t profile, int wealth) = 0;   // +0x78
 	V8
 	virtual uint32_t *GetProfile(uint32_t buildingType) = 0;          // +0x9c
 };
@@ -150,14 +157,14 @@ class cISC4TrafficSimulator_004D5E30
 {
 public:
 	V32 V2 V1
-	virtual bool GetCellInfo(int cellX, int cellZ, cTrafficCellInfo_004D5E30 *info) = 0;   // +0x8c
+	virtual bool GetTransitSwitchQueryData(int cellX, int cellZ, cTrafficCellInfo_004D5E30 *info) = 0;   // +0x8c
 };
 
 class cISC4PowerSimulator_004D5E30
 {
 public:
 	V32 V8 V4 V1
-	virtual cSC4Ratio_004D5E30 GetPowerRatio(cISC4Occupant_004D5E30 *occupant) = 0;   // +0xb4
+	virtual cSC4Ratio_004D5E30 GetCurrentPlantEfficiencyPercent(cISC4Occupant_004D5E30 *occupant) = 0;   // +0xb4
 };
 
 class cISC4PlumbingSimulator_004D5E30
@@ -171,34 +178,34 @@ class cISC4PollutionSimulator_004D5E30
 {
 public:
 	V32 V16 V4 V2
-	virtual void GetFirst(cISC4Occupant_004D5E30 *occupant, cFloatValue_004D5E30 *value) = 0;    // +0xd8
-	virtual void GetSecond(cISC4Occupant_004D5E30 *occupant, cFloatValue_004D5E30 *value) = 0;   // +0xdc
+	virtual void GetRecyclingCenterMaxCapacity(cISC4Occupant_004D5E30 *occupant, cFloatValue_004D5E30 *value) = 0;    // +0xd8
+	virtual void GetRecyclingCenterCurrentCapacity(cISC4Occupant_004D5E30 *occupant, cFloatValue_004D5E30 *value) = 0;   // +0xdc
 };
 
 class cISC4PoliceSimulator_004D5E30
 {
 public:
 	V16 V8 V1
-	virtual cSC4Ratio_004D5E30 GetCoverage(cISC4Occupant_004D5E30 *occupant) = 0;   // +0x64
+	virtual cSC4Ratio_004D5E30 GetStationEfficiency(cISC4Occupant_004D5E30 *occupant) = 0;   // +0x64
 	V2
-	virtual uint32_t GetCases(cISC4Occupant_004D5E30 *occupant) = 0;       // +0x70
+	virtual uint32_t GetJailCapacity(cISC4Occupant_004D5E30 *occupant) = 0;       // +0x70
 	V4 V2 V1
-	virtual cSC4Ratio_004D5E30 GetRate() = 0;                              // +0x90
+	virtual cSC4Ratio_004D5E30 GetJailedPercentage() = 0;                              // +0x90
 };
 
 class cISC4FireProtectionSimulator_004D5E30
 {
 public:
 	V8 V2
-	virtual cSC4Ratio_004D5E30 GetCoverage(cISC4Occupant_004D5E30 *occupant) = 0;   // +0x28
+	virtual cSC4Ratio_004D5E30 GetStationEfficiency(cISC4Occupant_004D5E30 *occupant) = 0;   // +0x28
 };
 
 class cISC4ResidentialSimulator_004D5E30
 {
 public:
 	V16 V8 V2
-	virtual bool GetInfo68(cISC4Occupant_004D5E30 *occupant, cSC4ResidentialInfo_004D5E30 *info) = 0;   // +0x68
-	virtual bool GetInfo6C(cISC4Occupant_004D5E30 *occupant, cSC4ResidentialInfo_004D5E30 *info) = 0;   // +0x6c
+	virtual bool GetSchoolQueryData(cISC4Occupant_004D5E30 *occupant, cSC4ResidentialInfo_004D5E30 *info) = 0;   // +0x68
+	virtual bool GetHospitalQueryData(cISC4Occupant_004D5E30 *occupant, cSC4ResidentialInfo_004D5E30 *info) = 0;   // +0x6c
 };
 
 extern cISC4LotManager_004D5E30 *DAT_00b43d08_004D5E30;
@@ -263,7 +270,7 @@ class cIGZWin : public cIGZUnknown
 {
 public:
 	V64 V2 V1
-	virtual void Refresh();                        // +0x118
+	virtual void HideWindow();                        // +0x118
 };
 class cQueryTip   // TODO(layout): slot names
 {
@@ -274,29 +281,29 @@ public:
 	V8 V1
 	virtual void SetMeter(cISC4Buffer *image, int segments, float fill);   // +0x38
 };
-struct cPlopRingEffect { void Finish(); };         // 0x7D20E0
+struct cISC4CoverageHelper { void Finish(); };         // 0x7D20E0
 class cISC4View3DWin   // TODO(layout): slot names
 {
 public:
 	V32 V8
-	virtual void ShowToolTip(uint32_t id, int flags, cRZString *title, cRZString *text, int parameter);   // +0xa0
-	virtual void HideToolTip(uint32_t id);         // +0xa4
+	virtual void SetCursorText(uint32_t id, int flags, cRZString *title, cRZString *text, int parameter);   // +0xa0
+	virtual void ClearCursorText(uint32_t id);         // +0xa4
 	V4 V2 V1
-	virtual cPlopRingEffect *GetPlopRingEffect();   // +0xc4
+	virtual cISC4CoverageHelper *GetCoverageHelper();   // +0xc4
 };
 bool nsGZWinUtils_GetButtonToggleState(cIGZWin *window, uint32_t buttonId);   // 0x9AFEBC
 class cSC4PathView { public: void ClearPaths(); };   // 0x7DDC30
-class cIGZSystemClock
+class cIGZDate
 {
 public:
 	V16 V8 V2
-	virtual uint32_t GetTickCount();               // +0x68
+	virtual uint32_t DayNumber();               // +0x68
 };
-class cISC4App
+class cISC4Simulator
 {
 public:
 	V4 V2 V1
-	virtual cIGZSystemClock *GetClock();           // +0x1c
+	virtual cIGZDate *GetSimDate();           // +0x1c
 };
 class cIGZMessageServer
 {
@@ -304,14 +311,14 @@ public:
 	V32
 	virtual void Remove(uint32_t type, void *target, void *source);   // +0x80, TODO(layout): name
 };
-class cIGZMouse
+class cIGZWinMgr
 {
 public:
 	V32 V1
-	virtual void GetCursorPosition(int &x, int &y);   // +0x84
+	virtual void GetCursorScreenPosition(int &x, int &y);   // +0x84
 };
-cIGZMouse *GetMouse();                             // 0x913C46
-extern cISC4App *gApp;                             // 0xB43D5C
+cIGZWinMgr *RZGetWinMgr();                             // 0x913C46
+extern cISC4Simulator *gSimulator;                             // 0xB43D5C
 extern cIGZMessageServer *gServer;                 // 0xB2184C
 extern void *gTarget;                              // 0xB21848
 extern void *gFirstSource;                         // 0xB21840
@@ -426,7 +433,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					if (lot)
 					{
 						uint32_t *profile = developer->GetProfile(lot->GetBuildingType(0));
-						switch (developer->GetRating(*profile, GetBuildingWealth_004D5E30(lot)))
+						switch (developer->GetDeveloperType(*profile, GetBuildingWealth_004D5E30(lot)))
 						{
 						case 0x1010: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0xca95f27e, true)); break;
 						case 0x1020: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0x6a95f2b0, true)); break;
@@ -441,7 +448,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					if (lot)
 					{
 						uint32_t *profile = developer->GetProfile(lot->GetBuildingType(0));
-						switch (developer->GetRating(*profile, GetBuildingWealth_004D5E30(lot)))
+						switch (developer->GetDeveloperType(*profile, GetBuildingWealth_004D5E30(lot)))
 						{
 						case 0x3110: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0x8a95f2bf, true)); break;
 						case 0x3120: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0xaa95f2dc, true)); break;
@@ -458,7 +465,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					if (lot)
 					{
 						uint32_t *profile = developer->GetProfile(lot->GetBuildingType(0));
-						switch (developer->GetRating(*profile, GetBuildingWealth_004D5E30(lot)))
+						switch (developer->GetDeveloperType(*profile, GetBuildingWealth_004D5E30(lot)))
 						{
 						case 0x4100: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0x4a95f2eb, true)); break;
 						case 0x4300: text.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0x6a95f313, true)); break;
@@ -475,7 +482,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 						if (lot)
 						{
 							uint32_t first, second;
-							if (DAT_00b43cec_004D5E30->GetRecord134()->GetValues(lot, &first, &second))
+							if (DAT_00b43cec_004D5E30->GetAirportDeveloper()->vfn_0x30(lot, &first, &second))
 								meterValue = Fraction_004D5E30(first, second);
 						}
 					}
@@ -485,7 +492,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 						if (lot)
 						{
 							uint32_t first, second;
-							if (DAT_00b43cec_004D5E30->GetRecord130()->GetValues(lot, &first, &second))
+							if (DAT_00b43cec_004D5E30->GetSeaportDeveloper()->vfn_0x30(lot, &first, &second))
 								meterValue = Fraction_004D5E30(first, second);
 						}
 					}
@@ -497,7 +504,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 						int cellX, cellZ;
 						DAT_00b43cec_004D5E30->PositionToCell(position[0], position[2], &cellX, &cellZ);
 						meterValue = 0.0f;
-						if (DAT_00b43da8_004D5E30->GetCellInfo(cellX, cellZ, &info) && info.trips != 0)
+						if (DAT_00b43da8_004D5E30->GetTransitSwitchQueryData(cellX, cellZ, &info) && info.trips != 0)
 						{
 							if (info.capacity == 0 || (meterValue = (float)info.trips / (float)info.capacity) > 1.0f)
 								meterValue = 1.0f;
@@ -526,7 +533,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					icon = 0x1441620a;
 					if (HasWord_004D5E30(words, count, 0x1400))
 					{
-						meterValue = DAT_00b43da0_004D5E30->GetPowerRatio(hoveredOccupant).value;
+						meterValue = DAT_00b43da0_004D5E30->GetCurrentPlantEfficiencyPercent(hoveredOccupant).value;
 						meter = 0x14416218;
 					}
 					else if (HasWord_004D5E30(words, count, 0x1401))
@@ -545,8 +552,8 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 						cFloatValue_004D5E30 first, second;
 						first.value = 0.0f;
 						second.value = 0.0f;
-						DAT_00b43d9c_004D5E30->GetFirst(hoveredOccupant, &first);
-						DAT_00b43d9c_004D5E30->GetSecond(hoveredOccupant, &second);
+						DAT_00b43d9c_004D5E30->GetRecyclingCenterMaxCapacity(hoveredOccupant, &first);
+						DAT_00b43d9c_004D5E30->GetRecyclingCenterCurrentCapacity(hoveredOccupant, &second);
 						meterValue = 0.0f;
 						if (second > DAT_00b21854_004D5E30)
 						{
@@ -560,8 +567,8 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					title.Assign(name);
 					icon = 0x14416207;
 					meter = 0x14416212;
-					float rate = DAT_00b43d98_004D5E30->GetRate().value;
-					uint32_t cases = DAT_00b43d98_004D5E30->GetCases(hoveredOccupant);
+					float rate = DAT_00b43d98_004D5E30->GetJailedPercentage().value;
+					uint32_t cases = DAT_00b43d98_004D5E30->GetJailCapacity(hoveredOccupant);
 					meterValue = Fraction_004D5E30((uint32_t)((float)cases * rate), cases);
 				}
 				else if (HasWord_004D5E30(words, count, 0x1500))
@@ -569,14 +576,14 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					title.Assign(name);
 					icon = 0x14416207;
 					meter = 0x14416212;
-					meterValue = DAT_00b43d98_004D5E30->GetCoverage(hoveredOccupant).value;
+					meterValue = DAT_00b43d98_004D5E30->GetStationEfficiency(hoveredOccupant).value;
 				}
 				else if (HasWord_004D5E30(words, count, 0x1502))
 				{
 					title.Assign(name);
 					icon = 0x14416203;
 					meter = 0x14416211;
-					meterValue = DAT_00b43d78_004D5E30->GetCoverage(hoveredOccupant).value;
+					meterValue = DAT_00b43d78_004D5E30->GetStationEfficiency(hoveredOccupant).value;
 				}
 				else if (HasWord_004D5E30(words, count, 0x1503) || HasWord_004D5E30(words, count, 0x1504))
 				{
@@ -584,7 +591,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					meter = 0x14416210;
 					icon = 0x14416201;
 					cSC4ResidentialInfo_004D5E30 info;
-					if (DAT_00b43da4_004D5E30->GetInfo68(hoveredOccupant, &info))
+					if (DAT_00b43da4_004D5E30->GetSchoolQueryData(hoveredOccupant, &info))
 						meterValue = info.meterValue;
 				}
 				else if (HasWord_004D5E30(words, count, 0x1505) || HasWord_004D5E30(words, count, 0x1506))
@@ -593,7 +600,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					icon = 0x14416201;
 					meter = 0x14416210;
 					cSC4ResidentialInfo_004D5E30 info;
-					if (DAT_00b43da4_004D5E30->GetInfo68(hoveredOccupant, &info))
+					if (DAT_00b43da4_004D5E30->GetSchoolQueryData(hoveredOccupant, &info))
 						meterValue = info.meterValue;
 				}
 				else if (HasWord_004D5E30(words, count, 0x1507))
@@ -602,7 +609,7 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTipInfo(cRZString &t
 					icon = 0x14416201;
 					meter = 0x14416216;
 					cSC4ResidentialInfo_004D5E30 info;
-					if (DAT_00b43da4_004D5E30->GetInfo6C(hoveredOccupant, &info))
+					if (DAT_00b43da4_004D5E30->GetHospitalQueryData(hoveredOccupant, &info))
 						meterValue = info.meterValue;
 				}
 				else if (HasWord_004D5E30(words, count, 0x150a))
@@ -649,11 +656,11 @@ void cSC4ViewInputControlQuery_004D5E30::GetBuildingOccupantTrafficInfo(cRZStrin
 		return;
 	uint32_t count = variant->GetCount();
 	const uint32_t *groups = variant->RefUint32();
-	if (lot->GetParentLot())
-		lot = lot->GetParentLot();
+	if (lot->GetTravelDesignate())
+		lot = lot->GetTravelDesignate();
 	cRZRect area;
 	tipKind = 1;
-	lot->GetBounds(area);
+	lot->GetBoundingRect(area);
 	if (HasWord_004D5E30(groups, count, 0x1000))
 	{
 		title.Assign(cSC4LocaleString_004D5E30(0xea5524eb, 0x0baab7ff, true));
@@ -747,7 +754,7 @@ bool cSC4ViewInputControlQuery_004D5E30::DoMessage(cIGZMessage2 *message)
 		active = false;
 		break;
 	case 0x0a456d96:
-		view->GetPlopRingEffect()->Finish();
+		view->GetCoverageHelper()->Finish();
 		break;
 	case 0x0a456d95:
 		if (active)
@@ -825,19 +832,19 @@ bool cSC4ViewInputControlQuery_004D5E30::DoMessage(cIGZMessage2 *message)
 				else
 					tip->SetMeter(0, 0, 0.0f);
 				SetTipText(title, text);
-				view->HideToolTip(0x2a456cb1);
+				view->ClearCursorText(0x2a456cb1);
 			}
 			else
 			{
 				if (tip)
-					tip->GetWindow()->Refresh();
+					tip->GetWindow()->HideWindow();
 				if (view)
-					view->ShowToolTip(0x2a456cb1, 0, &title, &text, 0);
+					view->SetCursorText(0x2a456cb1, 0, &title, &text, 0);
 			}
 		}
 		break;
 	case 0x66956814:
-		if (gApp->GetClock()->GetTickCount() % 10 == 0 && gServer && gTarget)
+		if (gSimulator->GetSimDate()->DayNumber() % 10 == 0 && gServer && gTarget)
 		{
 			if (gFirstSource)
 				gServer->Remove(0x22ba0121, gTarget, gFirstSource);
@@ -848,7 +855,7 @@ bool cSC4ViewInputControlQuery_004D5E30::DoMessage(cIGZMessage2 *message)
 	case 0xa6b79602:
 	{
 		int cursorX, cursorY;
-		GetMouse()->GetCursorPosition(cursorX, cursorY);
+		RZGetWinMgr()->GetCursorScreenPosition(cursorX, cursorY);
 		OnMouseMove(cursorX, cursorY, 0);
 		break;
 	}

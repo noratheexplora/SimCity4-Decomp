@@ -5,7 +5,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void Update(bool flag);   // +0x2c
+	virtual void LoadModels(bool flag);   // +0x2c
 
 	void ForceMood(int mood);
 
@@ -42,7 +42,7 @@ void cSC4AdvisorUIImageWinProc::ForceMood(int mood)
 	{
 		moodRow = row;
 		frame = 0;
-		Update(flag_0x0d);
+		LoadModels(flag_0x0d);
 	}
 }
 #pragma code_seg()

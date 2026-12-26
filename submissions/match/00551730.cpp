@@ -24,7 +24,7 @@ struct Auto {
   char pad[0x228];
   Clk clk;
 };
-struct Grid { V64 V16 V4 V4 V4 V1 virtual int Width(); virtual int Height(); };
+struct cISC4City { V64 V16 V4 V4 V4 V1 virtual int CellCountX(); virtual int CellCountZ(); };
 struct Path {
   V1 V1 virtual void Release();
   V1 V1 virtual void Add(int);
@@ -40,7 +40,7 @@ struct Path {
   virtual int Find();
 };
 struct PathSys { V4 V1 V1 virtual void Get(Path**); };
-extern Grid* DAT_00b43cec;
+extern cISC4City* DAT_00b43cec;
 extern float DAT_00b2293c;
 __forceinline int CellOf(float v) {
   float x = v * 0.0625f;
@@ -71,14 +71,14 @@ Auto* Mgr::FUN_00551730(Auto* a, Ident* from, Ident* to, uint flag, uchar minT)
     if (!a) return 0;
     if (!ToRect(from, &r1)) {
         a->GetPos(&pos);
-        Grid* g = DAT_00b43cec;
+        cISC4City* g = DAT_00b43cec;
         if (!g) return 0;
         int cx = CellOf(pos.x);
         r1.x2 = cx; r1.x1 = cx;
         int cz = CellOf(pos.z);
         r1.z2 = cz; r1.z1 = cz;
-        if (cx < 0 || r1.x2 >= g->Width()) return 0;
-        if (r1.z1 < 0 || r1.z2 >= g->Height()) return 0;
+        if (cx < 0 || r1.x2 >= g->CellCountX()) return 0;
+        if (r1.z1 < 0 || r1.z2 >= g->CellCountZ()) return 0;
     }
     Rect r2;
     if (!ToRect(to, &r2)) return 0;

@@ -384,11 +384,11 @@ struct sAdviceEntry
 	int32_t f4, f8, fc;
 };
 
-class cDateService : public cIGZUnknown
+class cISC4Simulator : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual class cICalendar *GetCalendar() = 0;         // +0x1C
+	virtual class cICalendar *GetSimDate() = 0;         // +0x1C
 };
 class cICalendar : public cIGZUnknown
 {
@@ -401,7 +401,7 @@ public:
 	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
 	virtual int32_t GetDay() = 0;                   // +0x68
 };
-extern cDateService *gDateService;   // 0x00B43D5C
+extern cISC4Simulator *gSimulator;   // 0x00B43D5C
 class cISC4AdviceSubjectX;
 class cAdvSysI : public cIGZUnknown
 {
@@ -548,22 +548,13 @@ public:
 	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0;
 	virtual float *GetFundingPercentage() = 0;          // +0x28
 };
-class cSvcB43D68 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
-	virtual bool M14(void *x) = 0;   // +0x38
-};
-extern cSvcB43D68 *gSvcB43D68;   // 0x00B43D68
-class cISC4CivicSimI : public cIGZUnknown
+class cISC4CivicBuildingSimulator : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual const unsigned char *GetStatus(int guid) = 0;   // +0x18
+	virtual const unsigned char *GetConditionalBuildingStatus(int guid) = 0;   // +0x18
 };
-extern cISC4CivicSimI *gCivicSim;       // 0x00B43DB4
+extern cISC4CivicBuildingSimulator *gCivicBuildingSimulator;       // 0x00B43DB4
 // property-holder bool getter (0x005FD390)
 bool __cdecl GetPropBool(void *holder, uint32_t id, bool *out);
 // reference-counted pointer whose AsPPVoid is the shared out-of-line function at 0x004F20A0
@@ -588,7 +579,7 @@ public:
 	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
 	virtual uint32_t GetFlagsX() = 0;    // +0x38
 };
-class cISC4BudgetSimS : public cIGZUnknown
+class cISC4BudgetSimulator : public cIGZUnknown
 {
 public:
 	virtual void B03() = 0;
@@ -635,8 +626,8 @@ public:
 	virtual void B44() = 0;
 	virtual int64_t GetTotalMonthlyBondPayments() = 0;       // +0xB4
 };
-extern cISC4BudgetSimS *gBudgetSim;   // 0x00B43D64
-class cSvcB43D8C : public cIGZUnknown
+extern cISC4BudgetSimulator *gBudgetSim;   // 0x00B43D64
+class cISC4NeighborsSimulator : public cIGZUnknown
 {
 public:
 	virtual void N03() = 0;
@@ -668,10 +659,10 @@ public:
 	virtual void N29() = 0;
 	virtual void N30() = 0;
 	virtual void N31() = 0;
-	virtual int64_t GetNDIncome() = 0;    // +0x80
-	virtual int64_t GetNDExpense() = 0;   // +0x84
+	virtual int64_t GetTotalMonthlyNeighborDealIncome() = 0;    // +0x80
+	virtual int64_t GetTotalMonthlyNeighborDealExpense() = 0;   // +0x84
 };
-extern cSvcB43D8C *gSvcB43D8C;   // 0x00B43D8C
+extern cISC4NeighborsSimulator *gSvcB43D8C;   // 0x00B43D8C
 
 // raw red-black tree node/header (STLport _Rb_tree layout), for iteration the original inlined
 struct sRbNode
@@ -810,7 +801,7 @@ public:
 	virtual void R11() = 0;
 	virtual cSimSubB *M12(void *out) = 0;   // +0x30
 };
-class cSimMgrS : public cIGZUnknown
+class cISC4City : public cIGZUnknown
 {
 public:
 	virtual void P03() = 0;
@@ -883,7 +874,7 @@ public:
 	virtual void P70() = 0;
 	virtual cSimSubA *P71() = 0;   // +0x11C
 };
-extern cSimMgrS *gSimMgrS;   // 0x00B43CEC
+extern cISC4City *gCity;   // 0x00B43CEC
 
 class cSC4AdvisorCityPlanning : public cSC4AdvisorBase
 {
@@ -927,7 +918,7 @@ public:
 	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
-	virtual bool GetBuildingKey(uint32_t buildingType, cGZPersistResourceKey &key) = 0;   // +0x38
+	virtual bool GetBuildingKeyFromType(uint32_t buildingType, cGZPersistResourceKey &key) = 0;   // +0x38
 };
 extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator;   // 0x00B43D68
 
@@ -975,7 +966,7 @@ bool cSC4AdvisorCityPlanning::DoMessage(cIGZMessage2 *message2)
 					if (occupant->QueryInterface(0x87DDA3A9, building.AsPPVoid()))
 					{
 						cISC4BuildingDevelopmentSimulator *simulator = gBuildingDevelopmentSimulator;
-						if (simulator && simulator->GetBuildingKey(building->GetBuildingType(), key))
+						if (simulator && simulator->GetBuildingKeyFromType(building->GetBuildingType(), key))
 						{
 							std::map<int32_t, int32_t>::iterator it = mD0.find(key.instance);
 							if (type == (int32_t)0x99EF1143)

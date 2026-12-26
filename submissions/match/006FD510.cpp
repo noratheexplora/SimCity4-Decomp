@@ -56,7 +56,7 @@ public:
 	virtual void vfn_0x20();	virtual void vfn_0x24();	virtual void vfn_0x28();	virtual void vfn_0x2c();
 	virtual void vfn_0x30();	virtual void vfn_0x34();	virtual void vfn_0x38();	virtual void vfn_0x3c();
 	virtual void vfn_0x40();	virtual void vfn_0x44();	virtual void vfn_0x48();	virtual void vfn_0x4c();
-	virtual void GetRatings(cISC4Occupant *occupant, float *percentage, RatingInfo *info, bool isSchool);   // +0x50
+	virtual void GetOccupantFundingPercentages(cISC4Occupant *occupant, float *percentage, RatingInfo *info, bool isSchool);   // +0x50
 	void EstimateCurrentOccupantCapacity(cISC4Occupant *occupant, unsigned long &capacity, unsigned long &units);
 	bool IsBuildingOnStrike(cISC4Occupant *occupant);
 	// codegen-only: noinline copy of 0x6F8710 (body of the integrated SUB12131230_006F8710_MU.cpp, not byte-verified here), visible so cl knows
@@ -67,7 +67,7 @@ public:
 		*other = gDefaultCapacityScale;
 		float percentage = 0.0f;
 		RatingInfo info;
-		GetRatings(occupant, &percentage, &info, isSchool);
+		GetOccupantFundingPercentages(occupant, &percentage, &info, isSchool);
 		if (isSchool)
 		{
 			if (!civicBuildings->GetStationInfo(occupant->AsPropertyHolder(), 0xea5654b6, &info.station))

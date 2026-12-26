@@ -124,13 +124,13 @@ public:
 	void AddModel(cIGZUnknown *model, const cSC4WorldPoint &offset, uint8_t rotationAndFlip);   // 0x0061D120
 	void SetSecondaryModel(uint32_t modelID, float angle, cS3DVector3 offset);   // 0x0061D340
 };
-class cISC4LotManager                                            // class name from its use, not known
+class cPreBuiltModelSink                                         // neutral name, the class is not known
 {
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
 	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c)
 	SLOT(0x40) SLOT(0x44) SLOT(0x48) SLOT(0x4c)
-	virtual bool InsertOccupant(cISC4Occupant *occupant, uint32_t flags);   // +0x50
+	virtual bool vfn_0x50(cISC4Occupant *occupant, uint32_t flags);   // +0x50
 };
 struct cNetworkToolConfig { char pad_0x00[0xc]; uint32_t resourceGroup; };   // +0x0c
 
@@ -149,7 +149,7 @@ public:
 	SLOT(0x100) SLOT(0x104) SLOT(0x108) SLOT(0x10c) SLOT(0x110) SLOT(0x114) SLOT(0x118) SLOT(0x11c)
 	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants);   // +0x120
 	SLOT(0x124) SLOT(0x128) SLOT(0x12c) SLOT(0x130) SLOT(0x134) SLOT(0x138) SLOT(0x13c)
-	virtual void SetConnectionEdges(cISC4NetworkOccupant *occupant, cSC4TileEdges *edges);   // +0x140
+	virtual void SetQuadTrianglesToDraw(cISC4NetworkOccupant *occupant, cSC4TileEdges *edges);   // +0x140
 
 	int *GetSupportStructures(uint32_t pieceID);                 // 0x00625860
 	uint32_t GetSupportHeight(cSC4NetworkCellInfo &cell);        // 0x00623BB0
@@ -183,7 +183,7 @@ public:
 	}
 
 	char pad_0x04[0x48 - 4];
-	cISC4LotManager *lotManager;                                 // +0x48
+	cPreBuiltModelSink *modelSink;                                 // +0x48
 	char pad_0x4c[0xfc - 0x4c];
 	uint32_t supportVariation;                                   // +0xfc
 	char pad_0x100[0x208 - 0x100];
@@ -490,11 +490,11 @@ void cSC4NetworkTool::InsertNetworkOccupant(cSC4NetworkCellInfo &cell, const tSo
 		}
 	}
 	if (!hasModel)
-		SetConnectionEdges(occupant, &cell.networkEdges[networkType]);
+		SetQuadTrianglesToDraw(occupant, &cell.networkEdges[networkType]);
 	occupant->ClearNetworkFlag(0x400000);
 	ClearNetworkOccupantsFromCell(cell.x, cell.z, clearableNetworks);
-	if (lotManager)
-		cell.field_0x54 = lotManager->InsertOccupant(occupant->AsOccupant(), insertFlags);
+	if (modelSink)
+		cell.field_0x54 = modelSink->vfn_0x50(occupant->AsOccupant(), insertFlags);
 	if (occupant->GetNetworkFlag() & 0x10000000)
 		occupant->ClearNetworkFlag(0x4000);
 	else

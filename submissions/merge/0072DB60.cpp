@@ -122,7 +122,7 @@ class cISC4ZoneManager
 {
 public:
 	SLOTS4(slot0) SLOTS4(slot1) SLOTS4(slot2) virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual uint32_t GetZoneColor(int32_t zoneType);   // +0x3C
+	virtual uint32_t GetZoneDragColor(int32_t zoneType);   // +0x3C
 };
 class cISC4CellOverlay
 {
@@ -206,7 +206,7 @@ void cSC4ZoneDeveloper::HighlightParcels(const cSC4CellRegion &region)
 	cGZPersistResourceKey texture;
 	texture.type = 0x7AB50E44;
 	texture.group = 0x0986135E;
-	uint32_t color = mZoneManager->GetZoneColor(mZoneType);
+	uint32_t color = mZoneManager->GetZoneDragColor(mZoneType);
 	bool showBorders = true;
 	if (mZoneType >= 7 && mZoneType <= 9)
 		showBorders = false;

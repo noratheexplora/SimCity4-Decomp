@@ -126,7 +126,7 @@ public:
 	virtual void vfn_0xac();
 	virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
-	virtual void MeasureText(const char* text, uint32_t length, cRZRect& bounds, int wrap, int align);   // 0xb8
+	virtual void CalculateTextArea(const char* text, uint32_t length, cRZRect& bounds, int wrap, int align);   // 0xb8
 };
 class cIGZFontSystem
 {
@@ -196,7 +196,7 @@ public:
 	virtual void vfn_0x34();
 	virtual void ChildAdd(cIGZWin* child);   // 0x38
 	virtual void vfn_0x3c();
-	virtual void ChildRemove(cIGZWin* child);   // 0x40
+	virtual void ChildDelete(cIGZWin* child);   // 0x40
 	virtual void vfn_0x44();
 	virtual void vfn_0x48();
 	virtual void vfn_0x4c();
@@ -215,7 +215,7 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual bool GetChildAs(uint32_t id, uint32_t iid, void** ppv);   // 0x90
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
@@ -272,7 +272,7 @@ public:
 	virtual void vfn_0x164();
 	virtual void vfn_0x168();
 	virtual void vfn_0x16c();
-	virtual void InvalidateSelf();   // 0x170
+	virtual void InvalidateSelfAndParents();   // 0x170
 };
 class cIGZWinBtn
 {
@@ -282,14 +282,14 @@ public:
 	virtual uint32_t Release();   // 0x08
 	virtual cIGZWin* AsIGZWin();   // 0x0c
 	virtual void vfn_0x10();
-	virtual void SetCheck(int state, bool checked);   // 0x14
+	virtual void SetBtnFlag(int state, bool checked);   // 0x14
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
-	virtual void SetImage(int state, cIGZImage* image, int flags);   // 0x30
+	virtual void SetStyle(int state, cIGZImage* image, int flags);   // 0x30
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c();
@@ -322,7 +322,7 @@ public:
 	virtual void vfn_0xa8();
 	virtual void vfn_0xac();
 	virtual void vfn_0xb0();
-	virtual void SetProperty(int index, uint32_t value);   // 0xb4
+	virtual void SetSoundID(int index, uint32_t value);   // 0xb4
 };
 class cGZWinBtn : public cIGZWinBtn
 {
@@ -728,7 +728,7 @@ void cSC4GraphsViewWinProc::ShowGraph(uint32_t graphID)
 	if (!mpWindow)
 		return;
 	if (mpGraph)
-		mpWindow->ChildRemove(mpGraph);
+		mpWindow->ChildDelete(mpGraph);
 	mpGraph = 0;
 
 	cGZPersistResourceKey key(0x6534284a, 0xca4ad545, graphID);
@@ -745,7 +745,7 @@ void cSC4GraphsViewWinProc::ShowGraph(uint32_t graphID)
 		{
 			mSeries.clear();
 			if (mpGraph)
-				mpWindow->ChildRemove(mpGraph);
+				mpWindow->ChildDelete(mpGraph);
 			mpGraph = 0;
 		}
 		mGraphType = graphType;
@@ -766,14 +766,14 @@ void cSC4GraphsViewWinProc::ShowGraph(uint32_t graphID)
 
 		for (int i = 0; i < 3; i++)
 		{
-			cIGZWin* button = mpWindow->GetChildWindowFromID(gGraphButtonIDs[i]);
+			cIGZWin* button = mpWindow->GetChildWindowFromIDRecursive(gGraphButtonIDs[i]);
 			if (button)
 			{
 				if (mGraphType == 1)
 					button->ShowWindow();
 				else
 					button->HideWindow();
-				button->InvalidateSelf();
+				button->InvalidateSelfAndParents();
 			}
 		}
 
@@ -879,9 +879,9 @@ void cSC4GraphsViewWinProc::ShowGraph(uint32_t graphID)
 						button->AsIGZWin()->SetArea(area.Width() - 108, y, area.Width() - 92, y + 16);
 						button->AsIGZWin()->SetID(0x4000000 + i);
 						button->AsIGZWin()->SetNotificationTarget(mpNotificationTarget);
-						button->SetCheck(1, series.visible);
-						button->SetProperty(0, 0x4a5c31d7);
-						button->SetImage(4, image.image, 0);
+						button->SetBtnFlag(1, series.visible);
+						button->SetSoundID(0, 0x4a5c31d7);
+						button->SetStyle(4, image.image, 0);
 						mpGraph->ChildAdd(button->AsIGZWin());
 						x = area.Width() - 90;
 					}
@@ -901,7 +901,7 @@ void cSC4GraphsViewWinProc::ShowGraph(uint32_t graphID)
 					text->area.right = area.Width() - 4;
 					text->area.top = y;
 					text->area.bottom = y + 10;
-					legendFont->MeasureText(text->text.ToChar(), text->text.size(), text->area, 1, 1);
+					legendFont->CalculateTextArea(text->text.ToChar(), text->text.size(), text->area, 1, 1);
 					text->field_0x2c = 0;
 					text->field_0x30 = false;
 					text->field_0x38 = false;

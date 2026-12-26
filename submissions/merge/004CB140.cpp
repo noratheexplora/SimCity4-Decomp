@@ -56,21 +56,21 @@ public:
 };
 class cISC4Neighbor;
 class cISC4RegionalCity;
-class cSC4NeighborSystem
+class cISC4NeighborsSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual int HasConnection(int city, int x, int z);          // +0x2c
-	virtual int GetConnection(int x, int z);                    // +0x30
+	virtual int FindConnection(int city, int x, int z);          // +0x2c
+	virtual int FindCityOnOtherSideOfConnection(int x, int z);                    // +0x30
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70();
 	virtual void GetDeals(unsigned int type, int connection, DealList *deals);   // +0x74
 };
-extern cSC4NeighborSystem *DAT_00b43d8c;
+extern cISC4NeighborsSimulator *DAT_00b43d8c;
 class cIGZWinText
 {
 public:
@@ -90,7 +90,7 @@ public:
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual bool GetChildAs(unsigned int id, unsigned int iid, cIGZWinText **child);   // +0x94
+	virtual bool GetChildAsRecursive(unsigned int id, unsigned int iid, cIGZWinText **child);   // +0x94
 };
 bool FUN_006ce7a0(int x, int z, void *direction);
 int FUN_004c40b0(int city);
@@ -121,7 +121,7 @@ inline bool SetControlText(cIGZWin *window, unsigned int id, const cRZString &te
 {
 	bool result = false;
 	cIGZWinText *control;
-	if (window && window->GetChildAs(id, 0x212cdc1f, &control))
+	if (window && window->GetChildAsRecursive(id, 0x212cdc1f, &control))
 	{
 		control->SetCaption(text);
 		control->Release();
@@ -134,10 +134,10 @@ bool FUN_004cb140(cIGZWin *window, unsigned int id, bool update, int x, int z, i
 {
 	if (update)
 	{
-		cSC4NeighborSystem *neighborSystem = DAT_00b43d8c;
-		if (FUN_006ce7a0(x, z, 0) && neighborSystem->HasConnection(city, x, z))
+		cISC4NeighborsSimulator *neighborSystem = DAT_00b43d8c;
+		if (FUN_006ce7a0(x, z, 0) && neighborSystem->FindConnection(city, x, z))
 		{
-			int connection = neighborSystem->GetConnection(x, z);
+			int connection = neighborSystem->FindCityOnOtherSideOfConnection(x, z);
 			if (connection)
 			{
 				neighborSystem = DAT_00b43d8c;

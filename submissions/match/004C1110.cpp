@@ -131,7 +131,7 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual int64_t GetCost(const tCellRect &cells);   // +0x80
 };
-class cISC4Simulators68
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -156,7 +156,7 @@ public:
 	virtual void vfn_0x50();
 	virtual int CanPlaceLot(tCellRect cells, int orientation, cISC4LotConfiguration *configuration);   // +0x54
 };
-extern cISC4Simulators68 *gpSimulators68;   // 0x00B43D68
+extern cISC4BuildingDevelopmentSimulator *gpBuildingDevelopmentSimulator;   // 0x00B43D68
 extern cISC4LotManager *gpLotManager;       // 0x00B43D08
 
 // member names and offsets as in PlaceLot (0x004C1740)
@@ -207,7 +207,7 @@ bool cSC4ViewInputControlPlaceLot::CanPlaceLot(const cS3DVector3 &position, int 
 		}
 		if (covered && !mHoverCells.Contains(cellX, cellZ))
 		{
-			cISC4Simulators68 *simulators = gpSimulators68;
+			cISC4BuildingDevelopmentSimulator *simulators = gpBuildingDevelopmentSimulator;
 			cost = mLotCost != 0 ? simulators->GetCostSimulator()->GetCost(cells) + mLotCost : 0;
 			cISC4LotManager *lotManager = gpLotManager;
 			reason = lotManager->CanPlaceLot(cells, orientation, configuration);

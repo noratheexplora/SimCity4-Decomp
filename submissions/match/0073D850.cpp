@@ -12,25 +12,25 @@ class cSTETerrain
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int VerticesX();                         // +0x1C
-	virtual int VerticesZ();                         // +0x20
-	virtual int GetVertexIndex(int x, int z);        // +0x24
+	virtual int CellCountX();                         // +0x1C
+	virtual int CellCountZ();                         // +0x20
+	virtual int GetVertIndex(int x, int z);        // +0x24
 	char pad_0x04[0x24];
 	unsigned width, height;                          // +0x28
 	char pad_0x30[8];
 	unsigned verticesX;                              // +0x38
 };
-class cEdgeConnectionManager                         // 0xB43D8C, names are guesses from use
+class cISC4NeighborsSimulator                         // 0xB43D8C, names are guesses from use
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual bool AddConnection(int network, int x, int z, int);     // +0x18
-	virtual bool RemoveConnection(int network, int x, int z);       // +0x1C
+	virtual bool CreateConnection(int network, int x, int z, int);     // +0x18
+	virtual bool DeleteConnection(int network, int x, int z);       // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual bool HasConnection(int network, int x, int z);          // +0x28
 };
-extern cEdgeConnectionManager *gEdgeConnectionManager;              // 0xB43D8C
+extern cISC4NeighborsSimulator *gNeighborsSimulator;              // 0xB43D8C
 class cSTESurfaceWater
 {
 public:
@@ -49,13 +49,13 @@ public:
 #pragma code_seg(".text$0073D850")
 void cSTESurfaceWater::UpdateEdgeConnections()
 {
-	cEdgeConnectionManager *connections = gEdgeConnectionManager;
+	cISC4NeighborsSimulator *connections = gNeighborsSimulator;
 	int startX[4];
-	startX[1] = terrain->VerticesX() - 1;
+	startX[1] = terrain->CellCountX() - 1;
 	startX[0] = 0;
 	startX[2] = 0;
 	startX[3] = 0;
-	int startZ[4] = { 0, 0, terrain->VerticesZ() - 1, 0 };
+	int startZ[4] = { 0, 0, terrain->CellCountZ() - 1, 0 };
 	int stepX[4] = { 1, 0, 1, 0 };
 	int stepZ[4] = { 0, 1, 0, 1 };
 	int outsideX[4] = { 0, 1, 0, -1 };
@@ -68,7 +68,7 @@ void cSTESurfaceWater::UpdateEdgeConnections()
 		int runEnd = 0;
 		int runStart = 0;
 		int deepestStep = 0;
-		const cWaterVertex *vertex = &vertices[terrain->GetVertexIndex(x, z)];
+		const cWaterVertex *vertex = &vertices[terrain->GetVertIndex(x, z)];
 		bool current = IsOpenWater(*vertex);
 		bool previous = current;
 		bool connected = false;
@@ -76,7 +76,7 @@ void cSTESurfaceWater::UpdateEdgeConnections()
 		{
 			x += stepX[edge];
 			z += stepZ[edge];
-			vertex = &vertices[terrain->GetVertexIndex(x, z)];
+			vertex = &vertices[terrain->GetVertIndex(x, z)];
 			bool next = IsOpenWater(*vertex);
 			if (next == current)
 			{
@@ -97,7 +97,7 @@ void cSTESurfaceWater::UpdateEdgeConnections()
 							connected = connections->HasConnection(9, neighbourX, neighbourZ);
 					}
 					else
-						connections->RemoveConnection(9, neighbourX, neighbourZ);
+						connections->DeleteConnection(9, neighbourX, neighbourZ);
 				}
 				if (step % 64)
 					continue;
@@ -116,7 +116,7 @@ void cSTESurfaceWater::UpdateEdgeConnections()
 							break;
 						connectionX += stepX[edge];
 						connectionZ += stepZ[edge];
-						if (vertices[terrain->GetVertexIndex(connectionX, connectionZ)].depth >= 30.0f)
+						if (vertices[terrain->GetVertIndex(connectionX, connectionZ)].depth >= 30.0f)
 							++position;
 						else
 						{
@@ -134,7 +134,7 @@ void cSTESurfaceWater::UpdateEdgeConnections()
 							break;
 						connectionX -= stepX[edge];
 						connectionZ -= stepZ[edge];
-						if (vertices[terrain->GetVertexIndex(connectionX, connectionZ)].depth >= 30.0f)
+						if (vertices[terrain->GetVertIndex(connectionX, connectionZ)].depth >= 30.0f)
 							--position;
 						else
 						{
@@ -144,7 +144,7 @@ void cSTESurfaceWater::UpdateEdgeConnections()
 						}
 					}
 				}
-				connections->AddConnection(9, connectionX + outsideX[edge], connectionZ + outsideZ[edge], 0);
+				connections->CreateConnection(9, connectionX + outsideX[edge], connectionZ + outsideZ[edge], 0);
 			}
 			deepest = 0.0f;
 			runEnd = step;

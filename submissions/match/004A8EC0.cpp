@@ -14,9 +14,9 @@ class cISC4NeighborDeal : public cIGZUnknown
 {
 public:
     virtual void vfn_0x0c();
-    virtual void GetFirstCity(int *x, int *z);          // +0x10
+    virtual void GetRegionCellOnCitySideOfConnection(int *x, int *z);          // +0x10
     virtual void vfn_0x14();
-    virtual void GetSecondCity(int *x, int *z);         // +0x18
+    virtual void GetRegionCellOnOtherSideOfConnection(int *x, int *z);         // +0x18
 };
 
 template <class T> class cRZAutoRefCount
@@ -73,7 +73,7 @@ public:
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual void **Lookup(int x, int z);                // +0x2c, cell of the grid: the city that covers it
 };
-class cISC4Region
+class cISC4App
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -85,12 +85,12 @@ public:
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-    virtual cSC4RegionCityGrid *GetCityGrid();          // +0x8c
-    virtual void *GetCurrentCity();                     // +0x90
+    virtual cSC4RegionCityGrid *GetRegion();          // +0x8c
+    virtual void *GetRegionalCity();                     // +0x90
 };
 extern void *DAT_00b43cec;
 extern void *DAT_00b43d8c;
-extern cISC4Region *DAT_00b43c94;
+extern cISC4App *DAT_00b43c94;
 
 class cSC4RegionalCity
 {
@@ -103,17 +103,17 @@ void cSC4RegionalCity::ExtractLocalDeals(DealList *deals, DealList *localDeals, 
 {
     if (DAT_00b43cec && DAT_00b43d8c)
     {
-        cSC4RegionCityGrid *grid = DAT_00b43c94->GetCityGrid();
-        void *currentCity = DAT_00b43c94->GetCurrentCity();
+        cSC4RegionCityGrid *grid = DAT_00b43c94->GetRegion();
+        void *currentCity = DAT_00b43c94->GetRegionalCity();
         DealList::iterator it = deals->begin();
         DealIteratorVector toErase;
         for (; it != deals->end(); ++it)
         {
             cISC4NeighborDeal *deal = *it;
             int x, z;
-            deal->GetFirstCity(&x, &z);
+            deal->GetRegionCellOnCitySideOfConnection(&x, &z);
             void **first = grid->Lookup(x, z);
-            deal->GetSecondCity(&x, &z);
+            deal->GetRegionCellOnOtherSideOfConnection(&x, &z);
             void **second = grid->Lookup(x, z);
             if (first && second)
             {

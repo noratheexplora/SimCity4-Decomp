@@ -128,7 +128,7 @@ public:
 	SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT(0x50) SLOT(0x54) SLOT(0x58)
 	virtual bool PullToFront();                           // +0x5c
 	SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT(0x90)
-	virtual bool GetChildAs(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
 	SLOT(0x98) SLOT(0x9c) SLOT(0xa0)
 	virtual int GetW();                                   // +0xa4
 	virtual int GetH();                                   // +0xa8
@@ -197,9 +197,9 @@ public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT(0x50) SLOT(0x54) SLOT(0x58)
 	virtual void vfn_0x5c(cIGZWin *window);               // +0x5c
 	SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT4(0x9) SLOT(0xa0)
-	virtual int RunModal(cIGZWin *window);                // +0xa4
+	virtual int DoModalWin(cIGZWin *window);                // +0xa4
 };
-class cIModalWindowList
+class cModalWindowHost
 {
 public:
 	SLOT4(0x0) SLOT(0x10) SLOT(0x14)
@@ -208,23 +208,23 @@ public:
 	virtual void AddWindow(cIGZWin *window, int);         // +0x28
 };
 // TODO(layout): only the members used here are named.
-struct sCityInfo
+struct sPreferences
 {
 	char pad_0x000[0x6c];
 	char cityName[0x200];                                 // +0x6c
 	char mayorName[0x200];                                // +0x26c
 	int difficulty;                                       // +0x46c
 };
-class cISC4Region
+class cISC4App
 {
 public:
 	SLOT(0x00)
 	virtual uint32_t AddRef();                            // +0x04
 	virtual uint32_t Release();                           // +0x08
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT(0x40)
-	virtual void vfn_0x44();                              // +0x44
+	virtual void SavePreferences();                       // +0x44
 	SLOT(0x48) SLOT(0x4c) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT(0x90) SLOT(0x94)
-	virtual sCityInfo *GetCurrentCityInfo();              // +0x98
+	virtual sPreferences *GetPreferences();              // +0x98
 };
 class cISC4City
 {
@@ -238,10 +238,10 @@ public:
 	SLOT(0x48) SLOT(0x4c) SLOT(0x50) SLOT(0x54) SLOT(0x58)
 	virtual void vfn_0x5c(bool);                          // +0x5c
 	SLOT(0x60)
-	virtual void SetDifficulty(int difficulty);           // +0x64
+	virtual void SetDifficultyLevel(int difficulty);           // +0x64
 };
-extern cISC4Region *gRegion;             // 0x00B43C94
-extern cIModalWindowList *gModalWindows; // 0x00B43CE0
+extern cISC4App *gApp;             // 0x00B43C94
+extern cModalWindowHost *gModalWindows; // 0x00B43CE0
 extern cISC4City *gCity;                 // 0x00B43CEC
 cIGZWin *CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
 bool SC4LimitStringLength(cIGZString &text, uint32_t maxLength);                                   // 0x005F88D0
@@ -271,14 +271,14 @@ public:
 bool cSC4View3DWin::DoEstablishCityDialog()
 {
 	bool accepted = false;
-	sCityInfo *cityInfo = gRegion->GetCurrentCityInfo();
+	sPreferences *preferences = gApp->GetPreferences();
 	cGZPersistResourceKey key(0, 0x96a006b0, 0x2a41436b);
 	cIGZWin *dialog = CreateWindowFromScript(key, this, 0x6a414973);
 	cRZAutoRefCount<cIGZWinGen> dialogGen;
 	cRZAutoRefCount<cSC4EstablishCityWinProc> winProc;
 	if (dialog)
 	{
-		gCity->SetDifficulty(cityInfo->difficulty);
+		gCity->SetDifficultyLevel(preferences->difficulty);
 		dialog->PullToFront();
 		dialog->GZWinMoveTo((GetW() - dialog->GetW()) / 2, (GetH() - dialog->GetH()) / 3);
 		if (dialog->QueryInterface(0x5386d516, dialogGen.AsPPVoid()))
@@ -287,7 +287,7 @@ bool cSC4View3DWin::DoEstablishCityDialog()
 			dialogGen->SetWinProc(winProc);
 		}
 		cIGZWinTextEdit *textEdit;
-		if (dialog->GetChildAs(0xaa4149bf, 0x231a1c57, reinterpret_cast<void **>(&textEdit)))
+		if (dialog->GetChildAsRecursive(0xaa4149bf, 0x231a1c57, reinterpret_cast<void **>(&textEdit)))
 		{
 			textEdit->vfn_0x130(0x800);
 			cRZAutoRefCount<cIGZWinMessageFilter> filter(new cSC4TextEntryFilter(dialog));
@@ -298,10 +298,10 @@ bool cSC4View3DWin::DoEstablishCityDialog()
 			SetChildFocus(textEdit->AsIGZWin());
 			textEdit->Release();
 		}
-		if (dialog->GetChildAs(0xaa4149d2, 0x231a1c57, reinterpret_cast<void **>(&textEdit)))
+		if (dialog->GetChildAsRecursive(0xaa4149d2, 0x231a1c57, reinterpret_cast<void **>(&textEdit)))
 		{
-			if (cityInfo->mayorName[0])
-				textEdit->SetText(cRZString(cityInfo->mayorName), false);
+			if (preferences->mayorName[0])
+				textEdit->SetText(cRZString(preferences->mayorName), false);
 			textEdit->vfn_0x130(0x800);
 			cRZAutoRefCount<cIGZWinMessageFilter> filter(new cSC4TextEntryFilter(dialog));
 			textEdit->AsIGZWin()->AddMessageFilter(filter);
@@ -315,35 +315,35 @@ bool cSC4View3DWin::DoEstablishCityDialog()
 			dialogGen->AsIGZWin()->DoMessage(message);
 		}
 		gModalWindows->AddWindow(dialog, 1);
-		int result = windowManager->RunModal(dialog);
+		int result = windowManager->DoModalWin(dialog);
 		gModalWindows->RemoveWindow(dialog);
 		accepted = result == 0;
 		if (accepted)
 		{
 			cRZString name;
 			int difficulty = winProc->difficulty;
-			gCity->SetDifficulty(difficulty);
-			cityInfo->difficulty = difficulty;
+			gCity->SetDifficultyLevel(difficulty);
+			preferences->difficulty = difficulty;
 			cIGZWinTextEdit *nameEdit;
-			if (dialog->GetChildAs(0xaa4149bf, 0x231a1c57, reinterpret_cast<void **>(&nameEdit)))
+			if (dialog->GetChildAsRecursive(0xaa4149bf, 0x231a1c57, reinterpret_cast<void **>(&nameEdit)))
 			{
 				nameEdit->GetText(name);
 				SC4LimitStringLength(name, 0x1ff);
-				strcpy(cityInfo->cityName, name.c_str());
+				strcpy(preferences->cityName, name.c_str());
 				gCity->SetCityName(name);
 				gCity->vfn_0x3c(true);
 				nameEdit->Release();
 			}
-			if (dialog->GetChildAs(0xaa4149d2, 0x231a1c57, reinterpret_cast<void **>(&nameEdit)))
+			if (dialog->GetChildAsRecursive(0xaa4149d2, 0x231a1c57, reinterpret_cast<void **>(&nameEdit)))
 			{
 				nameEdit->GetText(name);
 				SC4LimitStringLength(name, 0x1ff);
-				strcpy(cityInfo->mayorName, name.c_str());
+				strcpy(preferences->mayorName, name.c_str());
 				gCity->SetMayorName(name);
 				nameEdit->Release();
 			}
-			cRZAutoRefCount<cISC4Region> region(gRegion);
-			region->vfn_0x44();
+			cRZAutoRefCount<cISC4App> app(gApp);
+			app->SavePreferences();
 			gCity->vfn_0x5c(true);
 		}
 		winProc->Shutdown();

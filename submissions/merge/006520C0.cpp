@@ -95,7 +95,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void PlaceLine(cCell *from, cCell *to, int a, int b);   // +0x48
+	virtual void DrawNetworkLine(cCell *from, cCell *to, int a, int b);   // +0x48
 	char pad_0x04[0x44];
 	cISC4OccupantManager *occupantManager;   // +0x48
 	int pad_0x4c;
@@ -202,7 +202,7 @@ void cSC4PowerLineTool::PlaceOutside(cCell minCell, uint32_t maxX, uint32_t maxZ
 					path.clear();
 					path.push_back(from);
 					path.push_back(to);
-					PlaceLine(&from, &to, 0, lineType);
+					DrawNetworkLine(&from, &to, 0, lineType);
 					lastCost = cost;
 					UpdateCost();
 					Commit(1);

@@ -93,7 +93,7 @@ protected:
 };
 
 // the city being loaded, as far as this function uses it
-class cISC4City
+class cISC4RegionalCity
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
@@ -123,6 +123,23 @@ bool RZMakeFullPath(cRZString *out, const cRZString *name, const cRZString *dir)
 void SC4MakeFileNameSafe(cIGZString *out, const cIGZString *in);                    // 0x005F9BF0
 
 // the database file of a saved city; opened here only to read its regional city record
+class cIGZPersistDBSegment
+{
+public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool vfn_0x0c(uint32_t, uint32_t, uint32_t);
+	virtual bool Init();                               // +0x10
+	virtual bool Shutdown();                           // +0x14
+	virtual bool Open(bool openForRead, bool openForWrite); // +0x18
+	virtual bool IsOpen();                             // +0x1c
+	virtual void Close();                              // +0x20
+	virtual void Flush();
+	virtual bool GetPath(cIGZString &path);
+	virtual void SetPath(const cIGZString &path);      // +0x2c
+};
+
 class cSC4DBSegment
 {
 public:
@@ -130,15 +147,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual cSC4DBSegment *AsPersistDBSegment();       // +0x0c
-	virtual bool Init();                               // +0x10
-	virtual bool Shutdown();                           // +0x14
-	virtual bool Open(bool openForRead, bool openForWrite); // +0x18
-	virtual bool IsOpen();                             // +0x1c
-	virtual void Close();                              // +0x20
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void SetPath(const cIGZString &path);      // +0x2c
+	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();   // +0x0c
 private:
 	char pad_0x04[0x1dc - 4];
 };
@@ -160,7 +169,7 @@ public:
 class cSegmentRecordReader
 {
 public:
-	cSegmentRecordReader(cSC4DBSegment *segment, uint32_t type, uint32_t group, uint32_t instance); // 0x005D9E70
+	cSegmentRecordReader(cIGZPersistDBSegment *segment, uint32_t type, uint32_t group, uint32_t instance); // 0x005D9E70
 	~cSegmentRecordReader();                           // 0x005D9C30
 	bool IsOpen();                                     // 0x005D9670
 	uint32_t field_0x00, field_0x04;
@@ -178,26 +187,26 @@ public:
 };
 cGZCOM *GZCOM();                                       // 0x0090DDF1
 
-class cSC4City : public cISC4City
+class cSC4RegionalCity : public cISC4RegionalCity
 {
 public:
-	cSC4City();                                        // 0x004AC040
+	cSC4RegionalCity();                                        // 0x004AC040
 private:
 	char pad_0x04[0x1a0 - 4];
 };
 
-uint32_t SC4GetSegmentVersion(cSC4DBSegment *segment); // 0x005DBF30
+uint32_t SC4GetSegmentVersion(cIGZPersistDBSegment *segment); // 0x005DBF30
 
 // 0x005DC070, from its assembly (not byte-verified: 0.010; integrated as GM979_005DC070_M.cpp)
-inline bool SC4ReadRegionalCity(cSC4DBSegment *segment, cISC4City **out)
+inline bool SC4ReadRegionalCity(cIGZPersistDBSegment *segment, cISC4RegionalCity **out)
 {
 	bool success = false;
 	cSegmentRecordReader record(segment, 0xca027edb, 0xca027ee1, 0);
 	if (record.IsOpen())
 	{
-		cRZAutoRefCount<cISC4City> city;
+		cRZAutoRefCount<cISC4RegionalCity> city;
 		if (!GZCOM()->GetClassObject(0x6a037c24, 0x69d2be1d, city.AsPPVoid()))
-			city = new cSC4City;
+			city = new cSC4RegionalCity;
 		cRZAutoRefCount<cIGZSerializable> serializable;
 		if (city->QueryInterface(0xe4fda3d4, serializable.AsPPVoid()) && (success = serializable->Read(*record.stream)))
 		{
@@ -211,10 +220,10 @@ inline bool SC4ReadRegionalCity(cSC4DBSegment *segment, cISC4City **out)
 
 // 0x005DC220, from its assembly (not byte-verified: 0.083). The original compiler had seen this body and the one above:
 // the city pointer stays in edi over the calls that follow.
-inline bool SC4LoadRegionalCity(const cIGZString &path, cISC4City **city)
+inline bool SC4LoadRegionalCity(const cIGZString &path, cISC4RegionalCity **city)
 {
 	bool success = false;
-	cSC4DBSegment *segment = (new cSC4DBSegment)->AsPersistDBSegment();
+	cIGZPersistDBSegment *segment = (new cSC4DBSegment)->AsIGZPersistDBSegment();
 	segment->AddRef();
 	if (segment->Init())
 	{
@@ -251,7 +260,7 @@ void SC4CreateSavePathForCity(const cIGZString &directory, const cIGZString &cit
 	{
 		if (cityID != 0)
 		{
-			cISC4City *city = NULL;
+			cISC4RegionalCity *city = NULL;
 			if (SC4LoadRegionalCity(*path, &city))
 			{
 				if (city->GetCityID() == cityID || city->GetCityID() == 0)

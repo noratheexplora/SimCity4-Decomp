@@ -119,12 +119,12 @@ public:
 	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual int GetW();   // +0xA4
 	virtual int GetH();   // +0xA8
-	virtual int GetX();   // +0xAC
-	virtual int GetY();   // +0xB0
+	virtual int GetL();   // +0xAC
+	virtual int GetT();   // +0xB0
 	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0();
 	virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
 	virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
-	virtual void SetPosition(int x, int y);   // +0xE0
+	virtual void GZWinMoveTo(int x, int y);   // +0xE0
 };
 class cIGZWinBtn
 {
@@ -134,8 +134,8 @@ public:
 	virtual cIGZWin *AsIGZWin();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20();
-	virtual void SetToggle(bool on);   // +0x24
-	virtual bool IsToggled();   // +0x28
+	virtual void SetChecked(bool on);   // +0x24
+	virtual bool IsChecked();   // +0x28
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
@@ -148,17 +148,17 @@ public:
 	virtual void vfn_0xBC(); virtual void vfn_0xC0();
 	virtual void SetCaption(const cIGZString &caption);   // +0xC4
 };
-class cIGZWinSlider
+class cIGZWinSpinner
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void SetFlag(uint32_t flag, bool on);   // +0x18
+	virtual void SetSpinnerFlag(uint32_t flag, bool on);   // +0x18
 	virtual void vfn_0x1C();
 	virtual int GetValue();   // +0x20
 	virtual void SetValue(int value);   // +0x24
 };
-class cIGZWinSpinner
+class cIGZWinOptGrp
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04();
@@ -182,13 +182,13 @@ public:
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void SetColumns(int count, int width, int flags);   // +0x78
+	virtual void ActLikeAListbox(int count, int width, int flags);   // +0x78
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual void GetSelection(cGridCell *cells, int &count);   // +0xA4
 	virtual void vfn_0xA8(); virtual void vfn_0xAC();
-	virtual void Select(int column, int row, bool on);   // +0xB0
+	virtual void AddCellToSelection(int column, int row, bool on);   // +0xB0
 	virtual void vfn_0xB4();
 	virtual void ClearSelection();   // +0xB8
 	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
@@ -208,9 +208,9 @@ public:
 	virtual void vfn_0x19C(); virtual void vfn_0x1A0(); virtual void vfn_0x1A4(); virtual void vfn_0x1A8();
 	virtual void vfn_0x1AC(); virtual void vfn_0x1B0(); virtual void vfn_0x1B4(); virtual void vfn_0x1B8();
 	virtual void vfn_0x1BC();
-	virtual void SetCellText(int column, int row, const char *text, uint32_t length, int kind, int data);   // +0x1C0
+	virtual void SetCellTextValue(int column, int row, const char *text, uint32_t length, int kind, int data);   // +0x1C0
 };
-class cIGZWinMgr
+class cModalWindowHost
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -219,8 +219,8 @@ public:
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void BeginModal(cIGZWin *window, bool on);   // +0x28
 };
-extern cIGZWinMgr *gWinMgr;  // 0xB43CE0
-class cIGZWinParent
+extern cModalWindowHost *gModalWindowHost;  // 0xB43CE0
+class cIGZWinMgr
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -233,9 +233,9 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90();
-	virtual void SetFocus(void *target);   // +0x94
+	virtual void GZSetFocus(void *target);   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
-	virtual uint32_t DoModal(cIGZWin *window);   // +0xA4
+	virtual uint32_t DoModalWin(cIGZWin *window);   // +0xA4
 };
 
 struct cResourceKey { uint32_t type, group, instance; cResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {} };
@@ -268,7 +268,7 @@ class cSC4LotEditorWindow
 {
 public:
 	virtual void vfn_0x00();
-	cIGZWinParent *mParent;          // +0x04
+	cIGZWinMgr *mWindowManager;          // +0x04
 	char pad_0x08[0xd0];
 };
 class cSC4LotEditorSecondBase        // +0xD8
@@ -315,11 +315,11 @@ void cSC4WinNetworkLotEditor::DoNetworkCompatibilitiesUI()
 	cIGZWinBtn *button = 0;
 	cIGZWinGrid *networkList = 0;
 	cIGZWinGrid *wealthList = 0;
-	cIGZWinSlider *variantSlider = 0;
-	cIGZWinSlider *minSlider = 0;
-	cIGZWinSlider *maxSlider = 0;
+	cIGZWinSpinner *variantSpinner = 0;
+	cIGZWinSpinner *minSpinner = 0;
+	cIGZWinSpinner *maxSpinner = 0;
 	cIGZWinBtn *edgeButton = 0;
-	cIGZWinSpinner *stageSpinner = 0;
+	cIGZWinOptGrp *stageOptions = 0;
 	int left, top, width, height;
 	for (int row = 0; row < 4; ++row)
 	{
@@ -329,17 +329,17 @@ void cSC4WinNetworkLotEditor::DoNetworkCompatibilitiesUI()
 			{
 				if (row == 0 && column == 0)
 				{
-					left = button->AsIGZWin()->GetX();
-					top = button->AsIGZWin()->GetY();
+					left = button->AsIGZWin()->GetL();
+					top = button->AsIGZWin()->GetT();
 					width = button->AsIGZWin()->GetW();
 					height = button->AsIGZWin()->GetH();
 				}
 				else
-					button->AsIGZWin()->SetPosition(left + width * column, top + height * row);
+					button->AsIGZWin()->GZWinMoveTo(left + width * column, top + height * row);
 				cRZString caption;
 				caption.Sprintf("%d:%d", column, row);
 				button->SetCaption(caption);
-				button->SetToggle((mData->connections[row] & (1 << column)) != 0);
+				button->SetChecked((mData->connections[row] & (1 << column)) != 0);
 				button->Release();
 			}
 		}
@@ -348,84 +348,84 @@ void cSC4WinNetworkLotEditor::DoNetworkCompatibilitiesUI()
 	{
 		if (dialog->GetChildAsRecursive(0x8c3bd6d9 + edge, 0x8810, (void **)&edgeButton))
 		{
-			edgeButton->SetToggle((mData->edges & (1 << edge)) != 0);
+			edgeButton->SetChecked((mData->edges & (1 << edge)) != 0);
 			edgeButton->Release();
 		}
 	}
-	if (dialog->GetChildAsRecursive(0x2c3e4529, 0xa1336cc0, (void **)&stageSpinner))
+	if (dialog->GetChildAsRecursive(0x2c3e4529, 0xa1336cc0, (void **)&stageOptions))
 	{
-		stageSpinner->SetValue(mData->stages + 1);
-		stageSpinner->Release();
+		stageOptions->SetValue(mData->stages + 1);
+		stageOptions->Release();
 	}
-	if (dialog->GetChildAs(0xaa81ba76, 0x612ce0c3, (void **)&variantSlider))
+	if (dialog->GetChildAs(0xaa81ba76, 0x612ce0c3, (void **)&variantSpinner))
 	{
-		variantSlider->SetValue(mData->variant);
-		variantSlider->SetFlag(0x4000, false);
+		variantSpinner->SetValue(mData->variant);
+		variantSpinner->SetSpinnerFlag(0x4000, false);
 	}
 	if (dialog->GetChildAs(0x49405340, 0xdaa6b9be, (void **)&networkList))
 	{
 		int row = 0;
 		cRZString number;
 		cRZString name;
-		networkList->SetColumns(2, 32, 0);
+		networkList->ActLikeAListbox(2, 32, 0);
 		networkList->ClearSelection();
 		for (int i = 0; i < 16; ++i)
 		{
 			number.Sprintf("%d", i);
 			name = gNetworkNames[i];
-			networkList->SetCellText(0, row, number.data(), number.size(), 1, 0);
-			networkList->SetCellText(1, row, name.data(), name.size(), 1, 0);
+			networkList->SetCellTextValue(0, row, number.data(), number.size(), 1, 0);
+			networkList->SetCellTextValue(1, row, name.data(), name.size(), 1, 0);
 			++row;
 			if (mData->networks[i])
-				networkList->Select(0, row - 1, true);
+				networkList->AddCellToSelection(0, row - 1, true);
 		}
 	}
 	if (dialog->GetChildAs(0x49405342, 0xdaa6b9be, (void **)&wealthList))
 	{
 		cRZString number;
 		cRZString name;
-		wealthList->SetColumns(2, 32, 0);
+		wealthList->ActLikeAListbox(2, 32, 0);
 		wealthList->ClearSelection();
 		number.Sprintf("%d", 0);
 		name = "No Wealth";
-		wealthList->SetCellText(0, 0, number.data(), number.size(), 1, 0);
-		wealthList->SetCellText(1, 0, name.data(), name.size(), 1, 0);
+		wealthList->SetCellTextValue(0, 0, number.data(), number.size(), 1, 0);
+		wealthList->SetCellTextValue(1, 0, name.data(), name.size(), 1, 0);
 		if (mData->wealths[0])
-			wealthList->Select(0, 0, true);
+			wealthList->AddCellToSelection(0, 0, true);
 		number.Sprintf("%d", 1);
 		name = "Low Wealth";
-		wealthList->SetCellText(0, 1, number.data(), number.size(), 1, 0);
-		wealthList->SetCellText(1, 1, name.data(), name.size(), 1, 0);
+		wealthList->SetCellTextValue(0, 1, number.data(), number.size(), 1, 0);
+		wealthList->SetCellTextValue(1, 1, name.data(), name.size(), 1, 0);
 		if (mData->wealths[1])
-			wealthList->Select(0, 1, true);
+			wealthList->AddCellToSelection(0, 1, true);
 		number.Sprintf("%d", 2);
 		name = "Medium Wealth";
-		wealthList->SetCellText(0, 2, number.data(), number.size(), 1, 0);
-		wealthList->SetCellText(1, 2, name.data(), name.size(), 1, 0);
+		wealthList->SetCellTextValue(0, 2, number.data(), number.size(), 1, 0);
+		wealthList->SetCellTextValue(1, 2, name.data(), name.size(), 1, 0);
 		if (mData->wealths[2])
-			wealthList->Select(0, 2, true);
+			wealthList->AddCellToSelection(0, 2, true);
 		number.Sprintf("%d", 3);
 		name = "High Wealth";
-		wealthList->SetCellText(0, 3, number.data(), number.size(), 1, 0);
-		wealthList->SetCellText(1, 3, name.data(), name.size(), 1, 0);
+		wealthList->SetCellTextValue(0, 3, number.data(), number.size(), 1, 0);
+		wealthList->SetCellTextValue(1, 3, name.data(), name.size(), 1, 0);
 		if (mData->wealths[3])
-			wealthList->Select(0, 3, true);
+			wealthList->AddCellToSelection(0, 3, true);
 	}
-	if (dialog->GetChildAs(0xaa11986e, 0x612ce0c3, (void **)&minSlider))
+	if (dialog->GetChildAs(0xaa11986e, 0x612ce0c3, (void **)&minSpinner))
 	{
-		minSlider->SetValue((int)mData->minSlope);
-		minSlider->SetFlag(0x4000, false);
+		minSpinner->SetValue((int)mData->minSlope);
+		minSpinner->SetSpinnerFlag(0x4000, false);
 	}
-	if (dialog->GetChildAs(0xaa11986f, 0x612ce0c3, (void **)&maxSlider))
+	if (dialog->GetChildAs(0xaa11986f, 0x612ce0c3, (void **)&maxSpinner))
 	{
-		maxSlider->SetValue((int)mData->maxSlope);
-		maxSlider->SetFlag(0x4000, false);
+		maxSpinner->SetValue((int)mData->maxSlope);
+		maxSpinner->SetSpinnerFlag(0x4000, false);
 	}
 
-	gWinMgr->BeginModal(dialog, true);
-	uint32_t result = mParent->DoModal(dialog);
-	gWinMgr->EndModal(dialog);
-	mParent->SetFocus(this);
+	gModalWindowHost->BeginModal(dialog, true);
+	uint32_t result = mWindowManager->DoModalWin(dialog);
+	gModalWindowHost->EndModal(dialog);
+	mWindowManager->GZSetFocus(this);
 	if (result == 0x42b7c356)
 	{
 		int count = 0;  // the binary stores 0 in this slot before the loops (0x0049BA34) and 32 before each GetSelection
@@ -436,13 +436,13 @@ void cSC4WinNetworkLotEditor::DoNetworkCompatibilitiesUI()
 			{
 				if (dialog->GetChildAsRecursive(0x49d56570 + row * 4 + column, 0x8810, (void **)&button))
 				{
-					if (button->IsToggled())
+					if (button->IsChecked())
 						mData->connections[row] |= 1 << column;
 					button->Release();
 				}
 			}
 		}
-		mData->variant = variantSlider->GetValue();
+		mData->variant = variantSpinner->GetValue();
 
 		cGridCell cells[32];
 		count = 32;
@@ -456,22 +456,22 @@ void cSC4WinNetworkLotEditor::DoNetworkCompatibilitiesUI()
 		for (int i = 0; i < count; ++i)
 			mData->wealths[cells[i].row] = true;
 
-		mData->minSlope = (float)minSlider->GetValue();
-		mData->maxSlope = (float)maxSlider->GetValue();
+		mData->minSlope = (float)minSpinner->GetValue();
+		mData->maxSlope = (float)maxSpinner->GetValue();
 		mData->edges = 0;
 		for (int edge = 0; edge < 4; ++edge)
 		{
 			if (dialog->GetChildAsRecursive(0x8c3bd6d9 + edge, 0x8810, (void **)&edgeButton))
 			{
-				if (edgeButton->IsToggled())
+				if (edgeButton->IsChecked())
 					mData->edges |= 1 << edge;
 				edgeButton->Release();
 			}
 		}
-		if (dialog->GetChildAsRecursive(0x2c3e4529, 0xa1336cc0, (void **)&stageSpinner))
+		if (dialog->GetChildAsRecursive(0x2c3e4529, 0xa1336cc0, (void **)&stageOptions))
 		{
-			mData->stages = stageSpinner->GetValue() - 1;
-			stageSpinner->Release();
+			mData->stages = stageOptions->GetValue() - 1;
+			stageOptions->Release();
 		}
 		SetChanged(true);
 	}

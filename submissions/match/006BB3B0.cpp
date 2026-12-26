@@ -132,9 +132,9 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual float GetAltitude(float x, float z);   // +0x4c
+	virtual float GetAltitudeAtNearestGrid(float x, float z);   // +0x4c
 };
-class cISC4ZotManager
+class cISC4PropManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -144,7 +144,7 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual cISC4Zot *CreateZot(uint32_t type, const float *position, int zoom);   // +0x68
+	virtual cISC4Zot *AddLotProp(uint32_t type, const float *position, int zoom);   // +0x68
 };
 class cISC4City
 {
@@ -174,7 +174,7 @@ public:
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c();
 	virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c();
 	virtual void vfn_0x180();
-	virtual void CellToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
 };
 struct cZotSettings
 {
@@ -182,7 +182,7 @@ struct cZotSettings
 	int zoom;   // +0x10
 };
 extern cISTETerrain *gTerrain;        // 0x00B43CF4
-extern cISC4ZotManager *gZotManager;  // 0x00B43D10
+extern cISC4PropManager *gPropManager;  // 0x00B43D10
 extern cZotSettings *gZotSettings;    // 0x00B43DD8
 
 class cSC4LandfillZone
@@ -217,9 +217,9 @@ void cSC4LandfillZone::AddZot()
 			}
 		}
 		float position[3];
-		city->CellToPosition(x, z, &position[0], &position[2]);
-		position[1] = gTerrain->GetAltitude(position[0], position[2]) + 3.0f;
-		zot = gZotManager->CreateZot(0x107a0000, position, gZotSettings->zoom);
+		city->CellCenterToPosition(x, z, &position[0], &position[2]);
+		position[1] = gTerrain->GetAltitudeAtNearestGrid(position[0], position[2]) + 3.0f;
+		zot = gPropManager->AddLotProp(0x107a0000, position, gZotSettings->zoom);
 		zot->SetState(3);
 	}
 }

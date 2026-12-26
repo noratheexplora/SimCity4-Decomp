@@ -40,33 +40,36 @@ public:
 	virtual uint32_t Release();
 };
 class cISC4Occupant : public cIGZUnknown {};
-class cISC4Projectile : public cIGZUnknown                       // names of this class are guesses
+class cISC4Automaton : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cISC4Occupant *GetTarget();              // +0x14
+	virtual cISC4Occupant *AsOccupant();             // +0x14
 };
-struct sIntVector3
+struct cGZPersistResourceKey
 {
 	int x, y, z;
-	sIntVector3() : x(0), y(0), z(0) {}
+	cGZPersistResourceKey() : x(0), y(0), z(0) {}
 };
-class cSC4Automaton : public cIGZUnknown
+class cIGZMessageTarget2;
+class cISC4AutomataManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cISC4Projectile *FireAt(uint32_t type, const cS3DVector3 &target, uint32_t flags, const sIntVector3 &offset, int, int, int);   // +0x3C
-	virtual bool CanFireAt(uint32_t type, const cS3DVector3 &position, float, float, cS3DVector3 &target, uint32_t flags, int);   // +0x40
+	virtual cISC4Automaton *CreateAutomaton(uint32_t type, const cS3DVector3 &position, uint32_t flags, const cGZPersistResourceKey &key,
+		cIGZMessageTarget2 *target, int, const cS3DVector3 *orientation);   // +0x3C
+	virtual bool GetRandomCreationPoint(uint32_t type, const cS3DVector3 &center, float minDistance, float maxDistance, cS3DVector3 &point,
+		uint32_t flags, cS3DVector3 *orientation);   // +0x40
 };
-class cISC4Situation
+class cISC4CitySituationAdvice
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual float vfn_0x20();                        // +0x20
-	virtual float vfn_0x24();                        // +0x24
+	virtual float GetMinTargetDistance();            // +0x20
+	virtual float GetMaxTargetDistance();            // +0x24
 };
 class cISC4PositionSource
 {
@@ -83,8 +86,8 @@ public:
 	cISC4Occupant *CallTargetScript(int reference, std::vector<uint32_t> &types);   // 0x524F00
 	void SetTarget(cISC4Occupant *newTarget);                                       // 0x528580
 	char pad_0x000[0x9f4];
-	cRZAutoRefCount<cISC4Situation> situation;                       // +0x9F4
-	std::vector<cSC4Automaton *> pursuers;           // +0x9F8
+	cRZAutoRefCount<cISC4CitySituationAdvice> situation;                       // +0x9F4
+	std::vector<cISC4AutomataManager *> automataManagers;           // +0x9F8
 	char pad_0xa04[0xa4c - 0xa04];
 	cRZAutoRefCount<cISC4PositionSource> activeOccupant;   // +0xA4C
 	char pad_0xa50[0xa64 - 0xa50];
@@ -104,22 +107,22 @@ cISC4Occupant *cSC4CitySituationManager::CreateTarget(bool makeCurrent)
 		target = CallTargetScript(targetScript, types);
 	if (!target)
 	{
-		cRZAutoRefCount<cISC4Projectile> projectile;
-		for (std::vector<cSC4Automaton *>::iterator it = pursuers.begin(); it != pursuers.end() && !projectile; ++it)
+		cRZAutoRefCount<cISC4Automaton> automaton;
+		for (std::vector<cISC4AutomataManager *>::iterator it = automataManagers.begin(); it != automataManagers.end() && !automaton; ++it)
 		{
-			cRZAutoRefCount<cSC4Automaton> pursuer(*it);
+			cRZAutoRefCount<cISC4AutomataManager> manager(*it);
 			cS3DVector3 position;
 			activeOccupant->GetPosition(position);
-			cS3DVector3 aim;
-			for (std::vector<uint32_t>::iterator type = types.begin(); type != types.end() && !projectile; ++type)
+			cS3DVector3 point;
+			for (std::vector<uint32_t>::iterator type = types.begin(); type != types.end() && !automaton; ++type)
 			{
-				uint32_t weapon = *type;
-				if (pursuer->CanFireAt(weapon, position, situation->vfn_0x20(), situation->vfn_0x24(), aim, 0x2010002, 0))
-					projectile = pursuer->FireAt(weapon, aim, 0x2010002, sIntVector3(), 0, 0xff, 0);
+				uint32_t automatonType = *type;
+				if (manager->GetRandomCreationPoint(automatonType, position, situation->GetMinTargetDistance(), situation->GetMaxTargetDistance(), point, 0x2010002, 0))
+					automaton = manager->CreateAutomaton(automatonType, point, 0x2010002, cGZPersistResourceKey(), 0, 0xff, 0);
 			}
 		}
-		if (projectile)
-			target = projectile->GetTarget();
+		if (automaton)
+			target = automaton->AsOccupant();
 	}
 	if (makeCurrent && target)
 		SetTarget(target);

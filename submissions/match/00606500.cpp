@@ -34,7 +34,7 @@ __forceinline float Normalize(const cS3DVector3 &v, cS3DVector3 &out)
 	return length;
 }
 
-class cISC4Automaton
+class cISC4TrafficAutomaton
 {
 public:
 	virtual void vfn_0x000();
@@ -53,7 +53,7 @@ public:
 	virtual void vfn_0x034();
 	virtual void vfn_0x038();
 	virtual void vfn_0x03c();
-	virtual void SetPositionAndDirection(cS3DVector3 *position, cS3DVector3 *direction);  // 0x040
+	virtual void MoveTo(cS3DVector3 *position, cS3DVector3 *direction);  // 0x040
 	virtual void vfn_0x044();
 	virtual void vfn_0x048();
 	virtual void vfn_0x04c();
@@ -170,7 +170,7 @@ public:
 	virtual void vfn_0x208();
 	virtual void vfn_0x20c();
 	virtual void vfn_0x210();
-	virtual bool Advance(float distance, cS3DVector3 *from, cS3DVector3 *to, int, int, int);   // 0x214
+	virtual bool InterpolateAlongPath(float distance, cS3DVector3 *from, cS3DVector3 *to, int, int, int);   // 0x214
 };
 
 class cISC4City
@@ -226,7 +226,7 @@ extern cISC4City *DAT_00b43cec;
 struct tConstructionVehicle
 {
 	char pad_0x00[8];
-	cISC4Automaton *automaton;    // +0x08
+	cISC4TrafficAutomaton *automaton;    // +0x08
 	cS3DVector3 target;           // +0x0c
 	bool isDone;                  // +0x18
 	bool hasArrived;              // +0x19
@@ -267,14 +267,14 @@ void cSC4NetworkConstructionCrew::AnimateVehicle(unsigned int milliseconds, tCon
 		return;
 	cS3DVector3 position(DAT_00b43e64, DAT_00b43e64, DAT_00b43e64);
 	vehicle->automaton->GetPosition(&position);
-	vehicle->hasArrived = vehicle->automaton->Advance(distance, &position, &position, 0, 0, 0);
+	vehicle->hasArrived = vehicle->automaton->InterpolateAlongPath(distance, &position, &position, 0, 0, 0);
 	cS3DVector3 current(DAT_00b43e64, DAT_00b43e64, DAT_00b43e64);
 	vehicle->automaton->GetPosition(&current);
 	if ((vehicle->target - current).Length() < distance)
 		position = vehicle->target;
 	cS3DVector3 direction;
 	float length = Normalize(vehicle->target - position, direction);
-	vehicle->automaton->SetPositionAndDirection(&position, &direction);
+	vehicle->automaton->MoveTo(&position, &direction);
 	if (length < 0.6f)
 		vehicle->isDone = true;
 }

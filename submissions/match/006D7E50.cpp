@@ -27,22 +27,22 @@ struct cCell
 	int16_t x, z;
 };
 
-class cISC4Occupant : public cIGZUnknown
+class cISC4Lot : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBoundingCells(cRect *cells);   // +0x38
+	virtual void GetBoundingRect(cRect *cells);   // +0x38
 };
 
-class cISC4OccupantMap : public cIGZUnknown
+class cISC4LotManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Occupant *GetOccupant(int32_t x, int32_t z, int32_t layer);   // +0x18
+	virtual cISC4Lot *GetLot(int32_t x, int32_t z, int32_t layer);   // +0x18
 };
-extern cISC4OccupantMap *gOccupantMap;   // 0x00B43D08
+extern cISC4LotManager *gLotManager;   // 0x00B43D08
 
 class cPathNodeMap
 {
@@ -200,9 +200,9 @@ bool cSC4PathFinder::RecalculateNodeScores()
 
 	if (IsInCity(best.x, best.z))
 	{
-		cISC4Occupant *occupant = gOccupantMap->GetOccupant(best.x, best.z, 0);
-		if (occupant)
-			occupant->GetBoundingCells(&mTarget);
+		cISC4Lot *lot = gLotManager->GetLot(best.x, best.z, 0);
+		if (lot)
+			lot->GetBoundingRect(&mTarget);
 		else
 			return false;
 	}

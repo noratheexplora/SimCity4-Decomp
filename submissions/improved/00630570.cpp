@@ -79,11 +79,11 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual void GetCellCorners(int x, int z, float *heights);   // +0x44
-	virtual float GetCellHeight(int x, int z);                   // +0x48
+	virtual void GetCellCornerAltitudes(int x, int z, float *heights);   // +0x44
+	virtual float GetMaxSurfaceLevel(int x, int z);                   // +0x48
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual bool IsCellUnderWater(int x, int z);                 // +0x88
+	virtual bool CellHasWater(int x, int z);                 // +0x88
 };
 
 #pragma code_seg(".text$0062FDB0")
@@ -149,7 +149,7 @@ bool cSC4NetworkTool::FindBridge(int row, int &firstRow, int &lastRow, int &piec
 		bool underWater = false;
 		for (uint32_t cell = mSegments[lastRow].first; cell <= mSegments[lastRow].last; ++cell)
 		{
-			if (mTerrain->IsCellUnderWater(mCells[cell].x, mCells[cell].z))
+			if (mTerrain->CellHasWater(mCells[cell].x, mCells[cell].z))
 			{
 				underWater = true;
 				break;

@@ -26,13 +26,13 @@ public:
 struct Curve5E6 { float Get_005f4250(float); };
 struct Rnd5E6 { double RandomDoubleUniform_0091372e(); };
 struct Type5E6 { char p0[0x24]; Curve5E6 curve; char p25[0x34 - 0x25]; unsigned mask; char p38[0x98 - 0x38]; float rate; int unit; int pa0; float prob; };
-struct Clk5E6 { V16 V4 V4 virtual tControllerTime *Now(); };
-struct Sim5E6 { V16 V16 V4 V4 V4 V1 V1 V1 virtual Clk5E6 *Clock(); };
-extern Sim5E6 *DAT_00b43cec;
+struct cISC4AutomataControllerManager { V16 V4 V4 virtual tControllerTime *GetControllerTime(); };
+struct cISC4City { V16 V16 V4 V4 V4 V1 V1 V1 virtual cISC4AutomataControllerManager *GetAutomataControllerManager(); };
+extern cISC4City *DAT_00b43cec;
 char __cdecl FUN_0054dd00(int);
 bool operator<(const tControllerTime &a, const tControllerTime &b);   // compare, 0x00515250
 struct cSC4AutomataGenerator {
-    V4 V4 V4 virtual char Has(int); V16 V4 V1 V1 virtual char Off(); V4 V1 virtual void Fire(const tControllerTime &, float);
+    V4 V4 V4 virtual char Has(int); V16 V4 V1 V1 virtual char Off(); V4 V1 virtual void TriggerGenerator(const tControllerTime &, float);
     char p4[0xc]; Type5E6 *type; char p14[0x48 - 0x14]; unsigned count; char p4c[0x60 - 0x4c]; Rnd5E6 rnd; char p61[0x78 - 0x61];
     tControllerTime accumulated; tControllerTime next;
     void Base_00514d90(int, int, const tControllerTime &);
@@ -51,13 +51,13 @@ void cSC4AutomataGenerator::DoAnimationTick(int a, int b, const tControllerTime 
 	Type5E6 *t = type;
 	if (count < Max_00515220(t))
 	{
-		tControllerTime now(*DAT_00b43cec->Clock()->Now());
+		tControllerTime now(*DAT_00b43cec->GetAutomataControllerManager()->GetControllerTime());
 		if (t->mask & (1 << now.days))
 		{
 			float rate = t->curve.Get_005f4250(now.hours);
 			float roll = (float)rnd.RandomDoubleUniform_0091372e();
 			if ((float)fabs(rate) > 0.0f && roll <= t->prob)
-				Fire(now, rate);
+				TriggerGenerator(now, rate);
 		}
 	}
 	float interval = 0.0f;

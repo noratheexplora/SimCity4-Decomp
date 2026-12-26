@@ -108,7 +108,7 @@ class cISTETerrain
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual bool LocationIsInCity(float x, float z);                                     // +0x2c
+	virtual bool LocationIsInBounds(float x, float z);                                     // +0x2c
 };
 struct cCityObject { char pad_0x000[0xa98]; int32_t occupantType; };
 class cISC4City
@@ -131,7 +131,7 @@ public:
 	virtual void StartSound(int32_t sound);                                              // +0x14
 	virtual void StopSound(int32_t sound);                                               // +0x18
 };
-class cISC4RegionTable
+class cISC4LotManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -147,7 +147,7 @@ cISC4AudioSystem *GetAudioSystem();         // 0x00602640
 extern cISTETerrain *gTerrain;              // 0xB43CF4
 extern cISC4OccupantManager *gOccupantManager;   // 0xB43D0C
 extern cISC4City *gCity;                    // 0xB43CEC
-extern cISC4RegionTable *gRegionTable;      // 0xB43D08
+extern cISC4LotManager *gLotManager;      // 0xB43D08
 extern cRZRandom gRandom;                   // 0xB21D78
 
 struct cHelicopterModel
@@ -216,7 +216,7 @@ void cSC4Helicopter::DetectCollisions()
 {
 	if (mFlight->state == 0)
 		return;
-	bool inCity = gTerrain->LocationIsInCity(mPosition.x, mPosition.z);
+	bool inCity = gTerrain->LocationIsInBounds(mPosition.x, mPosition.z);
 	if (inCity)
 	{
 		cS3DVector3 minimum, maximum;
@@ -369,7 +369,7 @@ void cSC4Helicopter::DetectCollisions()
 	float limit = altitude + 30.0f;
 	if (mPosition.y < limit)
 	{
-		cISC4RegionTable *regions = gRegionTable;
+		cISC4LotManager *regions = gLotManager;
 		int32_t region = inCity ? regions->GetRegion(mPosition) : 0;
 		if (region == regions->GetRegion(mHome))
 		{

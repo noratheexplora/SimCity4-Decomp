@@ -52,19 +52,20 @@ class cDialogCallback
 public:
 	virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
 };
-class cMainWindow
+class cIGZWin;
+class cIGZWinMgr
 {
 public:
 	SC4_SLOTS16(a) SC4_SLOTS4(b)
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void RemoveDialog(cDialogWindow *dialog);                    // +0x5c
+	virtual void DestroyWindow(cDialogWindow *dialog);                    // +0x5c
 	SC4_SLOTS4(c) SC4_SLOTS4(d) SC4_SLOTS4(e)
 	virtual void vfn_0x90();
-	virtual void SetFocus(int window);                                   // +0x94
+	virtual void GZSetFocus(cIGZWin *window);                                   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual int RunModal(cDialogWindow *dialog);                         // +0xa4
+	virtual int DoModalWin(cDialogWindow *dialog);                         // +0xa4
 };
-class cModalDialogs
+class cModalWindowHost
 {
 public:
 	SC4_SLOTS4(a)
@@ -73,11 +74,11 @@ public:
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void Push(cDialogWindow *dialog, int);                       // +0x28
 };
-class cView3D
+class cISC4View3DWin
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual int GetWindow();                                             // +0x0c
+	virtual cIGZWin *AsIGZWin();                                             // +0x0c
 };
 struct cGZPersistResourceKey
 {
@@ -91,14 +92,14 @@ struct tQueryContext
 };
 
 extern cAdvisorSystem *DAT_00b43cb8;
-extern cModalDialogs *DAT_00b43ce0;
-extern cView3D *DAT_00b43dc4;
+extern cModalWindowHost *DAT_00b43ce0;
+extern cISC4View3DWin *DAT_00b43dc4;
 extern tQueryContext *DAT_00b21840;
 extern int DAT_00b21844;
 extern void *DAT_00b21848;
 extern cDialogWindow *DAT_00b2184c;
 extern "C" cDialogWindow *__cdecl CreateDialogFromKey(cGZPersistResourceKey *key, int, uint32_t);   // 0x005F9390
-cMainWindow *FUN_00913c46();
+cIGZWinMgr *RZGetWinMgr();
 void FUN_004c4340();
 void FUN_004c4370();
 void FUN_004cc660();
@@ -170,9 +171,9 @@ bool DoZoneBasedQueryDialog(int type, int x, int z)
 		context.field_0x0c = 0;
 		dialog->AddRef();
 		dialog->SetCallback(0x22ba0121, (void *)FUN_004cc660, &context);
-		cMainWindow *mainWindow = FUN_00913c46();
+		cIGZWinMgr *windowManager = RZGetWinMgr();
 		DAT_00b43ce0->Push(dialog, 1);
-		int answer = mainWindow->RunModal(dialog);
+		int answer = windowManager->DoModalWin(dialog);
 		DAT_00b43ce0->Pop(dialog);
 		DAT_00b21848 = 0;
 		DAT_00b21840 = 0;
@@ -185,9 +186,9 @@ bool DoZoneBasedQueryDialog(int type, int x, int z)
 			dialog->SetCallback(0x22ba0121, (void *)FUN_004cc6a0, &context);
 		}
 		dialog->SetCallback(0x22ba0121, (void *)FUN_004c4370, callback);
-		mainWindow->RemoveDialog(dialog);
+		windowManager->DestroyWindow(dialog);
 		dialog->Release();
-		mainWindow->SetFocus(DAT_00b43dc4->GetWindow());
+		windowManager->GZSetFocus(DAT_00b43dc4->AsIGZWin());
 		if (callback)
 		{
 			callback->Release();

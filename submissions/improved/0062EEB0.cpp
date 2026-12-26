@@ -40,12 +40,12 @@ public:
 	SLOT(0c) SLOT4(1) SLOT(20) SLOT(24)
 	virtual void SetNetworkFlag(uint32_t flag);                      // +0x28
 	virtual void ClearNetworkFlag(uint32_t flag);                    // +0x2c
-	virtual uint32_t GetNetworkFlags();                              // +0x30
+	virtual uint32_t GetNetworkFlag();                              // +0x30
 	SLOT(34) SLOT(38) SLOT(3c) SLOT(40) SLOT(44)
 	virtual void vfn_0x48(int value);                                // +0x48
 	SLOT(4c) SLOT4(5) SLOT4(6) SLOT(70) SLOT(74)
-	virtual void SetPiece(int id, uint8_t rotation);                 // +0x78
-	virtual void AddTriangle(const cS3DVector3 *vertices, const float *texCoords, const cTriangleIndices &indices, uint32_t texture);   // +0x7c
+	virtual void SetQuadDraw(int id, uint8_t rotation);                 // +0x78
+	virtual void AddPart(const cS3DVector3 *vertices, const float *texCoords, const cTriangleIndices &indices, uint32_t texture);   // +0x7c
 	SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
 	virtual cISC4Occupant *AsOccupant();                             // +0xc0
 	SLOT(c4) SLOT(c8) SLOT(cc) SLOT4(d) SLOT4(e) SLOT4(f) SLOT(100) SLOT(104) SLOT(108) SLOT(10c)
@@ -131,7 +131,7 @@ class cSC4NetworkTool
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b) SLOT4(c)
 	SLOT(d0) SLOT(d4)
-	virtual void CreateOccupant(tNetworkCell *cell, cISC4NetworkOccupant **occupant, uint32_t *key, uint32_t type);   // +0xd8
+	virtual void CreateNetworkOccupant(tNetworkCell *cell, cISC4NetworkOccupant **occupant, uint32_t *key, uint32_t type);   // +0xd8
 
 	void PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetworkRules *rules, std::list<cISC4NetworkOccupant *> *created);
 	void AddModel(cISC4NetworkOccupant *occupant, int id, const cS3DVector3 *offset, uint8_t rotation, int index);    // 0x00624860
@@ -156,7 +156,7 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 {
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
 	uint32_t key[12];
-	CreateOccupant(cell, occupant.AsPP(), key, 0x49cc1bcd);
+	CreateNetworkOccupant(cell, occupant.AsPP(), key, 0x49cc1bcd);
 	cS3DVector3 position;
 	occupant->AsOccupant()->GetPosition(&position);
 	cS3DVector3 offset;
@@ -164,11 +164,11 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 	offset.z = 0.0f;
 	offset.x = 0.0f;
 	AddModel(occupant, piece->id, &offset, piece->rotation, 0);
-	occupant->SetPiece(piece->id, piece->rotation);
+	occupant->SetQuadDraw(piece->id, piece->rotation);
 	occupant->ClearNetworkFlag(0x2000000);
 	occupant->ClearNetworkFlag(0x4000000);
 	occupant->SetNetworkFlag(0x8000000);
-	if (occupant->GetNetworkFlags() & 0x10000000)
+	if (occupant->GetNetworkFlag() & 0x10000000)
 		occupant->ClearNetworkFlag(0x4000);
 	else
 		occupant->SetNetworkFlag(0x4000);
@@ -288,10 +288,10 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 			triangles[3].a = 0;
 			triangles[3].b = 3;
 			triangles[3].c = 2;
-			occupant->AddTriangle(vertices, texCoords, triangles[0], segment->texture);
-			occupant->AddTriangle(vertices, texCoords, triangles[1], segment->texture);
-			occupant->AddTriangle(vertices, texCoords, triangles[2], segment->texture);
-			occupant->AddTriangle(vertices, texCoords, triangles[3], segment->texture);
+			occupant->AddPart(vertices, texCoords, triangles[0], segment->texture);
+			occupant->AddPart(vertices, texCoords, triangles[1], segment->texture);
+			occupant->AddPart(vertices, texCoords, triangles[2], segment->texture);
+			occupant->AddPart(vertices, texCoords, triangles[3], segment->texture);
 		}
 	}
 

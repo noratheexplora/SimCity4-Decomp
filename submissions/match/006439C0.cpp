@@ -15,7 +15,7 @@ struct cS3DVector3 {
 struct cTriangleIndices { long a, b, c; };
 struct cSC4NetworkOccupant {
     V4(0x0) V4(0x1) V4(0x2) V4(0x3) V4(0x4) V4(0x5) V4(0x6) virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-    virtual void AddTriangle(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, const cTriangleIndices &indices, unsigned long texture);   // +0x7c
+    virtual void AddPart(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, const cTriangleIndices &indices, unsigned long texture);   // +0x7c
 };
 struct sWallHeights { char pad_0x00[0xc]; float topA; float topB; };   // +0x0c, +0x10
 extern const cTriangleIndices g_aa8f1c, g_aa8f28, g_aa8f34, g_aa8f40;
@@ -56,10 +56,10 @@ void __stdcall cSC4NetworkTool::AddRetainingWall(cSC4NetworkOccupant *occupant, 
         texCoords[3].x = vertices[3].x * kTexturesPerMetre;
         texCoords[3].y = vertices[3].y * kTexturesPerMetre;
     }
-    occupant->AddTriangle(vertices, texCoords, g_aa8f1c, 0xbb0000);
-    occupant->AddTriangle(vertices, texCoords, g_aa8f28, 0xbb0000);
-    occupant->AddTriangle(vertices, texCoords, g_aa8f34, 0xbb0000);
-    occupant->AddTriangle(vertices, texCoords, g_aa8f40, 0xbb0000);
+    occupant->AddPart(vertices, texCoords, g_aa8f1c, 0xbb0000);
+    occupant->AddPart(vertices, texCoords, g_aa8f28, 0xbb0000);
+    occupant->AddPart(vertices, texCoords, g_aa8f34, 0xbb0000);
+    occupant->AddPart(vertices, texCoords, g_aa8f40, 0xbb0000);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

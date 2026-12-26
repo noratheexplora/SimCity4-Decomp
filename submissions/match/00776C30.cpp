@@ -40,15 +40,15 @@ public:
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
 	SLOT(c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT(80) SLOT(84) SLOT(88)
-	virtual int GetHeight();                               // +0x8c
+	virtual int GetLineHeight();                               // +0x8c
 	SLOT4(9) SLOT4(a) SLOT4(b)
-	virtual int GetTextWidth(const char *text, unsigned int length);   // +0xc0
+	virtual int GetStringWidth(const char *text, unsigned int length);   // +0xc0
 	SLOT(c4) SLOT(c8)
-	virtual void DrawText(cIGZBuffer *buffer, int x, int y, const char *text, unsigned int length, unsigned int color,
+	virtual void DrawTextLine(cIGZBuffer *buffer, int x, int y, const char *text, unsigned int length, unsigned int color,
 		unsigned int background, int, int);                // +0xcc
 	SLOT(d0) SLOT(d4) SLOT(d8)
-	virtual bool BeginDraw(cIGZBuffer *buffer);            // +0xdc
-	virtual void EndDraw(cIGZBuffer *buffer);              // +0xe0
+	virtual bool LockSurfaceForFontUse(cIGZBuffer *buffer);            // +0xdc
+	virtual void UnlockSurfaceForFontUse(cIGZBuffer *buffer);              // +0xe0
 };
 class cIGZDisplay
 {
@@ -220,7 +220,7 @@ void cLoadingScreen::Draw()
 		int moveY = (mArea.bottom - imageRect->bottom + imageRect->top - 60) / 2 - centered.top;
 		centered.Offset(moveX, moveY);
 		DrawWithMask(mCanvas, mImage, mImageMask, *mImage->GetRect(), centered);
-		if (mTextFont->BeginDraw(mCanvas))
+		if (mTextFont->LockSurfaceForFontUse(mCanvas))
 		{
 			int y = mTextArea.top;
 			for (int i = 0; i < 3; ++i)
@@ -228,13 +228,13 @@ void cLoadingScreen::Draw()
 				cIGZFont *font = i != 0 ? mTextFont : mTitleFont;
 				if (!mLines[i].empty())
 				{
-					int width = font->GetTextWidth(mLines[i].ToChar(), mLines[i].Strlen());
-					font->DrawText(mCanvas, (mTextArea.Width() - width) / 2, y, mLines[i].ToChar(), mLines[i].Strlen(),
+					int width = font->GetStringWidth(mLines[i].ToChar(), mLines[i].Strlen());
+					font->DrawTextLine(mCanvas, (mTextArea.Width() - width) / 2, y, mLines[i].ToChar(), mLines[i].Strlen(),
 						mLineColors[i], mBackgroundColor, 0, 0);
 				}
-				y += font->GetHeight() + 2;
+				y += font->GetLineHeight() + 2;
 			}
-			mTextFont->EndDraw(mCanvas);
+			mTextFont->UnlockSurfaceForFontUse(mCanvas);
 		}
 		services.mDisplay->Blit(mCanvas, mCanvas->GetRect(), &mArea);
 		services.mDevice->Flip();

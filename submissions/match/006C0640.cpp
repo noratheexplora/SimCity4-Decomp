@@ -9,7 +9,7 @@ struct tBuildingInfo
 	std::vector<tTypeCountMap> capacities;   // +0x0c
 	bool scaled;                             // +0x18
 };
-class cSC4DevelopmentSimulator
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	virtual void vfn_0x00();	virtual void vfn_0x04();	virtual void vfn_0x08();	virtual void vfn_0x0c();	virtual void vfn_0x10();
@@ -22,7 +22,7 @@ public:
 	virtual void vfn_0x8c();	virtual void vfn_0x90();	virtual void vfn_0x94();	virtual void vfn_0x98();
 	virtual tBuildingInfo *GetBuildingInfo(uint32_t buildingType);   // +0x9c
 };
-extern cSC4DevelopmentSimulator *gDevelopmentSimulator;   // 0x00B43D68
+extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator;   // 0x00B43D68
 inline int RoundToInt(float value)
 {
 	float biased = value + 12582912.0f;
@@ -62,7 +62,7 @@ unsigned short cSC4Lot::GetAvailableCapacity(uint32_t type, bool includeFull)
 			return 0;
 	}
 	// the binary loads the global before the GetBuildingType call: a local, as in the matched 0x004C9520
-	cSC4DevelopmentSimulator *simulator = gDevelopmentSimulator;
+	cISC4BuildingDevelopmentSimulator *simulator = gBuildingDevelopmentSimulator;
 	tBuildingInfo *info = simulator->GetBuildingInfo(GetBuildingType(1));
 	std::vector<tTypeCountMap> &types = info->capacities;
 	for (uint32_t i = 0, count = types.size(); i < count; ++i)

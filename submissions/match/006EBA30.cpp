@@ -48,8 +48,8 @@ public:
 	V(b) V(c) V(d)
 	virtual cISCPropertyHolder *AsPropertyHolder();
 };
-class cISC4BuildingDevelopmentSimulator { public: V16(a) V16(b) V16(c) V(d) V(e) V(f) virtual bool GetStation(cISCPropertyHolder *holder, unsigned long type, sStationInfo *info); };
-class cISC4BudgetSimulator { public: V16(a) V4(b) V4(c) V4(d) virtual bool HasDepartment(cISCPropertyHolder *holder, unsigned long type); };
+class cISC4BudgetSimulator { public: V16(a) V16(b) V16(c) V(d) V(e) V(f) virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *holder, unsigned long type, sStationInfo *info); };
+class cISC4DepartmentBudget { public: V16(a) V4(b) V4(c) V4(d) virtual bool IsLocallyFundedObjectInDepartment(cISCPropertyHolder *holder, unsigned long type); };
 bool GetPropertyValue(cISCPropertyHolder *holder, unsigned long id, float *value);
 
 typedef std::pair<unsigned long, cISC4Occupant *> tPlant;
@@ -60,8 +60,8 @@ public:
 	void FindPowerPlants(cISC4Occupant **weakest, SC4Percentage *weakestStrength, cISC4Occupant **mostLoaded, int *mostLoadedPercent);
 
 	char pad_0x00[0x1c];
-	cISC4BuildingDevelopmentSimulator *buildings;
-	cISC4BudgetSimulator *budget;
+	cISC4BudgetSimulator *budgetSimulator;
+	cISC4DepartmentBudget *departmentBudget;
 	char pad_0x24[0x298 - 0x24];
 	tPlantList plants;
 };
@@ -76,7 +76,7 @@ void cSC4PowerSimulator::FindPowerPlants(cISC4Occupant **weakest, SC4Percentage 
 	{
 		cISCPropertyHolder *holder = it->second->AsPropertyHolder();
 		sStationInfo info;
-		if (buildings->GetStation(holder, 0xca58e540, &info) && budget->HasDepartment(holder, 0xca58e540) && info.strength.value < strength.value)
+		if (budgetSimulator->GetBudgetItemForPurpose(holder, 0xca58e540, &info) && departmentBudget->IsLocallyFundedObjectInDepartment(holder, 0xca58e540) && info.strength.value < strength.value)
 		{
 			weak = it->second;
 			strength = info.strength;

@@ -63,7 +63,7 @@ public:
 	SLOT(c0) SLOT(c4) SLOT(c8)
 	virtual cISC4BuildingOccupant *vfn_0xcc(unsigned int id);    // +0xcc
 };
-class cISC4City
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8)
@@ -83,7 +83,7 @@ public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30)
 	virtual float GetAltitude(float x, float z);                 // +0x34
 };
-extern cISC4City *DAT_00b43d68;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
 extern cISC4PropManager *DAT_00b43d10;
 extern cISTETerrain *DAT_00b43cf4;
 

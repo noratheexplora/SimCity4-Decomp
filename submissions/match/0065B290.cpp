@@ -103,7 +103,7 @@ public:
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
 	virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c(); virtual void vfn_0x180(); virtual void vfn_0x184();
 	virtual void vfn_0x188();
-	virtual bool AreHeightsReady(int cellX, int cellZ);   // 0x18c
+	virtual bool CellIsInBounds(int cellX, int cellZ);   // 0x18c
 };
 extern cISC4City *DAT_00b43cec;
 extern const tRenderState baseState_0065B290;      // 0x00B46878
@@ -114,7 +114,7 @@ class cISC4NetworkOccupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool HasAnyNetworkFlag(uint32_t flags);   // 0x20
+	virtual bool HasNetworkFlag(uint32_t flags);   // 0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
@@ -130,13 +130,13 @@ public:
 	virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c(); virtual void vfn_0x120(); virtual void vfn_0x124();
 	virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138();
 	virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c();
-	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void CreateGeometry(int rotation, bool value, int reserved);   // 0x15c
+	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C(int rotation, bool value, int reserved);   // 0x15c
 	virtual void vfn_0x160();
 	virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174();
 	virtual void vfn_0x178(); virtual void vfn_0x17c(); virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188();
 	virtual void vfn_0x18c(); virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void vfn_0x198();
 	virtual tShade GetShade();   // 0x19c
-	virtual void GetTextures(tTextureHolder **first, tTextureHolder **second);   // 0x1a0
+	virtual void vfn_0x1A0(tTextureHolder **first, tTextureHolder **second);   // 0x1a0
 
 	char pad_0x04[0x5c - 0x04];
 };
@@ -178,9 +178,9 @@ public:
 #pragma code_seg(".text$0065B290")
 int cSC4UndergroundOccupant::Draw(SC4DrawContext *context, bool outline)
 {
-	if (needsGeometry && DAT_00b43cec->AreHeightsReady(cellX, cellZ))
+	if (needsGeometry && DAT_00b43cec->CellIsInBounds(cellX, cellZ))
 	{
-		CreateGeometry(vfn_0x60(), vfn_0x64(), 0);
+		vfn_0x15C(vfn_0x60(), vfn_0x64(), 0);
 		needsGeometry = false;
 	}
 	if (outline)
@@ -221,11 +221,11 @@ int cSC4UndergroundOccupant::Draw(SC4DrawContext *context, bool outline)
 		}
 		return 2;
 	}
-	if (!HasAnyNetworkFlag(0x200000) && context->pass == 1)
+	if (!HasNetworkFlag(0x200000) && context->pass == 1)
 	{
 		tTextureHolder *firstTexture = 0;
 		tTextureHolder *secondTexture = 0;
-		GetTextures(&firstTexture, &secondTexture);
+		vfn_0x1A0(&firstTexture, &secondTexture);
 		context->SetShade(GetShade());
 		if (firstTexture && !firstVertices.empty())
 		{

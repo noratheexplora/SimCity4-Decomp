@@ -27,22 +27,22 @@ struct cS3DVector3
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4AutomataManager
+class cISC4TrafficNetwork
 {
 public:
 	V16 V1 V1
-	virtual float GetAltitude(float x, float z);                                // +0x48
+	virtual float GetRoadAltitude(float x, float z);                                // +0x48
 	V16 V4 V4 V1
-	virtual bool MoveOverTerrain(const cS3DVector3 &from, cS3DVector3 &to, int surfaces);   // +0xb0
+	virtual bool ConstrainVectorToNetworkTile(const cS3DVector3 &from, cS3DVector3 &to, int surfaces);   // +0xb0
 };
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4AutomataManager *GetAutomataManager();                         // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                         // +0xa0
 	V16 V16 V16
-	virtual float GetSizeX();                                                   // +0x164
-	virtual float GetSizeZ();                                                   // +0x168
+	virtual float SizeX();                                                   // +0x164
+	virtual float SizeZ();                                                   // +0x168
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -50,12 +50,12 @@ class cSC4TrafficAutomaton
 {
 public:
 	V4 V4 V4 V1
-	virtual void SetVisible(bool visible);                                      // +0x34
+	virtual void Remove(bool visible);                                      // +0x34
 	V1 V1
-	virtual void SetPosition(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V4 V4 V4 V1
-	virtual void SetFlag(int flag, bool on);                                    // +0x78
-	virtual bool HasFlag(int flag);                                             // +0x7c
+	virtual void SetAutomataFlag(int flag, bool on);                                    // +0x78
+	virtual bool CheckAutomataFlag(int flag);                                             // +0x7c
 	V1 V1
 	virtual float GetCurrentSpeed();                                            // +0x88
 	V64 V1 V1 V1
@@ -90,35 +90,35 @@ bool cSC4TrafficAutomaton::DoStraightLineTick(float distance)
 	distance *= GetSpeedModifier() * GetCurrentSpeed();
 	if (remaining > 0.0f && distance > 0.0f)
 	{
-		if (HasFlag(8) && vfn_0x1ec(1.0f))
+		if (CheckAutomataFlag(8) && vfn_0x1ec(1.0f))
 			remaining = 0.0f;
 		step = step.Normalized() * distance;
 		if (step.Length() >= remaining)
 		{
-			SetFlag(0x20, true);
-			SetFlag(4, true);
+			SetAutomataFlag(0x20, true);
+			SetAutomataFlag(4, true);
 			vfn_0x198(4, 0);
 			return true;
 		}
-		SetFlag(0x20, false);
+		SetAutomataFlag(0x20, false);
 		next = position + step;
-		if (next.x < 0.0f || next.z < 0.0f || DAT_00b43cec->GetSizeX() <= next.x || DAT_00b43cec->GetSizeZ() <= next.z)
+		if (next.x < 0.0f || next.z < 0.0f || DAT_00b43cec->SizeX() <= next.x || DAT_00b43cec->SizeZ() <= next.z)
 			return false;
 		UpdateOrientation(next, direction);
-		cISC4AutomataManager *automataManager = DAT_00b43cec->GetAutomataManager();
-		if (!HasFlag(0x20000))
+		cISC4TrafficNetwork *automataManager = DAT_00b43cec->GetTrafficNetwork();
+		if (!CheckAutomataFlag(0x20000))
 		{
 			int surfaces = vfn_0x234() ? 2 : 0xc49;
-			if (!automataManager->MoveOverTerrain(position, next, surfaces))
-				SetVisible(false);
+			if (!automataManager->ConstrainVectorToNetworkTile(position, next, surfaces))
+				Remove(false);
 			else
-				next.y = automataManager->GetAltitude(next.x, next.z);
+				next.y = automataManager->GetRoadAltitude(next.x, next.z);
 		}
-		SetPosition(next, direction);
+		MoveTo(next, direction);
 		return true;
 	}
-	SetFlag(0x20, true);
-	SetFlag(4, true);
+	SetAutomataFlag(0x20, true);
+	SetAutomataFlag(4, true);
 	vfn_0x198(4, 0);
 	return true;
 }

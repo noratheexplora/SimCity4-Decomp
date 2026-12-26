@@ -16,14 +16,14 @@ struct cSC4Rect
 	int left, top, right, bottom;
 };
 
-class cISC4Simulator                                // TODO(layout): the interface is not identified
+class cISC4OrdinanceSimulator                                // TODO(layout): the interface is not identified
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual bool vfn_0x20(uint32_t id);
 };
-extern cISC4Simulator *gSimulator;                  // 0xB43D90
+extern cISC4OrdinanceSimulator *gOrdinanceSimulator;                  // 0xB43D90
 
 class cISC4Lot
 {
@@ -252,7 +252,7 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 	cSC4CompressedRouteReader reader(route);
 	std::vector<std::vector<unsigned long> > &junctionIDs = junctionGrid->GetData();
 	float cars = (float)travellers;
-	if (gSimulator->vfn_0x20(0xa2bf1ddc))
+	if (gOrdinanceSimulator->vfn_0x20(0xa2bf1ddc))
 		cars = (float)ceil((float)travellers * 0.8f);
 	float tripCost = 0.0f;
 	float junctionCost = 0.0f;

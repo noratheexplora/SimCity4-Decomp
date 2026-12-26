@@ -116,14 +116,14 @@ public:
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual bool Detokenize(const cIGZString &source, cIGZString &result);   // 0x34
+	virtual bool PerformDetokenize(const cIGZString &source, cIGZString &result);   // 0x34
 	virtual bool ConvertToken(cRZString &token, cRZString &value);           // 0x38 (0x00600C20)
 };
 
 #pragma code_seg(".text$00600810")
 // Copies source to result with every #token# replaced; "##" stands for a plain '#'.
 // Returns false if a token has no value.
-bool cSCStringDetokenizer::Detokenize(const cIGZString &source, cIGZString &result)
+bool cSCStringDetokenizer::PerformDetokenize(const cIGZString &source, cIGZString &result)
 {
 	bool converted = true;
 	cRZString text(source.Data(), source.Strlen());

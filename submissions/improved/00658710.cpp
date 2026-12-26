@@ -9,30 +9,30 @@ class cISC4UndergroundOccupant : public cIGZUnknown
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1C();
-	virtual bool HasFlags(uint32_t flags);   // +0x20
+	virtual bool HasNetworkFlag(uint32_t flags);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C();
-	virtual void SetVisible(bool visible);   // +0x50
+	virtual void SetUsable(bool visible);   // +0x50
 	virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual uint32_t GetPieceID();   // +0x5C
+	virtual uint32_t PieceId();   // +0x5C
 	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual bool IsFlipped();   // +0x68
+	virtual bool GetRotationAndFlip();   // +0x68
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual void GetEdgeHeights(float *heights);   // +0x88
+	virtual void GetVertexHeights(float *heights);   // +0x88
 	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual uint32_t GetConnections(int32_t networkType);   // +0x98
+	virtual uint32_t GetEdgeTypesFlag(int32_t networkType);   // +0x98
 	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8();
 	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual void vfn_0xBC();
 	virtual cIGZUnknown *AsOccupant();   // +0xC0
 	virtual void vfn_0xC4();
-	virtual void UpdateModel();   // +0xC8
+	virtual void ReleasePathInfo();   // +0xC8
 	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8();
 	virtual void vfn_0xDC(); virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8();
-	virtual void GetCell(int32_t *x, int32_t *z);   // +0xEC
+	virtual void GetOccupiedCell(int32_t *x, int32_t *z);   // +0xEC
 	virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
 	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11C();
@@ -196,10 +196,10 @@ void cSC4UndergroundNetworkTool::StartPlacing()
 		if (occupant)
 		{
 			bool changed = false;
-			if (!occupant->HasFlags(0x200000))
+			if (!occupant->HasNetworkFlag(0x200000))
 			{
 				float oldHeights[4], newHeights[4];
-				occupant->GetEdgeHeights(oldHeights);
+				occupant->GetVertexHeights(oldHeights);
 				for (int32_t i = 0; i < 4; i++)
 				{
 					newHeights[i] = GetNetworkVertexHt(it->cornerVertices[i]);

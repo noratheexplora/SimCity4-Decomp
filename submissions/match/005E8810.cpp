@@ -87,7 +87,7 @@ struct cISC4EffectsManager
 	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect **effect); // +0x1c
 };
 #define V1(o) virtual void vfn_##o();
-struct cISC4App
+struct cISC4City
 {
 	V1(0x00) V1(0x04) V1(0x08) V1(0x0c) V1(0x10) V1(0x14) V1(0x18) V1(0x1c) V1(0x20) V1(0x24) V1(0x28) V1(0x2c) V1(0x30) V1(0x34) V1(0x38) V1(0x3c)
 	V1(0x40) V1(0x44) V1(0x48) V1(0x4c) V1(0x50) V1(0x54) V1(0x58) V1(0x5c) V1(0x60) V1(0x64) V1(0x68) V1(0x6c) V1(0x70) V1(0x74) V1(0x78) V1(0x7c)
@@ -97,7 +97,7 @@ struct cISC4App
 	V1(0x140) V1(0x144) V1(0x148) V1(0x14c) V1(0x150)
 	virtual cISC4EffectsManager *GetEffectsManager(); // +0x154
 };
-extern cISC4App *gSC4App; // 0xB43CEC
+extern cISC4City *gCity; // 0xB43CEC
 struct sEffectEntry
 {
 	cISC4VisualEffect *effect;
@@ -116,7 +116,7 @@ struct cSC4ModelRegEffects
 cISC4VisualEffect *cSC4ModelRegEffects::AddEffect(const cRZString &key, const cRZString &effectName, uint32_t records)
 {
 	cISC4VisualEffect *result = 0;
-	cISC4EffectsManager *manager = gSC4App->GetEffectsManager();
+	cISC4EffectsManager *manager = gCity->GetEffectsManager();
 	EffectMap::iterator it = effects.find(key);
 	if (it != effects.end())
 	{

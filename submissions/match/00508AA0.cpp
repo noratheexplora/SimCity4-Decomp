@@ -146,15 +146,15 @@ public:
 	virtual void vfn_0x1b4() = 0;
 	virtual void vfn_0x1b8() = 0;
 	virtual void vfn_0x1bc() = 0;
-	virtual bool DoStateTick_0x1c0(float elapsed) = 0;
-	virtual bool DoStateTick_0x1c4(float elapsed) = 0;
-	virtual bool DoStateTick_0x1c8(float elapsed) = 0;
-	virtual bool DoStateTick_0x1cc(float elapsed) = 0;
-	virtual bool DoStateTick_0x1d0(float elapsed) = 0;
-	virtual bool DoStateTick_0x1d4(float elapsed) = 0;
-	virtual bool DoStateTick_0x1d8(float elapsed) = 0;
-	virtual bool DoStateTick_0x1dc(float elapsed) = 0;
-	virtual bool DoStateTick_0x1e0(float elapsed) = 0;
+	virtual bool DoIdleTick(float elapsed) = 0;
+	virtual bool DoRandomWalkTick(float elapsed) = 0;
+	virtual bool DoPlopJumpTick(float elapsed) = 0;
+	virtual bool DoPlayerDriveTick(float elapsed) = 0;
+	virtual bool DoBumpedTick(float elapsed) = 0;
+	virtual bool DoMagnetTick(float elapsed) = 0;
+	virtual bool DoScriptedTick(float elapsed) = 0;
+	virtual bool DoAttachAnimTick(float elapsed) = 0;
+	virtual bool DoCollideTick(float elapsed) = 0;
 	virtual void vfn_0x1e4() = 0;
 	virtual void vfn_0x1e8() = 0;
 	virtual void vfn_0x1ec() = 0;
@@ -210,28 +210,28 @@ bool cSC4Automaton::DoStateTick(float elapsed)
 				handled = true;
 				break;
 			case 7:
-				handled = DoStateTick_0x1c0(elapsed);
+				handled = DoIdleTick(elapsed);
 				break;
 			case 11:
-				handled = DoStateTick_0x1c4(elapsed);
+				handled = DoRandomWalkTick(elapsed);
 				break;
 			case 15:
-				handled = DoStateTick_0x1c8(elapsed);
+				handled = DoPlopJumpTick(elapsed);
 				break;
 			case 16:
-				handled = DoStateTick_0x1cc(elapsed);
+				handled = DoPlayerDriveTick(elapsed);
 				break;
 			case 20:
-				handled = DoStateTick_0x1e0(elapsed);
+				handled = DoCollideTick(elapsed);
 				break;
 			case 18:
-				handled = DoStateTick_0x1d4(elapsed);
+				handled = DoMagnetTick(elapsed);
 				break;
 			case 10:
-				handled = DoStateTick_0x1d8(elapsed);
+				handled = DoScriptedTick(elapsed);
 				break;
 			case 19:
-				handled = DoStateTick_0x1dc(elapsed);
+				handled = DoAttachAnimTick(elapsed);
 				break;
 			}
 		}

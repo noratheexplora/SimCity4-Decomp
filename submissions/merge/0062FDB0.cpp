@@ -81,11 +81,11 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual void GetCellCorners(int x, int z, float *heights);   // +0x44
-	virtual float GetCellHeight(int x, int z);                   // +0x48
+	virtual void GetCellCornerAltitudes(int x, int z, float *heights);   // +0x44
+	virtual float GetMaxSurfaceLevel(int x, int z);                   // +0x48
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual bool IsCellUnderWater(int x, int z);                 // +0x88
+	virtual bool CellHasWater(int x, int z);                 // +0x88
 };
 
 
@@ -151,7 +151,7 @@ public:
 	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0();
-	virtual bool CanBuildBridges();                         // +0x0f4
+	virtual bool AllowBridges();                         // +0x0f4
 	void IdentifyBridges(int &rowCount, int networkType);
 
 private:
@@ -195,7 +195,7 @@ private:
 static float GetLowestCorner(cISTETerrain *terrain, int x, int z)
 {
 	float heights[4];
-	terrain->GetCellCorners(x, z, heights);
+	terrain->GetCellCornerAltitudes(x, z, heights);
 	return std::min(std::min(heights[0], heights[1]), std::min(heights[2], heights[3]));
 }
 #pragma code_seg()
@@ -348,7 +348,7 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 		for (uint32_t cell = mSegments[row].first; cell <= mSegments[row].last; ++cell)
 			ground = std::max(ground, GetLowestCorner(mTerrain, mCells[cell].x, mCells[cell].z));
 		for (uint32_t cell = mSegments[row - 1].first; cell <= mSegments[row - 1].last; ++cell)
-			bank = std::max(bank, mTerrain->GetCellHeight(mCells[cell].x, mCells[cell].z));
+			bank = std::max(bank, mTerrain->GetMaxSurfaceLevel(mCells[cell].x, mCells[cell].z));
 		float rise = bank - ground;
 		if (rise > steepRise)
 			firstSteepHeight = bank;
@@ -385,7 +385,7 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 			for (uint32_t cell = mSegments[row].first; cell <= mSegments[row].last; ++cell)
 				ground = std::max(ground, GetLowestCorner(mTerrain, mCells[cell].x, mCells[cell].z));
 			for (uint32_t cell = mSegments[row + 1].first; cell <= mSegments[row + 1].last; ++cell)
-				bank = std::max(bank, mTerrain->GetCellHeight(mCells[cell].x, mCells[cell].z));
+				bank = std::max(bank, mTerrain->GetMaxSurfaceLevel(mCells[cell].x, mCells[cell].z));
 			float rise = bank - ground;
 			if (rise > steepRise)
 				lastSteepHeight = bank;
@@ -404,7 +404,7 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 	{
 		float ground = 0.0f;
 		for (uint32_t cell = mSegments[firstRow].first; cell <= mSegments[firstRow].last; ++cell)
-			ground = std::max(ground, mTerrain->GetCellHeight(mCells[cell].x, mCells[cell].z));
+			ground = std::max(ground, mTerrain->GetMaxSurfaceLevel(mCells[cell].x, mCells[cell].z));
 		if (ground >= height)
 			break;
 	}
@@ -412,12 +412,12 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 	{
 		float ground = 0.0f;
 		for (uint32_t cell = mSegments[lastRow].first; cell <= mSegments[lastRow].last; ++cell)
-			ground = std::max(ground, mTerrain->GetCellHeight(mCells[cell].x, mCells[cell].z));
+			ground = std::max(ground, mTerrain->GetMaxSurfaceLevel(mCells[cell].x, mCells[cell].z));
 		if (ground >= height)
 			break;
 	}
 	if (height < 0.01)
-		height = mTerrain->GetCellHeight(mCells[mSegments[firstRow].first].x, mCells[mSegments[firstRow].first].z);
+		height = mTerrain->GetMaxSurfaceLevel(mCells[mSegments[firstRow].first].x, mCells[mSegments[firstRow].first].z);
 
 	waterDepth = 0.0f;
 	for (row = firstRow; row < lastRow; ++row)
@@ -428,9 +428,9 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 			const cPoint &position = mCells[cell];
 			int x = position.x;
 			int z = position.z;
-			if (mTerrain->IsCellUnderWater(x, z))
+			if (mTerrain->CellHasWater(x, z))
 			{
-				waterDepth = std::max(waterDepth, height - mTerrain->GetCellHeight(x, z));
+				waterDepth = std::max(waterDepth, height - mTerrain->GetMaxSurfaceLevel(x, z));
 				break;
 			}
 		}
@@ -458,7 +458,7 @@ bool cSC4NetworkTool::FindBridge(int row, int &firstRow, int &lastRow, int &piec
 		bool underWater = false;
 		for (uint32_t cell = mSegments[lastRow].first; cell <= mSegments[lastRow].last; ++cell)
 		{
-			if (mTerrain->IsCellUnderWater(mCells[cell].x, mCells[cell].z))
+			if (mTerrain->CellHasWater(mCells[cell].x, mCells[cell].z))
 			{
 				underWater = true;
 				break;
@@ -486,7 +486,7 @@ bool cSC4NetworkTool::FindBridge(int row, int &firstRow, int &lastRow, int &piec
 // becomes the row at which the network has to stop.
 void cSC4NetworkTool::IdentifyBridges(int &rowCount, int networkType)
 {
-	if (!CanBuildBridges())
+	if (!AllowBridges())
 		return;
 	if (rowCount < 4 || rowCount > mLastUsableRow)
 		return;
@@ -503,7 +503,7 @@ void cSC4NetworkTool::IdentifyBridges(int &rowCount, int networkType)
 		bool underWater = false;
 		for (uint32_t cell = segment.first; cell <= segment.last; ++cell)
 		{
-			if (mTerrain->IsCellUnderWater(mCells[cell].x, mCells[cell].z))
+			if (mTerrain->CellHasWater(mCells[cell].x, mCells[cell].z))
 				underWater = true;
 		}
 		if (!IsStraightRow(row, networkType) || !underWater)

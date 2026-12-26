@@ -413,7 +413,7 @@ public:
 	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
 	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0();
 	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
-	virtual void GetUserDirectory(cIGZString &directory);   // +0xF4
+	virtual void GetMySimDirectory(cIGZString &directory);   // +0xF4
 };
 
 extern cISC4App *gSC4App;            // 0x00B43C94
@@ -487,8 +487,8 @@ public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();   // (called before the object is deleted)
-	virtual bool ReadString(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool ReadInteger(const cRZString &section, const cRZString &key, uint32_t &value);
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);
+	virtual bool ReadNumber(const cRZString &section, const cRZString &key, uint32_t &value);
 private:
 	char pad_0x04[0x3C - 4];
 };
@@ -541,7 +541,7 @@ bool cSC4MySimPool::Import(uint32_t &count)
 		return false;
 
 	cRZString userDirectory;
-	gSC4App->GetUserDirectory(userDirectory);
+	gSC4App->GetMySimDirectory(userDirectory);
 	if (!cRZDirectory::DoesDirectoryExist(userDirectory))
 		cRZDirectory::MakeDirectoryTree(userDirectory);
 	cRZPathParts bitmapPath(userDirectory);
@@ -593,7 +593,7 @@ bool cSC4MySimPool::Import(uint32_t &count)
 					cRZFile::Remove(iniPath);
 					continue;
 				}
-				if (!ini->ReadString("FamilyDescription", "WebPages", description))
+				if (!ini->ReadEntry("FamilyDescription", "WebPages", description))
 				{
 					ini->vfn_0x14();
 					delete ini;
@@ -606,8 +606,8 @@ bool cSC4MySimPool::Import(uint32_t &count)
 				cRZString faceDirectory(userDataPath + "\\" + "Web Pages" + "\\" + description + "\\" + "FamilyGFX" + "\\");
 				cRZPathParts facePath(faceDirectory);
 				facePath.SetExtension(".jpg", false);
-				ini->ReadInteger("FamilyInfo", "sims_family_nummembers", memberCount);
-				ini->ReadString("FamilyInfo", "sims_family_name", familyName);
+				ini->ReadNumber("FamilyInfo", "sims_family_nummembers", memberCount);
+				ini->ReadEntry("FamilyInfo", "sims_family_name", familyName);
 				RZConvertFromSystemEncoding(&familyName, -1, &familyName);
 
 				for (uint32_t member = 1; member <= memberCount; ++member)
@@ -621,20 +621,20 @@ bool cSC4MySimPool::Import(uint32_t &count)
 					uint32_t guid;
 
 					key.Sprintf("sims_familymember%d_name", member);
-					if (!ini->ReadString("FamilyInfo", key, name))
+					if (!ini->ReadEntry("FamilyInfo", key, name))
 						continue;
 					RZConvertFromSystemEncoding(&name, -1, &name);
 					key.Sprintf("sims_familymember%d_gender", member);
-					if (!ini->ReadString("FamilyInfo", key, gender))
+					if (!ini->ReadEntry("FamilyInfo", key, gender))
 						continue;
 					RZConvertFromSystemEncoding(&gender, -1, &gender);
 					key.Sprintf("sims_familymember%d_zodiac", member);
-					if (!ini->ReadString("FamilyInfo", key, zodiac))
+					if (!ini->ReadEntry("FamilyInfo", key, zodiac))
 						continue;
 					RZConvertFromSystemEncoding(&zodiac, -1, &zodiac);
 					zodiac.MakeLower();
 					key.Sprintf("sims_familymember%d_guid", member);
-					if (!ini->ReadInteger("FamilyInfo", key, guid))
+					if (!ini->ReadNumber("FamilyInfo", key, guid))
 						continue;
 
 					faceName.Sprintf("family%d_face", member);

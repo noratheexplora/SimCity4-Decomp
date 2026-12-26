@@ -120,13 +120,13 @@ public:
 	V4 V4 V1 V1 V1
 	virtual void GetBoundingCityCells(cRZRect *cells);                      // +0x2c
 };
-class cISC4Lot
+class cISC4NetworkOccupant
 {
 public:
 	V16 V16 V16
 	virtual cISC4Occupant *AsOccupant();                                    // +0xc0
 };
-class cISC4Automaton
+class cISC4TrafficAutomaton
 {
 public:
 	V4 V1 V1 V1
@@ -134,35 +134,35 @@ public:
 	V4
 	virtual void GetTransform(cS3DTransform *transform);                    // +0x30
 	V1 V1
-	virtual void GetDirection(cS3DVector3 *direction);                      // +0x3c
+	virtual void GetOrientation(cS3DVector3 *direction);                      // +0x3c
 	V4 V4 V1 V1
-	virtual int GetState();                                                 // +0x68
+	virtual int GetDispatchState();                                                 // +0x68
 	V16 V4 V4 V4 V1 V1
-	virtual int HasFlag(int flag);                                          // +0xe4
+	virtual int FindState(int flag);                                          // +0xe4
 	V64 V4 V4 V4 V1 V1 V1
-	virtual cISC4Lot *GetLot();                                             // +0x224
+	virtual cISC4NetworkOccupant *GetNetworkOccupant();                                             // +0x224
 	V4 V1
-	virtual const cS3DVector3 *GetTarget();                                 // +0x23c
+	virtual const cS3DVector3 *GetDispatchDestination();                                 // +0x23c
 };
 // the vehicle this member came with: an automaton first, its occupant interface at +4
-class cSC4Automaton : public cISC4Automaton, public cISC4Occupant
+class cSC4Automaton : public cISC4TrafficAutomaton, public cISC4Occupant
 {
 };
 
-class cISTETerrain
+class cISC4TrafficNetwork
 {
 public:
 	V1
 	virtual void AddRef();
 	virtual void Release();
 	V4 V4 V4 V1 V1 V1
-	virtual float GetAltitude(float x, float z);                            // +0x48
+	virtual float GetRoadAltitude(float x, float z);                            // +0x48
 };
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISTETerrain *GetTerrain();                                     // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                                     // +0xa0
 	V16 V16 V16 V4 V1 V1
 	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);  // +0x17c
 };
@@ -190,7 +190,7 @@ class cSC43DRender
 {
 public:
 	V16 V4 V4 V4 V1 V1
-	virtual void AddModel(int id);                                          // +0x78
+	virtual void MoveModel(int id);                                          // +0x78
 };
 extern cSC43DRender *DAT_00b43dd0;
 struct cViewer { char pad_0x00[0x54]; cS3DVector3 direction; };
@@ -231,10 +231,10 @@ public:
 #pragma code_seg(".text$00547EF0")
 void cSC4CrewMember::Setup()
 {
-	cISTETerrain *terrain = DAT_00b43cec->GetTerrain();
+	cISC4TrafficNetwork *terrain = DAT_00b43cec->GetTrafficNetwork();
 	if (terrain)
 		terrain->AddRef();
-	if (leader->GetState() == 5)
+	if (leader->GetDispatchState() == 5)
 	{
 		cS3DVector3 leaderPosition;
 		cS3DVector3 direction;
@@ -242,9 +242,9 @@ void cSC4CrewMember::Setup()
 		cS3DVector3 modelPosition;
 		cS3DVector3 aim;
 		leader->GetPosition(&leaderPosition);
-		if (leader->HasFlag(0x10))
+		if (leader->FindState(0x10))
 		{
-			leader->GetDirection(&direction);
+			leader->GetOrientation(&direction);
 			cS3DTransform turn;
 			if (DAT_00b21d78.Rand() < 0x7fffffff)
 				turn.RotateY(1.5707964f);
@@ -255,17 +255,17 @@ void cSC4CrewMember::Setup()
 		}
 		else
 		{
-			aim = *leader->GetTarget();
+			aim = *leader->GetDispatchDestination();
 			direction = aim - leaderPosition;
 			float length = direction.Length();
 			if (length > 1e-05f)
 				direction *= DAT_00b0a05c / length;
 			else
-				leader->GetDirection(&direction);
+				leader->GetOrientation(&direction);
 		}
 		position = leaderPosition + direction * DAT_00b21cc8;
 		AdjustPosition(&position);
-		position.y = terrain->GetAltitude(position.x, position.z);
+		position.y = terrain->GetRoadAltitude(position.x, position.z);
 		SetTarget(&position, &direction);
 
 		cS3DTransform turn;
@@ -273,7 +273,7 @@ void cSC4CrewMember::Setup()
 		turn.TransformDirection(direction);
 		modelPosition = leaderPosition + direction * DAT_00b21ccc;
 		AdjustPosition(&modelPosition);
-		modelPosition.y = terrain->GetAltitude(modelPosition.x, modelPosition.z);
+		modelPosition.y = terrain->GetRoadAltitude(modelPosition.x, modelPosition.z);
 
 		cSC4Model *model = modelHolder->model;
 		if (model)
@@ -286,7 +286,7 @@ void cSC4CrewMember::Setup()
 		transform.SetRotation(modelRotation);
 		model->SetTransform(&transform);
 		cSC43DRender *renderer = DAT_00b43dd0;   // kept in ebp across GetId (0x005486C4), not read again
-		renderer->AddModel(model->GetId());
+		renderer->MoveModel(model->GetId());
 		target = aim;
 		currentTarget = target;
 		PostSound(0xaa0f3f75, leader, DAT_00a9b2b8[kind], 0, 0, 0);
@@ -305,17 +305,17 @@ void cSC4CrewMember::Setup()
 		transform.TransformDirection(forward);
 		position = leaderPosition + forward * DAT_00b21ccc;
 		cRZRect cells;   // in the scope of the whole branch: its frame slot (+0x4c) is given out before those of the vectors
-		cISC4Lot *lot = leader->GetLot();
-		if (lot)
+		cISC4NetworkOccupant *occupant = leader->GetNetworkOccupant();
+		if (occupant)
 		{
-			lot->AsOccupant()->GetBoundingCityCells(&cells);
+			occupant->AsOccupant()->GetBoundingCityCells(&cells);
 			int cellX, cellZ;
 			DAT_00b43cec->PositionToCell(position.x, position.z, cellX, cellZ);
 			if (cellX < cells.left || cellX > cells.right || cellZ < cells.top || cellZ > cells.bottom)
 				position = leaderPosition + -forward * DAT_00b21ccc;
 		}
 		AdjustPosition(&position);
-		position.y = terrain->GetAltitude(position.x, position.z);
+		position.y = terrain->GetRoadAltitude(position.x, position.z);
 		cS3DVector3 facing = -DAT_00b43dd8->direction;
 		SetTarget(&position, &facing);
 	}

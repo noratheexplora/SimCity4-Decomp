@@ -60,7 +60,7 @@ public:
 	virtual void vfn_0x14();
 };
 
-class cISC4LotDeveloper
+class cISC4Demolition
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -113,7 +113,7 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c(cISC4Lot *lot, cSC4LotConfiguration *configuration, int, int);
 };
-class cISC4City
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -134,9 +134,9 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c(int x0, int z0, int x1, int z1, int, cGridLineLayer *, int, int);
 };
-extern cISC4LotDeveloper *DAT_00b43d00;
+extern cISC4Demolition *DAT_00b43d00;
 extern cISC4LotManager *DAT_00b43d08;
-extern cISC4City *DAT_00b43d68;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
 
 class cSC4WinLotConfigurationEditor
 {
@@ -156,7 +156,7 @@ private:
 void cSC4WinLotConfigurationEditor::Refresh3DView()
 {
 	cISC4LotManager *lotManager = DAT_00b43d08;
-	cISC4LotDeveloper *lotDeveloper = DAT_00b43d00;
+	cISC4Demolition *lotDeveloper = DAT_00b43d00;
 	if (mLotConfiguration)
 	{
 		cSC4CellRegion region(tCellRect(0, 0, 26, 26), true);
@@ -166,7 +166,7 @@ void cSC4WinLotConfigurationEditor::Refresh3DView()
 		lotDeveloper->vfn_0x18(1, region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
 		filter->Release();
 		lotManager->vfn_0x64(0, 0, 26, 26);
-		cISC4City *city = DAT_00b43d68;
+		cISC4BuildingDevelopmentSimulator *city = DAT_00b43d68;
 		cISC4Lot *lot = 0;
 		uint8_t zone = mLotConfiguration->vfn_0x38();
 		if (field_0x1e0 == 0)

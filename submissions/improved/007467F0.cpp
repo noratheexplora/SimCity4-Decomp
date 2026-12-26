@@ -32,7 +32,7 @@ public:
 	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
-	virtual void Invalidate(int first, int count, tCellRegion *region, int flags);   // +0x110
+	virtual void RedisplayTerrain(int first, int count, tCellRegion *region, int flags);   // +0x110
 
 	void UpdateFlood();
 	void RestoreWater(std::vector<float> *levels);                 // 0x744d60
@@ -76,7 +76,7 @@ void cSTETerrain::UpdateFlood()
 		RestoreWater(&field_0x40);
 		tCellRegion &region = floodRegion;
 		PostMessage_007467F0(0x678e6e3a, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
-		Invalidate(0, 1, &region, 0);
+		RedisplayTerrain(0, 1, &region, 0);
 		return;
 	}
 	for (int z = floodRegion.top; z < floodRegion.bottom; z++)
@@ -128,7 +128,7 @@ void cSTETerrain::UpdateFlood()
 		region.bottom = cellCountZ;
 	floodIteration++;
 	PostMessage_007467F0(0x678e6e3a, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
-	Invalidate(0, 1, &region, 0);
+	RedisplayTerrain(0, 1, &region, 0);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

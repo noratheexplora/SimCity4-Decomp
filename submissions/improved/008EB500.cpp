@@ -55,7 +55,7 @@ struct sGrabDesc   // TODO(layout)
 	sGrabDesc(const sGrabDesc &o) : kind(o.kind), bits(o.bits) {}
 };
 
-class cIGZSurface
+class cIGZBuffer
 {
 public:
 	virtual bool QueryInterface(u32 iid, void **out);   // +0x0
@@ -116,7 +116,7 @@ public:
 	virtual bool QueryInterface(u32 iid, void **out);
 	virtual u32 AddRef();
 	virtual u32 Release();
-	virtual cIGZSurface *CopyColorBuffer(int x, int y, int w, int h, cIGZSurface *surface);   // +0xC
+	virtual cIGZBuffer *CopyColorBuffer(int x, int y, int w, int h, cIGZBuffer *surface);   // +0xC
 };
 
 class cGDriverBase   // buffer-region extension, vtable 00ACC634 at +0; TODO(layout)
@@ -135,7 +135,7 @@ public:
 class cGDriver : public cGDriverBase, public cIGLColorBufferCopy   // TODO(layout)
 {
 public:
-	cIGZSurface *CopyColorBuffer(int x, int y, int w, int h, cIGZSurface *surface);
+	cIGZBuffer *CopyColorBuffer(int x, int y, int w, int h, cIGZBuffer *surface);
 	bool DrawBufferRegion(u32 region, int x, int y, int width, int height, int destX, int destY);
 	void FlushPrimitives();   // 0x008E0100
 	char pad_0x8[0xa8 - 8];
@@ -155,7 +155,7 @@ public:
 };
 
 #pragma code_seg(".text$008EB340")
-cIGZSurface *cGDriver::CopyColorBuffer(int x, int y, int w, int h, cIGZSurface *surface)
+cIGZBuffer *cGDriver::CopyColorBuffer(int x, int y, int w, int h, cIGZBuffer *surface)
 {
 	int right = x + w;
 	int bottom = y + h;

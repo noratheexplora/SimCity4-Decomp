@@ -393,11 +393,11 @@ struct sAdviceEntry
 	int32_t f4, f8, fc;
 };
 
-class cDateService : public cIGZUnknown
+class cISC4Simulator : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual class cICalendar *GetCalendar() = 0;         // +0x1C
+	virtual class cICalendar *GetSimDate() = 0;         // +0x1C
 };
 class cICalendar : public cIGZUnknown
 {
@@ -410,7 +410,7 @@ public:
 	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
 	virtual int32_t GetDay() = 0;                   // +0x68
 };
-extern cDateService *gDateService;   // 0x00B43D5C
+extern cISC4Simulator *gSimulator;   // 0x00B43D5C
 
 class cAdvSysI : public cIGZUnknown
 {
@@ -581,7 +581,7 @@ bool cSC4Advisor::Simulate(int32_t mode)
 {
 	if (mode == 0)
 	{
-		mDay = gDateService->GetCalendar()->GetDay();
+		mDay = gSimulator->GetSimDate()->GetDay();
 		simulate_day();
 	}
 	else if (mode == 1)

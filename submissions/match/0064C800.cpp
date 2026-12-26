@@ -43,7 +43,7 @@ struct PPOccData {
     void DrawPowerlines(DCtx *ctx);
 };
 struct IRend { V16 V4 V1 V1 virtual void Xform(Vec3 *out, const Vec3 *n, const Vec3 *p); };
-struct IRendMgr { V4 V4 V1 virtual IRend *Get(); };
+struct cISC43DRender { V4 V4 V1 virtual IRend *Get(); };
 typedef std::hash_map<unsigned int, int **> tTextureMap;
 extern tTextureMap DAT_00b46784;
 extern int DAT_00b0c0a8;
@@ -51,7 +51,7 @@ extern Vec3 DAT_00b0c0b0;
 extern float DAT_00b0c0ac;
 extern float DAT_00b46778;
 extern int DAT_00b4677c;
-extern IRendMgr *DAT_00b43dd0;
+extern cISC43DRender *DAT_00b43dd0;
 void __cdecl GetNormalToTriangle(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *n);
 inline void Norm(Vec3 &v)
 {

@@ -191,7 +191,7 @@ struct Highlight {
 typedef std::multiset<Highlight> HighlightSet;   // insert: 0x7A0AE0
 
 // simulators, named after the global they are read from
-struct cSim_B43D78 { V16 V4 V1 virtual void GetValue(cISC4Occupant *, const float &scale, float *value, int *level); virtual void GetOccupants(OccupantList &); };
+struct cISC4FireProtectionSimulator { V16 V4 V1 virtual void GetOccupantCoverage(cISC4Occupant *, const float &scale, float *value, int *level); virtual void GetFireStations(OccupantList &); };
 struct cSim_B43D98 { V16 V4 virtual void GetValue(cISC4Occupant *, const float &scale, float *value, int *level); virtual void GetOccupants(OccupantList &); };
 struct cSim_B43DA4 {
 	V16 V16 V4 V4 V4 V1
@@ -200,11 +200,11 @@ struct cSim_B43DA4 {
 	V1 virtual void vfn_0xc4(OccupantList &, int);
 };
 struct cSim_B43D70 { V4 V4 virtual bool vfn_0x20(char *found, int *cellX, int *cellZ); };
-struct cSim_B43D9C { V16 V16 V4 V4 V4 V1 V1 virtual void GetOccupants(OccupantList &); };
+struct cISC4PollutionSimulator { V16 V16 V4 V4 V4 V1 V1 virtual void GetGarbageBuildings(OccupantList &); };
 struct cSim_B43DA0 { V16 V4 V4 V1 virtual void GetOccupants(OccupantList &); };
 struct cSim_B43D94 { V16 V4 V4 V4 virtual void GetOccupants(OccupantList &); };
 struct cISTETerrain { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };
-struct cISC4EffectsManager { V4 V1 V1 V1 virtual bool CreateEffect(const char *name, void **effect); };
+struct cISC4EffectsManager { V4 V1 V1 V1 virtual bool CreateVisualEffect(const char *name, void **effect); };
 
 struct cISC4OccupantFilter : cIGZUnknown
 {
@@ -243,15 +243,15 @@ struct cISC4OccupantManager {
 };
 struct ZoneColumn { char *begin; char *end; char *capacity; };
 struct ZoneGrid { ZoneColumn *columns; };
-struct cISC4ZoneManager { V4 V4 V4 virtual int GetWidth(); virtual int GetHeight(); V4 V4 V1 V1 V1 virtual ZoneGrid *GetZones(); };
-struct cISC4City { V4 V1 virtual cISC4ZoneManager *GetZoneManager(); };
+struct cISC4SimGrid { V4 V4 V4 virtual int GetWidth(); virtual int GetHeight(); V4 V4 V1 V1 V1 virtual ZoneGrid *GetColumns(); };
+struct cISC4ZoneManager { V4 V1 virtual cISC4SimGrid *GetZoneGrid(); };
 
-extern cSim_B43D78 *gB43D78; extern cSim_B43D98 *gB43D98; extern cSim_B43DA4 *gB43DA4; extern cSim_B43D70 *gB43D70;
-extern cSim_B43D9C *gB43D9C; extern cSim_B43DA0 *gB43DA0; extern cSim_B43D94 *gB43D94; extern cSim_B43D94 *gB43DA8;
+extern cISC4FireProtectionSimulator *gB43D78; extern cSim_B43D98 *gB43D98; extern cSim_B43DA4 *gB43DA4; extern cSim_B43D70 *gB43D70;
+extern cISC4PollutionSimulator *gB43D9C; extern cSim_B43DA0 *gB43DA0; extern cSim_B43D94 *gB43D94; extern cSim_B43D94 *gB43DA8;
 extern cISTETerrain *gTerrain;                    // 0xB43CF4
 extern cISC4EffectsManager *gEffectsManager;      // 0xB43D1C
 extern cISC4OccupantManager *gOccupantManager;    // 0xB43D0C
-extern cISC4City *DAT_00b43d14;
+extern cISC4ZoneManager *DAT_00b43d14;
 
 class cSC4WinMapView {
 public:
@@ -272,15 +272,15 @@ bool cSC4WinMapView::UpdateHighlights()
 	{
 		case 3:
 		{
-			cSim_B43D78 *simulator = gB43D78;
-			simulator->GetOccupants(occupants);
+			cISC4FireProtectionSimulator *simulator = gB43D78;
+			simulator->GetFireStations(occupants);
 			OccupantList::iterator end = occupants.end();
 			for (OccupantList::iterator it = occupants.begin(); it != end; ++it)
 			{
 				cISC4Occupant *occupant = *it;
 				float value;
 				int level;
-				simulator->GetValue(occupant, 0.5f, &value, &level);
+				simulator->GetOccupantCoverage(occupant, 0.5f, &value, &level);
 				AddHighlight(occupant, level);
 			}
 			break;
@@ -345,7 +345,7 @@ bool cSC4WinMapView::UpdateHighlights()
 				{
 					cISC4EffectsManager *effectsManager = gEffectsManager;
 					const char *name = effectName.c_str();
-					if (effectsManager->CreateEffect(name, effect.AsPPVoid()))
+					if (effectsManager->CreateVisualEffect(name, effect.AsPPVoid()))
 					{
 						cS3DTransform transform;
 						transform.SetPosition(highlight.pos);
@@ -363,20 +363,20 @@ bool cSC4WinMapView::UpdateHighlights()
 		}
 		case 6:
 		{
-			gB43D9C->GetOccupants(occupants);
+			gB43D9C->GetGarbageBuildings(occupants);
 			OccupantList::iterator end = occupants.end();
 			for (OccupantList::iterator it = occupants.begin(); it != end; ++it)
 				AddHighlight(*it, 0);
 			cISC4OccupantManager *occupantManager = gOccupantManager;
-			cISC4City *city = DAT_00b43d14;
+			cISC4ZoneManager *zoneManager = DAT_00b43d14;
 			cRZAutoRefCount<OccupantTypeFilter> filter(new OccupantTypeFilter);
 			filter->type = 0x6a11bd2b;
-			cISC4ZoneManager *zoneManager = city->GetZoneManager();
-			int width = zoneManager->GetWidth();
-			int height = zoneManager->GetHeight();
+			cISC4SimGrid *zoneGrid = zoneManager->GetZoneGrid();
+			int width = zoneGrid->GetWidth();
+			int height = zoneGrid->GetHeight();
 			for (int cellX = 0; cellX < width; cellX++)
 			{
-				const char *zones = zoneManager->GetZones()->columns[cellX].begin;
+				const char *zones = zoneGrid->GetColumns()->columns[cellX].begin;
 				for (int cellZ = 0; cellZ < height; cellZ++)
 				{
 					if (zones[cellZ] == 0xe)

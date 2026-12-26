@@ -103,7 +103,7 @@ public:
 	virtual void vfn_0x3c() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0;
 	virtual void vfn_0x4c() = 0; virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0;
 	virtual void vfn_0x5c() = 0; virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0;
-	virtual bool GetLotObjectID(uint32_t &id) = 0;         // +0x6c
+	virtual bool GetLotTag(uint32_t &id) = 0;         // +0x6c
 };
 
 class cISC4PropOccupant : public cIGZUnknown
@@ -115,7 +115,7 @@ public:
 
 typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
 
-class cISC4BuildingOccupant : public cIGZUnknown
+class cISC4LotConfiguration : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
@@ -123,7 +123,7 @@ public:
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual void vfn_0x3c() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0;
 	virtual void vfn_0x4c() = 0; virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0;
-	virtual const LotObjects *GetLotObjects() = 0;         // +0x5c
+	virtual const LotObjects *GetLotConfigurationObjectArray() = 0;         // +0x5c
 };
 
 #define VSLOT2(a, b) virtual void a() = 0; virtual void b() = 0;
@@ -133,7 +133,7 @@ public:
 	virtual void vfn_0x0c() = 0;
 	VSLOT2(vfn_0x10, vfn_0x14) VSLOT2(vfn_0x18, vfn_0x1c)
 	virtual void vfn_0x20() = 0;
-	virtual cISC4BuildingOccupant *GetLotConfiguration() = 0;   // +0x24
+	virtual cISC4LotConfiguration *GetLotConfiguration() = 0;   // +0x24
 	VSLOT2(vfn_0x28, vfn_0x2c) VSLOT2(vfn_0x30, vfn_0x34) VSLOT2(vfn_0x38, vfn_0x3c) VSLOT2(vfn_0x40, vfn_0x44)
 	VSLOT2(vfn_0x48, vfn_0x4c) VSLOT2(vfn_0x50, vfn_0x54) VSLOT2(vfn_0x58, vfn_0x5c) VSLOT2(vfn_0x60, vfn_0x64)
 	VSLOT2(vfn_0x68, vfn_0x6c) VSLOT2(vfn_0x70, vfn_0x74) VSLOT2(vfn_0x78, vfn_0x7c) VSLOT2(vfn_0x80, vfn_0x84)
@@ -161,7 +161,7 @@ class cISC4NetworkLot : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0;
-	virtual const LotObjects *GetLotObjects() = 0;         // +0x14
+	virtual const LotObjects *GetLotConfigurationObjectArray() = 0;         // +0x14
 };
 
 class cISC4NetworkLotManager : public cIGZUnknown
@@ -182,9 +182,9 @@ public:
 	virtual void vfn_0x64() = 0;
 	VSLOT2(vfn_0x68, vfn_0x6c)
 	virtual void vfn_0x70() = 0;
-	virtual void RemoveProp(cISC4Occupant *prop) = 0;                              // +0x74
+	virtual void RemovePropA(cISC4Occupant *prop) = 0;                              // +0x74
 	virtual void vfn_0x78() = 0;
-	virtual void GetNetworkLotProps(OccupantList &props, int cellX, int cellZ) = 0;   // +0x7c
+	virtual void GetStreetProps(OccupantList &props, int cellX, int cellZ) = 0;   // +0x7c
 };
 
 class cISC4PropRequester : public cIGZUnknown
@@ -282,17 +282,17 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 					continue;
 				++lotCells;
 				totalPercentage += lot->vfn_0xf4();
-				cISC4BuildingOccupant *configuration = lot->GetLotConfiguration();
+				cISC4LotConfiguration *configuration = lot->GetLotConfiguration();
 				if (!configuration)
 					continue;
-				objects = configuration->GetLotObjects();
+				objects = configuration->GetLotConfigurationObjectArray();
 			}
 			else
 			{
 				cISC4NetworkLot *networkLot = networkLotManager->GetNetworkLot(x, z);
 				if (!networkLot)
 					continue;
-				objects = networkLot->GetLotObjects();
+				objects = networkLot->GetLotConfigurationObjectArray();
 			}
 			if (!objects)
 				continue;
@@ -317,12 +317,12 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 			if (lot)
 				propManager->GetLotProps(props, lot);
 			else
-				propManager->GetNetworkLotProps(props, x, z);
+				propManager->GetStreetProps(props, x, z);
 			for (OccupantList::iterator it = props.begin(), end = props.end(); it != end; ++it)
 			{
 				cISC4Occupant *prop = *it;
 				uint32_t objectID;
-				if (prop->GetLotObjectID(objectID))
+				if (prop->GetLotTag(objectID))
 				{
 					bool found = false;
 					int index;
@@ -369,7 +369,7 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 							}
 							else
 							{
-								propManager->RemoveProp(prop);
+								propManager->RemovePropA(prop);
 								isFree[index] = true;
 								++freeCount;
 								prop->Release();
@@ -433,7 +433,7 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 			for (; skip != 0; --skip)
 				++it;
 			sPropPlace place = *it;
-			propManager->RemoveProp(place.prop);
+			propManager->RemovePropA(place.prop);
 			place.prop->Release();
 			placed[i].erase(it);
 			place.prop = 0;

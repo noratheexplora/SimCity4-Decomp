@@ -191,7 +191,7 @@ public:
 	virtual void vfn_0x168();
 	virtual void vfn_0x16c();
 	virtual void vfn_0x170();
-	virtual int GetCellCountX();   // +0x174
+	virtual int CellCountX();   // +0x174
 };
 extern cISC4City *DAT_00b43cec;
 extern cIWaterDepth *DAT_00b43cf0;
@@ -227,7 +227,7 @@ void cSC4WaterPathFinder::RebuildDirtyCells()
 {
 	cIWaterDepth *water = DAT_00b43cf0;
 	tDepthMap *depthMap = field_0x3044->GetDepthMap();
-	DAT_00b43cec->GetCellCountX();
+	DAT_00b43cec->CellCountX();
 	cCellIterator cell;
 	cell.SetBounds(dirtyCells.left, dirtyCells.top, dirtyCells.right, dirtyCells.bottom);
 	cell.SetPosition(dirtyCells.left, dirtyCells.top);

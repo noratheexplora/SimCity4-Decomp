@@ -11,8 +11,9 @@ public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void GetVertexCoordinates(long index, int *x, int *z);
+    virtual void GetVertex(long index, int *x, int *z);
     unsigned char GetNeighborFlags(int x, int z);
+    float GetVertexHeight(long index) const { return vertices[index].height; }
 
     char pad_0x4[0x6c - 4];
     cSTETerrainVertex_0073DFF0 *vertices;
@@ -30,6 +31,7 @@ public:
 
     char pad_0x0[0x14];
     cSTETerrain_0073DFF0 *terrain;
+    cSTETerrain_0073DFF0 *GetTerrain() const { return terrain; }
 };
 #pragma code_seg(".text$0073DFF0")
 void cSTESurfaceWater_0073DFF0::Flood(long start, int, float level, std::list<long> &open, std::list<long> &shore, std::list<long> &spill)
@@ -38,29 +40,26 @@ void cSTESurfaceWater_0073DFF0::Flood(long start, int, float level, std::list<lo
     spill.clear();
     std::set<long, cVertexIndexLess_0073DFF0> visited;
     float lowest = level;
-    if (terrain->vertices[start].height <= level)
+    if (GetTerrain()->vertices[start].height <= level)
         open.push_back(start);
     for (std::list<long>::iterator it = open.begin(); it != open.end(); ++it) {
         long current = *it;
-        cSTETerrain_0073DFF0 *vertexTerrain = terrain;
-        float height = vertexTerrain->vertices[current].height;
+        float height = GetTerrain()->vertices[current].height;
         if (height <= level) {
             int x, z;
-            vertexTerrain->GetVertexCoordinates(current, &x, &z);
-            cSTETerrain_0073DFF0 *neighborTerrain = terrain;
-            unsigned char neighbors = neighborTerrain->GetNeighborFlags(x, z);
+            GetTerrain()->GetVertex(current, &x, &z);
+            unsigned char neighbors = GetTerrain()->GetNeighborFlags(x, z);
             unsigned char mask = 1;
             for (int i = 0; i < 8; ++i, mask <<= 1) {
                 if (neighbors & mask) {
-                    long next = terrain->neighborOffsets[i] + current;
-                    float nextHeight = terrain->vertices[next].height;
+                    long next = GetTerrain()->neighborOffsets[i] + current;
+                    float nextHeight = GetTerrain()->vertices[next].height;
                     if (height < nextHeight) {
                         int nextX, nextZ;
-                        terrain->GetVertexCoordinates(next, &nextX, &nextZ);
-                        cSTETerrain_0073DFF0 *nextTerrain = terrain;
-                        unsigned char nextNeighbors = nextTerrain->GetNeighborFlags(nextX, nextZ);
+                        GetTerrain()->GetVertex(next, &nextX, &nextZ);
+                        unsigned char nextNeighbors = GetTerrain()->GetNeighborFlags(nextX, nextZ);
                         if ((nextNeighbors & static_cast<unsigned char>(1 << i)) &&
-                            terrain->vertices[terrain->neighborOffsets[i] + next].height < nextHeight) {
+                            GetTerrain()->vertices[GetTerrain()->neighborOffsets[i] + next].height < nextHeight) {
                             if (std::find(spill.begin(), spill.end(), next) == spill.end())
                                 spill.push_back(next);
                             if (height < lowest)

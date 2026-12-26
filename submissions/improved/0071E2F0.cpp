@@ -95,15 +95,15 @@ struct cCellRect
 };
 class cISCPropertyHolder;
 bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
-class cISC4Occupant
+class cISC4Lot
 {
 public:
 	V1 V1 V1
 	virtual cISCPropertyHolder *AsPropertyHolder();                // +0x0c
 	V4 V4 V1 V1
-	virtual void GetOccupiedCells(cCellRect &cells);               // +0x38
+	virtual void GetBoundingRect(cCellRect &cells);               // +0x38
 	V4 V1 V1
-	virtual void GetCell(int &x, int &z);                          // +0x54
+	virtual void GetLocation(int &x, int &z);                          // +0x54
 };
 template <class T> class cSimGrid
 {
@@ -119,15 +119,15 @@ struct tBudgetItem                                                     // 0x20 b
 	uint32_t id;                                                   // +0x18
 	int field_0x1c;
 };
-class cISC4BudgetItems                                                 // the global at 0xB43D64
+class cISC4BudgetSimulator                                                 // the global at 0xB43D64
 {
 public:
 	V16 V16 V16 V1 V1 V1
-	virtual bool FindItem(cISCPropertyHolder *holder, uint32_t type, tBudgetItem &item);   // +0xcc
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *holder, uint32_t type, tBudgetItem &item);   // +0xcc
 	V4
-	virtual void RemoveItem(cISCPropertyHolder *holder, uint32_t id);                     // +0xe0
+	virtual void RemoveBudgetItemFromBudget(cISCPropertyHolder *holder, uint32_t id);                     // +0xe0
 };
-extern cISC4BudgetItems *DAT_00b43d64;
+extern cISC4BudgetSimulator *DAT_00b43d64;
 
 class cISC4Junction
 {
@@ -152,7 +152,7 @@ typedef std::multimap<uint32_t, tCellPosition> OccupantCellMap;
 class cSC4TrafficSimulator
 {
 public:
-	void RemoveTransitOccupant(cISC4Occupant *occupant);
+	void RemoveTransitOccupant(cISC4Lot *occupant);
 	void UpdateNetworkArea(int left, int top, int right, int bottom);   // 0x0071A860
 private:
 	char pad_0x000[0x4c];
@@ -181,7 +181,7 @@ private:
 };
 
 #pragma code_seg(".text$0071E2F0")
-void cSC4TrafficSimulator::RemoveTransitOccupant(cISC4Occupant *occupant)
+void cSC4TrafficSimulator::RemoveTransitOccupant(cISC4Lot *occupant)
 {
 	if (!occupant)
 		return;
@@ -189,7 +189,7 @@ void cSC4TrafficSimulator::RemoveTransitOccupant(cISC4Occupant *occupant)
 	if (GetPropertyValue(occupant->AsPropertyHolder(), 0x691c863c, type))
 	{
 		int x, z;
-		occupant->GetCell(x, z);
+		occupant->GetLocation(x, z);
 		for (OccupantCellMap::iterator it = mOccupantCells.lower_bound(type), end = mOccupantCells.end(); it != end && it->first == type; ++it)
 		{
 			if (it->second.x == x && it->second.z == z)
@@ -200,7 +200,7 @@ void cSC4TrafficSimulator::RemoveTransitOccupant(cISC4Occupant *occupant)
 		}
 	}
 	cCellRect cells;
-	occupant->GetOccupiedCells(cells);
+	occupant->GetBoundingRect(cells);
 	std::vector<std::vector<uint32_t> > &junctionIds = mJunctionGrid->GetData();
 	uint32_t junctionId = junctionIds[cells.left][cells.top];   // read once, before the table (0x0071E3CF)
 	JunctionMap::iterator junction = mJunctions.find(junctionId);
@@ -219,15 +219,15 @@ void cSC4TrafficSimulator::RemoveTransitOccupant(cISC4Occupant *occupant)
 		}
 		UpdateNetworkArea(cells.left - 1, cells.top - 1, cells.right + 1, cells.bottom + 1);
 	}
-	cISC4BudgetItems *budget = DAT_00b43d64;
+	cISC4BudgetSimulator *budget = DAT_00b43d64;
 	tBudgetItem item;
-	if (budget->FindItem(occupant->AsPropertyHolder(), 0xca550301, item))
+	if (budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xca550301, item))
 	{
-		budget->RemoveItem(occupant->AsPropertyHolder(), item.id);
+		budget->RemoveBudgetItemFromBudget(occupant->AsPropertyHolder(), item.id);
 		mMonthlyCost -= item.amount;
 	}
-	if (budget->FindItem(occupant->AsPropertyHolder(), 0x0c3bf549, item))
-		budget->RemoveItem(occupant->AsPropertyHolder(), item.id);
+	if (budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0x0c3bf549, item))
+		budget->RemoveBudgetItemFromBudget(occupant->AsPropertyHolder(), item.id);
 	if (mState != 10)
 	{
 		for (int i = 0; i < 4; i++)
@@ -237,7 +237,7 @@ void cSC4TrafficSimulator::RemoveTransitOccupant(cISC4Occupant *occupant)
 		}
 	}
 	int cellX, cellZ;
-	occupant->GetCell(cellX, cellZ);
+	occupant->GetLocation(cellX, cellZ);
 	for (RouteList::iterator route = mRoutes.begin(); route != mRoutes.end(); ++route)
 	{
 		if (cells.Contains(route->lotX, route->lotZ))

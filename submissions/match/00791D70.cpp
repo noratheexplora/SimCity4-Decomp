@@ -47,9 +47,9 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **object);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);   // 0x94
 	virtual void vfn_0x98();
 	virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
@@ -106,7 +106,7 @@ public:
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();   // 0x44
 	virtual void vfn_0x48();
-	virtual void SetVideoPreset(uint32_t preset);   // 0x4c
+	virtual void ApplyVideoPreferences(uint32_t preset);   // 0x4c
 	virtual void vfn_0x50(uint32_t preset);   // 0x50
 };
 class cIGZMessage2Standard : public cIGZUnknown
@@ -120,7 +120,7 @@ class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
-	virtual bool MessageSend(cIGZMessage2Standard *message, uint32_t flags);   // 0x10
+	virtual bool MessagePost(cIGZMessage2Standard *message, uint32_t flags);   // 0x10
 };
 class cRZMessage2Standard : public cIGZMessage2Standard
 {
@@ -169,169 +169,169 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 	case 0x6a57da49:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da49, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da49, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4a, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4b, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4b, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da4a:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da49, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da49, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4a, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4a, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4b, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4b, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da4b:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da49, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da49, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4a, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4b, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4b, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			break;
 		}
 	case 0x6a57da4c:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4c, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4c, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4d, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4d, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4e, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4e, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da4d:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4c, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4c, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4d, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4d, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4e, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4e, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da4e:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4c, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4c, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4d, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4d, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4e, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4e, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			break;
 		}
 	case 0x6a57da4f:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4f, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4f, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da50, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da50, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da51, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da51, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da50:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4f, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4f, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da50, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da50, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da51, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da51, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da51:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da4f, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da4f, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da50, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da50, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da51, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da51, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			break;
 		}
 	case 0x6a57da57:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da57, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da57, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da58, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da58, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da58:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da57, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da57, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da58, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da58, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			break;
 		}
 	case 0x6a57da5a:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5a, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5b, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5c, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5c, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5d, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5d, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da5b:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5a, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5b, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5c, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5c, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5d, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5d, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da5c:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5a, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5b, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5c, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5c, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5d, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5d, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x6a57da5d:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5a, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5a, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5b, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5b, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5c, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5c, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x6a57da5d, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x6a57da5d, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			break;
 		}
@@ -339,19 +339,19 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 		SetPreferenceOptions();
 		if (mInGame)
 		{
-			mDialog->AsIGZWin()->GetParentWin()->GetChildWindowFromID(0x2a57cb83)->SetFlag(1, true);
-			mDialog->AsIGZWin()->GetParentWin()->GetChildWindowFromID(0x2a57cb84)->SetFlag(1, false);
+			mDialog->AsIGZWin()->GetParentWin()->GetChildWindowFromIDRecursive(0x2a57cb83)->SetFlag(1, true);
+			mDialog->AsIGZWin()->GetParentWin()->GetChildWindowFromIDRecursive(0x2a57cb84)->SetFlag(1, false);
 		}
 		else
 		{
 			cRZAutoRefCount<cISC4App> app(gSC4App);
 			app->vfn_0x44();
-			app->SetVideoPreset(mPreset + 0xf0c);
+			app->ApplyVideoPreferences(mPreset + 0xf0c);
 			app = 0;
 			cIGZMessageServer2 *server = gMessageServer;
 			cRZAutoRefCount<cIGZMessage2Standard> message(new cRZMessage2Standard());
 			message->SetType(0x231bbf91);
-			server->MessageSend(message, 0);
+			server->MessagePost(message, 0);
 			UpdateControls();
 		}
 		break;
@@ -360,12 +360,12 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 		{
 			cRZAutoRefCount<cISC4App> app(gSC4App);
 			app->vfn_0x44();
-			app->SetVideoPreset(mPreset + 0xf0c);
+			app->ApplyVideoPreferences(mPreset + 0xf0c);
 			app = 0;
 			cIGZMessageServer2 *server = gMessageServer;
 			cRZAutoRefCount<cIGZMessage2Standard> message(new cRZMessage2Standard());
 			message->SetType(0x231bbf91);
-			server->MessageSend(message, 0);
+			server->MessagePost(message, 0);
 			UpdateControls();
 		}
 		break;
@@ -382,51 +382,51 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 	case 0x2ab6c373:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c373, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c374, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c375, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x2ab6c374:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c373, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c374, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c375, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x2ab6c375:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c373, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c373, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c374, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c374, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c375, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c375, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			break;
 		}
 	case 0x2ab6c376:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c376, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c376, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c377, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c377, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
 			break;
 		}
 	case 0x2ab6c377:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c376, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c376, 0x8810, button.AsPPVoid()))
 				button->ToggleOff();
-			if (mDialog->AsIGZWin()->GetChildAs(0x2ab6c377, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2ab6c377, 0x8810, button.AsPPVoid()))
 				button->ToggleOn();
 			break;
 		}
@@ -435,21 +435,21 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 	case 0x2b85cfaa:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0x0b85cf92, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x0b85cf92, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0x0b85cf92)
 					button->ToggleOn();
 				else
 					button->ToggleOff();
 			}
-			if (mDialog->AsIGZWin()->GetChildAs(0x2b85cf9f, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2b85cf9f, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0x2b85cf9f)
 					button->ToggleOn();
 				else
 					button->ToggleOff();
 			}
-			if (mDialog->AsIGZWin()->GetChildAs(0x2b85cfaa, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0x2b85cfaa, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0x2b85cfaa)
 					button->ToggleOn();
@@ -463,21 +463,21 @@ bool cSC4VideoPreferencesWinProc::DoCommand(uint32_t id, uint32_t data)
 	case 0xab81ded7:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (mDialog->AsIGZWin()->GetChildAs(0xab81ded5, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0xab81ded5, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0xab81ded5)
 					button->ToggleOn();
 				else
 					button->ToggleOff();
 			}
-			if (mDialog->AsIGZWin()->GetChildAs(0xab81ded6, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0xab81ded6, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0xab81ded6)
 					button->ToggleOn();
 				else
 					button->ToggleOff();
 			}
-			if (mDialog->AsIGZWin()->GetChildAs(0xab81ded7, 0x8810, button.AsPPVoid()))
+			if (mDialog->AsIGZWin()->GetChildAsRecursive(0xab81ded7, 0x8810, button.AsPPVoid()))
 			{
 				if (id == 0xab81ded7)
 					button->ToggleOn();

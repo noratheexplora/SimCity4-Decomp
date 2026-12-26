@@ -164,22 +164,22 @@ public:
 	virtual void GetTransform(cS3DTransform &transform);                        // +0x30
 	virtual void Remove(int);                                                   // +0x34
 	V4 V4 V4 V4 V1
-	virtual bool HasFlag(int flag);                                             // +0x7c
+	virtual bool CheckAutomataFlag(int flag);                                             // +0x7c
 	V16 V4 V4 V1
-	virtual int GetProperty(int id);                                            // +0xe4
+	virtual int FindState(int id);                                            // +0xe4
 	V1
-	virtual int GetState();                                                     // +0xec
+	virtual int GetBehavior();                                                     // +0xec
 	V4 V1 V1 V1
-	virtual const cSC4OccupantTemplate *GetTemplate();                          // +0x10c
+	virtual const cSC4OccupantTemplate *GetAutomataGroup();                          // +0x10c
 	V4 V1 V1 V1
 	virtual void SetTransform(const cS3DTransform &transform);                  // +0x12c
 	V16 V16 V16 V1
-	virtual float GetSpeedFactor();                                             // +0x1f4
+	virtual float GetSpeedModifier();                                             // +0x1f4
 	V1 V1
-	virtual void UpdateModels();                                                // +0x200
+	virtual void UpdateGhostModel();                                                // +0x200
 	V4 V1 V1 V1
-	virtual int GetPathID();                                                    // +0x220
-	virtual cIGZUnknown *GetOccupant();                                         // +0x224
+	virtual int GetPathKey();                                                    // +0x220
+	virtual cIGZUnknown *GetNetworkOccupant();                                         // +0x224
 
 	bool DoAnimationTick(int tick, float elapsed);                              // 0x0055BA20
 };
@@ -211,16 +211,16 @@ bool cSC4Train::DoAnimationTick(int tick, float elapsed)
 	{
 		cSC4Vehicle *last = cars.empty() ? this : cars.back();
 		last->GetPosition(lastCarPosition);
-		lastCarOccupant = last->GetOccupant();
-		lastCarPathID = last->GetPathID();
+		lastCarOccupant = last->GetNetworkOccupant();
+		lastCarPathID = last->GetPathKey();
 	}
 	if (carCount > cars.size())
 		AddCar();
-	if (GetState() != 0x14)
+	if (GetBehavior() != 0x14)
 		TickFollowingCars(elapsed);
-	if (HasFlag(0x20))
+	if (CheckAutomataFlag(0x20))
 	{
-		if (GetSpeedFactor() > 0.01f)
+		if (GetSpeedModifier() > 0.01f)
 		{
 			secondsStanding += elapsed * 0.001f;
 			if (secondsStanding >= 10.0f && DAT_00b21d78.RandInt() < 0x7fffffff)
@@ -230,9 +230,9 @@ bool cSC4Train::DoAnimationTick(int tick, float elapsed)
 	else
 		secondsStanding = 0.0f;
 
-	if (GetProperty(0x10) && shakeSpeed != 0.0f)
+	if (FindState(0x10) && shakeSpeed != 0.0f)
 	{
-		const cSC4OccupantTemplate *vehicleTemplate = GetTemplate();
+		const cSC4OccupantTemplate *vehicleTemplate = GetAutomataGroup();
 		if (vehicleTemplate)
 		{
 			const tVehicleParameters *parameters = vehicleTemplate->GetParameters();
@@ -264,7 +264,7 @@ bool cSC4Train::DoAnimationTick(int tick, float elapsed)
 			}
 		}
 	}
-	UpdateModels();
+	UpdateGhostModel();
 	return result;
 }
 #pragma code_seg()

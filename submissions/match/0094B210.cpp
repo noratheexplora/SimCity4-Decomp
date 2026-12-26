@@ -131,7 +131,7 @@ struct cIDom : public cIGZUnknown
 // a value holder (interface 0x9A4527CB)
 struct cIT3 : public cIGZUnknown { virtual void Take(void *p) = 0; };
 struct cIVal4 : public cIGZUnknown { virtual void s3() = 0; virtual void Use(cIGZUnknown *p) = 0; };
-struct cIVal : public cIGZUnknown
+struct cIGZLegacyControl : public cIGZUnknown
 {
 	virtual cIGZUnknown *Get() = 0;      // slot 3
 	virtual void s4() = 0;
@@ -311,7 +311,7 @@ cIGZUnknown *cClassFA3562FB::Get(const cKey3 *key, uint32_t x, uint32_t y)
 		cIGZUnknown *child = item->Child(y);
 		if (child)
 		{
-			cIVal *holder = 0;
+			cIGZLegacyControl *holder = 0;
 			if (child->QueryInterface(0x9A4527CB, reinterpret_cast<void **>(&holder)))
 			{
 				result = holder->Get();

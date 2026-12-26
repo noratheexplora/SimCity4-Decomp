@@ -43,7 +43,7 @@ struct cISC4TerrainTool {
 };
 struct cISC4BudgetSimulator {
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-	virtual bool Spend(__int64);           // +0x20
+	virtual bool WithdrawFunds(__int64);           // +0x20
 };
 extern cISC4BudgetSimulator* gBudgetSimulator;
 struct cSC4ViewInputControlTerrainScrubber {
@@ -116,7 +116,7 @@ void cSC4ViewInputControlTerrainScrubber::ProcessDelayedActions(bool flushAll)
 			cISC4BudgetSimulator* budget = gBudgetSimulator;
 			__int64 cost = RoundToInt((float)terrain->GetCost(id) * scale);
 			view->SetRange((int)total + (int)cost, (int)cost);
-			if (budget->Spend(cost))
+			if (budget->WithdrawFunds(cost))
 			{
 				total += cost;
 				terrain->Scrub(id, &from);

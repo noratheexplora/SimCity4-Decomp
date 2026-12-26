@@ -14,21 +14,21 @@ public:
 	SLOT4(0) SLOT4(1)
 	virtual void GetPosition(cS3DVector3 *position);                       // +0x20
 };
-class cBridgeSurface
+class cISC4PathInfo
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4)
-	virtual int FindSurface(cS3DVector3 *point, int, int);                 // +0x50, -1 = none
+	virtual int SnapPointToAnyPath(cS3DVector3 *point, int, int);                 // +0x50, -1 = none
 };
 class cISC4NetworkOccupant
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT(20)
-	virtual bool HasNetworkFlag(int flag);                                 // +0x24
+	virtual bool HasAnyNetworkFlag(int flag);                                 // +0x24
 	SLOT(28) SLOT(2c)
 	SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
 	virtual cISC4Occupant *AsOccupant();                                   // +0xc0
-	virtual cBridgeSurface *GetSurface();                                  // +0xc4
+	virtual cISC4PathInfo *GetPathInfo();                                  // +0xc4
 	SLOT(c8) SLOT(cc) SLOT4(d)
 	virtual float GetAltitude(float x, float z);                           // +0xe0
 };
@@ -65,7 +65,7 @@ class cSC4TrafficNetworkMap
 {
 public:
 	SLOT4(0) SLOT4(1)
-	virtual cISC4NetworkOccupant *GetNetworkOccupant(int cellX, int cellZ, int networkMask, int) const;   // +0x20
+	virtual cISC4NetworkOccupant *FindNetworkTile(int cellX, int cellZ, int networkMask, int) const;   // +0x20
 	float GetRoadAltitude(float x, float z) const;
 };
 #pragma code_seg(".text$004AF630")
@@ -76,10 +76,10 @@ float cSC4TrafficNetworkMap::GetRoadAltitude(float x, float z) const
 	{
 		int cellX = FloorToInt(x * 0.0625f);
 		int cellZ = FloorToInt(z * 0.0625f);
-		cISC4NetworkOccupant *network = GetNetworkOccupant(cellX, cellZ, 0x1f4f, 1);
+		cISC4NetworkOccupant *network = FindNetworkTile(cellX, cellZ, 0x1f4f, 1);
 		if (network)
 		{
-			if (network->HasNetworkFlag(0x304))
+			if (network->HasAnyNetworkFlag(0x304))
 			{
 				cS3DVector3 point;
 				point.x = DAT_00b217f0;
@@ -88,8 +88,8 @@ float cSC4TrafficNetworkMap::GetRoadAltitude(float x, float z) const
 				network->AsOccupant()->GetPosition(&point);
 				point.x = x;
 				point.z = z;
-				cBridgeSurface *surface = network->GetSurface();
-				if (surface && surface->FindSurface(&point, 0, 0) != -1)
+				cISC4PathInfo *surface = network->GetPathInfo();
+				if (surface && surface->SnapPointToAnyPath(&point, 0, 0) != -1)
 					altitude = point.y;
 				else
 					altitude = DAT_00b43cec->GetTerrain()->GetAltitude(x, z);

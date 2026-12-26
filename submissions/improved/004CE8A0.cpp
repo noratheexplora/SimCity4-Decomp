@@ -141,9 +141,9 @@ class cISC4LandValueSimulator
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10();
-	virtual int GetWealth(int x, int z);   // +0x14
-	virtual unsigned char GetIntrinsicValue(int x, int z);   // +0x18
-	virtual cISC4SimGrid *GetLandValueMap();   // +0x1C
+	virtual int GetLandValueType(int x, int z);   // +0x14
+	virtual unsigned char GetLandValue(int x, int z);   // +0x18
+	virtual cISC4SimGrid *GetIntrinsicLandValueMap();   // +0x1C
 };
 class cISTETerrain
 {
@@ -162,28 +162,28 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual bool IsPowered(int x, int z);   // +0x4C
+	virtual bool GetSupplyValue(int x, int z);   // +0x4C
 };
 class cISC4PollutionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void GetAirPollution(int x, int z, int &value);   // +0x1C
-	virtual void GetWaterPollution(int x, int z, int &value);   // +0x20
-	virtual void GetGarbage(int x, int z, int &value);   // +0x24
+	virtual void GetAirValue(int x, int z, int &value);   // +0x1C
+	virtual void GetWaterValue(int x, int z, int &value);   // +0x20
+	virtual void GetGarbageValue(int x, int z, int &value);   // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual char GetRadiation(int x, int z);   // +0x40
+	virtual char IsRadioactive(int x, int z);   // +0x40
 };
 class cISC4FlammabilitySimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10();
-	virtual cISC4SimGrid *GetFlammabilityMap();   // +0x14
+	virtual cISC4SimGrid *GetFlammabilityGrid();   // +0x14
 };
-class cISC4LandfillSimulator
+class cISC4LandfillDeveloper
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -215,7 +215,7 @@ class cISC4Lot
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual int GetID();   // +0x0C
+	virtual class cISCPropertyHolder *AsPropertyHolder();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
@@ -246,12 +246,12 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual cTrafficVolume *GetVolume(int x, int z, int travelType, int direction);   // +0x30
+	virtual cTrafficVolume *GetTrafficEdgeDensity(int x, int z, int travelType, int direction);   // +0x30
 	virtual cISC4SimGrid *GetTripLengthMap();   // +0x34
-	virtual float GetMaximumTripLength();   // +0x38
+	virtual float GetTripScale();   // +0x38
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C();
-	virtual int GetJobs(int lot, int wealth);   // +0x50
+	virtual int GetMaxTripCapacity(cISCPropertyHolder *lot, int wealth);   // +0x50
 	virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual float GetCapacity(int network, int x, int z);   // +0x5C
 };
@@ -262,7 +262,7 @@ extern cISTETerrain *gTerrain;                              // 0x00B43CF4
 extern cISC4PowerSimulator *gPowerSimulator;                // 0x00B43DA0
 extern cISC4PollutionSimulator *gPollutionSimulator;        // 0x00B43D9C
 extern cISC4FlammabilitySimulator *gFlammabilitySimulator;  // 0x00B43D7C
-extern cISC4LandfillSimulator *gLandfillSimulator;          // 0x00B43D28
+extern cISC4LandfillDeveloper *gLandfillDeveloper;          // 0x00B43D28
 extern cISC4OccupantManager *gOccupantManager;              // 0x00B43D0C
 extern cISC4LotManager *gLotManager;                        // 0x00B43D08
 extern cISC4TrafficSimulator *gTrafficSimulator;            // 0x00B43DA8
@@ -282,9 +282,9 @@ void cSC4ViewInputControlQuery::DescribeCell(int zone, const cS3DVector3 &positi
 	gCity->PositionToCell(position.x, position.z, x, z);
 	cRZString text;
 	cISC4LandValueSimulator *landValueSimulator = gLandValueSimulator;
-	int landValue = landValueSimulator->GetLandValueMap()->GetCell(x, z);
-	int intrinsicValue = landValueSimulator->GetIntrinsicValue(x, z);
-	int wealth = landValueSimulator->GetWealth(x, z);
+	int landValue = landValueSimulator->GetIntrinsicLandValueMap()->GetCell(x, z);
+	int intrinsicValue = landValueSimulator->GetLandValue(x, z);
+	int wealth = landValueSimulator->GetLandValueType(x, z);
 	cRZString wealthName;
 	switch (wealth)
 	{
@@ -315,17 +315,17 @@ void cSC4ViewInputControlQuery::DescribeCell(int zone, const cS3DVector3 &positi
 	cISC4PowerSimulator *powerSimulator = gPowerSimulator;
 	int altitude = static_cast<int>(gTerrain->GetAltitude(position.x, position.z));
 	cRZString powerName;
-	if (powerSimulator->IsPowered(x, z))
+	if (powerSimulator->GetSupplyValue(x, z))
 		powerName = "Powered";
 	else
 		powerName = "Unpowered";
 	cISC4PollutionSimulator *pollutionSimulator = gPollutionSimulator;
 	int air, water, garbage;
-	pollutionSimulator->GetAirPollution(x, z, air);
-	pollutionSimulator->GetWaterPollution(x, z, water);
-	pollutionSimulator->GetGarbage(x, z, garbage);
-	int flammability = gFlammabilitySimulator->GetFlammabilityMap()->GetCell(x, z);
-	int radioactive = pollutionSimulator->GetRadiation(x, z) != 0;
+	pollutionSimulator->GetAirValue(x, z, air);
+	pollutionSimulator->GetWaterValue(x, z, water);
+	pollutionSimulator->GetGarbageValue(x, z, garbage);
+	int flammability = gFlammabilitySimulator->GetFlammabilityGrid()->GetCell(x, z);
+	int radioactive = pollutionSimulator->IsRadioactive(x, z) != 0;
 	text.Sprintf("Zoned: %s\nLand Value %d:%d (%s)\nAlt: %d Flam: %d\n%s\nPollution: Air:%d Water:%d Garbage:%d Rad?:%d",
 		zoneName.c_str(), landValue, intrinsicValue, wealthName.c_str(), altitude, flammability, powerName.c_str(), air, water, garbage, radioactive);
 	if (zone == 14)
@@ -333,7 +333,7 @@ void cSC4ViewInputControlQuery::DescribeCell(int zone, const cS3DVector3 &positi
 		cRZString line;
 		unsigned int used = 0;
 		unsigned int total = 0;
-		gLandfillSimulator->GetCapacity(used, total);
+		gLandfillDeveloper->GetCapacity(used, total);
 		line.Sprintf("Used landfill capacity: %.0f%%\n", static_cast<float>(used) / static_cast<float>(total));
 		text += line;
 	}
@@ -351,8 +351,8 @@ void cSC4ViewInputControlQuery::DescribeCell(int zone, const cS3DVector3 &positi
 			capacities[i] = trafficSimulator->GetCapacity(i, x, z);
 		for (i = 0; i < 9; ++i)
 		{
-			cTrafficVolume *out = trafficSimulator->GetVolume(x, z, i, 0);
-			cTrafficVolume *back = trafficSimulator->GetVolume(x, z, i, 1);
+			cTrafficVolume *out = trafficSimulator->GetTrafficEdgeDensity(x, z, i, 0);
+			cTrafficVolume *back = trafficSimulator->GetTrafficEdgeDensity(x, z, i, 1);
 			volumes[i] = out->count + back->count;
 		}
 		// networkVolumes[5] is never set in the original either
@@ -386,7 +386,7 @@ void cSC4ViewInputControlQuery::DescribeCell(int zone, const cS3DVector3 &positi
 		unsigned char tripLength = trafficSimulator->GetTripLengthMap()->GetCell(x, z);
 		if (tripLength != 0)
 		{
-			float length = trafficSimulator->GetMaximumTripLength() * tripLength * (1.0f / 255.0f);
+			float length = trafficSimulator->GetTripScale() * tripLength * (1.0f / 255.0f);
 			cRZString line;
 			line.Sprintf("Trip length(%.2f) ", length);
 			text += line;
@@ -398,10 +398,10 @@ void cSC4ViewInputControlQuery::DescribeCell(int zone, const cS3DVector3 &positi
 	if (lot && lot->vfn_0xEC() == 0)
 	{
 		cISC4TrafficSimulator *trafficSimulator = gTrafficSimulator;
-		int id = lot->GetID();
-		int lowWealthJobs = trafficSimulator->GetJobs(id, 0);
-		int mediumWealthJobs = trafficSimulator->GetJobs(id, 1);
-		int highWealthJobs = trafficSimulator->GetJobs(id, 2);
+		cISCPropertyHolder *lotProperties = lot->AsPropertyHolder();
+		int lowWealthJobs = trafficSimulator->GetMaxTripCapacity(lotProperties, 0);
+		int mediumWealthJobs = trafficSimulator->GetMaxTripCapacity(lotProperties, 1);
+		int highWealthJobs = trafficSimulator->GetMaxTripCapacity(lotProperties, 2);
 		cRZString line;
 		line.Sprintf("Jobs %d:%d:%d", lowWealthJobs, mediumWealthJobs, highWealthJobs);
 		text += line;

@@ -19,7 +19,7 @@ struct tWorldRect
 };
 inline int Clamp(int value, int low, int high) { return value < low ? low : value > high ? high : value; }
 
-class cISTETerrainView
+class cISC4City
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -48,9 +48,9 @@ public:
 	virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
 };
-extern cISTETerrainView *DAT_00b43cec;
+extern cISC4City *DAT_00b43cec;
 // inferred accessor: with a plain read of the global the reloads around both calls come out in another order
-inline cISTETerrainView *GetCity() { return DAT_00b43cec; }
+inline cISC4City *GetCity() { return DAT_00b43cec; }
 struct cSC4View
 {
 	char pad_0x00[0x3ec];

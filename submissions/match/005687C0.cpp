@@ -86,7 +86,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void GetOccupiedCells(SC4CellRect *cells);   // 0x2c
+	virtual void GetBoundingCityCells(SC4CellRect *cells);   // 0x2c
 	char pad_0x04[0x58 - 0x08];
 };
 class cISC4Automaton
@@ -141,7 +141,7 @@ __forceinline int cSC4Watercraft::GetDirectionSector() const
 bool cSC4Watercraft::Crash_InanimateCollisionDetection()
 {
 	SC4CellRect cells;
-	GetOccupiedCells(&cells);
+	GetBoundingCityCells(&cells);
 	int xs[4], zs[4];
 	xs[0] = cells.minX;
 	zs[0] = cells.minZ;

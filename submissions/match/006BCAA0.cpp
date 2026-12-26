@@ -87,18 +87,18 @@ public:
 	SLOTS16(vfn_a) SLOTS4(vfn_b) SLOTS4(vfn_c) SLOTS4(vfn_d) virtual void vfn_0x70();
 	virtual void Remove(cISC4Zot *zot);   // +0x74
 };
-class cISC4Demolition
+class cISC4ZoneManager
 {
 public:
 	SLOTS4(vfn_a) SLOTS4(vfn_b) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual bool DemolishRegion(const cSC4CellRegion &region, int a, int b, int c, int d, int e, int f, int g, int h, int i);   // +0x2c
+	virtual bool PlaceZone(const cSC4CellRegion &region, int a, int b, int c, int d, int e, int f, int g, int h, int i);   // +0x2c
 };
 class cISC4City
 {
 public:
 	SLOTS16(vfn_a) SLOTS16(vfn_b) virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual cISC4ZotManager *vfn_0x8c();   // +0x8c
-	virtual cISC4Demolition *GetDemolition();   // +0x90
+	virtual cISC4ZoneManager *GetZoneManager();   // +0x90
 };
 
 class cSC4LandfillZone
@@ -147,7 +147,7 @@ void cSC4LandfillZone::RemoveCell(int x, int z, bool demolish, bool removeOccupa
 	InvalidateSurroundingHeaps(x, z);
 	if (demolish)
 	{
-		mCity->GetDemolition()->DemolishRegion(cSC4CellRegion(cRZRect(x, z, x, z), true), 0, 1, 1, 0, 1, 0, 0, 0, 0);
+		mCity->GetZoneManager()->PlaceZone(cSC4CellRegion(cRZRect(x, z, x, z), true), 0, 1, 1, 0, 1, 0, 0, 0, 0);
 	}
 	mChanged = true;
 }

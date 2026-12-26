@@ -157,15 +157,15 @@ struct sScriptSource                               // as in 0x008B4720
 	cRZAutoRefCount<cIGZLuaSourceText> text;       // +0x3c
 	int field_0x40;
 };
-class cIGZLuaScriptServer : public cIGZUnknown     // slot names inferred
+class cIScriptListView : public cIGZUnknown     // not identified: the slots do not fit cIGZLuaScriptServer
 {
 public:
 	virtual void vfn_0x0c() = 0;
-	virtual void LoadScript(cRZString *name, void *state) = 0;   // +0x10
+	virtual void vfn_0x10(cRZString *name, void *state) = 0;   // +0x10
 	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
 	virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
 	virtual void vfn_0x30() = 0;
-	virtual void GetState(void **state) = 0;                     // +0x34
+	virtual void vfn_0x34(void **state) = 0;                     // +0x34
 };
 void ShortenSourceName(cRZString *name);           // 0x008B28B0
 
@@ -176,7 +176,7 @@ public:
 	void ReadSourceText(cRZAutoRefCount<cIGZLuaSourceText> *text, cRZString *script);   // 0x008B2E70
 private:
 	char pad_0x000[0x130];
-	cIGZLuaScriptServer *mScriptServer;            // +0x130
+	cIScriptListView *mScriptList;            // +0x130
 	char pad_0x134[0x150 - 0x134];
 	std::list<sScriptSource> mSources;             // +0x150
 };
@@ -194,8 +194,8 @@ sScriptSource *cGZWinLuaScriptView::OpenScriptFile(cRZString *path)
 	ReadSourceText(&source.text, &source.script);
 	{
 		void *state = 0;
-		mScriptServer->GetState(&state);
-		mScriptServer->LoadScript(&source.title, state);
+		mScriptList->vfn_0x34(&state);
+		mScriptList->vfn_0x10(&source.title, state);
 	}
 	mSources.push_back(source);
 	return &mSources.back();

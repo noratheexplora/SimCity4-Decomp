@@ -13,8 +13,8 @@ public:
     virtual unsigned int AddRef();
     virtual unsigned int Release();
     virtual void vfn_0x0C_00603300(); virtual void vfn_0x10_00603300(); virtual void vfn_0x14_00603300();
-    virtual const char *GetData();                  // +0x18
-    virtual unsigned int GetSize();                 // +0x1c
+    virtual const char *GetGroup();                  // +0x18
+    virtual unsigned int GetInstance();                 // +0x1c
 };
 class cIGZPersistResourceManager_00603300 {
 public:
@@ -69,7 +69,7 @@ bool cSLString_00603300::Load(bool convert, char encoding)
             if (loaded)
             {
                 cIGZStringResource_00603300 *textResource = resource;
-                assign(textResource->GetData(), textResource->GetSize());
+                assign(textResource->GetGroup(), textResource->GetInstance());
                 if (convert)
                 {
                     cIGZStringConverter_00603300 *converter = DAT_00b43cdc;

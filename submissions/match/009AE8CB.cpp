@@ -353,7 +353,7 @@ public:
 	virtual bool SetCellTextValue(int32_t col, int32_t row, const char *text, int32_t length, int32_t mode, bool editable);   // 0x1c0
 	virtual void vfn_0x1c4();
 	virtual void vfn_0x1c8();
-	virtual bool GetCellObject(int32_t col, int32_t row, cIGZUnknown **object);   // 0x1cc
+	virtual bool GetCellWindow(int32_t col, int32_t row, cIGZUnknown **object);   // 0x1cc
 	virtual bool SetCellWindow(int32_t col, int32_t row, cIGZUnknown *window, bool sizeWidth, bool sizeHeight, int32_t mode);   // 0x1d0
 };
 class cGZWinGrid : public cIGZWinGrid
@@ -375,7 +375,7 @@ public:
 bool cGZWinGrid::SetCellTextValue(int32_t col, int32_t row, const char *text, int32_t length, int32_t mode, bool editable)
 {
 	cIGZUnknown *object = 0;
-	bool found = col != INT_MAX && row != INT_MAX && GetCellObject(col, row, &object);
+	bool found = col != INT_MAX && row != INT_MAX && GetCellWindow(col, row, &object);
 	if (mode == 0)
 		mode = 1;
 	if (editable)

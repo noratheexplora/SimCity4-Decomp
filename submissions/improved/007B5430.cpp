@@ -78,23 +78,23 @@ struct cISC4RegionModel
 	virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void SetTransform(const cS3DTransform *transform);   // +0x1c
 };
-struct cISC4ModelFactory
+struct cISC4EffectsManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool CreateModel(const char *name, cISC4RegionModel **out);   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, cISC4RegionModel **out);   // +0x1c
 };
-struct cISC4ViewManager { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); };
+struct cISC43DRender { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); };
 struct cISC4RegionalCity
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c(); virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c();
-	virtual void GetIconPositions(uint32_t occupantType, std::vector<cS3DVector3> &out);   // +0x120
+	virtual void GetPointsOfInterest(uint32_t occupantType, std::vector<cS3DVector3> &out);   // +0x120
 };
 struct cISC4RegionGrid { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual cISC4RegionalCity **GetCity(int x, int z); };          // +0x2c
-struct cISC4RegionList { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual cISC4RegionGrid *GetRegion(int index); };              // +0x2c
-struct cISC4App { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual cISC4RegionList *GetRegions(); };                             // +0x88
+struct cISC4Nation { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual cISC4RegionGrid *GetRegion(int index); };              // +0x2c
+struct cISC4App { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual cISC4Nation *GetNation(); };                             // +0x88
 extern cISC4App *gApp;                                // 0xB43C94
-extern cISC4ModelFactory *gModelFactory;              // 0xB43D1C
-extern cISC4ViewManager *gViewManager;                // 0xB43DD0
+extern cISC4EffectsManager *gEffectsManager;              // 0xB43D1C
+extern cISC43DRender *g3DRender;                // 0xB43DD0
 
 struct tRegionIconType { uint32_t occupantType; const char *modelName; int field_0x08; };
 extern const tRegionIconType kRegionIconTypes[2];     // 0xAB9598, "region_airport", ...
@@ -150,9 +150,9 @@ void cSC4WinRegionView::UpdateCity(tRegionCityInfo *city)
 		it->dirty = true;
 	for (std::vector<tRegionCityInfo *>::iterator it = cities.begin(), end = cities.end(); it != end; ++it)
 		(*it)->rendered = false;
-	gViewManager->vfn_0x50();
-	cISC4ModelFactory *factory = gModelFactory;
-	cISC4RegionalCity **slot = gApp->GetRegions()->GetRegion(regionIndex)->GetCity(city->x, city->z);
+	g3DRender->vfn_0x50();
+	cISC4EffectsManager *factory = gEffectsManager;
+	cISC4RegionalCity **slot = gApp->GetNation()->GetRegion(regionIndex)->GetCity(city->x, city->z);
 	if (!slot)
 		return;
 	cISC4RegionalCity *regionalCity = *slot;
@@ -163,13 +163,13 @@ void cSC4WinRegionView::UpdateCity(tRegionCityInfo *city)
 		if (iconImages[i])
 		{
 			std::vector<cS3DVector3> positions;
-			regionalCity->GetIconPositions(kRegionIconTypes[i].occupantType, positions);
+			regionalCity->GetPointsOfInterest(kRegionIconTypes[i].occupantType, positions);
 			for (std::vector<cS3DVector3>::iterator it = positions.begin(), end = positions.end(); it != end; ++it)
 			{
 				cS3DVector2 screen = gScreenAxisX * (*it)[0] + gScreenAxisY * (*it)[1] + gScreenAxisZ * (*it)[2] + screenOrigin;
 				city->icons.push_back(tScreenIcon(RoundToInt(screen.m[0]), RoundToInt(screen.m[1]), iconImages[i]));
 				cAutoRef<cISC4RegionModel> model;
-				if (factory->CreateModel(kRegionIconTypes[i].modelName, model.AsPointer()))
+				if (factory->CreateVisualEffect(kRegionIconTypes[i].modelName, model.AsPointer()))
 				{
 					cS3DTransform transform;
 					cS3DVector3 position = *it;

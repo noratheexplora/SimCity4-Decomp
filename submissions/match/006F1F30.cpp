@@ -23,8 +23,8 @@ public:
 	virtual void vfn_0x13c(); virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150();
 	virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
 	virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual uint32_t GetCellCountX();                                // +0x174
-	virtual uint32_t GetCellCountZ();                                // +0x178
+	virtual uint32_t CellCountX();                                // +0x174
+	virtual uint32_t CellCountZ();                                // +0x178
 };
 class cISC4Simulator
 {
@@ -33,7 +33,7 @@ public:
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48();
-	virtual void AddTarget(void *target, int kind, cRZString *name, int priority);   // +0x4c
+	virtual void AddAgent(void *target, int kind, cRZString *name, int priority);   // +0x4c
 };
 class cIGZMessageServer2
 {
@@ -90,7 +90,7 @@ class cSC4PropDeveloper
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void AddRequester(cIGZUnknown *requester);               // +0x14
+	virtual void AddPropRequester(cIGZUnknown *requester);               // +0x14
 	bool Init();
 
 private:
@@ -131,20 +131,20 @@ bool cSC4PropDeveloper::Init()
         if (!mbRequester) {
             cIGZUnknown *requester = (cIGZUnknown *)new cSC4WealthRequester;
             requester->AddRef();
-            AddRequester(requester);
+            AddPropRequester(requester);
             requester->Release();
             mbRequester = true;
         }
         if (!mbIteratorInit) {
             mbIteratorInit = true;
-            mIterator.SetArea(cCellRect(0, 0, (City()->GetCellCountX() >> 3) - 1, (City()->GetCellCountZ() >> 3) - 1));
+            mIterator.SetArea(cCellRect(0, 0, (City()->CellCountX() >> 3) - 1, (City()->CellCountZ() >> 3) - 1));
             mIterator.Restart(0, 0);
         }
         cISC4Simulator *sim = DAT_00b43d5c;
         cRZString name("cSC4PropDeveloper");
         if (sim) {
-            sim->AddTarget(mMessageTarget, 10, &name, 2);
-            sim->AddTarget(mMessageTarget, 4, &name, 2);
+            sim->AddAgent(mMessageTarget, 10, &name, 2);
+            sim->AddAgent(mMessageTarget, 4, &name, 2);
         }
         cIGZMessageServer2 *messageServer = DAT_00b43ccc;
         if (messageServer) {

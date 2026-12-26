@@ -13,16 +13,16 @@ public:
     virtual void vfn_0x28();
     virtual void GetBounds(tCellBounds &bounds);                 // +0x2C
 };
-class cISC4NetworkPaths
+class cISC4PathInfo
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-    virtual int FindPath(int type, int from, int to, void *random, unsigned &index, int);   // +0x24
+    virtual int GetRandomPathWildcard(int type, int from, int to, void *random, unsigned &index, int);   // +0x24
     virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-    virtual void GetPathStart(unsigned index, cS3DVector3 &position);                       // +0x5C
+    virtual void GetRandomPathPoint(unsigned index, cS3DVector3 &position);                       // +0x5C
 };
 class cISC4NetworkOccupant
 {
@@ -37,8 +37,8 @@ public:
     virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
     virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0();
     virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
-    virtual cISC4OccupantFootprint *GetFootprint();              // +0xC0
-    virtual cISC4NetworkPaths *GetPaths();                       // +0xC4
+    virtual cISC4OccupantFootprint *AsOccupant();              // +0xC0
+    virtual cISC4PathInfo *GetPathInfo();                       // +0xC4
 };
 class cSC4TrafficAutomaton
 {
@@ -46,7 +46,7 @@ public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual void SetActive(bool active);                         // +0x34
+    virtual void Remove(bool active);                         // +0x34
     virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
     virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
@@ -71,7 +71,7 @@ public:
     virtual void vfn_0x1dc(); virtual void vfn_0x1e0(); virtual void vfn_0x1e4(); virtual void vfn_0x1e8(); virtual void vfn_0x1ec();
     virtual void vfn_0x1f0(); virtual void vfn_0x1f4(); virtual void vfn_0x1f8(); virtual void vfn_0x1fc(); virtual void vfn_0x200();
     virtual void vfn_0x204(); virtual void vfn_0x208(); virtual void vfn_0x20c();
-    virtual void StartOnPath(cISC4NetworkOccupant *occupant, unsigned index, int path, int);   // +0x210
+    virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned index, int path, int);   // +0x210
     void SetKind(int kind);                                      // 0x54E690
 
     char pad_0x004[0x1e4 - 4];
@@ -94,7 +94,7 @@ public:
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
     virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
     virtual void vfn_0x68();
-    virtual int PickModel(int group, int wealth, int kind);      // +0x6C
+    virtual int ChooseExemplarByCrimeType(int group, int wealth, int kind);      // +0x6C
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
     virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8();
@@ -124,7 +124,7 @@ bool cSC4TrafficAutomataManager::PopulateNetworkOccupantForCrimeLayer(cISC4Netwo
 {
     bool populated = false;
     tCellBounds bounds;
-    occupant->GetFootprint()->GetBounds(bounds);
+    occupant->AsOccupant()->GetBounds(bounds);
     float wanted = crime * crimeDensity * gAutomataDensity * scale;
     float count = 0.0f;
     for (std::list<cSC4TrafficAutomaton *>::iterator it = cell->automata.begin(); it != cell->automata.end(); ++it)
@@ -134,30 +134,30 @@ bool cSC4TrafficAutomataManager::PopulateNetworkOccupantForCrimeLayer(cISC4Netwo
         {
             count += 1.0f;
             if (count > wanted + 1.0f)
-                automaton->SetActive(false);
+                automaton->Remove(false);
         }
     }
     if (count < wanted)
     {
-        cISC4NetworkPaths *paths = occupant->GetPaths();
+        cISC4PathInfo *paths = occupant->GetPathInfo();
         if (paths)
         {
             unsigned index;
-            int path = paths->FindPath(crimePathType, 0xff, 0xff, random, index, 0);
+            int path = paths->GetRandomPathWildcard(crimePathType, 0xff, 0xff, random, index, 0);
             if (path)
             {
                 cS3DVector3 position(DAT_00b2293c, DAT_00b2293c, DAT_00b2293c);
-                paths->GetPathStart(index, position);
-                int model = PickModel(modelGroup, wealth, 8);
+                paths->GetRandomPathPoint(index, position);
+                int model = ChooseExemplarByCrimeType(modelGroup, wealth, 8);
                 if (!model)
-                    model = PickModel(modelGroup, 1, 8);
+                    model = ChooseExemplarByCrimeType(modelGroup, 1, 8);
                 if (model)
                 {
                     cSC4TrafficAutomaton *automaton = CreateAutomaton(0x4102, position, 2, model + 0x10, 0, 0, 0);
                     if (automaton && AddAutomaton(automaton))
                     {
                         automaton->SetKind(8);
-                        automaton->StartOnPath(occupant, index, path, 1);
+                        automaton->SetPath(occupant, index, path, 1);
                         populated = true;
                     }
                 }

@@ -91,7 +91,7 @@ public:
 	virtual cISCProperty *GetProperty(uint32_t id);                   // +0x24
 };
 
-class cISC4OccupantFilter
+class cISC4Demand
 {
 public:
 	virtual void vfn_0x00();
@@ -99,13 +99,13 @@ public:
 	virtual uint32_t Release();
 };
 
-class cIObjectManager
+class cISC4DemandSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4OccupantFilter *Find(uint32_t id, uint32_t flags);   // +0x18
+	virtual cISC4Demand *GetDemand(uint32_t id, uint32_t flags);   // +0x18
 };
-extern cIObjectManager *DAT_00b43d74;
+extern cISC4DemandSimulator *DAT_00b43d74;
 
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);           // 0x005FD480
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint8_t &value);            // 0x005FD3C0
@@ -123,7 +123,7 @@ public:
 private:
 	int pad_0x04[(0x30 - 0x04) / 4];
 	cISCPropertyHolder *mProperties;                                  // +0x30
-	cISC4OccupantFilter *m0x34;
+	cISC4Demand *m0x34;
 	uint32_t m0x38;
 	uint32_t m0x3c;
 	int m0x40;
@@ -199,7 +199,7 @@ void cSC4GrowthDeveloper::ReadSimulatorTunableValues()
 	{
 		if (m0x34)
 			m0x34->Release();
-		m0x34 = DAT_00b43d74->Find(filterID, 0x20000);
+		m0x34 = DAT_00b43d74->GetDemand(filterID, 0x20000);
 		if (m0x34)
 			m0x34->AddRef();
 	}

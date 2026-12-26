@@ -104,7 +104,7 @@ public:
 	char pad_0x00[8];
 	uint16_t capacity;                                           // +0x08
 };
-class cISC4DemandSimulator_004CDF80                                       // 0xB43D68
+class cISC4BuildingDevelopmentSimulator_004CDF80                                       // 0xB43D68
 {
 public:
 	virtual void vfn_0x00_004CDF80(); virtual void vfn_0x04_004CDF80(); virtual void vfn_0x08_004CDF80(); virtual void vfn_0x0c_004CDF80(); virtual void vfn_0x10_004CDF80();
@@ -118,7 +118,7 @@ public:
 	virtual const cIGZString *GetBuildingName(uint32_t buildingType);        // +0x98
 	virtual const cISC4BuildingOccupantInfo_004CDF80 *GetBuildingInfo(uint32_t buildingType);   // +0x9C
 };
-extern cISC4DemandSimulator_004CDF80 *gBuildingSimulator_004CDF80;                 // 0xB43D68
+extern cISC4BuildingDevelopmentSimulator_004CDF80 *gBuildingDevelopmentSimulator_004CDF80;                 // 0xB43D68
 class cSC4Developer_004CDF80
 {
 public:
@@ -376,7 +376,7 @@ void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 	}
 	if (log)
 	{
-		cISC4DemandSimulator_004CDF80 *simulator = gBuildingSimulator_004CDF80;
+		cISC4BuildingDevelopmentSimulator_004CDF80 *simulator = gBuildingDevelopmentSimulator_004CDF80;
 		cRZString date;
 		log->GetSimDate(date, 0);
 		DebugPrintf_004CDF80("|   Sim date %s\n", date.c_str());

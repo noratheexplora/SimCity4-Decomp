@@ -218,7 +218,7 @@ public:
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual void ReleaseFocus(cSC4WinLotConfigurationEditor *window); // 0x94
+	virtual void GZSetFocus(cSC4WinLotConfigurationEditor *window); // 0x94
 };
 
 extern const char *DAT_00b0943c[];   // names of the lot object types
@@ -304,7 +304,7 @@ int cSC4WinLotConfigurationEditor::DoHitTest(int x, int y, uint32_t flags, cLotO
 			if (choice >= count)
 				return 0;
 			index = hits[choice];
-			mWindowManager->ReleaseFocus(this);
+			mWindowManager->GZSetFocus(this);
 		}
 		else
 		{

@@ -70,26 +70,26 @@ class cISC4Automaton
 {
 public:
 	V4 V4 V4 V4
-	virtual void SetPositionAndDirection(const cS3DVector3 &position, const cS3DVector3 &direction) = 0;   // +0x40
-	virtual float GetLength() = 0;                                                                        // +0x44
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction) = 0;   // +0x40
+	virtual float GetRadius() = 0;                                                                        // +0x44
 	V16 V16 V1 V1
-	virtual void SetState(int state, int arg1, float duration, int arg3, int arg4, int arg5, int arg6) = 0;   // +0xd0
+	virtual void PushState(int state, int arg1, float duration, int arg3, int arg4, int arg5, int arg6) = 0;   // +0xd0
 	V4 V1 V1
-	virtual int GetState() = 0;                                                                           // +0xec
+	virtual int GetBehavior() = 0;                                                                           // +0xec
 };
 class cISC4City
 {
 public:
 	V64 V16 V4 V4 V4 V1
-	virtual int GetCellCountX() = 0;                                             // +0x174
-	virtual int GetCellCountZ() = 0;                                             // +0x178
+	virtual int CellCountX() = 0;                                             // +0x174
+	virtual int CellCountZ() = 0;                                             // +0x178
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
 };
 class cISC4NeighborConnection : public cIGZUnknown
 {
 public:
 	V1 V1 V1
-	virtual void GetEdgeCell(int *cellX, int *cellZ) = 0;   // +0x18
+	virtual void GetConnectionCell(int *cellX, int *cellZ) = 0;   // +0x18
 };
 // list of smart pointers, constructor and destructor are calls in the original
 struct cNeighborConnectionList
@@ -103,17 +103,17 @@ struct cNeighborConnectionList
 	~cNeighborConnectionList();   // 0x00411F80
 	cNode *head;
 };
-class cISC4RegionManager
+class cISC4NeighborsSimulator
 {
 public:
 	V16 V1
-	virtual void GetConnections(int network, cNeighborConnectionList *connections) = 0;   // +0x44
+	virtual void GetConnectionsOfType(int network, cNeighborConnectionList *connections) = 0;   // +0x44
 };
-class cISC4SeaportSimulator
+class cISC4TrafficSimulator
 {
 public:
 	V16 V16 V1
-	virtual bool FindRoute(int fromX, int fromZ, int toX, int toZ, cRoute *route) = 0;   // +0x84
+	virtual bool GetWaterRoute(int fromX, int fromZ, int toX, int toZ, cRoute *route) = 0;   // +0x84
 };
 class cRZRandomMT
 {
@@ -123,8 +123,8 @@ public:
 class cIGZMessageTarget2;
 
 extern cISC4City *DAT_00b43cec;
-extern cISC4RegionManager *DAT_00b43d8c;
-extern cISC4SeaportSimulator *DAT_00b43da8;
+extern cISC4NeighborsSimulator *DAT_00b43d8c;
+extern cISC4TrafficSimulator *DAT_00b43da8;
 extern cRZRandomMT *DAT_00b22a78;
 extern int DAT_00b0a164;   // cells next to the map's edge where no boat may start
 
@@ -155,8 +155,8 @@ bool cSC4WatercraftManager::Launch(cDispatchRequest *request, int arg1, uint32_t
 		return false;
 	int cellX, cellZ;
 	DAT_00b43cec->PositionToCell(position[0], position[2], &cellX, &cellZ);
-	if (cellX < DAT_00b0a164 || cellX > DAT_00b43cec->GetCellCountX() - DAT_00b0a164 ||
-	    cellZ < DAT_00b0a164 || cellZ > DAT_00b43cec->GetCellCountZ() - DAT_00b0a164)
+	if (cellX < DAT_00b0a164 || cellX > DAT_00b43cec->CellCountX() - DAT_00b0a164 ||
+	    cellZ < DAT_00b0a164 || cellZ > DAT_00b43cec->CellCountZ() - DAT_00b0a164)
 		return false;
 
 	position += direction * 0.5f;
@@ -172,48 +172,48 @@ bool cSC4WatercraftManager::Launch(cDispatchRequest *request, int arg1, uint32_t
 		return false;
 	if (group == 0x4416)
 	{
-		position = position + direction * automaton->GetLength() * 1.5f;
+		position = position + direction * automaton->GetRadius() * 1.5f;
 	}
 	else
 	{
 		cS3DVector3 side(-(-direction[2]), 0.0f, -direction[0]);
 		side.Normalize();
-		position += side * automaton->GetLength();
+		position += side * automaton->GetRadius();
 	}
-	automaton->SetPositionAndDirection(position, direction);
+	automaton->MoveTo(position, direction);
 
 	request->watercraft = reinterpret_cast<cSC4Watercraft *>(automaton);
 	bool hasRoute = false;
 	if (request->watercraft && request->watercraft->IsNeighborConnectionAllowed())
 	{
-		if (automaton->GetState() != 0)
-			automaton->SetState(0, 0, -1.0f, 0, 0, 0, 0);
-		automaton->SetState(0x4e, 0, -1.0f, 0, 0, 0, 0);
+		if (automaton->GetBehavior() != 0)
+			automaton->PushState(0, 0, -1.0f, 0, 0, 0, 0);
+		automaton->PushState(0x4e, 0, -1.0f, 0, 0, 0, 0);
 		float duration = 30000.0f;
 		if (DAT_00b22a78)
 			duration = ((float)DAT_00b22a78->Rand() + 1.0f) * 30000.0f;
-		automaton->SetState(0x4c, 0, duration, 0, 0, 0, 0);
+		automaton->PushState(0x4c, 0, duration, 0, 0, 0, 0);
 
 		int startX, startZ;
 		DAT_00b43cec->PositionToCell(position[0], position[2], &startX, &startZ);
 		cNeighborConnectionList connections;
-		DAT_00b43d8c->GetConnections(9, &connections);
+		DAT_00b43d8c->GetConnectionsOfType(9, &connections);
 		for (cNeighborConnectionList::cNode *node = connections.head->next; node != connections.head; node = node->next)
 		{
 			if (node->connection)
 			{
 				cRoute route;
 				int edgeX, edgeZ;
-				node->connection->GetEdgeCell(&edgeX, &edgeZ);
+				node->connection->GetConnectionCell(&edgeX, &edgeZ);
 				if (edgeX < 0)
 					edgeX++;
-				if (edgeX == DAT_00b43cec->GetCellCountX())
+				if (edgeX == DAT_00b43cec->CellCountX())
 					edgeX--;
 				if (edgeZ < 0)
 					edgeZ++;
-				if (edgeZ == DAT_00b43cec->GetCellCountZ())
+				if (edgeZ == DAT_00b43cec->CellCountZ())
 					edgeZ--;
-				if (request->watercraft && DAT_00b43da8->FindRoute(startX, startZ, edgeX, edgeZ, &route))
+				if (request->watercraft && DAT_00b43da8->GetWaterRoute(startX, startZ, edgeX, edgeZ, &route))
 				{
 					request->watercraft->SetRoute(route, request->pier);
 					hasRoute = true;
@@ -222,9 +222,9 @@ bool cSC4WatercraftManager::Launch(cDispatchRequest *request, int arg1, uint32_t
 			}
 		}
 	}
-	if (!hasRoute && automaton->GetState() != 0x4c)
+	if (!hasRoute && automaton->GetBehavior() != 0x4c)
 	{
-		automaton->SetState(0x4c, 0, -1.0f, 0, 0, 0, 0);
+		automaton->PushState(0x4c, 0, -1.0f, 0, 0, 0, 0);
 		if (request->watercraft)
 		{
 			request->watercraft->SetWaitTime(60000.0f);

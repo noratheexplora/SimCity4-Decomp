@@ -18,43 +18,42 @@ public:
     }
 };
 #define V4(n) virtual void v##n##0(); virtual void v##n##4(); virtual void v##n##8(); virtual void v##n##c();
-class cISceneNode;
-class cIScene {
+class cISC4BudgetSimulator {
 public:
     virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c();
     V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9)
-    virtual void vfn_0xa0(cISceneNode* node);                           // +0xa0
+    virtual void IssueBond(unsigned long amount);                         // +0xa0
 };
-class cISceneService {
+class cISC4City {
 public:
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(a) V4(b) V4(c)
-    virtual cIScene* GetScene();                                          // +0xd0
+    virtual cISC4BudgetSimulator* GetBudgetSimulator();                   // +0xd0
 };
-extern cISceneService* DAT_00b43cec;
-struct tEffectNode {
+extern cISC4City* DAT_00b43cec;
+struct tBondEntry {
     int field_0x00, field_0x04;
-    cRZAutoRefCount<cISceneNode> node;                                    // +0x08
+    unsigned long amount;                                                 // +0x08
     char pad_0x0c[0x14];
 };
-class cEffectNodes {
+class cBondList_00764BE0 {
 public:
     char pad_0x00[0x14];
-    cRZAutoRefCount<cIScene> scene;                                       // +0x14
+    cRZAutoRefCount<cISC4BudgetSimulator> budgetSimulator;                // +0x14
     int field_0x18;
-    tEffectNode* nodes;                                                   // +0x1c
+    tBondEntry* bonds;                                                    // +0x1c
     char pad_0x20[0x164];
-    unsigned int nodeCount;                                               // +0x184
-    unsigned int firstNewNode;                                               // +0x188
-    void ProcessNewNodes();
+    unsigned int bondCount;                                               // +0x184
+    unsigned int firstNewBond;                                               // +0x188
+    void IssueNewBonds();
 };
 #pragma code_seg(".text$00764BE0")
-void cEffectNodes::ProcessNewNodes()
+void cBondList_00764BE0::IssueNewBonds()
 {
-    if (nodeCount > firstNewNode) {
-        if (!scene)
-            scene = DAT_00b43cec->GetScene();
-        for (unsigned int i = firstNewNode; i < nodeCount; i++)
-            scene->vfn_0xa0(nodes[i].node);
+    if (bondCount > firstNewBond) {
+        if (!budgetSimulator)
+            budgetSimulator = DAT_00b43cec->GetBudgetSimulator();
+        for (unsigned int i = firstNewBond; i < bondCount; i++)
+            budgetSimulator->IssueBond(bonds[i].amount);
     }
 }
 #pragma code_seg()

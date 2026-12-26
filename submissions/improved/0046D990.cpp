@@ -157,7 +157,7 @@ class cISC4Automaton : public cIGZUnknown                 // GZIID 0xA9B40F05
 public:
 	virtual void vfn_0xc(); V4(1) V4(2) V4(3) V4(4) V4(5) V4(6)
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool HasFlag(uint32_t flag);                  // +0x7c
+	virtual bool CheckAutomataFlag(uint32_t flag);                  // +0x7c
 };
 class cISC4AnimatedModel : public cIGZUnknown {};
 class cS3DModelProcessor;
@@ -204,17 +204,22 @@ public:
 };
 extern SC4ViewUtilities *gCamera;                         // 0x00B43DD8
 
-class cISC4View3D
+class cISC4View3DWin
+{
+public:
+	V4(0) V4(1) V4(2) V4(3) V4(4)
+	virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual int GetCurrentViewLevel();                    // +0x58
+};
+class cISC4Simulator
 {
 public:
 	V4(0) V4(1) V4(2) V4(3)
 	virtual void vfn_0x40();
-	virtual bool vfn_0x44();                              // +0x44
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual int vfn_0x58();                               // +0x58
+	virtual bool IsEmergencyPaused();                     // +0x44
 };
-extern cISC4View3D *DAT_00b43dc4;
-extern cISC4View3D *DAT_00b43d5c;
+extern cISC4View3DWin *DAT_00b43dc4;
+extern cISC4Simulator *DAT_00b43d5c;
 
 class cISTETerrain
 {
@@ -325,11 +330,11 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 		SC4ViewUtilities *camera = gCamera;
 		std::map<cISC4Occupant *, uint8_t> iconsOfOccupant;
 		std::list<cClipRect> clipRects;
-		if (DAT_00b43dc4->vfn_0x58() != 1)
+		if (DAT_00b43dc4->GetCurrentViewLevel() != 1)
 			return true;
 		bool hidesType4 = false;
 		if (DAT_00b43d5c)
-			hidesType4 = DAT_00b43d5c->vfn_0x44();
+			hidesType4 = DAT_00b43d5c->IsEmergencyPaused();
 		uint32_t counts[7] = { 0, 0, 0, 0, 0, 0, 0 };
 		BuildWindowClipList();
 		std::list<cClipRect>::iterator lastClip = mClipRects.end();
@@ -383,7 +388,7 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 			if (!marker.IsFadingOut())
 			{
 				cRZAutoRefCount<cISC4Automaton> automaton;
-				if (marker.occupant->QueryInterface(0xa9b40f05, automaton.AsPPVoid()) && automaton->HasFlag(1))
+				if (marker.occupant->QueryInterface(0xa9b40f05, automaton.AsPPVoid()) && automaton->CheckAutomataFlag(1))
 					marker.flags |= 0x10;
 			}
 			if (marker.HidesBillboard())

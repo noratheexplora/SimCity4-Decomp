@@ -93,7 +93,7 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetBoundingCells(cCellRect *cells);   // +0x2C
+	virtual void GetBoundingCityCells(cCellRect *cells);   // +0x2C
 };
 class cIGZMessage2Standard : public cIGZUnknown
 {
@@ -113,7 +113,7 @@ public:
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
 	virtual cISC4HighlightWindow *GetVoid4();   // +0x64
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual cIGZUnknown *GetVoid5();   // +0x80
+	virtual cIGZUnknown *GetIGZUnknown();   // +0x80
 };
 class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2Standard *message) = 0; };
 
@@ -121,34 +121,34 @@ class cISC4NetworkOccupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual bool HasAnyNetworkFlag(uint32_t flags);   // +0x20
+	virtual bool HasNetworkFlag(uint32_t flags);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual bool IsConnected(int network);   // +0x58
+	virtual bool IsOfType(int network);   // +0x58
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
-	virtual bool HasEdge(int edge, int network);   // +0xBC
+	virtual bool ConnectsToNeighbor(int edge, int network);   // +0xBC
 	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4();
 	virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8();
-	virtual void GetCell(int *x, int *z);   // +0xEC
+	virtual void GetOccupiedCell(int *x, int *z);   // +0xEC
 };
-class cISC4PropOccupant : public cIGZUnknown
+class cISC4PowerLineOccupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
 	virtual void GetCell(int *x, int *z);   // +0x14
-	virtual bool IsTemporary();   // +0x18
+	virtual bool IsPreview();   // +0x18
 };
-class cISC4LotDeveloperOccupant : public cIGZUnknown
+class cISC4PowerPoleOccupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void GetCell(int *x, int *z);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
-	virtual bool IsTemporary();   // +0x34
+	virtual bool IsPreview();   // +0x34
 };
 class cISC4BuildingOccupant : public cIGZUnknown
 {
@@ -156,12 +156,12 @@ public:
 	virtual void vfn_0x0C();
 	virtual int GetBuildingType();   // +0x10
 };
-class cISC4ZoneRegion : public cIGZUnknown
+class cISC4Lot : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetCells(cCellRect *cells);   // +0x38
+	virtual void GetBoundingRect(cCellRect *cells);   // +0x38
 };
 
 class cSC4TutorialTask : public cIGZUnknown
@@ -186,7 +186,7 @@ public:
 	bool mFlag_0xF0;
 };
 
-class cISC4Service_00B43DA4 : public cIGZUnknown
+class cISC4ResidentialSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
@@ -194,21 +194,21 @@ public:
 	virtual void vfn_0x3C();
 	virtual int vfn_0x40();   // +0x40
 };
-extern cISC4Service_00B43DA4 *gService_00B43DA4;
-class cISC4ItemList : public cIGZUnknown
+extern cISC4ResidentialSimulator *gService_00B43DA4;
+class cISC4DisasterManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual uint32_t GetCount();   // +0x28
+	virtual uint32_t GetActiveInstanceCount();   // +0x28
 };
-class cISC4Service_00B43D3C : public cIGZUnknown
+class cISC4DisasterLayer : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISC4ItemList *GetItems(uint32_t type);   // +0x1C
+	virtual cISC4DisasterManager *GetDisasterManager(uint32_t type);   // +0x1C
 };
-extern cISC4Service_00B43D3C *gService_00B43D3C;
+extern cISC4DisasterLayer *gService_00B43D3C;
 class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
@@ -222,14 +222,14 @@ struct sMarkerInfo
 	cS3DVector3 position;
 	char pad_0x20[0x2C - 0x20];
 };
-class cISC4Service_00B43D04 : public cIGZUnknown
+class cISC4DispatchManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual void GetMarkerInfo(int marker, sMarkerInfo *info);   // +0x28
+	virtual void GetDispatchInfo(int marker, sMarkerInfo *info);   // +0x28
 };
-extern cISC4Service_00B43D04 *gService_00B43D04;
+extern cISC4DispatchManager *gService_00B43D04;
 class cISC4City : public cIGZUnknown
 {
 public:
@@ -252,13 +252,13 @@ public:
 	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
 };
 extern cISC4City *gCity;   // 0x00B43CEC
-class cISC4Service_00B43D00 : public cIGZUnknown
+class cISC4Demolition : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void HighlightRegion(int style, const cSC4CellRegion *region, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);   // +0x18
+	virtual void DemolishRegion(int style, const cSC4CellRegion *region, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);   // +0x18
 };
-extern cISC4Service_00B43D00 *gService_00B43D00;
+extern cISC4Demolition *gService_00B43D00;
 
 class cIGZWinProc : public cIGZUnknown { public: virtual bool DoWinProcMessage(void *window, void *message) = 0; };
 class cSC4TutorialUIWinProcBase : public cIGZUnknown
@@ -314,9 +314,9 @@ bool cSC4TutorialUIWinProc::DoMessage(cIGZMessage2Standard *message)
 					bool hasItems = false;
 					if (gService_00B43D3C)
 					{
-						cISC4ItemList *items = gService_00B43D3C->GetItems(0x621CDA33);
+						cISC4DisasterManager *items = gService_00B43D3C->GetDisasterManager(0x621CDA33);
 						if (items)
-							hasItems = items->GetCount() > 0;
+							hasItems = items->GetActiveInstanceCount() > 0;
 					}
 					if (!hasItems)
 					{
@@ -393,7 +393,7 @@ bool cSC4TutorialUIWinProc::DoMessage(cIGZMessage2Standard *message)
 			if (data1 == 1)
 			{
 				sMarkerInfo info;
-				gService_00B43D04->GetMarkerInfo(marker, &info);
+				gService_00B43D04->GetDispatchInfo(marker, &info);
 				int x = 0;
 				int z = 0;
 				gCity->PositionToCell(info.position.x, info.position.z, &x, &z);
@@ -416,16 +416,16 @@ bool cSC4TutorialUIWinProc::DoMessage(cIGZMessage2Standard *message)
 		case 0xE8BDA2E7:
 			if (task->GetTaskType() == 5)
 			{
-				cRZAutoRefCount<cIGZUnknown> object(message->GetVoid5());
-				cRZAutoRefCount<cISC4ZoneRegion> region;
-				if (object->QueryInterface(0xE818FCED, region.AsPPVoid()))
+				cRZAutoRefCount<cIGZUnknown> object(message->GetIGZUnknown());
+				cRZAutoRefCount<cISC4Lot> lot;
+				if (object->QueryInterface(0xE818FCED, lot.AsPPVoid()))
 				{
 					int change = message->GetData2();
-					if (region && change == 6)
+					if (lot && change == 6)
 					{
 						cCellRect taskCells = *task->GetCells();
 						cCellRect cells;
-						region->GetCells(&cells);
+						lot->GetBoundingRect(&cells);
 						if (cells == taskCells)
 							MoveToNextTask();
 						else
@@ -439,21 +439,21 @@ bool cSC4TutorialUIWinProc::DoMessage(cIGZMessage2Standard *message)
 			{
 				cISC4Occupant *occupant = message->GetVoid1();
 				cISC4NetworkOccupant *network = 0;
-				if (occupant->QueryInterface(0xA821EF94, reinterpret_cast<void **>(&network)) && !network->HasAnyNetworkFlag(0x80000000))
+				if (occupant->QueryInterface(0xA821EF94, reinterpret_cast<void **>(&network)) && !network->HasNetworkFlag(0x80000000))
 				{
 					int networkType = task->GetCount();
-					if (network->IsConnected(networkType) && !network->HasAnyNetworkFlag(0x200000))
+					if (network->IsOfType(networkType) && !network->HasNetworkFlag(0x200000))
 					{
 						int x = 0;
 						int z = 0;
-						network->GetCell(&x, &z);
+						network->GetOccupiedCell(&x, &z);
 						bool isRight = false;
 						if (task->mFlag_0xF0)
 						{
-							if (network->HasEdge(1, networkType) && network->HasEdge(3, networkType) && task->MarkCell(x, z))
+							if (network->ConnectsToNeighbor(1, networkType) && network->ConnectsToNeighbor(3, networkType) && task->MarkCell(x, z))
 								isRight = true;
 						}
-						else if (network->HasEdge(0, networkType) && network->HasEdge(2, networkType) && task->MarkCell(x, z))
+						else if (network->ConnectsToNeighbor(0, networkType) && network->ConnectsToNeighbor(2, networkType) && task->MarkCell(x, z))
 							isRight = true;
 						if (isRight)
 							MoveToNextTask();
@@ -467,13 +467,13 @@ bool cSC4TutorialUIWinProc::DoMessage(cIGZMessage2Standard *message)
 			else if (task->GetTaskType() == 17)
 			{
 				cISC4Occupant *occupant = message->GetVoid1();
-				cRZAutoRefCount<cISC4PropOccupant> prop;
-				cRZAutoRefCount<cISC4LotDeveloperOccupant> lot;
-				if (occupant->QueryInterface(0xC98F3B24, prop.AsPPVoid()) && !prop->IsTemporary())
+				cRZAutoRefCount<cISC4PowerLineOccupant> powerLine;
+				cRZAutoRefCount<cISC4PowerPoleOccupant> powerPole;
+				if (occupant->QueryInterface(0xC98F3B24, powerLine.AsPPVoid()) && !powerLine->IsPreview())
 				{
 					int x = 0;
 					int z = 0;
-					prop->GetCell(&x, &z);
+					powerLine->GetCell(&x, &z);
 					if (task->mFlag_0xF0)
 					{
 						if (task->MarkCell(x, z))
@@ -489,11 +489,11 @@ bool cSC4TutorialUIWinProc::DoMessage(cIGZMessage2Standard *message)
 							SetHintText(task->GetHint());
 					}
 				}
-				else if (occupant->QueryInterface(0xA8C86142, lot.AsPPVoid()) && !lot->IsTemporary())
+				else if (occupant->QueryInterface(0xA8C86142, powerPole.AsPPVoid()) && !powerPole->IsPreview())
 				{
 					int x = 0;
 					int z = 0;
-					lot->GetCell(&x, &z);
+					powerPole->GetCell(&x, &z);
 					if (task->mFlag_0xF0)
 					{
 						if (task->MarkCell(x, z))
@@ -525,9 +525,9 @@ bool cSC4TutorialUIWinProc::DoMessage(cIGZMessage2Standard *message)
 					else
 					{
 						cCellRect cells;
-						occupant->GetBoundingCells(&cells);
+						occupant->GetBoundingCityCells(&cells);
 						cSC4CellRegion wrongCells(cells, true);
-						gService_00B43D00->HighlightRegion(1, &wrongCells, 0, 1, 0, 0, 0, 0, 0, 0, 0);
+						gService_00B43D00->DemolishRegion(1, &wrongCells, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 						SetHintText(task->GetHint());
 					}
 				}

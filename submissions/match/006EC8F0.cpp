@@ -18,7 +18,7 @@ public:
 	virtual uint32_t AddRef();                            // +0x04
 	virtual uint32_t Release();                           // +0x08
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void SetState(int state);                     // +0x90
+	virtual void SetCondition(int state);                     // +0x90
 };
 typedef std::list<cRZAutoRefCount<cISC4Lot> > tLotList;
 class cISC4SimGrid
@@ -27,7 +27,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual const float *GetTime();                       // +0x28
 };
-class cISC4LotDeveloper
+class cISC4Demolition
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
@@ -49,7 +49,7 @@ class cISC4PollutionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104();
-	virtual void AddRadiation(const Vec3 *position, float radius, float amount);   // +0x108
+	virtual void AddRadiationToCity(const Vec3 *position, float radius, float amount);   // +0x108
 };
 extern cISC4City *gCity;                     // 0x00B43CEC
 extern cISC4LotManager *gLotManager;         // 0x00B43D08
@@ -71,12 +71,12 @@ class cSC4PowerSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0();
-	virtual const float *GetEfficiency(float *result, cISC4Occupant *plant);   // +0xb4
+	virtual const float *vfn_0xB4(float *result, cISC4Occupant *plant);   // +0xb4
 	void AgePowerPlant(cISC4Occupant *plant);
 	char pad_0x04[0x20 - 0x04];
 	cISC4SimGrid *field_0x20;
 	char pad_0x24[0x34 - 0x24];
-	cISC4LotDeveloper *field_0x34;
+	cISC4Demolition *field_0x34;
 	char pad_0x38[0x308 - 0x38];
 	int field_0x308;                                      // plants with a warning age above 1
 	int field_0x30c;                                      // plants with an age of at least 0.8
@@ -107,7 +107,7 @@ void cSC4PowerSimulator::AgePowerPlant(cISC4Occupant *plant)
 	GetPropertyValue(properties, 0x6a43150f, explosionFlags);
 	{
 		float efficiency;
-		capacity = static_cast<int>(capacity * *GetEfficiency(&efficiency, plant));
+		capacity = static_cast<int>(capacity * *vfn_0xB4(&efficiency, plant));
 	}
 	if (capacity > 0 && output > 0)
 		load = static_cast<float>(output) / capacity;
@@ -140,7 +140,7 @@ void cSC4PowerSimulator::AgePowerPlant(cISC4Occupant *plant)
 				GetPropertyValue(properties, 0xaa5c04c5, radius);
 				if (amount > 0.0f)
 				{
-					gPollutionSimulator->AddRadiation(&position, radius, amount);
+					gPollutionSimulator->AddRadiationToCity(&position, radius, amount);
 					uint32_t plantType;
 					if (GetPropertyValue(properties, 0x27812853, plantType) && plantType == 5)
 						SendTrigger(0xaa552f77, 0, 0, 0, 0, plant);
@@ -149,7 +149,7 @@ void cSC4PowerSimulator::AgePowerPlant(cISC4Occupant *plant)
 			else if (age >= maxAge)
 			{
 				field_0x310++;
-				lot->SetState(2);
+				lot->SetCondition(2);
 			}
 		}
 	}

@@ -27,7 +27,7 @@ struct cIGZUnknown
 struct cISC4NetworkOccupant : cIGZUnknown
 {
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool HasNetworkType(int networkType);     // +0x58
+	virtual bool IsOfType(int networkType);     // +0x58
 };
 void *AllocObject(uint32_t size);                     // 0x5E55E0
 struct cSC4NetworkFilter : cIGZUnknown
@@ -41,7 +41,7 @@ struct cSC4NetworkFilter : cIGZUnknown
 struct cSC4NetworkConstructionCrew
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void AddSegment(int fromX, int fromZ, int toX, int toZ, int, int, bool preview, int);   // +0x1c
+	virtual void vfn_0x1c(int fromX, int fromZ, int toX, int toZ, int, int, bool preview, int);   // +0x1c
 };
 struct tCachedCell { int x, z; uint32_t networkFlags; };
 struct cSC4NetworkWorldCache
@@ -168,7 +168,7 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 					tCellPoint after = to + directions[i];
 					if (GetNetworkOccupant(before.x, before.z, filter, occupant.AsPPVoid()))
 					{
-						if (occupant->HasNetworkType(type))
+						if (occupant->IsOfType(type))
 							start = before;
 						else
 							segments.push_back(tCellSegment(from, before));
@@ -181,7 +181,7 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 					}
 					if (GetNetworkOccupant(after.x, after.z, filter, occupant.AsPPVoid()))
 					{
-						if (occupant->HasNetworkType(type))
+						if (occupant->IsOfType(type))
 							end = after;
 						else
 							segments.push_back(tCellSegment(after, to));
@@ -206,7 +206,7 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 			if (buildForReal && crew)
 			{
 				for (std::list<tCellSegment>::iterator it = segments.begin(); it != segments.end(); ++it)
-					crew->AddSegment(it->from.x, it->from.z, it->to.x, it->to.z, 0, 0, preview, -1);
+					crew->vfn_0x1c(it->from.x, it->from.z, it->to.x, it->to.z, 0, 0, preview, -1);
 			}
 		}
 	}

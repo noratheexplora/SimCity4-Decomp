@@ -97,12 +97,12 @@ struct P2 { V64 virtual char s64(); };
 struct Prop { V4 V1 virtual P2* s5(); };
 struct PH { V4 V4 V1 virtual Prop* s9(uint); };
 struct Occup { V64 V1 virtual char s65(); virtual char s66(); };
-struct OccMgr;
+struct cISC4LotManager;
 struct Build { V4 V1 V1 virtual PH* s6(); };
-struct OccMgr { V4 V4 V4 V1 V1 virtual Occup* s14(Build*); };
+struct cISC4LotManager { V4 V4 V4 V1 V1 virtual Occup* s14(Build*); };
 struct Grid { V4 V4 virtual void s8(int, int, uint*); };
 struct Clock { V4 V4 V1 V1 virtual float* s10(); };
-extern OccMgr* DAT_00b43d08;
+extern cISC4LotManager* DAT_00b43d08;
 extern float DAT_00b49b44;
 void FUN_0090cf63(void*);
 struct Curve {
@@ -128,7 +128,7 @@ void Sim::FUN_006dc050()
     total = 0;
     float percent = curve.FUN_005f4250(*clock->s10() * 100.0f);
     float scale = percent * 0.01f;
-    OccMgr* mgr = DAT_00b43d08;
+    cISC4LotManager* mgr = DAT_00b43d08;
     badCount = 0;
     LNode* node = list->next;
     if (node != list)

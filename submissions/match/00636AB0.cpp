@@ -42,7 +42,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual int GetVertexNumber(int x, int z);      // +0x24
+	virtual int GetVertIndex(int x, int z);      // +0x24
 };
 
 class cSC4NetworkTool
@@ -119,7 +119,7 @@ void cSC4NetworkTool::CollectAffectedArea(int radius)
 				if (x == minX || x == maxX || z == minZ || z == maxZ)
 				{
 					if (x != 0 && x != mVertexColumns - 1 && z != 0 && z != mVertexRows - 1)
-						mAffectedVertices.insert(mTerrain->GetVertexNumber(x, z));
+						mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
 				}
 			}
 		}
@@ -182,7 +182,7 @@ void cSC4NetworkTool::CollectAffectedArea(int radius)
 			for (int x = gRowSpans[minZ].first; x <= gRowSpans[minZ].last; ++x)
 			{
 				if (x != 0 && x != mVertexColumns - 1)
-					mAffectedVertices.insert(mTerrain->GetVertexNumber(x, minZ));
+					mAffectedVertices.insert(mTerrain->GetVertIndex(x, minZ));
 			}
 		}
 		if (maxZ != mVertexRows - 1)
@@ -190,7 +190,7 @@ void cSC4NetworkTool::CollectAffectedArea(int radius)
 			for (int x = gRowSpans[maxZ].first; x <= gRowSpans[maxZ].last; ++x)
 			{
 				if (x != 0 && x != mVertexColumns - 1)
-					mAffectedVertices.insert(mTerrain->GetVertexNumber(x, maxZ));
+					mAffectedVertices.insert(mTerrain->GetVertIndex(x, maxZ));
 			}
 		}
 
@@ -208,9 +208,9 @@ void cSC4NetworkTool::CollectAffectedArea(int radius)
 			if (bounds[1] >= 0 && bounds[3] >= 0)
 			{
 				if (first != 0)
-					mAffectedVertices.insert(mTerrain->GetVertexNumber(first, z));
+					mAffectedVertices.insert(mTerrain->GetVertIndex(first, z));
 				if (last != mVertexColumns - 1)
-					mAffectedVertices.insert(mTerrain->GetVertexNumber(last, z));
+					mAffectedVertices.insert(mTerrain->GetVertIndex(last, z));
 				for (int i = 0; i < 4; ++i)
 				{
 					int bound = bounds[i];
@@ -219,12 +219,12 @@ void cSC4NetworkTool::CollectAffectedArea(int radius)
 						if (i & 1)
 						{
 							for (int x = bound; x < last; ++x)
-								mAffectedVertices.insert(mTerrain->GetVertexNumber(x, z));
+								mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
 						}
 						else
 						{
 							for (int x = first + 1; x <= bound; ++x)
-								mAffectedVertices.insert(mTerrain->GetVertexNumber(x, z));
+								mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
 						}
 					}
 				}
@@ -232,7 +232,7 @@ void cSC4NetworkTool::CollectAffectedArea(int radius)
 			else
 			{
 				for (int x = first != 0 ? first : 1; x <= last && x < mVertexColumns - 1; ++x)
-					mAffectedVertices.insert(mTerrain->GetVertexNumber(x, z));
+					mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
 			}
 		}
 	}

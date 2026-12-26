@@ -297,7 +297,7 @@ class cISC4City : public cIGZUnknown
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual uint32_t GetCityID();   // 0x14
+	virtual uint32_t GetCitySerialNumber();   // 0x14
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
@@ -351,7 +351,7 @@ class cISC4Simulator : public cIGZUnknown
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void GetStartDate(cIGZDate &date);   // 0x14
+	virtual void GetSimStartDate(cIGZDate &date);   // 0x14
 	virtual void vfn_0x18();
 	virtual cIGZDate *GetSimDate();   // 0x1c
 };
@@ -448,7 +448,7 @@ class cISC4Region : public cIGZUnknown
 public:
 	virtual const cIGZString &GetName();   // 0x0c
 };
-class cISC4RegionManager : public cIGZUnknown
+class cISC4Nation : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -456,7 +456,7 @@ public:
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
-	virtual cISC4Region *GetCurrentRegion();   // 0x20
+	virtual cISC4Region *GetActiveRegion();   // 0x20
 };
 class cISC4App : public cIGZUnknown
 {
@@ -492,7 +492,7 @@ public:
 	virtual void vfn_0x7c();
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
-	virtual cISC4RegionManager *GetRegionManager();   // 0x88
+	virtual cISC4Nation *GetNation();   // 0x88
 };
 extern cISC4App *gApp;   // 0x00B43C94
 
@@ -552,7 +552,7 @@ public:
 				cIGZLanguageUtility *language = RZGetLanguageManager()->GetLanguageUtility(0);
 				dayNumber.Sprintf("%d", today->DayNumber());
 				cGZDate start;
-				simulator->GetStartDate(start);
+				simulator->GetSimStartDate(start);
 				int32_t year = today->Year() - start.Year();
 				while (year > 10000)
 					year -= 10000;
@@ -750,11 +750,11 @@ bool __stdcall AddSnapshot(cSC4WinSnapshotAlbum *album, const cRZString &source,
 	if (city)
 	{
 		city->GetCityName(cityName);
-		cityID = city->GetCityID();
+		cityID = city->GetCitySerialNumber();
 	}
 	else
 	{
-		static_cast<cIGZString &>(cityName) = gApp->GetRegionManager()->GetCurrentRegion()->GetName();
+		static_cast<cIGZString &>(cityName) = gApp->GetNation()->GetActiveRegion()->GetName();
 		cityID = 0x10000000;
 	}
 	return album->AddGraphic(source, title, description, cityName, cityID, deleteSource);

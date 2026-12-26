@@ -22,9 +22,9 @@ class cIGZIStream : public cIGZUnknown
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual bool GetUint8(uint8_t &value);       // +0x14
-	virtual bool GetInt16(int16_t &value);       // +0x18
+	virtual bool GetSint16(int16_t &value);       // +0x18
 	virtual bool GetUint16(uint16_t &value);     // +0x1c
-	virtual bool GetInt32(int32_t &value);       // +0x20
+	virtual bool GetSint32(int32_t &value);       // +0x20
 	virtual bool GetUint32(uint32_t &value);     // +0x24
 	virtual bool GetInt64(__int64 &value);       // +0x28
 	virtual void vfn_0x2c();
@@ -307,16 +307,16 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 		return false;
 	int travelTypeCount = 8;
 	if (version >= 0x18)
-		stream->GetInt32(travelTypeCount);
+		stream->GetSint32(travelTypeCount);
 	int extraTypeCount = 1;
 	if (version >= 0x25)
-		stream->GetInt32(extraTypeCount);
+		stream->GetSint32(extraTypeCount);
 	int oldTypeCount = 4;
 	if (version >= 0x1c)
-		stream->GetInt32(oldTypeCount);
+		stream->GetSint32(oldTypeCount);
 	int networkCount = 7;
 	if (version >= 0x1c)
-		stream->GetInt32(networkCount);
+		stream->GetSint32(networkCount);
 	ReadObject(stream, 0xc9bd939a, &mGrid_0x30, 0);
 	ReadObject(stream, 0xc9bd939a, &mCongestionGrid, 0);
 	ReadObject(stream, 0xc9bd939a, &mGrid_0x38, 0);
@@ -519,7 +519,7 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 	uint8_t state;
 	stream->GetUint8(state);
 	field_0x7a4 = state;
-	stream->GetInt32(field_0x7a8);
+	stream->GetSint32(field_0x7a8);
 	stream->GetUint32(field_0x7ac);
 	stream->GetUint32(field_0x7b0);
 	stream->GetFloat32(field_0x7b4);
@@ -563,10 +563,10 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 	mCellIterator = new tCellIterator;
 	ReadCellIterator(stream, mCellIterator);
 	ReadBool(stream, &field_0x81c);
-	stream->GetInt32(field_0x820);
-	stream->GetInt32(field_0x824);
-	stream->GetInt32(field_0x828);
-	stream->GetInt32(field_0x82c);
+	stream->GetSint32(field_0x820);
+	stream->GetSint32(field_0x824);
+	stream->GetSint32(field_0x828);
+	stream->GetSint32(field_0x82c);
 	ReadBool(stream, &field_0x920);
 	stream->GetUint32(field_0x924);
 	stream->GetUint32(field_0x928);
@@ -580,16 +580,16 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 	}
 	else
 	{
-		stream->GetInt16(field_0x90c);
-		stream->GetInt16(field_0x90e);
+		stream->GetSint16(field_0x90c);
+		stream->GetSint16(field_0x90e);
 	}
 	mBorderIterator = new tLotCursor;
 	ReadLotCursor(stream, mBorderIterator);
 	ReadBool(stream, &field_0x880);
 	ReadBool(stream, &field_0x869);
 	stream->GetFloat32(field_0x864);
-	stream->GetInt32(field_0x83c);
-	stream->GetInt32(field_0x840);
+	stream->GetSint32(field_0x83c);
+	stream->GetSint32(field_0x840);
 	stream->GetUint32(field_0x87c);
 	for (int i = 0; i < 4; ++i)
 	{
@@ -598,10 +598,10 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 	stream->GetUint8(field_0x868);
 	stream->GetUint32(field_0x850);
 	cCellRect &area = field_0x86c;
-	stream->GetInt32(area.left);
-	stream->GetInt32(area.top);
-	stream->GetInt32(area.right);
-	stream->GetInt32(area.bottom);
+	stream->GetSint32(area.left);
+	stream->GetSint32(area.top);
+	stream->GetSint32(area.right);
+	stream->GetSint32(area.bottom);
 	for (int i = 0; i < 3; ++i)
 	{
 		int network;
@@ -612,11 +612,11 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 	}
 	stream->GetUint8(field_0x900);
 	stream->GetUint8(field_0x901);
-	stream->GetInt32(field_0x914);
-	stream->GetInt32(field_0x918);
+	stream->GetSint32(field_0x914);
+	stream->GetSint32(field_0x918);
 	if (version > 0x18)
 	{
-		stream->GetInt32(field_0x91c);
+		stream->GetSint32(field_0x91c);
 	}
 	stream->GetUint32(field_0x92c);
 	stream->GetUint32(field_0x930);
@@ -624,9 +624,9 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 	stream->GetUint32(field_0x938);
 	if (version > 0x18)
 	{
-		stream->GetInt32(field_0x93c);
-		stream->GetInt32(field_0x940);
-		stream->GetInt32(field_0x944);
+		stream->GetSint32(field_0x93c);
+		stream->GetSint32(field_0x940);
+		stream->GetSint32(field_0x944);
 		stream->GetUint32(field_0x948);
 		stream->GetUint32(field_0x94c);
 		stream->GetUint32(field_0x950);
@@ -670,8 +670,8 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 			tTravelTotals &totals = statistics->travel[type];
 			stream->GetFloat32(totals.field_0x00);
 			stream->GetUint32(totals.field_0x04);
-			stream->GetInt32(totals.field_0x08);
-			stream->GetInt32(totals.field_0x0c);
+			stream->GetSint32(totals.field_0x08);
+			stream->GetSint32(totals.field_0x0c);
 			stream->GetFloat32(totals.field_0x10);
 		}
 		if (version >= 0x25)
@@ -681,8 +681,8 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 				tTravelTotals &totals = statistics->travel[13 + i];
 				stream->GetFloat32(totals.field_0x00);
 				stream->GetUint32(totals.field_0x04);
-				stream->GetInt32(totals.field_0x08);
-				stream->GetInt32(totals.field_0x0c);
+				stream->GetSint32(totals.field_0x08);
+				stream->GetSint32(totals.field_0x0c);
 				stream->GetFloat32(totals.field_0x10);
 			}
 		}
@@ -700,7 +700,7 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 		stream->GetUint16(statistics->field_0x134);
 		int congestionCount = 3;
 		if (version >= 0x22)
-			stream->GetInt32(congestionCount);
+			stream->GetSint32(congestionCount);
 		for (i = 0; i < congestionCount; ++i)
 		{
 			tCongestionTotals &totals = statistics->congestion[i];
@@ -717,8 +717,8 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 				stream->GetFloat32(value);
 				totals.field_0x04 = value * 0.01f;
 			}
-			stream->GetInt32(totals.field_0x08);
-			stream->GetInt32(totals.field_0x0c);
+			stream->GetSint32(totals.field_0x08);
+			stream->GetSint32(totals.field_0x0c);
 			if (version >= 0x17)
 			{
 				float value;
@@ -869,8 +869,8 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 			{
 				cRouteLink link;
 				stream->GetFloat32(link.length);
-				stream->GetInt16(link.field_0x02);
-				stream->GetInt16(link.field_0x04);
+				stream->GetSint16(link.field_0x02);
+				stream->GetSint16(link.field_0x04);
 				stream->GetUint16(link.field_0x00);
 				ReadBytes(stream, &link.steps);
 				if (version > 0x23)
@@ -894,10 +894,10 @@ bool cSC4TrafficSimulator::Read(cIGZIStream *stream)
 			{
 				cRoutePath path;
 				stream->GetFloat32(path.length);
-				stream->GetInt16(path.field_0x00);
-				stream->GetInt16(path.field_0x02);
-				stream->GetInt16(path.field_0x04);
-				stream->GetInt16(path.field_0x06);
+				stream->GetSint16(path.field_0x00);
+				stream->GetSint16(path.field_0x02);
+				stream->GetSint16(path.field_0x04);
+				stream->GetSint16(path.field_0x06);
 				ReadBytes(stream, &path.steps);
 				if (version > 0x1e)
 				{

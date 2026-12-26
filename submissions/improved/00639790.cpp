@@ -31,7 +31,7 @@ class cISC4NetworkOccupant : public cIGZUnknown
 {
 public:
 	SLOTS16(vfn_a) SLOTS16(vfn_b) virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual unsigned int GetNetworkFlags(int networkType);   // +0x98
+	virtual unsigned int GetEdgeTypesFlag(int networkType);   // +0x98
 };
 class cISC4OccupantFilter : public cIGZUnknown {};
 class cISC4OccupantManager
@@ -300,7 +300,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int stepsAlongX, int
 		{
 			if (occupant->QueryInterface(0xa821ef94, network.AsPPVoid()))
 			{
-				unsigned int flags = network->GetNetworkFlags(networkType);
+				unsigned int flags = network->GetEdgeTypesFlag(networkType);
 				hasFlagsA = (flags & 0x4000400) != 0;
 				hasFlagB = (flags >> 17) & 1;
 				hasFlagsC = (flags & 0x4040404) != 0;
@@ -311,7 +311,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int stepsAlongX, int
 		{
 			if (occupant->QueryInterface(0xa821ef94, network.AsPPVoid()))
 			{
-				unsigned int flags = network->GetNetworkFlags(networkType);
+				unsigned int flags = network->GetEdgeTypesFlag(networkType);
 				if (hasFlagsA || (flags & 0x4000400))
 					hasFlagsA = true;
 				else

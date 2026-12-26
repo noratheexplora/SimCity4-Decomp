@@ -16,7 +16,7 @@ class cSC4NetworkTool
 {
 public:
 	SLOTS16(a) SLOTS16(b) SLOTS16(c) SLOTS4(d) SLOTS4(e) SLOTS4(f) virtual void vfn_0xf0(); virtual void vfn_0xf4();
-	virtual bool AllowsTunnels();
+	virtual bool AllowTunnels();
 	char pad_0x04[0x40];
 	cISTETerrain *terrain;                 // 0x44
 	char pad_0x48[0x0c];
@@ -41,7 +41,7 @@ public:
 #pragma code_seg(".text$00639490")
 void cSC4NetworkTool::IdentifyTunnelCells(int *stepCount)
 {
-	if (!AllowsTunnels() || *stepCount < 4)
+	if (!AllowTunnels() || *stepCount < 4)
 		return;
 	int dir = direction;
 	int i;

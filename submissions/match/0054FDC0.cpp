@@ -31,8 +31,8 @@ public:
 	V16 V16 V4 V4
 	virtual void vfn_0xa0();
 	V16 V16 V16
-	virtual float GetWorldSizeX();                        // +0x164
-	virtual float GetWorldSizeZ();                        // +0x168
+	virtual float SizeX();                        // +0x164
+	virtual float SizeZ();                        // +0x168
 };
 class cISC4Automaton
 {
@@ -46,7 +46,7 @@ public:
 	V16
 	virtual bool vfn_0x40();                              // true: the path supplies the height
 };
-class cISTETerrain
+class cISC4NetworkOccupant
 {
 public:
 	V16 V16 V16 V4 V4
@@ -60,11 +60,11 @@ public:
 	V4 V4 V4 V1
 	virtual void vfn_0x34(int);
 	V1 V1
-	virtual void SetPosition(const cS3DVector3 *position, const cS3DVector3 *direction); // +0x40
-	virtual float GetLength();                            // +0x44
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction); // +0x40
+	virtual float GetRadius();                            // +0x44
 	V4 V4 V4
-	virtual void SetFlag(int flag, int on);               // +0x78
-	virtual bool HasFlag(int flag);                       // +0x7c
+	virtual void SetAutomataFlag(int flag, int on);               // +0x78
+	virtual bool CheckAutomataFlag(int flag);                       // +0x7c
 	V1 V1
 	virtual float GetCurrentSpeed();                      // +0x88
 	V1
@@ -96,7 +96,7 @@ public:
 	char pad_0x058[0xb0 - 0x58];
 	cISC4Automaton *mObstacle;          // +0xb0
 	char pad_0x0b4[0x1ec - 0xb4];
-	cISTETerrain *mTerrain;             // +0x1ec
+	cISC4NetworkOccupant *mNetworkOccupant;             // +0x1ec
 	cIPathObject *mPathObject;          // +0x1f0
 	char pad_0x1f4[0x204 - 0x1f4];
 	int field_0x204;
@@ -117,7 +117,7 @@ bool cSC4TrafficAutomaton::DoPathTick(float distance)
 	vfn_0x2b8();
 	float speed = GetCurrentSpeed();
 	distance = vfn_0x1f4() * speed * distance;
-	if (vfn_0x160() && field_0x23c == field_0x22c && field_0x214 == field_0x204 && HasFlag(0x20))
+	if (vfn_0x160() && field_0x23c == field_0x22c && field_0x214 == field_0x204 && CheckAutomataFlag(0x20))
 	{
 		vfn_0x13c();
 		return true;
@@ -133,29 +133,29 @@ bool cSC4TrafficAutomaton::DoPathTick(float distance)
 	{
 		if (!vfn_0x214(distance, &mPosition, &mNextPosition, 0, 0, 0))
 		{
-			SetFlag(4, 1);
+			SetAutomataFlag(4, 1);
 			vfn_0x198(4, 0);
 		}
-		mNextPosition.x = Clamp(mNextPosition.x, 0.0f, DAT_00b43cec->GetWorldSizeX() - 0.5f);
-		mNextPosition.z = Clamp(mNextPosition.z, 0.0f, DAT_00b43cec->GetWorldSizeZ() - 0.5f);
+		mNextPosition.x = Clamp(mNextPosition.x, 0.0f, DAT_00b43cec->SizeX() - 0.5f);
+		mNextPosition.z = Clamp(mNextPosition.z, 0.0f, DAT_00b43cec->SizeZ() - 0.5f);
 		if (HorizontalDistance(mNextPosition, mPosition) > 0.001f)
 		{
-			SetFlag(0x20, 0);
+			SetAutomataFlag(0x20, 0);
 			if (!mPathObject->vfn_0x40())
-				mNextPosition.y = mTerrain->GetAltitude(mNextPosition.x, mNextPosition.z);
+				mNextPosition.y = mNetworkOccupant->GetAltitude(mNextPosition.x, mNextPosition.z);
 			vfn_0x26c(&mNextPosition, &direction);
-			SetPosition(&mNextPosition, &direction);
+			MoveTo(&mNextPosition, &direction);
 		}
 		else
 		{
-			SetPosition(&mNextPosition, 0);
-			SetFlag(0x20, 1);
+			MoveTo(&mNextPosition, 0);
+			SetAutomataFlag(0x20, 1);
 		}
 	}
 	else
 	{
-		SetFlag(0x20, 1);
-		if (-GetLength() > distance && !HasFlag(0x40))
+		SetAutomataFlag(0x20, 1);
+		if (-GetRadius() > distance && !CheckAutomataFlag(0x40))
 		{
 			vfn_0x34(0);
 			result = false;

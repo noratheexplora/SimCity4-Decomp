@@ -11,7 +11,7 @@ struct Int3 { int a, b, c; };
 struct cITerrain { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };          // +0x34
 struct cIWorld { V64 V16 V4 virtual cITerrain* GetTerrain(); };                         // +0x150
 struct cIGroup { V4 V4 V1 V1 V1 virtual void Find(int, int*, Int3*, int*, cS3DVector3*); }; // +0x2c
-struct cISC4Occupant { V1 virtual void AddRef(); virtual void Release(); V16 V1 V1 V1 virtual bool HasOccupantGroup(int); };    // +0x58
+struct cISC4Occupant { V1 virtual void AddRef(); virtual void Release(); V16 V1 V1 V1 virtual bool IsOccupantGroup(int); };    // +0x58
 struct cIVehicle {
     V1 virtual void AddRef();                                   // +0x4
     V1 V1 V1
@@ -68,7 +68,7 @@ struct cIMessage {
 struct cMessage : cIMessage { cMessage* Construct(); };          // 0x9134D6
 struct cIQueue { V4 virtual void Post(cIMessage*, int); };       // +0x10
 struct cSC4DispatchManager {
-    V4 V4 V4 V1 V1 V1 virtual cIGroup* FindGroup(int);           // +0x3c
+    V4 V4 V4 V1 V1 V1 virtual cIGroup* GetDispatchSource(int);           // +0x3c
     char dispatcher[0x14];      // +0x4
     cIQueue* queue;             // +0x18
     cIWorld* world;             // +0x1c
@@ -82,7 +82,7 @@ void* FUN_009133da(unsigned);
 #pragma code_seg(".text$004698F0")
 bool cSC4DispatchManager::BeginDispatch(Req* p)
 {
-    cIGroup* group = FindGroup(p->id);
+    cIGroup* group = GetDispatchSource(p->id);
     if (!group)
     {
         return false;
@@ -127,17 +127,17 @@ bool cSC4DispatchManager::BeginDispatch(Req* p)
                 {
                     cRZAutoRefCount<cISC4Occupant> occupant(veh->GetOccupant());
                     int type;
-                    if (occupant->HasOccupantGroup(0x4202))
+                    if (occupant->IsOccupantGroup(0x4202))
                     {
                         type = 0;
                     }
-                    else if (occupant->HasOccupantGroup(0x4303))
+                    else if (occupant->IsOccupantGroup(0x4303))
                     {
                         type = 0;
                     }
                     else
                     {
-                        occupant->HasOccupantGroup(0x4301);
+                        occupant->IsOccupantGroup(0x4301);
                         type = 1;
                     }
                     p->track = view->TrackOccupant(veh->GetOccupant(), type, veh->GetKind(), 0);

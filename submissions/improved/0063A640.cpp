@@ -23,17 +23,13 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-class cISC4Occupant : public cIGZUnknown
+class cISC4NetworkOccupant : public cIGZUnknown
 {
 public:
 	SLOTS4(vfn_a) virtual void vfn_0x1C();
 	virtual bool HasNetworkFlag(uint32_t flag);   // +0x20
-};
-class cISC4NetworkOccupant : public cIGZUnknown
-{
-public:
-	SLOTS16(vfn_a) SLOTS16(vfn_b) SLOTS16(vfn_c) SLOTS4(vfn_d) SLOTS4(vfn_e)
-	virtual void GetCell(uint32_t &x, uint32_t &z);   // +0xec
+	SLOTS16(vfn_b) SLOTS16(vfn_c) SLOTS16(vfn_d) virtual void vfn_0xE4(); virtual void vfn_0xE8();
+	virtual void GetOccupiedCell(uint32_t &x, uint32_t &z);   // +0xec
 };
 class cSC4NetworkOccupantWithPreBuiltModel : public cIGZUnknown
 {
@@ -60,7 +56,7 @@ struct tCellInfo
 {
 	cPoint position;
 	uint32_t networkFlags;      // +0x08
-	cISC4Occupant *occupant;    // +0x0c
+	cISC4NetworkOccupant *occupant;    // +0x0c
 	bool visited;               // +0x10
 	char pad_0x11[7];
 	tEdgeFlags edgeFlags[13];     // +0x18
@@ -138,7 +134,7 @@ void cSC4NetworkTool::ResolveOneWayConflicts(int networkType)
 					{
 						// the original copies both results to a second pair of slots
 						uint32_t x, z;
-						piece->GetOtherEnd()->GetCell(x, z);
+						piece->GetOtherEnd()->GetOccupiedCell(x, z);
 						jump.x = x;
 						jump.z = z;
 						if (jump.x < it->x)

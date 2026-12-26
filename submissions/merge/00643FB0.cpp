@@ -46,9 +46,9 @@ public:
 	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c)
 	SLOT(0x40) SLOT(0x44) SLOT(0x48) SLOT(0x4c) SLOT(0x50) SLOT(0x54) SLOT(0x58) SLOT(0x5c)
 	virtual uint8_t GetRotation();                               // +0x60
-	virtual bool IsFlipped();                                    // +0x64
+	virtual bool GetFlip();                                    // +0x64
 	SLOT(0x68) SLOT(0x6c) SLOT(0x70) SLOT(0x74) SLOT(0x78)
-	virtual void AddTriangle(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, const cTriangleIndices &indices, unsigned long texture);   // +0x7c
+	virtual void AddPart(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, const cTriangleIndices &indices, unsigned long texture);   // +0x7c
 	SLOT(0x80) SLOT(0x84) SLOT(0x88) SLOT(0x8c) SLOT(0x90) SLOT(0x94) SLOT(0x98) SLOT(0x9c)
 	SLOT(0xa0) SLOT(0xa4) SLOT(0xa8) SLOT(0xac) SLOT(0xb0) SLOT(0xb4) SLOT(0xb8) SLOT(0xbc)
 	SLOT(0xc0) SLOT(0xc4) SLOT(0xc8) SLOT(0xcc) SLOT(0xd0) SLOT(0xd4) SLOT(0xd8) SLOT(0xdc)
@@ -137,10 +137,10 @@ void AddSupportBeam(cISC4NetworkOccupant *occupant, const cS3DVector3 &from, con
 		texCoords[2].x = vertices[2].x * kTexturesPerMetre;
 		texCoords[3].x = vertices[3].x * kTexturesPerMetre;
 	}
-	occupant->AddTriangle(vertices, texCoords, kBeamTriangles[0], 0xbb0200);
-	occupant->AddTriangle(vertices, texCoords, kBeamTriangles[1], 0xbb0200);
-	occupant->AddTriangle(vertices, texCoords, kBeamTriangles[2], 0xbb0200);
-	occupant->AddTriangle(vertices, texCoords, kBeamTriangles[3], 0xbb0200);
+	occupant->AddPart(vertices, texCoords, kBeamTriangles[0], 0xbb0200);
+	occupant->AddPart(vertices, texCoords, kBeamTriangles[1], 0xbb0200);
+	occupant->AddPart(vertices, texCoords, kBeamTriangles[2], 0xbb0200);
+	occupant->AddPart(vertices, texCoords, kBeamTriangles[3], 0xbb0200);
 }
 #pragma code_seg()
 
@@ -180,17 +180,17 @@ void cSC4NetworkTool::AddSupportWall(cISC4NetworkOccupant *occupant, tSupportWal
 		texCoords[3].x = vertices[3].x * kTexturesPerMetre;
 		texCoords[3].y = vertices[3].y * kTexturesPerMetre;
 	}
-	occupant->AddTriangle(vertices, texCoords, kWallTriangles[0], 0xbb0000);
-	occupant->AddTriangle(vertices, texCoords, kWallTriangles[1], 0xbb0000);
-	occupant->AddTriangle(vertices, texCoords, kWallTriangles[2], 0xbb0000);
-	occupant->AddTriangle(vertices, texCoords, kWallTriangles[3], 0xbb0000);
+	occupant->AddPart(vertices, texCoords, kWallTriangles[0], 0xbb0000);
+	occupant->AddPart(vertices, texCoords, kWallTriangles[1], 0xbb0000);
+	occupant->AddPart(vertices, texCoords, kWallTriangles[2], 0xbb0000);
+	occupant->AddPart(vertices, texCoords, kWallTriangles[3], 0xbb0000);
 }
 #pragma code_seg()
 
 #pragma code_seg(".text$00643E10")
 void cSC4NetworkTool::AddSupportPylon(cISC4NetworkOccupant *occupant, tSupportWall &wall, cSC4NetworkCellInfo &cell)
 {
-	bool isFlipped = occupant->IsFlipped();
+	bool isFlipped = occupant->GetFlip();
 	float x = ((float)cell.x + 0.5f) * cellSize;
 	float z = ((float)cell.z + 0.5f) * cellSize;
 	float lowest = 3.4028235e38f;
@@ -232,7 +232,7 @@ void cSC4NetworkTool::AddSupportPylon(cISC4NetworkOccupant *occupant, tSupportWa
 void cSC4NetworkTool::AddSupportStructures(cISC4NetworkOccupant *occupant, cSC4NetworkCellInfo &cell, const tSupportStructure &support, int kind)
 {
 	uint8_t rotation = occupant->GetRotation();
-	bool isFlipped = occupant->IsFlipped();
+	bool isFlipped = occupant->GetFlip();
 	tSupportWall wall(support);
 	int count = support.sides.size();
 	for (uint32_t i = 0; (int)i < count; i += 2)

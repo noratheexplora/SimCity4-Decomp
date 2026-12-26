@@ -22,7 +22,7 @@ class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C();
-	virtual void MessageSend(cRZMessage2Standard *message, int flags);   // +0x10
+	virtual void MessagePost(cRZMessage2Standard *message, int flags);   // +0x10
 };
 
 class cISC4City : public cIGZUnknown
@@ -33,8 +33,8 @@ public:
 	SLOTS16(slotA) SLOTS16(slotB) SLOTS16(slotC) SLOTS16(slotD) SLOTS16(slotE)
 	SLOTS4(slotF) SLOTS4(slotG)
 	virtual void slotH0(); virtual void slotH1();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 
 
@@ -373,7 +373,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 	message->AddRef();
 	message->SetType(0x49d968c4);
 	message->SetData1(1);
-	mMessageServer->MessageSend(message, 0);
+	mMessageServer->MessagePost(message, 0);
 	message->Release();
 
 	std::list<cSC4CellRegion *> parts;
@@ -425,11 +425,11 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 			{
 				if (x > 0 && mRegion->Contains(x - 1, z))
 					develop = true;
-				if (x < mCity->GetCellCountX() - 1 && mRegion->Contains(x + 1, z))
+				if (x < mCity->CellCountX() - 1 && mRegion->Contains(x + 1, z))
 					develop = true;
 				if (z > 0 && mRegion->Contains(x, z - 1))
 					develop = true;
-				if (z < mCity->GetCellCountZ() && mRegion->Contains(x, z + 1))
+				if (z < mCity->CellCountZ() && mRegion->Contains(x, z + 1))
 					develop = true;
 			}
 		}
@@ -488,7 +488,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 	message->AddRef();
 	message->SetType(0x49d968c4);
 	message->SetData1(0);
-	mMessageServer->MessageSend(message, 0);
+	mMessageServer->MessagePost(message, 0);
 	message->Release();
 }
 #pragma code_seg()

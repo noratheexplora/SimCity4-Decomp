@@ -99,7 +99,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual cISC4Camera_00662290 *GetCamera();                         // +0x40
+	virtual cISC4Camera_00662290 *GetCameraControl();                         // +0x40
 };
 class cISC4View3DWin_00662290
 {
@@ -238,7 +238,7 @@ bool cSC4ViewInputControlNetworkTool_00662290::OnMouseMove(int x, int y, uint32_
 		{
 			int direction = placement->GetDirection();
 			if (direction >= 0)
-				SetCursor(((direction - mView->GetRenderer()->GetCamera()->GetRotation() * 2) & 7) + cursorBase);
+				SetCursor(((direction - mView->GetRenderer()->GetCameraControl()->GetRotation() * 2) & 7) + cursorBase);
 		}
 	}
 	return result;

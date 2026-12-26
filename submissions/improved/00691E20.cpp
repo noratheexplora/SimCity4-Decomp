@@ -9,7 +9,7 @@ typedef int int32_t;
 typedef unsigned int uint32_t;
 typedef __int64 int64_t;
 
-class cISC4Occupant;
+class cISC4Lot;
 
 // Walks a list of occupants; the list knows its iterators, so the destructor takes this one out of its list.
 class cOccupantIterator;
@@ -33,7 +33,7 @@ public:
 };
 struct cOccupantList
 {
-	std::list<cISC4Occupant *> occupants;
+	std::list<cISC4Lot *> occupants;
 	cOccupantIteratorList iterators;
 };
 void RZDelete(void *p);   // 0x005E5620
@@ -51,7 +51,7 @@ public:
 		if (mList)
 			mCurrent = mList->occupants.begin();
 	}
-	bool GetNext(cISC4Occupant *&occupant)
+	bool GetNext(cISC4Lot *&occupant)
 	{
 		if (!mList || mCurrent == mList->occupants.end())
 			return false;
@@ -60,7 +60,7 @@ public:
 	}
 
 private:
-	std::list<cISC4Occupant *>::iterator mCurrent;
+	std::list<cISC4Lot *>::iterator mCurrent;
 	cOccupantList *mList;
 };
 
@@ -87,25 +87,25 @@ public:
 	virtual void vfn_0x28();
 	virtual tBuildingType *GetBuildingType();         // +0x2C
 };
-class cISC4Occupant
+class cISC4Lot
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void GetCell(int32_t &x, int32_t &z);          // +0x54
+	virtual void GetLocation(int32_t &x, int32_t &z);          // +0x54
 	virtual void GetSize(uint8_t &width, uint8_t &depth);  // +0x58
 	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual bool IsTaxed();                                // +0x94
+	virtual bool IsInLivableState();                                // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual int32_t GetWealth();                           // +0xA4
+	virtual int32_t GetOccupantWealth();                           // +0xA4
 	virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual cISC4Building *GetBuilding();                  // +0xC0
 };
-class cISC4OccupantManager
+class cISC4LotManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -129,9 +129,9 @@ public:
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual int32_t GetDifficulty();                       // +0x60
+	virtual int32_t GetDifficultyLevel();                       // +0x60
 };
-extern cISC4OccupantManager *DAT_00b43d08;
+extern cISC4LotManager *DAT_00b43d08;
 extern cISC4LandValueSimulator *DAT_00b43d88;
 
 class cSC4ResponseCurve
@@ -198,14 +198,14 @@ int64_t cSC4BudgetSimulator::ComputeTax()
 	cISC4LandValueSimulator *landValueSimulator = DAT_00b43d88;
 	cOccupantIterator *iterator = DAT_00b43d08->GetIterator();
 	iterator->Reset();
-	cISC4Occupant *occupant;
+	cISC4Lot *occupant;
 	while (iterator->GetNext(occupant))
 	{
 		cISC4Building *building = occupant->GetBuilding();
-		if (building && occupant->IsTaxed())
+		if (building && occupant->IsInLivableState())
 		{
 			const tBuildingType *type = building->GetBuildingType();
-			int32_t wealth = occupant->GetWealth();
+			int32_t wealth = occupant->GetOccupantWealth();
 			int16_t taxGroup = DAT_00ab0840[type->purpose * 4 + wealth];
 			if (taxGroup != -1)
 			{
@@ -218,10 +218,10 @@ int64_t cSC4BudgetSimulator::ComputeTax()
 				uint8_t width, depth;
 				occupant->GetSize(width, depth);
 				int32_t x, z;
-				occupant->GetCell(x, z);
+				occupant->GetLocation(x, z);
 				uint32_t landValue = FloatToInt(mLandValueCurve.GetValue(landValueSimulator->GetLandValue(x, z)) * width * depth);
 				int64_t taxBase = static_cast<int64_t>((value + landValue) * mKindFactors[type->kind - wealth] * factor);
-				double tax = taxBase * mDifficultyFactors[mCity->GetDifficulty()] * rate * (1.0f / 1200.0f);
+				double tax = taxBase * mDifficultyFactors[mCity->GetDifficultyLevel()] * rate * (1.0f / 1200.0f);
 				mTaxGroups[group].taxBase += taxBase;
 				total += tax;
 				groupTotals[group] += tax;

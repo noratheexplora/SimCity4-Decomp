@@ -225,7 +225,7 @@ class cISC4Lot : public cIGZUnknown
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBounds(sCellRect &bounds);   // +0x38
+	virtual void GetBoundingRect(sCellRect &bounds);   // +0x38
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C();
@@ -233,7 +233,7 @@ public:
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual uint8_t GetCondition();   // +0x8C
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
-	virtual int GetWealth();   // +0xA4
+	virtual int GetOccupantWealth();   // +0xA4
 };
 class cISC4RegionalCity : public cIGZUnknown
 {
@@ -243,7 +243,7 @@ public:
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
-	virtual void GetName(cIGZString &name);   // +0x84
+	virtual void GetCityName(cIGZString &name);   // +0x84
 };
 class cISC4LotManager : public cIGZUnknown
 {
@@ -260,7 +260,7 @@ public:
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool HasPower(cISC4Occupant *occupant);   // +0x7C
+	virtual bool IsOccupantPowered(cISC4Occupant *occupant);   // +0x7C
 };
 class cISC4PlumbingSimulator : public cIGZUnknown
 {
@@ -281,7 +281,7 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual short GetValue(int x, int z);   // +0x1C
 };
-class cISC4AuraSimulator : public cIGZUnknown
+class cISC4CrimeSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
@@ -301,45 +301,45 @@ public:
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70();
-	virtual uint8_t GetLifeExpectancy(int x, int z);   // +0x74
+	virtual uint8_t GetCellLifeExpectancy(int x, int z);   // +0x74
 	virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90();
-	virtual float GetEducation(int x, int z, int wealth);   // +0x94
-	virtual float GetHealth(int x, int z, int wealth);   // +0x98
+	virtual float GetCellEQByWealth(int x, int z, int wealth);   // +0x94
+	virtual float GetCellHQByWealth(int x, int z, int wealth);   // +0x98
 };
 typedef std::list<cISC4Occupant *, cListAllocator<cISC4Occupant *> > StationList;
 class cISC4PoliceSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual cISC4SimGridU8 *GetCoverageGrid();   // +0x14
+	virtual cISC4SimGridU8 *GetPolicePowerGrid();   // +0x14
 	virtual void vfn_0x18();
-	virtual bool GetFunding(cISC4Occupant *station, int kind, float *funding);   // +0x1C
+	virtual bool GetStationFunding(cISC4Occupant *station, int kind, float *funding);   // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void vfn_0x50();
-	virtual uint32_t GetStations(StationList &stations);   // +0x54
+	virtual uint32_t GetPoliceStations(StationList &stations);   // +0x54
 };
-class cISC4FireSimulator : public cIGZUnknown
+class cISC4FireProtectionSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual cISC4SimGridU8 *GetCoverageGrid();   // +0x14
+	virtual cISC4SimGridU8 *GetFireProtectionGrid();   // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual bool GetFunding(cISC4Occupant *station, int kind, float *funding);   // +0x20
+	virtual bool GetStationFunding(cISC4Occupant *station, int kind, float *funding);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual uint32_t GetStations(StationList &stations);   // +0x58
+	virtual uint32_t GetFireStations(StationList &stations);   // +0x58
 };
 class cISC4Demand : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30();
-	virtual cISC4SimGridS16 *GetDesirabilityGrid();   // +0x34
+	virtual cISC4SimGridS16 *QueryEconomyModifier();   // +0x34
 };
-class cISC4DemandSimulator : public cIGZUnknown
+class cISC4BuildingDevelopmentSimulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
@@ -354,10 +354,10 @@ class cISC4TrafficSimulator : public cIGZUnknown
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual cISC4SimGridU8 *GetCongestionGrid();   // +0x28
+	virtual cISC4SimGridU8 *GetCongestionMap();   // +0x28
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40();
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual float GetTraffic(int kind, int x, int z);   // +0x5C
+	virtual float GetCapacity(int kind, int x, int z);   // +0x5C
 };
 class cISC4AdvisorSystem : public cIGZUnknown
 {
@@ -366,7 +366,7 @@ public:
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual int GetTag(int kind);   // +0x58
+	virtual int GetDataTag(int kind);   // +0x58
 };
 class cISC4City : public cIGZUnknown
 {
@@ -388,7 +388,7 @@ public:
 	virtual cISC4AdvisorSystem *GetAdvisorSystem();   // +0x144
 	virtual void vfn_0x148(); virtual void vfn_0x14C(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C();
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C(); virtual void vfn_0x170();
-	virtual int GetCellCount();   // +0x174
+	virtual int CellCountX();   // +0x174
 };
 class cIGZFont : public cIGZUnknown
 {
@@ -403,7 +403,7 @@ public:
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
 	virtual void vfn_0xC0(); virtual void vfn_0xC4();
-	virtual void FitText(cIGZString &text, uint32_t style, cRZRect &area, int flags);   // +0xC8
+	virtual void FormatForEllipsis(cIGZString &text, uint32_t style, cRZRect &area, int flags);   // +0xC8
 };
 class cIGZFontSystem : public cIGZUnknown
 {
@@ -431,9 +431,9 @@ inline uint8_t cISC4BuildingOccupant::GetCondition()
 		return lot->GetCondition();
 	return 0;
 }
-extern cISC4DemandSimulator *gpDemandSimulator;            // 0x00B43D68
-extern cISC4AuraSimulator *gpAuraSimulator;                // 0x00B43D70
-extern cISC4FireSimulator *gpFireSimulator;                // 0x00B43D78
+extern cISC4BuildingDevelopmentSimulator *gpBuildingDevelopmentSimulator;            // 0x00B43D68
+extern cISC4CrimeSimulator *gpCrimeSimulator;                // 0x00B43D70
+extern cISC4FireProtectionSimulator *gpFireProtectionSimulator;                // 0x00B43D78
 extern cISC4PlumbingSimulator *gpPlumbingSimulator;        // 0x00B43D94
 extern cISC4PoliceSimulator *gpPoliceSimulator;            // 0x00B43D98
 extern cISC4PollutionSimulator *gpPollutionSimulator;      // 0x00B43D9C
@@ -520,7 +520,7 @@ static void SetTableString(const char *key, cIGZLua *lua, cIGZString *text)
 {
 	lua->PushString(key);
 	text->AddRef();
-	lua->PushUserType(text, gpCity->GetAdvisorSystem()->GetTag(1));
+	lua->PushUserType(text, gpCity->GetAdvisorSystem()->GetDataTag(1));
 	lua->SetTable(-3);
 }
 #pragma code_seg()
@@ -529,9 +529,9 @@ static void SetTableString(const char *key, cIGZLua *lua, cIGZString *text)
 // uses that copy after the call, not the rectangle: a by-value parameter of an expanded helper (in place: rel 0.014).
 inline void AddCongestion(cISC4TrafficSimulator *traffic, int x, int z, uint8_t &maximum)
 {
-	if (traffic->GetTraffic(1, x, z) != 0.0f)
+	if (traffic->GetCapacity(1, x, z) != 0.0f)
 	{
-		uint8_t congestion = traffic->GetCongestionGrid()->GetValue(x, z);
+		uint8_t congestion = traffic->GetCongestionMap()->GetValue(x, z);
 		if (congestion > maximum)
 			maximum = congestion;
 	}
@@ -552,25 +552,25 @@ void cSC4MySim::UpdateJobTitle()
 	if (!mLua || mTableReference <= 0)
 		return;
 
-	cISC4FireSimulator *fire = gpFireSimulator;
+	cISC4FireProtectionSimulator *fire = gpFireProtectionSimulator;
 	cISC4ResidentialSimulator *residential = gpResidentialSimulator;
 	cISC4PoliceSimulator *police = gpPoliceSimulator;
 	mLua->PushReference(mTableReference);
 	if (mHome)
 	{
 		sCellRect bounds;
-		mHomeLot->GetBounds(bounds);
-		float education = residential->GetEducation(mCellX, mCellZ, mWealth);
+		mHomeLot->GetBoundingRect(bounds);
+		float education = residential->GetCellEQByWealth(mCellX, mCellZ, mWealth);
 		if (education > 0.0f)
 			mEducation = education;
 		SetTableNumber("eq", mLua, (int)mEducation);
-		float health = residential->GetHealth(mCellX, mCellZ, mWealth);
+		float health = residential->GetCellHQByWealth(mCellX, mCellZ, mWealth);
 		if (health > 0.0f)
 			mHealth = health;
 		SetTableNumber("hq", mLua, (int)mHealth);
 		SetTableNumber("delta_eq", mLua, (int)mEducationChange);
 		SetTableNumber("delta_hq", mLua, (int)mHealthChange);
-		SetTableNumber("le", mLua, residential->GetLifeExpectancy(mCellX, mCellZ));
+		SetTableNumber("le", mLua, residential->GetCellLifeExpectancy(mCellX, mCellZ));
 		SetTableNumber("home_condition", mLua, mHome->GetCondition());
 		if (!mHomeBuildingName)
 		{
@@ -579,12 +579,12 @@ void cSC4MySim::UpdateJobTitle()
 		}
 		mHome->GetName(*mHomeBuildingName);
 		SetTableNumber("home_has_road", mLua, mHomeLot->HasRoadAccess() ? 1 : 0);
-		SetTableNumber("home_has_power", mLua, power->HasPower(mHome->AsOccupant()) ? 1 : 0);
+		SetTableNumber("home_has_power", mLua, power->IsOccupantPowered(mHome->AsOccupant()) ? 1 : 0);
 		SetTableNumber("home_has_water", mLua, plumbing->HasWater(mHome->AsOccupant()) ? 1 : 0);
-		SetTableNumber("local_crime", mLua, gpAuraSimulator->GetCrimeGrid()->GetValue(mCellX, mCellZ));
-		SetTableNumber("home_police_coverage", mLua, police->GetCoverageGrid()->GetAverage(bounds.left, bounds.top,
+		SetTableNumber("local_crime", mLua, gpCrimeSimulator->GetCrimeGrid()->GetValue(mCellX, mCellZ));
+		SetTableNumber("home_police_coverage", mLua, police->GetPolicePowerGrid()->GetAverage(bounds.left, bounds.top,
 			bounds.right - bounds.left + 1, bounds.bottom - bounds.top + 1));
-		SetTableNumber("home_fire_coverage", mLua, fire->GetCoverageGrid()->GetAverage(bounds.left, bounds.top,
+		SetTableNumber("home_fire_coverage", mLua, fire->GetFireProtectionGrid()->GetAverage(bounds.left, bounds.top,
 			bounds.right - bounds.left + 1, bounds.bottom - bounds.top + 1));
 		cISC4PollutionSimulator *pollution = gpPollutionSimulator;
 		SetTableNumber("local_air_pollution", mLua, pollution->GetPollutionGrid(0)->GetValue(mCellX, mCellZ));
@@ -597,31 +597,31 @@ void cSC4MySim::UpdateJobTitle()
 		switch (mWealth)
 		{
 		case 1:
-			demand = gpDemandSimulator->GetDemand(0x1010);
+			demand = gpBuildingDevelopmentSimulator->GetDemand(0x1010);
 			break;
 		case 2:
-			demand = gpDemandSimulator->GetDemand(0x1020);
+			demand = gpBuildingDevelopmentSimulator->GetDemand(0x1020);
 			break;
 		case 3:
-			demand = gpDemandSimulator->GetDemand(0x1030);
+			demand = gpBuildingDevelopmentSimulator->GetDemand(0x1030);
 			break;
 		}
 		if (demand)
-			SetTableNumber("desirability", mLua, demand->GetDesirabilityGrid()->GetValue(mCellX, mCellZ));
-		SetTableNumber("home_occupant_wealth", mLua, mHomeLot->GetWealth());
+			SetTableNumber("desirability", mLua, demand->QueryEconomyModifier()->GetValue(mCellX, mCellZ));
+		SetTableNumber("home_occupant_wealth", mLua, mHomeLot->GetOccupantWealth());
 		UpdateNeighborhoodVariables();
 
 		StationList stations;
 		float funding = gNoStationFunding;
 		uint32_t nearest = 0xffffffff;
 		stations.clear();
-		if (police->GetStations(stations) > 0)
+		if (police->GetPoliceStations(stations) > 0)
 		{
 			for (StationList::iterator it = stations.begin(); it != stations.end(); ++it)
 			{
 				cISC4Occupant *station = *it;
 				uint32_t distance = GetDistance(station);
-				if (distance < nearest && police->GetFunding(station, 0, &funding))
+				if (distance < nearest && police->GetStationFunding(station, 0, &funding))
 					nearest = distance;
 				station->Release();
 			}
@@ -631,13 +631,13 @@ void cSC4MySim::UpdateJobTitle()
 		funding = gNoStationFunding;
 		nearest = 0xffffffff;
 		stations.clear();
-		if (fire->GetStations(stations) > 0)
+		if (fire->GetFireStations(stations) > 0)
 		{
 			for (StationList::iterator it = stations.begin(); it != stations.end(); ++it)
 			{
 				cISC4Occupant *station = *it;
 				uint32_t distance = GetDistance(station);
-				if (distance < nearest && fire->GetFunding(station, 0, &funding))
+				if (distance < nearest && fire->GetStationFunding(station, 0, &funding))
 					nearest = distance;
 				station->Release();
 			}
@@ -650,7 +650,7 @@ void cSC4MySim::UpdateJobTitle()
 		bounds.top--;
 		bounds.right++;
 		bounds.bottom++;
-		int lastCell = gpCity->GetCellCount() - 1;
+		int lastCell = gpCity->CellCountX() - 1;
 		if (bounds.left < 0)
 			bounds.left = 0;
 		if (bounds.top < 0)
@@ -723,7 +723,7 @@ void cSC4MySim::UpdateJobTitle()
 		sTravelResult *travel = mWorkplace->vfn_0x2C();
 		SetTableNumber("job_is_neighbor", mLua, 0);
 		SetTableNumber("job_condition", mLua, mWorkplace->GetCondition());
-		SetTableNumber("job_has_power", mLua, power->HasPower(mWorkplace->AsOccupant()) ? 1 : 0);
+		SetTableNumber("job_has_power", mLua, power->IsOccupantPowered(mWorkplace->AsOccupant()) ? 1 : 0);
 		if (travel->state == 5)
 			SetTableNumber("job_has_water", mLua, 1);
 		else
@@ -738,7 +738,7 @@ void cSC4MySim::UpdateJobTitle()
 		SetTableNumber("job_has_water", mLua, 1);
 		cSLString outside(0xea231e96, 0x6a662504, true);
 		mJobBuildingName->Copy(outside);
-		mNeighborCity->GetName(*mJobCityName);
+		mNeighborCity->GetCityName(*mJobCityName);
 	}
 	else
 	{
@@ -752,7 +752,7 @@ void cSC4MySim::UpdateJobTitle()
 	cRZString text;
 	uint32_t style = RZGetFontSystem()->GetTextStyle(0x5377be31);
 	text.Copy(*mJobBuildingName);
-	font->FitText(text, style, area, 0);
+	font->FormatForEllipsis(text, style, area, 0);
 	mJobBuildingName->Copy(text);
 	mLua->Pop(1);
 }

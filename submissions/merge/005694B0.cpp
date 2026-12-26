@@ -93,7 +93,7 @@ class cSC4Watercraft
 {
 public:
 	V16
-	virtual void SetPosition(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
 	virtual float GetRadius();                                                             // +0x44
 
 	cS3DVector3 GetSternPosition();     // 0x00567A50
@@ -156,7 +156,7 @@ bool cSC4Watercraft::DoFollowingTick(float elapsed)
 		rotation.SetIdentity();
 		rotation.RotateY(angle * 0.017453292f);
 		direction = rotation * direction;
-		SetPosition(&position, &direction);
+		MoveTo(&position, &direction);
 		previousPosition = lastPosition;
 		lastPosition = position;
 		previousDirection = lastDirection;

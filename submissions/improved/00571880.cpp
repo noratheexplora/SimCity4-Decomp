@@ -58,7 +58,7 @@ class cISC4City
 {
 public:
 	V16 V16 V16 V16 V16 V16 V1
-	virtual void CellToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
 };
 class cISTETerrain
 {
@@ -74,9 +74,9 @@ class cSC4Watercraft
 {
 public:
 	V16
-	virtual void SetPositionAndDirection(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V16 V16 V1 V1 V1
-	virtual void SetState(int state, int, float duration, int, int, int, int);   // +0xd0
+	virtual void PushState(int state, int, float duration, int, int, int, int);   // +0xd0
 	void Engine_AIBoatMotion(float dt);
 	bool FindPath();                                  // 0x00570620
 	bool IsFacing(cS3DVector3 heading);               // 0x00567ED0
@@ -117,13 +117,13 @@ void cSC4Watercraft::Engine_AIBoatMotion(float dt)
 		return;
 	float x, z;
 	unsigned int last = path.size() - 1;
-	City()->CellToPosition(path[last].x, path[last].z, x, z);
+	City()->CellCenterToPosition(path[last].x, path[last].z, x, z);
 	float nearest = (float)fabs(x - position.x) + (float)fabs(z - position.z);
 	for (unsigned int i = 0; i < path.size() - 1; ++i)
 	{
 		float x0, x1, z0, z1;
-		City()->CellToPosition(path[i].x, path[i].z, x0, z0);
-		City()->CellToPosition(path[i + 1].x, path[i + 1].z, x1, z1);
+		City()->CellCenterToPosition(path[i].x, path[i].z, x0, z0);
+		City()->CellCenterToPosition(path[i + 1].x, path[i + 1].z, x1, z1);
 		x = (x1 - x0) * 0.5f;
 		z = (z1 - z0) * 0.5f;
 		float distance = (float)fabs(x - position.x) + (float)fabs(z - position.z);
@@ -133,9 +133,9 @@ void cSC4Watercraft::Engine_AIBoatMotion(float dt)
 	if (path.size() <= 2)
 		return;
 	float x0, z0, x1, z1, x2, z2;
-	City()->CellToPosition(path[0].x, path[0].z, x0, z0);
-	City()->CellToPosition(path[1].x, path[1].z, x1, z1);
-	City()->CellToPosition(path[2].x, path[2].z, x2, z2);
+	City()->CellCenterToPosition(path[0].x, path[0].z, x0, z0);
+	City()->CellCenterToPosition(path[1].x, path[1].z, x1, z1);
+	City()->CellCenterToPosition(path[2].x, path[2].z, x2, z2);
 	float middleX = (x1 - x0) * 0.5f + x0;
 	float middleZ = (z1 - z0) * 0.5f + z0;
 	cS3DVector3 toStep(middleX - position.x, 0.0f, middleZ - position.z);
@@ -144,7 +144,7 @@ void cSC4Watercraft::Engine_AIBoatMotion(float dt)
 	if (distance < 0.1f || toNext.Length() < 0.1f)
 	{
 		path.clear();
-		SetState(0x48, 0, -1.0f, 0, 0, 0, 0);
+		PushState(0x48, 0, -1.0f, 0, 0, 0, 0);
 		return;
 	}
 	toNext.Normalize();
@@ -192,7 +192,7 @@ void cSC4Watercraft::Engine_AIBoatMotion(float dt)
 			turnGoal = (angle * maxTurnRate) / turnGoal;
 		}
 		direction.Normalize();
-		SetPositionAndDirection(position, direction);
+		MoveTo(position, direction);
 		lastPosition = currentPosition;
 		currentPosition = position;
 		lastDirection = currentDirection;

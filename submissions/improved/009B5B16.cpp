@@ -41,7 +41,7 @@ class cIGZBuffer : public SurfaceSlots18 {};
 class cIGZFont : public Fill<0xD0 / 4>
 {
 public:
-	virtual void DrawText(cIGZBuffer *canvas, const cRZRect *area, const char *text, int length, int alignment,
+	virtual void DrawTextParagraph(cIGZBuffer *canvas, const cRZRect *area, const char *text, int length, int alignment,
 		uint32_t color, uint32_t background, int, int);   // +0xD0
 };
 class cIGZGraphicSystem : public Fill<0x0C / 4>
@@ -241,18 +241,18 @@ void cGZWinPieMenu::DrawLabels(cIGZBuffer *canvas)
 	if (labels[0].size() != 0 && labelFonts[0])
 	{
 		if (labelColors[0] == 0x80000000)
-			labelFonts[0]->DrawText(canvas, &labelAreas[0], labels[0].c_str(), labels[0].size(), labelAlignments[0], 0x8000000, 0x8000000, 0, 0);
+			labelFonts[0]->DrawTextParagraph(canvas, &labelAreas[0], labels[0].c_str(), labels[0].size(), labelAlignments[0], 0x8000000, 0x8000000, 0, 0);
 		else
-			labelFonts[0]->DrawText(canvas, &labelAreas[0], labels[0].c_str(), labels[0].size(), labelAlignments[0], labelColors[0], 0x8000000, 0, 0);
+			labelFonts[0]->DrawTextParagraph(canvas, &labelAreas[0], labels[0].c_str(), labels[0].size(), labelAlignments[0], labelColors[0], 0x8000000, 0, 0);
 	}
 	if (labels[1].size() != 0 && labelFonts[1])
 	{
 		if (labelRotation == 0)
 		{
 			if (labelColors[1] == 0x80000000)
-				labelFonts[1]->DrawText(canvas, &labelAreas[1], labels[1].c_str(), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
+				labelFonts[1]->DrawTextParagraph(canvas, &labelAreas[1], labels[1].c_str(), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
 			else
-				labelFonts[1]->DrawText(canvas, &labelAreas[1], labels[1].c_str(), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
+				labelFonts[1]->DrawTextParagraph(canvas, &labelAreas[1], labels[1].c_str(), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
 		}
 		else
 		{
@@ -287,9 +287,9 @@ void cGZWinPieMenu::DrawLabels(cIGZBuffer *canvas)
 			if (labelFonts[1])
 			{
 				if (labelColors[1] == 0x80000000)
-					labelFonts[1]->DrawText(buffer, &area, labels[1].c_str(), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
+					labelFonts[1]->DrawTextParagraph(buffer, &area, labels[1].c_str(), labels[1].size(), labelAlignments[1], 0x8000000, 0x8000000, 0, 0);
 				else
-					labelFonts[1]->DrawText(buffer, &area, labels[1].c_str(), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
+					labelFonts[1]->DrawTextParagraph(buffer, &area, labels[1].c_str(), labels[1].size(), labelAlignments[1], labelColors[1], 0x8000000, 0, 0);
 			}
 			buffer->SetTransparentColor(labelBackground);
 			if (canvas->Lock(0x8020))
@@ -311,9 +311,9 @@ void cGZWinPieMenu::DrawLabels(cIGZBuffer *canvas)
 	if (caption.size() != 0 && captionFont)
 	{
 		if (captionColor == 0x80000000)
-			captionFont->DrawText(canvas, &captionArea, caption.c_str(), caption.size(), captionAlignment, 0x8000000, 0x8000000, 0, 0);
+			captionFont->DrawTextParagraph(canvas, &captionArea, caption.c_str(), caption.size(), captionAlignment, 0x8000000, 0x8000000, 0, 0);
 		else
-			captionFont->DrawText(canvas, &captionArea, caption.c_str(), caption.size(), captionAlignment, captionColor, 0x8000000, 0, 0);
+			captionFont->DrawTextParagraph(canvas, &captionArea, caption.c_str(), caption.size(), captionAlignment, captionColor, 0x8000000, 0, 0);
 	}
 }
 #pragma code_seg()

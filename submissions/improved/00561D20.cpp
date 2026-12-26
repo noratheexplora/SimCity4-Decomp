@@ -1,6 +1,6 @@
 struct V3 { float x, y, z; };
 struct V2 { float x, z; };
-struct World {
+struct cISC4City {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -10,7 +10,7 @@ struct World {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32();
-    virtual void* GetA();          // +0x84
+    virtual void* GetLotManager();          // +0x84
     virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
     virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
     virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
@@ -26,10 +26,10 @@ struct World {
     virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85();
     virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
     virtual void v90(); virtual void v91(); virtual void v92();
-    virtual void* GetB();          // +0x174
-    virtual void* GetC();          // +0x178
+    virtual void* CellCountX();          // +0x174
+    virtual void* CellCountZ();          // +0x178
 };
-extern World* g_world_b43cec;
+extern cISC4City* g_world_b43cec;
 char __cdecl CellBlocked(int x, int z, void* a, void* b, void* c, float px, float pz);
 
 inline int FloorCell(float v)
@@ -49,9 +49,9 @@ struct cSC4Vehicle {
 #pragma code_seg(".text$00561D20")
 bool cSC4Vehicle::GetPlayerDriveLotIntersection(const V3* from, const V3* to, V2* hit, V2* normal)
 {
-    void* a = g_world_b43cec->GetA();
-    void* b = g_world_b43cec->GetB();
-    void* c = g_world_b43cec->GetC();
+    void* a = g_world_b43cec->GetLotManager();
+    void* b = g_world_b43cec->CellCountX();
+    void* c = g_world_b43cec->CellCountZ();
     bool result = false;
     int x0 = FloorCell(from->x);
     int z0 = FloorCell(from->z);

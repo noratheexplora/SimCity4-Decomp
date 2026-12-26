@@ -74,28 +74,28 @@ public:
     virtual unsigned int GetType();                  // +0x10
     virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0();
     virtual unsigned int GetData1();                 // +0x24
-    virtual cISC4Occupant *GetData2();               // +0x28
+    virtual cISC4Occupant *GetVoid1();               // +0x28
     virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0();
-    virtual unsigned int GetData3();                 // +0x38
+    virtual unsigned int GetData2();                 // +0x38
 };
 class cISC4NeighborConnection_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0();
-    virtual int GetConnectionType();                 // +0x14
-    virtual void GetCell(int &x, int &z);            // +0x18
+    virtual int GetType();                 // +0x14
+    virtual void GetConnectionCell(int &x, int &z);            // +0x18
 };
 class cISC4City_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0(); virtual void vfn_0x48_006D42B0(); virtual void vfn_0x4C_006D42B0(); virtual void vfn_0x50_006D42B0(); virtual void vfn_0x54_006D42B0(); virtual void vfn_0x58_006D42B0(); virtual void vfn_0x5C_006D42B0(); virtual void vfn_0x60_006D42B0(); virtual void vfn_0x64_006D42B0(); virtual void vfn_0x68_006D42B0(); virtual void vfn_0x6C_006D42B0(); virtual void vfn_0x70_006D42B0(); virtual void vfn_0x74_006D42B0(); virtual void vfn_0x78_006D42B0(); virtual void vfn_0x7C_006D42B0(); virtual void vfn_0x80_006D42B0(); virtual void vfn_0x84_006D42B0(); virtual void vfn_0x88_006D42B0(); virtual void vfn_0x8C_006D42B0(); virtual void vfn_0x90_006D42B0(); virtual void vfn_0x94_006D42B0(); virtual void vfn_0x98_006D42B0(); virtual void vfn_0x9C_006D42B0(); virtual void vfn_0xA0_006D42B0(); virtual void vfn_0xA4_006D42B0(); virtual void vfn_0xA8_006D42B0(); virtual void vfn_0xAC_006D42B0(); virtual void vfn_0xB0_006D42B0(); virtual void vfn_0xB4_006D42B0(); virtual void vfn_0xB8_006D42B0(); virtual void vfn_0xBC_006D42B0(); virtual void vfn_0xC0_006D42B0(); virtual void vfn_0xC4_006D42B0(); virtual void vfn_0xC8_006D42B0(); virtual void vfn_0xCC_006D42B0(); virtual void vfn_0xD0_006D42B0(); virtual void vfn_0xD4_006D42B0(); virtual void vfn_0xD8_006D42B0(); virtual void vfn_0xDC_006D42B0(); virtual void vfn_0xE0_006D42B0(); virtual void vfn_0xE4_006D42B0(); virtual void vfn_0xE8_006D42B0(); virtual void vfn_0xEC_006D42B0(); virtual void vfn_0xF0_006D42B0(); virtual void vfn_0xF4_006D42B0(); virtual void vfn_0xF8_006D42B0(); virtual void vfn_0xFC_006D42B0(); virtual void vfn_0x100_006D42B0(); virtual void vfn_0x104_006D42B0(); virtual void vfn_0x108_006D42B0(); virtual void vfn_0x10C_006D42B0(); virtual void vfn_0x110_006D42B0(); virtual void vfn_0x114_006D42B0(); virtual void vfn_0x118_006D42B0(); virtual void vfn_0x11C_006D42B0(); virtual void vfn_0x120_006D42B0(); virtual void vfn_0x124_006D42B0(); virtual void vfn_0x128_006D42B0(); virtual void vfn_0x12C_006D42B0(); virtual void vfn_0x130_006D42B0(); virtual void vfn_0x134_006D42B0(); virtual void vfn_0x138_006D42B0(); virtual void vfn_0x13C_006D42B0(); virtual void vfn_0x140_006D42B0(); virtual void vfn_0x144_006D42B0(); virtual void vfn_0x148_006D42B0(); virtual void vfn_0x14C_006D42B0(); virtual void vfn_0x150_006D42B0(); virtual void vfn_0x154_006D42B0(); virtual void vfn_0x158_006D42B0(); virtual void vfn_0x15C_006D42B0(); virtual void vfn_0x160_006D42B0(); virtual void vfn_0x164_006D42B0(); virtual void vfn_0x168_006D42B0(); virtual void vfn_0x16C_006D42B0(); virtual void vfn_0x170_006D42B0();
-    virtual int GetCellCountX();                     // +0x174
-    virtual int GetCellCountZ();                     // +0x178
+    virtual int CellCountX();                     // +0x174
+    virtual int CellCountZ();                     // +0x178
     virtual void vfn_0x17C_006D42B0(); virtual void vfn_0x180_006D42B0();
-    virtual void GetCellCenter(int x, int z, float *worldX, float *worldZ);   // +0x184
+    virtual void CellCenterToPosition(int x, int z, float *worldX, float *worldZ);   // +0x184
 };
 class cISTETerrain {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0();
-    virtual float GetCellHeight(int x, int z);       // +0x48
+    virtual float GetMaxSurfaceLevel(int x, int z);       // +0x48
 };
 typedef std::list<cISC4Occupant *, ServiceAllocator_006D42B0<cISC4Occupant *, DAT_00b207e4> > OccupantList;
 class cISC4RegionalCity_006D42B0;
@@ -103,9 +103,9 @@ class cNeighborDealSet_006D42B0 { public: void Clear(); char data[0x18]; };   //
 class cISC4RegionalCity_006D42B0 : public cIGZUnknown_006D42B0 {
 public:
     virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0(); virtual void vfn_0x48_006D42B0(); virtual void vfn_0x4C_006D42B0(); virtual void vfn_0x50_006D42B0(); virtual void vfn_0x54_006D42B0(); virtual void vfn_0x58_006D42B0(); virtual void vfn_0x5C_006D42B0(); virtual void vfn_0x60_006D42B0(); virtual void vfn_0x64_006D42B0(); virtual void vfn_0x68_006D42B0(); virtual void vfn_0x6C_006D42B0(); virtual void vfn_0x70_006D42B0(); virtual void vfn_0x74_006D42B0(); virtual void vfn_0x78_006D42B0(); virtual void vfn_0x7C_006D42B0(); virtual void vfn_0x80_006D42B0(); virtual void vfn_0x84_006D42B0(); virtual void vfn_0x88_006D42B0(); virtual void vfn_0x8C_006D42B0(); virtual void vfn_0x90_006D42B0(); virtual void vfn_0x94_006D42B0(); virtual void vfn_0x98_006D42B0(); virtual void vfn_0x9C_006D42B0(); virtual void vfn_0xA0_006D42B0(); virtual void vfn_0xA4_006D42B0(); virtual void vfn_0xA8_006D42B0(); virtual void vfn_0xAC_006D42B0(); virtual void vfn_0xB0_006D42B0(); virtual void vfn_0xB4_006D42B0(); virtual void vfn_0xB8_006D42B0(); virtual void vfn_0xBC_006D42B0(); virtual void vfn_0xC0_006D42B0(); virtual void vfn_0xC4_006D42B0(); virtual void vfn_0xC8_006D42B0(); virtual void vfn_0xCC_006D42B0(); virtual void vfn_0xD0_006D42B0(); virtual void vfn_0xD4_006D42B0(); virtual void vfn_0xD8_006D42B0(); virtual void vfn_0xDC_006D42B0(); virtual void vfn_0xE0_006D42B0(); virtual void vfn_0xE4_006D42B0(); virtual void vfn_0xE8_006D42B0(); virtual void vfn_0xEC_006D42B0(); virtual void vfn_0xF0_006D42B0(); virtual void vfn_0xF4_006D42B0(); virtual void vfn_0xF8_006D42B0(); virtual void vfn_0xFC_006D42B0(); virtual void vfn_0x100_006D42B0(); virtual void vfn_0x104_006D42B0(); virtual void vfn_0x108_006D42B0(); virtual void vfn_0x10C_006D42B0(); virtual void vfn_0x110_006D42B0();
-    virtual void SetNeighborDeals(cNeighborDealSet_006D42B0 &deals);   // +0x114
+    virtual void SetLocalDeals(cNeighborDealSet_006D42B0 &deals);   // +0x114
     virtual void vfn_0x118_006D42B0();
-    virtual void UpdateNeighborDeals();              // +0x11c
+    virtual void UpdateImportExport();              // +0x11c
 };
 class cISC4App_006D42B0 {
 public:
@@ -113,12 +113,12 @@ public:
     virtual cISC4RegionalCity_006D42B0 *GetRegionalCity();   // +0x90
 };
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity_006D42B0>, ServiceAllocator_006D42B0<cRZAutoRefCount<cISC4RegionalCity_006D42B0>, DAT_00b207e0> > CityList;
-class cISC4OccupantManager_006D42B0 {
+class cISC4PropManager_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0();
     virtual void GetOccupants(OccupantList &occupants, const SC4CellRect *cells);   // +0x48
 };
-class cISC4PropManager_006D42B0 {
+class cISC4OccupantManager_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0(); virtual void vfn_0x48_006D42B0(); virtual void vfn_0x4C_006D42B0(); virtual void vfn_0x50_006D42B0(); virtual void vfn_0x54_006D42B0(); virtual void vfn_0x58_006D42B0(); virtual void vfn_0x5C_006D42B0();
     virtual void OccupantMoved(cISC4Occupant *occupant, int flags);   // +0x60
@@ -126,16 +126,16 @@ public:
     virtual void OccupantsMoved(OccupantList &occupants);   // +0xc0
 };
 extern cISTETerrain *DAT_00b43cf4;
-extern cISC4OccupantManager_006D42B0 *DAT_00b43d10;
-extern cISC4PropManager_006D42B0 *DAT_00b43d0c;
+extern cISC4PropManager_006D42B0 *DAT_00b43d10;
+extern cISC4OccupantManager_006D42B0 *DAT_00b43d0c;
 extern cISC4App_006D42B0 *DAT_00b43c94;
 bool GetPropertyValue(void *properties, unsigned int id, bool &value);   // 005FD390
 class cISC4NeighborsSimulator_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0();
-    virtual void AddConnection(cISC4Occupant *occupant);   // +0x20
+    virtual void DeleteOccupantConnection(cISC4Occupant *occupant);   // +0x20
     virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0(); virtual void vfn_0x48_006D42B0(); virtual void vfn_0x4C_006D42B0();
-    virtual void GetNeighborCities(CityList &cities, int flags);   // +0x50
+    virtual void GetAdjacentCities(CityList &cities, int flags);   // +0x50
 };
 class cIGZMessageTarget2_006D42B0 {
 public:
@@ -151,20 +151,20 @@ public:
     __forceinline void SendDealsToCities()
     {
         CityList cities;
-        GetNeighborCities(cities, 0);
+        GetAdjacentCities(cities, 0);
         cISC4RegionalCity_006D42B0 *currentCity = DAT_00b43c94->GetRegionalCity();
         while (!cities.empty())
         {
             cISC4RegionalCity_006D42B0 *neighbor = cities.back();
             if (neighbor)
             {
-                neighbor->SetNeighborDeals(deals);
-                neighbor->UpdateNeighborDeals();
+                neighbor->SetLocalDeals(deals);
+                neighbor->UpdateImportExport();
             }
             cities.pop_back();
         }
-        currentCity->SetNeighborDeals(deals);
-        currentCity->UpdateNeighborDeals();
+        currentCity->SetLocalDeals(deals);
+        currentCity->UpdateImportExport();
         incomeChanged = false;
         expenseChanged = false;
     }
@@ -184,13 +184,13 @@ public:
 // Moves the props of the neighbor connections in the changed cells to the new terrain height.
 void cSC4NeighborsSimulator::DoTerrainChanged(const SC4CellRect *cells)
 {
-    int lastX = city->GetCellCountX() - 1;
-    int lastZ = city->GetCellCountZ() - 1;
+    int lastX = city->CellCountX() - 1;
+    int lastZ = city->CellCountZ() - 1;
     for (std::list<cISC4NeighborConnection_006D42B0 *, ServiceAllocator_006D42B0<cISC4NeighborConnection_006D42B0 *, DAT_00b207e4> >::iterator it = connections.begin(); it != connections.end(); ++it)
     {
         cISC4NeighborConnection_006D42B0 *connection = *it;
         int x, z;
-        connection->GetCell(x, z);
+        connection->GetConnectionCell(x, z);
         if (x < 0)
             x = 0;
         else if (x > lastX)
@@ -202,9 +202,9 @@ void cSC4NeighborsSimulator::DoTerrainChanged(const SC4CellRect *cells)
         if (x >= cells->left && z >= cells->top && x <= cells->right && z <= cells->bottom)
         {
             cS3DVector3 position;
-            city->GetCellCenter(x, z, &position.x, &position.z);
-            position.y = DAT_00b43cf4->GetCellHeight(x, z);
-            int type = connection->GetConnectionType();
+            city->CellCenterToPosition(x, z, &position.x, &position.z);
+            position.y = DAT_00b43cf4->GetMaxSurfaceLevel(x, z);
+            int type = connection->GetType();
             if (type == 3 || type == 7 || type == 11)
                 position.y += 15.5f;
             OccupantList occupants;
@@ -238,14 +238,14 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
     case 0x278e6003:
         {
             unsigned int columns = message->GetData1();   // first and last vertex, packed
-            unsigned int rows = message->GetData3();
+            unsigned int rows = message->GetData2();
             SC4CellRect cells;
             cells.left = static_cast<int>(columns >> 16) - 1;
             cells.top = static_cast<int>(rows >> 16) - 1;
             cells.right = static_cast<unsigned short>(columns);
             cells.bottom = static_cast<unsigned short>(rows);
-            int lastX = city->GetCellCountX() - 1;
-            int lastZ = city->GetCellCountZ() - 1;
+            int lastX = city->CellCountX() - 1;
+            int lastZ = city->CellCountZ() - 1;
             if (cells.left < 0)
                 cells.left = 0;
             if (cells.right > lastX)
@@ -278,13 +278,13 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
         return true;
     case 0x99ef1143:
         {
-            cISC4Occupant *occupant = message->GetData2();
+            cISC4Occupant *occupant = message->GetVoid1();
             if (occupant->GetType() == 0x2890d4de)
             {
                 cRZAutoRefCount<cISC4LotOccupant_006D42B0> lotOccupant;
                 occupant->QueryInterface(0xa8c86142, lotOccupant.AsPPVoid());
                 if (!lotOccupant->IsNeighborConnection())
-                    AddConnection(occupant);
+                    DeleteOccupantConnection(occupant);
             }
         }
         return true;
@@ -300,8 +300,8 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
         return true;
     case 0xaa7a014d:
         {
-            cISC4Occupant *occupant = message->GetData2();
-            AddConnection(occupant);
+            cISC4Occupant *occupant = message->GetVoid1();
+            DeleteOccupantConnection(occupant);
         }
         return true;
     }

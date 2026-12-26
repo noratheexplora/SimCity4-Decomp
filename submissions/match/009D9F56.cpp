@@ -45,13 +45,13 @@ public:
 	virtual void vfn_0x9c() = 0;
 	virtual void vfn_0xa0() = 0;
 	virtual void vfn_0xa4() = 0;
-	virtual int32_t Fit(const char *text, uint32_t length, int32_t width, int32_t mode) = 0;   // +0xA8
+	virtual int32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, int32_t width, int32_t mode) = 0;   // +0xA8
 	virtual void vfn_0xac() = 0;
 	virtual void vfn_0xb0() = 0;
 	virtual void vfn_0xb4() = 0;
 	virtual void vfn_0xb8() = 0;
 	virtual void vfn_0xbc() = 0;
-	virtual int32_t TextWidth(const char *text, uint32_t length) = 0;                          // +0xC0
+	virtual int32_t GetStringWidth(const char *text, uint32_t length) = 0;                          // +0xC0
 };
 // (the string class with the trim member the header does not list)
 class cRZTrimString : public cRZString
@@ -101,7 +101,7 @@ cIGZStringTable *RZGetStringTable();   // 0x00913C72
 #pragma code_seg(".text$009D9F56")
 bool __cdecl NtfFit(cRZString *text, int32_t width, cIGZFont *font)
 {
-	int32_t count = font->Fit(text->c_str(), text->size(), width, 0);
+	int32_t count = font->CalculateCharsToFitInWidth(text->c_str(), text->size(), width, 0);
 	if (count == 0)
 		return false;
 	if (count == text->size())
@@ -113,13 +113,13 @@ bool __cdecl NtfFit(cRZString *text, int32_t width, cIGZFont *font)
 		ellipsis = table->GetString(0x5377BE31);
 	if (!ellipsis)
 		ellipsis = &dots;
-	int32_t ellipsisWidth = font->TextWidth(ellipsis->Data(), ellipsis->Strlen());
+	int32_t ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
 	if (ellipsisWidth >= width)
 	{
 		text->erase(0, cRZString::npos);
 		return true;
 	}
-	count = font->Fit(text->c_str(), text->size(), width - ellipsisWidth, 0) - 1;
+	count = font->CalculateCharsToFitInWidth(text->c_str(), text->size(), width - ellipsisWidth, 0) - 1;
 	text->erase(count, cRZString::npos);
 	static_cast<cRZTrimString *>(text)->RTrim();
 	text->append(ellipsis->Data(), ellipsis->Strlen());

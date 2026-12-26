@@ -16,19 +16,19 @@ class cIGZWin : public cIGZUnknown
 public:
 	SLOT(c) SLOT(10)
 	virtual bool Shutdown();                                                  // +0x14
-	SLOT(18) SLOT(1c) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT(90)
-	virtual bool ChildAdd(cIGZWin *child);                                    // +0x94
-	SLOT(98) SLOT(9c) SLOT4(a)
-	virtual void MessageBox(const cIGZString &text, const cIGZString &caption, uint32_t flags, int, int);   // +0xb0
+	SLOT(18) SLOT(1c) SLOT4(2) SLOT(30) SLOT(34) SLOT(38)
+	virtual bool ChildRemove(cIGZWin *window);                                // +0x3c
 };
 class cIGZWinMgr : public cIGZUnknown
 {
 public:
-	SLOT(c) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34) SLOT(38)
-	virtual bool WindowDestroy(cIGZWin *window);                              // +0x3c
+	SLOT(c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT(90)
+	virtual cIGZWin *GZSetFocus(cIGZWin *window);                             // +0x94
+	SLOT(98) SLOT(9c) SLOT4(a)
+	virtual int32_t GZMsgBox(const cIGZString &text, const cIGZString &caption, uint32_t flags, bool, uint32_t);   // +0xb0
 };
-extern cIGZWinMgr *DAT_00b43dc8;
-cIGZWin *FUN_005f9390(const cGZPersistResourceKey &key, cIGZWinMgr *manager, uint32_t id);   // creates a window from a UI resource
+extern cIGZWin *DAT_00b43dc8;
+cIGZWin *FUN_005f9390(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // creates a window from a UI resource
 
 class cUnknownRef                                                        // smart pointer, target type not known
 {
@@ -54,7 +54,7 @@ public:
 	void OpenEditor(bool newLot);
 
 	void *vtable;
-	cIGZWin *window;                                                          // +0x004
+	cIGZWinMgr *windowManager;                                                // +0x004
 	char pad_0x008[0x120];
 	cUnknownRef field_0x128;                                              // +0x128
 	char pad_0x12c[0x14];
@@ -71,22 +71,22 @@ void cSC4WinLotConfigurationChooser::OpenEditor(bool newLot)
 	{
 		if (IsLotOpen())
 		{
-			window->MessageBox(cRZString(DAT_00a8e358), cRZString(DAT_00a8dc98), 0x10000, 1, 0);
+			windowManager->GZMsgBox(cRZString(DAT_00a8e358), cRZString(DAT_00a8dc98), 0x10000, true, 0);
 		}
 		else
 		{
 			cGZPersistResourceKey lotKey;
 			if (newLot || GetSelectedKey(lotKey))
 			{
-				cIGZWinMgr *windowManager = DAT_00b43dc8;
+				cIGZWin *mainWindow = DAT_00b43dc8;
 				cGZPersistResourceKey windowKey(0, 0x96a006b0, 0x09234182);
-				cIGZWin *created = FUN_005f9390(windowKey, windowManager, 0xc9235387);
+				cIGZWin *created = FUN_005f9390(windowKey, mainWindow, 0xc9235387);
 				if (created)
 				{
 					cSC4WinLotConfigurationEditor *editor = static_cast<cSC4WinLotConfigurationEditor *>(created);
 					editor->SetChooser(this);
 					editor->field_0x134 = field_0x128;
-					window->ChildAdd(editor);
+					windowManager->GZSetFocus(editor);
 					if (editor->Load(lotKey))
 					{
 						editor->AddRef();
@@ -94,8 +94,8 @@ void cSC4WinLotConfigurationChooser::OpenEditor(bool newLot)
 					}
 					else
 					{
-						window->MessageBox(cRZString(DAT_00a8e334), cRZString(DAT_00a8dc98), 0x10000, 1, 0);
-						windowManager->WindowDestroy(editor);
+						windowManager->GZMsgBox(cRZString(DAT_00a8e334), cRZString(DAT_00a8dc98), 0x10000, true, 0);
+						mainWindow->ChildRemove(editor);
 						editor->Shutdown();
 					}
 					editor->Release();

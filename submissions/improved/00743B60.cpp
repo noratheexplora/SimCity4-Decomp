@@ -145,7 +145,7 @@ public:
 	virtual void vfn_0x168();
 	virtual void vfn_0x16c();
 	virtual void vfn_0x170();
-	virtual void SetCliffTexture(int x, int z, int texture);   // +0x174
+	virtual void FlipInternalTriangulation(int x, int z, int texture);   // +0x174
 	void CalculateNormalsAndAssignCliffTextures(const cRZRect &region);
 	void MarkRegionChanged(const cRZRect &region, int flags);   // 0x007409B0
 	void ClearCliffFlags(const cRZRect &region);                // 0x00740900
@@ -186,7 +186,7 @@ void cSTETerrain::ClearCliffFlags(const cRZRect &region)
 		{
 			if (mVertices[cell].isCliff)
 			{
-				SetCliffTexture(x, z, 0);
+				FlipInternalTriangulation(x, z, 0);
 				mVertices[cell].isCliff = 0;
 			}
 		}

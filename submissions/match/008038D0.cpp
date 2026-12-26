@@ -175,7 +175,7 @@ public:
 	virtual void baseVfn_0x04();
 	virtual void Release();
 };
-class cIS3DModelInstance : public virtual cIS3DModelInstanceBase // iid 0xA818EDD8
+class cIS3DModelInstanceAnimated : public virtual cIS3DModelInstanceBase // iid 0xA818EDD8
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -222,7 +222,7 @@ bool cS3DVertexColorizer::SetModel(cIGZUnknown *newModel)
 	bufferSetIsStale = false;
 	if (newModel)
 	{
-		cIS3DModelInstance *instance = 0;
+		cIS3DModelInstanceAnimated *instance = 0;
 		if (newModel->QueryInterface(0xa818edd8, reinterpret_cast<void **>(&instance)))
 		{
 			if (instance->GetInstanceCount() > 1)

@@ -5,17 +5,17 @@
 
 struct CellRect { int left, top, right, bottom; };
 
-class cISC4Lot
-{
-public:
-	V4(0) V4(1) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetBounds(CellRect *bounds);   // +0x2c
-};
 class cISC4Occupant
 {
 public:
+	V4(0) V4(1) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void GetBoundingCityCells(CellRect *bounds);   // +0x2c
+};
+class cISC4NetworkOccupant
+{
+public:
 	V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(a) V4(b)
-	virtual cISC4Lot *GetLot();                 // +0xc0
+	virtual cISC4Occupant *AsOccupant();                 // +0xc0
 };
 
 // pool page: 8 KB aligned, free list at +8, used count at +0xc
@@ -30,7 +30,7 @@ extern PagePool gTileInfoPool;                  // 0x00B09588
 // same members as in the integrated Clear() of this grid (004B3B40)
 struct TileInfo
 {
-	cISC4Occupant *occupant;                    // +0x00
+	cISC4NetworkOccupant *occupant;                    // +0x00
 	std::vector<std::vector<int> > field_0x04;
 	std::vector<int> field_0x10;
 	std::list<int> field_0x1c;
@@ -52,12 +52,12 @@ struct TileInfo
 class cOccupantTileGrid
 {
 public:
-	bool RemoveOccupant(cISC4Occupant *occupant);
+	bool RemoveOccupant(cISC4NetworkOccupant *occupant);
 private:
-	void RemoveOccupantInfo(cISC4Occupant *occupant);           // 0x004B3620
-	void RemoveOccupantReferences(cISC4Occupant *occupant);     // 0x004B3C80
+	void RemoveOccupantInfo(cISC4NetworkOccupant *occupant);           // 0x004B3620
+	void RemoveOccupantReferences(cISC4NetworkOccupant *occupant);     // 0x004B3C80
 	void ReleaseTileInfo(TileInfo *info);                       // 0x004AFB10
-	void OnBoundsChanged(cISC4Occupant *occupant, CellRect *bounds);   // 0x004B34A0
+	void OnBoundsChanged(cISC4NetworkOccupant *occupant, CellRect *bounds);   // 0x004B34A0
 	TileInfo **GetTile(int x, int z) { return &mTiles[(z << mWidthShift) + x]; }
 
 	char pad_0x00[0x18];
@@ -67,12 +67,12 @@ private:
 };
 
 #pragma code_seg(".text$004B4120")
-bool cOccupantTileGrid::RemoveOccupant(cISC4Occupant *occupant)
+bool cOccupantTileGrid::RemoveOccupant(cISC4NetworkOccupant *occupant)
 {
 	RemoveOccupantInfo(occupant);
 	RemoveOccupantReferences(occupant);
 	CellRect bounds;
-	occupant->GetLot()->GetBounds(&bounds);
+	occupant->AsOccupant()->GetBoundingCityCells(&bounds);
 	for (int x = bounds.left; x <= bounds.right; x++)
 	{
 		for (int z = bounds.top; z <= bounds.bottom; z++)

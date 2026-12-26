@@ -15,7 +15,7 @@ public:
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual uint32_t ToNumber(int index);                   // 0x58
+    virtual uint32_t ToSint32(int index);                   // 0x58
     virtual void vfn_0x5c();
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
@@ -33,7 +33,7 @@ public:
     virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
     virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec();
     virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
-    virtual int GetCount(int index);                        // 0x100
+    virtual int GetN(int index);                        // 0x100
     virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
     virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c();
     virtual bool IsTable(int index);                        // 0x120
@@ -48,7 +48,7 @@ public:
         : mTop(lua->GetTop()), mRow(row), mLua(lua), mValid(false)
     {
         lua->GetGlobal(table);
-        int count = lua->GetCount(-1);
+        int count = lua->GetN(-1);
         mValid = mRow <= count && mRow >= 0;
         if (mValid && row)
         {
@@ -61,7 +61,7 @@ public:
     {
         mLua->PushString(field);
         mLua->GetTable(-2);
-        uint32_t value = mLua->ToNumber(-1);
+        uint32_t value = mLua->ToSint32(-1);
         mLua->Pop(1);
         return value;
     }

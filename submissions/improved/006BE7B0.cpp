@@ -32,12 +32,12 @@ public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30)
 	virtual float GetAltitude(float x, float z);        // +0x34
 	SLOT(38) SLOT(3c) SLOT4(4) SLOT(50) SLOT(54) SLOT(58)
-	virtual float GetMaxAltitude();                     // +0x5c
-	virtual float GetMinAltitude();                     // +0x60
+	virtual float MinAllowedHeight();                     // +0x5c
+	virtual float MaxAllowedHeight();                     // +0x60
 	SLOT(64) SLOT(68) SLOT(6c) SLOT4(7) SLOT4(8)
-	virtual bool IsLand(int x, int z);                  // +0x90
+	virtual bool IsLandVertex(int x, int z);                  // +0x90
 };
-class cSC4ZoneManager { public: SLOT4(0) SLOT4(1) SLOT4(2) virtual int IsZoned(int x, int z); };   // +0x30
+class cSC4ZoneManager { public: SLOT4(0) SLOT4(1) SLOT4(2) virtual int GetZoneType(int x, int z); };   // +0x30
 class cLandValueSource                                   // the key of the effect map
 {
 public:
@@ -50,10 +50,10 @@ public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70)
 	virtual float GetRating(const cCellRect &cells, int);   // +0x74
 };
-class cAreaRatingOwner { public: SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) virtual cAreaRating *GetAreaRating(); };   // +0x90
-class cValueRegistry { public: SLOT4(0) SLOT4(1) SLOT4(2) virtual void SetValue(unsigned int id, int value); };   // +0x30
-extern cAreaRatingOwner *DAT_00b43d68;
-extern cValueRegistry *DAT_00b43dc0;
+class cISC4BuildingDevelopmentSimulator { public: SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) virtual cAreaRating *GetAreaRating(); };   // +0x90
+class cISC4HistoryWarehouse { public: SLOT4(0) SLOT4(1) SLOT4(2) virtual void RecordHistoryData(unsigned int id, int value); };   // +0x30
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
+extern cISC4HistoryWarehouse *DAT_00b43dc0;
 
 class cRZTimer
 {
@@ -248,7 +248,7 @@ bool cSC4LandValueSimulator::TractIsZoned(int x, int z)
 	int bottom = top + size;
 	for (int cellX = left; cellX < right; cellX++)
 		for (int cellZ = top; cellZ < bottom; cellZ++)
-			if (zoneManager->IsZoned(cellX, cellZ))
+			if (zoneManager->GetZoneType(cellX, cellZ))
 				return true;
 	return false;
 }
@@ -264,7 +264,7 @@ bool cSC4LandValueSimulator::TractHasLand(int x, int z)
 	int bottom = top + size;
 	for (int cellX = left; cellX <= right; cellX++)
 		for (int cellZ = top; cellZ <= bottom; cellZ++)
-			if (terrain->IsLand(cellX, cellZ))
+			if (terrain->IsLandVertex(cellX, cellZ))
 				return true;
 	return false;
 }
@@ -301,8 +301,8 @@ void cSC4LandValueSimulator::Update(int milliseconds)
 	{
 		cByteCells *work = workMap->GetData();
 		FUN_005e5390(work, altitudeValueMap->GetTractCountX(), altitudeValueMap->GetTractCountZ(), work, 0, field_0x82, field_0x81, 0);
-		minAltitude = terrain->GetMinAltitude();
-		maxAltitude = terrain->GetMaxAltitude();
+		minAltitude = terrain->MaxAllowedHeight();
+		maxAltitude = terrain->MinAllowedHeight();
 		tractIterator->Restart(0, 0);
 		total = 0;
 		count = 0;
@@ -459,7 +459,7 @@ void cSC4LandValueSimulator::Update(int milliseconds)
 			if (!tractIterator->GetNext(x, z))
 			{
 				averageValue = count > 0 ? total / count : 0;
-				DAT_00b43dc0->SetValue(0x6a663ac8, averageValue);
+				DAT_00b43dc0->RecordHistoryData(0x6a663ac8, averageValue);
 				state = kFinished;
 				SendUpdateMessage();
 				return;

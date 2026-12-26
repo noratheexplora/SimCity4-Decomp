@@ -13,7 +13,7 @@ public:
     virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
     virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual bool IsOccupantType(unsigned int type); // +0x58
+    virtual bool IsOccupantGroup(unsigned int type); // +0x58
 };
 struct cSC4ResponseCurve { char data[0x20]; float GetValue(float x); };
 struct DepartmentBudgetTuning {
@@ -38,7 +38,7 @@ cS3DFloat cSC4ResidentialSimulator::GetChanceOfStrike(DepartmentBudgetTuning &tu
         for (std::list<cISC4Occupant *>::iterator it = buildings.begin(), end = buildings.end(); it != end; ++it)
         {
             cISC4Occupant *building = *it;
-            if (building->IsOccupantType(type))
+            if (building->IsOccupantGroup(type))
             {
                 cS3DFloat value;
                 if (GetPropertyValue(building->AsPropertyHolder(), fundingProperty, value))

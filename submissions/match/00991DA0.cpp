@@ -18,11 +18,11 @@ struct cGfxSurfaceFormat
 class cIGZDrawContext : public cIGZUnknown
 {
 public:
-	virtual bool Init(uint32_t width, uint32_t height, int32_t type, int32_t flags);   // 0x0c
+	virtual bool vfn_0x0C(uint32_t width, uint32_t height, int32_t type, int32_t flags);   // 0x0c
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual bool Lock(uint32_t flags);   // 0x18
-	virtual void Unlock(uint32_t flags);   // 0x1c
+	virtual bool ClipAbsolute(uint32_t flags);   // 0x18
+	virtual void Offset(uint32_t flags);   // 0x1c
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();

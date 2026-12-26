@@ -79,7 +79,7 @@ public:
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
 	virtual void vfn_0xbc();
-	virtual uint32_t GetID();   // 0xc0
+	virtual uint32_t GetArea();   // 0xc0
 	virtual void vfn_0xc4();
 	virtual void vfn_0xc8();
 	virtual void vfn_0xcc();
@@ -138,7 +138,7 @@ bool cGZWinGen::on_layout()
 			}
 		}
 		cGZMessage layoutMessage = { 0xa2bf8ad3, &innerArea, 0, 0 };
-		layoutMessage.data2 = GetID();
+		layoutMessage.data2 = GetArea();
 		if (!messageTarget->DoWinMessage(this, layoutMessage) && messageTarget)
 			messageTarget->DoWinMsg(this, layoutMessage.type, layoutMessage.data1, layoutMessage.data2, layoutMessage.data3);
 		return true;

@@ -111,7 +111,7 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool IsType(int type);   // +0x58
+	virtual bool IsOfType(int type);   // +0x58
 };
 
 class cISC4Occupant_004D07C0
@@ -121,7 +121,7 @@ public:
 	virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetCell(int *cell);   // +0x2c
+	virtual void GetBoundingCityCells(int *cell);   // +0x2c
 };
 
 struct cTrafficInfo_004D07C0
@@ -136,7 +136,7 @@ public:
 	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual cTrafficInfo_004D07C0 *GetTrafficInfo(int x, int z, int mode, char toggle);   // +0x30
+	virtual cTrafficInfo_004D07C0 *GetTrafficEdgeDensity(int x, int z, int mode, char toggle);   // +0x30
 };
 extern cISC4TrafficSimulator_004D07C0 *DAT_00b43da8;
 
@@ -181,59 +181,59 @@ void cSC4ViewInputControlQuery::GetNetworkOccupantTrafficInfo(cRZString &name, c
 		lines[10].mode = 5; lines[10].textId = 0xcb8c5c08;
 		lines[11].mode = 9; lines[11].textId = 0;
 		int cell[4];
-		highlighted->GetCell(cell);
+		highlighted->GetBoundingCityCells(cell);
 		sTrafficLine_004D07C0 *line;
-		if (occ->IsType(0))
+		if (occ->IsOfType(0))
 		{
 			name = cSLString(0xea5524eb, 0x6a5589d4, true);
 			line = lines;
 		}
-		else if (occ->IsType(1))
+		else if (occ->IsOfType(1))
 		{
 			name = cSLString(0xea5524eb, 0x4a5589f3, true);
 			line = &lines[9];
 		}
-		else if (occ->IsType(2))
+		else if (occ->IsOfType(2))
 		{
 			name = cSLString(0xea5524eb, 0xaa5589fb, true);
 			line = lines;
 		}
-		else if (occ->IsType(3))
+		else if (occ->IsOfType(3))
 		{
 			name = cSLString(0xea5524eb, 0x8a558a04, true);
 			line = lines;
 		}
-		else if (occ->IsType(7))
+		else if (occ->IsOfType(7))
 		{
 			name = cSLString(0xea5524eb, 0x8a558a10, true);
 			line = &lines[7];
 		}
-		else if (occ->IsType(6))
+		else if (occ->IsOfType(6))
 		{
 			name = cSLString(0xea5524eb, 0x8b8c5cd0, true);
 			line = lines;
 		}
-		else if (occ->IsType(8))
+		else if (occ->IsOfType(8))
 		{
 			name = cSLString(0xea5524eb, 0x8b8c5cbd, true);
 			line = lines;
 		}
-		else if (occ->IsType(9))
+		else if (occ->IsOfType(9))
 		{
 			name = cSLString(0xea5524eb, 0x0be09ca2, true);
 			line = lines;
 		}
-		else if (occ->IsType(10))
+		else if (occ->IsOfType(10))
 		{
 			name = cSLString(0xea5524eb, 0x4bd9fdd8, true);
 			line = lines;
 		}
-		else if (occ->IsType(11))
+		else if (occ->IsOfType(11))
 		{
 			name = cSLString(0xea5524eb, 0xcbe09c9b, true);
 			line = lines;
 		}
-		else if (occ->IsType(12))
+		else if (occ->IsOfType(12))
 		{
 			name = cSLString(0xea5524eb, 0x2be09c9e, true);
 			line = lines;
@@ -242,7 +242,7 @@ void cSC4ViewInputControlQuery::GetNetworkOccupantTrafficInfo(cRZString &name, c
 			goto done;
 		for (; line->textId; ++line)
 		{
-			cTrafficInfo_004D07C0 *info = sim->GetTrafficInfo(cell[0], cell[1], line->mode, toggle);
+			cTrafficInfo_004D07C0 *info = sim->GetTrafficEdgeDensity(cell[0], cell[1], line->mode, toggle);
 			if (info->count > 0)
 			{
 				cRZString text;

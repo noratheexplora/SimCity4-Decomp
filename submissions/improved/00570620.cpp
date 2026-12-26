@@ -25,22 +25,22 @@ struct WVec {
 };
 struct WRoute { char GetNext(WCell* out); char pad[0x18]; };
 struct WProps { V16 V4 V1 V1 virtual bool Has(int id); };
-struct WGrid {
+struct cISC4City {
   V64 V16 V4 V4 V4 V1
   virtual int W();
   virtual int H();
-  virtual void Find(int a, int b, int* x, int* z);
+  virtual void PositionToCell(int a, int b, int* x, int* z);
 };
 struct WVec3 {
   float x, y, z;
   WVec3(float a, float b, float c) : x(a), y(b), z(c) {}
   WVec3(const WVec3& o) : x(o.x), y(o.y), z(o.z) {}
 };
-struct WOcc { void* Test(void* who, WVec3 pos, float r); };
+struct cISC4WatercraftManager { void* Test(void* who, WVec3 pos, float r); };
 struct WTerr { V4 V4 virtual char Check(int x, int z, int level, int zero); };
-extern WGrid* DAT_00b43cec;
+extern cISC4City* DAT_00b43cec;
 extern WTerr* DAT_00b43cf0;
-extern WOcc* DAT_00b43d50;
+extern cISC4WatercraftManager* DAT_00b43d50;
 struct Wc {
   V4 V1
   virtual WProps* Props();
@@ -76,7 +76,7 @@ char Wc::PickLocation()
         if (vec.size() < 1)
         {
             dir = Calc();
-            DAT_00b43cec->Find(a40, a48, &x, &z);
+            DAT_00b43cec->PositionToCell(a40, a48, &x, &z);
         }
         else
         {
@@ -173,7 +173,7 @@ char Wc::PickLocation()
                                 continue;
                             }
                         }
-                        WOcc* g = DAT_00b43d50;
+                        cISC4WatercraftManager* g = DAT_00b43d50;
                         int nx = x;
                         int nz = z;
                         Step(d, &nx, &nz);

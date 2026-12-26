@@ -1,6 +1,6 @@
 // flags: o2
 // cSC4NetworkOccupant::Read (persistence interface at +8 of the object). Base classes laid out as in the integrated
-// constructor 0x0061BDD0; member, material and helper names, and SetIntersectionAnchorCell, are inferred from their use here.
+// constructor 0x0061BDD0; member, material and helper names, and SetComplexPieceOrigin, are inferred from their use here.
 #include <vector>
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
@@ -144,7 +144,7 @@ public:
 	virtual void vfn_0x114();
 	virtual void vfn_0x118();
 	virtual void vfn_0x11c();
-	virtual void SetIntersectionAnchorCell(int x, int z);	// 0x120
+	virtual void SetComplexPieceOrigin(int x, int z);	// 0x120
 };
 class cISC4Occupant { public: virtual void vfn_0x00_occupant(); };
 class cIGZSerializable
@@ -298,7 +298,7 @@ bool cSC4NetworkOccupant::Read(cIGZIStream &stream)
 				stream.GetFloat32(offsetZ);
 				int x = FloorToInt(((mVertices[2].x + mVertices[0].x) * 0.5f + offsetX) * 0.0625f);
 				int z = FloorToInt(((mVertices[2].z + mVertices[0].z) * 0.5f + offsetZ) * 0.0625f);
-				SetIntersectionAnchorCell(x, z);
+				SetComplexPieceOrigin(x, z);
 			}
 			if (version < 8)
 				SetRetrofitFlag(true);

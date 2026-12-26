@@ -34,7 +34,7 @@ public:
 	virtual void vfn_0x70() = 0;
 	virtual void vfn_0x74() = 0;
 	virtual void vfn_0x78() = 0;
-	virtual bool IsKindOf(unsigned int flags) = 0; // +0x7c
+	virtual bool CheckAutomataFlag(unsigned int flags) = 0; // +0x7c
 	bool ShouldCollide(cSC4Automaton_005304B0 *other); // 0x5059C0
 };
 class cSC4EmergencyVehicle_005304B0 : public cSC4Automaton_005304B0
@@ -51,11 +51,11 @@ public:
 bool cSC4EmergencyVehicle_005304B0::ShouldCollide(cSC4Automaton_005304B0 *other)
 {
 	bool result = false;
-	if (!IsKindOf(0x80))
+	if (!CheckAutomataFlag(0x80))
 		return cSC4Automaton_005304B0::ShouldCollide(other);
-	if (other != this && other && other->IsKindOf(0x80))
+	if (other != this && other && other->CheckAutomataFlag(0x80))
 	{
-		if (!other->IsKindOf(0x20))
+		if (!other->CheckAutomataFlag(0x20))
 			result = true;
 		else if (field_0x23c == field_0x22c && queues.GetCount() < 3)
 			return true;

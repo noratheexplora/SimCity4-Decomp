@@ -28,7 +28,7 @@ public:
 	virtual void SetIGZUnknown(void *object);           // +0x84
 	char pad_0x04[0x28];
 };
-class cIGZMessageServer2 { public: SLOT4(0) virtual void MessageSend(cRZMessage2Standard *message, int flags); };   // +0x10
+class cIGZMessageServer2 { public: SLOT4(0) virtual void MessagePost(cRZMessage2Standard *message, int flags); };   // +0x10
 
 __int64 ReadTimeStamp();                                // rdtsc, expanded in the binary
 // work done per time slice, remembered between calls
@@ -193,7 +193,7 @@ bool cSC4TrafficSimulator::UpdateCongestionMaps(const __int64 &deadline)
 	message->SetType(0x69247dc7);
 	message->SetVoid1(this);
 	message->SetIGZUnknown(this);
-	messageServer->MessageSend(message, 0);
+	messageServer->MessagePost(message, 0);
 	message->Release();
 	return true;
 }

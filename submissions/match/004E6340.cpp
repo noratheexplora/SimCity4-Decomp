@@ -42,7 +42,7 @@ public:
 };
 cSC4CityLayer *GetCityLayer();               // 0x4ECD60
 
-class cISC4Simulator {
+class cISC4ResidentialSimulator {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -51,7 +51,7 @@ public:
     virtual int GetPopulation();   // 0x40
 };
 struct cSC4Counts { int a, b, c, n; };
-extern cISC4Simulator *g_pSimulator;   // 0xB43DA4
+extern cISC4ResidentialSimulator *gResidentialSimulator;   // 0xB43DA4
 extern cSC4Counts *g_pCounts;          // 0xB43DD8
 extern float g_fAmbienceBias;                    // 0xB2194C
 
@@ -151,7 +151,7 @@ void cSC4AudioAmbienceLayer::Update(unsigned dt, cS3DVector3 &listener, cS3DVect
             mScore = (float)count;
             break;
         case 2:
-            mScore = (float)(g_pSimulator == 0 ? 0 : g_pSimulator->GetPopulation());
+            mScore = (float)(gResidentialSimulator == 0 ? 0 : gResidentialSimulator->GetPopulation());
             break;
         case 3:
             mScore = 3.4028235e38f;

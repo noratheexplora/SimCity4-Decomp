@@ -64,7 +64,7 @@ class cISC4Occupant
 public:
 	VFN4(0x00) VFN4(0x01) VFN4(0x02)
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void SendChange(uint32_t change, int data);          // +0x3c
+	virtual void PostOccupantMessage(uint32_t change, int data);          // +0x3c
 };
 
 class cSC4PowerPoleOccupant;
@@ -239,7 +239,7 @@ void cSC4PowerPoleOccupant::ConnectWires(cSC4PowerPoleOccupant *other)
 					connection->waterWires.push_back(waterPoints);
 				}
 			}
-			mOccupant.SendChange(0x99ef1145, 0);
+			mOccupant.PostOccupantMessage(0x99ef1145, 0);
 			mChanged = true;
 			return;
 		}
@@ -305,7 +305,7 @@ void cSC4PowerPoleOccupant::ConnectTo(cSC4PowerPoleOccupant *other, const tWireM
 			}
 		}
 		AddWireModels(&connection, models);
-		mOccupant.SendChange(0x99ef1145, 0);
+		mOccupant.PostOccupantMessage(0x99ef1145, 0);
 	}
 	mChanged = true;
 	mConnections.push_back(connection);

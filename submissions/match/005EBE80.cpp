@@ -1,13 +1,13 @@
 // flags:
 struct Model_5EBE80 { virtual void v0(); virtual void v1(); virtual void Release(); };
-struct View_5EBE80 {
+struct cISC43DRender_5EBE80 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c();
     virtual void RemoveModel(Model_5EBE80 *m);
 };
-extern View_5EBE80 *DAT_00b43dd0;
+extern cISC43DRender_5EBE80 *DAT_00b43dd0;
 extern "C" void __cdecl FUN_005e5620(void *p);
 struct cSC43DPlaceableObject_5EBE80 {
     char pad_0x0[6];

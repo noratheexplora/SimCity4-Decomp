@@ -11,12 +11,12 @@ struct cSC4CellRect { int x0, z0, x1, z1; bool Contains(int x, int z); };
 // 0x0043FDE0, inclusive on all sides; its body must be visible: the copied rectangle is stored late (0x00441D1E-0x00441D37)
 // integrated in std/GM20_0043FDE0_M.cpp
 bool cSC4CellRect::Contains(int x, int z) { return x >= x0 && z >= z0 && x <= x1 && z <= z1; }
-struct cISC4Lot {
+struct cSC4TutorialTask {
     V1
     virtual void AddRef();
     virtual void Release();
     V1 V1
-    virtual cSC4CellRect *GetBoundingRect();   // +0x14
+    virtual cSC4CellRect *GetCells();          // +0x14
     V4 V4 V4 V1 V1
     virtual int GetZoneType();                 // +0x50
 };
@@ -44,7 +44,7 @@ template <class T> struct cRZAutoRefCount {
 };
 struct cSC4TutorialUIWinProc {
     V4 V4 V1
-    virtual cISC4Lot *GetTargetLot();          // +0x24
+    virtual cSC4TutorialTask *GetCurrentTask();          // +0x24
     char pad_0x4[0x39 - 4];
     bool armed;
     bool FilterLeftMouseClick(long &x, long &y, long phase);
@@ -62,13 +62,13 @@ bool cSC4TutorialUIWinProc::FilterLeftMouseClick(long &x, long &y, long phase)
     if (view->PickTerrain(x, y, &hit, false))
     {
         g_city->PositionToCell(hit.x, hit.z, cellX, cellZ);
-        cRZAutoRefCount<cISC4Lot> lot(GetTargetLot());
-        if (lot)
+        cRZAutoRefCount<cSC4TutorialTask> task(GetCurrentTask());
+        if (task)
         {
-            int zone = lot->GetZoneType();
+            int zone = task->GetZoneType();
             if (zone == 1 || zone == 3 || zone == 2 || zone == 0x11 || zone == 5)
             {
-                cSC4CellRect rect = *lot->GetBoundingRect();
+                cSC4CellRect rect = *task->GetCells();
                 switch (phase)
                 {
                 case 1:

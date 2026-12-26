@@ -25,11 +25,11 @@ struct cResourceFactory : cIGZUnknown
 struct cIGZOStream
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void SetVersion(int version);   // 0x1c
+	virtual void SetUint16(int version);   // 0x1c
 	virtual void vfn_0x20();
 	virtual void SetUint32(uint32_t value); // 0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual bool IsFailed();                // 0x48
+	virtual bool GetError();                // 0x48
 };
 struct cIGZPersistDBSegment
 {
@@ -49,7 +49,7 @@ struct cISCResExemplar
 {
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder *AsPropertyHolder();         // 0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();         // 0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void GetKey(cGZPersistResourceKey &key);        // 0x2c
 };
@@ -66,7 +66,7 @@ struct cExemplarOwner
 #pragma code_seg(".text$005FE070")
 int cExemplarOwner::Write(cIGZOStream *stream)
 {
-	stream->SetVersion(2);
+	stream->SetUint16(2);
 	bool ok = WriteProperties(stream);
 	if (ok)
 	{
@@ -75,7 +75,7 @@ int cExemplarOwner::Write(cIGZOStream *stream)
 		{
 			exemplar->GetKey(key);
 			uint32_t count;
-			if (exemplar->AsPropertyHolder()->GetProperty(0x6a871b82, &count) && count > 0)
+			if (exemplar->AsISCPropertyHolder()->GetProperty(0x6a871b82, &count) && count > 0)
 			{
 				cRZAutoRefCount<cIGZUnknown> object;
 				if (exemplar->QueryInterface(0x456b8f1d, object.AsPPVoid()))
@@ -105,7 +105,7 @@ int cExemplarOwner::Write(cIGZOStream *stream)
 		stream->SetUint32(key.type);
 		stream->SetUint32(key.instance);
 	}
-	return ok && !stream->IsFailed();
+	return ok && !stream->GetError();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

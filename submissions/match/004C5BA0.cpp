@@ -18,17 +18,17 @@ class cISC4View3DWin   // TODO(layout): slot names
 {
 public:
 	V1 V1 V1
-	virtual cIGZWin *GetWindow();                   // +0x0c
+	virtual cIGZWin *AsIGZWin();                   // +0x0c
 	V16 V16 V4 V1
-	virtual void HideToolTip(uint32_t id);          // +0xa4
+	virtual void ClearCursorText(uint32_t id);          // +0xa4
 };
-class cIGZMouse   // TODO(layout): slot names
+class cIGZWinMgr
 {
 public:
 	V16 V16 V1 V1
-	virtual void GetCursorPosition(cIGZWin *window, int &x, int &y);   // +0x88
+	virtual void GetCursorRelativePosition(cIGZWin *window, int &x, int &y);   // +0x88
 };
-cIGZMouse *GetMouse();                              // 0x00913C46
+cIGZWinMgr *RZGetWinMgr();                              // 0x00913C46
 class cQueryObject   // TODO(layout): names of the class and the slot
 {
 public:
@@ -74,14 +74,14 @@ void cSC4ViewInputControlQuery::UpdateTip(cQueryObject *first, cQueryObject *sec
 		if (!tip->GetWindow()->IsVisible())
 		{
 			int x, y;
-			GetMouse()->GetCursorPosition(view->GetWindow(), x, y);
+			RZGetWinMgr()->GetCursorRelativePosition(view->AsIGZWin(), x, y);
 			tip->SetPosition(x, y);
 			tip->GetWindow()->ShowWindow();
 		}
 	}
 	else
 	{
-		view->HideToolTip(0x2a456cb1);
+		view->ClearCursorText(0x2a456cb1);
 		tip->GetWindow()->HideWindow();
 	}
 }

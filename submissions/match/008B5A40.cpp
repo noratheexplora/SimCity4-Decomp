@@ -87,8 +87,8 @@ template <> struct Fill<0> {};
 class cSCLua : public Fill<4>
 {
 public:
-	virtual lua_State *GetState() = 0;      // 4
-	virtual sDbgCtx *GetCtx() = 0;          // 5
+	virtual lua_State *GetContext() = 0;      // 4
+	virtual sDbgCtx *GetUserContext() = 0;          // 5
 	virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
 	virtual int V10() = 0;
 	virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0;
@@ -111,8 +111,8 @@ public:
 	virtual void PushCClosure(lua_CFunction fn, int n) = 0;        // 52
 	virtual void s53() = 0;
 	virtual void PushLightUserData(void *p) = 0;                   // 54
-	virtual void *NewUserData(unsigned sz) = 0;                    // 55
-	virtual void NewTable() = 0;                                   // 56
+	virtual void *PushNewUserData(unsigned sz) = 0;                    // 55
+	virtual void PushNewTable() = 0;                                   // 56
 	virtual void s57() = 0;
 	virtual void RawGet(int idx) = 0;                              // 58
 	virtual void s59() = 0; virtual void s60() = 0; virtual void s61() = 0; virtual void s62() = 0;

@@ -106,7 +106,7 @@ struct cGZPersistResourceKey {
 struct cIGZVariant;
 struct cIGZPersistDBSerialRecord : cIGZUnknownNV {
     virtual void vfn_0x0c();
-    virtual bool GetFieldVoid(void *dst, uint32_t len);                // +0x10
+    virtual bool GetFieldUint8_2(void *dst, uint32_t len);                // +0x10
     virtual bool GetFieldUint8(uint8_t &value);                        // +0x14
     virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
@@ -188,7 +188,7 @@ struct cISCResExemplarCohort {
     virtual void SetParent(cIGZUnknownNV *parent, bool notify);        // +0x1c
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30();
-    virtual void OnLoaded();                                           // +0x34
+    virtual void CompactProperties();                                           // +0x34
     virtual void vfn_0x38();
     virtual void SetDirty(bool dirty);                                 // +0x3c
 };
@@ -227,11 +227,11 @@ struct cISCResExemplar {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void SetParentCohort(cIGZUnknownNV *parent, bool notify);  // +0x28
+    virtual void SetCohort(cIGZUnknownNV *parent, bool notify);  // +0x28
     virtual void vfn_0x2c(); virtual void vfn_0x30();
-    virtual void OnLoaded();                                           // +0x34
+    virtual void CompactProperties();                                           // +0x34
     virtual void vfn_0x38();
-    virtual void SetDirty(bool dirty);                                 // +0x3c
+    virtual void GenerateCachedMap(void *propertyVector);                      // +0x3c
 };
 struct cSCResExemplar : cISCResExemplar, cIGZPersistResource {
     char pad_0x8[0x14];
@@ -293,13 +293,13 @@ bool cSCResExemplarFactory::SerialRead(cIGZPersistResource &resource, cIGZPersis
         bool ok;
         cIGZUnknownNV *parent;
         uint32_t count;
-        record.GetFieldVoid(header, 8);
+        record.GetFieldUint8_2(header, 8);
         if (memcmp(binaryTag, header, 4) == 0) {
             ok = record.GetFieldResKey(key);
             parent = 0;
             if (key.type != 0 || key.group != 0 || key.instance != 0)
                 ok = manager->GetResource(key, 0x452160fb, (void **)&parent, 0, 0);
-            exemplar.SetParentCohort(parent, false);
+            exemplar.SetCohort(parent, false);
             if (parent) {
                 parent->Release();
                 parent = 0;
@@ -349,7 +349,7 @@ bool cSCResExemplarFactory::SerialRead(cIGZPersistResource &resource, cIGZPersis
                 }
             }
         } else if (memcmp(textTag, header, 4) == 0) {
-            record.GetFieldVoid(header, 2);
+            record.GetFieldUint8_2(header, 2);
             cTextReader reader(record);
             ok = ReadKeyLine(reader, cRZString("ParentCohort"), key);
             if (ok) {
@@ -357,7 +357,7 @@ bool cSCResExemplarFactory::SerialRead(cIGZPersistResource &resource, cIGZPersis
                 if (!key.IsEqual(cGZPersistResourceKey())) {
                     ok = manager->GetResource(key, 0x452160fb, (void **)&parent, 0, 0);
                     if (parent) {
-                        exemplar.SetParentCohort(parent, false);
+                        exemplar.SetCohort(parent, false);
                         parent->Release();
                         parent = 0;
                     }
@@ -385,8 +385,8 @@ bool cSCResExemplarFactory::SerialRead(cIGZPersistResource &resource, cIGZPersis
             return false;
         }
         if (ok) {
-            exemplar.SetDirty(false);
-            exemplar.OnLoaded();
+            exemplar.GenerateCachedMap(0);
+            exemplar.CompactProperties();
         }
         return ok;
     }

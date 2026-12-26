@@ -25,7 +25,7 @@ struct cISC4Lot
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void GetPosition(int *x, int *z);         // +0x54
+	virtual void GetLocation(int *x, int *z);         // +0x54
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual cSC4LotUnit *GetUnit();                   // +0x64
 	virtual void vfn_0x68(); virtual void vfn_0x6c();
@@ -80,7 +80,7 @@ struct cSC4LotDeveloper
 void cSC4LotDeveloper::PickUnitToJoin(cISC4Lot *lot)
 {
 	int x, z;
-	lot->GetPosition(&x, &z);
+	lot->GetLocation(&x, &z);
 	if (lot->GetUnit())
 		return;
 	uint32_t buildingType = lot->GetBuildingType(1);

@@ -53,7 +53,7 @@ private:
 	uint32_t type, group, instance;
 };
 
-struct cTripPath
+struct cTrafficTrip
 {
 	int pad_0x00[6];
 	int volume;           // +0x18
@@ -64,17 +64,17 @@ struct cTripPath
 	uint32_t travelTypes; // +0x28, one bit per travel type
 };
 
-class cISC4PathInfo : public cIGZUnknown
+class cISC4TrafficSource : public cIGZUnknown
 {
 public:
-	virtual const std::list<cTripPath> &GetPaths() = 0;   // +0x0c
+	virtual const std::list<cTrafficTrip> &GetTrips() = 0;   // +0x0c
 };
 
-class cISC4PathOccupant : public cIGZUnknown
+class cISC4Lot : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
-	virtual cISC4PathInfo *GetPathInfo() = 0;   // +0x10
+	virtual cISC4TrafficSource *AsTrafficSource() = 0;   // +0x10
 };
 
 const int kTravelTypeCount = 9;
@@ -82,17 +82,17 @@ extern const uint32_t kTravelTypeNames[kTravelTypeCount];   // 0x00B09604, text 
 
 //@@block 004CFB30
 #pragma code_seg(".text$004CFB30")
-void __stdcall GetTravelVolumeText(cISC4PathOccupant *occupant, cRZString &text)
+void __stdcall GetTravelVolumeText(cISC4Lot *occupant, cRZString &text)
 {
 	if (occupant)
 	{
-		cISC4PathInfo *pathInfo = occupant->GetPathInfo();
-		if (pathInfo)
+		cISC4TrafficSource *trafficSource = occupant->AsTrafficSource();
+		if (trafficSource)
 		{
-			const std::list<cTripPath> &paths = pathInfo->GetPaths();
+			const std::list<cTrafficTrip> &trips = trafficSource->GetTrips();
 			uint32_t volumes[kTravelTypeCount];
 			memset(volumes, 0, sizeof(volumes));
-			for (std::list<cTripPath>::const_iterator it = paths.begin(); it != paths.end(); ++it)
+			for (std::list<cTrafficTrip>::const_iterator it = trips.begin(); it != trips.end(); ++it)
 			{
 				if ((it->flags & 8) && !(it->flags & 2))
 				{

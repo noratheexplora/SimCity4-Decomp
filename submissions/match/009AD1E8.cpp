@@ -161,7 +161,7 @@ public:
 	virtual void vfn_0xbc();
 	virtual void vfn_0xc0();
 	virtual void vfn_0xc4();
-	virtual bool GetSelectionRect(cGridRect *cells);   // 0xc8
+	virtual bool GetCellUsedRange(cGridRect *cells);   // 0xc8
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
 	virtual void vfn_0xd4();
@@ -268,7 +268,7 @@ void cGZWinGrid::SortRow(int32_t row, int32_t descending, bool allRows, tCellCom
 	std::list<cGridPos> newSelection;
 	cGridRect used;
 	cGridRect visible;
-	GetSelectionRect(&used);
+	GetCellUsedRange(&used);
 	if (!compare)
 		compare = CompareCells;
 
@@ -350,7 +350,7 @@ void cGZWinGrid::SortRow(int32_t row, int32_t descending, bool allRows, tCellCom
 		}
 	}
 	selection = newSelection;
-	GetSelectionRect(&visible);
+	GetCellUsedRange(&visible);
 	used.Intersect(used, visible);
 	Method9ACC5A(used.top, used.bottom - used.top + 1, -1);
 	layoutDirty = true;

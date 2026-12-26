@@ -82,18 +82,18 @@ public:
 
 #define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cISC4OccupantFlags
+class cISC4Occupant
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34)
-	virtual bool vfn_0x38(int flag);                    // may be removed
+	virtual bool CanRemove(int flag);                   // +0x38
 	SLOT(3c) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7)
-	virtual bool vfn_0x80(int flag);
+	virtual bool IsFlagSet(int flag);                   // +0x80
 };
-class cISC4Occupant : public cIGZUnknown
+class cISC4BuildingOccupant : public cIGZUnknown
 {
 public:
-	virtual cISC4OccupantFlags *vfn_0x0c();
+	virtual cISC4Occupant *AsOccupant();
 	SLOT4(1) SLOT4(2) SLOT(30) SLOT(34)
 	virtual bool vfn_0x38(int flag);
 };
@@ -101,40 +101,40 @@ class cISC4LotConfiguration
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34) SLOT(38)
-	virtual bool IsCompatibleWithZone(int zoneType);    // +0x3c
+	virtual bool IsCompatibleWithZoneType(int zoneType);    // +0x3c
 };
 class cISC4Lot : public cIGZUnknown
 {
 public:
 	SLOT(0c) SLOT4(1) SLOT(20)
-	virtual cISC4LotConfiguration *GetConfiguration();  // +0x24
+	virtual cISC4LotConfiguration *GetLotConfiguration();  // +0x24
 	SLOT(28) SLOT(2c) SLOT(30) SLOT(34)
-	virtual void GetBounds(tCellRect &bounds);          // +0x38
+	virtual void GetBoundingRect(tCellRect &bounds);          // +0x38
 	SLOT(3c) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70) SLOT(74) SLOT(78)
 	virtual uint32_t GetZoneType();                     // +0x7c
 	SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
-	virtual cISC4Occupant *GetOccupant();               // +0xc0
+	virtual cISC4BuildingOccupant *GetBuilding();               // +0xc0
 };
 typedef std::list<cRZAutoRefCount<cISC4Lot> > tLotList;
 typedef std::set<cRZAutoRefCount<cISC4Lot> > tLotSet;
 
-class cISC4NetworkTile
+class cISC4NetworkOccupant
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT(50) SLOT(54)
-	virtual bool vfn_0x58(int kind);
+	virtual bool IsOfType(int kind);                    // +0x58
 	SLOT(5c) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
-	virtual cISC4OccupantFlags *vfn_0xc0();
+	virtual cISC4Occupant *AsOccupant();           // +0xc0
 	SLOT(c4) SLOT(c8) SLOT(cc) SLOT4(d) SLOT4(e) SLOT(f0) SLOT(f4) SLOT(f8)
-	virtual __int64 GetRemovalCost();                   // +0xfc
+	virtual __int64 GetCostOfDemolition();              // +0xfc
 };
-class cISC4NetworkManager
+class cISC4TrafficNetwork
 {
 public:
 	SLOT4(0) SLOT4(1)
-	virtual cISC4NetworkTile *GetNetworkTile(int x, int z, uint32_t networks, bool a);   // +0x20
+	virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, uint32_t networks, bool a);   // +0x20
 };
-class cISC4PropManager
+class cISC4LandfillDeveloper
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT(20)
@@ -144,31 +144,36 @@ class cISC4City
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9)
-	virtual cISC4NetworkManager *GetNetworkManager();   // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();   // +0xa0
 	SLOT(a4) SLOT(a8) SLOT(ac) SLOT4(b) SLOT4(c) SLOT4(d) SLOT4(e) SLOT4(f) SLOT4(10) SLOT4(11) SLOT4(12)
 	SLOT(130) SLOT(134)
-	virtual cISC4PropManager *GetPropManager();         // +0x138
+	virtual cISC4LandfillDeveloper *GetLandfillDeveloper();         // +0x138
 };
 class cISC4OccupantManager
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT(80)
-	virtual bool FindOccupant(cISC4Occupant **occupant, int x, int z, uint32_t type);   // +0x84
+	virtual bool FindOccupant(cISC4BuildingOccupant **occupant, int x, int z, uint32_t type);   // +0x84
+};
+class cISC4LotDeveloper
+{
+public:
+	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70)
+	virtual float GetAreaSlope(const tCellRect &cells, bool a);   // +0x74
 };
 class cISTETerrain
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70)
-	virtual float GetSlope(const tCellRect &cells, bool a);   // +0x74
+	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70) SLOT(74)
 	SLOT(78) SLOT(7c) SLOT(80) SLOT(84)
-	virtual bool IsCellUnderwater(int x, int z);        // +0x88
+	virtual bool CellHasWater(int x, int z);        // +0x88
 	SLOT(8c)
 };
-class cISTETerrainHolder
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8)
-	virtual cISTETerrain *GetTerrain();                 // +0x90
+	virtual cISC4LotDeveloper *GetLotDeveloper();       // +0x90
 };
 class cISC4BudgetSimulator
 {
@@ -190,13 +195,13 @@ public:
 	SLOT4(0) SLOT(10) SLOT(14)
 	virtual cISC4Lot *GetLot(int x, int z, bool a);     // +0x18
 };
-class cISC4LotDeveloper
+class cISC4Demolition
 {
 public:
 	SLOT4(0) SLOT(10) SLOT(14) SLOT(18)
-	virtual void ShowLots(int action, tLotList *lots, int test, int flags, int, int, __int64 *cost, int);   // +0x1c
+	virtual void DemolishLots(int action, tLotList *lots, int test, int flags, int, int, __int64 *cost, int);   // +0x1c
 };
-class cISC43DRender
+class cISC4ZoneDeveloper
 {
 public:
 	SLOT4(0) SLOT(10) SLOT(14)
@@ -213,15 +218,15 @@ public:
 	SLOT(0c) SLOT(10)
 	virtual void SetType(uint32_t type);                // +0x14
 	SLOT(18) SLOT(1c) SLOT4(2)
-	virtual void SetData1(void *data);                  // +0x30
+	virtual void SetVoid1(void *data);                  // +0x30
 	SLOT(34) SLOT(38) SLOT(3c) SLOT(40)
-	virtual void SetData2(void *data);                  // +0x44
+	virtual void SetVoid2(void *data);                  // +0x44
 	SLOT(48) SLOT(4c) SLOT(50)
 	virtual void SetData3(uint32_t data);               // +0x54
 	SLOT(58) SLOT(5c) SLOT(60) SLOT(64)
 	virtual void SetData4(uint32_t data);               // +0x68
 	SLOT(6c) SLOT4(7) SLOT(80)
-	virtual void SetSender(void *sender);               // +0x84
+	virtual void SetIGZUnknown(void *sender);               // +0x84
 private:
 	uint8_t pad_0x04[0x2c - 4];
 };
@@ -232,15 +237,15 @@ class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
 	SLOT(0c)
-	virtual void MessageSend(cRZMessage2Standard *message, uint32_t flags);   // +0x10
+	virtual void MessagePost(cRZMessage2Standard *message, uint32_t flags);   // +0x10
 };
 #undef SLOT4
 #undef SLOT
 
-extern cISTETerrainHolder *DAT_00b43d68;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
 extern cISC4LotManager *DAT_00b43d08;
-extern cISC4LotDeveloper *DAT_00b43d00;
-extern cISC43DRender *DAT_00b43db0;
+extern cISC4Demolition *DAT_00b43d00;
+extern cISC4ZoneDeveloper *DAT_00b43db0;
 
 struct tZonedCell
 {
@@ -309,9 +314,9 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 	}
 	else
 	{
-		DAT_00b43d68->GetTerrain();
+		DAT_00b43d68->GetLotDeveloper();
 		cISC4LotManager *lotManager = DAT_00b43d08;
-		cISC4NetworkManager *networkManager = mCity->GetNetworkManager();
+		cISC4TrafficNetwork *trafficNetwork = mCity->GetTrafficNetwork();
 		std::vector<std::vector<char> > &cells = *mZoneGrid->GetCells();
 		for (int x = region.mBounds.left; x <= region.mBounds.right; x++)
 		{
@@ -323,18 +328,18 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 				if (oldZoneType >= kZoneTypeCount)
 					oldZoneType = kZoneNone;
 
-				cISC4NetworkTile *network = networkManager->GetNetworkTile(x, z, 0x1f4f, true);
-				if (network && network->vfn_0xc0()->vfn_0x80(1) && zoneType != kZoneType14)
+				cISC4NetworkOccupant *network = trafficNetwork->FindNetworkTile(x, z, 0x1f4f, true);
+				if (network && network->AsOccupant()->IsFlagSet(1) && zoneType != kZoneType14)
 				{
 					if (zoneType != kZoneNone)
 					{
 						region.SetCell(x, z, false);
 						continue;
 					}
-					if (network->vfn_0x58(3))
-						cost += network->GetRemovalCost();
+					if (network->IsOfType(3))
+						cost += network->GetCostOfDemolition();
 				}
-				if (mTerrain->IsCellUnderwater(x, z))
+				if (mTerrain->CellHasWater(x, z))
 				{
 					if (zoneType == kZoneType14)
 					{
@@ -349,7 +354,7 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 					}
 				}
 				if (test && zoneType != kZoneNone && zoneType != kZoneType15
-					&& DAT_00b43d68->GetTerrain()->GetSlope(tCellRect(x, z, x, z), true) > mMaximumSlope[zoneType])
+					&& DAT_00b43d68->GetLotDeveloper()->GetAreaSlope(tCellRect(x, z, x, z), true) > mMaximumSlope[zoneType])
 				{
 					region.SetCell(x, z, false);
 					continue;
@@ -360,7 +365,7 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 					if (wholeLotsOnly)
 					{
 						tCellRect bounds;
-						lot->GetBounds(bounds);
+						lot->GetBoundingRect(bounds);
 						if (bounds.left < region.mBounds.left || bounds.right > region.mBounds.right
 							|| bounds.top < region.mBounds.top || bounds.bottom > region.mBounds.bottom)
 						{
@@ -386,11 +391,11 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 						region.SetCell(x, z, false);
 						continue;
 					}
-					cISC4LotConfiguration *configuration = lot->GetConfiguration();
-					if (configuration && (!configuration->IsCompatibleWithZone(zoneType) || zoneType == kZoneNone))
+					cISC4LotConfiguration *configuration = lot->GetLotConfiguration();
+					if (configuration && (!configuration->IsCompatibleWithZoneType(zoneType) || zoneType == kZoneNone))
 					{
-						cISC4Occupant *occupant = lot->GetOccupant();
-						if (test && occupant && !occupant->vfn_0x0c()->vfn_0x38(2))
+						cISC4BuildingOccupant *occupant = lot->GetBuilding();
+						if (test && occupant && !occupant->AsOccupant()->CanRemove(2))
 						{
 							region.SetCell(x, z, false);
 							continue;
@@ -401,7 +406,7 @@ bool cSC4ZoneManager::PlaceZone(cSC4CellRegion &region, uint32_t zoneType, bool 
 				}
 				else
 				{
-					cISC4Occupant *occupant = 0;
+					cISC4BuildingOccupant *occupant = 0;
 					if (mOccupantManager->FindOccupant(&occupant, x, z, 0x6a11bd2b))
 					{
 						bool removable = occupant->vfn_0x38(2);
@@ -432,7 +437,7 @@ checked:
 	if (!lots.empty())
 	{
 		__int64 lotCost = 0;
-		DAT_00b43d00->ShowLots(0, &lots, testFlag, 1, 0, 0, &lotCost, 0);
+		DAT_00b43d00->DemolishLots(0, &lots, testFlag, 1, 0, 0, &lotCost, 0);
 		cost += lotCost;
 	}
 	if (affectedLots)
@@ -441,7 +446,7 @@ checked:
 			affectedLots->insert(*it);
 	}
 	if (zoneType == kZoneType14)
-		cost += mCity->GetPropManager()->GetRemovalCost(region);
+		cost += mCity->GetLandfillDeveloper()->GetRemovalCost(region);
 	if (isFree)
 		cost = 0;
 	else if (cost > funds)
@@ -464,18 +469,18 @@ checked:
 					mZoneCounts[it->oldZoneType]--;
 					mZoneCounts[zoneType]++;
 				}
-				DAT_00b43d00->ShowLots(1, &lots, testFlag, 0x2000, 0, 0, 0, 0);
+				DAT_00b43d00->DemolishLots(1, &lots, testFlag, 0x2000, 0, 0, 0, 0);
 				DAT_00b43db0->SetZonedCells(changed, zoneType, test);
 
 				cSC4ZoneMessage *message = new cSC4ZoneMessage;
 				message->AddRef();
 				message->SetType(0x7699455);
-				message->SetData1(this);
-				message->SetSender(this);
-				message->SetData2(changed);
+				message->SetVoid1(this);
+				message->SetIGZUnknown(this);
+				message->SetVoid2(changed);
 				message->SetData3(zoneType);
 				message->SetData4(testFlag);
-				mMessageServer->MessageSend(message, 0);
+				mMessageServer->MessagePost(message, 0);
 				message->Release();
 			}
 		}

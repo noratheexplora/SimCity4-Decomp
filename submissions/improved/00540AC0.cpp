@@ -77,9 +77,9 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual uint32_t GetPieceId();   // +0x5C
+	virtual uint32_t PieceId();   // +0x5C
 	virtual uint8_t GetRotation();   // +0x60
-	virtual bool IsMirrored();   // +0x64
+	virtual bool GetFlip();   // +0x64
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
@@ -92,7 +92,7 @@ public:
 	virtual float GetAltitude(float x, float z);   // +0xE0
 	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
 	virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC(); virtual void vfn_0x100();
-	virtual void AdjustPathPoint(cS3DVector3 *point);   // +0x104
+	virtual void TransformNode(cS3DVector3 *point);   // +0x104
 };
 
 class cIGZDriveSideSource
@@ -173,8 +173,8 @@ public:
 	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual bool UsesElevation();   // +0x40
-	virtual void SetUsesElevation(bool use);   // +0x44
+	virtual bool UseElevation();   // +0x40
+	virtual void SetUseElevationFlag(bool use);   // +0x44
 	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
 	virtual cISC4PathInfo *CreateTransformedCopy(cISC4NetworkOccupant *occupant);   // +0x64
@@ -210,9 +210,9 @@ protected:
 cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupant)
 {
 	cSC4PathInfo *copy = new cSC4PathInfo;
-	occupant->GetPieceId();
+	occupant->PieceId();
 	cS3DVector3 point;
-	bool mirrored = occupant->IsMirrored();
+	bool mirrored = occupant->GetFlip();
 	uint8_t rotation = occupant->GetRotation();
 
 	cS3DMatrix3 matrix;
@@ -277,10 +277,10 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 					for (std::vector<cS3DVector3>::const_reverse_iterator p = source.points.rbegin(); p != source.points.rend(); ++p)
 					{
 						point = *p;
-						occupant->AdjustPathPoint(&point);
+						occupant->TransformNode(&point);
 						point = matrix.Transform(point);
 						point += offset;
-						if (!UsesElevation())
+						if (!UseElevation())
 							point[1] = occupant->GetAltitude(point[0], point[2]);
 						path->points.push_back(point);
 						if (p != source.points.rbegin())
@@ -293,10 +293,10 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 					for (std::vector<cS3DVector3>::const_iterator p = source.points.begin(); p != source.points.end(); ++p)
 					{
 						point = *p;
-						occupant->AdjustPathPoint(&point);
+						occupant->TransformNode(&point);
 						point = matrix.Transform(point);
 						point += offset;
-						if (!UsesElevation())
+						if (!UseElevation())
 							point[1] = occupant->GetAltitude(point[0], point[2]);
 						path->points.push_back(point);
 						if (p != source.points.begin())
@@ -306,7 +306,7 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 				}
 
 				// (a straight path gets a middle point when the ground bulges between its ends)
-				if (!UsesElevation() && pointCount == 2)
+				if (!UseElevation() && pointCount == 2)
 				{
 					cS3DVector3 first = path->points.front();
 					cS3DVector3 last = path->points.back();
@@ -327,10 +327,10 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 			if (mirrored && lane != 0xFF)
 				lane = highestLane - lane;
 			unsigned long stopKey = MakePathKey(type | 0x10, lane, from, to);   // (built before the calls)
-			occupant->AdjustPathPoint(&stop);
+			occupant->TransformNode(&stop);
 			stop = matrix.Transform(stop);
 			stop += offset;
-			if (!UsesElevation())
+			if (!UseElevation())
 				stop[1] = occupant->GetAltitude(stop[0], stop[2]);
 			copy->AddPathPoint(stop, stopKey);
 		}
@@ -366,7 +366,7 @@ cISC4PathInfo *cSC4PathInfo::CreateTransformedCopy(cISC4NetworkOccupant *occupan
 		}
 	}
 
-	copy->SetUsesElevation(UsesElevation());
+	copy->SetUseElevationFlag(UseElevation());
 	copy->AddRef();
 	return copy;
 }

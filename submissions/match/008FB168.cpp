@@ -47,11 +47,11 @@ class cRZCallbackTimer
 public:
 	cRZCallbackTimer();   // 0x00932C23
 	virtual ~cRZCallbackTimer();
-	virtual bool SetPeriod(uint32_t period);
-	virtual bool GetPeriod(uint32_t *period);
-	virtual bool SetInterval(uint32_t interval);
-	virtual bool GetInterval(uint32_t *interval);
-	virtual bool Start(uint32_t interval, cIGZUnknown *userObject);          // +0x14
+	virtual bool SetResolution(uint32_t period);
+	virtual bool GetResolution(uint32_t *period);
+	virtual bool SetPeriod(uint32_t interval);
+	virtual bool GetPeriod(uint32_t *interval);
+	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObject);          // +0x14
 	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObject);
 	virtual bool Stop();                                                    // +0x1c
 	virtual bool IsRunning();                                               // +0x20
@@ -128,7 +128,7 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual void SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue);
+	virtual void vfn_0x25C(uint8_t red, uint8_t green, uint8_t blue);
 	virtual bool GZPaint();
 	virtual bool GZOnCommand(uint32_t command, uint32_t data);
 	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);

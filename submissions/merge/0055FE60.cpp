@@ -74,7 +74,7 @@ class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual void *GetTrafficAutomataManager();   // +0xa0
+	virtual void *GetTrafficNetwork();   // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -184,7 +184,7 @@ bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector
 #pragma code_seg(".text$0055FE60")
 bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &back, float distance, const cPathHistory &history)
 {
-	DAT_00b43cec->GetTrafficAutomataManager();
+	DAT_00b43cec->GetTrafficNetwork();
 	const cPathPoints *points = path;
 	cS3DVector3 point;
 	cS3DVector3 lastPoint;
@@ -251,4 +251,5 @@ bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &bac
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4SphereProbe/SUB12220616_0055CFD0_MU.cpp
-// merge-vas: 0055FE60 0055BB10
+// (0055BB10 has a source of its own by now, cSC4Vehicle/SUB12262138_0055BB10_MU.cpp; this function needs both callees visible)
+// merge-vas: 0055FE60

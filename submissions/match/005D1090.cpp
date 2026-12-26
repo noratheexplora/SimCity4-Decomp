@@ -11,10 +11,10 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70();
-	virtual void SetVisibility(int flag);      // +0x74
+	virtual void SetFlag(int flag);      // +0x74
 	virtual void vfn_0x78();
-	virtual void ClearVisibility(int flag);    // +0x7c
-	virtual bool HasVisibility(int flag);      // +0x80
+	virtual void ClearFlag(int flag);    // +0x7c
+	virtual bool IsFlagSet(int flag);      // +0x80
 	char pad_0x04[0x34];
 };
 class cISC4OccupantFilter_005D1090
@@ -23,7 +23,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool IsOccupantIncluded(cISC4Occupant_005D1090 *occupant);   // +0x0c
 };
-class cISC4Renderer_005D1090
+class cISC43DRender_005D1090
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -33,10 +33,10 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void AddEntity(cISCEntity_005D1090 *entity);      // +0x70
-	virtual void RemoveEntity(cISCEntity_005D1090 *entity);   // +0x74
+	virtual void InsertModel(cISCEntity_005D1090 *entity);      // +0x70
+	virtual void RemoveModel(cISCEntity_005D1090 *entity);   // +0x74
 };
-extern cISC4Renderer_005D1090 *DAT_00b43dd0;
+extern cISC43DRender_005D1090 *DAT_00b43dd0;
 struct ViewMode_005D1090 { cISC4OccupantFilter_005D1090 *filter; int id; };
 class cIGZMessage2_005D1090
 {
@@ -107,16 +107,16 @@ bool cSC4ConstructionOccupant_005D1090::DoMessage(cIGZMessage2_005D1090 *message
 		ViewMode_005D1090 *mode = message->GetVoid2();
 		if (mode->filter->IsOccupantIncluded(this))
 		{
-			if (!HasVisibility(2))
+			if (!IsFlagSet(2))
 			{
-				SetVisibility(2);
-				DAT_00b43dd0->AddEntity(this);
+				SetFlag(2);
+				DAT_00b43dd0->InsertModel(this);
 			}
 		}
-		else if (HasVisibility(2))
+		else if (IsFlagSet(2))
 		{
-			ClearVisibility(2);
-			DAT_00b43dd0->RemoveEntity(this);
+			ClearFlag(2);
+			DAT_00b43dd0->RemoveModel(this);
 		}
 		break;
 	}

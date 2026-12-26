@@ -125,9 +125,9 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // +0x8C
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // +0x8C
 	virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **child);   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **child);   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual int GetW();   // +0xA4
 	virtual int GetH();   // +0xA8
@@ -135,17 +135,17 @@ public:
 	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
 	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8();
 	virtual void vfn_0xDC();
-	virtual void SetPosition(int x, int y);   // +0xE0
+	virtual void GZWinMoveTo(int x, int y);   // +0xE0
 	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
 	virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC(); virtual void vfn_0x100();
 	virtual void vfn_0x104(); virtual void vfn_0x108();
-	virtual bool RunModal(int flags);   // +0x10C
+	virtual bool GetFlag(int flags);   // +0x10C
 	virtual void SetFlag(uint32_t flag, bool on);   // +0x110
 	virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11C(); virtual void vfn_0x120();
 	virtual void vfn_0x124();
 	virtual void SetCaption(const cIGZString &caption);   // +0x128
 };
-class cIGZWinSlider
+class cIGZWinSpinner
 {
 public:
 	virtual void vfn_0x00();
@@ -154,7 +154,7 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void SetValue(int value);   // +0x24
-	virtual void SetRange(int low, int high);   // +0x28
+	virtual void SetMinMax(int low, int high);   // +0x28
 };
 
 struct cLoanInfo   // 0x20 bytes
@@ -181,16 +181,16 @@ public:
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual uint32_t GetLoanIncrement();   // +0x9C
+	virtual uint32_t GetBondIncrement();   // +0x9C
 	virtual void vfn_0xA0();
-	virtual int64_t GetTotalLoans();   // +0xA4
-	virtual int64_t GetMaxTotalLoans();   // +0xA8
-	virtual int64_t GetMaxLoan();   // +0xAC
-	virtual int64_t GetMaxLoanCount();   // +0xB0
+	virtual int64_t GetTotalBorrowed();   // +0xA4
+	virtual int64_t GetCurrentBorrowingLimit();   // +0xA8
+	virtual int64_t GetCurrentBondLimit();   // +0xAC
+	virtual int64_t GetCurrentMaxOutstandingBondsLimit();   // +0xB0
 	virtual void vfn_0xB4();
-	virtual void GetLoans(std::vector<cLoanInfo> *loans);   // +0xB8
-	virtual uint32_t GetLoanTerm();   // +0xBC
-	virtual int64_t GetLoanPayment(int64_t amount);   // +0xC0
+	virtual void GetAllLoans(std::vector<cLoanInfo> *loans);   // +0xB8
+	virtual uint32_t GetLoanTimeInMonths();   // +0xBC
+	virtual int64_t GetMonthlyPaymentForLoan(int64_t amount);   // +0xC0
 };
 class cISC4City
 {
@@ -212,21 +212,13 @@ public:
 };
 extern cISC4City *gpCity;             // 0x00B43CEC
 
-class cISC4View3DWin
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual cIGZWin *AsIGZWin();   // +0x2C
-};
 class cIGZWinProcHost
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cISC4View3DWin *GetMainWindow();   // +0x0C
+	virtual cIGZWin *GetMainWindow();   // +0x0C
 };
-class cISC4SimulationControl
+class cISC4Simulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -234,7 +226,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28();   // +0x28
 };
-class cISC4ModalControl
+class cModalWindowHost
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -243,13 +235,13 @@ public:
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void BeginModal(cIGZWin *window, bool pause);   // +0x28
 };
-class cISC4CursorControl
+class cISC4View3DWin
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual uint32_t GetCursor();   // +0x0C
+	virtual cIGZWin *AsIGZWin();   // +0x0C
 };
-class cIGZWindowService
+class cIGZWinMgr
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -262,14 +254,14 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90();
-	virtual void SetCursor(uint32_t cursor);   // +0x94
+	virtual cIGZWin *GZSetFocus(cIGZWin *window);   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
-	virtual void ShowWindow(cIGZWin *window);   // +0xA4
+	virtual int32_t DoModalWin(cIGZWin *window);   // +0xA4
 };
-extern cISC4SimulationControl *gpSimulationControl;   // 0x00B43D5C
-extern cISC4ModalControl *gpModalControl;             // 0x00B43CE0
-extern cISC4CursorControl *gpCursorControl;           // 0x00B43DC4
-cIGZWindowService *RZGetWindowService();              // 0x00913C46
+extern cISC4Simulator *gpSimulator;   // 0x00B43D5C
+extern cModalWindowHost *gpModalControl;             // 0x00B43CE0
+extern cISC4View3DWin *gpView3DWin;           // 0x00B43DC4
+cIGZWinMgr *RZGetWindowManager();              // 0x00913C46
 
 class cSC4BudgetUIWinProc
 {
@@ -300,72 +292,72 @@ void cSC4BudgetUIWinProc::UpdateLoanWindow()
 {
 	uint32_t multiplier = 1;
 	cRZString emptyText;
-	cIGZWin *window = mHost->GetMainWindow()->AsIGZWin();
+	cIGZWin *window = mHost->GetMainWindow()->GetParentWin();
 	mFirstLoan = 0;
 	field_0x18C = 0;
 	mNewLoanAmount = 0;
 	if (!mBudget)
 		mBudget = gpCity->GetBudgetSimulator();
 	if (!mShowPerYear)
-		window->GetChildWindowFromID(0x0a4c34be)->SetCaption(cSLString(0x6a3ff01c, 0x8a569bd2, true));
+		window->GetChildWindowFromIDRecursive(0x0a4c34be)->SetCaption(cSLString(0x6a3ff01c, 0x8a569bd2, true));
 	else
 	{
-		window->GetChildWindowFromID(0x0a4c34be)->SetCaption(cSLString(0x6a3ff01c, 0x4a569ce4, true));
+		window->GetChildWindowFromIDRecursive(0x0a4c34be)->SetCaption(cSLString(0x6a3ff01c, 0x4a569ce4, true));
 		multiplier = 12;
 	}
 
 	// four rows of term, amount, balance and payment
-	window->GetChildWindowFromID(0x4a4c33ad)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x8a4c33d0)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x0a4c3405)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0xca4c3426)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x4a4c33ae)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x8a4c33d1)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x0a4c3406)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0xca4c3427)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x4a4c33af)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x8a4c33d2)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x0a4c3407)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0xca4c3428)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x4a4c33b0)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x8a4c33d3)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0x0a4c3408)->SetCaption(emptyText);
-	window->GetChildWindowFromID(0xca4c3429)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x4a4c33ad)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x8a4c33d0)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x0a4c3405)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0xca4c3426)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x4a4c33ae)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x8a4c33d1)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x0a4c3406)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0xca4c3427)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x4a4c33af)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x8a4c33d2)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x0a4c3407)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0xca4c3428)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x4a4c33b0)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x8a4c33d3)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0x0a4c3408)->SetCaption(emptyText);
+	window->GetChildWindowFromIDRecursive(0xca4c3429)->SetCaption(emptyText);
 
-	cRZAutoRefCount<cIGZWinSlider> amountSlider;
-	if (window->GetChildAs(0x8a4c34d4, 0x612ce0c3, amountSlider.AsPPVoid()))
+	cRZAutoRefCount<cIGZWinSpinner> amountSpinner;
+	if (window->GetChildAsRecursive(0x8a4c34d4, 0x612ce0c3, amountSpinner.AsPPVoid()))
 	{
-		int64_t available = mBudget->GetMaxTotalLoans() - mBudget->GetTotalLoans();
+		int64_t available = mBudget->GetCurrentBorrowingLimit() - mBudget->GetTotalBorrowed();
 		if (available != 0)
 		{
-			if (mBudget->GetMaxTotalLoans() - mBudget->GetTotalLoans() < mBudget->GetMaxLoan())
-				amountSlider->SetRange(mBudget->GetLoanIncrement(), (int)(mBudget->GetMaxTotalLoans() - mBudget->GetTotalLoans()));
+			if (mBudget->GetCurrentBorrowingLimit() - mBudget->GetTotalBorrowed() < mBudget->GetCurrentBondLimit())
+				amountSpinner->SetMinMax(mBudget->GetBondIncrement(), (int)(mBudget->GetCurrentBorrowingLimit() - mBudget->GetTotalBorrowed()));
 			else
-				amountSlider->SetRange(mBudget->GetLoanIncrement(), (int)mBudget->GetMaxLoan());
-			amountSlider->SetValue(mBudget->GetLoanIncrement());
-			window->GetChildWindowFromID(0xaa4c33e6)->SetFlag(2, true);
+				amountSpinner->SetMinMax(mBudget->GetBondIncrement(), (int)mBudget->GetCurrentBondLimit());
+			amountSpinner->SetValue(mBudget->GetBondIncrement());
+			window->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, true);
 		}
 		else
 		{
-			amountSlider->SetRange(0, 0);
-			amountSlider->SetValue(0);
-			window->GetChildWindowFromID(0xaa4c33e6)->SetFlag(2, false);
+			amountSpinner->SetMinMax(0, 0);
+			amountSpinner->SetValue(0);
+			window->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, false);
 		}
 	}
-	SetMoneyText(0xea4c34a6, mBudget->GetMaxTotalLoans());
-	SetMoneyText(0xca4c349d, mBudget->GetTotalLoans());
-	mNewLoanAmount = mBudget->GetLoanIncrement();
-	SetMoneyText(0xca4c34e2, !mShowPerYear ? mBudget->GetLoanPayment(mNewLoanAmount) : mBudget->GetLoanPayment(mNewLoanAmount * 12));
+	SetMoneyText(0xea4c34a6, mBudget->GetCurrentBorrowingLimit());
+	SetMoneyText(0xca4c349d, mBudget->GetTotalBorrowed());
+	mNewLoanAmount = mBudget->GetBondIncrement();
+	SetMoneyText(0xca4c34e2, !mShowPerYear ? mBudget->GetMonthlyPaymentForLoan(mNewLoanAmount) : mBudget->GetMonthlyPaymentForLoan(mNewLoanAmount * 12));
 
 	cRZString termText;
-	uint32_t years = mBudget->GetLoanTerm() / 12;
-	uint32_t months = mBudget->GetLoanTerm() - years * 12;
+	uint32_t years = mBudget->GetLoanTimeInMonths() / 12;
+	uint32_t months = mBudget->GetLoanTimeInMonths() - years * 12;
 	RZSprintf(termText, cSLString(0x6a3ff01c, 0xea569d4b, true).ToChar(), years, months);
-	window->GetChildWindowFromID(0x0a4c34db)->SetCaption(termText);
+	window->GetChildWindowFromIDRecursive(0x0a4c34db)->SetCaption(termText);
 
 	int totalPayment = 0;
 	mLoans.clear();
-	mBudget->GetLoans(&mLoans);
+	mBudget->GetAllLoans(&mLoans);
 	mLoanCount = mLoans.size();
 	field_0x188 = mLoanCount;
 	uint32_t row = 0;
@@ -375,7 +367,7 @@ void cSC4BudgetUIWinProc::UpdateLoanWindow()
 		{
 			cRZString text;
 			RZSprintf(text, cSLString(0x6a3ff01c, 0xea569d4b, true).ToChar(), mLoans[i].years, mLoans[i].months);
-			window->GetChildWindowFromID(0x4a4c33ad + row)->SetCaption(text);
+			window->GetChildWindowFromIDRecursive(0x4a4c33ad + row)->SetCaption(text);
 			SetMoneyText(0x8a4c33d0 + row, mLoans[i].amount);
 			SetMoneyText(0x0a4c3405 + row, mLoans[i].balance);
 			SetMoneyText(0xca4c3426 + row, mLoans[i].payment * multiplier);
@@ -384,38 +376,38 @@ void cSC4BudgetUIWinProc::UpdateLoanWindow()
 		totalPayment += (int)mLoans[i].payment * multiplier;
 	}
 	SetMoneyText(0x6a4c3494, totalPayment);
-	window->GetChildWindowFromID(0x2a4c33a6)->SetFlag(1, false);
+	window->GetChildWindowFromIDRecursive(0x2a4c33a6)->SetFlag(1, false);
 	if (mFirstLoan < mLoanCount - 4 && mLoanCount > 4)
-		window->GetChildWindowFromID(0xaa4c339c)->SetFlag(1, true);
+		window->GetChildWindowFromIDRecursive(0xaa4c339c)->SetFlag(1, true);
 	else
-		window->GetChildWindowFromID(0xaa4c339c)->SetFlag(1, false);
+		window->GetChildWindowFromIDRecursive(0xaa4c339c)->SetFlag(1, false);
 
-	cRZAutoRefCount<cIGZWin> dialog(window->GetChildWindowFromID(0xca4c332d));
+	cRZAutoRefCount<cIGZWin> dialog(window->GetChildWindowFromIDRecursive(0xca4c332d));
 	dialog->SetFlag(1, true);
 	dialog->SetFlag(0x800, true);
 	dialog->vfn_0x5C();
 	dialog->SetFlag(0x800, false);
 	dialog->GetParentWin()->GetW();
-	dialog->SetPosition((dialog->GetParentWin()->GetW() - dialog->GetW()) / 2, (dialog->GetParentWin()->GetH() - dialog->GetH()) / 2);
+	dialog->GZWinMoveTo((dialog->GetParentWin()->GetW() - dialog->GetW()) / 2, (dialog->GetParentWin()->GetH() - dialog->GetH()) / 2);
 
-	gpCity->GetBudgetSimulator()->GetMaxLoanCount();
-	if (mLoans.size() == gpCity->GetBudgetSimulator()->GetMaxLoanCount())
+	gpCity->GetBudgetSimulator()->GetCurrentMaxOutstandingBondsLimit();
+	if (mLoans.size() == gpCity->GetBudgetSimulator()->GetCurrentMaxOutstandingBondsLimit())
 	{
-		cRZAutoRefCount<cIGZWinSlider> slider;
-		if (window->GetChildAs(0x8a4c34d4, 0x612ce0c3, slider.AsPPVoid()))
+		cRZAutoRefCount<cIGZWinSpinner> spinner;
+		if (window->GetChildAsRecursive(0x8a4c34d4, 0x612ce0c3, spinner.AsPPVoid()))
 		{
-			slider->SetRange(0, 0);
-			slider->SetValue(0);
-			window->GetChildWindowFromID(0xaa4c33e6)->SetFlag(2, false);
+			spinner->SetMinMax(0, 0);
+			spinner->SetValue(0);
+			window->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, false);
 		}
 	}
-	gpSimulationControl->vfn_0x28();
+	gpSimulator->vfn_0x28();
 	gpModalControl->BeginModal(dialog, true);
-	RZGetWindowService()->ShowWindow(dialog);
-	if (dialog->RunModal(1))
+	RZGetWindowManager()->DoModalWin(dialog);
+	if (dialog->GetFlag(1))
 		RemoveLoanWindow();
-	cISC4CursorControl *cursorControl = gpCursorControl;
-	RZGetWindowService()->SetCursor(cursorControl->GetCursor());
+	cISC4View3DWin *view = gpView3DWin;
+	RZGetWindowManager()->GZSetFocus(view->AsIGZWin());
 	gpModalControl->EndModal(dialog);
 }
 #pragma code_seg()

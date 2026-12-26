@@ -7,15 +7,15 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetSize(int *width, int *depth);
-	virtual float GetMaxSlope();
-	virtual float GetMinSlope();
+	virtual float GetMaximumSlope();
+	virtual float GetMinimumSlope();
 	virtual void vfn_0x28();
 	virtual unsigned char GetGrowthStage();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual bool IsCompatibleWithZone(int zone);
-	virtual bool IsCompatibleWithWealth(int wealth);
+	virtual bool IsCompatibleWithZoneType(int zone);
+	virtual bool IsCompatibleWithWealthType(int wealth);
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void GetRoadCorners(std::vector<bool> &corners);
+	virtual void GetRequiredRoads(std::vector<bool> &corners);
 };
 class cISC4Lot
 {
@@ -27,7 +27,7 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual float GetSlope();
 };
-class cISC4LotManager
+class cISC4LotDeveloper
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -38,7 +38,7 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70();
-	virtual float GetSlope(const void *box, int flags);
+	virtual float GetAreaSlope(const void *box, int flags);
 };
 class cISC4City
 {
@@ -57,9 +57,9 @@ public:
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
 	virtual void vfn_0xd0(); virtual void vfn_0xd4();
-	virtual bool IgnoreWater();
-	virtual bool IgnorePower();
-	virtual bool IgnoreAll();
+	virtual bool GetCommercialSimulator();
+	virtual bool GetCrimeSimulator();
+	virtual bool GetDemandSimulator();
 };
 class cISC4ZoneManager
 {
@@ -117,7 +117,7 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual cIByteMap *GetPowerMap();
+	virtual cIByteMap *GetPoweredGrid();
 };
 class cISC4TrafficSimulator
 {
@@ -125,26 +125,26 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual bool HasRoadAccess(int x, int z);
+	virtual bool GetBackgroundTraffic(int x, int z);
 };
-class cISC4WaterSimulator
+class cISC4FireProtectionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cIBoolMap *GetWaterMap();
+	virtual cIBoolMap *GetFireProtectionGrid();
 };
-class cISC4PollutionSimulator
+class cISC4AuraSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cIShortMap *GetPollutionMap();
+	virtual cIShortMap *GetParkMap();
 };
-extern cISC4WaterSimulator *DAT_00b43d78;
-extern cISC4PollutionSimulator *DAT_00b43d60;
+extern cISC4FireProtectionSimulator *DAT_00b43d78;
+extern cISC4AuraSimulator *DAT_00b43d60;
 
 struct DevelopmentPlot
 {
@@ -192,7 +192,7 @@ public:
 	char pad_0x00[0x1c];
 	cISC4City *city;                                    // +0x1c
 	char pad_0x20[8];
-	cISC4LotManager *lotManager;                        // +0x28
+	cISC4LotDeveloper *lotDeveloper;                        // +0x28
 	int pad_0x2c;
 	cISC4TrafficSimulator *trafficSim;                  // +0x30
 	cISC4PowerSimulator *powerSim;                      // +0x34
@@ -218,14 +218,14 @@ int cSC4TractDeveloper::IsLotConfigurationCompatible(cSC4LotConfiguration *confi
         return 0;
     }
     int zoneType = zoneManager->GetZoneType(x, z);
-    if (!config->IsCompatibleWithZone(zoneType))
+    if (!config->IsCompatibleWithZoneType(zoneType))
     {
         statsHolder->stats->badZone++;
         return 6;
     }
     unsigned char stage = config->GetGrowthStage();
     bool stageOk;
-    if (config->IsCompatibleWithWealth(plot->wealth))
+    if (config->IsCompatibleWithWealthType(plot->wealth))
     {
         stageOk = stage > plot->stage;
     }
@@ -242,32 +242,32 @@ int cSC4TractDeveloper::IsLotConfigurationCompatible(cSC4LotConfiguration *confi
     if (plot->lot)
         slope = plot->lot->GetSlope();
     else
-        slope = lotManager->GetSlope(plot->box, 0);
-    float minSlope = config->GetMinSlope();
-    float maxSlope = config->GetMaxSlope();
+        slope = lotDeveloper->GetAreaSlope(plot->box, 0);
+    float minSlope = config->GetMinimumSlope();
+    float maxSlope = config->GetMaximumSlope();
     if (slope < minSlope || slope > maxSlope)
     {
         statsHolder->stats->badSlope++;
         return 10;
     }
-    if (!city->IgnoreAll())
+    if (!city->GetDemandSimulator())
     {
-        if (stage > devSim->GetPowerStage() && !city->IgnorePower() && powerSim->GetPowerMap()->GetValue(x, z) < 2)
+        if (stage > devSim->GetPowerStage() && !city->GetCrimeSimulator() && powerSim->GetPoweredGrid()->GetValue(x, z) < 2)
         {
             statsHolder->stats->noPower++;
             return 0x1a;
         }
-        if (stage > devSim->GetRoadStage() && !city->IgnoreWater() && !trafficSim->HasRoadAccess(x, z))
+        if (stage > devSim->GetRoadStage() && !city->GetCommercialSimulator() && !trafficSim->GetBackgroundTraffic(x, z))
         {
             statsHolder->stats->noRoad++;
             return 0x19;
         }
-        if (stage > devSim->GetWaterStage() && !DAT_00b43d78->GetWaterMap()->GetValue(x, z))
+        if (stage > devSim->GetWaterStage() && !DAT_00b43d78->GetFireProtectionGrid()->GetValue(x, z))
         {
             statsHolder->stats->noWater++;
             return 0x17;
         }
-        if (stage > devSim->GetPollutionStage() && DAT_00b43d60->GetPollutionMap()->GetValue(x, z) == 0)
+        if (stage > devSim->GetPollutionStage() && DAT_00b43d60->GetParkMap()->GetValue(x, z) == 0)
         {
             statsHolder->stats->polluted++;
             return 0x18;
@@ -277,7 +277,7 @@ int cSC4TractDeveloper::IsLotConfigurationCompatible(cSC4LotConfiguration *confi
     {
         bool hasCorner = false;
         std::vector<bool> corners;
-        config->GetRoadCorners(corners);
+        config->GetRequiredRoads(corners);
         for (int i = 0; i < 3; i++)
         {
             if (corners[i])

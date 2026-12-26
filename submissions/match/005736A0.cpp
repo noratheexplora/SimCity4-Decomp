@@ -74,7 +74,7 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISCPropertyHolder *AsISCPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C();
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28();
@@ -84,7 +84,7 @@ public:
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual uint32_t GetTransitBlockCount();   // +0x8C
+	virtual uint32_t vfn_0x8C();   // +0x8C
 };
 
 struct cRouteBytes : public std::vector<uint8_t>
@@ -161,7 +161,7 @@ public:
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40();
-	virtual float GetSpeed();   // +0x44
+	virtual float GetRadius();   // +0x44
 	virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
@@ -172,7 +172,7 @@ public:
 	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
 	virtual void vfn_0xCC();
-	virtual void SetState(int state, int, float duration, int, int, int, int);   // +0xD0
+	virtual void PushState(int state, int, float duration, int, int, int, int);   // +0xD0
 	void SetCourses(cFerryCourse outbound, cFerryCourse inbound, bool start);   // 0x0056F670
 	bool TruncatePath(int stepIndex);                                          // 0x0056D5F0
 	uint8_t pad_0x004[0x2a4 - 4];
@@ -211,7 +211,7 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void GetFerryTrips(std::list<cFerryTrip> &trips);   // +0x7C
+	virtual void GetFerryRoutesInUse(std::list<cFerryTrip> &trips);   // +0x7C
 };
 
 class cISC4City
@@ -327,7 +327,7 @@ protected:
 		if (!trip->boat)
 			speed = 1.0f;
 		else
-			speed = trip->boat->GetSpeed();
+			speed = trip->boat->GetRadius();
 		cS3DVector3 direction, position;
 		GetDockPosition((*station).second.dock, &position, &direction, false);
 		outbound->active = true;
@@ -475,7 +475,7 @@ void cSC4WatercraftManager::DoAnimationTick(uint32_t tick, float elapsed)
 								{
 									bool noPriority = priority == 0 && otherPriority == 0;
 									if (noPriority)
-										boat->SetState(0x49, 0, -1.0f, 0, 0, 0, 0);
+										boat->PushState(0x49, 0, -1.0f, 0, 0, 0, 0);
 									else
 									{
 										if (priority <= otherPriority)
@@ -500,7 +500,7 @@ void cSC4WatercraftManager::DoAnimationTick(uint32_t tick, float elapsed)
 	{
 		ferryTripsChanged = false;
 		std::list<cFerryTrip> currentTrips;
-		DAT_00b43cec->GetTrafficSimulator()->GetFerryTrips(currentTrips);
+		DAT_00b43cec->GetTrafficSimulator()->GetFerryRoutesInUse(currentTrips);
 
 		// update known trips, add new ones
 		for (std::list<cFerryTrip>::iterator current = currentTrips.begin(); current != currentTrips.end(); ++current)
@@ -553,7 +553,7 @@ void cSC4WatercraftManager::DoAnimationTick(uint32_t tick, float elapsed)
 				if (!exists)
 				{
 					if (known->boat)
-						known->boat->SetState(0x49, 0, -1.0f, 0, 0, 0, 0);
+						known->boat->PushState(0x49, 0, -1.0f, 0, 0, 0, 0);
 					known = (*station).second.trips.erase(known);
 					if (known == (*station).second.trips.end())
 						break;
@@ -572,14 +572,14 @@ void cSC4WatercraftManager::DoAnimationTick(uint32_t tick, float elapsed)
 		{
 			for (cFerryStationMap::iterator station = stations.begin(); station != stations.end(); ++station)
 			{
-				if (!(*station).second.boats[0] && (*station).first && !(*station).first->GetTransitBlockCount())
+				if (!(*station).second.boats[0] && (*station).first && !(*station).first->vfn_0x8C())
 				{
 					for (std::vector<cFerryTripInfo>::iterator trip = (*station).second.trips.begin(); trip != (*station).second.trips.end(); ++trip)
 					{
 						if (!trip->boat)
 						{
 							cFerryStationMap::iterator destination = stations.find(trip->trip.to);
-							if (destination == stations.end() || !(*destination).first->GetTransitBlockCount())
+							if (destination == stations.end() || !(*destination).first->vfn_0x8C())
 								LaunchFerry(station, destination, trip);
 						}
 					}
@@ -593,9 +593,9 @@ void cSC4WatercraftManager::DoAnimationTick(uint32_t tick, float elapsed)
 	{
 		if ((*harbor).first && !(*harbor).second)
 		{
-			if ((*harbor).first->AsISCPropertyHolder()->HasProperty(0x6c36283c))
+			if ((*harbor).first->AsPropertyHolder()->HasProperty(0x6c36283c))
 				LaunchHarborBoat(harbor, 0x4411);
-			else if ((*harbor).first->AsISCPropertyHolder()->HasProperty(0xcc3a1723))
+			else if ((*harbor).first->AsPropertyHolder()->HasProperty(0xcc3a1723))
 				LaunchHarborBoat(harbor, 0x4419);
 			else
 				LaunchHarborBoat(harbor, 0x4416);

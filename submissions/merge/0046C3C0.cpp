@@ -24,11 +24,11 @@ class cIGZWin : public cIGZUnknown
 {
 public:
 	V16 V16 V8 V4 V2 V1
-	virtual const cRZRect *GetArea() = 0;                          // +0xc8
+	virtual const cRZRect *GetAreaAbsolute() = 0;                          // +0xc8
 	V16 V4
 	virtual bool IsVisible() = 0;                                  // +0x11c
 	V16 V16 V8 V1
-	virtual bool GetChildAs(uint32_t interfaceId, void **window) = 0;   // +0x1c4
+	virtual bool GetParam(uint32_t interfaceId, void **window) = 0;   // +0x1c4
 };
 
 struct cCoverRect
@@ -70,15 +70,15 @@ bool __cdecl cSC4DispatchVehicleView::CollectCoveringWindow(cIGZWin *parent, uin
 	if (window && window->IsVisible())
 	{
 		// the original copies the rectangle through a second set of registers, so it is read into a local first
-		cRZRect area = *window->GetArea();
+		cRZRect area = *window->GetAreaAbsolute();
 		cCoverRect cover;
 		cover.area = area;
 		cover.alpha = 0xff;
-		cRZRect parentArea = *parent->GetArea();
+		cRZRect parentArea = *parent->GetAreaAbsolute();
 		if ((cover.area.Width() < parentArea.Width() || cover.area.Height() < parentArea.Height())
 			&& id != 0xaa32bce6 && id != 0xea8cad14 && id != 0x4c30e4fa)
 		{
-			if (!window->GetChildAs(0xe6e998fe, child.AsPPVoid()))
+			if (!window->GetParam(0xe6e998fe, child.AsPPVoid()))
 				view->coverRects.Add(cover);
 		}
 	}

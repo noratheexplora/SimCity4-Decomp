@@ -122,7 +122,7 @@ class cSC4Vehicle
 {
 public:
 	V16
-	virtual void SetPosition(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40, pointers as in 0055E550
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40, pointers as in 0055E550
 	V64 V64 V16 V16 V4 V4 V4
 	virtual bool GetPlayerDriveLotIntersection(const cS3DVector3 &from, cS3DVector3 &to, cS3DVector2 *hit, cS3DVector2 *normal);   // +0x2f4, 0x00561D20
 
@@ -217,7 +217,7 @@ bool cSC4Vehicle::DoPlayerDriveOffRoadTick(float arg, cPlayerDriveState *state, 
 		state->velocity += (newDirection - state->velocity) * parameters->grip;
 	}
 	cS3DVector3 newCenter = front - (front - state->rear) * 0.5f;
-	SetPosition(&newCenter, &newDirection);
+	MoveTo(&newCenter, &newDirection);
 	return true;
 }
 #pragma code_seg()

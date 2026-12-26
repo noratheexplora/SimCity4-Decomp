@@ -99,7 +99,7 @@ struct tMeshGroup
 };
 
 #define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-class cISC4Mesh : public cIGZUnknown                            // GZIID 0x26A68448
+class cIS3DMeshAndMaterial : public cIGZUnknown                            // GZIID 0x26A68448
 {
 public:
 	virtual uint32_t GetGroupCount();                           // +0x0c
@@ -111,11 +111,11 @@ public:
 	SLOT(0c) SLOT(10) SLOT(14) SLOT(18) SLOT(1c) SLOT(20)
 	virtual void GetTransform(cS3DTransform *transform);        // +0x24
 };
-class cISC4Model : public cIGZUnknown
+class cISC43DPlaceableObject : public cIGZUnknown
 {
 public:
-	virtual uint32_t GetPartCount();                            // +0x0c
-	virtual void GetParts(cISC4ModelPart **parts, uint32_t *count);   // +0x10
+	virtual uint32_t GetModelCount();                            // +0x0c
+	virtual void GetModels(cISC4ModelPart **parts, uint32_t *count);   // +0x10
 };
 class cISC4Occupant : public cIGZUnknown
 {
@@ -124,7 +124,7 @@ public:
 	virtual uint32_t GetType();                                 // +0x1c
 	SLOT(20) SLOT(24) SLOT(28)
 	SLOT(2c) SLOT(30) SLOT(34) SLOT(38) SLOT(3c) SLOT(40) SLOT(44) SLOT(48)
-	virtual cISC4Model *GetModel();                             // +0x4c
+	virtual cISC43DPlaceableObject *GetPlaceableObject();                             // +0x4c
 };
 
 class cRZRandom
@@ -145,15 +145,15 @@ private:
 // 0x471CF0, the body of 00471CF0.cpp (not byte-verified here), visible as for the caller 0x472790
 inline bool PlaceFlamesOnOccupant(uint32_t count, cISC4Occupant *occupant, cGameVector<tFlamePlacement> *placements)
 {
-	cRZAutoRefCount<cISC4Model> model(occupant->GetModel());
+	cRZAutoRefCount<cISC43DPlaceableObject> model(occupant->GetPlaceableObject());
 	if (model)
 	{
-		uint32_t partCount = model->GetPartCount();
+		uint32_t partCount = model->GetModelCount();
 		cGameVector<cISC4ModelPart *> parts;
 		if (partCount != 0)
 		{
 			parts.resize(partCount, 0);
-			model->GetParts(&parts[0], &partCount);
+			model->GetModels(&parts[0], &partCount);
 
 			float totalArea = 0.0f;
 			std::vector<tMeshTriangle> triangles;
@@ -162,7 +162,7 @@ inline bool PlaceFlamesOnOccupant(uint32_t count, cISC4Occupant *occupant, cGame
 			for (uint32_t i = 0; i < partCount; i++)
 			{
 				parts[i]->GetTransform(&transforms[i]);
-				cISC4Mesh *mesh;
+				cIS3DMeshAndMaterial *mesh;
 				if (parts[i]->QueryInterface(0x26a68448, reinterpret_cast<void **>(&mesh)))
 				{
 					uint32_t groupCount = mesh->GetGroupCount();
@@ -266,9 +266,9 @@ public:
 		}
 	}
 };
-struct cISC4Simulator { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual int GetSimMode(); };                       // +0x58
+struct cISC4View3DWin { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual int GetCurrentViewLevel(); };                       // +0x58
 struct cISC4OccupantBase { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual bool GetBoundingBox(cS3DVector3 &low, cS3DVector3 &high); };   // +0x28
-extern cISC4Simulator *gSimulator;     // 0xB43DC4
+extern cISC4View3DWin *gView3DWin;     // 0xB43DC4
 extern cRZRandom gFireRandom;          // 0xB21648
 
 class cSC4FireOccupant
@@ -289,7 +289,7 @@ public:
 void cSC4FireOccupant::CreateFlames()
 {
 	cGameVector<tFlamePlacement> points;
-	int simMode = gSimulator->GetSimMode();
+	int simMode = gView3DWin->GetCurrentViewLevel();
 	if (PlaceFlamesOnOccupant(topFlameCount + sideFlameCount, burningOccupant, &points))
 	{
 		uint32_t count = points.size();

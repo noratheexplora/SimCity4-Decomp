@@ -50,7 +50,7 @@ public:
 	char pad_0x04[0x88];
 };
 class cLotIterator { public: void InsertLot(cISC4Lot *const *lot); }; // 0x72C810
-class cISC4ZoneManagerPart
+class cISC4TrafficSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -75,7 +75,7 @@ public:
 	virtual void vfn_0x4c();
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual cLotIterator *GetActiveLotIterator();
+	virtual cLotIterator *GetDesiredLotInsertionPoint();
 };
 class cISC4LotDeveloper
 {
@@ -123,9 +123,9 @@ public:
 	virtual void vfn_0xa0();
 	virtual void vfn_0xa4();
 	virtual void vfn_0xa8();
-	virtual void LotAdded(cISC4Lot *lot);
+	virtual void SetEmptyLotBaseTexture(cISC4Lot *lot);
 };
-class cISC4CitySimulators
+class cISC4BuildingDevelopmentSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -166,8 +166,8 @@ public:
 	virtual void vfn_0x8c();
 	virtual cISC4LotDeveloper *GetLotDeveloper();
 };
-extern cISC4ZoneManagerPart *DAT_00b43da8;
-extern cISC4CitySimulators *DAT_00b43d68;
+extern cISC4TrafficSimulator *DAT_00b43da8;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68;
 
 struct cRZRect
 {
@@ -245,12 +245,12 @@ bool cSC4LotManager::CreateLot(int cellX, int cellZ, int width, int depth, uint3
 	(*lot)->AddRef();
 	while (cell.GetNext())
 		lotGrid[cell.x][cell.z] = *lot;
-	cLotIterator *iterator = DAT_00b43da8->GetActiveLotIterator();
+	cLotIterator *iterator = DAT_00b43da8->GetDesiredLotInsertionPoint();
 	if (iterator)
 		iterator->InsertLot(lot);
 	else
 		lotList.push_back(*lot);
-	DAT_00b43d68->GetLotDeveloper()->LotAdded(*lot);
+	DAT_00b43d68->GetLotDeveloper()->SetEmptyLotBaseTexture(*lot);
 	return *lot != 0;
 }
 #pragma code_seg()

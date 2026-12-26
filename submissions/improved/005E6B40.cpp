@@ -192,7 +192,7 @@ public:
 	virtual void SetParameter(int id, const cS3DVector3 *values, int count);   // +0x2c
 };
 // the interface with the ID 0xA818EDD8 of an animated model; the reference count lies in a virtual base
-class cAnimatedModel : public virtual cIUnknownBase
+class cIS3DModelInstanceAnimated : public virtual cIUnknownBase
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
@@ -243,7 +243,7 @@ bool cSC4ModelRegEffects::Update(int time, const cS3DVector3 *colour, float inte
 	{
 		cS3DTransform modelTransform;
 		mModel->GetTransform(modelTransform);
-		cRZAutoRefCount<cAnimatedModel> animated;
+		cRZAutoRefCount<cIS3DModelInstanceAnimated> animated;
 		int frame = 0;
 		if (mModel->QueryInterface(0xa818edd8, animated.AsPPVoid()))
 			frame = animated->GetFrame();

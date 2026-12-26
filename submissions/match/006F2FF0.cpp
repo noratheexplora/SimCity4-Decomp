@@ -32,14 +32,14 @@ public:
 };
 
 // (city situation tests, id 0xfa47b3f9; name as in the matched 0x006F3B70)
-class cISC4PropConditionManager : public cIGZUnknown
+class cISC4View3DWin : public cIGZUnknown
 {
 };
 
-class cISC4Application : public cIGZUnknown
+class cIGZWin : public cIGZUnknown
 {
 };
-extern cISC4Application *DAT_00b43dc8;
+extern cIGZWin *DAT_00b43dc8;
 
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint8_t &value);         // 0x005FD3C0
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, unsigned long &value);   // 0x005FD480
@@ -96,7 +96,7 @@ void cSC4PropDeveloper::HandleRemoveOccupant(cISC4Occupant *occupant)
 		unsigned long conditionID;
 		if (GetPropertyValue(occupant->AsPropertyHolder(), 0x6a3fcc37, conditionID) && conditionID != 0)
 		{
-			cISC4PropConditionManager *conditions = 0;
+			cISC4View3DWin *conditions = 0;
 			if (DAT_00b43dc8 && DAT_00b43dc8->QueryInterface(0xfa47b3f9, reinterpret_cast<void **>(&conditions)))
 			{
 				PropMap::iterator entry = conditionalProps.find(conditionID);

@@ -60,7 +60,7 @@ public:
 	virtual void vfn_0x20() = 0;
 	virtual bool ReadU32(uint32_t *v) = 0;   // +0x24
 };
-class cISizedF101 : public cIGZUnknown
+class cIGZPersistDBSerialRecord : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -127,7 +127,7 @@ struct cHelperF101
 #pragma code_seg(".text$009408A5")
 bool cHelperF101::ReadObj(cIGZUnknown *stream, uint32_t arg)
 {
-	cRZAutoRefCount<cISizedF101> sized;
+	cRZAutoRefCount<cIGZPersistDBSerialRecord> sized;
 	uint32_t type;
 	if (!stream->QueryInterface(0xC56B8F08, sized.AsPPVoid()))
 		return false;

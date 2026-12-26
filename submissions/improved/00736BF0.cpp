@@ -138,7 +138,7 @@ public:
 	void SetDepthOffset(int offset);                                    // 0x007D4480
 	void SetTexTransform4(const cS3DMatrix4 &transform, int stage);     // 0x007D4340
 };
-class cISC4ShadowProjector
+class cISC4LightingManager
 {
 public:
 	virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
@@ -147,14 +147,14 @@ public:
 	virtual void GetLight(float &alpha, float &alphaReference, cS3DVector4 &color) = 0;     // +0x38
 	virtual float GetBrightness(const tVec2 &position) = 0;                                 // +0x3c
 };
-class cISC4View
+class cISC43DRender
 {
 public:
 	virtual void vfn_0x00() = 0;
 	SLOTS8(1)
-	virtual cISC4ShadowProjector *GetShadowProjector() = 0;                                 // +0x24
+	virtual cISC4LightingManager *GetLightingManager() = 0;                                 // +0x24
 };
-extern cISC4View *DAT_00b43dd0;
+extern cISC43DRender *DAT_00b43dd0;
 extern bool DAT_00b0d4cc;                            // overlays take the light of their place
 
 struct tOverlay                                      // 0xB4 bytes
@@ -237,7 +237,7 @@ void cSTEOverlayManager::Draw(const cS3DMatrix4 &viewTransform, SC4DrawContext &
 	context.SetRenderState(states->overlayState);
 	cS3DVector4 color;
 	float alphaReference;
-	cISC4ShadowProjector *projector = DAT_00b43dd0->GetShadowProjector();
+	cISC4LightingManager *projector = DAT_00b43dd0->GetLightingManager();
 	projector->GetLight(color.w, alphaReference, color);
 	context.SetTexColor(color);
 	float alpha = color.w;

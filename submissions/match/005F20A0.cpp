@@ -128,7 +128,7 @@ class cS3DModelInstance                                          // virtual base
 public:
 	virtual void vfn_0x00();
 };
-class cISC4ModelRenderer                                         // 0xB43DD0, name is a guess
+class cISC43DRender                                         // 0xB43DD0, name is a guess
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -142,7 +142,7 @@ public:
 };
 extern cSC4ViewCamera *gCamera;                                  // 0xB43DD8
 extern cISC4City *gCity;                                         // 0xB43CEC
-extern cISC4ModelRenderer *gModelRenderer;                       // 0xB43DD0
+extern cISC43DRender *g3DRender;                       // 0xB43DD0
 class cSC4PylonPart0
 {
 public:
@@ -242,7 +242,7 @@ void cSC4PylonOccupant::RebuildModel()
 	worldBounds.low = low;
 	if (callNumber != 0)
 		BuildCallNumberTexture(width, height);
-	cISC4ModelRenderer *renderer = gModelRenderer;
+	cISC43DRender *renderer = g3DRender;
 	cISC4OccupantManager *manager = gCity->GetOccupantManager();
 	if (placement & 2)
 	{

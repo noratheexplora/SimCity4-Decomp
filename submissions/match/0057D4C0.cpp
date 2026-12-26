@@ -9,18 +9,18 @@ public:
     V16 V4 V1 V1
     virtual bool IsOccupantGroup(unsigned long group);   // +0x58
 };
-class cISC4OccupantGrid {
+class cISC4TrafficNetwork {
 public:
     V4 V4 V4 V1 V1
-    virtual cISC4Occupant **GetCell(int x, int z);        // +0x38
+    virtual cISC4Occupant **SafeGetTileInfoAtCell(int x, int z);        // +0x38
 };
 class cISC4City {
 public:
     V16 V16 V4 V4
-    virtual cISC4OccupantGrid *GetOccupantGrid();         // +0xa0
+    virtual cISC4TrafficNetwork *GetTrafficNetwork();         // +0xa0
     V16 V16 V16 V4
-    virtual int GetCellCountX();                          // +0x174
-    virtual int GetCellCountZ();                          // +0x178
+    virtual int CellCountX();                          // +0x174
+    virtual int CellCountZ();                          // +0x178
 };
 extern cISC4City *gCity;
 // called twice in one argument list, as in the matched 0x00610120: the binary reads the global once for both size calls
@@ -122,13 +122,13 @@ cISC4Occupant *cSC4DisasterInstanceRiot::FindNearestRoadTile(int *px, int *pz)
 	cISC4Occupant *found = 0;
 	int x = *px;
 	int z = *pz;
-	cISC4OccupantGrid *grid = City()->GetOccupantGrid();
+	cISC4TrafficNetwork *grid = City()->GetTrafficNetwork();
 	SpiralIterator it;
-	it.SetBounds(0, 0, City()->GetCellCountX() - 1, City()->GetCellCountZ() - 1);
+	it.SetBounds(0, 0, City()->CellCountX() - 1, City()->CellCountZ() - 1);
 	it.Reset(x, z);
 	while (it.ring < 8)
 	{
-		cISC4Occupant **cell = grid->GetCell(x, z);
+		cISC4Occupant **cell = grid->SafeGetTileInfoAtCell(x, z);
 		if (cell)
 		{
 			cISC4Occupant *occupant = *cell;

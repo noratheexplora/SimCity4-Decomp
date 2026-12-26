@@ -107,9 +107,9 @@ class cISC4PathInfo
 {
 public:
 	V16
-	virtual bool HasOwnAltitude();                               // +0x40, the flag set by 0x00542900 through +0x44
+	virtual bool UseElevation();                               // +0x40, the flag set by 0x00542900 through +0x44
 	V4 V4 V4 V1
-	virtual cPathMap *GetPaths();                                // +0x78
+	virtual cPathMap *GetPathMap();                                // +0x78
 };
 class cISC4NetworkOccupant
 {
@@ -126,19 +126,19 @@ struct cNetworkCell
 	cNetworkCell *next;                                          // +0x54
 };
 struct cCellRect { int left, top, right, bottom; };
-class cISC4NetworkManager
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1
-	virtual cNetworkCell *GetCell(int cellX, int cellZ);         // +0x34
+	virtual cNetworkCell *GetTileInfoAtCell(int cellX, int cellZ);         // +0x34
 	V1 V1 V1
-	virtual const cCellRect *GetBounds();                        // +0x44
+	virtual const cCellRect *GetVisibleCellRect();                        // +0x44
 };
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4NetworkManager *GetNetworkManager();            // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();            // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -159,23 +159,23 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 		DAT_00b228c8 = 0;
 	else
 		DAT_00b228c8 += 5;
-	cISC4NetworkManager *network = DAT_00b43cec->GetNetworkManager();
+	cISC4TrafficNetwork *network = DAT_00b43cec->GetTrafficNetwork();
 	if (network)
 	{
 		render->ResetModelViewTransform();
 		render->SetRenderState(renderState);
-		const cCellRect *bounds = network->GetBounds();
+		const cCellRect *bounds = network->GetVisibleCellRect();
 		for (int cellX = bounds->left; cellX <= bounds->right; ++cellX)
 		{
 			for (int cellZ = bounds->top; cellZ <= bounds->bottom; ++cellZ)
 			{
-				for (cNetworkCell *cell = network->GetCell(cellX, cellZ); cell; cell = cell->next)
+				for (cNetworkCell *cell = network->GetTileInfoAtCell(cellX, cellZ); cell; cell = cell->next)
 				{
 					cISC4NetworkOccupant *occupant = cell->occupant;
 					cISC4PathInfo *info = occupant->GetPathInfo();
 					if (!info)
 						continue;
-					cPathMap *paths = info->GetPaths();
+					cPathMap *paths = info->GetPathMap();
 					for (cPathMap::const_iterator it = paths->begin(); it != paths->end(); ++it)
 					{
 						unsigned int key = it->first;
@@ -238,7 +238,7 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 								vertices[count].blue = blue;
 								vertices[count].x = point->x;
 								vertices[count].z = point->z;
-								if (info->HasOwnAltitude())
+								if (info->UseElevation())
 									vertices[count].y = point->y;
 								else
 									vertices[count].y = occupant->GetAltitude(vertices[count].x, vertices[count].z);
@@ -354,17 +354,17 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 							cS3DVector3 centre = path.points[0];
 							vertices[0].x = centre.x - 2.0f;
 							vertices[0].z = centre.z;
-							vertices[0].y = (info->HasOwnAltitude() ? centre.y : occupant->GetAltitude(vertices[0].x, vertices[0].z)) + 0.5f;
+							vertices[0].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[0].x, vertices[0].z)) + 0.5f;
 							vertices[1].z = centre.z;
 							vertices[1].x = centre.x + 2.0f;
-							vertices[1].y = (info->HasOwnAltitude() ? centre.y : occupant->GetAltitude(vertices[1].x, vertices[1].z)) + 0.5f;
+							vertices[1].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[1].x, vertices[1].z)) + 0.5f;
 							render->DrawPrims(5, 1, 2, vertices);
 							vertices[0].x = centre.x;
 							vertices[0].z = centre.z - 2.0f;
-							vertices[0].y = (info->HasOwnAltitude() ? centre.y : occupant->GetAltitude(vertices[0].x, vertices[0].z)) + 0.5f;
+							vertices[0].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[0].x, vertices[0].z)) + 0.5f;
 							vertices[1].x = centre.x;
 							vertices[1].z = centre.z + 2.0f;
-							vertices[1].y = (info->HasOwnAltitude() ? centre.y : occupant->GetAltitude(vertices[1].x, vertices[1].z)) + 0.5f;
+							vertices[1].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[1].x, vertices[1].z)) + 0.5f;
 							render->DrawPrims(5, 1, 2, vertices);
 						}
 					}

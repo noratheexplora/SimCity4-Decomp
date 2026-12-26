@@ -35,14 +35,14 @@ struct cS3DVector3
 	}
 };
 
-class cISC4OccupantManager : public cIGZUnknown
+class cISC4TrafficNetwork : public cIGZUnknown
 {
 public:
 	virtual void vfn_0xc() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual void vfn_0x3c() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0;
-	virtual float GetAltitude(float x, float z) = 0;   // +0x48
+	virtual float GetRoadAltitude(float x, float z) = 0;   // +0x48
 	virtual void vfn_0x4c() = 0; virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0;
 	virtual void vfn_0x5c() = 0; virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0;
 	virtual void vfn_0x6c() = 0; virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0;
@@ -50,7 +50,7 @@ public:
 	virtual void vfn_0x8c() = 0; virtual void vfn_0x90() = 0; virtual void vfn_0x94() = 0; virtual void vfn_0x98() = 0;
 	virtual void vfn_0x9c() = 0; virtual void vfn_0xa0() = 0; virtual void vfn_0xa4() = 0; virtual void vfn_0xa8() = 0;
 	virtual void vfn_0xac() = 0;
-	virtual void MoveOccupant(const cS3DVector3 &from, const cS3DVector3 &to, uint32_t type) = 0;   // +0xb0
+	virtual void ConstrainVectorToNetworkTile(const cS3DVector3 &from, const cS3DVector3 &to, uint32_t type) = 0;   // +0xb0
 };
 class cISC4City : public cIGZUnknown
 {
@@ -65,7 +65,7 @@ public:
 	virtual void vfn_0x7c() = 0; virtual void vfn_0x80() = 0; virtual void vfn_0x84() = 0; virtual void vfn_0x88() = 0;
 	virtual void vfn_0x8c() = 0; virtual void vfn_0x90() = 0; virtual void vfn_0x94() = 0; virtual void vfn_0x98() = 0;
 	virtual void vfn_0x9c() = 0;
-	virtual cISC4OccupantManager *GetOccupantManager() = 0;   // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork() = 0;   // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -121,17 +121,17 @@ public:
 	virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual void vfn_0x3c() = 0;
-	virtual void SetPosition(const cS3DVector3 &position, const cS3DVector3 &direction) = 0;   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction) = 0;   // +0x40
 	virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0;
 	virtual void vfn_0x4c(int) = 0;   // +0x4c
 	virtual void vfn_0x50() = 0;
-	virtual void PlayAnimation(const cRZString &name) = 0;   // +0x54
+	virtual void PlayAnimByName(const cRZString &name) = 0;   // +0x54
 	virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0; virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0;
 	virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0; virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0;
 	virtual void vfn_0x78() = 0;
-	virtual bool HasFlag(uint32_t flag) = 0;   // +0x7c
+	virtual bool CheckAutomataFlag(uint32_t flag) = 0;   // +0x7c
 	virtual void vfn_0x80() = 0; virtual void vfn_0x84() = 0;
-	virtual float GetSpeed() = 0;   // +0x88
+	virtual float GetCurrentSpeed() = 0;   // +0x88
 	virtual void vfn_0x8c() = 0;
 	virtual void vfn_0x90(int, int) = 0;   // +0x90
 	virtual void vfn_0x94() = 0; virtual void vfn_0x98() = 0; virtual void vfn_0x9c() = 0; virtual void vfn_0xa0() = 0;
@@ -139,7 +139,7 @@ public:
 	virtual void vfn_0xb4() = 0; virtual void vfn_0xb8() = 0; virtual void vfn_0xbc() = 0; virtual void vfn_0xc0() = 0;
 	virtual void vfn_0xc4() = 0; virtual void vfn_0xc8() = 0; virtual void vfn_0xcc() = 0; virtual void vfn_0xd0() = 0;
 	virtual void vfn_0xd4() = 0; virtual void vfn_0xd8() = 0; virtual void vfn_0xdc() = 0;
-	virtual tRandomWalkState *GetRandomWalkState() = 0;   // +0xe0
+	virtual tRandomWalkState *GetState() = 0;   // +0xe0
 	virtual void vfn_0xe4() = 0; virtual void vfn_0xe8() = 0; virtual void vfn_0xec() = 0; virtual void vfn_0xf0() = 0;
 	virtual void vfn_0xf4() = 0; virtual void vfn_0xf8() = 0; virtual void vfn_0xfc() = 0; virtual void vfn_0x100() = 0;
 	virtual void vfn_0x104() = 0; virtual void vfn_0x108() = 0; virtual void vfn_0x10c() = 0; virtual void vfn_0x110() = 0;
@@ -160,7 +160,7 @@ public:
 	virtual void vfn_0x1c8() = 0; virtual void vfn_0x1cc() = 0; virtual void vfn_0x1d0() = 0; virtual void vfn_0x1d4() = 0;
 	virtual void vfn_0x1d8() = 0; virtual void vfn_0x1dc() = 0; virtual void vfn_0x1e0() = 0; virtual void vfn_0x1e4() = 0;
 	virtual void vfn_0x1e8() = 0; virtual void vfn_0x1ec() = 0; virtual void vfn_0x1f0() = 0;
-	virtual float GetSpeedFactor() = 0;   // +0x1f4
+	virtual float GetSpeedModifier() = 0;   // +0x1f4
 };
 
 class cSC4Automaton : public cISC4Automaton
@@ -182,7 +182,7 @@ private:
 #pragma code_seg(".text$0050CF90")
 bool cSC4Automaton::DoRandomWalkTick(float elapsed)
 {
-	tRandomWalkState *walk = GetRandomWalkState();
+	tRandomWalkState *walk = GetState();
 	tRandomWalkParams *params = walk->params;
 	if (!params)
 		params = &DAT_00b09988;
@@ -197,11 +197,11 @@ bool cSC4Automaton::DoRandomWalkTick(float elapsed)
 			walk->isIdle = false;
 			vfn_0x4c(walk->walkArgument);
 		}
-		else if (!walk->isIdle && GetSpeed() < 0.01f)
+		else if (!walk->isIdle && GetCurrentSpeed() < 0.01f)
 		{
 			walk->isIdle = true;
 			cRZString name(kIdleAnimation);
-			PlayAnimation(name);
+			PlayAnimByName(name);
 		}
 		return true;
 	}
@@ -230,19 +230,19 @@ bool cSC4Automaton::DoRandomWalkTick(float elapsed)
 	}
 
 	cS3DVector3 direction = walk->direction;
-	if (!HasFlag(0x4000))
+	if (!CheckAutomataFlag(0x4000))
 		direction += field_0xa4;
 	cS3DVector3 newPosition = position;
 	direction = direction * (elapsed * 0.002f) + velocity;
 	direction.Normalize();
-	newPosition += direction * timedValue.GetCurrent() * GetSpeedFactor() * elapsed;
-	cISC4OccupantManager *occupantManager = DAT_00b43cec->GetOccupantManager();
-	if (!HasFlag(0x20000))
-		occupantManager->MoveOccupant(position, newPosition, 0xc49);
-	else if (!HasFlag(0x40000))
-		newPosition[1] = occupantManager->GetAltitude(newPosition[0], newPosition[2]);
-	SetPosition(newPosition, direction);
-	if (!HasFlag(0x4000))
+	newPosition += direction * timedValue.GetCurrent() * GetSpeedModifier() * elapsed;
+	cISC4TrafficNetwork *occupantManager = DAT_00b43cec->GetTrafficNetwork();
+	if (!CheckAutomataFlag(0x20000))
+		occupantManager->ConstrainVectorToNetworkTile(position, newPosition, 0xc49);
+	else if (!CheckAutomataFlag(0x40000))
+		newPosition[1] = occupantManager->GetRoadAltitude(newPosition[0], newPosition[2]);
+	MoveTo(newPosition, direction);
+	if (!CheckAutomataFlag(0x4000))
 		vfn_0x1a4();
 	return true;
 }

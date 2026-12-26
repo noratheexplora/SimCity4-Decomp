@@ -351,7 +351,7 @@ class cISC4Simulator : public cIGZUnknown
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void GetStartDate(cIGZDate &date);   // 0x14
+	virtual void GetSimStartDate(cIGZDate &date);   // 0x14
 	virtual void vfn_0x18();
 	virtual cIGZDate *GetSimDate();   // 0x1c
 };
@@ -474,7 +474,7 @@ bool MakeSnapshotDescription(cRZString &text)
 			cIGZLanguageUtility *language = RZGetLanguageManager()->GetLanguageUtility(0);
 			dayNumber.Sprintf("%d", today->DayNumber());
 			cGZDate start;
-			simulator->GetStartDate(start);
+			simulator->GetSimStartDate(start);
 			int32_t year = today->Year() - start.Year();
 			while (year > 10000)
 				year -= 10000;

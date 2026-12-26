@@ -151,18 +151,18 @@ struct FlightBody
 	char pad_0x8[0x94 - 0x8];
 	FlightPose *pose;           // +0x94
 };
-struct cDayNight { V16 V4 V1 V1 virtual int GetMode(); };        // +0x58
-struct cTerrainPicker
+struct cISC4View3DWin { V16 V4 V1 V1 virtual int GetCurrentViewLevel(); };        // +0x58
+struct cISC43DRender
 {
 	V16 V16 V16 V4 V4 V4 V1
 	virtual bool Pick(const cS3DVector3 *origin, const cS3DVector3 *direction, cS3DVector3 *hit, int arg3, int arg4);   // +0xf4
 };
-extern cDayNight *g_b43dc4;
-extern cTerrainPicker *g_b43dd0;
+extern cISC4View3DWin *g_b43dc4;
+extern cISC43DRender *g_b43dd0;
 struct cSC4Helicopter
 {
 	V16 V16 V16 V4 V4 V1
-	virtual cMarker *FindMarker(int kind);     // +0xe4
+	virtual cMarker *FindState(int kind);     // +0xe4
 	char pad_0x4[0x200 - 4];
 	cSpotlightEffect *beam;     // +0x200
 	cSpotlightEffect *spot;     // +0x204
@@ -178,8 +178,8 @@ void cSC4Helicopter::UpdateSpotlight()
 {
 	if (!beam || !spot)
 		return;
-	cMarker *marker = FindMarker(0x10);
-	if (g_b43dc4->GetMode() == 1 && spotlightOn && body->state != 0)
+	cMarker *marker = FindState(0x10);
+	if (g_b43dc4->GetCurrentViewLevel() == 1 && spotlightOn && body->state != 0)
 	{
 		if (!beam->IsRunning())
 			beam->Start(0);

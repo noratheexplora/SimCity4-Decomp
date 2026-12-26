@@ -6,14 +6,14 @@ struct SwitchPathSegment
 	unsigned char cellX, cellZ;
 	unsigned char travelType;
 };
-class cISC4NetworkManager
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void *GetNetworkInfo(int cellX, int cellZ, unsigned networkFlags, int unknown);   // +0x20
+	virtual void *FindNetworkTile(int cellX, int cellZ, unsigned networkFlags, int unknown);   // +0x20
 };
-extern cISC4NetworkManager *DAT_00b43d54;
+extern cISC4TrafficNetwork *DAT_00b43d54;
 class cSC4MySimDispatch
 {
 public:
@@ -29,11 +29,11 @@ public:
 #pragma code_seg(".text$00433200")
 bool cSC4MySimDispatch::StartPathLeg()
 {
-	cISC4NetworkManager *net = DAT_00b43d54;
+	cISC4TrafficNetwork *net = DAT_00b43d54;
 	bool found = false;
 	for (; legStart < legEnd; legStart++)
 	{
-		if (net->GetNetworkInfo(path[legStart].cellX, path[legStart].cellZ, 0x1fcf, 0))
+		if (net->FindNetworkTile(path[legStart].cellX, path[legStart].cellZ, 0x1fcf, 0))
 		{
 			found = true;
 			break;

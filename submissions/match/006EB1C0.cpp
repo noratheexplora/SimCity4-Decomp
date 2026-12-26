@@ -1,9 +1,9 @@
-struct cIGZVariantHolder;
+struct cISCPropertyHolder;
 class cISC4Occupant {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
     virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual cIGZVariantHolder* AsPropertyHolder();
+    virtual cISCPropertyHolder* AsPropertyHolder();
 };
 struct SC4Percentage {
     float value;
@@ -18,13 +18,13 @@ public:
     virtual SC4Percentage GetCurrentPlantEfficiencyPercent(cISC4Occupant* occupant);   // +0xb4
     unsigned long GetCurrentPowerProduced(cISC4Occupant* occupant);
 };
-bool __cdecl GetPropertyValue(cIGZVariantHolder* holder, unsigned long id, unsigned long& value);   // 0x5FD480
+bool __cdecl GetPropertyValue(cISCPropertyHolder* holder, unsigned long id, unsigned long& value);   // 0x5FD480
 #pragma code_seg(".text$006EB1C0")
 unsigned long cSC4PowerSimulator::GetCurrentPowerProduced(cISC4Occupant* occupant)
 {
     unsigned long power = 0;
     if (occupant) {
-        cIGZVariantHolder* holder = occupant->AsPropertyHolder();
+        cISCPropertyHolder* holder = occupant->AsPropertyHolder();
         if (GetPropertyValue(holder, 0x27812852, power))
             power = (unsigned long)(power * (float)GetCurrentPlantEfficiencyPercent(occupant));
     }

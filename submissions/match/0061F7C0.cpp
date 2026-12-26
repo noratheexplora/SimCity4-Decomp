@@ -52,9 +52,9 @@ class cLot { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual voi
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void GetBounds(tCellRect *bounds); };
-class cLotGrid { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
+class cISC4LotManager { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual cLot *GetLot(int x, int z, int flags); };
-class cLotManager { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
+class cISC4City { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
@@ -62,12 +62,12 @@ class cLotManager { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virt
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-    virtual void vfn_0x80(); virtual cLotGrid *GetLotGrid(); };
-class cCellChecker { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
+    virtual void vfn_0x80(); virtual cISC4LotManager *GetLotManager(); };
+class cISC4ZoneManager { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual int GetCellType(int x, int z); };
-class cDemolisher { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
+    virtual int GetZoneType(int x, int z); };
+class cISC4OccupantManager { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
@@ -87,13 +87,13 @@ public:
     virtual void Release();
     static void *operator new(unsigned int size) { return OperatorNew_005E55E0(size); }
 };
-class cTool { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
+class cISC4Demolition { public: virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual bool Demolish(int a, cSC4CellRegion *m, int b, unsigned __int64 flags, cDemolitionFilter *f, tDemolishResult *result, int p4, int e, int g, int h); };
-extern cLotManager *DAT_00b43cec;   // 0x00B43CEC
-extern cDemolisher *DAT_00b43d0c;   // 0x00B43D0C
-extern cCellChecker *DAT_00b43d14; // 0x00B43D14
-extern cTool *DAT_00b43d00;       // 0x00B43D00
+    virtual bool DemolishRegion(int a, cSC4CellRegion *m, int b, unsigned __int64 flags, cDemolitionFilter *f, tDemolishResult *result, int p4, int e, int g, int h); };
+extern cISC4City *DAT_00b43cec;   // 0x00B43CEC
+extern cISC4OccupantManager *DAT_00b43d0c;   // 0x00B43D0C
+extern cISC4ZoneManager *DAT_00b43d14; // 0x00B43D14
+extern cISC4Demolition *DAT_00b43d00;       // 0x00B43D00
 // Collects the cells to demolish: every cell of the lots under the given cells that cannot be cleared by the demolisher is marked
 // in a new region, which is then handed to the demolish tool. Returns true when there was nothing to do or the tool succeeded.
 #pragma code_seg(".text$0061F7C0")
@@ -107,7 +107,7 @@ bool ComputeDemolition(const std::vector<cCell> &cells, cSC4CellRegion **region,
 	bounds.bottom = 0;
 	std::vector<cCell>::const_iterator it = cells.begin();
 	std::vector<cCell>::const_iterator end = cells.end();
-	cLotGrid *grid = DAT_00b43cec->GetLotGrid();
+	cISC4LotManager *grid = DAT_00b43cec->GetLotManager();
 	for (; it != end; ++it)
 	{
 		int x = it->x;
@@ -142,8 +142,8 @@ bool ComputeDemolition(const std::vector<cCell> &cells, cSC4CellRegion **region,
 		return true;
 	*region = new cSC4CellRegion(bounds, false);
 	// both are kept in slots of their own over the loops ([esp+0x1c], [esp+0x18])
-	cDemolisher *demolisher = DAT_00b43d0c;
-	cCellChecker *checker = DAT_00b43d14;
+	cISC4OccupantManager *demolisher = DAT_00b43d0c;
+	cISC4ZoneManager *checker = DAT_00b43d14;
 	unsigned int types = 0;
 	for (std::vector<tCellRect>::iterator rect = rects.begin(); rect != rects.end(); ++rect)
 	{
@@ -151,7 +151,7 @@ bool ComputeDemolition(const std::vector<cCell> &cells, cSC4CellRegion **region,
 		{
 			for (int z = rect->top; z < rect->bottom; ++z)
 			{
-				int type = checker->GetCellType(x, z);
+				int type = checker->GetZoneType(x, z);
 				if (type)
 				{
 					cIGZUnknown *blocker = 0;
@@ -170,9 +170,9 @@ bool ComputeDemolition(const std::vector<cCell> &cells, cSC4CellRegion **region,
 		return false;
 	result->field_0x00 = 0;
 	result->field_0x04 = 0;
-	cTool *tool = DAT_00b43d00;
+	cISC4Demolition *tool = DAT_00b43d00;
 	cRZAutoRefCount<cDemolitionFilter> filter(new cDemolitionFilter);
-	return tool->Demolish(0, *region, 1, 0x2001, filter, result, arg4, 0, 0, 0);
+	return tool->DemolishRegion(0, *region, 1, 0x2001, filter, result, arg4, 0, 0, 0);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

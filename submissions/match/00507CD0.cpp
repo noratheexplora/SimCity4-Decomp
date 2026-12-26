@@ -16,7 +16,7 @@ struct cIGZMessage2Standard : cIGZMessage2
     virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual cIGZUnknown *GetVoid1();
     virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual unsigned GetData1();
+    virtual unsigned GetData2();
 };
 struct AutomatonController_00507CD0
 {
@@ -56,7 +56,7 @@ bool cSC4Automaton_00507CD0::DoMessage(cIGZMessage2 *message)
     if (message->GetType() == 0x9d92fc3)
     {
         cIGZMessage2Standard *standard = static_cast<cIGZMessage2Standard *>(message);
-        unsigned state = standard->GetData1();
+        unsigned state = standard->GetData2();
         if (state >= 2 && state <= 3)
         {
             AutomatonController_00507CD0 *controller = GetController(0x34);

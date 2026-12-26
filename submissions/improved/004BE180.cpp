@@ -53,14 +53,14 @@ public:
 	virtual void vfn_0x3c();
 	virtual void SetHighlightColor(const void *color);    // +0x40
 };
-class cISC4ModelGroup
+class cISC43DPlaceableObject
 {
 public:
 	virtual void QueryInterface();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual uint32_t GetInstanceCount();                  // +0x0c
-	virtual void GetInstances(cISC4ModelInstance **instances, uint32_t *count);   // +0x10
+	virtual uint32_t GetModelCount();                  // +0x0c
+	virtual void GetModels(cISC4ModelInstance **instances, uint32_t *count);   // +0x10
 };
 class cISC4Occupant
 {
@@ -70,9 +70,9 @@ public:
 	virtual void SetPosition(const cS3DVector3 *position);   // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void SendChange(uint32_t change, int data);   // +0x3c
+	virtual void PostOccupantMessage(uint32_t change, int data);   // +0x3c
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual cISC4ModelGroup *GetModelGroup();             // +0x4c
+	virtual cISC43DPlaceableObject *GetPlaceableObject();             // +0x4c
 	VFN4(0x05) VFN4(0x06) VFN4(0x07)
 	virtual bool IsFlagSet(int flag);                     // +0x80
 };
@@ -89,7 +89,7 @@ public:
 	virtual int GetOrientation();                         // +0x24
 	virtual void SetOrientation(int orientation);         // +0x28
 };
-class cISC4OccupantManager
+class cISC4PropManager
 {
 public:
 	VFN4(0x00) VFN4(0x01) VFN4(0x02) VFN4(0x03)
@@ -97,16 +97,16 @@ public:
 	virtual void InsertOccupant(cISC4Occupant *occupant); // +0x4c
 	VFN4(0x05) VFN4(0x06)
 	virtual void vfn_0x70();
-	virtual void RemoveOccupant(cISC4Occupant *occupant); // +0x74
+	virtual void RemovePropA(cISC4Occupant *occupant); // +0x74
 };
-class cISC43DRender
+class cISC4OccupantManager
 {
 public:
 	VFN4(0x00) VFN4(0x01) VFN4(0x02) VFN4(0x03) VFN4(0x04) VFN4(0x05)
 	virtual void UpdateOccupant(cISC4Occupant *occupant, int flag);   // +0x60
 };
-extern cISC43DRender *DAT_00b43d0c;
-extern cISC4OccupantManager *DAT_00b43d10;
+extern cISC4OccupantManager *DAT_00b43d0c;
+extern cISC4PropManager *DAT_00b43d10;
 
 struct tPlacedPart                                        // 0x14 bytes
 {
@@ -135,8 +135,8 @@ private:
 // Moves the object and its parts to the position and shows them, or takes them away.
 void cSC4ViewInputControlPlaceObject::ShowPreview(const cS3DVector3 *position, const void *color, bool visible)
 {
-	cISC43DRender *render = DAT_00b43d0c;
-	cISC4OccupantManager *occupants = DAT_00b43d10;
+	cISC4OccupantManager *render = DAT_00b43d0c;
+	cISC4PropManager *occupants = DAT_00b43d10;
 	cISC4Occupant *objectOccupant = mObject->AsOccupant();
 	int objectOrientation = (mObjectOrientation + mOrientation) % 4;
 	cS3DVector3 objectPosition = *position;
@@ -172,21 +172,21 @@ void cSC4ViewInputControlPlaceObject::ShowPreview(const cS3DVector3 *position, c
 			if (objectOrientation != mObject->GetOrientation())
 			{
 				mObject->SetOrientation(objectOrientation);
-				objectOccupant->SendChange(0x99ef1145, 0);
+				objectOccupant->PostOccupantMessage(0x99ef1145, 0);
 			}
 			render->UpdateOccupant(objectOccupant, 1);
 		}
 		// colours the models of the occupant
-		cISC4ModelGroup *group = objectOccupant->GetModelGroup();
+		cISC43DPlaceableObject *group = objectOccupant->GetPlaceableObject();
 		if (group)
 		{
 			group->AddRef();
-			uint32_t count = group->GetInstanceCount();
+			uint32_t count = group->GetModelCount();
 			if (count)
 			{
 				cStackArray<cISC4ModelInstance *, 10> buffer;
 				cISC4ModelInstance **instances = buffer.Allocate(count);
-				group->GetInstances(instances, &count);
+				group->GetModels(instances, &count);
 				for (uint32_t i = 0; i < count; ++i)
 				{
 					cISC4ModelInstance *instance = instances[i];
@@ -198,7 +198,7 @@ void cSC4ViewInputControlPlaceObject::ShowPreview(const cS3DVector3 *position, c
 		}
 	}
 	else if (objectOccupant->IsFlagSet(1))
-		occupants->RemoveOccupant(objectOccupant);
+		occupants->RemovePropA(objectOccupant);
 	for (std::vector<tPlacedPart>::iterator part = mParts.begin(); part != mParts.end(); ++part)
 	{
 		cISC4PlacedObject *object = part->object;
@@ -238,21 +238,21 @@ void cSC4ViewInputControlPlaceObject::ShowPreview(const cS3DVector3 *position, c
 				if (orientation != object->GetOrientation())
 				{
 					object->SetOrientation(orientation);
-					occupant->SendChange(0x99ef1145, 0);
+					occupant->PostOccupantMessage(0x99ef1145, 0);
 				}
 				render->UpdateOccupant(occupant, 1);
 			}
 			// colours the models of the occupant
-			cISC4ModelGroup *group = occupant->GetModelGroup();
+			cISC43DPlaceableObject *group = occupant->GetPlaceableObject();
 			if (group)
 			{
 				group->AddRef();
-				uint32_t count = group->GetInstanceCount();
+				uint32_t count = group->GetModelCount();
 				if (count)
 				{
 					cStackArray<cISC4ModelInstance *, 10> buffer;
 					cISC4ModelInstance **instances = buffer.Allocate(count);
-					group->GetInstances(instances, &count);
+					group->GetModels(instances, &count);
 					for (uint32_t i = 0; i < count; ++i)
 					{
 						cISC4ModelInstance *instance = instances[i];
@@ -264,7 +264,7 @@ void cSC4ViewInputControlPlaceObject::ShowPreview(const cS3DVector3 *position, c
 			}
 		}
 		else if (occupant->IsFlagSet(1))
-			occupants->RemoveOccupant(occupant);
+			occupants->RemovePropA(occupant);
 	}
 }
 #pragma code_seg()

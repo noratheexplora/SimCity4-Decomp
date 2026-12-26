@@ -131,13 +131,13 @@ public:
 	virtual int GetLineHeight();                                                   // +0x8c
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
-	virtual uint32_t FitLine(const char *text, uint32_t length, int width, int a, int breakMode);   // +0xa4
-	virtual uint32_t FitCharacters(const char *text, uint32_t length, int width, int a);            // +0xa8
+	virtual uint32_t CalculateWordsToFitInWidth(const char *text, uint32_t length, int width, int a, int breakMode);   // +0xa4
+	virtual uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, int width, int a);            // +0xa8
 	virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8();
 	virtual void vfn_0xbc();
 	virtual int GetStringWidth(const char *text, uint32_t length);                 // +0xc0
 	virtual void vfn_0xc4();
-	virtual void TruncateToRect(cRZString &text, const cIGZString *suffix, const cRZRect *rect, int a);   // +0xc8
+	virtual void FormatForEllipsis(cRZString &text, const cIGZString *suffix, const cRZRect *rect, int a);   // +0xc8
 	virtual void vfn_0xcc();
 	virtual void DrawTextParagraph(cIGZSurface *surface, const cRZRect *rect, const char *text, uint32_t length,
 		uint32_t alignment, uint32_t color, uint32_t background, uint32_t a, uint32_t b);                 // +0xd0
@@ -277,7 +277,7 @@ bool cSC4WinText::GZPaint()
 				bool truncated = false;
 				while (text != textEnd && linesLeft > 0) {
 					uint32_t remaining = textEnd - text;
-					uint32_t length = font->FitLine(text, remaining, width, 0, 2);
+					uint32_t length = font->CalculateWordsToFitInWidth(text, remaining, width, 0, 2);
 					if (length == 0) {
 						truncated = true;
 						break;
@@ -318,7 +318,7 @@ bool cSC4WinText::GZPaint()
 					if (truncated && line == lines.end() - 1) {
 						int ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
 						if (ellipsisWidth <= lineRect.Width()) {
-							cRZString last(line->text, font->FitCharacters(line->text, line->length, lineRect.right - ellipsisWidth - lineRect.left, 0));
+							cRZString last(line->text, font->CalculateCharsToFitInWidth(line->text, line->length, lineRect.right - ellipsisWidth - lineRect.left, 0));
 							last.Append(*ellipsis);
 							font->DrawTextParagraph(surface, &lineRect, last.data(), last.size(), horizontalAlign, color, background, 0, 0);
 						}
@@ -330,7 +330,7 @@ bool cSC4WinText::GZPaint()
 				}
 			} else {
 				cRZString text(caption);
-				font->TruncateToRect(text, ellipsis, &textPos, 0);
+				font->FormatForEllipsis(text, ellipsis, &textPos, 0);
 				font->DrawTextParagraph(surface, &textPos.Offset(reinterpret_cast<const cRZPoint &>(area)), text.data(), text.size(), horizontalAlign, color, background, 0, 0);
 			}
 		}

@@ -7,7 +7,7 @@ public:
 	virtual unsigned long Release();
 };
 struct cDrawArea { int left, top, right, bottom; };
-class cIDrawTarget : public cIGZUnknown
+class cISC4EffectMaps : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
@@ -44,11 +44,11 @@ inline int RoundHalfDown(float value)
 	if (value == static_cast<float>(lower)) rounded = lower;
 	return rounded;
 }
-inline cIDrawTarget *QueryDrawTarget(cIGZUnknown *source)	// also expanded in 0x005BCDD0
+inline cISC4EffectMaps *QueryDrawTarget(cIGZUnknown *source)	// also expanded in 0x005BCDD0
 {
-	cRZAutoRefCount<cIDrawTarget> target;
+	cRZAutoRefCount<cISC4EffectMaps> target;
 	source->QueryInterface(0xa5eaa1a, target.AsPPVoid());
-	cIDrawTarget *result = target;
+	cISC4EffectMaps *result = target;
 	if (result)
 		result->AddRef();
 	return result;			// the caller owns this reference
@@ -57,7 +57,7 @@ inline cIDrawTarget *QueryDrawTarget(cIGZUnknown *source)	// also expanded in 0x
 #pragma code_seg(".text$005BCD00")
 void cDrawControl::Update()
 {
-	cIDrawTarget *target = QueryDrawTarget(DAT_00b43d1c);
+	cISC4EffectMaps *target = QueryDrawTarget(DAT_00b43d1c);
 	target->Draw(mSource->field_0x38, &mArea, mSource->field_0x3c, RoundHalfDown(mSource->field_0x48));
 	mDrawnMode = mSource->field_0x3c;
 	mDrawnArea = mArea;

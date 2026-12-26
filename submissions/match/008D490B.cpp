@@ -213,9 +213,9 @@ public:
 	virtual bool OnTick(int32_t totalTickFrames);
 
 	// new virtuals (primary vtable, slots 13-19)
-	virtual void SetField64(cIGZService0054B7D5 *v);
-	virtual void SetMessageServer(cMsgServer *server) { messages = server; }
-	virtual bool GetByte89();
+	virtual void vfn_0x34(cIGZService0054B7D5 *v);
+	virtual void SetSoundSystem(cMsgServer *server) { messages = server; }
+	virtual bool IsFading();
 	virtual bool SetupDiskStations();
 	virtual bool DoesAtLeastOneSoundEntryExistForTheGivenDirectory(const cRZString &dir);
 	virtual bool GetLanguageDirectoryName(u32 lang, cRZString *out);

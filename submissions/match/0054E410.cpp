@@ -35,14 +35,14 @@ public:
     virtual void vfn_0x124(); virtual void vfn_0x128();
     virtual double GetScale(int id);                                        // +0x12c
 };
-class cISC4CellKinds
+class cISC4TrafficNetwork
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual int GetKind(sOccupantCell *cell);                               // +0x40
+    virtual int GetTileInfoByNetwork(sOccupantCell *cell);                               // +0x40
 };
 class cISC4City
 {
@@ -57,7 +57,7 @@ public:
     virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
     virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-    virtual cISC4CellKinds *GetCellKinds();                                 // +0xa0
+    virtual cISC4TrafficNetwork *GetTrafficNetwork();                                 // +0xa0
 };
 extern cISC4City *g_b43cec;
 extern const float DAT_00a84d2c;            // 0.5f
@@ -163,7 +163,7 @@ bool cSC4ChainOccupant::HasRoom()
             if (cell)
             {
                 float flow[4][4];
-                int kind = g_b43cec->GetCellKinds()->GetKind(cell);
+                int kind = g_b43cec->GetTrafficNetwork()->GetTileInfoByNetwork(cell);
                 float factor = simulator->vfn_0xa8(GetId());
                 simulator->GetFlow(cell, kind, GetId(), factor, &flow[0][0]);
                 unsigned int from = found->GetEdges();

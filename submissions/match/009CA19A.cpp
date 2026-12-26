@@ -205,24 +205,24 @@ public:
 	virtual bool Slot63();
 	virtual bool SetFlag160(bool v);
 	virtual bool GetFlag160();
-	virtual bool Ext0(const cRZString &key);
-	virtual bool Ext1(int32_t arg);
-	virtual void Ext2(cIGZUnknown *obj);
-	virtual bool Ext3(int32_t idx, cRZString &out);
-	virtual bool Ext4(int32_t *out, const cLBItem *key);
-	virtual void Ext5();
-	virtual bool Ext6(int32_t idx, cLBItem **out);
-	virtual bool Ext7(int32_t idx);
-	virtual bool Ext8(int32_t idx, cLBItem &item);
-	virtual void Ext9();
-	virtual bool Ext10();
-	virtual bool Ext11(bool a, bool b);
-	virtual void Ext12(bool a, bool b);
-	virtual bool Ext13();
-	virtual bool Ext14();
-	virtual bool Ext15(uint32_t x);
-	virtual bool Ext16();
-	virtual bool Ext17();
+	virtual bool vfn_0x25C(const cRZString &key);
+	virtual bool RemoveString(int32_t arg);
+	virtual void RemoveString_2(cIGZUnknown *obj);
+	virtual bool vfn_0x268(int32_t idx, cRZString &out);
+	virtual bool ModifyString(int32_t *out, const cLBItem *key);
+	virtual void vfn_0x270();
+	virtual bool vfn_0x274(int32_t idx, cLBItem **out);
+	virtual bool vfn_0x278(int32_t idx);
+	virtual bool SetSelectionByID(int32_t idx, cLBItem &item);
+	virtual void GetSelection();
+	virtual bool GetSelectionID();
+	virtual bool AddScrollBar(bool a, bool b);
+	virtual void RemoveScrollBar(bool a, bool b);
+	virtual bool emit_selection_changed_msg();
+	virtual bool emit_dblclick_msg();
+	virtual bool end_dialog(uint32_t x);
+	virtual bool send_selection_changed_msg();
+	virtual bool send_dblclick_msg();
 	cIGZAsWinObj *Child92AE();   // 0x009C92AE
 	cIGZAsWinObj *Child92E1();   // 0x009C92E1
 	bool CaptureMouse();      // 0x0099BDFE

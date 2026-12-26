@@ -38,12 +38,12 @@ typedef std::vector<cS3DVector3> cPathPoints;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4AutomataManager;
+class cISC4TrafficNetwork;
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4AutomataManager *GetAutomataManager();                         // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();                         // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 class cISC4PathFollower
@@ -59,28 +59,28 @@ public:
 	V4 V4 V4 V1
 	virtual void Remove(int);                                                   // +0x34
 	V1 V1
-	virtual void SetPosition(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
-	virtual float GetLength();                                                  // +0x44
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
+	virtual float GetRadius();                                                  // +0x44
 	V4 V4 V4
-	virtual void SetFlag(int flag, int on);                                     // +0x78
-	virtual bool HasFlag(int flag);                                             // +0x7c
+	virtual void SetAutomataFlag(int flag, int on);                                     // +0x78
+	virtual bool CheckAutomataFlag(int flag);                                             // +0x7c
 	V1 V1
-	virtual float GetSpeed();                                                   // +0x88
+	virtual float GetCurrentSpeed();                                                   // +0x88
 	V1
 	virtual void SetSpeed(float speed);                                         // +0x90
 	V16 V16 V4 V4 V1 V1
-	virtual void HandleArrival();                                               // +0x13c
+	virtual void HandleReachedRouteDestination();                                               // +0x13c
 	V4 V4
-	virtual bool IsAtStation();                                                 // +0x160
+	virtual bool GetSpecialRouteFlag();                                                 // +0x160
 	V4 V4 V4 V1
-	virtual void SetState(int state, int arg);                                  // +0x198
+	virtual void SendCallbackMessage(int state, int arg);                                  // +0x198
 	V16 V4 V1 V1
-	virtual float GetSpeedFactor();                                             // +0x1f4
+	virtual float GetSpeedModifier();                                             // +0x1f4
 	V4 V1 V1 V1
-	virtual bool AdvanceAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int &segment,
+	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int &segment,
 		cPathPoints *path, float &remaining);                                   // +0x214
 	V16 V1
-	virtual float GetMaximumStep();                                             // +0x25c
+	virtual float GetSafeDistance();                                             // +0x25c
 	V4 V4 V1
 	virtual void vfn_0x284();
 
@@ -113,16 +113,16 @@ bool cSC4Vehicle::DoPathTick(float elapsed)
 {
 	bool result = true;
 	cS3DVector3 oldPosition(position);
-	DAT_00b43cec->GetAutomataManager();
-	float currentSpeed = GetSpeed();
-	float step = GetSpeedFactor() * currentSpeed * elapsed;
-	if (IsAtStation() && field_0x23c == field_0x22c && HasFlag(0x20))
+	DAT_00b43cec->GetTrafficNetwork();
+	float currentSpeed = GetCurrentSpeed();
+	float step = GetSpeedModifier() * currentSpeed * elapsed;
+	if (GetSpecialRouteFlag() && field_0x23c == field_0x22c && CheckAutomataFlag(0x20))
 	{
-		HandleArrival();
+		HandleReachedRouteDestination();
 		return result;
 	}
 	vfn_0x284();
-	float maximumStep = GetMaximumStep();
+	float maximumStep = GetSafeDistance();
 	if (follower && maximumStep < 16.0f)
 		SetSpeed(follower->GetSpeedAt(0.5f));
 	if (!(step < maximumStep))
@@ -132,10 +132,10 @@ bool cSC4Vehicle::DoPathTick(float elapsed)
 		if (front.IsNear(DAT_00b09a04))
 			front = position;
 		cS3DVector3 newFront;
-		if (!AdvanceAlongPath(step, front, newFront, segment, path, distance))
+		if (!InterpolateAlongPath(step, front, newFront, segment, path, distance))
 		{
-			SetFlag(4, 1);
-			SetState(4, 0);
+			SetAutomataFlag(4, 1);
+			SendCallbackMessage(4, 0);
 		}
 		else
 		{
@@ -155,16 +155,16 @@ bool cSC4Vehicle::DoPathTick(float elapsed)
 			else
 				direction = cS3DVector3(0.0f, 0.0f, 1.0f);
 			center = newFront - direction * length * 0.5f;
-			SetPosition(center, direction);
+			MoveTo(center, direction);
 			heading = direction;
 			front = newFront;
-			SetFlag(0x20, 0);
+			SetAutomataFlag(0x20, 0);
 		}
 	}
 	else
 	{
-		SetFlag(0x20, 1);
-		if (step < -GetLength() && !HasFlag(0x40))
+		SetAutomataFlag(0x20, 1);
+		if (step < -GetRadius() && !CheckAutomataFlag(0x40))
 		{
 			Remove(0);
 			result = false;

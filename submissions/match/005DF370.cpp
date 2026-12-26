@@ -47,7 +47,7 @@ public:
     virtual void vfn_0x3c();
     virtual float GetBaseHeight();       // +0x40
 };
-class cCellLookup
+class cISC4LotManager
 {
 public:
     virtual void vfn_0x00();
@@ -77,7 +77,7 @@ public:
     virtual void vfn_0x34();
     virtual float GetVertexHeight(int x, int z);   // +0x38
 };
-extern cCellLookup *DAT_00b43d08;
+extern cISC4LotManager *DAT_00b43d08;
 extern cTerrain *DAT_00b43cf4;
 class cCellGroup_005DF370
 {

@@ -62,7 +62,7 @@ struct cTextureTile
 	int32_t width, height;
 };
 
-class cIGZBufferClient : public cIGZUnknown   // vtable 0x00ADB29C (name inferred)
+class cIGZBufferTileSource : public cIGZUnknown   // vtable 0x00ADB29C (name inferred)
 {
 public:
 	virtual int32_t GetTextureCount() = 0;       // 0x0c
@@ -70,7 +70,7 @@ public:
 	virtual void GetTextureTiles(int32_t index, uint32_t *texture, cTextureSize *size, const cTextureTile **tiles, uint32_t *count) = 0;   // 0x14
 };
 
-class cGZBufferSimGLCache : public cIGZBufferGLCache, public cIGZBufferClient, public cRZRefCount
+class cGZBufferSimGLCache : public cIGZBufferGLCache, public cIGZBufferTileSource, public cRZRefCount
 {
 public:
 	cGZBufferSimGLCache();   // 0x009916E0
@@ -340,7 +340,7 @@ bool cGfxDriverBase::Blit(cIGZSurface *surface, const cRZRect &source, const cRZ
 		cache = new cGZBufferSimGLCache;
 		cache->Init(surface);
 	}
-	cRZAutoRefCount<cIGZBufferClient> textures;
+	cRZAutoRefCount<cIGZBufferTileSource> textures;
 	if (cache->QueryInterface(0xEB4D101F, textures.AsPPVoid()))
 	{
 		driver->TexStage(1);

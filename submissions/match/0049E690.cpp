@@ -22,7 +22,7 @@ public:
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual void GetBounds(cS3DVector3 *low, cS3DVector3 *high);   // 0x28
+	virtual void GetBoundingBox(cS3DVector3 *low, cS3DVector3 *high);   // 0x28
 };
 
 class cISC4OccupantFilter
@@ -114,7 +114,7 @@ bool cOccupantGrid::FindOccupantInCell(cISC4Occupant **result, int x, int z, cIS
 				if (!filter || filter->IsOccupantIncluded(occupant))
 				{
 					cS3DVector3 low, high;
-					occupant->GetBounds(&low, &high);
+					occupant->GetBoundingBox(&low, &high);
 					if (!(low.x >= areaHigh.x || areaLow.x >= high.x || low.z >= areaHigh.z || areaLow.z >= high.z))
 					{
 						*result = occupant;

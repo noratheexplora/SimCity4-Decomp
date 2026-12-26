@@ -100,7 +100,7 @@ __forceinline void cS3DMatrix4::RotateY(float angle)
 }
 
 float GetRotationAngle(int rotation);                  // 0x7F6CB0
-class cSC43DCamera
+class cISC43DViewUtilities
 {
 public:
 	void GetAngles(float *yaw, float *pitch, float *screenPitch);   // 0x7F8340
@@ -128,20 +128,20 @@ struct tPieceDescription
 	float depth;                                       // +0x2c
 };
 struct cRenderBase { virtual void vfn_0x00(); };
-class cSC4ViewRenderer
+class cISC43DRender
 {
 public:
 	V8
-	virtual cSC43DCamera *GetCamera();                 // +0x20
+	virtual cISC43DViewUtilities *GetViewUtilities();                 // +0x20
 };
-extern cSC4ViewRenderer *gRenderer;                    // 0xB43DD0
+extern cISC43DRender *g3DRender;                    // 0xB43DD0
 // by value: the binary loads the pointer before it pushes the arguments (same form as GetEffectsManager in 0x005AEF20)
-inline cSC4ViewRenderer *GetRenderer() { return gRenderer; }
+inline cISC43DRender *GetRenderer() { return g3DRender; }
 class cSC4Occupant
 {
 public:
 	V32 V8 V2
-	virtual void GetBounds(cS3DVector3 *low, cS3DVector3 *high);   // +0xa8
+	virtual void vfn_0xA8(cS3DVector3 *low, cS3DVector3 *high);   // +0xa8
 	char pad_0x04[0x2b];
 	unsigned char flags;                               // +0x2f
 	char pad_0x30[0xc];
@@ -188,14 +188,14 @@ void cSC4UndergroundConnectionOccupant::CreateGeometry()
 	if (description->facesCamera)
 	{
 		float yaw, pitch, screenPitch;
-		GetRenderer()->GetCamera()->GetAngles(&yaw, &pitch, &screenPitch);
+		GetRenderer()->GetViewUtilities()->GetAngles(&yaw, &pitch, &screenPitch);
 		transform.RotateY(-yaw);
 	}
 	transform.SetColumn(3, cS3DVector4(position.x, topHeight, position.z, 1.0f));
 
 	modelTransform.SetIdentity();
 	int zoom, rotation;
-	GetRenderer()->GetCamera()->GetZoomAndRotation(&zoom, &rotation);
+	GetRenderer()->GetViewUtilities()->GetZoomAndRotation(&zoom, &rotation);
 	modelTransform.RotateY(GetRotationAngle(rotation));
 	modelTransform.SetColumn(3, cS3DVector4(position.x, topHeight, position.z, 1.0f));
 

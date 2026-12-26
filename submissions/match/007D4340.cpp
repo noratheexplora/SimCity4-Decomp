@@ -76,9 +76,9 @@ public:
 	virtual void vfn_0xc0();
 	virtual void vfn_0xc4();
 	virtual void vfn_0xc8();
-	virtual void SetTextureStage(int stage);                                      // +0xcc
+	virtual void TexStage(int stage);                                      // +0xcc
 	virtual void vfn_0xd0();
-	virtual void SetTextureMatrix(const cS3DMatrix *matrix, int a, int b, int c);   // +0xd4
+	virtual void TexStageMatrix(const cS3DMatrix *matrix, int a, int b, int c);   // +0xd4
 };
 
 struct tDriverCaps
@@ -122,8 +122,8 @@ void cDrawContext::SetTextureMatrix(const cS3DMatrix *matrix, int stage)
 	if (stage == 0 || info->caps->multitexture)
 	{
 		EnableTextureStateFlag(0x10, stage);
-		driver->SetTextureStage(stage);
-		driver->SetTextureMatrix(matrix, 4, 2, 1);
+		driver->TexStage(stage);
+		driver->TexStageMatrix(matrix, 4, 2, 1);
 	}
 	stages[stage].hasMatrix = true;
 	if (stage == 1)

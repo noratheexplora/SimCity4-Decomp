@@ -82,7 +82,7 @@ public:
 	cS3DVector3 center;
 	int type;
 };
-class cISC4OccupantManager
+class cISC4AutomataControllerManager
 {
 public:
 	virtual void vfn_0x00();
@@ -107,7 +107,7 @@ public:
 	virtual void vfn_0x4c();
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual void FindNearest(cNearestOccupantFilter *filter, cS3DVector3 *offset, int *cellX, int *cellZ);	// +0x58
+	virtual void GetCompositeAttractionEffect(cNearestOccupantFilter *filter, cS3DVector3 *offset, int *cellX, int *cellZ);	// +0x58
 };
 class cISC4City
 {
@@ -159,7 +159,7 @@ public:
 	virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
-	virtual cISC4OccupantManager *GetOccupantManager();	// +0xbc
+	virtual cISC4AutomataControllerManager *GetAutomataControllerManager();	// +0xbc
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -200,7 +200,7 @@ void cSC4ParticlesEffect::UpdateAttraction()
 		filter.center = (mBounds.low + mBounds.high) * 0.5f;
 		filter.type = mDescription->attractorType;
 		int cellX, cellZ;
-		DAT_00b43cec->GetOccupantManager()->FindNearest(&filter, &direction, &cellZ, &cellX);
+		DAT_00b43cec->GetAutomataControllerManager()->GetCompositeAttractionEffect(&filter, &direction, &cellZ, &cellX);
 		distance = 0.0f;
 		float length = -(float)sqrt(direction[2] * direction[2] + direction[1] * direction[1] + direction[0] * direction[0]);
 		float inverse = DAT_00b0a664 / length;

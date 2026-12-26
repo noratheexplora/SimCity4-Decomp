@@ -18,8 +18,8 @@ struct cISTETerrain
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual uint32_t GetCellCountX();                 // +0x1c
-	virtual uint32_t GetCellCountZ();                 // +0x20
+	virtual uint32_t CellCountX();                 // +0x1c
+	virtual uint32_t CellCountZ();                 // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38();
 	virtual void GetAltitudes(tRect *cells, float *out, int stride, int step);     // +0x3c
@@ -27,36 +27,36 @@ struct cISTETerrain
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c();
-	virtual void GetCellNormal(int x, int z, Vec3 *normal);                        // +0x70
+	virtual void GetVertexNormal(int x, int z, Vec3 *normal);                        // +0x70
 	virtual float GetSeaLevel();                      // +0x74
 };
-struct cViewSettings { char pad_0x000[0x10c]; uint32_t rotationFlags; };   // +0x10c
-struct cISC4ViewManager
+struct cISC43DCameraControl { char pad_0x000[0x10c]; uint32_t rotationFlags; };   // +0x10c
+struct cISC43DRender
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c();
-	virtual cViewSettings *GetSettings();             // +0x40
+	virtual cISC43DCameraControl *GetCameraControl();             // +0x40
 };
 typedef std::vector<std::vector<signed char> > cZoneGrid;
-struct cISC4ZoneManager
+struct cISC4SimGrid
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual cZoneGrid *GetZoneGrid();                 // +0x64
+	virtual cZoneGrid *GetColumns();                 // +0x64
 };
-struct cISC4ZoneOwner
+struct cISC4ZoneManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cISC4ZoneManager *GetZoneManager();       // +0x14
+	virtual cISC4SimGrid *GetZoneGrid();          // +0x14
 };
 extern cISTETerrain *gTerrain;                        // 0xB43CF4
-extern cISC4ViewManager *gViewManager;                // 0xB43DD0
-extern cISC4ZoneOwner *gZoneOwner;                    // 0xB43D14
+extern cISC43DRender *g3DRender;                // 0xB43DD0
+extern cISC4ZoneManager *gZoneManager;                    // 0xB43D14
 
 typedef void (*tBlockCopy)(uint32_t *target, int targetPitch, uint32_t *source, int sourcePitch, int width, int height);
 void ShrinkBlock4(uint32_t *target, int targetPitch, uint32_t *source, int sourcePitch, int width, int height);    // 0x7A6BD0
@@ -117,11 +117,11 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 	cISTETerrain *terrain = gTerrain;
 	if (terrain)
 	{
-		int blockCountX = terrain->GetCellCountX() >> 4;
-		int blockCountZ = terrain->GetCellCountZ() >> 4;
+		int blockCountX = terrain->CellCountX() >> 4;
+		int blockCountZ = terrain->CellCountZ() >> 4;
 		float seaLevel = terrain->GetSeaLevel();
 		Vec3 light(-kDiagonal, kDiagonal, -kDiagonal);
-		uint32_t rotationFlags = gViewManager->GetSettings()->rotationFlags;
+		uint32_t rotationFlags = g3DRender->GetCameraControl()->rotationFlags;
 		if (rotationFlags & 1)
 		{
 			light[0] = kDiagonal;
@@ -136,7 +136,7 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 		static float ambientBias = ambient * 255.0f + 0.25f;
 		static float diffuse = kDiffuse;
 		light *= diffuse;
-		cZoneGrid *zoneGrid = gZoneOwner->GetZoneManager()->GetZoneGrid();
+		cZoneGrid *zoneGrid = gZoneManager->GetZoneGrid()->GetColumns();
 		for (int blockZ = 0; blockZ < blockCountZ; blockZ++)
 		{
 			for (int blockX = 0; blockX < blockCountX; blockX++)
@@ -164,7 +164,7 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 							Vec3 normal(0.0f, 1.0f, 0.0f);
 							if (altitude >= 0.0f)
 							{
-								terrain->GetCellNormal(cellX + x, cellZ + z, &normal);
+								terrain->GetVertexNormal(cellX + x, cellZ + z, &normal);
 								float normalY = normal[1] * 0.4f;
 								float scale = kOne / (float)sqrt(normal[0] * normal[0] + normal[2] * normal[2] + normalY * normalY);
 								normal[0] *= scale;

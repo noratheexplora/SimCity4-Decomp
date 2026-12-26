@@ -46,7 +46,7 @@ public:
 	virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c(); virtual void vfn_0x180();
 	virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18c(); virtual void vfn_0x190();
 	virtual void vfn_0x194(); virtual void vfn_0x198();
-	virtual uint32_t GetFillColorNative();  // slot 103
+	virtual uint32_t GetFillColor();  // slot 103
 
 protected:
 	char pad_0x04[0x20];
@@ -66,7 +66,7 @@ bool cSCGeneralResponseCurveEntryView::GZPaint()
 {
 	if (buffer->Lock(0x8001))
 	{
-		buffer->Fill(GetFillColorNative(), &rect24, 0);
+		buffer->Fill(GetFillColor(), &rect24, 0);
 		buffer->Unlock(0x8001);
 	}
 	return cGZWin::GZPaint();

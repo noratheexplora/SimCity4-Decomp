@@ -77,18 +77,18 @@ public:
     virtual void vfn_0x1c();
     virtual void SetTransform(const cS3DTransform &world);    // +0x20
 };
-class cEffectSource : public cIGZUnknown
+class cISC4EffectsManager : public cIGZUnknown
 {
 public:
     virtual void vfn_0x0c();
     virtual void vfn_0x10();
     virtual void vfn_0x14();
     virtual void vfn_0x18();
-    virtual bool Create(const char *name, cSlaveEffect **effect);   // +0x1c
+    virtual bool CreateVisualEffect(const char *name, cSlaveEffect **effect);   // +0x1c
 };
-extern cEffectSource *DAT_00b43d1c;
+extern cISC4EffectsManager *DAT_00b43d1c;
 // inline getter: the original loads the global before slave.AsOutPtr() releases the old object
-inline cEffectSource *EffectSource() { return DAT_00b43d1c; }
+inline cISC4EffectsManager *EffectSource() { return DAT_00b43d1c; }
 template <class T> struct EffectPtr
 {
     T *object;
@@ -183,7 +183,7 @@ void cSC4DynamicParticleEffect::Start(int transition)
         desc.field_0x5c = 0;
         particle = DAT_00b22c30->AddParticle(desc, model);
     }
-    if (!description->name.empty() && EffectSource()->Create((description->name + "_slave").c_str(), slave.AsOutPtr()))
+    if (!description->name.empty() && EffectSource()->CreateVisualEffect((description->name + "_slave").c_str(), slave.AsOutPtr()))
     {
         slave->Start(transition);
         if (slave && slave->IsStarted())

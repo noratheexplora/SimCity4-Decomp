@@ -104,7 +104,7 @@ class cIGZWinMgr
 public:
 	V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8)
 	virtual void vfn_0x90();
-	virtual void ReleaseFocus(cIGZWin *window);   // 0x94 (name as in 0x0047CC30)
+	virtual void GZSetFocus(cIGZWin *window);   // 0x94 (name as in 0x0047CC30)
 };
 class cLotView   // the window that shows the lot
 {
@@ -212,7 +212,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 		items.push_back("Help... (F1)");
 		mLotView->AsIGZWin()->vfn_0xf4(this, x, y);
 		const uint32_t choice = DoPopupMenu(this, x, y, items, 0, 0);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (choice == 0)
 		{
 			tIDList chosen;
@@ -286,7 +286,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 		items.push_back("Help... (F1)");
 		mLotView->AsIGZWin()->vfn_0xf4(this, x, y);
 		const uint32_t choice = DoPopupMenu(this, x, y, items, 0, 0);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (choice == 0)
 		{
 			tIDList chosen;
@@ -364,7 +364,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 		items.push_back("Help... (F1)");
 		mLotView->AsIGZWin()->vfn_0xf4(this, x, y);
 		const uint32_t choice = DoPopupMenu(this, x, y, items, 0, 0);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (choice == 0)
 		{
 			tIDList chosen;
@@ -450,7 +450,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 		items.push_back("Help... (F1)");
 		mLotView->AsIGZWin()->vfn_0xf4(this, x, y);
 		const uint32_t choice = DoPopupMenu(this, x, y, items, 0, 0);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (choice == 0)
 		{
 			tIDList chosen;
@@ -511,7 +511,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 		items.push_back("Help... (F1)");
 		mLotView->AsIGZWin()->vfn_0xf4(this, x, y);
 		const uint32_t choice = DoPopupMenu(this, x, y, items, 0, 0);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (choice == 0)
 		{
 			// the separator
@@ -533,7 +533,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 		items.push_back("Help... (F1)");
 		mLotView->AsIGZWin()->vfn_0xf4(this, x, y);
 		const uint32_t choice = DoPopupMenu(this, x, y, items, 0, 0);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (choice == 0)
 		{
 			DeleteLotConfigurationObject(object, true);
@@ -547,7 +547,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 			items.push_back("Uncertain, try again later");
 			vfn_0x18()->vfn_0x88(this, x, y);
 			const uint32_t network = DoPopupMenu(this, x, y, items, 0, 0);
-			mWindowManager->ReleaseFocus(this);
+			mWindowManager->GZSetFocus(this);
 			if (network < 13)
 				object->ids[0] = network;
 		}
@@ -560,7 +560,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 			items.push_back("Oops");
 			vfn_0x18()->vfn_0x88(this, x, y);
 			const uint32_t path = DoPopupMenu(this, x, y, items, 0, 0);
-			mWindowManager->ReleaseFocus(this);
+			mWindowManager->GZSetFocus(this);
 			if (path < 20)
 				object->ids[choice - 1] = DAT_00a8e6c8[path].path;
 		}
@@ -583,7 +583,7 @@ void cSC4WinLotConfigurationEditor::DoLotConfigurationObjectMenu(int x, int y, c
 			items.push_back("Docking constraint off");
 		mLotView->AsIGZWin()->vfn_0xf4(this, x, y);
 		const uint32_t choice = DoPopupMenu(this, x, y, items, 0, 0);
-		mWindowManager->ReleaseFocus(this);
+		mWindowManager->GZSetFocus(this);
 		if (choice == 0)
 		{
 			// the separator

@@ -77,7 +77,7 @@ public:
 	SLOTS4(slotA) virtual void slotB0(); virtual void slotB1(); virtual void slotB2();
 	virtual unsigned char GetFlags(int x, int z);   // +0x1C
 };
-class cISC4UndergroundManager
+class cISC4PlumbingSimulator
 {
 public:
 	SLOTS4(slotA) virtual void slotB0(); virtual void slotB1(); virtual void slotB2();
@@ -86,7 +86,7 @@ public:
 	virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual bool vfn_0x2C(int x, int z);
 };
-extern cISC4UndergroundManager *gpUndergroundManager;   // 0x00B43D94
+extern cISC4PlumbingSimulator *gpPlumbingSimulator;   // 0x00B43D94
 
 class cISC4PipeOccupant : public cIGZUnknown
 {
@@ -114,7 +114,7 @@ class cISTETerrain
 public:
 	SLOTS16(slotA) SLOTS16(slotB) SLOTS16(slotC) SLOTS16(slotD) SLOTS4(slotE)
 	virtual void vfn_0x110(); virtual void vfn_0x114();
-	virtual bool IsCellDiagonalFlipped(int x, int z);   // +0x118
+	virtual bool IsTriangulationFlipped(int x, int z);   // +0x118
 	virtual void vfn_0x11C(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12C();
 	virtual bool vfn_0x130(int x, int z);
 };
@@ -178,7 +178,7 @@ bool cSTETerrainView3D::DrawPipeCells(SC4DrawContext *context)
 	int savedDepthOffset = context->mDepthOffset;
 	context->SetDepthOffset(-2);
 
-	cISC4UndergroundManager *undergroundManager = gpUndergroundManager;
+	cISC4PlumbingSimulator *undergroundManager = gpPlumbingSimulator;
 	cISC4CellFlags *cellFlags = undergroundManager->GetCellFlags();
 
 	static cGDColor colors[4] = { cGDColor(0x00, 0x2f, 0xb6, 0x66), cGDColor(0xff, 0xff, 0xa7, 0x66),
@@ -199,7 +199,7 @@ bool cSTETerrainView3D::DrawPipeCells(SC4DrawContext *context)
 			bool resolved = false;
 			bool draw = true;
 			int colorIndex = -1;
-			bool flipped = mTerrain->IsCellDiagonalFlipped(x, z);
+			bool flipped = mTerrain->IsTriangulationFlipped(x, z);
 			bool secondHidden = false;
 			bool firstHidden = false;
 			uint32_t flags = cellFlags->GetFlags(x, z);

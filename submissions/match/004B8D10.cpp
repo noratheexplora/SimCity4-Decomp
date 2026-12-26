@@ -21,7 +21,7 @@ struct G43cf4 { V64 V16 V1 V1 V1 virtual bool vfn_0x14c(); };
 struct View { V64 V16 V4 V4 V4 V1 V1 V1 virtual void PositionToCell(float x, float z, int &cellX, int &cellZ); };   // slot 0x17c
 struct XX { V1 V1 V1 virtual int V3(); };
 struct Zone { V1 V1 virtual void Release(); virtual bool V3(int); };
-struct G43dc4 { V16 V1 V1 virtual void V18(Zone**); };
+struct cISC4View3DWin { V16 V1 V1 virtual void V18(Zone**); };
 struct LotO {
     V4 V4 V4 V1 V1
     virtual void V14(Rect*);
@@ -32,7 +32,7 @@ struct LotO {
 };
 struct Grid { V4 V1 V1 virtual LotO* V6(int, int, int); };
 extern G43cf4* g_b43cf4;
-extern G43dc4* g_b43dc4;
+extern cISC4View3DWin* g_b43dc4;
 struct Ctl {
     char pad_0x00[0x1c]; Picker* f1c; char pad_0x20[0xc]; View* f2c; char pad_0x30[8]; Grid* f38;
     char pad_0x3c[0x34]; Occ* f70;

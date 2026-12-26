@@ -21,7 +21,7 @@ public:
 	virtual void vfn_0x1c(bool value) = 0;   // +0x1c
 };
 
-class cISTETerrainView : public cIGZUnknown
+class cISC43DRender : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -32,7 +32,7 @@ public:
 	virtual bool PickTerrain(int x, int z, cS3DVector3 &position, bool flag, bool flag2) = 0;   // +0xf0
 };
 #undef SLOT4
-extern cISTETerrainView *gTerrainView;   // 0x00B43DD0
+extern cISC43DRender *g3DRender;   // 0x00B43DD0
 
 class cSC4ViewInputControlLabelTool
 {
@@ -59,7 +59,7 @@ bool cSC4ViewInputControlLabelTool::OnMouseMove(int x, int z, uint32_t modifiers
 	}
 	if (state == kStateDragging)
 	{
-		cISTETerrainView *view = gTerrainView;
+		cISC43DRender *view = g3DRender;
 		if (view)
 		{
 		cS3DVector3 position;
@@ -69,7 +69,7 @@ bool cSC4ViewInputControlLabelTool::OnMouseMove(int x, int z, uint32_t modifiers
 	}
 	if (state == kStateIdle)
 	{
-		cISTETerrainView *view = gTerrainView;
+		cISC43DRender *view = g3DRender;
 		if (view)
 		{
 		cS3DVector3 position;

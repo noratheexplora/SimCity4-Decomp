@@ -38,7 +38,7 @@ struct cIGZVariant
 struct cISCProperty
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cIGZVariant *GetValue();   // +0x14
+	virtual cIGZVariant *GetPropertyValue();   // +0x14
 };
 struct cISCPropertyHolder
 {
@@ -66,15 +66,15 @@ struct cISC4PropOccupant
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void SetState(int state);   // +0x2c
 	virtual int GetState();   // +0x30
-	virtual void SetTimeRange(float start, float end);   // +0x34
+	virtual void SetTimeOfDayRange(float start, float end);   // +0x34
 	virtual void vfn_0x38();
-	virtual void SetDates(unsigned start, unsigned interval, unsigned char duration, unsigned char offset);   // +0x3c
+	virtual void SetSimulatorDateRange(unsigned start, unsigned interval, unsigned char duration, unsigned char offset);   // +0x3c
 	virtual void vfn_0x40();
-	virtual void SetChance(unsigned char percent);   // +0x44
+	virtual void SetRandomChance(unsigned char percent);   // +0x44
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void SetCondition(int condition, bool met);   // +0x54
+	virtual void SetPropTimerState(int condition, bool met);   // +0x54
 };
-struct cISC4PropConditionManager
+struct cISC4View3DWin
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual void Release();   // +0x08
@@ -86,9 +86,9 @@ struct cISC4PropConditionManager
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
-	virtual bool IsConditionMet(unsigned id);   // +0xb8
+	virtual bool GetGlobalEffectTriggerState(unsigned id);   // +0xb8
 };
-struct cISC4Application { virtual bool QueryInterface(unsigned iid, void **object); };
+struct cIGZWin { virtual bool QueryInterface(unsigned iid, void **object); };
 struct cISC4ZoneGrid
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -103,7 +103,7 @@ struct cISC4ZoneGrid
 bool GetPropertyValue(cISCPropertyHolder *holder, unsigned id, unsigned char &value);   // 0x005FD3C0
 bool GetPropertyValue(cISCPropertyHolder *holder, unsigned id, unsigned long &value);        // 0x005FD480
 bool GetPropertyFlag(cISCPropertyHolder *holder, unsigned id, bool &value);             // 0x005FD390
-extern cISC4Application *gApplication;           // 0x00B43DC8
+extern cIGZWin *gApplication;           // 0x00B43DC8
 typedef std::list<cISC4PropOccupant *> PropList;
 typedef std::hash_map<unsigned long, PropList> PropMap;
 struct cSC4PropDeveloper
@@ -160,11 +160,11 @@ void cSC4PropDeveloper::HandleInsertOccupant(cISC4Occupant *occupant)
 		prop->SetState(1);
 		unsigned char chance = 100;
 		GetPropertyValue(properties, 0x4a751ad5, chance);
-		prop->SetChance(chance);
+		prop->SetRandomChance(chance);
 		unsigned long conditionID;
 		if (GetPropertyValue(properties, 0x6a3fcc37, conditionID) && conditionID != 0)
 		{
-			cISC4PropConditionManager *conditions = 0;
+			cISC4View3DWin *conditions = 0;
 			if (gApplication && gApplication->QueryInterface(0xfa47b3f9, reinterpret_cast<void **>(&conditions)))
 			{
 				PropMap::iterator it = conditionalProps.find(conditionID);
@@ -177,39 +177,39 @@ void cSC4PropDeveloper::HandleInsertOccupant(cISC4Occupant *occupant)
 				{
 					(*it).second.push_back(prop);
 					prop->AddRef();
-					bool met = conditions->IsConditionMet(conditionID);
-					prop->SetCondition(4, met);
+					bool met = conditions->GetGlobalEffectTriggerState(conditionID);
+					prop->SetPropTimerState(4, met);
 				}
 				conditions->Release();
 			}
 		}
 		else
-			prop->SetCondition(4, true);
+			prop->SetPropTimerState(4, true);
 		cISCProperty *property = properties->GetProperty(0x4a149631);
 		if (property)
 		{
-			cIGZVariant *value = property->GetValue();
+			cIGZVariant *value = property->GetPropertyValue();
 			float *times = value->GetFloatArray();
 			if (value->GetCount() >= 2 && times[0] != times[1])
 			{
 				timedProps.push_back(prop);
 				prop->AddRef();
-				prop->SetTimeRange(times[0], times[1]);
+				prop->SetTimeOfDayRange(times[0], times[1]);
 			}
 		}
 		else
-			prop->SetCondition(1, true);
+			prop->SetPropTimerState(1, true);
 		property = properties->GetProperty(0xa751675);
 		if (property)
 		{
-			unsigned startDate = *property->GetValue()->GetUint32Array();
+			unsigned startDate = *property->GetPropertyValue()->GetUint32Array();
 			unsigned char duration = 0;
 			unsigned char offset = 0;
 			unsigned long interval = 1;
 			property = properties->GetProperty(0xca7515cc);
 			if (property)
 			{
-				cIGZVariant *value = property->GetValue();
+				cIGZVariant *value = property->GetPropertyValue();
 				unsigned char *bytes = value->GetUint8Array();
 				if (value->GetCount() >= 2)
 				{
@@ -218,12 +218,12 @@ void cSC4PropDeveloper::HandleInsertOccupant(cISC4Occupant *occupant)
 				}
 			}
 			GetPropertyValue(properties, 0x4a764564, interval);
-			prop->SetDates(startDate, interval, duration, offset);
+			prop->SetSimulatorDateRange(startDate, interval, duration, offset);
 			datedProps.push_back(prop);
 			prop->AddRef();
 		}
 		else
-			prop->SetCondition(2, true);
+			prop->SetPropTimerState(2, true);
 		bool usesGrid = false;
 		GetPropertyFlag(properties, 0x6a959e71, usesGrid);
 		if (usesGrid)
@@ -231,12 +231,12 @@ void cSC4PropDeveloper::HandleInsertOccupant(cISC4Occupant *occupant)
 			cS3DVector3 position(DAT_00b4a5b8, DAT_00b4a5b8, DAT_00b4a5b8);
 			prop->AsOccupant()->GetPosition(&position);
 			bool met = grid && grid->IsCellSet((int)(position.x * 0.0625f), (int)(position.z * 0.0625f));
-			prop->SetCondition(8, met);
+			prop->SetPropTimerState(8, met);
 			gridProps.push_back(prop);
 			prop->AddRef();
 		}
 		else
-			prop->SetCondition(8, true);
+			prop->SetPropTimerState(8, true);
 	}
 	unsigned type = prop->GetPropType();
 	if (type == 0xab72fbb3 || type == 0xcb79919b)

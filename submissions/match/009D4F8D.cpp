@@ -26,7 +26,7 @@ template <class B> struct FillB15<B, 2> : B {};
 class cIGZFont : public FillB15<cIGZUnknown, 46>
 {
 public:
-	virtual void Measure(const char *text, uint32_t len, cRZRect *rc) = 0;   // slot 47
+	virtual void TextArea(const char *text, uint32_t len, cRZRect *rc) = 0;   // slot 47
 };
 
 // ---- f7: a popup-menu-like window (name inferred: "cGZWinItems"): a cGZWin (+0,
@@ -258,7 +258,7 @@ bool cGZWinItems::Layout()
     cRZRect rc;
     if (!(obj188 && ((d15Deleg *)obj188)->TextSize(this, &textF4, &rc)))
     {
-        font->Measure(textF4.c_str(), textF4.size(), &rc);
+        font->TextArea(textF4.c_str(), textF4.size(), &rc);
         rc.left -= 3;
         rc.right += 3;
         rc.top -= 3;
@@ -329,7 +329,7 @@ bool cGZWinItems::Layout()
         {
             if (!(obj188 && ((d15Deleg *)obj188)->ItemSize(this, k, it, &rc)))
             {
-                font->Measure(it->text.c_str(), it->text.size(), &rc);
+                font->TextArea(it->text.c_str(), it->text.size(), &rc);
                 rc.left -= 3;
                 rc.right += 3;
                 rc.top -= 3;

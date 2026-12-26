@@ -67,7 +67,7 @@ public:
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
 	virtual void vfn_0x20() = 0;
-	virtual cISCPropertyHolder *AsPropertyHolder() = 0;            // +0x24
+	virtual cISCPropertyHolder *GetCohort() = 0;            // +0x24
 };
 
 // smart pointer whose assignment is not inlined
@@ -114,7 +114,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetKey(S67_0067C380 *key);                   // +0x2c
+	virtual void vfn_0x2C(S67_0067C380 *key);                   // +0x2c
 	char pad_0x04[0x18];
 };
 class cSCResExemplar : public cGZPersistResource, public cSCPropertyHolder
@@ -137,8 +137,8 @@ bool cSCResExemplar::RemoveProperty(uint32_t id, bool notify)
 		std::vector<tPropertyEntry>::iterator entry = std::lower_bound(properties.begin(), last, tPropertyKey(id), tPropertyLess());
 		if (entry != last && entry->id == id)
 		{
-			if (cohort && cohort->AsPropertyHolder()->HasProperty(id))
-				entry->SetProperty(cohort->AsPropertyHolder()->GetProperty(id));
+			if (cohort && cohort->GetCohort()->HasProperty(id))
+				entry->SetProperty(cohort->GetCohort()->GetProperty(id));
 			else
 				properties.erase(entry);
 		}
@@ -148,7 +148,7 @@ bool cSCResExemplar::RemoveProperty(uint32_t id, bool notify)
 			key.m0 = 0;
 			key.m4 = 0;
 			key.m8 = 0;
-			GetKey(&key);
+			vfn_0x2C(&key);
 			FUN_0067c380_0067C380(0x853d11f1, &key, (int)this);
 		}
 		return true;
@@ -166,8 +166,8 @@ bool cSCCohort::RemoveProperty(uint32_t id, bool notify)
 		std::vector<tPropertyEntry>::iterator entry = std::lower_bound(properties.begin(), last, tPropertyKey(id), tPropertyLess());
 		if (entry != last && entry->id == id)
 		{
-			if (cohort && cohort->AsPropertyHolder()->HasProperty(id))
-				entry->SetProperty(cohort->AsPropertyHolder()->GetProperty(id));
+			if (cohort && cohort->GetCohort()->HasProperty(id))
+				entry->SetProperty(cohort->GetCohort()->GetProperty(id));
 			else
 				properties.erase(entry);
 		}
@@ -177,7 +177,7 @@ bool cSCCohort::RemoveProperty(uint32_t id, bool notify)
 			key.m0 = 0;
 			key.m4 = 0;
 			key.m8 = 0;
-			GetKey(&key);
+			vfn_0x2C(&key);
 			FUN_0067c380_0067C380(0xc53d10aa, &key, (int)this);
 		}
 		return true;

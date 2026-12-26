@@ -220,7 +220,7 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60();
-	virtual int GetSimulatorSpeed();   // +0x64
+	virtual int GetAppState();   // +0x64
 	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
@@ -238,13 +238,13 @@ public:
 	virtual void vfn_0xe4();
 	virtual void GetUserDataDirectory(cRZString *path);   // +0xe8
 	virtual void GetUserPluginDirectory(cRZString *path);   // +0xec
-	virtual void GetRegionDirectory(cRZString *path);   // +0xf0
+	virtual void GetRegionsDirectory(cRZString *path);   // +0xf0
 	virtual void GetMySimDirectory(cRZString *path);   // +0xf4
 	virtual void GetAlbumDirectory(cRZString *path);   // +0xf8
 	virtual void vfn_0xfc();
 	virtual void GetTempDirectory(cRZString *path);   // +0x100
 	virtual void vfn_0x104();
-	virtual void GetTestScriptsDirectory(cRZString *path);   // +0x108
+	virtual void GetTestScriptDirectory(cRZString *path);   // +0x108
 };
 class cGZPreferences
 {
@@ -492,7 +492,7 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 		case 0x0bb5c013:
 			if (gApp)
 			{
-				int speed = gApp->GetSimulatorSpeed();   // evaluated before the result's vtable is read, as below
+				int speed = gApp->GetAppState();   // evaluated before the result's vtable is read, as below
 				result->SetValue(0, cRZVariant(speed));
 				return true;
 			}
@@ -816,13 +816,13 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 			else if (arguments->HasArgument(0, "CDPlugin", 0))
 				app->GetCDPluginDirectory(&path);
 			else if (arguments->HasArgument(0, "Region", 0))
-				app->GetRegionDirectory(&path);
+				app->GetRegionsDirectory(&path);
 			else if (arguments->HasArgument(0, "MySim", 0))
 				app->GetMySimDirectory(&path);
 			else if (arguments->HasArgument(0, "Album", 0))
 				app->GetAlbumDirectory(&path);
 			else if (arguments->HasArgument(0, "TestScripts", 0))
-				app->GetTestScriptsDirectory(&path);
+				app->GetTestScriptDirectory(&path);
 			else if (arguments->HasArgument(0, "Temp", 0))
 				app->GetTempDirectory(&path);
 			else if (arguments->HasArgument(0, "Desktop", 0))

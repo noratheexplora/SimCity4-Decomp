@@ -110,7 +110,7 @@ class cIGZLanguageManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int GetLanguage();   // +0x1c
+	virtual int GetCurrentLanguage();   // +0x1c
 };
 cIGZLanguageManager *RZGetLanguageManager();   // 0x00913D7A
 
@@ -177,7 +177,7 @@ void cSC4NewsTickerWinProc::DisplayNewsFlipperLine(cISC4NewsItem *item)
 			titleFont = kNeutralFont_00b4dd94;
 			break;
 		}
-		int language = RZGetLanguageManager()->GetLanguage();
+		int language = RZGetLanguageManager()->GetCurrentLanguage();
 		cRZString title;
 		if (language == 15)
 			title = titleFont + kSmallTitleFace_00b4de48 + cRZString(*item->GetTitle()) + titleEnd;
@@ -189,7 +189,7 @@ void cSC4NewsTickerWinProc::DisplayNewsFlipperLine(cISC4NewsItem *item)
 	{
 		cRZString titleFont(kNeutralFont_00b4dd94);
 		cRZString titleEnd(kTitleEnd_00b4ddf8);
-		int language = RZGetLanguageManager()->GetLanguage();
+		int language = RZGetLanguageManager()->GetCurrentLanguage();
 		cRZString title;
 		if (language == 15)
 			title = titleFont + kSmallTitleFace_00b4de48 + cRZString(" ") + titleEnd;

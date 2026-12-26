@@ -79,9 +79,9 @@ class cISTETerrain
 public:
 	V4(0)
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual float GetCellSize();                          // +0x18
-	virtual int GetCellCountX();                          // +0x1c
-	virtual int GetCellCountZ();                          // +0x20
+	virtual float CellWidth();                          // +0x18
+	virtual int CellCountX();                          // +0x1c
+	virtual int CellCountZ();                          // +0x20
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30();
 	virtual float GetAltitude(float x, float z);          // +0x34
@@ -96,7 +96,7 @@ public:
 	virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c();
 	V4(16) V4(17)
 	virtual void vfn_0x180();
-	virtual void CellToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
 };
 extern cISC4City *gCity;                                  // 0x00B43CEC
 
@@ -135,23 +135,23 @@ struct cRouteOwnerIterator
 	cISC4RouteOwner *GetNext() { return *current++; }
 };
 
-class cISC4RouteManager
+class cISC4LotManager
 {
 public:
 	V4(0) V4(1) V4(2)
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cRouteOwnerIterator *GetOwners();             // +0x3c
 };
-extern cISC4RouteManager *gRouteManager;                  // 0x00B43D08
+extern cISC4LotManager *gLotManager;                  // 0x00B43D08
 
 typedef std::list<cISC4RouteOwner *, ListAlloc<cISC4RouteOwner *> > OwnerList;
-class cISC4RouteOwnerSource
+class cISC4NeighborsSimulator
 {
 public:
 	V4(0) V4(1) V4(2) V4(3)
-	virtual void GetOwners(OwnerList &owners);            // +0x40
+	virtual void GetAllConnections(OwnerList &owners);            // +0x40
 };
-extern cISC4RouteOwnerSource *gRouteOwnerSource;          // 0x00B43D8C
+extern cISC4NeighborsSimulator *gNeighborsSimulator;          // 0x00B43D8C
 
 class cSC4PathView
 {
@@ -164,13 +164,13 @@ private:
 	char pad_0x04[0x28];
 };
 
-class cISC4ViewLayers
+class cISC43DRender
 {
 public:
 	V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7)
 	virtual void vfn_0x80(cSC4PathView *view, int, int);  // +0x80
 };
-extern cISC4ViewLayers *gViewLayers;                      // 0x00B43DD0
+extern cISC43DRender *g3DRender;                      // 0x00B43DD0
 
 class cSC4Camera
 {
@@ -199,8 +199,8 @@ public:
 // file-static with the terrain in esi in the original
 static __declspec(noinline) float GetClampedAltitude(cISTETerrain *terrain, float x, float z)
 {
-	float width = terrain->GetCellCountX() * terrain->GetCellSize();
-	float depth = terrain->GetCellCountZ() * terrain->GetCellSize();
+	float width = terrain->CellCountX() * terrain->CellWidth();
+	float depth = terrain->CellCountZ() * terrain->CellWidth();
 	if (x < 0.0f)
 		x = 0.0f;
 	if (x >= width)
@@ -227,7 +227,7 @@ void cSC4ViewInputControlQuery::ShowAllRoutesThatIntersectCityRect(const cSC4Rec
 	{
 		pathView = new cSC4PathView;
 		pathView->Init();
-		cISC4ViewLayers *layers = gViewLayers;
+		cISC43DRender *layers = g3DRender;
 		layers->vfn_0x80(pathView, 5, 1000);
 	}
 	pathView->SetScale(scales[zoom]);
@@ -253,7 +253,7 @@ void cSC4ViewInputControlQuery::ShowAllRoutesThatIntersectCityRect(const cSC4Rec
 	if (!GetButtonToggleState(window, 1))
 		mask &= ~0x80000000;
 
-	cRouteOwnerIterator *owner = gRouteManager->GetOwners();
+	cRouteOwnerIterator *owner = gLotManager->GetOwners();
 	while (!owner->AtEnd())
 	{
 		cISC4RouteOccupant *occupant = owner->GetNext()->AsRouteOccupant();
@@ -267,8 +267,8 @@ void cSC4ViewInputControlQuery::ShowAllRoutesThatIntersectCityRect(const cSC4Rec
 			if (rect.Intersects(occupant->GetCellBounds()))
 				intersects = true;
 			float left, top, right, bottom;
-			city->CellToPosition(bounds.left, bounds.top, left, top);
-			city->CellToPosition(bounds.right, bounds.bottom, right, bottom);
+			city->CellCenterToPosition(bounds.left, bounds.top, left, top);
+			city->CellCenterToPosition(bounds.right, bounds.bottom, right, bottom);
 			cS3DVector3 center;
 			center[0] = (right + left) * 0.5f;
 			center[2] = (bottom + top) * 0.5f;
@@ -286,7 +286,7 @@ void cSC4ViewInputControlQuery::ShowAllRoutesThatIntersectCityRect(const cSC4Rec
 	}
 
 	OwnerList owners;
-	gRouteOwnerSource->GetOwners(owners);
+	gNeighborsSimulator->GetAllConnections(owners);
 	for (OwnerList::iterator it = owners.begin(), last = owners.end(); it != last; ++it)
 	{
 		cISC4RouteOccupant *occupant = (*it)->AsRouteOccupant();
@@ -300,8 +300,8 @@ void cSC4ViewInputControlQuery::ShowAllRoutesThatIntersectCityRect(const cSC4Rec
 			if (rect.Intersects(occupant->GetCellBounds()))
 				intersects = true;
 			float left, top, right, bottom;
-			city->CellToPosition(bounds.left, bounds.top, left, top);
-			city->CellToPosition(bounds.right, bounds.bottom, right, bottom);
+			city->CellCenterToPosition(bounds.left, bounds.top, left, top);
+			city->CellCenterToPosition(bounds.right, bounds.bottom, right, bottom);
 			cS3DVector3 center;
 			center[0] = (right + left) * 0.5f;
 			center[2] = (bottom + top) * 0.5f;

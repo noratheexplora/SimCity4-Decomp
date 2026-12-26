@@ -33,9 +33,9 @@ public:
 	V1 V1 V1
 	virtual const cPathPoints *GetPath(uint32_t key, int arg);                                  // +0x0c
 	V1
-	virtual const cPathPoints *FindNearestPath(int side, uint8_t direction, int kind, const cS3DVector3 &position,
+	virtual const cPathPoints *GetBestPath(int side, uint8_t direction, int kind, const cS3DVector3 &position,
 		uint32_t *key, int arg);                                                              // +0x14
-	virtual std::vector<uint32_t> GetPaths(int side, const cS3DVector3 &position, uint8_t from, uint8_t to, float tolerance);   // +0x18
+	virtual std::vector<uint32_t> GetPathsNearStartPoint(int side, const cS3DVector3 &position, uint8_t from, uint8_t to, float tolerance);   // +0x18
 };
 class cISC4NetworkOccupant
 {
@@ -43,19 +43,19 @@ public:
 	V16 V16 V16 V1
 	virtual cSC4PathInfo *GetPathInfo();                                    // +0xc4
 	V4 V4 V1
-	virtual void GetCell(int *x, int *z);                                   // +0xec
+	virtual void GetOccupiedCell(int *x, int *z);                                   // +0xec
 };
-class cISC4NetworkManager
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual cISC4NetworkOccupant **GetNeighbor(cISC4NetworkOccupant *tile, uint8_t direction, int arg, int side);   // +0x3c
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *tile, uint8_t direction, int arg, int side);   // +0x3c
 	V16 V4 V1 V1
-	virtual void AddTrain(cSC4Train *train, int x, int z);                  // +0x98
+	virtual void MarkTrainInCell(cSC4Train *train, int x, int z);                  // +0x98
 	V1
-	virtual uint32_t GetPathKey(cISC4NetworkOccupant *tile, uint8_t direction);   // +0xa0
+	virtual uint32_t GetTrainJunctionPath(cISC4NetworkOccupant *tile, uint8_t direction);   // +0xa0
 };
-extern cISC4NetworkManager *DAT_00b43d54;
+extern cISC4TrafficNetwork *DAT_00b43d54;
 
 class cSC4Train
 {
@@ -63,7 +63,7 @@ public:
 	V64 V64 V1 V1 V1
 	virtual bool StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart);   // +0x20c
 	V16 V16 V4 V1 V1 V1
-	virtual void ChooseExit(cISC4NetworkOccupant *tile, int arg, uint8_t *direction, int flag);   // +0x2ac
+	virtual void GetEdgeFromVector(cISC4NetworkOccupant *tile, int arg, uint8_t *direction, int flag);   // +0x2ac
 
 	bool EnterNextTile(int arg);
 
@@ -79,32 +79,32 @@ public:
 #pragma code_seg(".text$00559C30")
 bool cSC4Train::EnterNextTile(int arg)
 {
-	cISC4NetworkManager *manager = DAT_00b43d54;
+	cISC4TrafficNetwork *manager = DAT_00b43d54;
 	uint8_t exit = direction;
 	bool result = false;
 	uint8_t entry = (uint8_t)((exit + 2) % 4);
 	int trackSide = side & 0xf;
-	cISC4NetworkOccupant **neighbor = manager->GetNeighbor(tile, exit, 0, trackSide);
+	cISC4NetworkOccupant **neighbor = manager->GetTileInfoAtNeighborEdge(tile, exit, 0, trackSide);
 	if (neighbor)
 	{
 		cISC4NetworkOccupant *next = *neighbor;
 		cSC4PathInfo *paths = next->GetPathInfo();
-		uint32_t key = manager->GetPathKey(next, entry);
+		uint32_t key = manager->GetTrainJunctionPath(next, entry);
 		const cPathPoints *nextPath;
 		bool far = true;
 		if (key && path && (nextPath = paths->GetPath(key, 0)) != 0)
 			far = (nextPath->front() - path->back()).Length() > 2.0f;
 		if (far)
 		{
-			ChooseExit(next, arg, &exit, 1);
-			std::vector<uint32_t> keys = paths->GetPaths(trackSide, path->back(), entry, exit, 0.5f);
+			GetEdgeFromVector(next, arg, &exit, 1);
+			std::vector<uint32_t> keys = paths->GetPathsNearStartPoint(trackSide, path->back(), entry, exit, 0.5f);
 			if (!keys.empty())
 			{
 				key = keys.front();
 				nextPath = paths->GetPath(key, 0);
 			}
 			else
-				nextPath = paths->FindNearestPath(trackSide, entry, 0xff, path->back(), &key, 0);
+				nextPath = paths->GetBestPath(trackSide, entry, 0xff, path->back(), &key, 0);
 		}
 		else
 			nextPath = paths->GetPath(key, 0);
@@ -112,13 +112,13 @@ bool cSC4Train::EnterNextTile(int arg)
 		{
 			StartTrip(next, key, true);
 			int x;
-			next->GetCell(&x, &arg);
-			manager->AddTrain(this, x, arg);
-			neighbor = manager->GetNeighbor(next, (uint8_t)key, 0, 0);
+			next->GetOccupiedCell(&x, &arg);
+			manager->MarkTrainInCell(this, x, arg);
+			neighbor = manager->GetTileInfoAtNeighborEdge(next, (uint8_t)key, 0, 0);
 			if (neighbor && *neighbor)
 			{
-				(*neighbor)->GetCell(&x, &arg);
-				manager->AddTrain(this, x, arg);
+				(*neighbor)->GetOccupiedCell(&x, &arg);
+				manager->MarkTrainInCell(this, x, arg);
 			}
 			result = true;
 		}

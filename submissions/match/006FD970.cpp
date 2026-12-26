@@ -52,7 +52,7 @@ class cISC4Lot
 {
 public:
 	SLOTS4(vfn_a) SLOTS4(vfn_b) SLOTS4(vfn_c) virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void GetPosition(cS3DVector3 *position);  // +0x3c
+	virtual void GetCenter(cS3DVector3 *position);  // +0x3c
 };
 class cISC4LotManager
 {
@@ -137,7 +137,7 @@ public:
 	virtual void vfn_0x20();	virtual void vfn_0x24();	virtual void vfn_0x28();	virtual void vfn_0x2c();
 	virtual void vfn_0x30();	virtual void vfn_0x34();	virtual void vfn_0x38();	virtual void vfn_0x3c();
 	virtual void vfn_0x40();	virtual void vfn_0x44();	virtual void vfn_0x48();	virtual void vfn_0x4c();
-	virtual void GetRatings(cISC4Occupant *occupant, SC4Percentage *percentage, RatingInfo *info, bool isSchool);   // +0x50
+	virtual void GetOccupantFundingPercentages(cISC4Occupant *occupant, SC4Percentage *percentage, RatingInfo *info, bool isSchool);   // +0x50
 	void ComputeOccupantGrade(cISC4Occupant *occupant, cSC4SimGrid<uint8_t> *counts, uint32_t cellCount, cSC4SimGrid<float> *grades,
 		const int *effects, int purpose, bool isSchool, int context);
 	bool IsBuildingOnStrike(cISC4Occupant *occupant);
@@ -154,7 +154,7 @@ public:
 		*other = kPercent100_00B0D440;
 		SC4Percentage percentage;
 		RatingInfo info;
-		GetRatings(occupant, &percentage, &info, isSchool);
+		GetOccupantFundingPercentages(occupant, &percentage, &info, isSchool);
 		if (isSchool)
 		{
 			if (!civicBuildings->GetStationInfo(occupant->AsPropertyHolder(), 0xea5654b6, &info.station))
@@ -389,7 +389,7 @@ void cSC4ResidentialSimulator::ComputeOccupantGrade(cISC4Occupant *occupant, cSC
 		cS3DVector3 position;
 		cISC4Lot *lot = gLotManager_00B43D08->GetOccupantLot(occupant);
 		if (lot)
-			lot->GetPosition(&position);
+			lot->GetCenter(&position);
 		else
 			occupant->GetPosition(&position);
 		int cellX, cellZ;

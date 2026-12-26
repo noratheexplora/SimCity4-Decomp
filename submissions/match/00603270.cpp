@@ -34,7 +34,7 @@ class cIGZPersistResourceManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
-	virtual bool GetResource(const cGZPersistResourceKey &key, unsigned long iid, void **object, unsigned long flags, void *context) = 0;
+	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, unsigned long iid, void **object, unsigned long flags, void *context) = 0;
 };
 extern cIGZPersistResourceManager *gpResourceManager;   // 0x00B43CA8
 
@@ -56,7 +56,7 @@ bool GetLocalizedString(cRZString &text, unsigned long group, unsigned long inst
 	cIGZPersistResourceManager *manager = gpResourceManager;
 	cGZPersistResourceKey key(0x6534284a, group, instance);
 	cRZAutoRefCount<cISCResExemplar> exemplar;
-	if (manager->GetResource(key, 0xa52160f5, exemplar.AsPPVoid(), 0, 0))
+	if (manager->GetPrivateResource(key, 0xa52160f5, exemplar.AsPPVoid(), 0, 0))
 		return GetLocalizedString(text, exemplar->AsISCPropertyHolder(), property, flag);
 	return false;
 }

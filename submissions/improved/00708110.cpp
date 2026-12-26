@@ -40,13 +40,13 @@ struct cISC4LevelMap
 	virtual void vfn_0x14();
 	virtual uint8_t GetValue(int x, int z);           // +0x18
 };
-struct cISC4LotDeveloper
+struct cISC4LotPlacement_0x2c
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual int CheckPlacement(int left, int top, int width, int height, int a, int b, int c);   // +0x50
+	virtual int vfn_0x50(int left, int top, int width, int height, int a, int b, int c);   // +0x50
 };
 struct tBuildingInfo { int purpose; int wealth; };
 struct cISC4BuildingManager
@@ -74,24 +74,24 @@ struct cISC4FilterProvider
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual cISC4CellFilter *GetFilter();             // +0x34
 };
-struct cISC4BuildingOccupant
+struct cISC4LotConfiguration
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual uint8_t GetLevel();                       // +0x2c
+	virtual uint8_t GetGrowthStage();                       // +0x2c
 };
 struct cISC4Lot
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual cISC4BuildingOccupant *GetBuilding();     // +0x24
+	virtual cISC4LotConfiguration *GetLotConfiguration();     // +0x24
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBounds(tCellRect *out);           // +0x38
+	virtual void GetBoundingRect(tCellRect *out);           // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual float vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void GetPosition(int *x, int *z);         // +0x54
+	virtual void GetLocation(int *x, int *z);         // +0x54
 	virtual void GetSize(uint8_t *width, uint8_t *depth);   // +0x58
 	virtual int vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
@@ -156,7 +156,7 @@ struct cSC4TractDeveloper
 	cISC4BuildingManager *buildingManager;            // +0x1c
 	cISC4LevelMap *levelMap;                          // +0x20
 	char pad_0x24[8];
-	cISC4LotDeveloper *lotDeveloper;                  // +0x2c
+	cISC4LotPlacement_0x2c *lotPlacement;                  // +0x2c
 	char pad_0x30[8];
 	cISC4FilterProvider *filterProvider;              // +0x38
 	cISC4ZoneManager *zoneManager;                    // +0x3c
@@ -194,7 +194,7 @@ struct cSC4TractDeveloper
 		int x, z;
 		tZoneInfo info;
 		int result = 0x1b;
-		lot->GetPosition(&x, &z);
+		lot->GetLocation(&x, &z);
 		zoneDeveloper->GetZoneInfo(&info);
 		if (!ZoneTypesMatch(info.zoneType, zoneManager->GetZoneType(x, z)))
 			result = 6;
@@ -224,8 +224,8 @@ struct cSC4TractDeveloper
 		if (result == 0x1b)
 		{
 			tCellRect bounds;
-			lot->GetBounds(&bounds);
-			int test = lotDeveloper->CheckPlacement(bounds.left, bounds.top, bounds.Width(), bounds.Height(), 0, 0, 0);
+			lot->GetBoundingRect(&bounds);
+			int test = lotPlacement->vfn_0x50(bounds.left, bounds.top, bounds.Width(), bounds.Height(), 0, 0, 0);
 			if (test != 8 && test != 7)
 			{
 				switch (test)
@@ -266,10 +266,10 @@ struct cSC4TractDeveloper
 					}
 					if (result == 0x1b)
 					{
-						cISC4BuildingOccupant *occupant = lot->GetBuilding();
+						cISC4LotConfiguration *occupant = lot->GetLotConfiguration();
 						if (occupant)
 						{
-							unsigned char oldStage = occupant->GetLevel();
+							unsigned char oldStage = occupant->GetGrowthStage();
 							bool higher = type->wealth == wealth ? i0x8c > oldStage : i0x8c >= oldStage;
 							if (!higher)
 								result = 0x11;
@@ -318,7 +318,7 @@ int cSC4TractDeveloper::ProposeForLots()
 		if (lot->vfn_0x84() != 3 && result != 6)
 			b0x108 = true;
 		int x, z;
-		lot->GetPosition(&x, &z);
+		lot->GetLocation(&x, &z);
 		if (result != 0x1b)
 		{
 			if (result > best)
@@ -346,7 +346,7 @@ int cSC4TractDeveloper::ProposeForLots()
 							tProposal *proposal = NewProposal();
 							proposal->kind = 2;
 							proposal->lot = lot;
-							lot->GetPosition(&proposal->x, &proposal->z);
+							lot->GetLocation(&proposal->x, &proposal->z);
 							proposal->width = lotWidth;
 							proposal->depth = lotDepth;
 							proposal->i0x10 = lot->vfn_0x5c();

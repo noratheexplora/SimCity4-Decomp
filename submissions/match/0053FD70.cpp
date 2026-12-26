@@ -20,7 +20,7 @@ struct cISC4Occupant {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void GetCellRect(CellRect *rect);
+    virtual void GetBoundingCityCells(CellRect *rect);
 };
 struct cISC4PathInfo {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
@@ -51,8 +51,8 @@ struct cSC4PathInfo {
 void cSC4PathInfo::MakeTunnelPaths(cISC4NetworkOccupant *from, cISC4NetworkOccupant *to)
 {
     CellRect fromRect, toRect;
-    from->AsOccupant()->GetCellRect(&fromRect);
-    to->AsOccupant()->GetCellRect(&toRect);
+    from->AsOccupant()->GetBoundingCityCells(&fromRect);
+    to->AsOccupant()->GetBoundingCityCells(&toRect);
     unsigned char direction = 0;
     if (fromRect.x0 < toRect.x0) direction = 2;
     else if (fromRect.z0 < toRect.z0) direction = 3;

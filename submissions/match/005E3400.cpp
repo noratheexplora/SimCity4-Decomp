@@ -54,7 +54,7 @@ private:
 	signed char mSide;                                                       // +0x78
 	char pad_0x79[0xA8 - 0x79];
 };
-class cISC43DOccupantModels : public cIGZUnknown
+class cISC43DPlaceableObject : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C();
@@ -71,8 +71,8 @@ public:
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual bool HasModel(cIS3DModelInstance *model);                        // +0x6C
-	virtual void AddModel(cIS3DModelInstance *model);                        // +0x70
+	virtual bool IsModelInserted(cIS3DModelInstance *model);                        // +0x6C
+	virtual void InsertModel(cIS3DModelInstance *model);                        // +0x70
 	virtual void RemoveModel(cIS3DModelInstance *model);                     // +0x74
 };
 struct cGZPersistResourceKey
@@ -84,7 +84,7 @@ class cISCResExemplar : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cIGZPropertyHolder *AsPropertyHolder();                          // +0x1C
+	virtual cIGZPropertyHolder *AsISCPropertyHolder();                          // +0x1C
 };
 class cIGZPersistResourceManager : public cIGZUnknown
 {
@@ -107,11 +107,11 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cIGZPropertyHolder *AsPropertyHolder();                          // +0x18
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void GetTransform(cS3DVector3 &scale, cS3DVector3 &translation);  // +0x28
+	virtual void GetBoundingBox(cS3DVector3 &scale, cS3DVector3 &translation);  // +0x28
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual cISC43DOccupantModels *GetModels();                              // +0x4C
-	virtual cISC43DOccupantModels *CreateModels();                           // +0x50
+	virtual cISC43DPlaceableObject *GetPlaceableObject();                              // +0x4C
+	virtual cISC43DPlaceableObject *GetOrCreatePlaceableObject();                           // +0x50
 };
 class cISC4LotRetainingWallOccupant : public cIGZUnknown
 {
@@ -136,7 +136,7 @@ inline cISC4LotRetainingWallModel *GetWallModel(cIS3DModelInstance *instance)
 		result->AddRef();
 	return result;
 }
-bool FindWallModel(cISC43DOccupantModels *models, int32_t side, cSC4LotRetainingWallModel **model)   // 0x5E2FC0
+bool FindWallModel(cISC43DPlaceableObject *models, int32_t side, cSC4LotRetainingWallModel **model)   // 0x5E2FC0
 {
 	uint32_t count = 16;
 	cIS3DModelInstance *instances[16];
@@ -166,11 +166,11 @@ bool AddRetainingWallModel(cISC4Occupant *occupant, cISC4LotRetainingWallOccupan
 	cIGZPropertyHolder *properties = occupant->AsPropertyHolder();
 	if (properties)
 	{
-		cRZAutoRefCount<cISC43DOccupantModels> models;
+		cRZAutoRefCount<cISC43DPlaceableObject> models;
 		if (add)
-			models = occupant->CreateModels();
+			models = occupant->GetOrCreatePlaceableObject();
 		else
-			models = occupant->GetModels();
+			models = occupant->GetPlaceableObject();
 		if (models)
 		{
 			if (add)
@@ -189,14 +189,14 @@ bool AddRetainingWallModel(cISC4Occupant *occupant, cISC4LotRetainingWallOccupan
 					cISCResExemplar *exemplar;
 					if (gResourceManager->GetResource(cGZPersistResourceKey(0x6534284a, 0x88cd66e9, 1), 0xa52160f5, (void **)&exemplar, 0, 0))
 					{
-						properties = exemplar->AsPropertyHolder();
+						properties = exemplar->AsISCPropertyHolder();
 						GetPropertyValue(properties, 0x295961f2, heights);
 						GetPropertyValue(properties, 0x295961f3, &type);
 						exemplar->Release();
 					}
 				}
 				tScaleTranslate transform;
-				occupant->GetTransform(transform.scale, transform.translation);
+				occupant->GetBoundingBox(transform.scale, transform.translation);
 				model->SetSpecification(heights.begin(), type);
 				bool built;
 				model->Build(transform.scale, side, &built);
@@ -207,8 +207,8 @@ bool AddRetainingWallModel(cISC4Occupant *occupant, cISC4LotRetainingWallOccupan
 					if (display)
 					{
 						cISC43DRender *render = g3DRender;
-						if (render && !render->HasModel(model))
-							render->AddModel(model);
+						if (render && !render->IsModelInserted(model))
+							render->InsertModel(model);
 					}
 					uint32_t sides = wall->GetSides();
 					side = 1 << side;   // the original builds the bit in the register of the parameter
@@ -228,7 +228,7 @@ bool AddRetainingWallModel(cISC4Occupant *occupant, cISC4LotRetainingWallOccupan
 				if (FindWallModel(models, side, &model))
 				{
 					cISC43DRender *render = g3DRender;
-					if (render->HasModel(model))
+					if (render->IsModelInserted(model))
 						render->RemoveModel(model);
 					models->RemoveModel(model);
 					model->SetOwner(0);

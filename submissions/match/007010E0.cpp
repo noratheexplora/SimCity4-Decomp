@@ -1,12 +1,12 @@
 struct cS3DVector3 { float x, y, z; };
 
-class cISC4OccupantType
+class cISCPropertyHolder
 {
 public:
 	virtual void vfn_0x00();
 	virtual void vfn_0x04();
 	virtual void vfn_0x08();
-	virtual bool IsOfType(int type);  // +0x0C
+	virtual bool HasProperty(int type);  // +0x0C
 };
 
 class cISC4Occupant
@@ -18,7 +18,7 @@ public:
 	virtual void vfn_0x0C();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual cISC4OccupantType *GetOccupantType();  // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();  // +0x18
 	virtual unsigned int GetType();                // +0x1C
 	virtual void GetPosition(cS3DVector3 *position);  // +0x20
 };
@@ -54,7 +54,7 @@ bool cOccupantFilterInRect::IsOccupantIncluded(cISC4Occupant *occupant)
 	occupant->GetPosition(&position);
 	if (!mBounds.Contains(position.x, position.z))
 		return false;
-	if (mOccupantType && !occupant->GetOccupantType()->IsOfType(mOccupantType))
+	if (mOccupantType && !occupant->AsPropertyHolder()->HasProperty(mOccupantType))
 		return false;
 	return true;
 }

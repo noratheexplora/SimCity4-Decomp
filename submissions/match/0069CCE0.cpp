@@ -18,10 +18,10 @@ template <class T> struct ServiceAllocator_0069CCE0 {
 };
 template <class T, class U> inline bool operator==(const ServiceAllocator_0069CCE0<T> &, const ServiceAllocator_0069CCE0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ServiceAllocator_0069CCE0<T> &, const ServiceAllocator_0069CCE0<U> &) { return false; }
-struct cISC4OccupantType_0069CCE0
+struct cISCPropertyHolder_0069CCE0
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual bool IsType(uint32_t type);		   // +0x0c
+	virtual bool HasProperty(uint32_t type);		   // +0x0c
 };
 struct cISC4Occupant_0069CCE0
 {
@@ -29,7 +29,7 @@ struct cISC4Occupant_0069CCE0
 	virtual uint32_t AddRef();					// +0x04
 	virtual uint32_t Release();				   // +0x08
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4OccupantType_0069CCE0 *GetTypeInfo();   // +0x18
+	virtual cISCPropertyHolder_0069CCE0 *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual bool IsOccupantGroup(uint32_t group);  // +0x58
 };
@@ -71,7 +71,7 @@ bool IsDeveloped_0069CCE0(unsigned char zone);		 // 0x695260
 struct cISC4BuildingDevelopmentSimulator_0069CCE0
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void SetDemand(int type, float *values, int count);   // +0x1c
+	virtual void AddNewBuildingOccupant(int type, float *values, int count);   // +0x1c
 	int field_0x04;
 };
 struct cIGZMessageTarget2_0069CCE0 { virtual bool DoMessage(cIGZMessage2_0069CCE0 *message); };
@@ -120,7 +120,7 @@ bool cSC4BuildingDevelopmentSimulator_0069CCE0::DoMessage(cIGZMessage2_0069CCE0 
 		vals[0] = parameters->GetParameter(1)->GetValFloat32();
 		vals[1] = parameters->GetParameter(2)->GetValFloat32();
 		vals[2] = -1.0f;
-		SetDemand(type, vals, 2);
+		AddNewBuildingOccupant(type, vals, 2);
 		break;
 	}
 	case 0x278e6003:
@@ -161,7 +161,7 @@ bool cSC4BuildingDevelopmentSimulator_0069CCE0::DoMessage(cIGZMessage2_0069CCE0 
 	case 0x99ef1142:
 	{
 		cISC4Occupant_0069CCE0 *occ = (cISC4Occupant_0069CCE0 *)message->GetVoid1();
-		if (!occ->GetTypeInfo()->IsType(0x29244db) && (occ->IsOccupantGroup(0x150a) || occ->IsOccupantGroup(0x150b)))
+		if (!occ->AsPropertyHolder()->HasProperty(0x29244db) && (occ->IsOccupantGroup(0x150a) || occ->IsOccupantGroup(0x150b)))
 		{
 			occupants.push_back(occ);
 			occ->AddRef();
@@ -171,7 +171,7 @@ bool cSC4BuildingDevelopmentSimulator_0069CCE0::DoMessage(cIGZMessage2_0069CCE0 
 	case 0x99ef1143:
 	{
 		cISC4Occupant_0069CCE0 *occ = (cISC4Occupant_0069CCE0 *)message->GetVoid1();
-		if (!occ->GetTypeInfo()->IsType(0x29244db) && (occ->IsOccupantGroup(0x150a) || occ->IsOccupantGroup(0x150b)))
+		if (!occ->AsPropertyHolder()->HasProperty(0x29244db) && (occ->IsOccupantGroup(0x150a) || occ->IsOccupantGroup(0x150b)))
 		{
 			std::list<cISC4Occupant_0069CCE0 *, ServiceAllocator_0069CCE0<cISC4Occupant_0069CCE0 *> >::iterator it = std::find(occupants.begin(), occupants.end(), occ);
 			if (it != occupants.end())

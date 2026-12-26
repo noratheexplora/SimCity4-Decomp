@@ -49,8 +49,8 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual int GetCellCountX();            // 0x1c
-	virtual int GetCellCountZ();            // 0x20
+	virtual int CellCountX();            // 0x1c
+	virtual int CellCountZ();            // 0x20
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
@@ -76,7 +76,7 @@ public:
 	virtual void vfn_0x7c();
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
-	virtual bool IsCellWater(int x, int z); // 0x88
+	virtual bool CellHasWater(int x, int z); // 0x88
 };
 #define VIRTUALS_4(n) virtual void vfn_##n##0(); virtual void vfn_##n##4(); virtual void vfn_##n##8(); virtual void vfn_##n##c();
 #define VIRTUALS_16(n) VIRTUALS_4(n##0) VIRTUALS_4(n##1) VIRTUALS_4(n##2) VIRTUALS_4(n##3)
@@ -166,8 +166,8 @@ int cSC4PlumbingSimulator::GetDistanceToWater(int x, int z, int type, int radius
 	cISTETerrain *terrain = city->GetTerrain();
 	if (terrain)
 	{
-		int countX = terrain->GetCellCountX();
-		int countZ = terrain->GetCellCountZ();
+		int countX = terrain->CellCountX();
+		int countZ = terrain->CellCountZ();
 		cRZRect bounds(x - radius, z - radius, x + radius, z + radius);
 		if (bounds.left < 0)
 			bounds.left = 0;
@@ -182,7 +182,7 @@ int cSC4PlumbingSimulator::GetDistanceToWater(int x, int z, int type, int radius
 		spiral.Reset(x, z);
 		while (spiral.GetNext(x, z))
 		{
-			if (terrain->IsCellWater(x, z))
+			if (terrain->CellHasWater(x, z))
 				return spiral.Steps();
 		}
 	}

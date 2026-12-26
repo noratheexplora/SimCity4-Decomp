@@ -8,7 +8,7 @@ struct IRect { int l, t, r, b;
   bool Contains(int x, int y) const { return x >= l && y >= t && x < r && y < b; }
   int W() const { return r - l; } int H() const { return b - t; } };
 struct cGZWinColorPicker2 {
-    V64 V16 V4 V4 V1 V1 V1 V1 virtual void Redraw();
+    V64 V16 V4 V4 V1 V1 V1 V1 virtual void InvalidateSelfAndParents();
     char pad_0x4[0xd4];
     bool alphaHueDrag, satValDrag;
     char pad_0xda[2];
@@ -59,7 +59,7 @@ bool cGZWinColorPicker2::GZOnMouseDownL(int x, int y, int flags)
     if ((alphaHueDrag = PointToAlphaHue(x, y, color, false)) != 0 || (satValDrag = PointToSatVal(x, y, &sat, &val, false)) != 0)
     {
         colorValue = ComputeColor(color, sat, val);
-        Redraw();
+        InvalidateSelfAndParents();
         GZSetCapture();
     }
     return true;

@@ -28,11 +28,11 @@ __forceinline float Clamp(float value, float low, float high) { return value < l
 template <class T> inline const T &Min(const T &a, const T &b) { return b < a ? b : a; }
 template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
 template <class T> __forceinline T Lerp(const T &from, const T &to, float t) { return to * t + from * (1.0f - t); }
-struct cAltitudeSource_00B43D1C
+struct cISC4EffectsManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual float GetAltitude();                      // +0x28
+	virtual float GetTallestBuildingAltitude();                      // +0x28
 };
 struct cAltitudeSource_00B43CF4
 {
@@ -43,7 +43,7 @@ struct cAltitudeSource_00B43CF4
 	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual float GetAltitude();                      // +0x58
 };
-extern cAltitudeSource_00B43D1C *DAT_00b43d1c;
+extern cISC4EffectsManager *DAT_00b43d1c;
 extern cAltitudeSource_00B43CF4 *DAT_00b43cf4;
 struct cSC4Airplane
 {
@@ -83,7 +83,7 @@ struct cSC4Airplane
 float cSC4Airplane::GetBaseAltitude()
 {
 	cAltitudeSource_00B43CF4 *source = DAT_00b43cf4;
-	float a = DAT_00b43d1c->GetAltitude();
+	float a = DAT_00b43d1c->GetTallestBuildingAltitude();
 	float b = source->GetAltitude();
 	return Max(b, a);
 }

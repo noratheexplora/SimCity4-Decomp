@@ -66,7 +66,7 @@ public:
 	char pad_0x00[0x30];
 	cIGZGDriver *mDriver;                  // +0x30
 };
-class cISC4Renderer
+class cISC43DRender
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24)
@@ -94,9 +94,9 @@ public:
 	SLOT(3c) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70)
 	virtual float GetSeaLevel();                                           // +0x74
 	SLOT(78) SLOT(7c) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b) SLOT4(c) SLOT4(d) SLOT4(e) SLOT4(f) SLOT4(10) SLOT(110) SLOT(114)
-	virtual bool IsCellSplitFlipped(int x, int z);                              // +0x118
+	virtual bool IsTriangulationFlipped(int x, int z);                              // +0x118
 };
-extern cISC4Renderer *DAT_00b43dd0;
+extern cISC43DRender *DAT_00b43dd0;
 extern cISC4City *DAT_00b43cec;
 extern cISTETerrain *DAT_00b43cf4;
 extern const unsigned int gBorderColors[];                 // 0xAA2B84, by distance to the city border
@@ -174,7 +174,7 @@ void SC4RenderRegionBorderMasks()
 				vertices[3].x = (x + 1) * cellWidthX;
 				vertices[3].y = std::max((int)seaLevel, (int)terrain->GetAltitudeAtVertex(x + 1, z + 1));
 				vertices[3].z = (z + 1) * cellWidthZ;
-				context->DrawIndexedPrims(0, 6, terrain->IsCellSplitFlipped(x, z) ? gFlippedCellIndices : gCellIndices);
+				context->DrawIndexedPrims(0, 6, terrain->IsTriangulationFlipped(x, z) ? gFlippedCellIndices : gCellIndices);
 			}
 		}
 	}

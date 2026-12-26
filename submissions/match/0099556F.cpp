@@ -106,7 +106,7 @@ struct cIGZWinGrid
 	virtual void vfn_0x5c();
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
-	virtual void SetBorders(int l, int t, int r, int b);
+	virtual void SetCellGutters(int l, int t, int r, int b);
 	virtual void vfn_0x6c();
 	virtual void vfn_0x70();
 	virtual void vfn_0x74();
@@ -123,14 +123,14 @@ struct cIGZWinGrid
 	virtual void vfn_0xa0();
 	virtual void vfn_0xa4();
 	virtual void vfn_0xa8();
-	virtual void SetColumnText(int col, uint32_t id);
+	virtual void SetSelection(int col, uint32_t id);
 	virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
 	virtual void vfn_0xbc();
 	virtual void vfn_0xc0();
 	virtual void vfn_0xc4();
-	virtual void GetCellArea(cRect *r);
+	virtual void GetCellUsedRange(cRect *r);
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
 	virtual void vfn_0xd4();
@@ -146,7 +146,7 @@ struct cIGZWinGrid
 	virtual void vfn_0xfc();
 	virtual void vfn_0x100();
 	virtual void SetColumnWidth(int col, int a, int w);
-	virtual void SetRowHeight(int h);
+	virtual void SetDefaultRowHeight(int h);
 	virtual void vfn_0x10c();
 	virtual void vfn_0x110();
 	virtual void vfn_0x114();
@@ -181,18 +181,18 @@ struct cIGZWinGrid
 	virtual void vfn_0x188();
 	virtual void vfn_0x18c();
 	virtual void vfn_0x190();
-	virtual void InsertRows(int at, int n, int f);
+	virtual void DeleteRows(int at, int n, int f);
 	virtual void vfn_0x198();
 	virtual void vfn_0x19c();
 	virtual void vfn_0x1a0();
-	virtual void SetColumnID(int col, uint32_t id);
+	virtual void MakeCellVisible(int col, uint32_t id);
 	virtual void vfn_0x1a8();
 	virtual void vfn_0x1ac();
 	virtual void vfn_0x1b0();
 	virtual void vfn_0x1b4();
 	virtual void vfn_0x1b8();
 	virtual void vfn_0x1bc();
-	virtual void SetCellText(int col, int row, const char *text, int len, int a, int b);
+	virtual void SetCellTextValue(int col, int row, const char *text, int len, int a, int b);
 };
 struct cIGZFont
 {
@@ -233,7 +233,7 @@ struct cIGZFont
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual int GetLineHeight(int a, int b);
+	virtual int CharHeight(int a, int b);
 	virtual void vfn_0x98();
 	virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
@@ -244,7 +244,7 @@ struct cIGZFont
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
 	virtual void vfn_0xbc();
-	virtual int GetTextWidth(const char *text, int len);
+	virtual int GetStringWidth(const char *text, int len);
 };
 struct cIGZWinParent
 {
@@ -411,27 +411,27 @@ struct cGZWinIMECandidateList : cIGZWinBase, cIGZWinSelf
 #pragma code_seg(".text$0099556F")
 void cGZWinIMECandidateList::SetupWindow(cGZIMECandidateListData *data)
 {
-	int lineHeight = font->GetLineHeight(0, 0);
+	int lineHeight = font->CharHeight(0, 0);
 	cRect cell;
-	grid->GetCellArea(&cell);
+	grid->GetCellUsedRange(&cell);
 	int rows = cell.b - cell.t;
 	if (rows)
-		grid->InsertRows(0, rows, 3);
-	grid->SetRowHeight(lineHeight);
+		grid->DeleteRows(0, rows, 3);
+	grid->SetDefaultRowHeight(lineHeight);
 	int numWidth = 12;
 	int textWidth = 12;
 	for (uint32_t i = 0; i < data->count; i++)
 	{
 		cRZString str;
 		RZStringSprintf(&str, "%d", i + 1);
-		grid->SetCellText(0, i, str.data(), str.size(), 1, 0);
-		int w = font->GetTextWidth(str.data(), str.size()) + 2;
+		grid->SetCellTextValue(0, i, str.data(), str.size(), 1, 0);
+		int w = font->GetStringWidth(str.data(), str.size()) + 2;
 		if (numWidth < w)
 			numWidth = w;
 		cWideString wide(data->items[i]);
 		RZTextToString(wide.data(), wide.size(), 0x10, str);
-		grid->SetCellText(1, i, str.data(), str.size(), 1, 0);
-		w = font->GetTextWidth(str.data(), str.size()) + 2;
+		grid->SetCellTextValue(1, i, str.data(), str.size(), 1, 0);
+		w = font->GetStringWidth(str.data(), str.size()) + 2;
 		if (textWidth < w)
 			textWidth = w;
 	}
@@ -443,13 +443,13 @@ void cGZWinIMECandidateList::SetupWindow(cGZIMECandidateListData *data)
 	int col1 = border2 + textWidth;
 	int width = col1 + numWidth;
 	int height = (border2 + lineHeight) * visible;
-	grid->SetBorders(border, border, border, border);
+	grid->SetCellGutters(border, border, border, border);
 	grid->SetColumnWidth(0, 1, border2 + numWidth);
 	grid->SetColumnWidth(1, 1, col1);
 	grid->AsIGZWin()->SetSize(width, height);
 	grid->AsIGZWin()->SetMinSize(6, 6);
-	grid->SetColumnText(0, data->colID);
-	grid->SetColumnID(0, data->colID);
+	grid->SetSelection(0, data->colID);
+	grid->MakeCellVisible(0, data->colID);
 	cSize windowSize(width + 0xe, height + 0xc);
 	SetSize(windowSize.width, windowSize.height);
 	cSize parentSize(parent->GetWidth(), parent->GetHeight());

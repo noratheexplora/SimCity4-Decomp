@@ -213,14 +213,14 @@ struct cISC4Lot {
 	V4 V4 V1 V1
 	virtual void GetBoundingRect(cRZRect &rect);                   // +0x38
 	V16 V16 V4 V1 V1 V1
-	virtual std::vector<TripMap> &GetTrips();                      // +0xd8
+	virtual std::vector<TripMap> &GetPopulations();                      // +0xd8
 };
 struct cISC4LotManager { V4 V1 V1 virtual cISC4Lot *GetLot(int cellX, int cellZ, bool); };   // +0x18
 extern cISC4LotManager *gLotManager;   // 0xB43D08
-struct cISC4Occupant { V4 V1 V1 virtual void GetCell(int &cellX, int &cellZ); };             // +0x18
-typedef std::list<cISC4Occupant *, ConnectionListAlloc<cISC4Occupant *> > OccupantList;
-struct cISC4TransitManager { V16 virtual void GetOccupants(OccupantList &occupants); };      // +0x40
-extern cISC4TransitManager *gB43D8C;
+struct cISC4NeighborConnection { V4 V1 V1 virtual void GetConnectionCell(int &cellX, int &cellZ); };   // +0x18
+typedef std::list<cISC4NeighborConnection *, ConnectionListAlloc<cISC4NeighborConnection *> > NeighborConnectionList;
+struct cISC4NeighborsSimulator { V16 virtual void GetAllConnections(NeighborConnectionList &occupants); };      // +0x40
+extern cISC4NeighborsSimulator *gB43D8C;
 void SetPropertyList(cISCPropertyHolder *holder, uint32_t id, const std::vector<uint32_t> &values);   // 0x5FE6B0
 
 struct tCellConnection {
@@ -235,7 +235,7 @@ struct tSubnetwork { std::map<uint32_t, int> trips; int totals[4]; };   // 0x1c 
 class cSC4TrafficSimulator {
 public:
 	V16 V4
-	virtual int GetTripCount(cISCPropertyHolder *source, int kind);       // +0x50
+	virtual int GetMaxTripCapacity(cISCPropertyHolder *source, int kind);       // +0x50
 	bool AssignLots(const cDeadline &limit, cScanningIterator *cells);
 private:
 	cISCPropertyHolder *FindSource(int kind, int cellX, int cellZ);       // 0x7114E0
@@ -323,7 +323,7 @@ bool cSC4TrafficSimulator::AssignLots(const cDeadline &limit, cScanningIterator 
 			if (idCount)
 			{
 				SetPropertyList(lot->AsPropertyHolder(), 0x2a4f9c74, ids);
-				std::vector<TripMap> &trips = lot->GetTrips();
+				std::vector<TripMap> &trips = lot->GetPopulations();
 				for (std::vector<TripMap>::iterator tripMap = trips.begin(), tripsEnd = trips.end(); tripMap != tripsEnd; ++tripMap)
 				{
 					for (TripMap::iterator trip = tripMap->begin(), tripEnd = tripMap->end(); trip != tripEnd; ++trip)
@@ -339,7 +339,7 @@ bool cSC4TrafficSimulator::AssignLots(const cDeadline &limit, cScanningIterator 
 				{
 					tSubnetwork &subnetwork = subnetworks[ids[i]];
 					for (int kind = 0; kind < 4; kind++)
-						subnetwork.totals[kind] += GetTripCount(source, kind);
+						subnetwork.totals[kind] += GetMaxTripCapacity(source, kind);
 				}
 			}
 			else
@@ -347,12 +347,12 @@ bool cSC4TrafficSimulator::AssignLots(const cDeadline &limit, cScanningIterator 
 		}
 		else
 		{
-			OccupantList occupants;
-			gB43D8C->GetOccupants(occupants);
-			for (OccupantList::iterator occupant = occupants.begin(), end = occupants.end(); occupant != end; ++occupant)
+			NeighborConnectionList neighborConnections;
+			gB43D8C->GetAllConnections(neighborConnections);
+			for (NeighborConnectionList::iterator connection = neighborConnections.begin(), end = neighborConnections.end(); connection != end; ++connection)
 			{
 				int x, z;
-				(*occupant)->GetCell(x, z);
+				(*connection)->GetConnectionCell(x, z);
 				int insideX = x;
 				int insideZ = z;
 				if (x == -1)
@@ -372,7 +372,7 @@ bool cSC4TrafficSimulator::AssignLots(const cDeadline &limit, cScanningIterator 
 						{
 							int counts[4];
 							for (int kind = 0; kind < 4; kind++)
-								counts[kind] = GetTripCount(source, kind);
+								counts[kind] = GetMaxTripCapacity(source, kind);
 							for (int side = 0; side < 4; side++)
 							{
 								unsigned short id = connection->subnetworks[side];

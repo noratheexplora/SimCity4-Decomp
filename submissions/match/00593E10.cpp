@@ -57,7 +57,7 @@ struct cLayerVector { cEffectLayer **first, **last, **end; unsigned size() const
 struct cSC4EffectsManager
 {
 	V4 V1 V1 V1
-	virtual bool CreateEffect(const char *name, void **effect);   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
 	void UpdateDetail();                         // 0x00593B90
 	char pad_0x4[0xb8c - 4];
 	bool field_0xb8c;
@@ -126,7 +126,7 @@ void cSC4EffectsManager::DoRenderPropertiesChanged()
 		}
 		if (atmosphere && !atmosphericEffect)
 		{
-			if (CreateEffect("atmospheric_effects", atmosphericEffect.AsPPVoid()))
+			if (CreateVisualEffect("atmospheric_effects", atmosphericEffect.AsPPVoid()))
 				atmosphericEffect->Start(0);
 		}
 		if (waterEffect && (!water || oldDetail != effectDetail))
@@ -136,7 +136,7 @@ void cSC4EffectsManager::DoRenderPropertiesChanged()
 		}
 		if (water && !waterEffect)
 		{
-			if (CreateEffect("water_effects", waterEffect.AsPPVoid()))
+			if (CreateVisualEffect("water_effects", waterEffect.AsPPVoid()))
 				waterEffect->Start(0);
 		}
 	}

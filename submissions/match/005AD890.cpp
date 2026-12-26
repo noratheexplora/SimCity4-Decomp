@@ -32,9 +32,9 @@ struct cISC4VisualEffect
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetTransform(cS3DTransform *transform);   // +0x20
 };
-struct cISC4VisualEffectsManager { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual bool CreateVisualEffect(const char *name, void **effect); };
+struct cISC4EffectsManager { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual bool CreateVisualEffect(const char *name, void **effect); };
 struct cFollowedObject { char p0[0x1c]; cS3DVector3 vel; char p28[0x44 - 0x28]; cISC4VisualEffect* effect; };
-extern cISC4VisualEffectsManager* DAT_00b43d1c;
+extern cISC4EffectsManager* DAT_00b43d1c;
 struct cSC4FakePerspective { char p0[0x188]; int startMode; int stopMode; char p190[0x1e8 - 0x190]; cPerspectiveSettings* settings;
     bool ApplyFakePerspective(float bias, cCameraView* cam, cFollowedObject* object, cS3DVector3* pos, float* scale); };
 #pragma code_seg(".text$005AD890")
@@ -66,7 +66,7 @@ bool cSC4FakePerspective::ApplyFakePerspective(float bias, cCameraView* cam, cFo
             object->vel += settings->bounceFactor * cam->right * rx;
             object->vel += settings->bounceFactor * cam->up * ry;
             cRZAutoRefCount<cISC4VisualEffect> effect;
-            cISC4VisualEffectsManager *effects = DAT_00b43d1c;
+            cISC4EffectsManager *effects = DAT_00b43d1c;
             if (effects->CreateVisualEffect("camera_collision", effect.AsPPVoid()))
             {
                 cS3DTransform transform;

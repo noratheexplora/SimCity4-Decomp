@@ -15,13 +15,13 @@ struct cSC4Helicopter_00a990d8_VT {        // vtable 00a990d8, 25 slots (OpenSC4
     virtual int AddProperty_11(int, int, int);   // +0x2c
     virtual int AddProperty_12(int, int, int);   // +0x30
     virtual int AddProperty_13(int, int, int);   // +0x34
-    virtual int AddProperty_14(int, int, int);   // +0x38
-    virtual int AddProperty_15(int, int);   // +0x3c
+    virtual int vfn_0x3C(int, int, int);   // +0x38
+    virtual int AddProperty(int, int);   // +0x3c
     virtual int CopyAddProperty(int, int);   // +0x40
     virtual int RemoveProperty(int, int);   // +0x44
     virtual int RemoveAllProperties(int);   // +0x48
     virtual int EnumProperties(int, int, int);   // +0x4c
-    virtual int EnumProperties_20(int, int);   // +0x50
+    virtual int EnumProperties(int, int);   // +0x50
     virtual int CompactProperties();   // +0x54
     virtual int slot22(int);   // +0x58
     virtual int slot23(int);   // +0x5c
@@ -42,8 +42,8 @@ struct cSC4Helicopter_00a99158_VT {        // vtable 00a99158, 34 slots (OpenSC4
     virtual int slot3();   // +0xc
     virtual int slot4();   // +0x10
     virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment();   // +0x18
-    virtual int GetTractCountZ();   // +0x1c
+    virtual int AsPropertyHolder();   // +0x18
+    virtual int GetType();   // +0x1c
     virtual int slot8(int);   // +0x20
     virtual int slot9(int);   // +0x24
     virtual int GetBoundingBox(int, int);   // +0x28
@@ -55,7 +55,7 @@ struct cSC4Helicopter_00a99158_VT {        // vtable 00a99158, 34 slots (OpenSC4
     virtual int GetHighlight();   // +0x40
     virtual int SetHighlight(int, int);   // +0x44
     virtual int SetVisibility(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h__();   // +0x4c
+    virtual int GetPlaceableObject();   // +0x4c
     virtual int GetOrCreatePlaceableObject();   // +0x50
     virtual int SetPlaceableObject(int);   // +0x54
     virtual int IsOccupantGroup(int);   // +0x58
@@ -63,8 +63,8 @@ struct cSC4Helicopter_00a99158_VT {        // vtable 00a99158, 34 slots (OpenSC4
     virtual int GetOccupantGroups(int);   // +0x60
     virtual int GetOccupantManagerBBox(int);   // +0x64
     virtual int SetOccupantManagerBBox(int);   // +0x68
-    virtual int CanHandleOccupant(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes(int);   // +0x70
+    virtual int GetLotTag(int);   // +0x6c
+    virtual int SetLotTag(int);   // +0x70
     virtual int SetFlag(int);   // +0x74
     virtual int SetAllFlags(int);   // +0x78
     virtual int ClearFlag(int);   // +0x7c
@@ -272,18 +272,18 @@ struct Brain { int p0; long active; char pad[0x8c]; char* phys; };
 
 struct cSC4Helicopter {
     V16 V4 V4 V1
-    virtual void SetMode(int); // 25
+    virtual void SetDispatchState(int); // 25
     V4 V1 V1
-    virtual float LiftState(); // 32
-    virtual void SetLiftState(float, float); // 33
+    virtual float GetOpacity(); // 32
+    virtual void SetOpacity(float, float); // 33
     V16 V1 V1
-    virtual void SetGoal(int, int, float, int, int, int, int); // 52
-    virtual void GoalDone(); // 53
+    virtual void PushState(int, int, float, int, int, int, int); // 52
+    virtual void PopState(); // 53
     V1 V1
-    virtual Goal* GoalData(); // 56
-    virtual int CheckGoal(int); // 57
+    virtual Goal* GetState(); // 56
+    virtual int FindState(int); // 57
     V1
-    virtual int GoalType(); // 59
+    virtual int GetBehavior(); // 59
     char pad0[0x3c];
     Vec3 pos;
     Vec3 tgt;
@@ -318,11 +318,11 @@ template <class T> inline T *W_addr(T &r) { return &r; }
 #pragma code_seg(".text$0053BBA0")
 void cSC4Helicopter::AI_PursueGoal(float dt)
 {
-    switch (GoalType())
+    switch (GetBehavior())
     {
         case 0x34:
         {
-            Goal* goal = GoalData();
+            Goal* goal = GetState();
             IObj* c_155 = *(IObj* *)&goal->obj;
             if (c_155 && 0x10 == c_155->Type())
             {
@@ -341,7 +341,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
                 AimSpotlight(&tp, dt);
                 if (dist > 192.0f)
                 {
-                    float lift = LiftState();
+                    float lift = GetOpacity();
                     if (!(lift != 0.0f))
                     {
                         float oy = pos[1];
@@ -350,13 +350,13 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
                         char* c_57 = brain->phys;
                         Vec3*  vel = (Vec3*)(c_57 + 0x18);
                         *vel = pos * (gOne * 3.3333333f);
-                        SetLiftState(1.0f, gLiftArg);
+                        SetOpacity(1.0f, gLiftArg);
                     }
                     else
                     {
                         if (lift == 1.0f)
                         {
-                            SetLiftState(0.0f, gLiftArg);
+                            SetOpacity(0.0f, gLiftArg);
                         }
                     }
                 }
@@ -372,7 +372,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
             }
             else
             {
-                GoalDone();
+                PopState();
                 return;
             }
         }
@@ -389,8 +389,8 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
                 if (r.n == gTargets.end().n)
                 {
                     gTargets.Add(&tgt);
-                    SetGoal(0x35, 0, 6000.0f, 0, 0, 0, 0);
-                    SetGoal(0x33, 0, -1.0f, 0, 0, 0, 0);
+                    PushState(0x35, 0, 6000.0f, 0, 0, 0, 0);
+                    PushState(0x33, 0, -1.0f, 0, 0, 0, 0);
                     return;
                 }
                 else
@@ -399,7 +399,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
                     return;
                 }
             }
-            SetGoal(0x32, 0, -1.0f, 0, 0, 0, 0);
+            PushState(0x32, 0, -1.0f, 0, 0, 0, 0);
             return;
         }
           case 0x37:
@@ -420,10 +420,10 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
                     if (r.n == gTargets.end().n)
                     {
                         gTargets.Add(&tgt);
-                        SetGoal(0x35, 0, 6000.0f, 0, 0, 0, 0);
+                        PushState(0x35, 0, 6000.0f, 0, 0, 0, 0);
                         t->Place(x, yy, &tgt, &tgt[2]);
                         tgt[1] = 0.0f;
-                        SetGoal(0x33, 0, -1.0f, 0, 0, 0, 0);
+                        PushState(0x33, 0, -1.0f, 0, 0, 0, 0);
                         return;
                     }
                     tgt[0] = gInvalid.x;
@@ -431,13 +431,13 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
                     tgt[2] = gInvalid.z;
                 }
             }
-            SetGoal(0x32, 0, -1.0f, 0, 0, 0, 0);
+            PushState(0x32, 0, -1.0f, 0, 0, 0, 0);
             return;
         }
       case 0x38:
         {
             ClearTarget();
-            SetGoal(0x32, 0, -1.0f, 0, 0, 0, 0);
+            PushState(0x32, 0, -1.0f, 0, 0, 0, 0);
             char* m = gCity->Mgr();
             if (!m)
             {
@@ -456,15 +456,15 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
                 return;
             }
             gTargets.Add(&tgt);
-            SetGoal(0x35, 0, 6000.0f, 0, 0, 0, 0);
+            PushState(0x35, 0, 6000.0f, 0, 0, 0, 0);
             gCity->Place(pt.x, pt.y, &tgt, &tgt[2]);
             tgt[1] = 0.0f;
-            SetGoal(0x33, 0, -1.0f, 0, 0, 0, 0);
+            PushState(0x33, 0, -1.0f, 0, 0, 0, 0);
             return;
         }
         case 0x35:
         {
-            SetMode(5);
+            SetDispatchState(5);
             Fn534e20();
             spot = 1;
             Vec3 p;
@@ -473,7 +473,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
             *W_addr(p.z) = tgt[2];
             p.y = GetAltitude(&p);
             AimSpotlight(&p, dt);
-            if (!(!(CheckGoal(0x36))))
+            if (!(!(FindState(0x36))))
             {
                 RespondToCrimeScene();
             }
@@ -483,7 +483,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
         }
         case 0x33:
         {
-            SetMode(3);
+            SetDispatchState(3);
             Fn534e20();
             spot = 0;
             Vec3 d = tgt - pos;
@@ -494,22 +494,22 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
             }
             else
             {
-                GoalDone();
+                PopState();
             }
             ControlLift(dt);
             return;
         }
         default:
-        GoalDone();
+        PopState();
         case 0x32:
         if (!brain->active)
         {
-            SetMode(0);
-            GoalDone();
+            SetDispatchState(0);
+            PopState();
         }
         else
         {
-            SetMode(6);
+            SetDispatchState(6);
         }
         case 0:
         {

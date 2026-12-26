@@ -52,7 +52,7 @@ public:
 	cRZCellMapBool mCells;                            // +0x10
 };
 
-struct cISTETerrain
+struct cISC4City
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -73,10 +73,10 @@ struct cISTETerrain
 	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150();
 	virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164();
 	virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual int GetCellCountX();                      // +0x174
-	virtual int GetCellCountZ();                      // +0x178
+	virtual int CellCountX();                      // +0x174
+	virtual int CellCountZ();                      // +0x178
 };
-extern cISTETerrain *gTerrain;                        // 0xB43CEC
+extern cISC4City *gCity;                        // 0xB43CEC
 
 struct cISC4ZoneManager
 {
@@ -135,9 +135,9 @@ bool cSC4ViewInputControlZone::CanFillCell(const tCell &cell, const tCell &start
 #pragma code_seg(".text$004DAA20")
 cSC4CellRegion *cSC4ViewInputControlZone::FloodFillRegion(tCell start)
 {
-	cISTETerrain *terrain = gTerrain;
-	int lastX = terrain->GetCellCountX() - 1;
-	int lastZ = terrain->GetCellCountZ() - 1;
+	cISC4City *terrain = gCity;
+	int lastX = terrain->CellCountX() - 1;
+	int lastZ = terrain->CellCountZ() - 1;
 	tCellList cells;
 	if (CanFillCell(start, start, 8, cells))
 		cells.push_back(start);

@@ -64,7 +64,7 @@ public:
 	V1 V1 V1
 	virtual const cPathPoints *GetPath(uint32_t key, int arg);              // +0x0c
 	V1 V1
-	virtual std::vector<uint32_t> GetPaths(int side, const cS3DVector3 &position, uint8_t from, uint8_t to, float tolerance);   // +0x18
+	virtual std::vector<uint32_t> GetPathsNearStartPoint(int side, const cS3DVector3 &position, uint8_t from, uint8_t to, float tolerance);   // +0x18
 };
 class cISC4Occupant
 {
@@ -85,17 +85,17 @@ struct cNetworkTileInfo
 	char pad_0x04[0x54 - 4];
 	cNetworkTileInfo *next;                                                 // +0x54
 };
-class cISC4NetworkManager
+class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual cNetworkTileInfo *GetNeighbor(cISC4NetworkOccupant *tile, uint8_t direction, int arg, int side);   // +0x3c
+	virtual cNetworkTileInfo *GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *tile, uint8_t direction, int arg, int side);   // +0x3c
 	V16 V4 V4
-	virtual uint32_t GetPathKey(cISC4NetworkOccupant *tile, uint8_t direction);   // +0xa0
+	virtual uint32_t GetTrainJunctionPath(cISC4NetworkOccupant *tile, uint8_t direction);   // +0xa0
 	V1
-	virtual bool SwitchPath(cISC4NetworkOccupant *tile);                    // +0xa8
+	virtual bool ToggleTrainJunction(cISC4NetworkOccupant *tile);                    // +0xa8
 };
-extern cISC4NetworkManager *DAT_00b43d54;
+extern cISC4TrafficNetwork *DAT_00b43d54;
 
 class cSoundPlayer
 {
@@ -233,22 +233,22 @@ public:
 	V4 V4 V4 V1
 	virtual void Remove(int);                                                   // +0x34
 	V1 V1
-	virtual void SetPosition(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V1 V4 V4 V4
-	virtual void SetFlag(int flag, int on);                                     // +0x78
+	virtual void SetAutomataFlag(int flag, int on);                                     // +0x78
 	V1 V16 V4 V4
-	virtual cPlayerDriveState *GetPlayerDriveState();                           // +0xe0
+	virtual cPlayerDriveState *GetState();                           // +0xe0
 	V4 V4 V1 V1
-	virtual cAutomatonGroup *GetGroup();                                        // +0x10c
+	virtual cAutomatonGroup *GetAutomataGroup();                                        // +0x10c
 	V64 V1
-	virtual bool AdvanceAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int &segment,
+	virtual bool vfn_0x214(float distance, const cS3DVector3 &from, cS3DVector3 &to, int &segment,
 		cPathPoints *path, float &remaining);                                   // +0x214
 	V16 V16 V4 V4 V1
-	virtual uint32_t GetLookAheadCount();                                       // +0x2bc
+	virtual uint32_t vfn_0x2BC();                                       // +0x2bc
 	V4 V1 V1
-	virtual void GetRearPosition(const cS3DVector3 &front, cS3DVector3 &rear, float length, cS3DVector3 &rearDirection);   // +0x2d8
+	virtual void vfn_0x2D8(const cS3DVector3 &front, cS3DVector3 &rear, float length, cS3DVector3 &rearDirection);   // +0x2d8
 	V4 V1 V1 V1
-	virtual bool TestCollision(cS3DVector3 &position, float &impact);           // +0x2f8
+	virtual bool vfn_0x2F8(cS3DVector3 &position, float &impact);           // +0x2f8
 	V4 V1 V1
 	virtual bool vfn_0x314(cS3DVector3 &direction);                             // +0x314
 
@@ -301,8 +301,8 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 	float impact;
 	if (result)
 	{
-		cPlayerDriveState *state = GetPlayerDriveState();
-		cAutomatonGroup *group = GetGroup();
+		cPlayerDriveState *state = GetState();
+		cAutomatonGroup *group = GetAutomataGroup();
 		cDriveParameters *parameters = group ? group->GetDriveParameters() : 0;
 		if (parameters)
 		{
@@ -356,7 +356,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 		bool switched = false;
 		if (state->switchTrack)
 		{
-			for (uint32_t i = 0; i < GetLookAheadCount(); ++i)
+			for (uint32_t i = 0; i < vfn_0x2BC(); ++i)
 			{
 				if (!paths || !occupant)
 					break;
@@ -365,7 +365,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				if (!points)
 					break;
 				cS3DVector3 end = points->back();
-				cNetworkTileInfo *neighbor = DAT_00b43d54->GetNeighbor(occupant, (uint8_t)key, 0, 0);
+				cNetworkTileInfo *neighbor = DAT_00b43d54->GetTileInfoAtNeighborEdge(occupant, (uint8_t)key, 0, 0);
 				if (neighbor)
 				{
 					cISC4NetworkOccupant *next = neighbor->occupant;
@@ -375,10 +375,10 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 					bool stop = true;
 					while (neighbor)
 					{
-						std::vector<uint32_t> keys = paths->GetPaths(side, end, ((uint8_t)key + 2) % 4, 0xff, 4.0f);
+						std::vector<uint32_t> keys = paths->GetPathsNearStartPoint(side, end, ((uint8_t)key + 2) % 4, 0xff, 4.0f);
 						if (keys.size() > 1)
 						{
-							if (DAT_00b43d54->GetPathKey(next, ((uint8_t)key + 2) % 4) && DAT_00b43d54->SwitchPath(next))
+							if (DAT_00b43d54->GetTrainJunctionPath(next, ((uint8_t)key + 2) % 4) && DAT_00b43d54->ToggleTrainJunction(next))
 							{
 								cSC4AudioSoundManager *audio = GetAudioSoundManager();
 								if (audio)
@@ -419,15 +419,15 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 		float newSpeed = currentSpeed.GetCurrent();
 		float step = newSpeed * (elapsed / steps);
 		cS3DVector3 newFront;
-		SetFlag(0x2000, 0);
+		SetAutomataFlag(0x2000, 0);
 		for (uint32_t i = 0; i < steps; ++i)
 		{
-			if (!AdvanceAlongPath(step, front, newFront, segment, path, distance) && !vfn_0x314(newDirection))
+			if (!vfn_0x214(step, front, newFront, segment, path, distance) && !vfn_0x314(newDirection))
 			{
 				Remove(0);
 				return true;
 			}
-			GetRearPosition(newFront, rear, length, rearDirection);
+			vfn_0x2D8(newFront, rear, length, rearDirection);
 			cS3DVector3 along = front - rear;
 			if (along.Length() < 1e-05f)
 			{
@@ -439,16 +439,16 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			}
 			center = newFront - along * 0.5f;
 			along.Normalize();
-			SetPosition(center, along);
+			MoveTo(center, along);
 			heading = along;
 			front = newFront;
-			SetFlag(0x20, 0);
+			SetAutomataFlag(0x20, 0);
 			state->rear = rear;
 			state->rearDirection = along;
 			state->frontDirection = along;
 			cS3DVector3 hitPosition;
 			impact = 1.0f;
-			if (TestCollision(hitPosition, impact))
+			if (vfn_0x2F8(hitPosition, impact))
 			{
 				if (parameters)
 					Crash(hitPosition, impact, state, parameters);

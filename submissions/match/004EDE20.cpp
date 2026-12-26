@@ -69,8 +69,18 @@ public:
 	virtual void vfn_0x10() = 0;
 	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
-	virtual void SetPosition(const cS3DVector3 &position) = 0;
+	virtual void vfn_0x1c() = 0;
 	virtual void GetPosition(cS3DVector3 &position) = 0;
+};
+
+class cISC4Automaton : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void GetPosition(cS3DVector3 &position) = 0;   // +0x1c
 };
 
 class cIGZMessage2 : public cIGZUnknown
@@ -213,11 +223,11 @@ bool cSC4AudioEventHandler::DoMessage(cIGZMessage2 *genericMessage)
 			disasterTimer.Start();
 			disasterDelay = (uint32_t)(rand() * 3000) / RAND_MAX + 1000;
 		}
-		cRZAutoRefCount<cISC4Occupant> occupant;
-		if (!message->GetObject()->QueryInterface(0xa9b40f05, occupant.AsPPVoid()))
+		cRZAutoRefCount<cISC4Automaton> automaton;
+		if (!message->GetObject()->QueryInterface(0xa9b40f05, automaton.AsPPVoid()))
 			return false;
 		cS3DVector3 position(gDefaultCoordinate, gDefaultCoordinate, gDefaultCoordinate);
-		occupant->SetPosition(position);
+		automaton->GetPosition(position);
 		director->PostEvent(0xea451903, message->GetData1(), message->GetData2(), 1, 0);
 		director->PostEvent(0xca45190f, message->GetData2(), (int)position.x, (int)position.y, (int)position.z);
 		break;

@@ -12,7 +12,7 @@ class cISC4App
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual cAudioSettings *GetAudioSettings();   // +0x98
+	virtual cAudioSettings *GetPreferences();   // +0x98
 };
 class cIGZMessageServer2
 {
@@ -135,7 +135,7 @@ bool cSC4AudioAEMSEventSystem::Init()
 		SetParamVelocity(lowest);
 		SetParamThrottle(lowest);
 		SetParamWobble(lowest);
-		cAudioSettings *settings = gpSC4App->GetAudioSettings();
+		cAudioSettings *settings = gpSC4App->GetPreferences();
 		if (settings->enabled)
 			mVolume = settings->volume * (1.0f / 1024.0f);
 		else

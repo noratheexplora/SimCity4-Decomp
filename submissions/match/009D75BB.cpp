@@ -23,7 +23,7 @@ public:
 	virtual bool SetSelectedFolder(const cIGZString &name);   // +0x14
 	virtual bool SetSelectedFolderByID(uint32_t id);          // +0x18
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void Rebuild();                                   // +0x30
+	virtual void RecalcTabs();                                   // +0x30
 };
 
 class cGZWinFolders : public cIGZWinFolders
@@ -43,7 +43,7 @@ private:
 bool cGZWinFolders::SetSelectedFolderByID(uint32_t id)
 {
 	if (dirty)
-		Rebuild();
+		RecalcTabs();
 	bool found = false;
 	for (std::list<cIGZWinFolder *>::iterator it = folders.begin(); it != folders.end(); ++it)
 	{
@@ -65,7 +65,7 @@ bool cGZWinFolders::SetSelectedFolderByID(uint32_t id)
 bool cGZWinFolders::SetSelectedFolder(const cIGZString &name)
 {
 	if (dirty)
-		Rebuild();
+		RecalcTabs();
 	bool found = false;
 	for (std::list<cIGZWinFolder *>::iterator it = folders.begin(); it != folders.end(); ++it)
 	{

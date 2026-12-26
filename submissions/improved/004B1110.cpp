@@ -10,9 +10,9 @@ class cISC4NetworkOccupant
 {
 public:
 	SLOTS16(slotA) SLOTS4(slotB) virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool HasNetworkType(int networkType);   // +0x58
+	virtual bool IsOfType(int networkType);   // +0x58
 	SLOTS16(slotC) SLOTS16(slotD) SLOTS4(slotE)
-	virtual void GetCell(int &x, int &z);           // +0xEC
+	virtual void GetOccupiedCell(int &x, int &z);           // +0xEC
 };
 typedef std::set<cISC4NetworkOccupant *> tNetworkOccupantSet;
 
@@ -20,7 +20,7 @@ class cISC4TrafficSimulator
 {
 public:
 	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC)
-	virtual const unsigned short *GetEdgeTraffic(int x, int z, bool a, bool b);   // +0x30
+	virtual const unsigned short *GetTrafficEdgeDensity(int x, int z, bool a, bool b);   // +0x30
 };
 extern cISC4TrafficSimulator *gpTrafficSimulator;   // 0x00B43DA8
 
@@ -46,7 +46,7 @@ class cSC4TrafficNetworkMap
 {
 public:
 	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cISC4NetworkOccupant **GetNeighbor(cISC4NetworkOccupant *occupant, int edge, bool a, bool b);   // +0x3C
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, int edge, bool a, bool b);   // +0x3C
 
 	void SynchronizeSignals(cISC4NetworkOccupant *occupant, int unused);
 
@@ -89,7 +89,7 @@ void cSC4TrafficNetworkMap::SynchronizeSignals(cISC4NetworkOccupant *occupant, i
 			connected.insert(current);
 			for (int edge = 0; edge < 4; edge++)
 			{
-				cISC4NetworkOccupant **link = GetNeighbor(current, edge, true, true);
+				cISC4NetworkOccupant **link = GetTileInfoAtNeighborEdge(current, edge, true, true);
 				if (link)
 				{
 					if (mIntersections.count(*link) && connected.find(*link) == connected.end() && rejected.find(*link) == rejected.end())
@@ -110,8 +110,8 @@ void cSC4TrafficNetworkMap::SynchronizeSignals(cISC4NetworkOccupant *occupant, i
 	{
 		cISC4TrafficSimulator *simulator = gpTrafficSimulator;
 		int x, z;
-		(*it)->GetCell(x, z);
-		const unsigned short *traffic = simulator->GetEdgeTraffic(x, z, true, false);
+		(*it)->GetOccupiedCell(x, z);
+		const unsigned short *traffic = simulator->GetTrafficEdgeDensity(x, z, true, false);
 		alongTraffic += traffic[0] + traffic[1] + traffic[2] + traffic[3] + traffic[8] + traffic[9] + traffic[10] + traffic[11];
 		acrossTraffic += traffic[4] + traffic[5] + traffic[6] + traffic[7] + traffic[12] + traffic[13] + traffic[14] + traffic[15];
 	}
@@ -133,9 +133,9 @@ void cSC4TrafficNetworkMap::SynchronizeSignals(cISC4NetworkOccupant *occupant, i
 
 	float yellowTime = gSignalPhaseTime;
 	float phaseTime;
-	if (occupant->HasNetworkType(0))
+	if (occupant->IsOfType(0))
 		phaseTime = gRoadSignalPhaseTime;
-	else if (occupant->HasNetworkType(6))
+	else if (occupant->IsOfType(6))
 		phaseTime = gAvenueSignalPhaseTime;
 	else
 		phaseTime = yellowTime;

@@ -39,11 +39,11 @@ public:
 	char pad_0x00[0x28];                               // TODO(layout): a hash_map keyed by the cell
 };
 
-class cISTETerrain
+class cISTESurfaceWater
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual float GetHeight(int x, int z);                      // +0x28
+	virtual float AltitudeAtWhichFloodingWillOccur(int x, int z);                      // +0x28
 };
 class cISC4CornerGrid
 {
@@ -57,7 +57,7 @@ public:
 struct sPlacementSegment { uint32_t first, last; int kind; };
 struct sPlacementCell { int x, z; };
 
-extern cISTETerrain *gTerrain;            // 0x00B43CF0
+extern cISTESurfaceWater *gSurfaceWater;            // 0x00B43CF0
 extern const uint32_t kNetworkFlags[];    // 0x00AA8980
 
 class cSC4NetworkTool
@@ -153,12 +153,12 @@ void cSC4NetworkTool::CreateCellInfosForCurrentPlacementTiles(int networkType)
 				info->networkFlags |= 0x40000;
 			else if (segments[s].kind == 2)
 				info->networkFlags |= 0x80000;
-			cISTETerrain *terrain = gTerrain;
+			cISTESurfaceWater *surfaceWater = gSurfaceWater;
 			for (int c = 0; c < 4; ++c)
 			{
 				int cornerX, cornerZ;
 				corners->GetCornerPosition(info->corner[c], &cornerX, &cornerZ);
-				float ground = terrain->GetHeight(cornerX, cornerZ);
+				float ground = surfaceWater->AltitudeAtWhichFloodingWillOccur(cornerX, cornerZ);
 				if (ground > info->allowed[c].low)
 					info->allowed[c].low = ground;
 				if (ground > info->wanted[c].low)

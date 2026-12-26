@@ -8,8 +8,7 @@ class cISCPropertyHolder;
 class cISC4Occupant { public: V4(a) V(b) V(c) virtual cISCPropertyHolder *AsPropertyHolder(); };
 class cIGZDate { public: V16(a) V4(b) V4(c) V(d) V(e) virtual unsigned long DayNumber(); };
 class cISC4Simulator { public: V4(a) V(b) V(c) V(d) virtual cIGZDate *GetSimDate(); };
-class cISC4City { public: V16(a) V16(b) V16(c) V(d) V(e) virtual cISC4Simulator *GetSimulator(); };
-class cISC4News
+class cISC4AutomataControllerManager
 {
 public:
 	V4(a) V4(b) V(c) V(d)
@@ -17,7 +16,7 @@ public:
 	V(e)
 	virtual void PostEnd(const cRZString &text, cISC4Occupant *occupant);                 // +0x30
 };
-class cISC4App { public: V16(a) V16(b) V4(c) V4(d) V4(e) V(h) V(i) V(j) virtual cISC4News *GetNews(); };
+class cISC4City { public: V16(a) V16(b) V4(c) V4(d) V4(e) V(h) V(i) V(j) virtual cISC4AutomataControllerManager *GetAutomataControllerManager(); V(k) V(l) virtual cISC4Simulator *GetSimulator(); };
 struct SC4Percentage { float value; SC4Percentage() : value(0) {} };
 class cRZRandom { public: float Uniform(double low, double high); int field_0x00; };
 class cSC4ResponseCurve { public: float GetOutputValue(float x); };
@@ -25,7 +24,7 @@ extern SC4Percentage gDefaultStrikeEndLevel;    // 0xB0D440
 extern SC4Percentage gDefaultStrikeStartLevel;  // 0xB4AF90
 extern const char *gStrikeTextA;                // 0xB0D438
 extern const char *gStrikeTextB;                // 0xB0D43C
-extern cISC4App *gApp;                          // 0xB43CEC
+extern cISC4City *gCity;                          // 0xB43CEC
 bool GetPropertyValue(cISCPropertyHolder *holder, unsigned long id, unsigned long *value);
 bool GetPropertyValue(cISCPropertyHolder *holder, unsigned long id, float *value);
 void SetPropertyValue(cISCPropertyHolder *holder, unsigned long id, unsigned long value);
@@ -85,14 +84,14 @@ bool cStrikeSimulator::UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, u
 	if (start != oldStart)
 	{
 		SetPropertyValue(station->AsPropertyHolder(), 0xeaa69f83, start);
-		cISC4News *news = gApp->GetNews();
-		if (news)
+		cISC4AutomataControllerManager *controllerManager = gCity->GetAutomataControllerManager();
+		if (controllerManager)
 		{
 			cRZString text(info->departmentType == 0x77accd2 ? gStrikeTextA : gStrikeTextB);
 			if (start != 0)
-				news->PostBegin(text, station, 0);
+				controllerManager->PostBegin(text, station, 0);
 			else
-				news->PostEnd(text, station);
+				controllerManager->PostEnd(text, station);
 		}
 		return true;
 	}

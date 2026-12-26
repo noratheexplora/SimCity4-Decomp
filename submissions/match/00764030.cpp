@@ -30,7 +30,7 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual void SetWinProc(cIGZWinProc *proc);                        // +0x1c
+	virtual void SetWindowManager(cIGZWinProc *proc);                        // +0x1c
 };
 
 bool SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t flags, uint32_t iid, void **window);   // 0x005F9480
@@ -62,7 +62,7 @@ cScriptWindowProc::cScriptWindowProc()
 {
 	cGZPersistResourceKey key(0, 0x96a006b0, 0xe91a0fa3);
 	if (SC4CreateWindowFromScript(key, 0, 0x10000000, 0x5386d516, mWindow.AsPPVoid()))
-		mWindow->SetWinProc(this);
+		mWindow->SetWindowManager(this);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

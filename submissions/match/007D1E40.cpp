@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0x38() = 0;
 	virtual void GetPosition(cS3DVector3 *position) = 0;     // +0x3c
 };
-class cIOccupantManager : public cIGZUnknown
+class cISC4LotManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -115,17 +115,17 @@ public:
 	virtual void vfn_0x1c() = 0;
 	virtual void SetTransform(const cS3DTransform &transform) = 0;   // +0x20
 };
-class cIEffectManager : public cIGZUnknown
+class cISC4EffectsManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
 	virtual void vfn_0x10() = 0;
 	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
-	virtual bool CreateEffect(const char *name, cIEffect **effect) = 0;   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, cIEffect **effect) = 0;   // +0x1c
 };
-extern cIOccupantManager *DAT_00b43d08;
-extern cIEffectManager *DAT_00b43d1c;
+extern cISC4LotManager *DAT_00b43d08;
+extern cISC4EffectsManager *DAT_00b43d1c;
 
 struct tOccupantEffect
 {
@@ -174,7 +174,7 @@ void cOccupantEffects::ShowEffect(uint32_t occupantId, float scale, const char *
 	{
 		cS3DTransform transform;
 		cIEffect *effect;
-		if (DAT_00b43d1c->CreateEffect(effectName, &effect))
+		if (DAT_00b43d1c->CreateVisualEffect(effectName, &effect))
 		{
 			transform.SetPosition(position);
 			transform.SetScale(scale * 2.0f);

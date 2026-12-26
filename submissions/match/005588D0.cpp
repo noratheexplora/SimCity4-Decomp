@@ -66,7 +66,7 @@ class cIGZMessageServer2
 {
 public:
 	V4
-	virtual void MessageSend(cRZMessage2Standard *message, uint32_t flags); // +0x10
+	virtual void MessagePost(cRZMessage2Standard *message, uint32_t flags); // +0x10
 };
 extern cIGZMessageServer2 *DAT_00b43ccc;
 
@@ -74,7 +74,7 @@ class cISC4TrafficSimulator
 {
 public:
 	V16 V1
-	virtual bool HasTrainAt(int x, int z);                                  // +0x44
+	virtual bool CheckRailAccident(int x, int z);                                  // +0x44
 };
 extern cISC4TrafficSimulator *DAT_00b43da8;
 
@@ -82,13 +82,13 @@ class cSC4PathInfo
 {
 public:
 	V16 V1 V1 V1
-	virtual void GetPathStart(cS3DVector3 &position, const cPathPoints *path);   // +0x4c
+	virtual void SnapPointToPath(cS3DVector3 &position, const cPathPoints *path);   // +0x4c
 };
 class cISC4NetworkOccupant
 {
 public:
 	V16 V16 V16 V4 V4 V1 V1 V1
-	virtual void GetCell(int *x, int *z);                                   // +0xec
+	virtual void GetOccupiedCell(int *x, int *z);                                   // +0xec
 };
 
 class cISC4Occupant
@@ -156,8 +156,8 @@ public:
 bool cSC4Train::StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart)
 {
 	int x, z;
-	tile->GetCell(&x, &z);
-	if (DAT_00b43da8->HasTrainAt(x, z))
+	tile->GetOccupiedCell(&x, &z);
+	if (DAT_00b43da8->CheckRailAccident(x, z))
 	{
 		// a statement of its own: the binary calls the getter before it pushes any argument
 		cAccidentCreator *creator = GetAccidentCreator();
@@ -169,7 +169,7 @@ bool cSC4Train::StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fro
 			message->SetType(0x0c05e4cd);
 			message->SetData1(x);
 			message->SetData2(z);
-			server->MessageSend(message, 0);
+			server->MessagePost(message, 0);
 		}
 	}
 	bool result = cSC4Vehicle::StartTrip(tile, pathKey, fromStart);
@@ -184,7 +184,7 @@ bool cSC4Train::StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fro
 				AdvanceAlongPath(distance, start, front, segment, path, distance);
 			}
 			else
-				pathInfo->GetPathStart(front, path);
+				pathInfo->SnapPointToPath(front, path);
 		}
 		else
 		{

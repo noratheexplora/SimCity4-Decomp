@@ -36,15 +36,16 @@ class cRZFile
 {
 public:
 	cRZFile(const cIGZString &path);                   // 0x00918C00
-	virtual ~cRZFile();                                // 0x00918C70
-	virtual bool Open(uint32_t access, uint32_t create, uint32_t share);   // 0x00919B00
-	virtual uint32_t Length();                         // 0x009186F5
-	virtual bool Read(void *data, uint32_t size);      // 0x00918382
-	virtual bool Write(const void *data, uint32_t size);   // 0x009183AD
-	virtual bool Close();                              // 0x009188A5
+	// virtual in the game (not in this order); all calls here are direct
+	~cRZFile();                                        // 0x00918C70
+	bool Open(uint32_t access, uint32_t create, uint32_t share);   // 0x00919B00
+	uint32_t Length();                                 // 0x009186F5
+	bool Read(void *data, uint32_t size);              // 0x00918382
+	bool Write(const void *data, uint32_t size);       // 0x009183AD
+	bool Close();                                      // 0x009188A5
 
 private:
-	uint8_t data[0x80 - 4];
+	uint8_t data[0x80];
 };
 
 void RZStringToStd(const cRZString *src, std::string *dst);        // 0x0090F31B

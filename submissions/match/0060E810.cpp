@@ -34,7 +34,7 @@ struct cISCResExemplar {
 	virtual uint32_t AddRef();                          // +0x04
 	virtual uint32_t Release();                         // +0x08
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder *AsPropertyHolder();     // +0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();     // +0x1c
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetKey(const cGZPersistResourceKey *key); // +0x30
 };
@@ -102,13 +102,13 @@ bool cSC4NetworkLotManager::WriteLotConfiguration(cISC4NetworkLotConfiguration *
 		cISCPropertyHolder *properties;
 		cISCResExemplar *existing = 0;
 		if (resources->GetResource(&key, 0xa52160f5, (void **)&existing, 0, 0))
-			properties = existing->AsPropertyHolder();
+			properties = existing->AsISCPropertyHolder();
 		else
 		{
 			cISCResExemplar *exemplar = new cSCResExemplar;
 			exemplar->AddRef();
 			exemplar->SetKey(&key);
-			properties = exemplar->AsPropertyHolder();
+			properties = exemplar->AsISCPropertyHolder();
 		}
 		properties->RemoveAllProperties(0);
 		SetUint8Property(properties, 0x88edc789, 2);

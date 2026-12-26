@@ -116,14 +116,14 @@ public:
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void SetStyle(int, int, int);                        // +0x78
+	virtual void ActLikeAListbox(int, int, int);                        // +0x78
 	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
 	virtual void GetSelection(tGridSelection *cells, int *count);   // +0xA4
 	virtual void vfn_0xa8(); virtual void vfn_0xac();
-	virtual void SelectCell(int column, int row, int);           // +0xB0
+	virtual void AddCellToSelection(int column, int row, int);           // +0xB0
 	virtual void vfn_0xb4();
-	virtual void Clear();                                        // +0xB8
+	virtual void ClearSelection();                                        // +0xB8
 	virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
 	virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0();
 	virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4();
@@ -137,13 +137,13 @@ public:
 	virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18c(); virtual void vfn_0x190(); virtual void vfn_0x194();
 	virtual void vfn_0x198(); virtual void vfn_0x19c(); virtual void vfn_0x1a0(); virtual void vfn_0x1a4(); virtual void vfn_0x1a8();
 	virtual void vfn_0x1ac(); virtual void vfn_0x1b0(); virtual void vfn_0x1b4(); virtual void vfn_0x1b8();
-	virtual void GetCellText(int column, int row, cIGZString &text);   // +0x1BC
-	virtual void SetCellText(int column, int row, const char *text, unsigned length, int, int);   // +0x1C0
+	virtual void GetCellTextValue(int column, int row, cIGZString &text);   // +0x1BC
+	virtual void SetCellTextValue(int column, int row, const char *text, unsigned length, int, int);   // +0x1C0
 	virtual void vfn_0x1c4(); virtual void vfn_0x1c8(); virtual void vfn_0x1cc(); virtual void vfn_0x1d0(); virtual void vfn_0x1d4();
 	virtual void vfn_0x1d8(); virtual void vfn_0x1dc(); virtual void vfn_0x1e0(); virtual void vfn_0x1e4(); virtual void vfn_0x1e8();
 	virtual void vfn_0x1ec(); virtual void vfn_0x1f0(); virtual void vfn_0x1f4(); virtual void vfn_0x1f8(); virtual void vfn_0x1fc();
 	virtual void vfn_0x200(); virtual void vfn_0x204(); virtual void vfn_0x208();
-	virtual void Sort(int, int, int, int);                       // +0x20C
+	virtual void SortColumn(int, int, int, int);                       // +0x20C
 };
 class cIGZWin
 {
@@ -175,8 +175,8 @@ public:
 	virtual void vfn_0x198(); virtual void vfn_0x19c(); virtual void vfn_0x1a0(); virtual void vfn_0x1a4(); virtual void vfn_0x1a8();
 	virtual void vfn_0x1ac(); virtual void vfn_0x1b0(); virtual void vfn_0x1b4(); virtual void vfn_0x1b8(); virtual void vfn_0x1bc();
 	virtual void vfn_0x1c0(); virtual void vfn_0x1c4(); virtual void vfn_0x1c8(); virtual void vfn_0x1cc();
-	virtual void AddWinProc(cIGZWinProc *proc);                  // +0x1D0
-	virtual void RemoveWinProc(cIGZWinProc *proc);               // +0x1D4
+	virtual void AddMessageFilter(cIGZWinProc *proc);                  // +0x1D0
+	virtual void RemoveMessageFilter(cIGZWinProc *proc);               // +0x1D4
 };
 typedef std::vector<unsigned long> IdVector;
 typedef std::hash_set<unsigned long> IdSet;
@@ -186,13 +186,13 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void GetBuildings(IdVector &ids);                    // +0x2C
+	virtual void GetAllBuildingTypes(IdVector &ids);                    // +0x2C
 	virtual void vfn_0x30();
-	virtual void GetFamilies(IdVector &ids);                     // +0x34
+	virtual void GetAllBuildingFamilyTypes(IdVector &ids);                     // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual int GetFamilyMembers(IdSet &members, unsigned long family);   // +0x4C
+	virtual int GetBuildingTypesByFamily(IdSet &members, unsigned long family);   // +0x4C
 };
-class cIGZWinMgr                                                 // 0xB43CE0
+class cModalWindowHost                                           // 0xB43CE0, neutral name
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -201,7 +201,7 @@ public:
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void StartModal(cIGZWin *window, int);               // +0x28
 };
-class cSC4View3DWin
+class cIGZWinMgr
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -212,9 +212,9 @@ public:
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual void SetFocus(void *editor);                         // +0x94
+	virtual cIGZWin *GZSetFocus(void *editor);                   // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual unsigned RunDialog(cIGZWin *window);                 // +0xA4
+	virtual unsigned DoModalWin(cIGZWin *window);                // +0xA4
 };
 struct cGZPersistResourceKey
 {
@@ -222,8 +222,8 @@ struct cGZPersistResourceKey
 	cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {}
 };
 extern cIGZWin *gMainWindow;                                        // 0xB43DC8
-extern cISC4BuildingDevelopmentSimulator *gBuildings;            // 0xB43D68
-extern cIGZWinMgr *gWindowManager;                               // 0xB43CE0
+extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator;            // 0xB43D68
+extern cModalWindowHost *gModalWindowHost;                       // 0xB43CE0
 cIGZWin *CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, unsigned id);   // 0x5F9390
 unsigned long HexToUint32(const char *text);                     // 0x90FCEF
 inline bool Contains(const IdVector &ids, unsigned long id)
@@ -236,7 +236,7 @@ class cSC4LotEditorBase
 {
 public:
 	virtual void vfn_0x00();
-	cSC4View3DWin *view;                                         // +0x04
+	cIGZWinMgr *windowManager;                                         // +0x04
 	char pad_0x08[0x128 - 8];
 };
 class cSC4WinLotConfigurationEditor : public cSC4LotEditorBase, public cIGZWinProc
@@ -252,7 +252,7 @@ public:
 		NameMap::iterator known = gFamilyNames.find(id);
 		if (known != gFamilyNames.end())
 			static_cast<std::string &>(name) = known->second;
-		else if (buildings->GetFamilyMembers(members, id))
+		else if (buildings->GetBuildingTypesByFamily(members, id))
 		{
 			cRZString memberName;
 			int count = 0;
@@ -289,11 +289,11 @@ bool cSC4WinLotConfigurationEditor::DoSelectBuildingFamiliesUI(IdVector &chosen,
 		if (window->GetChildAs(0xe9264e71, 0xdaa6b9be, reinterpret_cast<void **>(&grid)))
 		{
 			int row = 0;
-			grid->SetStyle(2, 0x20, 0);
-			grid->Clear();
-			cISC4BuildingDevelopmentSimulator *buildings = gBuildings;
+			grid->ActLikeAListbox(2, 0x20, 0);
+			grid->ClearSelection();
+			cISC4BuildingDevelopmentSimulator *buildings = gBuildingDevelopmentSimulator;
 			IdVector ids;
-			buildings->GetFamilies(ids);
+			buildings->GetAllBuildingFamilyTypes(ids);
 			if (!ids.empty())
 			{
 				for (unsigned i = 0; i < ids.size(); ++i)
@@ -305,14 +305,14 @@ bool cSC4WinLotConfigurationEditor::DoSelectBuildingFamiliesUI(IdVector &chosen,
 					idText.Sprintf("0x%08x", id);
 					GetFamilyName(id, name, buildings);
 					label.append(name);
-					grid->SetCellText(0, row, idText.data(), idText.size(), 1, 0);
-					grid->SetCellText(1, row, label.data(), label.size(), 1, 0);
+					grid->SetCellTextValue(0, row, idText.data(), idText.size(), 1, 0);
+					grid->SetCellTextValue(1, row, label.data(), label.size(), 1, 0);
 					if (current && Contains(*current, id))
-						grid->SelectCell(0, row, 1);
+						grid->AddCellToSelection(0, row, 1);
 					++row;
 				}
 			}
-			buildings->GetBuildings(ids);
+			buildings->GetAllBuildingTypes(ids);
 			if (!ids.empty())
 			{
 				for (unsigned i = 0; i < ids.size(); ++i)
@@ -324,20 +324,20 @@ bool cSC4WinLotConfigurationEditor::DoSelectBuildingFamiliesUI(IdVector &chosen,
 					idText.Sprintf("0x%08x", id);
 					GetBuildingName(id, name, buildings);
 					label.append(name);
-					grid->SetCellText(0, row, idText.data(), idText.size(), 1, 0);
-					grid->SetCellText(1, row, label.data(), label.size(), 1, 0);
+					grid->SetCellTextValue(0, row, idText.data(), idText.size(), 1, 0);
+					grid->SetCellTextValue(1, row, label.data(), label.size(), 1, 0);
 					if (current && Contains(*current, id))
-						grid->SelectCell(0, row, 1);
+						grid->AddCellToSelection(0, row, 1);
 					++row;
 				}
 			}
-			grid->Sort(0, 0, 1, 0);
-			window->AddWinProc(this);
-			gWindowManager->StartModal(window, 1);
-			unsigned button = view->RunDialog(window);
-			gWindowManager->EndModal(window);
-			view->SetFocus(this);
-			window->RemoveWinProc(this);
+			grid->SortColumn(0, 0, 1, 0);
+			window->AddMessageFilter(this);
+			gModalWindowHost->StartModal(window, 1);
+			unsigned button = windowManager->DoModalWin(window);
+			gModalWindowHost->EndModal(window);
+			windowManager->GZSetFocus(this);
+			window->RemoveMessageFilter(this);
 			if (button == 0x42b7c356)
 			{
 				tGridSelection cells[32];
@@ -347,7 +347,7 @@ bool cSC4WinLotConfigurationEditor::DoSelectBuildingFamiliesUI(IdVector &chosen,
 				for (int k = 0; k < count; ++k)
 				{
 					cRZString text;
-					grid->GetCellText(0, cells[k].row, text);
+					grid->GetCellTextValue(0, cells[k].row, text);
 					unsigned long id = HexToUint32(text.data());
 					if (id)
 						chosen.push_back(id);

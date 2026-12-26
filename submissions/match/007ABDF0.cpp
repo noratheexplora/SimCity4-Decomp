@@ -32,7 +32,7 @@ public:
     virtual unsigned int AddRef();    // +0x4
     virtual unsigned int Release();    // +0x8
     virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-    virtual void SetToggled(bool toggled);    // +0x24   // name inferred
+    virtual void SetChecked(bool toggled);    // +0x24   // name inferred
 };
 extern const unsigned int gTabToggleIDs[3];   // 0xAB91AC
 const unsigned int kIID_cIGZWinBtn = 0x8810;
@@ -85,7 +85,7 @@ void cSC4WinRegionScreen::ShowTab(int tab)
     {
         cRZAutoRefCount<cIGZWinBtn> button;
         if (GetChildAsRecursive(gTabToggleIDs[j], kIID_cIGZWinBtn, button.AsPPVoid()))
-            button->SetToggled(j == selected);
+            button->SetChecked(j == selected);
     }
 }
 #pragma code_seg()

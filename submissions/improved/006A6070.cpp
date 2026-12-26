@@ -4,19 +4,19 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct City607 { V16 V4 V4 V1 V1 virtual int GetDate(); };
-struct Clock607 { V4 V1 V1 V1 virtual City607* GetCity(); };
+struct cIGZDate { V16 V4 V4 V1 V1 virtual int DayNumber(); };
+struct cISC4Simulator { V4 V1 V1 V1 virtual cIGZDate* GetSimDate(); };
 struct Date607 { int d[1]; int m8[2]; void FUN_00912e7b(int days); void FUN_009128bf(); };
-struct Sim607 { V16 virtual float GetOffset(int k); };
-struct SimSvc607 { V16 V16 V1 V1 virtual Sim607* GetSim(); };
-struct Mods607 { V4 V1 V1 V1 virtual void Get(unsigned id, int* date, City607* city, int* o1, float* o2, int* o3); };
+struct cISC4Nation { V16 virtual float GetEconomyModifier(int k); };
+struct cISC4App { V16 V16 V1 V1 virtual cISC4Nation* GetNation(); };
+struct cISC4HistoryWarehouse { V4 V1 V1 V1 virtual void Get(unsigned id, int* date, cIGZDate* city, int* o1, float* o2, int* o3); };
 struct Demand607 { V16 V4 V1 V1 V1 virtual void SetB(float v); V1 virtual void SetA(float v); };
 struct Tax607 { V16 V4 V4 V1 virtual float Get(unsigned id, int z); };
 struct Curve607 { float FUN_005f4250(float v); };
 struct Map607 { char pad[0x50]; Demand607** FUN_00497a00(int* key); };
-extern SimSvc607* DAT_00b43c94;
-extern Mods607* DAT_00b43dc0;
-extern Clock607* DAT_00b43d5c;
+extern cISC4App* DAT_00b43c94;
+extern cISC4HistoryWarehouse* DAT_00b43dc0;
+extern cISC4Simulator* DAT_00b43d5c;
 struct Demander607 {
   V4 V4 V1 V1 virtual float GetRate();
   char pad4[0x44];
@@ -39,7 +39,7 @@ __forceinline float Scale607(float s, float v) { return s * v; }
   Demand607* d = *map.FUN_00497a00(&key); \
   float t = tax->Get(0x2a650000 | K, 0) - 1.0f; \
   d->SetA(t + r); \
-  d->SetB(sim->GetOffset(K)); \
+  d->SetB(nation->GetEconomyModifier(K)); \
 }
 #define BLKA(ID,K,ADD) { \
   mods->Get(ID, date.m8, city, &o1, &a, &o3); \
@@ -49,22 +49,22 @@ __forceinline float Scale607(float s, float v) { return s * v; }
   Demand607* d = *m->FUN_00497a00(&key); \
   float t = tax->Get(0x2a650000 | K, 0) - 1.0f; \
   d->SetA(t + r); \
-  float s = sim->GetOffset(K) + ADD; \
+  float s = nation->GetEconomyModifier(K) + ADD; \
   d->SetB(s); \
 }
 #pragma code_seg(".text$006A6070")
 void Demander607::FUN_006a6070()
 {
-    Sim607* sim = DAT_00b43c94->GetSim();
-    Mods607* mods = DAT_00b43dc0;
+    cISC4Nation* nation = DAT_00b43c94->GetNation();
+    cISC4HistoryWarehouse* mods = DAT_00b43dc0;
     float f = GetRate();
     if (f < 0.1f)
     {
         f = 0.1f;
     }
-    City607* city = DAT_00b43d5c->GetCity();
+    cIGZDate* city = DAT_00b43d5c->GetSimDate();
     Date607 date;
-    date.FUN_00912e7b(city->GetDate() - dateB8);
+    date.FUN_00912e7b(city->DayNumber() - dateB8);
     int o1, o3;
     float a;
     {
@@ -75,7 +75,7 @@ void Demander607::FUN_006a6070()
         float t = tax->Get(0x2a651010, 0) - 1.0f;
         float r = curve->FUN_005f4250(Scale607(f = 1.0f / f, v));
         d->SetA(t + r);
-        d->SetB(sim->GetOffset(0x1010));
+        d->SetB(nation->GetEconomyModifier(0x1010));
     }
     BLK(0xaabaaaa0, 0x1020)
   BLK(0xaabaaaa1, 0x1030)

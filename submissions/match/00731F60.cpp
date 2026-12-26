@@ -33,7 +33,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual void GetOccupiedCells(SC4CellRect *cells);   // 0x2c
+	virtual void GetBoundingCityCells(SC4CellRect *cells);   // 0x2c
 };
 
 class cISC4NetworkOccupant : public cIGZUnknown
@@ -58,7 +58,7 @@ public:
 	virtual void vfn_0x4c();
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual bool HasNetwork(int type);             // 0x58
+	virtual bool IsOfType(int type);             // 0x58
 	virtual void vfn_0x5c();
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
@@ -83,7 +83,7 @@ public:
 	virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
-	virtual bool HasEdge(int side, int type);      // 0xbc
+	virtual bool ConnectsToNeighbor(int side, int type);      // 0xbc
 };
 
 class cISC4NetworkTool : public cIGZUnknown
@@ -93,7 +93,7 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual bool Place(int fromX, int fromY, int toX, int toY, int, int, int, int);   // 0x1c
+	virtual bool PlaceNetworkOccupants(int fromX, int fromY, int toX, int toY, int, int, int, int);   // 0x1c
 };
 
 extern bool DAT_00b4b391;   // all four types join, not only streets and dirt roads
@@ -115,10 +115,10 @@ private:
 static __declspec(noinline) bool CanConnectTo(cISC4NetworkOccupant *network)
 {
 	if (DAT_00b4b391)
-		return network->HasNetwork(kNetworkStreet) || network->HasNetwork(kNetworkDirtRoad)
-			|| network->HasNetwork(kNetworkOneWayRoad) || network->HasNetwork(kNetworkRoad);
-	return (network->HasNetwork(kNetworkStreet) || network->HasNetwork(kNetworkDirtRoad))
-		&& !network->HasNetwork(kNetworkOneWayRoad) && !network->HasNetwork(kNetworkRoad);
+		return network->IsOfType(kNetworkStreet) || network->IsOfType(kNetworkDirtRoad)
+			|| network->IsOfType(kNetworkOneWayRoad) || network->IsOfType(kNetworkRoad);
+	return (network->IsOfType(kNetworkStreet) || network->IsOfType(kNetworkDirtRoad))
+		&& !network->IsOfType(kNetworkOneWayRoad) && !network->IsOfType(kNetworkRoad);
 }
 #pragma code_seg()
 
@@ -129,13 +129,13 @@ void cSC4ZoneDeveloper::ConnectStreets(cISC4Occupant *occupant)
 	if (occupant->QueryInterface(0xa821ef94, network.AsPPVoid()))
 	{
 		cISC4NetworkTool *tool;
-		if (network->HasNetwork(kNetworkRoad))
+		if (network->IsOfType(kNetworkRoad))
 			tool = mRoadTool;
-		else if (network->HasNetwork(kNetworkOneWayRoad))
+		else if (network->IsOfType(kNetworkOneWayRoad))
 			tool = mRoadTool;
-		else if (network->HasNetwork(kNetworkStreet))
+		else if (network->IsOfType(kNetworkStreet))
 			tool = mStreetTool;
-		else if (network->HasNetwork(kNetworkDirtRoad))
+		else if (network->IsOfType(kNetworkDirtRoad))
 			tool = mDirtRoadTool;
 		else
 			tool = 0;
@@ -143,7 +143,7 @@ void cSC4ZoneDeveloper::ConnectStreets(cISC4Occupant *occupant)
 		if (tool && !network->vfn_0x44())
 		{
 			SC4CellRect cells;
-			occupant->GetOccupiedCells(&cells);
+			occupant->GetBoundingCityCells(&cells);
 			int x = cells.left;
 			int y = cells.top;
 			cISC4NetworkOccupant *neighbour;
@@ -157,29 +157,29 @@ void cSC4ZoneDeveloper::ConnectStreets(cISC4Occupant *occupant)
 				int dirtRoadSide = -1, streetSide = -1, roadSide = -1;
 				for (int side = 0; side < 4; ++side)
 				{
-					if (neighbour->HasEdge(side, kNetworkStreet))
+					if (neighbour->ConnectsToNeighbor(side, kNetworkStreet))
 					{
 						++streets;
 						streetSide = side;
 					}
-					else if (neighbour->HasEdge(side, kNetworkDirtRoad))
+					else if (neighbour->ConnectsToNeighbor(side, kNetworkDirtRoad))
 					{
 						++dirtRoads;
 						dirtRoadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkOneWayRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkOneWayRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
 				}
 				if (roads + streets + dirtRoads == 1 && (dirtRoadSide == 0 || streetSide == 0 || roadSide == 0))
-					tool->Place(x + 1, y, x, y, 0, 0, 1, -1);
+					tool->PlaceNetworkOccupants(x + 1, y, x, y, 0, 0, 1, -1);
 			}
 
 			// north: join a neighbour that has one open end only, if that end points to this cell
@@ -192,29 +192,29 @@ void cSC4ZoneDeveloper::ConnectStreets(cISC4Occupant *occupant)
 				int dirtRoadSide = -1, streetSide = -1, roadSide = -1;
 				for (int side = 0; side < 4; ++side)
 				{
-					if (neighbour->HasEdge(side, kNetworkStreet))
+					if (neighbour->ConnectsToNeighbor(side, kNetworkStreet))
 					{
 						++streets;
 						streetSide = side;
 					}
-					else if (neighbour->HasEdge(side, kNetworkDirtRoad))
+					else if (neighbour->ConnectsToNeighbor(side, kNetworkDirtRoad))
 					{
 						++dirtRoads;
 						dirtRoadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkOneWayRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkOneWayRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
 				}
 				if (roads + streets + dirtRoads == 1 && (dirtRoadSide == 1 || streetSide == 1 || roadSide == 1))
-					tool->Place(x, y + 1, x, y, 0, 0, 1, -1);
+					tool->PlaceNetworkOccupants(x, y + 1, x, y, 0, 0, 1, -1);
 			}
 
 			// east: join a neighbour that has one open end only, if that end points to this cell
@@ -227,29 +227,29 @@ void cSC4ZoneDeveloper::ConnectStreets(cISC4Occupant *occupant)
 				int dirtRoadSide = -1, streetSide = -1, roadSide = -1;
 				for (int side = 0; side < 4; ++side)
 				{
-					if (neighbour->HasEdge(side, kNetworkStreet))
+					if (neighbour->ConnectsToNeighbor(side, kNetworkStreet))
 					{
 						++streets;
 						streetSide = side;
 					}
-					else if (neighbour->HasEdge(side, kNetworkDirtRoad))
+					else if (neighbour->ConnectsToNeighbor(side, kNetworkDirtRoad))
 					{
 						++dirtRoads;
 						dirtRoadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkOneWayRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkOneWayRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
 				}
 				if (roads + streets + dirtRoads == 1 && (dirtRoadSide == 2 || streetSide == 2 || roadSide == 2))
-					tool->Place(x - 1, y, x, y, 0, 0, 1, -1);
+					tool->PlaceNetworkOccupants(x - 1, y, x, y, 0, 0, 1, -1);
 			}
 
 			// south: join a neighbour that has one open end only, if that end points to this cell
@@ -262,29 +262,29 @@ void cSC4ZoneDeveloper::ConnectStreets(cISC4Occupant *occupant)
 				int dirtRoadSide = -1, streetSide = -1, roadSide = -1;
 				for (int side = 0; side < 4; ++side)
 				{
-					if (neighbour->HasEdge(side, kNetworkStreet))
+					if (neighbour->ConnectsToNeighbor(side, kNetworkStreet))
 					{
 						++streets;
 						streetSide = side;
 					}
-					else if (neighbour->HasEdge(side, kNetworkDirtRoad))
+					else if (neighbour->ConnectsToNeighbor(side, kNetworkDirtRoad))
 					{
 						++dirtRoads;
 						dirtRoadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
-					else if (DAT_00b4b391 && neighbour->HasEdge(side, kNetworkOneWayRoad))
+					else if (DAT_00b4b391 && neighbour->ConnectsToNeighbor(side, kNetworkOneWayRoad))
 					{
 						++roads;
 						roadSide = side;
 					}
 				}
 				if (roads + streets + dirtRoads == 1 && (dirtRoadSide == 3 || streetSide == 3 || roadSide == 3))
-					tool->Place(x, y - 1, x, y, 0, 0, 1, -1);
+					tool->PlaceNetworkOccupants(x, y - 1, x, y, 0, 0, 1, -1);
 			}
 		}
 	}

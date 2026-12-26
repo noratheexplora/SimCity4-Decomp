@@ -10,8 +10,8 @@ struct cISC4NetworkOccupant
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual uint32_t GetNetworkFlags();                               // +0x30
-	virtual bool GetPieceIds(uint32_t *first, uint32_t *second);      // +0x34
+	virtual uint32_t GetNetworkFlag();                               // +0x30
+	virtual bool GetConnectionNodeEdgeTypes(uint32_t *first, uint32_t *second);      // +0x34
 };
 
 bool PiecesAreCompatible(uint32_t first, uint32_t second);            // 0x00729EC0
@@ -94,9 +94,9 @@ void cSC4NetworkTool::SolveCells(CellSet &open, CellSet &targets, CellSet &close
 				if (info->raised)
 				{
 					uint32_t firstPiece, secondPiece;
-					if ((info->occupant->GetNetworkFlags() & 0x1fff) != info->networkFlags)
+					if ((info->occupant->GetNetworkFlag() & 0x1fff) != info->networkFlags)
 						fits = false;
-					else if (info->occupant->GetPieceIds(&firstPiece, &secondPiece))
+					else if (info->occupant->GetConnectionNodeEdgeTypes(&firstPiece, &secondPiece))
 					{
 						uint32_t edges = info->edgeFlags[network];
 						if ((edges & 0xf8f8f8f8) || !PiecesAreCompatible(firstPiece, edges) || !PiecesAreCompatible(edges, secondPiece))

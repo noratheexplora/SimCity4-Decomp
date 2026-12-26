@@ -118,26 +118,26 @@ public:
 	SLOT(0c)
 	virtual bool Shutdown();                            // +0x10
 	SLOT(14) SLOT(18) SLOT(1c) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7)
-	virtual void SetSourceFile(const cRZString &path);  // +0x80
+	virtual void SetCitySaveFilePath(const cRZString &path);  // +0x80
 };
 class cISC4Region : public cGZObject
 {
 public:
 	SLOT(0c) SLOT4(1)
-	virtual void Load();                                // +0x20
+	virtual void Init();                                // +0x20
 	SLOT(24) SLOT(28)
 	virtual cISC4RegionalCity **GetCity(int x, int z);  // +0x2c
 	SLOT(30) SLOT(34)
-	virtual void RemoveCity(cISC4RegionalCity **city);  // +0x38
+	virtual void DeleteCity(cISC4RegionalCity **city);  // +0x38
 	SLOT(3c)
-	virtual bool ImportCity(cISC4Region *source, cISC4RegionalCity *city, int x, int z);   // +0x40
+	virtual bool MoveCity(cISC4Region *source, cISC4RegionalCity *city, int x, int z);   // +0x40
 };
-class cISC4RegionManager : public cGZObject
+class cISC4Nation : public cGZObject
 {
 public:
 	SLOT(0c) SLOT4(1)
-	virtual cISC4Region *GetCurrentRegion();            // +0x20
-	virtual void SetCurrentRegion(int id);              // +0x24
+	virtual cISC4Region *GetActiveRegion();            // +0x20
+	virtual void SetActiveRegion(int id);              // +0x24
 	SLOT(28)
 	virtual cISC4Region *GetRegion(int id);             // +0x2c
 	virtual void DeleteRegion(int id);                  // +0x30
@@ -153,10 +153,10 @@ class cISC4App : public cGZObject
 {
 public:
 	SLOT(0c) SLOT4(1) SLOT(20) SLOT(24) SLOT(28)
-	virtual void Quit(int state);                       // +0x2c
-	virtual void SetCityState(int state);               // +0x30
+	virtual void RequestQuitFromRegion(int state);                       // +0x2c
+	virtual void RequestGoToRegionView(int state);               // +0x30
 	SLOT(34) SLOT(38) SLOT(3c) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT(80) SLOT(84)
-	virtual cISC4RegionManager *GetRegionManager();     // +0x88
+	virtual cISC4Nation *GetNation();     // +0x88
 	SLOT(8c) SLOT(90) SLOT(94)
 	virtual cSC4Preferences *GetPreferences();          // +0x98
 };
@@ -185,7 +185,7 @@ public:
 	cSC4VideoPreferencesWinProc();                      // 0x00791360
 	void *operator new(size_t size);                    // 0x005E55E0
 	SLOT(0c) SLOT(10)
-	virtual void SetOwner(void *owner);                 // +0x14
+	virtual void ShowDialog(void *owner);                 // +0x14
 	bool Run();                                         // 0x007913A0
 	char pad_0x04[0x1c];
 };
@@ -195,7 +195,7 @@ public:
 	cSC4GamePreferencesWinProc();                       // 0x0076AB30
 	void *operator new(size_t size);
 	SLOT(0c) SLOT(10)
-	virtual void SetOwner(void *owner);                 // +0x14
+	virtual void ShowDialog(void *owner);                 // +0x14
 	bool Run();                                         // 0x0076AB50
 	char pad_0x04[0xc];
 };
@@ -205,7 +205,7 @@ public:
 	cSC4AudioPreferencesWinProc();                      // 0x004F2450
 	void *operator new(size_t size);
 	SLOT(0c) SLOT(10)
-	virtual void Init();                                // +0x14
+	virtual void ShowDialog();                                // +0x14
 	bool Run();                                         // 0x004F25F0
 	char pad_0x04[0x7c];
 };
@@ -237,7 +237,7 @@ class cSC4WinRegionScreen : public cGZObject
 {
 public:
 	SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT(90)
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **object);   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);   // +0x94
 	bool GZOnCommand(uint32_t command, uint32_t data);
 
 	void ShowPreferencesPanel(int panel);               // 0x007ABDF0
@@ -270,7 +270,7 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 		if (data == 0xEA5A96E6)
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (GetChildAs(0xEA5A96E6, 0x8810, button.AsPPVoid()))
+			if (GetChildAsRecursive(0xEA5A96E6, 0x8810, button.AsPPVoid()))
 			{
 				bool checked = button->IsChecked();
 				mView->EnableGrid(checked);
@@ -291,7 +291,7 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 		case 0x098F4F6C:
 		{
 			cRZAutoRefCount<cSC4VideoPreferencesWinProc> dialog(new cSC4VideoPreferencesWinProc);
-			dialog->SetOwner(0);
+			dialog->ShowDialog(0);
 			dialog->Run();
 			return true;
 		}
@@ -302,16 +302,16 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 		{
 			SetPrefsRegion();
 			SetPrefsPosition();
-			DAT_00b43c94->Quit(1);
+			DAT_00b43c94->RequestQuitFromRegion(1);
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (GetChildAs(0x26C10A3E, 0x8810, button.AsPPVoid()))
+			if (GetChildAsRecursive(0x26C10A3E, 0x8810, button.AsPPVoid()))
 				button->SetChecked(false);
 			return true;
 		}
 		case 0x0A5510A9:
 		{
 			cRZAutoRefCount<cSC4GamePreferencesWinProc> dialog(new cSC4GamePreferencesWinProc);
-			dialog->SetOwner(0);
+			dialog->ShowDialog(0);
 			dialog->Run();
 			return true;
 		}
@@ -321,9 +321,9 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 			if (region >= 0)
 			{
 				cISC4App *app = DAT_00b43c94;
-				app->GetRegionManager()->SetCurrentRegion(region);
+				app->GetNation()->SetActiveRegion(region);
 				SetPrefsRegion();
-				app->SetCityState(0);
+				app->RequestGoToRegionView(0);
 			}
 			return true;
 		}
@@ -331,9 +331,9 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 			if (RunDeleteRegionDialog(this))
 			{
 				cISC4App *app = DAT_00b43c94;
-				app->GetRegionManager()->DeleteRegion(mRegionID);
+				app->GetNation()->DeleteRegion(mRegionID);
 				SetPrefsRegion();
-				app->SetCityState(0);
+				app->RequestGoToRegionView(0);
 			}
 			return true;
 		case 0x2A5B0001:
@@ -342,16 +342,16 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 			if (region >= 0)
 			{
 				cISC4App *app = DAT_00b43c94;
-				app->GetRegionManager()->SetCurrentRegion(region);
+				app->GetNation()->SetActiveRegion(region);
 				SetPrefsRegion();
-				app->SetCityState(0);
+				app->RequestGoToRegionView(0);
 			}
 			return true;
 		}
 		case 0x4A560000:
 		{
 			sRegionCityInfo *info = mView->GetSelectedCity();
-			DAT_00b43c94->GetRegionManager()->GetRegion(mRegionID);
+			DAT_00b43c94->GetNation()->GetRegion(mRegionID);
 			AddRef();
 			cISC4RegionalCity *city = GetOrCreateRegionalCity(info, true);
 			if (city && !LaunchCity(city))
@@ -371,8 +371,8 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 				if (!AskYesNo(text, title, yes, 0))
 					return true;
 			}
-			cISC4RegionManager *manager = DAT_00b43c94->GetRegionManager();
-			cISC4Region *current = manager->GetCurrentRegion();
+			cISC4Nation *manager = DAT_00b43c94->GetNation();
+			cISC4Region *current = manager->GetActiveRegion();
 			int size = 1 << info->size;
 			int regionID, cityX, cityZ;
 			if (RunImportCityDialog(this, size, size, &regionID, &cityX, &cityZ, &path))
@@ -381,12 +381,12 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 				{
 					cISC4Region *source = manager->GetRegion(regionID);
 					if (source != current)
-						source->Load();
+						source->Init();
 					cISC4RegionalCity **city = source->GetCity(cityX, cityZ);
-					if (current->ImportCity(source, *city, info->cellX, info->cellZ))
+					if (current->MoveCity(source, *city, info->cellX, info->cellZ))
 					{
 						SetPrefsPosition();
-						DAT_00b43c94->SetCityState(0);
+						DAT_00b43c94->RequestGoToRegionView(0);
 					}
 				}
 				else
@@ -394,14 +394,14 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 					cRZAutoRefCount<cISC4RegionalCity> city;
 					if (LoadRegionalCity(path, city.AsPPVoid()))
 					{
-						city->SetSourceFile(path);
-						bool imported = current->ImportCity(0, city, info->cellX, info->cellZ);
+						city->SetCitySaveFilePath(path);
+						bool imported = current->MoveCity(0, city, info->cellX, info->cellZ);
 						city->Shutdown();
 						city = 0;
 						if (imported)
 						{
 							SetPrefsPosition();
-							DAT_00b43c94->SetCityState(0);
+							DAT_00b43c94->RequestGoToRegionView(0);
 						}
 					}
 				}
@@ -415,9 +415,9 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 			if (RunDeleteCityDialog(this))
 			{
 				sRegionCityInfo *info = mView->GetSelectedCity();
-				cISC4Region *region = DAT_00b43c94->GetRegionManager()->GetRegion(mRegionID);
+				cISC4Region *region = DAT_00b43c94->GetNation()->GetRegion(mRegionID);
 				cISC4RegionalCity *city = GetOrCreateRegionalCity(info, true);
-				region->RemoveCity(&city);
+				region->DeleteCity(&city);
 				SetDefaultSnapshots(info);
 				RecalculateImages(info);
 				mView->UpdateCity(info);
@@ -450,7 +450,7 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 		case 0xA98F4F88:
 		{
 			cRZAutoRefCount<cSC4AudioPreferencesWinProc> dialog(new cSC4AudioPreferencesWinProc);
-			dialog->Init();
+			dialog->ShowDialog();
 			dialog->Run();
 			return true;
 		}
@@ -470,7 +470,7 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 		case 0xCA5CFEE2:
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (GetChildAs(0xCA5CFEE2, 0x8810, button.AsPPVoid()))
+			if (GetChildAsRecursive(0xCA5CFEE2, 0x8810, button.AsPPVoid()))
 			{
 				mShowNames = button->IsChecked();
 				RestoreSignposts();
@@ -491,7 +491,7 @@ bool cSC4WinRegionScreen::GZOnCommand(uint32_t command, uint32_t data)
 					mView->SetMapMode(i);
 					DAT_00b43c94->GetPreferences()->regionMapMode = i;
 				}
-				if (GetChildAs(kMapModeButtons_00AB8B70[i], 0x8810, button.AsPPVoid()))
+				if (GetChildAsRecursive(kMapModeButtons_00AB8B70[i], 0x8810, button.AsPPVoid()))
 					button->SetChecked(selected);
 			}
 			SetWindowVisible(this, 0x0BB0F5E7, !mPanelOpen && data != 0xABA290E1, true);

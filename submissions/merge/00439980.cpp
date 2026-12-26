@@ -11,50 +11,46 @@ public:
     virtual uint32_t AddRef();
     virtual uint32_t Release();
 };
-class cISC4ModelInstance
+class cISC4Occupant
 {
 public:
     V4(0) V4(1)
     virtual void GetPosition(cS3DVector3 *position);
     virtual void SetPosition(const cS3DVector3 &position);
 };
-class cISC4Occupant : public cIGZUnknown
+class cISC4PylonOccupant : public cIGZUnknown
 {
 public:
-    virtual cISC4ModelInstance *GetModel();
+    virtual cISC4Occupant *AsOccupant();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual int GetHighlightType();
-    V4(2)
-    virtual int GetOrientation();
+    virtual int GetUIState();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void SetDispatchState(int state);
+    virtual int GetDispatchState();
     virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void SetHeld(bool held);
-    V4(4)
-    virtual cIGZUnknown *GetOwner();
+    virtual void SetDragState(bool dragged);
+    virtual bool GetDragState();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual cIGZUnknown *GetPylonOwner();          // name inferred from SetPylonOwner in the slot before it
 };
 class cISC4PickedObject : public cIGZUnknown
 {
 public:
     virtual cIGZUnknown *GetOccupant();
 };
-class cISC4HeldSim : public cIGZUnknown
+class cISC43DRender
 {
 public:
-    virtual cISC4ModelInstance *GetModel();
-    V4(1) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void SetHighlight(int state);
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void SetHeld(bool held);
-    virtual bool IsHeld();
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9)
+    V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
+    virtual void vfn_0x100();
+    virtual bool Pick(int x, int y, int filter, cISC4PickedObject **object);
 };
-class cISC43DRender
+class cISC4View3DWin
 {
 public:
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8)
     virtual bool PickTerrain(int x, int y, cS3DVector3 *position, int flags);
-    virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-    V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
-    virtual void vfn_0x100();
-    virtual bool PickObject(int x, int y, int filter, cISC4PickedObject **object);
 };
 class cISTETerrain
 {
@@ -73,18 +69,18 @@ class cSC4Advisor
 {
 public:
     V4(0) V4(1) virtual void vfn_0x20();
-    virtual cISC4HeldSim *CreateHeldSim();
+    virtual cISC4PylonOccupant *CreateHeldSim();
     virtual void vfn_0x28();
     virtual void SetSelected(bool selected);
     virtual void vfn_0x30();
-    virtual cISC4HeldSim *GetHeldSim();
+    virtual cISC4PylonOccupant *GetHeldSim();
     virtual void vfn_0x38();
     virtual bool CanDropAt(float x, float z);
 private:
     char pad_0x04[0xb4];
 };
-class cISC4MySim : public cIGZUnknown {};          // GZIID 0x0A1DA42F
-class cSC4MySim : public cSC4Advisor, public cISC4MySim {};   // second base at +0xb8
+class cISC4MySimLink : public cIGZUnknown {};          // GZIID 0x0A1DA42F
+class cSC4MySim : public cSC4Advisor, public cISC4MySimLink {};   // second base at +0xb8
 // 0x005F98C0
 extern void SC4PostMessage2(uint32_t messageID, uint32_t data1, uint32_t data2, uint32_t data3, uint32_t data4, cIGZUnknown *source);
 extern cISC4City *gCity;                           // 0x00B43CEC
@@ -110,12 +106,12 @@ public:
     V4(3) V4(4) V4(5) V4(6)
     virtual void PlayResultSound(int sound);
     bool OnMouseDownL(int x, int y, uint32_t modifiers);
-    bool PickOccupant(int x, int y, cISC4Occupant **occupant);   // 0x00439890
+    bool PickOccupant(int x, int y, cISC4PylonOccupant **occupant);   // 0x00439890
     bool SetNewMySim(cSC4MySim *mySim);                          // 0x00439840
-    void SetGrabOffset(cISC4Occupant *occupant, int x, int y);   // 0x004BA070
+    void SetGrabOffset(cISC4PylonOccupant *occupant, int x, int y);   // 0x004BA070
 private:
     char pad_0x04[0x18];
-    cISC43DRender *mRenderer;                      // +0x1c
+    cISC4View3DWin *mView;                         // +0x1c
     char pad_0x20[0x10];
     bool mCanDrop;                                 // +0x30
     int mOffsetX, mOffsetY;                        // +0x34
@@ -126,29 +122,29 @@ private:
     int mPickFilter;                               // +0x78
     cSC4MySim *mMySim;                             // +0x7c
     cS3DVector3 mPickupPosition;                   // +0x80
-    int mPickupOrientation;                        // +0x8c
+    int mPickupDispatchState;                        // +0x8c
 };
 
 // visible callee body: copy of the integrated 00439890 in GM1772_00439890_MU.cpp
 #pragma code_seg(".text$00439890")
-bool cSC4MySimInputControlDispatch::PickOccupant(int x, int y, cISC4Occupant **occupant)
+bool cSC4MySimInputControlDispatch::PickOccupant(int x, int y, cISC4PylonOccupant **occupant)
 {
     bool found = false;
     cISC43DRender *renderer = g3DRender;
     *occupant = 0;
     cRZAutoRefCount<cISC4PickedObject> picked;
-    if (renderer->PickObject(x, y, mPickFilter, &picked.p))
+    if (renderer->Pick(x, y, mPickFilter, &picked.p))
     {
         cIGZUnknown *object = picked->GetOccupant();
-        cRZAutoRefCount<cISC4Occupant> pickedOccupant;
-        if (object && object->QueryInterface(0xc9b6d7d6, pickedOccupant.AsPPVoid()))
+        cRZAutoRefCount<cISC4PylonOccupant> pickedPylon;
+        if (object && object->QueryInterface(0xc9b6d7d6, pickedPylon.AsPPVoid()))
         {
             cRZAutoRefCount<cIGZUnknown> network;
-            cIGZUnknown *owner = pickedOccupant->GetOwner();
+            cIGZUnknown *owner = pickedPylon->GetPylonOwner();
             if (owner && owner->QueryInterface(0x0a1da42f, network.AsPPVoid()))
             {
-                *occupant = pickedOccupant;
-                pickedOccupant->AddRef();
+                *occupant = pickedPylon;
+                pickedPylon->AddRef();
                 found = true;
             }
         }
@@ -161,10 +157,10 @@ bool cSC4MySimInputControlDispatch::PickOccupant(int x, int y, cISC4Occupant **o
 bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifiers)
 {
     bool result = false;
-    if (mRenderer)
+    if (mView)
     {
-        cRZAutoRefCount<cISC4HeldSim> heldSim(mMySim->GetHeldSim());
-        cRZAutoRefCount<cISC4Occupant> occupant;
+        cRZAutoRefCount<cISC4PylonOccupant> heldPylon(mMySim->GetHeldSim());
+        cRZAutoRefCount<cISC4PylonOccupant> occupant;
         bool handled = false;                      // a second variable: the binary clears bl again here (0x004399B2)
         bool doubleClick = false;
         if (mTimer.IsRunning())
@@ -181,38 +177,38 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
             mTimer.Start();
 
         cS3DVector3 position;
-        if (!heldSim)
+        if (!heldPylon)
         {
             if (!PickOccupant(x, y, &occupant.p))
             {
-                heldSim = mMySim->CreateHeldSim();
-                if (mRenderer->PickTerrain(x, y, &position, 0))
+                heldPylon = mMySim->CreateHeldSim();
+                if (mView->PickTerrain(x, y, &position, 0))
                 {
                     position.y = gCity->GetTerrain()->GetAltitude(position.x, position.z);
                     if (mMySim->CanDropAt(position.x, position.z))
                     {
-                        heldSim->GetModel()->SetPosition(position);
+                        heldPylon->AsOccupant()->SetPosition(position);
                         mMySim->SetSelected(true);
                     }
                 }
                 handled = true;
             }
         }
-        else if (heldSim->IsHeld())
+        else if (heldPylon->GetDragState())
         {
             if (!doubleClick)
             {
                 x += mOffsetX;
                 y += mOffsetY;
-                if (mRenderer->PickTerrain(x, y, &position, 0))
+                if (mView->PickTerrain(x, y, &position, 0))
                 {
                     position.y = gCity->GetTerrain()->GetAltitude(position.x, position.z);
-                    heldSim->GetModel()->SetPosition(position);
+                    heldPylon->AsOccupant()->SetPosition(position);
                 }
             }
             else
-                SC4PostMessage2(0x8bbbd22a, true, 0, 0, 0, static_cast<cISC4MySim *>(mMySim));
-            heldSim->SetHeld(false);
+                SC4PostMessage2(0x8bbbd22a, true, 0, 0, 0, static_cast<cISC4MySimLink *>(mMySim));
+            heldPylon->SetDragState(false);
             mMySim->SetSelected(true);
             handled = true;
         }
@@ -222,18 +218,18 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
                 PickOccupant(x, y, &occupant.p);
             if (occupant)
             {
-                cRZAutoRefCount<cISC4MySim> mySim;
-                occupant->GetOwner()->QueryInterface(0x0a1da42f, mySim.AsPPVoid());
+                cRZAutoRefCount<cISC4MySimLink> mySim;
+                occupant->GetPylonOwner()->QueryInterface(0x0a1da42f, mySim.AsPPVoid());
                 if (SetNewMySim(static_cast<cSC4MySim *>(mySim.p)))
                 {
                     mMySim->SetSelected(doubleClick);
-                    occupant->SetHeld(!doubleClick);
-                    SC4PostMessage2(0x8bbbd22a, doubleClick, 0, 0, 0, static_cast<cISC4MySim *>(mMySim));
+                    occupant->SetDragState(!doubleClick);
+                    SC4PostMessage2(0x8bbbd22a, doubleClick, 0, 0, 0, static_cast<cISC4MySimLink *>(mMySim));
                     if (!doubleClick)
                     {
                         SetGrabOffset(occupant, x, y);
-                        occupant->GetModel()->GetPosition(&mPickupPosition);
-                        mPickupOrientation = occupant->GetOrientation();
+                        occupant->AsOccupant()->GetPosition(&mPickupPosition);
+                        mPickupDispatchState = occupant->GetDispatchState();
                     }
                 }
                 handled = true;

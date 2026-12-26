@@ -33,14 +33,14 @@ struct g868e_Src_00644FD0 {
     virtual int Get46();                                  // +0xb8
 };
 struct cSoundPlayer_00645F50 { V4 V4 V1 V1 V1 virtual void PlaySound(int category, int sound, int a, int b, int c); };   // +0x2c
-struct cGraphicManager_00645F50 { V64 V16 V16 V4 V4 V1 V1 virtual void vfn_0x1a8(); };
-struct cApplication_00646AC0 { V16 V1 V1 V1 virtual void Refresh(); };                                                    // +0x4c
-cApplication_00646AC0 *__cdecl GetApplication_00646AC0();    // 0x913C46
+struct cISC4City_00645F50 { V64 V16 V16 V4 V4 V1 V1 virtual void vfn_0x1a8(); };
+struct cIGZWinMgr_00646AC0 { V16 V1 V1 V1 virtual void FlushInputMessageQueue(); };                                                    // +0x4c
+cIGZWinMgr_00646AC0 *__cdecl RZGetWinMgr_00646AC0();    // 0x913C46
 struct cTerrainView_00645F50 { V4 V4 V1 V1 virtual bool ShowGrid(bool show); };                                       // +0x28
 cTerrainView_00645F50 *__cdecl GetTerrainView_00645F50();    // 0x602160
 unsigned int __cdecl GetTickTime_00645F50();                 // 0x932A45
 bool __cdecl IsKeyDownNow_00645F50(int key);                 // 0x891AE4
-extern cGraphicManager_00645F50 *DAT_00b43cec;
+extern cISC4City_00645F50 *DAT_00b43cec;
 extern int DAT_00aa9014[];
 extern int DAT_00aa907c[];
 struct g868e_View_00644FD0 { V4 virtual g868e_ViewPort_00644FD0* GetViewPort(); V16 V4 V4 V4 V1 V1 V1 virtual bool Pick(int x, int y, g868e_Vec3_00644FD0* out, int z); };
@@ -160,6 +160,52 @@ done:
 }
 #pragma code_seg()
 
+#pragma code_seg(".text$00645F50")
+bool g868e_Tool_00644FD0::OnMouseDownL(int x, int y, unsigned int modifiers)
+{
+    if (!view)
+        return false;
+    if (isPlacing)
+        Abort();
+    if (IsKeyDownNow_00645F50(0x10)) {
+        field_0x2a = false;
+        field_0x2b = false;
+    } else {
+        field_0x2a = false;
+        field_0x2b = true;
+    }
+    sGridCell_00645F50 cell;
+    if (UpdateAnchorPoint(x, y, &cell, &anchorHeight, false, 0.0f, 0.0f, 0.0f)) {
+        isPlacing = true;
+        field_0x26 = true;
+        field_0x64 = -1;
+        field_0x70 = -1.0f;
+        field_0x6c = 0;
+        DAT_00b43cec->vfn_0x1a8();
+        src->BeginPlacement();
+        if (soundPlayer) {
+            int sound = DAT_00aa9014[networkType];
+            if (sound)
+                soundPlayer->PlaySound(1, sound, 0, 0, 0);
+        }
+        lastCell.x = cell.x;
+        lastCell.y = cell.y;
+        anchorCell.x = cell.x;
+        anchorCell.y = cell.y;
+        wasGridShown = GetTerrainView_00645F50()->ShowGrid(false);
+        points.Clear();
+        points.push_back(cell);
+        points.push_back(cell);
+        src->SetPoints(&points);
+        lastTime = GetTickTime_00645F50();
+        text.clear();
+        lastCell.x = lastCell.y = -1;
+        OnMouseMove(x, y, modifiers);
+    }
+    return true;
+}
+#pragma code_seg()
+
 #pragma code_seg(".text$00645AC0")
 bool g868e_Tool_00644FD0::IsOnSegment(const sGridCell_00645F50 *cell, const sGridCell_00645F50 *from, const sGridCell_00645F50 *to)
 {
@@ -233,7 +279,7 @@ bool g868e_Tool_00644FD0::OnMouseMove(int x, int y, unsigned int modifiers)
             if (sound)
                 soundPlayer->PlaySound(1, sound, 0, 0, 0);
         }
-        GetApplication_00646AC0()->Refresh();
+        RZGetWinMgr_00646AC0()->FlushInputMessageQueue();
     }
     return true;
 }
