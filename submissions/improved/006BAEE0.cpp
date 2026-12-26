@@ -5,27 +5,8 @@ typedef unsigned int uint32_t;
 
 struct cCellRect
 {
-	// memberwise, as in the integrated constructor 0x00442640
-	cCellRect &operator=(const cCellRect &other)
-	{
-		left = other.left;
-		top = other.top;
-		right = other.right;
-		bottom = other.bottom;
-		return *this;
-	}
-
 	int left, top, right, bottom;
 };
-
-inline cCellRect GetInflated(cCellRect rect)
-{
-	--rect.left;
-	--rect.top;
-	++rect.right;
-	++rect.bottom;
-	return rect;
-}
 
 template <class T> class cRZCellMap;
 template <> class cRZCellMap<bool>
@@ -106,33 +87,35 @@ void cSC4CellRegion::Grow(int corners)
 	--bounds.top;
 	++bounds.right;
 	++bounds.bottom;
+	cRZCellMap<bool> grown(bounds.right - bounds.left + 1, bounds.bottom - bounds.top + 1, false);
 	int offsetX = mBounds.left - bounds.left;
 	int offsetZ = mBounds.top - bounds.top;
-	cSC4CellRegion grown(bounds, false);
 	for (int x = 0, lastX = mBounds.right - mBounds.left; x <= lastX; ++x)
 	{
 		for (int z = 0, lastZ = mBounds.bottom - mBounds.top; z <= lastZ; ++z)
 		{
 			if (mCells.Get(x, z))
 			{
-				grown.mCells.Set(x + offsetX, z + offsetZ);
-				grown.mCells.Set(x + offsetX - 1, z + offsetZ);
-				grown.mCells.Set(x + offsetX + 1, z + offsetZ);
-				grown.mCells.Set(x + offsetX, z + offsetZ - 1);
-				grown.mCells.Set(x + offsetX, z + offsetZ + 1);
+				grown.Set(x + offsetX, z + offsetZ);
+				grown.Set(x + offsetX - 1, z + offsetZ);
+				grown.Set(x + offsetX + 1, z + offsetZ);
+				grown.Set(x + offsetX, z + offsetZ - 1);
+				grown.Set(x + offsetX, z + offsetZ + 1);
 				if (corners == 1)
 				{
-					grown.mCells.Set(x + offsetX - 1, z + offsetZ - 1);
-					grown.mCells.Set(x + offsetX - 1, z + offsetZ + 1);
-					grown.mCells.Set(x + offsetX + 1, z + offsetZ - 1);
-					grown.mCells.Set(x + offsetX + 1, z + offsetZ + 1);
+					grown.Set(x + offsetX - 1, z + offsetZ - 1);
+					grown.Set(x + offsetX - 1, z + offsetZ + 1);
+					grown.Set(x + offsetX + 1, z + offsetZ - 1);
+					grown.Set(x + offsetX + 1, z + offsetZ + 1);
 				}
 			}
 		}
 	}
-	mBounds = grown.mBounds;
-	mCells.Swap(grown.mCells);
+	mBounds = bounds;
+	mCells.Swap(grown);
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 006BAEE0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 006BAEE0
