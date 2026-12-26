@@ -1,0 +1,1 @@
+007D7BF0	noratheexplora	b130 hj: cl sorts the terms itself: all 6 term orders in rows 1 and 2 with either operand order of the products, float m[9] and nine named elements give the same 10 lines; (x + y) + z in parentheses is worse (30). Wanted order x, y, z in rows 1 and 2 (row 0 is already right). Written from the binary only.

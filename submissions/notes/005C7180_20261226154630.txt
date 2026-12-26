@@ -1,0 +1,1 @@
+005C7180	noratheexplora	b130 jr: the only difference is the register rotation in case 0x4ba12ce5. No effect: return inside the if, break, speed/wait/x/y declared before their assignment, x and y outside the if. Permuter 60 s: 38 to 32 rows, no plain cause. Written from the binary only.

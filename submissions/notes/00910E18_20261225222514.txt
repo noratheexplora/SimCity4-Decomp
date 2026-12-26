@@ -1,0 +1,1 @@
+00910E18	noratheexplora	b129: not worked, origin unclear. The UTF-8 part (0x910F0B to 0x91112C) tests the bytes the way public conversion libraries do (byte ^ 0x80 below 0x40, lower bounds 0xE1/0xA0, 0xF1/0x90, 0xF9/0x88), so its text may come from one. It needs the owner's decision on origin and licence before anybody rewrites it. No library source was opened.

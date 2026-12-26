@@ -1,0 +1,1 @@
+006D4860	noratheexplora	b130 im: listing compared line by line: same calls, tests and branches. The one structural difference is in the inlined push_back: the original keeps the end() position in memory (slot of type, 006D48A9) and the node in ebp, ours the position in ebp and the node in edi, so type gets no register. Logged as a library suspect. Written from the binary only.

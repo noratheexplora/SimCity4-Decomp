@@ -1,0 +1,1 @@
+00651560	noratheexplora	b130 io: connection search with a bool flag instead of goto, alone and with a bool for link->wires >= 0 (three spellings): the mov cl,1; jge; xor cl,cl; test cl,cl is still folded (0.158 to 0.160). wires reference in the last wires loop with the flag, or with end read again: 0.32. Written from the binary only.

@@ -1,0 +1,1 @@
+00748950	noratheexplora	b130 in: no gain (0.179). The brush id of 0x007405E0 is a 16-bit parameter (bx); that and its visible body change nothing, a visible body of 0x005F4250 is worse (0.496). Left: this and the brush node swapped between ebx and ebp. Written from the binary only.

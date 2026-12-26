@@ -1,0 +1,1 @@
+0058B580	noratheexplora	b130 hp: not worked: temporary std::string plus push_back of a string element; waits for the open library question. Written from the binary only.

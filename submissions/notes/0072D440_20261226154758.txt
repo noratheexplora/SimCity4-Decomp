@@ -1,0 +1,1 @@
+0072D440	noratheexplora	b130 js: right = x + width - 1 still loads width first. No change: left/top locals used in the sums and loops, separate -- statements, column declared before row. Worse: right and bottom written at their uses (0.125 to 0.29) or computed after the zone branch (0.124). purescan, vis, leafscan, guardscan: nothing. Written from the binary only.

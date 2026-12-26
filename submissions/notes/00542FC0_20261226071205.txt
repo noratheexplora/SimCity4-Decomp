@@ -1,0 +1,1 @@
+00542FC0	noratheexplora	batch130: filed at 0.041 (62 rows) with operator*=(float) by value. By const reference it is 52 rows (0.034), but the same change alters 21 of 58 exact sources that have operator*=, so the reference form is not filed. Both RotateY marks retested in this source and needed (0.508 and 0.466 without). Left: the stack slot of the key and x87 operand order.

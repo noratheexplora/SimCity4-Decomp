@@ -1,0 +1,1 @@
+00442430	noratheexplora	b130 ja: 13 more forms, still only eax/edx for the vtable of mRightTip->GetParent(): pointer operator= for the clear, visible copy operator= of 0054DB10, named tip or window, area at function level, unsigned mode, separate tip tests, nested or inverted mode tests (0.054 to 0.081). Callee scans: no hit. Written from the binary only.

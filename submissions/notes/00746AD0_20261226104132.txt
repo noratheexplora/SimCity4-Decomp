@@ -1,0 +1,1 @@
+00746AD0	noratheexplora	b130 jc: water vertices and terrain cells as std::vector (as in the matched 0x0073D850), both reference orders: same 4 rows. First test through the reference: 114; references declared after the test or around it: 43 to 47. Left: edx for eax in the first load pair of the third loop. Written from the binary only.

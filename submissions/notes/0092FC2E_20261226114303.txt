@@ -1,0 +1,1 @@
+0092FC2E	noratheexplora	Ten more forms: closing statements in both arms or before an early return, it->second used again, inline member that queues the change (three parameter forms), insert(end()): the plain find form keeps this in edi and the list in esi (original the reverse); two of them turn the registers round but add code. Written from the binary only.

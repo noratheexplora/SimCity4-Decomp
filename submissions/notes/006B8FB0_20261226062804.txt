@@ -1,0 +1,1 @@
+006B8FB0	noratheexplora	b130 hp: smart pointer started at null with a comparing operator= 0.175 (two registers). 21 compiler flags on the record: none keeps the second null test (/Os 74 rows, /Og- 103, others 2). Written from the binary only.

@@ -1,0 +1,1 @@
+008B45C0	noratheexplora	b130 it: the two-exit form (condition positive, block with the result, return 0 last) gives the same 14 rows, one common result variable 24 rows. Left: only the end-of-list pointer in ebx instead of ebp. Written from the binary only.

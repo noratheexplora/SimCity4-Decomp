@@ -1,0 +1,1 @@
+0072C8E0	noratheexplora	b130 iq: skip loop as unsigned count-up or count-down (same bytes), Next with return true in state 0 (same), switch in Next, for(;;) with the retry test (78 rows), bool parameters: nothing below 19 rows without slots. Left as before: entry in ebp, &occ in esi, bounds.left read from memory. Written from the binary only.

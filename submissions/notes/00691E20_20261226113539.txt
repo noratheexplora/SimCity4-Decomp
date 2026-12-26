@@ -1,0 +1,1 @@
+00691E20	noratheexplora	b130 jg: still 2 rows (mov ebp,edx before the load of mCity). const taxBase and a float to int64 helper (float or double) change nothing; (double)taxBase 17 rows, sum of the group before the tax statement 32 rows. Written from the binary only.

@@ -1,0 +1,1 @@
+006F94F0	noratheexplora	Batch 129: 144 forms (list iterator struct with and without copy constructor, four find templates, const/plain data pointer, begin()/end()/Has() helper): 2 rows stay. The original compares the find result with a re-read list head (cmp eax,[ebp+0x2c]), ours with the register. Written from the binary only.

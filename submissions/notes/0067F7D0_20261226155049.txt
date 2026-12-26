@@ -1,0 +1,1 @@
+0067F7D0	noratheexplora	b130 jr: the unexpanded first ignored.find and first smart pointer constructor are not a library version effect (scratch test with the other STLport version: same rows). Interfaces and argument counts compared with the listing: right. Written from the binary only.

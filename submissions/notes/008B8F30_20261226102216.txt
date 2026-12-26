@@ -1,0 +1,1 @@
+008B8F30	noratheexplora	b130 ja: the dec draft (0.162) has the right call order. Nested inline helper with the message passed in: same 37 rows; named lua pointer for the report part: 40. Callee scans on the corrected order: no hit. The copy of this in edi is still unexplained. Written from the binary only.

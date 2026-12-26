@@ -1,0 +1,1 @@
+0081CDA0	noratheexplora	b129: the failure block of the POST case (Release, return 0) stands behind the last ret in the original, ours stands before the loop. 26 forms of the condition and 21 with the success path inside a condition: 19 rows stay. The permuter's 6-row result skips the Release call, so it is wrong. Written from the binary only.

@@ -1,0 +1,1 @@
+0096C893	noratheexplora	b130-hi: ten more statement orders (step after the left low nibble, one step per channel, step at the end, *p++ twice, nibbles in locals, table value first, right channel between, masked high nibble): at best the same 6 rows, 0.022. Left: three integer instructions one float instruction early. Order residue. Written from the binary only.

@@ -1,0 +1,1 @@
+0053D2E0	noratheexplora	b130 iq: held match: float stepX = step.x with float stepZ = step[2] gives all 649 bytes; found by trying, the mixed access has no support (both indexed 5 rows, both members 4 rows), so not filed. position is indexed everywhere in the filed file (with members 2 more rows). Written from the binary only.

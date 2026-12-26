@@ -1,0 +1,1 @@
+0073B3B0	noratheexplora	b130 hl: statement permuter for 60 s on the held form with the solved column flip (0.170): nothing useful (319 to 318). No new source form tried; the open point is still the place of row.z and row.w in the third component. Written from the binary only.

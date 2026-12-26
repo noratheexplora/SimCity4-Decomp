@@ -1,4 +1,6 @@
 // (default flags, /O2)
+// The merge target has "// flags: o1"; its four functions compile to the same bytes with the default flags (see 00986A50).
+// Both blender bodies stand in this file, as for 00986A50.
 // 16-bit surface blend with one constant alpha, with or without a colour key.
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
@@ -33,12 +35,33 @@ struct cSurfB
 	virtual uint8_t *GetBits();            // +0x88
 	virtual uint32_t GetPitch();           // +0x8C
 	uint32_t Bpp() { sFmtB f; return GetFormat(&f)->bits; }
-	bool Is(uint32_t code) { sFmtB f; return GetFormat(&f)->code == code; }
+	// codegen-only: forceinline, as in 00986A50
+	__forceinline bool Is(uint32_t code) { sFmtB f; return GetFormat(&f)->code == code; }
 };
 
-// blend a source pixel over a destination pixel, alpha 0..32
-uint32_t __cdecl Blend555(uint32_t source, uint32_t dest, uint32_t alpha);   // 0x009854F0
-uint32_t __cdecl Blend565(uint32_t source, uint32_t dest, uint32_t alpha);   // 0x00985560
+extern uint8_t gBlendTable[0x8000];   // 0x00B63EE8
+
+#pragma code_seg(".text$009854F0")
+uint32_t __cdecl Blend555(uint32_t src, uint32_t dst, uint32_t alpha)
+{
+	uint32_t sr = src >> 10, sg = src >> 5 & 0x1F, sb = src & 0x1F;
+	uint32_t dr = dst >> 10, dg = dst >> 5 & 0x1F, db = dst & 0x1F;
+	uint32_t g = gBlendTable[(((sg << 5) + dg) << 5) + alpha];
+	uint32_t r = gBlendTable[(((sr << 5) + dr) << 5) + alpha];
+	uint32_t b = gBlendTable[(((sb << 5) + db) << 5) + alpha];
+	return (((r << 5) | g) << 5) | b;
+}
+
+#pragma code_seg(".text$00985560")
+uint32_t __cdecl Blend565(uint32_t src, uint32_t dst, uint32_t alpha)
+{
+	uint32_t sr = src >> 11, sg = src >> 6 & 0x1F, sb = src & 0x1F;
+	uint32_t dr = dst >> 11, dg = dst >> 6 & 0x1F, db = dst & 0x1F;
+	uint32_t g = gBlendTable[(((sg << 5) + dg) << 5) + alpha];
+	uint32_t r = gBlendTable[(((sr << 5) + dr) << 5) + alpha];
+	uint32_t b = gBlendTable[(((sb << 5) + db) << 5) + alpha];
+	return (((r << 5) | g) << 6) | b;
+}
 
 #pragma code_seg(".text$00986E80")
 bool Blend16Const(cSurfB *source, cSurfB *dest, float alpha, const sRectB *sourceRect, const sRectB *destRect)
@@ -52,7 +75,6 @@ bool Blend16Const(cSurfB *source, cSurfB *dest, float alpha, const sRectB *sourc
 	}
 	if (dest->Bpp() == 16)
 	{
-		sFmtB format;
 		int width = sourceRect->r - sourceRect->l;
 		int sourcePitch = source->GetPitch() >> 1;
 		int destPitch = dest->GetPitch() >> 1;
@@ -70,14 +92,14 @@ bool Blend16Const(cSurfB *source, cSurfB *dest, float alpha, const sRectB *sourc
 			uint32_t colorKey;
 			source->GetColorKey(&colorKey);
 			uint32_t key = colorKey;
-			if (dest->GetFormat(&format)->code == 4 || dest->GetFormat(&format)->code == 6)
+			if (dest->Is(4) || dest->Is(6))
 			{
 				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
 					for (; s < rowEnd; s++, d++)
 						if (*s != (uint16_t)key)
 							*d = (uint16_t)Blend555(*s, *d, level);
 			}
-			else if (dest->GetFormat(&format)->code == 5)
+			else if (dest->Is(5))
 			{
 				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
 					for (; s < rowEnd; s++, d++)
@@ -87,13 +109,13 @@ bool Blend16Const(cSurfB *source, cSurfB *dest, float alpha, const sRectB *sourc
 		}
 		else
 		{
-			if (dest->GetFormat(&format)->code == 4 || dest->GetFormat(&format)->code == 6)
+			if (dest->Is(4) || dest->Is(6))
 			{
 				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
 					for (; s < rowEnd; s++, d++)
 						*d = (uint16_t)Blend555(*s, *d, level);
 			}
-			else if (dest->GetFormat(&format)->code == 5)
+			else if (dest->Is(5))
 			{
 				for (; s < end; s += sourceAdvance, d += destAdvance, rowEnd += sourcePitch)
 					for (; s < rowEnd; s++, d++)
@@ -108,3 +130,4 @@ bool Blend16Const(cSurfB *source, cSurfB *dest, float alpha, const sRectB *sourc
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00986E80
+// needs-merge-with: src/o1/_unsorted/BlendHelpers.cpp

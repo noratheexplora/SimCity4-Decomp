@@ -1,0 +1,1 @@
+007876B0	noratheexplora	batch130 scan: 220 -> 116 rows when the last loop (lineItems release) reuses the variable of the department loop; 16 other pairs give 220 or worse. Again an effect on the inline budget before the first push_back. Held, not filed: no evidence in the binary. Written from the binary only.

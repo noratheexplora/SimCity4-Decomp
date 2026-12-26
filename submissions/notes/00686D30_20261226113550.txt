@@ -1,0 +1,1 @@
+00686D30	noratheexplora	b130 jg: still 4 rows (eax against edx for the vtable after GZWinMoveTo). View width as GetW() - listWidth - 20, minus (listWidth + 10) minus 10 or minus (listWidth + 20): same; view position in a local: 27; MoveTo by const reference: 611. Written from the binary only.

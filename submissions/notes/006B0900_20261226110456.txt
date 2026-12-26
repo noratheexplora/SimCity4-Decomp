@@ -1,0 +1,1 @@
+006B0900	noratheexplora	b130 jf: one result variable set in both arms, a GetScore member returning float: 4 rows as before. Solved functions with the same spill before the pop (0045EF50, 0045F050, 00718BB0) show no single-use local for it. Held match unchanged. Written from the binary only.

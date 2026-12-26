@@ -201,8 +201,22 @@ bool cSC4ViewInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifiers
 		cISC4PylonOccupant *object = 0;
 		bool isDoubleClick = mClickTimer.IsRunning() && mClickTimer.GetElapsed() < 500;
 		if (!isDoubleClick)
-		{
 			mClickTimer.Restart();
+		else
+		{
+			mClickTimer.Stop();
+			cISC4PylonOccupant *selected = manager->GetActivePylon();
+			PlaceSelected();
+			void *panel = manager->GetAutomatonFromPylon(selected);
+			if (panel)
+			{
+				DAT_00b43cec->GetVehicleManager()->SetCameraFollow(panel);
+				SendNotification(0x49f10111, selected, 0, 0, 0, 0);
+			}
+			result = true;
+		}
+		if (!isDoubleClick)
+		{
 			if (PickObject(x, y, &object))
 			{
 				if (object != manager->GetActivePylon())
@@ -259,19 +273,6 @@ bool cSC4ViewInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifiers
 					}
 				}
 			}
-		}
-		else
-		{
-			mClickTimer.Stop();
-			cISC4PylonOccupant *selected = manager->GetActivePylon();
-			PlaceSelected();
-			void *panel = manager->GetAutomatonFromPylon(selected);
-			if (panel)
-			{
-				DAT_00b43cec->GetVehicleManager()->SetCameraFollow(panel);
-				SendNotification(0x49f10111, selected, 0, 0, 0, 0);
-			}
-			result = true;
 		}
 	}
 	vfn_0x70(0);

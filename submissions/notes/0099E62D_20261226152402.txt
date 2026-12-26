@@ -1,0 +1,1 @@
+0099E62D	noratheexplora	b130 jm: interface facts checked against the class tables: argument counts and result types right, nothing left to correct; only the known swap of the slots of ref and the erase() result. No new compile. Written from the binary only.

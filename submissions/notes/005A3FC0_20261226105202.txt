@@ -1,0 +1,1 @@
+005A3FC0	noratheexplora	b130 jd: an own counter in every loop (unsigned or int) changes nothing, still the three address orders in the 0x14-byte list; a reference to the element 33 rows. Written from the binary only.

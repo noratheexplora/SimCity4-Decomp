@@ -1,0 +1,1 @@
+005BBC10	noratheexplora	b130 jc: the extents exactly as in the matched sibling 0x005BBFD0 (X()/Y() getters, sine before cosine, extents copied, later reads from mExtents) and as an inline member that returns or stores them: 11 rows (record 5). Two-statement sum still held. Written from the binary only.

@@ -1,0 +1,1 @@
+007FEA90	noratheexplora	b130 jf: 42 forms of the vector class (constructor, operator= by fields or by index, operator+ as member, free, indexed or from +=) times the operand order leave the same 2 rows. The pointer walk stays held. Written from the binary only.

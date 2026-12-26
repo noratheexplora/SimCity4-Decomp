@@ -1,0 +1,1 @@
+0088FDC0	noratheexplora	Rewritten from the binary (accept ratio 0.98..1.02, else measure over at least 0.33 s). The counter is read with cpuid; rdtsc through a pointer kept in memory: inline asm, not on work/gx/asmok.txt; the portable source calls QueryTimeStamp(). What is left follows from that (esi reserved, pointer slots, call and pop). Written from the binary only.

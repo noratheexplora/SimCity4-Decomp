@@ -1,0 +1,1 @@
+0075FC40	noratheexplora	b130 ir: no gain (0.325). Own locals for the scaled dx, dy: same bytes; vector operators for the two sums 0.65. Left: d2 in the slot of t, b3/b2/b1 slot order. Written from the binary only.

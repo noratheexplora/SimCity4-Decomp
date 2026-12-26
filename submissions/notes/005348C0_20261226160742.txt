@@ -1,0 +1,1 @@
+005348C0	noratheexplora	Batch 130 jy: filed the held two-use form. Support for bool inBounds used twice: 0x0053AC50 (same class, same first lines), 0x00507470 (inBounds ? GetAltitude : GetSeaLevel) and 0x00503CB0. Velocity is read as velocity[1]; velocity.y gives integer copies (0.060). Written from the binary only.

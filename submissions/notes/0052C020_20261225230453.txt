@@ -1,0 +1,1 @@
+0052C020	noratheexplora	b129: 48 forms with the mode read first (if, ternary, separate comparison; switch or if on the state; four spellings of the id test): at best 11 rows, the draft has 2. Written from the binary only.

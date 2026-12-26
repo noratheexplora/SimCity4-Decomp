@@ -1,0 +1,1 @@
+00479D10	noratheexplora	Batch 129: 18 forms (read order nat/member/interleaved, constructor from the vector, Read member, constructor arguments): 31 rows stay. The original zeroes the inner vector after the first conversions, ours before. Written from the binary only.

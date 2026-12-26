@@ -1,0 +1,1 @@
+009C1E6D	noratheexplora	b130 jk: member order in Set (l,r,t,b / l,t,b,r / l,b,r,t), four direct stores in three orders, width -= x, height or bottom and right in locals: 15 to 39 rows, all worse than the recorded 2 rows. Written from the binary only.

@@ -1,0 +1,1 @@
+00438B50	noratheexplora	b130 jq: the interface with iid 0x60fd4d2b is cIGZVariant (GetType, GetCount, slot 103 the uint32 array), as in the held real hash_set version (rel 0.119 today); unsigned results change nothing; a bool Contains(set, id) helper by value 0.709, by reference 0.447. Rest is the container's use of constant 0. Written from the binary only.

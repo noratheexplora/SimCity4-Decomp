@@ -1,96 +1,119 @@
-//@@block 006A6070
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
+#define V1 virtual void VP(vfn_,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cIGZDate { V16 V4 V4 V1 V1 virtual int DayNumber(); };
-struct cISC4Simulator { V4 V1 V1 V1 virtual cIGZDate* GetSimDate(); };
-struct Date607 { int d[1]; int m8[2]; void FUN_00912e7b(int days); void FUN_009128bf(); };
-struct cISC4Nation { V16 virtual float GetEconomyModifier(int k); };
-struct cISC4App { V16 V16 V1 V1 virtual cISC4Nation* GetNation(); };
-struct cISC4HistoryWarehouse { V4 V1 V1 V1 virtual void Get(unsigned id, int* date, cIGZDate* city, int* o1, float* o2, int* o3); };
-struct Demand607 { V16 V4 V1 V1 V1 virtual void SetB(float v); V1 virtual void SetA(float v); };
-struct Tax607 { V16 V4 V4 V1 virtual float Get(unsigned id, int z); };
-struct Curve607 { float FUN_005f4250(float v); };
-struct Map607 { char pad[0x50]; Demand607** FUN_00497a00(int* key); };
-extern cISC4App* DAT_00b43c94;
-extern cISC4HistoryWarehouse* DAT_00b43dc0;
-extern cISC4Simulator* DAT_00b43d5c;
-struct Demander607 {
-  V4 V4 V1 V1 virtual float GetRate();
-  char pad4[0x44];
-  Tax607* tax;
-  int pad4c;
-  Map607 map;
-  float addA0;
-  float addA4;
-  int padA8[3];
-  Curve607* curve;
-  int dateB8;
-  void FUN_006a6070();
-};
-__forceinline float Scale607(float s, float v) { return s * v; }
-#define BLK(ID,K) { \
-  mods->Get(ID, date.m8, city, &o1, &a, &o3); \
-  float v = a * 0.1f; \
-  float r = curve->FUN_005f4250(Scale607(f, v)); \
-  int key = 0x20000 | K; \
-  Demand607* d = *map.FUN_00497a00(&key); \
-  float t = tax->Get(0x2a650000 | K, 0) - 1.0f; \
-  d->SetA(t + r); \
-  d->SetB(nation->GetEconomyModifier(K)); \
-}
-#define BLKA(ID,K,ADD) { \
-  mods->Get(ID, date.m8, city, &o1, &a, &o3); \
-  float v = a * 0.1f; \
-  float r = curve->FUN_005f4250(Scale607(f, v)); \
-  int key = 0x20000 | K; \
-  Demand607* d = *m->FUN_00497a00(&key); \
-  float t = tax->Get(0x2a650000 | K, 0) - 1.0f; \
-  d->SetA(t + r); \
-  float s = nation->GetEconomyModifier(K) + ADD; \
-  d->SetB(s); \
-}
-#pragma code_seg(".text$006A6070")
-void Demander607::FUN_006a6070()
+
+class cIGZDate
 {
-    cISC4Nation* nation = DAT_00b43c94->GetNation();
-    cISC4HistoryWarehouse* mods = DAT_00b43dc0;
-    float f = GetRate();
-    if (f < 0.1f)
-    {
-        f = 0.1f;
-    }
-    cIGZDate* city = DAT_00b43d5c->GetSimDate();
-    Date607 date;
-    date.FUN_00912e7b(city->DayNumber() - dateB8);
-    int o1, o3;
-    float a;
-    {
-        mods->Get(0xaabaaa9f, date.m8, city, &o1, &a, &o3);
-        float v = a * 0.1f;
-        int key = 0x21010;
-        Demand607* d = *map.FUN_00497a00(&key);
-        float t = tax->Get(0x2a651010, 0) - 1.0f;
-        float r = curve->FUN_005f4250(Scale607(f = 1.0f / f, v));
-        d->SetA(t + r);
-        d->SetB(nation->GetEconomyModifier(0x1010));
-    }
-    BLK(0xaabaaaa0, 0x1020)
-  BLK(0xaabaaaa1, 0x1030)
-  BLK(0xaabaaaa2, 0x3110)
-  BLK(0xaabaaaa3, 0x3120)
-  BLK(0xaabaaaa4, 0x3130)
-  Map607* m = &map;
-    BLKA(0xaabaaaa5, 0x3320, addA0)
-  BLKA(0xaabaaaa6, 0x3330, addA0)
-  BLKA(0xaabaaaa7, 0x4100, addA4)
-  BLKA(0xaabaaaa8, 0x4200, addA4)
-  BLKA(0xaabaaaa9, 0x4300, addA4)
-  BLKA(0xaabaaaaa, 0x4400, addA4)
-  date.FUN_009128bf();
+public:
+	V16 V4 V4 V1 V1
+	virtual unsigned int DayNumber() const;   // +0x68
+	unsigned int refCount;
+	cIGZDate() : refCount(0) {}
+};
+class cRZDate
+{
+public:
+	virtual ~cRZDate();
+	unsigned int dateNumber;
+};
+class cGZDate : public cRZDate, public cIGZDate
+{
+public:
+	cGZDate(unsigned int dateNumber);   // 0x912e7b
+	virtual ~cGZDate();                 // 0x9128bf
+};
+
+class cISC4Simulator { public: V4 V1 V1 V1 virtual const cIGZDate *GetSimDate() const; };                 // +0x1c
+class cISC4DemandOffsets { public: V16 virtual float GetOffset(int demandType); };                        // +0x40
+class cISC4OffsetOwner { public: V16 V16 V1 V1 virtual cISC4DemandOffsets *GetOffsets(); };               // +0x88
+class cISC4HistoryWarehouse
+{
+public:
+	V4 V1 V1 V1
+	virtual void GetMinMaxAverage(unsigned int id, const cIGZDate &first, const cIGZDate &last, float &lowest, float &average, float &highest);   // +0x1c
+};
+class cISC4Demand
+{
+public:
+	V16 V4 V1 V1 V1
+	virtual void SetEconomyModifier(float offset);      // +0x5c
+	V1
+	virtual void SetTaxModifier(float effect);   // +0x64
+};
+class cISC4OrdinanceSimulator { public: V16 V4 V4 V1 virtual float GetCumulativeFactor(unsigned int id, int city); };   // +0x64
+class cSC4ResponseCurve { public: float GetOutputValue(float input); };   // 0x5f4250
+class DemandMap { public: cISC4Demand *&operator[](const unsigned int &key); char pad_0x00[0x50]; };   // hash_map, operator[] is 0x497a00
+
+extern cISC4OffsetOwner *DAT_00b43c94;
+extern cISC4HistoryWarehouse *DAT_00b43dc0;
+extern cISC4Simulator *DAT_00b43d5c;
+
+class cSC4Demander
+{
+public:
+	V4 V4 V1 V1
+	virtual float GetRate();
+	char pad_0x04[0x44];
+	cISC4OrdinanceSimulator *ordinances;   // +0x48
+	int field_0x4c;
+	DemandMap demands;              // +0x50
+	float offsetCommercial;         // +0xa0
+	float offsetIndustrial;         // +0xa4
+	int field_0xa8[3];
+	cSC4ResponseCurve *curve;       // +0xb4
+	int historyDays;                // +0xb8
+	void FUN_006a6070();
+};
+#define UPDATE_DEMAND(historyId, type, extra) \
+	{ \
+		history->GetMinMaxAverage(historyId, firstDay, *today, lowest, average, highest); \
+		float level = average * 0.1f; \
+		float effect = curve->GetOutputValue(level / rate); \
+		cISC4Demand *demand = demands[0x20000 + type]; \
+		float ordinanceFactor = ordinances->GetCumulativeFactor(0x2a650000 + type, 0) - 1.0f; \
+		demand->SetTaxModifier(ordinanceFactor + effect); \
+		demand->SetEconomyModifier(offsets->GetOffset(type) extra); \
+	}
+
+#define UPDATE_DEMAND_EXTRA(historyId, type, extra) \
+	{ \
+		history->GetMinMaxAverage(historyId, firstDay, *today, lowest, average, highest); \
+		float level = average * 0.1f; \
+		float effect = curve->GetOutputValue(level / rate); \
+		cISC4Demand *demand = demands[0x20000 + type]; \
+		float ordinanceFactor = ordinances->GetCumulativeFactor(0x2a650000 + type, 0) - 1.0f; \
+		demand->SetTaxModifier(ordinanceFactor + effect); \
+		float offset = offsets->GetOffset(type) extra; \
+		demand->SetEconomyModifier(offset); \
+	}
+
+#pragma code_seg(".text$006A6070")
+void cSC4Demander::FUN_006a6070()
+{
+	cISC4DemandOffsets *offsets = DAT_00b43c94->GetOffsets();
+	cISC4HistoryWarehouse *history = DAT_00b43dc0;
+	float rate = GetRate();
+	if (rate < 0.1f)
+		rate = 0.1f;
+	const cIGZDate *today = DAT_00b43d5c->GetSimDate();
+	cGZDate firstDay(today->DayNumber() - historyDays);
+	float lowest, average, highest;
+	UPDATE_DEMAND(0xaabaaa9f, 0x1010, )
+	UPDATE_DEMAND(0xaabaaaa0, 0x1020, )
+	UPDATE_DEMAND(0xaabaaaa1, 0x1030, )
+	UPDATE_DEMAND(0xaabaaaa2, 0x3110, )
+	UPDATE_DEMAND(0xaabaaaa3, 0x3120, )
+	UPDATE_DEMAND(0xaabaaaa4, 0x3130, )
+	UPDATE_DEMAND_EXTRA(0xaabaaaa5, 0x3320, + offsetCommercial)
+	UPDATE_DEMAND_EXTRA(0xaabaaaa6, 0x3330, + offsetCommercial)
+	UPDATE_DEMAND_EXTRA(0xaabaaaa7, 0x4100, + offsetIndustrial)
+	UPDATE_DEMAND_EXTRA(0xaabaaaa8, 0x4200, + offsetIndustrial)
+	UPDATE_DEMAND_EXTRA(0xaabaaaa9, 0x4300, + offsetIndustrial)
+	UPDATE_DEMAND_EXTRA(0xaabaaaaa, 0x4400, + offsetIndustrial)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: recorded draft passes the history call a pointer 4 bytes into a 12-byte date (the date is 16 bytes and its interface is the second base at +8), and in the first block calls the response curve after the demand map and the ordinanceFactor call instead of before them
 // improves: 006A6070

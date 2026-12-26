@@ -1,0 +1,1 @@
+00675F50	noratheexplora	b130 hp: eight forms: local result pointer with one store (0.094 inside if (ppv), 0.125 after an early return), AddRef and return in each case 0.125, joined id condition 0.5, AddRef through *ppv 0.284 to 0.313. With an early return cl keeps the shared false block at the switch default, never at the null test. Written from the binary only.

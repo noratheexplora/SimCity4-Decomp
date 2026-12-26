@@ -1,0 +1,1 @@
+0098AE50	noratheexplora	Batch 130 hq: written as the virtual at slot 24 of the interface at +0x1c of the graphic system (real multiple inheritance, .local/work/0098AE50/0098AE50_hqA.cpp): same code, still the one jne to the shared epilogue. Flat early returns with one FreeLibrary per exit: 0.131. Written from the binary only.

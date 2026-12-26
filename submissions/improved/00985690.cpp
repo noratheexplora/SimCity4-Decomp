@@ -64,35 +64,27 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 		int32_t bitsPerPixel = pixelFormat.bitsPerPixel;
 		if (bitsPerPixel == 16 || bitsPerPixel == 24 || bitsPerPixel == 32)
 		{
-			// (one variable each for the whole drawing part: weight and errorAdj keep their stack slots in both
-			// loops, 0x98597E/0x985B45 and 0x985902/0x985AB4)
-			int32_t temp, deltaX, deltaY, stepX;
+			int32_t stepX;
 			uint16_t errorAcc, errorAdj, previous;
-			uint32_t weight;
-			uint32_t pitch16 = buffer->GetPitch() >> 1;
+			int32_t pitch16 = buffer->GetPitch() >> 1;
 			uint16_t *bits16 = static_cast<uint16_t *>(buffer->GetBits());
 			uint32_t *bits32 = reinterpret_cast<uint32_t *>(bits16);
 			int32_t pitch32 = pitch16 / 2;
 			if (y0 == y1)
 			{
 				if (x0 > x1)
-					{
-						temp = x0;
-						x0 = x1;
-						x1 = temp;
-					}
-				deltaX = x1 - x0;
+					std::swap(x0, x1);
 				if (bitsPerPixel == 16)
 				{
 					uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-					uint16_t *end = pixel + deltaX;
+					uint16_t *end = pixel + (x1 - x0);
 					for (; pixel < end; pixel++)
 						*pixel = color;
 				}
 				else
 				{
 					uint32_t *pixel = &bits32[y0 * pitch32 + x0];
-					uint32_t *end = pixel + deltaX;
+					uint32_t *end = pixel + (x1 - x0);
 					for (; pixel < end; pixel++)
 						*pixel = color;
 				}
@@ -100,12 +92,8 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 			else if (x0 == x1)
 			{
 				if (y0 > y1)
-					{
-						temp = y0;
-						y0 = y1;
-						y1 = temp;
-					}
-				deltaY = y1 - y0;
+					std::swap(y0, y1);
+				int32_t deltaY = y1 - y0;
 				if (bitsPerPixel == 16)
 				{
 					uint16_t *pixel = &bits16[y0 * pitch16 + x0];
@@ -125,24 +113,16 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 			{
 				if (y0 > y1)
 				{
-					{
-						temp = y0;
-						y0 = y1;
-						y1 = temp;
-					}
-					{
-						temp = x0;
-						x0 = x1;
-						x1 = temp;
-					}
+					std::swap(y0, y1);
+					std::swap(x0, x1);
 				}
 				if (bitsPerPixel == 16)
 					bits16[y0 * pitch16 + x0] = color;
 				else
 					bits32[y0 * pitch32 + x0] = color;
 
-				deltaY = y1 - y0;
-				deltaX = x1 - x0;
+				int32_t deltaX = x1 - x0;
+				int32_t deltaY = y1 - y0;
 				if (deltaX >= 0)
 					stepX = 1;
 				else
@@ -176,6 +156,7 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 					errorAcc = 0;
 					if (deltaY > deltaX)
 					{
+						uint32_t weight;
 						errorAdj = (static_cast<uint32_t>(deltaX) << 16) / static_cast<uint32_t>(deltaY);
 						while (--deltaY)
 						{
@@ -225,6 +206,7 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 					}
 					else
 					{
+						uint32_t weight;
 						errorAdj = (static_cast<uint32_t>(deltaY) << 16) / static_cast<uint32_t>(deltaX);
 						while (--deltaX)
 						{

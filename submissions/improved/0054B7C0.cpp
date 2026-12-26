@@ -5,18 +5,16 @@
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sin, cos, sqrt)
 extern const float DAT_00b0a078;     // numerator of the vector normalisation (1.0f)
-extern float DAT_00b22920;           // fill value of an unset vector component
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(DAT_00b22920), y(DAT_00b22920), z(DAT_00b22920) {}
+	cS3DVector3() {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	// as in 00569E70: a loop over the components
-	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
+	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 	static float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
 	float Length() const { return Length(x, y, z); }
 	void Normalize() { float factor = DAT_00b0a078 / Length(); x = factor * x; y = factor * y; z = factor * z; }
@@ -25,13 +23,14 @@ inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-// codegen-only: __forceinline on the two constructors, SetRotation, SetAxisAngle, Rotate and the two products; plain (each tested alone in
-// this file) they stay calls that the original does not have.
+// The products are written as in the matched 005AE6E0 and 00582600, the doubled terms of SetRotation as in the matched 005682F0.
+// codegen-only: every __forceinline in this file; plain (each tested alone here) they stay calls that the original does not have (0.66 to
+// 0.87), or for the default constructor give another operand order (0.121).
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3() {}
-	__forceinline cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2)
+	cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2)
 	{
 		rows[0] = row0;
 		rows[1] = row1;
@@ -85,18 +84,21 @@ struct cS3DMatrix3
 	// turns the matrix about an axis
 	void Rotate(const cS3DVector3 &axis, float angle);
 };
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 __forceinline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
+	cS3DVector3 result;   // as in the matched 00569E70
+	result[0] = Dot(a.rows[0], v);
+	result[1] = Dot(a.rows[1], v);
+	result[2] = Dot(a.rows[2], v);
+	return result;
 }
-// row vector times matrix
 inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
 	return cS3DVector3(
-		v[0] * a.rows[0][0] + v[1] * a.rows[1][0] + v[2] * a.rows[2][0],
-		v[0] * a.rows[0][1] + v[1] * a.rows[1][1] + v[2] * a.rows[2][1],
-		v[0] * a.rows[0][2] + v[1] * a.rows[1][2] + v[2] * a.rows[2][2]);
+		v.x * a.rows[0][0] + v.y * a.rows[1][0] + v.z * a.rows[2][0],
+		v.x * a.rows[0][1] + v.y * a.rows[1][1] + v.z * a.rows[2][1],
+		v.x * a.rows[0][2] + v.y * a.rows[1][2] + v.z * a.rows[2][2]);
 }
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {

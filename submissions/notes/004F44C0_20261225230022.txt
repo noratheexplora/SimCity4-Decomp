@@ -1,0 +1,1 @@
+004F44C0	noratheexplora	Triage only: the loop end is old = p; p = 0; if (old) old->Release() (xor esi,esi before the test at 0x4F4DAA), yet the original still compares with p at the loop head (cmp eax, esi) and releases it after the loop; notes above already prove no reset form reproduces that. No compile spent. Written from the binary only.

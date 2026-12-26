@@ -1,0 +1,1 @@
+008DFAB0	noratheexplora	b130: 177 spellings of the four products (operand order, or/plus, masks or byte casts, shifts in place or on copies, one expression) and cl 7.1 O1/O2, vc6 and icl settings: never below 63 rows. The original computes product 1 fully (eax) before it shifts colour and pixel, ours always interleaves. Written from the binary only.

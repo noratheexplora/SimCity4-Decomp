@@ -1,0 +1,1 @@
+004E3A10	noratheexplora	b130 hp: 15 compiler flags (/G5 /G6 /G7 /GB /Op /Ob1 /Os /Oa /Ow /GR- /EHsc /arch:SSE /Oi- /GL- /Og-) on the source with wealth >= 7: none removes the esi/edi swap (66 rows each, /Os and /Og- worse). Same cause as twin 004E3840: the constant of the wealth test is shared with an equal constant (zone 7). Written from the binary only.

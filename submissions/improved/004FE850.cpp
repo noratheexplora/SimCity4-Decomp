@@ -1,3 +1,4 @@
+// flags: o2
 // cSC4Airplane::ComputeForce: lift, weight, thrust and drag for a velocity and a heading (called by 004FF840,
 // 004FFD80 and 00503CB0).
 #include <math.h>
@@ -67,7 +68,7 @@ struct cS3DMatrix3
 
 // members as in 005CBE10
 // codegen-only: __forceinline on both SetRotation and on SetAxisAngle; the binary expands them. Each was compiled alone as
-// a plain inline function: cl then leaves a call (0.60 to 0.68 instead of 0.399).
+// a plain inline function: cl then leaves a call (0.60 to 0.67 instead of 0.152).
 struct cS3DTransform
 {
 	enum { kHasPosition = 1, kHasScale = 2, kHasRotation = 4 };
@@ -149,7 +150,8 @@ private:
 cS3DVector3 cSC4Airplane::ComputeForce(const cS3DVector3 &velocity, const cS3DVector3 &heading, const tFlightControls &controls)
 {
 	// the drag factor at which full thrust just holds the greatest speed
-	float dragFactor = maxThrust / (maxSpeed * maxSpeed * wingArea * 0.5f * 0.1f);
+	float topPressure = maxSpeed * maxSpeed * wingArea * 0.5f;
+	float dragFactor = maxThrust / (topPressure * 0.1f);
 	cS3DVector3 direction = velocity;
 	if (velocity.Length() < 0.0001f)
 		direction = heading;
@@ -167,7 +169,9 @@ cS3DVector3 cSC4Airplane::ComputeForce(const cS3DVector3 &velocity, const cS3DVe
 	up = turn.rotation * up;
 	turn.SetAxisAngle(forward, rollAngle);
 	up = turn.rotation * up;
-	const cS3DVector3 &front = forward.Normalized();
+	// the binary keeps this length at +0x38 and divides by it a second time (0x004FEFA0)
+	float length = forward.Length();
+	cS3DVector3 front = forward * (DAT_00b098f4 / length);
 	cS3DVector3 side = Cross(up, front).Normalized();
 	up = Cross(front, side);
 	cS3DMatrix3 orientation;
@@ -187,13 +191,13 @@ cS3DVector3 cSC4Airplane::ComputeForce(const cS3DVector3 &velocity, const cS3DVe
 		liftFactor = (liftAtStall - liftAtZero) / stallAngle * attack + liftAtZero;
 	else
 		liftFactor = (liftAtRightAngle - liftAtStall) * (attack - stallAngle) / (1.5707964f - stallAngle) + liftAtStall;
-	float thrust = maxThrust * controls.throttle;
 	cS3DVector3 lift = Cross(wing, direction) * (liftFactor * pressure);
-	if (state <= 1 && controls.throttle < 0.0f && Dot(heading, velocity) < 0.0f)
+	float thrust = controls.throttle * maxThrust;
+	if (state <= 1 && controls.throttle < 0.0f && Dot(velocity, heading) < 0.0f)
 		thrust = 0.0f;
 	cS3DVector3 push = heading * thrust;
-	float extraDrag = 0.0f;
 	float drag = (attack * attack + 0.1f) * pressure * dragFactor;
+	float extraDrag = 0.0f;
 	if (state <= 1 && lift.y < -weight)
 		extraDrag = (1.0f - lift.y * (-1.0f / weight)) * mass * currentSpeed * 0.1f;
 	return lift + cS3DVector3(0.0f, weight, 0.0f) + push + direction * -(drag + extraDrag);

@@ -1,0 +1,1 @@
+005989D0	noratheexplora	b130 jd: rotation members as in the matched effect functions 005ADD50 and 005AE6E0 (Cos/Sin helpers, one level in cS3DTransform, column by copy constructor): 44 rows, with column[i] in SetColumn 70, plain inline 933; the five late loads or stores of the last component stay in all of them. Written from the binary only.

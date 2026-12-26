@@ -1,0 +1,1 @@
+0064BFD0	noratheexplora	b130: 83 forms with rolled loops for the two scale steps (corner as float[2], float[3] or vector, in place or from the table) and for the matrix product (rows, running sum, accumulation in both loop orders, linear combination): only a corner written with its three components keeps 13 rows, every loop over it puts it in memory. Written from the binary only.

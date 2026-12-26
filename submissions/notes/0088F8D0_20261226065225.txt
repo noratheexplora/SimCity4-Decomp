@@ -1,0 +1,1 @@
+0088F8D0	noratheexplora	batch130: exact with an explicit 'default: break;' at the end of the rank switch (37 rows -> 0, one try). The lever comes from 006FF520, where the same statement restored the zero register. In the first switch it does nothing; a closing break in case 7 or case 7 written as default do nothing either. Written from the binary only.

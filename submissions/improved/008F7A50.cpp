@@ -125,86 +125,85 @@ public:
 #pragma code_seg(".text$008F7A50")
 bool cGZWWWSystem::AddHTTPJobToCache(void *job, cHTTPResponse *response)
 {
-	if (!response || !response->job || !response->message)
-		return false;
-	cHTTPMessage *message = response->message;
-	const int *url = &response->job->url;
-	std::string field;
-	cRZString text;
-	if (message->GetHeader(4, &field, 0))
+	if (response && response->job && response->message)
 	{
-		unsigned size = field.size();
-		if (field.find(gStrPath, 0) < size)
-			return false;
-	}
-	long now;
-	if (message->GetHeader(3, &field, 0))
-	{
-		RZCharStringToRZString(field, text);
-		now = ParseHTTPDate(&text);
-	}
-	else
-		now = time(0);
-	if (message->GetHeader(0x2d, &field, 0))
-	{
-		RZCharStringToRZString(field, text);
-		ParseHTTPDate(&text);
-	}
-	long expiry;
-	if (message->GetHeader(0x2c, &field, 0))
-	{
-		RZCharStringToRZString(field, text);
-		expiry = ParseHTTPDate(&text);
-	}
-	else
-		expiry = now + 0x3f480;
-	if (message->GetHeader(1, &field, 0))
-	{
-		std::string parts[6];
-		unsigned count = SplitHTTPField(&field, parts, 6, 1, ',', 1);
-		if (count != 0)
+		cHTTPMessage *message = response->message;
+		const int *url = &response->job->url;
+		std::string field;
+		cRZString text;
+		if (message->GetHeader(4, &field, 0))
 		{
-			std::string domain, path, secure, maxAge, expires;
-			for (unsigned i = 0; i < count; i++)
-			{
-				if (!_stricmp(parts[i].c_str(), gStrDomain))
-					domain = parts[i];
-				else if (!_stricmp(parts[i].c_str(), gStrPath))
-					path = parts[i];
-				else if (!_stricmp(parts[i].c_str(), gStrSecure))
-					secure = parts[i];
-				else if (!_stricmp(parts[i].c_str(), gStrMaxAge))
-					maxAge = parts[i];
-				else if (!_stricmp(parts[i].c_str(), gStrExpires))
-					expires = parts[i];
-			}
-			if (domain.size() != 0 || path.size() != 0 || expires.size() != 0)
+			unsigned size = field.size();
+			if (field.find(gStrPath, 0) < size)
 				return false;
-			if (maxAge.size() != 0)
+		}
+		long now;
+		if (message->GetHeader(3, &field, 0))
+		{
+			RZCharStringToRZString(field, text);
+			now = ParseHTTPDate(&text);
+		}
+		else
+			now = time(0);
+		if (message->GetHeader(0x2d, &field, 0))
+		{
+			RZCharStringToRZString(field, text);
+			ParseHTTPDate(&text);
+		}
+		long expiry;
+		if (message->GetHeader(0x2c, &field, 0))
+		{
+			RZCharStringToRZString(field, text);
+			expiry = ParseHTTPDate(&text);
+		}
+		else
+			expiry = now + 0x3f480;
+		if (message->GetHeader(1, &field, 0))
+		{
+			std::string parts[6];
+			unsigned count = SplitHTTPField(&field, parts, 6, 1, ',', 1);
+			if (count != 0)
 			{
-				unsigned eq = maxAge.find('=', 0);
-				if (eq < maxAge.size() - 1)
+				std::string domain, path, secure, maxAge, expires;
+				for (unsigned i = 0; i < count; i++)
 				{
-					maxAge.erase(0, eq + 1);
-					expiry = atoi(maxAge.c_str()) + now;
+					if (!_stricmp(parts[i].c_str(), gStrDomain))
+						domain = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrPath))
+						path = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrSecure))
+						secure = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrMaxAge))
+						maxAge = parts[i];
+					else if (!_stricmp(parts[i].c_str(), gStrExpires))
+						expires = parts[i];
+				}
+				if (domain.size() != 0 || path.size() != 0 || expires.size() != 0)
+					return false;
+				if (maxAge.size() != 0)
+				{
+					unsigned eq = maxAge.find('=', 0);
+					if (eq < maxAge.size() - 1)
+					{
+						maxAge.erase(0, eq + 1);
+						expiry = atoi(maxAge.c_str()) + now;
+					}
 				}
 			}
 		}
-	}
-	if (!cacheEnabled)
-		return false;
-	if (message->body.size() != 0)
-	{
-		bool ok;
-		if (message->bodyIsText)
+		if (!cacheEnabled)
+			return false;
+		if (message->body.size() != 0)
 		{
-			cRZString bodyText;
-			RZCharStringToRZString(message->body, bodyText);
-			ok = cache->StoreText(url, &bodyText, 0, 1, expiry);
+			if (message->bodyIsText)
+			{
+				cRZString bodyText;
+				RZCharStringToRZString(message->body, bodyText);
+				return cache->StoreText(url, &bodyText, 0, 1, expiry);
+			}
+			else
+				return cache->StoreData(url, message->body.c_str(), message->body.size(), 1, 1, expiry);
 		}
-		else
-			ok = cache->StoreData(url, message->body.c_str(), message->body.size(), 1, 1, expiry);
-		return ok;
 	}
 	return false;
 }

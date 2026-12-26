@@ -1,0 +1,1 @@
+00811A70	noratheexplora	b130 he: read only, no new form compiled: the remaining byte count (n - tail) is shifted unsigned, which fits a division by sizeof(short); the open point stays the placement of the rd >= wr arm. Written from the binary only.

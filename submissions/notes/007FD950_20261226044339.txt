@@ -1,0 +1,1 @@
+007FD950	noratheexplora	batch 130 hc: seven more forms (column stores x z y, z y x, y x z, SetColumn with three floats, row pointer, flat array, counter before flag): 0.030 at best, else 0.050 to 0.508. Only the order of two fstp is left. Written from the binary only.

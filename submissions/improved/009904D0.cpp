@@ -290,10 +290,12 @@ bool cGZGraphicSystem::LoadAllDrivers()
 			driver = GetDriver(0x7ACA35C6);
 		}
 	}
-	if (!driver)
-		return false;
-	SetDriver(driver);
-	return true;
+	if (driver)
+	{
+		SetDriver(driver);
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()
 

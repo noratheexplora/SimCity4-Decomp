@@ -1,0 +1,1 @@
+005AA700	noratheexplora	b129: the one-float component class that solved 005A8ED0 and 005EE360 (same fill constant 0x00B22D40) makes it much worse here (76 rows and more against 2): vectors here behave as three plain floats. Left as before: operand order of one product. Written from the binary only.

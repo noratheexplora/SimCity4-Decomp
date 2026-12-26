@@ -1,0 +1,1 @@
+0056C090	noratheexplora	Names corrected from the class table (PushState with controller and template pointer, GetBehavior const, SendCallbackMessage): still MATCH with the bodies of 0x005681B0 and 0x005698E0 visible, 0.013 without them. submit --merge still refuses it, because the two are integrated in two sources. Written from the binary only.

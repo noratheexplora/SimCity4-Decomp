@@ -1,0 +1,1 @@
+005D9370	noratheexplora	Rewritten from the binary; left is the expanded cpuid; rdtsc with its pointer in memory (inline asm, not on asmok.txt), which reserves esi and moves this to edi. Written from the binary only.

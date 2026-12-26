@@ -1,0 +1,1 @@
+00650840	noratheexplora	Batch 129 scan: from 0.263; 0.181 is reached only by repeating the pole-distance test in both arms of the bend check, which the original does not do (one test at 0x650840+), so not filed. Left: the original keeps true in bl and the cell index in a stack slot; ours keeps the cell index in ebp. Written from the binary only.

@@ -1,0 +1,1 @@
+004E3920	noratheexplora	Batch 129: 80 forms. An inline Set(x, z, bool) with return result in all three exits gives the original's this=esi, occupant=edi (rel 0.189), but the original returns the constant 1 there, so it is not filed. A holder class for the occupant is worse. Written from the binary only.

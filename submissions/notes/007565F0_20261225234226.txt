@@ -1,0 +1,1 @@
+007565F0	noratheexplora	Batch 129: 30 forms (row class with operator=, 8 scalars, float, point pairs, flat array, one pointer): none below the recorded draft; the original's induction variables start at source+0x1c and destination+4. Written from the binary only.

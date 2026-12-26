@@ -1,44 +1,37 @@
-// cSC4Watercraft: advance the craft along its turning circle (class shape inferred; offsets from the asm).
+// cSC4Watercraft: advance the craft along its turning circle. Vector, matrix and transform classes as in the matched 00569E70,
+// the next function in the binary (member names inferred).
 #include <math.h>
 #pragma intrinsic(sqrt, fabs, sin, cos)
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-extern float g_zero_b22a80;          // 0x00B22A80
-extern const float g_one_b0a18c;     // 0x00B0A18C (1.0f)
+extern const float DAT_00b0a18c;     // numerator of the vector normalisation (1.0f)
+extern float DAT_00b22a80;           // default fill value of an unset vector component
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(g_zero_b22a80), y(g_zero_b22a80), z(g_zero_b22a80) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Normalize() { *this *= g_one_b0a18c / Length(); }
-	float operator[](int i) const { return (&x)[i]; }
 	float &operator[](int i) { return (&x)[i]; }
-	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
+	const float &operator[](int i) const { return (&x)[i]; }
+	cS3DVector3() : x(DAT_00b22a80), y(DAT_00b22a80), z(DAT_00b22a80) {}
+	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
+	// the binary keeps the factor on the x87 stack after the third product and pops it, as an unrolled loop does
+	cS3DVector3 &operator*=(float factor) { for (int i = 0; i < 3; ++i) (&x)[i] *= factor; return *this; }
+	static float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
+	float Length() const { return Length(x, y, z); }
+	void Normalize() { float factor = DAT_00b0a18c / Length(); x = factor * x; y = factor * y; z = factor * z; }
 };
+inline cS3DVector3 operator*(const cS3DVector3 &v, float factor) { return cS3DVector3(v.x * factor, v.y * factor, v.z * factor); }
+inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline cS3DVector3 Cross(const cS3DVector3 &a, const cS3DVector3 &b)
 {
 	return cS3DVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-// the last two products are added first, as in 004FE850
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + (a.y * b.y + a.z * b.z); }
+inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 struct cS3DMatrix3
 {
-	cS3DVector3 row[3];
-	cS3DVector3 operator*(const cS3DVector3 &v) const
-	{
-		return cS3DVector3(Dot(row[0], v), Dot(row[1], v), Dot(row[2], v));
-	}
-	cS3DVector3 GetColumn(int column) const { return cS3DVector3(row[0][column], row[1][column], row[2][column]); }
-	void SetColumn(int column, const cS3DVector3 &v) { row[0][column] = v.x; row[1][column] = v.y; row[2][column] = v.z; }
+	cS3DVector3 rows[3];
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	cS3DVector3 GetColumn(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
 	void SetIdentity()
 	{
 		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
@@ -46,25 +39,33 @@ struct cS3DMatrix3
 		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 };
+inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
+{
+	cS3DVector3 result;
+	result[0] = Dot(a.rows[0], v);
+	result[1] = Dot(a.rows[1], v);
+	result[2] = Dot(a.rows[2], v);
+	return result;
+}
 struct cS3DTransform
 {
-	unsigned char serial;            // +0x00
-	unsigned char flags;             // +0x01, 1 = translation set, 4 = rotation set
+	unsigned char changeCount;
+	unsigned char changeFlags;       // 1 moved, 4 rotated
 	cS3DMatrix3 rotation;            // +0x04
-	cS3DVector3 translation;         // +0x28
+	cS3DVector3 position;            // +0x28
 	float scale;                     // +0x34
 	void Reset()
 	{
-		if (flags)
+		if (changeFlags)
 		{
 			rotation.SetIdentity();
 			scale = 1.0f;
-			translation = cS3DVector3(0.0f, 0.0f, 0.0f);
-			flags = 0;
-			++serial;
+			position = cS3DVector3(0.0f, 0.0f, 0.0f);
+			changeFlags = 0;
+			++changeCount;
 		}
 	}
-	// codegen-only: __forceinline on RotateY and Rotate (each left as a call by cl without it)
+	// codegen-only: __forceinline (left as a call without it)
 	__forceinline void RotateY(float angle)
 	{
 		float c = (float)cos(angle);
@@ -73,13 +74,44 @@ struct cS3DTransform
 		cS3DVector3 front = rotation.GetColumn(2);
 		rotation.SetColumn(0, side * c - front * s);
 		rotation.SetColumn(2, side * s + front * c);
-		flags |= 4;
-		++serial;
+		changeFlags |= 4;
+		++changeCount;
 	}
-	__forceinline cS3DVector3 Rotate(const cS3DVector3 &v) const { return rotation * v * scale; }
-	void SetTranslation(const cS3DVector3 &v) { translation = v; flags |= 1; ++serial; }
+	void SetPosition(const cS3DVector3 &newPosition) { position = newPosition; changeFlags |= 1; ++changeCount; }
 };
-struct cISTETerrain { V16 V4 V4 V4 V1 virtual float GetSeaLevel(); };   // +0x74
+struct cISTETerrain
+{
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual float GetSeaLevel();      // +0x74
+};
 extern cISTETerrain *g_b43cf4;
 struct cSC4Watercraft
 {
@@ -108,10 +140,10 @@ void cSC4Watercraft::Steer(float dt, cS3DTransform *transform, cS3DVector3 *newP
 	cS3DVector3 up(0.0f, 1.0f, 0.0f);
 	cS3DVector3 leftward = Cross(up, heading);
 	cS3DVector3 rightward = Cross(heading, up);
-	float leftScale = g_one_b0a18c / leftward.Length();
-	cS3DVector3 left = leftward * leftScale;
-	float rightScale = g_one_b0a18c / rightward.Length();
-	cS3DVector3 right = rightward * rightScale;
+	cS3DVector3 left(leftward);
+	left.Normalize();
+	cS3DVector3 right(rightward);
+	right.Normalize();
 	float arc = turnRate * speed * dt;
 	float radius;
 	if (speed > 0.0f)
@@ -123,20 +155,22 @@ void cSC4Watercraft::Steer(float dt, cS3DTransform *transform, cS3DVector3 *newP
 		center = cS3DVector3(left.x * radius + position.x, g_b43cf4->GetSeaLevel(), left.z * radius + position.z);
 	else
 		center = cS3DVector3(right.x * radius + position.x, g_b43cf4->GetSeaLevel(), right.z * radius + position.z);
-	cS3DVector3 spoke = position - center;
-	spoke.Normalize();
+	cS3DVector3 spoke(position - center);
+	spoke *= DAT_00b0a18c / spoke.Length();
 	float angle = arc / radius;
 	if (!(steering > 0.0f))
 		angle = -angle;
 	rotation->Reset();
 	rotation->RotateY(angle);
-	cS3DVector3 rotated = rotation->Rotate(spoke);
+	cS3DVector3 rotated(spoke);
+	rotated = rotation->rotation * rotated;
+	rotated *= rotation->scale;
 	rotated.Normalize();
 	*newPosition = rotated * radius + center;
 	if ((float)fabs((*newPosition)[2] - center[2]) > 1e-05)
 		g_b43cf4->GetSeaLevel();     // the original drops the result
 	cS3DVector3 step = *newPosition - position;
-	transform->SetTranslation(step + position);
+	transform->SetPosition(step + position);
 }
 #pragma code_seg()
 

@@ -1,0 +1,1 @@
+00750CF0	noratheexplora	batch130 iw: scan of the whole exe for a byte copy (mov r8,r8) directly followed by the store of the copy to a global: only here and in 00868560 (open), so no matched sibling shows the source form of 'mov cl,al'. Written from the binary only.

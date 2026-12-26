@@ -66,9 +66,9 @@ public:
 	cRZAutoRefCount &operator=(const cRZAutoRefCount &other);                  // 0x420220
 	cRZAutoRefCount &operator=(cIS3DModelInstance *q)
 	{
-		cIS3DModelInstance *old = p;
-		if (q != old)
+		if (q != p)
 		{
+			cIS3DModelInstance *old = p;
 			if (q)
 				q->AddRef();
 			p = q;
@@ -111,8 +111,8 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 			{
 				cIGZPersistResourceManager *resourceManager = DAT_00b43ca8;
 				imageID = newImageID;
-				secondID = newSecondID;
 				image = 0;
+				secondID = newSecondID;
 				secondImage = 0;
 				cGZPersistResourceKey largeKey(0x5ad0e817, 0xbadb57f1, imageID + 0x100);
 				cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, imageID);
@@ -154,5 +154,6 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 	}
 }
 #pragma code_seg()
+// fixes-bug: secondID was stored before the old image is released; the binary stores it (0x420666) after that Release call
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 004205D0

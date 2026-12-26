@@ -1,0 +1,1 @@
+00648A90	noratheexplora	Batch 129: 620 forms (operand order of each sum, separate stores, inline Ratio(a, b) by value and by reference, SetPair helper, vector index, iterator, double differences): one row pair stays, the second sum loads length[3] before length[2]. Same for the twin 0x00653640. Written from the binary only.

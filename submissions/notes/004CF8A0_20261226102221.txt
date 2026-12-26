@@ -1,0 +1,1 @@
+004CF8A0	noratheexplora	b130 ja: 6 more plain forms (reference to the simulator, getter for the global, one or two result locals, direct reads, pointer read before the debug test): 6 rows at best. The held helper form stays held. Written from the binary only.

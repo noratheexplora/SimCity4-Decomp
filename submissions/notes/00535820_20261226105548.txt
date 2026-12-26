@@ -1,0 +1,1 @@
+00535820	noratheexplora	Matches with float altitude = GetAltitude(direction) as a local. Support: matched 0x00503CB0 keeps the same call in a local used once, matched 0x0053AC50 (same class) keeps it in a local too. Written from the binary only.

@@ -420,7 +420,8 @@ void DrawCircle(cIGZBuffer *target, float x, float z, float radius, uint32_t col
 void DrawOutline(cIGZBuffer *target, const cGZRect *rect, uint32_t color);                         // 0x0079E0C0
 uint32_t GetTickTime();                                                                            // 0x00932A45
 
-inline int16_t ClampToSint16(int value)
+// codegen-only: __forceinline, the original has all ten copies in place (plain inline leaves calls, rel 0.294)
+__forceinline int16_t ClampToSint16(int value)
 {
 	if (value < -32768)
 		return -32768;
@@ -507,8 +508,7 @@ void cSC4WinMapView::Update()
 			case 2:
 			{
 				cUint8Map *map = gLandValueSim->GetTotalLandValueMap();
-				tUint8Grid *grid = map->GetData();
-				DisplayGrid(grid, buffer, map->GetCellSizeX(), map->GetCellSizeZ());
+				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 10:
@@ -663,7 +663,8 @@ void cSC4WinMapView::Update()
 				{
 					std::list<cTrafficRoute> routes;
 					traffic->GetFerryRoutesInUse(routes);
-					for (std::list<cTrafficRoute>::iterator it = routes.begin(); it != routes.end(); ++it)
+					const std::list<cTrafficRoute>::iterator end = routes.end();
+					for (std::list<cTrafficRoute>::iterator it = routes.begin(); it != end; ++it)
 					{
 						cRouteCell cell;
 						{
@@ -672,16 +673,14 @@ void cSC4WinMapView::Update()
 							{
 								const int count = evening ? it->outboundEvening : it->outboundMorning;
 								volumes[cell.x][cell.z] += count;
-								int16_t &flowX = flowsX[cell.x][cell.z];
-								int16_t &flowZ = flowsZ[cell.x][cell.z];
-								const int oldX = flowX;   // the original reads both before the switch
-								const int oldZ = flowZ;
+								const int flowX = flowsX[cell.x][cell.z];
+								const int flowZ = flowsZ[cell.x][cell.z];
 								switch (cell.direction)
 								{
-								case 0: flowX = ClampToSint16(oldX - count); break;
-								case 1: flowZ = ClampToSint16(oldZ - count); break;
-								case 2: flowX = ClampToSint16(oldX + count); break;
-								case 3: flowZ = ClampToSint16(oldZ + count); break;
+								case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
+								case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
+								case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
+								case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
 								}
 							}
 						}
@@ -691,16 +690,14 @@ void cSC4WinMapView::Update()
 							{
 								const int count = evening ? it->inboundEvening : it->inboundMorning;
 								volumes[cell.x][cell.z] += count;
-								int16_t &flowX = flowsX[cell.x][cell.z];
-								int16_t &flowZ = flowsZ[cell.x][cell.z];
-								const int oldX = flowX;   // the original reads both before the switch
-								const int oldZ = flowZ;
+								const int flowX = flowsX[cell.x][cell.z];
+								const int flowZ = flowsZ[cell.x][cell.z];
 								switch (cell.direction)
 								{
-								case 0: flowX = ClampToSint16(oldX - count); break;
-								case 1: flowZ = ClampToSint16(oldZ - count); break;
-								case 2: flowX = ClampToSint16(oldX + count); break;
-								case 3: flowZ = ClampToSint16(oldZ + count); break;
+								case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
+								case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
+								case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
+								case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
 								}
 							}
 						}
@@ -787,8 +784,7 @@ void cSC4WinMapView::Update()
 				{
 					for (int column = 0; column < columnCount; ++column)
 					{
-						uint16_t &cell = volumes[row][column];
-						uint32_t volume = cell;
+						uint32_t volume = volumes[row][column];
 						if (volume > 10)
 						{
 							const double x = flowsX[row][column] / (float)volume;
@@ -817,7 +813,7 @@ void cSC4WinMapView::Update()
 									volume = mMaximumVolume;
 							}
 						}
-						cell = volume;
+						volumes[row][column] = volume;
 					}
 				}
 				const bool shownBefore = mbMarkedCellViewShown;

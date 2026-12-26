@@ -1,0 +1,1 @@
+004902E0	noratheexplora	b130 jq: slot 20 of the occupant is GetOrCreatePlaceableObject (name only). SetOwner in both arms gives two real copies (974 B), so it is not the original form. Diagnostics with a later use of this, properties or type after the flag block only move the vtable pointer to ebx, never give the copy; holder as raw pointer 0.042. Written from the binary only.

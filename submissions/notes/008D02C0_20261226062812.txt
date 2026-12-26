@@ -1,0 +1,1 @@
+008D02C0	noratheexplora	b130 hp: read again, nothing new found, not compiled. Written from the binary only.

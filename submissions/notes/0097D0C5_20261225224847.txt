@@ -1,0 +1,1 @@
+0097D0C5	noratheexplora	b129: only this (ebx) and the record pointer (edi) are swapped. 8 declaration forms and the permuter (110 s) keep it. The permuter's 8-row result makes CheckBih a stdcall function, which is wrong: the binary passes this in ecx. Written from the binary only.

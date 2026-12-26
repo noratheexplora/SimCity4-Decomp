@@ -1,0 +1,1 @@
+006A0BA0	noratheexplora	Batch 129: 0.300 to 0.071: the string load with its property fallback is an inline helper (props, group, instance, ids, text). Left: the key pointer sits in esi in ours, in ebp in the original. About 1,200 forms of the search loop, helper parameters, mask order and filter loading keep that. Written from the binary only.

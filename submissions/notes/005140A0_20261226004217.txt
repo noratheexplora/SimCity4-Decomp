@@ -1,0 +1,1 @@
+005140A0	noratheexplora	Batch 129: 417 forms: a two-field member with its own constructor at +0x7c, an id class for +0x80, vector/pair/float groups for +0x84..+0xa0, a struct or two vectors for the six floats: the store of 0 to +0x7c always stands before the load of 0x00B09970. Written from the binary only.

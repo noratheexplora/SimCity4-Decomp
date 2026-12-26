@@ -1,0 +1,1 @@
+006B1EA0	noratheexplora	b130 jc: Radius()/Height() getters on the flora data: same 4 rows. Box from centre and extent vectors with operators, centre copy alone, extent copy alone: 113 to 133 rows. Leaf callees with visible bodies: no gain. Left: operand order of position z + radius. Written from the binary only.

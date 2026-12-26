@@ -1,0 +1,1 @@
+008F7A50	noratheexplora	First 12 instructions still differ (the binary tests response->message in memory and loads it again). Also without effect: inline bool IsComplete() that tests job and message, inline operator!, the condition in a bool local first, nested ifs with a local for the job, url as a reference. Written from the binary only.

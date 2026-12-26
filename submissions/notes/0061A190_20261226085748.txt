@@ -1,0 +1,1 @@
+0061A190	noratheexplora	b130 in: rewritten on the real class of the matched Read 0061CC00 (all bases, persistence base at +8, cIGZOStream &, same members): same code as the recorded draft (0.204, 101 rows). Left: only the inner address, original (begin + j*24) + i*76, ours (j + i) + begin. Note that in Read the original has (begin + i) + j. Written from the binary only.

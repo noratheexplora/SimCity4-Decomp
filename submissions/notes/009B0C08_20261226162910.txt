@@ -1,0 +1,1 @@
+009B0C08	noratheexplora	b130 ke: rectangle (0, 0, w, h) plus Offset 0.047, no left local 0.034; top local, right and bottom locals, Set(), constructor with a body or with const reference parameters all 0.004; permuter 60 s without result. Only the two swapped stores of area.right and area.bottom are left. Written from the binary only.

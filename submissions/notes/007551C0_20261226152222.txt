@@ -1,0 +1,1 @@
+007551C0	noratheexplora	b130 jq: slot 21 of the terrain is MinHeight (name only). Depth offset as ternary 0.015, as a local 0.018, lastVertex written out 0.013, cells before start 0.038, bool axis 0.494; still the order of the two reloads at the back edge. Written from the binary only.

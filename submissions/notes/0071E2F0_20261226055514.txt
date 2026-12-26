@@ -1,0 +1,1 @@
+0071E2F0	noratheexplora	batch130 scan: exact when the loop over the 4 stop types reuses the x (or z) of the first cell loop; reusing x in the two cell loops, the natural pair, changes nothing. Fits the earlier finding that the width of firstCell is a side effect. Held, not filed: no evidence in the binary. Written from the binary only.

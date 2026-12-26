@@ -1,0 +1,1 @@
+007D3400	noratheexplora	b130: the 3x3 product written with rolled loops (i,j outer; i or j only; with a k loop and running sum; 72 forms, both operand orders and four sum orders) is 374 rows or worse, as cl then builds the result in memory. The product is therefore not a rolled loop. Written from the binary only.

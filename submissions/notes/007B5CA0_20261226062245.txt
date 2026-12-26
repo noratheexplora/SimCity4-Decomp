@@ -1,0 +1,1 @@
+007B5CA0	noratheexplora	b130 hp: the load order originY, originX, y, x fits right-to-left arguments (point(x, y) + point(originX, originY), or Offset(originX, originY)). Seven forms of that with MoveTo, Offset, or a moved copy by value: Offset + MoveTo equals the record (0.155), the others 0.333 to 0.474. Written from the binary only.

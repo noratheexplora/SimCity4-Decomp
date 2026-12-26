@@ -1,0 +1,1 @@
+00610B40	noratheexplora	b130 jl: the loop as an inline member (return or break inside, value or reference parameter, on/off test inside or outside; 8 forms): plain inline is not expanded, forced 0.179 to 0.43. Assignment to the parameter, return inside with a result local, both arms: 0.107 (draft) to 0.42. Written from the binary only.

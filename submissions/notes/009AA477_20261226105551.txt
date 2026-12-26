@@ -1,0 +1,1 @@
+009AA477	noratheexplora	Matches with the cell built by its (col, row) constructor and a named iterator before erase. Support for the iterator: matched 0x008F8C5A (same framework) has the same form, removed = it++; erase(removed). Written from the binary only.

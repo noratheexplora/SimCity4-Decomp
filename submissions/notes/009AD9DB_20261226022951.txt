@@ -1,0 +1,1 @@
+009AD9DB	noratheexplora	Batch 129: a target column local of its own in the widths block, in the headings block or in both, as signed or unsigned, with target + (column - start), key locals for find and erase, heading reference: 130 forms, all 46 lines, only the count/index registers swapped. Same for the twin 009ADB72. Written from the binary only.

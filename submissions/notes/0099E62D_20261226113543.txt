@@ -1,0 +1,1 @@
+0099E62D	noratheexplora	b130 jg: still 8 rows (slots of ref and the erase() result swapped). cRZAutoRefCount with its AddRef copy constructor in the class gives the same listing without the helper class: cl calls 0x00966956 by itself. No effect: loop variables, continue instead of the guard, plotted loop forms, const found. Written from the binary only.

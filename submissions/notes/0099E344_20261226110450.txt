@@ -1,0 +1,1 @@
+0099E344	noratheexplora	b130 jf: if (valid) {AddRef; shut = Shutdown();} else shut = false; (also as ?: with comma, and valid reused as the result) gives 3 rows: the zero is stored in an arm of its own instead of before the jump; reversed test 5 rows. The match that tests valid twice stays held. Written from the binary only.

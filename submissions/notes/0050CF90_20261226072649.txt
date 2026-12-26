@@ -1,0 +1,1 @@
+0050CF90	noratheexplora	batch130: exact. The idle part ends without its own return; the walking part is the else branch and both reach the one 'return true' at the end. Found by a scan over all open functions (inner return at a block end against else). Written from the binary only.
