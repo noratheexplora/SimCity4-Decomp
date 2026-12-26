@@ -9,7 +9,8 @@
 extern float g_zero_b22898;         // 0x00B22898
 extern const float g_one_b09b34;    // 0x00B09B34 (1.0f)
 // codegen-only: __forceinline on SetNormalized, SetRotationBetween, both SetRotation and Interpolate: the original expands them; each plain
-// form was compiled alone here and stays a call (225 differing lines -> 348 to 965).
+// form was compiled alone here and is worse (0.29 to 0.89 against 0.10).
+inline float LengthSquared(float x, float y, float z) { return x * x + (y * y + z * z); }
 struct cS3DVector3
 {
 	float x, y, z;
@@ -19,7 +20,7 @@ struct cS3DVector3
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
@@ -27,7 +28,7 @@ struct cS3DVector3
 	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
 	float Dot(const cS3DVector3 &o) const { return z * o.z + y * o.y + x * o.x; }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
-	float LengthSquared() const { return x * x + (y * y + z * z); }
+	float LengthSquared() const { return ::LengthSquared(x, y, z); }
 	float Length() const { return (float)sqrt(LengthSquared()); }
 	void Normalize() { *this *= g_one_b09b34 / Length(); }
 	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; Normalize(); }
@@ -94,9 +95,9 @@ struct cS3DMatrix3
 	cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(::Dot(rows[0], v), ::Dot(rows[1], v), ::Dot(rows[2], v)); }
 	cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(rows[0].x * v[0] + rows[1].x * v[1] + rows[2].x * v[2],
-		                   rows[0].y * v[0] + rows[1].y * v[1] + rows[2].y * v[2],
-		                   rows[0].z * v[0] + rows[1].z * v[1] + rows[2].z * v[2]);
+		return cS3DVector3(v.x * rows[0][0] + v.y * rows[1][0] + v.z * rows[2][0],
+		                   v.x * rows[0][1] + v.y * rows[1][1] + v.z * rows[2][1],
+		                   v.x * rows[0][2] + v.y * rows[1][2] + v.z * rows[2][2]);
 	}
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
@@ -154,15 +155,24 @@ struct cSpotlightEffect
 	virtual void GetTransform(cS3DTransform *transform);    // +0x3c
 };
 inline const float &Min(const float &a, const float &b) { return b < a ? b : a; }
-__forceinline cS3DQuaternion Interpolate(const cS3DQuaternion &from, const cS3DQuaternion &to, float amount)
+// The working data of the interpolation (class name inferred). The binary keeps it in one block of 60 bytes, esp+0x3c to esp+0x77, that
+// starts at the same place as the second transform: result at +0x10, target at +0x20. The other 28 bytes are never touched here, so
+// their contents are unknown.
+struct cQuaternionBlend
 {
-	cS3DQuaternion target(to);
-	if (from.Dot(to) < 0.0f)
-		target = -to;
-	cS3DQuaternion result((target.axis - from.axis) * amount + from.axis, (target.w - from.w) * amount + from.w);
-	result.Normalize();
-	return result;
-}
+	char pad_0x00[0x10];
+	cS3DQuaternion result;    // +0x10
+	cS3DQuaternion target;    // +0x20
+	char pad_0x30[0x0c];
+	__forceinline void Interpolate(const cS3DQuaternion &from, const cS3DQuaternion &to, float amount)
+	{
+		target = to;
+		if (from.Dot(to) < 0.0f)
+			target = -to;
+		result = cS3DQuaternion((target.axis - from.axis) * amount + from.axis, (target.w - from.w) * amount + from.w);
+		result.Normalize();
+	}
+};
 struct cSC4Helicopter
 {
 	char pad_0x0[0x200];
@@ -190,8 +200,10 @@ void cSC4Helicopter::AI_AimSpotlight(const cS3DVector3 &target, float dt)
 	direction.Normalize();
 	cS3DQuaternion wanted;
 	wanted.SetRotationBetween(g_down_b09b58, direction);
+	cQuaternionBlend blend;
+	blend.Interpolate(current, wanted, Min(dt * 2.0f, 1.0f));
 	cS3DTransform turned;
-	turned.SetRotation(Interpolate(current, wanted, Min(dt * 2.0f, 1.0f)));
+	turned.SetRotation(blend.result);
 	beamDirection = turned.rotation * g_down_b09b58;
 	beamDirection = body->pose->transform.rotation.TransposedMultiply(beamDirection);
 }
