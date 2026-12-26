@@ -1,0 +1,1 @@
+005304B0	noratheexplora	b129 ga: 512 products compiled (arms: return true, result = true, both; base call returned or assigned to result; order of the two arms; one or two tests; guard returns or nested ifs): never below the 3 lines of the filed form. cl folds result to a constant as soon as no arm assigns it. Written from the binary only.

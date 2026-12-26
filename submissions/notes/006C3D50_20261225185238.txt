@@ -1,0 +1,1 @@
+006C3D50	noratheexplora	b129 ga: a byte search of the whole exe finds the sequence 'virtual call; mov vtable; mov ecx,obj; push eax; push reg; virtual call' only here, so no matched function shows a source form for it. No new variants compiled. Written from the binary only.
