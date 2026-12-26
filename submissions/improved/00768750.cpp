@@ -628,6 +628,10 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			case 0xaa3ac502:
 				OpenDepartmentWindow(2);
 				break;
+			case 0xaa3ac403:
+			case 0xaa3ac503:
+				OpenDepartmentWindow(0x0a5a72d1);
+				break;
 			case 0xaa3ac404:
 			case 0xaa3ac405:
 			case 0xaa3ac504:
@@ -638,10 +642,6 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			case 0xaa3ac506:
 				OpenDepartmentWindow(0x4a357b40);
 				break;
-			case 0xaa3ac403:
-			case 0xaa3ac503:
-				OpenDepartmentWindow(0x0a5a72d1);
-				break;
 			case 0xaa3ac407:
 			case 0xaa3ac507:
 				OpenDepartmentWindow(0x6a357b7f);
@@ -649,14 +649,6 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			case 0xaa3ac408:
 			case 0xaa3ac508:
 				OpenDepartmentWindow(0x4a357eaf);
-				break;
-			case 0xaa3ac409:
-			case 0xaa3ac509:
-				OpenDepartmentWindow(1);
-				break;
-			case 0xaa3ac40a:
-			case 0xaa3ac50a:
-				OpenDepartmentWindow(2);
 				break;
 			case 0x4a8879db:
 			case 0xaa3ac40f:
@@ -669,6 +661,14 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			case 0xaa3ac50e:
 				flag_0x194 = true;
 				vfn_0x18();
+				break;
+			case 0xaa3ac409:
+			case 0xaa3ac509:
+				OpenDepartmentWindow(1);
+				break;
+			case 0xaa3ac40a:
+			case 0xaa3ac50a:
+				OpenDepartmentWindow(2);
 				break;
 			case 0xaa3ac40b:
 			case 0xaa3ac50b:
