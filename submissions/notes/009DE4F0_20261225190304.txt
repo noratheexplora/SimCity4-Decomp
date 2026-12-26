@@ -1,0 +1,1 @@
+009DE4F0	noratheexplora	b129 dg: six flag sets (eh, o1, o2, g7, none) give the same single difference in all ten copies; needs a change in the library header, not tried. Written from the binary only.
