@@ -1,0 +1,1 @@
+004B5D80	noratheexplora	Member of cSC4TutorialRegistry (FindTutorial 004B5D10 reads ecx); types from the merged Init 004B7720. 13 forms (index, pointer, reference to the entry, while, unsigned ids, Save returning bool): the second save call keeps its vtable in eax (original edx), 0.039; one wanted value for both arms 0.327. Written from the binary only.
