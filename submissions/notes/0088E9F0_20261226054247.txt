@@ -1,0 +1,1 @@
+0088E9F0	noratheexplora	batch130 hg: the nested pixel sum that solves 10 siblings gives 0.110 here: ours adds alpha, red, green, blue; the original red, green, blue, alpha (alpha masked twice). 12 alpha forms x 11 masks x 5 shapes, and all orders of a stepwise sum: none. Written from the binary only.

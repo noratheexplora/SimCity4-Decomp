@@ -1,0 +1,1 @@
+006D8A90	noratheexplora	batch130 scan: exact when the ferry loop over the 9 travel types reuses the variable of the inner loop over the 4 sides (both int, declared once at the top); sharing other pairs makes it worse (52 rows). Held, not filed: the two loops have unrelated meanings and nothing in the binary shows the sharing. Written from the binary only.

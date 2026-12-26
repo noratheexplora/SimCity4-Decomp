@@ -1,9 +1,9 @@
 // flags: o1
-// cGZWinGrid_009AC960 SetCellWrapping: the wrapping byte of one
-// cell's format; the cell and its format are made on first use.
+#include <map>
 typedef int int32_t;
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
+typedef short int16_t;
 
 class cIGZUnknown
 {
@@ -14,151 +14,209 @@ public:
 };
 
 // (a row/column/cell format: the font first; 0x24 bytes)
-struct cGridFormatBase_009AC960
+struct cGridFormatBase
 {
-	__declspec(noinline) cGridFormatBase_009AC960();   // 0x009A5BF2
+	__declspec(noinline) cGridFormatBase();   // 0x009A5BF2
 	cIGZUnknown *font;
 	int32_t colors[6];
-	uint8_t wrap;                      // +0x1C
-	uint8_t horizontal;                // +0x1D
-	uint8_t vertical;                  // +0x1E
-	uint8_t f1F;
+	uint8_t wrap; bool f1D; uint8_t f1E, f1F;
 	int32_t f20;
 };
+struct cGridFormat : public cGridFormatBase
+{
+	cGridFormat();                                // 0x009A5C36
+	cGridFormat(const cGridFormatBase &src);      // 0x009A5C4A
+	int16_t w24, w26;
+};
+
 // the fixed-size block pools the grid allocates its cells and formats from
-struct cGridPool_009AC960
+struct cGridPool
 {
 	void *Allocate();   // 0x005A6290
 };
-extern cGridPool_009AC960 gGridCellPool_009AC960;     // 0x00B17C0C
-extern cGridPool_009AC960 gGridFormatPool_009AC960;   // 0x00B17BEC
-inline void *operator new(unsigned int, cGridPool_009AC960 &pool) { return pool.Allocate(); }
-inline void operator delete(void *, cGridPool_009AC960 &) {}
+extern cGridPool gGridCellPool;     // 0x00B17C0C
+extern cGridPool gGridFormatPool;   // 0x00B17BEC
+inline void *operator new(unsigned int, cGridPool &pool) { return pool.Allocate(); }
+inline void operator delete(void *, cGridPool &) {}
 
-struct cGridCellEntry_009AC960
+struct cGridCellEntry
 {
-	cGridCellEntry_009AC960() : type(0), a(0), b(0), value(0), format(0), extra(0), c(0) {}
+	cGridCellEntry() : type(0), a(0), b(0), value(0), format(0), extra(0), c(0) {}
 	int32_t type;
 	int32_t a, b;
 	uint32_t value;
-	cGridFormatBase_009AC960 *format;    // +0x10
+	cGridFormatBase *format;    // +0x10
 	cIGZUnknown *extra;
 	int32_t c;
 };
 
-// (a cRZSparseMatrix instance inside the grid)
-struct cGridCellMap_009AC960
-{
-	bool Lookup(int32_t row, int32_t col, cGridCellEntry_009AC960 ***out);   // 0x009A9BD7 (cRZSparseMatrix<void *>::GetCellPtr)
-	void Insert(int32_t row, int32_t col, cGridCellEntry_009AC960 **entry, int32_t flag);   // 0x009AC157
-	// (the entry's place, 0 when the cell has none. The lookup's out-pointer and the new entry's pointer share one
-	// stack slot in the original, so the lookup has its own scope.)
-	// codegen-only: __forceinline, cl does not expand it by itself at /O1 (plain inline tested, 0.280; Lookup
-	// written out in the caller 0.095)
-	__forceinline cGridCellEntry_009AC960 **Find(int32_t row, int32_t col)
-	{
-		cGridCellEntry_009AC960 **place = 0;
-		if (!Lookup(row, col, &place))
-			return 0;
-		return place;
-	}
-	char data[0x24];
-};
-
-class cGZWinGrid_009AC960
+// cRZSparseMatrix<T>, declarations and bodies as in the integrated RZSparseMatrix.cpp; GetCellPtr is visible here because the
+// address of the out-pointer does not escape in this function (not byte-verified here)
+template<class T> class cRZSparseMatrix
 {
 public:
-	virtual void vfn_0x00_009AC960();
-	virtual void vfn_0x04_009AC960();
-	virtual void vfn_0x08_009AC960();
-	virtual void vfn_0x0c_009AC960();
-	virtual void vfn_0x10_009AC960();
-	virtual void vfn_0x14_009AC960();
-	virtual void vfn_0x18_009AC960();
-	virtual void vfn_0x1c_009AC960();
-	virtual void vfn_0x20_009AC960();
-	virtual void vfn_0x24_009AC960();
-	virtual void vfn_0x28_009AC960();
-	virtual void vfn_0x2c_009AC960();
-	virtual void vfn_0x30_009AC960();
-	virtual void vfn_0x34_009AC960();
-	virtual void vfn_0x38_009AC960();
-	virtual void vfn_0x3c_009AC960();
-	virtual void vfn_0x40_009AC960();
-	virtual void vfn_0x44_009AC960();
-	virtual void vfn_0x48_009AC960();
-	virtual void vfn_0x4c_009AC960();
-	virtual void vfn_0x50_009AC960();
-	virtual void vfn_0x54_009AC960();
-	virtual void vfn_0x58_009AC960();
-	virtual void vfn_0x5c_009AC960();
-	virtual void vfn_0x60_009AC960();
-	virtual void vfn_0x64_009AC960();
-	virtual void vfn_0x68_009AC960();
-	virtual void vfn_0x6c_009AC960();
-	virtual void vfn_0x70_009AC960();
-	virtual void vfn_0x74_009AC960();
-	virtual void vfn_0x78_009AC960();
-	virtual void vfn_0x7c_009AC960();
-	virtual void vfn_0x80_009AC960();
-	virtual void vfn_0x84_009AC960();
-	virtual void vfn_0x88_009AC960();
-	virtual void vfn_0x8c_009AC960();
-	virtual void vfn_0x90_009AC960();
-	virtual void vfn_0x94_009AC960();
-	virtual void vfn_0x98_009AC960();
-	virtual void vfn_0x9c_009AC960();
-	virtual void vfn_0xa0_009AC960();
-	virtual void vfn_0xa4_009AC960();
-	virtual void vfn_0xa8_009AC960();
-	virtual void vfn_0xac_009AC960();
-	virtual void vfn_0xb0_009AC960();
-	virtual void vfn_0xb4_009AC960();
-	virtual void vfn_0xb8_009AC960();
-	virtual void vfn_0xbc_009AC960();
-	virtual void vfn_0xc0_009AC960();
-	virtual void vfn_0xc4_009AC960();
-	virtual void vfn_0xc8_009AC960();
-	virtual void vfn_0xcc_009AC960();
-	virtual void vfn_0xd0_009AC960();
-	virtual void vfn_0xd4_009AC960();
-	virtual bool IsValidCell_009AC960(int32_t row, int32_t col);   // +0xd8
+	struct Cell { int col; T value; };
+	struct Row
+	{
+		int row;
+		std::map<int, Cell> cols;
+		bool GetCell(int col, Cell **out);
+	};
+	typedef std::map<int, Row> RowMap;
 
-	bool SetCellWrapping(int32_t row, int32_t col, uint8_t wrap);   
-	void RequestRedraw_009AC960();   // 0x009A5FAA
+	bool GetMatrixRow(int row, Row **out);
+	bool GetCellPtr(int col, int row, T **out);           // 0x009A9BD7
+	bool InsertCell(int col, int row, T *value, T *old);  // 0x009AC157
+	// the cell's place, 0 when there is none (helper as in the merged sibling 0x009ACA52)
+	// codegen-only: __forceinline, plain inline leaves a call at /O1 (0.246 instead of 0.039)
+	__forceinline T *Find(int col, int row)
+	{
+		T *place = 0;
+		if (GetCellPtr(col, row, &place))
+			return place;
+		return 0;
+	}
+
+	RowMap rows;
+	int cellCount;
+	int rowMin, rowMax, colMin, colMax;
+	int field_0x20;                       // (the instances in the grid are 0x24 bytes apart)
+};
+
+template<class T> bool cRZSparseMatrix<T>::Row::GetCell(int col, Cell **out)
+{
+	typename std::map<int, Cell>::iterator it = cols.find(col);
+	if (it != cols.end())
+	{
+		*out = &it->second;
+		return true;
+	}
+	return false;
+}
+template<class T> bool cRZSparseMatrix<T>::GetMatrixRow(int row, Row **out)
+{
+	typename RowMap::iterator it = rows.find(row);
+	if (it != rows.end())
+	{
+		*out = &it->second;
+		return true;
+	}
+	return false;
+}
+template<class T> bool cRZSparseMatrix<T>::GetCellPtr(int col, int row, T **out)
+{
+	Row *r;
+	if (GetMatrixRow(row, &r))
+	{
+		Cell *c;
+		if (r->GetCell(col, &c))
+		{
+			if (out)
+				*out = &c->value;
+			return true;
+		}
+	}
+	return false;
+}
+
+class cGZWinGrid
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual void vfn_0x7c();
+	virtual void vfn_0x80();
+	virtual void vfn_0x84();
+	virtual void vfn_0x88();
+	virtual void vfn_0x8c();
+	virtual void vfn_0x90();
+	virtual void vfn_0x94();
+	virtual void vfn_0x98();
+	virtual void vfn_0x9c();
+	virtual void vfn_0xa0();
+	virtual void vfn_0xa4();
+	virtual void vfn_0xa8();
+	virtual void vfn_0xac();
+	virtual void vfn_0xb0();
+	virtual void vfn_0xb4();
+	virtual void vfn_0xb8();
+	virtual void vfn_0xbc();
+	virtual void vfn_0xc0();
+	virtual void vfn_0xc4();
+	virtual void vfn_0xc8();
+	virtual void vfn_0xcc();
+	virtual void vfn_0xd0();
+	virtual void vfn_0xd4();
+	virtual bool IsValidCell(int32_t row, int32_t col);   // +0xd8
+
+	bool SetCellWrapping(int32_t column, int32_t row, uint8_t wrap);
+	void RequestRedraw();   // 0x009A5FAA
 
 	char pad_0x4[0xe0];
 	bool needsLayout;                 // +0xe4
-	char pad_0xe5[0x1e4 - 0xe5];
-	cGridCellMap_009AC960 cells;               // +0x1e4
-	cGridFormatBase_009AC960 defaultFormat;    // +0x208
+	char pad_0xe5[0x19c - 0xe5];
+	cRZSparseMatrix<cGridFormatBase *> rowFormats;        // +0x19c
+	cRZSparseMatrix<cGridFormatBase *> columnFormats;     // +0x1c0
+	cRZSparseMatrix<cGridCellEntry *> cells;               // +0x1e4
+	cGridFormatBase defaultFormat;    // +0x208
 };
 
 #pragma code_seg(".text$009AC960")
-bool cGZWinGrid_009AC960::SetCellWrapping(int32_t row, int32_t col, uint8_t wrap)
+bool cGZWinGrid::SetCellWrapping(int32_t column, int32_t row, uint8_t wrap)
 {
-	if (IsValidCell_009AC960(row, col))
+	if (IsValidCell(column, row))
 	{
-		cGridCellEntry_009AC960 **slot = cells.Find(row, col);
+		cGridCellEntry **slot = cells.Find(column, row);
 		if (slot)
 		{
 			if (!(*slot)->format)
-				(*slot)->format = new (gGridFormatPool_009AC960) cGridFormatBase_009AC960;
+				(*slot)->format = new (gGridFormatPool) cGridFormatBase;
 			(*slot)->format->wrap = wrap;
 		}
 		else
 		{
-			cGridCellEntry_009AC960 *entry = new (gGridCellPool_009AC960) cGridCellEntry_009AC960;
-			cGridCellEntry_009AC960 *value = entry;
-			entry->format = new (gGridFormatPool_009AC960) cGridFormatBase_009AC960;
-			entry->format->wrap = wrap;
-			cells.Insert(row, col, &value, 0);
+			cGridCellEntry *newCell = new (gGridCellPool) cGridCellEntry;
+			cGridFormatBase *cellFormat = new (gGridFormatPool) cGridFormatBase;
+			newCell->format = cellFormat;
+			cellFormat->wrap = wrap;
+			cells.InsertCell(column, row, &newCell, 0);
 		}
-		RequestRedraw_009AC960();
+		RequestRedraw();
 		return true;
 	}
 	return false;
 }
 #pragma code_seg()
+
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 009AC960
