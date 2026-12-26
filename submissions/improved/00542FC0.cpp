@@ -18,17 +18,25 @@ struct cS3DVector3
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(const float &f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
+	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
+	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	float LengthSquared() const { return x * x + y * y + z * z; }
+	// a running sum in the order x, z, y, as in cS3DVector3::SetLength of 0059A820: the binary adds the squares in this
+	// order at all five places (0x00543277, 0x005432F1)
+	float LengthSquared() const
+	{
+		float sum = x * x;
+		sum += z * z;
+		sum += y * y;
+		return sum;
+	}
 	float Length() const { return (float)sqrt(LengthSquared()); }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 };
 
 // members as in 00547EF0 and 0055E550
-// codegen-only: __forceinline on the two RotateY and on TransformDirection; each was compiled alone as plain inline:
+// codegen-only: __forceinline on the two RotateY; each was compiled alone as plain inline:
 // cl then leaves a call, the binary has none
 struct cS3DMatrix3
 {
@@ -159,6 +167,7 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 		DAT_00b228c8 = 0;
 	else
 		DAT_00b228c8 += 5;
+	cColouredVertex vertices[25];   // outside the loops: the binary reads the vtable of the path info only after the vertex stores
 	cISC4NetworkManager *network = DAT_00b43cec->GetNetworkManager();
 	if (network)
 	{
@@ -182,7 +191,6 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 						const cSC4Path &path = it->second;
 						if (laneFilter != -1 && (int)((key >> 16) & 0xff) != laneFilter)
 							continue;
-						cColouredVertex vertices[25];
 						if ((key & 0xf0000000) == 0)
 						{
 							unsigned char red, green, blue;
@@ -247,29 +255,29 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 							render->DrawPrims(5, 1, count, vertices);
 
 							// the arrow head: two lines back from the last point, along the last piece of the path that is not too short
-							const cS3DVector3 *point = path.points.end() - 1;
+							std::vector<cS3DVector3>::const_reverse_iterator point = path.points.rbegin();
 							cS3DVector3 last = *point;
-							// a copy of the earlier point: the binary has one on its stack before the subtraction (0x0054324C, 0x005432AF)
-							cS3DVector3 direction = cS3DVector3(point[-1]) - last;
-							while (direction.Length() < 0.001f && point != path.points.begin())
+							cS3DVector3 previous = *++point;   // one slot (0x100) for the first and for every later point
+							cS3DVector3 direction = previous - last;
+							while (direction.Length() < 0.001f && point != path.points.rend())
 							{
-								--point;
-								direction = cS3DVector3(point[-1]) - last;
+								previous = *++point;
+								direction = previous - last;
 							}
 							float length = direction.Length();
 							if (length >= 0.001f)
 							{
 								direction *= DAT_00b09ff8 / length;
+								cS3DVector3 side;   // one slot (0x11c) for both sides of the head
 								{
 									cS3DTransform turn;
 									turn.RotateY(0.7853982f);
-									cS3DVector3 side = direction;
+									side = direction;
 									turn.TransformDirection(side);
-									side *= 3.0f;
-									side = side + last;
-									vertices[0].x = side.x;
+									cS3DVector3 end = last + side * 3.0f;
+									vertices[0].x = end.x;
 									vertices[0].y = last.y + 0.5f;
-									vertices[0].z = side.z;
+									vertices[0].z = end.z;
 								}
 								vertices[1].x = last.x;
 								vertices[1].y = last.y + 0.5f;
@@ -277,13 +285,12 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 								{
 									cS3DTransform turn;
 									turn.RotateY(-0.7853982f);
-									cS3DVector3 side = direction;
+									side = direction;
 									turn.TransformDirection(side);
-									side *= 3.0f;
-									side = side + last;
-									vertices[2].x = side.x;
+									cS3DVector3 end = last + side * 3.0f;
+									vertices[2].x = end.x;
 									vertices[2].y = last.y + 0.5f;
-									vertices[2].z = side.z;
+									vertices[2].z = end.z;
 								}
 								for (int i = 0; i < 3; ++i)
 								{
@@ -376,5 +383,4 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the walk back from the last point took the direction before stepping the pointer, so its first step repeated the same difference; the original steps first
 // improves: 00542FC0

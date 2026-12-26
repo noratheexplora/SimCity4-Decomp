@@ -1,0 +1,1 @@
+00542FC0	noratheexplora	b130 hw, second look at the 52 rows: no gain from operator/= or a named scale for the arrow, Length() called twice, side *= 3 in place (409 rows), 'side' declared earlier or later, TransformDirection returning a value (304), the key as a class with accessors (72) or bit fields (55). Written from the binary only.
