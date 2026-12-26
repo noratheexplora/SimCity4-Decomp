@@ -1,4 +1,7 @@
 #include <vector>
+extern "C" double fabs(double);
+extern "C" double tan(double);
+#pragma intrinsic(fabs, tan)
 class cISTETerrain
 {
 public:
@@ -6,10 +9,17 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual float GetVertexAltitude(int vertex);
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+	virtual void vfn_0x84();
+	virtual bool IsBlocked(int x, int z);         // +0x88
 };
 struct Cell { int x, z; };
 struct PathStep { int firstCell; int secondCell; int kind; };        // kind: 0 free, 2 tunnel end, 3 inside a tunnel
-struct TunnelSpan { float startAltitude; int field_0x04; int first; int last; };
+struct TunnelSpan { float startAltitude; float endAltitude; int first; int last; };
 #define SLOTS4(n) virtual void vfn_##n##0(); virtual void vfn_##n##1(); virtual void vfn_##n##2(); virtual void vfn_##n##3();
 #define SLOTS16(n) SLOTS4(n##0) SLOTS4(n##1) SLOTS4(n##2) SLOTS4(n##3)
 class cSC4NetworkTool
@@ -24,20 +34,75 @@ public:
 	std::vector<Cell> cells;               // 0x60
 	char pad_0x6c[8];
 	int tunnelLimit;                       // 0x74
-	int field_0x78;
+	int stepTotal;                         // 0x78
 	int direction;                         // 0x7c
 	char pad_0x80[0x64];
 	std::vector<TunnelSpan> tunnels;              // 0xe4
-	char pad_0xf0[0x14c];
+	char pad_0xf0[0x148];
+	float cellSize;                        // 0x238
 	float maxStepHeight;                   // 0x23c
 	char pad_0x240[8];
 	int vertexStride;                      // 0x248
 	int field_0x24c;
 	int nearCorner[8];                     // 0x250
 	int farCorner[8];                      // 0x270
+	char pad_0x290[0x1c];
+	float slopeAngle;                      // 0x2ac
+	char pad_0x2b0[0x4c];
+	const float *maxRise;                  // 0x2fc
 	bool FindTunnelEnd(TunnelSpan *span);  // 0x638770
 	void IdentifyTunnelCells(int *stepCount);
 };
+// Finds the far end of a tunnel that starts at span->first. Its body is visible to IdentifyTunnelCells in the binary; it matches
+// byte for byte on this class as well (submissions/match/00638770.cpp).
+#pragma code_seg(".text$00638770")
+bool cSC4NetworkTool::FindTunnelEnd(TunnelSpan *span)
+{
+	float height = span->startAltitude;
+	int side = (direction - 4) & 7;
+	span->last = -1;
+	float leastDrop = 3.4028235e+38f;
+	for (int i = span->first + 1; i < stepTotal - 1; i++)
+	{
+		if (steps[i].kind != 0 || i >= tunnelLimit)
+			break;
+		for (unsigned int j = steps[i].firstCell; j <= steps[i].secondCell; j++)
+		{
+			int x = cells[j].x;
+			int z = cells[j].z;
+			if (terrain->IsBlocked(x, z))
+				goto searched;
+		}
+		const Cell &first = cells[steps[i].firstCell];
+		int firstVertex = first.z * vertexStride + first.x;
+		int firstLeft = firstVertex + nearCorner[side];
+		int firstRight = firstVertex + farCorner[side];
+		const Cell &last = cells[steps[i].secondCell];
+		int lastVertex = last.z * vertexStride + last.x;
+		int lastLeft = lastVertex + nearCorner[side];
+		int lastRight = lastVertex + farCorner[side];
+		float previousHeight = height;
+		height = (terrain->GetVertexAltitude(lastRight) + terrain->GetVertexAltitude(firstLeft) + terrain->GetVertexAltitude(firstRight) + terrain->GetVertexAltitude(lastLeft)) * 0.25f;
+		if (height < previousHeight)
+		{
+			float drop = (float)fabs(height - span->startAltitude);
+			if (drop < leastDrop)
+			{
+				leastDrop = drop;
+				span->last = i;
+				span->endAltitude = height;
+			}
+		}
+		if (*maxRise + span->startAltitude >= height)
+			break;
+	}
+searched:
+	if (span->last < 0)
+		return false;
+	if ((float)tan(slopeAngle) * cellSize * (span->last - span->first) < leastDrop)
+		return false;
+	return span->last - span->first > 2;
+}
 #pragma code_seg(".text$00639490")
 void cSC4NetworkTool::IdentifyTunnelCells(int *stepCount)
 {
