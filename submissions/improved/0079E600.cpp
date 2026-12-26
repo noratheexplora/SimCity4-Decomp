@@ -4,6 +4,8 @@ typedef unsigned int uint32_t;
 struct cRZRect
 {
 	int left, top, right, bottom;
+	int Width() const { return right - left; }
+	int Height() const { return bottom - top; }
 	void Offset(int x, int y)
 	{
 		left += x;
@@ -11,6 +13,14 @@ struct cRZRect
 		top += y;
 		bottom += y;
 	}
+};
+
+struct cRZPoint
+{
+	int x, y;
+	cRZPoint(int x_, int y_) : x(x_), y(y_) {}
+	cRZPoint &operator=(const cRZPoint &other) { x = other.x; y = other.y; return *this; }
+	void Negate() { x = -x; y = -y; }
 };
 
 class cIGZBuffer
@@ -57,69 +67,60 @@ public:
 #pragma code_seg(".text$0079E600")
 void DrawRotatedBuffer(cIGZBuffer *dst, cIGZBuffer *src, int x, int y, uint32_t rotation)
 {
-	int ux = 1;
-	int uy = 0;
-	int vx = 0;
-	int vy = 1;
+	cRZPoint columnAxis(1, 0);                      // source step (column, row) for one target column
+	cRZPoint rowAxis(0, 1);                         // the same for one target row
 	cRZRect area = src->GetArea();
 	rotation &= 3;
 	if (rotation & 1)
 	{
-		int t = ux;
-		ux = uy;
-		uy = -t;
-		t = vx;
-		vx = vy;
-		vy = -t;
+		std::swap(columnAxis, rowAxis);
+		rowAxis.Negate();
 		std::swap(area.right, area.bottom);
 	}
 	if (rotation & 2)
 	{
-		ux = -ux;
-		uy = -uy;
-		vx = -vx;
-		vy = -vy;
+		columnAxis.Negate();
+		rowAxis.Negate();
 	}
 	const cRZRect &bounds = dst->GetArea();
-	int width = area.right - area.left;
-	int height = area.bottom - area.top;
 	cRZRect placed = area;
-	placed.Offset(x - width / 2, y - height / 2);
-	area.left = std::max(bounds.left, placed.left);
-	area.top = std::max(bounds.top, placed.top);
-	area.right = std::min(bounds.right, placed.right);
-	area.bottom = std::min(bounds.bottom, placed.bottom);
-	if (area.left < area.right && area.top < area.bottom)
+	placed.Offset(x - area.Width() / 2, y - area.Height() / 2);
+	cRZRect clip;
+	clip.left = std::max(bounds.left, placed.left);
+	clip.top = std::max(bounds.top, placed.top);
+	clip.right = std::min(bounds.right, placed.right);
+	clip.bottom = std::min(bounds.bottom, placed.bottom);
+	if (clip.left < clip.right && clip.top < clip.bottom)
 	{
-		int dx = area.left - placed.left;
-		int dy = area.top - placed.top;
+		int dx = clip.left - placed.left;
+		int dy = clip.top - placed.top;
 		int startX = 0;
 		int startY = 0;
 		switch (rotation)
 		{
 		case 1:
-			startX = width - 1;
+			startX = area.Width() - 1;
 			break;
 		case 2:
-			startX = width - 1;
-			startY = height - 1;
+			startX = area.Width() - 1;
+			startY = area.Height() - 1;
 			break;
 		case 3:
-			startY = height - 1;
+			startY = area.Height() - 1;
 			break;
 		}
 		if (src->Lock(0x8040))
 		{
 			int srcPitch = src->GetPitch();
-			uint32_t *srcRow = (uint32_t *)(src->GetBits() + (vx * dx + vy * dy + startY) * srcPitch) + (ux * dx + uy * dy + startX);
-			int columnStep = vx * srcPitch + ux * 4;
-			int rowStep = vy * srcPitch + uy * 4;
+			uint32_t *srcRow = (uint32_t *)(src->GetBits() + (columnAxis.y * dx + rowAxis.y * dy + startY) * srcPitch) + (columnAxis.x * dx + rowAxis.x * dy + startX);
+			int columnStep = columnAxis.y * srcPitch + columnAxis.x * 4;
+			int rowStep = rowAxis.y * srcPitch + rowAxis.x * 4;
 			if (dst->Lock(0x8040))
 			{
 				int dstPitch = dst->GetPitch();
-				uint32_t *dstRow = (uint32_t *)(dst->GetBits() + dstPitch * area.top) + area.left;
-				int columns = area.right - area.left;
-				int rows = area.bottom - area.top;
+				uint32_t *dstRow = (uint32_t *)(dst->GetBits() + dstPitch * clip.top) + clip.left;
+				int columns = clip.right - clip.left;
+				int rows = clip.bottom - clip.top;
 				do
 				{
 					uint32_t *s = srcRow;
@@ -130,13 +131,13 @@ void DrawRotatedBuffer(cIGZBuffer *dst, cIGZBuffer *src, int x, int y, uint32_t 
 						uint32_t srcPixel = *s;
 						uint32_t dstPixel = *d;
 						uint32_t alpha = srcPixel >> 24;
-						uint32_t inverse = 0x100 - alpha;
 						uint32_t dstAlpha = dstPixel >> 24;
-						uint32_t green = (dstPixel & 0xff00) * inverse + (srcPixel & 0xff00) * alpha + 0x8000;
+						uint32_t inverse = 0x100 - alpha;
 						uint32_t redBlue = (dstPixel & 0xff00ff) * inverse + (srcPixel & 0xff00ff) * alpha + 0x800080;
-						uint32_t newAlpha = dstAlpha - ((dstAlpha * alpha + 0x80) >> 8) + alpha;
+						uint32_t green = (dstPixel & 0xff00) * inverse + (srcPixel & 0xff00) * alpha + 0x8000;
 						redBlue &= 0xff00ff00;
 						green &= 0xff0000;
+						uint32_t newAlpha = dstAlpha - ((dstAlpha * alpha + 0x80) >> 8) + alpha;
 						if (newAlpha > 0xff)
 							newAlpha = 0xff;
 						*d = ((green + redBlue) >> 8) + (newAlpha << 24);
