@@ -1631,6 +1631,7 @@
 /INCLUDE:??_7cISndEnvironment@@6B@
 /INCLUDE:??_7cISndListener@@6B@
 /INCLUDE:??_7cISndMixer@@6B@
+/INCLUDE:??_7cIWinPart_0x00_007F0A70@@6B@
 /INCLUDE:??_7cKeyMessage@@6B@
 /INCLUDE:??_7cKeyedTrack@@6B@
 /INCLUDE:??_7cKeyedTrack@@6BcI206077D2@@@
@@ -1730,4 +1731,3 @@
 /INCLUDE:??_7cRZSystemService@@6BcRZUnknown@@@
 /INCLUDE:??_7cRZTextFile@@6B@
 /INCLUDE:??_7cRZThread@@6B@
-/INCLUDE:??_7cRZThreadSignal@@6B@
