@@ -30,12 +30,6 @@ bool GetPropertyValue(cISCPropertyHolder *holder, unsigned long id, unsigned lon
 bool GetPropertyValue(cISCPropertyHolder *holder, unsigned long id, float *value);
 void SetPropertyValue(cISCPropertyHolder *holder, unsigned long id, unsigned long value);
 
-inline float GetLevel(cISCPropertyHolder *holder, unsigned long id, float defaultValue)
-{
-	float value;
-	return GetPropertyValue(holder, id, &value) ? value : defaultValue;
-}
-
 struct sStrikeInfo
 {
 	char pad_0x00[0xc];
@@ -69,7 +63,9 @@ bool cStrikeSimulator::UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, u
 		float value;
 		if (GetPropertyValue(station->AsPropertyHolder(), endLevelProperty, &value))
 			level.value = value;
-		if (today - oldStart > info->strikeLength || level.value >= info->minimumLevel.value)
+		if (today - oldStart > info->strikeLength)
+			start = 0;
+		else if (level.value >= info->minimumLevel.value)
 			start = 0;
 	}
 	else
@@ -88,7 +84,7 @@ bool cStrikeSimulator::UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, u
 		cISC4News *news = gApp->GetNews();
 		if (news)
 		{
-			cRZString text(info->departmentType == 0x77accd2 ? gStrikeTextA : gStrikeTextB);
+			const char *text = info->departmentType == 0x77accd2 ? gStrikeTextA : gStrikeTextB;
 			if (start != 0)
 				news->PostBegin(text, station, 0);
 			else
@@ -99,5 +95,7 @@ bool cStrikeSimulator::UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, u
 	return false;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 006FA280
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 006FA280
