@@ -1,0 +1,1 @@
+00696A50	noratheexplora	b129 gb: 0.028 stays. Cell pair with default, copy constructor and operator= in all combinations, request constructor by value and by reference, init list and body, list before and after, entry reference or pointer: 6 rows at best, constructors 10 or more. Left: push 0xc between the loads and the stores of the request. Written from the binary only.

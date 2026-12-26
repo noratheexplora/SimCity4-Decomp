@@ -1,0 +1,1 @@
+0072D440	noratheexplora	b129 gb: 0.012 stays. right = x + width - 1 still loads width first. No change from all 24 declaration orders of row, column, cellX, cellZ at three places, start used as the loop start in every facing (all combinations) times seven spellings of right, one exit for the zone branch, else switch, getval, getpair, dperm, refscan. Written from the binary only.
