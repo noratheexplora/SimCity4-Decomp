@@ -47,6 +47,22 @@ struct Wc {
   void Step(int d, int* x, int* z);
   char PickLocation();
 };
+#pragma code_seg(".text$00566F60")
+void Wc::PickNewDir(int i, int dir, int *out)
+{
+	switch (i)
+	{
+	case 0: *out = dir; break;
+	case 1: *out = dir + 1; break;
+	case 2: *out = dir - 1; break;
+	case 3: *out = dir + 2; break;
+	case 4: *out = dir - 2; break;
+	case 5: *out = dir + 3; break;
+	case 6: *out = dir - 3; break;
+	case 7: *out = dir + 4; break;
+	}
+	*out = *out % 8;
+}
 #pragma code_seg(".text$00570620")
 char Wc::PickLocation()
 {
@@ -140,14 +156,13 @@ char Wc::PickLocation()
                     for (i = 0; i < 8; i++)
                     {
                         PickNewDir(i, dir, &pick);
-                        int direction = pick;
-                        if (dir == (direction + 4) % 8)
+                        if (dir == (pick + 4) % 8)
                         {
                             continue;
                         }
                         if (!waypoints.empty())
                         {
-                            unsigned char visited = waypoints.back().flags & (1 << direction);
+                            unsigned char visited = waypoints.back().flags & (1 << pick);
                             if (visited > 0)
                             {
                                 continue;
@@ -156,7 +171,7 @@ char Wc::PickLocation()
                         cOccupantQuery* query = DAT_00b43d50;
                         int nx = x;
                         int nz = z;
-                        Step(direction, &nx, &nz);
+                        Step(pick, &nx, &nz);
                         if (DAT_00b43cf0->Check(nx, nz, level, 0) &&
                         query->Test(this, cS3DVector3(0, 0, 0), (float)level) == 0)
                         {
@@ -165,8 +180,8 @@ char Wc::PickLocation()
                             waypoint.x = nx;
                             z = nz;
                             waypoint.z = nz;
-                            dir = direction;
-                            waypoint.dir = direction;
+                            dir = pick;
+                            waypoint.dir = pick;
                             waypoint.flags = 0;
                             waypoints.push_back(waypoint);
                             goto next_j;
@@ -224,3 +239,4 @@ char Wc::PickLocation()
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00570620
+// needs-merge-with: src/game/cSC4Watercraft/GM227_00566F60_M.cpp
