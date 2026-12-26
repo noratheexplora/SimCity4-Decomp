@@ -13,13 +13,12 @@ struct cS3DVector3
 {
 	float x, y, z;
 	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3() {}
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	double LengthSquared() const { return x * x + y * y + z * z; }
+	float LengthSquared() const { float sum = z * z; sum += y * y; sum += x * x; return sum; }
 	double Length() const { return sqrt(LengthSquared()); }
 };
 typedef std::vector<cS3DVector3> cPathPoints;
@@ -38,24 +37,28 @@ int cSC4PathInfoFactory::SnapToPath(cS3DVector3 &position, const cPathPoints *pa
 	cPathPoints::const_iterator point = path->begin();
 	cS3DVector3 previous(*point);
 	int index = 0;
+	cS3DVector2 lineStart, lineEnd, segmentStart, segmentEnd, crossing;
 	bool found = false;
 	for (++point; point != path->end(); ++point, ++index)
 	{
 		cS3DVector3 step(*point - previous);
-		float stepX = step[0];
-		float stepZ = step[2];
+		float stepX = step.x;
+		float stepZ = step.z;
 		float lengthSquared = step.LengthSquared();
 		if (lengthSquared > 0.0f)
 		{
 			float scale = 8.0f / sqrt(lengthSquared);
-			stepX = step[0] * scale;
-			stepZ = step[2] * scale;
+			stepX *= scale;
+			stepZ *= scale;
 		}
-		cS3DVector2 lineEnd(position[0] - stepZ, position[2] + stepX);
-		cS3DVector2 lineStart(position[0] + stepZ, position[2] - stepX);
-		cS3DVector2 segmentStart(previous.x, previous.z);
-		cS3DVector2 segmentEnd(point->x, point->z);
-		cS3DVector2 crossing;
+		lineStart.x = position[0] + stepZ;
+		lineStart.y = position[2] - stepX;
+		lineEnd.x = position[0] - stepZ;
+		lineEnd.y = position[2] + stepX;
+		segmentStart.x = previous.x;
+		segmentStart.y = previous.z;
+		segmentEnd.x = point->x;
+		segmentEnd.y = point->z;
 		if (SegmentsIntersect(lineStart, lineEnd, segmentStart, segmentEnd, crossing))
 		{
 			position[0] = crossing.x;
@@ -71,7 +74,11 @@ int cSC4PathInfoFactory::SnapToPath(cS3DVector3 &position, const cPathPoints *pa
 	}
 	if (!found)
 	{
-		if ((position - path->front()).Length() <= (position - path->back()).Length())
+		cS3DVector3 delta(position - path->front());
+		float start = delta.LengthSquared();
+		delta = position - path->back();
+		float end = delta.LengthSquared();
+		if (sqrt(start) <= sqrt(end))
 		{
 			position = path->front();
 			index = 0;
