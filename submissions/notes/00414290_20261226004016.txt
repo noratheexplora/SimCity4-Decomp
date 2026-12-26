@@ -1,0 +1,1 @@
+00414290	noratheexplora	Batch 129: 253 forms of statements and macro parts (single and in pairs): the zero register edi stays live to the end in all; unchanged. Written from the binary only.

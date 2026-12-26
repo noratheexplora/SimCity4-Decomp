@@ -1,0 +1,1 @@
+00690E80	noratheexplora	Batch 129: the two totals as one struct with operator!= and operator= or Set(): 48 rows or more, the pair of 64 bit locals stays best. Written from the binary only.
