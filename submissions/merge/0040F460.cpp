@@ -477,7 +477,7 @@ protected:
 	cTextRef mName;                           // +0x18
 	cTextRef mPersonalName;                   // +0x38
 	int32_t m58, mDay, mID, mCursor, m68;     // +0x58 .. +0x68 (+0x5C = current day, +0x60 = id)
-	std::map<uint32_t, int32_t> m6c;          // +0x6C
+	std::multimap<int32_t, int32_t> m6c;     // +0x6C, event id -> index of the advice
 	std::map<cAdvRef<cISC4Advice>, int32_t, cAdviceLess> mPending;   // +0x78
 	std::vector<sAdviceEntry> mAdvices;       // +0x84
 	int32_t mHeadIndex;                       // +0x90
@@ -742,6 +742,41 @@ bool cSC4Advisor::Write(cIGZOStream &out)
 		WriteObjectRef(&out, it->second);
 	}
 	return !out.GetError();
+}
+
+#pragma code_seg(".text$0040ED30")
+bool cSC4Advisor::Shutdown()
+{
+	if (mB4)
+	{
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0xEA917750);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0x8A917759);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0x4A91DD6E);
+		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget *>(this), 0x4A92ECEF);
+		mB4 = false;
+	}
+	mDay = 0;
+	m58 = 0;
+	mPending.clear();
+	SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
+	uint32_t lastEvent = 0;
+	cAdvSysI *system = gAdvisorSys;
+	while (!m6c.empty())
+	{
+		uint32_t event = m6c.begin()->first;
+		if (lastEvent != event)
+		{
+			lastEvent = event;
+			system->UnsubscribeFromEvent(event, static_cast<cISC4Advisor *>(this));
+		}
+		m6c.erase(m6c.begin());
+	}
+	while (!mAdvices.empty())
+	{
+		mAdvices.back().advice->Shutdown();
+		mAdvices.pop_back();
+	}
+	return true;
 }
 
 #pragma code_seg(".text$0040F460")
@@ -1075,4 +1110,4 @@ bool cSC4AdvisorCitySituations_00413730::RetireAdvice(cISC4Advice *advice)
 // merge-vas: 00413730
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4Advisor/SC4Advisor.cpp
-// merge-vas: 0040F460 00410F30
+// merge-vas: 0040F460 00410F30 0040ED30

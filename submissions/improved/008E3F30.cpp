@@ -37,12 +37,11 @@ static int gEndBlue;              // 0x00B5CAA8
 static int gStartBlue;            // 0x00B5CAB8
 static float gDeltaBlue;          // 0x00B5CAC8
 #define SET_COLOR(vertex, a, b, t)                                          \
-	{                                                                       \
-		gStartBlue = (a)->color & 0xff;                                        \
-		gEndBlue = (b)->color & 0xff;                                          \
-		float deltaBlue = (float)(gStartBlue - gEndBlue);                          \
-		gDeltaBlue = deltaBlue;                                                    \
-		gStartBlue -= (int)(deltaBlue * (t));                                      \
+	{                                                                          \
+		gStartBlue = (a)->color & 0xff;                                           \
+		gEndBlue = (b)->color & 0xff;                                             \
+		gDeltaBlue = (float)(gStartBlue - gEndBlue);                              \
+		gStartBlue -= (int)(gDeltaBlue * (t));                                    \
 		gClipVertices[vertexCount].color = ((((0xffffff00 | gStartBlue) << 8) | gStartBlue) << 8) | gStartBlue;\
 	}
 
@@ -94,10 +93,10 @@ static float gDeltaBlue;          // 0x00B5CAC8
 
 // the values of a new vertex on the plane axis == bound; other is the second screen axis
 #define INTERPOLATE(axis, other, bound)                                     \
-	float t = (list[i]->axis - (bound)) / (list[i]->axis - list[j]->axis);  \
-	float dw = list[i]->w - list[j]->w;                                     \
-	float du = list[i]->u - list[j]->u;                                     \
-	float dv = list[i]->v - list[j]->v;                                     \
+	t = (list[i]->axis - (bound)) / (list[i]->axis - list[j]->axis);  \
+	dw = list[i]->w - list[j]->w;                                     \
+	du = list[i]->u - list[j]->u;                                     \
+	dv = list[i]->v - list[j]->v;                                     \
 	vertex->other = list[i]->other - (list[i]->other - list[j]->other) * t; \
 	vertex->w = list[i]->w - dw * t;                                        \
 	vertex->u = list[i]->u - du * t;                                        \
@@ -111,62 +110,67 @@ static float gDeltaBlue;          // 0x00B5CAC8
 int ClipGray(const sPrimitive *primitive, u8 *vertexCodes, u8 mask, int count)
 {
 	int i, j;
+	float t, dy, dw, du, dv;
 	sVertex *firstList[4];
-	int out = 0;
 	u8 *codes = vertexCodes;
 	sVertex **list = firstList;
 	int n = count;
 	int vertexCount = count;
+	int out = 0;
 	gClipVertices[0] = *primitive->vertex[0];
 	gClipVertices[1] = *primitive->vertex[1];
 	gClipVertices[2] = *primitive->vertex[2];
-	u32 textureMode = gRastFlags & gTextureModeMask;
 	firstList[0] = &gClipVertices[0];
 	firstList[1] = &gClipVertices[1];
 	firstList[2] = &gClipVertices[2];
 	firstList[3] = &gClipVertices[3];
-	if (textureMode != kTextureAffine)
+	if ((gTextureModeMask & gRastFlags) != kTextureAffine)
 	{
-		gClipVertices[0].u *= gClipVertices[0].w;
-		gClipVertices[0].v *= gClipVertices[0].w;
-		gClipVertices[1].u *= gClipVertices[1].w;
-		gClipVertices[1].v *= gClipVertices[1].w;
-		gClipVertices[2].u *= gClipVertices[2].w;
-		gClipVertices[2].v *= gClipVertices[2].w;
+		gClipVertices[0].u = gClipVertices[0].u * gClipVertices[0].w;
+		gClipVertices[0].v = gClipVertices[0].v * gClipVertices[0].w;
+		gClipVertices[1].u = gClipVertices[1].u * gClipVertices[1].w;
+		gClipVertices[1].v = gClipVertices[1].v * gClipVertices[1].w;
+		gClipVertices[2].u = gClipVertices[2].u * gClipVertices[2].w;
+		gClipVertices[2].v = gClipVertices[2].v * gClipVertices[2].w;
 	}
 	if (count == 4)
 	{
 		gClipVertices[3] = *primitive->vertex[3];
-		if (textureMode != kTextureAffine)
+		if ((gTextureModeMask & gRastFlags) != kTextureAffine)
 		{
-			gClipVertices[3].u *= gClipVertices[3].w;
-			gClipVertices[3].v *= gClipVertices[3].w;
+			gClipVertices[3].u = gClipVertices[3].u * gClipVertices[3].w;
+			gClipVertices[3].v = gClipVertices[3].v * gClipVertices[3].w;
 		}
 	}
-	u8 *outCodes = gClipCodes;
 	sVertex **outList = gClipLists;
+	u8 *outCodes = gClipCodes;
 
 	if (mask & (kClipNear | kClipFar))
 	{
 		if (mask & kClipNear)
 		{
 			BEGIN_PASS(kClipNear)
-			float t = (list[i]->w - gNearW) / (list[i]->w - list[j]->w);
-			float dy = list[i]->y - list[j]->y;
-			float du = list[i]->u - list[j]->u;
-			float dv = list[i]->v - list[j]->v;
+			t = (list[i]->w - gNearW) / (list[i]->w - list[j]->w);
+			dy = list[i]->y - list[j]->y;
+			du = list[i]->u - list[j]->u;
+			dv = list[i]->v - list[j]->v;
 			vertex->x = list[i]->x - (list[i]->x - list[j]->x) * t;
 			vertex->y = list[i]->y - dy * t;
-			if (textureMode == kTextureAffine)
+			if ((gTextureModeMask & gRastFlags) == kTextureAffine)
 			{
 				// clamps t to 0..1 by its bits
 				if (reinterpret_cast<int &>(t) > 0x3f800000)
 					t = 1.0f;
 				if (reinterpret_cast<u32 &>(t) & 0x80000000)
 					t = 0.0f;
+				vertex->u = list[i]->u - du * t;
+				vertex->v = list[i]->v - dv * t;
 			}
-			vertex->u = list[i]->u - du * t;
-			vertex->v = list[i]->v - dv * t;
+			else
+			{
+				vertex->u = list[i]->u - du * t;
+				vertex->v = list[i]->v - dv * t;
+			}
 			SET_COLOR(vertex, list[i], list[j], t)
 			vertex->z = 0.0f;
 			vertex->w = gNearW;
@@ -176,10 +180,10 @@ int ClipGray(const sPrimitive *primitive, u8 *vertexCodes, u8 mask, int count)
 		if (mask & kClipFar)
 		{
 			BEGIN_PASS(kClipFar)
-			float t = (list[i]->w - gFarW) / (list[i]->w - list[j]->w);
-			float dy = list[i]->y - list[j]->y;
-			float du = list[i]->u - list[j]->u;
-			float dv = list[i]->v - list[j]->v;
+			t = (list[i]->w - gFarW) / (list[i]->w - list[j]->w);
+			dy = list[i]->y - list[j]->y;
+			du = list[i]->u - list[j]->u;
+			dv = list[i]->v - list[j]->v;
 			vertex->x = list[i]->x - (list[i]->x - list[j]->x) * t;
 			vertex->y = list[i]->y - dy * t;
 			vertex->u = list[i]->u - du * t;
@@ -237,7 +241,7 @@ int ClipGray(const sPrimitive *primitive, u8 *vertexCodes, u8 mask, int count)
 	for (int k = 0; k < n; k++)
 	{
 		float inverseW = 1.0f / list[k]->w;
-		if ((gRastFlags & gTextureModeMask) != kTextureAffine)
+		if ((gTextureModeMask & gRastFlags) != kTextureAffine)
 		{
 			list[k]->u *= inverseW;
 			list[k]->v *= inverseW;
@@ -249,12 +253,11 @@ int ClipGray(const sPrimitive *primitive, u8 *vertexCodes, u8 mask, int count)
 	int indices[30];
 	int triangles = n - 2;
 	int total = triangles * 3;
-	sVertex **next = list + 1;
-	for (int index = 0; index < total; index += 3)
+	for (int index = 0, k = 1; index < total; index += 3)
 	{
 		indices[index] = (int)(list[0] - gClipVertices);
-		indices[index + 1] = (int)(*next++ - gClipVertices);
-		indices[index + 2] = (int)(*next - gClipVertices);
+		indices[index + 1] = (int)(list[k] - gClipVertices);
+		indices[index + 2] = (int)(list[++k] - gClipVertices);
 	}
 	gDrawTriangles(triangles, gClipVertices, indices);
 	return 0;
