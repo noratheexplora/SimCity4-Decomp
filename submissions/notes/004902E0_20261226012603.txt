@@ -1,0 +1,1 @@
+004902E0	noratheexplora	Batch 129: SetOwner in both arms of the flag test gives 0.016, but the original has it once (no jump there), so not filed. 120 forms of the flag statement without effect on the vtable copy. Written from the binary only.

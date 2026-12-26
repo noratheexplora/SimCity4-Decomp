@@ -68,8 +68,8 @@ void RZFillDwords(void *target, unsigned int value, unsigned int count);   // 0x
 
 inline int RoundToInt(float value)
 {
-	float biased = value + 12582912.0f;
-	return *(int *)&biased - 0x4b400000;
+	value += 12582912.0f;
+	return *(int *)&value - 0x4b400000;
 }
 inline int FloorToInt(float value)
 {
@@ -155,16 +155,17 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 					cells.bottom = cellZ + 15;
 					terrain->GetAltitudes(&cells, &altitudes[0][0], 16, 1);
 					terrain->GetWaterDepths(&cells, &waterDepths[0][0], 16, 1);
-					for (int z = 0; z < 16; z++)
+					int z;
+					for (z = 0; z < 16; z++)
 					{
-						for (int x = 0; x < 16; x++)
+						for (int x = 0, row = cellZ + z; x < 16; x++)
 						{
 							float altitude = altitudes[z][x] - seaLevel;
 							uint32_t ground = heightColors[ClampToByte(FloorToInt(0.2f * altitude) + 64)];
 							Vec3 normal(0.0f, 1.0f, 0.0f);
 							if (altitude >= 0.0f)
 							{
-								terrain->GetCellNormal(cellX + x, cellZ + z, &normal);
+								terrain->GetCellNormal(cellX + x, row, &normal);
 								float normalY = normal[1] * 0.4f;
 								float scale = kOne / (float)sqrt(normal[0] * normal[0] + normal[2] * normal[2] + normalY * normalY);
 								normal[0] *= scale;
@@ -179,9 +180,7 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 							uint32_t alpha = water >> 24;
 							if (alpha)
 							{
-								uint32_t redBlue = color & 0xff00ff;
-								uint32_t green = color & 0xff00;
-								color = ((((redBlue << 8) + ((water & 0xff00ff) - redBlue) * alpha + 0x800080) & 0xff00ff00) | (((green << 8) + ((water & 0xff00) - green) * alpha + 0x8000) & 0xff0000)) >> 8;
+								color = (((((color & 0xff00ff) << 8) + ((water & 0xff00ff) - (color & 0xff00ff)) * alpha + 0x800080) & 0xff00ff00) + ((((color & 0xff00) << 8) + ((water & 0xff00) - (color & 0xff00)) * alpha + 0x8000) & 0xff0000)) >> 8;
 							}
 							pixels[z][x] = color;
 						}
@@ -191,7 +190,7 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 						for (int x = 0; x < 16; x++)
 						{
 							const signed char *zones = &(*zoneGrid)[cellX + x][cellZ];
-							for (int z = 0; z < 16; z++)
+							for (z = 0; z < 16; z++)
 							{
 								if (pixels[z][x] < 0x1000000)
 								{

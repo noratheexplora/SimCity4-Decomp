@@ -1,0 +1,1 @@
+00553AA0	noratheexplora	b129 rc: scan on the 0.029 version, no gain (12 rows stay): 9 forms of 'occupant = 0' (empty temporary, cast, Clear() member, front() at each use, pointer, isLast local) x size() == 0, else before pop_front, return found, nested guards, manager local. The scratch register order eax, edx, eax from the Release on is still open. Written from the binary only.
