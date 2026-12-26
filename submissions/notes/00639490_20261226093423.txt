@@ -1,0 +1,1 @@
+00639490	noratheexplora	b130 ir: no gain (0.133). First average with explicit brackets or as a running sum, all 24 orders each: no order gives near1, far1, near2, far2 (best 62 rows, far1 first); order of declaration no effect; own locals per site 0.247. Written from the binary only.

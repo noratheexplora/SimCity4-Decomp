@@ -10,19 +10,22 @@ struct cS3DVector3
 {
 	float x, y, z;
 	cS3DVector3() {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-	float Length() const { return (float)sqrt((double)(x * x + y * y + z * z)); }
-	// codegen-only: __forceinline here and below, cl calls the plain members in this large function
-	void Normalize() { *this *= DAT_00b0a18c / Length(); }
+	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
+	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o[0], y - o[1], z - o[2]); }
+	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o[0], y + o[1], z + o[2]); }
+	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
+	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
+	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+	float Dot(const cS3DVector3 &o) const { return x * o[0] + y * o[1] + z * o[2]; }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	// codegen-only: __forceinline on Normalize, RotateY, Clamp and Cross; without it cl calls each of them in this
+	// large function, which the original does not (each tested alone in this file, MoveToward does not need it)
+	__forceinline cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o[2] - z * o[1], z * o[0] - x * o[2], x * o[1] - y * o[0]); }
+	__forceinline void Normalize() { float inverse = DAT_00b0a18c / Length(); x *= inverse; y *= inverse; z *= inverse; }
 	__forceinline void RotateY(float radians)
 	{
 		float c = (float)cos(radians);
@@ -37,6 +40,11 @@ struct cS3DVector3
 	}
 };
 
+inline float Distance(const cS3DVector3 &a, const cS3DVector3 &b)
+{
+	cS3DVector3 delta = a - b;
+	return (float)sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+}
 inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
 inline bool IsNaN(float value)
 {
@@ -104,7 +112,7 @@ bool cSC4Watercraft::DoDockingTick(float dt)
 {
 	cS3DVector3 dockPosition = Ferry_OtherStationInformation().dockPosition;
 	cS3DVector3 dockDirection = Ferry_OtherStationInformation().dockDirection;
-	float distance = (position - dockPosition).Length();
+	float distance = Distance(position, dockPosition);
 	if (OnLand())
 		SetState(0x48, 0, -1.0f, 0, 0, 0, 0);
 	if (direction.y != 0.0f)
@@ -112,17 +120,16 @@ bool cSC4Watercraft::DoDockingTick(float dt)
 		direction.y = 0.0f;
 		direction.Normalize();
 	}
-	float step;   // its address is passed below, so every value it holds lives in its slot
 	if (distance > dockingDistance)
 	{
-		step = Clamp(dt, 0.0f, maxTickTime);
-		Engine_AIBoatMotion(step);
-		Movement_PositionNew(step);
+		float tick = Clamp(dt, 0.0f, maxTickTime);
+		Engine_AIBoatMotion(tick);
+		Movement_PositionNew(tick);
 		Engine_DetectCollision();
 	}
 	else
 	{
-		step = dt * dockingTurnRate;
+		float maxTurn = dt * dockingTurnRate;
 		float maxMove = dt * dockingSpeed;
 		direction.Normalize();
 		dockDirection.Normalize();
@@ -133,16 +140,16 @@ bool cSC4Watercraft::DoDockingTick(float dt)
 		float remaining = toDock.Length();
 		if (angle < 1.0f && remaining < 1.0f)
 			return false;
-		angle = Clamp(angle, 0.0f, step);
-		step = Clamp(remaining, 0.0f, maxMove);
-		angle *= dockDirection[0] * direction[2] - dockDirection[2] * direction[0] < 0.0f ? -1.0f : 1.0f;
+		float turn = Clamp(angle, 0.0f, maxTurn);
+		float move = Clamp(remaining, 0.0f, maxMove);
+		turn *= direction.Cross(dockDirection).y < 0.0f ? -1.0f : 1.0f;
 		if (remaining != 0.0f)
 		{
 			toDock.Normalize();
-			toDock *= step;
+			toDock *= move;
 			position += toDock;
 		}
-		direction.RotateY(angle * 0.0174532924f);
+		direction.RotateY(turn * 0.0174532924f);
 		SetPositionAndDirection(position, direction);
 		lastPosition = currentPosition;
 		currentPosition = position;
