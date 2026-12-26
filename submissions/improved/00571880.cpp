@@ -10,19 +10,22 @@ struct cS3DVector3
 {
 	float x, y, z;
 	cS3DVector3() {}
+	float &operator[](int i) { return (&x)[i]; }
+	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
+	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
+	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
+	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o[0], y - o[1], z - o[2]); }
+	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o[0], y + o[1], z + o[2]); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
 	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-	static float Length(float x, float y, float z) { return (float)sqrt(x * x + y * y + z * z); }
-	float Length() const { return Length(x, y, z); }
-	// codegen-only: __forceinline here and below because cl calls the plain members in this large function
-	__forceinline void Normalize() { *this *= DAT_00b0a18c / Length(); }
+	float Dot(const cS3DVector3 &o) const { return x * o[0] + y * o[1] + z * o[2]; }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	// codegen-only: __forceinline on Normalize, RotateY, Clamp and Cross; without it cl calls each of them in this
+	// large function, which the original does not (each tested alone in this file, MoveToward does not need it)
+	__forceinline cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o[2] - z * o[1], z * o[0] - x * o[2], x * o[1] - y * o[0]); }
+	__forceinline void Normalize() { float inverse = DAT_00b0a18c / Length(); x *= inverse; y *= inverse; z *= inverse; }
 	__forceinline void RotateY(float radians)
 	{
 		float c = (float)cos(radians);
@@ -166,8 +169,7 @@ void cSC4Watercraft::Engine_AIBoatMotion(float dt)
 		{
 			turnGoal = DAT_00b0a16c * dt;
 			angle = Clamp((float)acos(toStep.Dot(direction)) * 57.2957802f, 0.0f, turnGoal);
-			float cross = toStep.x * direction.z - toStep.z * direction.x;
-			angle = Sign(cross) * angle;
+			angle = Sign(direction.Cross(toStep).y) * angle;
 			direction.RotateY(angle * 0.0174532924f);
 			turnGoal = Sign(angle) * ((angle * maxTurnRate) / turnGoal);
 		}
@@ -186,8 +188,7 @@ void cSC4Watercraft::Engine_AIBoatMotion(float dt)
 			turnGoal = DAT_00b0a16c * dt;
 			turningToNext = true;
 			angle = Clamp((float)acos(toNext.Dot(direction)) * 57.2957802f, 0.0f, turnGoal);
-			float cross = toNext.x * direction.z - toNext.z * direction.x;
-			angle = Sign(cross) * angle;
+			angle = Sign(direction.Cross(toNext).y) * angle;
 			direction.RotateY(angle * 0.0174532924f);
 			turnGoal = (angle * maxTurnRate) / turnGoal;
 		}
