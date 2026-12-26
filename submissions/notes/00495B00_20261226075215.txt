@@ -1,0 +1,1 @@
+00495B00	noratheexplora	Six more forms: flat guard returns and UpdateScreen() with return in the background arm, alone and together: 51 rows; condition repeated instead of the changed flag, with and without the early return: 47 rows, same as before. The shared tail stays behind the list arm. Written from the binary only.

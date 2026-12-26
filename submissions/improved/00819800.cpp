@@ -1,4 +1,4 @@
-// cRZHTTPClient::ReadMessageBody: receives the body of a reply, plain or in chunks. A body above 16 KB goes to a
+// cRZHTTPClient::ReadBody: receives the body of a reply, plain or in chunks. A body above 16 KB goes to a
 // temporary file whose name then stands in reply->body. Declarations as in the filed 0081B7A0 and 0081BA80.
 #include <algorithm>
 #include <string>
@@ -252,7 +252,7 @@ extern const char DAT_00abfd0c[];   // "\r\n\r\n"
 class cRZHTTPClient
 {
 public:
-	int ReadMessageBody(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked);
+	int ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked);
 
 	bool ReportProgress(HTTPJob *job, uint32_t current, int total, uint32_t *lastPercent);   // 0x00818020
 
@@ -286,7 +286,7 @@ static __declspec(noinline) void SetFileName(std::string &body, const cRZString 
 #pragma code_seg()
 
 #pragma code_seg(".text$00819800")
-int cRZHTTPClient::ReadMessageBody(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked)
+int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked)
 {
 	enum { kChunkSize = 0, kChunkData = 1, kTrailer = 2, kDone = -1 };
 
@@ -299,21 +299,20 @@ int cRZHTTPClient::ReadMessageBody(HTTPWorker *worker, HTTPMessage *reply, std::
 	{
 		int chunkLeft = 0;
 		int state = kChunkSize;
-		int size = 0x400;
 		std::string line;
+		int size = 0x400;
 		line = reply->body;
 		reply->body.erase();
 
-		while (true)
+		while (!worker->cancel && !worker->quit)
 		{
-			if (worker->cancel || worker->quit)
-				break;
 			if (timeout + job->startTime < (uint32_t)time(0))
 			{
 				job->state = HTTPJob::kTimedOut;
 				total = 0;
 				break;
 			}
+
 			cRZTCPSocket &socket = worker->socket;
 			if (!socket.IsConnected())
 			{
@@ -514,10 +513,8 @@ int cRZHTTPClient::ReadMessageBody(HTTPWorker *worker, HTTPMessage *reply, std::
 		else
 		{
 			uint32_t remaining = length - total;
-			while (remaining)
+			while (remaining && !worker->cancel && !worker->quit)
 			{
-				if (worker->cancel || worker->quit)
-					break;
 				if (timeout + job->startTime < (uint32_t)time(0))
 				{
 					job->state = HTTPJob::kTimedOut;
@@ -620,5 +617,7 @@ int cRZHTTPClient::ReadMessageBody(HTTPWorker *worker, HTTPMessage *reply, std::
 	return total;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 00819800
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00819800

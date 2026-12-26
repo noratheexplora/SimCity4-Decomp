@@ -1,0 +1,1 @@
+00993340	noratheexplora	Tried: the two rectangles assigned from Rect(x, y, x + w, y + h) 0.569, Set(...) with the sums as arguments 0.349, record built as a constructor temporary 0.574; the filed SetSize form stays best (0.326). Left as before: the address of the pushed record escapes in the original (vector overflow path). Written from the binary only.

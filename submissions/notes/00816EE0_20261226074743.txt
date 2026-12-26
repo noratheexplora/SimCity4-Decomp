@@ -1,0 +1,1 @@
+00816EE0	noratheexplora	Checked again: 41 rows. The port swap goes value -> memory -> eax, bswap, -> memory -> eax, the shape of an inline assembly helper as in 0081BA80; not written. The other rows (string vtable address kept in edi, cmp al, bl, slot order) hang on registers around it. Calls, order and constants agree. Written from the binary only.
