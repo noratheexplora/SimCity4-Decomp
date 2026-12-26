@@ -1,0 +1,1 @@
+0061C800	noratheexplora	batch129 gr: clean rewrite on std::vector<tTriangle> with about 90 forms (operator= forms of vector and uv, vertex setters by value and reference, index by reference, pointer walk, colour constructor): never better than the plain statements; the index is still read once for each vertex. Written from the binary only.

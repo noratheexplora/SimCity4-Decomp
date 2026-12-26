@@ -1,0 +1,1 @@
+0074FC70	noratheexplora	batch129 gr: 258 combinations of find, id, insert, reader test and zero store forms: none better than 0.422 with the same calls. One form (named description, three erase calls, loop for the zeros) reaches 0.349 but expands erase(key), which the original calls: not filed. Written from the binary only.
