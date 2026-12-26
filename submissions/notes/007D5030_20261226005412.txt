@@ -1,0 +1,1 @@
+007D5030	noratheexplora	Batch 129: MATCH in clean source (vector constructor calling Fill(const float &)), but submit refuses it: the cleanup stub of the function-static mesh builder (0x00A7EB20) gets the compiler name _$E2, which reconstruction/symbols.txt already gives to 0x00A7F310. Same blocker as 00640320. The integrator has to place the stub. Written from the binary only.
