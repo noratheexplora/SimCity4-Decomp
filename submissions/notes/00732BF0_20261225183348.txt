@@ -1,0 +1,1 @@
+00732BF0	noratheexplora	Tract capacity formula with the quotient in its own parentheses, both operand orders, float, double or implicit cells, four spellings of the average, width * depth in float or swapped (about 90 forms): none is exact; fdivp stays one load too early. Written from the binary only.
