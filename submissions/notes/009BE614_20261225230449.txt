@@ -1,0 +1,1 @@
+009BE614	noratheexplora	b129: exact with 'uint32_t size = str.size(); uint32_t len = size - i;' at the top of the loop (or a const copy of the length first). That local is used once and nothing in the binary or in the matched twin 009BF5B7 supports it; using it twice gives 4 to 55 rows. Held. Written from the binary only.

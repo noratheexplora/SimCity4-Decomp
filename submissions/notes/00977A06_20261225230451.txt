@@ -1,0 +1,1 @@
+00977A06	noratheexplora	b129: only the place of the 'result = true' block differs. 8 goto-free structures: 20 to 40 rows. Written from the binary only.
