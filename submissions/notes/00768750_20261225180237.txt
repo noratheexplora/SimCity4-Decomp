@@ -1,0 +1,1 @@
+00768750	noratheexplora	b129 df: a by-value getter at every read of the field (maximumShakeSpeed / data2, found with getval.py) lowers rel; the getter itself is assumed. Written from the binary only.
