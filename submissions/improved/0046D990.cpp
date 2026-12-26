@@ -109,9 +109,9 @@ struct cS3DTransform
 		changeFlags |= 1;
 		changeCount++;
 	}
-	__forceinline void SetRotation(float x, float y, float z)
+	__forceinline void SetRotation(const cS3DVector3 &angles)
 	{
-		rotation.SetRotation(x, y, z);
+		rotation.SetRotation(angles.x, angles.y, angles.z);
 		changeFlags |= 4;
 		changeCount++;
 	}
@@ -448,9 +448,10 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 			bool inside = true;
 			if (!marker.KeepsScreenBounds())
 			{
-				if (topLeft.x < screen.left)
+				float left = (float)screen.left;
+				if (topLeft.x < left)
 				{
-					topLeft.x = (float)screen.left;
+					topLeft.x = left;
 					bottomRight.x = topLeft.x + width;
 					inside = false;
 				}
@@ -543,11 +544,11 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				marker.position = middle;
 
 				// the arrow points at the vehicle
-				cS3DVector3 heading(place.x - middle.x, place.y - middle.y, 0.0f);
-				heading = heading * (gUnitLength / heading.Length());
+				cS3DVector3 delta(place.x - middle.x, place.y - middle.y, 0.0f);
+				cS3DVector3 heading = delta * (gUnitLength / delta.Length());
 				float angle = (float)atan2(-heading.x, heading.y);
 				cS3DTransform arrowTransform;
-				arrowTransform.SetRotation(0.0f, 0.0f, angle);
+				arrowTransform.SetRotation(cS3DVector3(0.0f, 0.0f, angle));
 				arrowTransform.Translate(middle);
 				cBillboardVertex arrow[4];
 				arrow[0].Set(-32.0f, -32.0f, 0.0f, 0.0f, 0.0f);
