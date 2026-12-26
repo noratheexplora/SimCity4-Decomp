@@ -1,0 +1,1 @@
+006F5E40	noratheexplora	Batch 129: 7 clamp forms (if/else store, ternary, min/max, assigned limits): 37 to 51 rows, recorded clean version 38. Written from the binary only.

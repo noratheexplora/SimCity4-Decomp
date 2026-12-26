@@ -1,0 +1,1 @@
+00649D00	noratheexplora	Batch 129: 217 forms: 2 rows stay (y store after z store, flag load). Written from the binary only.

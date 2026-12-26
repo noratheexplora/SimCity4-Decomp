@@ -1,0 +1,1 @@
+00912513	noratheexplora	Batch 129: 10 forms (c_str pointer, index declared outside, while, !=, pointer advance, int index): 2 rows stay, only base and index of one address are swapped. Written from the binary only.

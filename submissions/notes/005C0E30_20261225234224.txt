@@ -1,0 +1,1 @@
+005C0E30	noratheexplora	Batch 129: 13 forms: 2 rows stay (position of mov bl,1). Written from the binary only.

@@ -1,0 +1,1 @@
+0041DB50	noratheexplora	Batch 129: 36 forms (two 28-byte blocks with memset, value init, own constructor, aggregate copy; init list or body): none better than 38 rows; the original zeroes each block through its own fresh register at direct offsets. Written from the binary only.
