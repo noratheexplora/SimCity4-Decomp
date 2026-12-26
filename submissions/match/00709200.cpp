@@ -51,8 +51,8 @@ public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT(80)
 	virtual int GetState();                             // +0x84
 	SLOT(88) SLOT(8c) SLOT4(9)
-	virtual unsigned int GetAge();                      // +0xa0
-	virtual int GetWealth();                            // +0xa4
+	virtual unsigned int GetDaysSinceLastStateChange();                      // +0xa0
+	virtual int GetOccupantWealth();                            // +0xa4
 	SLOT(a8) SLOT(ac) SLOT(b0) SLOT(b4)
 	virtual unsigned int GetBuildingType(int index);    // +0xb8
 	SLOT(bc) SLOT(c0) SLOT(c4)
@@ -60,7 +60,7 @@ public:
 };
 struct cBuildingInfo { int purpose; };
 class cISC4LotManager { public: SLOT4(0) SLOT(10) SLOT(14) virtual cISC4Lot *GetLot(int x, int z, bool originOnly); };   // +0x18
-class cISC4LotDeveloper { public: SLOT4(0) SLOT4(1) virtual void LotChanged(cISC4Lot *lot, int change); };   // +0x20
+class cISC4LotDeveloper { public: SLOT4(0) SLOT4(1) virtual void AbandonBuilding(cISC4Lot *lot, int change); };   // +0x20
 class cISC4BuildingDevelopmentSimulator
 {
 public:
@@ -102,17 +102,17 @@ int cSC4TractDeveloper::Decline(const cISC4BuildingDevelopmentSimulator::GrowthP
 	for (int cellX, cellZ; iterator.GetNext(cellX, cellZ);)
 	{
 		cISC4Lot *lot = lotManager->GetLot(cellX, cellZ, false);
-		if (lot && lot->GetState() == 3 && lot->GetAge() >= 60)
+		if (lot && lot->GetState() == 3 && lot->GetDaysSinceLastStateChange() >= 60)
 		{
 			unsigned int buildingType = lot->GetBuildingType(0);
 			if (buildingType)
 			{
 				cBuildingInfo *building = buildingSimulator->GetBuildingInfo(buildingType);
-				int wealth = lot->GetWealth();
+				int wealth = lot->GetOccupantWealth();
 				if (building->purpose == demand->GetPurpose() && wealth == demand->GetWealth())
 				{
 					declined += lot->Decline(demand->GetDeclineReason(0));
-					lotDeveloper->LotChanged(lot, 6);
+					lotDeveloper->AbandonBuilding(lot, 6);
 				}
 			}
 		}

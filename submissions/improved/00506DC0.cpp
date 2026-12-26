@@ -37,9 +37,9 @@ struct cRZRandom { double Uniform(); };
 struct cISC4City
 {
 	V16 V16 V16 V16 V16 V4 V4 V1 V1 V1
-	virtual float CellSize();		// 0x16C
+	virtual float CellWidthX();		// 0x16C
 	V1
-	virtual int CellCount();		// 0x174
+	virtual int CellCountX();		// 0x174
 };
 struct cISTETerrain { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };	// 0x34
 
@@ -62,7 +62,7 @@ bool cSC4AutomataManager::GetRandomCreationPoint(unsigned int group, const cS3DV
 	if (CanCreateGroup(group))
 	{
 		cISC4City *city = g_b43cec;
-		float cityWidth = city->CellSize() * city->CellCount();
+		float cityWidth = city->CellWidthX() * city->CellCountX();
 		if (maxRadius < minRadius)
 			maxRadius = minRadius;
 		else if (maxRadius > cityWidth)

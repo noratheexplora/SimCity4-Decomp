@@ -86,7 +86,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual cIGZWin *GetMainWindow();   // 0x2c
+	virtual cIGZWin *GetParentWin();   // 0x2c
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
@@ -110,9 +110,9 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 	virtual void vfn_0x98();
 	virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
@@ -294,7 +294,7 @@ public:
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual void SetFocus(cIGZWin *window);   // 0x94
+	virtual void GZSetFocus(cIGZWin *window);   // 0x94
 };
 class cISC4BudgetSimulator
 {
@@ -346,9 +346,9 @@ public:
 	virtual void vfn_0xb0();
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
-	virtual uint32_t GetLoanMonths();   // 0xbc
-	virtual __int64 GetLoanPayment(__int64 amount);   // 0xc0
-	virtual uint32_t GetLoanTotal(__int64 amount);   // 0xc4
+	virtual uint32_t GetLoanTimeInMonths();   // 0xbc
+	virtual __int64 GetMonthlyPaymentForLoan(__int64 amount);   // 0xc0
+	virtual uint32_t GetFullCostOfLoan(__int64 amount);   // 0xc4
 };
 class cISC4City
 {
@@ -492,15 +492,15 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 		case 0x9b1552d5:
 			if (message.GetData2() == 0xd)
 			{
-				cIGZWin *panel = window->AsIGZWin()->GetMainWindow()->GetChildWindowFromID(0xaa3ac002);
+				cIGZWin *panel = window->AsIGZWin()->GetParentWin()->GetChildWindowFromIDRecursive(0xaa3ac002);
 				cRZAutoRefCount<cIGZWinTextEdit> edit;
 				edit = reinterpret_cast<cIGZWinTextEdit *>(message.data1);
 				int index = (edit->AsIGZWin()->GetID() - 0xff) % 12;
-				if (panel->GetChildAs(index + 0x100, 0x231a1c57, edit.AsPPVoid()))
+				if (panel->GetChildAsRecursive(index + 0x100, 0x231a1c57, edit.AsPPVoid()))
 				{
 					edit->SetSelection(0, edit->GetTextLength());
 					edit->vfn_0x70();
-					FUN_00913c46()->SetFocus(edit->AsIGZWin());
+					FUN_00913c46()->GZSetFocus(edit->AsIGZWin());
 				}
 			}
 			break;
@@ -510,12 +510,12 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			int index = edit->AsIGZWin()->GetID() - 0x100;
 			if (index >= 0 || index < 12)
 			{
-				cIGZWin *panel = window->AsIGZWin()->GetMainWindow()->GetChildWindowFromID(0xaa3ac002);
+				cIGZWin *panel = window->AsIGZWin()->GetParentWin()->GetChildWindowFromIDRecursive(0xaa3ac002);
 				cRZString text;
 				edit->GetText(text);
 				text.Trim();
 				cRZAutoRefCount<cIGZWinSlider> slider;
-				if (panel->GetChildAs(index + 0x200, 0x612ce0c3, slider.AsPPVoid()))
+				if (panel->GetChildAsRecursive(index + 0x200, 0x612ce0c3, slider.AsPPVoid()))
 				{
 					const char *start = text.ToChar();
 					char *end;
@@ -547,9 +547,9 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			{
 				SetAmount(0x0a4c3409, message.GetData2());
 				if (!showYearly)
-					SetAmount(0xca4c34e2, DAT_00b43cec->GetBudgetSimulator()->GetLoanPayment(message.GetData2()));
+					SetAmount(0xca4c34e2, DAT_00b43cec->GetBudgetSimulator()->GetMonthlyPaymentForLoan(message.GetData2()));
 				else
-					SetAmount(0xca4c34e2, DAT_00b43cec->GetBudgetSimulator()->GetLoanPayment(message.GetData2()) * 12);
+					SetAmount(0xca4c34e2, DAT_00b43cec->GetBudgetSimulator()->GetMonthlyPaymentForLoan(message.GetData2()) * 12);
 				loanAmount = message.GetData2();
 			}
 			if (message.data1 >= 0x200 && message.data1 <= 0x20c)
@@ -558,7 +558,7 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 				uint32_t tenths = message.GetData2();
 				FormatPercent(tenths / 10, tenths - tenths / 10 * 10, text);
 				cRZAutoRefCount<cIGZWinTextEdit> edit;
-				if (window->AsIGZWin()->GetMainWindow()->GetChildAs(index + 0x100, 0x231a1c57, edit.AsPPVoid()))
+				if (window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(index + 0x100, 0x231a1c57, edit.AsPPVoid()))
 				{
 					edit->SetText(text, false);
 					edit->vfn_0x70();
@@ -587,13 +587,13 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			case 0x4a8879dc:
 			{
 				cRZAutoRefCount<cIGZWinBtn> button;
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879cc, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cc, 0x8810, button.AsPPVoid());
 				button->ToggleOn();
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879cd, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cd, 0x8810, button.AsPPVoid());
 				button->ToggleOff();
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879dc, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879dc, 0x8810, button.AsPPVoid());
 				button->ToggleOn();
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879dd, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879dd, 0x8810, button.AsPPVoid());
 				button->ToggleOff();
 				showYearly = 0;
 				CalculateTotals();
@@ -603,13 +603,13 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			case 0x4a8879dd:
 			{
 				cRZAutoRefCount<cIGZWinBtn> button;
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879cc, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cc, 0x8810, button.AsPPVoid());
 				button->ToggleOff();
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879cd, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879cd, 0x8810, button.AsPPVoid());
 				button->ToggleOn();
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879dc, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879dc, 0x8810, button.AsPPVoid());
 				button->ToggleOff();
-				window->AsIGZWin()->GetMainWindow()->GetChildAs(0x4a8879dd, 0x8810, button.AsPPVoid());
+				window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(0x4a8879dd, 0x8810, button.AsPPVoid());
 				button->ToggleOn();
 				showYearly = 1;
 				CalculateTotals();
@@ -700,11 +700,11 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 			case 0xaa4c33e6:
 			{
 				cSC4BudgetLoan loan;
-				uint32_t total = DAT_00b43cec->GetBudgetSimulator()->GetLoanTotal(loanAmount);
+				uint32_t total = DAT_00b43cec->GetBudgetSimulator()->GetFullCostOfLoan(loanAmount);
 				loan.amount = loanAmount;
-				loan.payment = total / DAT_00b43cec->GetBudgetSimulator()->GetLoanMonths();
-				loan.months = DAT_00b43cec->GetBudgetSimulator()->GetLoanMonths() % 12;
-				loan.years = DAT_00b43cec->GetBudgetSimulator()->GetLoanMonths() / 12;
+				loan.payment = total / DAT_00b43cec->GetBudgetSimulator()->GetLoanTimeInMonths();
+				loan.months = DAT_00b43cec->GetBudgetSimulator()->GetLoanTimeInMonths() % 12;
+				loan.years = DAT_00b43cec->GetBudgetSimulator()->GetLoanTimeInMonths() / 12;
 				loan.remaining = loanAmount;
 				loans.push_back(loan);
 				loanTotal += loanAmount;

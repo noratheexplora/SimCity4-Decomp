@@ -86,13 +86,13 @@ public:
 	cISC4EffectInstance *effect;                                            // +0x04
 };
 
-class cISC4ZoneManager
+class cISC4ZoneDeveloper
 {
 public:
 	SLOTS4(vfn_a) virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void SetModifierKeys(bool control, bool shiftUp, bool alt);     // +0x1c
 };
-class cISC43DRender
+class cISC4View3DWin
 {
 public:
 	SLOTS16(vfn_a) SLOTS16(vfn_b) SLOTS4(vfn_c)
@@ -112,7 +112,7 @@ __declspec(noinline) bool operator!=(const tCell &a, const tCell &b)
 	return !(a.x == b.x && a.z == b.z);
 }
 
-extern cISC4ZoneManager *gZoneManager_00B43DB0;
+extern cISC4ZoneDeveloper *gZoneDeveloper_00B43DB0;
 extern float gInvalidCoordinate_00B21930;
 
 class cSC4ViewInputControlZone
@@ -125,7 +125,7 @@ public:
 	bool ComputeAndMarkSelectedArea();                                      // 0x004DB240
 
 	char pad_0x04[0x18];
-	cISC43DRender *render;                                                  // +0x1c
+	cISC4View3DWin *view3D;                                                  // +0x1c
 	char pad_0x20[0xc];
 	cISC4View *view;                                                        // +0x2c
 	char pad_0x30[0x10];
@@ -141,9 +141,9 @@ public:
 #pragma code_seg(".text$004DBE40")
 bool cSC4ViewInputControlZone::OnMouseMove(int screenX, int screenY, uint32_t modifiers)
 {
-	gZoneManager_00B43DB0->SetModifierKeys((modifiers >> 2) & 1, ~(uint8_t)modifiers & 1, (modifiers >> 1) & 1);
+	gZoneDeveloper_00B43DB0->SetModifierKeys((modifiers >> 2) & 1, ~(uint8_t)modifiers & 1, (modifiers >> 1) & 1);
 	cS3DVector3 position(gInvalidCoordinate_00B21930, gInvalidCoordinate_00B21930, gInvalidCoordinate_00B21930);
-	if (render->PickTerrain(screenX, screenY, &position, 0))
+	if (view3D->PickTerrain(screenX, screenY, &position, 0))
 	{
 		gridHelper.SetPosition(position);
 		gridHelper.Show(!view->IsScrolling() && !isDragging);

@@ -100,7 +100,7 @@ class cIGZCOM : public cIGZUnknown
 public:
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);   // +0x0C
 	virtual void vfn_0x10_00990210();
-	virtual void AddLibraryPath(const cIGZString &path);                         // +0x14
+	virtual void AddLibrary(const cIGZString &path);                         // +0x14
 };
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -149,9 +149,9 @@ void CallbackDriverLoad_00990210(const cRZString &key, const cRZString &value, t
 		RZGetServiceE0203660String04_00990210(appDir);
 		path = appDir + dllName_00990210;
 		if (RZFileExists_00990210(path))
-			GZCOM()->AddLibraryPath(path);
+			GZCOM()->AddLibrary(path);
 		else if (RZFileExists_00990210(dllName_00990210))
-			GZCOM()->AddLibraryPath(dllName_00990210);
+			GZCOM()->AddLibrary(dllName_00990210);
 	}
 	if (drivers)
 	{
@@ -201,18 +201,18 @@ public:
 	virtual cIGZFile *GetFile() const;
 	virtual bool SetFile(cIGZFile *file);
 	virtual bool Close();
-	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
-	virtual bool GetInt(const cRZString &section, const cRZString &key, int *value);
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool vfn_0x1C(const cRZString &section, const cRZString &key, int *value);
 	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void **data);
 	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool SetString(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool SetInt(const cRZString &section, const cRZString &key, int value);
-	virtual bool SetBinary(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual bool EnumEntries(const cRZString &section, tIniEntryCallback callback, void *context);   // 0x0091D91C
 	virtual void Method14();
-	virtual bool HasSection(const cIGZString &section);   // 0x0091C95A
-	virtual bool SetFlag18(bool value);
-	virtual bool Load(bool create);
+	virtual bool SectionExists(const cIGZString &section);   // 0x0091C95A
+	virtual bool SetLeaveFileOpenBetweenOperations(bool value);
+	virtual bool LoadSectionNames(bool create);
 	virtual void Method18();
 	virtual bool Open(bool forWriting);
 
@@ -266,7 +266,7 @@ bool cGZGraphicSystem::LoadAllDrivers()
 	}
 	cRZIniFile ini(iniPath);
 
-	if (ini.HasSection(cRZString("Graphics Drivers")))
+	if (ini.SectionExists(cRZString("Graphics Drivers")))
 		ini.EnumEntries(cRZString("Graphics Drivers"), (tIniEntryCallback)CallbackDriverLoad_00990210, &drivers);
 	else
 	{
@@ -280,8 +280,8 @@ bool cGZGraphicSystem::LoadAllDrivers()
 	{
 		currentDriverID = 0xBADB6906;
 		cRZString value;
-		if (ini.HasSection(cRZString("Current Graphics Driver")) &&
-		    ini.GetString(cRZString("Current Graphics Driver"), cRZString("Driver"), value))
+		if (ini.SectionExists(cRZString("Current Graphics Driver")) &&
+		    ini.ReadEntry(cRZString("Current Graphics Driver"), cRZString("Driver"), value))
 			sscanf(value.ToChar(), "%X", &currentDriverID);
 		driver = GetDriver(currentDriverID);
 		if (!driver)

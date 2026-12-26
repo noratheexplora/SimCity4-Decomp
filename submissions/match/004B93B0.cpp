@@ -146,13 +146,13 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetBounds(SC4Rect<int> *bounds);   // +0x38
+	virtual void GetBoundingRect(SC4Rect<int> *bounds);   // +0x38
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7C(); virtual void vfn_0x80();
-	virtual int GetPurpose();                       // +0x84
+	virtual int GetState();                       // +0x84
 	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
 	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
@@ -244,7 +244,7 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void GetOccupantFilter(cISC4OccupantFilter **filter);   // +0x48
+	virtual void GetCurrentViewFilterInfo(cISC4OccupantFilter **filter);   // +0x48
 	virtual void vfn_0x4C();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
@@ -260,7 +260,7 @@ extern cISC4View3DWin *DAT_00b43dc4;
 inline cRZAutoRefCount<cISC4OccupantFilter> GetActiveOccupantFilter()
 {
 	cRZAutoRefCount<cISC4OccupantFilter> filter;
-	DAT_00b43dc4->GetOccupantFilter(filter.AsPP());
+	DAT_00b43dc4->GetCurrentViewFilterInfo(filter.AsPP());
 	return filter;
 }
 
@@ -353,13 +353,13 @@ void cSC4ViewInputControlDemolish::UpdateSelectedRegion()
 		for (int z = cells.top; z <= cells.bottom; ++z)
 		{
 			cISC4Lot *lot = mLotManager->GetLot(x, z, 0);
-			if (lot && lot->GetPurpose() > 1)
+			if (lot && lot->GetState() > 1)
 			{
 				cISC4BuildingOccupant *building = lot->GetBuilding();
 				if (!building || !filter || filter->IsOccupantIncluded(building->AsOccupant()))
 				{
 					SC4Rect<int> bounds;
-					lot->GetBounds(&bounds);
+					lot->GetBoundingRect(&bounds);
 					if (bounds.left < cells.left || bounds.right > cells.right || bounds.top < cells.top || bounds.bottom > cells.bottom)
 					{
 						isExpanded = true;
@@ -387,13 +387,13 @@ void cSC4ViewInputControlDemolish::UpdateSelectedRegion()
 			for (int z = expanded.top; z <= expanded.bottom; ++z)
 			{
 				cISC4Lot *lot = mLotManager->GetLot(x, z, 0);
-				if (lot && lot->GetPurpose() > 1)
+				if (lot && lot->GetState() > 1)
 				{
 					cISC4BuildingOccupant *building = lot->GetBuilding();
 					if (!building || !filter || filter->IsOccupantIncluded(building->AsOccupant()))
 					{
 						SC4Rect<int> bounds;
-						lot->GetBounds(&bounds);
+						lot->GetBoundingRect(&bounds);
 						if (bounds.left < cells.left || bounds.right > cells.right || bounds.top < cells.top || bounds.bottom > cells.bottom)
 							mRegion->SetCell(x, z, true);
 					}

@@ -18,7 +18,7 @@ public:
 	virtual const cPathPoints *GetPath(unsigned long pathKey, int option);   // 0x0c
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual cPathKeys GetPathKeys(int travelType, const cS3DVector3 &position, uint8_t from, uint8_t to, float distance);   // 0x18
+	virtual cPathKeys GetPathsNearStartPoint(int travelType, const cS3DVector3 &position, uint8_t from, uint8_t to, float distance);   // 0x18
 };
 class cISC4NetworkOccupant : public cIGZUnknown
 {
@@ -89,7 +89,7 @@ public:
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
-	virtual cISC4NetworkOccupant **GetNeighbor(cISC4NetworkOccupant *occupant, uint8_t side, int kind, int option);   // 0x3c
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t side, int kind, int option);   // 0x3c
 };
 extern cSC4TrafficNetworkMap *DAT_00b43d54;
 class cSC4Vehicle
@@ -266,7 +266,7 @@ public:
 	virtual void vfn_0x2a0();
 	virtual void vfn_0x2a4();
 	virtual void vfn_0x2a8();
-	virtual void GetNearestEdge(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, uint8_t &edge, int option);   // 0x2ac
+	virtual void GetEdgeFromVector(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, uint8_t &edge, int option);   // 0x2ac
 
 	bool EnterNextCell(const cS3DVector3 &target);
 
@@ -285,16 +285,16 @@ bool cSC4Vehicle::EnterNextCell(const cS3DVector3 &target)
 	bool entered = false;
 	uint8_t side = (uint8_t)pathKey;
 	uint8_t opposite = (side + 2) % 4;
-	cISC4NetworkOccupant **neighbor = map->GetNeighbor(occupant, side, 0, 1);
+	cISC4NetworkOccupant **neighbor = map->GetTileInfoAtNeighborEdge(occupant, side, 0, 1);
 	if (neighbor)
 	{
 		cISC4NetworkOccupant *next = *neighbor;
 		cISC4PathInfo *paths = next->GetPathInfo();
 		unsigned long nextKey = 0;
 		uint8_t exitEdge;
-		GetNearestEdge(next, target, exitEdge, 1);
+		GetEdgeFromVector(next, target, exitEdge, 1);
 		const cPathPoints *nextPath = 0;
-		cPathKeys keys = paths->GetPathKeys(1, front, opposite, exitEdge, 4.0f);
+		cPathKeys keys = paths->GetPathsNearStartPoint(1, front, opposite, exitEdge, 4.0f);
 		if (!keys.empty())
 		{
 			nextKey = keys[0];
@@ -302,7 +302,7 @@ bool cSC4Vehicle::EnterNextCell(const cS3DVector3 &target)
 		}
 		if (!nextPath)
 		{
-			cPathKeys anyKeys = paths->GetPathKeys(1, front, opposite, 0xff, 4.0f);
+			cPathKeys anyKeys = paths->GetPathsNearStartPoint(1, front, opposite, 0xff, 4.0f);
 			if (!anyKeys.empty())
 			{
 				nextKey = anyKeys[0];

@@ -46,10 +46,10 @@ class cISC4City
 {
 public:
 	V64 V16 V4 V4 V1 V1 V1
-	virtual float GetCellWidth();                      // +0x16c
-	virtual float GetCellDepth();                      // +0x170
-	virtual int GetCellCountX();                       // +0x174
-	virtual int GetCellCountZ();                       // +0x178
+	virtual float CellWidthX();                      // +0x16c
+	virtual float CellWidthZ();                      // +0x170
+	virtual int CellCountX();                       // +0x174
+	virtual int CellCountZ();                       // +0x178
 };
 extern cISC4City *DAT_00b43cec;
 // The binary loads the city once for both calls of a product and again for the next product.
@@ -71,8 +71,8 @@ public:
 #pragma code_seg(".text$00535820")
 void cSC4Helicopter::GetNewDirection(const cS3DVector3 &position, cS3DVector3 &direction)
 {
-	float width = GetCity()->GetCellWidth() * (float)GetCity()->GetCellCountX();
-	float depth = GetCity()->GetCellDepth() * (float)GetCity()->GetCellCountZ();
+	float width = GetCity()->CellWidthX() * (float)GetCity()->CellCountX();
+	float depth = GetCity()->CellWidthZ() * (float)GetCity()->CellCountZ();
 	direction.x = (float)DAT_00b21af4->Rand(0.0, width);
 	direction.z = (float)DAT_00b21af4->Rand(0.0, depth);
 	float altitude = GetAltitude(direction);

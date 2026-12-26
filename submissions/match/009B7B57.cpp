@@ -30,12 +30,12 @@ public:
 	virtual void vfn_0x78() = 0; virtual void vfn_0x7C() = 0; virtual void vfn_0x80() = 0;
 	virtual void vfn_0x84() = 0; virtual void vfn_0x88() = 0; virtual void vfn_0x8C() = 0;
 	virtual void vfn_0x90() = 0;
-	virtual int32_t GetHeight(int32_t a, int32_t b) = 0;                    // +0x94
+	virtual int32_t CharHeight(int32_t a, int32_t b) = 0;                    // +0x94
 	virtual void vfn_0x98() = 0; virtual void vfn_0x9C() = 0; virtual void vfn_0xA0() = 0;
 	virtual void vfn_0xA4() = 0; virtual void vfn_0xA8() = 0; virtual void vfn_0xAC() = 0;
 	virtual void vfn_0xB0() = 0; virtual void vfn_0xB4() = 0; virtual void vfn_0xB8() = 0;
 	virtual void vfn_0xBC() = 0;
-	virtual int32_t GetWidth(const char *text, uint32_t length) = 0;        // +0xC0
+	virtual int32_t GetStringWidth(const char *text, uint32_t length) = 0;        // +0xC0
 };
 
 class cGZGraph
@@ -83,14 +83,14 @@ void cGZGraph::GetAutomaticAxisLabelRect(Axis axis, cRZRect &rect)
 		if (numberFont[axis])
 		{
 			if (axis == kAxisX)
-				numberSize = numberFont[axis]->GetHeight(0, 0);
+				numberSize = numberFont[axis]->CharHeight(0, 0);
 			else
 			{
 				char format[] = "%._f";
 				cRZString text;
 				format[2] = decimalPlaces[axis] + '0';
 				text.Sprintf(format, highestValue[axis]);
-				numberSize = numberFont[axis]->GetWidth(text.c_str(), text.size());
+				numberSize = numberFont[axis]->GetStringWidth(text.c_str(), text.size());
 			}
 		}
 		else
@@ -103,8 +103,8 @@ void cGZGraph::GetAutomaticAxisLabelRect(Axis axis, cRZRect &rect)
 	{
 		if (labelFont[axis])
 		{
-			labelHeight = labelFont[axis]->GetHeight(0, 0);
-			labelWidth = labelFont[axis]->GetWidth(axisLabel[axis].c_str(), axisLabel[axis].size());
+			labelHeight = labelFont[axis]->CharHeight(0, 0);
+			labelWidth = labelFont[axis]->GetStringWidth(axisLabel[axis].c_str(), axisLabel[axis].size());
 		}
 		else
 		{

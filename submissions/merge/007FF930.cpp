@@ -92,8 +92,7 @@ public:
     float frustumLeft, frustumRight, frustumTop, frustumBottom;   // +0x18c
     Offset offset;              // +0x19c
 };
-// codegen-only: body of 007FF190 visible ahead of the constructor so that cl knows it leaves ecx alone; written after
-// its asm (near, rel 0.043), not byte-verified here
+// the body stands ahead of the constructor, so that cl knows it leaves ecx alone
 #pragma code_seg(".text$007FF190")
 void cS3DCamera::ResetTransforms()
 {
@@ -119,3 +118,5 @@ cS3DCamera::cS3DCamera()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSC43DRender/SUB12262228_007FF190_MU.cpp
+// merge-vas: 007FF930

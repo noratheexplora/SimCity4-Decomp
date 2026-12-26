@@ -24,7 +24,7 @@ public:
 	virtual void SetType(uint32_t type);           // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void SetData1(void *data);             // +0x30, here the socket
+	virtual void SetVoid1(void *data);             // +0x30, here the socket
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void SetData2(int data);               // +0x40, here: 1 if the event reports an error
 	char pad_0x04[0x2c - 4];
@@ -64,7 +64,7 @@ bool cRZNetSocket::Notification(uint32_t socket, long event, long error)
 	cRZMessage2Standard *message = new cRZMessage2Standard;
 	if (message)
 		message->AddRef();
-	message->SetData1(this);
+	message->SetVoid1(this);
 	message->SetData2(error != 0);
 	if (socket != socketHandle)
 	{

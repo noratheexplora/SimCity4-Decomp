@@ -34,7 +34,7 @@ struct cGZPersistResourceKey
 struct cISCPropertyHolder;
 struct cISCResExemplar {
     virtual void a0(); virtual void a1(); virtual void Release(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6();
-    virtual cISCPropertyHolder* GetPropertyHolder();
+    virtual cISCPropertyHolder* AsISCPropertyHolder();
 };
 struct cIGZPersistResourceManager {
     virtual void a0(); virtual void a1(); virtual void a2();
@@ -104,7 +104,7 @@ void cSC4CrimeSimulator::LoadCrimeTypeFromExemplar(const cGZPersistResourceKey& 
             ct = new CrimeType;
             gCrimeTypes.push_back(ct);
         }
-        props = res->GetPropertyHolder();
+        props = res->AsISCPropertyHolder();
         ct->id = inst;
         ct->name.clear();
         ct->mask20 = 0xffffffff;

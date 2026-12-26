@@ -46,7 +46,7 @@ public:
 	cRZRect mBounds;
 	cRZCellMapBool mCells;                                // +0x10
 };
-class cISC4Occupant
+class cISC4Lot
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -61,9 +61,9 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual bool IsDemolishable();                        // +0x9c, name from use
+	virtual bool IsInDemolishableState();                        // +0x9c, name from use
 };
-typedef std::list<cISC4Occupant *> cOccupantList;
+typedef std::list<cISC4Lot *> cLotList;
 class cISC4OccupantFilter;
 class cOccupantSet;
 class cSC4Demolition
@@ -72,15 +72,15 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool DemolishRegion(bool apply, cSC4CellRegion *region, int mode, uint32_t flags, bool forceCells,
-		cISC4OccupantFilter *extraFilter, __int64 *cost, cOccupantSet *occupants, cISC4Occupant *focus, int, int);
-	virtual bool DemolishLots(bool apply, cOccupantList *lots, int mode, uint32_t flags, bool forceCells,
+		cISC4OccupantFilter *extraFilter, __int64 *cost, cOccupantSet *occupants, cISC4Lot *focus, int, int);
+	virtual bool DemolishLots(bool apply, cLotList *lots, int mode, uint32_t flags, bool forceCells,
 		cISC4OccupantFilter *extraFilter, __int64 *cost, cOccupantSet *occupants);
 };
 #pragma code_seg(".text$004670C0")
-bool cSC4Demolition::DemolishLots(bool apply, cOccupantList *lots, int mode, uint32_t flags, bool forceCells,
+bool cSC4Demolition::DemolishLots(bool apply, cLotList *lots, int mode, uint32_t flags, bool forceCells,
 	cISC4OccupantFilter *extraFilter, __int64 *cost, cOccupantSet *occupants)
 {
-	cOccupantList::iterator it = lots->begin();
+	cLotList::iterator it = lots->begin();
 	if (it == lots->end())
 		return true;
 	cRZRect bounds;
@@ -98,11 +98,11 @@ bool cSC4Demolition::DemolishLots(bool apply, cOccupantList *lots, int mode, uin
 	cSC4CellRegion region(bounds, false);
 	for (it = lots->begin(); it != lots->end(); ++it)
 	{
-		cISC4Occupant *occupant = *it;
-		if (occupant->IsDemolishable())
+		cISC4Lot *lot = *it;
+		if (lot->IsInDemolishableState())
 		{
 			cRZRect rect;
-			occupant->GetBoundingRect(rect);
+			lot->GetBoundingRect(rect);
 			for (int x = rect.left; x <= rect.right; ++x)
 				for (int z = rect.top; z <= rect.bottom; ++z)
 					region.SetCell(x, z, true);

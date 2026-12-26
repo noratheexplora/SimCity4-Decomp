@@ -35,26 +35,26 @@ class cIGZPersistResourceManager : public cIGZUnknown
 public:
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **resource, uint32_t, void *);   // +0x0c
 };
-class cISCProperties
+class cISC4Advisor
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT(40)
-	virtual uint32_t GetValue(uint32_t id);                                    // +0x44
+	virtual uint32_t GetHeadAnimID(uint32_t id);                                    // +0x44
 };
 class cISC4AdvisorSystem
 {
 public:
 	SLOT4(0) SLOT(10) SLOT(14) SLOT(18)
-	virtual cISCProperties *GetAdvisor(int advisor);                          // +0x1c
+	virtual cISC4Advisor *GetAdvisor(int advisor);                          // +0x1c
 };
-class cISC4App
+class cISC4City
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9)
 	SLOT4(a) SLOT4(b) SLOT4(c) SLOT4(d) SLOT4(e) SLOT4(f) SLOT4(10) SLOT4(11) SLOT4(12) SLOT4(13) SLOT(140)
 	virtual cISC4AdvisorSystem *GetAdvisorSystem();                           // +0x144
 };
-extern cISC4App *DAT_00b43cec;
+extern cISC4City *DAT_00b43cec;
 extern cIGZPersistResourceManager *DAT_00b43ca8;
 extern bool DAT_00b20d50;                                                    // high detail models
 extern const uint32_t DAT_00a83a8c[];                                        // property ids by mood
@@ -102,11 +102,11 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 {
 	if (load)
 	{
-		cISCProperties *properties = DAT_00b43cec->GetAdvisorSystem()->GetAdvisor(advisor);
+		cISC4Advisor *properties = DAT_00b43cec->GetAdvisorSystem()->GetAdvisor(advisor);
 		if (properties)
 		{
-			uint32_t newImageID = properties->GetValue(DAT_00a83a8c[mood]);
-			uint32_t newSecondID = properties->GetValue(DAT_00a83a9c[mood]);
+			uint32_t newImageID = properties->GetHeadAnimID(DAT_00a83a8c[mood]);
+			uint32_t newSecondID = properties->GetHeadAnimID(DAT_00a83a9c[mood]);
 			if (imageID != newImageID)
 			{
 				cIGZPersistResourceManager *resourceManager = DAT_00b43ca8;

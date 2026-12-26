@@ -133,7 +133,7 @@ struct cIGZPersistResourceManager : cIGZUnknown {
 };
 extern cIGZPersistResourceManager* DAT_00b43ca8;
 struct cIGZWin : cIGZUnknown {
-    virtual cIGZWin* GetMainWindow();   // +0xc
+    virtual cIGZWin* DoMessage();   // +0xc
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
@@ -159,7 +159,7 @@ struct cIGZWinMgr : cIGZUnknown {
     virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
     virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
     virtual void vfn_0xa0();
-    virtual int DoModal(cIGZUnknown* dlg);   // +0xa4
+    virtual int DoModalWin(cIGZUnknown* dlg);   // +0xa4
 };
 class cSCResKeyInputView : public cIGZUnknown {
 public:
@@ -168,7 +168,7 @@ public:
     virtual uint32_t AddRef();
     virtual uint32_t Release();
     virtual void vfn_0xc(); virtual void vfn_0x10();
-    virtual void Destroy();   // +0x14
+    virtual void Shutdown();   // +0x14
     virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
@@ -182,8 +182,8 @@ public:
     virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
     virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
     virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8();
-    virtual bool Create(int x, int y, int w, int h);   // +0xdc
-    virtual void SetPosition(int x, int y);             // +0xe0
+    virtual bool SetArea(int x, int y, int w, int h);   // +0xdc
+    virtual void GZWinMoveTo(int x, int y);             // +0xe0
     void* operator new(unsigned size);
     char pad_0x4[0xec - 0x4];
     cGZPersistResourceKey mKey;   // +0xec
@@ -222,9 +222,9 @@ bool cSCResourceCatalogView::addResource()
     bool ok;
     cSCResKeyInputView* dlg = new cSCResKeyInputView(key);
     dlg->AddRef();
-    dlg->Create(0, 0, 0xe6, 0xc8);
-    dlg->SetPosition((GetWinMgr()->GetMainWindow()->GetW() - 0xe6) / 2, (GetWinMgr()->GetMainWindow()->GetH() - 0xc8) / 2);
-    if (GetWinMgr()->DoModal(dlg)) {
+    dlg->SetArea(0, 0, 0xe6, 0xc8);
+    dlg->GZWinMoveTo((GetWinMgr()->GetMainWindow()->GetW() - 0xe6) / 2, (GetWinMgr()->GetMainWindow()->GetH() - 0xc8) / 2);
+    if (GetWinMgr()->DoModalWin(dlg)) {
         ok = false;
     } else {
         key.type = dlg->mKey.type;
@@ -233,7 +233,7 @@ bool cSCResourceCatalogView::addResource()
         static_cast<cIGZString &>(name) = dlg->mName;
         ok = true;
     }
-    dlg->Destroy();
+    dlg->Shutdown();
     dlg->Release();
     ok = ok && !rm->TestForKey(key);
     if (!ok)

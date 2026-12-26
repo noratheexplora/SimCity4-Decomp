@@ -140,11 +140,11 @@ public:
 	virtual void vfn_0xc4();
 	virtual void vfn_0xc8();
 	virtual void vfn_0xcc();
-	virtual void Draw(cIGZBuffer* buffer, cRZRect* area, const char* text, uint32_t length, int style, uint32_t color, uint32_t background, int a8, int a9);   // 0xd0
+	virtual void DrawTextParagraph(cIGZBuffer* buffer, cRZRect* area, const char* text, uint32_t length, int style, uint32_t color, uint32_t background, int a8, int a9);   // 0xd0
 	virtual void vfn_0xd4();
 	virtual void vfn_0xd8();
-	virtual bool BeginDraw(cIGZBuffer* buffer);   // 0xdc
-	virtual bool EndDraw(cIGZBuffer* buffer);   // 0xe0
+	virtual bool LockSurfaceForFontUse(cIGZBuffer* buffer);   // 0xdc
+	virtual bool UnlockSurfaceForFontUse(cIGZBuffer* buffer);   // 0xe0
 };
 class cIGZCanvas
 {
@@ -243,7 +243,7 @@ public:
 	virtual void vfn_0xbc();
 	virtual void vfn_0xc0();
 	virtual void vfn_0xc4();
-	virtual const cRZPoint* GetOrigin();   // 0xc8
+	virtual const cRZPoint* GetAreaAbsolute();   // 0xc8
 };
 cIGZGraphicService* RZGetGraphicService();     // 0x00913C1A
 bool RZDrawBltTiled(cIGZBuffer* buffer, cIGZBuffer* source, const cRZRect* tile, const cRZRect* area, int offsetX, int offsetY, const cRZRect* clip);   // 0x008D8BC0
@@ -273,7 +273,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
-	virtual cIGZWin* GetMainWindow();   // 0x2c
+	virtual cIGZWin* GetParentWin();   // 0x2c
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
@@ -540,13 +540,13 @@ bool cSC4WinCalloutBox::GZPaint()
                     RZDrawBltTiled(textBuffer, frameImage, &cRZRect(X, Y * 2, X * 2, Y * 3), &cRZRect(0, textHeight - lower, textWidth, textHeight), 0, 0, 0);
                 }
             }
-            if (titleFont->BeginDraw(textBuffer))
+            if (titleFont->LockSurfaceForFontUse(textBuffer))
             {
                 uint32_t color = textBuffer->MakeColor(0, 0, 0);
                 if (static_cast<cIGZString&>(title).Strlen() > 0)
                 {
                     titleArea.Offset(-titleArea.left, -titleArea.top);
-                    titleFont->Draw(textBuffer, &titleArea, static_cast<cIGZString&>(title).ToChar(), static_cast<cIGZString&>(title).Strlen(), 0, color, 0x8000000, 0, 0);
+                    titleFont->DrawTextParagraph(textBuffer, &titleArea, static_cast<cIGZString&>(title).ToChar(), static_cast<cIGZString&>(title).Strlen(), 0, color, 0x8000000, 0, 0);
                 }
                 if (static_cast<cIGZString&>(text).Strlen() > 0)
                 {
@@ -555,9 +555,9 @@ bool cSC4WinCalloutBox::GZPaint()
                         textArea.Offset(0, titleArea.Height() + 4);
                     if (gaugeImage)
                         textArea.Offset(0, gaugeArea.Height() + 4);
-                    textFont->Draw(textBuffer, &textArea, static_cast<cIGZString&>(text).ToChar(), static_cast<cIGZString&>(text).Strlen(), 0, color, 0x8000000, 0, 0);
+                    textFont->DrawTextParagraph(textBuffer, &textArea, static_cast<cIGZString&>(text).ToChar(), static_cast<cIGZString&>(text).Strlen(), 0, color, 0x8000000, 0, 0);
                 }
-                titleFont->EndDraw(textBuffer);
+                titleFont->UnlockSurfaceForFontUse(textBuffer);
             }
         }
         flags |= 6;
@@ -748,7 +748,7 @@ bool cSC4WinCalloutBox::GZPaint()
         }
     }
     flags = 0;
-    const cRZPoint* origin = GetMainWindow()->GetOrigin();
+    const cRZPoint* origin = GetParentWin()->GetAreaAbsolute();
     int offsetX = -origin->x;
     int offsetY = -origin->y;
     if (boxBuffer)

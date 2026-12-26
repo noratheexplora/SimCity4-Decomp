@@ -111,11 +111,11 @@ class cISC4Automaton
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual void GetDirection(cS3DVector3 &direction);                       // +0x3c
+	virtual void GetOrientation(cS3DVector3 &direction);                       // +0x3c
 	V4 V4 V4 V1 V1 V1
-	virtual bool HasFlag(int flag);                                          // +0x7c
+	virtual bool CheckAutomataFlag(int flag);                                          // +0x7c
 	V4 V1 V1
-	virtual float GetSpeed();                                                // +0x98
+	virtual float GetActualSpeed();                                                // +0x98
 	V16 V4 V4 V1 V1
 	virtual void HandleCollision(cSC4Vehicle *other, const cS3DVector3 &position);   // +0x104
 };
@@ -206,7 +206,7 @@ char cSC4Vehicle::FindCollision(cS3DVector3 *difference, float *sizeRatio)
 					continue;
 				if (!occupant->QueryInterface(0xa9b40f05, (void **)&other))
 					continue;
-				if (!other->HasFlag(1))
+				if (!other->CheckAutomataFlag(1))
 				{
 					cISC4Automaton *automaton = other;   // in a register over the next two calls; the later uses read `other` again
 					cOrientedFootprint otherFootprint(automaton, cS3DVector3(0.0f, 0.0f, 0.0f), 1.0f);
@@ -215,8 +215,8 @@ char cSC4Vehicle::FindCollision(cS3DVector3 *difference, float *sizeRatio)
 						++count;
 						float otherArea = otherFootprint.GetArea();
 						cS3DVector3 relative;
-						other->GetDirection(relative);
-						relative.SetLength(other->GetSpeed());
+						other->GetOrientation(relative);
+						relative.SetLength(other->GetActualSpeed());
 						relative -= velocity;
 						float relativeSpeed = relative.Length();
 						float ratio = otherArea / area;

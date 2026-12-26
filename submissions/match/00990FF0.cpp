@@ -47,7 +47,7 @@ public:
 	virtual void UploadTexture(uint32_t texture, uint32_t level, int32_t x, int32_t y, int32_t width, int32_t height, uint32_t format, uint32_t type, int32_t rowLength, const void *pixels) = 0;   // +0xF4
 };
 
-class cIGZTextureService : public cIGZUnknown
+class cIGZGraphicSystem2 : public cIGZUnknown
 {
 public:
 	virtual cIGZTextureManager *GetManager() = 0;   // +0x0C
@@ -111,7 +111,7 @@ bool cGZBufferSimGLCache::Refresh(uint32_t arg)
 	if (IsDirty())
 	{
 		cIGZUnknown *framework = RZGetFrameworkService();
-		cRZAutoRefCount<cIGZTextureService> service;
+		cRZAutoRefCount<cIGZGraphicSystem2> service;
 		int32_t format = buffer->GetFormat().format;
 		uint32_t glFormat, glType;
 		switch (format)

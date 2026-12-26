@@ -127,7 +127,7 @@ class cISTETerrain
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
 	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34)
-	virtual float GetVertexAltitude(int x, int z);               // +0x38
+	virtual float GetAltitudeAtVertex(int x, int z);               // +0x38
 	SLOT(0x3c) SLOT(0x40) SLOT(0x44) SLOT(0x48) SLOT(0x4c) SLOT(0x50) SLOT(0x54) SLOT(0x58) SLOT(0x5c)
 	SLOT(0x60) SLOT(0x64) SLOT(0x68) SLOT(0x6c) SLOT(0x70) SLOT(0x74)
 	virtual float GetAltitude(float x, float z);                 // +0x78
@@ -203,12 +203,12 @@ public:
 	SLOT(0xa0) SLOT(0xa4) SLOT(0xa8) SLOT(0xac) SLOT(0xb0) SLOT(0xb4) SLOT(0xb8) SLOT(0xbc)
 	SLOT(0xc0) SLOT(0xc4) SLOT(0xc8) SLOT(0xcc) SLOT(0xd0) SLOT(0xd4) SLOT(0xd8) SLOT(0xdc)
 	SLOT(0xe0) SLOT(0xe4) SLOT(0xe8)
-	virtual void GetCell(uint32_t &x, uint32_t &z);              // +0xec
+	virtual void GetOccupiedCell(uint32_t &x, uint32_t &z);              // +0xec
 	SLOT(0xf0) SLOT(0xf4) SLOT(0xf8) SLOT(0xfc)
 	SLOT(0x100) SLOT(0x104) SLOT(0x108) SLOT(0x10c) SLOT(0x110) SLOT(0x114) SLOT(0x118) SLOT(0x11c)
 	SLOT(0x120) SLOT(0x124) SLOT(0x128) SLOT(0x12c) SLOT(0x130) SLOT(0x134) SLOT(0x138) SLOT(0x13c)
 	SLOT(0x140)
-	virtual void AddModelInstance(cIS3DModelInstance *instance);   // +0x144
+	virtual void vfn_0x144(cIS3DModelInstance *instance);   // +0x144
 };
 class cSC4Occupant : public cISC4Occupant { char pad_0x08[0x20 - 8]; };   // TODO(layout): its other bases
 class cSC4NetworkOccupant : public cISC4NetworkOccupant, public cSC4Occupant, public cISCResourceHolder
@@ -280,7 +280,7 @@ void cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances(int zoom, int rotat
                 {
                     cISTETerrain *terrain = DAT_00b43cf4;
                     uint32_t x, z;
-                    GetCell(x, z);
+                    GetOccupiedCell(x, z);
                     float lowest;
                     if (terrain->vfn_0x14c())
                     {
@@ -296,10 +296,10 @@ void cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances(int zoom, int rotat
                     }
                     else
                     {
-                        float height0 = terrain->GetVertexAltitude(x, z);
-                        float height1 = terrain->GetVertexAltitude(x + 1, z);
-                        float height2 = terrain->GetVertexAltitude(x + 1, z + 1);
-                        float height3 = terrain->GetVertexAltitude(x, z + 1);
+                        float height0 = terrain->GetAltitudeAtVertex(x, z);
+                        float height1 = terrain->GetAltitudeAtVertex(x + 1, z);
+                        float height2 = terrain->GetAltitudeAtVertex(x + 1, z + 1);
+                        float height3 = terrain->GetAltitudeAtVertex(x, z + 1);
                         lowest = std::min(std::min(height0, height1), std::min(height2, height3));
                     }
                     cS3DVector3 low(-3.4028235e38f, lowest - position.y, -3.4028235e38f);
@@ -339,7 +339,7 @@ void cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances(int zoom, int rotat
                 instance->AddRef();
                 instances[count] = instance.p;
                 ++count;
-                AddModelInstance(instance.p);
+                vfn_0x144(instance.p);
                 mModel = instance.p;
             }
             else

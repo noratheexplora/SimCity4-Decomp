@@ -11,7 +11,7 @@ cSC4ServiceList_00583860 *GetServiceList_00602600();
 
 class cSC4ParticleManager_00583860;
 
-class cSC4TickList_00583860
+class cISC43DRender_00583860
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -23,9 +23,9 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80();
-	virtual void Remove(cSC4ParticleManager_00583860 *manager);   // +0x84
+	virtual void RemoveViewObject(cSC4ParticleManager_00583860 *manager);   // +0x84
 };
-extern cSC4TickList_00583860 *DAT_00b43dd0;
+extern cISC43DRender_00583860 *DAT_00b43dd0;
 
 class cSC4ParticleManager_00583860
 {
@@ -47,7 +47,7 @@ inline void cSC4ParticleManager_00583860::Close()
 		if (services)
 			services->Remove(service, 0xc0);
 		if (DAT_00b43dd0)
-			DAT_00b43dd0->Remove(this);
+			DAT_00b43dd0->RemoveViewObject(this);
 		DAT_00b22c30->Release();
 		DAT_00b22c30 = 0;
 	}

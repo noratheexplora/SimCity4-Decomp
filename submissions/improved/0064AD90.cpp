@@ -115,7 +115,7 @@ class cISCResExemplar : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder *AsPropertyHolder();                         // +0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();                         // +0x1c
 };
 
 class cISC4Occupant : public cIGZUnknown {};
@@ -164,7 +164,7 @@ bool cSC4PowerPoleOccupant::LoadModel()
 	if (exemplar)
 	{
 		cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, 0);
-		cISCPropertyHolder *holder = exemplar->AsPropertyHolder();
+		cISCPropertyHolder *holder = exemplar->AsISCPropertyHolder();
 		GetProperty_005FD5B0(holder, 0x27812821, &key);
 		int variant = 0;
 		switch (poleType)

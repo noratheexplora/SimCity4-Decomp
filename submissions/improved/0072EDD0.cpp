@@ -28,8 +28,8 @@ public:
 	virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158();
 	virtual void vfn_0x15c(); virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
 	virtual void vfn_0x16c(); virtual void vfn_0x170();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 
 template <class T> struct SC4Rect
@@ -442,10 +442,10 @@ void cSC4ZoneDeveloper::Parcellize()
                     cells.left = 0;
                 if (cells.top < 0)
                     cells.top = 0;
-                if (cells.right >= mCity->GetCellCountX())
-                    cells.right = mCity->GetCellCountX() - 1;
-                if (cells.bottom >= mCity->GetCellCountZ())
-                    cells.bottom = mCity->GetCellCountZ() - 1;
+                if (cells.right >= mCity->CellCountX())
+                    cells.right = mCity->CellCountX() - 1;
+                if (cells.bottom >= mCity->CellCountZ())
+                    cells.bottom = mCity->CellCountZ() - 1;
                 mView->Refresh(&cells, false, true, true, FLT_MAX, false);
                 if (lot)
                 {

@@ -14,7 +14,7 @@ struct cTerrainGrid {
   V64 V16 V4 V4 V4 V1
   virtual int W();
   virtual int H();
-  virtual void Find(int a, int b, int* x, int* z);
+  virtual void PositionToCell(int a, int b, int* x, int* z);
 };
 struct cS3DVector3 {
   float x, y, z;
@@ -77,7 +77,7 @@ char Wc::PickLocation()
         if (waypoints.size() < 1)
         {
             dir = Calc();
-            DAT_00b43cec->Find(a40, a48, &x, &z);
+            DAT_00b43cec->PositionToCell(a40, a48, &x, &z);
         }
         else
         {

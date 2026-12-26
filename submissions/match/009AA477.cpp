@@ -25,7 +25,7 @@ public:
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
 	virtual bool AddCellToSelection(int32_t col, int32_t row, bool select);   // +0xb0
-	virtual bool IsCellSelected(int32_t col, int32_t row);                    // +0xb4
+	virtual bool GetCellIsSelected(int32_t col, int32_t row);                    // +0xb4
 	void RequestRedraw();   // 0x009A5FAA
 
 	char pad_0x04[0x18c - 0x04];
@@ -38,7 +38,7 @@ public:
 bool cGZWinGrid::AddCellToSelection(int32_t col, int32_t row, bool select)
 {
 	bool changed = false;
-	if (IsCellSelected(col, row) != select)
+	if (GetCellIsSelected(col, row) != select)
 	{
 		cGridCell cell(col, row);
 		int32_t count = selection.size();

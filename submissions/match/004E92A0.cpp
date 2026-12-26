@@ -58,7 +58,7 @@ cSC4AudioCOMDirector *GetSC4AudioCOMDirector();
 #define VFN4(n) VFN(n##0) VFN(n##4) VFN(n##8) VFN(n##C)
 #define VFN16(n) VFN4(n##0) VFN4(n##1) VFN4(n##2) VFN4(n##3)
 
-class cISTETerrain
+class cCellGrid   // class not identified
 {
 public:
 	VFN4(0x0) VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN(0x40) VFN(0x44) VFN(0x48)
@@ -92,7 +92,7 @@ public:
 
 private:
 	uint8_t pad_0x00[0x24];
-	cISTETerrain *mTerrain;       // +0x24
+	cCellGrid *mGrid;       // +0x24
 	uint8_t pad_0x28[0x08];
 	int mZoom;                    // +0x30
 	cS3DVector3 mPosition;        // +0x34
@@ -123,8 +123,8 @@ void cSC4AudioAmbienceManager::UpdateListener()
 	mAudible.Intersect(range, mCityBounds);
 
 	int x0, z0, x1, z1;
-	mTerrain->PositionToCell(mAudible.left, mAudible.top, &x0, &z0);
-	mTerrain->PositionToCell(mAudible.right, mAudible.bottom, &x1, &z1);
+	mGrid->PositionToCell(mAudible.left, mAudible.top, &x0, &z0);
+	mGrid->PositionToCell(mAudible.right, mAudible.bottom, &x1, &z1);
 	int countX = DAT_00b43cec->CellCountX();
 	int countZ = DAT_00b43cec->CellCountZ();
 	x0 = std::max(x0, 0);

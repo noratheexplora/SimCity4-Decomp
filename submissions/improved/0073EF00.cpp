@@ -63,11 +63,11 @@ class cSTETerrain
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT(0x20)
-	virtual int GetVertexIndex(int x, int z);                   // +0x24
+	virtual int GetVertIndex(int x, int z);                   // +0x24
 	SLOT(0x28) SLOT(0x2c) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
 	SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
 	SLOT4(0x10) SLOT4(0x11) SLOT4(0x12) SLOT4(0x13) SLOT4(0x14) SLOT4(0x15) SLOT4(0x16) SLOT(0x170)
-	virtual void SetCellDiagonal(int x, int z, bool diagonal);  // +0x174
+	virtual void FlipInternalTriangulation(int x, int z, bool diagonal);  // +0x174
 	uint8_t GetNeighborMask(int x, int z);                      // 0x00741710
 	// (the width is read again after this test in the original)
 	bool IsInside(int x, int z) const { return (uint32_t)x < mWidth && (uint32_t)z < mDepth; }
@@ -183,7 +183,7 @@ void cSTESurfaceWater::Simulate()
     {
         for (int z = area->top; z <= area->bottom; z++)
         {
-            cWaterCell &cell = mCells[mTerrain->GetVertexIndex(x, z)];
+            cWaterCell &cell = mCells[mTerrain->GetVertIndex(x, z)];
             float source = cell.source;
             if (source > 0.0f)
                 cell.depth[next] = source;
@@ -198,7 +198,7 @@ void cSTESurfaceWater::Simulate()
     {
         for (int z = area->top; z <= area->bottom; z++)
         {
-            int index = mTerrain->GetVertexIndex(x, z);
+            int index = mTerrain->GetVertIndex(x, z);
             cWaterCell *cell = &mCells[index];
             float source = cell->source;
             float depth = mCells[index].depth[current];
@@ -251,7 +251,7 @@ void cSTESurfaceWater::Simulate()
                         {
                             oldMark = mark;
                             bool diagonal = flow.z * flow.x < 0.0f;   // has its own stack slot
-                            mTerrain->SetCellDiagonal(targetX, targetZ, diagonal);
+                            mTerrain->FlipInternalTriangulation(targetX, targetZ, diagonal);
                         }
                         else
                             oldMark *= 0.9f;
@@ -283,7 +283,7 @@ void cSTESurfaceWater::Simulate()
     {
         for (int z = area->top; z <= area->bottom; z++)
         {
-            int index = mTerrain->GetVertexIndex(x, z);
+            int index = mTerrain->GetVertIndex(x, z);
             float height = mTerrain->mVertices[index].height;
             float source = mCells[index].source;
             float &depth = mCells[index].depth[next];
@@ -314,7 +314,7 @@ void cSTESurfaceWater::Simulate()
         {
             for (int z = area->top; z <= area->bottom; z++)
             {
-                cWaterCell &cell = mCells[mTerrain->GetVertexIndex(x, z)];
+                cWaterCell &cell = mCells[mTerrain->GetVertIndex(x, z)];
                 float surface = (cell.depth[1] + cell.depth[0]) * 0.5f;
                 if (surface < 0.01f)
                     surface = 0.0f;

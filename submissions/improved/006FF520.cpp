@@ -283,13 +283,13 @@ class cSC4ResidentialSimulator
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT(40) SLOT(44) SLOT(48)
-	virtual void SetEfficiency(cISC4Occupant *occupant, float *funding, float *capacity, bool isSchool);   // +0x4c
-	virtual void GetEfficiency(cISC4Occupant *occupant, float *funding, float *capacity, bool isSchool);   // +0x50
+	virtual void SetOccupantFundingPercentages(cISC4Occupant *occupant, float *funding, float *capacity, bool isSchool);   // +0x4c
+	virtual void GetOccupantFundingPercentages(cISC4Occupant *occupant, float *funding, float *capacity, bool isSchool);   // +0x50
 	SLOT(54) SLOT(58) SLOT(5c) SLOT4(6) SLOT4(7)
-	virtual float GetHealthRating();                    // +0x80
-	virtual float GetSchoolRating();                    // +0x84
+	virtual float GetGlobalEQ();                    // +0x80
+	virtual float GetGlobalHQ();                    // +0x84
 	SLOT(88) SLOT(8c) SLOT4(9) SLOT4(a) SLOT4(b) SLOT4(c) SLOT4(d) SLOT(e0) SLOT(e4)
-	virtual bool AdjustEfficiency(cISC4Occupant *occupant, float *funding);   // +0xe8
+	virtual bool EstimateIdealFunding(cISC4Occupant *occupant, float *funding);   // +0xe8
 
 	bool DoDailySimulation(int milliseconds);
 
@@ -562,9 +562,9 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 				{
 					float funding = 0.0f;
 					float capacity = 0.0f;
-					GetEfficiency(occupant, &funding, &capacity, true);
-					if (AdjustEfficiency(occupant, &funding))
-						SetEfficiency(occupant, &funding, &capacity, true);
+					GetOccupantFundingPercentages(occupant, &funding, &capacity, true);
+					if (EstimateIdealFunding(occupant, &funding))
+						SetOccupantFundingPercentages(occupant, &funding, &capacity, true);
 				}
 				ComputeOccupantGrade(occupant, mSchoolCounts[i], mSchoolCellCounts[i], mSchoolGrades, mSchoolEffectIds, 200.0f, true, &mSchoolContext);
 			}
@@ -595,9 +595,9 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 				{
 					float funding = 0.0f;
 					float capacity = 0.0f;
-					GetEfficiency(occupant, &funding, &capacity, false);
-					if (AdjustEfficiency(occupant, &funding))
-						SetEfficiency(occupant, &funding, &capacity, false);
+					GetOccupantFundingPercentages(occupant, &funding, &capacity, false);
+					if (EstimateIdealFunding(occupant, &funding))
+						SetOccupantFundingPercentages(occupant, &funding, &capacity, false);
 				}
 				ComputeOccupantGrade(occupant, mHospitalCounts[i], mHospitalCellCounts[i], mHospitalGrades, mHospitalEffectIds, 200.0f, false, &mHospitalContext);
 			}
@@ -607,8 +607,8 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 	}
 	case kReport:
 	{
-		ReportValue(0xAA1A2864, static_cast<int>(GetHealthRating()));
-		ReportValue(0xAA1A2866, static_cast<int>(GetSchoolRating()));
+		ReportValue(0xAA1A2864, static_cast<int>(GetGlobalEQ()));
+		ReportValue(0xAA1A2866, static_cast<int>(GetGlobalHQ()));
 		ReportValue(0xAA1A2CCA, mPopulation);
 		int population = mPopulation;
 		if (population > 0)

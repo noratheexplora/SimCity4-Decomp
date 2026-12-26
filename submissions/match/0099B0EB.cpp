@@ -95,9 +95,9 @@ public:
 class cIGZFont : public Fill<0xa8 / 4>
 {
 public:
-	virtual uint32_t CharsThatFit(const char *text, uint32_t length, int width, int flags) = 0;   // +0xA8
+	virtual uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, int width, int flags) = 0;   // +0xA8
 	virtual void sac(); virtual void sb0(); virtual void sb4(); virtual void sb8(); virtual void sbc();
-	virtual int TextWidth(const char *text, uint32_t length) = 0;   // +0xC0
+	virtual int GetStringWidth(const char *text, uint32_t length) = 0;   // +0xC0
 };
 
 struct cRZRect
@@ -136,7 +136,7 @@ bool cGZWinGenTitleBar::calc_display_caption()
 		displayCaption->erase(0, (uint32_t)-1);
 		return true;
 	}
-	uint32_t fit = font->CharsThatFit(displayCaption->data(), length, width, 0);
+	uint32_t fit = font->CalculateCharsToFitInWidth(displayCaption->data(), length, width, 0);
 	if (fit == 0)
 	{
 		displayCaption->erase(0, (uint32_t)-1);
@@ -151,13 +151,13 @@ bool cGZWinGenTitleBar::calc_display_caption()
 			ellipsis = strings->GetString(0x5377be31);
 		if (!ellipsis)
 			ellipsis = &dots;
-		int ellipsisWidth = font->TextWidth(ellipsis->Data(), ellipsis->Strlen());
+		int ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
 		if (ellipsisWidth >= width)
 		{
 			displayCaption->erase(0, (uint32_t)-1);
 			return true;
 		}
-		uint32_t keep = font->CharsThatFit(displayCaption->data(), length, width - ellipsisWidth, 0);
+		uint32_t keep = font->CalculateCharsToFitInWidth(displayCaption->data(), length, width - ellipsisWidth, 0);
 		displayCaption->erase(keep, (uint32_t)-1);
 		displayCaption->RTrim();
 		displayCaption->append(ellipsis->Data(), ellipsis->Strlen());

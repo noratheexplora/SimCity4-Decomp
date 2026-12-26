@@ -92,11 +92,11 @@ struct Network {
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual int SnapPointToAnyPath(cS3DVector3 *point, int type, unsigned long *keyOut);            // +0x50
 };
-struct cISC4Occupant {
+struct cISC4NetworkOccupant {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual bool IsType(unsigned type);             // +0x20
-    virtual bool IsOccupantGroup(unsigned group);   // +0x24
+    virtual bool HasNetworkFlag(unsigned type);             // +0x20
+    virtual bool HasAnyNetworkFlag(unsigned group);   // +0x24
     virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
@@ -108,9 +108,9 @@ struct cISC4Occupant {
     virtual Network *GetPathInfo();                 // +0xc4
     virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8();
     virtual void vfn_0xdc();
-    virtual float GetHeightAt(float x, float z);    // +0xe0
+    virtual float GetAltitude(float x, float z);    // +0xe0
 };
-struct OccupantRef { cISC4Occupant *object; OccupantRef &operator=(cISC4Occupant *occupant); operator cISC4Occupant *() const { return object; } };
+struct OccupantRef { cISC4NetworkOccupant *object; OccupantRef &operator=(cISC4NetworkOccupant *occupant); operator cISC4NetworkOccupant *() const { return object; } };
 struct Terrain {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -141,7 +141,7 @@ struct City {
     virtual void vfn_0x17c(); virtual void vfn_0x180(); virtual void vfn_0x184();
     virtual bool IsInside(float x, float z);        // +0x188
 };
-struct OccupantNode { cISC4Occupant *occupant; char pad_0x04[0x54 - 0x04]; OccupantNode *next; };
+struct OccupantNode { cISC4NetworkOccupant *occupant; char pad_0x04[0x54 - 0x04]; OccupantNode *next; };
 struct OccupantGrid {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -200,14 +200,14 @@ class cSC4Vehicle
 {
 public:
 	V16
-	virtual void SetPosition(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40, pointers as in 0055E550
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40, pointers as in 0055E550
 	V64 V64 V16 V16 V4 V4 V4
 	virtual bool GetPlayerDriveLotIntersection(const cS3DVector3 &from, cS3DVector3 &to, cS3DVector2 *hit, cS3DVector2 *normal);   // +0x2f4, 0x00561D20
 
 	bool DoPlayerDriveOffRoadTick(float arg, cPlayerDriveState *state, float elapsed, cDriveParameters *parameters,
 		cISC4NetworkOccupant *tile);
 	// puts a position on the ground
-	cISC4Occupant *PlayerDriveGetNetwork(cPlayerDriveState *state, bool *onNetwork, const cS3DVector3 &position, cS3DVector3 *out);   // 0x0055C030
+	cISC4NetworkOccupant *PlayerDriveGetNetwork(cPlayerDriveState *state, bool *onNetwork, const cS3DVector3 &position, cS3DVector3 *out);   // 0x0055C030
 
 	char pad_0x004[0x40 - 4];
 	cS3DVector3 position;               // +0x40
@@ -223,7 +223,7 @@ public:
 
 // The best draft of the callee (0055C030, 28 rows from exact). Its body is visible to DoPlayerDriveOffRoadTick in the binary.
 #pragma code_seg(".text$0055C030")
-cISC4Occupant *cSC4Vehicle::PlayerDriveGetNetwork(cPlayerDriveState *state, bool *onNetwork, const cS3DVector3 &position, cS3DVector3 *out)
+cISC4NetworkOccupant *cSC4Vehicle::PlayerDriveGetNetwork(cPlayerDriveState *state, bool *onNetwork, const cS3DVector3 &position, cS3DVector3 *out)
 {
     cS3DVector3 point = position;
     *onNetwork = false;
@@ -232,24 +232,24 @@ cISC4Occupant *cSC4Vehicle::PlayerDriveGetNetwork(cPlayerDriveState *state, bool
     OccupantGrid *grid = DAT_00b43d54;
     int cellX = FastFloor(point.x * 0.0625f);
     int cellZ = FastFloor(point.z * 0.0625f);
-    cISC4Occupant *best = 0;
+    cISC4NetworkOccupant *best = 0;
     float bestHeight = 3.4028235e+38f;
     float ground = DAT_00b43cec->GetTerrain()->GetAltitude(point.x, point.z);
     OccupantNode *node = grid->GetCell(cellX, cellZ);
     while (node)
     {
         point = position;
-        cISC4Occupant *occupant = node->occupant;
+        cISC4NetworkOccupant *occupant = node->occupant;
         node = node->next;
-        if (occupant && occupant->IsOccupantGroup(0x1f4f))
+        if (occupant && occupant->HasAnyNetworkFlag(0x1f4f))
         {
             Network *network = occupant->GetPathInfo();
             if (network && network->FindPath(1, 0xff, 0xff, &this->position, 0, 0))
             {
-                float height = occupant->GetHeightAt(point.x, point.z);
+                float height = occupant->GetAltitude(point.x, point.z);
                 if (network->SnapPointToAnyPath(&point, 1, 0) == -1)
                     point.y = height;
-                else if (!occupant->IsOccupantGroup(0x40341004) && fabs(height - position.y) < (float)fabs(point.y - position.y))
+                else if (!occupant->HasAnyNetworkFlag(0x40341004) && fabs(height - position.y) < (float)fabs(point.y - position.y))
                     point.y = height;
                 if (point.y - 4.0f < position.y && point.y < bestHeight)
                 {
@@ -260,7 +260,7 @@ cISC4Occupant *cSC4Vehicle::PlayerDriveGetNetwork(cPlayerDriveState *state, bool
         }
     }
     float roadHeight;
-    if (best && best->IsType(0x80000))
+    if (best && best->HasNetworkFlag(0x80000))
     {
         state->lastRoad = best;
         *onNetwork = true;
@@ -271,13 +271,13 @@ cISC4Occupant *cSC4Vehicle::PlayerDriveGetNetwork(cPlayerDriveState *state, bool
         if (!state->field_0x228 && ground - 2.0f > position.y && state->lastRoad)
         {
             best = state->lastRoad;
-            roadHeight = best->GetHeightAt(point.x, point.z);
+            roadHeight = best->GetAltitude(point.x, point.z);
             *onNetwork = true;
         }
         else
             roadHeight = ground;
     }
-    else if (best->IsOccupantGroup(0x40341004))
+    else if (best->HasAnyNetworkFlag(0x40341004))
     {
         *onNetwork = true;
         roadHeight = bestHeight;
@@ -365,7 +365,7 @@ bool cSC4Vehicle::DoPlayerDriveOffRoadTick(float arg, cPlayerDriveState *state, 
 		state->velocity += (newDirection - state->velocity) * parameters->grip;
 	}
 	cS3DVector3 newCenter = front - (front - state->rear) * 0.5f;
-	SetPosition(&newCenter, &newDirection);
+	MoveTo(&newCenter, &newDirection);
 	return true;
 }
 #pragma code_seg()

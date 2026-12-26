@@ -31,16 +31,16 @@ public:
 	virtual uint32_t Release();
 	virtual bool IsOccupantIncluded(cISC4Occupant *occupant);
 };
-class cSC4EffectsMgr {
+class cISC4View3DWin {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual bool GetOccupantFilter(cISC4OccupantFilter **out);   // +0x48
+	virtual bool GetCurrentViewFilterInfo(cISC4OccupantFilter **out);   // +0x48
 };
-extern cSC4EffectsMgr *DAT_00b43dc4;   // slot name of GetOccupantFilter inferred
+extern cISC4View3DWin *DAT_00b43dc4;   // slot name of GetCurrentViewFilterInfo inferred
 
 class cISC4LotBaseTextureOccupant {
 public:
@@ -130,7 +130,7 @@ void cSC4LotBaseTextureOccupant::SetTextureSpecification(const LotBaseTextureSpe
 			for (i = 0; i < count; i++)
 				mSpecs.push_back(newSpecs[i]);
 			cISC4OccupantFilter *filter = 0;
-			DAT_00b43dc4->GetOccupantFilter(&filter);
+			DAT_00b43dc4->GetCurrentViewFilterInfo(&filter);
 			if (filter) {
 				LoadModels(filter->IsOccupantIncluded(static_cast<cISC4Occupant *>(this)));
 				filter->Release();

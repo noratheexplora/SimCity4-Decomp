@@ -4,12 +4,12 @@ typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 struct cISCPropertyHolder;
 struct cGZPersistResourceKey { uint32_t type, group; unsigned long instance; };
-struct cIGZPersistResource
+struct cISCResExemplar
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder *GetPropertyHolder();   // +0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();   // +0x1c
 };
 struct cIGZPersistResourceManager
 {
@@ -68,12 +68,12 @@ void ReadBrushDescription(const cGZPersistResourceKey &key)
 	const unsigned long &id = key.instance;
 	if (gBrushes.find(id) != gBrushes.end())
 		return;
-	cIGZPersistResource *resource;
+	cISCResExemplar *resource;
 	if (!gResourceManager->GetResource(key, 0xa52160f5, (void **)&resource, 0, 0))
 		return;
 	std::pair<BrushMap::iterator, bool> result = gBrushes.insert(BrushMap::value_type(id, sBrushDescription()));
 	sBrushDescription &brush = result.first->second;
-	cISCPropertyHolder *properties = resource->GetPropertyHolder();
+	cISCPropertyHolder *properties = resource->AsISCPropertyHolder();
 	brush.values.resize(5);
 	brush.values[0] = 0.0f;
 	brush.values[1] = 0.0f;

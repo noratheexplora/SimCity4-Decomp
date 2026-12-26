@@ -149,7 +149,7 @@ public:
 	virtual bool IsPaused();                         // +0x3c
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void SetSpeed(int speed);                // +0x70
+	virtual void SetSimSpeed(int speed);                // +0x70
 };
 class cISC4City : public cIGZUnknown
 {
@@ -175,24 +175,24 @@ public:
 	virtual void vfn_0x94();
 	virtual bool *vfn_0x98();                        // +0x98
 };
-class cISC4LightingManager : public cIGZUnknown
+class cISC424HourClock : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(int mode);                 // +0x14
-	virtual bool vfn_0x18();                         // +0x18
+	virtual void SetVisualTimeMode(int mode);                 // +0x14
+	virtual bool GetVisualTimeMode();                         // +0x18
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual void vfn_0x74(int);                      // +0x74
+	virtual void EnableDayNightTransitionNotifications(int);                      // +0x74
 };
-class cISC4DisasterManager : public cIGZUnknown
+class cISC4PropDeveloper : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void vfn_0x24();                         // +0x24
-	virtual bool vfn_0x28();                         // +0x28
+	virtual void ToggleSignsAndLabels();                         // +0x24
+	virtual bool AreSignsAndLabelsVisible();                         // +0x28
 };
 class cRZMessage2Standard : public cIGZUnknown
 {
@@ -271,7 +271,7 @@ public:
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
-	virtual bool GetChildAs(uint32_t id, uint32_t riid, void **child); // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **child); // +0x94
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4();
 	virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
@@ -319,8 +319,8 @@ struct sGameOptions    // TODO(layout): only the byte used here
 
 extern cISC4City *DAT_00b43cec;
 extern cISC4App *DAT_00b43c94;
-extern cISC4LightingManager *DAT_00b43dbc;
-extern cISC4DisasterManager *DAT_00b43db8;
+extern cISC424HourClock *DAT_00b43dbc;
+extern cISC4PropDeveloper *DAT_00b43db8;
 extern cIGZMessageServer2 *DAT_00b43ccc;
 extern sGameOptions *DAT_00b43cd8;
 extern float DAT_00b4e43c;
@@ -504,7 +504,7 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 	case 0x6a935cb0:
 		if (simulator)
 		{
-			simulator->SetSpeed(0);
+			simulator->SetSimSpeed(0);
 			if (simulator->IsPaused())
 				simulator->Resume();
 			UpdateSpeedButtons();
@@ -513,7 +513,7 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 	case 0x6a935cb2:
 		if (simulator)
 		{
-			simulator->SetSpeed(1);
+			simulator->SetSimSpeed(1);
 			if (simulator->IsPaused())
 				simulator->Resume();
 			UpdateSpeedButtons();
@@ -522,7 +522,7 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 	case 0x6a935ca8:
 	{
 		cRZAutoRefCount<cIGZWinDialog> button;
-		if (mainWindow->GetChildAs(0x4988bc6a, 0x8810, button.AsPPVoid()))
+		if (mainWindow->GetChildAsRecursive(0x4988bc6a, 0x8810, button.AsPPVoid()))
 		{
 			if (button->vfn_0x10(1))
 				button->vfn_0x1c();
@@ -534,7 +534,7 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 	case 0x6a935cab:
 	{
 		cRZAutoRefCount<cIGZWinDialog> button;
-		if (mainWindow->GetChildAs(0x8988bc94, 0x8810, button.AsPPVoid()))
+		if (mainWindow->GetChildAsRecursive(0x8988bc94, 0x8810, button.AsPPVoid()))
 		{
 			if (button->vfn_0x10(1))
 				button->vfn_0x1c();
@@ -546,7 +546,7 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 	case 0x6a935c34:
 	{
 		cRZAutoRefCount<cIGZWinDialog> button;
-		if (mainWindow->GetChildAs(0x2988bc85, 0x8810, button.AsPPVoid()))
+		if (mainWindow->GetChildAsRecursive(0x2988bc85, 0x8810, button.AsPPVoid()))
 		{
 			if (button->vfn_0x10(1))
 				button->vfn_0x1c();
@@ -558,7 +558,7 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 	case 0x6a935ca4:
 	{
 		cRZAutoRefCount<cIGZWinDialog> button;
-		if (mainWindow->GetChildAs(0xc988bc79, 0x8810, button.AsPPVoid()))
+		if (mainWindow->GetChildAsRecursive(0xc988bc79, 0x8810, button.AsPPVoid()))
 		{
 			if (button->vfn_0x10(1))
 				button->vfn_0x1c();
@@ -570,7 +570,7 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 	case 0x6a935cb5:
 		if (simulator)
 		{
-			simulator->SetSpeed(2);
+			simulator->SetSimSpeed(2);
 			if (simulator->IsPaused())
 				simulator->Resume();
 			UpdateSpeedButtons();
@@ -833,21 +833,21 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 		break;
 	case 0x6a935e1e:
 	{
-		cISC4LightingManager *lighting = DAT_00b43dbc;
+		cISC424HourClock *clock = DAT_00b43dbc;
 		bool *dayNight = DAT_00b43c94->vfn_0x98();
-		lighting->vfn_0x74(1);
-		lighting->vfn_0x14(1);
-		*dayNight = lighting->vfn_0x18();
+		clock->EnableDayNightTransitionNotifications(1);
+		clock->SetVisualTimeMode(1);
+		*dayNight = clock->GetVisualTimeMode();
 		UpdateDayNightButtons();
 		break;
 	}
 	case 0x6a935e21:
 	{
-		cISC4LightingManager *lighting = DAT_00b43dbc;
+		cISC424HourClock *clock = DAT_00b43dbc;
 		bool *dayNight = DAT_00b43c94->vfn_0x98();
-		lighting->vfn_0x74(1);
-		lighting->vfn_0x14(2);
-		*dayNight = lighting->vfn_0x18();
+		clock->EnableDayNightTransitionNotifications(1);
+		clock->SetVisualTimeMode(2);
+		*dayNight = clock->GetVisualTimeMode();
 		UpdateDayNightButtons();
 		break;
 	}
@@ -956,10 +956,10 @@ bool cSC4View3DWin::ProcessCommand(uint32_t command, cIGZCommandParameterSet *in
 		if (current)
 		{
 			uint32_t id = current->GetID();
-			if (DAT_00b43db8->vfn_0x28() && (id == 0x8b3ce416 || id == 0x8b4ce5a0 || id == 0xcbcc987e))
+			if (DAT_00b43db8->AreSignsAndLabelsVisible() && (id == 0x8b3ce416 || id == 0x8b4ce5a0 || id == 0xcbcc987e))
 				RemoveAllViewInputControls(0);
 		}
-		DAT_00b43db8->vfn_0x24();
+		DAT_00b43db8->ToggleSignsAndLabels();
 		break;
 	}
 	case 0x6be098fa:

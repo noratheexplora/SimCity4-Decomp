@@ -16,7 +16,7 @@ public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2)
 	virtual const cRZRect &GetRect() const;                      // +0x30, no arguments (006046D0, 007B67A0)
 };
-class cIGZDrawContext : public cIGZUnknown                       // interface 0xc47b747c
+class cIGZGraphicSystem2 : public cIGZUnknown                       // interface 0xc47b747c; slot names from use
 {
 public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT(0x30)
@@ -28,7 +28,7 @@ class cIGZWinMgr : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT(0x30) SLOT(0x34)
-	virtual void SendCommand(uint32_t target, uint32_t command, uint32_t data1, uint32_t data2, uint32_t data3);   // +0x38
+	virtual void PostMessageToTarget(uint32_t target, uint32_t command, uint32_t data1, uint32_t data2, uint32_t data3);   // +0x38
 };
 class cRZTimer
 {
@@ -78,7 +78,7 @@ private:
 	char pad_0x175[0x180 - 0x175];
 	std::priority_queue<sTimedCommand, std::vector<sTimedCommand>, std::greater<sTimedCommand> > commands;   // +0x180
 	char pad_0x190[0x1f0 - 0x190];
-	cIGZDrawContext *drawContext;                                // +0x1f0
+	cIGZGraphicSystem2 *graphicSystem;                                // +0x1f0
 	cIGZBuffer *surface;                                         // +0x1f4
 };
 
@@ -96,14 +96,14 @@ bool cSC4MadCowPlayerWin::GZPaint()
 			PlayTo((int)(elapsed / frameTime));
 			while (!commands.empty() && frameCount >= commands.top().frame)
 			{
-				windowManager->SendCommand(commands.top().target, commands.top().command, 0, 0, 0);
+				windowManager->PostMessageToTarget(commands.top().target, commands.top().command, 0, 0, 0);
 				commands.pop();
 			}
 		}
-		if (drawContext && surface)
+		if (graphicSystem && surface)
 		{
-			drawContext->DrawBuffer(surface, surface->GetRect(), area);
-			drawContext->Present();
+			graphicSystem->DrawBuffer(surface, surface->GetRect(), area);
+			graphicSystem->Present();
 		}
 		InvalidateSelf();
 	}

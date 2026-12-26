@@ -81,9 +81,9 @@ class cSC4Watercraft
 {
 public:
 	V16
-	virtual void SetPositionAndDirection(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V16 V16 V1 V1 V1
-	virtual void SetState(int state, int, float duration, int, int, int, int);   // +0xd0
+	virtual void PushState(int state, int, float duration, int, int, int, int);   // +0xd0
 
 	cStationInformation Ferry_OtherStationInformation();   // 0x0056F480
 	bool OnLand();                              // 0x00567DF0
@@ -114,7 +114,7 @@ bool cSC4Watercraft::DoDockingTick(float dt)
 	cS3DVector3 dockDirection = Ferry_OtherStationInformation().dockDirection;
 	float distance = Distance(position, dockPosition);
 	if (OnLand())
-		SetState(0x48, 0, -1.0f, 0, 0, 0, 0);
+		PushState(0x48, 0, -1.0f, 0, 0, 0, 0);
 	if (direction.y != 0.0f)
 	{
 		direction.y = 0.0f;
@@ -150,7 +150,7 @@ bool cSC4Watercraft::DoDockingTick(float dt)
 			position += toDock;
 		}
 		direction.RotateY(turn * 0.0174532924f);
-		SetPositionAndDirection(position, direction);
+		MoveTo(position, direction);
 		lastPosition = currentPosition;
 		currentPosition = position;
 		lastDirection = currentDirection;

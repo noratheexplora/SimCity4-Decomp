@@ -24,7 +24,7 @@ class cSC4DBSegment   // TODO(layout): only the size and the slots used here
 public:
 	cSC4DBSegment();                                  // 0x005D3740
 	SLOT(00) SLOT(04) SLOT(08)
-	virtual cIGZPersistDBSegment *GetDBSegment();     // +0x0c
+	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();     // +0x0c
 	SLOT(10) SLOT(14) SLOT(18)
 	virtual bool vfn_0x1c();
 	char pad_0x04[0x1d8];
@@ -87,7 +87,7 @@ public:
 	SLOT(10) SLOT(14)
 	virtual void vfn_0x18(int value);
 	SLOT(1c) SLOT(20) SLOT(24) SLOT(28)
-	virtual void SetPath(const cRZString &path);      // +0x2c
+	virtual void SetCitySaveFilePath(const cRZString &path);      // +0x2c
 	SLOT(30) SLOT(34) SLOT(38)
 	virtual void vfn_0x3c(int value);
 };
@@ -172,7 +172,7 @@ bool cSC4App::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity>
 	cSC4AutoFlushInputMessageQueue autoFlush(1000);
 
 	cSC4DBSegment *citySegment = new cSC4DBSegment;
-	cIGZPersistDBSegment *segment = citySegment->GetDBSegment();
+	cIGZPersistDBSegment *segment = citySegment->AsIGZPersistDBSegment();
 	segment->AddRef();
 	segment->Init();
 	segment->SetPath(path);
@@ -197,7 +197,7 @@ bool cSC4App::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity>
 				if (stream.IsOpen() && stream.version == 1 && CreateCity(stream.stream, segment))
 				{
 					city->vfn_0x18((*regionalCity)->vfn_0x6c());
-					city->SetPath(path);
+					city->SetCitySaveFilePath(path);
 					city->vfn_0x3c(0);
 					window->vfn_004E0E70();
 					window->vfn_004E0DD0();

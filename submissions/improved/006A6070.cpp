@@ -8,7 +8,7 @@ class cIGZDate
 {
 public:
 	V16 V4 V4 V1 V1
-	virtual unsigned int DateNumber() const;   // +0x68
+	virtual unsigned int DayNumber() const;   // +0x68
 	unsigned int refCount;
 	cIGZDate() : refCount(0) {}
 };
@@ -28,26 +28,26 @@ public:
 class cISC4Simulator { public: V4 V1 V1 V1 virtual const cIGZDate *GetSimDate() const; };                 // +0x1c
 class cISC4DemandOffsets { public: V16 virtual float GetOffset(int demandType); };                        // +0x40
 class cISC4OffsetOwner { public: V16 V16 V1 V1 virtual cISC4DemandOffsets *GetOffsets(); };               // +0x88
-class cISC4History
+class cISC4HistoryWarehouse
 {
 public:
 	V4 V1 V1 V1
-	virtual void GetStatistics(unsigned int id, const cIGZDate &first, const cIGZDate &last, float &lowest, float &average, float &highest);   // +0x1c
+	virtual void GetMinMaxAverage(unsigned int id, const cIGZDate &first, const cIGZDate &last, float &lowest, float &average, float &highest);   // +0x1c
 };
 class cISC4Demand
 {
 public:
 	V16 V4 V1 V1 V1
-	virtual void SetOffset(float offset);      // +0x5c
+	virtual void SetEconomyModifier(float offset);      // +0x5c
 	V1
-	virtual void SetTaxEffect(float effect);   // +0x64
+	virtual void SetTaxModifier(float effect);   // +0x64
 };
-class cISC4BudgetSimulator { public: V16 V4 V4 V1 virtual float GetTaxFactor(unsigned int id, int city); };   // +0x64
+class cISC4OrdinanceSimulator { public: V16 V4 V4 V1 virtual float GetCumulativeFactor(unsigned int id, int city); };   // +0x64
 class cSC4ResponseCurve { public: float GetOutputValue(float input); };   // 0x5f4250
 class DemandMap { public: cISC4Demand *&operator[](const unsigned int &key); char pad_0x00[0x50]; };   // hash_map, operator[] is 0x497a00
 
 extern cISC4OffsetOwner *DAT_00b43c94;
-extern cISC4History *DAT_00b43dc0;
+extern cISC4HistoryWarehouse *DAT_00b43dc0;
 extern cISC4Simulator *DAT_00b43d5c;
 
 class cSC4Demander
@@ -56,7 +56,7 @@ public:
 	V4 V4 V1 V1
 	virtual float GetRate();
 	char pad_0x04[0x44];
-	cISC4BudgetSimulator *budget;   // +0x48
+	cISC4OrdinanceSimulator *ordinances;   // +0x48
 	int field_0x4c;
 	DemandMap demands;              // +0x50
 	float offsetCommercial;         // +0xa0
@@ -68,37 +68,37 @@ public:
 };
 #define UPDATE_DEMAND(historyId, type, extra) \
 	{ \
-		history->GetStatistics(historyId, firstDay, *today, lowest, average, highest); \
+		history->GetMinMaxAverage(historyId, firstDay, *today, lowest, average, highest); \
 		float level = average * 0.1f; \
 		float effect = curve->GetOutputValue(level / rate); \
 		cISC4Demand *demand = demands[0x20000 + type]; \
-		float tax = budget->GetTaxFactor(0x2a650000 + type, 0) - 1.0f; \
-		demand->SetTaxEffect(tax + effect); \
-		demand->SetOffset(offsets->GetOffset(type) extra); \
+		float ordinanceFactor = ordinances->GetCumulativeFactor(0x2a650000 + type, 0) - 1.0f; \
+		demand->SetTaxModifier(ordinanceFactor + effect); \
+		demand->SetEconomyModifier(offsets->GetOffset(type) extra); \
 	}
 
 #define UPDATE_DEMAND_EXTRA(historyId, type, extra) \
 	{ \
-		history->GetStatistics(historyId, firstDay, *today, lowest, average, highest); \
+		history->GetMinMaxAverage(historyId, firstDay, *today, lowest, average, highest); \
 		float level = average * 0.1f; \
 		float effect = curve->GetOutputValue(level / rate); \
 		cISC4Demand *demand = demands[0x20000 + type]; \
-		float tax = budget->GetTaxFactor(0x2a650000 + type, 0) - 1.0f; \
-		demand->SetTaxEffect(tax + effect); \
+		float ordinanceFactor = ordinances->GetCumulativeFactor(0x2a650000 + type, 0) - 1.0f; \
+		demand->SetTaxModifier(ordinanceFactor + effect); \
 		float offset = offsets->GetOffset(type) extra; \
-		demand->SetOffset(offset); \
+		demand->SetEconomyModifier(offset); \
 	}
 
 #pragma code_seg(".text$006A6070")
 void cSC4Demander::FUN_006a6070()
 {
 	cISC4DemandOffsets *offsets = DAT_00b43c94->GetOffsets();
-	cISC4History *history = DAT_00b43dc0;
+	cISC4HistoryWarehouse *history = DAT_00b43dc0;
 	float rate = GetRate();
 	if (rate < 0.1f)
 		rate = 0.1f;
 	const cIGZDate *today = DAT_00b43d5c->GetSimDate();
-	cGZDate firstDay(today->DateNumber() - historyDays);
+	cGZDate firstDay(today->DayNumber() - historyDays);
 	float lowest, average, highest;
 	UPDATE_DEMAND(0xaabaaa9f, 0x1010, )
 	UPDATE_DEMAND(0xaabaaaa0, 0x1020, )
@@ -115,5 +115,5 @@ void cSC4Demander::FUN_006a6070()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: recorded draft passes the history call a pointer 4 bytes into a 12-byte date (the date is 16 bytes and its interface is the second base at +8), and in the first block calls the response curve after the demand map and the tax call instead of before them
+// fixes-bug: recorded draft passes the history call a pointer 4 bytes into a 12-byte date (the date is 16 bytes and its interface is the second base at +8), and in the first block calls the response curve after the demand map and the ordinanceFactor call instead of before them
 // improves: 006A6070

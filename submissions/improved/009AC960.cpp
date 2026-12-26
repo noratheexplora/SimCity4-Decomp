@@ -176,7 +176,7 @@ public:
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
 	virtual void vfn_0xd4();
-	virtual bool IsValidCell(int32_t row, int32_t col);   // +0xd8
+	virtual bool IsCellWithinBounds(int32_t row, int32_t col);   // +0xd8
 
 	bool SetCellWrapping(int32_t column, int32_t row, uint8_t wrap);
 	void RequestRedraw();   // 0x009A5FAA
@@ -193,7 +193,7 @@ public:
 #pragma code_seg(".text$009AC960")
 bool cGZWinGrid::SetCellWrapping(int32_t column, int32_t row, uint8_t wrap)
 {
-	if (IsValidCell(column, row))
+	if (IsCellWithinBounds(column, row))
 	{
 		cGridCellEntry **slot = cells.Find(column, row);
 		if (slot)

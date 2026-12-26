@@ -221,9 +221,9 @@ public:
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
-	virtual uint32_t GetSimDate();
+	virtual uint32_t GetSimDateNumber();
 };
-class cISC4ZoneManager
+class cISC4LandValueSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -233,11 +233,11 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual cSimGrid<uint8_t> *GetGrid1();
-	virtual cSimGrid<uint8_t> *GetGrid2();
-	virtual cSimFloatGrid *GetGrid3();
+	virtual cSimGrid<uint8_t> *GetIntrinsicLandValueMap();
+	virtual cSimGrid<uint8_t> *GetTotalLandValueMap();
+	virtual cSimFloatGrid *GetSlopeMap();
 };
-class cISC4TrafficSimulator
+class cISC4ResidentialSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -245,7 +245,7 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<uint8_t> *GetGridByType(int type);
+	virtual cSimGrid<uint8_t> *GetProximityMap(int type);
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
@@ -279,10 +279,10 @@ public:
 	virtual void vfn_0x90();
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
-	virtual cSimFloatGrid *GetGrid1();
-	virtual cSimFloatGrid *GetGrid2();
+	virtual cSimFloatGrid *GetSchoolAverageGradeMap();
+	virtual cSimFloatGrid *GetHospitalAverageGradeMap();
 };
-class cISC4AuraSimulator
+class cISC4CommercialSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -290,7 +290,7 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<uint8_t> *GetGrid(int type);
+	virtual cSimGrid<uint8_t> *GetProximityMap(int type);
 };
 class cISC4PollutionSimulator
 {
@@ -300,7 +300,7 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<short> *GetGrid(int type);
+	virtual cSimGrid<short> *GetPollutionGrid(int type);
 };
 class cISC4CrimeSimulator
 {
@@ -310,9 +310,9 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<uint8_t> *GetGrid();
+	virtual cSimGrid<uint8_t> *GetCrimeGrid();
 };
-class cISC4LandValueSimulator
+class cISC4AuraSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -328,11 +328,11 @@ public:
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual cSimGrid<short> *GetGrid1();
-	virtual cSimGrid<short> *GetGrid2();
-	virtual cSimGrid<short> *GetGrid3();
+	virtual cSimGrid<short> *GetTransientAuraGrid();
+	virtual cSimGrid<short> *GetParkMap();
+	virtual cSimGrid<short> *GetLandmarkMap();
 };
-class cISC4AltitudeMap
+class cISC4TripLengthMap
 {
 public:
 	virtual void vfn_0x00();
@@ -344,7 +344,7 @@ public:
 	virtual void vfn_0x18();
 	virtual uint8_t GetAt(int x, int z);
 };
-class cISC4FloraSimulator
+class cISC4TrafficSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -356,11 +356,11 @@ public:
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual cSimGrid<uint8_t> *GetGrid();
+	virtual cSimGrid<uint8_t> *GetCommercialTrafficMap();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual cISC4AltitudeMap *GetMap();
+	virtual cISC4TripLengthMap *GetTripLengthMap();
 };
 class cISC4BuildingDemand
 {
@@ -386,7 +386,7 @@ public:
 	virtual void vfn_0x14();
 	virtual cISC4BuildingDemand *GetDemand(uint32_t type, uint32_t wealth);
 };
-class cISC4RegionalCity
+class cISC4NeighborsSimulator
 {
 public:
 	virtual void vfn_0x00();
@@ -410,10 +410,10 @@ public:
 	virtual void vfn_0x48();
 	virtual void vfn_0x4c();
 	virtual void vfn_0x50();
-	virtual void GetNeighborConnections(cConnectionList *connections, int type);
-	virtual void GetBorderCells(cConnectionList *connections, int type);
+	virtual void GetConnectedCities(cConnectionList *connections, int type);
+	virtual void GetAllConnectedCities(cConnectionList *connections, int type);
 };
-class cISTETerrain
+class cISC4City
 {
 public:
 	virtual void vfn_0x00();
@@ -760,19 +760,19 @@ public:
 	virtual void vfn_0x38();
 	virtual void vfn_0x3c();
 	virtual void vfn_0x40();
-	virtual void SetSupply(float value);
+	virtual void AddToDemandValue(float value);
 };
 
 extern cISC4Simulator *DAT_00b43d5c;
-extern cISC4ZoneManager *DAT_00b43d88;
-extern cISC4TrafficSimulator *DAT_00b43da4;
-extern cISC4AuraSimulator *DAT_00b43d6c;
+extern cISC4LandValueSimulator *DAT_00b43d88;
+extern cISC4ResidentialSimulator *DAT_00b43da4;
+extern cISC4CommercialSimulator *DAT_00b43d6c;
 extern cISC4PollutionSimulator *DAT_00b43d9c;
 extern cISC4CrimeSimulator *DAT_00b43d70;
-extern cISC4LandValueSimulator *DAT_00b43d60;
-extern cISC4FloraSimulator *DAT_00b43da8;
+extern cISC4AuraSimulator *DAT_00b43d60;
+extern cISC4TrafficSimulator *DAT_00b43da8;
 extern cISC4DemandSimulator *DAT_00b43d74;
-extern cISC4RegionalCity *DAT_00b43d8c;
+extern cISC4NeighborsSimulator *DAT_00b43d8c;
 extern cRZRandom DAT_00b49080;
 static std::vector<std::vector<short> > *DAT_00b49074;	// grid that 0x6B4B50 compares by
 static uint32_t DAT_00b49078;	// seed that 0x6B3820 orders by
@@ -797,14 +797,14 @@ public:
 	char pad_0x00[0xc];
 	bool mActive;
 	char pad_0x0d[7];
-	cISTETerrain *mTerrain;
+	cISC4City *mCity;
 	char pad_0x18[4];
 	cISC4GrowthManager *mManager;
 	char pad_0x20[0x14];
 	cISC4Demand *mDemand;
 	int mZoneType;
 	char pad_0x3c[0xb];
-	bool mUseFirstZoneGrid;
+	bool mUseIntrinsicLandValue;
 	int mZoneWeight;
 	int mZoneValueWeight;
 	std::vector<int> mPollutionWeights;
@@ -817,7 +817,7 @@ public:
 	int mTrafficGridWeight1;
 	int mTrafficGridWeight2;
 	int mCrimeWeight;
-	cSC4ResponseCurve *mAltitudeCurve;
+	cSC4ResponseCurve *mTripLengthCurve;
 	int mFloraWeight;
 	int mLandValueWeight3;
 	int mLandValueWeight1;
@@ -858,7 +858,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 1:
 		if (mActive)
 		{
-			mStartDate = DAT_00b43d5c->GetSimDate();
+			mStartDate = DAT_00b43d5c->GetSimDateNumber();
 			mState = 2;
 		}
 		break;
@@ -877,8 +877,8 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 3:
 		if (mZoneWeight)
 		{
-			cISC4ZoneManager *zones = DAT_00b43d88;
-			cSimGrid<uint8_t> *source = mUseFirstZoneGrid ? zones->GetGrid1() : zones->GetGrid2();
+			cISC4LandValueSimulator *landValue = DAT_00b43d88;
+			cSimGrid<uint8_t> *source = mUseIntrinsicLandValue ? landValue->GetIntrinsicLandValueMap() : landValue->GetTotalLandValueMap();
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mZoneWeight);
 		}
 		mState = 4;
@@ -886,27 +886,27 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 4:
 		if (mZoneValueWeight)
 		{
-			cSimFloatGrid *source = DAT_00b43d88->GetGrid3();
+			cSimFloatGrid *source = DAT_00b43d88->GetSlopeMap();
 			FUN_006b4120(mWorkGrid, source, FUN_006b3ae0, mZoneValueWeight);
 		}
 		mState = 5;
 		break;
 	case 5:
 	{
-		cISC4TrafficSimulator *traffic = DAT_00b43da4;
+		cISC4ResidentialSimulator *residential = DAT_00b43da4;
 		if (mTrafficWeight1)
 		{
-			cSimGrid<uint8_t> *source = traffic->GetGridByType(1);
+			cSimGrid<uint8_t> *source = residential->GetProximityMap(1);
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mTrafficWeight1);
 		}
 		if (mTrafficWeight2)
 		{
-			cSimGrid<uint8_t> *source = traffic->GetGridByType(2);
+			cSimGrid<uint8_t> *source = residential->GetProximityMap(2);
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mTrafficWeight2);
 		}
 		if (mTrafficWeight3)
 		{
-			cSimGrid<uint8_t> *source = traffic->GetGridByType(3);
+			cSimGrid<uint8_t> *source = residential->GetProximityMap(3);
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mTrafficWeight3);
 		}
 		mState = 6;
@@ -914,15 +914,15 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	}
 	case 6:
 	{
-		cISC4AuraSimulator *aura = DAT_00b43d6c;
+		cISC4CommercialSimulator *commercial = DAT_00b43d6c;
 		if (mAuraWeight1)
 		{
-			cSimGrid<uint8_t> *source = aura->GetGrid(0x3320);
+			cSimGrid<uint8_t> *source = commercial->GetProximityMap(0x3320);
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mAuraWeight1);
 		}
 		if (mAuraWeight2)
 		{
-			cSimGrid<uint8_t> *source = aura->GetGrid(0x3330);
+			cSimGrid<uint8_t> *source = commercial->GetProximityMap(0x3330);
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mAuraWeight2);
 		}
 		mState = 7;
@@ -931,7 +931,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 7:
 		if (mLandValueWeight)
 		{
-			cSimGrid<short> *source = DAT_00b43d60->GetGrid2();
+			cSimGrid<short> *source = DAT_00b43d60->GetParkMap();
 			FUN_0068c270(mWorkGrid, source, FUN_006b3b00, mLandValueWeight);
 		}
 		mState = 8;
@@ -943,7 +943,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		{
 			if (mPollutionWeights[i])
 			{
-				cSimGrid<short> *source = pollution->GetGrid(i);
+				cSimGrid<short> *source = pollution->GetPollutionGrid(i);
 				FUN_0068c270(mWorkGrid, source, FUN_006b3b00, mPollutionWeights[i]);
 			}
 		}
@@ -953,7 +953,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 9:
 		if (mTrafficGridWeight1)
 		{
-			cSimFloatGrid *source = DAT_00b43da4->GetGrid1();
+			cSimFloatGrid *source = DAT_00b43da4->GetSchoolAverageGradeMap();
 			FUN_006b4120(mWorkGrid, source, FUN_006b3ae0, mTrafficGridWeight1);
 		}
 		mState = 10;
@@ -961,7 +961,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 10:
 		if (mTrafficGridWeight2)
 		{
-			cSimFloatGrid *source = DAT_00b43da4->GetGrid2();
+			cSimFloatGrid *source = DAT_00b43da4->GetHospitalAverageGradeMap();
 			FUN_006b4120(mWorkGrid, source, FUN_006b3ae0, mTrafficGridWeight2);
 		}
 		mState = 11;
@@ -969,19 +969,19 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 11:
 		if (mCrimeWeight)
 		{
-			cSimGrid<uint8_t> *source = DAT_00b43d70->GetGrid();
+			cSimGrid<uint8_t> *source = DAT_00b43d70->GetCrimeGrid();
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mCrimeWeight);
 		}
 		mState = 12;
 		break;
 	case 12:
-		if (mAltitudeCurve)
+		if (mTripLengthCurve)
 		{
 			cShortRows &rows = *mWorkGrid->GetData();
 			int height = mWorkGrid->GetHeight();
 			int width = mWorkGrid->GetWidth();
 			int cellSize = mWorkGrid->GetCellSize();
-			cISC4AltitudeMap *map = DAT_00b43da8->GetMap();
+			cISC4TripLengthMap *map = DAT_00b43da8->GetTripLengthMap();
 			for (int x = 0; x < height; x++)
 			{
 				for (int z = 0; z < width; z++)
@@ -996,7 +996,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 								lowest = value;
 						}
 					}
-					float change = mAltitudeCurve->GetOutputValue((float)lowest);
+					float change = mTripLengthCurve->GetOutputValue((float)lowest);
 					short &cell = rows[x][z];
 					cell = (short)(cell + change);
 				}
@@ -1007,7 +1007,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 13:
 		if (mFloraWeight)
 		{
-			cSimGrid<uint8_t> *source = DAT_00b43da8->GetGrid();
+			cSimGrid<uint8_t> *source = DAT_00b43da8->GetCommercialTrafficMap();
 			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mFloraWeight);
 		}
 		mState = 14;
@@ -1016,7 +1016,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	{
 		if (mLandValueWeight3)
 		{
-			cSimGrid<short> *source = DAT_00b43d60->GetGrid3();
+			cSimGrid<short> *source = DAT_00b43d60->GetLandmarkMap();
 			FUN_0068c270(mWorkGrid, source, FUN_006b3b00, mLandValueWeight3);
 		}
 		mState = 15;
@@ -1057,7 +1057,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 							occupant->GetPosition(&position);
 							int cellX;
 							int cellZ;
-							mTerrain->PositionToCell(position.fX, position.fZ, &cellX, &cellZ);
+							mCity->PositionToCell(position.fX, position.fZ, &cellX, &cellZ);
 							int level = mWorkGrid->GetLevel();
 							cellX >>= level;
 							cellZ >>= level;
@@ -1080,7 +1080,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 16:
 		if (mLandValueWeight1)
 		{
-			cSimGrid<short> *source = DAT_00b43d60->GetGrid1();
+			cSimGrid<short> *source = DAT_00b43d60->GetTransientAuraGrid();
 			FUN_006b4430(mWorkGrid, source, FUN_006b3b30, mLandValueWeight1);
 		}
 		mState = 17;
@@ -1169,7 +1169,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		int change = total - mSupply;
 		if (change)
 		{
-			mDemand->SetSupply((float)change);
+			mDemand->AddToDemandValue((float)change);
 			mSupply = total;
 		}
 		mState = 20;
@@ -1210,10 +1210,10 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		case 1:
 		{
 			cConnectionList connected;
-			DAT_00b43d8c->GetNeighborConnections(&connected, 0);
+			DAT_00b43d8c->GetConnectedCities(&connected, 0);
 			int connectedCount = connected.size();
 			cConnectionList all;
-			DAT_00b43d8c->GetBorderCells(&all, 0);
+			DAT_00b43d8c->GetAllConnectedCities(&all, 0);
 			int allCount = all.size();
 			float base = demand->GetDemand(0x3001, 0)->GetValue();
 			float extra = 0.0f;
@@ -1226,10 +1226,10 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		case 2:
 		{
 			cConnectionList connected;
-			DAT_00b43d8c->GetNeighborConnections(&connected, 0);
+			DAT_00b43d8c->GetConnectedCities(&connected, 0);
 			int connectedCount = connected.size();
 			cConnectionList all;
-			DAT_00b43d8c->GetBorderCells(&all, 0);
+			DAT_00b43d8c->GetAllConnectedCities(&all, 0);
 			int allCount = all.size();
 			float base = demand->GetDemand(0x3001, 0)->GetValue();
 			float extra = 0.0f;

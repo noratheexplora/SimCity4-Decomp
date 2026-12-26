@@ -26,7 +26,7 @@ public:
 	V16 V8 V4 V1
 	virtual void EnumChildren(uint32_t id, WindowCallback callback, void *context) = 0;   // +0x80
 	V16 V1
-	virtual const cRZRect *GetArea() = 0;                          // +0xc8
+	virtual const cRZRect *GetAreaAbsolute() = 0;                          // +0xc8
 };
 
 struct cCoverRect
@@ -57,7 +57,7 @@ void cSC4DispatchVehicleView::UpdateCoverRects()
 	{
 		coverRects.clear();
 		// read into a local first, as in 0x0046C3C0
-		cRZRect area = *mainWindow->GetArea();
+		cRZRect area = *mainWindow->GetAreaAbsolute();
 		cCoverRect cover;
 		cover.area = area;
 		cover.alpha = 0xff;

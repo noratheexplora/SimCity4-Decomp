@@ -77,7 +77,7 @@ public:
 	V16 V16 V16 V4 V4 V1
 	virtual cS3DVector3 GetNormal(float x, float z);                    // +0xe4
 };
-class cISC4NetworkManager
+class cISC4TrafficNetwork
 {
 public:
 	V4 V1 V1 V1
@@ -87,12 +87,12 @@ class cISTETerrain
 {
 public:
 	V16 V4 V4 V1 V1
-	virtual void GetNormal(float x, float z, cS3DVector3 *normal);      // +0x68
+	virtual void GetFaceNormal(float x, float z, cS3DVector3 *normal);      // +0x68
 	V16 V16 V16 V1 V1
 	virtual bool vfn_0x134(float x, float z);                           // +0x134
 };
 struct ModelSettings { char pad_0x0[0x1c]; float angle; };
-extern cISC4NetworkManager *g_b43d54;
+extern cISC4TrafficNetwork *g_b43d54;
 char GetBoolProperty(void *holder, unsigned int id, bool *value);       // 0x005FD390
 float RotationToAngle(int rotation);                                    // 0x007F6CB0
 void RotateAbout(const cS3DVector3 &origin, const cS3DVector3 &point, float angle, int axis, cS3DVector3 *result);   // 0x005D7710
@@ -152,7 +152,7 @@ void cSC4ModelMaker::FindModelTransform(void *properties, bool useRotation, int 
 				up.Normalize();
 			}
 			else
-				terrain->GetNormal(position->x, position->z, &up);
+				terrain->GetFaceNormal(position->x, position->z, &up);
 			if (up.y != 1.0f)
 			{
 				if (up.y < 0.866f)

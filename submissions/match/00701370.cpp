@@ -9,31 +9,31 @@ template <class T> struct SC4Rect
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 
-class cISTETerrain
+class cISC4City
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
 	SLOT4(c) SLOT4(d) SLOT4(e) SLOT4(f) SLOT4(10) SLOT4(11) SLOT4(12) SLOT4(13) SLOT4(14) SLOT4(15) SLOT4(16) SLOT4(17) SLOT(180)
-	virtual void CellToWorld(long cellX, long cellZ, float &x, float &z);   // +0x184
+	virtual void CellCenterToPosition(long cellX, long cellZ, float &x, float &z);   // +0x184
 };
-class cISTETerrainEditor
+class cISTETerrain
 {
 public:
 	SLOT(00)
-	virtual void Begin();                               // +0x04
-	virtual void End();                                 // +0x08
+	virtual void AddRef();                               // +0x04
+	virtual void Release();                                 // +0x08
 	SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
 	SLOT(c0) SLOT(c4) SLOT(c8)
-	virtual void SetVertex(int x, int z, int value);    // +0xcc
+	virtual void SetAltitude(int x, int z, int value);    // +0xcc
 };
-extern cISTETerrainEditor *gTerrainEditor;              // 0xB43CF4
+extern cISTETerrain *gTerrain;              // 0xB43CF4
 class cISC4Lot
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT(30) SLOT(34)
-	virtual void GetArea(SC4Rect<long> &area);                // +0x38
+	virtual void GetBoundingRect(SC4Rect<long> &area);                // +0x38
 	SLOT(3c) SLOT4(4) SLOT(50) SLOT(54) SLOT(58)
-	virtual int GetOrientation();                       // +0x5c
+	virtual int GetFacing();                       // +0x5c
 };
 typedef std::vector<std::vector<int> > tCellValues;
 struct cPortLotLayout
@@ -61,7 +61,7 @@ class cSC4SeaportDeveloper : public cSC4PortDeveloperBase, public cISC4PortDevel
 public:
 	virtual void OnNewLotCreated(cPortLot &portLot);
 	char pad_0x08[0x2c - 8];
-	cISTETerrain *terrain;                              // +0x2c
+	cISC4City *city;                              // +0x2c
 	char pad_0x30[0x64 - 0x30];
 	bool lotsChanged;                                   // +0x64
 };
@@ -72,25 +72,25 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 	lotsChanged = true;
 	if (portLot.layout->cellValues.empty())
 		return;
-	cISTETerrainEditor *editor = gTerrainEditor;
-	editor->Begin();
+	cISTETerrain *terrain = gTerrain;
+	terrain->AddRef();
 	cISC4Lot *lot = portLot.GetLot();
 	SC4Rect<long> area;
-	lot->GetArea(area);
+	lot->GetBoundingRect(area);
 	if (!portLot.layout->cellValues.empty())
 	{
 		if (area.Width() * area.Height() == portLot.layout->cellValues[0].size() * portLot.layout->cellValues.size())
 		{
 			float x, z;
-			switch (lot->GetOrientation())
+			switch (lot->GetFacing())
 			{
 			case 0:
 				for (long cellZ = area.top; cellZ < area.bottom; ++cellZ)
 				{
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
-						terrain->CellToWorld(cellX, cellZ, x, z);
-						editor->SetVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[cellX - area.left][cellZ - area.top]);
+						city->CellCenterToPosition(cellX, cellZ, x, z);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[cellX - area.left][cellZ - area.top]);
 					}
 				}
 				break;
@@ -99,8 +99,8 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 				{
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
-						terrain->CellToWorld(cellX, cellZ, x, z);
-						editor->SetVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[area.right - cellX - 1][area.bottom - cellZ - 1]);
+						city->CellCenterToPosition(cellX, cellZ, x, z);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[area.right - cellX - 1][area.bottom - cellZ - 1]);
 					}
 				}
 				break;
@@ -109,8 +109,8 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 				{
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
-						terrain->CellToWorld(cellX, cellZ, x, z);
-						editor->SetVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[area.bottom - cellZ - 1][area.right - cellX - 1]);
+						city->CellCenterToPosition(cellX, cellZ, x, z);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[area.bottom - cellZ - 1][area.right - cellX - 1]);
 					}
 				}
 				break;
@@ -119,15 +119,15 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 				{
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
-						terrain->CellToWorld(cellX, cellZ, x, z);
-						editor->SetVertex(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[cellZ - area.top][cellX - area.left]);
+						city->CellCenterToPosition(cellX, cellZ, x, z);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[cellZ - area.top][cellX - area.left]);
 					}
 				}
 				break;
 			}
 		}
 	}
-	editor->End();
+	terrain->Release();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

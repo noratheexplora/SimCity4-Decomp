@@ -134,8 +134,8 @@ public:
 	virtual void vfn_0x168();
 	virtual void vfn_0x16c();
 	virtual void vfn_0x170();
-	virtual int GetCellCountX();   // 0x174
-	virtual int GetCellCountZ();   // 0x178
+	virtual int CellCountX();   // 0x174
+	virtual int CellCountZ();   // 0x178
 };
 class cISTETerrain : public cIGZUnknown
 {
@@ -143,11 +143,11 @@ public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual float GetCellSize();   // 0x18
-	virtual int GetCellCountX();   // 0x1c
-	virtual int GetCellCountZ();   // 0x20
+	virtual float CellWidth();   // 0x18
+	virtual int CellCountX();   // 0x1c
+	virtual int CellCountZ();   // 0x20
 };
-class cISC424HourClock : public cIGZUnknown
+class cISC4Simulator : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -166,7 +166,7 @@ public:
 	virtual void vfn_0x40();
 	virtual void vfn_0x44();
 	virtual void vfn_0x48();
-	virtual bool AddDailyNotification(cIGZMessageTarget2 *target, int phase, const cRZString &name, int priority);   // 0x4c
+	virtual bool AddAgent(cIGZMessageTarget2 *target, int phase, const cRZString &name, int priority);   // 0x4c
 };
 class cISC4AnimationTimer : public cIGZUnknown
 {
@@ -218,7 +218,7 @@ extern cIGZUnknown *DAT_00b43d80;
 extern cISTETerrain *DAT_00b43cf4;
 extern cIGZUnknown *DAT_00b43da8;
 extern cIGZUnknown *DAT_00b43d00;
-extern cISC424HourClock *DAT_00b43d5c;
+extern cISC4Simulator *DAT_00b43d5c;
 extern cIGZMessageServer2 *DAT_00b43ccc;
 extern bool DAT_00b49ae8;
 
@@ -349,8 +349,8 @@ bool cSC4LotDeveloper::Init()
 				return false;
 			mCity->AddRef();
 		}
-		mCellCountX = mCity->GetCellCountX();
-		mCellCountZ = mCity->GetCellCountZ();
+		mCellCountX = mCity->CellCountX();
+		mCellCountZ = mCity->CellCountZ();
 		if (!mLotManager)
 		{
 			mLotManager = DAT_00b43d08;
@@ -406,9 +406,9 @@ bool cSC4LotDeveloper::Init()
 			if (!mTerrain)
 				return false;
 			mTerrain->AddRef();
-			mVertexCountX = mTerrain->GetCellCountX() + 1;
-			mCitySizeX = mTerrain->GetCellCountX() * mTerrain->GetCellSize();
-			mCitySizeZ = mTerrain->GetCellCountZ() * mTerrain->GetCellSize();
+			mVertexCountX = mTerrain->CellCountX() + 1;
+			mCitySizeX = mTerrain->CellCountX() * mTerrain->CellWidth();
+			mCitySizeZ = mTerrain->CellCountZ() * mTerrain->CellWidth();
 		}
 		if (!field_0x54)
 		{
@@ -430,15 +430,15 @@ bool cSC4LotDeveloper::Init()
 		field_0xac = 0;
 		if (!mBlockIterator)
 			mBlockIterator = new cScanningIterator;
-		mBlockIterator->SetArea(cRect(0, 0, mCity->GetCellCountX() / 4 - 1, mCity->GetCellCountZ() / 4 - 1));
+		mBlockIterator->SetArea(cRect(0, 0, mCity->CellCountX() / 4 - 1, mCity->CellCountZ() / 4 - 1));
 
-		cISC424HourClock *clock = DAT_00b43d5c;
+		cISC4Simulator *clock = DAT_00b43d5c;
 		if (!clock)
 			return false;
 		cRZString name("cSC4LotDeveloper");
-		clock->AddDailyNotification(this, 0, name, 2);
-		clock->AddDailyNotification(this, 4, name, 2);
-		clock->AddDailyNotification(this, 6, name, 2);
+		clock->AddAgent(this, 0, name, 2);
+		clock->AddAgent(this, 4, name, 2);
+		clock->AddAgent(this, 6, name, 2);
 		if (!mMessageServer)
 		{
 			mMessageServer = DAT_00b43ccc;

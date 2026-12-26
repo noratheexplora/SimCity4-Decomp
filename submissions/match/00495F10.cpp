@@ -40,14 +40,14 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual cIGZUnknown *GetVoid5();                             // +0x80
+	virtual cIGZUnknown *GetIGZUnknown();                             // +0x80
 };
 #define VFN4(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 #define VFN16(a) VFN4(a##0) VFN4(a##1) VFN4(a##2) VFN4(a##3)
 class cISC4Lot
 {
 public:
-	VFN16(0x0) VFN16(0x4)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN16(0x4)
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual int vfn_0x8c();
 };
@@ -120,7 +120,7 @@ public:
     void UnloadUnnecessaryModels();
     void DoLightingChanged();
     void DoOccupantHilighted(cISC4Occupant *a, int b, int c);
-    void DoLotStateChanged(cISC4Occupant *a, int b, int c);
+    void DoLotStateChanged(cISC4Lot *lot, int b, int c);
     char DoPropStateChanged(cISC4Occupant *a, char b);
 };
 SC4_ASSERT(assert_loader, offsetof(cSC4ModelMaker, mLoader) == 0xbc);
@@ -136,7 +136,7 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
     case 0x09d8e0b6: {
         cOccupantRef ref;
         ref.object = 0;
-        cIGZUnknown *source = message->GetVoid5();
+        cIGZUnknown *source = message->GetIGZUnknown();
         if (source != 0 && source->QueryInterface(0x26bb767e, ref.AsPPVoid())) {
             int position[3];
             int cellZ, cellX;
@@ -268,8 +268,8 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
         break;
     }
     case 0xe99b3d4d: {
-        cIGZUnknown *source = message->GetVoid5();
-        cISC4Occupant *lot = 0;
+        cIGZUnknown *source = message->GetIGZUnknown();
+        cISC4Lot *lot = 0;
         if (source != 0 && source->QueryInterface(0xe818fced, reinterpret_cast<void **>(&lot))) {
             int a = message->GetData1();
             int b = message->GetData2();

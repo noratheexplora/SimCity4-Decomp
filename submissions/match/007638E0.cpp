@@ -23,7 +23,7 @@ public:
 	virtual bool DoMessage(void *message) = 0;
 };
 
-class cIGZWin : public cIGZUnknown
+class cIGZWinGen : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -33,7 +33,7 @@ public:
 	virtual void SetWinProc(cIGZWinProc *proc);                        // +0x1c
 };
 
-bool SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t flags, uint32_t iid, void **window);   // 0x005F9480
+bool SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWinGen *parent, uint32_t flags, uint32_t iid, void **window);   // 0x005F9480
 
 class cScriptWindowProc : public cRZUnknown, public cIGZWinProc, public cIGZMessageTarget
 {
@@ -46,7 +46,7 @@ public:
 	virtual bool DoWinProcMessage(void *window, void *message);
 	virtual bool DoMessage(void *message);
 private:
-	cRZAutoRefCount<cIGZWin> mWindow;      // +0x10
+	cRZAutoRefCount<cIGZWinGen> mWindow;      // +0x10
 	cRZAutoRefCount<cIGZUnknown> mObject;  // +0x14
 	bool field_0x18;
 	int field_0x1c;                        // not set here

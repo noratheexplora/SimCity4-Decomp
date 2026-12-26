@@ -10,17 +10,17 @@
 class cSC4TrafficAutomaton;
 class cISC4NetworkOccupant;
 
-class cISC4AutomataManager
+class cISC4TrafficNetwork
 {
 public:
 	V16 V16 V1
-	virtual int CheckCollision(cISC4NetworkOccupant *network, cSC4TrafficAutomaton *automaton, unsigned int pathKey, float &distance);   // +0x84
+	virtual int CheckIntersection(cISC4NetworkOccupant *network, cSC4TrafficAutomaton *automaton, unsigned int pathKey, float &distance);   // +0x84
 };
 class cISC4City
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4AutomataManager *GetAutomataManager();   // +0xa0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();   // +0xa0
 };
 extern cISC4City *DAT_00b43cec;
 
@@ -30,8 +30,8 @@ class cSC4TrafficAutomaton
 {
 public:
 	V16 V4 V4 V4 V1 V1
-	virtual void SetFlag(int flag, int on);       // +0x78
-	virtual bool IsFlagSet(unsigned int flag);    // +0x7c
+	virtual void SetAutomataFlag(int flag, int on);       // +0x78
+	virtual bool CheckAutomataFlag(unsigned int flag);    // +0x7c
 	V16 V4 V1
 	virtual void vfn_0xd4();
 	V64 V16 V1 V1
@@ -54,17 +54,17 @@ bool cSC4TrafficAutomaton::DoStopSignTick(float dt)
 	StopRecord *record = recordsEnd[-1];
 	if (record->stopSignTime > 0.0f)
 	{
-		if (!IsFlagSet(0x20))
+		if (!CheckAutomataFlag(0x20))
 			return false;
 		if ((record->stopSignTime -= GetTimeScale() * dt) > 0.0f)
 			return true;
 	}
 	ReturnToDefaultSpeed();
-	SetFlag(0x20, 0);
-	SetFlag(0x10, 0);
-	cISC4AutomataManager *manager = DAT_00b43cec->GetAutomataManager();
+	SetAutomataFlag(0x20, 0);
+	SetAutomataFlag(0x10, 0);
+	cISC4TrafficNetwork *manager = DAT_00b43cec->GetTrafficNetwork();
 	float distance;
-	if (!manager->CheckCollision(mNetwork, this, GetPathKey(), distance))
+	if (!manager->CheckIntersection(mNetwork, this, GetPathKey(), distance))
 		vfn_0xd4();
 	return false;
 }

@@ -59,7 +59,7 @@ public:
 	virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4();
 	virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0(); virtual void vfn_0xE4();
 	virtual void vfn_0xE8();
-	virtual void GetCell(int *x, int *z);   // +0xEC
+	virtual void GetOccupiedCell(int *x, int *z);   // +0xEC
 };
 
 class cSC4Train;
@@ -93,7 +93,7 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual cISC4TrafficManager *GetTrafficManager();   // +0xA0
+	virtual cISC4TrafficManager *GetTrafficNetwork();   // +0xA0
 };
 
 extern cISC4City *gCity;                    // 00B43CEC
@@ -111,13 +111,13 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void SetPosition(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
-	virtual float GetLength();   // +0x44
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
+	virtual float GetRadius();   // +0x44
 	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78();
-	virtual bool HasFlag(int flag);   // +0x7C
+	virtual bool CheckAutomataFlag(int flag);   // +0x7C
 	virtual float GetOpacity();   // +0x80
 	virtual void SetOpacity(float opacity, float step);   // +0x84
 	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
@@ -134,7 +134,7 @@ public:
 	virtual void vfn_0x128(); virtual void vfn_0x12C(); virtual void vfn_0x130(); virtual void vfn_0x134();
 	virtual void vfn_0x138(); virtual void vfn_0x13C(); virtual void vfn_0x140(); virtual void vfn_0x144();
 	virtual void vfn_0x148();
-	virtual void SetDriveState(int state);   // +0x14C
+	virtual void UpdateOpacity(int state);   // +0x14C
 	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C();
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C();
 	virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17C();
@@ -149,7 +149,7 @@ public:
 	virtual void vfn_0x200(); virtual void vfn_0x204(); virtual void vfn_0x208(); virtual void vfn_0x20C();
 	virtual void SetPath(cISC4NetworkOccupant *occupant, int pathKey, const tPathPoints *path, int moveNow);   // +0x210
 	virtual void vfn_0x214(); virtual void vfn_0x218(); virtual void vfn_0x21C(); virtual void vfn_0x220();
-	virtual cISC4NetworkOccupant *GetOccupant();   // +0x224
+	virtual cISC4NetworkOccupant *GetNetworkOccupant();   // +0x224
 };
 
 class cSC4TrainCar : public cISC4TrainCar
@@ -186,7 +186,7 @@ public:
 #pragma code_seg(".text$0055A050")
 void cSC4Train::MoveCars(int driveState)
 {
-    cISC4TrafficManager *trafficManager = gCity->GetTrafficManager();
+    cISC4TrafficManager *trafficManager = gCity->GetTrafficNetwork();
     const tPathPoints *path = currentPath;
     bool onPath = false;
     bool placeFront = true;
@@ -217,19 +217,19 @@ void cSC4Train::MoveCars(int driveState)
     {
         cSC4TrainCar *car = *it;
         bool found = false;
-        if (opacity < 1.0f && HasFlag(1))
+        if (opacity < 1.0f && CheckAutomataFlag(1))
         {
             car->SetOpacity(opacity, 0.01f);
-            car->SetDriveState(driveState);
+            car->UpdateOpacity(driveState);
         }
         float radius;
         if (placeFront)
         {
-            float halfLength = car->GetLength() * 0.5f;
-            radius = halfLength + leader->GetLength() * 0.5f;
+            float halfLength = car->GetRadius() * 0.5f;
+            radius = halfLength + leader->GetRadius() * 0.5f;
         }
         else
-            radius = car->GetLength();
+            radius = car->GetRadius();
 
         while (onPath)
         {
@@ -293,11 +293,11 @@ void cSC4Train::MoveCars(int driveState)
 
             if (car == lastCar && cars.size() == carCount)
             {
-                cISC4NetworkOccupant *lastOccupant = lastCar->GetOccupant();
+                cISC4NetworkOccupant *lastOccupant = lastCar->GetNetworkOccupant();
                 if (occupant != lastOccupant && lastOccupant)
                 {
                     int x, z;
-                    lastOccupant->GetCell(&x, &z);
+                    lastOccupant->GetOccupiedCell(&x, &z);
                     trafficManager->RemoveVehicle(this, x, z);
                 }
             }
@@ -312,7 +312,7 @@ void cSC4Train::MoveCars(int driveState)
             }
             cS3DVector3 position = car->frontHitch - newDirection * 0.5f;
             newDirection.Scale(kUnitLength / newDirection.Length());
-            car->SetPosition(position, newDirection);
+            car->MoveTo(position, newDirection);
             car->hitchDirection = newDirection;
             car->SetLeader(leader);
             leader = car;

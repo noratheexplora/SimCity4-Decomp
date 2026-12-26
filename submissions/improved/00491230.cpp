@@ -104,11 +104,11 @@ class cIGZPersistResourceManager : public cIGZUnknown
 public:
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **object, uint32_t unknown, void *context);   // +0x0c
 };
-class cISC4ShadowList
+class cISC43DPlaceableObject
 {
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18)
-	virtual void AddShadow(int id);                              // +0x1c
+	virtual void AddOverlay(int id);                              // +0x1c
 };
 class cISC4Occupant : public cIGZUnknown
 {
@@ -118,9 +118,9 @@ public:
 	virtual uint32_t GetType();                                  // +0x1c
 	virtual void GetPosition(cS3DVector3 *position);             // +0x20
 	SLOT(0x24)
-	virtual void GetBounds(cS3DVector3 *minimum, cS3DVector3 *maximum);   // +0x28
+	virtual void GetBoundingBox(cS3DVector3 *minimum, cS3DVector3 *maximum);   // +0x28
 	SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44) SLOT(0x48)
-	virtual cISC4ShadowList *GetShadows();                       // +0x4c
+	virtual cISC43DPlaceableObject *GetPlaceableObject();                       // +0x4c
 };
 class cISC4BuildingOccupant : public cIGZUnknown
 {
@@ -175,30 +175,30 @@ class cS3DModel : public cIGZUnknown
 public:
 	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
 	virtual void GetMesh(int index, void **mesh);                // +0x18
-	virtual void GetBounds(cS3DBox *bounds);                     // +0x1c
+	virtual void GetBoundingBox(cS3DBox *bounds);                     // +0x1c
 };
 
-class cShadowRenderer
+class cISTEOverlayManager
 {
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28)
 	virtual int AddShadow(cGDTexture *texture, uint32_t vertexCount, const cS3DVector3 *positions, const cS3DVector2 *uvs, const cS3DBox *bounds, const cS3DTransform *transform);   // +0x2c
 };
-class cShadowManager
+class cISTETerrainView
 {
 public:
 	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28)
 	SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44)
-	virtual cShadowRenderer *GetRenderer(int index);             // +0x48
+	virtual cISTEOverlayManager *GetOverlayManager(int index);   // +0x48
 };
 #define SLOT8(a) SLOT(a##0) SLOT(a##4) SLOT(a##8) SLOT(a##c)
-class cISC43DRender
+class cISTETerrain
 {
 public:
 	SLOT8(0x0) SLOT8(0x1) SLOT8(0x2) SLOT8(0x3) SLOT8(0x4) SLOT8(0x5) SLOT8(0x6) SLOT8(0x7)
 	SLOT8(0x8) SLOT8(0x9) SLOT8(0xa) SLOT8(0xb) SLOT8(0xc) SLOT8(0xd) SLOT8(0xe) SLOT8(0xf)
 	SLOT(0x100) SLOT(0x104)
-	virtual cShadowManager *GetShadowManager();                  // +0x108
+	virtual cISTETerrainView *GetView();                         // +0x108
 };
 struct cCameraControl { char pad_0x00[0x154]; float scale; };    // +0x154
 
@@ -239,7 +239,7 @@ public:
 	char pad_0x14[4];
 	cCameraControl *mCameraControl;                              // +0x18
 	char pad_0x1c[0x70 - 0x1c];
-	cISC43DRender *mRender;                                      // +0x70
+	cISTETerrain *mTerrain;                                      // +0x70
 };
 
 #pragma code_seg(".text$00491230")
@@ -312,7 +312,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 			model->GetMesh(0, mesh.AsPPVoid());
 			if (mesh && mesh->GetPartCount() != 0 && (allowMultipart || mesh->GetPartCount() == 1))
 			{
-				model->GetBounds(&modelBounds);
+				model->GetBoundingBox(&modelBounds);
 				if ((modelBounds.maximum.y - modelBounds.minimum.y) * mCameraControl->scale < DAT_00b43cc4->renderProperties->minShadowHeight)
 					return false;
 				break;
@@ -342,21 +342,21 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 			GDGatherElements(vertexCount, geometry->vertices->format, &positions[0], geometry->vertices->data, 0, 0);
 			GDGatherElements(vertexCount, geometry->vertices->format, &uvs[0], geometry->vertices->data, 7, 0);
 			cRZAutoRefCount<cGDTexture> texture = material->texture;
-			cShadowManager *shadowManager = mRender->GetShadowManager();
-			if (shadowManager)
+			cISTETerrainView *terrainView = mTerrain->GetView();
+			if (terrainView)
 			{
-				cShadowRenderer *renderer = shadowManager->GetRenderer(0);
-				if (renderer)
+				cISTEOverlayManager *overlayManager = terrainView->GetOverlayManager(0);
+				if (overlayManager)
 				{
 					cS3DBox occupantBounds;
-					occupant->GetBounds(&occupantBounds.minimum, &occupantBounds.maximum);
+					occupant->GetBoundingBox(&occupantBounds.minimum, &occupantBounds.maximum);
 					int shadow;   // the binary chooses the box after it has pushed the transform: one call per arm
 					if (DAT_00b43cc4->preferences->shadowDetail >= 5)
-						shadow = renderer->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &worldBounds, &transform);
+						shadow = overlayManager->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &worldBounds, &transform);
 					else
-						shadow = renderer->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &occupantBounds, &transform);
+						shadow = overlayManager->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &occupantBounds, &transform);
 					if (shadow != -1)
-						occupant->GetShadows()->AddShadow(shadow);
+						occupant->GetPlaceableObject()->AddOverlay(shadow);
 				}
 			}
 		}

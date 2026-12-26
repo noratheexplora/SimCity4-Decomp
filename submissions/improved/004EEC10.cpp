@@ -4,12 +4,13 @@
 #define V4 V1 V1 V1 V1
 #define V11 V4 V1 V1 V1 V4
 struct cPosition { int x, y, z; };
-struct cISC4OccupantLocation { V4 V4 virtual void GetPosition(cPosition*); };
-struct cISC4Occupant {
-    V1 V1 virtual void Release(); V4 V1 virtual void GetPosition(cPosition*);
-    V11 V11 V1 V1 V4 V4 V4 V1 V1 V1 virtual cISC4OccupantLocation* GetLocation();
+struct cISC4Occupant { V1 V1 virtual void Release(); V4 V1 virtual void GetPosition(cPosition*); };
+struct cISC4NetworkOccupant {
+    V1 V1 virtual void Release(); V4 V1 V1
+    V11 V11 V1 V1 V4 V4 V4 V1 V1 V1 virtual cISC4Occupant* AsOccupant();
 };
 struct cOccupantHolder { cISC4Occupant* p; void** AsPPVoid(); };
+struct cNetworkOccupantHolder { cISC4NetworkOccupant* p; void** AsPPVoid(); };
 struct cIGZUnknownSource { virtual bool QueryInterface(unsigned, void**); };
 struct cIGZOccupantMessage {
     V1 V1 virtual void Release();
@@ -48,7 +49,7 @@ bool cSC4OccupantSounds::DoMessage(cIGZMessage2* msg)
         {
             case 0x89f10866:
             {
-                cOccupantHolder obj;
+                cNetworkOccupantHolder obj;
                 id = data->vfn_0x24();
                 bool has = data->vfn_0x34() ? data->vfn_0x38() != 0 : false;
                 unsigned soundID = (data->vfn_0x4c() & 2) ? 0xEA62C800 : 0xAA62C82A;
@@ -58,7 +59,7 @@ bool cSC4OccupantSounds::DoMessage(cIGZMessage2* msg)
                     data->vfn_0x80()->QueryInterface(0xa821ef94, obj.AsPPVoid());
                     if (!obj.p)
                         break;
-                    obj.p->GetLocation()->GetPosition(&pos);
+                    obj.p->AsOccupant()->GetPosition(&pos);
                     occupantPosition = pos;
                     sys->Play3D(soundID, id, &occupantPosition, 0);
                     if (obj.p)
@@ -97,7 +98,7 @@ bool cSC4OccupantSounds::DoMessage(cIGZMessage2* msg)
             }
             case 0xa9f10e45:
             {
-                cOccupantHolder obj;
+                cNetworkOccupantHolder obj;
                 if (!data->vfn_0x80())
                     goto releaseDataLast;
                 id = data->vfn_0x24();
@@ -111,7 +112,7 @@ bool cSC4OccupantSounds::DoMessage(cIGZMessage2* msg)
                     obj.p->Release();
                     goto releaseData;
                 }
-                obj.p->GetLocation()->GetPosition(&pos);
+                obj.p->AsOccupant()->GetPosition(&pos);
                 loopPosition = pos;
                 sys->Play3DLoop((flags & 2) ? 0xEA62C800 : 0xAA62C82A, id, &loopPosition, 0);
                 if (obj.p)
