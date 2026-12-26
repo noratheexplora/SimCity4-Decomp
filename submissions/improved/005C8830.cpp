@@ -1001,5 +1001,8 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 
 
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: the arguments collected for the console commands are strings (vector<cRZString>, 20 bytes each), not a vector of uint32; cRZDate is 8 bytes
+// improves: 005C8B30
+// submitted: noratheexplora; model Claude Opus 5.6
 // helpers-match: 005C8830 (file-static; integrated with their caller 005C8B30 once it matches)
 // improves: 005C8830 005C8B30
