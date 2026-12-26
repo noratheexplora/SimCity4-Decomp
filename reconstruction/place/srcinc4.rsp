@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0N@NKAEBFIE@coloroutline?$AA@
+/INCLUDE:??_C@_0N@NLIHOLOP@iexplore?4exe?$AA@
+/INCLUDE:??_C@_0N@NOODLLAE@INT_OVERFLOW?$AA@
+/INCLUDE:??_C@_0N@NPLLKIHN@MaxTurnAngle?$AA@
+/INCLUDE:??_C@_0N@OBPBEJP@kViewOffsetY?$AA@
 /INCLUDE:??_C@_0N@OGKFHKNC@job_location?$AA@
 /INCLUDE:??_C@_0N@OKFAMOHD@acceleration?$AA@
 /INCLUDE:??_C@_0N@OMDEEEIC@success_mood?$AA@
@@ -1608,4 +1613,3 @@
 /INCLUDE:?_M_erase@?$_Rb_tree@EU?$pair@$$CBEVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBEVcRZString@@@_STL@@@2@U?$less@E@2@V?$allocator@U?$pair@$$CBEVcRZString@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBEVcRZString@@@_STL@@@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@AAEXPAU?$_Rb_tree_node@H@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@Z
-/INCLUDE:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVcIBDDA72DDCell@@@_STL@@@2@@Z

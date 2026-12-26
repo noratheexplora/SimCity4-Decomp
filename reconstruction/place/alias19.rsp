@@ -1,3 +1,4 @@
+"/alternatename:?FindNode@tOpenRecordMap_0097A7DB@@QAEPAUtRecNode_0097A7DB@@ABUcGZPersistResourceKey@@@Z=?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z"
 "/alternatename:?FindNode@tOpenRecordMap_0097B813@@QAEPAUtRecNode_0097B813@@ABUcGZPersistResourceKey@@@Z=?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z"
 "/alternatename:?FindNode@tOpenRecordMap_0097BC17@@QAEPAUtRecNode_0097BC17@@ABUcGZPersistResourceKey@@@Z=?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z"
 "/alternatename:?FindNode@tRecordIndex@@QAEPAUtRecordDataInfo@@ABUKeyTGI@@@Z=?Find@tRecordIndex@@QAEPAUtHashNode@@ABUKeyTGI@@@Z"
@@ -878,7 +879,3 @@
 "/alternatename:?G123_Cb_0074FC20@@YAXXZ=?G130S_0074FC20@@YA_NXZ"
 "/alternatename:?G123_ChkA_005FD570_004588F0@@YA_NPAUG123_Sec_004588F0_004588F0@@II@Z=?F005FD570@@YA_NPAUG94A_005FD570@@II@Z"
 "/alternatename:?G123_ChkB_00603220_004588F0@@YA_NIPAUG123_Sec_004588F0_004588F0@@IH@Z=?G88F_00603220@@YA_NHHHH@Z"
-"/alternatename:?G123_D_0074FDC0@@YAXXZ=?G129_F_0074FDC0@@YAXXZ"
-"/alternatename:?G123_Sub_005D99A0@@YAXPAUG123_Strm_005E2AB0@@H@Z=?G172W_005D99A0_005D99A0@@YA_NPAUG172St_005D99A0_005D99A0@@PAUG172U_005D99A0_005D99A0@@@Z"
-"/alternatename:?G123_Sub_005DA580@@YAXPAUG123_Strm_005E2AB0@@PAX@Z=?Op70_005DA580@@YAPAUO70_005DA580@@PAU1@PBUS70_005DA580@@@Z"
-"/alternatename:?G1246_Rebalance@@YAXPAUG1246Node@@AAPAU1@@Z=?_Rebalance@@YAXPAU_Rb_tree_node_base@@AAPAU1@@Z"

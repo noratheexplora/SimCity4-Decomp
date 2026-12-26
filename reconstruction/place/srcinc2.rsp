@@ -1,3 +1,8 @@
+/INCLUDE:??_7cRZKeyboard@@6B@
+/INCLUDE:??_7cRZLanguageManager@@6B@
+/INCLUDE:??_7cRZLanguageManager@@6BcIGZSystemService@@@
+/INCLUDE:??_7cRZLanguageManager@@6BcRZUnknown@@@
+/INCLUDE:??_7cRZLanguageUtility@@6B@
 /INCLUDE:??_7cRZMessage2Standard@@6B@
 /INCLUDE:??_7cRZMutex@@6B@
 /INCLUDE:??_7cRZNetSocket_8201E0@@6B@
@@ -2309,7 +2314,3 @@
 /INCLUDE:??_C@_0BA@GGKNBEEM@linegridenabled?$AA@
 /INCLUDE:??_C@_0BA@GJKDALBO@FLT_STACK_CHECK?$AA@
 /INCLUDE:??_C@_0BA@GLPIOCOD@winflag_visible?$AA@
-/INCLUDE:??_C@_0BA@GNIPEPC@?5?$CC?$CFhs?$CC?0?5line?5?$CFd?$AA@
-/INCLUDE:??_C@_0BA@GNKEGBJG@TrackDataBlocks?$AA@
-/INCLUDE:??_C@_0BA@HBCGMAHC@kUseSecondStage?$AA@
-/INCLUDE:??_C@_0BA@HBOENDDD@?$CFs?$DN?$HL?$CF08x?0?$CF08x?$HN?5?$AA@

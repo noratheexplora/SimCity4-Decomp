@@ -1,3 +1,4 @@
+/INCLUDE:?erase@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@2@@Z
 /INCLUDE:?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$00@@V?$allocator@I@2@@_STL@@QAEIABI@Z
 /INCLUDE:?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@@Z
 /INCLUDE:?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessB@@V?$allocator@I@2@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@0@Z
@@ -660,13 +661,3 @@
 /INCLUDE:?m00533B00@?$gthkD4@$0A@@@W3AEXXZ
 /INCLUDE:?m00533B40@?$gthkD4@$0A@@@W3AEXXZ
 /INCLUDE:?m005343C0@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00534400@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00539660@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0053A410@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0053C8C0@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m0053C950@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0053C960@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0053CB30@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0053CB50@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m0053CCE0@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m0053CD00@?$gthkD4@$0A@@@W3AEXXZ

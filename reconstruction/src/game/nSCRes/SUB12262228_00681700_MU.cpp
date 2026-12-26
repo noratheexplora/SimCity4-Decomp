@@ -1,4 +1,3 @@
-// NM 00681700: orig 171 B, ours 171 B, 2 diff lines (gm1347 best 178 B, 17 lines); only `mov ecx,edi` (this for U ctor at +8) is scheduled before the first X vptr store instead of between the two; tried X/Y ctor forms, extra empty base, W level, virtual dtors
 #include <string>
 typedef unsigned int uint32_t;
 class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
@@ -73,32 +72,33 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree(void *);
-void *RZSTLAlloc(uint32_t);
+void RZSTLFree_00681700(void *);
+void *RZSTLAlloc_00681700(uint32_t);
 #include <vector>
 #include <map>
-struct G1724U_00681700 { virtual void u0(); unsigned rc; G1724U_00681700(); }; // ctor 0x0090DA1E
-struct G1724Y_00681700 : G1724U_00681700 { G1724Y_00681700() {} virtual void y0(); };
-struct __declspec(novtable) G1724I0_00681700 { virtual void a0(); };
-struct __declspec(novtable) G1724I1_00681700 { virtual void a1(); };
-struct G1724X_00681700 : G1724I0_00681700, G1724I1_00681700 { G1724Y_00681700 u8; G1724X_00681700() {} };
-struct G1724V_00681700 { int a[5]; };
-struct G1724Tm_00681700 { G1724Tm_00681700(int n); int t[4]; }; // ctor 0x0088FEDF
-struct G1724_00681700 : G1724X_00681700 {
+struct G1724U_00681700_00681700 { virtual void u0_00681700(); unsigned rc; G1724U_00681700_00681700(); };
+struct G1724Y_00681700_00681700 : G1724U_00681700_00681700 { G1724Y_00681700_00681700() {} virtual void y0_00681700(); };
+struct G1724I0_00681700_00681700 { virtual void a0_00681700(); };
+struct G1724I1_00681700_00681700 { virtual void a1_00681700(); };
+struct __declspec(novtable) G1724X_00681700_00681700 : G1724I0_00681700_00681700, G1724I1_00681700_00681700 { G1724Y_00681700_00681700 u8; };
+struct G1724V_00681700_00681700 { int a[5]; };
+struct G1724Tm_00681700_00681700 { G1724Tm_00681700_00681700(int n); int t[4]; }; // ctor 0x0088FEDF
+struct G1724_00681700_00681700 : G1724X_00681700_00681700 {
 	struct Z { unsigned v; Z() : v(0) {} } f10;
-	std::vector<G1724V_00681700> v14;
+	std::vector<G1724V_00681700_00681700> v14;
 	cRZString name;
 	struct B { bool v; B() : v(false) {} } b34;
-	std::map<int, G1724V_00681700> m38;
+	std::map<int, G1724V_00681700_00681700> m38;
 	int f44;
-	G1724Tm_00681700 tm;
-	G1724_00681700();
-	virtual void a0();
-	virtual void a1();
+	G1724Tm_00681700_00681700 tm;
+	G1724_00681700_00681700();
+	virtual void a0_00681700();
+	virtual void a1_00681700();
 };
 #pragma code_seg(".text$00681700")
-G1724_00681700::G1724_00681700() : name("none"), tm(5)
+G1724_00681700_00681700::G1724_00681700_00681700() : name("none"), tm(5)
 {
 	name.AddRef();
 }
 #pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
