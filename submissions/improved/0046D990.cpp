@@ -418,7 +418,7 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				std::map<cISC4Occupant *, uint8_t>::iterator found = iconsOfOccupant.find(occupant);
 				uint8_t icon = 1;
 				if (found == iconsOfOccupant.end())
-					iconsOfOccupant.insert(std::map<cISC4Occupant *, uint8_t>::value_type(occupant, icon));
+					iconsOfOccupant.insert(std::map<cISC4Occupant *, uint8_t>::value_type(marker.occupant, icon));
 				else
 					icon = ++found->second;
 				camera->ProjectPointToViewportCoordinates2D(place);

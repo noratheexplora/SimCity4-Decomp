@@ -1,6 +1,6 @@
-//@@block 00803370
 // CreateVertexNormals: computes a normal for every vertex of every saved vertex buffer as the area-weighted mean of the
-// normals of the triangles that use the vertex.
+// normals of the triangles that use the vertex. The class is the one of the matched 0x008038D0. UnsetValue() and the constructor
+// from one value are those of the matched 0x005B2B50: each call of the getter leaves one store of its union, here [esp+0x30].
 #include <vector>
 #include <algorithm>
 #include <math.h>
@@ -21,10 +21,23 @@ public:
 			insert(end(), newSize - size(), value);
 	}
 };
+union tUnsetComponent
+{
+	int bits;
+	float value;
+};
+extern tUnsetComponent DAT_00b4e714;    // fill value of an unset vector component
+inline float UnsetValue()
+{
+	union { int bits; float value; } unset;
+	unset.bits = DAT_00b4e714.bits;
+	return unset.value;
+}
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() : x(kUndefined), y(kUndefined), z(kUndefined) {}
+	cS3DVector3() : x(DAT_00b4e714.value), y(DAT_00b4e714.value), z(DAT_00b4e714.value) {}
+	explicit cS3DVector3(const float &value) : x(value), y(value), z(value) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other)
 	{
 		x = other.x;
@@ -45,8 +58,7 @@ struct cS3DVector3
 		y *= factor;
 		z *= factor;
 	}
-	float Length() const { return (float)sqrt(z * z + y * y + x * x); }
-	static float kUndefined;                                     // 0xB4E714
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 	static float kOne;                                           // 0xB0E378, 1.0f
 };
 template <class T> class cRZAutoRefCount
@@ -83,13 +95,17 @@ public:
 class cS3DMesh
 {
 public:
-	int field_0x0, field_0x4;
-	cRZAutoRefCount<cS3DPrimitiveBuffer> primitiveBuffer;                        // +0x08
+	cRZAutoRefCount<cS3DVertexBuffer> vertexBuffer;              // +0x00, what 008038D0 reads through the same slot
+	void *indexBuffer;                                           // +0x04
+	cRZAutoRefCount<cS3DPrimitiveBuffer> primitiveBuffer;        // +0x08
 };
-class cIS3DMeshSet
+class cIS3DVertexBufferSet                                       // iid 0x26A68448, see 008038D0
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual uint32_t GetCount();                                 // +0x0C
 	virtual cS3DMesh *GetMesh(uint32_t index);                   // +0x10
 };
 class cS3DTriangleIterator
@@ -104,40 +120,38 @@ private:
 };
 void __cdecl ComputeTriangleNormal(const cS3DVector3 *a, const cS3DVector3 *b, const cS3DVector3 *c, cS3DVector3 *normal);  // 0x0080B490
 
-class cS3DNormalBuilder
+class cS3DVertexColorizer
 {
 public:
 	void CreateVertexNormals();
 private:
 	void *model;                                                 // +0x00
-	cIS3DMeshSet * GetMeshSet() const { return meshSet; }
-	cIS3DMeshSet *meshSet;                                       // +0x04
-	int field_0x08;
-	std::vector<cRZAutoRefCount<cS3DVertexBuffer> > buffers;                     // +0x0c
+	cRZAutoRefCount<cIS3DVertexBufferSet> bufferSet;                       // +0x04, a smart pointer as in 008038D0
+	int vertexFormat;                                            // +0x08
+	std::vector<cRZAutoRefCount<cS3DVertexBuffer> > savedBuffers;   // +0x0c
 	char pad_0x18[0x24 - 0x18];
 	cRZVector<cRZVector<cS3DVector3> > normals;                  // +0x24
 };
 #pragma code_seg(".text$00803370")
-void cS3DNormalBuilder::CreateVertexNormals()
+void cS3DVertexColorizer::CreateVertexNormals()
 {
 	cS3DTriangleIterator triangles;
 	int corners[3];
 	cS3DVector3 points[3];
 	cRZVector<float> weights;
 	normals.clear();
-	normals.resize(buffers.size());
+	normals.resize(savedBuffers.size());
 	for (uint32_t i = 0; i < normals.size(); ++i)
 	{
-		uint32_t count = buffers[i]->count;
-		normals[i].resize(count);
+		uint32_t count = savedBuffers[i]->count;
+		normals[i].resize(count, cS3DVector3(UnsetValue()));
 		weights.resize(count);
 		std::fill(weights.begin(), weights.end(), 0.0f);
-		cS3DVertexBuffer *buffer = buffers[i];
-		char *data = buffer->data;
-		int stride = buffer->stride;
-		for (uint32_t primitive = 0; primitive < GetMeshSet()->GetMesh(i)->primitiveBuffer->primitives.size(); ++primitive)
+		char *data = savedBuffers[i]->data;
+		int stride = savedBuffers[i]->stride;
+		for (uint32_t primitive = 0; primitive < bufferSet->GetMesh(i)->primitiveBuffer->primitives.size(); ++primitive)
 		{
-			triangles.Init(GetMeshSet()->GetMesh(i), primitive);
+			triangles.Init(bufferSet->GetMesh(i), primitive);
 			while (triangles.GetNext(corners))
 			{
 				points[0] = *reinterpret_cast<cS3DVector3 *>(data + corners[0] * stride);
@@ -154,8 +168,7 @@ void cS3DNormalBuilder::CreateVertexNormals()
 				weights[corners[2]] += weight;
 			}
 		}
-		int vertexCount = weights.size();
-		for (int k = 0; k < vertexCount; ++k)
+		for (int k = 0; k < (int)weights.size(); ++k)
 		{
 			if (weights[k] > 0.0f)
 				normals[i][k] /= weights[k];
@@ -164,4 +177,3 @@ void cS3DNormalBuilder::CreateVertexNormals()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00803370

@@ -53,6 +53,7 @@ struct cS3DVector4
 	cS3DVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
 	cS3DVector4(const cS3DVector4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+	float &operator[](int i) { return (&x)[i]; }
 };
 
 class cS3DCamera
@@ -114,15 +115,17 @@ struct cS3DMatrix4
 		return *this;
 	}
 };
-// "column" points to the first element of a matrix column
 inline float Dot(const cS3DVector4 &row, const float *column)
 {
 	return (row.x * column[0] + row.y * column[4] + row.z * column[8]) + row.w * column[12];
 }
-__forceinline cS3DVector4 operator*(const cS3DVector4 &row, const cS3DMatrix4 &m)   // codegen-only: cl does not expand it otherwise
+__forceinline cS3DVector4 operator*(const cS3DVector4 &row, const cS3DMatrix4 &m) // codegen-only: cl does not expand it otherwise
 {
-	const float *columns = &m.rows[0].x;
-	return cS3DVector4(Dot(row, columns), Dot(row, columns + 1), Dot(row, columns + 2), Dot(row, columns + 3));
+	const float *column = &m.rows[0].x;
+	cS3DVector4 result;
+	for (int i = 0; i < 4; ++i)
+		result[i] = Dot(row, column + i);
+	return result;
 }
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)   // codegen-only: cl does not expand it otherwise
 {

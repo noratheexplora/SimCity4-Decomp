@@ -113,8 +113,8 @@ void DrawRotatedBuffer(cIGZBuffer *dst, cIGZBuffer *src, int x, int y, uint32_t 
 		{
 			int srcPitch = src->GetPitch();
 			uint32_t *srcRow = (uint32_t *)(src->GetBits() + (columnAxis.y * dx + rowAxis.y * dy + startY) * srcPitch) + (columnAxis.x * dx + rowAxis.x * dy + startX);
-			int columnStep = columnAxis.y * srcPitch + columnAxis.x * 4;
 			int rowStep = rowAxis.y * srcPitch + rowAxis.x * 4;
+			int columnStep = columnAxis.y * srcPitch + columnAxis.x * 4;
 			if (dst->Lock(0x8040))
 			{
 				int dstPitch = dst->GetPitch();
