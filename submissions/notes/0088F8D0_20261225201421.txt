@@ -1,0 +1,1 @@
+0088F8D0	noratheexplora	batch129: the end was scanned again in the complete function (11 spellings, 5 declaration forms, 26 combinations): none better than the recorded 4 lines; testing rank == 0 instead of the empty list gives 2 lines but is another condition than the original's (it compares the two vector pointers). Written from the binary only.
