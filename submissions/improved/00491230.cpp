@@ -36,7 +36,7 @@ struct cS3DBox
 };
 
 // codegen-only: __forceinline on the two constructors and the two RotateY functions. Each one
-// alone as plain inline raises the strict distance from 177 to 198, 316, 293 and 298.
+// alone as plain inline raises rel from 0.046 to 0.069, 0.255, 0.173 and 0.260.
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
@@ -126,19 +126,19 @@ class cISC4BuildingOccupant : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34)
-	virtual uint32_t GetBuildingType();                          // +0x38
+	virtual int GetOrientation();                          // +0x38
 };
 class cISC4PropOccupant : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20)
-	virtual uint32_t GetPropType();                              // +0x24
+	virtual int GetOrientation();                              // +0x24
 };
 class cISC4FloraOccupant : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c)
-	virtual uint32_t GetFloraType();                             // +0x30
+	virtual int GetOrientation();                             // +0x30
 };
 
 struct cGDVertexBuffer
@@ -214,7 +214,7 @@ struct cSC4AppGlobals
 extern cSC4AppGlobals *DAT_00b43cc4;
 
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, bool *value);   // 0x005FD390
-uint32_t FindModelInstanceID(cISC4Occupant *occupant, int zoom, int rotation, uint32_t modelType, bool viewIndependent, uint32_t *type, uint32_t *group);   // 0x00497180
+uint32_t FindModelInstanceID(cISC4Occupant *occupant, int zoom, int rotation, int orientation, bool viewIndependent, uint32_t *type, uint32_t *group);   // 0x00497180
 void TransformBox(const cS3DTransform *transform, cS3DBox *box);   // 0x007F8170
 void GDGatherElements(uint32_t count, const char *format, void *target, const void *source, uint32_t element, uint32_t index);   // 0x008D0520
 
@@ -232,7 +232,7 @@ class cSC4ModelMaker
 {
 public:
 	bool CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int rotation);
-	void ApplyModelTransform(cISCPropertyHolder *properties, bool viewIndependent, uint32_t modelType, const cS3DVector3 &position, int rotation, cS3DTransform &transform);   // 0x0048FA40
+	void ApplyModelTransform(cISCPropertyHolder *properties, bool viewIndependent, int orientation, const cS3DVector3 &position, int rotation, cS3DTransform &transform);   // 0x0048FA40
 
 	char pad_0x00[0x10];
 	cIGZPersistResourceManager *mResourceManager;                // +0x10
@@ -259,10 +259,10 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 		queriedBuilding->Release();
 	// The binary keeps the network comparison as a byte and tests it after the arms.
 	bool hasShadow = true;
-	uint32_t modelType;
+	int orientation;
 	if (building)
 	{
-		modelType = building->GetBuildingType();
+		orientation = building->GetOrientation();
 		bool noBuildingShadow = false;
 		if (GetPropertyValue(properties, 0xea3209f9, &noBuildingShadow) && noBuildingShadow)
 			return false;
@@ -277,16 +277,16 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 			bool castsShadow;
 			if (!GetPropertyValue(properties, 0x8a5e5db8, &castsShadow) || !castsShadow)
 				return false;
-			modelType = prop->GetPropType();
+			orientation = prop->GetOrientation();
 		}
 		else
 		{
 			cRZAutoRefCount<cISC4FloraOccupant> flora = QueryFor<cISC4FloraOccupant>(occupant, 0xc83dd057);
 			if (flora)
-				modelType = flora->GetFloraType();
+				orientation = flora->GetOrientation();
 			else
 			{
-				modelType = 0;
+				orientation = 0;
 				hasShadow = occupant->GetType() == 0x2890d4de;
 			}
 		}
@@ -303,7 +303,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 	for (modelZoom = zoom; modelZoom >= 0; --modelZoom)
 	{
 		cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, 0);
-		key.instance = FindModelInstanceID(occupant, modelZoom, shadowRotation, modelType, viewIndependent, &key.type, &key.group);
+		key.instance = FindModelInstanceID(occupant, modelZoom, shadowRotation, orientation, viewIndependent, &key.type, &key.group);
 		if (key.instance != 0)
 		{
 			cRZAutoRefCount<cS3DModel> model;
@@ -325,7 +325,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 	cS3DTransform transform;
 	cS3DVector3 position;
 	occupant->GetPosition(&position);
-	ApplyModelTransform(properties, viewIndependent, modelType, position, 0, transform);
+	ApplyModelTransform(properties, viewIndependent, orientation, position, 0, transform);
 	transform.RotateY(-1.5707964f);
 	cS3DBox worldBounds = modelBounds;
 	TransformBox(&transform, &worldBounds);
@@ -350,8 +350,11 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 				{
 					cS3DBox occupantBounds;
 					occupant->GetBounds(&occupantBounds.minimum, &occupantBounds.maximum);
-					int shadow = renderer->AddShadow(texture, vertexCount, &positions[0], &uvs[0],
-						DAT_00b43cc4->preferences->shadowDetail >= 5 ? &worldBounds : &occupantBounds, &transform);
+					int shadow;   // the binary chooses the box after it has pushed the transform: one call per arm
+					if (DAT_00b43cc4->preferences->shadowDetail >= 5)
+						shadow = renderer->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &worldBounds, &transform);
+					else
+						shadow = renderer->AddShadow(texture, vertexCount, &positions[0], &uvs[0], &occupantBounds, &transform);
 					if (shadow != -1)
 						occupant->GetShadows()->AddShadow(shadow);
 				}
@@ -363,3 +366,4 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant *occupant, int zoom, int
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00491230
+// cleaner: the three occupant getters are GetOrientation() returning int (class table and callee bodies), not type getters
