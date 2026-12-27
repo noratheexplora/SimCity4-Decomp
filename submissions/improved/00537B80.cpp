@@ -10,7 +10,7 @@ extern float g_zero_b22898;         // 0x00B22898
 extern const float g_one_b09b34;    // 0x00B09B34 (1.0f)
 inline float Length(float x, float y, float z) { return (float)sqrt(x * x + (y * y + z * z)); }
 // codegen-only: __forceinline on Normalize, SetNormalized, both matrix products, the matrix constructor, SetRotationBetween and both
-// SetRotation: the original expands them; each plain form was compiled alone and is worse.
+// SetRotation: the original expands them; each plain form was compiled alone in this file and is worse.
 struct cS3DVector3
 {
 	float x, y, z;
@@ -23,13 +23,14 @@ struct cS3DVector3
 	const float &operator[](int i) const { return (&x)[i]; }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	// a loop over the components, as in 00535560: the binary keeps the factor on the x87 stack after the last product
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float Dot(const cS3DVector3 &o) const { return z * o.z + y * o.y + x * o.x; }
+	cS3DVector3 &operator*=(float f) { for (int i = 0; i < 3; ++i) (*this)[i] *= f; return *this; }
+	float Dot(const cS3DVector3 &o) const { return x * o.x + (y * o.y + z * o.z); }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
 	float LengthSquared() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared()); }
-	__forceinline void Normalize() { *this *= g_one_b09b34 / Length(); }
+	// a running sum in the order x, z, y, as in SetLength of the matched 0059A820 and in the draft of 005372F0
+	float Length() const { float sum = x * x; sum += z * z; sum += y * y; return (float)sqrt(sum); }
+	// here the squares are added x, y, z (0x00537E08), so this one does not use Length()
+	__forceinline void Normalize() { *this *= g_one_b09b34 / (float)sqrt(LengthSquared()); }
 	__forceinline void SetNormalized(const cS3DVector3 &v) { float f = g_one_b09b34 / ::Length(v.x, v.y, v.z); Set(v.x * f, v.y * f, v.z * f); }
 };
 extern const cS3DVector3 g_down_b09b58;   // 0x00B09B58
@@ -38,7 +39,7 @@ struct cS3DQuaternion
 	cS3DVector3 axis;
 	float w;
 	cS3DQuaternion() {}
-	// by value, as 005368B0 shows too: the binary squares a copy of each component (fld st(0); fmulp)
+	// by value, as the draft of 005368B0 shows too: the binary squares a copy of each component (fld st(0); fmulp)
 	float operator[](int i) const { return (&axis.x)[i]; }
 	// Shortest rotation that turns one direction into the other, expanded in 004FD420 and 00535560 too.
 	__forceinline void SetRotationBetween(const cS3DVector3 &from, const cS3DVector3 &to)
@@ -56,18 +57,19 @@ struct cS3DQuaternion
 			// the binary squares from.x read from the source vector and the negated from.y
 			if (from.x * from.x + axis.z * axis.z < 0.0001f * 0.0001f)
 				axis.Set(-from.z, 0.0f, from.x);
-			axis.Normalize();
+			axis *= g_one_b09b34 / axis.Length();
 		}
 		else
 		{
-			axis.SetNormalized(from.Cross(to));
+			axis = from.Cross(to);
+			// copied first and then scaled, as SetNormalized in the draft of 005372F0 does; the sum of the squares is z, y, x at 0x005380CF
+			axis *= g_one_b09b34 / ::Length(axis.x, axis.y, axis.z);
 			axis *= (float)sqrt((1.0f - cosine) * 0.5f);
 			w = (float)sqrt((1.0f + cosine) * 0.5f);
 		}
 	}
 
 };
-inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + (a.y * b.y + a.z * b.z); }
 // layout and identity as in the matched 005AE6E0 and 00569E70
 struct cS3DMatrix3
 {
@@ -80,7 +82,7 @@ struct cS3DMatrix3
 		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
 		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
-	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(::Dot(rows[0], v), ::Dot(rows[1], v), ::Dot(rows[2], v)); }
+	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(rows[0].Dot(v), rows[1].Dot(v), rows[2].Dot(v)); }
 	__forceinline cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
 		return cS3DVector3(rows[0].x * v[0] + rows[1].x * v[1] + rows[2].x * v[2],
@@ -208,6 +210,7 @@ void cSC4Helicopter::UpdateSpotlight()
 		beamDirection = body->pose->rotation.TransposedMultiply(beamDirection);
 		beamDirection.Normalize();
 	}
+	// codegen-only: read by index; with direction.y the draft is further from the binary
 	if (!(direction[1] < 0.0f) || !g_b43dd0->Pick(&beamTransform.position, &direction, &spotTarget, 0, 1))
 	{
 		if (spot->IsRunning())

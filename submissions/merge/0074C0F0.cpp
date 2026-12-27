@@ -233,7 +233,7 @@ public:
 		SetFlagsWhere(&cSTETerrain::Test741B80, 0x10);
 	}
 	// 0x0074B570, expanded in CreateShoreCliffs.
-	void TraceShore(uint32_t cell, std::deque<uint32_t> *shore, uint16_t mask)
+	void GetShoreStartingAtVert(uint32_t cell, std::deque<uint32_t> *shore, uint16_t mask)
 	{
 		shore->clear();
 		shore->push_back(cell);
@@ -277,8 +277,8 @@ private:
 	char redisplayRegion[0x5c - 0x40];                  // +0x40
 	uint32_t cellCount;                                 // +0x5c
 	char pad_0x60[0x6c - 0x60];
-	std::vector<cTerrainCell> cells;                    // +0x6c
-	char pad_0x78[4];
+	cTerrainCell *cells;                                // +0x6c
+	char pad_0x70[0x7c - 0x70];
 	float seaLevel;                                     // +0x7c
 };
 // Integrated in GM1522_007409B0_MU.cpp. Its body is visible in the binary: the region of MarkShoreCells is built after
@@ -310,7 +310,7 @@ bool cSTETerrain::CreateShoreCliffs(bool redisplay)
 			if (!(flags & 1) && (flags & 0x10))
 			{
 				std::deque<uint32_t> shore;
-				TraceShore(cell, &shore, 1);
+				GetShoreStartingAtVert(cell, &shore, 1);
 				if (AnalyzeShoreAndCreateCliffs(shore))
 					changed = true;
 			}

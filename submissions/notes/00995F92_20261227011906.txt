@@ -1,0 +1,1 @@
+00995F92	noratheexplora	b130 qa: 1 to 8 extra symbols (diagnosis) keep the 2 rows; early return with one ImmNotifyIME call 0.506, one bool result 0.429, switch on open 0.152. push [member] / xor / call occurs nowhere else in the exe. Written from the binary only.

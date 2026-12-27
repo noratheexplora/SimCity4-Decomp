@@ -1,0 +1,1 @@
+007BD3D0	noratheexplora	Correction of the note of 2026-12-26 ('not a library difference'): that is wrong. The recorded draft is byte-identical when it is compiled with the STLport 4.5.3 headers, and 41 rows off with 4.6.0. The += growth comes from the library version, so there is nothing to gain by changing the text. Stopped.

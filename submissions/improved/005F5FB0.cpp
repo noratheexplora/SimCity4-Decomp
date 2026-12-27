@@ -18,14 +18,15 @@ struct cS3DVector3
 	cS3DVector3 operator*(const float &f) const { return cS3DVector3(x * f, y * f, z * f); }
 	void operator*=(float f) { x *= f; y *= f; z *= f; }
 	void operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; }
+	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
 };
 
-// cS3DMatrix3 and cS3DTransform as in 005CC820 and 00547EF0
+// cS3DMatrix3 and cS3DTransform as in 005CC820 and 005F20A0; the product with Dot as in the matched 005B3430 and 0046C8B0
 // codegen-only: __forceinline on the two RotateY and on TransformPoint; each was compiled alone as a plain member in this
-// file: cl then leaves calls (rel 0.055 against 0.337, 0.421 and 0.447), the binary has none
+// file: cl then leaves calls (rel 0.024 against 0.344, 0.437 and 0.447), the binary has none
 struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
@@ -48,9 +49,7 @@ struct cS3DMatrix3
 	}
 	cS3DVector3 operator*(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(rows[0][0] * v.x + (rows[0][1] * v.y + rows[0][2] * v.z),
-		                   rows[1][0] * v.x + (rows[1][1] * v.y + rows[1][2] * v.z),
-		                   rows[2][0] * v.x + (rows[2][1] * v.y + rows[2][2] * v.z));
+		return cS3DVector3(rows[0].Dot(v), rows[1].Dot(v), rows[2].Dot(v));
 	}
 };
 struct cS3DTransform
@@ -159,16 +158,16 @@ template <class T> struct cGameVector : std::vector<T>
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 
-class cS3DCamera
+class SC4ViewUtilities
 {
 public:
-	float PixelsToWorld(float pixels) const;              // 0x007F6690
+	float ViewportUnitsToWorldUnits(float units);          // 0x007F6690
 	char pad_0x00[0x0c];
 	int zoom;                                             // +0x0c
 	char pad_0x10[0x54 - 0x10];
 	cS3DVector3 direction;                                // +0x54
 };
-extern cS3DCamera *DAT_00b43dd8;
+extern SC4ViewUtilities *DAT_00b43dd8;
 
 struct sLineSize
 {
@@ -214,8 +213,8 @@ class cISC43DRender
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT(0x70) SLOT(0x74)
-	virtual void vfn_0x78(cS3DModelInstanceBase *model);
-	virtual void vfn_0x7c(cS3DModelInstanceBase *model, int);
+	virtual void MoveModel(cS3DModelInstanceBase *model);
+	virtual void ChangeModel(cS3DModelInstanceBase *model, long);
 };
 extern cISC43DRender *DAT_00b43dd0;
 
@@ -289,14 +288,14 @@ void cSC4SignpostOccupant::RebuildModel()
 		maxHeight = 24;
 	}
 
-	cS3DCamera *camera = DAT_00b43dd8;
-	float scale = DAT_00aa523c[camera->zoom];
-	float textWidth = camera->PixelsToWorld((float)totalWidth) * scale;
-	float textHeight = camera->PixelsToWorld((float)maxHeight) * scale;
+	SC4ViewUtilities *view = DAT_00b43dd8;
+	float scale = DAT_00aa523c[view->zoom];
+	float textWidth = view->ViewportUnitsToWorldUnits((float)totalWidth) * scale;
+	float textHeight = view->ViewportUnitsToWorldUnits((float)maxHeight) * scale;
 	float halfWidth = textWidth * 0.5f;
-	float margin = camera->PixelsToWorld(8.0f) * scale;
-	float poleHeight = camera->PixelsToWorld(64.0f) * scale;
-	float poleWidth = camera->PixelsToWorld(8.0f) * scale;
+	float margin = view->ViewportUnitsToWorldUnits(8.0f) * scale;
+	float poleHeight = view->ViewportUnitsToWorldUnits(64.0f) * scale;
+	float poleWidth = view->ViewportUnitsToWorldUnits(8.0f) * scale;
 	float poleRight = poleWidth * 0.5;
 
 	float top = 2.0f * margin + poleWidth + poleHeight + textHeight;
@@ -345,7 +344,7 @@ void cSC4SignpostOccupant::RebuildModel()
 		sLineSize size;
 		mLines[i]->GetTextureArea(&area);
 		mLines[i]->GetSize(&size);
-		lineRight += camera->PixelsToWorld((float)size.width) * scale;
+		lineRight += view->ViewportUnitsToWorldUnits((float)size.width) * scale;
 		SetVertex(mTextVertices[vertex++], lineLeft, textTop, 0.0f, area.left, area.top);
 		SetVertex(mTextVertices[vertex++], lineLeft, textBottom, 0.0f, area.left, area.bottom);
 		SetVertex(mTextVertices[vertex++], lineRight, textBottom, 0.0f, area.right, area.bottom);
@@ -355,9 +354,9 @@ void cSC4SignpostOccupant::RebuildModel()
 
 	if (mEditing)
 	{
-		float gap = camera->PixelsToWorld(2.0f);
+		float gap = view->ViewportUnitsToWorldUnits(2.0f);
 		lineLeft += gap;
-		lineRight += camera->PixelsToWorld(2.0f) * scale + gap;
+		lineRight += view->ViewportUnitsToWorldUnits(2.0f) * scale + gap;
 		SetVertex(mCaret[0], lineLeft, textTop, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
 		SetVertex(mCaret[1], lineLeft, textBottom, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
 		SetVertex(mCaret[2], lineRight, textBottom, 0.0f, kCaretColor[0], kCaretColor[1], kCaretColor[2], kCaretColor[3]);
@@ -366,7 +365,7 @@ void cSC4SignpostOccupant::RebuildModel()
 
 	mTransform.ClearScale();
 	mTransform.ClearRotation();
-	mTransform.RotateY(atan2f(-camera->direction.x, -camera->direction.z));
+	mTransform.RotateY(atan2f(-view->direction.x, -view->direction.z));
 
 	mLocalBounds.min.Set(left, tipBottom, 0.0f);
 	mLocalBounds.max.Set(right, top, 0.0f);
@@ -399,8 +398,8 @@ void cSC4SignpostOccupant::RebuildModel()
 	if (IsFlagSet(2))
 	{
 		cISC43DRender *render = DAT_00b43dd0;
-		render->vfn_0x78(this);
-		render->vfn_0x7c(this, 3);
+		render->MoveModel(this);
+		render->ChangeModel(this, 3);
 	}
 }
 #pragma code_seg()

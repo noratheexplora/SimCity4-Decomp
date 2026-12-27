@@ -1,0 +1,1 @@
+0057C7C0	noratheexplora	Batch 130 qc: 10 more forms: position built by the three-float constructor of the matched twin 0057CB90 (same constant 00B22B5C), default arguments, one-float constructor, push_back() without argument, insert(end(), leak) at the call (0.167): the same 2 rows or worse. Symbol count 1 to 16 has NO effect. Written from the binary only.

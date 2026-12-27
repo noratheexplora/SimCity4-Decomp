@@ -6,7 +6,9 @@ struct cRZRect { int left, top, right, bottom; };
 inline int FloorDivide(int value, int divisor)
 {
 	int quotient = value / divisor;
-	if (value >= 0 || quotient * divisor == value)
+	if (value >= 0)
+		return quotient;
+	if (quotient * divisor == value)
 		return quotient;
 	return quotient - 1;
 }

@@ -1,0 +1,1 @@
+006B0900	noratheexplora	Exact with a one-use float local for the score (4 rows without); 16 other texts not exact, and the sibling 0x45EF50 needs its local only because it is changed after it is set. Found by trying, held.

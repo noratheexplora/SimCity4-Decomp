@@ -1,0 +1,1 @@
+0061A190	noratheexplora	b130 oc: the only near callee with a visible source, cSC4EdgeConnectionStore::Write 0x00619C10, written with its real body above the function: no change (0.204, 101 rows). Symbol counts 0 to 31 (scan of 27 Dec): no change either. Left as before: only the inner address, original (begin + j*24) + i*76, ours (j + i) + begin. Written from the binary only.

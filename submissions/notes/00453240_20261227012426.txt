@@ -1,0 +1,1 @@
+00453240	noratheexplora	b130 xb: held form still exact. No matched or integrated file was found with a condition on a constant local that cl folds. The shared function 0x00949ADE is called out of line from other classes (0x00448522 in 0x004484D0), which speaks against an inline base PostFrameWorkInit that returns true. Held. Written from the binary only.

@@ -201,7 +201,7 @@ bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint32_t &val
 class cRZRandomMT
 {
 public:
-	uint32_t Uniform(uint32_t first, uint32_t count);   // 0x00913A14
+	int32_t RandRange(int32_t lower, int32_t upper);   // 0x00913A14, as in the integrated RZRandomMT.cpp
 	uint32_t state[624];
 	uint32_t *next;
 	int left;
@@ -223,8 +223,8 @@ typedef std::list<sPropPlace> PropPlaceList;
 class cSC4PropDeveloper
 {
 public:
-	void UpdateOptionalProps(int tractX, int tractZ);
-	bool CreateProp(sPropPlace *place, int requester);   // 0x006F1620
+	void UpdateTract(int tractX, int tractZ);
+	bool SelectAndCreateProp(sPropPlace *place, int requester);   // 0x006F1620
 
 	uint8_t pad_0x000[0x38];
 	cRZRandomMT random;                            // +0x38
@@ -241,7 +241,7 @@ public:
 // surplus props and creates missing ones at random places.
 // Written from the binary only.
 #pragma code_seg(".text$006F4080")
-void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
+void cSC4PropDeveloper::UpdateTract(int tractX, int tractZ)
 {
 	int requesterCount = requesters.size();
 	std::vector<PropPlaceList> placed;
@@ -340,41 +340,43 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 						prop->Release();
 						continue;
 					}
-					if (isFree[index])
+					if (!isFree[index])
 					{
-						isFree[index] = false;
-						--freeCount;
-						uint32_t requester;
-						if (GetPropertyValue(prop->AsPropertyHolder(), 0x89a1c16c, requester))
+						prop->Release();
+						continue;
+					}
+					isFree[index] = false;
+					--freeCount;
+					uint32_t requester;
+					if (GetPropertyValue(prop->AsPropertyHolder(), 0x89a1c16c, requester))
+					{
+						bool keep = true;
+						if (requesters[requester]->ChoosesProp())
 						{
-							bool keep = true;
-							if (requesters[requester]->ChoosesProp())
+							keep = false;
+							cISC4PropOccupant *propOccupant;
+							if (prop->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&propOccupant)))
 							{
-								keep = false;
-								cISC4PropOccupant *propOccupant;
-								if (prop->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&propOccupant)))
-								{
-									propTypes[0] = propOccupant->GetPropType();
-									if (requesters[requester]->ChooseProp(propTypes, x, z) == propTypes[0])
-										keep = true;
-									propOccupant->Release();
-								}
+								propTypes[0] = propOccupant->GetPropType();
+								if (requesters[requester]->ChooseProp(propTypes, x, z) == propTypes[0])
+									keep = true;
+								propOccupant->Release();
 							}
-							if (keep)
-							{
-								prop->AddRef();
-								placed[requester].push_back(sPropPlace(x, z, objects, index, prop));
-								++placedCounts[requester];
-								++placedCount;
-							}
-							else
-							{
-								propManager->RemovePropA(prop);
-								isFree[index] = true;
-								++freeCount;
-								prop->Release();
-								continue;
-							}
+						}
+						if (keep)
+						{
+							prop->AddRef();
+							placed[requester].push_back(sPropPlace(x, z, objects, index, prop));
+							++placedCounts[requester];
+							++placedCount;
+						}
+						else
+						{
+							propManager->RemovePropA(prop);
+							isFree[index] = true;
+							++freeCount;
+							prop->Release();
+							continue;
 						}
 					}
 				}
@@ -428,7 +430,7 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 	{
 		if (wantedCounts[i] < placedCounts[i])
 		{
-			uint32_t skip = random.Uniform(0, placedCounts[i]);
+			uint32_t skip = random.RandRange(0, placedCounts[i]);
 			PropPlaceList::iterator it = placed[i].begin();
 			for (; skip != 0; --skip)
 				++it;
@@ -450,11 +452,11 @@ void cSC4PropDeveloper::UpdateOptionalProps(int tractX, int tractZ)
 			int missing = wantedCounts[i] - placedCounts[i];
 			while (missing != 0 && freeTotal > 0)
 			{
-				uint32_t skip = random.Uniform(0, freeTotal);
+				uint32_t skip = random.RandRange(0, freeTotal);
 				PropPlaceList::iterator it = freePlaces.begin();
 				for (; skip != 0; --skip)
 					++it;
-				if (CreateProp(&*it, i))
+				if (SelectAndCreateProp(&*it, i))
 					--missing;
 				freePlaces.erase(it);
 				--freeTotal;

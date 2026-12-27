@@ -1,0 +1,1 @@
+00822DF0	noratheexplora	b130 om: skipped after a check with STLport 4.5.3: the literal, cRZString('/', 1), cRZString("/", 1) and std::string(1, '/') give the same rows with 4.5.3 as with 4.6.0 (0.060 to 0.210), so the version does not explain the expanded one-character temporary. Written from the binary only.

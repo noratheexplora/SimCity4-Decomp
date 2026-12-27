@@ -40,7 +40,7 @@ public:
 	virtual bool GetPropertyList(cIGZPropertyEnumerator **outList) = 0;   // +0x10
 };
 
-class cISCResExemplar
+class cISCResExemplarCohort
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
@@ -52,7 +52,7 @@ public:
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
 	virtual void vfn_0x20() = 0;
-	virtual cISCPropertyHolder *GetCohort() = 0;            // +0x24
+	virtual cISCPropertyHolder *AsISCPropertyHolder() = 0;            // +0x24
 };
 
 // smart pointer with a copy constructor and an assignment that tests for itself
@@ -106,21 +106,21 @@ struct tPropertyLess
 	bool operator()(const tPropertyEntry &a, const tPropertyEntry &b) const { return a.id < b.id; }
 };
 
-// class and member names inferred from 0067C6C0
-class cSCResExemplar
+// class and member names as in 0067C6C0
+class cSCResExemplarCohort
 {
 public:
-	void CollectProperties(std::vector<tPropertyEntry> *result);
+	void GenerateCachedMap(std::vector<tPropertyEntry> *result);
 
 	char pad_0x00[0x24];
 	std::vector<tPropertyEntry> ownProperties;                     // +0x24
-	cISCResExemplar *cohort;                                       // +0x30
+	cISCResExemplarCohort *cohort;                                       // +0x30
 	std::vector<tPropertyEntry> properties;                        // +0x34
 };
 
 #pragma code_seg(".text$0067DAE0")
-// Fills the list with the properties of the cohort and puts the exemplar's own properties over them.
-void cSCResExemplar::CollectProperties(std::vector<tPropertyEntry> *result)
+// Fills the list with the properties of the parent cohort and puts the own properties over them.
+void cSCResExemplarCohort::GenerateCachedMap(std::vector<tPropertyEntry> *result)
 {
 	if (!result)
 		result = &properties;
@@ -130,7 +130,7 @@ void cSCResExemplar::CollectProperties(std::vector<tPropertyEntry> *result)
 	if (cohort)
 	{
 		cIGZPropertyEnumerator *list = 0;
-		if (cohort->GetCohort()->GetPropertyList(&list))
+		if (cohort->AsISCPropertyHolder()->GetPropertyList(&list))
 		{
 			while (list->Count() > 0)
 			{

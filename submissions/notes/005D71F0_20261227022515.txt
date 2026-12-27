@@ -1,0 +1,1 @@
+005D71F0	noratheexplora	b130 qd: 10 forms with Dot, LengthSquared and Length written as running sums (orders xyz, yzx, yxz) and with swapped Dot operands: 24 to 28 rows, the terms of the first dot product and the two difference slots stay; 1 to 16 dead symbols change nothing. Pure x87 sum order. Written from the binary only.

@@ -1,0 +1,1 @@
+00898A5A	noratheexplora	Best honest forms: result variable outside an inner block with one goto 0.020, no goto and no block but a redundant codePage != 0 test 0.026; neither the block nor the test is shown by the listing, so not filed. The 4th parameter of T2K_HasGlyph is int *errCode. Files: superseded/c136.

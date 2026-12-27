@@ -50,7 +50,19 @@ struct cVertex                                          // 0x14 bytes
 	float x, y, z;
 	float u, v;
 };
-cVertex Interpolate(const cVertex &from, const cVertex &to, float t);        // 0x614170
+// The bodies of the callees are visible, as in ClipPolygonXZ (0x00616F60): all compile to the bytes of the game.
+// 0x614170
+inline cVertex Interpolate(const cVertex &from, const cVertex &to, float t)
+{
+	cVertex result;
+	result.x = (to.x - from.x) * t + from.x;
+	result.y = (to.y - from.y) * t + from.y;
+	result.z = (to.z - from.z) * t + from.z;
+	result.u = (to.u - from.u) * t + from.u;
+	result.v = (to.v - from.v) * t + from.v;
+	return result;
+}
+
 
 struct cClippedPoint                                    // a corner of the polygon after the first pass
 {
@@ -63,7 +75,7 @@ struct cClippedPoint                                    // a corner of the polyg
 class cMeshClipper
 {
 public:
-	// 0x00616F60, not byte-verified here: its body was visible to AddTriangles, which calls it
+	// 0x00616F60: its body was visible to AddTriangles, which calls it
 	void ClipPolygonXZ(const unsigned short *indices, const unsigned int *outcodes, int count)
 	{
 		unsigned short polygon[16];
@@ -158,13 +170,10 @@ public:
 				float t1 = (mMaxZ - current.z) / (next.z - current.z);
 				if (t0 > t1)
 					std::swap(t0, t1);
-				cVertex first, second;                      // each has its own slot, filled from the returned temporary
 				*end++ = mVertices.size();
-				first = Interpolate(current, next, t0);
-				mVertices.push_back(first);
+				mVertices.push_back(Interpolate(current, next, t0));
 				*end++ = mVertices.size();
-				second = Interpolate(current, next, t1);
-				mVertices.push_back(second);
+				mVertices.push_back(Interpolate(current, next, t1));
 			}
 		}
 		for (const unsigned short *index = polygon + 2; index < end; ++index)
@@ -174,7 +183,7 @@ public:
 			mIndices.push_back(index[0]);
 		}
 	}
-	// 0x006175C0, not byte-verified here: its body was visible to AddTriangles, which calls it
+	// 0x006175C0: its body was visible to AddTriangles, which calls it
 	void ClipPolygonY(const unsigned short *indices, const unsigned int *outcodes, int count)
 	{
 		unsigned short polygon[16];
@@ -208,13 +217,10 @@ public:
 				float t1 = (mMaxY - current.y) / (next.y - current.y);
 				if (t0 > t1)
 					std::swap(t0, t1);
-				cVertex first, second;                      // each has its own slot, filled from the returned temporary
 				*end++ = mVertices.size();
-				first = Interpolate(current, next, t0);
-				mVertices.push_back(first);
+				mVertices.push_back(Interpolate(current, next, t0));
 				*end++ = mVertices.size();
-				second = Interpolate(current, next, t1);
-				mVertices.push_back(second);
+				mVertices.push_back(Interpolate(current, next, t1));
 			}
 		}
 		for (const unsigned short *index = polygon + 2; index < end; ++index)
@@ -227,8 +233,60 @@ public:
 	void AddTriangles(const unsigned short *indices, int first, int count);
 private:
 	unsigned short AddMeshVertex(unsigned short index);                       // 0x616E20
-	cVertex ClipEdge(unsigned char planes, const cVertex &outside, const cVertex &inside);   // 0x614490
-	int GetOutcode(float x, float y, float z) const;                          // 0x614100
+	// 0x614490
+	cVertex ClipEdge(unsigned char planes, const cVertex &outside, const cVertex &inside)
+	{
+		float t = 0.0f;
+		if (planes & 1)
+		{
+			float side = (mMinX - outside.x) / (inside.x - outside.x);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 0x10)
+		{
+			float side = (mMinY - outside.y) / (inside.y - outside.y);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 2)
+		{
+			float side = (mMinZ - outside.z) / (inside.z - outside.z);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 4)
+		{
+			float side = (mMaxX - outside.x) / (inside.x - outside.x);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 0x20)
+		{
+			float side = (mMaxY - outside.y) / (inside.y - outside.y);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 8)
+		{
+			float side = (mMaxZ - outside.z) / (inside.z - outside.z);
+			if (side >= t)
+				t = side;
+		}
+		return Interpolate(outside, inside, t);
+	}
+	// 0x614100
+	int GetOutcode(float x, float y, float z) const
+	{
+		int outcode = 0;
+		if (x < mMinX) outcode = 1;
+		if (y < mMinY) outcode += 0x10;
+		if (z < mMinZ) outcode += 2;
+		if (x > mMaxX) outcode += 4;
+		if (y > mMaxY) outcode += 0x20;
+		if (z > mMaxZ) outcode += 8;
+		return outcode;
+	}
 	int GetOutcode(const cVertex &vertex) const { return GetOutcode(vertex.x, vertex.y, vertex.z); }
 	const cVertex &GetMeshVertex(unsigned short index) const { return *reinterpret_cast<const cVertex *>(mMeshVertices + index * mVertexStride); }
 

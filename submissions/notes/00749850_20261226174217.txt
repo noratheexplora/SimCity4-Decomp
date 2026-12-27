@@ -1,0 +1,1 @@
+00749850	noratheexplora	Not worked again: the recorded blocker still holds (all callees that get the address of the changed rectangle must be visible and exact). State of the missing ones on 2026-12-26: 0x00748950 0.004, 0x007482C0 0.007, 0x007440C0 0.124. Written from the binary only.

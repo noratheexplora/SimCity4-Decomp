@@ -4,14 +4,7 @@
 // codegen-only: byte-wise string range copy (plain form tested: needed)
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
-class cIGZUnknownNV
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-class cIGZString : public cIGZUnknownNV
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -140,21 +133,23 @@ class cCommandParser : public virtual cParserUnknown, public virtual cParserInte
 public:
 	virtual ~cCommandParser();
 	virtual void vfn_0x04();
-	void ExpandVariables(cRZString &text);
+	void SubstituteVariables(cRZString &text);
 };
 
-extern cRZString DAT_00b469a0;   // characters that start a variable reference
-extern cRZString DAT_00b46970;   // characters between which a value is put in parentheses
+// Initialised in reconstruction/src/game/_unsorted/LR1_SI03_KU.cpp with the values given here; destroyed as plain
+// std::string (0x00A7C9A0, 0x00A7CA20: only the buffer at +0 is freed).
+extern const std::string DAT_00b46974;   // " \t\n\r"
+extern const std::string DAT_00b469a4;   // "$", starts a variable reference
 
 #pragma code_seg(".text$00677B90")
 // Replaces every "$name" or "${name}" in the text with the value of the variable.
-void cCommandParser::ExpandVariables(cRZString &text)
+void cCommandParser::SubstituteVariables(cRZString &text)
 {
 	cRZString result;
 	uint32_t pos = 0;
 	while (pos < text.size())
 	{
-		uint32_t start = text.find_first_of(DAT_00b469a0, pos);
+		uint32_t start = text.find_first_of(DAT_00b469a4, pos);
 		result.append(text, pos, start - pos);
 		if (start == std::string::npos)
 			break;
@@ -176,10 +171,10 @@ void cCommandParser::ExpandVariables(cRZString &text)
 		if (!value)
 			throw cParseError("Unknown variable: '%s'", name.c_str());
 
-		// a value next to other text is put in parentheses when it stands between separators
+		// a value next to other text is put in parentheses when it stands between white space
 		const bool wrap = (start != 0 || end != text.size())
-			&& (start == 0 || DAT_00b46970.find(text[start - 1]) != std::string::npos)
-			&& (end == text.size() || DAT_00b46970.find(text[end]) != std::string::npos);
+			&& (start == 0 || DAT_00b46974.find(text[start - 1]) != std::string::npos)
+			&& (end == text.size() || DAT_00b46974.find(text[end]) != std::string::npos);
 		if (wrap)
 			result += "(";
 		result += value;
