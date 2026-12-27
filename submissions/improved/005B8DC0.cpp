@@ -39,12 +39,13 @@ inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
 	return cS3DVector3(Dot(a.rows[0], v), Dot(a.rows[1], v), Dot(a.rows[2], v));
 }
-// the binary reads the vector again from memory for each column, member reads would be kept in temporaries
+// The binary reads the vector again from memory for each column, member reads would be kept in temporaries. The parentheses round
+// the whole sums were found by trying: without them z is stored one place early.
 __forceinline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
-	float x = v[0] * a.rows[0][0] + v[1] * a.rows[1][0] + v[2] * a.rows[2][0];
-	float y = v[0] * a.rows[0][1] + v[1] * a.rows[1][1] + v[2] * a.rows[2][1];
-	float z = v[0] * a.rows[0][2] + v[1] * a.rows[1][2] + v[2] * a.rows[2][2];
+	float x = (v[0] * a.rows[0][0] + v[1] * a.rows[1][0] + v[2] * a.rows[2][0]);
+	float y = (v[0] * a.rows[0][1] + v[1] * a.rows[1][1] + v[2] * a.rows[2][1]);
+	float z = (v[0] * a.rows[0][2] + v[1] * a.rows[1][2] + v[2] * a.rows[2][2]);
 	return cS3DVector3(x, y, z);
 }
 
@@ -67,7 +68,8 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-extern cIGZUnknown *DAT_00b43d1c;
+class cISC4EffectsManager : public cIGZUnknown {};           // only QueryInterface is used here
+extern cISC4EffectsManager *gEffectsManager;
 
 // interface 0x0A5EAA1A, the object that knows the ground of the city
 class cISC4EffectMaps : public cIGZUnknown
@@ -147,7 +149,7 @@ struct cSC4EffectsParticle
 class cSC4ParticlesEffect
 {
 public:
-	bool CollideWithTerrain(cSC4EffectsParticle *particle, const cS3DVector3 *worldPosition, float deltaTime);
+	bool ApplyTerrainForces(cSC4EffectsParticle *particle, const cS3DVector3 *worldPosition, float deltaTime);
 
 private:
 	void TriggerEffect(const char *suffix, const cS3DVector3 &position);   // 0x005B8290
@@ -169,7 +171,7 @@ private:
 };
 
 #pragma code_seg(".text$005B8DC0")
-bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, const cS3DVector3 *worldPosition, float deltaTime)
+bool cSC4ParticlesEffect::ApplyTerrainForces(cSC4EffectsParticle *particle, const cS3DVector3 *worldPosition, float deltaTime)
 {
 	// the binary loads the particle before the water test, which has no use for it
 	cS3DVector3 &velocity = particle->velocity;
@@ -185,7 +187,7 @@ bool cSC4ParticlesEffect::CollideWithTerrain(cSC4EffectsParticle *particle, cons
 		}
 	}
 
-	cISC4EffectMaps *terrain = QueryTerrain(DAT_00b43d1c);
+	cISC4EffectMaps *terrain = QueryTerrain(gEffectsManager);
 	if (terrain)
 	{
 		if (mDescription->HasFlag(10))

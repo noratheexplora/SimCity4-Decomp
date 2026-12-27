@@ -77,6 +77,27 @@ struct cS3DMatrix3
 	}
 };
 
+// Text of the matched 005A9150, 005A9820 and 005AA700.
+// codegen-only: the __forceinline marks, cl calls the plain members here (tested together).
+struct cS3DTransform
+{
+	unsigned char changeCount;
+	unsigned char changeFlags;
+	cS3DMatrix3 rotation;                   // +0x04
+	cS3DVector3 position;                   // +0x28
+	float scale;                            // +0x34
+	__forceinline cS3DTransform()
+	{
+		rotation.SetIdentity();
+		scale = 1.0f;
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
+		changeFlags = 0;
+		changeCount = 0;
+	}
+	__forceinline void RotateY(float angle) { rotation.RotateY(angle); changeFlags |= 4; ++changeCount; }
+	__forceinline void TransformVector(cS3DVector3 &v) const { v = rotation * v; v *= scale; }
+};
+
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
@@ -158,7 +179,6 @@ inline int FastFloor(float x)
     if (x == (float)j) i = j;
     return i;
 }
-class cISC4NetworkOccupant;
 struct tAutomataPlayerDriveParams
 {
 	char pad_0x00[0x38];
@@ -204,14 +224,14 @@ public:
 	V64 V64 V16 V16 V4 V4 V4
 	virtual bool GetPlayerDriveLotIntersection(const cS3DVector3 &from, cS3DVector3 &to, cS3DVector2 *hit, cS3DVector2 *normal);   // +0x2f4, 0x00561D20
 
-	bool DoPlayerDriveOffRoadTick(float arg, tAutomataStatePlayerDrive *state, float elapsed, tAutomataPlayerDriveParams *parameters,
+	bool DoPlayerDriveOffRoadTick(float stepTime, tAutomataStatePlayerDrive *state, float distance, tAutomataPlayerDriveParams *parameters,
 		cISC4NetworkOccupant *tile);
 	// puts a position on the ground
 	cISC4NetworkOccupant *PlayerDriveGetNetwork(tAutomataStatePlayerDrive *state, bool *onNetwork, const cS3DVector3 &position, cS3DVector3 *out);   // 0x0055C030
 
 	char pad_0x004[0x40 - 4];
 	cS3DVector3 position;               // +0x40
-	cS3DVector3 center;                 // +0x4c
+	cS3DVector3 destination;            // +0x4c, written by SetDestination 0x0054E5B0
 	cS3DVector3 direction;              // +0x58
 	char pad_0x064[0x7c - 0x64];
 	float length;                       // +0x7c
@@ -221,21 +241,21 @@ public:
 	cS3DVector3 front;                  // +0x264
 };
 
-// The best draft of the callee (0055C030, 28 rows from exact). Its body is visible to DoPlayerDriveOffRoadTick in the binary.
+// Text of the matched 0055C030. Its body is visible to DoPlayerDriveOffRoadTick in the binary.
 #pragma code_seg(".text$0055C030")
 cISC4NetworkOccupant *cSC4Vehicle::PlayerDriveGetNetwork(tAutomataStatePlayerDrive *state, bool *onNetwork, const cS3DVector3 &position, cS3DVector3 *out)
 {
     cS3DVector3 point = position;
     *onNetwork = false;
-    if (!DAT_00b43cec->LocationIsInBounds(point.x, point.z))
+    if (!DAT_00b43cec->LocationIsInBounds(point[0], point[2]))
         return 0;
-    cISC4TrafficNetwork *network = DAT_00b43d54;
-    int cellX = FastFloor(point.x * 0.0625f);
-    int cellZ = FastFloor(point.z * 0.0625f);
+    cISC4TrafficNetwork *grid = DAT_00b43d54;
+    int cellX = FastFloor(point[0] * 0.0625f);
+    int cellZ = FastFloor(point[2] * 0.0625f);
     cISC4NetworkOccupant *best = 0;
     float bestHeight = 3.4028235e+38f;
-    float ground = DAT_00b43cec->GetTerrain()->GetAltitude(point.x, point.z);
-    tTileInfo *node = network->SafeGetTileInfoAtCell(cellX, cellZ);
+    float ground = DAT_00b43cec->GetTerrain()->GetAltitude(point[0], point[2]);
+    tTileInfo *node = grid->SafeGetTileInfoAtCell(cellX, cellZ);
     while (node)
     {
         point = position;
@@ -243,39 +263,42 @@ cISC4NetworkOccupant *cSC4Vehicle::PlayerDriveGetNetwork(tAutomataStatePlayerDri
         node = node->next;
         if (occupant && occupant->HasAnyNetworkFlag(0x1f4f))
         {
-            cISC4PathInfo *paths = occupant->GetPathInfo();
-            if (paths && paths->GetBestPath(1, 0xff, 0xff, &this->position, 0, 0))
+            cISC4PathInfo *network = occupant->GetPathInfo();
+            if (network && network->GetBestPath(1, 0xff, 0xff, &this->position, 0, 0))
             {
-                float height = occupant->GetAltitude(point.x, point.z);
-                if (paths->SnapPointToAnyPath(&point, 1, 0) == -1)
-                    point.y = height;
-                else if (!occupant->HasAnyNetworkFlag(0x40341004) && fabs(height - position.y) < (float)fabs(point.y - position.y))
-                    point.y = height;
-                if (point.y - 4.0f < position.y && point.y < bestHeight)
+                float height = occupant->GetAltitude(point[0], point[2]);
+                if (network->SnapPointToAnyPath(&point, 1, 0) == -1)
+                    point[1] = height;
+                else if (!occupant->HasAnyNetworkFlag(0x40341004) && fabs(height - position[1]) < (float)fabs(point[1] - position[1]))
+                    point[1] = height;
+                if (point[1] - 4.0f < position[1] && point[1] < bestHeight)
                 {
                     best = occupant;
-                    bestHeight = point.y;
+                    bestHeight = point[1];
                 }
             }
         }
     }
     float roadHeight;
-    if (best && best->HasNetworkFlag(0x80000))
+    // The arm without an occupant stands first in the source. In the binary it comes behind the 0x80000 arm (0x55c29c), but
+    // the scratch registers show the source order: the vtable load of the 0x80000 test (0x55c26e) takes eax and the one of
+    // the 0x40341004 test (0x55c2ea) edx. With the arms in the order of the binary these loads take edx and eax (28 rows).
+    if (!best)
     {
-        state->lastRoad = best;
-        *onNetwork = true;
-        roadHeight = bestHeight;
-    }
-    else if (!best)
-    {
-        if (!state->field_0x228 && ground - 2.0f > position.y && state->lastRoad)
+        if (!state->field_0x228 && ground - 2.0f > position[1] && state->lastRoad)
         {
             best = state->lastRoad;
-            roadHeight = best->GetAltitude(point.x, point.z);
+            roadHeight = best->GetAltitude(point[0], point[2]);
             *onNetwork = true;
         }
         else
             roadHeight = ground;
+    }
+    else if (best->HasNetworkFlag(0x80000))
+    {
+        state->lastRoad = best;
+        *onNetwork = true;
+        roadHeight = bestHeight;
     }
     else if (best->HasAnyNetworkFlag(0x40341004))
     {
@@ -287,35 +310,32 @@ cISC4NetworkOccupant *cSC4Vehicle::PlayerDriveGetNetwork(tAutomataStatePlayerDri
     if (out)
     {
         *out = position;
-        out->y = roadHeight;
+        // operator[] as in the rest of the class (0x0055E1F0); with out->y the store stands one row early (0x55c321, 2 rows)
+        (*out)[1] = roadHeight;
     }
     return best;
 }
 #pragma code_seg(".text$0055ED10")
-bool cSC4Vehicle::DoPlayerDriveOffRoadTick(float arg, tAutomataStatePlayerDrive *state, float elapsed, tAutomataPlayerDriveParams *parameters,
+bool cSC4Vehicle::DoPlayerDriveOffRoadTick(float stepTime, tAutomataStatePlayerDrive *state, float distance, tAutomataPlayerDriveParams *parameters,
 		cISC4NetworkOccupant *tile)
 {
-	if (elapsed == 0.0f)
+	if (distance == 0.0f)
 		return true;
-	cS3DMatrix3 rotation;
-	rotation.SetIdentity();
-	rotation.RotateY(state->steering);
 	cS3DVector3 newDirection = direction;
-	newDirection = rotation * newDirection;
+	cS3DTransform transform;
+	transform.RotateY(state->steering);
+	transform.TransformVector(newDirection);
 	if (front.IsNear(DAT_00b09a04))
 		front = direction * length * 0.5f + position;
-	cS3DVector3 newFront = newDirection * elapsed + front;
-	cS3DVector3 newRear = state->velocity * elapsed + state->rear;
-	cS3DVector3 along = newFront - newRear;
-	float size = along.Length();
+	cS3DVector3 newFront = newDirection * distance + front;
+	cS3DVector3 newRear = state->velocity * distance + state->rear;
+	newDirection = newFront - newRear;
+	float size = newDirection.Length();
 	if (size > 1e-05f)
-	{
-		newDirection = along;
 		newDirection *= DAT_00b0a0e8 / size;
-	}
 	else
 		newDirection = direction;
-	state->rear += newDirection * elapsed;
+	state->rear += newDirection * distance;
 	bool onRoad;
 	PlayerDriveGetNetwork(state, &onRoad, state->rear, &state->rear);
 
@@ -352,13 +372,10 @@ bool cSC4Vehicle::DoPlayerDriveOffRoadTick(float arg, tAutomataStatePlayerDrive 
 		front = newDirection * length + state->rear;
 		front[1] = state->rear.y;
 		PlayerDriveGetNetwork(state, &onRoad, front, &front);
-		along = front - state->rear;
-		size = along.Length();
+		newDirection = front - state->rear;
+		float size = newDirection.Length();
 		if (size > 1e-05f)
-		{
-			newDirection = along;
 			newDirection *= DAT_00b0a0e8 / size;
-		}
 		else
 			newDirection = direction;
 		state->rear = front - newDirection * length;

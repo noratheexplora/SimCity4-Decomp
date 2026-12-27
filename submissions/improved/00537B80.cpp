@@ -83,11 +83,12 @@ struct cS3DMatrix3
 		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(rows[0].Dot(v), rows[1].Dot(v), rows[2].Dot(v)); }
+	// found by trying: without the parentheses round the whole sums z is stored before x and y (0x00537DEA)
 	__forceinline cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(rows[0].x * v[0] + rows[1].x * v[1] + rows[2].x * v[2],
-		                   rows[0].y * v[0] + rows[1].y * v[1] + rows[2].y * v[2],
-		                   rows[0].z * v[0] + rows[1].z * v[1] + rows[2].z * v[2]);
+		return cS3DVector3((rows[0].x * v[0] + rows[1].x * v[1] + rows[2].x * v[2]),
+		                   (rows[0].y * v[0] + rows[1].y * v[1] + rows[2].y * v[2]),
+		                   (rows[0].z * v[0] + rows[1].z * v[1] + rows[2].z * v[2]));
 	}
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{

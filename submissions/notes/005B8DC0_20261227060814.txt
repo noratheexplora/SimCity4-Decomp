@@ -1,0 +1,1 @@
+005B8DC0	noratheexplora	b130 ux: 0.072 -> 0.068 (101 -> 95 rows), filed: parentheses round each sum of the inverse product, the same text is exact in 005B71E0; cause (3) of the uj note is solved by it. Causes (1) and (2) not worked. Product returned directly without locals 99 rows, by .x .y .z 441. Written from the binary only.

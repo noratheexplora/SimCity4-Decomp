@@ -35,8 +35,9 @@ public:
 	virtual void RedisplayTerrain(int first, int count, tCellRegion *region, int flags);   // +0x110
 
 	void UpdateFlood();
-	void RestoreWater(std::vector<float> *levels);                 // 0x744d60
+	void RestoreWater(tCellRegion *region);                         // 0x744d60
 	int GetNeighborWithLowestWaterLevel(unsigned int vertex);      // 0x744760
+	unsigned char GetNeighbors(int x, int z);
 	bool IsBorderVertex(unsigned int vertex) const
 	{
 		unsigned int z = vertex / vertexCountX;
@@ -49,9 +50,9 @@ public:
 	unsigned int cellCountX, cellCountZ; // +0x28
 	char pad_0x30[8];
 	unsigned int vertexCountX;           // +0x38
-	int field_0x3c;
-	std::vector<float> field_0x40;       // +0x40
-	char pad_0x4c[0x20];
+	unsigned int vertexCountZ;
+	tCellRegion bounds;                  // +0x40
+	char pad_0x50[0x1c];
 	tTerrainVertex *vertices;            // +0x6c
 	char pad_0x70[0xc];
 	float seaLevel;                      // +0x7c
@@ -66,6 +67,62 @@ public:
 	int floodIteration;                  // +0x1ac
 };
 
+#include <math.h>
+// 0x741710 as in the integrated source, expanded here: bit i is set when neighbour i lies inside the terrain
+inline unsigned char cSTETerrain::GetNeighbors(int x, int z)
+{
+	unsigned char neighbors = 0xff;
+	if (x < 1)
+		neighbors = 0x7c;
+	if ((unsigned int)x >= cellCountX)
+		neighbors &= 0xc7;
+	if (z < 1)
+		neighbors &= 0xf1;
+	if ((unsigned int)z >= cellCountZ)
+		neighbors &= 0x1f;
+	return neighbors;
+}
+
+#pragma code_seg(".text$00744760")
+int cSTETerrain::GetNeighborWithLowestWaterLevel(unsigned int vertex)
+{
+	int x = vertex % vertexCountX;
+	int z = vertex / vertexCountX;
+	unsigned char neighbors = GetNeighbors(x, z);
+	float largestDrop = 0.0f;
+	int lowest = -1;
+	float level = vertices[vertex].height + surfaceWater->vertices[vertex].height;
+	static float diagonal = (float)sqrt(2.0);
+	int i;
+	for (i = 0; i < 8; i += 2)
+	{
+		if (neighbors & (1 << i))
+		{
+			int neighbor = vertex + neighborOffsets[i];
+			float drop = level - (vertices[neighbor].height + surfaceWater->vertices[neighbor].height);
+			if (drop > largestDrop)
+			{
+				largestDrop = drop;
+				lowest = i;
+			}
+		}
+	}
+	float largestDiagonalDrop = diagonal * largestDrop;
+	for (i = 1; i < 8; i += 2)
+	{
+		if (neighbors & (1 << i))
+		{
+			int neighbor = vertex + neighborOffsets[i];
+			float drop = level - (vertices[neighbor].height + surfaceWater->vertices[neighbor].height);
+			if (drop > largestDiagonalDrop)
+			{
+				largestDiagonalDrop = drop;
+				lowest = i;
+			}
+		}
+	}
+	return lowest;
+}
 #pragma code_seg(".text$007467F0")
 void cSTETerrain::UpdateFlood()
 {
@@ -73,7 +130,7 @@ void cSTETerrain::UpdateFlood()
 	if (floodIteration > 500)
 	{
 		isFlooding = false;
-		RestoreWater(&field_0x40);
+		RestoreWater(&bounds);
 		tCellRegion &region = floodRegion;
 		PostMessage_007467F0(0x678e6e3a, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
 		RedisplayTerrain(0, 1, &region, 0);
@@ -81,17 +138,16 @@ void cSTETerrain::UpdateFlood()
 	}
 	for (int z = floodRegion.top; z < floodRegion.bottom; z++)
 	{
-		int x = floodRegion.left;
-		unsigned int vertex = vertexCountX * z + x;
-		for (; x < floodRegion.right; x++, vertex++)
+		unsigned int vertex = vertexCountX * z + floodRegion.left;
+		for (int x = floodRegion.left; x < floodRegion.right; x++, vertex++)
 		{
 			if (floodIteration > dryStartIteration)
 				surfaceWater->vertices[vertex].height -= (surfaceWater->vertices[vertex].height - normalWater[vertex]) * 0.01f;
-
-			int neighbor = -1;
+			int neighbor;
 			float amount;
 			if (IsBorderVertex(vertex))
 			{
+				neighbor = -1;
 				amount = surfaceWater->vertices[vertex].height;
 			}
 			else
@@ -100,9 +156,10 @@ void cSTETerrain::UpdateFlood()
 				if (direction < 0)
 					continue;
 				neighbor = neighborOffsets[direction] + vertex;
-				amount = ((vertices[vertex].height + surfaceWater->vertices[vertex].height) - (vertices[neighbor].height + surfaceWater->vertices[neighbor].height)) * 0.5f;
-				if (amount > surfaceWater->vertices[vertex].height)
-					amount = surfaceWater->vertices[vertex].height;
+				std::vector<tTerrainVertex> &water = surfaceWater->vertices;
+				amount = ((vertices[vertex].height + water[vertex].height) - (vertices[neighbor].height + water[neighbor].height)) * 0.5f;
+				if (amount > water[vertex].height)
+					amount = water[vertex].height;
 			}
 			if (amount > 0.0f)
 			{
@@ -133,3 +190,4 @@ void cSTETerrain::UpdateFlood()
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 007467F0
+

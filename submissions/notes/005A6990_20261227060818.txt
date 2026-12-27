@@ -1,0 +1,1 @@
+005A6990	noratheexplora	b130 ux: 0.018 stays (32 rows). Row product with parentheses round each sum: through a result vector 60 rows and exact size (order of all matrix sums and of the position wrong), returned directly 62 and 68. Written from the binary only.

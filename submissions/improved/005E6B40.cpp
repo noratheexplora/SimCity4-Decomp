@@ -49,27 +49,27 @@ struct cS3DMatrix3
 		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
 		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
-	// from the quaternion (q, w), as in 005682F0
+	// from the quaternion (q, w), as in 005682F0; elements written through rows[i][j] as in 00569E70
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
 		float yy = 2.0f * (q.y * q.y);
 		float xx = 2.0f * (q.x * q.x);
 		float zz = 2.0f * (q.z * q.z);
-		rows[2].z = 1.0f - xx - yy;
-		rows[1].y = 1.0f - xx - zz;
-		rows[0].x = 1.0f - yy - zz;
+		rows[2][2] = 1.0f - xx - yy;
+		rows[1][1] = 1.0f - xx - zz;
+		rows[0][0] = 1.0f - yy - zz;
 		float xz = 2.0f * (q.z * q.x);
 		float xy = 2.0f * (q.y * q.x);
 		float xw = 2.0f * (q.x * w);
 		float yz = 2.0f * (q.z * q.y);
 		float yw = 2.0f * (q.y * w);
 		float zw = 2.0f * (q.z * w);
-		rows[0].y = xy + zw;
-		rows[0].z = xz - yw;
-		rows[1].x = xy - zw;
-		rows[1].z = yz + xw;
-		rows[2].x = xz + yw;
-		rows[2].y = yz - xw;
+		rows[0][1] = xy + zw;
+		rows[0][2] = xz - yw;
+		rows[1][0] = xy - zw;
+		rows[1][2] = yz + xw;
+		rows[2][0] = xz + yw;
+		rows[2][1] = yz - xw;
 	}
 	__forceinline void SetAxisAngle(cS3DAxisAngle turn)
 	{
@@ -86,11 +86,12 @@ inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 	                   a.rows[1].x * v.x + (a.rows[1].y * v.y + a.rows[1].z * v.z),
 	                   a.rows[2].x * v.x + (a.rows[2].y * v.y + a.rows[2].z * v.z));
 }
+// Found by trying: without the parentheses round the whole sums the last element of a product is stored one instruction early.
 inline cS3DVector3 RowTimesMatrix(const cS3DVector3 &row, const cS3DMatrix3 &b)
 {
-	return cS3DVector3(row.x * b.rows[0][0] + row.y * b.rows[1][0] + row.z * b.rows[2][0],
-	                   row.x * b.rows[0][1] + row.y * b.rows[1][1] + row.z * b.rows[2][1],
-	                   row.x * b.rows[0][2] + row.y * b.rows[1][2] + row.z * b.rows[2][2]);
+	return cS3DVector3((row.x * b.rows[0][0] + row.y * b.rows[1][0] + row.z * b.rows[2][0]),
+	                   (row.x * b.rows[0][1] + row.y * b.rows[1][1] + row.z * b.rows[2][1]),
+	                   (row.x * b.rows[0][2] + row.y * b.rows[1][2] + row.z * b.rows[2][2]));
 }
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
