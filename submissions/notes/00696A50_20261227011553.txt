@@ -1,0 +1,1 @@
+00696A50	noratheexplora	The growth profile is 16 bytes with the bool at +0x0c (hash_map insert 00697470, compare 004C6920, Grow 0070D130); a 12-byte profile copied into a 16-byte request gives 0.018 but is false. With the true type one initialiser gives 0.028, 20 forms none lower. The list is the outcome list of Grow(GrowthProfile const&, std::list<Outcome>&, bool&), slot 5.
