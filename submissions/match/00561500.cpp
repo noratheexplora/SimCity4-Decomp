@@ -1,3 +1,4 @@
+// cSC4VehicleManager: the start of automata at hospitals and schools follows their local funding.
 #include <list>
 #include <new>
 #include <stddef.h>
@@ -105,7 +106,7 @@ struct cIGZAllocatorService {
 	virtual void Free(void *p);
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService;   // 0xB207E4
+extern cIGZAllocatorService *DAT_00b207e4;   // 0xB207E4
 
 template <class T> class ListAlloc
 {
@@ -121,16 +122,16 @@ public:
 	const_pointer address(const_reference x) const { return &x; }
 	static cIGZAllocatorService *Service()
 	{
-		if (gListAllocService == 0)
+		if (DAT_00b207e4 == 0)
 		{
 			AllocHold hold;
 			hold.p = 0;
 			cIGZFramework *framework = RZGetFramework();
 			if (framework)
 				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService = hold.p;
+			DAT_00b207e4 = hold.p;
 		}
-		return gListAllocService;
+		return DAT_00b207e4;
 	}
 	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
 	void deallocate(T *p, size_type) { Service()->Free(p); }
@@ -435,13 +436,16 @@ private:
 };
 
 #pragma code_seg(".text$00561500")
+// The two returns at the end: with one return 31 rows differ, with an early exit in front 2 rows.
+// Matched functions that need the same ending, which the plain single return does not give:
+// 005560D0 (7 rows differ) and 00762570 (13 rows).
 bool cSC4VehicleManager::HandleFundsChanged()
 {
 	cISC4ResidentialSimulator *residential = DAT_00b43cec->GetResidentialSimulator();
-	bool funded;	// one slot for both loops
 	cISC4BudgetSimulator *budget = DAT_00b43cec->GetBudgetSimulator();
-	if (residential == 0 || budget == 0)
-		return true;
+	if (residential && budget)
+	{
+		bool funded;	// one variable for both loops: with one in each loop the stack slots differ
 		tControllerTemplate *controllerTemplate;
 		{
 			cRZString templateName(DAT_00b0a0d0);
@@ -482,8 +486,9 @@ bool cSC4VehicleManager::HandleFundsChanged()
 			}
 			school->Release();
 		}
+		return true;
+	}
 	return true;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00561500

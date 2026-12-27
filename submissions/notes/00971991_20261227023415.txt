@@ -1,0 +1,1 @@
+00971991	noratheexplora	0.032 with while (!result && it != end()) held: the original never tests result and repeats the end compare after ++it. The plain loop with result = true; break; has every original instruction (196 B), left: this and the iterator in edi/ebx exchanged (0.150). About 27 loop texts tried.

@@ -1,0 +1,1 @@
+005D4880	noratheexplora	b130 qd, 7 more forms: early returns for the two member tests 0.33 to 0.37, one result local 0.49, IsOpen() written with two returns or with the tests exchanged 0.18 to 0.19, conditional expression at the end 0.33. Written from the binary only.

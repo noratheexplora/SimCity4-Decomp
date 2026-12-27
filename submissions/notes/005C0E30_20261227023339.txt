@@ -1,0 +1,1 @@
+005C0E30	noratheexplora	b130 qd, 6 more forms: server in a local or in the if condition, smart pointer or getter for the server member alone: 0.093 (member loaded straight into ecx). Only the plain member written at the test and at the call gives mov eax,[esi+0x20]; test eax,eax and a copy. Written from the binary only.
