@@ -2,6 +2,7 @@
 // of the engine, the way along the path in up to six steps, then sound, headlight and camera. Classes as in 00558510,
 // 00559C30 and 0056E5C0.
 #include <math.h>
+#include <deque>
 #include <vector>
 #pragma intrinsic(fabs, sqrt, atan2)
 typedef unsigned char uint8_t;
@@ -21,8 +22,7 @@ struct cS3DVector3
 	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
 	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	float LengthSquared() const { return x * x + (y * y + z * z); }
-	float Length() const { return (float)sqrt(LengthSquared()); }
+	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 	void Normalize() { *this *= DAT_00b0a090 / Length(); }
 	bool IsNear(const cS3DVector3 &o) const
 	{
@@ -31,6 +31,8 @@ struct cS3DVector3
 };
 extern const cS3DVector3 DAT_00b09a04;    // marks a vector that is not valid
 typedef std::vector<cS3DVector3> cPathPoints;
+struct tPathNode { cS3DVector3 position; float distance; };   // deque element, contents inferred
+typedef std::deque<tPathNode> cPathNodes;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -89,7 +91,7 @@ class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual cNetworkTileInfo *GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *tile, uint8_t direction, int arg, int side);   // +0x3c
+	virtual cNetworkTileInfo *GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *tile, uint8_t direction, bool arg, int pathType) const;   // +0x3c
 	V16 V4 V4
 	virtual uint32_t GetTrainJunctionPath(cISC4NetworkOccupant *tile, uint8_t direction);   // +0xa0
 	V1
@@ -107,11 +109,11 @@ cSoundPlayer *GetSoundPlayer();                                             // 0
 class cSC4AudioSoundManager
 {
 public:
-	bool PlaySound(int sound, int id);                                      // 0x004F7D20
+	bool StartSound(int sound, int id);                                      // 0x004F7D20
 	bool SetSoundPosition(int id, float x, float y, float z);               // 0x004F7D90
 };
 cSC4AudioSoundManager *GetAudioSoundManager();                              // 0x004BB9E0
-int GetNextSoundId();                                                       // 0x004F7BB0
+int GenerateNewInstanceId();                                                       // 0x004F7BB0
 
 class cRZRandomMT
 {
@@ -231,24 +233,24 @@ class cSC4Automaton
 {
 public:
 	V4 V4 V4 V1
-	virtual void Remove(int);                                                   // +0x34
+	virtual void Remove(bool);                                                   // +0x34
 	V1 V1
 	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V1 V4 V4 V4
-	virtual void SetAutomataFlag(int flag, int on);                                     // +0x78
+	virtual void SetAutomataFlag(uint32_t flag, bool on);                                     // +0x78
 	V1 V16 V4 V4
 	virtual cPlayerDriveState *GetState();                           // +0xe0
 	V4 V4 V1 V1
 	virtual cAutomatonGroup *GetAutomataGroup();                                        // +0x10c
 	V64 V1
-	virtual bool vfn_0x214(float distance, const cS3DVector3 &from, cS3DVector3 &to, int &segment,
+	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int &segment,
 		cPathPoints *path, float &remaining);                                   // +0x214
 	V16 V16 V4 V4 V1
-	virtual uint32_t vfn_0x2BC();                                       // +0x2bc
+	virtual uint32_t GetDesiredLookaheadCount();                                       // +0x2bc
 	V4 V1 V1
-	virtual void vfn_0x2D8(const cS3DVector3 &front, cS3DVector3 &rear, float length, cS3DVector3 &rearDirection);   // +0x2d8
+	virtual void FindBackPosition(const cS3DVector3 &front, cS3DVector3 &rear, float length, const cPathNodes &nodes);   // +0x2d8
 	V4 V1 V1 V1
-	virtual bool vfn_0x2F8(cS3DVector3 &position, float &impact);           // +0x2f8
+	virtual bool DoCollisionCheck(cS3DVector3 &position, float &impact);           // +0x2f8
 	V4 V1 V1
 	virtual bool vfn_0x314(cS3DVector3 &direction);                             // +0x314
 
@@ -274,8 +276,8 @@ public:
 	float distance;                     // +0x260
 	cS3DVector3 front;                  // +0x264
 	cS3DVector3 heading;                // +0x270
-	cS3DVector3 rearDirection;          // +0x27c
-	char pad_0x288[0x2bc - 0x288];
+	cPathNodes trail;                   // +0x27c
+	char pad_0x2a4[0x2bc - 0x2a4];
 	cS3DVector3 rear;                   // +0x2bc
 	char pad_0x2c8[0x2f4 - 0x2c8];
 	float overspeed;                    // +0x2f4
@@ -290,7 +292,7 @@ class cSC4Train : public cSC4Vehicle
 {
 public:
 	bool DoPlayerDriveTick(float elapsed);
-	void UpdateCars();                                                          // 0x00557680
+	void PlayerDriveCheckForDerail();                                                          // 0x00557680
 };
 
 #pragma code_seg(".text$005591A0")
@@ -330,6 +332,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				state->targetSpeed = maximumSpeed - maximumSpeed * 0.1f + variation;
 			}
 			float halfTime = parameters->overspeedTime * 0.5f;
+			// the double 0.0 is codegen-only: the binary loads a float zero here (0x005593E0), 0.0f gives 0.070
 			float pitch = halfTime > 0.0f ? overspeed / halfTime : 0.0;
 			GetSoundPlayer()->SetPitch(pitch);
 			if (overspeed == 0.0f)
@@ -356,7 +359,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 		bool switched = false;
 		if (state->switchTrack)
 		{
-			for (uint32_t i = 0; i < vfn_0x2BC(); ++i)
+			for (uint32_t i = 0; i < GetDesiredLookaheadCount(); ++i)
 			{
 				if (!paths || !occupant)
 					break;
@@ -365,7 +368,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				if (!points)
 					break;
 				cS3DVector3 end = points->back();
-				cNetworkTileInfo *neighbor = DAT_00b43d54->GetTileInfoAtNeighborEdge(occupant, (uint8_t)key, 0, 0);
+				cNetworkTileInfo *neighbor = DAT_00b43d54->GetTileInfoAtNeighborEdge(occupant, (uint8_t)key, false, 0);
 				if (neighbor)
 				{
 					cISC4NetworkOccupant *next = neighbor->occupant;
@@ -383,8 +386,8 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 								cSC4AudioSoundManager *audio = GetAudioSoundManager();
 								if (audio)
 								{
-									int sound = GetNextSoundId();
-									audio->PlaySound(0x8be8d9ac, sound);
+									int sound = GenerateNewInstanceId();
+									audio->StartSound(0x8be8d9ac, sound);
 									cS3DVector3 soundPosition;
 									next->AsOccupant()->GetPosition(soundPosition);
 									audio->SetSoundPosition(sound, soundPosition.x, soundPosition.y, soundPosition.z);
@@ -419,15 +422,15 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 		float newSpeed = currentSpeed.GetCurrent();
 		float step = newSpeed * (elapsed / steps);
 		cS3DVector3 newFront;
-		SetAutomataFlag(0x2000, 0);
+		SetAutomataFlag(0x2000, false);
 		for (uint32_t i = 0; i < steps; ++i)
 		{
-			if (!vfn_0x214(step, front, newFront, segment, path, distance) && !vfn_0x314(newDirection))
+			if (!InterpolateAlongPath(step, front, newFront, segment, path, distance) && !vfn_0x314(newDirection))
 			{
-				Remove(0);
+				Remove(false);
 				return true;
 			}
-			vfn_0x2D8(newFront, rear, length, rearDirection);
+			FindBackPosition(newFront, rear, length, trail);
 			cS3DVector3 along = front - rear;
 			if (along.Length() < 1e-05f)
 			{
@@ -442,13 +445,13 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			MoveTo(destination, along);
 			heading = along;
 			front = newFront;
-			SetAutomataFlag(0x20, 0);
+			SetAutomataFlag(0x20, false);
 			state->rear = rear;
 			state->rearDirection = along;
 			state->frontDirection = along;
 			cS3DVector3 hitPosition;
 			float impact = 1.0f;
-			if (vfn_0x2F8(hitPosition, impact))
+			if (DoCollisionCheck(hitPosition, impact))
 			{
 				if (parameters)
 					Crash(hitPosition, impact, state, parameters);
@@ -470,13 +473,11 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			follow->height = follow->heightOffset + position.y;
 			follow->velocity.Set(newSpeed * direction.x * 1000.0f, newSpeed * direction.z * 1000.0f);
 		}
-		UpdateCars();
+		PlayerDriveCheckForDerail();
 	}
 	actualSpeed = (position - oldPosition).Length() / elapsed;
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005591A0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005591A0
