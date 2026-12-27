@@ -1,4 +1,4 @@
-// cSC4ParticlesEffect::RenderBufferedParticles (vtable 0x00AA0EA0, slot 18): writes one quad for each particle into the vertex buffer
+// cSC4ParticlesEffect::RenderActiveParticlesVB (vtable 0x00AA0EA0, slot 18): writes one quad for each particle into the vertex buffer
 // at +0x1ec, in batches of its size. Member names are taken from what this function does with them; counterpart of
 // RenderActiveParticlesVB, 0x005B3DA0.
 // codegen-only: the __forceinline marks; as plain inline functions these stay calls here, the binary expands them all.
@@ -285,7 +285,7 @@ struct tEffectsQuality
 class cSC4ParticlesEffect : public cISC4VisualEffect, public cIParticleHandler
 {
 public:
-	void RenderBufferedParticles(SC4DrawContext *context);
+	void RenderActiveParticlesVB(SC4DrawContext *context);
 
 private:
 	uint8_t pad_0x008[0x14 - 8];
@@ -313,7 +313,7 @@ private:
 };
 
 #pragma code_seg(".text$005B4B90")
-void cSC4ParticlesEffect::RenderBufferedParticles(SC4DrawContext *context)
+void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 {
 	if (!mTexture)
 		return;
@@ -350,7 +350,9 @@ void cSC4ParticlesEffect::RenderBufferedParticles(SC4DrawContext *context)
 		mPrimitivePool.Clear();
 		mPrimitivePool.AddIndices(count);
 		// worked out before the binary loads mVertexBuffer
-		tParticleVertex *vertices = mVertexBuffer->Lock(0, mPrimitivePool.GetVerticesPerPrimitive() * count);
+		// a value of its own as in 0x005A77F0: the product is complete (0x5B4D25) before mVertexBuffer is read (0x5B4D28)
+		int vertexCount = mPrimitivePool.GetVerticesPerPrimitive() * count;
+		tParticleVertex *vertices = mVertexBuffer->Lock(0, vertexCount);
 		if (!vertices)
 			return;
 		__try

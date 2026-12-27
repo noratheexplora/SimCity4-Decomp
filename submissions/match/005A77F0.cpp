@@ -1,4 +1,4 @@
-// cSC4GeometrySourcedParticlesEffect::RenderBufferedParticles (vtable 0x00AA0B88, slot 18): draws the triangles of the source geometry
+// cSC4GeometrySourcedParticlesEffect::RenderActiveParticlesVB (vtable 0x00AA0B88, slot 18): draws the triangles of the source geometry
 // as particles through the vertex buffer at +0x1ec, in batches of its size. Member names are taken from what this function does with
 // them; counterpart of RenderActiveParticles, 0x005A6990.
 // codegen-only: the __forceinline marks; as plain inline functions these stay calls here, the binary expands them all.
@@ -193,7 +193,7 @@ public:
 	void AddIndices(int count);                                 // 0x005EC850
 	const uint16_t *GetIndices();                               // 0x004ABAD0
 	int GetIndexCount();                                        // 0x0080BC00
-	int VerticesPerPrimitive() const { return mVerticesPerPrimitive; }
+	int GetVerticesPerPrimitive() const { return mVerticesPerPrimitive; }
 
 	uint32_t field_0x00;
 	uint32_t field_0x04;
@@ -231,7 +231,7 @@ public:
 class cSC4GeometrySourcedParticlesEffect : public cISC4VisualEffect, public cIParticleHandler
 {
 public:
-	void RenderBufferedParticles(SC4DrawContext *context);
+	void RenderActiveParticlesVB(SC4DrawContext *context);
 
 private:
 	uint8_t pad_0x008[0x14 - 8];
@@ -254,25 +254,27 @@ private:
 };
 
 #pragma code_seg(".text$005A77F0")
-void cSC4GeometrySourcedParticlesEffect::RenderBufferedParticles(SC4DrawContext *context)
+void cSC4GeometrySourcedParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 {
 	uint32_t remaining = mActiveCount;
 	uint32_t capacity = mVertexBuffer->GetVertexCapacity(0) / 4;
 	unsigned int lastColor = mDescription->colorCurve.size() - 1;
 	mBounds.min = mSourcePosition;
 	mBounds.max = mSourcePosition;
-	bool isQuad = mPrimitivePools[0].mVerticesPerPrimitive == 4;
+	bool isQuad = mPrimitivePools[0].GetVerticesPerPrimitive() == 4;
 	std::list<cSC4EffectsParticle *>::iterator it = mActiveParticles.begin();
 
 	while (remaining > 0)
 	{
 		// the binary compares int copies of both numbers through their addresses, and as signed values
-		uint32_t count = std::min<int>(remaining, capacity);
+		int count = std::min<int>(remaining, capacity);
 		remaining -= count;
 		mPrimitivePools[0].Clear();
 		mPrimitivePools[0].AddIndices(count);
-		// worked out before the binary loads mVertexBuffer
-		tParticleVertex *vertices = mVertexBuffer->Lock(0, mPrimitivePools[0].VerticesPerPrimitive() * count);
+		// a value of its own: the binary has the whole product in eax (0x5A7918) before it reads mVertexBuffer (0x5A791B), in
+		// 0x005B4B90 too (0x5B4D25, 0x5B4D28); written inside the Lock call, the pointer is read first in both
+		int vertexCount = mPrimitivePools[0].GetVerticesPerPrimitive() * count;
+		tParticleVertex *vertices = mVertexBuffer->Lock(0, vertexCount);
 		if (!vertices)
 			return;
 		__try
@@ -347,4 +349,3 @@ void cSC4GeometrySourcedParticlesEffect::RenderBufferedParticles(SC4DrawContext 
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005A77F0

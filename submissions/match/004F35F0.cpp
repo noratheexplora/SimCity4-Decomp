@@ -1,3 +1,4 @@
+// cSC4AudioPreferencesWinProc::HandleControlMessage: the controls of the audio preferences dialog.
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
@@ -49,7 +50,7 @@ public:
 	cRZString();   // 0x00578390
 	// (with its default arguments, also the copy constructor)
 	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
-		: std::string(src, position, count), refCount(0) {}   // inline (ix1, 26 Nov): out-of-line COMDAT copy at 0x408BE0
+		: std::string(src, position, count), refCount(0) {}   // out-of-line copy at 0x408BE0
 	// (inline, with an inline operator=: the original's temporaries built
 	// from const char * drop the destructor's vptr store, which only an
 	// inline body lets cl do; the game-code copies at 0x408480 and
@@ -140,7 +141,7 @@ public:
 class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
-	virtual bool MessageSend(void *target, uint32_t type) = 0;
+	virtual bool AddNotification(void *target, uint32_t type) = 0;
 	virtual bool MessagePost(cRZMessage2Standard *message, int flags) = 0;   // +0x10
 };
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
@@ -170,19 +171,19 @@ public:
 	virtual bool GetChildAsRecursive(uint32_t childID, uint32_t iid, void **outPtr) = 0;   // +0x94
 };
 
-class cISC4SoundPlayer : public cIGZUnknown
+class cSoundPlayer : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
 	virtual void Play(int count, uint32_t soundID, int arg3, int arg4, int arg5) = 0;   // +0x2c
 };
-extern cISC4SoundPlayer *gSoundPlayer;   // 0x00B43CB8
+extern cSoundPlayer *gSoundPlayer;   // 0x00B43CB8
 
 class cISC4App : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT(0x40)
-	virtual void vfn_0x44() = 0;   // +0x44
+	virtual void SavePreferences() = 0;   // +0x44
 };
 extern cISC4App *gApp;   // 0x00B43C94
 
@@ -194,30 +195,30 @@ public:
 };
 cIGZFrameWork *RZGetFrameWork();   // 0x008793EC
 
-class cIGZPlayList : public cIGZUnknown
+class cIGZRadio : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
-	virtual bool GetCurrentSong(cIGZString &name) = 0;   // +0x80
+	virtual bool GetCurrentSong(cRZString &name) = 0;   // +0x80
 #undef SLOT4
 #undef SLOT
 };
 
-// Holds a system service for as long as it lives.
-class cPlayListPtr
+// Holds the radio service for as long as it lives.
+class cRadioPtr
 {
 public:
-	cPlayListPtr() : mService(0)
+	cRadioPtr() : mService(0)
 	{
 		cIGZFrameWork *frameWork = RZGetFrameWork();
 		if (frameWork)
 			frameWork->GetSystemService(0x1d07b39f, 0xe0510260, (void **)&mService);
 	}
-	~cPlayListPtr();   // 0x004EDF00
-	operator cIGZPlayList *() const { return mService; }
-	cIGZPlayList *operator->() const { return mService; }
+	~cRadioPtr();   // 0x004EDF00
+	operator cIGZRadio *() const { return mService; }
+	cIGZRadio *operator->() const { return mService; }
 private:
-	cIGZPlayList *mService;
+	cIGZRadio *mService;
 };
 
 struct cSongEntry
@@ -262,7 +263,7 @@ struct cAudioPreferences
 extern cAudioPreferences *gAudioPreferences;   // 0x00B43CD8
 
 uint32_t SliderToVolume(int position, int slider);          // 0x004F1F90
-void CollectSongs();                                        // 0x004F2B70
+void StaticInit();                                        // 0x004F2B70
 void ReadPlaylistInfoFromExemplar(int playlist);            // 0x004F2910
 void SendPlaylistMessage(uint32_t type, int data1, int data2);   // 0x004F20E0
 cPlaylistInfo *GetPlaylistInfo(int playlist);               // 0x004F1F70
@@ -273,7 +274,7 @@ inline void ReadPlaylists()
 	{
 		gPlaylistsRead = true;
 		gPlaylistsChanged = false;
-		CollectSongs();
+		StaticInit();
 		ReadPlaylistInfoFromExemplar(0);
 		ReadPlaylistInfoFromExemplar(1);
 	}
@@ -336,7 +337,7 @@ inline void UpdateExclusionList(int playlist)
 }
 
 struct tGridCell { int column, row; };
-// The list of songs in the dialog. TODO(names): only the two slots used here are known.
+// The list of songs in the dialog.
 class cIGZWinGrid
 {
 public:
@@ -358,63 +359,66 @@ class cSC4AudioPreferencesWinProc
 public:
 	virtual bool QueryInterface(uint32_t riid, void **outPtr);
 	bool HandleControlMessage(uint32_t controlID, cIGZWin *window, int value);
-	void UpdateSoundSystem();                          // 0x004F2230
-	bool GetSelectedRow(int *row);                     // 0x004F2370
-	cSongEntry *GetSongAtRow(int *row, int *playlist); // 0x004F23D0
+	void UpdateSoundSys();                          // 0x004F2230
 	void UpdatePreferences(cAudioSettings *settings);  // 0x004F2520
 	void EndDialog();                                  // 0x004F2480
 	bool IsSongEnabled(cIGZString *name);              // 0x004F2D70
+
+	// The integrated 0x004F2370 and 0x004F23D0: cl has to see that they leave the playlist and the row alone.
+	bool GetSelectedRow(int *row)
+	{
+		bool found = false;
+		if (mSongGrid && mSongGrid->GetSelectionCount() > 0)
+		{
+			int count = 1;
+			tGridCell cell;
+			mSongGrid->GetSelection(&cell, &count);
+			if (count > 0)
+			{
+				*row = cell.row;
+				found = true;
+			}
+		}
+		return found;
+	}
+	cSongEntry *GetSongAtRow(int *row, int *playlist)
+	{
+		cSongEntry *song = 0;
+		if (*row >= 0)
+		{
+			int count = gPlaylists[0].songs.size();
+			if (*row < count)
+			{
+				*playlist = 0;
+				return &gPlaylists[0].songs[*row];
+			}
+			*row -= count;
+			if ((uint32_t)*row < gPlaylists[1].songs.size())
+			{
+				*playlist = 1;
+				song = &gPlaylists[1].songs[*row];
+			}
+		}
+		return song;
+	}
 private:
 	int field_0x04;
-	cRZAutoRefCount<cIGZWinGrid> mSongGrid;        // +0x08
+	cRZAutoRefCount<cIGZWinGrid> mSongGrid;   // +0x08
 	bool mPreviewing;                // +0x0c
 	int field_0x10;
 	cAudioSettings mSavedSettings;   // +0x14
 };
 
+// The ID of the button of the first song of a playlist; the other songs follow it.
+inline uint32_t FirstSongButton(int playlist)
+{
+	return kFirstSongButton[playlist];
+}
+
 // Switches one song of a playlist on or off.
 inline void SetSongFlag(int playlist, int song, bool enabled)
 {
 	GetSongFlags(playlist)[song] = enabled;
-}
-#pragma code_seg()
-// The integrated 0x004F2370 (another source file): cl has to see that it leaves the playlist and the row alone.
-inline bool cSC4AudioPreferencesWinProc::GetSelectedRow(int *row)
-{
-	bool found = false;
-	if (mSongGrid && mSongGrid->GetSelectionCount() > 0)
-	{
-		int count = 1;
-		tGridCell cell;
-		mSongGrid->GetSelection(&cell, &count);
-		if (count > 0)
-		{
-			*row = cell.row;
-			found = true;
-		}
-	}
-	return found;
-}
-#pragma code_seg(".text$004F23D0")
-cSongEntry *cSC4AudioPreferencesWinProc::GetSongAtRow(int *row, int *playlist)
-{
-	cSongEntry *song = 0;
-	if (*row >= 0)
-	{
-		int count = gPlaylists[0].songs.size();
-		if (*row < count)
-		{
-			*playlist = 0;
-			return &gPlaylists[0].songs[*row];
-		}
-		*row -= count;
-		if ((uint32_t)*row < gPlaylists[1].songs.size())
-		{
-			*playlist = 1;
-			song = &gPlaylists[1].songs[*row];
-		}
-	}
-	return song;
 }
 #pragma code_seg(".text$004F2140")
 static __declspec(noinline) bool IsButtonChecked(cIGZWin *window, uint32_t buttonID)
@@ -455,7 +459,7 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		slider->Release();
 		uint32_t volume = SliderToVolume(position, 0);
 		settings.soundVolume = volume > gMinSoundVolume ? volume : 0;
-		UpdateSoundSystem();
+		UpdateSoundSys();
 		return true;
 	}
 	case 0x8a550c51:
@@ -467,34 +471,29 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		slider->Release();
 		uint32_t volume = SliderToVolume(position, 1);
 		settings.musicVolume = volume > gMinMusicVolume ? volume : 0;
-		UpdateSoundSystem();
+		UpdateSoundSys();
 		return true;
 	}
 	case 0x8a550c52:
-		settings.enabled = (bool &)value;
-		UpdateSoundSystem();
+		settings.enabled = reinterpret_cast<bool &>(value);
+		UpdateSoundSys();
 		return true;
 	case 0x8a550c50:
 		settings.quality = value;
-		UpdateSoundSystem();
+		UpdateSoundSys();
 		UpdateExclusionList(0);
 		UpdateExclusionList(1);
 		return true;
 	case 0x8a550c56:
 	{
 		CheckButton(window, 0x8a550c57, 0);
-		cRZAutoRefCount<cISC4SoundPlayer> player(gSoundPlayer);
+		cRZAutoRefCount<cSoundPlayer> player(gSoundPlayer);
 		if (player)
 			player->Play(1, 0x8a5c324a, 0, 0, 0);
-		{
-			int row;
-			int playlist;
-			if (GetSelectedRow(&row) && GetSongAtRow(&row, &playlist))
-			{
-				if (IsButtonChecked(window, kFirstSongButton[playlist] + row))
-					CheckButton(window, 0x8a550c57, 1);
-			}
-		}
+		int row;
+		int playlist;
+		if (GetSelectedRow(&row) && GetSongAtRow(&row, &playlist) && IsButtonChecked(window, FirstSongButton(playlist) + row))
+			CheckButton(window, 0x8a550c57, 1);
 		return true;
 	}
 	case 0x8a550c57:
@@ -529,7 +528,7 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		SendPlaylistMessage(0x2a611b51, 0, 0);
 		return true;
 	case 0x8a550c5a:
-		settings.playListedSongs = (bool &)value;
+		settings.playListedSongs = reinterpret_cast<bool &>(value);
 		return true;
 	case 0xea5509e3:
 	{
@@ -542,14 +541,16 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		return true;
 	}
 	default:
-		if (controlID >= kFirstSongButton[0] && controlID <= kFirstSongButton[0] + 0x1e)
+		if (controlID >= FirstSongButton(0) && controlID <= FirstSongButton(0) + 0x1e)
 		{
-			SetSongFlag(0, controlID - kFirstSongButton[0], (bool &)value);
+			uint32_t song = controlID - FirstSongButton(0);
+			SetSongFlag(0, song, reinterpret_cast<bool &>(value));
 			return true;
 		}
-		if (controlID >= kFirstSongButton[1] && controlID <= kFirstSongButton[1] + 0x1e)
+		if (controlID >= FirstSongButton(1) && controlID <= FirstSongButton(1) + 0x1e)
 		{
-			SetSongFlag(1, controlID - kFirstSongButton[1], (bool &)value);
+			uint32_t song = controlID - FirstSongButton(1);
+			SetSongFlag(1, song, reinterpret_cast<bool &>(value));
 			return true;
 		}
 		break;
@@ -558,16 +559,16 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 		cRZAutoRefCount<cISC4App> app(gApp);
 		if (app)
 		{
-			app->vfn_0x44();
+			app->SavePreferences();
 			app = 0;
 		}
 		UpdateExclusionList(0);
 		UpdateExclusionList(1);
-		cPlayListPtr playList;
-		if (playList)
+		cRadioPtr radio;
+		if (radio)
 		{
 			cRZString song;
-			if (playList->GetCurrentSong(song) && !IsSongEnabled(&song))
+			if (radio->GetCurrentSong(song) && !IsSongEnabled(&song))
 				SendPlaylistMessage(0x2a611b51, 0, 0);
 		}
 		cIGZMessageServer2 *server = gMessageServer;   // loaded before the message is allocated
@@ -581,11 +582,4 @@ bool cSC4AudioPreferencesWinProc::HandleControlMessage(uint32_t controlID, cIGZW
 	return true;
 }
 #pragma code_seg()
-// helpers-match: 004F2140 004F21B0 (file-static; integrated with their caller 004F35F0 once it matches)
-// helpers-match: 004F2140 004F21B0 (file-static; integrated with their caller 004F35F0 once it matches)
-
-
-
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 004F35F0
-// needs-merge-with: src/game/cSC4AudioPreferencesWinProc/GM1389_004F23D0_MU.cpp

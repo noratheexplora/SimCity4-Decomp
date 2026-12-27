@@ -97,6 +97,9 @@ bool Lvl_005E9E40_005E9CA0::Is(Occ_005E9CA0* o)
     return l == m0c;
 }
 #pragma code_seg()
+
+// cSC4StringSpecificationOccupantFilter::IsOccupantIncluded: an occupant passes if its type, one of its groups and its view level are
+// in the three lists; an empty list lets every occupant pass.
 class cISC4Occupant_005E9F20
 {
 public:
@@ -108,7 +111,7 @@ public:
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool IsOccupantGroup(unsigned type);
+    virtual bool IsOccupantGroup(unsigned group);
 };
 class cSC4StringSpecificationOccupantFilter_005E9F20
 {
@@ -116,14 +119,16 @@ public:
     virtual bool IsOccupantIncluded(cISC4Occupant_005E9F20 *occupant);
     char pad_0x04[0x20];
     std::vector<unsigned> occupantTypes;   // +0x24
-    std::vector<unsigned> buildingTypes;   // +0x30
+    std::vector<unsigned> occupantGroups;   // +0x30
     std::vector<int> levels;               // +0x3c
 };
+// The group is read into a local before the call, as the element of an id array in the matched 0x006BE110 ("int type = typeArray[i];",
+// used once, needed there too). Written as IsOccupantGroup(occupantGroups[i]) four instructions differ, in registers only.
 #pragma code_seg(".text$005E9F20")
 bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occupant_005E9F20 *occupant)
 {
     bool typeOk = occupantTypes.empty();
-    bool buildingOk = buildingTypes.empty();
+    bool groupOk = occupantGroups.empty();
     bool levelOk = levels.empty();
     if (!occupantTypes.empty())
     {
@@ -137,13 +142,14 @@ bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occ
             }
         }
     }
-    if (!buildingTypes.empty())
+    if (!occupantGroups.empty())
     {
-        for (unsigned i = 0, count = buildingTypes.size(); i < count; ++i)
+        for (unsigned i = 0, count = occupantGroups.size(); i < count; ++i)
         {
-            if (occupant->IsOccupantGroup(buildingTypes[i]))
+            unsigned group = occupantGroups[i];
+            if (occupant->IsOccupantGroup(group))
             {
-                buildingOk = true;
+                groupOk = true;
                 break;
             }
         }
@@ -160,9 +166,9 @@ bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occ
             }
         }
     }
-    return typeOk && buildingOk && levelOk;
+    return typeOk && groupOk && levelOk;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005E9F20
-// needs-merge-with: src/game/cSC4ViewLevelOccupantFilter/SUB12011849_005E9E40_MU.cpp
+// merge-into: src/game/cSC4ViewLevelOccupantFilter/SUB12011849_005E9E40_MU.cpp
+// merge-vas: 005E9F20
