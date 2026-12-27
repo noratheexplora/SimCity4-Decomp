@@ -30,9 +30,8 @@ class cSTETerrain {
 public:
     bool BrushFnSmoothen(int index, const tBrushContext &context);
 
-    // codegen-only: __forceinline on the third helper, the original expands it eight times (plain form tested: worse)
-    // the lock test indexes the array itself, before the reference is formed (0x00745E8C)
-    void LowerVertex(unsigned int index, float amount)
+    // the same two helpers as in matched 0x00746440
+    void LowerVertex(int index, float amount)
     {
         if (!(vertices_[index].flags & 0x4000)) {
             cSTEVertex &v = vertices_[index];
@@ -43,7 +42,7 @@ public:
             water.depth = seaLevel_ - v.altitude;
         }
     }
-    void RaiseVertex(unsigned int index, float amount)
+    void RaiseVertex(int index, float amount)
     {
         if (!(vertices_[index].flags & 0x4000)) {
             cSTEVertex &v = vertices_[index];
@@ -54,7 +53,8 @@ public:
             water.depth = seaLevel_ - v.altitude;
         }
     }
-    __forceinline bool Relax(unsigned int index, unsigned int other, float threshold, float scale)
+    // codegen-only: __forceinline, the original expands it eight times (plain form tested: worse)
+    __forceinline bool Relax(int index, int other, float threshold, float scale)
     {
         float difference = vertices_[index].altitude - vertices_[other].altitude - threshold;
         if (difference > 0.0f) {
@@ -64,6 +64,20 @@ public:
             return true;
         }
         return false;
+    }
+
+    unsigned char GetNeighbors(int x, int z)
+    {
+        unsigned char neighbors = 0xff;
+        if (x < 1)
+            neighbors = 0x7c;
+        if (x >= cellsX_)
+            neighbors &= 0xc7;
+        if (z < 1)
+            neighbors &= 0xf1;
+        if (z >= cellsZ_)
+            neighbors &= 0x1f;
+        return neighbors;
     }
 
     char pad_0x0[0x24];
@@ -77,7 +91,7 @@ public:
     char pad_0x70[0x7c - 0x70];
     float seaLevel_;                // 0x7c
     char pad_0x80[4];
-    unsigned int neighbourOffsets_[8];  // 0x84
+    int neighbourOffsets_[8];       // 0x84
 };
 
 #pragma code_seg(".text$00745DE0")
@@ -86,18 +100,11 @@ bool cSTETerrain::BrushFnSmoothen(int index, const tBrushContext &context)
     if (!context.value)
         return false;
     bool changed = false;
-    float scale = (float)context.value * context.strength * 0.00390625f;
-    int x = (unsigned int)index % vertsX_;
-    int z = (unsigned int)index / vertsX_;
-    unsigned char mask = 0xff;
-    if (x < 1)
-        mask &= 0x7c;
-    if ((unsigned int)x >= cellsX_)
-        mask &= 0xc7;
-    if (z < 1)
-        mask &= 0xf1;
-    if ((unsigned int)z >= cellsZ_)
-        mask &= 0x1f;
+    // codegen-only: the brackets; without them rel is 0.019, and no matched sibling shows this spelling
+    float scale = (context.value * context.strength) / 256.0f;
+    int x = index % vertsX_;
+    int z = index / vertsX_;
+    unsigned char mask = GetNeighbors(x, z);
     if ((mask & 0x01) && Relax(index, neighbourOffsets_[0] + index, DAT_00b4bcf4, scale))
         changed = true;
     if ((mask & 0x02) && Relax(index, neighbourOffsets_[1] + index, DAT_00b4bcf0, scale))
@@ -118,4 +125,3 @@ bool cSTETerrain::BrushFnSmoothen(int index, const tBrushContext &context)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00745DE0
