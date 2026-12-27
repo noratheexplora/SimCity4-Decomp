@@ -12,7 +12,7 @@ struct cCellPoint
 	int x, z;
 	cCellPoint(int x_, int z_) : x(x_), z(z_) {}
 };
-class cIPowerPole
+class cISC4PowerPoleOccupant
 {
 public:
 	SLOT(0x00)
@@ -29,19 +29,22 @@ public:
 class cISC4Occupant
 {
 public:
-	SLOT(occ_0x00) SLOT(occ_0x04) SLOT(occ_0x08) SLOT(occ_0x0c) SLOT(occ_0x10) SLOT(occ_0x14) SLOT(occ_0x18) SLOT(occ_0x1c)
-	SLOT(occ_0x20) SLOT(occ_0x24) SLOT(occ_0x28) SLOT(occ_0x2c) SLOT(occ_0x30) SLOT(occ_0x34) SLOT(occ_0x38) SLOT(occ_0x3c) SLOT(occ_0x40)
-	virtual void SetHighlight(int state, int value);                 // +0x44
+	SLOT(occ_0x00) SLOT(occ_0x04) SLOT(occ_0x08)
+	virtual bool Init();                                         // +0x0c
+	SLOT(occ_0x10) SLOT(occ_0x14) SLOT(occ_0x18) SLOT(occ_0x1c) SLOT(occ_0x20)
+	virtual void SetPosition(const cS3DVector3 &position);       // +0x24
+	SLOT(occ_0x28) SLOT(occ_0x2c) SLOT(occ_0x30) SLOT(occ_0x34) SLOT(occ_0x38) SLOT(occ_0x3c) SLOT(occ_0x40)
+	virtual bool SetHighlight(long type, bool notify);               // +0x44
 };
 struct cWire;
-class cSC4PowerPoleOccupant : public cIPowerPole, public cISC4Occupant
+class cSC4PowerPoleOccupant : public cISC4PowerPoleOccupant, public cISC4Occupant
 {
 public:
 	void AddConnection(cSC4PowerPoleOccupant *other, std::vector<cWire> *wires);   // 0x0064E3E0
 	void RemoveConnection(cSC4PowerPoleOccupant *other, int);    // 0x0064DA00, erases the connection
 	void HideConnection(cSC4PowerPoleOccupant *other, bool);     // 0x00649910, only marks it
 };
-class cIPowerLine
+class cISC4PowerLineOccupant
 {
 public:
 	SLOT(0x00)
@@ -52,15 +55,7 @@ public:
 	SLOT(0x14) SLOT(0x18)
 	virtual void SetPreview(bool isPreview);                     // +0x1c
 };
-class cIPlacedModel
-{
-public:
-	SLOT(model_0x00) SLOT(model_0x04) SLOT(model_0x08)
-	virtual void Init();                                         // +0x0c
-	SLOT(model_0x10) SLOT(model_0x14) SLOT(model_0x18) SLOT(model_0x1c) SLOT(model_0x20)
-	virtual void SetPosition(const cS3DVector3 &position);       // +0x24
-};
-class cSC4PowerLineOccupant : public cIPowerLine, public cIPlacedModel
+class cSC4PowerLineOccupant : public cISC4PowerLineOccupant, public cISC4Occupant
 {
 public:
 	cSC4PowerLineOccupant();                                     // 0x0064A270
@@ -112,7 +107,7 @@ public:
 	void ComputePolePosition(int x, int z, cS3DVector3 &position);   // 0x0064EFE0
 	void LinkPoles(cPoleInfo *first, cPoleInfo *second, int wires);  // 0x0064FB40
 	void CreatePowerPole(cPoleInfo *pole);                       // 0x00650140
-	void ReleasePoles();                                         // 0x006505D0
+	void ReleasePoleInfos();                                         // 0x006505D0
 	void DeterminePolePositions();                               // 0x00650840
 	void PlacePoles(bool reconnect);
 
@@ -140,6 +135,8 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 {
 	std::vector<cPoleConnection> released;
 	released.clear();
+	std::vector<cPoleInfo>::iterator pole;
+	std::vector<cPoleInfo>::iterator end;
 	for (int i = 0, crossingCount = crossings.size(); i < crossingCount; i++)
 	{
 		std::vector<int> &tiles = crossings[i];
@@ -147,8 +144,8 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		int tileCount = tiles.size();
 		for (int j = 0; j < tileCount; j++)
 		{
-			std::vector<cPoleInfo>::iterator pole = poles.begin();
-			std::vector<cPoleInfo>::iterator end = poles.end();
+			pole = poles.begin();
+			end = poles.end();
 			int tile = tiles[j];
 			int index = 0;
 			while (pole != end)
@@ -170,20 +167,16 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			int first = found[a];
 			for (int b = 0; b < (int)found.size(); b++)
 			{
-				cPoleInfo *from = &poles[first];
-				cPoleInfo *to = &poles[found[b]];
-				if (fabsf((float)from->x - (float)to->x) + fabsf((float)from->z - (float)to->z) == 1.0f)
-					LinkPoles(from, to, -1);
+				if (fabsf((float)poles[first].x - (float)poles[found[b]].x) + fabsf((float)poles[first].z - (float)poles[found[b]].z) == 1.0f)
+					LinkPoles(&poles[first], &poles[found[b]], -1);
 			}
 		}
 	}
 	crossings.clear();
-	for (std::vector<cPoleInfo>::iterator pole = poles.begin(), last = poles.end(); pole != last; ++pole)
-		CreatePowerPole(&*pole);
+	for (std::vector<cPoleInfo>::iterator created = poles.begin(), createdEnd = poles.end(); created != createdEnd; ++created)
+		CreatePowerPole(&*created);
 
-	std::vector<cPoleInfo>::iterator pole = poles.begin();
-	std::vector<cPoleInfo>::iterator end = poles.end();
-	for (; pole != end; ++pole)
+	for (pole = poles.begin(), end = poles.end(); pole != end; ++pole)
 	{
 		cPoleConnection connection;
 		int x1 = -1, z1 = -1, x2 = -1, z2 = -1;
@@ -254,7 +247,13 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			{
 				std::vector<cWire> *wiresFrom = 0;
 				std::vector<cWire> *wiresTo = 0;
-				if (link->wires >= 0)
+				// The binary sets cl to 1, clears it when wires < 0 and tests it (0x00651C49). With if (hasWires) alone cl joins
+				// both tests to one jl; the shape appears when placing is tested again between them. That second test leaves no
+				// code, so it is inferred. SetPreview(!placing) below does read placing again inside this block (0x00651D05).
+				bool hasWires = true;
+				if (link->wires < 0)
+					hasWires = false;
+				if (placing && hasWires)
 				{
 					bool before = pole->z < other->z || (pole->z == other->z && pole->x < other->x);
 					std::vector<cWire> *wires = &wireGroups[link->wires];
@@ -296,19 +295,20 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			{
 				if (link->wires > 0)
 				{
-					for (int i = 0, wireCount = wireGroups[link->wires].size(); i < wireCount; i++)
+					std::vector<cWire> &wires = wireGroups[link->wires];   // kept in edi, only its begin is read again (0x00651E40)
+					for (int i = 0, wireCount = wires.size(); i < wireCount; i++)
 					{
-						if (wireGroups[link->wires][i].line)
+						if (wires[i].line)
 						{
-							wireGroups[link->wires][i].line->Release();
-							wireGroups[link->wires][i].line = 0;
+							wires[i].line->Release();
+							wires[i].line = 0;
 						}
 					}
 				}
 			}
 		}
 	}
-	for (std::vector<cPoleInfo>::iterator pole = poles.begin(), last = poles.end(); pole != last; ++pole)
+	for (pole = poles.begin(), end = poles.end(); pole != end; ++pole)
 	{
 		if (pole->isNew)
 			occupantManager->InsertOccupant(pole->occupant, 0);
@@ -318,7 +318,7 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		}
 		else
 		{
-			pole->occupant->SetHighlight(3, 0);
+			pole->occupant->SetHighlight(3, false);
 			if (pole->isNew)
 				newPoles.push_back(pole->occupant);
 			else
@@ -340,9 +340,11 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		}
 		else if (reconnect)
 		{
-			ReleasePoles();
+			ReleasePoleInfos();
 			wireGroups.clear();
-			DrawNetworkLine(cCellPoint(x1, z1), cCellPoint(x2, z2), 0, networkType);
+			cCellPoint from(x1, z1);
+			cCellPoint to(x2, z2);
+			DrawNetworkLine(from, to, 0, networkType);
 			field_0x78 = field_0x70;
 			DeterminePolePositions();
 			PlacePoles(false);

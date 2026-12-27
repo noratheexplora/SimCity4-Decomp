@@ -8,6 +8,7 @@
 #include <time.h>
 #include <utility>
 #include <vector>
+#define GZ_UNKNOWN_NOVTABLE   // the binary stores one vtable pointer per string constructor
 #include "gzcom.h"
 #pragma intrinsic(strlen, strcmp)
 // codegen-only (tested: without it the copy is a memmove call): the binary copies char ranges
@@ -16,7 +17,7 @@ namespace std { template <> struct _OKToMemCpy<char, char> { typedef __false_typ
 
 #define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
-class cIGZString : public cIGZUnknown
+class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -57,6 +58,7 @@ public:
 	cRZString(const cIGZString &src);
 	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
 	cRZString(const std::string &src) : std::string(src), refCount(0) {}
+	cRZString(char *first, char *last) : std::string(first, last), refCount(0) {}
 	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
 	virtual ~cRZString() {}
 
@@ -199,7 +201,7 @@ public:
 	virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual bool CreateSocket();                                  // +0x14
 	virtual void vfn_0x18();
-	virtual bool Bind(const cRZINetSocketAddress &address);   // +0x1c
+	virtual bool BindSocket(const cRZINetSocketAddress &address);   // +0x1c
 	V4(2) V4(3) V4(4) V4(5)
 	virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual bool IsWaitingDataAvailable(uint32_t milliseconds);          // +0x68
@@ -221,7 +223,7 @@ public:
 	virtual bool Connect(const cRZINetSocketAddress &address, bool *connected, int);   // +0xf0
 	virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
 	virtual void vfn_0x100();
-	virtual bool Read(char *buffer, int *size);      // +0x104
+	virtual bool Read(char *buffer, uint32_t *size);      // +0x104
 	virtual void vfn_0x108();
 	virtual bool Write(const char *buffer, uint32_t *size, int);   // +0x10c
 private:
@@ -236,15 +238,16 @@ public:
 	HTTPMessage();                                        // 0x0081A910
 	virtual void Destroy(int);
 	void AddRef() { ++refCount; }
-	void GetVersion(uint32_t *major, uint32_t *minor);    // 0x00818140
-	bool GetHeader(int header, std::string *value, int index);   // 0x00819170
-	bool GetHeader(const std::string &name, std::string *value, uint32_t index);   // 0x008190C0
+	bool GetHTTPVersionOfMessage(uint32_t *major, uint32_t *minor);    // 0x00818140
+	bool GetMessageHeaderEntryCopy(int header, std::string *value, int index);   // 0x00819170
+	bool GetMessageHeaderEntryCopy(const std::string &name, std::string *value, uint32_t index);   // 0x008190C0
 
 	uint32_t refCount;                                    // +0x04
 	cRZString method;                                     // +0x08
 	cRZString url;                                        // +0x1c
 	cRZString originalUrl;                                // +0x30
-	char pad_0x44[0x08];
+	int versionMajor;                                     // +0x44, -1 until GetHTTPVersionOfMessage
+	int versionMinor;                                     // +0x48
 	std::string header;                                   // +0x4c
 	std::vector<std::pair<std::string, std::string> > headers;   // +0x58
 	bool bodyInFile;                                      // +0x64, body is then the name of the file
@@ -270,9 +273,11 @@ struct HTTPJob
 	int field_0x1c;
 };
 
+class cRZHTTPClient;
+
 struct HTTPWorker
 {
-	uint32_t id;
+	cRZHTTPClient *client;                                // +0x00, see 0x0081C9B0
 	bool busy;                                            // +0x04
 	bool quit;                                            // +0x05
 	bool cancel;                                          // +0x06
@@ -298,10 +303,18 @@ private:
 	int field_0x04;
 };
 
+class cRZSyncLock
+{
+public:
+	cRZSyncLock(cRZCriticalSection &section) : section(section) { section.Lock(); }
+	~cRZSyncLock() { section.Unlock(); }
+private:
+	cRZCriticalSection &section;
+};
+
 void RZMicroSleep(uint32_t microseconds);                 // 0x009205A0
 int HTTPMethodFromString(const char *text, uint32_t length);   // 0x00817BD0
 
-// (a bool local in the caller was tested: it leaves a setcc that the binary does not have)
 inline bool IsClose(std::string &connection)
 {
 	if (connection.size() > 5)
@@ -316,12 +329,12 @@ public:
 
 	void CloseSocket(cRZNetStreamSocket &socket);               // 0x00817AF0
 	bool BuildHeaderFromHeaderArray(HTTPMessage &message);   // 0x0081B160
-	int ReadHeader(HTTPWorker *worker, HTTPMessage *reply, HTTPJob *job, int);   // 0x0081B7A0, the status code or 0
-	int ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked);   // 0x00819800
-	int HandleReply(HTTPWorker *worker, HTTPJob *job, int method, int status, std::string *received, bool persistent);           // 0x0081A470
+	int ReadMessageHeader(HTTPWorker *worker, HTTPMessage *reply, HTTPJob *job, bool skipContinue);   // 0x0081B7A0, the status code or 0
+	int ReadMessage(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked);   // 0x00819800
+	int DoJobFinalization(HTTPWorker *worker, HTTPJob *job, int method, int status, std::string *received, bool persistent);           // 0x0081A470
 	bool DoJobCompletion(HTTPJob *job);                   // 0x008196E0
 
-	bool ReportProgress(HTTPJob *job, uint32_t current, int total, uint32_t *lastPercent);   // 0x00818020
+	bool DoJobUpdate(HTTPJob *job, uint32_t current, int total, uint32_t *lastPercent);   // 0x00818020
 
 	void LogSent(const char *data, uint32_t size)
 	{
@@ -360,11 +373,37 @@ public:
 };
 
 // The functions below stand before WorkerThreadFunction in the same source file. Their bodies are visible here
-// because cl then knows that the strings passed to them do not escape (with declarations only it stores zeros first and
-// reloads the strings after every call: 200 differing lines without registers instead of 164).
-// 0x008190C0 and 0x00819170 after their integrated sources, 0x00819800 after its filed draft (none byte-verified here).
+// because cl then knows that received and value, passed to them, do not escape. 0x00818140, 0x00819170, 0x00818E60 and
+// 0x0081A470 give the bytes of the game; 0x008190C0 (6 rows differ) and 0x00819800 (a draft) do not yet.
+// Without 0x00818140 the frame is 0x588 instead of 0x580.
+#pragma code_seg(".text$x00818140")
+bool HTTPMessage::GetHTTPVersionOfMessage(uint32_t *major, uint32_t *minor)
+{
+	if (versionMajor == -1)
+	{
+		versionMinor = 0;
+		versionMajor = 0;
+		if (!headers.empty())
+		{
+			const std::string &line = headers[0].first;
+			if (line.size() >= 8 && line.find("HTTP") == 0)
+			{
+				char majorDigit = line[5];
+				char minorDigit = line[7];
+				if (majorDigit >= '0' && majorDigit <= '9')
+					versionMajor = majorDigit - '0';
+				if (minorDigit >= '0' && minorDigit <= '9')
+					versionMinor = minorDigit - '0';
+			}
+		}
+	}
+	*major = versionMajor;
+	*minor = versionMinor;
+	return true;
+}
+#pragma code_seg()
 #pragma code_seg(".text$x008190C0")
-bool HTTPMessage::GetHeader(const std::string &name, std::string *value, uint32_t index)
+bool HTTPMessage::GetMessageHeaderEntryCopy(const std::string &name, std::string *value, uint32_t index)
 {
 	uint32_t found = 0;
 	uint32_t count = headers.size();
@@ -388,11 +427,11 @@ bool HTTPMessage::GetHeader(const std::string &name, std::string *value, uint32_
 #pragma code_seg()
 
 #pragma code_seg(".text$x00819170")
-bool HTTPMessage::GetHeader(int header, std::string *value, int index)
+bool HTTPMessage::GetMessageHeaderEntryCopy(int header, std::string *value, int index)
 {
 	const char *name = HTTPHeaderName(header);
 	if (name)
-		return GetHeader(std::string(name), value, index);
+		return GetMessageHeaderEntryCopy(std::string(name), value, index);
 	return false;
 }
 #pragma code_seg()
@@ -400,7 +439,7 @@ bool HTTPMessage::GetHeader(int header, std::string *value, int index)
 void SetFileName(std::string &body, const cRZString &path);   // 0x00818ED0
 
 #pragma code_seg(".text$x00819800")
-int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked)
+int cRZHTTPClient::ReadMessage(HTTPWorker *worker, HTTPMessage *reply, std::string *received, HTTPJob *job, int length, bool chunked)
 {
 	enum { kChunkSize = 0, kChunkData = 1, kTrailer = 2, kDone = -1 };
 
@@ -413,7 +452,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 	{
 		int chunkLeft = 0;
 		int state = kChunkSize;
-		int size = 0x400;
+		uint32_t size = 0x400;
 		std::string line;
 		line = reply->body;
 		reply->body.erase();
@@ -492,14 +531,14 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 							line.erase(0, chunkLeft);
 							chunkLeft = 0;
 							state = kChunkSize;
-							ReportProgress(job, total, length, &lastPercent);
+							DoJobUpdate(job, total, length, &lastPercent);
 							continue;
 						}
 						file.Write(line.data(), line.size());
 						total += line.size();
 						chunkLeft -= line.size();
 						line.erase(line.begin(), line.end());
-						ReportProgress(job, total, length, &lastPercent);
+						DoJobUpdate(job, total, length, &lastPercent);
 					}
 					else
 					{
@@ -511,14 +550,14 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 							line.erase(0, chunkLeft);
 							chunkLeft = 0;
 							state = kChunkSize;
-							ReportProgress(job, total, length, &lastPercent);
+							DoJobUpdate(job, total, length, &lastPercent);
 							continue;
 						}
 						reply->body.append(line);
 						total += line.size();
 						chunkLeft -= line.size();
 						line.erase(line.begin(), line.end());
-						ReportProgress(job, total, length, &lastPercent);
+						DoJobUpdate(job, total, length, &lastPercent);
 					}
 				}
 				if (socket.IsWaitingDataAvailable(1000))
@@ -536,13 +575,13 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 							chunkLeft -= size;
 						if (reply->bodyInFile)
 						{
-							int count = std::min(size, wanted);
+							int count = std::min((int)size, wanted);
 							succeeded = file.Write(buffer, count);
 							total += count;
 						}
 						else
 						{
-							int count = std::min(size, wanted);
+							int count = std::min((int)size, wanted);
 							reply->body.append(buffer, buffer + count);
 							total += count;
 							if (reply->body.size() > 0x4000)
@@ -576,7 +615,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 							total -= 2;
 							line.assign(buffer + wanted, size - wanted);
 							state = kChunkSize;
-							ReportProgress(job, total, length, &lastPercent);
+							DoJobUpdate(job, total, length, &lastPercent);
 						}
 					}
 					if (!succeeded)
@@ -622,7 +661,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 	else if (length != 0)
 	{
 		total = reply->body.size();
-		ReportProgress(job, total, length, &lastPercent);
+		DoJobUpdate(job, total, length, &lastPercent);
 		if (length < total)
 			received->assign(reply->body.data() + length, reply->body.size() - length);
 		else
@@ -642,7 +681,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 				if (socket.IsWaitingDataAvailable(1000))
 				{
 					char buffer[0x400];
-					int size = sizeof(buffer);
+					uint32_t size = sizeof(buffer);
 					bool succeeded = socket.Read(buffer, &size);
 					if (!succeeded)
 					{
@@ -693,7 +732,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 						}
 						remaining -= size;
 						total += size;
-						ReportProgress(job, total, length, &lastPercent);
+						DoJobUpdate(job, total, length, &lastPercent);
 					}
 					if (!succeeded)
 					{
@@ -735,11 +774,16 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 }
 #pragma code_seg()
 
-void CopyStringToRZString(std::string &source, cRZString &target);   // 0x00818E60
+#pragma code_seg(".text$x00818E60")
+static __declspec(noinline) void CopyStringToRZString(std::string &source, cRZString &target)
+{
+	target.std::string::operator=(cRZString(source.begin(), source.end()));
+}
+#pragma code_seg()
 
-// 0x0081A470 after its integrated source (not byte-verified here).
+// 0x0081A470 and 0x00818E60 after their integrated source; both give the bytes of the game here.
 #pragma code_seg(".text$x0081A470")
-int cRZHTTPClient::HandleReply(HTTPWorker *worker, HTTPJob *job, int method, int status, std::string *received, bool persistent)
+int cRZHTTPClient::DoJobFinalization(HTTPWorker *worker, HTTPJob *job, int method, int status, std::string *received, bool persistent)
 {
 	if (method == 1 || method == 6 || method == 7)
 	{
@@ -757,7 +801,7 @@ int cRZHTTPClient::HandleReply(HTTPWorker *worker, HTTPJob *job, int method, int
 			if (status <= 303 && job->request && job->request->redirectCount < 5)
 			{
 				std::string location;
-				if (job->reply->GetHeader(0x1a, &location, 0))
+				if (job->reply->GetMessageHeaderEntryCopy(0x1a, &location, 0))
 				{
 					if (IsRelativeURL(location))
 					{
@@ -769,13 +813,14 @@ int cRZHTTPClient::HandleReply(HTTPWorker *worker, HTTPJob *job, int method, int
 						job->request->originalUrl = job->request->url;
 					++job->request->redirectCount;
 					CopyStringToRZString(location, job->request->url);
-					job->request->header.erase();
+					job->request->header.clear();
 					++job->retries;
 					job->state = HTTPJob::kActive;
 					job->field_0x10 = 0;
-					jobLock.Lock();
-					jobs.push_back(*job);
-					jobLock.Unlock();
+					{
+						cRZSyncLock lock(jobLock);
+						jobs.push_back(*job);
+					}
 					return 1;
 				}
 			}
@@ -793,7 +838,7 @@ int cRZHTTPClient::HandleReply(HTTPWorker *worker, HTTPJob *job, int method, int
 			if (status <= 303 && job->request && job->request->redirectCount < 5)
 			{
 				std::string location;
-				if (job->request->GetHeader(0x1a, &location, 0))
+				if (job->request->GetMessageHeaderEntryCopy(0x1a, &location, 0))
 				{
 					if (job->request->redirectCount == 0)
 						job->request->originalUrl = job->request->url;
@@ -802,9 +847,10 @@ int cRZHTTPClient::HandleReply(HTTPWorker *worker, HTTPJob *job, int method, int
 					++job->retries;
 					job->state = HTTPJob::kActive;
 					job->field_0x10 = 0;
-					jobLock.Lock();
-					jobs.push_back(*job);
-					jobLock.Unlock();
+					{
+						cRZSyncLock lock(jobLock);
+						jobs.push_back(*job);
+					}
 					return 1;
 				}
 			}
@@ -833,6 +879,7 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 	uint32_t major = 1, minor = 1;
 	bool persistent = true;
 	std::string received;
+	int method;   // set only when the header is built here: a job sent again keeps the value (0x0081BC7C)
 
 	while (!worker->quit)
 	{
@@ -858,21 +905,26 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 				cRZURL url(job.request->url);
 				cRZString host(url.GetServer());
 				uint32_t port = url.GetPort();
-				if (job.request->header.size() == 0 && !BuildHeaderFromHeaderArray(*job.request))
+				const char *hostName = host.c_str();
+				if (job.request->header.size() == 0)
 				{
-					job.state = HTTPJob::kBadRequest;
-					succeeded = false;
-					goto finished;
+					if (BuildHeaderFromHeaderArray(*job.request))
+						method = HTTPMethodFromString(job.request->method.c_str(), 0xffffffff);
+					else
+					{
+						job.state = HTTPJob::kBadRequest;
+						succeeded = false;
+					}
 				}
-				int method = HTTPMethodFromString(job.request->method.c_str(), 0xffffffff);
+				if (!succeeded)
+					goto finished;
 
-				cRZNetStreamSocket &socket = worker->socket;
-				if (!socket.IsSocketCreated() || !socket.IsSocketConnected() || static_cast<uint16_t>(port) != static_cast<uint16_t>(currentPort)
-					|| _stricmp(host.c_str(), currentHost.c_str()) != 0)
+				if (!worker->socket.IsSocketCreated() || !worker->socket.IsSocketConnected() || static_cast<uint16_t>(port) != static_cast<uint16_t>(currentPort)
+					|| _stricmp(hostName, currentHost.c_str()) != 0)
 				{
-					CloseSocket(socket);
-					if (cRZINetSocketAddress::IsNumeric(host.c_str()))
-						address.SetAddress(host.c_str());
+					CloseSocket(worker->socket);
+					if (cRZINetSocketAddress::IsNumeric(hostName))
+						address.SetAddress(hostName);
 					else
 					{
 						uint32_t hostAddress;
@@ -895,38 +947,39 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 					address.SetPort(static_cast<uint16_t>(networkPort >> 16));
 
 					bool connected = false;
-					if (socket.CreateSocket())
+					if (worker->socket.CreateSocket())
 					{
 						uint32_t size = 0x4000;
-						if (!socket.GetReceiveBufferOption(&size))
+						if (!worker->socket.GetReceiveBufferOption(&size))
 							size = 0x20000;
 						for (uint32_t newSize = 0x20000; newSize >= size; newSize >>= 1)
 						{
-							if (socket.SetReceiveBufferOption(newSize))
+							if (worker->socket.SetReceiveBufferOption(newSize))
 								break;
 						}
-						if (!socket.GetSendBufferOption(&size))
+						if (!worker->socket.GetSendBufferOption(&size))
 							size = 0x8000;
 						for (uint32_t newSize = 0x8000; newSize >= size; newSize >>= 1)
 						{
-							if (socket.SetSendBufferOption(newSize))
+							if (worker->socket.SetSendBufferOption(newSize))
 								break;
 						}
-						if (socket.Bind(cRZINetSocketAddress(0, 0)))
-							socket.Connect(address, &connected, 0);
+						if (worker->socket.BindSocket(cRZINetSocketAddress(0, 0)))
+							worker->socket.Connect(address, &connected, 0);
 					}
 					if (!connected)
 					{
 						job.state = HTTPJob::kNotConnected;
 						succeeded = false;
-						goto finished;
 					}
 				}
+				if (!succeeded)
+					goto finished;
 
 				{
 					std::string message(job.request->header + job.request->body);
-					uint32_t sent = 0;
 					uint32_t remaining = message.size();
+					uint32_t sent = 0;
 					received.erase();
 					while (remaining != 0 && !worker->cancel && !worker->quit)
 					{
@@ -936,10 +989,9 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 							succeeded = false;
 							goto finished;
 						}
-						cRZNetStreamSocket &output = worker->socket;
-						if (output.IsWritable(1000) || !output.IsSocketConnected())
+						if (worker->socket.IsWritable(1000) || !worker->socket.IsSocketConnected())
 						{
-							if (output.Write(message.c_str() + sent, &remaining, 0))
+							if (worker->socket.Write(message.c_str() + sent, &remaining, 0))
 							{
 								if (remaining != 0)
 								{
@@ -960,21 +1012,21 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 								++job.retries;
 								job.field_0x10 = 0;
 								job.state = HTTPJob::kActive;
-								jobLock.Lock();
-								jobs.push_front(job);   // a retried job is the next one
-								jobLock.Unlock();
+								{
+									cRZSyncLock lock(jobLock);
+									jobs.push_front(job);   // a retried job is the next one
+								}
 								currentHost.erase();
 								currentPort = 0;
 								CloseSocket(worker->socket);
 								goto nextJob;
 							}
 						}
-						cRZNetStreamSocket &input = worker->socket;
-						if (input.IsWaitingDataAvailable(0))
+						if (worker->socket.IsWaitingDataAvailable(0))
 						{
 							char buffer[0x400];
-							int count = sizeof(buffer);
-							if (!input.Read(buffer, &count))
+							uint32_t count = sizeof(buffer);
+							if (!worker->socket.Read(buffer, &count))
 							{
 								if (job.retries > 2 || !persistent)
 								{
@@ -982,12 +1034,13 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 									succeeded = false;
 									goto finished;
 								}
-								jobLock.Lock();
-								++job.retries;
-								job.field_0x10 = 0;
-								job.state = HTTPJob::kActive;
-								jobs.push_front(job);
-								jobLock.Unlock();
+								{
+									cRZSyncLock lock(jobLock);
+									++job.retries;
+									job.field_0x10 = 0;
+									job.state = HTTPJob::kActive;
+									jobs.push_front(job);
+								}
 								currentHost.erase();
 								currentPort = 0;
 								CloseSocket(worker->socket);
@@ -1011,10 +1064,10 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 				HTTPMessage *reply = new HTTPMessage;
 				reply->AddRef();
 				reply->header.assign(received.begin(), received.end());
-				int status = ReadHeader(worker, reply, &job, 0);
+				int status = ReadMessageHeader(worker, reply, &job, false);
 				if (status != 0)
 				{
-					reply->GetVersion(&major, &minor);
+					reply->GetHTTPVersionOfMessage(&major, &minor);
 					// the binary tests major twice (ja, jb) before minor
 					if (major > 1 || (major >= 1 && minor >= 1))
 						persistent = true;
@@ -1024,41 +1077,43 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 					int length = 0;
 					std::string value;
 					bool chunked = false;
-					if (reply->GetHeader(HTTPMessage::kHeaderContentLength, &value, 0))
+					if (reply->GetMessageHeaderEntryCopy(HTTPMessage::kHeaderContentLength, &value, 0))
 						length = atol(value.c_str());
-					if (reply->GetHeader(HTTPMessage::kHeaderTransferEncoding, &value, 0) && strcmp(value.c_str(), "chunked") == 0)
+					if (reply->GetMessageHeaderEntryCopy(HTTPMessage::kHeaderTransferEncoding, &value, 0) && strcmp(value.c_str(), "chunked") == 0)
 						chunked = true;
 					if (length == 0 && !chunked)
 					{
 						// without a length the body ends when the server closes the connection
-						if ((!reply->GetHeader(HTTPMessage::kHeaderConnection, &value, 0) || IsClose(value))
+						if ((!reply->GetMessageHeaderEntryCopy(HTTPMessage::kHeaderConnection, &value, 0) || IsClose(value))
 							&& (method == 2 || method == 4) && status >= 200 && status <= 299)
 							length = 0x7fffffff;
 					}
 					if (length != 0 || chunked)
 					{
-						int complete = ReadBody(worker, reply, &received, &job, length, chunked);
+						int complete = ReadMessage(worker, reply, &received, &job, length, chunked);
 						if (received.size() != 0)
 						{
 							uint32_t replyMajor, replyMinor;
-							reply->GetVersion(&replyMajor, &replyMinor);
+							reply->GetHTTPVersionOfMessage(&replyMajor, &replyMinor);
 							received.erase();
 						}
 						if (complete == 0)
 						{
-							if (job.state == HTTPJob::kTimedOut || job.state == HTTPJob::kCancelled || job.retries > 2 || !persistent)
+							bool canRetry = job.state != HTTPJob::kTimedOut && job.state != HTTPJob::kCancelled && job.retries <= 2 && persistent;
+							if (!canRetry)
 							{
 								if (job.state == HTTPJob::kActive)
 									job.state = HTTPJob::kTransferFailed;
 								succeeded = false;
 								goto finished;
 							}
-							jobLock.Lock();
-							++job.retries;
-							job.field_0x10 = 0;
-							job.state = HTTPJob::kActive;
-							jobs.push_front(job);
-							jobLock.Unlock();
+							{
+								cRZSyncLock lock(jobLock);
+								++job.retries;
+								job.field_0x10 = 0;
+								job.state = HTTPJob::kActive;
+								jobs.push_front(job);
+							}
 							currentHost.erase();
 							currentPort = 0;
 							CloseSocket(worker->socket);
@@ -1068,19 +1123,21 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 				}
 				else
 				{
-					if (job.state == HTTPJob::kTimedOut || job.state == HTTPJob::kCancelled || job.retries > 2 || !persistent)
+					bool canRetry = job.state != HTTPJob::kTimedOut && job.state != HTTPJob::kCancelled && job.retries <= 2 && persistent;
+					if (!canRetry)
 					{
 						if (job.state == HTTPJob::kActive)
 							job.state = HTTPJob::kTransferFailed;
 						succeeded = false;
 						goto finished;
 					}
-					jobLock.Lock();
-					++job.retries;
-					job.field_0x10 = 0;
-					job.state = HTTPJob::kActive;
-					jobs.push_front(job);
-					jobLock.Unlock();
+					{
+						cRZSyncLock lock(jobLock);
+						++job.retries;
+						job.field_0x10 = 0;
+						job.state = HTTPJob::kActive;
+						jobs.push_front(job);
+					}
 					currentHost.erase();
 					currentPort = 0;
 					CloseSocket(worker->socket);
@@ -1088,7 +1145,7 @@ uint32_t cRZHTTPClient::WorkerThreadFunction(HTTPWorker *worker)
 				}
 
 				job.reply = reply;
-				int result = HandleReply(worker, &job, method, status, &received, persistent);
+				int result = DoJobFinalization(worker, &job, method, status, &received, persistent);
 				if (result == 1 || result == 2)
 				{
 					currentHost.erase();
@@ -1131,6 +1188,7 @@ stopped:
 	return 0;
 }
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft (dec/sub12262113_0081BA80_nm.cpp) puts a job that is retried at the end of the job list; the binary puts it at the front (0x81C125 and three more places)
+// fixes-bug: the method is read for every job; the game reads it only when it builds the header (0x81BC7C jumps over the store at 0x81BCA0), so a job that is sent again keeps it
 // improves: 0081BA80
