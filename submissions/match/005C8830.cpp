@@ -1,4 +1,5 @@
-// Miscellaneous console commands of the game: one switch over the command id.
+// cGZMiscCommandSystemSupport (vtable 0x00AA1CE4): the miscellaneous script commands of the game, one switch over the
+// command ID. Init() (0x005C48E0) registers the IDs with their names, which stand beside the cases.
 // cRZString: the framework's cIGZString implementation over an STLport string.
 // Layout (from the inline constructors in game code): cIGZString vptr
 // (vtable 0x00A80810), the string at +4, the reference count at +0x10.
@@ -152,63 +153,70 @@ public:
 	void resize(size_type n) { resize(n, T()); }
 };
 
-class cIGZCommandArgument
+// names as in the class table of cRZVariant (0x00ACECD0)
+class cIGZVariant
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual bool GetBool();   // +0x24
-	virtual void GetBoolValue(bool *value);   // +0x28
+	// (MSVC lays out overloads in reverse order)
+	virtual bool GetValBool(bool &value) const;   // +0x28
+	virtual bool GetValBool() const;   // +0x24
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5c();
-	virtual uint32_t GetUint32();   // +0x60
+	virtual uint32_t GetValUint32() const;   // +0x60
 	virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual int GetSint32();   // +0x6c
+	virtual int GetValSint32() const;   // +0x6c
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual double GetFloat64();   // +0x9c
+	virtual double GetValFloat64() const;   // +0x9c
 	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
 	virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8();
-	virtual void GetString(cRZString *value);   // +0xdc
+	virtual bool GetValString(cIGZString &value) const;   // +0xdc
 };
-class cIGZCommandArguments
+// names as in the class table of cGZCommandParameterSet (0x00AD16C8); a set holds the parameters or the results of a command
+class cIGZCommandParameterSet
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual cIGZCommandArgument *GetArgument(int index);   // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual bool HasArgument(int index, const char *text, int flags);   // +0x2c, index -2: at any position
-	virtual void vfn_0x30();
-	virtual uint32_t GetFirstIndex();               // +0x34, -1: no argument
-	virtual uint32_t GetNextIndex(uint32_t index);  // +0x38
-};
-class cIGZCommandResult
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void SetValue(int index, const cRZVariant &value);   // +0x1c
-	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void SetStatus(int status);   // +0x28
-};
-class cIGZCommand
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual uint32_t GetId();   // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual uint32_t GetParameterCount() const;
+	virtual void SetParameterCount(uint32_t count);
+	virtual cIGZVariant *operator[](uint32_t id);   // +0x14
+	virtual cIGZVariant *GetParameter(uint32_t id);
+	virtual void SetParameter(uint32_t id, const cRZVariant &value);   // +0x1c
+	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual cIGZCommandArguments *GetArguments();   // +0x28
+	virtual void SetStatusParameterValue(int32_t status);   // +0x28
+	virtual bool CompareParameterString(uint32_t id, const char *text, bool caseSensitive);   // +0x2c, ID -2: any parameter
+	virtual void vfn_0x30();
+	virtual uint32_t GetFirstParameterID() const;   // +0x34, -1: no parameter
+	virtual uint32_t GetNextParameterID(uint32_t id) const;   // +0x38
+};
+class cIGZMessage2
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void vfn_0x0c();
+	virtual uint32_t GetType() const;   // +0x10
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+};
+class cIGZMessage2Standard : public cIGZMessage2
+{
+public:
+	virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void *GetVoid1() const;   // +0x28, the parameters of a command (set in 0x00929AD5)
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cIGZCommandResult *GetResult();   // +0x3c
+	virtual void *GetVoid2() const;   // +0x3c, the results
 };
 class cISC4App
 {
@@ -227,30 +235,31 @@ public:
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4();
 	virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
 	virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual int GetTickCount();   // +0xc0
+	virtual void *vfn_0xc0();   // +0xc0, returns the address of a member
 	virtual void vfn_0xc4(); virtual void vfn_0xc8();
-	virtual void GetAppDirectory(cRZString *path);   // +0xcc
-	virtual void GetCDAppDirectory(cRZString *path);   // +0xd0
-	virtual void GetDataDirectory(cRZString *path, int language);   // +0xd4
-	virtual void GetCDDataDirectory(cRZString *path, int language);   // +0xd8
-	virtual void GetPluginDirectory(cRZString *path);   // +0xdc
-	virtual void GetCDPluginDirectory(cRZString *path);   // +0xe0
+	virtual void GetAppDirectory(cIGZString &path);   // +0xcc
+	virtual void GetCDAppDirectory(cIGZString &path);   // +0xd0
+	virtual void GetDataDirectory(cIGZString &path, int language);   // +0xd4
+	virtual void GetCDDataDirectory(cIGZString &path, int language);   // +0xd8
+	virtual void GetPluginDirectory(cIGZString &path);   // +0xdc
+	virtual void GetCDPluginDirectory(cIGZString &path);   // +0xe0
 	virtual void vfn_0xe4();
-	virtual void GetUserDataDirectory(cRZString *path);   // +0xe8
-	virtual void GetUserPluginDirectory(cRZString *path);   // +0xec
-	virtual void GetRegionsDirectory(cRZString *path);   // +0xf0
-	virtual void GetMySimDirectory(cRZString *path);   // +0xf4
-	virtual void GetAlbumDirectory(cRZString *path);   // +0xf8
+	virtual void GetUserDataDirectory(cIGZString &path);   // +0xe8
+	virtual void GetUserPluginDirectory(cIGZString &path);   // +0xec
+	virtual void GetRegionsDirectory(cIGZString &path);   // +0xf0
+	virtual void GetMySimDirectory(cIGZString &path);   // +0xf4
+	virtual void GetAlbumDirectory(cIGZString &path);   // +0xf8
 	virtual void vfn_0xfc();
-	virtual void GetTempDirectory(cRZString *path);   // +0x100
+	virtual void GetTempDirectory(cIGZString &path);   // +0x100
 	virtual void vfn_0x104();
-	virtual void GetTestScriptDirectory(cRZString *path);   // +0x108
+	virtual void GetTestScriptDirectory(cIGZString &path);   // +0x108
 };
-class cGZPreferences
+// Class not known; method names after the commands that use them.
+class Class_00B43CBC
 {
 public:
-	uint32_t GetInterval();   // 0x0043D230
-	float GetScale();         // 0x004E0900
+	uint32_t GetFrameCount();   // 0x0043D230
+	float GetFrameRate();       // 0x004E0900
 };
 class cISC4OccupantManager
 {
@@ -267,40 +276,43 @@ public:
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual void RemoveOccupants(std::list<uint32_t, ListAlloc<uint32_t> > *occupants);   // +0xc0
+	virtual void vfn_0xc0(std::list<uint32_t, ListAlloc<uint32_t> > *occupants);   // +0xc0, releases them and empties the list
 };
-class cOccupantCollector : public cIGZUnknown
+// vtables 0x00AA442C and 0x00AA4414
+class cSC4StringSpecificationOccupantFilter : public cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	void *operator new(size_t size);                                                   // 0x005E55E0
-	cOccupantCollector(const cGameVector<cRZString> *arguments);                        // 0x005EB850
-	void Collect(std::list<uint32_t, ListAlloc<uint32_t> > *occupants, int limit);     // 0x005E9EE0
+	cSC4StringSpecificationOccupantFilter(const cGameVector<cRZString> *specification);                        // 0x005EB850
+	void GetOccupants(std::list<uint32_t, ListAlloc<uint32_t> > *occupants, int limit);     // 0x005E9EE0
 	char pad_0x04[0x44];
 };
-class cIGZGraphicDevice
+// slot names not known; the comments follow from the commands that use them
+class cIGZLuaScriptServer
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual int ReportResource(cRZString *data, cRZString *key, cRZString *text);   // +0x18
-	virtual int ReportFile(cRZString *path, cRZString *text);   // +0x1c
+	virtual int vfn_0x18(cRZString *data, cRZString *key, cRZString *arguments);   // runs a script from a resource, -1: failed
+	virtual int vfn_0x1c(cRZString *path, cRZString *arguments);   // runs a script file, -1: failed
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50();
-	virtual int GetCurrentMode();   // +0x54
+	virtual int vfn_0x54();   // a script number, -1: none
 	virtual void vfn_0x58();
-	virtual void SetMode(int mode, bool on);   // +0x5c
+	virtual void vfn_0x5c(int script, bool autoYield);
 };
-class cGraphicDeviceRef
+// system service 0x4BD10133, interface 0x4BD10129
+class cLuaScriptServerPtr
 {
 public:
-	cGraphicDeviceRef();    // 0x004496F0
-	~cGraphicDeviceRef();   // 0x004495C0
-	cIGZGraphicDevice *p;
+	cLuaScriptServerPtr();    // 0x004496F0
+	~cLuaScriptServerPtr();   // 0x004495C0
+	cIGZLuaScriptServer *p;
 };
 struct cGZPersistResourceKey
 {
@@ -333,7 +345,8 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual bool FindDBSegment(const cGZPersistResourceKey &key, void **segment);   // +0x80
 };
-class cISC4CheatExecutor
+// names as in the class table of cGZCheatCodeManager (0x00ACFCD0)
+class cIGZCheatCodeManager
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -342,28 +355,29 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool Execute(cRZString *text, int *result);   // +0x58
+	virtual bool DoDefaultCheatCodeProcessing(const cIGZString &text, uint32_t &cheatID);   // +0x58
 };
-class cIGZCommandParser
+// names as in the class table of cGZCommandServer (0x00AD17A0)
+class cIGZCommandServer
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetCommandName(uint32_t id, cRZString *name, int flags);   // +0x2c
+	virtual bool GetCommandInfo(uint32_t id, cIGZString &name, cIGZString *parameterInfo) const;   // +0x2c
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void GetCommandLine(uint32_t id, cIGZCommandArguments *arguments, cRZString *line);   // +0x5c
+	virtual bool ConvertCommandToString(uint32_t id, cIGZCommandParameterSet *parameters, cIGZString &text);   // +0x5c
 };
 class cGZMiscCommandSystemSupport;
-class cIGZCommandObserver
+class cIGZMessageServer2
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual void WatchCommand(cGZMiscCommandSystemSupport *owner, uint32_t id);   // +0x14
-	virtual void UnwatchCommand(cGZMiscCommandSystemSupport *owner, uint32_t id);   // +0x18
+	virtual bool AddNotification(cGZMiscCommandSystemSupport *target, uint32_t messageType);   // +0x14
+	virtual bool RemoveNotification(cGZMiscCommandSystemSupport *target, uint32_t messageType);   // +0x18
 };
 class cRZRandom
 {
@@ -397,41 +411,43 @@ struct cSystemCounters
 {
 	uint32_t faults, ramMax, ram, disk, diskMax;
 };
-// The scripts hooked to a command: those running now and those to be removed at the next call.
-struct cCommandScripts
+// The scripts that wait for a message: those waiting now and those whose message has come.
+struct cWaitingScripts
 {
-	std::set<cRZString> active;
-	std::set<cRZString> removed;
+	std::set<cRZString> waiting;
+	std::set<cRZString> arrived;
 };
 
 extern cISC4App *gApp;                             // 0x00B43C94
-extern cGZPreferences *gPreferences;               // 0x00B43CBC
-extern void *gCity;                                // 0x00B43CEC
+extern Class_00B43CBC *DAT_00b43cbc;
+class cISC4City;
+extern cISC4City *gCity;                           // 0x00B43CEC
 extern cISC4OccupantManager *gOccupantManager;     // 0x00B43D0C
 extern cIGZPersistResourceManager *gResourceManager;   // 0x00B43CA8
-extern cISC4CheatExecutor *gCheatExecutor;         // 0x00B43CAC
+extern cIGZCheatCodeManager *gCheatCodeManager;   // 0x00B43CAC
 
-bool DumpHeap();                                                          // 0x00949ADE
-bool SaveScreen(cRZString *path, bool visible);                           // 0x005FA810
+// (functions of the commands are named after them)
+bool CheckHeap();                                                         // 0x00949ADE
+bool ViewWebBrowser(cRZString *url, bool notify);                         // 0x005FA810
 bool RZPathDirectory(const cIGZString &path, cIGZString &out);            // 0x0091A847
 bool RZPathStem(const cIGZString &path, cIGZString &out, bool withExtension);   // 0x0091A93D
-bool IsRecording();                                                       // 0x005F9000
-bool IsPlaying();                                                         // 0x005F9090
-void SetRecording(bool on);                                               // 0x005F90B0
-void StartScript(cRZString *name, int tick);                              // 0x005FA520
-void StartScript(cRZString *name);                                        // 0x005FA340
-bool SaveArea(cRZString *path, uint32_t x, uint32_t y, uint32_t width, uint32_t height);   // 0x005F9560
-bool CopyFile(cRZString *from, cRZString *to);                            // 0x005FA560
-bool ReadText(cRZString *path, cRZString *text);                          // 0x005FAB10
+bool GetPopupModalDialogsSafe();                                          // 0x005F9000
+bool GetPopupModalDialogsEnabled();                                       // 0x005F9090
+void SetPopupModalDialogsEnabled(bool enabled);                           // 0x005F90B0
+void CreateException(cRZString *name, void *unused);                      // 0x005FA520
+void CreateException(cRZString *name);                                    // 0x005FA340
+bool TakeSnapshot(cRZString *path, uint32_t x, uint32_t y, uint32_t width, uint32_t height);   // 0x005F9560
+bool WriteRegistry(cRZString *key, cRZString *value);                     // 0x005FA560
+bool ReadRegistry(cRZString *key, cRZString *value);                      // 0x005FAB10
 void FormatString(cRZString *text, const char *format, ...);              // 0x0090F574
-bool RunScript(cRZString *path, cRZString *arguments, int flags, bool wait);   // 0x005C6E80
+bool SC4CreateGZLog(cRZString *path, cRZString *categories, bool append, bool shared);   // 0x005C6E80
 void JoinArguments(cGameVector<cRZString> *values, cRZString *text);       // 0x005C4C80
 bool FileExists(cRZString *path);                                         // 0x00919E96
-void PostMouse(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, int flags);   // 0x005F98C0
-void SendMouse(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, int flags);   // 0x005F98F0
+void PostMessage2(uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3, uint32_t data4, cIGZUnknown *object);   // 0x005F98C0
+void SendMessage2(uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3, uint32_t data4, cIGZUnknown *object);   // 0x005F98F0
 void GetDesktopDirectory(cRZString *path);                                // 0x005F89F0
-void Wait(uint32_t amount, int unit);                                     // 0x005F9140
-void Freeze(bool on, bool draw, bool animation, bool simulation, bool clock);   // 0x005F91C0
+void GameDelay(uint32_t amount, bool isTime);                             // 0x005F9140
+void GamePause(bool pause, bool draw, bool animation, bool simulation, bool clock);   // 0x005F91C0
 uint32_t GetMallocBytes();                                                // 0x00949B47
 void GetSystemCounters(cSystemCounters *counters);                        // 0x005D4A20
 bool operator==(const std::string &a, const char *b);                     // 0x00418A40
@@ -444,166 +460,167 @@ double GetMinutesPerTick();                                               // 0x0
 class cGZMiscCommandSystemSupport
 {
 public:
-	bool DoCommand(cIGZCommand *command);
+	bool DoMessage(cIGZMessage2 *message);
 
 	char pad_0x00[0x18];
-	cIGZCommandParser *mParser;                          // +0x18
-	cIGZCommandObserver *mObserver;                      // +0x1c
-	std::map<uint32_t, cCommandScripts> mScripts;        // +0x20
+	cIGZCommandServer *commandServer;                    // +0x18
+	cIGZMessageServer2 *messageServer;                   // +0x1c
+	std::map<uint32_t, cWaitingScripts> mScripts;        // +0x20
 	char pad_0x2c[4];
 	cRZRandom mRandom;                                   // +0x30
 };
 
 #pragma code_seg(".text$005C8830")
-// Appends the arguments from index "first" on to values. (register argument: values in esi)
-static __declspec(noinline) void CollectArguments(cGameVector<cRZString> *values, cIGZCommandArguments *arguments, uint32_t first)
+// Appends the parameters from ID "first" on to values as strings. (register argument: values in esi)
+static __declspec(noinline) void CollectParameterStrings(cGameVector<cRZString> *values, cIGZCommandParameterSet *parameters, uint32_t first)
 {
-	for (uint32_t index = arguments->GetFirstIndex(); index != (uint32_t)-1; index = arguments->GetNextIndex(index))
+	for (uint32_t index = parameters->GetFirstParameterID(); index != (uint32_t)-1; index = parameters->GetNextParameterID(index))
 	{
 		if (index >= first)
 		{
 			values->resize(values->size() + 1);
-			arguments->GetArgument(index)->GetString(&values->back());
+			(*parameters)[index]->GetValString(values->back());
 		}
 	}
 }
 
 #pragma code_seg(".text$005C8B30")
-bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
+bool cGZMiscCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 {
-	uint32_t id = command->GetId();
-	cIGZCommandArguments *arguments = command->GetArguments();
-	cIGZCommandResult *result = command->GetResult();
+	uint32_t id = message->GetType();
+	cIGZMessage2Standard *command = static_cast<cIGZMessage2Standard *>(message);
+	cIGZCommandParameterSet *parameters = static_cast<cIGZCommandParameterSet *>(command->GetVoid1());
+	cIGZCommandParameterSet *result = static_cast<cIGZCommandParameterSet *>(command->GetVoid2());
 	switch (id)
 	{
-		case 0x0bb17c64:
+		case 0x0bb17c64:   // ViewWebBrowser
 		{
-			cRZString path;
-			arguments->GetArgument(0)->GetString(&path);
-			bool visible = arguments->GetArgument(1)->GetBool();
-			if (!SaveScreen(&path, !visible))
-				result->SetStatus(2);
+			cRZString url;
+			(*parameters)[0]->GetValString(url);
+			bool noNotify = (*parameters)[1]->GetValBool();
+			if (!ViewWebBrowser(&url, !noNotify))
+				result->SetStatusParameterValue(2);
 			return true;
 		}
-		case 0x0ba12d1b:
-			if (!DumpHeap())
-				result->SetStatus(2);
+		case 0x0ba12d1b:   // RZCheckHeap
+			if (!CheckHeap())
+				result->SetStatusParameterValue(2);
 			return true;
-		case 0x0bb5c013:
+		case 0x0bb5c013:   // GetAppState
 			if (gApp)
 			{
-				int speed = gApp->GetAppState();   // evaluated before the result's vtable is read, as below
-				result->SetValue(0, cRZVariant(speed));
+				int state = gApp->GetAppState();   // evaluated before the result's vtable is read, as below
+				result->SetParameter(0, cRZVariant(state));
 				return true;
 			}
-			result->SetValue(0, cRZVariant(0));
+			result->SetParameter(0, cRZVariant(0));
 			return true;
-		case 0x0bbc1580:
+		case 0x0bbc1580:   // GetPathDirectory
 		{
 			cRZString text;
-			arguments->GetArgument(0)->GetString(&text);
+			(*parameters)[0]->GetValString(text);
 			if (text.size())
 			{
 				RZPathDirectory(text, text);
-				result->SetStatus(0);
+				result->SetStatusParameterValue(0);
 			}
 			else
-				result->SetStatus(2);
+				result->SetStatusParameterValue(2);
 			return true;
 		}
-		case 0x0bbef8a5:
-			if (gPreferences)
-				result->SetValue(0, cRZVariant(gPreferences->GetScale()));
+		case 0x0bbef8a5:   // GetFrameRate
+			if (DAT_00b43cbc)
+				result->SetParameter(0, cRZVariant(DAT_00b43cbc->GetFrameRate()));
 			else
-				result->SetValue(0, cRZVariant(0.0f));
+				result->SetParameter(0, cRZVariant(0.0f));
 			return true;
-		case 0x2bac2385:
-			if (gPreferences)
-				result->SetValue(0, cRZVariant(gPreferences->GetInterval()));
+		case 0x2bac2385:   // GetFrameCount
+			if (DAT_00b43cbc)
+				result->SetParameter(0, cRZVariant(DAT_00b43cbc->GetFrameCount()));
 			else
-				result->SetValue(0, cRZVariant(0.0f));
+				result->SetParameter(0, cRZVariant(0.0f));
 			return true;
-		case 0x0bce8aa5:
+		case 0x0bce8aa5:   // GetPopupModalDialogsSafe
 		{
-			bool recording = IsRecording();
-			result->SetValue(0, cRZVariant(recording));
+			bool safe = GetPopupModalDialogsSafe();
+			result->SetParameter(0, cRZVariant(safe));
 			return true;
 		}
-		case 0x0bc24f90:
+		case 0x0bc24f90:   // CreateException
 		{
 			cRZString name;
-			bool delayed;
-			arguments->GetArgument(0)->GetString(&name);
-			arguments->GetArgument(1)->GetBoolValue(&delayed);
-			if (delayed)
-				StartScript(&name, gApp->GetTickCount());
+			bool checkDebugger;
+			(*parameters)[0]->GetValString(name);
+			(*parameters)[1]->GetValBool(checkDebugger);
+			if (checkDebugger)
+				CreateException(&name, gApp->vfn_0xc0());
 			else
-				StartScript(&name);
+				CreateException(&name);
 			return true;
 		}
-		case 0x2bb17574:
+		case 0x2bb17574:   // TakeSnapshot
 		{
 			cRZString path;
-			arguments->GetArgument(0)->GetString(&path);
-			result->SetStatus(2);
+			(*parameters)[0]->GetValString(path);
+			result->SetStatusParameterValue(2);
 			if (path.size())
 			{
-				uint32_t x = arguments->GetArgument(1)->GetUint32();
-				uint32_t y = arguments->GetArgument(2)->GetUint32();
-				uint32_t width = arguments->GetArgument(3)->GetUint32();
-				uint32_t height = arguments->GetArgument(4)->GetUint32();
-				if (width && height && SaveArea(&path, x, y, width, height))
-					result->SetStatus(0);
+				uint32_t x = (*parameters)[1]->GetValUint32();
+				uint32_t y = (*parameters)[2]->GetValUint32();
+				uint32_t width = (*parameters)[3]->GetValUint32();
+				uint32_t height = (*parameters)[4]->GetValUint32();
+				if (width && height && TakeSnapshot(&path, x, y, width, height))
+					result->SetStatusParameterValue(0);
 			}
 			return true;
 		}
-		case 0x2bb40833:
+		case 0x2bb40833:   // SetDebugLevel
 		{
 			cIGZFramework *framework = RZGetFramework();
 			if (framework)
 			{
-				if (arguments->HasArgument(0, "None", 0))
+				if (parameters->CompareParameterString(0, "None", false))
 					framework->SetDebugOutput(0);
-				else if (arguments->HasArgument(0, "Logging", 0))
+				else if (parameters->CompareParameterString(0, "Logging", false))
 					framework->SetDebugOutput(1);
 				else
 					framework->SetDebugOutput(2);
 			}
 			return true;
 		}
-		case 0x2bb17c4e:
+		case 0x2bb17c4e:   // WriteRegistry
 		{
-			cRZString from;
-			cRZString to;
-			result->SetStatus(2);
-			arguments->GetArgument(0)->GetString(&from);
-			arguments->GetArgument(1)->GetString(&to);
-			if (CopyFile(&from, &to))
-				result->SetStatus(0);
+			cRZString key;
+			cRZString value;
+			result->SetStatusParameterValue(2);
+			(*parameters)[0]->GetValString(key);
+			(*parameters)[1]->GetValString(value);
+			if (WriteRegistry(&key, &value))
+				result->SetStatusParameterValue(0);
 			return true;
 		}
-		case 0x4bb17c4d:
+		case 0x4bb17c4d:   // ReadRegistry
 		{
-			cRZString path;
-			arguments->GetArgument(0)->GetString(&path);
-			result->SetStatus(2);
-			cRZString text;
-			if (ReadText(&path, &text))
+			cRZString key;
+			(*parameters)[0]->GetValString(key);
+			result->SetStatusParameterValue(2);
+			cRZString value;
+			if (ReadRegistry(&key, &value))
 			{
-				result->SetValue(0, cRZVariant(text));
-				result->SetStatus(0);
+				result->SetParameter(0, cRZVariant(value));
+				result->SetStatusParameterValue(0);
 			}
 			return true;
 		}
-		case 0x4bc4581c:
+		case 0x4bc4581c:   // SetGZLogLevel
 			return true;
-		case 0x4c149310:
+		case 0x4c149310:   // GetDateAndTime
 		{
 			cRZString text;
 			cRZString dateText;
 			cRZString timeText;
-			bool showDate = arguments->HasArgument(-2, "date", 0);
-			bool showTime = arguments->HasArgument(-2, "time", 0);
+			bool showDate = parameters->CompareParameterString(-2, "date", false);
+			bool showTime = parameters->CompareParameterString(-2, "time", false);
 			if (!showDate && !showTime)
 			{
 				showDate = true;
@@ -623,47 +640,47 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 					text.std::string::operator+=(' ');
 				text.std::string::operator+=(timeText);
 			}
-			result->SetValue(0, cRZVariant(text));
+			result->SetParameter(0, cRZVariant(text));
 			return true;
 		}
-		case 0x6bce8ae6:
+		case 0x6bce8ae6:   // SetPopupModalDialogsEnabled
 		{
-			bool on = arguments->GetArgument(0)->GetBool();
-			SetRecording(on);
+			bool enabled = (*parameters)[0]->GetValBool();
+			SetPopupModalDialogsEnabled(enabled);
 			return true;
 		}
-		case 0x6bbc0dad:
+		case 0x6bbc0dad:   // CreateGZLog
 		{
 			cRZString path;
-			arguments->GetArgument(0)->GetString(&path);
-			bool started = false;
+			(*parameters)[0]->GetValString(path);
+			bool created = false;
 			if (path.size())
 			{
-				cRZString scriptArguments;
-				bool wait;
-				arguments->GetArgument(1)->GetString(&scriptArguments);
-				arguments->GetArgument(2)->GetBoolValue(&wait);
-				started = RunScript(&path, &scriptArguments, 0, wait);
+				cRZString categories;
+				bool shared;
+				(*parameters)[1]->GetValString(categories);
+				(*parameters)[2]->GetValBool(shared);
+				created = SC4CreateGZLog(&path, &categories, false, shared);
 			}
-			if (!started)
-				result->SetStatus(2);
+			if (!created)
+				result->SetStatusParameterValue(2);
 			return true;
 		}
-		case 0x6bb9bbe3:
+		case 0x6bb9bbe3:   // SetScriptAutoYield
 		{
-			int mode = arguments->GetArgument(0)->GetSint32();
-			bool on = arguments->GetArgument(1)->GetBool();
-			cGraphicDeviceRef device;
-			if (device.p)
+			int script = (*parameters)[0]->GetValSint32();
+			bool autoYield = (*parameters)[1]->GetValBool();
+			cLuaScriptServerPtr scriptServer;
+			if (scriptServer.p)
 			{
-				if (mode == -1)
-					mode = device.p->GetCurrentMode();
-				if (mode != -1)
-					device.p->SetMode(mode, on);
+				if (script == -1)
+					script = scriptServer.p->vfn_0x54();
+				if (script != -1)
+					scriptServer.p->vfn_0x5c(script, autoYield);
 			}
 			return true;
 		}
-		case 0x6bcecfce:
+		case 0x6bcecfce:   // GetOccupantCount
 		{
 			bool done = false;
 			uint32_t count = 0;
@@ -674,64 +691,64 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 				{
 					cGameVector<cRZString> values;
 					std::list<uint32_t, ListAlloc<uint32_t> > occupants;
-					cRZAutoRefCount<cOccupantCollector> collector;
-					CollectArguments(&values, arguments, 0);
-					collector = new cOccupantCollector(&values);
-					collector->Collect(&occupants, -1);
+					cRZAutoRefCount<cSC4StringSpecificationOccupantFilter> filter;
+					CollectParameterStrings(&values, parameters, 0);
+					filter = new cSC4StringSpecificationOccupantFilter(&values);
+					filter->GetOccupants(&occupants, -1);
 					count = occupants.size();
-					manager->RemoveOccupants(&occupants);
+					manager->vfn_0xc0(&occupants);
 					done = true;
 				}
 			}
-			result->SetValue(0, cRZVariant(count));
+			result->SetParameter(0, cRZVariant(count));
 			if (!done)
-				result->SetStatus(2);
+				result->SetStatusParameterValue(2);
 			break;
 		}
-		case 0x8ba12d18:
+		case 0x8ba12d18:   // GZLog
 			return true;
-		case 0x8bb14dcb:
+		case 0x8bb14dcb:   // GetRandomNumber
 		{
-			double lower = arguments->GetArgument(0)->GetFloat64();
-			double upper = arguments->GetArgument(1)->GetFloat64();
+			double lower = (*parameters)[0]->GetValFloat64();
+			double upper = (*parameters)[1]->GetValFloat64();
 			if (upper <= lower)
 				upper = lower + 1.0;
 			double value = mRandom.RandomDoubleRangeUniform(lower, upper);
-			result->SetValue(0, cRZVariant(value));
+			result->SetParameter(0, cRZVariant(value));
 			return true;
 		}
-		case 0x8bb14dd6:
+		case 0x8bb14dd6:   // GetRandomInteger
 		{
-			int lower = arguments->GetArgument(0)->GetSint32();
-			int upper = arguments->GetArgument(1)->GetSint32() + 1;
+			int lower = (*parameters)[0]->GetValSint32();
+			int upper = (*parameters)[1]->GetValSint32() + 1;
 			if (upper <= lower)
 				upper = lower + 1;
 			int value = mRandom.RandomSint32RangeUniform(lower, upper);
-			result->SetValue(0, cRZVariant(value));
+			result->SetParameter(0, cRZVariant(value));
 			return true;
 		}
-		case 0x8bbd797f:
+		case 0x8bbd797f:   // Assert
 			return true;
-		case 0xabac067c:
+		case 0xabac067c:   // ExecuteScript
 		{
-			cGraphicDeviceRef device;
-			result->SetStatus(2);
-			if (device.p)
+			cLuaScriptServerPtr scriptServer;
+			result->SetStatusParameterValue(2);
+			if (scriptServer.p)
 			{
 				cRZString path;
-				arguments->GetArgument(0)->GetString(&path);
+				(*parameters)[0]->GetValString(path);
 				if (FileExists(&path))
 				{
 					cGameVector<cRZString> values;
 					cRZString text;
-					CollectArguments(&values, arguments, 1);
+					CollectParameterStrings(&values, parameters, 1);
 					JoinArguments(&values, &text);
-					if (device.p->ReportFile(&path, &text) != -1)
-						result->SetStatus(0);
+					if (scriptServer.p->vfn_0x1c(&path, &text) != -1)
+						result->SetStatusParameterValue(0);
 				}
 				else
 				{
-					cGZPersistResourceKey key(arguments->GetArgument(0)->GetUint32(), arguments->GetArgument(1)->GetUint32(), arguments->GetArgument(2)->GetUint32());
+					cGZPersistResourceKey key((*parameters)[0]->GetValUint32(), (*parameters)[1]->GetValUint32(), (*parameters)[2]->GetValUint32());
 					cIGZPersistResourceManager *manager = gResourceManager;
 					cRZAutoRefCount<cIGZPersistDBSegment> segment;
 					if (manager->FindDBSegment(key, segment.AsPPVoid()))
@@ -745,172 +762,172 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 							FormatString(&data, "0x%08x 0x%08x 0x%08x", key.type, key.group, key.instance);
 							cGameVector<cRZString> values;
 							cRZString text;
-							CollectArguments(&values, arguments, 3);
+							CollectParameterStrings(&values, parameters, 3);
 							JoinArguments(&values, &text);
-							if (device.p->ReportResource(&data, &keyText, &text) != -1)
-								result->SetStatus(0);
+							if (scriptServer.p->vfn_0x18(&data, &keyText, &text) != -1)
+								result->SetStatusParameterValue(0);
 						}
 					}
 				}
 			}
 			return true;
 		}
-		case 0xabac4ee4:
+		case 0xabac4ee4:   // ListCommands
 			return true;
-		case 0xabb17c74:
+		case 0xabb17c74:   // SendMessage
 		{
-			uint32_t message = arguments->GetArgument(0)->GetUint32();
-			bool post = arguments->HasArgument(1, "post", 0);
-			uint32_t x = arguments->GetArgument(2)->GetUint32();
-			uint32_t y = arguments->GetArgument(3)->GetUint32();
-			uint32_t button = arguments->GetArgument(4)->GetUint32();
-			uint32_t modifiers = arguments->GetArgument(5)->GetUint32();
+			uint32_t type = (*parameters)[0]->GetValUint32();
+			bool post = parameters->CompareParameterString(1, "post", false);
+			uint32_t data1 = (*parameters)[2]->GetValUint32();
+			uint32_t data2 = (*parameters)[3]->GetValUint32();
+			uint32_t data3 = (*parameters)[4]->GetValUint32();
+			uint32_t data4 = (*parameters)[5]->GetValUint32();
 			if (post)
-				PostMouse(message, x, y, button, modifiers, 0);
+				PostMessage2(type, data1, data2, data3, data4, 0);
 			else
-				SendMouse(message, x, y, button, modifiers, 0);
+				SendMessage2(type, data1, data2, data3, data4, 0);
 			return true;
 		}
-		case 0xabac26b5:
+		case 0xabac26b5:   // ExecuteCheat
 		{
-			cISC4CheatExecutor *executor = gCheatExecutor;
-			result->SetStatus(2);
-			if (executor)
+			cIGZCheatCodeManager *cheatCodeManager = gCheatCodeManager;
+			result->SetStatusParameterValue(2);
+			if (cheatCodeManager)
 			{
 				cRZString line;
 				cRZString name;
-				mParser->GetCommandLine(0xabac26b5, arguments, &line);
-				mParser->GetCommandName(0xabac26b5, &name, 0);
+				commandServer->ConvertCommandToString(0xabac26b5, parameters, line);
+				commandServer->GetCommandInfo(0xabac26b5, name, 0);
 				line.std::string::erase(0, name.size());
 				line.LTrim();
-				int cheatResult = 0;
-				if (executor->Execute(&line, &cheatResult) && cheatResult)
-					result->SetStatus(0);
+				uint32_t cheatID = 0;
+				if (cheatCodeManager->DoDefaultCheatCodeProcessing(line, cheatID) && cheatID)
+					result->SetStatusParameterValue(0);
 			}
 			return true;
 		}
-		case 0xabce8aa7:
+		case 0xabce8aa7:   // GetPopupModalDialogsEnabled
 		{
-			bool playing = IsPlaying();
-			result->SetValue(0, cRZVariant(playing));
+			bool enabled = GetPopupModalDialogsEnabled();
+			result->SetParameter(0, cRZVariant(enabled));
 			return true;
 		}
-		case 0xcbb14bdc:
+		case 0xcbb14bdc:   // GetDirectory
 		{
 			cISC4App *app = gApp;
 			cRZString path;
-			if (arguments->HasArgument(0, "App", 0))
-				app->GetAppDirectory(&path);
-			else if (arguments->HasArgument(0, "CDApp", 0))
-				app->GetCDAppDirectory(&path);
-			else if (arguments->HasArgument(0, "Data", 0))
-				app->GetDataDirectory(&path, -1);
-			else if (arguments->HasArgument(0, "UserData", 0))
-				app->GetUserDataDirectory(&path);
-			else if (arguments->HasArgument(0, "CDData", 0))
-				app->GetCDDataDirectory(&path, -1);
-			else if (arguments->HasArgument(0, "Plugin", 0))
-				app->GetPluginDirectory(&path);
-			else if (arguments->HasArgument(0, "UserPlugin", 0))
-				app->GetUserPluginDirectory(&path);
-			else if (arguments->HasArgument(0, "CDPlugin", 0))
-				app->GetCDPluginDirectory(&path);
-			else if (arguments->HasArgument(0, "Region", 0))
-				app->GetRegionsDirectory(&path);
-			else if (arguments->HasArgument(0, "MySim", 0))
-				app->GetMySimDirectory(&path);
-			else if (arguments->HasArgument(0, "Album", 0))
-				app->GetAlbumDirectory(&path);
-			else if (arguments->HasArgument(0, "TestScripts", 0))
-				app->GetTestScriptDirectory(&path);
-			else if (arguments->HasArgument(0, "Temp", 0))
-				app->GetTempDirectory(&path);
-			else if (arguments->HasArgument(0, "Desktop", 0))
+			if (parameters->CompareParameterString(0, "App", false))
+				app->GetAppDirectory(path);
+			else if (parameters->CompareParameterString(0, "CDApp", false))
+				app->GetCDAppDirectory(path);
+			else if (parameters->CompareParameterString(0, "Data", false))
+				app->GetDataDirectory(path, -1);
+			else if (parameters->CompareParameterString(0, "UserData", false))
+				app->GetUserDataDirectory(path);
+			else if (parameters->CompareParameterString(0, "CDData", false))
+				app->GetCDDataDirectory(path, -1);
+			else if (parameters->CompareParameterString(0, "Plugin", false))
+				app->GetPluginDirectory(path);
+			else if (parameters->CompareParameterString(0, "UserPlugin", false))
+				app->GetUserPluginDirectory(path);
+			else if (parameters->CompareParameterString(0, "CDPlugin", false))
+				app->GetCDPluginDirectory(path);
+			else if (parameters->CompareParameterString(0, "Region", false))
+				app->GetRegionsDirectory(path);
+			else if (parameters->CompareParameterString(0, "MySim", false))
+				app->GetMySimDirectory(path);
+			else if (parameters->CompareParameterString(0, "Album", false))
+				app->GetAlbumDirectory(path);
+			else if (parameters->CompareParameterString(0, "TestScripts", false))
+				app->GetTestScriptDirectory(path);
+			else if (parameters->CompareParameterString(0, "Temp", false))
+				app->GetTempDirectory(path);
+			else if (parameters->CompareParameterString(0, "Desktop", false))
 				GetDesktopDirectory(&path);
 			else
-				result->SetStatus(1);
-			result->SetValue(0, cRZVariant(path));
+				result->SetStatusParameterValue(1);
+			result->SetParameter(0, cRZVariant(path));
 			return true;
 		}
-		case 0xcbb17c11:
+		case 0xcbb17c11:   // GameDelay
 		{
-			if (arguments->HasArgument(0, "frames", 0))
+			if (parameters->CompareParameterString(0, "frames", false))
 			{
-				uint32_t frames = arguments->GetArgument(1)->GetUint32();   // called before the 0 is pushed
-				Wait(frames, 0);
+				uint32_t frames = (*parameters)[1]->GetValUint32();   // called before the false is pushed
+				GameDelay(frames, false);
 				return true;
 			}
-			cIGZCommandArgument *argument;
-			if (arguments->HasArgument(0, "time", 0))
-				argument = arguments->GetArgument(1);
+			cIGZVariant *argument;
+			if (parameters->CompareParameterString(0, "time", false))
+				argument = (*parameters)[1];
 			else
-				argument = arguments->GetArgument(0);
-			uint32_t milliseconds = argument->GetUint32();   // called before the 1 is pushed
-			Wait(milliseconds, 1);
+				argument = (*parameters)[0];
+			uint32_t milliseconds = argument->GetValUint32();   // called before the true is pushed
+			GameDelay(milliseconds, true);
 			return true;
 		}
-		case 0xcbb17c12:
+		case 0xcbb17c12:   // GamePause
 		{
-			bool on = arguments->GetArgument(0)->GetBool();
-			bool all = arguments->HasArgument(-2, "All", 0);
-			bool draw = all || arguments->HasArgument(-2, "Draw", 0);
-			bool animation = all || arguments->HasArgument(-2, "Animation", 0);
-			bool simulation = all || arguments->HasArgument(-2, "SimulationClock", 0);
-			bool clock = all || arguments->HasArgument(-2, "24HourClock", 0);
-			Freeze(on, draw, animation, simulation, clock);
+			bool pause = (*parameters)[0]->GetValBool();
+			bool all = parameters->CompareParameterString(-2, "All", false);
+			bool draw = all || parameters->CompareParameterString(-2, "Draw", false);
+			bool animation = all || parameters->CompareParameterString(-2, "Animation", false);
+			bool simulation = all || parameters->CompareParameterString(-2, "SimulationClock", false);
+			bool clock = all || parameters->CompareParameterString(-2, "24HourClock", false);
+			GamePause(pause, draw, animation, simulation, clock);
 			return true;
 		}
-		case 0xcc363667:
+		case 0xcc363667:   // GetMemInfo
 		{
 			cRZString name;
-			arguments->GetArgument(0)->GetString(&name);
+			(*parameters)[0]->GetValString(name);
 			name.MakeLower();
 			uint32_t mallocKB = GetMallocBytes() >> 10;
 			cSystemCounters counters;
 			GetSystemCounters(&counters);
 			if (name.empty())
 			{
-				result->SetValue(0, cRZVariant(mallocKB));
-				result->SetValue(1, cRZVariant(counters.ram));
-				result->SetValue(2, cRZVariant(counters.disk));
-				result->SetValue(3, cRZVariant(counters.faults));
-				result->SetValue(4, cRZVariant(counters.ramMax));
-				result->SetValue(5, cRZVariant(counters.diskMax));
+				result->SetParameter(0, cRZVariant(mallocKB));
+				result->SetParameter(1, cRZVariant(counters.ram));
+				result->SetParameter(2, cRZVariant(counters.disk));
+				result->SetParameter(3, cRZVariant(counters.faults));
+				result->SetParameter(4, cRZVariant(counters.ramMax));
+				result->SetParameter(5, cRZVariant(counters.diskMax));
 			}
 			else if (name == "malloc")
-				result->SetValue(0, cRZVariant(mallocKB));
+				result->SetParameter(0, cRZVariant(mallocKB));
 			else if (name == "ram")
-				result->SetValue(0, cRZVariant(counters.ram));
+				result->SetParameter(0, cRZVariant(counters.ram));
 			else if (name == "disk")
-				result->SetValue(0, cRZVariant(counters.disk));
+				result->SetParameter(0, cRZVariant(counters.disk));
 			else if (name == "faults")
-				result->SetValue(0, cRZVariant(counters.faults));
+				result->SetParameter(0, cRZVariant(counters.faults));
 			else if (name == "ram_max")
-				result->SetValue(0, cRZVariant(counters.ramMax));
+				result->SetParameter(0, cRZVariant(counters.ramMax));
 			else if (name == "disk_max")
-				result->SetValue(0, cRZVariant(counters.diskMax));
+				result->SetParameter(0, cRZVariant(counters.diskMax));
 			break;
 		}
-		case 0xebbc158b:
+		case 0xebbc158b:   // GetPathFileName
 		{
 			cRZString text;
-			arguments->GetArgument(0)->GetString(&text);
+			(*parameters)[0]->GetValString(text);
 			if (text.size())
 			{
-				bool withoutExtension = arguments->GetArgument(1)->GetBool();
+				bool withoutExtension = (*parameters)[1]->GetValBool();
 				RZPathStem(text, text, !withoutExtension);
-				result->SetStatus(0);
+				result->SetStatusParameterValue(0);
 			}
 			else
-				result->SetStatus(2);
+				result->SetStatusParameterValue(2);
 			return true;
 		}
-		case 0xebac13fa:
+		case 0xebac13fa:   // GetTimerTime
 		{
 			uint64_t ticks;
 			GetPerformanceTicks(&ticks);
 			cRZString unit;
-			arguments->GetArgument(0)->GetString(&unit);
+			(*parameters)[0]->GetValString(unit);
 			uint64_t time;
 			if (unit.Find("sec", 0, false) == 0)
 				time = (uint64_t)(GetSecondsPerTick() * (double)ticks);
@@ -924,63 +941,63 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 				time = (uint64_t)(GetSecondsPerTick() * (double)ticks);   // seconds, as in the original
 			else
 				time = ticks;
-			result->SetValue(0, cRZVariant(time));
+			result->SetParameter(0, cRZVariant(time));
 			return true;
 		}
-		case 0xcbac32f4:
-		case 0xebac3957:
+		case 0xcbac32f4:   // WaitForMessage2
+		case 0xebac3957:   // CancelWaitForMessage2
 		{
-			uint32_t watchedId = arguments->GetArgument(0)->GetUint32();
-			if (watchedId)
+			uint32_t messageType = (*parameters)[0]->GetValUint32();
+			if (messageType)
 			{
 				cRZString script;
-				arguments->GetArgument(1)->GetString(&script);
+				(*parameters)[1]->GetValString(script);
 				if (script.size())
 				{
-					std::map<uint32_t, cCommandScripts>::iterator it = mScripts.find(watchedId);
+					std::map<uint32_t, cWaitingScripts>::iterator it = mScripts.find(messageType);
 					if (it == mScripts.end())
 					{
 						if (id == 0xcbac32f4)
 						{
-							std::map<uint32_t, cCommandScripts>::value_type entry(watchedId, cCommandScripts());
-							entry.second.active.insert(script);
+							std::map<uint32_t, cWaitingScripts>::value_type entry(messageType, cWaitingScripts());
+							entry.second.waiting.insert(script);
 							mScripts.insert(entry);
-							mObserver->WatchCommand(this, watchedId);
-							result->SetStatus(1);
+							messageServer->AddNotification(this, messageType);
+							result->SetStatusParameterValue(1);
 						}
 						else
-							result->SetStatus(0);
+							result->SetStatusParameterValue(0);
 					}
 					else
 					{
-						cCommandScripts &scripts = it->second;
+						cWaitingScripts &scripts = it->second;
 						if (id == 0xcbac32f4)
 						{
-							if (scripts.removed.find(script) != scripts.removed.end())
+							if (scripts.arrived.find(script) != scripts.arrived.end())
 							{
-								scripts.removed.erase(script);
-								result->SetStatus(0);
+								scripts.arrived.erase(script);
+								result->SetStatusParameterValue(0);
 							}
-							else if (scripts.active.find(script) == scripts.active.end())
+							else if (scripts.waiting.find(script) == scripts.waiting.end())
 							{
-								scripts.active.insert(script);
-								result->SetStatus(1);
+								scripts.waiting.insert(script);
+								result->SetStatusParameterValue(1);
 							}
 							else
-								result->SetStatus(1);
+								result->SetStatusParameterValue(1);
 						}
 						else
 						{
-							if (scripts.active.find(script) != scripts.active.end())
-								scripts.active.erase(script);
-							if (scripts.removed.find(script) != scripts.removed.end())
-								scripts.removed.erase(script);
-							result->SetStatus(0);
+							if (scripts.waiting.find(script) != scripts.waiting.end())
+								scripts.waiting.erase(script);
+							if (scripts.arrived.find(script) != scripts.arrived.end())
+								scripts.arrived.erase(script);
+							result->SetStatusParameterValue(0);
 						}
-						if (scripts.active.size() == 0)
+						if (scripts.waiting.size() == 0)
 						{
-							mObserver->UnwatchCommand(this, watchedId);
-							if (scripts.removed.size() == 0)
+							messageServer->RemoveNotification(this, messageType);
+							if (scripts.arrived.size() == 0)
 								mScripts.erase(it);
 						}
 					}
@@ -991,12 +1008,12 @@ bool cGZMiscCommandSystemSupport::DoCommand(cIGZCommand *command)
 		default:
 			break;
 	}
-	std::map<uint32_t, cCommandScripts>::iterator it = mScripts.find(id);
+	std::map<uint32_t, cWaitingScripts>::iterator it = mScripts.find(id);
 	if (it != mScripts.end())
 	{
-		cCommandScripts &scripts = it->second;
-		scripts.removed.insert(scripts.active.begin(), scripts.active.end());
-		scripts.active.clear();
+		cWaitingScripts &scripts = it->second;
+		scripts.arrived.insert(scripts.waiting.begin(), scripts.waiting.end());
+		scripts.waiting.clear();
 	}
 	return true;
 }

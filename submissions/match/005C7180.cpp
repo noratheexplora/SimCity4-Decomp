@@ -1,12 +1,12 @@
 // codegen-only: the string constructor expanded in the message box case stores no interface vtable;
-// plain form tested (rel 0.132).
+// plain form tested (rel 0.118).
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
 #include "gzcom.h"
 
 // codegen-only: a copy of cIGZString.h with novtable added: the expanded cRZString constructor stores only the
-// cRZString vtable; plain form tested.
+// cRZString vtable; plain form tested (rel 0.118).
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:
@@ -175,69 +175,58 @@ public:
 	virtual void vfn_0xd8();
 	virtual bool GetValString(cIGZString &value) const;   // 0xdc
 };
-class cRZVariant
+class cRZVariant : public cIGZVariant
 {
 public:
 	explicit cRZVariant(int32_t value);   // 0x00915D94
-	~cRZVariant();                        // 0x00915EB5
+	~cRZVariant();                        // 0x00915EB5, virtual in the game
 private:
-	void *vtable;                         // TODO(layout): a cIGZVariant, the interface is not needed here
 	uint32_t value[2];
 	int16_t references;
 	int16_t type;
 	uint32_t count;
 };
 
-class cIGZCommandParameters
+// names as in the class table of cGZCommandParameterSet (0x00AD16C8); a set holds the parameters or the results of a command
+class cIGZCommandParameterSet
 {
 public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual cIGZVariant *GetParameter(int32_t index);   // 0x14
-	virtual cIGZVariant *FindParameter(int32_t index);   // 0x18
-	virtual void vfn_0x1c();
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual uint32_t GetParameterCount() const;
+	virtual void SetParameterCount(uint32_t count);
+	virtual cIGZVariant *operator[](uint32_t id);   // 0x14
+	virtual cIGZVariant *GetParameter(uint32_t id);   // 0x18
+	virtual void SetParameter(uint32_t id, const cIGZVariant &value);   // 0x1c
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual bool IsParameter(int32_t index, const char *text, bool caseSensitive);   // 0x2c
-};
-class cIGZCommandResult
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void SetValue(int32_t index, const cRZVariant &value);   // 0x1c
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void SetResult(int32_t result);   // 0x28
+	virtual void SetStatusParameterValue(int32_t status);   // 0x28
+	virtual bool CompareParameterString(uint32_t id, const char *text, bool caseSensitive);   // 0x2c, ID -2: any parameter
 };
 class cIGZMessage2
 {
 public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	virtual void vfn_0x0c();
-	virtual uint32_t GetType();   // 0x10
+	virtual uint32_t GetType() const;   // 0x10
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
+};
+class cIGZMessage2Standard : public cIGZMessage2
+{
+public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual cIGZCommandParameters *GetParameters();   // 0x28
+	virtual void *GetVoid1() const;   // 0x28, the parameters of a command (set in 0x00929AD5)
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
-	virtual cIGZCommandResult *GetResult();   // 0x3c
+	virtual void *GetVoid2() const;   // 0x3c, the results
 };
 class cIGZWinListBox
 {
@@ -438,7 +427,7 @@ public:
 	virtual void GZMsgBox(const cIGZString &text, const cIGZString &caption, uint32_t flags, bool modal, uint32_t parentID);   // 0xb0
 };
 
-void RZDelay(int32_t milliseconds, bool processMessages);   // 0x005F9140
+void RZDelay(int32_t amount, bool isTime);   // 0x005F9140: milliseconds, or frames when isTime is false
 cIGZWin *CreateWindowFromResource(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
 
 class cGZWinCommandSystemSupport
@@ -449,8 +438,8 @@ public:
 	virtual uint32_t Release();
 	virtual bool DoMessage(cIGZMessage2 *message);
 
-	cIGZWin *GetWindow(cIGZCommandParameters *parameters);   // 0x005C4EC0
-	void MoveCursorToPosition(int32_t x, int32_t y, float speed, bool wait, cIGZCommandResult *result);   // 0x005C4F20
+	cIGZWin *GetWindow(cIGZCommandParameterSet *parameters);   // 0x005C4EC0
+	void MoveCursorToPosition(int32_t x, int32_t y, float speed, bool wait, cIGZCommandParameterSet *result);   // 0x005C4F20
 	void EnableUserInput(bool enable, bool keyboard, bool cursor);   // 0x005C4390
 	int32_t ConvertKeyStringToValue(cRZString &text);   // 0x005C66B0
 	void GenerateInputEvent(int32_t type, int32_t action, int32_t key, int32_t character, int32_t modifiers);   // 0x005C62B0
@@ -466,32 +455,33 @@ private:
 bool cGZWinCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 {
 	uint32_t type = message->GetType();
-	cIGZCommandParameters *parameters = message->GetParameters();
-	cIGZCommandResult *result = message->GetResult();
+	cIGZMessage2Standard *command = static_cast<cIGZMessage2Standard *>(message);
+	cIGZCommandParameterSet *parameters = static_cast<cIGZCommandParameterSet *>(command->GetVoid1());
+	cIGZCommandParameterSet *result = static_cast<cIGZCommandParameterSet *>(command->GetVoid2());
 	switch (type)
 	{
 	case 0x2ba12da6:   // GZWinSelectListboxItem
 	{
 		cIGZWin *window = GetWindow(parameters);
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		if (window)
 		{
 			cRZAutoRefCount<cIGZWinListBox> listBox;
 			if (window->QueryInterface(0x4132242b, listBox.AsPPVoid()))
 			{
-				int32_t row = parameters->GetParameter(2)->GetValSint32();
+				int32_t row = (*parameters)[2]->GetValSint32();
 				listBox->SetSelection(row, true);
-				result->SetResult(0);
+				result->SetStatusParameterValue(0);
 			}
 			else
 			{
 				cRZAutoRefCount<cIGZWinGrid> grid;
 				if (window->QueryInterface(0xdaa6b9be, grid.AsPPVoid()))
 				{
-					int32_t row = parameters->GetParameter(2)->GetValSint32();
-					int32_t column = parameters->GetParameter(3)->GetValSint32();
+					int32_t row = (*parameters)[2]->GetValSint32();
+					int32_t column = (*parameters)[3]->GetValSint32();
 					grid->SetSelection(column, row);
-					result->SetResult(0);
+					result->SetStatusParameterValue(0);
 				}
 			}
 		}
@@ -499,35 +489,35 @@ bool cGZWinCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 	}
 	case 0x0ba11ef8:   // GZWinMoveCursorToPosition
 	{
-		int32_t x = parameters->GetParameter(0)->GetValSint32();
-		int32_t y = parameters->GetParameter(1)->GetValSint32();
-		float speed = parameters->GetParameter(2)->GetValFloat32();
-		bool wait = parameters->GetParameter(3)->GetValBool();
+		int32_t x = (*parameters)[0]->GetValSint32();
+		int32_t y = (*parameters)[1]->GetValSint32();
+		float speed = (*parameters)[2]->GetValFloat32();
+		bool wait = (*parameters)[3]->GetValBool();
 		MoveCursorToPosition(x, y, speed, wait, result);
 		return true;
 	}
 	case 0x4ba12ce5:   // GZWinMoveCursorToWindow
 	{
 		cIGZWin *window = GetWindow(parameters);
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		if (window)
 		{
 			int32_t x = window->GetW() / 2;
 			int32_t y = window->GetH() / 2;
 			window->WindowToScreenCoordinates(x, y);
-			float speed = parameters->GetParameter(2)->GetValFloat32();
-			bool wait = parameters->GetParameter(3)->GetValBool();
+			float speed = (*parameters)[2]->GetValFloat32();
+			bool wait = (*parameters)[3]->GetValBool();
 			MoveCursorToPosition(x, y, speed, wait, result);
-			result->SetResult(0);
+			result->SetStatusParameterValue(0);
 		}
 		return true;
 	}
 	case 0x4ba12cee:   // GZWinEnableUserInput
 	{
-		bool enable = parameters->GetParameter(0)->GetValBool();
-		bool keyboard = parameters->IsParameter(1, "keyboard", false) || parameters->IsParameter(2, "keyboard", false);
-		bool cursor = parameters->IsParameter(1, "cursor", false) || parameters->IsParameter(2, "cursor", false)
-			|| parameters->IsParameter(1, "mouse", false) || parameters->IsParameter(2, "mouse", false);
+		bool enable = (*parameters)[0]->GetValBool();
+		bool keyboard = parameters->CompareParameterString(1, "keyboard", false) || parameters->CompareParameterString(2, "keyboard", false);
+		bool cursor = parameters->CompareParameterString(1, "cursor", false) || parameters->CompareParameterString(2, "cursor", false)
+			|| parameters->CompareParameterString(1, "mouse", false) || parameters->CompareParameterString(2, "mouse", false);
 		EnableUserInput(enable, keyboard, cursor);
 		return true;
 	}
@@ -537,41 +527,41 @@ bool cGZWinCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 		int32_t action = 0;
 		int32_t character = 0;
 		int32_t modifiers = 0;
-		if (parameters->IsParameter(0, "key", false))
+		if (parameters->CompareParameterString(0, "key", false))
 			eventType = 1;
-		else if (parameters->IsParameter(0, "cursorKey", false))
+		else if (parameters->CompareParameterString(0, "cursorKey", false))
 			eventType = 2;
-		else if (parameters->IsParameter(0, "char", false))
+		else if (parameters->CompareParameterString(0, "char", false))
 			eventType = 3;
-		else if (parameters->IsParameter(0, "cursorMove", false))
+		else if (parameters->CompareParameterString(0, "cursorMove", false))
 			eventType = 4;
-		else if (parameters->IsParameter(0, "cursorWheel", false))
+		else if (parameters->CompareParameterString(0, "cursorWheel", false))
 			eventType = 5;
-		if (parameters->IsParameter(1, "stroke", false))
+		if (parameters->CompareParameterString(1, "stroke", false))
 			action = 1;
-		else if (parameters->IsParameter(1, "up", false))
+		else if (parameters->CompareParameterString(1, "up", false))
 			action = 2;
-		else if (parameters->IsParameter(1, "down", false))
+		else if (parameters->CompareParameterString(1, "down", false))
 			action = 3;
-		else if (parameters->IsParameter(1, "move", false))
+		else if (parameters->CompareParameterString(1, "move", false))
 			action = 4;
-		int32_t key = parameters->GetParameter(2)->GetValSint32();
+		int32_t key = (*parameters)[2]->GetValSint32();
 		if (key == 0 && (eventType == 1 || eventType == 2 || eventType == 3))
 		{
 			cRZString text;
-			parameters->GetParameter(2)->GetValString(text);
+			(*parameters)[2]->GetValString(text);
 			key = ConvertKeyStringToValue(text);
 		}
 		if (eventType == 1 || eventType == 2 || eventType == 3)
 		{
 			cRZString text;
-			parameters->GetParameter(3)->GetValString(text);
+			(*parameters)[3]->GetValString(text);
 			character = ConvertKeyStringToValue(text);
 		}
 		cRZString text;
 		cIGZVariant *modifierNames[3] =
 		{
-			parameters->FindParameter(4), parameters->FindParameter(5), parameters->FindParameter(6)
+			parameters->GetParameter(4), parameters->GetParameter(5), parameters->GetParameter(6)
 		};
 		for (int32_t i = 0; i < 3; i++)
 		{
@@ -592,62 +582,61 @@ bool cGZWinCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 	case 0x4bb151b8:   // GZWinMoveWindow
 	{
 		cIGZWin *window = GetWindow(parameters);
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		if (window)
 		{
-			int32_t x = parameters->GetParameter(2)->GetValSint32();
-			int32_t y = parameters->GetParameter(3)->GetValSint32();
+			int32_t x = (*parameters)[2]->GetValSint32();
+			int32_t y = (*parameters)[3]->GetValSint32();
 			window->GZWinMoveTo(x, y);
-			result->SetResult(0);
+			result->SetStatusParameterValue(0);
 		}
 		return true;
 	}
 	case 0x4ba6c540:   // GZWinWaitForWindow
-		if (parameters->GetParameter(2)->GetValBool())
+		if ((*parameters)[2]->GetValBool())
 		{
 			while (!GetWindow(parameters))
 				RZDelay(100, true);
 		}
 		else if (!GetWindow(parameters))
 		{
-			result->SetResult(1);
+			result->SetStatusParameterValue(1);
 		}
 		return true;
 	case 0x8ba12d0f:   // GZWinMessageBox
 	{
 		cRZString text;
-		parameters->GetParameter(0)->GetValString(text);
+		(*parameters)[0]->GetValString(text);
 		cRZString caption;
-		parameters->GetParameter(1)->GetValString(caption);
-		uint32_t flags = parameters->GetParameter(2)->GetValUint32();
-		bool modal = parameters->GetParameter(3)->GetValBool();
+		(*parameters)[1]->GetValString(caption);
+		uint32_t flags = (*parameters)[2]->GetValUint32();
+		bool modal = (*parameters)[3]->GetValBool();
 		winMgr->GZMsgBox(text, caption, flags, modal, 0);
 		return true;
 	}
 	case 0xabb17c0e:   // GZWinCreateWindow
 	{
-		uint32_t id = parameters->GetParameter(0)->GetValUint32();
-		uint32_t parentID = parameters->GetParameter(1)->GetValUint32();
-		cGZPersistResourceKey key(0, 0x96a006b0, parameters->GetParameter(2)->GetValUint32());
-		result->SetResult(2);
-		cIGZWin *main = mainWindow;
-		if (main)
+		uint32_t id = (*parameters)[0]->GetValUint32();
+		uint32_t parentID = (*parameters)[1]->GetValUint32();
+		cGZPersistResourceKey key(0, 0x96a006b0, (*parameters)[2]->GetValUint32());
+		result->SetStatusParameterValue(2);
+		if (mainWindow)
 		{
-			cIGZWin *parent = parentID ? main->GetChildWindowFromIDRecursive(parentID) : main;
+			cIGZWin *parent = parentID ? mainWindow->GetChildWindowFromIDRecursive(parentID) : mainWindow;
 			if (parent)
 			{
 				cIGZWin *window = CreateWindowFromResource(key, parent, id);
 				if (window)
 				{
 					int32_t value = 0;
-					if (parameters->IsParameter(-2, "Modal", false))
+					if (parameters->CompareParameterString(-2, "Modal", false))
 					{
 						value = winMgr->DoModalWin(window);
-						if (!parameters->IsParameter(-2, "NoDestroy", false))
+						if (!parameters->CompareParameterString(-2, "NoDestroy", false))
 							winMgr->DestroyWindow(window);
 					}
-					result->SetValue(0, cRZVariant(value));
-					result->SetResult(0);
+					result->SetParameter(0, cRZVariant(value));
+					result->SetStatusParameterValue(0);
 					window->Release();
 				}
 			}
@@ -657,37 +646,37 @@ bool cGZWinCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 	case 0xabb151c8:   // GZWinShowWindow
 	{
 		cIGZWin *window = GetWindow(parameters);
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		if (window)
 		{
-			if (parameters->GetParameter(2)->GetValBool())
+			if ((*parameters)[2]->GetValBool())
 				window->ShowWindow();
 			else
 				window->HideWindow();
-			result->SetResult(0);
+			result->SetStatusParameterValue(0);
 		}
 		return true;
 	}
 	case 0xaba12ce8:   // GZWinIsWindowPresent
 		if (GetWindow(parameters))
-			result->SetResult(0);
+			result->SetStatusParameterValue(0);
 		else
-			result->SetResult(2);
+			result->SetStatusParameterValue(2);
 		return true;
 	case 0xcba12cfa:   // GZWinClickButton
 	{
 		cIGZWin *window = GetWindow(parameters);
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		if (window)
 		{
 			cRZAutoRefCount<cIGZWinBtn> button;
-			if (window->QueryInterface(0x8810, (void **)&button.p))
+			if (window->QueryInterface(0x8810, button.AsPPVoid()))
 			{
 				cGZMessage press(7, window->GetW() / 2, window->GetH() / 2, 0);
 				winMgr->PostMessageToTarget(window, press);
 				cGZMessage release(10, window->GetW() / 2, window->GetH() / 2, 0);
 				winMgr->PostMessageToTarget(window, release);
-				result->SetResult(0);
+				result->SetStatusParameterValue(0);
 			}
 		}
 		return true;
@@ -695,37 +684,35 @@ bool cGZWinCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 	case 0xebb151d7:   // GZWinDestroyWindow
 	{
 		cIGZWin *window = GetWindow(parameters);
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		if (window)
 		{
 			winMgr->DestroyWindow(window);
-			result->SetResult(0);
+			result->SetStatusParameterValue(0);
 		}
 		return true;
 	}
 	case 0xeba12cfd:   // GZWinSetWindowText
 	{
 		cIGZWin *window = GetWindow(parameters);
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		if (window)
 		{
 			cRZString text;
-			parameters->GetParameter(2)->GetValString(text);
+			(*parameters)[2]->GetValString(text);
 			window->SetCaption(text);
-			result->SetResult(0);
+			result->SetStatusParameterValue(0);
 		}
 		return true;
 	}
-	// Two bodies, of which the binary holds one (0x5c7d13), because cl merges them. What shows the second one: the vtable
-	// loads alternate between edx and eax, and the step between the last load of case 0x0ba11ef8 (edx) and the first of
-	// case 0x4ba12ce5 (0x5c7368, edx again) is skipped. In the compare tree the body of 0x2bb153d0 belongs just there, and
-	// it has one such load. With a shared label that load takes eax and 38 rows differ; the other forms
-	// with a shared label that the notes list did not change this. The result is the same with STLport 4.5.3 and 4.6.0.
+	// Two written bodies, of which the binary holds one (0x5c7d13), because cl merges them. Evidence: 24 forms with one
+	// shared body were compiled (nine places or spellings of the shared label, 15 changes of the cases before it); none is
+	// exact, at least 12 rows differ, 38 in the plain forms. Whether the bodies end in break or return is not decidable.
 	case 0x2bb153d0:
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		break;
 	case 0xcbb153e3:
-		result->SetResult(2);
+		result->SetStatusParameterValue(2);
 		break;
 	}
 	return true;

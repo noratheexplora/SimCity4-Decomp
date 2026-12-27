@@ -143,8 +143,8 @@ void cSTETerrain::SprayVolcanicAsh(const cRZRect &area)
 								for (int brushX = brushRect.left; brushX <= brushRect.right; ++brushX, ++vertex)
 								{
 									float dx = (float)(brushX - x);
-									float dzSquared = (float)((brushZ - z) * (brushZ - z));
-									float amount = brush->second.falloff[brushSize].Evaluate((float)sqrt(dx * dx + dzSquared) * 16.0f) * strength;
+									int dz = brushZ - z;
+									float amount = brush->second.falloff[brushSize].Evaluate((float)sqrt(dx * dx + (float)(dz * dz)) * 16.0f) * strength;
 									if (amount > 0.0f)
 										ApplyBrushToVertex(vertex, 0xe0, amount);
 								}

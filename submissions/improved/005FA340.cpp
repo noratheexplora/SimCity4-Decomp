@@ -1,10 +1,10 @@
+// codegen-only: novtable on both string interfaces; the plain form keeps one dead vtable store (0.010)
+#define GZ_UNKNOWN_NOVTABLE
 #include <string>
 #include <stdio.h>
 #include "gzcom.h"
 
-// codegen-only: novtable on both string interfaces, as in 005FA560; the plain form keeps one dead vtable store (0.010)
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
+class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -92,9 +92,9 @@ void *RZMemset(void *dst, int value, uint32_t count);
 void RaiseIllegalInstruction();
 
 // Raises the named processor exception on purpose, to test the crash handler.
-// (function names are inferred)
+// (named after the script command CreateException, 0x0BC24F90, that calls it; the other function names are inferred)
 #pragma code_seg(".text$005FA340")
-void ForceException(const cRZString &exceptionName)
+void CreateException(const cRZString &exceptionName)
 {
 	cRZString name(exceptionName);
 	name.MakeLower();
@@ -116,7 +116,7 @@ void ForceException(const cRZString &exceptionName)
 	else if (name == "stack overflow" || name == "so")
 	{
 		sprintf(buffer, "");
-		ForceException(exceptionName);
+		CreateException(exceptionName);
 	}
 	else if (name == "stack trash" || name == "st")
 	{

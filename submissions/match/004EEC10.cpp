@@ -1,20 +1,6 @@
+#include "cRZAutoRefCount.h"
+
 typedef unsigned int uint32_t;
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	void **AsPPVoid();                       // 0x004F20A0
-
-	T *p;
-};
 
 struct cS3DVector3
 {
@@ -97,22 +83,27 @@ class cIGZMessage2 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
-	virtual uint32_t GetType() = 0;
+	virtual uint32_t GetType() const = 0;
 	virtual void vfn_0x14() = 0;
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
-	virtual bool HasData1() = 0;
-	virtual int GetData1() = 0;
-	virtual void vfn_0x28() = 0;
+};
+
+class cIGZMessage2Standard : public cIGZMessage2   // interface 0x65297976
+{
+public:
+	virtual bool GetHasData1() const = 0;
+	virtual uint32_t GetData1() const = 0;
+	virtual void *GetVoid1() const = 0;
 	virtual void vfn_0x2c() = 0;
 	virtual void vfn_0x30() = 0;
-	virtual bool HasData2() = 0;
-	virtual int GetData2() = 0;
+	virtual bool GetHasData2() const = 0;
+	virtual uint32_t GetData2() const = 0;
 	virtual void vfn_0x3c() = 0;
 	virtual void vfn_0x40() = 0;
 	virtual void vfn_0x44() = 0;
 	virtual void vfn_0x48() = 0;
-	virtual int GetData3() = 0;
+	virtual uint32_t GetData3() const = 0;
 	virtual void vfn_0x50() = 0;
 	virtual void vfn_0x54() = 0;
 	virtual void vfn_0x58() = 0;
@@ -125,7 +116,7 @@ public:
 	virtual void vfn_0x74() = 0;
 	virtual void vfn_0x78() = 0;
 	virtual void vfn_0x7c() = 0;
-	virtual cIGZUnknown *GetObject() = 0;
+	virtual cIGZUnknown *GetIGZUnknown() = 0;   // +0x80
 };
 
 // Interface declared as in the matched 0x004EE560; name and radius of the slot at +0x3c are not known.
@@ -167,7 +158,7 @@ bool cSC4AudioEventHandler::DoConstructionMessage(cIGZMessage2 *genericMessage)
 		return false;
 	if (!genericMessage)
 		return false;
-	cRZAutoRefCount<cIGZMessage2> message;
+	cRZAutoRefCount<cIGZMessage2Standard> message;
 	genericMessage->QueryInterface(0x65297976, (void **)&message.p);
 	if (!message)
 		return false;
@@ -176,7 +167,7 @@ bool cSC4AudioEventHandler::DoConstructionMessage(cIGZMessage2 *genericMessage)
 	case 0x89f10866:
 	{
 		void *owner = (void *)message->GetData1();
-		bool hasPosition = message->HasData2() ? message->GetData2() != 0 : false;
+		bool hasPosition = message->GetHasData2() ? message->GetData2() != 0 : false;
 		uint32_t sound;
 		if (message->GetData3() & 2)
 			sound = 0xea62c800;
@@ -185,7 +176,7 @@ bool cSC4AudioEventHandler::DoConstructionMessage(cIGZMessage2 *genericMessage)
 		if (hasPosition)
 		{
 			cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
-			message->GetObject()->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
+			message->GetIGZUnknown()->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
 			if (networkOccupant)
 			{
 				cS3DVector3 position;
@@ -199,10 +190,10 @@ bool cSC4AudioEventHandler::DoConstructionMessage(cIGZMessage2 *genericMessage)
 	}
 	case 0x49e7b1e2:
 	{
-		if (!message->GetObject())
+		if (!message->GetIGZUnknown())
 			return false;
 		cRZAutoRefCount<cISC4Occupant> occupant;
-		if (!message->GetObject()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
+		if (!message->GetIGZUnknown()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
 			return false;
 		if (!soundServer)
 			return false;
@@ -213,12 +204,12 @@ bool cSC4AudioEventHandler::DoConstructionMessage(cIGZMessage2 *genericMessage)
 	}
 	case 0xa9f10e45:
 	{
-		if (!message->GetObject())
+		if (!message->GetIGZUnknown())
 			return false;
 		void *owner = (void *)message->GetData1();
-		int flags = message->GetData3();
+		uint32_t flags = message->GetData3();
 		cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
-		message->GetObject()->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
+		message->GetIGZUnknown()->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
 		if (networkOccupant)
 		{
 			if (!soundServer)
@@ -236,14 +227,14 @@ bool cSC4AudioEventHandler::DoConstructionMessage(cIGZMessage2 *genericMessage)
 	}
 	case 0xc9e7b1e8:
 	{
-		if (!message->GetObject())
+		if (!message->GetIGZUnknown())
 			return false;
 		cRZAutoRefCount<cISC4Occupant> occupant;
-		if (!message->GetObject()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
+		if (!message->GetIGZUnknown()->QueryInterface(0x26bb767e, occupant.AsPPVoid()))
 			return false;
 		if (!soundServer)
 			return false;
-		if (!message->HasData1())
+		if (!message->GetHasData1())
 			return false;
 		bool isStarting = message->GetData1() != 0;
 		cS3DVector3 position;

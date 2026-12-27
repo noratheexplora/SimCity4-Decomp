@@ -4,7 +4,7 @@
 // and of the empty tags are written out because /Od expands no inline functions. Under /Od cl 7.1 places
 // locals by identifier name, so the names below are chosen to give the original's stack slots.
 // Four dwords of the original frame ([ebp-0x60], [ebp-0x64], [ebp-0x68] and [ebp-0x80]) are never
-// touched by its code; they are not reproduced here, so later slots are 4 to 16 bytes off.
+// touched by its code; they are not reproduced here, so the slots below [ebp-0x5c] are 12 or 16 bytes off.
 struct Tag_009DD2B0 { char c; };       // empty iterator-category tag
 void __cdecl DestroyChars_009DD2B0(char *first, char *last);           // 0x00407990
 void __cdecl ConstructChar_009DD2B0(char *dest, const char *value);    // 0x00407A80

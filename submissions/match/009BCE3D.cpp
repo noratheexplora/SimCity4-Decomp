@@ -834,10 +834,7 @@ public:
 
 
 // ---- cGZWinTextEdit (name from iid 0x231A1C57 = cIGZWinTextEdit): cGZWin first,
-// the 90-slot interface at +0xD8. Data is reached by offset (AT32/AT8 from
-// `this`: object start in cGZWin overrides, +0xD8 in interface methods).
-#define AT32(o) (*(int32_t *)((char *)this + (o)))
-#define AT8(o) (*(uint8_t *)((char *)this + (o)))
+// the 90-slot interface at +0xD8.
 
 class cIGZWinTextEditX : public cIGZUnknown
 {
@@ -1011,8 +1008,8 @@ protected:
 	uint8_t pad168[0x1c0 - 0x168];
 	uint32_t caretColor, highlightColor, outlineColor;   // +0x1C0
 	uint8_t pad1CC[0x1d4 - 0x1cc];
-	cIGZUnknown *vScroll;   // +0x1D4 (held as the base interface, as in the integrated cGZWinGrid::GetCellArea)
-	cIGZUnknown *hScroll;   // +0x1D8
+	cIGZPieScroll *vScroll;   // +0x1D4
+	cIGZPieScroll *hScroll;   // +0x1D8
 
 };
 
@@ -1023,13 +1020,13 @@ void cGZWinTextEdit::PlaceScrollbars()
 {
 	if (vScroll && hScroll)
 	{
-		static_cast<cIGZPieScroll *>(hScroll)->AsIGZWin()->SetArea(0, GetH() - static_cast<cIGZPieScroll *>(hScroll)->AsIGZWin()->GetH(), GetW() - static_cast<cIGZPieScroll *>(vScroll)->AsIGZWin()->GetW(), GetH());
-		static_cast<cIGZPieScroll *>(vScroll)->AsIGZWin()->SetArea(GetW() - static_cast<cIGZPieScroll *>(vScroll)->AsIGZWin()->GetW() + 1, 0, GetW(), GetH() - static_cast<cIGZPieScroll *>(hScroll)->AsIGZWin()->GetH());
+		hScroll->AsIGZWin()->SetArea(0, GetH() - hScroll->AsIGZWin()->GetH(), GetW() - vScroll->AsIGZWin()->GetW(), GetH());
+		vScroll->AsIGZWin()->SetArea(GetW() - vScroll->AsIGZWin()->GetW() + 1, 0, GetW(), GetH() - hScroll->AsIGZWin()->GetH());
 	}
 	else if (vScroll)
-		static_cast<cIGZPieScroll *>(vScroll)->AsIGZWin()->SetArea(GetW() - static_cast<cIGZPieScroll *>(vScroll)->AsIGZWin()->GetW() + 1, 0, GetW(), GetH());
+		vScroll->AsIGZWin()->SetArea(GetW() - vScroll->AsIGZWin()->GetW() + 1, 0, GetW(), GetH());
 	else if (hScroll)
-		static_cast<cIGZPieScroll *>(hScroll)->AsIGZWin()->SetArea(0, GetH() - static_cast<cIGZPieScroll *>(hScroll)->AsIGZWin()->GetH(), GetW(), GetH());
+		hScroll->AsIGZWin()->SetArea(0, GetH() - hScroll->AsIGZWin()->GetH(), GetW(), GetH());
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
