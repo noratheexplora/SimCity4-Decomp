@@ -30,27 +30,29 @@ template <class T> struct cPoolAllocator
 		return block;
 	}
 	void deallocate(T *block, size_type count);         // 0x614380
-	size_type max_size() const { return size_type(-1) / sizeof(T); }
 	void construct(T *p, const T &value) { new (p) T(value); }
 	void destroy(T *p) { p->~T(); }
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class T1, class T2> inline cPoolAllocator<T2> &__stl_alloc_rebind(cPoolAllocator<T1> &a, const T2 *) { return (cPoolAllocator<T2> &)a; }
-template <class T1, class T2> inline cPoolAllocator<T2> __stl_alloc_create(const cPoolAllocator<T1> &, const T2 *) { return cPoolAllocator<T2>(); }
-}
-#endif
-template <class T, class U> inline bool operator==(const cPoolAllocator<T> &, const cPoolAllocator<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const cPoolAllocator<T> &, const cPoolAllocator<U> &) { return false; }
 
 struct cVertex                                          // 0x14 bytes
 {
 	float x, y, z;
 	float u, v;
 };
-cVertex Interpolate(const cVertex &from, const cVertex &to, float t);        // 0x614170
+// The bodies of Interpolate, ClipEdge and GetOutcode are visible to ClipPolygonXZ in the original. With all three the
+// registers are the game's; without any one of them this and the current vertex change places. All three compile
+// here to the bytes of the game at the address given.
+// 0x614170
+inline cVertex Interpolate(const cVertex &from, const cVertex &to, float t)
+{
+	cVertex result;
+	result.x = (to.x - from.x) * t + from.x;
+	result.y = (to.y - from.y) * t + from.y;
+	result.z = (to.z - from.z) * t + from.z;
+	result.u = (to.u - from.u) * t + from.u;
+	result.v = (to.v - from.v) * t + from.v;
+	return result;
+}
 
 struct cClippedPoint                                    // a corner of the polygon after the first pass
 {
@@ -66,8 +68,60 @@ public:
 	void ClipPolygonXZ(const unsigned short *indices, const unsigned int *outcodes, int count);
 private:
 	unsigned short AddMeshVertex(unsigned short index);                       // 0x616E20
-	cVertex ClipEdge(unsigned char planes, const cVertex &outside, const cVertex &inside);   // 0x614490
-	int GetOutcode(float x, float y, float z) const;                          // 0x614100
+	// 0x614490
+	cVertex ClipEdge(unsigned char planes, const cVertex &outside, const cVertex &inside)
+	{
+		float t = 0.0f;
+		if (planes & 1)
+		{
+			float side = (mMinX - outside.x) / (inside.x - outside.x);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 0x10)
+		{
+			float side = (mMinY - outside.y) / (inside.y - outside.y);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 2)
+		{
+			float side = (mMinZ - outside.z) / (inside.z - outside.z);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 4)
+		{
+			float side = (mMaxX - outside.x) / (inside.x - outside.x);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 0x20)
+		{
+			float side = (mMaxY - outside.y) / (inside.y - outside.y);
+			if (side >= t)
+				t = side;
+		}
+		if (planes & 8)
+		{
+			float side = (mMaxZ - outside.z) / (inside.z - outside.z);
+			if (side >= t)
+				t = side;
+		}
+		return Interpolate(outside, inside, t);
+	}
+	// 0x614100
+	int GetOutcode(float x, float y, float z) const
+	{
+		int outcode = 0;
+		if (x < mMinX) outcode = 1;
+		if (y < mMinY) outcode += 0x10;
+		if (z < mMinZ) outcode += 2;
+		if (x > mMaxX) outcode += 4;
+		if (y > mMaxY) outcode += 0x20;
+		if (z > mMaxZ) outcode += 8;
+		return outcode;
+	}
 	int GetOutcode(const cVertex &vertex) const { return GetOutcode(vertex.x, vertex.y, vertex.z); }
 	const cVertex &GetMeshVertex(unsigned short index) const { return *reinterpret_cast<const cVertex *>(mMeshVertices + index * mVertexStride); }
 
@@ -87,21 +141,19 @@ void cMeshClipper::ClipPolygonXZ(const unsigned short *indices, const unsigned i
 	unsigned short *end = polygon;
 	cClippedPoint *point = points;
 	int newVertexCount = 0;             // the address of the next one is only set up after the loop's entry test
-	int i;
-	for (i = 0; i < count; ++i)
+	for (int i = 0; i < count; ++i)
 	{
 		// both indices are read before either vertex address is worked out
 		unsigned short nextIndex = indices[i == count - 1 ? 0 : i + 1];
-		const cVertex &next = GetMeshVertex(nextIndex);
 		unsigned short index = indices[i];
+		const cVertex &next = GetMeshVertex(nextIndex);
 		const cVertex &current = GetMeshVertex(index);
 		unsigned int nextPlanes = outcodes[i == count - 1 ? 0 : i + 1] & 5;
-		unsigned int outcode = outcodes[i];
-		unsigned int planes = outcode & 5;
+		unsigned int planes = outcodes[i] & 5;
 		if (planes == 0)
 		{
 			point->vertex = &current;
-			point->outcode = outcode;
+			point->outcode = outcodes[i];
 			point->index = index;
 			++point;
 			if (nextPlanes != 0)
@@ -140,11 +192,12 @@ void cMeshClipper::ClipPolygonXZ(const unsigned short *indices, const unsigned i
 		}
 	}
 	count = point - points;
-	for (i = 0; i < count; ++i)
+	for (int i = 0; i < count; ++i)
 	{
 		const cClippedPoint &nextPoint = points[i == count - 1 ? 0 : i + 1];
 		const cVertex &current = *points[i].vertex;
 		const cVertex &next = *nextPoint.vertex;
+		unsigned int nextPlanes = nextPoint.outcode & 0xa;
 		unsigned int planes = points[i].outcode & 0xa;
 		if (planes == 0)
 		{
@@ -155,30 +208,27 @@ void cMeshClipper::ClipPolygonXZ(const unsigned short *indices, const unsigned i
 				*end++ = mVertices.size();
 				mVertices.push_back(current);
 			}
-			if ((nextPoint.outcode & 0xa) != 0)
+			if (nextPlanes != 0)
 			{
 				*end++ = mVertices.size();
-				mVertices.push_back(ClipEdge((nextPoint.outcode & 0xa), next, current));
+				mVertices.push_back(ClipEdge(nextPlanes, next, current));
 			}
 		}
-		else if ((nextPoint.outcode & 0xa) == 0)
+		else if (nextPlanes == 0)
 		{
 			*end++ = mVertices.size();
 			mVertices.push_back(ClipEdge(planes, current, next));
 		}
-		else if (((nextPoint.outcode & 0xa) & planes) == 0)
+		else if ((nextPlanes & planes) == 0)
 		{
 			float t0 = (mMinZ - current.z) / (next.z - current.z);
 			float t1 = (mMaxZ - current.z) / (next.z - current.z);
 			if (t0 > t1)
 				std::swap(t0, t1);
-			cVertex first, second;                      // each has its own slot, filled from the returned temporary
 			*end++ = mVertices.size();
-			first = Interpolate(current, next, t0);
-			mVertices.push_back(first);
+			mVertices.push_back(Interpolate(current, next, t0));
 			*end++ = mVertices.size();
-			second = Interpolate(current, next, t1);
-			mVertices.push_back(second);
+			mVertices.push_back(Interpolate(current, next, t1));
 		}
 	}
 	for (const unsigned short *index = polygon + 2; index < end; ++index)
@@ -190,4 +240,3 @@ void cMeshClipper::ClipPolygonXZ(const unsigned short *indices, const unsigned i
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00616F60

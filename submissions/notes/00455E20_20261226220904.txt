@@ -1,0 +1,1 @@
+00455E20	noratheexplora	batch130 nv: bodies of the four near callees made visible on the types of the draft (454BB0, 454A10 and 454B20 compile to the bytes of the game, 4545D0 to the same size with one difference): 99 rows with all, with each alone and without each. So the missing count does not come from visible callees. Written from the binary only.

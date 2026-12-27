@@ -331,7 +331,7 @@ void cSC4DispatchVehicleView::BuildCallNumberDisplay(TrackInfo &vehicle)
             textureSize = GetNearestPowerOfTwo(iconRect.right);
             iconRect.right = (int)(iconRect.right * 0.25f);
             // the product is written in both lines: the binary multiplies the converted width by the state in place
-            // (fild, fld st(0), fimul at 0x0046CC83); with the product in a local cl loads the state first
+            // (fild, fld st(0), fimul: 0x0046CC83 to 0x0046CC89); with the product in a local cl loads the state first
             float frameWidth = (float)iconRect.right;
             iconRect.left = (int)(frameWidth * (uint8_t)vehicle.iconState);
             iconRect.right += frameWidth * (uint8_t)vehicle.iconState;
@@ -371,12 +371,12 @@ void cSC4DispatchVehicleView::BuildCallNumberDisplay(TrackInfo &vehicle)
         vehicle.iconVertices[1].y = halfImageHeight + bottom - halfIconHeight;
         vehicle.iconVertices[1].z = iconZ;
         vehicle.iconVertices[1].u = iconRect.left * texel;
-        vehicle.iconVertices[1].v = (float)iconRect.bottom * texel;
+        vehicle.iconVertices[1].v = iconRect.bottom * texel;
         vehicle.iconVertices[2].x = halfIconWidth;
         vehicle.iconVertices[2].y = halfImageHeight + bottom - halfIconHeight;
         vehicle.iconVertices[2].z = iconZ;
         vehicle.iconVertices[2].u = iconRect.right * texel;
-        vehicle.iconVertices[2].v = (float)iconRect.bottom * texel;
+        vehicle.iconVertices[2].v = iconRect.bottom * texel;
         vehicle.iconVertices[3].x = halfIconWidth;
         vehicle.iconVertices[3].y = halfIconHeight + halfImageHeight + bottom;
         vehicle.iconVertices[3].z = iconZ;
@@ -410,20 +410,20 @@ void cSC4DispatchVehicleView::BuildCallNumberDisplay(TrackInfo &vehicle)
     {
         cS3DVector3 corner(vehicle.vertices[i].x, vehicle.vertices[i].y, vehicle.vertices[i].z);
         transform.TransformPoint(corner);
-        vehicle.vertices[i].x = corner.x;
-        vehicle.vertices[i].y = corner.y;
-        vehicle.vertices[i].z = corner.z;
+        // codegen-only: read by index, as the turned position in matched 0x00581560; with corner.x, .y, .z the factors
+        // of the z products of both corners change places (0x0046CFF4, 0x0046D07E)
+        vehicle.vertices[i].x = corner[0];
+        vehicle.vertices[i].y = corner[1];
+        vehicle.vertices[i].z = corner[2];
         if (vehicle.HasFlag(0x02))
         {
             cS3DVector3 iconCorner(vehicle.iconVertices[i].x, vehicle.iconVertices[i].y, vehicle.iconVertices[i].z);
             transform.TransformPoint(iconCorner);
-            vehicle.iconVertices[i].x = iconCorner.x;
-            vehicle.iconVertices[i].y = iconCorner.y;
-            vehicle.iconVertices[i].z = iconCorner.z;
+            vehicle.iconVertices[i].x = iconCorner[0];
+            vehicle.iconVertices[i].y = iconCorner[1];
+            vehicle.iconVertices[i].z = iconCorner[2];
         }
     }
 }
 #pragma code_seg()
-
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0046C8B0

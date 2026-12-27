@@ -384,7 +384,7 @@ public:
 	cS3DVector3 hitchDirection;                 // +0x270
 };
 
-// 0x0055BF70 (not byte-verified here). codegen-only: the body is visible; without it cl swaps the registers of the
+// 0x0055BF70 (integrated, same bytes here). codegen-only: the body is visible; without it cl swaps the registers of the
 // drive state and the occupant through the whole function.
 inline const tPathPoints *cSC4Vehicle::FindLevelPath(cISC4PathInfo *pathInfo, const std::vector<int> &pathKeys, cS3DVector3 &position,
 	int *pathKey, int *pointIndex)

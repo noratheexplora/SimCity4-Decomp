@@ -277,8 +277,8 @@ private:
 	char redisplayRegion[0x5c - 0x40];                  // +0x40
 	uint32_t cellCount;                                 // +0x5c
 	char pad_0x60[0x6c - 0x60];
-	std::vector<cTerrainCell> cells;                    // +0x6c
-	char pad_0x78[4];
+	cTerrainCell *cells;                                // +0x6c
+	char pad_0x70[0x7c - 0x70];
 	float seaLevel;                                     // +0x7c
 };
 // Integrated in GM1522_007409B0_MU.cpp. Its body is visible in the binary: the region of MarkShoreCells is built after
