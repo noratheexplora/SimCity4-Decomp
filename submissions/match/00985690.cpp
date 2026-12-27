@@ -64,8 +64,6 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 		int32_t bitsPerPixel = pixelFormat.bitsPerPixel;
 		if (bitsPerPixel == 16 || bitsPerPixel == 24 || bitsPerPixel == 32)
 		{
-			int32_t stepX;
-			uint16_t errorAcc, errorAdj, previous;
 			int32_t pitch16 = buffer->GetPitch() >> 1;
 			uint16_t *bits16 = static_cast<uint16_t *>(buffer->GetBits());
 			uint32_t *bits32 = reinterpret_cast<uint32_t *>(bits16);
@@ -93,18 +91,17 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 			{
 				if (y0 > y1)
 					std::swap(y0, y1);
-				int32_t deltaY = y1 - y0;
 				if (bitsPerPixel == 16)
 				{
 					uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-					uint16_t *end = pixel + (deltaY + 1) * pitch16;
+					uint16_t *end = pixel + (y1 - y0 + 1) * pitch16;
 					for (; pixel < end; pixel += pitch16)
 						*pixel = color;
 				}
 				else
 				{
 					uint32_t *pixel = &bits32[y0 * pitch32 + x0];
-					uint32_t *end = pixel + (deltaY + 1) * pitch32;
+					uint32_t *end = pixel + (y1 - y0 + 1) * pitch32;
 					for (; pixel < end; pixel += pitch32)
 						*pixel = color;
 				}
@@ -123,6 +120,7 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 
 				int32_t deltaX = x1 - x0;
 				int32_t deltaY = y1 - y0;
+				int32_t stepX;
 				if (deltaX >= 0)
 					stepX = 1;
 				else
@@ -153,16 +151,16 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 				}
 				else
 				{
-					errorAcc = 0;
+					uint16_t errorSum = 0;
+					uint16_t errorStep;
 					if (deltaY > deltaX)
 					{
-						uint32_t weight;
-						errorAdj = (static_cast<uint32_t>(deltaX) << 16) / static_cast<uint32_t>(deltaY);
+						errorStep = (static_cast<uint32_t>(deltaX) << 16) / static_cast<uint32_t>(deltaY);
 						while (--deltaY)
 						{
-							previous = errorAcc;
-							errorAcc += errorAdj;
-							if (previous >= errorAcc)
+							uint16_t previous = errorSum;
+							errorSum += errorStep;
+							if (previous >= errorSum)
 								x0 += stepX;
 							y0++;
 							switch (format)
@@ -170,35 +168,31 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 							case kFormat4444:
 							{
 								uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-								weight = errorAcc >> 11;
-								*pixel = Blend4444(color, *pixel, 0x1f - weight);
-								pixel[stepX] = Blend4444(color, pixel[stepX], weight);
+								*pixel = Blend4444(color, *pixel, 0x1f - (errorSum >> 11));
+								pixel[stepX] = Blend4444(color, pixel[stepX], errorSum >> 11);
 								break;
 							}
 							case kFormat8888:
 							case kFormat888:
 							{
 								uint32_t *pixel = &bits32[y0 * pitch32 + x0];
-								weight = errorAcc >> 8;
-								*pixel = Blend8888(color, *pixel, 0xff - weight);
-								pixel[stepX] = Blend8888(color, pixel[stepX], weight);
+								*pixel = Blend8888(color, *pixel, 0xff - (errorSum >> 8));
+								pixel[stepX] = Blend8888(color, pixel[stepX], errorSum >> 8);
 								break;
 							}
 							case kFormat1555:
 							case kFormat555:
 							{
 								uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-								weight = errorAcc >> 11;
-								*pixel = Blend555(color, *pixel, 0x1f - weight);
-								pixel[stepX] = Blend555(color, pixel[stepX], weight);
+								*pixel = Blend555(color, *pixel, 0x1f - (errorSum >> 11));
+								pixel[stepX] = Blend555(color, pixel[stepX], errorSum >> 11);
 								break;
 							}
 							case kFormat565:
 							{
 								uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-								weight = errorAcc >> 11;
-								*pixel = Blend565(color, *pixel, 0x1f - weight);
-								pixel[stepX] = Blend565(color, pixel[stepX], weight);
+								*pixel = Blend565(color, *pixel, 0x1f - (errorSum >> 11));
+								pixel[stepX] = Blend565(color, pixel[stepX], errorSum >> 11);
 								break;
 							}
 							}
@@ -206,13 +200,12 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 					}
 					else
 					{
-						uint32_t weight;
-						errorAdj = (static_cast<uint32_t>(deltaY) << 16) / static_cast<uint32_t>(deltaX);
+						errorStep = (static_cast<uint32_t>(deltaY) << 16) / static_cast<uint32_t>(deltaX);
 						while (--deltaX)
 						{
-							previous = errorAcc;
-							errorAcc += errorAdj;
-							if (previous >= errorAcc)
+							uint16_t previous = errorSum;
+							errorSum += errorStep;
+							if (previous >= errorSum)
 								y0++;
 							x0 += stepX;
 							switch (format)
@@ -220,35 +213,31 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 							case kFormat4444:
 							{
 								uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-								weight = errorAcc >> 11;
-								*pixel = Blend4444(color, *pixel, 0x1f - weight);
-								pixel[pitch16] = Blend4444(color, pixel[pitch16], weight);
+								*pixel = Blend4444(color, *pixel, 0x1f - (errorSum >> 11));
+								pixel[pitch16] = Blend4444(color, pixel[pitch16], errorSum >> 11);
 								break;
 							}
 							case kFormat8888:
 							case kFormat888:
 							{
 								uint32_t *pixel = &bits32[y0 * pitch32 + x0];
-								weight = errorAcc >> 8;
-								*pixel = Blend8888(color, *pixel, 0xff - weight);
-								pixel[pitch32] = Blend8888(color, pixel[pitch32], weight);
+								*pixel = Blend8888(color, *pixel, 0xff - (errorSum >> 8));
+								pixel[pitch32] = Blend8888(color, pixel[pitch32], errorSum >> 8);
 								break;
 							}
 							case kFormat1555:
 							case kFormat555:
 							{
 								uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-								weight = errorAcc >> 11;
-								*pixel = Blend555(color, *pixel, 0x1f - weight);
-								pixel[pitch16] = Blend555(color, pixel[pitch16], weight);
+								*pixel = Blend555(color, *pixel, 0x1f - (errorSum >> 11));
+								pixel[pitch16] = Blend555(color, pixel[pitch16], errorSum >> 11);
 								break;
 							}
 							case kFormat565:
 							{
 								uint16_t *pixel = &bits16[y0 * pitch16 + x0];
-								weight = errorAcc >> 11;
-								*pixel = Blend565(color, *pixel, 0x1f - weight);
-								pixel[pitch16] = Blend565(color, pixel[pitch16], weight);
+								*pixel = Blend565(color, *pixel, 0x1f - (errorSum >> 11));
+								pixel[pitch16] = Blend565(color, pixel[pitch16], errorSum >> 11);
 								break;
 							}
 							}
@@ -269,4 +258,3 @@ bool DrawLineAntialiasedNoClip(cIGZBuffer *buffer, int32_t x0, int32_t y0, int32
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00985690

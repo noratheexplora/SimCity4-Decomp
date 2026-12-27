@@ -63,6 +63,13 @@ private:
 	// Inferred inline helper: the original forms the address of the surface point (0x75F21E) before it computes the row. That the
 	// channels are three parameters was found by trying (one reference to the point gives other registers); 0x00776C30 calls
 	// slot 0x7c of cIGZBuffer with three pointers in the same way.
+	static void GetColorChannels(uint32_t color, uint8_t *red, uint8_t *green, uint8_t *blue)
+	{
+		*red = (uint8_t)(color >> 16);
+		*green = (uint8_t)(color >> 8);
+		*blue = (uint8_t)color;
+	}
+
 	static void GetLavaColor(float depth, uint8_t *red, uint8_t *green, uint8_t *blue)
 	{
 		int row = (int)(depth * DAT_00b0d758);
@@ -71,9 +78,7 @@ private:
 		else if (row > DAT_00b4c8c8)
 			row = DAT_00b4c8c8;
 		uint32_t color = DAT_00b4d4f0->GetPixel(0, row);
-		*red = (uint8_t)(color >> 16);
-		*green = (uint8_t)(color >> 8);
-		*blue = (uint8_t)color;
+		GetColorChannels(color, red, green, blue);
 	}
 
 	uint8_t pad_0x00[0x14];
