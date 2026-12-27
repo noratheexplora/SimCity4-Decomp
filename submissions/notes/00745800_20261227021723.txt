@@ -1,0 +1,1 @@
+00745800	noratheexplora	b130 qf: symbol counts 1 to 16 on the recorded draft change nothing (29 rows), so the row-arm registers are not a count effect. Name table: cSTETerrain::SaveEdgeAltitudes(edge, stream); caller 007477C0 calls it for edges 0 to 3. Written from the binary only.
