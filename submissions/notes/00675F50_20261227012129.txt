@@ -1,0 +1,1 @@
+00675F50	noratheexplora	Batch 130 qe: read again, no wrong fact found (switch on the interface id, two virtual bases, AddRef through the first one); only the place of the shared false block, no new form compiled. Written from the binary only.

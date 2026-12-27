@@ -1,0 +1,1 @@
+0047D790	noratheexplora	b130 qb: the element is cSC4LotConfigurationObject (fields as in matched 00487B30). Four plain bytes, vector and bounds with own operator= 0.431; bounds without it 0.633; rotation and mirrored as one two-byte struct 0.031 as before, nothing in the matched files supports that struct. Written from the binary only.

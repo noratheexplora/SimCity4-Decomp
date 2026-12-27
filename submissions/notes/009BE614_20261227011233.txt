@@ -1,0 +1,1 @@
+009BE614	noratheexplora	b130 qa: on the string class and text of matched 009BF5B7 (which holds this body as an inline copy): one erase shared by both arms with continue 0.066, with a bool 0.097, joined condition 0.242, erase before removed += 0.046, &str[index] 0.039, c_str() + index or length() 0.013. Nothing new against the held one-use size local. Written from the binary only.

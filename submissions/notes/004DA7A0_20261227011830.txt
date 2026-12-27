@@ -1,0 +1,1 @@
+004DA7A0	noratheexplora	b130 qb: six forms of the zone flag (!= 0, !!, !(== 0), ternary, named result, const reference) and symbol count 1 to 8: the named local always stays in eax (0.026), the reference gives 0.066. Written from the binary only.
