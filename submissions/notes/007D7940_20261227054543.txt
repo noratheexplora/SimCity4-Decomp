@@ -1,0 +1,1 @@
+007D7940	noratheexplora	b130 uo: ten more forms of the shadow point, none under 4 rows: land height or height above land as named local before or after the z copy 4 and 6 rows, copy constructor with y -= 83, constructor with three arguments 84, z before y 7, double difference 24. No matched sibling lowers a point in this way. Written from the binary only.

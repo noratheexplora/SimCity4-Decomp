@@ -332,8 +332,10 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				state->targetSpeed = maximumSpeed - maximumSpeed * 0.1f + variation;
 			}
 			float halfTime = parameters->overspeedTime * 0.5f;
-			// the double 0.0 is codegen-only: the binary loads a float zero here (0x005593E0), 0.0f gives 0.070
-			float pitch = halfTime > 0.0f ? overspeed / halfTime : 0.0;
+			// codegen-only: the binary joins both arms on the x87 stack (0x005593DE loads a float zero) and stores one float after them:
+			// a double value that is converted; with a float for both the zero arm is a plain store (tested)
+			double ratio = halfTime > 0.0f ? overspeed / halfTime : 0.0f;
+			float pitch = (float)ratio;
 			GetSoundPlayer()->SetPitch(pitch);
 			if (overspeed == 0.0f)
 			{

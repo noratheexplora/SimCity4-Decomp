@@ -211,7 +211,7 @@ public:
 		step = sliceHistory.step;
 		expired = false;
 	}
-	// 0x68B960 (integrated, not byte-verified here)
+	// 0x68B960 (integrated; this copy compiles to the same 95 bytes)
 	~cTimeSlice()
 	{
 		int checks = work >> 10;
@@ -279,17 +279,26 @@ inline int RoundToInt(float value)
 	return *reinterpret_cast<int *>(&biased) - 0x4b400000;
 }
 
+class SC4Percentage
+{
+public:
+	SC4Percentage() : value(0.0f) {}
+	SC4Percentage(float v) : value(v) {}
+	operator float() const { return value; }
+	float value;
+};
+
 class cSC4ResidentialSimulator
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT(40) SLOT(44) SLOT(48)
-	virtual void SetOccupantFundingPercentages(cISC4Occupant *occupant, float *funding, float *capacity, bool isSchool);   // +0x4c
-	virtual void GetOccupantFundingPercentages(cISC4Occupant *occupant, float *funding, float *capacity, bool isSchool);   // +0x50
+	virtual void SetOccupantFundingPercentages(cISC4Occupant *occupant, const SC4Percentage &funding, const SC4Percentage &capacity, bool isSchool);   // +0x4c
+	virtual void GetOccupantFundingPercentages(cISC4Occupant *occupant, SC4Percentage &funding, SC4Percentage &capacity, bool isSchool);   // +0x50
 	SLOT(54) SLOT(58) SLOT(5c) SLOT4(6) SLOT4(7)
 	virtual float GetGlobalEQ();                    // +0x80
 	virtual float GetGlobalHQ();                    // +0x84
 	SLOT(88) SLOT(8c) SLOT4(9) SLOT4(a) SLOT4(b) SLOT4(c) SLOT4(d) SLOT(e0) SLOT(e4)
-	virtual bool EstimateIdealFunding(cISC4Occupant *occupant, float *funding);   // +0xe8
+	virtual bool EstimateIdealFunding(cISC4Occupant *occupant, SC4Percentage &funding);   // +0xe8
 
 	bool DoDailySimulation(int milliseconds);
 
@@ -374,7 +383,10 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 		mHospitalOrdinances.clear();
 		GetOrdinanceEffects(&mHospitalOrdinances, &mSchoolOrdinances);
 
-		for (tOccupantList::iterator it = mNewSchools.begin(), end = mNewSchools.end(); it != end; ++it)
+		// One pair for the three loops: the binary keeps it below the loop counter in the frame, which separate pairs do not give
+		// (0.035 against 0.023). The matched 009A4EBA shares one pair between its two list loops in the same way.
+		tOccupantList::iterator it, end;
+		for (it = mNewSchools.begin(), end = mNewSchools.end(); it != end; ++it)
 		{
 			bool added = false;
 			for (uint32_t i = 0; i < mSchools.size(); ++i)
@@ -391,7 +403,7 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 			}
 		}
 		mNewSchools.clear();
-		for (tOccupantList::iterator it = mNewHospitals.begin(), end = mNewHospitals.end(); it != end; ++it)
+		for (it = mNewHospitals.begin(), end = mNewHospitals.end(); it != end; ++it)
 		{
 			bool added = false;
 			for (uint32_t i = 0; i < mHospitals.size(); ++i)
@@ -408,7 +420,7 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 			}
 		}
 		mNewHospitals.clear();
-		for (tOccupantList::iterator it = mNewOtherBuildings.begin(), end = mNewOtherBuildings.end(); it != end; ++it)
+		for (it = mNewOtherBuildings.begin(), end = mNewOtherBuildings.end(); it != end; ++it)
 			mOtherBuildings.push_back(*it);
 		mNewOtherBuildings.clear();
 		mState = kStartMap0;
@@ -560,11 +572,11 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 					GetPropertyValue(occupant->AsPropertyHolder(), 0x6C05FC4D, &adjust);
 				if (adjust)
 				{
-					float funding = 0.0f;
-					float capacity = 0.0f;
-					GetOccupantFundingPercentages(occupant, &funding, &capacity, true);
-					if (EstimateIdealFunding(occupant, &funding))
-						SetOccupantFundingPercentages(occupant, &funding, &capacity, true);
+					SC4Percentage funding;
+					SC4Percentage capacity;
+					GetOccupantFundingPercentages(occupant, funding, capacity, true);
+					if (EstimateIdealFunding(occupant, funding))
+						SetOccupantFundingPercentages(occupant, funding, capacity, true);
 				}
 				ComputeOccupantGrade(occupant, mSchoolCounts[i], mSchoolCellCounts[i], mSchoolGrades, mSchoolEffectIds, 200.0f, true, &mSchoolContext);
 			}
@@ -593,11 +605,11 @@ bool cSC4ResidentialSimulator::DoDailySimulation(int milliseconds)
 					GetPropertyValue(occupant->AsPropertyHolder(), 0x6C05FC4D, &adjust);
 				if (adjust)
 				{
-					float funding = 0.0f;
-					float capacity = 0.0f;
-					GetOccupantFundingPercentages(occupant, &funding, &capacity, false);
-					if (EstimateIdealFunding(occupant, &funding))
-						SetOccupantFundingPercentages(occupant, &funding, &capacity, false);
+					SC4Percentage funding;
+					SC4Percentage capacity;
+					GetOccupantFundingPercentages(occupant, funding, capacity, false);
+					if (EstimateIdealFunding(occupant, funding))
+						SetOccupantFundingPercentages(occupant, funding, capacity, false);
 				}
 				ComputeOccupantGrade(occupant, mHospitalCounts[i], mHospitalCellCounts[i], mHospitalGrades, mHospitalEffectIds, 200.0f, false, &mHospitalContext);
 			}
