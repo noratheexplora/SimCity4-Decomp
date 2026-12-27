@@ -1,0 +1,1 @@
+00564A60	noratheexplora	Byte-identical, held: previous.y = last.y; delta = last - previous explains the 0.0f load at 0xA81054 (y * y is kept). Conflict: its plain one-line Length() leaves 16 rows in the integrated 0x005633C0 of the same class, which needs a named z * z there; about 35 Length/Normalize texts tried, none exact in both.

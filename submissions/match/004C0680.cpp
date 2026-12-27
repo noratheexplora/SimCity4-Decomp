@@ -359,7 +359,7 @@ private:
 	float mRadius;                                        // +0x120
 	uint32_t mCoverageCategories;                         // +0x124
 	char pad_0x128[0x18];
-	int mCursorKind;                                      // +0x140
+	int mPushedView;                                      // +0x140
 	std::vector<cPreviewProp> mProps;                     // +0x144
 	char pad_0x150[4];
 	int mMaxCount;                                        // +0x154
@@ -447,9 +447,9 @@ void cSC4ViewInputControlPlaceLot::CreatePreview()
 					mpView->GetCoverageHelper()->SetCategories(mCoverageCategories);
 					mpView->GetCoverageHelper()->Update();
 					if (occupant->IsOccupantGroup(0x1401))
-						mCursorKind = 0x0a;
+						mPushedView = 0x0a;
 					else if (occupant->IsOccupantGroup(0x1302))
-						mCursorKind = 0xf2;
+						mPushedView = 0xf2;
 					mMaxCount = 1000;
 					uint32_t reward;
 					bool isUnique;
