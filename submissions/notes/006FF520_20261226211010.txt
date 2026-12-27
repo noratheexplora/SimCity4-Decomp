@@ -1,0 +1,1 @@
+006FF520	noratheexplora	b130 mh: read the listing of state 0 against the filed form (0.035): the only code difference is still the slot pair of it and i (0x14/0x18) in both sort loops. Symbol count scan with 1-8, 12 and 16 more locals: no effect, so it is not a register rotation. STLport 4.5.3 gives the same rows. No new fact found, nothing filed. Written from the binary only.

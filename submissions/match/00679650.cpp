@@ -110,38 +110,43 @@ struct NameHash { unsigned operator()(const char *s) const { unsigned h = 0; for
 struct NameEqual { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };
 typedef std::hash_map<const char *, int, NameHash, NameEqual> NameMap;
 
-struct Macro                                             // names inferred
+struct cMacroDefinition                                             // names inferred
 {
 	char pad_0x00[0x14];
 	tArguments parameters;                               // +0x14
 	std::vector<tArguments> commands;                    // +0x20
-	void Expand(cRZString &text, const tArguments &arguments);   // 0x00678000
+	void SubstituteParams(cRZString &text, const tArguments &arguments);   // 0x00678000
 };
 class cCommandParser                                     // members up to +0x68: see 0x00679120
 {
 public:
 	char pad_0x00[0x6c];
 	NameMap definitionIds;                               // +0x6c
-	std::vector<Macro *> definitions;                    // +0x80
+	std::vector<cMacroDefinition *> definitions;                    // +0x80
 	void ParseCommandArguments(tArguments &arguments);   // 0x00679120
 };
 int SplitWords(tArguments &words, const cRZString &text);   // 0x0067B3B0
-struct cUseDefinitionCommand                             // name inferred
+namespace nSCRes
 {
-	void Execute(const tArguments &arguments, cCommandParser *parser);
+class cCreateCommand                                     // vtable 0x00AAE994, slot 3
+{
+public:
+	void Parse(tArguments &arguments, cCommandParser *parser);
 };
+}
 #pragma code_seg(".text$00679650")
-// usedefinition <name> <arguments>: runs the commands of a definition with its parameters replaced.
-void cUseDefinitionCommand::Execute(const tArguments &arguments, cCommandParser *parser)
+// create <name> <arguments>: runs the commands of a definition with its parameters replaced.
+void nSCRes::cCreateCommand::Parse(tArguments &arguments, cCommandParser *parser)
 {
 	if (arguments.size() != 3)
 		throw cParseError("wrong number of arguments");
 	const cRZString &name = arguments[1];
+	const cRZString &text = arguments[2];   // taken before the vector is set up (0x006796BF)
 	tArguments values;
-	SplitWords(values, arguments[2]);
+	SplitWords(values, text);
 	if (parser->definitionIds.find(name.data()) != parser->definitionIds.end())
 	{
-		Macro *macro = parser->definitions[parser->definitionIds[name.data()]];
+		cMacroDefinition *macro = parser->definitions[parser->definitionIds[name.data()]];
 		if (macro->parameters.size() != values.size())
 			throw cParseError("Wrong number of arguments");
 		unsigned i = 0;
@@ -154,7 +159,7 @@ void cUseDefinitionCommand::Execute(const tArguments &arguments, cCommandParser 
 				for (unsigned j = 0; j < command.size(); j++)
 				{
 					expanded[j] = command[j];
-					macro->Expand(expanded[j], values);
+					macro->SubstituteParams(expanded[j], values);
 				}
 				parser->ParseCommandArguments(expanded);
 			}
@@ -168,5 +173,5 @@ void cUseDefinitionCommand::Execute(const tArguments &arguments, cCommandParser 
 	throw cParseError("Unknown definition: '%s'", name.data());
 }
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00679650

@@ -1,22 +1,15 @@
 // cS3DModelInstanceAnimatedSprite::Draw: refreshes the sprite's texture frame and corners when the view or the
 // transform changed, then draws the sprite as one quad.
 #include <math.h>
-#include "gzcom.h"
+typedef unsigned char uint8_t;
+typedef unsigned int uint32_t;
 #pragma intrinsic(asin, atan2)
 
 struct cS3DVector3
 {
 	float x, y, z;
-	cS3DVector3() {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other)
-	{
-		x = other.x;
-		y = other.y;
-		z = other.z;
-		return *this;
-	}
 	cS3DVector3 operator+(const cS3DVector3 &other) const
 	{
 		return cS3DVector3(x + other.x, y + other.y, z + other.z);
@@ -51,19 +44,30 @@ public:
 	virtual uint32_t Draw(SC4DrawContext *context, bool skip) = 0;
 };
 
-struct sSpriteTransform
+struct cS3DMatrix3
+{
+	float m[3][3];
+	cS3DVector3 GetColumn(int i) const { return cS3DVector3(m[0][i], m[1][i], m[2][i]); }
+};
+struct cS3DTransform
 {
 	uint8_t revision;
-	float rotation[3][3];   // +0x04
+	uint8_t flags;
+	cS3DMatrix3 rotation;   // +0x04
 	cS3DVector3 position;   // +0x28
-	cS3DVector3 GetPosition() const { return position; }
-	cS3DVector3 GetDirection() const { return cS3DVector3(rotation[0][2], rotation[1][2], rotation[2][2]); }
+	float scale;            // +0x34
 };
-struct sSpriteVertex      // 0x18 bytes
+struct sSpriteVertex      // as in the matched constructor 007FDCB0, 0x18 bytes
 {
-	cS3DVector3 position;
+	float x, y, z;
 	uint32_t color;
 	float u, v;
+};
+struct sSpriteFrame       // size and origin in pixels
+{
+	uint32_t texture;
+	float width, height;      // +0x04
+	float originX, originY;   // +0x0c
 };
 struct sTextureTable { uint32_t *textures; };
 
@@ -76,19 +80,19 @@ public:
 
 private:
 	bool GetTextureData(float pitch, float yaw, uint32_t state, uint32_t zoom, uint32_t rotation, uint32_t mirrored,
-		uint32_t unused, uint32_t *frame);          // 0x007FE390
+		uint32_t unused, sSpriteFrame *frame);          // 0x007FE390
 	void UpdateCorners(SC4DrawContext *context);   // 0x007FE400
 
 	char pad_0x08[0x20 - 8];
 	uint8_t flags;                    // +0x20: 2 = transparent, 4 = self lit
 	cS3DColor shade;                  // +0x24
 	uint32_t field_0x34;
-	sSpriteTransform transform;       // +0x38
-	char pad_0x6c[0x88 - 0x6c];
+	cS3DTransform transform;       // +0x38
+	cS3DVector3 boundsMin, boundsMax;   // +0x70
 	uint8_t zoom;                     // +0x88
 	uint8_t rotation;                 // +0x89
 	uint32_t materialState[2];        // +0x8c (TODO(layout): cS3DMaterialState)
-	uint32_t *frame;                  // +0x94
+	sSpriteFrame *frame;               // +0x94
 	uint32_t field_0x98;
 	bool textureDirty;                // +0x9c
 	bool viewChanged;                 // +0x9d
@@ -112,7 +116,7 @@ uint32_t cS3DModelInstanceAnimatedSprite::Draw(SC4DrawContext *context, bool ski
 		{
 			zoom = context->zoom;
 			rotation = context->rotation;
-			cS3DVector3 direction = transform.GetDirection();
+			cS3DVector3 direction = transform.rotation.GetColumn(2);
 			GetTextureData(asin(direction.y), atan2(direction.z, direction.x), 0, zoom, rotation, mirrored, 0, frame);
 			if (viewChanged)
 				UpdateCorners(context);
@@ -120,9 +124,15 @@ uint32_t cS3DModelInstanceAnimatedSprite::Draw(SC4DrawContext *context, bool ski
 		}
 		if (viewChanged || transformRevision != transform.revision)
 		{
-			cS3DVector3 position = transform.GetPosition();
+			cS3DVector3 position = transform.position;
 			for (int i = 0; i < 4; ++i)
-				vertices[i].position = position + corners[i];
+			{
+				// the sum is a vector of its own at [esp+0x14]: its z is stored there and read back (0x007FEBCA)
+				cS3DVector3 corner = position + corners[i];
+				vertices[i].x = corner.x;
+				vertices[i].y = corner.y;
+				vertices[i].z = corner.z;
+			}
 			transformRevision = transform.revision;
 			viewChanged = false;
 		}
@@ -137,7 +147,7 @@ uint32_t cS3DModelInstanceAnimatedSprite::Draw(SC4DrawContext *context, bool ski
 			context->SetTransparency(shade.a);
 			context->SetAlphaFunc(4, shade.a * 0.5);
 		}
-		context->SetTexture(textureTable->textures[*frame], 0);
+		context->SetTexture(textureTable->textures[frame->texture], 0);
 		context->DrawPrims(2, 10, 4, vertices);
 		context->ResetShade();
 		context->ResetTransparency();
@@ -147,4 +157,3 @@ uint32_t cS3DModelInstanceAnimatedSprite::Draw(SC4DrawContext *context, bool ski
 #pragma code_seg()
 
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 007FEA90
