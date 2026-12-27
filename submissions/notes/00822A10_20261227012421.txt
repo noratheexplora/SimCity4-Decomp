@@ -1,0 +1,1 @@
+00822A10	noratheexplora	b130 xb: held cast form still exact but refuted by 0x004D7ED0 as noted. Plain temporaries with STLport 4.6.0 and 4.5.3 (rows): cRZString('/', 1) 24 and 24, cRZString("/") 59 and 59, std::string(1, '/') 72 and 60, with an inline cRZString(std::string) 66 and 54. So not a question of the library version. Held. Written from the binary only.

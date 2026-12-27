@@ -1,0 +1,1 @@
+0044C320	noratheexplora	b130 xb: held form with if (canvas) still exact. All matched and integrated files scanned for a pointer that is tested again: the ones read test members or locals whose address was taken, where the test is in the binary; none is folded by cl as here. No support, held. Written from the binary only.
