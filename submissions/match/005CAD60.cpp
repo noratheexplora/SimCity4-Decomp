@@ -6,21 +6,19 @@
 
 typedef unsigned int uint32_t;
 
-extern float DAT_00b0a7c8;                                     // 3.0f, height of one floor
+extern float DAT_00b0a7c8;                                     // 3.0f until StaticInit reads the property; height of one floor
 extern float DAT_00b0a7cc;                                     // 1.0f, width of a corner post
 extern float DAT_00b0a7d0;                                     // 1.0f, distance from the building to the scaffold
 extern float DAT_00b0a7d4;                                     // 2.0f, width of the walkway
 extern float DAT_00b22f88;                                     // texture coordinates per metre
-extern float DAT_00b22f98;                                     // value of a coordinate that has not been set
+extern float DAT_00b22f98;                                     // start value of a coordinate; no direct write in the exe (0.0f)
 
 struct cS3DVector3
 {
 	float x, y, z;
 
 	cS3DVector3() {}
-	explicit cS3DVector3(const float &value) : x(value), y(value), z(value) {}
-	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3(const float &value) : x(value), y(value), z(value) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; }
 };
@@ -28,6 +26,7 @@ struct cS3DVector2
 {
 	float x, y;
 
+	cS3DVector2() {}
 	cS3DVector2(float ax, float ay) : x(ax), y(ay) {}
 };
 struct cS3DBox3
@@ -48,8 +47,6 @@ struct tPostVertex                                             // 16 bytes
 {
 	float x, y, z;
 	unsigned char color[4];                                     // [3] is alpha
-
-	void Set(float ax, float ay, float az) { x = ax; y = ay; z = az; color[3] = 0xff; }
 };
 
 #define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
@@ -60,7 +57,7 @@ public:
 	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24)
 	virtual void GetBoundingBox(cS3DVector3 *min, cS3DVector3 *max);   // +0x28
 };
-class cSC4PropModel
+class cISC4BuildingOccupant
 {
 public:
 	SLOT(00) SLOT(04) SLOT(08)
@@ -93,7 +90,7 @@ public:
 
 private:
 	unsigned char pad_0x000[0x6c];
-	cSC4PropModel *mBuilding;                                   // +0x6c
+	cISC4BuildingOccupant *mBuilding;                           // +0x6c
 	unsigned char pad_0x070[0xa8 - 0x70];
 	cS3DBox3 mOuterBox;                                         // +0xa8, with the corner posts
 	cS3DBox3 mScaffoldBox;                                      // +0xc0
@@ -103,7 +100,7 @@ private:
 	tScaffoldVertex *mInnerEdge;                                // +0xf0, 4 vertices
 	tPostVertex *mPosts;                                        // +0xf4, 20 vertices for each corner
 	unsigned char pad_0x0f8[0x100 - 0xf8];
-	bool mModelBuilt;                                           // +0x100
+	bool mNeedsRotationChange;                                  // +0x100, Draw then calls DoRotationChange (0x005CB7C0)
 	unsigned char pad_0x101[0x150 - 0x101];
 	uint32_t mFloorCount;                                       // +0x150
 	unsigned char pad_0x154[4];
@@ -136,10 +133,14 @@ void cSC4ConstructionOccupant::RebuildModel()
 	// the scaffold stands on the lowest corner of the ground
 	cISTETerrain *terrain = DAT_00b43cf4;
 	float ground = min.y;
-	ground = std::min(ground, terrain->GetAltitude(min.x, min.z));
-	ground = std::min(ground, terrain->GetAltitude(max.x, min.z));
-	ground = std::min(ground, terrain->GetAltitude(min.x, max.z));
-	ground = std::min(ground, terrain->GetAltitude(max.x, max.z));
+	float altitude = terrain->GetAltitude(min.x, min.z);
+	ground = std::min(ground, altitude);
+	altitude = terrain->GetAltitude(max.x, min.z);
+	ground = std::min(ground, altitude);
+	altitude = terrain->GetAltitude(min.x, max.z);
+	ground = std::min(ground, altitude);
+	altitude = terrain->GetAltitude(max.x, max.z);
+	ground = std::min(ground, altitude);
 	mGroundHeight = min.y + 0.1;
 	min.y = ground;
 	min.x -= DAT_00b0a7d0;
@@ -153,13 +154,14 @@ void cSC4ConstructionOccupant::RebuildModel()
 		mFloorCount = 1;
 	mHeight = mFloorCount * DAT_00b0a7c8;
 
-	cS3DVector3 corners[4] =
-	{
-		cS3DVector3(min.x, min.y, min.z),
-		cS3DVector3(max.x, min.y, min.z),
-		cS3DVector3(min.x, min.y, max.z),
-		cS3DVector3(max.x, min.y, max.z)
-	};
+	cS3DVector3 corners[4];
+	corners[0] = min;
+	corners[1] = corners[0];
+	corners[1].x = max.x;
+	corners[2] = corners[0];
+	corners[2].z = max.z;
+	corners[3] = max;
+	corners[3].y = min.y;
 
 	for (int side = 0; side <= 3; ++side)
 	{
@@ -207,6 +209,7 @@ void cSC4ConstructionOccupant::RebuildModel()
 			mWalkway[i * 4 + j].Set(points[j]);
 	}
 
+	const int kTopOrder[4] = { 2, 0, 1, 3 };                    // the corners in the order of the vertices of a horizontal quad
 	static cS3DVector2 insets[4] =
 	{
 		cS3DVector2(DAT_00b0a7d4, -DAT_00b0a7d4),
@@ -214,30 +217,31 @@ void cSC4ConstructionOccupant::RebuildModel()
 		cS3DVector2(-DAT_00b0a7d4, DAT_00b0a7d4),
 		cS3DVector2(-DAT_00b0a7d4, -DAT_00b0a7d4)
 	};
-	mInnerEdge[0].SetPosition(corners[2], insets[0], max.y);
-	mInnerEdge[1].SetPosition(corners[0], insets[1], max.y);
-	mInnerEdge[2].SetPosition(corners[1], insets[2], max.y);
-	mInnerEdge[3].SetPosition(corners[3], insets[3], max.y);
+	for (int j = 0; j < 4; ++j)
+		mInnerEdge[j].SetPosition(corners[kTopOrder[j]], insets[j], max.y);
 
-	cS3DVector2 postOffsets[4] =
+	// each post is centred on its corner of the scaffold
+	cS3DVector2 postOffsets[4];
+	const float offset = DAT_00b0a7cc * -0.5f;
+	for (int j = 0; j < 4; ++j)
 	{
-		cS3DVector2(DAT_00b0a7cc * -0.5f, DAT_00b0a7cc * -0.5f),
-		cS3DVector2(DAT_00b0a7cc * -0.5f, DAT_00b0a7cc * -0.5f),
-		cS3DVector2(DAT_00b0a7cc * -0.5f, DAT_00b0a7cc * -0.5f),
-		cS3DVector2(DAT_00b0a7cc * -0.5f, DAT_00b0a7cc * -0.5f)
-	};
+		postOffsets[j].x = offset;
+		postOffsets[j].y = offset;
+	}
+	float top = max.y + DAT_00b0a7cc;
 	for (int post = 0; post < 4; ++post)
 	{
-		float x = corners[post].x + postOffsets[post].x;
-		float z = corners[post].z + postOffsets[post].y;
-		float top = max.y + DAT_00b0a7cc;
-		cS3DVector3 postCorners[4] =
-		{
-			cS3DVector3(x, min.y, z),
-			cS3DVector3(x + DAT_00b0a7cc, min.y, z),
-			cS3DVector3(x, min.y, z + DAT_00b0a7cc),
-			cS3DVector3(x + DAT_00b0a7cc, min.y, z + DAT_00b0a7cc)
-		};
+		cS3DVector3 postCorners[4];
+		float x = corners[post].x;
+		float z = corners[post].z;
+		postCorners[0].Set(x + postOffsets[post].x, min.y, z + postOffsets[post].y);
+		postCorners[1] = postCorners[0];
+		postCorners[1].x += DAT_00b0a7cc;
+		postCorners[2] = postCorners[0];
+		postCorners[2].z += DAT_00b0a7cc;
+		postCorners[3] = postCorners[0];
+		postCorners[3].x += DAT_00b0a7cc;
+		postCorners[3].z += DAT_00b0a7cc;
 		for (int side = 0; side < 4; ++side)
 		{
 			for (int j = 0; j < 4; ++j)
@@ -251,13 +255,18 @@ void cSC4ConstructionOccupant::RebuildModel()
 			}
 		}
 		// the lid
-		mPosts[post * 20 + 16].Set(postCorners[2].x, top, postCorners[2].z);
-		mPosts[post * 20 + 17].Set(postCorners[0].x, top, postCorners[0].z);
-		mPosts[post * 20 + 18].Set(postCorners[1].x, top, postCorners[1].z);
-		mPosts[post * 20 + 19].Set(postCorners[3].x, top, postCorners[3].z);
+		for (int j = 0; j < 4; ++j)
+		{
+			tPostVertex &vertex = mPosts[post * 20 + 16 + j];
+			const cS3DVector3 &corner = postCorners[kTopOrder[j]];
+			vertex.x = corner.x;
+			vertex.z = corner.z;
+			vertex.y = top;
+			vertex.color[3] = 0xff;
+		}
 	}
 
-	mModelBuilt = true;
+	mNeedsRotationChange = true;
 	mScaffoldBox.max = max;
 	mScaffoldBox.min = min;
 	min.x -= DAT_00b0a7cc;
@@ -269,4 +278,3 @@ void cSC4ConstructionOccupant::RebuildModel()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005CAD60

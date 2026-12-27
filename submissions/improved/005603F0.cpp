@@ -1,7 +1,7 @@
 //@@block 005603F0
 // cSC4Vehicle, slot 115 (+0x1CC): one tick of the vehicle the player drives. The tick is cut into steps of
-// 33 ms; on a road the vehicle follows the path, elsewhere it moves freely. Afterwards the engine sound, the
-// ground marker and the damage from the simulator 0xC4C90997 are updated.
+// 33 ms; on a road the vehicle follows the path, elsewhere it moves freely. Afterwards the visual effect,
+// the ground marker and the damage from the simulator 0xC4C90997 are updated.
 #include <math.h>
 #include <vector>
 #include "gzcom.h"
@@ -13,14 +13,14 @@ extern float kVectorDefault;                // 00B22978, fill value of an unset 
 extern const float kUnitLength;             // 00B0A0E8, 1.0f
 extern const float kNoDestination;          // 00A952E0, -1.0f
 
-// codegen-only: __forceinline on 13 of the vector, matrix and conversion helpers, because the original expands them here
-// and as plain inline functions they stay calls (each tested alone in this source: rel 0.099 to 0.360).
+// codegen-only: the __forceinline marks below: the original expands these functions here, and each mark tested alone as
+// plain inline raises rel from 0.005 to between 0.047 and 0.355.
 struct cS3DVector3
 {
 	cS3DVector3() : x(kVectorDefault), y(kVectorDefault), z(kVectorDefault) {}
 	cS3DVector3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other[0]; y = other[1]; z = other[2]; return *this; }
+	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
 	__forceinline bool operator==(const cS3DVector3 &other) const
 	{
 		return (float)fabs(x - other.x) < 0.0001f && (float)fabs(y - other.y) < 0.0001f && (float)fabs(z - other.z) < 0.0001f;
@@ -30,10 +30,12 @@ struct cS3DVector3
 	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
 	cS3DVector3 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
 	__forceinline cS3DVector3 operator/(float divisor) const { return *this * (kUnitLength / divisor); }
-	// The binary adds the squares in the order x, z, y in all four places.
+	float Dot(const cS3DVector3 &other) const { return x * other.x + y * other.y + z * other.z; }
+	// The product with itself, found by trying: with the plain sum 27 rows differ instead of 13; 14 matched functions of the class are exact
+	// with either text.
 	float LengthSquared() const
 	{
-		return (x * x + z * z) + y * y;
+		return Dot(*this);
 	}
 	__forceinline float Length() const { return (float)sqrt(LengthSquared()); }
 	__forceinline void Normalize()
@@ -61,7 +63,7 @@ struct cS3DMatrix3
 	__forceinline cS3DMatrix3() {}
 	cS3DVector3 GetColumn(int i) const { return cS3DVector3((&rows[0].x)[i], (&rows[1].x)[i], (&rows[2].x)[i]); }
 	void SetColumn(int i, const cS3DVector3 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
-	__forceinline void SetIdentity()
+	void SetIdentity()
 	{
 		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
 		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
@@ -76,18 +78,19 @@ struct cS3DMatrix3
 		SetColumn(0, side * c - front * s);
 		SetColumn(2, side * s + front * c);
 	}
-	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const
+	cS3DVector3 operator*(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(rows[0].y * v.y + (rows[0].z * v.z + rows[0].x * v.x),
-			rows[1].y * v.y + (rows[1].z * v.z + rows[1].x * v.x),
-			rows[2].y * v.y + (rows[2].z * v.z + rows[2].x * v.x));
+		return cS3DVector3(rows[0].x * v.x + rows[0].y * v.y + rows[0].z * v.z,
+			rows[1].x * v.x + rows[1].y * v.y + rows[1].z * v.z,
+			rows[2].x * v.x + rows[2].y * v.y + rows[2].z * v.z);
 	}
 };
 
+// TransformVector as in the matched 005A9150, 005A9820 and 005AA700, RotateY on the transform as in 0055ED10.
 struct cS3DTransform
 {
 	unsigned char changeCount;
-	unsigned char changeFlags;              // 1: moved
+	unsigned char changeFlags;              // 1: moved, 4: rotated
 	cS3DMatrix3 rotation;                   // +0x04
 	cS3DVector3 position;                   // +0x28
 	float scale;                            // +0x34
@@ -99,6 +102,8 @@ struct cS3DTransform
 		changeFlags = 0;
 		changeCount = 0;
 	}
+	__forceinline void RotateY(float angle) { rotation.RotateY(angle); changeFlags |= 4; ++changeCount; }
+	__forceinline void TransformVector(cS3DVector3 &v) const { v = rotation * v; v *= scale; }
 	void SetPosition(const cS3DVector3 &newPosition)
 	{
 		position = newPosition;
@@ -133,7 +138,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual const tPathPoints *GetPath(int pathKey, int reversed);   // +0x0C
 	virtual void vfn_0x10();
-	virtual const tPathPoints *GetBestPath(int kind, unsigned char entrySide, unsigned char exitSide, const cS3DVector3 &position, int *pathKey, int flags);   // +0x14
+	virtual const tPathPoints *GetBestPath(int kind, unsigned char entrySide, unsigned char exitSide, const cS3DVector3 &position, int *pathKey, float *length);   // +0x14
 	virtual std::vector<int> GetPathsNearStartPoint(int kind, const cS3DVector3 &position, unsigned char entrySide, unsigned char exitSide, float radius);   // +0x18
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
@@ -176,7 +181,7 @@ struct cSmoothedValue
 	float GetCurrent();                     // 0x004FA960
 };
 
-class cIEffectSound
+class cISC4VisualEffect
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -204,7 +209,7 @@ struct tGroundMarker
 	float height;                           // +0x28
 };
 
-struct tPlayerDriveState
+struct tAutomataStatePlayerDrive
 {
 	char pad_0x00[0x38];
 	cS3DVector3 heading;                    // +0x38
@@ -214,9 +219,9 @@ struct tPlayerDriveState
 	unsigned int damage;                    // +0x60
 	char pad_0x64[0x70 - 0x64];
 	tGroundMarker **marker;                 // +0x70
-	cIEffectSound *sound;                   // +0x74
+	cISC4VisualEffect *effect;              // +0x74
 	char pad_0x78[0x80 - 0x78];
-	float throttle;                         // +0x80
+	float backward;                         // +0x80, as in 005591A0
 	char pad_0x84[0x8c - 0x84];
 	float destination;                      // +0x8c, -1 when none
 	char pad_0x90[0xe6 - 0x90];
@@ -226,7 +231,7 @@ struct tPlayerDriveState
 	bool offRoad;                           // +0x228
 };
 
-struct tDriveTuning
+struct tAutomataPlayerDriveParams
 {
 	char pad_0x00[0x34];
 	float turnAngle;                        // +0x34
@@ -240,25 +245,25 @@ struct cAutomatonType
 	char pad_0x00[0x0c];
 	cAutomatonType *parent;                 // +0x0c
 	char pad_0x10[0x64 - 0x10];
-	tDriveTuning *tuning;                   // +0x64
-	tDriveTuning *GetTuning()               // 0x0046B4A0
+	tAutomataPlayerDriveParams *tuning;                   // +0x64
+	tAutomataPlayerDriveParams *GetTuning()               // 0x0046B4A0
 	{
-		tDriveTuning *own = tuning;
+		tAutomataPlayerDriveParams *own = tuning;
 		if (own)
 			return own;
 		return parent ? parent->GetTuning() : 0;
 	}
 };
 
-class cISC4DriveIndicators
+class cISC4AEMSEvents
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10();
-	virtual void Show(int indicator);   // +0x14
-	virtual void Hide(int indicator);   // +0x18
+	virtual void StartSound(int event);   // +0x14
+	virtual void EndSound(int event);   // +0x18
 };
-cISC4DriveIndicators *GetDriveIndicators(); // 0x00602640
+cISC4AEMSEvents *GetAEMSEvents(); // 0x00602640
 
 class cISC4WeatherGrid
 {
@@ -280,9 +285,9 @@ public:
 	virtual bool IsADisasterOngoing();   // +0x28
 };
 extern cISC4DisasterLayer *gDisasterLayer;  // 00B43D3C
-extern const char *kDriveSoundName;          // 00B0A0D8
+extern const char *kHazeEffectName;         // 00B0A0D8, "haze"
 
-class cSC4Vehicle
+class cSC4Automaton
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -308,7 +313,7 @@ public:
 	virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4();
 	virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4();
 	virtual void vfn_0xD8(); virtual void vfn_0xDC();
-	virtual tPlayerDriveState *GetState();   // +0xE0
+	virtual tAutomataStatePlayerDrive *GetState();   // +0xE0
 	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
 	virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC(); virtual void vfn_0x100();
 	virtual void vfn_0x104(); virtual void vfn_0x108();
@@ -326,13 +331,21 @@ public:
 	virtual void vfn_0x19C(); virtual void vfn_0x1A0(); virtual void vfn_0x1A4(); virtual void vfn_0x1A8();
 	virtual void vfn_0x1AC(); virtual void vfn_0x1B0(); virtual void vfn_0x1B4(); virtual void vfn_0x1B8();
 	virtual void vfn_0x1BC(); virtual void vfn_0x1C0(); virtual void vfn_0x1C4(); virtual void vfn_0x1C8();
-	virtual void vfn_0x1CC(); virtual void vfn_0x1D0(); virtual void vfn_0x1D4(); virtual void vfn_0x1D8();
+	virtual bool DoPlayerDriveTick(float elapsed);   // +0x1CC, 0x00508C50
+	virtual void vfn_0x1D0(); virtual void vfn_0x1D4(); virtual void vfn_0x1D8();
 	virtual void vfn_0x1DC(); virtual void vfn_0x1E0(); virtual void vfn_0x1E4(); virtual void vfn_0x1E8();
 	virtual void vfn_0x1EC(); virtual void vfn_0x1F0(); virtual void vfn_0x1F4(); virtual void vfn_0x1F8();
-	virtual void vfn_0x1FC(); virtual void vfn_0x200(); virtual void vfn_0x204(); virtual void vfn_0x208();
+	virtual void vfn_0x1FC(); virtual void vfn_0x200();
+};
+
+class cSC4Vehicle : public cSC4Automaton
+{
+public:
+	virtual bool DoPlayerDriveTick(float elapsed);   // +0x1CC
+	virtual void vfn_0x204(); virtual void vfn_0x208();
 	virtual void vfn_0x20C();
 	virtual void SetPath(cISC4NetworkOccupant *occupant, int pathKey, const tPathPoints *path, int moveNow);   // +0x210
-	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int *pointIndex, const tPathPoints *path, int *direction);   // +0x214
+	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int *pointIndex, const tPathPoints *path, float *pathDistance);   // +0x214
 	virtual void vfn_0x218(); virtual void vfn_0x21C(); virtual void vfn_0x220(); virtual void vfn_0x224();
 	virtual void vfn_0x228(); virtual void vfn_0x22C(); virtual void vfn_0x230(); virtual void vfn_0x234();
 	virtual void vfn_0x238(); virtual void vfn_0x23C(); virtual void vfn_0x240(); virtual void vfn_0x244();
@@ -348,19 +361,17 @@ public:
 	virtual void vfn_0x2C0(); virtual void vfn_0x2C4(); virtual void vfn_0x2C8(); virtual void vfn_0x2CC();
 	virtual void vfn_0x2D0(); virtual void vfn_0x2D4(); virtual void vfn_0x2D8(); virtual void vfn_0x2DC();
 	virtual void vfn_0x2E0(); virtual void vfn_0x2E4(); virtual void vfn_0x2E8();
-	virtual bool DoPlayerDriveOffRoadTick(float stepTime, tPlayerDriveState *state, float distance, tDriveTuning *tuning, cISC4NetworkOccupant *occupant);   // +0x2EC
+	virtual bool DoPlayerDriveOffRoadTick(float stepTime, tAutomataStatePlayerDrive *state, float distance, tAutomataPlayerDriveParams *tuning, cISC4NetworkOccupant *occupant);   // +0x2EC
 	virtual void vfn_0x2F0(); virtual void vfn_0x2F4();
 	virtual bool DoCollisionCheck(cS3DVector3 &normal, float &force);   // +0x2F8
 	
-	bool DoPlayerDriveTick(float elapsed);
-	bool UpdateAutomaton(float elapsed);                                                     // 0x00508C50
-	cISC4NetworkOccupant *PlayerDriveGetNetwork(tPlayerDriveState *state, bool *onRoad, const cS3DVector3 &position, int flags);   // 0x0055C030
-	float UpdateSpeed(tPlayerDriveState *state, tDriveTuning *tuning, bool started, bool onRoad, float elapsed);           // 0x0055EA20
+	cISC4NetworkOccupant *PlayerDriveGetNetwork(tAutomataStatePlayerDrive *state, bool *onRoad, const cS3DVector3 &position, cS3DVector3 *out);   // 0x0055C030
+	float UpdateSpeed(tAutomataStatePlayerDrive *state, tAutomataPlayerDriveParams *tuning, bool startedBackward, bool onRoad, float elapsed);           // 0x0055EA20
 	const tPathPoints *FindLevelPath(cISC4PathInfo *pathInfo, const std::vector<int> &pathKeys, cS3DVector3 &position,
 	int *pathKey, int *pointIndex);                                                      // 0x0055BF70
 	bool ChooseNewPlayerDriveDestination(const cS3DVector3 &heading);                                      // 0x0055F930
-	void Collide(cS3DVector3 normal, float force, tPlayerDriveState *state, tDriveTuning *tuning);   // 0x0055F7B0
-	void UpdateAfterDamage(tPlayerDriveState *state, tDriveTuning *tuning);                  // 0x0055F3F0
+	void Collide(cS3DVector3 normal, float force, tAutomataStatePlayerDrive *state, tAutomataPlayerDriveParams *tuning);   // 0x0055F7B0
+	void UpdateAfterDamage(tAutomataStatePlayerDrive *state, tAutomataPlayerDriveParams *tuning);                  // 0x0055F3F0
 	
 	char pad_0x04[0x40 - 0x04];
 	cS3DVector3 position;                       // +0x040
@@ -379,7 +390,7 @@ public:
 	const tPathPoints *currentPath;             // +0x1f8
 	int currentPointIndex;                      // +0x1fc
 	char pad_0x200[0x260 - 0x200];
-	int pathDirection;                          // +0x260
+	float pathDistance;                         // +0x260
 	cS3DVector3 frontHitch;                     // +0x264
 	cS3DVector3 hitchDirection;                 // +0x270
 };
@@ -413,25 +424,25 @@ inline const tPathPoints *cSC4Vehicle::FindLevelPath(cISC4PathInfo *pathInfo, co
 bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 {
 	cS3DVector3 oldPosition = position;
-	tPlayerDriveState *state = GetState();
+	tAutomataStatePlayerDrive *state = GetState();
 	if (!state)
 		return false;
 	cAutomatonType *type = GetAutomataGroup();
 	if (!type)
 		return false;
-	tDriveTuning *tuning = type->GetTuning();
+	tAutomataPlayerDriveParams *tuning = type->GetTuning();
 	if (!tuning)
 		return false;
 	if (state->damage > tuning->maxDamage)
 		return true;
 
-	bool wasIdle = state->throttle <= 0.0f;
+	bool wasNotBackward = state->backward <= 0.0f;
 	if (currentSpeed.GetCurrent() < 0.0f)
-		GetDriveIndicators()->Show(0x12);
+		GetAEMSEvents()->StartSound(0x12);
 	else
-		GetDriveIndicators()->Hide(0x12);
+		GetAEMSEvents()->EndSound(0x12);
 
-	bool moved = UpdateAutomaton(elapsed);
+	bool moved = cSC4Automaton::DoPlayerDriveTick(elapsed);
 	if (!moved)
 		return false;
 
@@ -444,8 +455,8 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 		SendCallbackMessage(10, offRoad);
 		state->offRoad = offRoad;
 	}
-	bool started = wasIdle && state->throttle > 0.0f && offRoad;
-	UpdateSpeed(state, tuning, started, occupant != 0, elapsed);
+	bool startedBackward = wasNotBackward && state->backward > 0.0f && offRoad;
+	UpdateSpeed(state, tuning, startedBackward, occupant != 0, elapsed);
 
 	unsigned int stepCount = CeilToInt(elapsed * (1.0f / 33.0f));
 	float pathSpeed = currentSpeed.GetCurrent();
@@ -454,21 +465,20 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 
 	if (!offRoad && occupant)
 	{
-		GetDriveIndicators()->Hide(5);
-		GetDriveIndicators()->Hide(0x10);
+		GetAEMSEvents()->EndSound(5);
+		GetAEMSEvents()->EndSound(0x10);
 		{
-			cRZString soundName(kDriveSoundName);
-			StopNamedEffects(soundName, 0);
+			cRZString effectName(kHazeEffectName);
+			StopNamedEffects(effectName, 0);
 		}
 
 		cS3DVector3 heading = direction;
-		cS3DMatrix3 steering;
-		steering.SetIdentity();
+		cS3DTransform steering;
 		steering.RotateY(state->steeringAngle);
-		heading = steering * heading;
-		cS3DVector3 steeredHeading = heading;
+		steering.TransformVector(heading);
 		cS3DVector3 center;
 		cS3DVector3 pathPoint;
+		cS3DVector3 steeredHeading = heading;
 
 		if (CheckAutomataFlag(0x2000) || frontHitch == kNoDirection)
 		{
@@ -478,8 +488,8 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 			const tPathPoints *path = 0;
 			unsigned char exitSide = 0xff;
 			GetEdgeFromVector(occupant, steeredHeading, &exitSide, 1);
-			std::vector<int> pathKeys = pathInfo->GetPathsNearStartPoint(1, frontHitch, 0xff, exitSide, 16.0f);
 			int pointIndex = currentPointIndex;
+			std::vector<int> pathKeys = pathInfo->GetPathsNearStartPoint(1, frontHitch, 0xff, exitSide, 16.0f);
 			if (!pathKeys.empty())
 				path = FindLevelPath(pathInfo, pathKeys, frontHitch, &pathKey, &pointIndex);
 			if (!path)
@@ -496,7 +506,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 
 		for (unsigned int step = 0; step < stepCount; step++)
 		{
-			if (!InterpolateAlongPath(stepDistance, frontHitch, pathPoint, &currentPointIndex, currentPath, &pathDirection)
+			if (!InterpolateAlongPath(stepDistance, frontHitch, pathPoint, &currentPointIndex, currentPath, &pathDistance)
 				&& !ChooseNewPlayerDriveDestination(heading))
 			{
 				Remove(0);
@@ -583,19 +593,19 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 		if (occupant != currentOccupant)
 			SetPath(occupant, 0, 0, 1);
 		if (currentOccupant && state->offRoad)
-			GetDriveIndicators()->Show(5);
+			GetAEMSEvents()->StartSound(5);
 		if (!currentOccupant && currentSpeed.GetCurrent() != 0.0f)
 		{
-			GetDriveIndicators()->Show(0x10);
-			GetDriveIndicators()->Show(5);
-			cRZString soundName(kDriveSoundName);
-			StartNamedEffects(soundName, 0, 1);
+			GetAEMSEvents()->StartSound(0x10);
+			GetAEMSEvents()->StartSound(5);
+			cRZString effectName(kHazeEffectName);
+			StartNamedEffects(effectName, 0, 1);
 		}
 		else
 		{
-			GetDriveIndicators()->Hide(0x10);
-			cRZString soundName(kDriveSoundName);
-			StopNamedEffects(soundName, 0);
+			GetAEMSEvents()->EndSound(0x10);
+			cRZString effectName(kHazeEffectName);
+			StopNamedEffects(effectName, 0);
 		}
 		for (unsigned int step = 0; step < stepCount; step++)
 		{
@@ -610,11 +620,11 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 		}
 	}
 
-	if (state->sound)
+	if (state->effect)
 	{
 		cS3DTransform transform;
 		transform.SetPosition(position);
-		state->sound->SetTransform(transform);
+		state->effect->SetTransform(transform);
 	}
 	if (state->marker && *state->marker)
 	{
