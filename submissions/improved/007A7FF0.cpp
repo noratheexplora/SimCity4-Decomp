@@ -3,15 +3,23 @@
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
 typedef unsigned int uint32_t;
-struct Vec3
+extern const float kOne;   // 0x00B0DB8C, 1.0f
+struct cS3DVector3
 {
-	float m[3];
-	Vec3() {}
-	Vec3(float x, float y, float z) { m[0] = x; m[1] = y; m[2] = z; }
-	float &operator[](int axis) { return m[axis]; }
-	const float &operator[](int axis) const { return m[axis]; }
-	Vec3 &operator*=(float scale) { m[0] *= scale; m[1] *= scale; m[2] *= scale; return *this; }
-	float Dot(const Vec3 &o) const { return m[0] * o.m[0] + m[1] * o.m[1] + m[2] * o.m[2]; }
+	float x, y, z;
+	cS3DVector3() {}
+	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	cS3DVector3 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
+	float &operator[](int i) { return (&x)[i]; }
+	float Length() const { return sqrtf(x * x + y * y + z * z); }
+	void Normalize()
+	{
+		float inverse = kOne / Length();
+		x *= inverse;
+		y *= inverse;
+		z *= inverse;
+	}
+	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
 };
 struct tRect { int left, top, right, bottom; };
 struct cISTETerrain
@@ -27,7 +35,7 @@ struct cISTETerrain
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c();
-	virtual void GetVertexNormal(int x, int z, Vec3 *normal);                        // +0x70
+	virtual void GetVertexNormal(int x, int z, cS3DVector3 *normal);                        // +0x70
 	virtual float GetSeaLevel();                      // +0x74
 };
 struct cISC43DCameraControl { char pad_0x000[0x10c]; uint32_t rotationFlags; };   // +0x10c
@@ -85,6 +93,13 @@ inline int ClampToByte(int value)
 	return value;
 }
 
+// as in the matched GZPaint
+template <class T> inline void Swap(T &a, T &b)
+{
+	T old = a;
+	a = b;
+	b = old;
+}
 class cSC4WinMiniMap
 {
 public:
@@ -107,8 +122,7 @@ public:
 	uint32_t heightColors[256]; // +0x160
 	uint32_t waterColors[256];  // +0x560
 };
-extern const float kOne;   // 0xB0DB8C, 1.0f
-const float kDiagonal = 0.57735026f;
+// named constants: the binary fills the two statics below behind guard bits, a literal start value has none
 const float kAmbient = 0.5f;
 const float kDiffuse = 63.75f;
 #pragma code_seg(".text$007A7FF0")
@@ -120,17 +134,18 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 		int blockCountX = terrain->CellCountX() >> 4;
 		int blockCountZ = terrain->CellCountZ() >> 4;
 		float seaLevel = terrain->GetSeaLevel();
-		Vec3 light(-kDiagonal, kDiagonal, -kDiagonal);
+		cS3DVector3 light(-0.57735026f, 0.57735026f, -0.57735026f);
 		uint32_t rotationFlags = g3DRender->GetCameraControl()->rotationFlags;
+		// turned with the camera; components by index as in the matched 0x007F6CC0 (with .x and .z the code differs)
 		if (rotationFlags & 1)
 		{
-			light[0] = kDiagonal;
-			light[2] = -kDiagonal;
+			Swap(light[0], light[2]);
+			light[0] = -light[0];
 		}
 		if (rotationFlags & 2)
 		{
 			light[0] = -light[0];
-			light[2] = kDiagonal;
+			light[2] = -light[2];
 		}
 		static float ambient = kAmbient;
 		static float ambientBias = ambient * 255.0f + 0.25f;
@@ -162,15 +177,12 @@ void cSC4WinMiniMap::UpdateTerrainAndZoneMap()
 						{
 							float altitude = altitudes[z][x] - seaLevel;
 							uint32_t ground = heightColors[ClampToByte(FloorToInt(0.2f * altitude) + 64)];
-							Vec3 normal(0.0f, 1.0f, 0.0f);
+							cS3DVector3 normal(0.0f, 1.0f, 0.0f);
 							if (altitude >= 0.0f)
 							{
 								terrain->GetVertexNormal(cellX + x, row, &normal);
-								float normalY = normal[1] * 0.4f;
-								float scale = kOne / (float)sqrt(normal[0] * normal[0] + normal[2] * normal[2] + normalY * normalY);
-								normal[0] *= scale;
-								normal[1] = normalY * scale;
-								normal[2] *= scale;
+								normal.y *= 0.4f;
+								normal.Normalize();
 							}
 							float shade = normal.Dot(light);
 							shade += (float)fabs(shade);

@@ -21,18 +21,12 @@ public:
 };
 typedef std::list<cSC4ResponseCurve> ResponseCurveList;
 
-// map read by tile column and row
-class cISC4TileMap
-{
-public:
-	SLOTS4(vfn_a) virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual uint8_t GetValue(int x, int z);                 // +0x1c
-};
-
 template <class T> class cSC4SimGrid
 {
 public:
-	SLOTS4(vfn_a) SLOTS4(vfn_b) virtual void vfn_0x20(); virtual void vfn_0x24();
+	SLOTS4(vfn_a) virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual T GetTileValue(int x, int z);                   // +0x1c, takes tile coordinates (0x0045DE20)
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual int GetCellSizeInTiles();                       // +0x28
 	virtual void vfn_0x2c();
 	virtual int GetCellCountX();                            // +0x30
@@ -45,7 +39,7 @@ public:
 };
 
 #pragma code_seg(".text$005E48F0")
-void ApplyEffect_005E48F0(cISC4TileMap *gradeMap, cSC4SimGrid<float> *effect, ResponseCurveList *gradeCurves,
+void ApplyEffect_005E48F0(cSC4SimGrid<uint8_t> *gradeMap, cSC4SimGrid<float> *effect, ResponseCurveList *gradeCurves,
 	float centerX, float centerZ, float radius, ResponseCurveList *distanceCurves, float strength, float maximum,
 	int capacityPerCell, cSC4SimGrid<uint8_t> *counts, cSC4SimGrid<uint16_t> *population, float *total)
 {
@@ -86,7 +80,7 @@ void ApplyEffect_005E48F0(cISC4TileMap *gradeMap, cSC4SimGrid<float> *effect, Re
 					if (gradeMap)
 					{
 						for (ResponseCurveList::iterator curve = gradeCurves->begin(), end = gradeCurves->end(); curve != end; ++curve)
-							factor = factor * curve->GetValue(gradeMap->GetValue(x * tilesPerCell, z * tilesPerCell)) * 0.01f;
+							factor = factor * curve->GetValue(gradeMap->GetTileValue(x * tilesPerCell, z * tilesPerCell)) * 0.01f;
 					}
 					float value = factor * strength;
 					uint16_t people = population->GetCellValue(x, z);
@@ -98,14 +92,13 @@ void ApplyEffect_005E48F0(cISC4TileMap *gradeMap, cSC4SimGrid<float> *effect, Re
 						people = (uint16_t)(people * served);
 					}
 					*total += people * value;
-					float &cell = effectGrid[x][z];
-					float sum = value + cell;
+					float sum = value + effectGrid[x][z];
 					if (sum > maximum)
-						cell = maximum;
+						effectGrid[x][z] = maximum;
 					else
-						cell = sum;
+						effectGrid[x][z] = sum;
 				}
-				cellZ += cellSize;
+				cellZ += cellSize;   // as in the original: not advanced for a cell without population (0x005E4A4F)
 			}
 		}
 		cellX += cellSize;

@@ -11,9 +11,10 @@ typedef short int16_t;
 struct cRect
 {
 	cRect() {}
-	// the original copies the start area member by member, without taking its address
+	cRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 	cRect(const cRect &other) : left(other.left), top(other.top), right(other.right), bottom(other.bottom) {}
 	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
+	int Width() const { return right - left; }
 	void Grow(int cells) { left -= cells; top -= cells; right += cells; bottom += cells; }
 	int left, top, right, bottom;
 };
@@ -22,7 +23,7 @@ struct cRect
 class cBorderCellIterator
 {
 public:
-	cBorderCellIterator() : visitAll(false), step(1) {}
+	cBorderCellIterator() : hold(false), step(1) {}
 	void SetArea(const cRect &cells)
 	{
 		area = cells;
@@ -34,41 +35,46 @@ public:
 		x = area.left;
 		state = 0;
 	}
-	bool GetNext(int &cellX, int &cellZ);
+	bool GetNext(int *cellX, int *cellZ);
 private:
 	char state;                                                // 0 before the first cell, 1 running, 2 finished
-	bool visitAll;                                             // +0x01
+	bool hold;                                                 // +0x01, set: GetNext stays on the same cell
 	int x, z;                                                  // +0x04
 	int step;                                                  // +0x0c
 	cRect area;                                                // +0x10
 };
-// 0x0060CEE0 (not byte-verified here). Visible in the original: x and z stay in registers across the calls in the loop body.
-inline bool cBorderCellIterator::GetNext(int &cellX, int &cellZ)
+// 0x0060CEE0; compiled alone, this body gives the bytes of the game's copy.
+inline bool cBorderCellIterator::GetNext(int *cellX, int *cellZ)
 {
 	if (state == 2)
 		return false;
 	if (state == 0)
+	{
 		state = 1;
-	else if (!visitAll)
+	}
+	else if (!hold)
 	{
 		x += step;
 		if (x > area.right)
 		{
-			if (z >= area.bottom)
+			if (z < area.bottom)
+			{
+				x = area.left;
+				++z;
+				if (z < area.bottom)
+					step = std::max(area.Width(), 1);
+				else
+					step = 1;
+			}
+			else
 			{
 				state = 2;
 				return false;
 			}
-			x = area.left;
-			++z;
-			if (z < area.bottom)
-				step = std::max(area.right - area.left, 1);
-			else
-				step = 1;
 		}
 	}
-	cellX = x;
-	cellZ = z;
+	*cellX = x;
+	*cellZ = z;
 	return true;
 }
 
@@ -180,7 +186,8 @@ class cSC4PathFinder
 {
 private:
 	bool AddStartNodes();                                      // 0x006D8A90
-	bool IsInCity(uint32_t x, uint32_t z) const { return x < (uint32_t)sizeX && z < (uint32_t)sizeZ; }
+	float Heuristic(int x, int z);
+	bool IsInCity(int x, int z) const { return (uint32_t)x < sizeX && (uint32_t)z < sizeZ; }
 
 	char pad_0x00[0x0c];
 	cSC4TrafficSimulator *trafficSimulator;                    // +0x0c
@@ -197,8 +204,8 @@ private:
 	char pad_0x68[0x90 - 0x68];
 	float *startingCosts;                                      // +0x90
 	float costLimits[9];                                       // +0x94, by travel type
-	int sizeX;                                                 // +0xb8
-	int sizeZ;
+	uint32_t sizeX;                                                 // +0xb8
+	uint32_t sizeZ;
 	char pad_0xc0[0x10c - 0xc0];
 	int *xDistanceBase;                                        // +0x10c, distance of a column to the goal, from -1
 	int *zDistanceBase;
@@ -206,6 +213,13 @@ private:
 	cTripNodeHashMap nodes;                                    // +0x128
 };
 
+// 0x006D6160; compiled alone, this body gives the bytes of the game's copy. Name from its use in matched 0x006D8FA0.
+inline float cSC4PathFinder::Heuristic(int x, int z)
+{
+	if (searchArea.Contains(x, z))
+		return 0.0f;
+	return (float)(xDistanceBase[x] + zDistanceBase[z]);
+}
 #pragma code_seg(".text$006D8A90")
 bool cSC4PathFinder::AddStartNodes()
 {
@@ -220,7 +234,7 @@ bool cSC4PathFinder::AddStartNodes()
 	{
 		if (startArea.left < 0)
 			openSides = DAT_00ab21dc;
-		else if (startArea.left >= sizeX)
+		else if (startArea.left >= (int)sizeX)
 			openSides = DAT_00ab21e4;
 		else if (startArea.top < 0)
 			openSides = DAT_00ab21e0;
@@ -243,13 +257,13 @@ bool cSC4PathFinder::AddStartNodes()
 			ring.left = 0;
 		if (ring.top < 0)
 			ring.top = 0;
-		if (ring.right >= sizeX)
+		if (ring.right >= (int)sizeX)
 			ring.right = sizeX - 1;
-		if (ring.bottom >= sizeZ)
+		if (ring.bottom >= (int)sizeZ)
 			ring.bottom = sizeZ - 1;
 		cells.SetArea(ring);
 		int x, z;
-		while (cells.GetNext(x, z))
+		while (cells.GetNext(&x, &z))
 		{
 			// only cells straight across from the start area
 			if ((x >= startArea.left && x <= startArea.right) || (z >= startArea.top && z <= startArea.bottom))
@@ -269,9 +283,8 @@ bool cSC4PathFinder::AddStartNodes()
 									if (openSides[side] && (cell.connections[type] & (0xf << (side * 4))))
 									{
 										cTripNode *node = nodes.GetNode(MakeStartNodeKey(x, z, side, type));
-										float cost = costs[type];
-										node->cost = cost;
-										node->score = (searchArea.Contains(x, z) ? 0.0f : xDistanceBase[x] + zDistanceBase[z]) * heuristicWeight + cost;
+										node->cost = costs[type];
+										node->score = Heuristic(x, z) * heuristicWeight + node->cost;
 										node->isClosed = false;
 										node->isQueued = true;
 										node->previous = 0;
@@ -301,9 +314,8 @@ bool cSC4PathFinder::AddStartNodes()
 						if ((startTravelTypes & (1 << type)) && (ferry->travelTypes & (1 << type)))
 						{
 							cTripNode *node = nodes.GetNode(MakeStartNodeKey(ferry->x, ferry->z, 0, type));
-							float cost = costs[type] + path->cost;
-							node->cost = cost;
-							node->score = (searchArea.Contains(ferry->x, ferry->z) ? 0.0f : xDistanceBase[ferry->x] + zDistanceBase[ferry->z]) * heuristicWeight + cost;
+							node->cost = costs[type] + path->cost;
+							node->score = Heuristic(ferry->x, ferry->z) * heuristicWeight + node->cost;
 							node->isClosed = false;
 							node->isQueued = true;
 							node->previous = 0;
@@ -320,4 +332,3 @@ bool cSC4PathFinder::AddStartNodes()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 006D8A90
