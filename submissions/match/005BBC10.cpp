@@ -5,7 +5,6 @@
 
 typedef unsigned int uint32_t;
 
-extern const float DAT_00aa0f98;	// 1.5 * 2^23: adding it leaves the rounded integer in the low bits of the float
 extern float DAT_00b22e40;	// default for the three limits of a body
 
 struct cVector2D
@@ -17,6 +16,14 @@ struct cVector2D
 	float y;
 };
 
+// A running sum. As one expression the extents of 0x005BBC10 come out in another order (11 rows differ).
+inline float Dot(const cVector2D &a, const cVector2D &b)
+{
+	float sum = a.x * b.x;
+	sum += a.y * b.y;
+	return sum;
+}
+
 // copied as a whole where the binary goes through the integer registers
 struct cRotation2D
 {
@@ -24,9 +31,11 @@ struct cRotation2D
 	float sine;
 };
 
+// adding 1.5 * 2^23 leaves the rounded integer in the low bits of the float
+// (without the brackets in CeilToInt 3 rows differ)
 inline int FloorToInt(float value)
 {
-	float rounded = value - 0.5f + DAT_00aa0f98;
+	float rounded = (value - 0.5f) + 12582912.0f;
 	int result = *reinterpret_cast<int *>(&rounded) - 0x4b400000;
 	int next = result + 1;
 	if (value == (float)next)
@@ -35,7 +44,7 @@ inline int FloorToInt(float value)
 }
 inline int CeilToInt(float value)
 {
-	float rounded = 0.5f + value + DAT_00aa0f98;
+	float rounded = (value + 0.5f) + 12582912.0f;
 	int result = *reinterpret_cast<int *>(&rounded) - 0x4b400000;
 	int previous = result - 1;
 	if (value == (float)previous)
@@ -83,6 +92,14 @@ struct cRigidBody : public cRigidBodyDescription
 	cRigidBody() : mExtents(0.0f, 0.0f) {}
 	cRigidBody(const cRigidBody &other);	// 0x5BAE40
 
+	// The same text is exact in 0x005BBC10 and 0x005BBFD0.
+	void UpdateExtents()
+	{
+		float sine = fabsf(mRotation.sine);
+		float cosine = fabsf(mRotation.cosine);
+		cVector2D extents(Dot(cVector2D(cosine, sine), mSize), Dot(cVector2D(sine, cosine), mSize));
+		mExtents = extents;
+	}
 	cVector2D mExtents;	// half extents of the axis aligned box around the rotated body
 	float mInverseInertia;
 	cRotation2D mRotation;
@@ -150,17 +167,12 @@ cRigidBody *cSC4RigidBodySimulator2D::AddObject(const cRigidBodyDescription &des
 	{
 		body.mMoves = true;
 		body.mRotation = GetRotation(body.mAngle);
-		float sine = fabsf(body.mRotation.sine);
-		cVector2D extents;
-		float cosine = fabsf(body.mRotation.cosine);
-		extents.x = sine * body.mSize.y + cosine * body.mSize.x;
-		extents.y = cosine * body.mSize.y + sine * body.mSize.x;
-		body.mExtents = extents;
-		int sectorZ = FloorToInt((body.mPosition.y - extents.y) * mInverseSectorSize);
-		int sectorX = FloorToInt((body.mPosition.x - extents.x) * mInverseSectorSize);
+		body.UpdateExtents();
+		int sectorZ = FloorToInt((body.mPosition.y - body.mExtents.y) * mInverseSectorSize);
+		int sectorX = FloorToInt((body.mPosition.x - body.mExtents.x) * mInverseSectorSize);
 		body.mSectorKey = (sectorX << 16) + sectorZ + 0x40004000;
-		body.mSectorWidth = CeilToInt(extents.x * mInverseSectorSize * 2.0f);
-		body.mSectorHeight = CeilToInt(extents.y * mInverseSectorSize * 2.0f);
+		body.mSectorWidth = CeilToInt(body.mExtents.x * mInverseSectorSize * 2.0f);
+		body.mSectorHeight = CeilToInt(body.mExtents.y * mInverseSectorSize * 2.0f);
 		mMovingBodies.push_back(body);
 		AddToSectors(&mMovingBodies.back());
 		return &mMovingBodies.back();
@@ -177,4 +189,3 @@ cRigidBody *cSC4RigidBodySimulator2D::AddObject(const cRigidBodyDescription &des
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005BBC10
