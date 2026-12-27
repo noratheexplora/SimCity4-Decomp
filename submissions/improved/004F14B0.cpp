@@ -111,7 +111,7 @@ class cSC4AudioListener
 {
 public:
 	virtual int QueryInterface(unsigned long id, void **out);
-	bool Update();
+	bool UpdateListener();
 
 	char pad_0x4[8];
 	cS3DVector3 mPosition;                  // +0x0c
@@ -131,7 +131,7 @@ public:
 inline cISC4OccupantManager *GetOccupantManager() { return DAT_00b43d0c; }
 inline cISC4City *GetCity() { return DAT_00b43cec; }
 #pragma code_seg(".text$004F14B0")
-bool cSC4AudioListener::Update()
+bool cSC4AudioListener::UpdateListener()
 {
 	cISC4OccupantManager *manager = GetOccupantManager();
 	if (!manager)

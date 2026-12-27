@@ -182,11 +182,11 @@ public:
 	void AI_Reset();                                                     // 0x00534E20
 	void AI_AimSpotlight(const cS3DVector3 &target, float dt);           // 0x005372F0
 	void AI_FollowVector(const cS3DVector3 &toGoal, float time, float dt);   // 0x005368B0
-	void AI_ControlLift(float dt);                                       // 0x00537130
+	void AI_ControlLiftOverBuildings(float dt);                                       // 0x00537130
 	void AI_ControlHover(float height, float dt);                        // 0x005353C0
 	float GetGroundHeight(const cS3DVector3 &position);                  // 0x004FB0B0
 	void RespondToCrimeScene();                                          // 0x00535760
-	void AI_MaintainXZ(float dt);                                        // 0x00535180
+	void AI_ControlMaintainPositionXZ(float dt);                                        // 0x00535180
 	void AI_ControlReset(float dt);                                      // 0x00534F70
 	// codegen-only: __forceinline (plain tested: 0.086, cl calls it)
 	__forceinline void ClearTarget()
@@ -251,7 +251,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 			if (distance > 32.0f)
 			{
 				AI_FollowVector(toTarget, 2.0f, dt);
-				AI_ControlLift(dt);
+				AI_ControlLiftOverBuildings(dt);
 				return;
 			}
 			AI_FollowVector(toTarget, 2.0f, dt);
@@ -347,8 +347,8 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 		AI_AimSpotlight(target, dt);
 		if (FindState(0x36))
 			RespondToCrimeScene();
-		AI_MaintainXZ(dt);
-		AI_ControlLift(dt);
+		AI_ControlMaintainPositionXZ(dt);
+		AI_ControlLiftOverBuildings(dt);
 		return;
 	}
 	case 0x33:
@@ -362,7 +362,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 			AI_FollowVector(toTarget, 10.0f, dt);
 		else
 			PopState();
-		AI_ControlLift(dt);
+		AI_ControlLiftOverBuildings(dt);
 		return;
 	}
 	default:
@@ -392,9 +392,9 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 		if (distanceXZ > 8.0f)
 			AI_FollowVector(toHome, 10.0f, dt);
 		else
-			AI_MaintainXZ(dt);
+			AI_ControlMaintainPositionXZ(dt);
 		if (distanceXZ > 48.0f)
-			AI_ControlLift(dt);
+			AI_ControlLiftOverBuildings(dt);
 		else
 			AI_ControlHover(distanceXZ + mHome.y - 2.0f, dt);
 		if (distance < 24.0f)

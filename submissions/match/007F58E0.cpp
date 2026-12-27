@@ -100,9 +100,9 @@ public:
 	virtual bool DoMessage(cIGZWin *window, cGZMessage &message);
 
 	void HandleButtonActivated(cIGZWin *window, cGZMessage &message);   // 0x007F4690
-	void CloseMenu(int menu);            // 0x007E8CA0, name inferred
-	void OpenMenu(int menu);             // 0x007E8B90, name inferred
-	void DoCommand(uint32_t command);    // 0x007EC2D0, name inferred
+	void HidePanel(int menu);            // 0x007E8CA0, name inferred
+	void ShowPanel(int menu);             // 0x007E8B90, name inferred
+	void DoPanelCommandGUI(uint32_t command);    // 0x007EC2D0, name inferred
 	bool DoEstablishCityDialog();        // 0x007EB320
 
 	// `shown`: the button of `menu` is down now. The main menu test at the end runs
@@ -116,7 +116,7 @@ public:
 			if (openMenu != -1)
 			{
 				uint32_t button = (uint32_t)-1;
-				CloseMenu(openMenu);
+				HidePanel(openMenu);
 				switch (openMenu)
 				{
 				case 0:
@@ -128,12 +128,12 @@ public:
 				SetButtonState(mainWindow, button, false);
 			}
 			openMenu = menu;
-			OpenMenu(menu);
+			ShowPanel(menu);
 		}
 		else if (openMenu == menu)
 		{
 			openMenu = -1;
-			CloseMenu(menu);
+			HidePanel(menu);
 		}
 		if (field_0x2d5 || field_0x2d4 || field_0x2d6)
 			mainMenuWinProc->vfn_0x14();
@@ -189,7 +189,7 @@ bool cSC4View3DWin::DoMessage(cIGZWin *window, cGZMessage &message)
 					break;
 				}
 				case 0x2988bc85:
-					DoCommand(0x6a935c34);
+					DoPanelCommandGUI(0x6a935c34);
 					break;
 				case 0x8988bc94:
 				{

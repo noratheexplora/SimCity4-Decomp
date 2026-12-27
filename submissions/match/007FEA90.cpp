@@ -81,7 +81,7 @@ public:
 private:
 	bool GetTextureData(float pitch, float yaw, uint32_t state, uint32_t zoom, uint32_t rotation, uint32_t mirrored,
 		uint32_t unused, sSpriteFrame *frame);          // 0x007FE390
-	void UpdateCorners(SC4DrawContext *context);   // 0x007FE400
+	void UpdateView(SC4DrawContext *context);   // 0x007FE400
 
 	char pad_0x08[0x20 - 8];
 	uint8_t flags;                    // +0x20: 2 = transparent, 4 = self lit
@@ -119,7 +119,7 @@ uint32_t cS3DModelInstanceAnimatedSprite::Draw(SC4DrawContext *context, bool ski
 			cS3DVector3 direction = transform.rotation.GetColumn(2);
 			GetTextureData(asin(direction.y), atan2(direction.z, direction.x), 0, zoom, rotation, mirrored, 0, frame);
 			if (viewChanged)
-				UpdateCorners(context);
+				UpdateView(context);
 			textureDirty = false;
 		}
 		if (viewChanged || transformRevision != transform.revision)

@@ -35,7 +35,7 @@ struct cSC4ResponseCurve
 {
 	std::vector<float> points;
 	int field_0xc;
-	float Evaluate(float value);             // 0x005F4250
+	float GetOutputValue(float value);             // 0x005F4250
 };
 
 struct tBrushSet
@@ -81,7 +81,7 @@ public:
 		if (rect.bottom > (int)cellCountZ)
 			rect.bottom = cellCountZ;
 	}
-	void ApplyBrushToVertex(uint32_t index, uint16_t brush, float strength);   // 0x007405E0
+	void AddLandTypeAtVertex(uint32_t index, uint16_t brush, float strength);   // 0x007405E0
 	void SprayVolcanicAsh(const cRZRect &area);
 
 	char pad_0x00[0x28];
@@ -144,9 +144,9 @@ void cSTETerrain::SprayVolcanicAsh(const cRZRect &area)
 								{
 									float dx = (float)(brushX - x);
 									int dz = brushZ - z;
-									float amount = brush->second.falloff[brushSize].Evaluate((float)sqrt(dx * dx + (float)(dz * dz)) * 16.0f) * strength;
+									float amount = brush->second.falloff[brushSize].GetOutputValue((float)sqrt(dx * dx + (float)(dz * dz)) * 16.0f) * strength;
 									if (amount > 0.0f)
-										ApplyBrushToVertex(vertex, 0xe0, amount);
+										AddLandTypeAtVertex(vertex, 0xe0, amount);
 								}
 							}
 						}

@@ -90,7 +90,7 @@ class cSC4NetworkTool
 public:
 	void PlacePieces();
 	tNetworkCellInfo *GetCellInfo(int cellKey);                          // 0x633220
-	tNetworkCellInfo *GetPlaceholder(int x, int z, int networkType);     // 0x632EF0
+	tNetworkCellInfo *CreatePlaceholderCellInfo(int x, int z, int networkType);     // 0x632EF0
 
 	char pad_0x00[0x98];
 	std::vector<tSolvedCell> solvedCells;         // +0x98
@@ -114,7 +114,7 @@ void cSC4NetworkTool::PlacePieces()
 			tTileInfo *baseTile = info->baseTile;
 			for (std::vector<tCellPoint>::iterator it = info->cells.begin(), last = info->cells.end(); it != last; ++it)
 			{
-				tNetworkCellInfo *cell = GetPlaceholder(origin.x + it->x, origin.z + it->z, defaultNetworkType);
+				tNetworkCellInfo *cell = CreatePlaceholderCellInfo(origin.x + it->x, origin.z + it->z, defaultNetworkType);
 				cell->field_0x52 = true;
 				if (info->GetTile(it->x, it->z)->flipped)
 					cell->networkFlags = info->networkFlags;

@@ -231,10 +231,10 @@ public:
 	int AddDecal(cIOverlayResource *resource, cOverlayTexture *texture, const tVec2 &position, float size, float rotation);
 	int AddRingDecal(uint32_t textureId, const tVec2 &position, float size, float rotation);
 	void UpdateDecal(tDecal &decal, bool updateNow);
-	void UpdateOverlayCells(int index, const cRZRect &cells);                   // 0x007393B0
+	void UpdateStaticOverlayRect(int index, const cRZRect &cells);                   // 0x007393B0
 	void UpdateRingDecal(tRingDecal &ring, const cS3DRect &area, bool updateNow);   // 0x007394B0
 	void AddOverlay(int index);                      // 0x00738A10
-	void AddOverlayToCells(int index, const cRZRect &cells);   // 0x00738230
+	void SDSAdd(int index, const cRZRect &cells);   // 0x00738230
 	void RedisplayStaticOverlay(int index);          // 0x00737D40
 
 	char pad_0x04[0x15 - 4];
@@ -322,7 +322,7 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 		cRZRect cells;
 		GetCoveredCells(area, cells);
 		if (updateNow)
-			UpdateOverlayCells(decal.overlay, cells);
+			UpdateStaticOverlayRect(decal.overlay, cells);
 		else
 			overlay.cells.Intersect(bounds, cells);
 	}

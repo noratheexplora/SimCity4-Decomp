@@ -48,8 +48,8 @@ class SC4DrawContext
 public:
 	void SetRenderState(const void *state);                                    // 0x007D4530
 	void SetTexture(void *texture, uint32_t stage);                            // 0x007D4070
-	void SetTextureWrap(int u, int v, uint32_t stage);                         // 0x007D41E0
-	void DrawPrimitives(int type, int format, uint32_t count, const void *vertices);   // 0x007D2990
+	void SetTexWrapModes(int u, int v, uint32_t stage);                         // 0x007D41E0
+	void DrawPrims(int type, int format, uint32_t count, const void *vertices);   // 0x007D2990
 };
 struct tPath
 {
@@ -148,7 +148,7 @@ bool cSC4PathView::DrawArrowhead(SC4DrawContext *context, cS3DVector3 &tip, cons
 	vertices[0].Set(tip, color);
 	vertices[1].Set(left, color);
 	vertices[2].Set(right, color);
-	context->DrawPrimitives(0, 10, 3, vertices);
+	context->DrawPrims(0, 10, 3, vertices);
 	tip = base;
 	return true;
 }
@@ -206,9 +206,9 @@ void cSC4PathView::DrawPath(SC4DrawContext *context, tPath *path)
 		{
 			context->SetRenderState(texturedState);
 			context->SetTexture(*path->texture->handle, 0);
-			context->SetTextureWrap(3, 3, 0);
+			context->SetTexWrapModes(3, 3, 0);
 		}
-		context->DrawPrimitives(1, 10, vertexCount, vertices);
+		context->DrawPrims(1, 10, vertexCount, vertices);
 		if (path->texture)
 			context->SetRenderState(plainState);
 		operator delete[](vertices);

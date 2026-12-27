@@ -113,7 +113,7 @@ struct cSC4Automaton : cISC4Automaton, cSC4Occupant, cIGZMessageTarget2
 	bool field_0x1dc;
 	int field_0x1e0;
 	cSC4Automaton(int unused, cGZPersistResourceKey key);
-	bool SetModelKey(const cGZPersistResourceKey &key);   // 0x00510360
+	bool AddModelResourceKey(const cGZPersistResourceKey &key);   // 0x00510360
 	virtual void vfn_automaton();
 	virtual void vfn_occupant();
 	virtual void vfn_serializable();
@@ -134,7 +134,7 @@ cSC4Automaton::cSC4Automaton(int, cGZPersistResourceKey key)
 	occupantType = 0x49d57875;
 	occupantFlags |= 0x10;
 	if (key.instance)
-		SetModelKey(key);
+		AddModelResourceKey(key);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

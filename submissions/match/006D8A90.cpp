@@ -1,4 +1,4 @@
-// cSC4PathFinder::AddStartNodes: queues the first nodes of a search. They are the network cells straight across from the start
+// cSC4PathFinder::CreateStartNodes: queues the first nodes of a search. They are the network cells straight across from the start
 // area, ring by ring up to the walking limit, or, for a start outside the city, the ends of the ferry routes that serve it.
 // Returns false when there is no way to start.
 #include <algorithm>
@@ -185,7 +185,7 @@ extern const bool DAT_00ab21e8[4];                                 // south
 class cSC4PathFinder
 {
 private:
-	bool AddStartNodes();                                      // 0x006D8A90
+	bool CreateStartNodes();                                      // 0x006D8A90
 	float Heuristic(int x, int z);
 	bool IsInCity(int x, int z) const { return (uint32_t)x < sizeX && (uint32_t)z < sizeZ; }
 
@@ -221,7 +221,7 @@ inline float cSC4PathFinder::Heuristic(int x, int z)
 	return (float)(xDistanceBase[x] + zDistanceBase[z]);
 }
 #pragma code_seg(".text$006D8A90")
-bool cSC4PathFinder::AddStartNodes()
+bool cSC4PathFinder::CreateStartNodes()
 {
 	const float *costs = startingCosts;
 	if (!costs)

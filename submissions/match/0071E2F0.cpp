@@ -164,7 +164,7 @@ class cSC4TrafficSimulator
 {
 public:
 	void DoLotDeactivated(cISC4Lot *lot);
-	void UpdateNetworkArea(int left, int top, int right, int bottom);   // 0x0071A860
+	void DoConnectionsChanged(int left, int top, int right, int bottom);   // 0x0071A860
 private:
 	char pad_0x000[0x4c];
 	std::vector<std::vector<uint8_t> > connectionMap;  // +0x04c, with a border of one cell
@@ -229,7 +229,7 @@ void cSC4TrafficSimulator::DoLotDeactivated(cISC4Lot *lot)
 				junctionMasks[x][z] = 0;
 			}
 		}
-		UpdateNetworkArea(cells.left - 1, cells.top - 1, cells.right + 1, cells.bottom + 1);
+		DoConnectionsChanged(cells.left - 1, cells.top - 1, cells.right + 1, cells.bottom + 1);
 	}
 	cISC4BudgetSimulator *budget = DAT_00b43d64;
 	tBudgetItem item;

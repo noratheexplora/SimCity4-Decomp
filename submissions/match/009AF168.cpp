@@ -1175,21 +1175,21 @@ public:
 	virtual bool MakeDropDown();   // 139
 	virtual bool GetMatrixData(void **matrix);   // 140
 	virtual bool Slot141(int32_t index);   // 141
-	void Method9A5CEE();   // 0x009A5CEE
-	bool Method9A7178(bool vertical, bool horizontal);   // 0x009A7178
-	void Method9AAB01(int32_t a, int32_t b, void *p, int32_t flag);   // 0x009AAB01
-	void UpdateVisibleExtents();   // 0x009AEE63
-	int32_t ColumnWidth(int32_t column);   // 0x009AD684
-	int32_t RowHeight(int32_t row);   // 0x009AE387
+	void SetDefaultFormatting();   // 0x009A5CEE
+	bool RemoveScrollBar(bool vertical, bool horizontal);   // 0x009A7178
+	void DisposeOfCellData(int32_t a, int32_t b, void *p, int32_t flag);   // 0x009AAB01
+	void RecalculateAll();   // 0x009AEE63
+	int32_t GetColumnWidthInternal(int32_t column);   // 0x009AD684
+	int32_t GetRowHeightInternal(int32_t row);   // 0x009AE387
 	void Finalize();   // 0x009A5CD7
 	void DrawCellBackground(struct cGridCellPaint *p);   // 0x009A60BB
 	void DrawCell(struct cGridCellPaint *p);   // 0x009A7E52
-	void GetCellMetrics(cRZString *text, struct cGridCellPaint *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB);   // 0x009A5FE3
-	void PlaceWindowInCell(int32_t column, int32_t row, cIGZWin *win, bool sizeW, bool sizeH);   // 0x009A6C45
-	bool Method9A6FD7(bool vertical, bool horizontal);   // 0x009A6FD7
-	void Method9ACD43(int32_t first, int32_t count, int32_t value);   // 0x009ACD43
-	void Method9ACC5A(int32_t first, int32_t count, int32_t value);   // 0x009ACC5A
-	int32_t Method9AD6FA(int32_t a, int32_t b, struct cGridCellEntry *e);   // 0x009AD6FA
+	void CalcCellDrawingParams(cRZString *text, struct cGridCellPaint *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB);   // 0x009A5FE3
+	void PlaceCellWindow(int32_t column, int32_t row, cIGZWin *win, bool sizeW, bool sizeH);   // 0x009A6C45
+	bool AddScrollBar(bool vertical, bool horizontal);   // 0x009A6FD7
+	void SetSizeCachedActualForColumn(int32_t first, int32_t count, int32_t value);   // 0x009ACD43
+	void SetSizeCachedActualForRow(int32_t first, int32_t count, int32_t value);   // 0x009ACC5A
+	int32_t CalculateCellHeight(int32_t a, int32_t b, struct cGridCellEntry *e);   // 0x009AD6FA
 	void RequestRedraw();   // 0x009A5FAA
 	void ScrollPageVertically(bool backward);   // 0x009A5F23
 	void ScrollPageHorizontally(bool backward);   // 0x009A5F48
@@ -1256,7 +1256,7 @@ enum { kGridNoColor = 0x40000000 };
 
 // codegen-only (declaration alone: rel 0.021). 0x009A5FE3, visible body (integrated: GZWinGrid3.cpp). Its caller below shows that cl knew it: the constant fields of
 // the paint record are set once before the heading loops, although the record is passed to this function in every pass.
-inline void cGZWinGrid::GetCellMetrics(cRZString *text, cGridCellPaint *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB)
+inline void cGZWinGrid::CalcCellDrawingParams(cRZString *text, cGridCellPaint *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB)
 {
 	cIGZFont *font = cell->format->font;
 	int32_t height = font->CharHeight(text->Data(), text->Strlen());
@@ -1326,7 +1326,7 @@ bool cGZWinGrid::GZPaint()
 	cGridCellEntry **item = 0;
 	cRZRect used(0, 0, 0, 0);
 	if (layoutDirty)
-		UpdateVisibleExtents();
+		RecalculateAll();
 	redrawPending = false;
 	cRZRect cellArea;
 	GetCellArea(&cellArea);
@@ -1376,7 +1376,7 @@ bool cGZWinGrid::GZPaint()
 				lineRight = cellArea.left + width - 1;
 		}
 		cell.left = cellArea.left;
-		cell.right = cellArea.left + ColumnWidth(firstColumn);
+		cell.right = cellArea.left + GetColumnWidthInternal(firstColumn);
 		for (uint32_t column = firstColumn; column < endColumn - 1; ++column)
 		{
 			if ((flags & 0x20) && gridColorA != kGridNoColor)
@@ -1414,7 +1414,7 @@ bool cGZWinGrid::GZPaint()
 			if (column == firstColumn)
 			{
 				cell.top = cellArea.top;
-				cell.bottom = cellArea.top + RowHeight(firstRow);
+				cell.bottom = cellArea.top + GetRowHeightInternal(firstRow);
 				for (uint32_t row = firstRow; row < endRow - 1; ++row)
 				{
 					if ((flags & 0x40) && gridColorB != kGridNoColor)
@@ -1450,11 +1450,11 @@ bool cGZWinGrid::GZPaint()
 						}
 					}
 					cell.top = cell.bottom;
-					cell.bottom += RowHeight(row + 1);
+					cell.bottom += GetRowHeightInternal(row + 1);
 				}
 			}
 			cell.left = cell.right;
-			cell.right += ColumnWidth(column + 1);
+			cell.right += GetColumnWidthInternal(column + 1);
 		}
 	}
 
@@ -1486,7 +1486,7 @@ bool cGZWinGrid::GZPaint()
 			DrawCellBackground(&paint);
 			cRZRect clip = columnRect;
 			int32_t colorA, colorB;
-			GetCellMetrics(&heading, &paint, &columnRect, &vertical, &colorA, &colorB);
+			CalcCellDrawingParams(&heading, &paint, &columnRect, &vertical, &colorA, &colorB);
 			headingFormat.font->DrawTextParagraph(member68, columnRect, heading.c_str(), heading.size(), vertical, colorA, colorB, &clip, 0);
 		}
 	}
@@ -1517,7 +1517,7 @@ bool cGZWinGrid::GZPaint()
 			DrawCellBackground(&paint);
 			cRZRect clip = rowRect;
 			int32_t colorA, colorB;
-			GetCellMetrics(&heading, &paint, &rowRect, &vertical, &colorA, &colorB);
+			CalcCellDrawingParams(&heading, &paint, &rowRect, &vertical, &colorA, &colorB);
 			headingFormat.font->DrawTextParagraph(member68, rowRect, heading.c_str(), heading.size(), vertical, colorA, colorB, &clip, 0);
 		}
 	}
@@ -1526,11 +1526,11 @@ bool cGZWinGrid::GZPaint()
 	if (flags & 0x20000)
 	{
 		cell.left = cellArea.left;
-		cell.right = cellArea.left + ColumnWidth(firstColumn);
+		cell.right = cellArea.left + GetColumnWidthInternal(firstColumn);
 		for (column = firstColumn; column < endColumn; ++column)
 		{
 			cell.top = cellArea.top;
-			cell.bottom = cellArea.top + RowHeight(firstRow);
+			cell.bottom = cellArea.top + GetRowHeightInternal(firstRow);
 			for (row = firstRow; row < endRow; ++row)
 			{
 				GetCellFormat(column, row, &format);
@@ -1549,19 +1549,19 @@ bool cGZWinGrid::GZPaint()
 				paint.enabled = GetFlag(2);
 				DrawCellBackground(&paint);
 				cell.top = cell.bottom;
-				cell.bottom += RowHeight(row + 1);
+				cell.bottom += GetRowHeightInternal(row + 1);
 			}
 			cell.left = cell.right;
-			cell.right += ColumnWidth(column + 1);
+			cell.right += GetColumnWidthInternal(column + 1);
 		}
 	}
 
 	cell.left = cellArea.left;
-	cell.right = cellArea.left + ColumnWidth(firstColumn);
+	cell.right = cellArea.left + GetColumnWidthInternal(firstColumn);
 	for (column = firstColumn; column < endColumn; ++column)
 	{
 		cell.top = cellArea.top;
-		cell.bottom = cellArea.top + RowHeight(firstRow);
+		cell.bottom = cellArea.top + GetRowHeightInternal(firstRow);
 		for (row = firstRow; row < endRow; ++row)
 		{
 			cRZRect clip;
@@ -1593,10 +1593,10 @@ bool cGZWinGrid::GZPaint()
 			if (draw)
 				DrawCell(&paint);
 			cell.top = cell.bottom;
-			cell.bottom += RowHeight(row + 1);
+			cell.bottom += GetRowHeightInternal(row + 1);
 		}
 		cell.left = cell.right;
-		cell.right += ColumnWidth(column + 1);
+		cell.right += GetColumnWidthInternal(column + 1);
 	}
 
 	if (scrollBarV && scrollBarH && (flags & 0x100))

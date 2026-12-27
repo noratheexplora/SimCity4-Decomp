@@ -120,7 +120,7 @@ extern const int32_t gNeighborZ[4];   // 0x00AB20E8
 class cSC4TrafficSimulator
 {
 public:
-	cISCPropertyHolder *GetConnection(int32_t travelType, int32_t x, int32_t z);   // 0x007114E0
+	cISCPropertyHolder *GetNeighborPoolPropertyHolder(int32_t travelType, int32_t x, int32_t z);   // 0x007114E0
 	uint8_t pad_0x0[0x4c];
 	std::vector<std::vector<uint8_t> > modes;   // +0x4C, travel modes per cell, with a border of one cell
 	uint8_t pad_0x58[0x1b0 - 0x58];
@@ -130,13 +130,13 @@ public:
 class cSC4PathFinder
 {
 public:
-	bool HasReachedDestination(int32_t x, int32_t z, int32_t travelType, bool cellOnly);
+	bool AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellOnly);
 private:
 	bool IsInCity(int32_t x, int32_t z) const   // 0x006D5CF0
 	{
 		return (uint32_t)x < mCityWidth && (uint32_t)z < mCityHeight;
 	}
-	bool HasCapacity(cISCPropertyHolder *holder, uint8_t mode);   // 0x006D5D80
+	bool CheckDestinationCapacity(cISCPropertyHolder *holder, uint8_t mode);   // 0x006D5D80
 
 	uint8_t pad_0x0[0x0c];
 	cSC4TrafficSimulator *mTrafficSimulator;   // +0x0C
@@ -161,7 +161,7 @@ private:
 
 // Tells whether a path may end at this cell and stores where it ends and how many trips it can carry.
 #pragma code_seg(".text$006D7960")
-bool cSC4PathFinder::HasReachedDestination(int32_t x, int32_t z, int32_t travelType, bool cellOnly)
+bool cSC4PathFinder::AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellOnly)
 {
 	switch (mDestinationType)
 	{
@@ -170,7 +170,7 @@ bool cSC4PathFinder::HasReachedDestination(int32_t x, int32_t z, int32_t travelT
 		if (!((uint32_t)x < mCityWidth && (uint32_t)z < mCityHeight) && !mSource.Contains(x, z) && !mExcluded.Contains(x, z))
 		{
 			uint8_t &cell = mTrafficSimulator->modes[x + 1][z + 1];
-			cISCPropertyHolder *connection = mTrafficSimulator->GetConnection(travelType, x, z);
+			cISCPropertyHolder *connection = mTrafficSimulator->GetNeighborPoolPropertyHolder(travelType, x, z);
 			if (connection)
 			{
 				for (int32_t mode = 0; mode < 4; mode++)
@@ -178,7 +178,7 @@ bool cSC4PathFinder::HasReachedDestination(int32_t x, int32_t z, int32_t travelT
 					uint8_t modeBit = 1 << mode;
 					if (mTravelModes & cell & modeBit)
 					{
-						if (HasCapacity(connection, mode))
+						if (CheckDestinationCapacity(connection, mode))
 						{
 							mDestinationX = x;
 							mDestinationZ = z;
@@ -211,7 +211,7 @@ bool cSC4PathFinder::HasReachedDestination(int32_t x, int32_t z, int32_t travelT
 							uint8_t modeBit = 1 << mode;
 							if (mTravelModes & modeBit & cellModes)
 							{
-								if (HasCapacity(holder, mode))
+								if (CheckDestinationCapacity(holder, mode))
 								{
 									mDestinationX = nextX;
 									mDestinationZ = nextZ;

@@ -144,7 +144,7 @@ public:
 class cSC4AudioEventHandler
 {
 public:
-	bool DoConstructionMessage(cIGZMessage2 *genericMessage);
+	bool HandleConstructionMessages(cIGZMessage2 *genericMessage);
 
 	char pad_0x00[0x18];
 	cRZAutoRefCount<cISoundServer> soundServer;   // +0x18
@@ -152,7 +152,7 @@ public:
 
 #pragma code_seg(".text$004EEC10")
 // 0x004EEC10
-bool cSC4AudioEventHandler::DoConstructionMessage(cIGZMessage2 *genericMessage)
+bool cSC4AudioEventHandler::HandleConstructionMessages(cIGZMessage2 *genericMessage)
 {
 	if (!soundServer)
 		return false;

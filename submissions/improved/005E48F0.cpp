@@ -15,7 +15,7 @@ class cSC4ResponseCurve
 public:
 	cSC4ResponseCurve();
 	cSC4ResponseCurve(const cSC4ResponseCurve &other);
-	float GetValue(float x);                                // 0x005F4250
+	float GetOutputValue(float x);                                // 0x005F4250
 	std::vector<cCurvePoint> mPoints;
 	int field_0x0c;
 };
@@ -76,11 +76,11 @@ void ApplyEffect_005E48F0(cSC4SimGrid<uint8_t> *gradeMap, cSC4SimGrid<float> *ef
 				{
 					float factor = 1.0f;
 					for (ResponseCurveList::iterator curve = distanceCurves->begin(), end = distanceCurves->end(); curve != end; ++curve)
-						factor = factor * curve->GetValue(1.0f - (radius - distance) / radius) * 0.01f;
+						factor = factor * curve->GetOutputValue(1.0f - (radius - distance) / radius) * 0.01f;
 					if (gradeMap)
 					{
 						for (ResponseCurveList::iterator curve = gradeCurves->begin(), end = gradeCurves->end(); curve != end; ++curve)
-							factor = factor * curve->GetValue(gradeMap->GetTileValue(x * tilesPerCell, z * tilesPerCell)) * 0.01f;
+							factor = factor * curve->GetOutputValue(gradeMap->GetTileValue(x * tilesPerCell, z * tilesPerCell)) * 0.01f;
 					}
 					float value = factor * strength;
 					uint16_t people = population->GetCellValue(x, z);

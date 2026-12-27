@@ -354,11 +354,11 @@ public:
 	
 	bool DoPlayerDriveTick(float elapsed);
 	bool UpdateAutomaton(float elapsed);                                                     // 0x00508C50
-	cISC4NetworkOccupant *FindRoadBelow(tPlayerDriveState *state, bool *onRoad, const cS3DVector3 &position, int flags);   // 0x0055C030
+	cISC4NetworkOccupant *PlayerDriveGetNetwork(tPlayerDriveState *state, bool *onRoad, const cS3DVector3 &position, int flags);   // 0x0055C030
 	float UpdateSpeed(tPlayerDriveState *state, tDriveTuning *tuning, bool started, bool onRoad, float elapsed);           // 0x0055EA20
 	const tPathPoints *FindLevelPath(cISC4PathInfo *pathInfo, const std::vector<int> &pathKeys, cS3DVector3 &position,
 	int *pathKey, int *pointIndex);                                                      // 0x0055BF70
-	bool EnterNextOccupant(const cS3DVector3 &heading);                                      // 0x0055F930
+	bool ChooseNewPlayerDriveDestination(const cS3DVector3 &heading);                                      // 0x0055F930
 	void Collide(cS3DVector3 normal, float force, tPlayerDriveState *state, tDriveTuning *tuning);   // 0x0055F7B0
 	void UpdateAfterDamage(tPlayerDriveState *state, tDriveTuning *tuning);                  // 0x0055F3F0
 	
@@ -437,7 +437,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 
 	bool hasDestination = state->destination != kNoDestination;
 	bool onRoad;
-	cISC4NetworkOccupant *occupant = FindRoadBelow(state, &onRoad, frontHitch, 0);
+	cISC4NetworkOccupant *occupant = PlayerDriveGetNetwork(state, &onRoad, frontHitch, 0);
 	bool offRoad = hasDestination ? !onRoad : !occupant;
 	if (offRoad != state->offRoad)
 	{
@@ -497,7 +497,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 		for (unsigned int step = 0; step < stepCount; step++)
 		{
 			if (!InterpolateAlongPath(stepDistance, frontHitch, pathPoint, &currentPointIndex, currentPath, &pathDirection)
-				&& !EnterNextOccupant(heading))
+				&& !ChooseNewPlayerDriveDestination(heading))
 			{
 				Remove(0);
 				return true;

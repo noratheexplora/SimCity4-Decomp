@@ -163,12 +163,12 @@ class cSC4CitySituationManager
 {
 public:
 	cISC4Occupant *FindTarget(bool notify);
-	void GetTargetGroups(std::vector<uint32_t> &groups);                               // 0x529AF0
+	void GetCurrentTargetGroups(std::vector<uint32_t> &groups);                               // 0x529AF0
 	cISC4Occupant *FindOccupantByGroup(uint32_t group);                                // 0x528360
-	bool GetAutomata(const std::vector<uint32_t> &groups, AutomatonSet &automata);     // 0x525640
+	bool GetInstancesOfGroup(const std::vector<uint32_t> &groups, AutomatonSet &automata);     // 0x525640
 	bool CanPlayerDrive(cISC4Automaton *automaton);                                    // 0x5245F0
 	cISC4Occupant *ChooseRandomOccupant(OccupantList *list);                           // 0x526380
-	cISC4Occupant *FindByScript(int id, const std::vector<uint32_t> &groups);          // 0x524F00
+	cISC4Occupant *CallTargetScriptFunction(int id, const std::vector<uint32_t> &groups);          // 0x524F00
 	void SetTarget(cISC4Occupant *target);                                             // 0x528580
 	char pad_0x000[0x9f4];
 	cRZAutoRefCount<cISC4CitySituationAdvice> advice;                             // +0x9F4
@@ -188,7 +188,7 @@ cISC4Occupant *cSC4CitySituationManager::FindTarget(bool notify)
 		return 0;
 	cRZAutoRefCount<cISC4Occupant> result;
 	std::vector<uint32_t> groups;
-	GetTargetGroups(groups);
+	GetCurrentTargetGroups(groups);
 	cS3DVector3 center, position;
 	positionSource->GetPosition(&center);
 	if (advice->CheckSituationFlag(0x20) && std::find(groups.begin(), groups.end(), kPlayerVehicleGroup) != groups.end())
@@ -211,7 +211,7 @@ cISC4Occupant *cSC4CitySituationManager::FindTarget(bool notify)
 		case 3:
 		{
 			AutomatonSet automata;
-			GetAutomata(groups, automata);
+			GetInstancesOfGroup(groups, automata);
 			AutomatonSet::iterator it;
 			for (it = automata.begin(); it != automata.end() && !result; ++it)
 			{
@@ -265,7 +265,7 @@ cISC4Occupant *cSC4CitySituationManager::FindTarget(bool notify)
 		}
 		case 4:
 			if (targetScript != -2)
-				result = FindByScript(targetScript, groups);
+				result = CallTargetScriptFunction(targetScript, groups);
 			break;
 		}
 	}

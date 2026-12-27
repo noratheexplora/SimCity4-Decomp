@@ -191,7 +191,7 @@ public:
 		int time;
 		int field_0x08;
 	};
-	void InitBalloons();
+	void init_balloons();
 
 private:
 	char pad_0xbc[0x128 - 0xbc];
@@ -210,7 +210,7 @@ private:
 };
 
 #pragma code_seg(".text$0042C0E0")
-void cSC4MySim::InitBalloons()
+void cSC4MySim::init_balloons()
 {
 	mBalloons.clear();
 	mBalloonQueue.clear();

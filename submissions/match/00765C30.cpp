@@ -265,10 +265,10 @@ cIGZWinMgr *RZGetWindowManager();              // 0x00913C46
 class cSC4BudgetUIWinProc
 {
 public:
-	void UpdateLoanWindow();
+	void DisplayLoanWindow();
 
 private:
-	void SetAmount(uint32_t id, int64_t value);   // 0x00765800
+	void SetFormattedAmountInTextControl(uint32_t id, int64_t value);   // 0x00765800
 	void RemoveLoanWindow();                         // 0x00764CF0
 
 	char pad_0x00[0x10];
@@ -287,7 +287,7 @@ private:
 };
 
 #pragma code_seg(".text$00765C30")
-void cSC4BudgetUIWinProc::UpdateLoanWindow()
+void cSC4BudgetUIWinProc::DisplayLoanWindow()
 {
 	uint32_t multiplier = 1;
 	cRZString emptyText;
@@ -343,15 +343,15 @@ void cSC4BudgetUIWinProc::UpdateLoanWindow()
 			window->GetChildWindowFromIDRecursive(0xaa4c33e6)->SetFlag(2, false);
 		}
 	}
-	SetAmount(0xea4c34a6, mBudget->GetCurrentBorrowingLimit());
-	SetAmount(0xca4c349d, mBudget->GetTotalBorrowed());
+	SetFormattedAmountInTextControl(0xea4c34a6, mBudget->GetCurrentBorrowingLimit());
+	SetFormattedAmountInTextControl(0xca4c349d, mBudget->GetTotalBorrowed());
 	// one full call in each arm, as in the matched message handler 0x00768750 for the same text
 	uint32_t amount = mBudget->GetBondIncrement();
 	mNewLoanAmount = amount;
 	if (!mShowPerYear)
-		SetAmount(0xca4c34e2, mBudget->GetMonthlyPaymentForLoan(amount));
+		SetFormattedAmountInTextControl(0xca4c34e2, mBudget->GetMonthlyPaymentForLoan(amount));
 	else
-		SetAmount(0xca4c34e2, mBudget->GetMonthlyPaymentForLoan(amount * 12));
+		SetFormattedAmountInTextControl(0xca4c34e2, mBudget->GetMonthlyPaymentForLoan(amount * 12));
 
 	cRZString termText;
 	uint32_t years = mBudget->GetLoanTimeInMonths() / 12;
@@ -372,14 +372,14 @@ void cSC4BudgetUIWinProc::UpdateLoanWindow()
 			cRZString text;
 			text.Sprintf(cSLString(0x6a3ff01c, 0xea569d4b, true).ToChar(), mLoans[i].years, mLoans[i].months);
 			window->GetChildWindowFromIDRecursive(0x4a4c33ad + row)->SetCaption(text);
-			SetAmount(0x8a4c33d0 + row, mLoans[i].amount);
-			SetAmount(0x0a4c3405 + row, mLoans[i].balance);
-			SetAmount(0xca4c3426 + row, mLoans[i].payment * multiplier);
+			SetFormattedAmountInTextControl(0x8a4c33d0 + row, mLoans[i].amount);
+			SetFormattedAmountInTextControl(0x0a4c3405 + row, mLoans[i].balance);
+			SetFormattedAmountInTextControl(0xca4c3426 + row, mLoans[i].payment * multiplier);
 			row++;
 		}
 		totalPayment += (int)mLoans[i].payment * multiplier;
 	}
-	SetAmount(0x6a4c3494, totalPayment);
+	SetFormattedAmountInTextControl(0x6a4c3494, totalPayment);
 	window->GetChildWindowFromIDRecursive(0x2a4c33a6)->SetFlag(1, false);
 	if (mFirstLoan < mLoanCount - 4 && mLoanCount > 4)
 		window->GetChildWindowFromIDRecursive(0xaa4c339c)->SetFlag(1, true);

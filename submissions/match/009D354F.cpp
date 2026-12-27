@@ -861,7 +861,7 @@ protected:
 };
 
 // ---- f31: the grid/list/tree window cGZWinF (name inferred), second pass.
-// cIGZWinF2 at +0 (vtable 0xAE3240, 60 slots), cGZWin at +4.
+// cIGZWinTreeView at +0 (vtable 0xAE3240, 60 slots), cGZWin at +4.
 class cIGZObjF2 : public cIGZUnknown
 {
 public:
@@ -910,10 +910,10 @@ public:
 	virtual uint32_t GetHeight() = 0;   // slot 10
 };
 
-struct cItemF2
+struct GZWinTreeView_TreeNode
 {
-	cItemF2();    // 0x009D2B42
-	~cItemF2();   // 0x009D2BD9
+	GZWinTreeView_TreeNode();    // 0x009D2B42
+	~GZWinTreeView_TreeNode();   // 0x009D2BD9
 	int32_t id;                  // +0
 	int32_t f04;
 	cLIText text;                // +8
@@ -926,8 +926,8 @@ struct cItemF2
 	cRZRect r5C;                 // +0x5C
 	cRZRect r6C;                 // +0x6C
 	int32_t f7C;
-	cItemF2 *parent;             // +0x80
-	std::list<cItemF2 *> kids;   // +0x84
+	GZWinTreeView_TreeNode *parent;             // +0x80
+	std::list<GZWinTreeView_TreeNode *> kids;   // +0x84
 	int32_t kidCount;            // +0x88
 };
 
@@ -1009,7 +1009,7 @@ struct cAddArgF2
 	cItemInfoF2 info;
 };
 
-class __declspec(novtable) cIGZWinF2 : public cIGZUnknown
+class __declspec(novtable) cIGZWinTreeView : public cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
@@ -1037,7 +1037,7 @@ public:
 	virtual void ClearExtraObjs() = 0;   // slot 22
 	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14) = 0;   // slot 23
 	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04) = 0;   // slot 24
-	virtual int32_t AddItemRaw(cAddArgF2 *arg) = 0;   // slot 25
+	virtual int32_t InsertNode(cAddArgF2 *arg) = 0;   // slot 25
 	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos) = 0;   // slot 26
 	virtual bool RemoveItem(int32_t id) = 0;   // slot 27
 	virtual void PullBack() = 0;
@@ -1074,7 +1074,7 @@ public:
 	virtual cGZWin *GetGZWin() = 0;   // slot 59 (0x009CFA36)
 };
 
-class cGZWinF2 : public cIGZWinF2, public cGZWin
+class cGZWinTreeView : public cIGZWinTreeView, public cGZWin
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -1102,7 +1102,7 @@ public:
 	virtual void ClearExtraObjs();
 	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14);
 	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04);
-	virtual int32_t AddItemRaw(cAddArgF2 *arg);   // 0x009D3A7A
+	virtual int32_t InsertNode(cAddArgF2 *arg);   // 0x009D3A7A
 	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos);
 	virtual bool RemoveItem(int32_t id);
 	virtual void PullBack();
@@ -1151,12 +1151,12 @@ public:
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
 	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
 
-	cItemF2 *FindItem(int32_t id);   // 0x009D1EE1
-	void Layout354F();   // 0x009D354F
-	cItemF2 *ItemAtPoint(int32_t x, int32_t y);   // 0x009D0626
-	void SetDrop(std::vector<cItemF2 *> *src, int32_t x, int32_t y);   // 0x009D067F
-	void ClearFlag46Rec(cItemF2 *item, bool a, bool b);   // 0x009D0F85
-	void PruneSelection();   // 0x009D0FD1
+	GZWinTreeView_TreeNode *GetNodeByHandle(int32_t id);   // 0x009D1EE1
+	void RecalculateAll();   // 0x009D354F
+	GZWinTreeView_TreeNode *GetNodeAtCursorPosition(int32_t x, int32_t y);   // 0x009D0626
+	void NotifyDrag(std::vector<GZWinTreeView_TreeNode *> *src, int32_t x, int32_t y);   // 0x009D067F
+	void UpdateTreeNodesOnExpandCollapse(GZWinTreeView_TreeNode *item, bool a, bool b);   // 0x009D0F85
+	void UpdateSelectionList();   // 0x009D0FD1
 	void CreateSbA();   // 0x009D0112
 	void CreateSbB();   // 0x009D01C0
 	void DestroySbA();  // 0x009CFC7E
@@ -1164,23 +1164,23 @@ public:
 	void PlaceBars();   // 0x009D026E
 	void UpdateBars();  // 0x009D0331
 	void SyncBars();    // 0x009D049B
-	void EnsureRoot();   // 0x009D3312
-	void Layout3956();   // 0x009D3956
-	void Setup0888();   // 0x009D0888
-	void UnlinkItem(cItemF2 *item);   // 0x009D1735
-	void LayoutItem(cItemF2 *item, uint32_t *count, int32_t depth, uint32_t *maxWidth);   // 0x009D2FD6
-	void DrawItem(cItemF2 *item, uint32_t *count, int32_t depth, std::vector<bool> *bits, int32_t flag);   // 0x009D17A8
+	void CreateRootNode();   // 0x009D3312
+	void InternalInit();   // 0x009D3956
+	void InitializeImageList();   // 0x009D0888
+	void UnlinkItem(GZWinTreeView_TreeNode *item);   // 0x009D1735
+	void FindTreeInfo(GZWinTreeView_TreeNode *item, uint32_t *count, int32_t depth, uint32_t *maxWidth);   // 0x009D2FD6
+	void DrawNode(GZWinTreeView_TreeNode *item, uint32_t *count, int32_t depth, std::vector<bool> *bits, int32_t flag);   // 0x009D17A8
 
-	cGZWinF2();   // 0x009D2BD1... (ctor 0x009D2BF0)
-	virtual ~cGZWinF2();   // 0x009D2D91 (body)
+	cGZWinTreeView();   // 0x009D2BD1... (ctor 0x009D2BF0)
+	virtual ~cGZWinTreeView();   // 0x009D2D91 (body)
 
 protected:
 	uint32_t f0DC;                  // +0xDC
-	std::map<int32_t, cItemF2 *> items;   // +0xE0
+	std::map<int32_t, GZWinTreeView_TreeNode *> items;   // +0xE0
 	std::vector<int32_t> vecEC;     // +0xEC
-	std::vector<cItemF2 *> vecF8;   // +0xF8
-	std::vector<cItemF2 *> vec;     // +0x104
-	cItemF2 *root;                  // +0x110
+	std::vector<GZWinTreeView_TreeNode *> vecF8;   // +0xF8
+	std::vector<GZWinTreeView_TreeNode *> vec;     // +0x104
+	GZWinTreeView_TreeNode *root;                  // +0x110
 	cIGZObjF2 *defObj;              // +0x114
 	uint32_t count;                 // +0x118
 	bool flag11C;                   // +0x11C
@@ -1224,15 +1224,15 @@ cIGZWinFactoryF *RZGetWinFactoryF();   // 0x00913C72
 
 
 #pragma code_seg(".text$009D354F")
-void cGZWinF2::Layout354F()
+void cGZWinTreeView::RecalculateAll()
 {
 	vecF8.clear();
-	std::map<int32_t, cItemF2 *>::iterator mend = items.end();
-	for (std::map<int32_t, cItemF2 *>::iterator it = items.begin(); it != mend; ++it)
+	std::map<int32_t, GZWinTreeView_TreeNode *>::iterator mend = items.end();
+	for (std::map<int32_t, GZWinTreeView_TreeNode *>::iterator it = items.begin(); it != mend; ++it)
 		it->second->b47 = false;
 	uint32_t maxWidth = 0;
 	limit160 = 0;
-	LayoutItem(root, &limit160, 0, &maxWidth);
+	FindTreeInfo(root, &limit160, 0, &maxWidth);
 	uint32_t totalH = int128 * limit160;
 	if (rect24.Height() < totalH)
 		totalH = rect24.Height() + int128;

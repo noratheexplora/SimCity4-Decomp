@@ -744,7 +744,7 @@ public:
 	bool FocusWindow(cIGZWin *win);
 	bool SetFillColorCall(uint32_t color);   // 0x0099BF5E (the direct call)
 	void SetFillColorNativeCall(uint32_t color);   // 0x0099BF1F
-	cIGZWin *Fn99BDF3();   // 0x0099BDF3
+	cIGZWin *GetFocus();   // 0x0099BDF3
 
 protected:
 	cIGZWinMgr *winMgr;                       // +0x04
@@ -942,11 +942,11 @@ public:
 	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
 	virtual void SetFillColorNative(uint32_t color);
 	virtual bool SetFillColor(uint32_t color);
-	void BlinkToggle();   // 0x009BC60E
-	void BlinkOn();   // 0x009BC635
-	uint32_t AvailW();   // 0x009BCBC5
-	uint32_t AvailH();   // 0x009BCC0E
-	void PlaceScrollbars();   // 0x009BCE3D
+	void ToggleCaretVisibility();   // 0x009BC60E
+	void MakeCaretVisible();   // 0x009BC635
+	uint32_t CalculateVisibleWidth();   // 0x009BCBC5
+	uint32_t CalculateVisibleHeight();   // 0x009BCC0E
+	void SetScrollBarSizes();   // 0x009BCE3D
 	void StartScrollTimer();   // 0x009BCC74
 	void StopScrollTimer();   // 0x009BCC93
 	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
@@ -992,7 +992,7 @@ public:
 	virtual bool GetImageA(void **image, cRZRect *area);   // 85
 	virtual bool GetImageB(void **image, cRZRect *area);   // 86
 	virtual bool SetValD(int32_t idx, uint32_t v);   // 89
-	bool SetBlinking(bool on);   // 0x009BC65C
+	bool StartCaretTimer(bool on);   // 0x009BC65C
 
 protected:
 	uint8_t padDC[0xe0 - 0xdc];
@@ -1016,7 +1016,7 @@ protected:
 // 0x009BCE3D: puts the horizontal scroll bar along the bottom edge and the vertical one along the right edge;
 // when both are there, each leaves the corner free for the other.
 #pragma code_seg(".text$009BCE3D")
-void cGZWinTextEdit::PlaceScrollbars()
+void cGZWinTextEdit::SetScrollBarSizes()
 {
 	if (vScroll && hScroll)
 	{

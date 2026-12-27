@@ -50,7 +50,7 @@ public:
 
 	void MakeLower();
 	void Trim();   // 0x0090E8A6
-	bool Split(char delimiter, cRZString *out);   // 0x0090F39D
+	bool SplitTokenSeparated(char delimiter, cRZString *out);   // 0x0090F39D
 
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();

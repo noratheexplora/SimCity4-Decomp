@@ -77,7 +77,7 @@ public:
 	bool HandleViewChanged();
 
 private:
-	void UpdateEntry(uint32_t key, tTrafficMap::iterator entry);   // 0x4AFC20
+	void InitializeIntersection(uint32_t key, tTrafficMap::iterator entry);   // 0x4AFC20
 
 	char pad_0x04[0x18];
 	int cellCountX, cellCountZ;   // 0x1c, 0x20
@@ -119,7 +119,7 @@ bool cSC4TrafficNetworkMap::HandleViewChanged()
 					{
 						tTrafficMap::iterator it;
 						if ((it = entries.find(key)) != entries.end())
-							UpdateEntry(key, it);
+							InitializeIntersection(key, it);
 					}
 				}
 			}

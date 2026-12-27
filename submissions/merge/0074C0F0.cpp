@@ -233,7 +233,7 @@ public:
 		SetFlagsWhere(&cSTETerrain::Test741B80, 0x10);
 	}
 	// 0x0074B570, expanded in CreateShoreCliffs.
-	void TraceShore(uint32_t cell, std::deque<uint32_t> *shore, uint16_t mask)
+	void GetShoreStartingAtVert(uint32_t cell, std::deque<uint32_t> *shore, uint16_t mask)
 	{
 		shore->clear();
 		shore->push_back(cell);
@@ -310,7 +310,7 @@ bool cSTETerrain::CreateShoreCliffs(bool redisplay)
 			if (!(flags & 1) && (flags & 0x10))
 			{
 				std::deque<uint32_t> shore;
-				TraceShore(cell, &shore, 1);
+				GetShoreStartingAtVert(cell, &shore, 1);
 				if (AnalyzeShoreAndCreateCliffs(shore))
 					changed = true;
 			}

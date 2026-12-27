@@ -211,7 +211,7 @@ struct cSC4PathFinder
     virtual void vfn_0x50();
     virtual void SetMaxWorkTime(int milliseconds);
     virtual void Reset();
-    virtual int FindPath();
+    virtual int PerformPathSearch();
     virtual uint32_t GetTrafficArrived();
     virtual float GetTripLength();
 };
@@ -230,9 +230,9 @@ class cSC4TrafficSimulator
 {
 public:
     bool WorkOnFullTrips(const __int64 &deadline);
-    void FinishSource(cTripSource *source);             // 0x70F0A0
+    void CompleteTripSourceCalculations(cTripSource *source);             // 0x70F0A0
     void SetupTrip(TripSearch *search, tTrip *trip);    // 0x70EC40
-    int FindPath(TripSearch *search, tTrip *trip);      // 0x71C6C0
+    int PerformPathSearch(TripSearch *search, tTrip *trip);      // 0x71C6C0
 
     char pad_0x000[0x424];
     // TODO(layout): two three-word vectors that are swapped when the sources run out
@@ -301,7 +301,7 @@ bool cSC4TrafficSimulator::WorkOnFullTrips(const __int64 &deadline)
                 searchBudget = budget.MillisecondsLeft();
                 finder->SetMaxWorkTime(searchBudget);
                 otherFinder->SetMaxWorkTime(searchBudget);
-                int result = FindPath(&search, &trip);
+                int result = PerformPathSearch(&search, &trip);
                 if (result == 2)
                     return false;
                 ++tripsSearched;
@@ -338,7 +338,7 @@ bool cSC4TrafficSimulator::WorkOnFullTrips(const __int64 &deadline)
         if (it == end)
         {
             needNextSource = true;
-            FinishSource(search.source.object);
+            CompleteTripSourceCalculations(search.source.object);
         }
     }
     return false;

@@ -98,7 +98,7 @@ class cRZFile
 {
 public:
 	static bool Copy(const cIGZString &from, const cIGZString &to, bool overwrite);           // 0x91A2F9
-	static bool SetAttributes(const cIGZString &path, uint32_t attributes, bool set);         // 0x91A035
+	static bool SetAttribute(const cIGZString &path, uint32_t attributes, bool set);         // 0x91A035
 };
 void GetApplicationDirectory(cRZString &directory);                                        // 0x602230
 
@@ -137,10 +137,10 @@ struct tTutorialCity               // list element of 0x4B6B10
 class cSC4TutorialRegistry
 {
 public:
-	void GetRegionNames(std::list<cRZString> *names);                              // 0x4B66C0
-	cRZString GetRegionName(long key);                                             // 0x4B6F60
+	void GetRegionDirNames(std::list<cRZString> *names);                              // 0x4B66C0
+	cRZString GetTutorialRegionDefaultDirName(long key);                                             // 0x4B6F60
 	bool GetCities(std::list<tTutorialCity> *cities, cISC4Region *region);         // 0x4B6B10
-	void SetCityInstalled(uint32_t id, bool installed);                            // 0x4B5D80
+	void SetActive(uint32_t id, bool installed);                            // 0x4B5D80
 };
 struct cIGZWin { virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual uint32_t GetID(); };   // +0xfc
 struct cWinSC4App
@@ -204,8 +204,8 @@ void cSC4Nation::ResetTutorialCities()
 	if (window->currentScreen && window->currentScreen->GetID() == 0xea659793)
 		regionScreenOpen = true;
 	std::list<cRZString> names;
-	registry->GetRegionNames(&names);
-	cRZString current(registry->GetRegionName(app->GetFeatureManager()->GetCurrentExpansionPack()));
+	registry->GetRegionDirNames(&names);
+	cRZString current(registry->GetTutorialRegionDefaultDirName(app->GetFeatureManager()->GetCurrentExpansionPack()));
 	std::list<cRZString>::iterator found = std::find(names.begin(), names.end(), current);
 	if (found != names.end())
 	{
@@ -291,7 +291,7 @@ void cSC4Nation::ResetTutorialCities()
 				cRZString &file = *it;
 				cRZString destination(path + file.substr(length));
 				cRZFile::Copy(file, destination, true);
-				cRZFile::SetAttributes(destination, 2, true);
+				cRZFile::SetAttribute(destination, 2, true);
 			}
 		}
 		SetActiveRegion(index);
@@ -317,10 +317,10 @@ void cSC4Nation::ResetTutorialCities()
 					region->MoveCity(region, city, cellX, cellZ);
 					city->Shutdown();
 					city->Release();
-					registry->SetCityInstalled(id, true);
+					registry->SetActive(id, true);
 				}
 				else
-					registry->SetCityInstalled(id, false);
+					registry->SetActive(id, false);
 				cities.pop_front();
 			}
 		}

@@ -133,7 +133,7 @@ class cCommandParser : public virtual cParserUnknown, public virtual cParserInte
 public:
 	virtual ~cCommandParser();
 	virtual void vfn_0x04();
-	void ExpandVariables(cRZString &text);
+	void SubstituteVariables(cRZString &text);
 };
 
 // Initialised in reconstruction/src/game/_unsorted/LR1_SI03_KU.cpp with the values given here; destroyed as plain
@@ -143,7 +143,7 @@ extern const std::string DAT_00b469a4;   // "$", starts a variable reference
 
 #pragma code_seg(".text$00677B90")
 // Replaces every "$name" or "${name}" in the text with the value of the variable.
-void cCommandParser::ExpandVariables(cRZString &text)
+void cCommandParser::SubstituteVariables(cRZString &text)
 {
 	cRZString result;
 	uint32_t pos = 0;
