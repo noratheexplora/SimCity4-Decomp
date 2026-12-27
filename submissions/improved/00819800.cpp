@@ -88,32 +88,32 @@ protected:
 	uint32_t refCount;
 };
 
-class cRZTCPSocket   // slots named after their use here
+class cRZNetStreamSocket   // slot names from the Mac build
 {
 public:
 	virtual void vfn_0x00();
-	virtual bool IsOpen();                                // +0x04
+	virtual bool IsSocketCreated();                                // +0x04
 	virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual bool Open();                                  // +0x14
+	virtual bool CreateSocket();                                  // +0x14
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	V4(2) V4(3) V4(4) V4(5)
 	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual bool CanRead(uint32_t milliseconds);          // +0x68
-	virtual bool CanWrite(uint32_t milliseconds);         // +0x6c
+	virtual bool IsWaitingDataAvailable(uint32_t milliseconds);          // +0x68
+	virtual bool IsWritable(uint32_t milliseconds);         // +0x6c
 	V4(7)
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual bool GetReceiveBufferSize(uint32_t *size);    // +0x8c
-	virtual bool GetSendBufferSize(uint32_t *size);       // +0x90
+	virtual bool GetReceiveBufferOption(uint32_t *size);    // +0x8c
+	virtual bool GetSendBufferOption(uint32_t *size);       // +0x90
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	V4(a)
 	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8();
-	virtual bool SetReceiveBufferSize(uint32_t size);     // +0xbc
-	virtual bool SetSendBufferSize(uint32_t size);        // +0xc0
+	virtual bool SetReceiveBufferOption(uint32_t size);     // +0xbc
+	virtual bool SetSendBufferOption(uint32_t size);        // +0xc0
 	virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
 	V4(d)
 	virtual void vfn_0xe0();
-	virtual bool IsConnected();                           // +0xe4
+	virtual bool IsSocketConnected();                           // +0xe4
 	virtual void vfn_0xe8(); virtual void vfn_0xec();
 	virtual void vfn_0xf0();
 	virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
@@ -235,7 +235,7 @@ struct HTTPWorker
 	bool quit;                                            // +0x05
 	bool cancel;                                          // +0x06
 	int suspended;                                        // +0x08
-	cRZTCPSocket socket;                                  // +0x0c
+	cRZNetStreamSocket socket;                                  // +0x0c
 	HTTPJob *job;                                         // +0x6c
 };
 
@@ -313,8 +313,8 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 				break;
 			}
 
-			cRZTCPSocket &socket = worker->socket;
-			if (!socket.IsConnected())
+			cRZNetStreamSocket &socket = worker->socket;
+			if (!socket.IsSocketConnected())
 			{
 				total = 0;
 				break;
@@ -351,7 +351,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 					}
 					continue;
 				}
-				if (socket.CanRead(1000))
+				if (socket.IsWaitingDataAvailable(1000))
 				{
 					size = sizeof(buffer);
 					if (socket.Read(buffer, &size) && size)
@@ -406,7 +406,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 						ReportProgress(job, total, length, &lastPercent);
 					}
 				}
-				if (socket.CanRead(1000))
+				if (socket.IsWaitingDataAvailable(1000))
 				{
 					size = sizeof(buffer);
 					bool succeeded = socket.Read(buffer, &size);
@@ -482,7 +482,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 			{
 				if (line.find(DAT_00abfd0c) < line.size())
 					break;
-				if (socket.CanRead(1000))
+				if (socket.IsWaitingDataAvailable(1000))
 				{
 					size = sizeof(buffer);
 					if (!socket.Read(buffer, &size))
@@ -521,8 +521,8 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 					total = 0;
 					break;
 				}
-				cRZTCPSocket &socket = worker->socket;
-				if (socket.CanRead(1000))
+				cRZNetStreamSocket &socket = worker->socket;
+				if (socket.IsWaitingDataAvailable(1000))
 				{
 					char buffer[0x400];
 					int size = sizeof(buffer);
@@ -591,7 +591,7 @@ int cRZHTTPClient::ReadBody(HTTPWorker *worker, HTTPMessage *reply, std::string 
 						break;
 					}
 				}
-				else if (!socket.IsConnected())
+				else if (!socket.IsSocketConnected())
 				{
 					total = 0;
 					break;

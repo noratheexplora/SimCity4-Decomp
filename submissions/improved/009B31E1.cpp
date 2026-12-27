@@ -82,53 +82,48 @@ public:
 #pragma code_seg(".text$009B31E1")
 static bool RotatedBlit(cIGZBuffer *src, uint32_t angle, const cRZRect *area, const cRZPoint *origin, cIGZBuffer *dst)
 {
-	int width;
-	int height;
-	int srcPitch;
-	int dstPitch;
-	int srcSkip;
-	int step;
-	int advance;
 	if (!src->Lock(0x8040))
 		return false;
 	int bitsPerPixel = dst->GetBitsPerPixel();
 	if (bitsPerPixel == 16)
 	{
-		width = area->right - area->left;
-		height = area->bottom - area->top;
-		srcPitch = src->GetPitch();
-		dstPitch = dst->GetPitch();
+		int width = area->right - area->left;
+		int height = area->bottom - area->top;
+		int srcPitch = src->GetPitch();
+		int dstPitch = dst->GetPitch();
 		uint16_t *pixel = (uint16_t *)(src->GetData() + area->top * srcPitch) + area->left;
-		srcSkip = srcPitch - width * 2;
+		int srcSkip = srcPitch - width * 2;
 		uint16_t *rowEnd = pixel + width;
 		uint8_t *end = (uint8_t *)pixel + srcPitch * height;
 		if (angle >= 360)
 			angle %= 360;
-		uint8_t *out = dst->GetData();
-
+		uint8_t *bits = dst->GetData();
+		uint8_t *out;
+		int step;
+		int advance;
 
 		if (angle == 90)
 		{
-			out = out + (origin->y + width - 1) * dstPitch + origin->x * 2;
+			out = bits + (origin->y + width - 1) * dstPitch + origin->x * 2;
 			step = -dstPitch;
 			advance = dstPitch * width + 2;
 		}
 		else if (angle == 180)
 		{
-			out = out + (origin->y + height - 1) * dstPitch + (origin->x + width - 1) * 2;
+			out = bits + (origin->y + height - 1) * dstPitch + (origin->x + width - 1) * 2;
 			advance = width * 2 - dstPitch;
 			step = -2;
 		}
 		else if (angle == 270)
 		{
-			out = out + origin->y * dstPitch + (origin->x + height - 1) * 2;
 			step = dstPitch;
+			out = bits + origin->y * dstPitch + (origin->x + height - 1) * 2;
 			advance = -2 - dstPitch * width;
 		}
 		else
 		{
 			// the binary adds origin->x here without * 2 (0x9B332C), unlike the three turned cases
-			out = out + origin->y * dstPitch + origin->x;
+			out = bits + origin->y * dstPitch + origin->x;
 			advance = dstPitch - width * 2;
 			step = 2;
 		}
@@ -168,38 +163,40 @@ static bool RotatedBlit(cIGZBuffer *src, uint32_t angle, const cRZRect *area, co
 	}
 	else if (bitsPerPixel == 8)
 	{
-		width = area->right - area->left;
-		height = area->bottom - area->top;
-		srcPitch = src->GetPitch();
-		dstPitch = dst->GetPitch();
+		int width = area->right - area->left;
+		int height = area->bottom - area->top;
+		int srcPitch = src->GetPitch();
+		int dstPitch = dst->GetPitch();
 		uint8_t *pixel = src->GetData() + area->top * srcPitch + area->left;
-		srcSkip = srcPitch - width;
+		int srcSkip = srcPitch - width;
 		uint8_t *rowEnd = pixel + width;
 		uint8_t *end = pixel + srcPitch * height;
-		uint8_t *out = dst->GetData();
-
+		uint8_t *bits = dst->GetData();
+		uint8_t *out;
+		int step;
+		int advance;
 
 		if (angle == 90)
 		{
-			out = out + (origin->y + width - 1) * dstPitch + origin->x;
+			out = bits + (origin->y + width - 1) * dstPitch + origin->x;
 			step = -dstPitch;
 			advance = dstPitch * width + 1;
 		}
 		else if (angle == 180)
 		{
-			out = out + (origin->y + height - 1) * dstPitch + origin->x + width - 1;
+			out = bits + (origin->y + height - 1) * dstPitch + origin->x + width - 1;
 			advance = width - dstPitch;
 			step = -1;
 		}
 		else if (angle == 270)
 		{
-			out = out + origin->y * dstPitch + origin->x + height - 1;
 			step = dstPitch;
+			out = bits + origin->y * dstPitch + origin->x + height - 1;
 			advance = -1 - dstPitch * width;
 		}
 		else
 		{
-			out = out + origin->y * dstPitch + origin->x;
+			out = bits + origin->y * dstPitch + origin->x;
 			advance = dstPitch - width;
 			step = 1;
 		}
@@ -213,9 +210,9 @@ static bool RotatedBlit(cIGZBuffer *src, uint32_t angle, const cRZRect *area, co
 					++pixel;
 					out += step;
 				}
-				pixel = pixel + srcSkip;
+				pixel += srcSkip;
 				out += advance;
-				rowEnd = (rowEnd + srcPitch);
+				rowEnd += srcPitch;
 			}
 		}
 		else
@@ -231,9 +228,9 @@ static bool RotatedBlit(cIGZBuffer *src, uint32_t angle, const cRZRect *area, co
 					++pixel;
 					out += step;
 				}
-				pixel = pixel + srcSkip;
+				pixel += srcSkip;
 				out += advance;
-				rowEnd = (rowEnd + srcPitch);
+				rowEnd += srcPitch;
 			}
 		}
 	}

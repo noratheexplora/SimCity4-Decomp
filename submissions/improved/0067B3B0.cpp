@@ -2,7 +2,7 @@
 #include <vector>
 #include "gzcom.h"
 
-// codegen-only: novtable, no constructor or destructor of the string stores a base vtable in the binary (without it: 0.185)
+// codegen-only: novtable, no constructor or destructor of the string stores a base vtable in the binary (without it: 0.165)
 class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 class __declspec(novtable) cIGZString : public cIGZUnknownNV
 {
@@ -89,14 +89,24 @@ protected:
 	uint32_t refCount;
 };
 
-class cSCParseError                                             // 0x1c bytes
+class cIGZExceptionBase
 {
 public:
-	cSCParseError(int code, const char *format, ...);           // 0x0067A180
-	virtual ~cSCParseError();
+	cIGZExceptionBase(const cIGZExceptionBase &other);           // 0x00596740
+	virtual const char *What() const;                           // 0x00517F70
+};
+namespace nSCRes
+{
+class cParseError : public cIGZExceptionBase                     // 0x1c bytes, vtable 0x00AA0328, as in the matched 0x0067A320
+{
+public:
+	cParseError(int code, const char *format, ...);             // 0x0067A180
+	cParseError(const cParseError &other);                      // 0x0059BD70
+	~cParseError();                                             // 0x005998C0
 	int code;
 	cRZString message;
 };
+}
 extern const std::string kCommentMark;                          // 0x00B479D8
 extern const std::string kBlanks;                               // 0x00B479E4
 extern const std::string kQuotes;                               // 0x00B479F0
@@ -106,6 +116,8 @@ extern const cRZString kWordEnds;                               // 0x00B47A38
 extern const cRZString kSeparators;                             // 0x00B47A4C
 
 // splits a line into words; a bracketed or quoted part is one word without its delimiters
+// The three calls at 0x0067B656, 0x0067B765 and 0x0067B8B8 go to 0x004081D0, std::string::append over a character range
+// (integrated): a word such as ab"c d"e is put together from several parts.
 #pragma code_seg(".text$0067B3B0")
 int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 {
@@ -117,7 +129,7 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 		pos = line.find_first_not_of(kBlanks, pos);
 		uint32_t start = pos;
 		if (start >= end)
-			break;
+			return words.size();    // the binary goes to this return (0x67B470 to 0x67B8EE), not behind the loop
 		words.push_back("");
 		uint32_t bracket = kOpenBrackets.find(line[pos]);
 		if (bracket < end)
@@ -131,9 +143,9 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 				closeAt = line.find(close, closeAt + 1);
 				openAt = line.find(open, openAt + 1);
 				if (closeAt >= end)
-					throw cSCParseError(6, "Missing end bracket");
+					throw nSCRes::cParseError(6, "Missing end bracket");
 			} while (openAt < closeAt);
-			words.back().assign(line, pos + 1, closeAt - pos - 1);
+			words.back().append(line, pos + 1, closeAt - pos - 1);
 			pos = closeAt + 1;
 		}
 		else
@@ -142,7 +154,7 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 			{
 				uint32_t wordEnd = line.find_first_of(kWordEnds, start);
 				pos = wordEnd;
-				words.back().assign(line, start, wordEnd - start);
+				words.back().append(line, start, wordEnd - start);
 				if (wordEnd >= end)
 					return words.size();
 				if (kSeparators.find(line[wordEnd]) < end)
@@ -152,8 +164,8 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 					uint32_t quoteEnd = line.find(line[wordEnd], wordEnd + 1);
 					pos = quoteEnd;
 					if (quoteEnd >= end)
-						throw cSCParseError(5, "Missing end quote");
-					words.back().assign(line, wordEnd + 1, quoteEnd - wordEnd - 1);
+						throw nSCRes::cParseError(5, "Missing end quote");
+					words.back().append(line, wordEnd + 1, quoteEnd - wordEnd - 1);
 				}
 				start = pos + 1;
 			}
@@ -163,4 +175,5 @@ int SplitWords(std::vector<cRZString> &words, const cRZString &line)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// fixes-bug: the recorded draft assigns each part to the word, so a quoted part replaces the text before it; the binary appends (calls to 0x004081D0 at 0x67B656, 0x67B765, 0x67B8B8)
 // improves: 0067B3B0

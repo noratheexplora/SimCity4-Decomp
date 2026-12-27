@@ -1,0 +1,1 @@
+008E7460	noratheexplora	b130 ub, correction to the note before: on this version itself only /G5 /G6 /GX (no change) and /G7 /Op /Oa /Ow (much worse) were compiled; the other options were tested on 008E3F30, 008E6460 and 008E3170. /QIfist leaves 008E3170 exact but makes 008E3F30 and 008E6460 much worse. Written from the binary only.

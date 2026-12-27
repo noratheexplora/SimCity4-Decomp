@@ -1,0 +1,1 @@
+00569940	noratheexplora	b130 ue: triage only, nothing compiled. Whole listing read against the recorded draft: every constant, offset, call and argument agrees; only the order of the three squares in the length of spoke (0x569B67) is left. Written from the binary only.
