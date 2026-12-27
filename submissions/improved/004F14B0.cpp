@@ -10,7 +10,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-extern float DAT_00b216f8;          // fill value of an unset vector component
 extern const float DAT_00b0986c;    // 1.0f
 
 struct cS3DVector3
@@ -39,9 +38,9 @@ class cISC4OccupantManager
 {
 public:
 	V16 V1 V1
-	virtual void PickTerrain(int screenX, int screenY, float *x, float *z);    // +0x48
+	virtual void vfn_0x48(int cellX, int cellZ, float *x, float *z);    // +0x48, 0x0049DB20: cell * 16.0
 };
-class cSC4CameraControl
+class SC4ViewUtilities
 {
 public:
 	char pad_0x0[0xc];
@@ -66,10 +65,10 @@ public:
 	virtual float GetSeaLevel();  // +0x74
 };
 extern cISC4OccupantManager *DAT_00b43d0c;
-extern cSC4CameraControl *DAT_00b43dd8;
+extern SC4ViewUtilities *DAT_00b43dd8;
 extern cISC4City *DAT_00b43cec;
 extern cISTETerrain *DAT_00b43cf4;
-extern const float DAT_00b21a20[];  // height of the listener above the ground for each zoom
+extern float DAT_00b21a20[5];  // height of the listener above the ground for each zoom
 
 class cIGZSoundListener
 {
@@ -121,19 +120,23 @@ public:
 	cS3DVector3 mLastEyePosition;           // +0x30
 	std::vector<float> mZoomValues[3];      // +0x3c
 	std::vector<float> mMoveThresholds;     // +0x60
-	unsigned long mValue0x6c;
+	float mHeightScale;                     // +0x6c
 	unsigned long mValue0x70;
 	cIGZSoundSystem *mpSoundSystem;         // +0x74
 	cIGZMessageServer2 *mpMessageServer;    // +0x78
 };
 
+// Inferred accessors, GetCity() as in the matched 0x004B04F0. The binary loads the city once for both calls and copies the
+// manager pointer (0x4F152C); with plain reads of the globals cl loads the city again before the second call.
+inline cISC4OccupantManager *GetOccupantManager() { return DAT_00b43d0c; }
+inline cISC4City *GetCity() { return DAT_00b43cec; }
 #pragma code_seg(".text$004F14B0")
 bool cSC4AudioListener::Update()
 {
-	cISC4OccupantManager *view = DAT_00b43d0c;
-	if (!view)
+	cISC4OccupantManager *manager = GetOccupantManager();
+	if (!manager)
 		return false;
-	cSC4CameraControl *camera = DAT_00b43dd8;
+	SC4ViewUtilities *camera = DAT_00b43dd8;
 	if (!camera)
 		return true;
 
@@ -146,8 +149,7 @@ bool cSC4AudioListener::Update()
 	if (zoom < 2)
 	{
 		float x, z;
-		cISC4City *app = DAT_00b43cec;
-		view->PickTerrain(app->CellCountX(), app->CellCountZ(), &x, &z);
+		GetOccupantManager()->vfn_0x48(GetCity()->CellCountX(), GetCity()->CellCountZ(), &x, &z);
 		target[0] = x * 0.5f;
 		target[2] = z * 0.5f;
 	}
@@ -176,7 +178,8 @@ bool cSC4AudioListener::Update()
 	position = mPosition;
 	mpSoundSystem->GetListener()->SetOrientation(direction[0], direction[1], direction[2], right[0], right[1], right[2]);
 	mpSoundSystem->GetListener()->SetPosition(position[0], position[1], position[2]);
-	if (mMoveThresholds[camera->mZoom] < LengthOfLineSquared(&mLastEyePosition, &cameraPosition))
+	float distance = LengthOfLineSquared(&mLastEyePosition, &cameraPosition);
+	if (distance > mMoveThresholds[camera->mZoom])
 	{
 		mLastEyePosition = cameraPosition;
 		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard);

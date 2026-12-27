@@ -1,78 +1,104 @@
-// cSC4TrafficSimulator::WorkOnFullTrips (0071D440)
+// cSC4TrafficSimulator: searches the ways of all waiting trips, one trip source after the other, in time slices. When a way
+// has room for only a part of the travellers, the rest becomes a new trip behind this one. Names are inferred.
 #include <list>
 #include <vector>
-// codegen-only: declaration without body, the original calls the copy constructor out of line (0x459E80)
-namespace _STL { template <> vector<char, allocator<char> >::vector(const vector<char, allocator<char> > &); }
-struct TimeArg { __int64 deadline; };
-struct TimeSlice
+__int64 ReadTimeStamp();                                // rdtsc, expanded in the binary
+extern float gMillisecondsPerTick;   // 0xB0A840
+typedef unsigned char uint8_t;
+typedef unsigned int uint32_t;
+// steps along a route, as in the matched 0x00721990; the copy constructor is the shared one at 0x00459E80
+struct cRouteSteps : std::vector<uint8_t>
 {
-    unsigned step;
-    int balance;
-    TimeSlice() { step = 0x400; balance = 0; }
+    cRouteSteps() {}
+    cRouteSteps(const cRouteSteps &other);   // codegen-only: no body, the original calls it
 };
-struct Budget
+struct cSliceHistory
 {
-    __int64 deadline;
-    unsigned count;
-    unsigned step;
-    bool expired;
-    TimeSlice *slice;
-    Budget(const TimeArg &arg, TimeSlice *s) : deadline(arg.deadline), count(0), step(s->step), expired(false), slice(s) {}
-    ~Budget()   // 0x68B960
-    {
-        int chunks = count >> 10;
-        if (chunks != 0)
-        {
-            if (chunks > 0x14)
-            {
-                slice->balance++;
-                if (slice->balance >= 0x10)
-                {
-                    slice->balance = 0;
-                    if (slice->step > 1)
-                        slice->step = slice->step / 2;
-                }
-            }
-            else if (chunks < 5)
-            {
-                slice->balance--;
-                if (slice->balance <= -4)
-                {
-                    slice->balance = 0;
-                    if (slice->step < 0x400)
-                        slice->step = slice->step * 2;
-                }
-            }
-        }
-    }
-    bool OutOfTime();          // 0x68BF80
-    int MillisecondsLeft();    // 0x70E2B0
-    bool Tick() { count += step; return (count & 0x3ff) == 0 && OutOfTime(); }
+	unsigned int step;
+	int balance;                                        // slices that did too much minus slices that did too little
+	cSliceHistory() : step(0x400), balance(0) {}
 };
-struct Trip
+class cTimeSlice
 {
-    std::vector<char> path;      // element size 1 from the copy constructor 0x459E80
-    std::vector<char> transfers;
-    int travellers;
-    char purpose;
-    char wealth;
-    char flags;
-    char state;
+public:
+	cTimeSlice(const __int64 &deadline_, cSliceHistory &history_) : deadline(deadline_), work(0), step(history_.step), expired(false), history(&history_) {}
+	// Class text of the matched neighbours 0x0070F460 and 0x0070F6E0. Both bodies are visible because the binary uses the
+	// static history directly after calls that get the address of the slice (0x71D89F).
+	// codegen-only: noinline copy of 0x68BF80. Not byte-verified: the original reads the time stamp counter in line.
+	__declspec(noinline) bool IsPastDeadline() { return deadline - ReadTimeStamp() < 0; }
+	// 0x68B960, expanded here at one of the three returns: adapts the step so that a slice makes 5 to 20 clock checks
+	~cTimeSlice()
+	{
+		int checks = work >> 10;
+		if (checks != 0)
+		{
+			if (checks > 20)
+			{
+				history->balance++;
+				if (history->balance >= 16)
+				{
+					history->balance = 0;
+					if (history->step > 1)
+						history->step = history->step / 2;
+				}
+			}
+			else if (checks < 5)
+			{
+				history->balance--;
+				if (history->balance <= -4)
+				{
+					history->balance = 0;
+					if (history->step < 0x400)
+						history->step = history->step * 2;
+				}
+			}
+		}
+	}
+	// codegen-only: noinline copy of 0x70E2B0, not byte-verified for the same reason
+	__declspec(noinline) int MillisecondsLeft()
+	{
+		int left = (int)((deadline - ReadTimeStamp()) * gMillisecondsPerTick);
+		return left > 1 ? left : 1;
+	}
+	bool Step()
+	{
+		work += step;
+		if ((work & 0x3ff) == 0 && IsPastDeadline())
+		{
+			expired = true;
+			return false;
+		}
+		return true;
+	}
+	__int64 deadline;
+	unsigned int work, step;
+	bool expired;
+	cSliceHistory *history;
+};
+struct tTrip
+{
+    cRouteSteps path;
+    cRouteSteps transfers;
+    uint32_t travellers;
+    uint8_t purpose;
+    uint8_t wealth;
+    uint8_t flags;
+    uint8_t state;
     short destinationX, destinationZ;
     float cost;
-    int field_0x28;
+    int travelTypes;             // one bit per travel type
 };
-typedef std::list<Trip> TripList;
-struct TripSource
+typedef std::list<tTrip> tTripList;
+struct cTripSource
 {
     virtual bool QueryInterface(unsigned long, void **);
     virtual unsigned long AddRef();
     virtual unsigned long Release();
-    virtual TripList *GetTrips();
+    virtual tTripList &GetTrips();
 };
 struct TripSourcePtr
 {
-    TripSource *object;
+    cTripSource *object;
     TripSourcePtr() : object(0) {}
     TripSourcePtr(const TripSourcePtr &other) : object(other.object) { if (object) object->AddRef(); }
     ~TripSourcePtr() { if (object) object->Release(); }
@@ -80,8 +106,8 @@ struct TripSourcePtr
     {
         if (&other != this)
         {
-            TripSource *old = object;
-            TripSource *source = other.object;
+            cTripSource *old = object;
+            cTripSource *source = other.object;
             if (source != old)
             {
                 if (source)
@@ -93,17 +119,17 @@ struct TripSourcePtr
         }
         return *this;
     }
-    TripSource **AsPPObj()
+    cTripSource **AsPPObj()
     {
         if (object)
         {
-            TripSource *old = object;
+            cTripSource *old = object;
             object = 0;
             old->Release();
         }
         return &object;
     }
-    TripSource *operator->() const { return object; }
+    cTripSource *operator->() const { return object; }
 };
 struct TripBuilding
 {
@@ -111,7 +137,7 @@ struct TripBuilding
     virtual unsigned long AddRef();
     virtual unsigned long Release();
     virtual void vfn_0x0c();
-    virtual TripSource *GetTripSource();
+    virtual cTripSource *GetTripSource();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
@@ -124,7 +150,7 @@ struct TripConnection
     virtual unsigned long AddRef();
     virtual unsigned long Release();
     virtual void vfn_0x0c();
-    virtual TripSource *GetTripSource();
+    virtual cTripSource *GetTripSource();
     virtual void vfn_0x14();
     virtual void GetCell(int *x, int *z);
 };
@@ -138,11 +164,10 @@ struct TripSourceIterator
     ConnectionNode *connectionsEnd;
     ConnectionNode *connection;
     int state;
-    // codegen-only: noinline copy of 0x7107F0 (logic from its integrated source, not byte-verified here), visible so cl
+    // codegen-only: noinline copy of 0x7107F0 (byte-identical body), visible so cl
     // knows that the address of the caller's smart pointer does not escape
-    __declspec(noinline) bool GetNext(TripSource **source, short *x, short *z)
+    __declspec(noinline) bool GetNext(cTripSource **source, short *x, short *z)
     {
-        int cellX, cellZ;
         if (state == 0)
         {
             BuildingCursor *cursor = buildings;
@@ -151,6 +176,7 @@ struct TripSourceIterator
                 BuildingNode *node = cursor->node;
                 cursor->node = node->next;
                 TripBuilding *building = node->building;
+                int cellX, cellZ;
                 building->GetCell(&cellX, &cellZ);
                 *x = (short)cellX;
                 *z = (short)cellZ;
@@ -163,6 +189,7 @@ struct TripSourceIterator
         if (connection != connectionsEnd)
         {
             TripConnection *origin = connection->connection;
+            int cellX, cellZ;
             origin->GetCell(&cellX, &cellZ);
             *x = (short)cellX;
             *z = (short)cellZ;
@@ -174,7 +201,7 @@ struct TripSourceIterator
         return false;
     }
 };
-struct PathFinder
+struct cSC4PathFinder
 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -182,11 +209,11 @@ struct PathFinder
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50();
-    virtual void Start(int milliseconds);
+    virtual void SetMaxWorkTime(int milliseconds);
     virtual void Reset();
-    virtual int vfn_0x5c();
-    virtual unsigned GetCapacity();
-    virtual float GetCost();
+    virtual int FindPath();
+    virtual uint32_t GetTrafficArrived();
+    virtual float GetTripLength();
 };
 // TODO(layout): the trip search state inside the simulator, +0x83C.
 struct TripSearch
@@ -202,18 +229,18 @@ struct TripSearch
 class cSC4TrafficSimulator
 {
 public:
-    bool WorkOnFullTrips(TimeArg *limit);
-    void FinishSource(TripSource *source);             // 0x70F0A0
-    void SetupTrip(TripSearch *search, Trip *trip);    // 0x70EC40
-    int FindPath(TripSearch *search, Trip *trip);      // 0x71C6C0
+    bool WorkOnFullTrips(const __int64 &deadline);
+    void FinishSource(cTripSource *source);             // 0x70F0A0
+    void SetupTrip(TripSearch *search, tTrip *trip);    // 0x70EC40
+    int FindPath(TripSearch *search, tTrip *trip);      // 0x71C6C0
 
     char pad_0x000[0x424];
     // TODO(layout): two three-word vectors that are swapped when the sources run out
     std::vector<int> vector_0x424;
     std::vector<int> vector_0x430;
     char pad_0x43c[0x830 - 0x43c];
-    PathFinder *finder;             // +0x830
-    PathFinder *otherFinder;        // +0x834
+    cSC4PathFinder *finder;             // +0x830
+    cSC4PathFinder *otherFinder;        // +0x834
     bool needNextSource;            // +0x838
     TripSearch search;              // +0x83C
     bool resetFinders;              // +0x888
@@ -231,17 +258,13 @@ public:
     int field_0x96c;
 };
 #pragma code_seg(".text$0071D440")
-bool cSC4TrafficSimulator::WorkOnFullTrips(TimeArg *limit)
+bool cSC4TrafficSimulator::WorkOnFullTrips(const __int64 &deadline)
 {
-    static TimeSlice slice;
-    Budget budget(*limit, &slice);
+    static cSliceHistory history;
+    cTimeSlice budget(deadline, history);
     TripSourcePtr next;
-    for (;;)
+    while (budget.Step() && !budget.expired)
     {
-        if (budget.Tick())
-            budget.expired = true;
-        if (budget.expired)
-            break;
         if (needNextSource)
         {
             short x, z;
@@ -264,23 +287,20 @@ bool cSC4TrafficSimulator::WorkOnFullTrips(TimeArg *limit)
             resetFinders = false;
         }
         TripSourcePtr source(search.source);
-        TripList::iterator it = source->GetTrips()->begin();
-        TripList::iterator end = source->GetTrips()->end();
+        tTripList::iterator it = source->GetTrips().begin();
+        tTripList::iterator end = source->GetTrips().end();
         while (it != end)
         {
-            if (budget.Tick())
-            {
-                budget.expired = true;
+            if (!budget.Step())
                 break;
-            }
-            Trip &trip = *it;
+            tTrip &trip = *it;
             if (trip.state == 0)
             {
                 if (search.state == 0)
                     SetupTrip(&search, &trip);
                 searchBudget = budget.MillisecondsLeft();
-                finder->Start(searchBudget);
-                otherFinder->Start(searchBudget);
+                finder->SetMaxWorkTime(searchBudget);
+                otherFinder->SetMaxWorkTime(searchBudget);
                 int result = FindPath(&search, &trip);
                 if (result == 2)
                     return false;
@@ -288,16 +308,17 @@ bool cSC4TrafficSimulator::WorkOnFullTrips(TimeArg *limit)
                 if (result == 1)
                 {
                     trip.state = 3;
-                    trip.cost = finder->GetCost();
-                    unsigned capacity = finder->GetCapacity();
-                    if (capacity < trip.travellers)
+                    trip.cost = finder->GetTripLength();
+                    uint32_t arrived = finder->GetTrafficArrived();
+                    if (arrived < trip.travellers)
                     {
-                        TripList::iterator position = it;
+                        tTripList::iterator position = it;
                         ++position;
-                        TripList::iterator rest = source->GetTrips()->insert(position, trip);
-                        (*rest).state = 0;
-                        (*rest).travellers = trip.travellers - capacity;
-                        trip.travellers -= (*rest).travellers;
+                        source->GetTrips().insert(position, trip);
+                        tTrip &rest = *--position;
+                        rest.state = 0;
+                        rest.travellers = trip.travellers - arrived;
+                        trip.travellers -= rest.travellers;
                         ++field_0x944;
                         ++field_0x91c;
                         ++field_0x96c;
@@ -324,5 +345,4 @@ bool cSC4TrafficSimulator::WorkOnFullTrips(TimeArg *limit)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the earlier submissions/improved/0071D440.cpp (PR 105) cleared the source pointer before calling Release through it (null call); the recorded draft dec/sub12132125_0071D440_nm.cpp does not have this error
 // improves: 0071D440

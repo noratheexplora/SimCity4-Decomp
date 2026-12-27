@@ -26,8 +26,17 @@ struct cS3DVector3
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 	bool operator==(const cS3DVector3 &o) const { return fabs(x - o.x) < 0.0001f && fabs(y - o.y) < 0.0001f && fabs(z - o.z) < 0.0001f; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	double LengthXZ() const { return sqrt(x * x + z * z); }
+	// codegen-only: __forceinline on Length and Normalize (plain tested: 0.062, cl calls them in case 0x34)
+	__forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+	__forceinline void Normalize() { *this /= Length(); }
+	cS3DVector3 &operator/=(float divisor)
+	{
+		float inverse = gVectorOne / divisor;
+		x *= inverse;
+		y *= inverse;
+		z *= inverse;
+		return *this;
+	}
 };
 extern const cS3DVector3 gNoTarget;                // 0x00B09B64
 extern float gLiftTime;                            // 0x00B21C84
@@ -107,8 +116,18 @@ struct cCongestionMap
 struct cISC4TrafficSimulator { V4 V4 V1 V1 virtual cCongestionMap *GetCongestionMap(); };   // +0x28
 extern cISC4TrafficSimulator *gTrafficSimulator;           // 0x00B43DA8
 struct cCellPosition { int x, z; };
-struct cBuildingPicker { bool Pick(cCellPosition *cell); };   // 0x00551690
-struct cISC4VehicleManager { char pad_0x000[0xab8]; cBuildingPicker picker; cBuildingPicker *GetPicker() { return &picker; } };
+struct cCellPositionList
+{
+	std::list<cCellPosition> cells;
+	bool GetLast(cCellPosition *cell)   // 0x00551690
+	{
+		if (cells.empty())
+			return false;
+		*cell = cells.back();
+		return true;
+	}
+};
+struct cISC4VehicleManager { char pad_0x000[0xab8]; cCellPositionList places; cCellPositionList *GetPlaces() { return &places; } };
 struct cISC4City
 {
 	V16 V16 V1 V4 V4 V1 V1
@@ -132,7 +151,7 @@ struct cAutomaton
 	virtual int GetBehavior();                               // +0xec
 };
 struct tAutomataState { char pad_0x00[0x28]; cAutomaton *target; };
-struct FlightPose { char pad_0x00[0x18]; cS3DVector3 velocity; };
+struct FlightPose { char pad_0x00[0x18]; cS3DVector3 position; };   // +0x18, in model units (10/3 of a city unit)
 struct FlightBody
 {
 	void *parameters;              // +0x00
@@ -169,7 +188,7 @@ public:
 	void RespondToCrimeScene();                                          // 0x00535760
 	void AI_MaintainXZ(float dt);                                        // 0x00535180
 	void AI_ControlReset(float dt);                                      // 0x00534F70
-	// codegen-only: __forceinline (plain tested: 0.087, cl calls it)
+	// codegen-only: __forceinline (plain tested: 0.086, cl calls it)
 	__forceinline void ClearTarget()
 	{
 		if (!(mTarget == gNoTarget))
@@ -209,9 +228,9 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 			target += direction * (dt * (goal->target->GetCurrentSpeed() * 1000.0f));
 			cS3DVector3 toTarget = target - mPosition;
 			toTarget.y = 0.0f;
-			double length = toTarget.LengthXZ();
-			float distance = (float)length;
-			cS3DVector3 forward = toTarget * (float)(gVectorOne / length);
+			cS3DVector3 forward = toTarget;
+			float distance = forward.Length();
+			forward.Normalize();
 			AI_Reset();
 			mSpotlightOn = true;
 			AI_AimSpotlight(target, dt);
@@ -223,7 +242,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 					float height = mPosition[1];
 					mPosition = target - forward * 128.0f;
 					mPosition[1] = height;
-					mBody->pose->velocity = mPosition / 0.3f;
+					mBody->pose->position = mPosition / 0.3f;
 					SetOpacity(1.0f, gLiftTime);
 				}
 				else if (fade == 1.0f)
@@ -275,7 +294,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 		int x, z;
 		while (cells.GetNext(&x, &z))
 		{
-			// named as the grade in matched 0x006F8F60; read in the condition the rest is 0.050
+			// named as the grade in matched 0x006F8F60; read in the condition the rest is 0.049
 			uint8_t congestion = map->GetCellValue(x, z);
 			if (congestion > 0)
 			{
@@ -303,7 +322,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 		if (!vehicles)
 			break;
 		cCellPosition cell;
-		if (!vehicles->GetPicker()->Pick(&cell))
+		if (!vehicles->GetPlaces()->GetLast(&cell))
 			break;
 		TargetList::iterator found = std::find(gTargets.begin(), gTargets.end(), mTarget);
 		if (found == gTargets.end())
@@ -339,7 +358,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 		mSpotlightOn = false;
 		cS3DVector3 toTarget = mTarget - mPosition;
 		toTarget.y = 0.0f;
-		if ((float)toTarget.LengthXZ() > 4.0f)
+		if (toTarget.Length() > 4.0f)
 			AI_FollowVector(toTarget, 10.0f, dt);
 		else
 			PopState();
@@ -369,7 +388,7 @@ void cSC4Helicopter::AI_PursueGoal(float dt)
 		cS3DVector3 toHome = mHome - mPosition;
 		float distance = toHome.Length();
 		toHome.y = 0.0f;
-		float distanceXZ = (float)toHome.LengthXZ();
+		float distanceXZ = toHome.Length();
 		if (distanceXZ > 8.0f)
 			AI_FollowVector(toHome, 10.0f, dt);
 		else
