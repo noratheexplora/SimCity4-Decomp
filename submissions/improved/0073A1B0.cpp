@@ -124,14 +124,22 @@ struct cS3DMatrix4
 		SetColumn(2, cS3DVector4(0.0f, 0.0f, 1.0f, 0.0f));
 		SetColumn(3, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f));
 	}
+	cS3DVector4 GetColumn(int i) const { return cS3DVector4(rows[0][i], rows[1][i], rows[2][i], rows[3][i]); }
 	void SetColumn(int i, const cS3DVector4 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; rows[3][i] = v.w; }
 };
+// the product is written as in the open draft of 0x0073C0D0: every element is row times column
+inline float Dot(const cS3DVector4 &a, const cS3DVector4 &b)
+{
+	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+}
 __forceinline cS3DVector4 operator*(const cS3DVector4 &row, const cS3DMatrix4 &m)
 {
-	return cS3DVector4(row.y * m.rows[1][0] + (row.z * m.rows[2][0] + row.x * m.rows[0][0]) + row.w * m.rows[3][0],
-	                   row.y * m.rows[1][1] + (row.z * m.rows[2][1] + row.x * m.rows[0][1]) + row.w * m.rows[3][1],
-	                   row.y * m.rows[1][2] + (row.z * m.rows[2][2] + row.x * m.rows[0][2]) + row.w * m.rows[3][2],
-	                   row.y * m.rows[1][3] + (row.z * m.rows[2][3] + row.x * m.rows[0][3]) + row.w * m.rows[3][3]);
+	cS3DVector4 result;
+	result.x = Dot(row, m.GetColumn(0));
+	result.y = Dot(row, m.GetColumn(1));
+	result.z = Dot(row, m.GetColumn(2));
+	result.w = Dot(row, m.GetColumn(3));
+	return result;
 }
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {
@@ -180,18 +188,23 @@ inline bool IsOne(const float &value)
 {
 	return reinterpret_cast<const int &>(value) == 0x3f800000;
 }
-struct tDecal                                        // 0x30 bytes
+// What a caller sets, copied field by field in the integrated 0x0073ADE0
+struct tDecalInfo                                    // 0x24 bytes
 {
 	int HasScale() const { return !(IsOne(uScale) && IsOne(vScale)); }
 
+	tVec2 position;
+	float size;                                      // +0x08
+	float rotation;                                  // +0x0c, in turns
+	float heightScale;                               // +0x10
+	float uScale, vScale;                            // +0x14
+	float offset;                                    // +0x1c, added to u and v
+	float field_0x20;
+};
+struct tDecal                                        // 0x30 bytes
+{
 	int next;
-	tVec2 position;                                  // +0x04
-	float size;                                      // +0x0c
-	float rotation;                                  // +0x10, in turns
-	float heightScale;                               // +0x14
-	float uScale, vScale;                            // +0x18
-	float offset;                                    // +0x20, added to u and v
-	float field_0x24;
+	tDecalInfo info;                                 // +0x04
 	float aspectRatio;                               // +0x28
 	int overlay;                                     // +0x2c
 };
@@ -246,24 +259,24 @@ void __cdecl GetCoveredCells(const cS3DRect &area, cRZRect &cells);   // 0x00735
 #pragma code_seg(".text$0073A1B0")
 void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 {
-	float aspect = decal.aspectRatio * decal.heightScale;
+	float aspect = decal.aspectRatio * decal.info.heightScale;
 	cS3DMatrix4 transform;
 	transform.SetIdentity();
-	float scale = 1.0f / decal.size;
-	tVec2 half(decal.size, aspect * decal.size);
+	float scale = 1.0f / decal.info.size;
+	tVec2 half(decal.info.size, aspect * decal.info.size);
 	half *= 0.5f;
-	cS3DVector4 columnU(1.0f, 0.0f, 0.0f, half.x - decal.position.x);
-	transform.SetColumn(0, columnU * scale * decal.uScale);
-	cS3DVector4 columnV(0.0f, 0.0f, 1.0f, half.y - decal.position.y);
+	cS3DVector4 columnU(1.0f, 0.0f, 0.0f, half.x - decal.info.position.x);
+	transform.SetColumn(0, columnU * scale * decal.info.uScale);
+	cS3DVector4 columnV(0.0f, 0.0f, 1.0f, half.y - decal.info.position.y);
 	float inverseAspect = 1.0f / aspect;
-	transform.SetColumn(1, columnV * (inverseAspect * scale) * decal.vScale);
-	transform.rows[3].x += decal.offset;
-	transform.rows[3].y += decal.offset;
+	transform.SetColumn(1, columnV * (inverseAspect * scale) * decal.info.vScale);
+	transform.rows[3].x += decal.info.offset;
+	transform.rows[3].y += decal.info.offset;
 
-	if (decal.rotation != 0.0f)
+	if (decal.info.rotation != 0.0f)
 	{
-		tVec2 center(decal.position);
-		float angle = decal.rotation * 6.2831855f;
+		tVec2 center(decal.info.position);
+		float angle = decal.info.rotation * 6.2831855f;
 		float cosine = (float)cos(angle);
 		float sine = (float)sin(angle);
 		cS3DMatrix4 rotation;
@@ -276,7 +289,7 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 		rotation.rows[3].x = center.y * sine + center.x * (1.0 - cosine);
 		rotation.rows[3].z = center.y * (1.0 - cosine) - center.x * sine;
 		transform = rotation * transform;
-		if (!decal.HasScale())
+		if (!decal.info.HasScale())
 		{
 			double absCosine = fabs(cosine);
 			double absSine = fabs(sine);
@@ -286,10 +299,10 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 	}
 
 	cS3DRect area;
-	area.left = (decal.position.x - half.x) * cellsPerMetre;
-	area.top = (decal.position.y - half.y) * cellsPerMetre;
-	area.right = (half.x + decal.position.x) * cellsPerMetre;
-	area.bottom = (half.y + decal.position.y) * cellsPerMetre;
+	area.left = (decal.info.position.x - half.x) * cellsPerMetre;
+	area.top = (decal.info.position.y - half.y) * cellsPerMetre;
+	area.right = (half.x + decal.info.position.x) * cellsPerMetre;
+	area.bottom = (half.y + decal.info.position.y) * cellsPerMetre;
 	if (decal.overlay & 0x80000000)
 	{
 		tRingDecal &ring = ringDecals.slots[decal.overlay & 0x7fffffff];
@@ -297,7 +310,7 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 		{
 			tOverlay &overlay = overlays.slots[ring.overlays[i]];
 			overlay.textureTransform = transform;
-			overlay.SetFlag(tOverlay::kScaled, decal.HasScale());
+			overlay.SetFlag(tOverlay::kScaled, decal.info.HasScale());
 		}
 		UpdateRingDecal(ring, area, updateNow);
 	}
@@ -305,7 +318,7 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 	{
 		tOverlay &overlay = overlays.slots[decal.overlay];
 		overlay.textureTransform = transform;
-		overlay.SetFlag(tOverlay::kScaled, decal.HasScale());
+		overlay.SetFlag(tOverlay::kScaled, decal.info.HasScale());
 		cRZRect cells;
 		GetCoveredCells(area, cells);
 		if (updateNow)
@@ -315,7 +328,5 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0073A1B0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0073A1B0

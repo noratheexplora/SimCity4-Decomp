@@ -1254,19 +1254,20 @@ void cGZWinF2::Layout354F()
 		pad15C = limit160 - 1;
 	}
 	uint32_t vbar = b120 ? f144 : 0;
-	uint32_t visW = rect24.right - pair138a * 2 - rect24.left - vbar;
+	uint32_t visW = rect24.Width() - pair138a * 2 - vbar;
 	uint32_t hbar = b11F ? f144 : 0;
-	uint32_t visH = rect24.bottom - pair138b * 2 - rect24.top - hbar;
+	uint32_t visH = rect24.Height() - pair138b * 2 - hbar;
 	visW = (surf->GetWidth() > visW) ? visW : surf->GetWidth();
 	uint32_t h2 = (surf->GetHeight() > visH) ? visH : surf->GetHeight();
-	rect194.left = pair138a + rect24.left;
-	rect194.right = rect194.left + visW;
-	rect194.top = pair138b + rect24.top;
-	rect194.bottom = rect194.top + h2;
+	rect184.left = 0;
+	rect184.top = 0;
 	rect184.right = visW;
-	base168 = h2 / int128;
-	rect184.top = rect184.left = 0;
 	rect184.bottom = h2;
+	rect194.left = pair138a + rect24.left;
+	rect194.top = pair138b + rect24.top;
+	rect194.right = rect194.left + visW;
+	rect194.bottom = rect194.top + h2;
+	base168 = h2 / int128;
 	uint32_t n = (int32_t)ceil((float)h2 / (float)int128);
 	pad164 = n;
 	pad15C = pos158 + n - 1;
@@ -1282,5 +1283,5 @@ void cGZWinF2::Layout354F()
 
 
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 009D354F

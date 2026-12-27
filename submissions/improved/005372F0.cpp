@@ -5,10 +5,9 @@
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern const float g_one_b09b34;    // 0x00B09B34 (1.0f)
 // codegen-only: __forceinline on SetNormalized, SetRotationBetween, both SetRotation and Interpolate: the original expands them; each plain
-// form was compiled alone here and is worse (0.27 to 0.89 against 0.082).
+// form (both SetRotation together) was compiled alone in this source and is worse (0.251 to 0.772 against 0.030).
 struct cS3DVector3
 {
 	float x, y, z;
@@ -23,13 +22,20 @@ struct cS3DVector3
 	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+	cS3DVector3 &operator*=(float f) { for (int i = 0; i < 3; ++i) (*this)[i] *= f; return *this; }
 	float Dot(const cS3DVector3 &o) const { return z * o.z + y * o.y + x * o.x; }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
-	// one member without helpers, as in matched 00536650
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Normalize() { *this *= g_one_b09b34 / Length(); }
-	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; Normalize(); }
+	// A running sum in the order x, z, y, as in SetLength of matched 0059A820. The binary adds the squares in this order at 0x00537405,
+	// 0x00537508, 0x00537591 and 0x0053763D; at 0x005377C2 the order is z, y, x, which this text does not give.
+	float Length() const { float sum = x * x; sum += z * z; sum += y * y; return (float)sqrt(sum); }
+	void Normalize()
+	{
+		float inverse = g_one_b09b34 / Length();
+		x *= inverse;
+		y *= inverse;
+		z *= inverse;
+	}
+	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; *this *= g_one_b09b34 / Length(); }
 };
 extern const cS3DVector3 g_down_b09b58;   // 0x00B09B58
 struct cS3DQuaternion
@@ -41,10 +47,18 @@ struct cS3DQuaternion
 	cS3DQuaternion(const cS3DQuaternion &o) : axis(o.axis), w(o.w) {}
 	cS3DQuaternion &operator=(const cS3DQuaternion &o) { axis = o.axis; w = o.w; return *this; }
 	cS3DQuaternion operator-() const { return cS3DQuaternion(-axis, -w); }
-	float Dot(const cS3DQuaternion &o) const { return axis.Dot(o.axis) + w * o.w; }
+	// x, w, z, y: the order of the binary at 0x0053787A, and in the length at 0x00537957
+	float Dot(const cS3DQuaternion &o) const
+	{
+		float sum = axis.x * o.axis.x;
+		sum += w * o.w;
+		sum += axis.z * o.axis.z;
+		sum += axis.y * o.axis.y;
+		return sum;
+	}
 	void Normalize()
 	{
-		float inverse = 1.0f / (float)sqrt(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z + w * w);
+		float inverse = 1.0f / (float)sqrt(Dot(*this));
 		w *= inverse;
 		axis *= inverse;
 	}
@@ -67,7 +81,7 @@ struct cS3DQuaternion
 			// the binary squares from.x read from the source vector and the negated from.y
 			if (from.x * from.x + axis.z * axis.z < 0.0001f * 0.0001f)
 				axis.Set(-from.z, 0.0f, from.x);
-			axis.Normalize();
+			axis *= g_one_b09b34 / axis.Length();
 		}
 		else
 		{
@@ -150,7 +164,7 @@ struct cISC4VisualEffect
 };
 inline const float &Min(const float &a, const float &b) { return b < a ? b : a; }
 // The working data of the interpolation. Class and size are inferred: the binary only shows the result at esp+0x4c and the target at
-// esp+0x5c. The pads give the frame of the binary; without them the function is further away (0.124 and more).
+// esp+0x5c. The pads give the frame of the binary; without them the function is further away (0.131).
 struct cQuaternionBlend
 {
 	char pad_0x00[0x10];
@@ -201,5 +215,6 @@ void cSC4Helicopter::AI_AimSpotlight(const cS3DVector3 &target, float dt)
 	mSearchlightDirection = body->pose->transform.rotation.TransposedMultiply(mSearchlightDirection);
 }
 #pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005372F0

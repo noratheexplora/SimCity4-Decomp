@@ -5,7 +5,6 @@
 #include <map>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-#pragma intrinsic(sin, cos, atan2)
 
 extern float DAT_00b21600;                  // fill value of an unset vector component
 struct cS3DVector3
@@ -13,7 +12,6 @@ struct cS3DVector3
     float x, y, z;
     cS3DVector3() : x(DAT_00b21600), y(DAT_00b21600), z(DAT_00b21600) {}
     cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
     cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
     cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
     cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
@@ -181,11 +179,9 @@ extern float DAT_00a88170[];                // height of the rectangle above the
 struct cRZRect
 {
     int left, top, right, bottom;
-    cRZRect() {}
     cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
     int Width() const { return right - left; }
     int Height() const { return bottom - top; }
-    cRZRect(const cRZRect &o) : left(o.left), top(o.top), right(o.right), bottom(o.bottom) {}
 };
 struct sIconVertex
 {
@@ -225,7 +221,6 @@ class cSC4DispatchVehicleView
 public:
     typedef std::multimap<uint8_t, TrackInfo> VehicleMap;
     void BuildCallNumberDisplay(TrackInfo &vehicle);             // 0x0046C8B0
-    void SortIndicatorPriority(cISC4Occupant *occupant);        // 0x0046C600
 
     char pad_0x00[0x2c];
     uint32_t colors[7];                     // +0x2c
@@ -335,10 +330,11 @@ void cSC4DispatchVehicleView::BuildCallNumberDisplay(TrackInfo &vehicle)
             vehicle.height = 35.0f;
             textureSize = GetNearestPowerOfTwo(iconRect.right);
             iconRect.right = (int)(iconRect.right * 0.25f);
+            // the product is written in both lines: the binary multiplies the converted width by the state in place
+            // (fild, fld st(0), fimul at 0x0046CC83); with the product in a local cl loads the state first
             float frameWidth = (float)iconRect.right;
-            float frameLeft = frameWidth * (uint8_t)vehicle.iconState;
-            iconRect.left = (int)frameLeft;
-            iconRect.right = (int)(frameLeft + frameWidth);
+            iconRect.left = (int)(frameWidth * (uint8_t)vehicle.iconState);
+            iconRect.right += frameWidth * (uint8_t)vehicle.iconState;
             iconZ = 0.3f;
             imageZ = 0.0f;
         }
@@ -428,7 +424,6 @@ void cSC4DispatchVehicleView::BuildCallNumberDisplay(TrackInfo &vehicle)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0046C8B0
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 0046C8B0

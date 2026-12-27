@@ -1,4 +1,3 @@
-//@@block 00542FC0
 // Debug view of the network paths: draws every path of the visible tiles as a coloured line with an arrow head, a red
 // tick where it starts or ends inside the tile, and a red cross for every stop.
 #include <math.h>
@@ -19,7 +18,9 @@ struct cS3DVector3
 	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
 	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+	// const float & as in the matched 005588D0, which has the same `direction *= one / length` and is no longer exact with
+	// float by value; many other exact files with this operator need it by value, so the difference is not explained.
+	cS3DVector3 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
 	// a running sum in the order x, z, y, as in cS3DVector3::SetLength of 0059A820: the binary adds the squares in this
@@ -189,7 +190,8 @@ bool SC4PathInfoView::Update(SC4DrawContext *context)
 					{
 						unsigned int key = it->first;
 						const cSC4Path &path = it->second;
-						if (laneFilter != -1 && (int)((key >> 16) & 0xff) != laneFilter)
+						// one byte of the key by cast, as the matched 0053F6C0 reads the two edges (0x005430F8: movzx edx, dl)
+						if (laneFilter != -1 && (unsigned char)(key >> 16) != laneFilter)
 							continue;
 						if ((key & 0xf0000000) == 0)
 						{
