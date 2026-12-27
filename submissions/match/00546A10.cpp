@@ -31,8 +31,10 @@ bool cSC4Pedestrian::HandleEnterState(tAutomataState *state)
 		return true;
 	if (state)
 	{
-		// Every case has its own body: in the binary the vtable register goes on after case 6 (0x546a8e) as if one more
-		// block with three calls stood before case 8 (0x546ab1), and that block is the tail of case 9 (0x546b34).
+		// Every case has its own body. The binary holds that of case 4 only as the tail of case 9 (0x546b34), because cl
+		// merges them. What shows the second copy: the vtable loads alternate between edx and eax, but the last load of
+		// case 6 (0x546a8e) and the first of case 8 (0x546ab1) both take edx, so an odd number of loads stood between
+		// them; the body of case 4 has three. Case 9 falling through into case 4 (one copy): 87 to 137 rows differ.
 		// Where cases 2 to 4 stand among the others is not certain; several orders give the same code.
 		switch (state->type)
 		{

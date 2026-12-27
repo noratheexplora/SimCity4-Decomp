@@ -108,6 +108,10 @@ void cSC4LandfillZone::PopulateZone()
 		{
 			if (mRegion->Contains(x, z))
 			{
+				// The cell is cleared in two places, of which the binary holds one (0x6bce18), because cl merges them. What
+				// shows the second copy: the vtable loads alternate between edx and eax, but the load for GetZoneType
+				// (0x6bcdea) and the next one (0x6bcdfc) both take edx, so a block with a scratch register of its own stood
+				// between them. With both tests in one condition or helper the second load takes eax (best form 12 rows off).
 				if (mZoneManager->GetZoneType(x, z) != 0xe)
 				{
 					mRegion->SetCell(x, z, false);

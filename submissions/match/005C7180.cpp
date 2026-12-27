@@ -716,8 +716,11 @@ bool cGZWinCommandSystemSupport::DoMessage(cIGZMessage2 *message)
 		}
 		return true;
 	}
-	// the last two commands have a body each: cl merges the equal bodies, and only then do the scratch registers of
-	// case 0x4ba12ce5 agree with the binary (shared label: 38 rows differ)
+	// Two bodies, of which the binary holds one (0x5c7d13), because cl merges them. What shows the second one: the vtable
+	// loads alternate between edx and eax, and the step between the last load of case 0x0ba11ef8 (edx) and the first of
+	// case 0x4ba12ce5 (0x5c7368, edx again) is skipped. In the compare tree the body of 0x2bb153d0 belongs just there, and
+	// it has one such load. With a shared label that load takes eax and 38 rows differ; the other forms
+	// with a shared label that the notes list did not change this. The result is the same with STLport 4.5.3 and 4.6.0.
 	case 0x2bb153d0:
 		result->SetResult(2);
 		break;
