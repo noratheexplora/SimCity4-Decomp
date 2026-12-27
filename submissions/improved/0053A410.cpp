@@ -103,7 +103,6 @@ protected:
 
 extern float gVectorZero;           // 0x00B22898
 extern const float gVectorOne;      // 0x00B09B34 (1.0f)
-inline float Length(float x, float y, float z) { return static_cast<float>(sqrt(x * x + y * y + z * z)); }
 struct cS3DVector3
 {
 	float x, y, z;
@@ -119,7 +118,7 @@ struct cS3DVector3
 	void Normalize() { *this *= gVectorOne / static_cast<float>(sqrt(x * x + y * y + z * z)); }
 	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it (50 differing lines -> 278)
+	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
 	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; Normalize(); }
 };
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
@@ -147,7 +146,12 @@ struct cS3DQuaternion
 
 	void Normalize()
 	{
-		float inverse = 1.0f / static_cast<float>(sqrt(axis.y * axis.y + (axis.z * axis.z + (w * w + axis.x * axis.x))));
+		// a running sum in the order x, w, z, y, as the original adds the squares (0x0053A59B)
+		float sum = axis.x * axis.x;
+		sum += w * w;
+		sum += axis.z * axis.z;
+		sum += axis.y * axis.y;
+		float inverse = 1.0f / static_cast<float>(sqrt(sum));
 		w *= inverse;
 		axis *= inverse;
 	}
@@ -177,6 +181,14 @@ struct cS3DQuaternion
 		}
 	}
 };
+// a running sum in the order x, z, y: the original adds the products in this order (0x0053A82B)
+inline float RowDot(const cS3DVector3 &a, const cS3DVector3 &b)
+{
+	float sum = a.x * b.x;
+	sum += a.z * b.z;
+	sum += a.y * b.y;
+	return sum;
+}
 struct cS3DMatrix3
 {
 	cS3DVector3 row[3];
@@ -211,10 +223,9 @@ struct cS3DMatrix3
 		row[2].y = yz + xw;
 		row[2].z = 1.0f - (xx + yy);
 	}
-	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
-	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const
+	cS3DVector3 operator*(const cS3DVector3 &v) const
 	{
-		return cS3DVector3(row[0].y * v.y + (row[0].x * v.x + row[0].z * v.z), row[1].y * v.y + (row[1].x * v.x + row[1].z * v.z), row[2].y * v.y + (row[2].x * v.x + row[2].z * v.z));
+		return cS3DVector3(RowDot(row[0], v), RowDot(row[1], v), RowDot(row[2], v));
 	}
 };
 
@@ -226,7 +237,13 @@ struct cS3DTransform
 	cS3DMatrix3 rotation;     // +0x4
 	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
-	float GetScale() const { return scale; }
+	// in place, rotation first and then the scale, as TransformPoint of the matched 005B3430 (no position here)
+	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
+	__forceinline void TransformDirection(cS3DVector3 &v) const
+	{
+		v = rotation * v;
+		v *= scale;
+	}
 	// codegen-only: __forceinline, the original expands this function; in the plain form cl calls it
 	__forceinline cS3DTransform()
 	{
@@ -365,7 +382,7 @@ public:
 	virtual bool Init();
 	cSC4AttachedModel *GetStillBlade() { return &mStillBlade; }
 	cSC4AttachedModel *GetBlade() { return &mBlade; }
-	void SetFlightState(int state);                                      // 0x005385C0
+	void InitInstance(int state);                                      // 0x005385C0
 	void PlaceBody(cFlightBody *body, const cS3DVector3 &position);      // 0x00535D80
 
 	bool mHasStartPosition;                         // +0x1ec
@@ -419,7 +436,7 @@ bool cSC4Helicopter::Init()
 							orientation.SetRotationBetween(up, mUp);
 						cS3DTransform transform;
 						transform.SetRotation(orientation);
-						offset = transform.rotation * offset * transform.GetScale();
+						transform.TransformDirection(offset);
 						mPosition -= offset;
 					}
 				}
@@ -427,7 +444,7 @@ bool cSC4Helicopter::Init()
 			mStartPosition = mPosition;
 		}
 		mStartHeight = mPosition.y;
-		SetFlightState(0);
+		InitInstance(0);
 		PlaceBody(mBody, mPosition);
 		SetUp(mUp);
 		mSearchlight = CreateAttachedEffect("fx_00_searchlight");
