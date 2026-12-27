@@ -3,7 +3,6 @@
 typedef int int32_t;
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-typedef short int16_t;
 
 class cIGZUnknown
 {
@@ -16,19 +15,12 @@ public:
 // (a row/column/cell format: the font first; 0x24 bytes)
 struct cGridFormatBase
 {
-	__declspec(noinline) cGridFormatBase();   // 0x009A5BF2
+	cGridFormatBase();   // 0x009A5BF2
 	cIGZUnknown *font;
 	int32_t colors[6];
 	uint8_t wrap; bool f1D; uint8_t f1E, f1F;
 	int32_t f20;
 };
-struct cGridFormat : public cGridFormatBase
-{
-	cGridFormat();                                // 0x009A5C36
-	cGridFormat(const cGridFormatBase &src);      // 0x009A5C4A
-	int16_t w24, w26;
-};
-
 // the fixed-size block pools the grid allocates its cells and formats from
 struct cGridPool
 {
@@ -50,14 +42,15 @@ struct cGridCellEntry
 	int32_t c;
 };
 
-// cRZSparseMatrix<T>, declarations and bodies as in the integrated RZSparseMatrix.cpp; GetCellPtr is visible here because the
-// address of the out-pointer does not escape in this function (not byte-verified here)
+// cRZSparseMatrix<T>, declarations and bodies as in the integrated RZSparseMatrix.cpp; GetCellPtr and InsertCell are both visible here:
+// they receive the addresses of the two pointer locals
 template<class T> class cRZSparseMatrix
 {
 public:
 	struct Cell { int col; T value; };
 	struct Row
 	{
+		Row(int r) : row(r) {}
 		int row;
 		std::map<int, Cell> cols;
 		bool GetCell(int col, Cell **out);
@@ -67,15 +60,6 @@ public:
 	bool GetMatrixRow(int row, Row **out);
 	bool GetCellPtr(int col, int row, T **out);           // 0x009A9BD7
 	bool InsertCell(int col, int row, T *value, T *old);  // 0x009AC157
-	// the cell's place, 0 when there is none (helper as in the merged sibling 0x009ACA52)
-	// codegen-only: __forceinline, plain inline leaves a call at /O1 (0.246 instead of 0.039)
-	__forceinline T *Find(int col, int row)
-	{
-		T *place = 0;
-		if (GetCellPtr(col, row, &place))
-			return place;
-		return 0;
-	}
 
 	RowMap rows;
 	int cellCount;
@@ -117,6 +101,43 @@ template<class T> bool cRZSparseMatrix<T>::GetCellPtr(int col, int row, T **out)
 		}
 	}
 	return false;
+}
+
+template<class T> bool cRZSparseMatrix<T>::InsertCell(int col, int row, T *value, T *old)
+{
+	if (row < rowMin || col < colMin || row > rowMax || col > colMax)
+		return false;
+	typename RowMap::iterator it = rows.find(row);
+	if (it != rows.end())
+	{
+		std::map<int, Cell> &cs = it->second.cols;
+		typename std::map<int, Cell>::iterator c = cs.find(col);
+		if (c != cs.end())
+		{
+			if (old)
+				*old = c->second.value;
+			c->second.value = *value;
+		}
+		else
+		{
+			Cell cell;
+			cell.col = col;
+			cell.value = *value;
+			cs.insert(std::pair<const int, Cell>(col, cell));
+			++cellCount;
+		}
+	}
+	else
+	{
+		std::pair<const int, Row> rp = std::pair<const int, Row>(row, Row(row));
+		std::pair<typename RowMap::iterator, bool> res = rows.insert(rp);
+		Cell cell;
+		cell.col = col;
+		cell.value = *value;
+		res.first->second.cols.insert(std::pair<const int, Cell>(col, cell));
+		++cellCount;
+	}
+	return true;
 }
 
 class cGZWinGrid
@@ -176,9 +197,9 @@ public:
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
 	virtual void vfn_0xd4();
-	virtual bool IsCellWithinBounds(int32_t row, int32_t col);   // +0xd8
+	virtual bool IsCellWithinBounds(int32_t column, int32_t row);   // +0xd8
 
-	bool SetCellWrapping(int32_t column, int32_t row, uint8_t wrap);
+	bool SetCellColors(int32_t column, int32_t row, int32_t index, uint32_t color);
 	void RequestRedraw();   // 0x009A5FAA
 
 	char pad_0x4[0xe0];
@@ -190,24 +211,23 @@ public:
 	cGridFormatBase defaultFormat;    // +0x208
 };
 
-#pragma code_seg(".text$009AC960")
-bool cGZWinGrid::SetCellWrapping(int32_t column, int32_t row, uint8_t wrap)
+#pragma code_seg(".text$009AC866")
+bool cGZWinGrid::SetCellColors(int32_t column, int32_t row, int32_t index, uint32_t color)
 {
 	if (IsCellWithinBounds(column, row))
 	{
-		cGridCellEntry **slot = cells.Find(column, row);
-		if (slot)
+		cGridCellEntry **slot = 0;
+		if (cells.GetCellPtr(column, row, &slot) && slot)
 		{
 			if (!(*slot)->format)
 				(*slot)->format = new (gGridFormatPool) cGridFormatBase;
-			(*slot)->format->wrap = wrap;
+			(*slot)->format->colors[index] = color;
 		}
 		else
 		{
 			cGridCellEntry *newCell = new (gGridCellPool) cGridCellEntry;
-			cGridFormatBase *cellFormat = new (gGridFormatPool) cGridFormatBase;
-			newCell->format = cellFormat;
-			cellFormat->wrap = wrap;
+			newCell->format = new (gGridFormatPool) cGridFormatBase;
+			newCell->format->colors[index] = color;
 			cells.InsertCell(column, row, &newCell, 0);
 		}
 		RequestRedraw();
@@ -216,7 +236,4 @@ bool cGZWinGrid::SetCellWrapping(int32_t column, int32_t row, uint8_t wrap)
 	return false;
 }
 #pragma code_seg()
-
-
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 009AC960

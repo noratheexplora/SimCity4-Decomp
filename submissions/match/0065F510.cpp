@@ -26,15 +26,15 @@ struct cSC4VertexHtConstraintSatisfier {
     char pad_0x00[0x28];   // TODO(layout): only the members used here are known
     std::hash_map<long, VertexHeight> vertices;
     char pad_0x3c[0x48 - 0x3c];
-    std::list<VertexPair> differences;
-    bool ApplyHeightToDifferences(long vertex, float height, std::set<long> *changedVertices);
+    std::list<VertexPair> sums;
+    bool ApplyHeightToSums(long vertex, float height, std::set<long> *changedVertices);
 };
 #pragma code_seg(".text$0065F510")
-bool cSC4VertexHtConstraintSatisfier::ApplyHeightToDifferences(long vertex, float height, std::set<long> *changedVertices)
+bool cSC4VertexHtConstraintSatisfier::ApplyHeightToSums(long vertex, float height, std::set<long> *changedVertices)
 {
     bool changed;
-    std::list<VertexPair>::iterator it = differences.begin();
-    while (it != differences.end())
+    std::list<VertexPair>::iterator it = sums.begin();
+    while (it != sums.end())
     {
         long other;
         if (it->a == vertex)
@@ -59,7 +59,7 @@ bool cSC4VertexHtConstraintSatisfier::ApplyHeightToDifferences(long vertex, floa
             return false;
         if (changed)
             changedVertices->insert(other);
-        differences.erase(it++);
+        sums.erase(it++);
     }
     return true;
 }
