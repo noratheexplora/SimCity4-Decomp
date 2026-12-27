@@ -230,7 +230,7 @@ struct tTravelCost
 	uint8_t network;
 	uint8_t pad_0x06;
 	uint8_t flags;
-	int field_0x08;
+	float field_0x08;
 };
 
 struct tCellConnection
@@ -321,7 +321,7 @@ public:
 	char pad_0x882[0x888 - 0x882];
 	bool field_0x888;
 	char pad_0x889[0xb90 - 0x889];
-	int bridgeCost;                                         // +0xb90
+	float bridgeCost;                                        // +0xb90
 	char pad_0xb94[0xc00 - 0xb94];
 	float networkSpeed[13];                                 // +0xc00
 };

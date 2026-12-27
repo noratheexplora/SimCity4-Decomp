@@ -40,7 +40,7 @@ public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
 };
 // system service 0xA417445E, interface 0x000005A4; the slots as in the integrated 0x0076AB50
-class cIGZService000005A4 : public cIGZUnknown
+class cIGZWinMgr : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
@@ -49,12 +49,12 @@ public:
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5c();
-	virtual bool vfn_0x60(int id);   // 0x60
+	virtual bool IsWindowValid(int id);   // +0x60
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual int vfn_0x90();   // 0x90
-	virtual void vfn_0x94(int id);   // 0x94
+	virtual int GZGetFocus();   // +0x90
+	virtual void GZSetFocus(int id);   // +0x94
 };
 class cIGZFramework : public cIGZUnknown
 {
@@ -64,20 +64,20 @@ public:
 };
 cIGZFramework *RZGetFramework();   // 0x008793EC
 // the smart pointer of a system service
-class cService000005A4Ptr
+class cIGZWinMgrPtr
 {
 public:
-	cService000005A4Ptr() : service(0)
+	cIGZWinMgrPtr() : service(0)
 	{
 		cIGZFramework *framework = RZGetFramework();
 		if (framework)
 			framework->GetSystemService(0xa417445e, 0x000005a4, (void **)&service);
 	}
-	~cService000005A4Ptr();   // 0x004177F0
-	operator cIGZService000005A4 *() const { return service; }
+	~cIGZWinMgrPtr();   // 0x004177F0
+	operator cIGZWinMgr *() const { return service; }
 
 private:
-	cIGZService000005A4 *service;
+	cIGZWinMgr *service;
 };
 
 // 0x2c bytes, the class of RZMessage2Standard.cpp
@@ -207,13 +207,13 @@ bool cSC4GamePreferencesWinProc::HandleControlMessage(uint32_t control, void *)
 	}
 	case 0x0a57da65:   // credits
 	{
-		cIGZService000005A4 *service = cService000005A4Ptr();
-		int current = service->vfn_0x90();
+		cIGZWinMgr *service = cIGZWinMgrPtr();
+		int current = service->GZGetFocus();
 		cRZAutoRefCount<cSC4CreditsWinProc> credits(new cSC4CreditsWinProc());
 		credits->ShowDialog(0);
 		credits->RunModal();
-		if (service->vfn_0x60(current))
-			service->vfn_0x94(current);
+		if (service->IsWindowValid(current))
+			service->GZSetFocus(current);
 		return true;
 	}
 	case 0xea57db7e:

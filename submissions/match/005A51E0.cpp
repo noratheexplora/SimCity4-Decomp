@@ -321,20 +321,12 @@ template <class T> __forceinline void ReadComponents(cIGZIStream &stream, cGameV
 	}
 }
 
-class cSC4EffectsResource
+class cSC4EffectsCollection
 {
 public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void SetName(const char *name);
-	virtual const char *Name() const;
-	virtual bool AddToCollection(void *collection);
-	virtual bool Write(void *stream);                           // 0x005A3FC0
-	virtual bool Read(cIGZIStream &stream);                     // +0x1c
+	virtual void vfn_0x00();                                    // vtable 0x00A9F040; only the vptr matters here
 
-private:
-	int field_0x04;
+protected:
 	tDescriptionTable<cSC4EffectDescription> mEffects;                               // +0x08
 	tDescriptionTable<cRZAutoRefCount<cSC4ParticlesDescription> > mParticles;        // +0x28
 	tDescriptionTable<cRZAutoRefCount<cSC4DynamicParticleDescription> > mDynamicParticles;       // +0x48
@@ -346,6 +338,25 @@ private:
 	cSC4CameraParams mCameraParams;                                          // +0xd8
 	cGameVector<tEffectBinding> mEffectBindings;                                          // +0xf4
 	cGameVector<cSC4MessageTriggerDescription> mMessageTriggers;                                              // +0x100
+};
+
+class cISC4EffectsResource
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void SetName(const char *name);
+	virtual const char *Name() const;
+	virtual bool AddToCollection(cSC4EffectsCollection *collection);
+	virtual bool Write(void *stream);                           // 0x005A3FC0
+	virtual bool Read(cIGZIStream &stream);                     // +0x1c
+};
+
+class cSC4EffectsResource : public cISC4EffectsResource, public cSC4EffectsCollection
+{
+public:
+	virtual bool Read(cIGZIStream &stream);
 };
 
 #pragma code_seg(".text$005A51E0")
