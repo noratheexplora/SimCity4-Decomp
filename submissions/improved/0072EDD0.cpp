@@ -102,18 +102,18 @@ public:
 	void Parcellize();
 
 private:
-	void LayNetwork(int startX, int startZ, int endX, int endZ, bool jog);          // 0x0072A2A0
-	void CreateLotsInArea(int x, int z, int width, int depth, uint32_t facing);     // 0x0072D440
+	void DrawStreet(int startX, int startZ, int endX, int endZ, bool jog);          // 0x0072A2A0
+	void CreateLotRemnants(int x, int z, int width, int depth, uint32_t facing);    // 0x0072D440
 
 	char pad_0x08[0x1c];
 	cISC4City *mCity;                     // +0x24
 	char pad_0x28[0x28];
 	cISC4CellView *mView;                 // +0x50
 	char pad_0x54[0x30];
-	uint32_t mLotDepth;                   // +0x84
-	uint32_t mLotWidth;                   // +0x88
-	uint32_t mMinLotWidth;                // +0x8C
-	uint32_t mMaxLotWidth;                // +0x90
+	uint32_t mLotWidth;                   // +0x84
+	uint32_t mLotDepth;                   // +0x88
+	uint32_t mMinLotDepth;                // +0x8C
+	uint32_t mMaxLotDepth;                // +0x90
 	uint32_t mStreetInterval;             // +0x94, cells between two parallel streets
 	bool mCenterStreet;                   // +0x98
 	bool mUpdateZone;                     // +0x99
@@ -142,8 +142,8 @@ void cSC4ZoneDeveloper::Parcellize()
     switch (mSecondaryEdge)
     {
         case kEdgeTop:
-        lotSizeZ = mLotDepth;
-        lotSizeX = mLotWidth;
+        lotSizeZ = mLotWidth;
+        lotSizeX = mLotDepth;
         across = &x;
         acrossFirst = region->mBounds.left;
         acrossLast = region->mBounds.right;
@@ -172,12 +172,12 @@ void cSC4ZoneDeveloper::Parcellize()
         downLast = region->mBounds.bottom;
         downStart = downMinimum = downFirst;
         downMaximum = downLast;
-        downStep = mLotDepth;
-        downStreetOffset = mLotDepth;
+        downStep = mLotWidth;
+        downStreetOffset = mLotWidth;
         break;
         case kEdgeBottom:
-        lotSizeZ = mLotDepth;
-        lotSizeX = mLotWidth;
+        lotSizeZ = mLotWidth;
+        lotSizeX = mLotDepth;
         across = &x;
         acrossFirst = region->mBounds.left;
         acrossLast = region->mBounds.right;
@@ -204,14 +204,14 @@ void cSC4ZoneDeveloper::Parcellize()
         down = &z;
         downFirst = region->mBounds.top;
         downLast = region->mBounds.bottom;
-        downMinimum = downFirst - mLotDepth + 1;
-        downMaximum = downStart = downLast - mLotDepth + 1;
+        downMinimum = downFirst - mLotWidth + 1;
+        downMaximum = downStart = downLast - mLotWidth + 1;
         downStep = -lotSizeZ;
         downStreetOffset = -1;
         break;
         case kEdgeLeft:
-        lotSizeX = mLotDepth;
-        lotSizeZ = mLotWidth;
+        lotSizeX = mLotWidth;
+        lotSizeZ = mLotDepth;
         across = &z;
         acrossFirst = region->mBounds.top;
         acrossLast = region->mBounds.bottom;
@@ -240,12 +240,12 @@ void cSC4ZoneDeveloper::Parcellize()
         downLast = region->mBounds.right;
         downStart = downMinimum = downFirst;
         downMaximum = downLast;
-        downStep = mLotDepth;
-        downStreetOffset = mLotDepth;
+        downStep = mLotWidth;
+        downStreetOffset = mLotWidth;
         break;
         case kEdgeRight:
-        lotSizeX = mLotDepth;
-        lotSizeZ = mLotWidth;
+        lotSizeX = mLotWidth;
+        lotSizeZ = mLotDepth;
         across = &z;
         acrossFirst = region->mBounds.top;
         acrossLast = region->mBounds.bottom;
@@ -272,8 +272,8 @@ void cSC4ZoneDeveloper::Parcellize()
         down = &x;
         downFirst = region->mBounds.left;
         downLast = region->mBounds.right;
-        downMinimum = downFirst - mLotDepth + 1;
-        downMaximum = downStart = downLast - mLotDepth + 1;
+        downMinimum = downFirst - mLotWidth + 1;
+        downMaximum = downStart = downLast - mLotWidth + 1;
         downStep = -lotSizeX;
         downStreetOffset = -1;
         break;
@@ -319,77 +319,77 @@ void cSC4ZoneDeveloper::Parcellize()
         for (*across = acrossStart; acrossMinimum <= *across && *across <= acrossMaximum; *across += acrossStep)
         {
             cISC4Lot *lot = 0;
-            int lotWidth = mLotWidth;
+            int lotDepth = mLotDepth;
             int growth = 0;
             int remaining;
             if (acrossStep > 0)
                 remaining = acrossLast - *across + 1;
             else
-                remaining = *across - acrossFirst + mLotWidth;
+                remaining = *across - acrossFirst + mLotDepth;
             if (remaining > 0)
             {
                 if (lastFacing == backFacing)
                 {
                     if (facing == frontFacing)
                     {
-                        if (remaining <= mMaxLotWidth || remaining < mMinLotWidth * 2)
-                            lotWidth = remaining;
-                        else if (remaining < mMaxLotWidth * 2 - 1 || remaining < streetWidth + mMinLotWidth * 3)
-                            lotWidth = (remaining + 1) / 2;
-                        else if (remaining < streetWidth + mLotWidth * 3)
-                            lotWidth = (remaining + 1) / 3;
+                        if (remaining <= mMaxLotDepth || remaining < mMinLotDepth * 2)
+                            lotDepth = remaining;
+                        else if (remaining < mMaxLotDepth * 2 - 1 || remaining < streetWidth + mMinLotDepth * 3)
+                            lotDepth = (remaining + 1) / 2;
+                        else if (remaining < streetWidth + mLotDepth * 3)
+                            lotDepth = (remaining + 1) / 3;
                     }
                     else
                     {
-                        if (remaining < streetWidth + mMinLotWidth * 2)
-                            lotWidth = remaining;
-                        else if (remaining < streetWidth + mLotWidth * 2)
-                            lotWidth = remaining <= mMaxLotWidth ? remaining : remaining / 2;
+                        if (remaining < streetWidth + mMinLotDepth * 2)
+                            lotDepth = remaining;
+                        else if (remaining < streetWidth + mLotDepth * 2)
+                            lotDepth = remaining <= mMaxLotDepth ? remaining : remaining / 2;
                     }
                 }
                 else
                 {
                     if (facing == frontFacing)
                     {
-                        if (remaining < streetWidth + mMinLotWidth * 2)
-                            lotWidth = remaining;
-                        else if (remaining < streetWidth + mLotWidth * 2)
-                            lotWidth = remaining <= mMaxLotWidth ? remaining : remaining / 2;
+                        if (remaining < streetWidth + mMinLotDepth * 2)
+                            lotDepth = remaining;
+                        else if (remaining < streetWidth + mLotDepth * 2)
+                            lotDepth = remaining <= mMaxLotDepth ? remaining : remaining / 2;
                     }
                     else
                     {
-                        if (remaining < streetWidth + mMinLotWidth * 2)
+                        if (remaining < streetWidth + mMinLotDepth * 2)
                         {
                             if (remaining > 1)
-                                lotWidth = remaining - 1;
+                                lotDepth = remaining - 1;
                         }
-                        else if (remaining < streetWidth + mLotWidth * 2)
+                        else if (remaining < streetWidth + mLotDepth * 2)
                         {
-                            if (remaining - 1 <= mMaxLotWidth)
+                            if (remaining - 1 <= mMaxLotDepth)
                             {
                                 if (remaining > 1)
-                                    lotWidth = remaining - 1;
+                                    lotDepth = remaining - 1;
                             }
                             else
-                                lotWidth = remaining / 2;
+                                lotDepth = remaining / 2;
                         }
                     }
                 }
-                if (acrossExtent <= mMaxLotWidth && downExtent < streetWidth + mLotDepth * 2)
-                    lotWidth = acrossExtent;
-                if (lotWidth != mLotWidth)
+                if (acrossExtent <= mMaxLotDepth && downExtent < streetWidth + mLotWidth * 2)
+                    lotDepth = acrossExtent;
+                if (lotDepth != mLotDepth)
                 {
                     switch (mSecondaryEdge)
                     {
                         case kEdgeTop:
                         case kEdgeBottom:
-                        growth = lotWidth - lotSizeX;
-                        lotSizeX = lotWidth;
+                        growth = lotDepth - lotSizeX;
+                        lotSizeX = lotDepth;
                         break;
                         case kEdgeRight:
                         case kEdgeLeft:
-                        growth = lotWidth - lotSizeZ;
-                        lotSizeZ = lotWidth;
+                        growth = lotDepth - lotSizeZ;
+                        lotSizeZ = lotDepth;
                         break;
                     }
                     if (acrossStep < 0)
@@ -402,7 +402,7 @@ void cSC4ZoneDeveloper::Parcellize()
             cells.right = x + lotSizeX - 1;
             cells.bottom = z + lotSizeZ - 1;
             if (!CreateLot(x, z, lotSizeX, lotSizeZ, facing, &lot, 0, 0, 0))
-                CreateLotsInArea(x, z, lotSizeX, lotSizeZ, facing);
+                CreateLotRemnants(x, z, lotSizeX, lotSizeZ, facing);
             if (growth != 0 && acrossStep > 0)
                 *across += growth;
             if (facing == frontFacing)
@@ -424,7 +424,7 @@ void cSC4ZoneDeveloper::Parcellize()
                             int startZ = z;
                             *down = downLast;
                             bool isAtEdge = *across == acrossFirst || *across == acrossLast;
-                            LayNetwork(startX, startZ, x, z, isAtEdge);
+                            DrawStreet(startX, startZ, x, z, isAtEdge);
                             streetLaid = true;
                         }
                         if (acrossStep > 0)
@@ -467,13 +467,13 @@ void cSC4ZoneDeveloper::Parcellize()
         }
         if (mLayStreets)
         {
-            cellsSinceStreet += mLotDepth;
-            bool isCenter = mCenterStreet && streetLaid && downExtent <= mStreetInterval + mLotDepth + 1 && *down == middle;
+            cellsSinceStreet += mLotWidth;
+            bool isCenter = mCenterStreet && streetLaid && downExtent <= mStreetInterval + mLotWidth + 1 && *down == middle;
             if (cellsSinceStreet >= mStreetInterval || isCenter)
             {
                 int savedDown = *down;
                 *down = savedDown + downStreetOffset;
-                if (isCenter || (downFirst + mLotDepth <= *down && *down <= downLast - mLotDepth))
+                if (isCenter || (downFirst + mLotWidth <= *down && *down <= downLast - mLotWidth))
                 {
                     *across = acrossFirst;
                     int startX = x;
@@ -481,7 +481,7 @@ void cSC4ZoneDeveloper::Parcellize()
                     *across = acrossLast;
                     cellsSinceStreet = 0;
                     bool isAtEdge = *down == downFirst || *down == downLast;
-                    LayNetwork(startX, startZ, x, z, isAtEdge);
+                    DrawStreet(startX, startZ, x, z, isAtEdge);
                     if (downStep > 0)
                         ++savedDown;
                     else

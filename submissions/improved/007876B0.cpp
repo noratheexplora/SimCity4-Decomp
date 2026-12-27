@@ -254,8 +254,8 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
 	virtual uint32_t AddRef();   // 0x04
 	virtual uint32_t Release();   // 0x08
-	virtual uint32_t GetID();   // 0x0c
-	virtual void GetName(cRZString& name);   // 0x10
+	virtual uint32_t GetDepartmentID();   // 0x0c
+	virtual void GetDepartmentName(cRZString& name);   // 0x10
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
@@ -385,7 +385,7 @@ public:
 	virtual void vfn_0xcc();
 	virtual cISC4BudgetSimulator* GetBudgetSimulator();   // 0xd0
 };
-class cISC4App
+class cISC4Simulator
 {
 public:
 	virtual void vfn_0x00();
@@ -398,7 +398,7 @@ public:
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual void* vfn_0x28();   // 0x28
+	virtual void* HiddenPause();   // 0x28
 };
 class cRZVariant
 {
@@ -409,7 +409,7 @@ public:
 	static void* operator new(uint32_t size);   // 0x005E55E0
 };
 extern cISC4City* DAT_00b43cec;
-extern cISC4App* DAT_00b43d5c;
+extern cISC4Simulator* DAT_00b43d5c;
 cIGZCOM* RZGetFramework_COM();                 // 0x0090DDF1
 void* RZGetFontSystem();              // 0x00913C72
 void FormatMoney(__int64 value, cRZString& out);   // 0x005F9AB0
@@ -502,7 +502,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 	cRZString expenseItemName;
 	cRZString unusedText1;
 	cRZString unusedText2;
-	DAT_00b43d5c->vfn_0x28();
+	DAT_00b43d5c->HiddenPause();
 	RZGetFontSystem();
 	if (periodMode == 0)
 	{
@@ -666,7 +666,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 							if (!((budgetKind == 0x6a357b96 || budgetKind == 0xea597195 || budgetKind == 0xa5a72d1) && departments[d]->GetTotalIncome() == 0))
 							{
 								nameDone = 1;
-								departments[d]->GetName(departmentName);
+								departments[d]->GetDepartmentName(departmentName);
 								add_text(win, id++, 0x30, incomeY, departmentName, 0, 0xea85d306, 0x44, 0x55, 0x66);
 								FormatMoney(departments[d]->GetTotalIncome() * costScale, valueText);
 								total += departments[d]->GetTotalIncome() * costScale;
@@ -728,7 +728,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 						{
 							if (!((budgetKind == 0x6a357b96 || budgetKind == 0xea597195 || budgetKind == 0xa5a72d1) && departments[d]->GetIdealMonthlyFunding() == 0))
 							{
-								departments[d]->GetName(departmentName);
+								departments[d]->GetDepartmentName(departmentName);
 								add_image_button2(w, buttonID, 0x12, expenseY, 0x140155b7, 0, 0);
 								set_item(w, buttonID, departments[d]);
 								add_text(win, id++, 0x30, expenseY, departmentName, 0, 0xea85d306, 0x44, 0x55, 0x66);
@@ -754,7 +754,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 									w->GetChildWindowFromIDRecursive(sliderID)->SetFlag(1, false);
 								}
 								bool hasOccupants = false;
-								switch (departments[d]->GetID())
+								switch (departments[d]->GetDepartmentID())
 								{
 								case 0x4a538cc6:
 								case 0x09188f4c:

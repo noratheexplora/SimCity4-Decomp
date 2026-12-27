@@ -21,7 +21,7 @@
 // out each overload group in reverse).
 
 
-class __declspec(novtable) cIGZString : public cIGZUnknown
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -477,7 +477,7 @@ public:
 	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
 };
 
-class __declspec(novtable) cIGZWin : public cIGZUnknown
+class cIGZWin : public cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
@@ -860,8 +860,8 @@ protected:
 	uint32_t fillColor;                       // +0xD4
 };
 
-// ---- f31: the grid/list/tree window cGZWinF (name inferred), second pass.
-// cIGZWinF2 at +0 (vtable 0xAE3240, 60 slots), cGZWin at +4.
+// ---- cGZWinTreeView (class and named slots from the class tables)
+// cIGZWinTreeView at +0 (vtable 0xAE3240, 60 slots), cGZWin at +4.
 class cIGZObjF2 : public cIGZUnknown
 {
 public:
@@ -1002,16 +1002,15 @@ struct cItemInfoF2
 	ChildIdList childIds;   // +0x30
 };
 
-// (what slot 25 takes: a position pair, then the item record)
-struct cAddArgF2
-{
-	int32_t a, b;
-	cItemInfoF2 info;
-};
-
-class __declspec(novtable) cIGZWinF2 : public cIGZUnknown
+class cIGZWinTreeView : public cIGZUnknown
 {
 public:
+	struct TV_NodeInsertInfo
+	{
+		int32_t parentID;
+		int32_t position;   // -2 first child, -3 last child, -4 sorted by text, else the id of the node to insert before
+		cItemInfoF2 info;
+	};
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
@@ -1037,7 +1036,7 @@ public:
 	virtual void ClearExtraObjs() = 0;   // slot 22
 	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14) = 0;   // slot 23
 	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04) = 0;   // slot 24
-	virtual int32_t AddItemRaw(cAddArgF2 *arg) = 0;   // slot 25
+	virtual int32_t InsertNode(TV_NodeInsertInfo *insertInfo) = 0;   // slot 25
 	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos) = 0;   // slot 26
 	virtual bool RemoveItem(int32_t id) = 0;   // slot 27
 	virtual void PullBack() = 0;
@@ -1058,8 +1057,8 @@ public:
 	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v) = 0;   // slot 43
 	virtual bool GetItemFlag44(int32_t id) = 0;
 	virtual bool SetItemFlag44(int32_t id, bool v) = 0;
-	virtual bool Slot46(int32_t id) = 0;
-	virtual bool Slot47(int32_t id) = 0;
+	virtual bool GetNodeVisible(int32_t id) = 0;
+	virtual bool SetNodeVisible(int32_t id) = 0;
 	virtual int32_t GetItemInt88(int32_t id) = 0;
 	virtual bool GetChildIds(int32_t id, int32_t *out) = 0;   // slot 49
 	virtual bool GetItemFlag46(int32_t id) = 0;
@@ -1074,7 +1073,7 @@ public:
 	virtual cGZWin *GetGZWin() = 0;   // slot 59 (0x009CFA36)
 };
 
-class cGZWinF2 : public cIGZWinF2, public cGZWin
+class cGZWinTreeView : public cIGZWinTreeView, public cGZWin
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
@@ -1102,7 +1101,7 @@ public:
 	virtual void ClearExtraObjs();
 	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14);
 	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04);
-	virtual int32_t AddItemRaw(cAddArgF2 *arg);   // 0x009D3A7A
+	virtual int32_t InsertNode(TV_NodeInsertInfo *insertInfo);   // 0x009D3A7A
 	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos);
 	virtual bool RemoveItem(int32_t id);
 	virtual void PullBack();
@@ -1123,8 +1122,8 @@ public:
 	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v);
 	virtual bool GetItemFlag44(int32_t id);
 	virtual bool SetItemFlag44(int32_t id, bool v);
-	virtual bool Slot46(int32_t id);
-	virtual bool Slot47(int32_t id);
+	virtual bool GetNodeVisible(int32_t id);
+	virtual bool SetNodeVisible(int32_t id);
 	virtual int32_t GetItemInt88(int32_t id);
 	virtual bool GetChildIds(int32_t id, int32_t *out);
 	virtual bool GetItemFlag46(int32_t id);
@@ -1171,8 +1170,8 @@ public:
 	void LayoutItem(cItemF2 *item, uint32_t *count, int32_t depth, uint32_t *maxWidth);   // 0x009D2FD6
 	void DrawItem(cItemF2 *item, uint32_t *count, int32_t depth, std::vector<bool> *bits, int32_t flag);   // 0x009D17A8
 
-	cGZWinF2();   // 0x009D2BD1... (ctor 0x009D2BF0)
-	virtual ~cGZWinF2();   // 0x009D2D91 (body)
+	cGZWinTreeView();   // 0x009D2BD1... (ctor 0x009D2BF0)
+	virtual ~cGZWinTreeView();   // 0x009D2D91 (body)
 
 protected:
 	uint32_t f0DC;                  // +0xDC
@@ -1232,40 +1231,40 @@ bool F126TextCmp(cLIText *a, cLIText *b)
 }
 
 #pragma code_seg(".text$009D3A7A")
-int32_t cGZWinF2::AddItemRaw(cAddArgF2 *arg)
+int32_t cGZWinTreeView::InsertNode(TV_NodeInsertInfo *insertInfo)
 {
 	if (!flag11C)
 		Layout3956();
 	if (items.size() != 0)
 	{
-		cItemF2 *parent = FindItem(arg->a);
+		cItemF2 *parent = FindItem(insertInfo->parentID);
 		if (parent)
 		{
 			cItemF2 *item = new cItemF2;
-			item->f04 = arg->b;
+			item->f04 = insertInfo->position;
 			item->id = f0DC++;
-			item->text.Copy(*arg->info.text);
-			item->f1C = arg->info.f04;
-			item->b44 = arg->info.b2C;
+			item->text.Copy(*insertInfo->info.text);
+			item->f1C = insertInfo->info.f04;
+			item->b44 = insertInfo->info.b2C;
 			item->b45 = false;
 			item->b46 = false;
 			item->b4B = false;
-			item->f34 = arg->info.f08;
-			item->f38 = arg->info.f0C;
-			item->f3C = arg->info.f10;
-			item->f40 = arg->info.f14;
-			if (arg->info.obj)
-				item->obj = arg->info.obj;
+			item->f34 = insertInfo->info.f08;
+			item->f38 = insertInfo->info.f0C;
+			item->f3C = insertInfo->info.f10;
+			item->f40 = insertInfo->info.f14;
+			if (insertInfo->info.obj)
+				item->obj = insertInfo->info.obj;
 			else
 				item->obj = defObj;
 			if (int128 < item->obj->Measure(0, 0))
 				int128 = item->obj->Measure(0, 0);
-			item->f24 = arg->info.f1C;
-			item->f28 = arg->info.f20;
-			item->f2C = arg->info.f24;
-			item->f30 = arg->info.f28;
+			item->f24 = insertInfo->info.f1C;
+			item->f28 = insertInfo->info.f20;
+			item->f2C = insertInfo->info.f24;
+			item->f30 = insertInfo->info.f28;
 			item->parent = parent;
-			int32_t pos = arg->b;
+			int32_t pos = insertInfo->position;
 			if (pos == -2)
 			{
 				parent->kids.push_front(item);

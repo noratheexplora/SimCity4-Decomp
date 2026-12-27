@@ -86,7 +86,7 @@ public:
 class cSC4AdvisorUIImageWinProc
 {
 public:
-	void Load(bool load);
+	void LoadModels(bool load);
 	char pad_0x00[0x10];
 	int mood;                                                                // +0x10
 	uint32_t imageID;                                                        // +0x14
@@ -98,7 +98,7 @@ public:
 	int advisor;                                                             // +0x44
 };
 #pragma code_seg(".text$004205D0")
-void cSC4AdvisorUIImageWinProc::Load(bool load)
+void cSC4AdvisorUIImageWinProc::LoadModels(bool load)
 {
 	if (load)
 	{
@@ -154,6 +154,6 @@ void cSC4AdvisorUIImageWinProc::Load(bool load)
 	}
 }
 #pragma code_seg()
-// fixes-bug: secondID was stored before the old image is released; the binary stores it (0x420666) after that Release call
+// fixes-bug: the recorded draft (dec/sub12032008_004205D0_nm.cpp) does not try the small second image when the large one is not found; the binary does (jump at 0x420796 to 0x4207B6). The earlier submissions/improved/004205D0.cpp (PR 105) stored secondID before the old image is released; the binary stores it after that Release call (0x420666)
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 004205D0

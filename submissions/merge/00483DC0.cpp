@@ -1,6 +1,7 @@
 #include <string>
 #include <vector>
 typedef unsigned int uint32_t;
+// codegen-only: novtable, the binary stores only the cRZString vtable where a cRZString is built in line; without the mark cl also stores the interface vtable (1400 bytes instead of 1384)
 class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {

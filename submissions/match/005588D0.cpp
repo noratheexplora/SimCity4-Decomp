@@ -108,7 +108,7 @@ class cSC4AutomatonBase
 {
 public:
 	V16
-	virtual void SetPosition(const cS3DVector3 *position, const cS3DVector3 *direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);        // +0x40
 	V1 V4 V4 V4
 	virtual void SetFlag(int flag, int on);                                     // +0x78
 	virtual bool HasFlag(int flag);                                             // +0x7c
@@ -130,7 +130,7 @@ public:
 	virtual bool StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fromStart);   // 0x0054E920
 
 	char pad_0x008[0x4c - 8];
-	cS3DVector3 center;                 // +0x4c
+	cS3DVector3 destination;            // +0x4c
 	char pad_0x058[0x7c - 0x58];
 	float length;                       // +0x7c
 	char pad_0x080[0x1f0 - 0x80];
@@ -204,15 +204,15 @@ bool cSC4Train::StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fro
 		}
 		else
 			along = front - rear;
-		center = front - along * 0.5f;
+		destination = front - along * 0.5f;
 		float size = along.Length();
 		if (size > 1e-05f)
 		{
 			along *= DAT_00b0a090 / size;
-			SetPosition(&center, &along);
+			MoveTo(&destination, &along);
 		}
 		else
-			SetPosition(&center, 0);
+			MoveTo(&destination, 0);
 		heading = along;
 		SetFlag(0x20, 0);
 	}

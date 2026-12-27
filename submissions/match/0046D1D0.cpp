@@ -1,4 +1,4 @@
-// cSC4DispatchVehicleView: collects the rectangles that cover the view, the main window first (names inferred).
+// cSC4DispatchVehicleView: collects the rectangles that cover the view, the main window first.
 #include <list>
 #include "gzcom.h"
 
@@ -39,18 +39,18 @@ struct cCoverRect
 	cCoverRect(const cCoverRect &o) { *this = o; }
 };
 extern cIGZWin *DAT_00b43dc8;
-bool __cdecl CollectCoveringWindow(cIGZWin *parent, uint32_t id, cIGZWin *window, void *context);   // 0x0046C3C0
+bool __cdecl sEnumChildWindows(cIGZWin *parent, uint32_t id, cIGZWin *window, void *context);   // 0x0046C3C0
 
 class cSC4DispatchVehicleView
 {
 public:
-	void UpdateCoverRects();
+	void BuildWindowClipList();
 private:
 	char pad_0x00[0x9c];
 	std::list<cCoverRect> coverRects;   // +0x9c
 };
 #pragma code_seg(".text$0046D1D0")
-void cSC4DispatchVehicleView::UpdateCoverRects()
+void cSC4DispatchVehicleView::BuildWindowClipList()
 {
 	cIGZWin *mainWindow = DAT_00b43dc8;
 	if (mainWindow)
@@ -62,7 +62,7 @@ void cSC4DispatchVehicleView::UpdateCoverRects()
 		cover.area = area;
 		cover.alpha = 0xff;
 		coverRects.push_back(cover);
-		mainWindow->EnumChildren(0x22ba0121, CollectCoveringWindow, this);
+		mainWindow->EnumChildren(0x22ba0121, sEnumChildWindows, this);
 	}
 }
 #pragma code_seg()

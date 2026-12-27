@@ -1132,5 +1132,5 @@ stopped:
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: a job that is retried was put at the end of the job list; the binary puts it at the front (push_front)
+// fixes-bug: the recorded draft (dec/sub12262113_0081BA80_nm.cpp) puts a job that is retried at the end of the job list; the binary puts it at the front (0x81C125 and three more places)
 // improves: 0081BA80

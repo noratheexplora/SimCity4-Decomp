@@ -250,9 +250,9 @@ inline char ClampAura(int value)
 
 enum
 {
-	kStateIdle, kStateStart, kStateFunding, kStateDepartments, kStateLots, kStateLotValues, kStateLandValue,
+	kStateIdle, kStateStart, kStateFunding, kStateDepartments, kStateLots, kStateLotValues, kStateParks,
 	kStatePollution, kStateSchools, kStateHospitals, kStateCrime, kStateTripLength, kStateCongestion,
-	kStateTransient, kStateSmooth, kStateUpdate, kStateRiots, kStateFade
+	kStateGrid_0x50, kStateSmooth, kStateUpdate, kStateRiots, kStateFade
 };
 
 class cSC4AuraSimulator
@@ -263,34 +263,35 @@ public:
 private:
 	typedef std::map<int, cISC4SimGrid<short> *> DepartmentGridMap;
 
-	void ResetAuraTable();                // 0x0068C000
+	void ComputeTaxRateChangeEffect();    // 0x0068C000
 	char GetLotAura(cISC4Lot *lot);       // 0x0068CE00
-	void UpdateMayorRating();             // 0x0068BFE0
-	void UpdateStrikeGrid();              // 0x0068DA80
+	void ComputeGlobalEffect();           // 0x0068BFE0
+	void FUN_0068da80();                  // 0x0068DA80
 	void FindClusters();                  // 0x0068D4B0
-	void CheckRiot();                     // 0x0068D030
-	void SendUpdateMessage();             // 0x0068BA40
+	void CheckForStartingRiot();          // 0x0068D030
+	void DoEndOfSimulationCycle();        // 0x0068BA40
 
 	char pad_0x00[0xc];
 	bool mbInitialized;                   // +0x0C
-	char pad_0x0D[0x37];
+	char pad_0x0D[0x33];
+	cISC4SimGrid<char> *mAuraGrid;        // +0x40
 	cISC4SimGrid<char> *mCellAura;        // +0x44
-	cISC4SimGrid<char> *mAura;            // +0x48
+	cISC4SimGrid<char> *mGrid_0x48;       // +0x48
 	cISC4SimGrid<char> *mTransientAura;   // +0x4C
-	cISC4SimGrid<char> *mLandmarkAura;    // +0x50
+	cISC4SimGrid<char> *mGrid_0x50;       // +0x50
 	cISC4SimGrid<short> *mGrid_0x54;      // +0x54
-	cISC4SimGrid<short> *mGrid_0x58;      // +0x58
+	cISC4SimGrid<short> *mParkMap;        // +0x58
 	DepartmentGridMap mDepartmentGrids;   // +0x5C
-	cISC4SimGrid<short> *mFundedGrid;     // +0x68
+	cISC4SimGrid<short> *mLandmarkMap;    // +0x68
 	cISC4SimGrid<short> *mWorkGrid;       // +0x6C
 	int mState;                           // +0x70
 	uint32_t mStartDate;                  // +0x74
 	cLotCursor *mLotCursor;               // +0x78
 	int mDepartment;                      // +0x7C, -1 before the first one
 	char pad_0x80[8];
-	int mMayorRating;                     // +0x88
+	int mGlobalEffect;                    // +0x88
 	char pad_0x8C[0x4c];
-	cSC4ResponseCurve *mLandValueCurve;   // +0xD8
+	cSC4ResponseCurve *mParkCurve;        // +0xD8
 	std::vector<cSC4ResponseCurve *> mPollutionCurves;   // +0xDC
 	cSC4ResponseCurve *mSchoolCurve, *mHospitalCurve, *mCrimeCurve, *mTripLengthCurve, *mCongestionCurve;
 	char pad_0xFC[8];
@@ -314,7 +315,7 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 	case kStateFunding:
 	{
 		SC4Percentage funding = gBudgetSimulator->GetDepartmentBudget(0x8a4260a6)->GetFundingPercentage();
-		ApplyGrid(mGrid_0x58, mGrid_0x54, ScaleValue, &funding);
+		ApplyGrid(mParkMap, mGrid_0x54, ScaleValue, &funding);
 		mState = kStateDepartments;
 		break;
 	}
@@ -338,7 +339,7 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 				}
 				if (++it == mDepartmentGrids.end())
 				{
-					*mFundedGrid->GetGrid() = *mWorkGrid->GetGrid();
+					*mLandmarkMap->GetGrid() = *mWorkGrid->GetGrid();
 					mDepartment = -1;
 					mState = kStateLots;
 					break;
@@ -367,7 +368,7 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 			mLotCursor->Reset();
 		if (lotManager->GetLotCount())
 		{
-			ResetAuraTable();
+			ComputeTaxRateChangeEffect();
 			mState = kStateLotValues;
 		}
 		else
@@ -386,7 +387,7 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 			cISC4Lot *lot;
 			if (!mLotCursor->GetNext(lot))
 			{
-				mState = kStateLandValue;
+				mState = kStateParks;
 				break;
 			}
 			char aura = GetLotAura(lot);
@@ -409,10 +410,10 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 		break;
 	}
 
-	case kStateLandValue:
-		if (mLandValueCurve)
+	case kStateParks:
+		if (mParkCurve)
 		{
-			ApplyGrid(mCellAura, mGrid_0x58, AddCurveValue, mLandValueCurve);
+			ApplyGrid(mCellAura, mParkMap, AddCurveValue, mParkCurve);
 			mState = kStatePollution;
 		}
 		break;
@@ -474,23 +475,23 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 			cISC4SimGrid<uint8_t> *grid = gTrafficSimulator->GetCongestionMap();
 			ApplyGridToLots(mCellAura, grid, AddCurveValue, mCongestionCurve);
 		}
-		mState = kStateTransient;
+		mState = kStateGrid_0x50;
 		break;
 
-	case kStateTransient:
-		ApplyGrid<char, char, void>(mCellAura, mLandmarkAura, AddValue, 0);
+	case kStateGrid_0x50:
+		ApplyGrid<char, char, void>(mCellAura, mGrid_0x50, AddValue, 0);
 		mState = kStateSmooth;
 		break;
 
 	case kStateSmooth:
 	{
 		std::vector<std::vector<char> > *source = mCellAura->GetGrid();
-		std::vector<std::vector<char> > *target = mAura->GetGrid();
-		int cellCountX = mAura->GetTractCountX();
-		int cellCountZ = mAura->GetTractCountZ();
-		UpdateMayorRating();
+		std::vector<std::vector<char> > *target = mGrid_0x48->GetGrid();
+		int cellCountX = mGrid_0x48->GetTractCountX();
+		int cellCountZ = mGrid_0x48->GetTractCountZ();
+		ComputeGlobalEffect();
 		float weight = 1.0f - mInertia;
-		int shift = mAura->GetTractShift() - mCellAura->GetTractShift();
+		int shift = mGrid_0x48->GetTractShift() - mCellAura->GetTractShift();
 		for (int x = 0; x < cellCountX; ++x)
 		{
 			for (int z = 0; z < cellCountZ; ++z)
@@ -515,7 +516,7 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 				}
 				if (count)
 				{
-					int aura = sum / count + mMayorRating;
+					int aura = sum / count + mGlobalEffect;
 					char previous = (*target)[x][z];
 					if (previous != kNoValue)
 					{
@@ -536,13 +537,13 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 	}
 
 	case kStateUpdate:
-		UpdateStrikeGrid();
+		FUN_0068da80();
 		mState = kStateRiots;
 		break;
 
 	case kStateRiots:
 		FindClusters();
-		CheckRiot();
+		CheckForStartingRiot();
 		mState = kStateFade;
 		break;
 
@@ -560,7 +561,7 @@ void cSC4AuraSimulator::DoIdle(uint32_t microseconds)
 					(*grid)[x][z] = (char)(value * mTransientFade);
 			}
 		}
-		SendUpdateMessage();
+		DoEndOfSimulationCycle();
 		mState = kStateIdle;
 		break;
 	}

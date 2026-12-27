@@ -25,7 +25,7 @@ struct cISC4PathInfo {
         const cS3DVector3 &point, unsigned char entry, unsigned char exit, float radius);
 };
 struct cISC4NetworkOccupant { V16 V16 V16 V1 virtual cISC4PathInfo *GetPathInfo(); };        // +0xc4
-struct TrafficPathStep {
+struct tLookaheadNode {
     cISC4NetworkOccupant *occupant;
     unsigned char exitEdge;     // +4
     unsigned char entryEdge;    // +5
@@ -33,9 +33,9 @@ struct TrafficPathStep {
     unsigned char pathType;     // +7, low four bits
     int field_0x8;
 };
-typedef std::deque<TrafficPathStep> TrafficPath;
-struct cSC4TrafficNetworkMap { V16 V4 V4 V1 V1 V1 virtual unsigned short GetAutomataCountForLane(cISC4NetworkOccupant *occupant, unsigned long key); }; // +0x6c
-extern cSC4TrafficNetworkMap *DAT_00b43d54;
+typedef std::deque<tLookaheadNode> TrafficPath;
+struct cISC4TrafficNetwork { V16 V4 V4 V1 V1 V1 virtual unsigned short GetAutomataCountForLane(cISC4NetworkOccupant *occupant, unsigned long key); }; // +0x6c
+extern cISC4TrafficNetwork *DAT_00b43d54;
 extern float g_crowdingWeight_b21d2c;
 struct cSC4TrafficAutomaton {
     V16 V4 V4 V4 V1 V1 V1
@@ -84,9 +84,9 @@ bool cSC4TrafficAutomaton::ChooseBestPath(TrafficPath::iterator step, const cS3D
                         continue;
                     distance += nextDistance;
                 }
-                cSC4TrafficNetworkMap *map = DAT_00b43d54;
+                cISC4TrafficNetwork *network = DAT_00b43d54;
                 cISC4NetworkOccupant *occupant = step->occupant;
-                float cost = map->GetAutomataCountForLane(occupant, key) * g_crowdingWeight_b21d2c + distance;
+                float cost = network->GetAutomataCountForLane(occupant, key) * g_crowdingWeight_b21d2c + distance;
                 if (cost >= 0.0f && cost < bestDistance)
                 {
                     bestDistance = cost;

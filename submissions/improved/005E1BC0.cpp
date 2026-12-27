@@ -1,4 +1,4 @@
-// cSC4LotRetainingWallModel::Update: builds the triangles of the wall along one side of a lot where the terrain is higher
+// cSC4LotRetainingWallModel::SetupVertices: builds the triangles of the wall along one side of a lot where the terrain is higher
 // than the lot, updates its bounds, and lights the vertices.
 #include <float.h>
 #include <vector>
@@ -66,22 +66,22 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISC4Lot *GetLot(int x, int z, int);     // +0x18
 };
-class cISTEAltitudeMap
+class cISTETerrain
 {
 public:
 	SLOTS4(0) SLOTS4(1) SLOTS4(2)
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual float GetHeight(int x, int z);           // +0x38
+	virtual float GetAltitudeAtVertex(int x, int z);  // +0x38
 };
 class cISC4LightingManager
 {
 public:
 	SLOTS4(0) SLOTS4(1) SLOTS4(2) SLOTS4(3)
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void GetLight(const cS3DVector3 &position, const cS3DVector3 &normal, uint8_t &red, uint8_t &green, uint8_t &blue);   // +0x4c
+	virtual void GetColor(const cS3DVector3 &position, const cS3DVector3 &normal, uint8_t &red, uint8_t &green, uint8_t &blue);   // +0x4c
 };
 extern cISC4LotManager *DAT_00b43d08;
-extern cISTEAltitudeMap *DAT_00b43cf4;
+extern cISTETerrain *DAT_00b43cf4;
 extern cISC4LightingManager *DAT_00b43ddc;
 void GetSideDirection(cS3DVector3 &direction, int side);   // 0x007F6D10
 
@@ -89,10 +89,10 @@ void GetSideDirection(cS3DVector3 &direction, int side);   // 0x007F6D10
 class cSC4LotRetainingWallModel
 {
 public:
-	bool Update(bool updateShape, bool updateLight, bool *visible, cISC4LotManager *lots, cISTEAltitudeMap *altitudes,
+	bool SetupVertices(bool updateShape, bool updateLight, bool *visible, cISC4LotManager *lots, cISTETerrain *terrain,
 	            cISC4LightingManager *lighting);
 private:
-	bool IsCovered(int x, int z, cISC4LotManager *lots, cISTEAltitudeMap *altitudes);   // 0x005E1240
+	bool SegmentIsAdjacentToFlatLot(int x, int z, cISC4LotManager *lots, cISTETerrain *terrain);   // 0x005E1240
 
 	char pad_0x00[0x34];                             // TODO(layout): the two bases of the class
 	tBounds mBounds;                                 // +0x34
@@ -108,8 +108,8 @@ private:
 };
 
 #pragma code_seg(".text$005E1BC0")
-bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool *visible, cISC4LotManager *lots,
-                                       cISTEAltitudeMap *altitudes, cISC4LightingManager *lighting)
+bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight, bool *visible, cISC4LotManager *lots,
+                                       cISTETerrain *terrain, cISC4LightingManager *lighting)
 {
 	bool changed = false;
 	if (updateShape)
@@ -131,12 +131,12 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 		cISC4Lot *lot = lots->GetLot(lotX, lotZ, 0);
 		if (lot)
 		{
-			if (!altitudes)
-				altitudes = DAT_00b43cf4;
+			if (!terrain)
+				terrain = DAT_00b43cf4;
 			float base = lot->GetAltitude();
 			int count = 0;
 			bool alongX = mSide == 0 || mSide == 2;
-			float next = altitudes->GetHeight(mLeft, mTop);
+			float next = terrain->GetAltitudeAtVertex(mLeft, mTop);
 			float x = mLeft * 16;
 			float z = mTop * 16;
 			int start = alongX ? mLeft : mTop;
@@ -163,11 +163,11 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 			{
 				float first = next;
 				if (alongX)
-					next = altitudes->GetHeight(cell + 1, line);
+					next = terrain->GetAltitudeAtVertex(cell + 1, line);
 				else
-					next = altitudes->GetHeight(line, cell + 1);
+					next = terrain->GetAltitudeAtVertex(line, cell + 1);
 				if ((base < first || base < next)
-				    && !(alongX ? IsCovered(cell, line, lots, altitudes) : IsCovered(line, cell, lots, altitudes)))
+				    && !(alongX ? SegmentIsAdjacentToFlatLot(cell, line, lots, terrain) : SegmentIsAdjacentToFlatLot(line, cell, lots, terrain)))
 				{
 					if (first > base - 0.2f)
 					{
@@ -299,7 +299,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 			else
 			{
 				mWorldBounds.min[0] = mLeft * 16;
-				mWorldBounds.min[1] = altitudes->GetHeight(mLeft, mTop);
+				mWorldBounds.min[1] = terrain->GetAltitudeAtVertex(mLeft, mTop);
 				mWorldBounds.min[2] = mTop * 16;
 				mWorldBounds.max[0] = mWorldBounds.min[0] + 1.0f;
 				mWorldBounds.max[1] = mWorldBounds.min[1] + 1.0f;
@@ -321,7 +321,7 @@ bool cSC4LotRetainingWallModel::Update(bool updateShape, bool updateLight, bool 
 		{
 			cS3DVector3 position(mVertices[i].position.x, mVertices[i].position.y, mVertices[i].position.z);
 			uint8_t red, green, blue;
-			lighting->GetLight(position, normal, red, green, blue);
+			lighting->GetColor(position, normal, red, green, blue);
 			mVertices[i].red = red;
 			mVertices[i].green = green;
 			mVertices[i].blue = blue;

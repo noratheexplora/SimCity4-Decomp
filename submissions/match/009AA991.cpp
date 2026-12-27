@@ -281,7 +281,7 @@ public:
 	virtual void Blit(cIGZUnknown *bitmap, const cRZRect *src, const cRZRect *dst) = 0;   // slot 38
 };
 
-class __declspec(novtable) cIGZWin : public cIGZUnknown
+class cIGZWin : public cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
@@ -722,7 +722,7 @@ struct cCellFormat
 	uint32_t rest[8];
 };
 
-class __declspec(novtable) cIGZWinGrid : public cIGZUnknown
+class cIGZWinGrid : public cIGZUnknown
 {
 public:
 	virtual bool Initialize() = 0;   // 3

@@ -1,4 +1,4 @@
-// cSC4DispatchVehicleView, 0x0046C8B0 (names inferred): builds the texture of a dispatched vehicle (its number as text, or its
+// cSC4DispatchVehicleView::BuildCallNumberDisplay: builds the texture of a dispatched vehicle (its number as text, or its
 // icon) and the corners of the two rectangles that are drawn above it, turned towards the camera.
 #include <math.h>
 #include <set>
@@ -83,7 +83,7 @@ class cISC4AnimatedModel : public virtual cIGZUnknown
 {
 };
 class cS3DModelProcessor;
-class cISC4ViewCamera
+class SC4ViewUtilities
 {
 public:
     void GetZoomAndRotation(int &zoom, int &rotation);          // 0x007F66A0
@@ -169,13 +169,13 @@ public:
 };
 class cIGZGDriver;
 void DeleteTexture(cIGZGDriver *driver, uint32_t texture);      // 0x00604690
-void CreateTexture(cIGZBuffer *image, cIGZGDriver *driver, uint32_t *texture, int, int, int, int);                       // 0x006046D0
-int NextPowerOf2(int size);                 // 0x006046B0
+void SetupTexture(cIGZBuffer *image, cIGZGDriver *driver, uint32_t *texture, int, int, int, int);                       // 0x006046D0
+int GetNearestPowerOfTwo(int size);                 // 0x006046B0
 
 extern cIGZGraphicSystem *DAT_00b43c9c;
 extern cIGZGDriver *DAT_00b43ca4;
 extern cIGZPersistResourceManager *DAT_00b43ca8;
-extern cISC4ViewCamera *DAT_00b43dd8;
+extern SC4ViewUtilities *DAT_00b43dd8;
 extern float DAT_00a88170[];                // height of the rectangle above the ground for each zoom
 
 struct cRZRect
@@ -192,9 +192,9 @@ struct sIconVertex
     float x, y, z, u, v;
 };
 
-struct sDispatchVehicle                     // 0x110 bytes
+struct TrackInfo                     // 0x110 bytes
 {
-    sDispatchVehicle();                     // 0x0046C5A0
+    TrackInfo();                     // 0x0046C5A0
 
     bool HasFlag(uint32_t flag) const { return (flags & flag) != 0; }
 
@@ -223,9 +223,9 @@ struct sDispatchVehicle                     // 0x110 bytes
 class cSC4DispatchVehicleView
 {
 public:
-    typedef std::multimap<uint8_t, sDispatchVehicle> VehicleMap;
-    void UpdateVertices(sDispatchVehicle &vehicle);             // 0x0046C8B0
-    void Sort(cISC4Occupant *occupant);                         // 0x0046C600
+    typedef std::multimap<uint8_t, TrackInfo> VehicleMap;
+    void BuildCallNumberDisplay(TrackInfo &vehicle);             // 0x0046C8B0
+    void SortIndicatorPriority(cISC4Occupant *occupant);        // 0x0046C600
 
     char pad_0x00[0x2c];
     uint32_t colors[7];                     // +0x2c
@@ -235,14 +235,14 @@ public:
     uint32_t count[7];                      // +0x7c
 };
 #pragma code_seg(".text$0046C8B0")
-void cSC4DispatchVehicleView::UpdateVertices(sDispatchVehicle &vehicle)
+void cSC4DispatchVehicleView::BuildCallNumberDisplay(TrackInfo &vehicle)
 {
     cRZRect iconRect(0, 0, 1, 1);
     int textureSize = 32;
     float imageZ, iconZ;
     cIGZBuffer *image;
     cIGZGraphicSystem *graphics = DAT_00b43c9c;
-    cISC4ViewCamera *camera = DAT_00b43dd8;
+    SC4ViewUtilities *camera = DAT_00b43dd8;
     if (vehicle.HasFlag(0x40))
         return;
     if (vehicle.texture != 0)
@@ -265,9 +265,9 @@ void cSC4DispatchVehicleView::UpdateVertices(sDispatchVehicle &vehicle)
             if (iconRect.right > 32 || iconRect.bottom > 32)
             {
                 if (iconRect.right > iconRect.bottom)
-                    textureSize = NextPowerOf2(iconRect.right);
+                    textureSize = GetNearestPowerOfTwo(iconRect.right);
                 else
-                    textureSize = NextPowerOf2(iconRect.bottom);
+                    textureSize = GetNearestPowerOfTwo(iconRect.bottom);
             }
             if (graphics != 0)
             {
@@ -282,7 +282,7 @@ void cSC4DispatchVehicleView::UpdateVertices(sDispatchVehicle &vehicle)
                         }
                         font->DrawTextLine(image, 0, 0, text.c_str(), text.size(), 0xff000000, 0x8000000, 0, 0);
                         if (DAT_00b43ca4 != 0)
-                            CreateTexture(image, DAT_00b43ca4, &vehicle.texture, 1, 0, 0, 0);
+                            SetupTexture(image, DAT_00b43ca4, &vehicle.texture, 1, 0, 0, 0);
                     }
                     image->Release();
                 }
@@ -323,7 +323,7 @@ void cSC4DispatchVehicleView::UpdateVertices(sDispatchVehicle &vehicle)
                 return;
         }
         if (DAT_00b43ca4 != 0)
-            CreateTexture(image, DAT_00b43ca4, &vehicle.texture, 1, 0, 0, 0);
+            SetupTexture(image, DAT_00b43ca4, &vehicle.texture, 1, 0, 0, 0);
         iconRect.right = image->Width();
         iconRect.bottom = image->Height();
         image->Release();
@@ -333,7 +333,7 @@ void cSC4DispatchVehicleView::UpdateVertices(sDispatchVehicle &vehicle)
         {
             vehicle.width = 35.0f;
             vehicle.height = 35.0f;
-            textureSize = NextPowerOf2(iconRect.right);
+            textureSize = GetNearestPowerOfTwo(iconRect.right);
             iconRect.right = (int)(iconRect.right * 0.25f);
             float frameWidth = (float)iconRect.right;
             float frameLeft = frameWidth * (uint8_t)vehicle.iconState;

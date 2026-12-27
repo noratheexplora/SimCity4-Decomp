@@ -1,5 +1,6 @@
 #include <string>
 #include <vector>
+// codegen-only: novtable, the binary stores only the cRZString vtable where a cRZString is built in line; without the mark cl also stores the interface vtable (006A0BA0: 684 bytes instead of 677)
 class __declspec(novtable) cIGZUnknown
 {
 public:

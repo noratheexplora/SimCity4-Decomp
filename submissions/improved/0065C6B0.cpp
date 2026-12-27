@@ -34,7 +34,7 @@ public:
 };
 cIGZServiceFramework *RZGetFramework();                                     // 0x008793EC
 
-class cISTETerrainView
+class cISC4City
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -49,15 +49,15 @@ public:
 	virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12c(); virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13c();
 	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c();
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
-	virtual void GetHeightRange(float x, float z, float *lowest, float *highest);   // +0x17c
+	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);          // +0x17c
 };
-extern cISTETerrainView *gTerrainView;      // 0x00B43CEC
+extern cISC4City *gCity;                    // 0x00B43CEC
 extern bool gUndergroundTablesReady;        // 0x00B46870
 extern bool gNetworkTablesReady;            // 0x00B45250
 void InitUndergroundTables();               // 0x0065AE80
 void InitNetworkTables();                   // 0x0061C690
 
-struct sTunnelVertex
+struct sUndergroundVertex
 {
 	cS3DVector3 position;
 	uint32_t color;
@@ -65,9 +65,9 @@ struct sTunnelVertex
 	void SetTexture(float newU, float newV) { u = newU; v = newV; }
 };
 
-struct sTunnelQuad
+struct sUndergroundQuad
 {
-	sTunnelVertex quad[4];
+	sUndergroundVertex quad[4];
 };
 
 struct cS3DMatrix4
@@ -86,10 +86,10 @@ struct cS3DMatrix4
 // binary as a counted element loop in place, where the build's std::vector
 // calls a copy function.
 // codegen-only: __forceinline, plain inline tested (cl then calls Remove).
-class cTunnelVertexArray
+class cUndergroundVertexArray
 {
 public:
-	__forceinline void Remove(sTunnelVertex *from, sTunnelVertex *to)
+	__forceinline void Remove(sUndergroundVertex *from, sUndergroundVertex *to)
 	{
 		for (int left = finish - to; left > 0; --left)
 		{
@@ -101,13 +101,13 @@ public:
 	}
 	__forceinline void clear() { Remove(start, finish); }
 
-	sTunnelVertex *start, *finish, *capacity;
+	sUndergroundVertex *start, *finish, *capacity;
 };
 
-struct sTunnelProfile
+struct sCustomGeometryInfo
 {
 	char pad_0x00[0x38];
-	sTunnelVertex *vertices;        // +0x38
+	sUndergroundVertex *vertices;   // +0x38
 	int *leftIndex;                 // +0x3c
 	int pad_0x40;
 	int *rightIndex;                // +0x44
@@ -117,14 +117,14 @@ struct sTunnelProfile
 	int pad_0x60;
 	int count;                      // +0x64
 	char pad_0x68[0x78 - 0x68];
-	uint32_t wallTexture;           // +0x78
+	uint32_t segmentTexture;        // +0x78
 	char pad_0x7c[0x8c - 0x7c];
-	uint32_t modelInstance;         // +0x8c
+	uint32_t baseTexture;           // +0x8c
 };
 
-struct sTunnelPlacement { int field_0x00, corner0; int pad_0x08[2]; int corner1; int pad_0x14[2]; int corner2; int pad_0x20[2]; int corner3; };
+struct sUndergroundPlacement { int field_0x00, corner0; int pad_0x08[2]; int corner1; int pad_0x14[2]; int corner2; int pad_0x20[2]; int corner3; };
 
-class cISC4Occupant
+class cISC4NetworkOccupant
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -141,9 +141,9 @@ public:
 	virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14c(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c(); virtual void vfn_0x160();
 	virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c(); virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17c(); virtual void vfn_0x180();
 	virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18c(); virtual void vfn_0x190();
-	virtual sTunnelProfile *GetProfile();                                       // +0x194
+	virtual sCustomGeometryInfo *GetCustomGeometryInfo();                       // +0x194
 };
-class cISC4OccupantPlacement
+class cISC4Occupant
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -154,38 +154,38 @@ public:
 
 // TODO(layout): the members in between belong to cSC4NetworkOccupant, whose
 // other fields this function does not touch.
-class cSC4UndergroundOccupant : public cISC4Occupant, public cISC4OccupantPlacement
+class cSC4UndergroundOccupant : public cISC4NetworkOccupant, public cISC4Occupant
 {
 public:
-	bool Init(sTunnelPlacement *placement);             // 0x00619050 (base class)
-	bool Init(sTunnelPlacement *placement, int networkType, sTunnelProfile *newProfile);
+	bool Init(sUndergroundPlacement *placement);        // 0x00619050 (base class)
+	bool Init(sUndergroundPlacement *placement, int networkType, sCustomGeometryInfo *newGeometryInfo);
 
 	char pad_0x08[0x9c - 0x8];
-	sTunnelQuad surface;                                // +0x9c
+	sUndergroundQuad surface;                           // +0x9c
 	char pad_0xfc[0x124 - 0xfc];
 	cS3DVector3 lowest, highest;                        // +0x124, +0x130
 	char pad_0x13c[0x178 - 0x13c];
-	void *wallTexture;                                  // +0x178
-	int vertexCount;                                    // +0x17c
-	cTunnelVertexArray sides[4];                // +0x180
-	void *model;                                        // +0x1b0
-	cTunnelVertexArray field_0x1b4, field_0x1c0;
+	void *segmentTexture;                               // +0x178
+	int segmentCount;                                   // +0x17c
+	cUndergroundVertexArray segments[4];        // +0x180
+	void *baseTexture;                                  // +0x1b0
+	cUndergroundVertexArray baseVertices, outlineVertices;
 	int field_0x1cc[6];
-	cTunnelVertexArray field_0x1e4, field_0x1f0;
-	cS3DMatrix4 transform;                              // +0x1fc
-	float lowestGround, highestGround;                  // +0x23c
+	cUndergroundVertexArray firstVertices, secondVertices;
+	cS3DMatrix4 modelTransform;                         // +0x1fc
+	int cellX, cellZ;                                   // +0x23c
 	int pad_0x244;
 	bool field_0x248, field_0x249, field_0x24a;
 	int corner0, corner1, corner2, corner3;             // +0x24c
 	int pad_0x25c;
-	bool field_0x260, field_0x261;
+	bool field_0x260, needsGeometry;
 	int networkType;                                    // +0x264
 	int pad_0x268;
-	sTunnelProfile *profile;                            // +0x26c
+	sCustomGeometryInfo *geometryInfo;                  // +0x26c
 };
 
 #pragma code_seg(".text$0065C6B0")
-bool cSC4UndergroundOccupant::Init(sTunnelPlacement *placement, int newNetworkType, sTunnelProfile *newProfile)
+bool cSC4UndergroundOccupant::Init(sUndergroundPlacement *placement, int newNetworkType, sCustomGeometryInfo *newGeometryInfo)
 {
 	if (!gUndergroundTablesReady)
 	{
@@ -197,7 +197,7 @@ bool cSC4UndergroundOccupant::Init(sTunnelPlacement *placement, int newNetworkTy
 	if (!IsInitialized())
 	{
 		networkType = newNetworkType;
-		profile = newProfile;
+		geometryInfo = newGeometryInfo;
 		corner0 = placement->corner0;
 		corner1 = placement->corner1;
 		corner2 = placement->corner2;
@@ -209,51 +209,51 @@ bool cSC4UndergroundOccupant::Init(sTunnelPlacement *placement, int newNetworkTy
 		surface.quad[3].SetTexture(1.0f, 0.0f);
 		cS3DVector3 position;
 		GetPosition(&position);
-		gTerrainView->GetHeightRange(position.x, position.z, &lowestGround, &highestGround);
-		transform.SetIdentity();
+		gCity->PositionToCell(position.x, position.z, &cellX, &cellZ);
+		modelTransform.SetIdentity();
 		field_0x248 = false;
 		field_0x249 = false;
 		field_0x24a = false;
-		profile = GetProfile();
+		geometryInfo = GetCustomGeometryInfo();
 		cGZPersistResourceKey key;
 		key.type = 0x7ab50e44;
 		key.group = 0x891b0e1a;
-		key.instance = profile->modelInstance;
+		key.instance = geometryInfo->baseTexture;
 		cResourceLoaderPtr loader;
 		cIGZServiceFramework *framework = RZGetFramework();
 		if (framework)
 			framework->GetSystemService(0x1ac0e11a, 0xfac0e219, (void **)&loader.object);
-		loader->Load(key, &model);
-		key.instance = profile->wallTexture;
-		loader->Load(key, &wallTexture);
+		loader->Load(key, &baseTexture);
+		key.instance = geometryInfo->segmentTexture;
+		loader->Load(key, &segmentTexture);
 		for (int i = 0; i < 6; ++i)
 			field_0x1cc[i] = 0;
 		for (int side = 0; side < 4; ++side)
-			sides[side].clear();
-		vertexCount = 0;
-		field_0x1b4.clear();
-		field_0x1c0.clear();
-		field_0x1e4.clear();
-		field_0x1f0.clear();
+			segments[side].clear();
+		segmentCount = 0;
+		baseVertices.clear();
+		outlineVertices.clear();
+		firstVertices.clear();
+		secondVertices.clear();
 		field_0x260 = false;
-		field_0x261 = false;
+		needsGeometry = false;
 		GetBoundingBox(&lowest, &highest);
-		int count = profile->count;
-		std::vector<float> width(profile->count);
+		int count = geometryInfo->count;
+		std::vector<float> width(geometryInfo->count);
 		for (int n = 0; n < count; ++n)
 		{
-			int left = profile->leftIndex[n];
-			int right = profile->rightIndex[n];
-			float dx = profile->vertices[left].position.x - profile->vertices[right].position.x;
-			float dz = profile->vertices[left].position.z - profile->vertices[right].position.z;
+			int left = geometryInfo->leftIndex[n];
+			int right = geometryInfo->rightIndex[n];
+			float dx = geometryInfo->vertices[left].position.x - geometryInfo->vertices[right].position.x;
+			float dz = geometryInfo->vertices[left].position.z - geometryInfo->vertices[right].position.z;
 			width[n] = sqrtf(dx * dx + dz * dz);
 		}
-		profile->leftShare[0] = 1.0f;
-		profile->rightShare[4] = 1.0f;
+		geometryInfo->leftShare[0] = 1.0f;
+		geometryInfo->rightShare[4] = 1.0f;
 		for (int k = 1; k < count; ++k)
 		{
-			profile->leftShare[k] = width[k] / (width[count - k] + width[k]);
-			profile->rightShare[count - 1 - k] = profile->leftShare[k];
+			geometryInfo->leftShare[k] = width[k] / (width[count - k] + width[k]);
+			geometryInfo->rightShare[count - 1 - k] = geometryInfo->leftShare[k];
 		}
 	}
 	return true;

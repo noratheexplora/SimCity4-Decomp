@@ -172,11 +172,11 @@ private:
 	char pad_0x04[0x3c];
 	cS3DVector3 position;      // +0x40
 	cS3DVector3 destination;   // +0x4c
-	cS3DVector3 velocity;      // +0x58
+	cS3DVector3 direction;     // +0x58
 	char pad_0x64[0x40];
 	cS3DVector3 field_0xa4;    // added to the walking direction
 	char pad_0xb0[0xf0];
-	cTimedValue timedValue;    // +0x1a0
+	cTimedValue currentSpeed;  // +0x1a0
 };
 
 #pragma code_seg(".text$0050CF90")
@@ -230,19 +230,19 @@ bool cSC4Automaton::DoRandomWalkTick(float elapsed)
 			walk->direction.Set((float)cos(angle), 0.0f, (float)sin(angle));
 		}
 
-		cS3DVector3 direction = walk->direction;
+		cS3DVector3 newDirection = walk->direction;
 		if (!CheckAutomataFlag(0x4000))
-			direction += field_0xa4;
+			newDirection += field_0xa4;
 		cS3DVector3 newPosition = position;
-		direction = direction * (elapsed * 0.002f) + velocity;
-		direction.Normalize();
-		newPosition += direction * timedValue.GetCurrent() * GetSpeedModifier() * elapsed;
+		newDirection = newDirection * (elapsed * 0.002f) + direction;
+		newDirection.Normalize();
+		newPosition += newDirection * currentSpeed.GetCurrent() * GetSpeedModifier() * elapsed;
 		cISC4TrafficNetwork *trafficNetwork = DAT_00b43cec->GetTrafficNetwork();
 		if (!CheckAutomataFlag(0x20000))
 			trafficNetwork->ConstrainVectorToNetworkTile(position, newPosition, 0xc49);
 		else if (!CheckAutomataFlag(0x40000))
 			newPosition[1] = trafficNetwork->GetRoadAltitude(newPosition[0], newPosition[2]);
-		MoveTo(newPosition, direction);
+		MoveTo(newPosition, newDirection);
 		if (!CheckAutomataFlag(0x4000))
 			vfn_0x1a4();
 	}

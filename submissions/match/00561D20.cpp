@@ -1,7 +1,7 @@
-struct V3 { float x, y, z; };
-struct V2 { float x, z; };
-class cSC4TrafficNetworkMap;   // name inferred
-struct World {
+struct cS3DVector3 { float x, y, z; };
+struct cS3DVector2 { float x, z; };
+class cISC4LotManager;
+struct cISC4City {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -11,7 +11,7 @@ struct World {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32();
-    virtual cSC4TrafficNetworkMap* GetNetworkMap();          // +0x84
+    virtual cISC4LotManager* GetLotManager();                // +0x84
     virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
     virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
     virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
@@ -27,12 +27,12 @@ struct World {
     virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85();
     virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
     virtual void v90(); virtual void v91(); virtual void v92();
-    virtual unsigned int GetCellCountX();          // +0x174
-    virtual unsigned int GetCellCountZ();          // +0x178
+    virtual unsigned int CellCountX();          // +0x174
+    virtual unsigned int CellCountZ();          // +0x178
 };
-extern World* g_world_b43cec;
-// 0x00561A30: false when the cell is outside the city, blocked or a lot (name inferred)
-bool __cdecl CanDriveInCell(int x, int z, cSC4TrafficNetworkMap* network, unsigned int cellCountX, unsigned int cellCountZ, float worldX, float worldZ);
+extern cISC4City* g_world_b43cec;
+// 0x00561A30: false when the cell is outside the city, has water or is taken; asks the lot manager for the lot of the cell
+bool __cdecl CanDriveOnCell(int x, int z, cISC4LotManager* lotManager, unsigned int cellCountX, unsigned int cellCountZ, float worldX, float worldZ);
 
 inline int FloorCell(float v)
 {
@@ -45,15 +45,15 @@ inline int FloorCell(float v)
 }
 
 struct cSC4Vehicle {
-    bool GetPlayerDriveLotIntersection(const V3* from, const V3* to, V2* hit, V2* normal);
+    bool GetPlayerDriveLotIntersection(const cS3DVector3* from, const cS3DVector3* to, cS3DVector2* hit, cS3DVector2* normal);
 };
 
 #pragma code_seg(".text$00561D20")
-bool cSC4Vehicle::GetPlayerDriveLotIntersection(const V3* from, const V3* to, V2* hit, V2* normal)
+bool cSC4Vehicle::GetPlayerDriveLotIntersection(const cS3DVector3* from, const cS3DVector3* to, cS3DVector2* hit, cS3DVector2* normal)
 {
-    cSC4TrafficNetworkMap* network = g_world_b43cec->GetNetworkMap();
-    unsigned int cellCountX = g_world_b43cec->GetCellCountX();
-    unsigned int cellCountZ = g_world_b43cec->GetCellCountZ();
+    cISC4LotManager* lotManager = g_world_b43cec->GetLotManager();
+    unsigned int cellCountX = g_world_b43cec->CellCountX();
+    unsigned int cellCountZ = g_world_b43cec->CellCountZ();
     bool result = false;
     int fromCellX = FloorCell(from->x);
     int fromCellZ = FloorCell(from->z);
@@ -63,9 +63,9 @@ bool cSC4Vehicle::GetPlayerDriveLotIntersection(const V3* from, const V3* to, V2
         return false;
     float startZ = from->z;
     float startX = from->x;
-    if (!CanDriveInCell(fromCellX, fromCellZ, network, cellCountX, cellCountZ, startX, startZ))
+    if (!CanDriveOnCell(fromCellX, fromCellZ, lotManager, cellCountX, cellCountZ, startX, startZ))
         return false;
-    if (CanDriveInCell(toCellX, toCellZ, network, cellCountX, cellCountZ, to->x, to->z))
+    if (CanDriveOnCell(toCellX, toCellZ, lotManager, cellCountX, cellCountZ, to->x, to->z))
         return false;
     int stepX = 1, edgeX = 0, stepZ = 1, edgeZ = 0;
     if (fromCellX > toCellX) { stepX = -1; edgeX = 1; }
@@ -86,11 +86,11 @@ bool cSC4Vehicle::GetPlayerDriveLotIntersection(const V3* from, const V3* to, V2
         if (z != toCellZ) {
             hitZ = (float)((z + edgeZ + stepZ) * 16);
             timeZ = (hitZ - from->z) / dz;
-            hitX = timeZ * dz + from->x;
+            hitX = timeZ * dz + from->x;   // the binary multiplies by dz here too, not by dx
         }
         if (timeX < timeZ) {
             x += stepX;
-            if (!CanDriveInCell(x, z, network, cellCountX, cellCountZ, hitX, hitZ)) {
+            if (!CanDriveOnCell(x, z, lotManager, cellCountX, cellCountZ, hitX, hitZ)) {
                 float fromZ = from->z;
                 hit->x = hitX;
                 hit->z = timeX * dz + fromZ;
@@ -103,7 +103,7 @@ bool cSC4Vehicle::GetPlayerDriveLotIntersection(const V3* from, const V3* to, V2
             }
         } else {
             z += stepZ;
-            if (!CanDriveInCell(x, z, network, cellCountX, cellCountZ, hitX, hitZ)) {
+            if (!CanDriveOnCell(x, z, lotManager, cellCountX, cellCountZ, hitX, hitZ)) {
                 hit->x = timeZ * dx + from->x;
                 hit->z = hitZ;
                 result = true;

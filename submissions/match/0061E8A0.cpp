@@ -130,7 +130,7 @@ public:
 	virtual float GetAltitudeAtVertex(int x, int z);               // +0x38
 	SLOT(0x3c) SLOT(0x40) SLOT(0x44) SLOT(0x48) SLOT(0x4c) SLOT(0x50) SLOT(0x54) SLOT(0x58) SLOT(0x5c)
 	SLOT(0x60) SLOT(0x64) SLOT(0x68) SLOT(0x6c) SLOT(0x70) SLOT(0x74)
-	virtual float GetAltitude(float x, float z);                 // +0x78
+	virtual float GetWaterLevel(float x, float z);               // +0x78, 0x007449B0: water level at the nearest vertex
 	SLOT(0x7c) SLOT(0x80) SLOT(0x84) SLOT(0x88) SLOT(0x8c) SLOT(0x90) SLOT(0x94) SLOT(0x98) SLOT(0x9c)
 	SLOT(0xa0) SLOT(0xa4) SLOT(0xa8) SLOT(0xac) SLOT(0xb0) SLOT(0xb4) SLOT(0xb8) SLOT(0xbc)
 	SLOT(0xc0) SLOT(0xc4) SLOT(0xc8) SLOT(0xcc) SLOT(0xd0) SLOT(0xd4) SLOT(0xd8) SLOT(0xdc)
@@ -138,13 +138,13 @@ public:
 	SLOT(0x100) SLOT(0x104) SLOT(0x108) SLOT(0x10c) SLOT(0x110) SLOT(0x114) SLOT(0x118) SLOT(0x11c)
 	SLOT(0x120) SLOT(0x124) SLOT(0x128) SLOT(0x12c) SLOT(0x130) SLOT(0x134) SLOT(0x138) SLOT(0x13c)
 	SLOT(0x140) SLOT(0x144) SLOT(0x148)
-	virtual bool vfn_0x14c();                                    // +0x14c, chooses world or cell altitudes below
+	virtual bool GetWaterSurfaceDisplayState();                  // +0x14c
 };
 extern cISTETerrain *DAT_00b43cf4;
-struct cViewCamera { char pad_0x00[0x1c]; float yaw; };          // +0x1c
-extern cViewCamera *DAT_00b43dd8;
+struct SC4ViewUtilities { char pad_0x00[0x1c]; float yaw; };          // +0x1c
+extern SC4ViewUtilities *DAT_00b43dd8;
 float GetViewAngle(int rotation);                                // 0x007F6CB0
-uint32_t FindModelInstanceID(cISC4Occupant *occupant, int zoom, int rotation, int modelRotation, bool viewIndependent, int, int);   // 0x00497180
+uint32_t GetModelInstanceID(cISC4Occupant *occupant, int zoom, int rotation, int modelRotation, bool viewIndependent, int, int);   // 0x00497180
 
 struct cModelMaterial
 {
@@ -180,7 +180,7 @@ public:
 	using cS3DModelInstanceRoot::Release;
 	cSC4NetworkOccupantModelInstance();                          // 0x00614A30
 	void *operator new(size_t size);                             // 0x00801B00
-	bool SetModel(cIGZUnknown *model, int lod);                  // 0x00614890
+	bool Init(cIGZUnknown *model, int lod);                      // 0x00614890
 	void Prelight();                                             // 0x00614350
 	void DrapeOnPlanes(uint32_t rotation, bool flip, const cS3DVector3 &planeA, const cS3DVector3 &planeB, const cS3DVector3 &origin, bool otherDiagonal);   // 0x00614A90
 	void Update(bool rebuild);                                   // 0x00616800
@@ -253,7 +253,7 @@ void cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances(int zoom, int rotat
         cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
         bool viewIndependent = !properties->HasProperty(0x27812821);
         int modelRotation = GetRotation();
-        key.instance = FindModelInstanceID(this, zoom, rotation, modelRotation, viewIndependent, 0, 0);
+        key.instance = GetModelInstanceID(this, zoom, rotation, modelRotation, viewIndependent, 0, 0);
         if (!key.instance)
             return;
         bool keepLighting = properties->HasProperty(0x6a845768);
@@ -261,7 +261,7 @@ void cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances(int zoom, int rotat
         if (DAT_00b45254->GetResource(key, 0x9ad0e7e3, (void **)&model, 0, 0))
         {
             cRZAutoRefCount<cSC4NetworkOccupantModelInstance> instance(new cSC4NetworkOccupantModelInstance);
-            if (instance && instance->SetModel(model, 0))
+            if (instance && instance->Init(model, 0))
             {
                 cS3DTransform transform;
                 instance->GetTransform(transform);
@@ -282,16 +282,16 @@ void cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances(int zoom, int rotat
                     uint32_t x, z;
                     GetOccupiedCell(x, z);
                     float lowest;
-                    if (terrain->vfn_0x14c())
+                    if (terrain->GetWaterSurfaceDisplayState())
                     {
                         float left = (float)(x * 16);
                         float right = left + 16.0f;
                         float top = (float)(z * 16);
                         float bottom = top + 16.0f;
-                        float height0 = terrain->GetAltitude(left, top);
-                        float height1 = terrain->GetAltitude(right, top);
-                        float height2 = terrain->GetAltitude(right, bottom);
-                        float height3 = terrain->GetAltitude(left, bottom);
+                        float height0 = terrain->GetWaterLevel(left, top);
+                        float height1 = terrain->GetWaterLevel(right, top);
+                        float height2 = terrain->GetWaterLevel(right, bottom);
+                        float height3 = terrain->GetWaterLevel(left, bottom);
                         lowest = std::min(std::min(height0, height1), std::min(height2, height3));
                     }
                     else
@@ -355,7 +355,7 @@ void cSC4NetworkOccupantWithPreBuiltModel::GetModelInstances(int zoom, int rotat
             if (DAT_00b45254->GetResource(key, 0x9ad0e7e3, (void **)&model, 0, 0))
             {
                 cRZAutoRefCount<cSC4NetworkOccupantModelInstance> instance(new cSC4NetworkOccupantModelInstance);
-                if (instance && instance->SetModel(model, 0))
+                if (instance && instance->Init(model, 0))
                 {
                     cS3DTransform transform;
                     instance->GetTransform(transform);

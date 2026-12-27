@@ -34,17 +34,17 @@ struct cISC4EffectsManager
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual float GetTallestBuildingAltitude();                      // +0x28
 };
-struct cAltitudeSource_00B43CF4
+struct cISTETerrain
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual float GetAltitude();                      // +0x58
+	virtual float MaxHeight();                        // +0x58
 };
 extern cISC4EffectsManager *DAT_00b43d1c;
-extern cAltitudeSource_00B43CF4 *DAT_00b43cf4;
+extern cISTETerrain *DAT_00b43cf4;
 struct cSC4Airplane
 {
 	enum { kLandStart, kLandToFirstCorner, kLandPattern, kLandFinal, kLandTaxi };
@@ -82,9 +82,9 @@ struct cSC4Airplane
 #pragma code_seg(".text$004FD750")
 float cSC4Airplane::GetBaseAltitude()
 {
-	cAltitudeSource_00B43CF4 *source = DAT_00b43cf4;
+	cISTETerrain *terrain = DAT_00b43cf4;
 	float a = DAT_00b43d1c->GetTallestBuildingAltitude();
-	float b = source->GetAltitude();
+	float b = terrain->MaxHeight();
 	return Max(b, a);
 }
 #pragma code_seg()

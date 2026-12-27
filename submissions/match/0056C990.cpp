@@ -24,33 +24,31 @@ struct cS3DVector3
 };
 inline float cS3DVector3::Length() const { return (float)sqrt(x * x + y * y + z * z); }
 
-class cISC4OccupantModel
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void GetBoundingBox(cS3DVector3 *minimum, cS3DVector3 *maximum);           // +0x28
-};
-// interface 0xe9793a65 of an occupant that stands on a lot
-class cISC4BuildingOccupant
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual cISC4OccupantModel *AsOccupant();                                            // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual int GetCompletionPercent();                                                      // +0x24
-};
 struct cISC4Occupant
 {
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual void AddRef(); virtual void Release();
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void GetPosition(cS3DVector3 *position);                                   // +0x20
+	virtual void vfn_0x24();
+	virtual void GetBoundingBox(cS3DVector3 *minimum, cS3DVector3 *maximum);           // +0x28
+};
+// interface 0xe9793a65
+class cISC4PropOccupant
+{
+public:
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
+	virtual cISC4Occupant *AsOccupant();                                                 // +0x0c
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+	virtual int GetOrientation();                                                        // +0x24
+};
+struct cISC4Lot
+{
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual void AddRef(); virtual void Release();
 };
 struct cISC4LotManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cISC4Occupant *GetOccupantAt(const cS3DVector3 &position);                 // +0x14
+	virtual cISC4Lot *GetLot(const cS3DVector3 &position);                             // +0x14
 };
 #define SLOTS4(n) virtual void vfn_##n##0(); virtual void vfn_##n##4(); virtual void vfn_##n##8(); virtual void vfn_##n##c();
 struct cISC4City
@@ -72,11 +70,11 @@ struct cISC4City
 	virtual bool LocationIsInBounds(float x, float z);                                 // +0x188
 	virtual bool CellIsInBounds(int cellX, int cellZ);                                 // +0x18c
 };
-struct cISC4WaterMap
+struct cSC4SimGridUint16
 {
 	SLOTS4(0x0)
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual unsigned short GetWaterBody(int cellX, int cellZ);                         // +0x1c
+	virtual unsigned short vfn_0x1c(int cellX, int cellZ);                             // 0x0045E470: the value of the cell
 };
 struct cISTETerrain
 {
@@ -84,21 +82,22 @@ struct cISTETerrain
 	virtual void vfn_0x70();
 	virtual float GetSeaLevel();                                                       // +0x74
 };
-struct cISC4TerrainSim { SLOTS4(0x0) SLOTS4(0x1) virtual void vfn_0x20(); virtual cISC4WaterMap *GetWaterMap(); };   // +0x24
+struct cISTESurfaceWater { SLOTS4(0x0) SLOTS4(0x1) virtual void vfn_0x20(); virtual cSC4SimGridUint16 *GetBodyOfWaterMap(); };   // +0x24
 extern cISC4City *gCity;                 // 0x00B43CEC
-extern cISC4TerrainSim *gTerrainSim;     // 0x00B43CF0
+extern cISTESurfaceWater *gSurfaceWater; // 0x00B43CF0
 extern cISTETerrain *gTerrain;           // 0x00B43CF4
 // called twice in one argument list, as in the matched 0x0057D4C0 and 0x00610120: the binary reads the global once for both size calls
 inline cISC4City *City() { return gCity; }
 
-struct OccupantHash { size_t operator()(const cRZAutoRefCount<cISC4Occupant> &occupant) const { return (size_t)occupant.p; } };
-struct OccupantEqual
+struct LotHash { size_t operator()(const cRZAutoRefCount<cISC4Lot> &lot) const { return (size_t)lot.p; } };
+struct LotEqual
 {
-	bool operator()(const cRZAutoRefCount<cISC4Occupant> &a, const cRZAutoRefCount<cISC4Occupant> &b) const { return a.p == b.p; }
+	bool operator()(const cRZAutoRefCount<cISC4Lot> &a, const cRZAutoRefCount<cISC4Lot> &b) const { return a.p == b.p; }
 };
-struct tFerryStation { char pad_0x0[0x14]; cISC4Occupant *dock; };
-typedef std::hash_map<cRZAutoRefCount<cISC4Occupant>, tFerryStation, OccupantHash, OccupantEqual> FerryStationMap;
-typedef std::hash_map<cRZAutoRefCount<cISC4Occupant>, cISC4Occupant *, OccupantHash, OccupantEqual> DockMap;
+// both maps are keyed by the lot; their names in the game are not known
+struct tLotRecord_0xa8c { char pad_0x0[0x14]; cISC4Occupant *occupant; };
+typedef std::hash_map<cRZAutoRefCount<cISC4Lot>, tLotRecord_0xa8c, LotHash, LotEqual> LotRecordMap;
+typedef std::hash_map<cRZAutoRefCount<cISC4Lot>, cISC4Occupant *, LotHash, LotEqual> LotOccupantMap;
 
 struct cCellRect
 {
@@ -120,7 +119,7 @@ public:
 			range.bottom = range.top;
 	}
 	void Reset(int x, int z);            // 0x0043FE10
-	void NextRing();                     // 0x00440420
+	void DoXZEnd();                     // 0x00440420
 	// 0x00440850, visible body (compiles to the bytes of the binary): the original keeps cell values
 	// in registers although their addresses went to this call; with only the declaration the rel is 0.378
 	bool GetNext(int &cellX, int &cellZ)
@@ -156,7 +155,7 @@ public:
 				if (--z < range.top) z = ringZ;
 				if (z != ringZ) goto done;
 			}
-			NextRing();
+			DoXZEnd();
 		}
 	done:
 		if (finished == 0xf)
@@ -186,21 +185,21 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual bool CanCreateGroup(unsigned long type);                                   // +0x78
 
-	// 0x00568CE0, visible in the original; same source as submissions/match/00568CE0.cpp, compiles to the bytes of the binary
-	bool GetDockPoint(cISC4Occupant *dock, cS3DVector3 &position, cS3DVector3 &direction, bool alongSide)
+	// 0x00568CE0, visible in the original, own name not known; same source as submissions/match/00568CE0.cpp, compiles to the bytes of the binary
+	bool GetFrontPoint(cISC4Occupant *occupant, cS3DVector3 &position, cS3DVector3 &direction, bool atSide)
 	{
-		if (!dock)
+		if (!occupant)
 			return false;
-		dock->GetPosition(&position);
+		occupant->GetPosition(&position);
 		position.y = gTerrain->GetSeaLevel();
 		cS3DVector3 facings[4] = { cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f),
 			cS3DVector3(0.0f, 0.0f, -1.0f), cS3DVector3(1.0f, 0.0f, 0.0f) };
-		cRZAutoRefCount<cISC4BuildingOccupant> building;
-		if (dock->QueryInterface(0xe9793a65, (void **)&building.p) && building.p)
+		cRZAutoRefCount<cISC4PropOccupant> prop;
+		if (occupant->QueryInterface(0xe9793a65, (void **)&prop.p) && prop.p)
 		{
-			int orientation = building->GetCompletionPercent();
+			int orientation = prop->GetOrientation();
 			cS3DVector3 low, high;
-			building->AsOccupant()->GetBoundingBox(&low, &high);
+			prop->AsOccupant()->GetBoundingBox(&low, &high);
 			cS3DVector3 facing = facings[orientation];
 			direction = facing;
 			float width;
@@ -215,7 +214,7 @@ public:
 			direction[1] = normalY;
 			float normalZ = facing.z * inverse;
 			direction[2] = normalZ;
-			if (alongSide)
+			if (atSide)
 			{
 				facing = -cS3DVector3(-direction.z, 0.0f, direction.x);
 				facing = facing * (1.0f / facing.Length());
@@ -232,14 +231,14 @@ public:
 		return false;
 	}
 
-	unsigned short GetWaterBodyAt(cISC4Occupant *occupant);                            // 0x00567CE0
+	unsigned short GetWaterBodyAt(cISC4Lot *lot);                                      // 0x00567CE0, name inferred
 	bool ClearToLaunchBoat(int cellX, int cellZ, int radius);                          // 0x00568FD0
 	bool GetRandomCreationPoint(unsigned long type, const cS3DVector3 &nearPosition, float minDistance, float maxDistance,
 		cS3DVector3 &position, unsigned long flags, cS3DVector3 *direction);
 
 	char pad_0x4[0xa88];
-	FerryStationMap ferryStations;       // +0xa8c
-	DockMap docks;                       // +0xaa0
+	LotRecordMap lots_0xa8c;       // +0xa8c
+	LotOccupantMap lots_0xaa0;                       // +0xaa0
 };
 
 #pragma code_seg(".text$0056C990")
@@ -249,44 +248,44 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 	if (!CanCreateGroup(type))
 		return false;
 	unsigned short waterBody = 0;
-	cISC4WaterMap *waterMap = gTerrainSim->GetWaterMap();
-	cISC4Occupant *occupant = gCity->GetLotManager()->GetOccupantAt(nearPosition);
-	if (occupant)
+	cSC4SimGridUint16 *waterBodies = gSurfaceWater->GetBodyOfWaterMap();
+	cISC4Lot *lot = gCity->GetLotManager()->GetLot(nearPosition);
+	if (lot)
 	{
-		cS3DVector3 dockDirection(gVectorInit, gVectorInit, gVectorInit);
-		cS3DVector3 dockPosition(gVectorInit, gVectorInit, gVectorInit);
+		cS3DVector3 frontDirection(gVectorInit, gVectorInit, gVectorInit);
+		cS3DVector3 frontPosition(gVectorInit, gVectorInit, gVectorInit);
 		bool found = false;
-		FerryStationMap::iterator station = ferryStations.find(cRZAutoRefCount<cISC4Occupant>(occupant));
-		if (station != ferryStations.end())
+		LotRecordMap::iterator record = lots_0xa8c.find(cRZAutoRefCount<cISC4Lot>(lot));
+		if (record != lots_0xa8c.end())
 		{
-			GetDockPoint(station->second.dock, dockPosition, dockDirection, false);
-			cS3DVector3 offset = dockDirection * 2.0f;
-			dockPosition += offset * gCity->CellWidthX();
-			waterBody = GetWaterBodyAt(station->first);
+			GetFrontPoint(record->second.occupant, frontPosition, frontDirection, false);
+			cS3DVector3 offset = frontDirection * 2.0f;
+			frontPosition += offset * gCity->CellWidthX();
+			waterBody = GetWaterBodyAt(record->first);
 			found = true;
 		}
 		else
 		{
-			DockMap::iterator dock = docks.find(cRZAutoRefCount<cISC4Occupant>(occupant));
-			if (dock != docks.end())
+			LotOccupantMap::iterator entry = lots_0xaa0.find(cRZAutoRefCount<cISC4Lot>(lot));
+			if (entry != lots_0xaa0.end())
 			{
-				GetDockPoint(dock->second, dockPosition, dockDirection, false);
-				cS3DVector3 offset = dockDirection * 2.0f;
-				dockPosition += offset * gCity->CellWidthX();
-				waterBody = GetWaterBodyAt(dock->first);
+				GetFrontPoint(entry->second, frontPosition, frontDirection, false);
+				cS3DVector3 offset = frontDirection * 2.0f;
+				frontPosition += offset * gCity->CellWidthX();
+				waterBody = GetWaterBodyAt(entry->first);
 				found = true;
 			}
 		}
 		if (found)
 		{
 			int cellX, cellZ;
-			gCity->PositionToCell(dockPosition.x, dockPosition.z, cellX, cellZ);
+			gCity->PositionToCell(frontPosition.x, frontPosition.z, cellX, cellZ);
 			if (ClearToLaunchBoat(cellX, cellZ, 2))
 			{
 				gCity->CellCenterToPosition(cellX, cellZ, position.x, position.z);
 				position.y = gTerrain->GetSeaLevel();
 				if (direction)
-					*direction = dockDirection;
+					*direction = frontDirection;
 				return true;
 			}
 		}
@@ -304,15 +303,15 @@ bool cSC4WatercraftManager::GetRandomCreationPoint(unsigned long type, const cS3
 	{
 		cS3DVector3 cellPosition(gVectorInit, gVectorInit, gVectorInit);
 		gCity->CellCenterToPosition(cellX, cellZ, cellPosition.x, cellPosition.z);
-		if (!occupant && (cellPosition - nearPosition).Length() < minDistance)
+		if (!lot && (cellPosition - nearPosition).Length() < minDistance)
 			continue;
 		if (!gCity->CellIsInBounds(cellX, cellZ))
 			continue;
-		if (waterBody == 0 && waterMap->GetWaterBody(cellX, cellZ) != 0)
-			waterBody = waterMap->GetWaterBody(cellX, cellZ);
+		if (waterBody == 0 && waterBodies->vfn_0x1c(cellX, cellZ) != 0)
+			waterBody = waterBodies->vfn_0x1c(cellX, cellZ);
 		if (!ClearToLaunchBoat(cellX, cellZ, 2))
 			continue;
-		if (waterBody == waterMap->GetWaterBody(cellX, cellZ))
+		if (waterBody == waterBodies->vfn_0x1c(cellX, cellZ))
 		{
 			found = true;
 			break;

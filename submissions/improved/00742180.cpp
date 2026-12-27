@@ -138,5 +138,4 @@ void cSTETerrain::ApplyBrushAtLocation(const cGrayScaleImage *image, int vertexX
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: recorded draft passes a second uninitialised rectangle to ComputeSpansForRectangle, adds halfHeight after the row instead of before it and steps the row offset too early; size and extentZ are two float arguments, not a vector
 // improves: 00742180

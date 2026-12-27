@@ -1,15 +1,15 @@
 // flags: o2
 #define SLOT4(n) virtual void vfn_##n##_0(); virtual void vfn_##n##_1(); virtual void vfn_##n##_2(); virtual void vfn_##n##_3();
-// the network terrain interface, with the slot this function calls
-class cISC4NetworkTerrain
+// the terrain interface, with the slot this function calls
+class cISTETerrain
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8)
 	SLOT4(9) SLOT4(10) SLOT4(11) SLOT4(12) SLOT4(13) SLOT4(14) SLOT4(15) SLOT4(16)
 	virtual void vfn_0x110(); virtual void vfn_0x114();
-	virtual unsigned char GetFirstCorner(int x, int z); // +0x118: which corner the two triangles of the cell start at
+	virtual bool IsTriangulationFlipped(unsigned int x, unsigned int z); // +0x118
 };
-extern cISC4NetworkTerrain *DAT_00b43cf4;
+extern cISTETerrain *DAT_00b43cf4;
 extern int DAT_00aa82ac[];    // x offset of each cell corner (0 0 1 1)
 extern int DAT_00aa82bc[];    // z offset of each cell corner (0 1 1 0)
 extern int DAT_00aa82d0[][4]; // the four corners, starting at corner 0 or 1
@@ -37,7 +37,7 @@ public:
 void cSC4NetworkPreview::SetVertexPositions(sTileQuad *quad, const sCell &cell, unsigned int color, float *minHeights,
 	unsigned int flags, bool mirror, float heightOffset, bool ignoreTerrain)
 {
-	const int *corners = DAT_00aa82d0[DAT_00b43cf4->GetFirstCorner(cell.x, cell.z)];
+	const int *corners = DAT_00aa82d0[DAT_00b43cf4->IsTriangulationFlipped(cell.x, cell.z)];
 	for (int i = 0; i < 4; i++)
 	{
 		int corner = corners[i];

@@ -47,7 +47,7 @@ struct cSC4TrafficAutomaton : cAutomatonInterface0, cAutomatonInterface1, cAutom
 	char pad_0x3c[0x44];
 	float hoursPerStep;                 // +0x80
 	char pad_0x84[0x11c];
-	cSmoothedValue speed;               // +0x1a0
+	cSmoothedValue currentSpeed;        // +0x1a0
 	char pad_0x1b0[0xa4];
 };
 
@@ -83,7 +83,7 @@ cSC4Vehicle::cSC4Vehicle(int automatonType, cS3DVector3 position)
 		for (int j = 0; j < 2; ++j)
 			models[i][j] = 0;
 	hoursPerStep = (float)gRandom_00B21D78.RandRange(gVehicleTimeLow_00B21BCC, gVehicleTimeHigh_00B21BD0) * 0.00027777781f;
-	speed.SetTarget(hoursPerStep);
+	currentSpeed.SetTarget(hoursPerStep);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

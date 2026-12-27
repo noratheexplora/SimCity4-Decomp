@@ -94,23 +94,24 @@ public:
 };
 extern cRZRandomMT DAT_00b21d78;
 
-// A value measured from the time of its last change of key.
-struct cTimedState
+// A value that moves from start to target over the duration. The binary compares the target as an integer here
+// (0x005467E3), so the float is declared by its bits.
+struct cTimedValue
 {
-	float value;
-	unsigned int id;
-	int field_0x08;
-	int field_0x0c;
+	float start;
+	unsigned int target;           // bits of a float
+	int duration;
+	int elapsed;
 
 	float GetCurrent();            // 0x004FA960
-	void Set(unsigned int newId)
+	void Set(unsigned int newTarget)
 	{
-		if (id != newId)
+		if (target != newTarget)
 		{
-			value = GetCurrent();
-			id = newId;
-			field_0x08 = 0;
-			field_0x0c = 0;
+			start = GetCurrent();
+			target = newTarget;
+			duration = 0;
+			elapsed = 0;
 		}
 	}
 };
@@ -134,7 +135,7 @@ public:
 	cRZAutoRefCount<cISC4Automaton> leader;            // +0xb0
 	std::vector<cGroupMember *> group;                 // +0xb4
 	char pad_0x0c0[0x1a0 - 0xc0];
-	cTimedState animation;                             // +0x1a0
+	cTimedValue currentSpeed;                          // +0x1a0
 	char pad_0x1b0[0x258 - 0x1b0];
 	bool wanders;                                      // +0x258
 };
@@ -196,7 +197,7 @@ bool cSC4Pedestrian::DoRiotFollowerTick(float dt)
 		heading += toLeader;
 	}
 	heading /= heading.Length();
-	animation.Set(0x3b360b61);
+	currentSpeed.Set(0x3b360b61);   // 0.00277778f
 	MoveForwardWithCollision(heading, dt);
 	vfn_0x1a4();
 	return true;

@@ -1,4 +1,4 @@
-// cSC4 automaton path planning (names inferred): fills the waypoint list up to ten entries.
+// cSC4Watercraft: fills the list of travel points up to ten entries.
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,49 +6,55 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct sWaypoint { int x; int z; unsigned char flags; int dir; };
+struct TravelPoint { int x; int z; unsigned char flags; int dir; };
 struct sCellStep { short x; short z; int pad[2]; };
-struct cRouteIterator { char GetNext(sCellStep* out); char pad[0x18]; };
-struct cPropertyHolder { V16 V4 V1 V1 virtual bool Has(int id); };
-struct cTerrainGrid {
+struct cSC4CompressedRouteReader { char GetNext(sCellStep* out); char pad[0x18]; };
+struct cISC4Occupant { V16 V4 V1 V1 virtual bool IsOccupantGroup(unsigned long group); };   // +0x58
+struct cISC4City {
   V64 V16 V4 V4 V4 V1
-  virtual int W();
-  virtual int H();
-  virtual void PositionToCell(int a, int b, int* x, int* z);
+  virtual int CellCountX();                                              // +0x174
+  virtual int CellCountZ();
+  virtual void PositionToCell(float x, float z, int* cellX, int* cellZ);  // +0x17c
 };
 struct cS3DVector3 {
   float x, y, z;
   cS3DVector3(float a, float b, float c) : x(a), y(b), z(c) {}
   cS3DVector3(const cS3DVector3& o) : x(o.x), y(o.y), z(o.z) {}
 };
-struct cOccupantQuery { void* Test(void* who, cS3DVector3 pos, float r); };
-struct cPathTerrain { V4 V4 virtual char Check(int x, int z, int level, int zero); };
-extern cTerrainGrid* DAT_00b43cec;
-extern cPathTerrain* DAT_00b43cf0;
-extern cOccupantQuery* DAT_00b43d50;
-struct Wc {
+struct cSC4Watercraft;
+// 0x005690D0, own name not known: another boat that the boat would hit
+struct cSC4WatercraftManager { cSC4Watercraft* FUN_005690D0(cSC4Watercraft* boat, cS3DVector3 offset, float scale); };
+class cISC4Lot;
+struct cISTESurfaceWater { V4 V4 virtual bool IsNavigable(long x, long z, int draft, cISC4Lot* lot); };   // +0x20
+extern cISC4City* DAT_00b43cec;
+extern cISTESurfaceWater* DAT_00b43cf0;
+extern cSC4WatercraftManager* DAT_00b43d50;
+class cISC4AutomataController;
+struct tBehaviorTemplate;
+struct cSC4Watercraft {
   V4 V1
-  virtual cPropertyHolder* Props();
+  virtual cISC4Occupant* AsOccupant();                                   // +0x14
   V16 V16 V4 V4 V4 V1 V1
-  virtual void Notify(int a, int b, float c, int d, int e, int f, int g);
+  virtual void PushState(unsigned long state, cISC4AutomataController* controller, float, bool,
+    unsigned long, unsigned long, const tBehaviorTemplate* behavior);     // +0xd0
   char pad4[0x3c];
-  int a40; int pad44; int a48;
+  cS3DVector3 position;                                                  // +0x40
   char pad4c[0x278 - 0x4c];
   int startOffset;
   char routeStarted; char useOwnRoute;
   char pad27e[0x28c - 0x27e];
-  cRouteIterator ownRoute;
-  std::vector<sWaypoint> waypoints;
+  cSC4CompressedRouteReader ownRoute;
+  std::vector<TravelPoint> travelPoints;
   char pad2b0[0x328 - 0x2b0];
-  cRouteIterator sharedRoute;
+  cSC4CompressedRouteReader sharedRoute;
   char useSharedRoute;
-  unsigned Calc();
-  void PickNewDir(int i, int dir, int* out);
-  void Step(int d, int* x, int* z);
-  char PickLocation();
+  unsigned GetDirection();                          // 0x00567FD0, name inferred: 0 to 7 from the vector at +0x30c
+  void Assist_PickNewDir(int i, int dir, int* out);
+  void Step(int dir, int* x, int* z);               // 0x00567000, name inferred
+  char Engine_AIPickLocation();
 };
 #pragma code_seg(".text$00566F60")
-void Wc::PickNewDir(int i, int dir, int *out)
+void cSC4Watercraft::Assist_PickNewDir(int i, int dir, int *out)
 {
 	switch (i)
 	{
@@ -64,7 +70,7 @@ void Wc::PickNewDir(int i, int dir, int *out)
 	*out = *out % 8;
 }
 #pragma code_seg(".text$00570620")
-char Wc::PickLocation()
+char cSC4Watercraft::Engine_AIPickLocation()
 {
     int pick = -1;
     int attempt = 0;
@@ -74,22 +80,22 @@ char Wc::PickLocation()
     {
         ++attempt;
         ok = 1;
-        if (waypoints.size() < 1)
+        if (travelPoints.size() < 1)
         {
-            dir = Calc();
-            DAT_00b43cec->PositionToCell(a40, a48, &x, &z);
+            dir = GetDirection();
+            DAT_00b43cec->PositionToCell(position.x, position.z, &x, &z);
         }
         else
         {
-            dir = waypoints.back().dir;
-            x = waypoints.back().x;
-            z = waypoints.back().z;
+            dir = travelPoints.back().dir;
+            x = travelPoints.back().x;
+            z = travelPoints.back().z;
         }
-        if (x < 0 || x >= DAT_00b43cec->W() || z < 0 || z >= DAT_00b43cec->H())
+        if (x < 0 || x >= DAT_00b43cec->CellCountX() || z < 0 || z >= DAT_00b43cec->CellCountZ())
         {
             break;
         }
-        int missing = 10 - waypoints.size();
+        int missing = 10 - travelPoints.size();
         for (int j = 0; j < missing; j++)
         {
             if (useSharedRoute)
@@ -97,16 +103,16 @@ char Wc::PickLocation()
                 sCellStep step;
                 if (sharedRoute.GetNext(&step))
                 {
-                    sWaypoint waypoint;
-                    waypoint.x = step.x;
-                    waypoint.z = step.z;
-                    waypoint.flags = 0;
-                    waypoint.dir = -1;
-                    waypoints.push_back(waypoint);
+                    TravelPoint point;
+                    point.x = step.x;
+                    point.z = step.z;
+                    point.flags = 0;
+                    point.dir = -1;
+                    travelPoints.push_back(point);
                 }
                 else
                 {
-                    Notify(0x49, 0, -1.0f, 0, 0, 0, 0);
+                    PushState(0x49, 0, -1.0f, false, 0, 0, 0);
                 }
             }
             else
@@ -125,17 +131,17 @@ char Wc::PickLocation()
                     sCellStep step;
                     if (ownRoute.GetNext(&step))
                     {
-                        sWaypoint waypoint;
-                        waypoint.x = step.x;
-                        waypoint.z = step.z;
-                        waypoint.flags = 0;
-                        waypoint.dir = -1;
-                        waypoints.push_back(waypoint);
+                        TravelPoint point;
+                        point.x = step.x;
+                        point.z = step.z;
+                        point.flags = 0;
+                        point.dir = -1;
+                        travelPoints.push_back(point);
                         startOffset++;
                     }
                     else
                     {
-                        if (waypoints.size() == 0 && ok)
+                        if (travelPoints.size() == 0 && ok)
                         {
                             return 0;
                         }
@@ -143,78 +149,78 @@ char Wc::PickLocation()
                 }
                 else
                 {
-                    int level;
-                    if (Props()->Has(0x4414))
+                    int draft;
+                    if (AsOccupant()->IsOccupantGroup(0x4414))
                     {
-                        level = 3;
+                        draft = 3;
                     }
                     else
                     {
-                        level = Props()->Has(0x4413) ? 2 : 1;
+                        draft = AsOccupant()->IsOccupantGroup(0x4413) ? 2 : 1;
                     }
                     int i;
                     for (i = 0; i < 8; i++)
                     {
-                        PickNewDir(i, dir, &pick);
+                        Assist_PickNewDir(i, dir, &pick);
                         if (dir == (pick + 4) % 8)
                         {
                             continue;
                         }
-                        if (!waypoints.empty())
+                        if (!travelPoints.empty())
                         {
-                            unsigned char visited = waypoints.back().flags & (1 << pick);
+                            unsigned char visited = travelPoints.back().flags & (1 << pick);
                             if (visited > 0)
                             {
                                 continue;
                             }
                         }
-                        cOccupantQuery* query = DAT_00b43d50;
+                        cSC4WatercraftManager* manager = DAT_00b43d50;
                         int nx = x;
                         int nz = z;
                         Step(pick, &nx, &nz);
-                        if (DAT_00b43cf0->Check(nx, nz, level, 0) &&
-                        query->Test(this, cS3DVector3(0, 0, 0), (float)level) == 0)
+                        if (DAT_00b43cf0->IsNavigable(nx, nz, draft, 0) &&
+                        manager->FUN_005690D0(this, cS3DVector3(0, 0, 0), (float)draft) == 0)
                         {
-                            sWaypoint waypoint;
+                            TravelPoint point;
                             x = nx;
-                            waypoint.x = nx;
+                            point.x = nx;
                             z = nz;
-                            waypoint.z = nz;
+                            point.z = nz;
                             dir = pick;
-                            waypoint.dir = pick;
-                            waypoint.flags = 0;
-                            waypoints.push_back(waypoint);
+                            point.dir = pick;
+                            point.flags = 0;
+                            travelPoints.push_back(point);
                             goto next_j;
                         }
                         if (ok)
                         {
                             ok = 0;
-                            if (waypoints.size() > 5)
+                            if (travelPoints.size() > 5)
                             {
-                                waypoints.pop_back();
-                                waypoints.pop_back();
-                                waypoints.pop_back();
-                                waypoints.pop_back();
-                                waypoints.pop_back();
+                                travelPoints.pop_back();
+                                travelPoints.pop_back();
+                                travelPoints.pop_back();
+                                travelPoints.pop_back();
+                                travelPoints.pop_back();
                             }
                             else
                             {
-                                if (waypoints.size() > 3)
+                                if (travelPoints.size() > 3)
                                 {
-                                    waypoints.pop_back();
-                                    waypoints.pop_back();
-                                    waypoints.pop_back();
+                                    travelPoints.pop_back();
+                                    travelPoints.pop_back();
+                                    travelPoints.pop_back();
                                 }
                                 else
                                 {
-                                    waypoints.clear();
+                                    travelPoints.clear();
                                 }
                             }
-                            if (!waypoints.empty())
+                            if (!travelPoints.empty())
                             {
-                                waypoints.back().flags |= (unsigned char)(1 << (unsigned char)waypoints.back().dir);
-                                x = waypoints[waypoints.size() - 1].x;
-                                z = waypoints[waypoints.size() - 1].z;
+                                travelPoints.back().flags |= (unsigned char)(1 << (unsigned char)travelPoints.back().dir);
+                                x = travelPoints[travelPoints.size() - 1].x;
+                                z = travelPoints[travelPoints.size() - 1].z;
                             }
                             goto next_j;
                         }

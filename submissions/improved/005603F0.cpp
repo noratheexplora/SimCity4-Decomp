@@ -364,14 +364,14 @@ public:
 	
 	char pad_0x04[0x40 - 0x04];
 	cS3DVector3 position;                       // +0x040
-	cS3DVector3 pathPosition;                   // +0x04c
+	cS3DVector3 destination;                    // +0x04c
 	cS3DVector3 direction;                      // +0x058
 	char pad_0x64[0x7c - 0x64];
 	float length;                               // +0x07c
 	char pad_0x80[0x94 - 0x80];
-	float measuredSpeed;                        // +0x094
+	float actualSpeed;                          // +0x094
 	char pad_0x98[0x1a0 - 0x98];
-	cSmoothedValue speed;                       // +0x1a0
+	cSmoothedValue currentSpeed;                // +0x1a0
 	char pad_0x1b0[0x1ec - 0x1b0];
 	cISC4NetworkOccupant *currentOccupant;      // +0x1ec
 	cRZAutoRefCount<cISC4PathInfo> currentPathInfo;             // +0x1f0
@@ -426,7 +426,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 		return true;
 
 	bool wasIdle = state->throttle <= 0.0f;
-	if (speed.GetCurrent() < 0.0f)
+	if (currentSpeed.GetCurrent() < 0.0f)
 		GetDriveIndicators()->Show(0x12);
 	else
 		GetDriveIndicators()->Hide(0x12);
@@ -448,9 +448,9 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 	UpdateSpeed(state, tuning, started, occupant != 0, elapsed);
 
 	unsigned int stepCount = CeilToInt(elapsed * (1.0f / 33.0f));
-	float currentSpeed = speed.GetCurrent();
+	float pathSpeed = currentSpeed.GetCurrent();
 	float stepTime = elapsed / stepCount;
-	float stepDistance = stepTime * currentSpeed;
+	float stepDistance = stepTime * pathSpeed;
 
 	if (!offRoad && occupant)
 	{
@@ -515,7 +515,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 			else
 				heading = cS3DVector3(0.0f, 0.0f, 1.0f);
 
-			pathPosition = pathPoint;
+			destination = pathPoint;
 			center = pathPoint - heading * length * 0.5f;
 			MoveTo(center, heading);
 			hitchDirection = heading;
@@ -550,7 +550,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 				{
 					SetPath(currentOccupant, pathKey, path, 1);
 					currentPointIndex = pointIndex;
-					pathPosition = point;
+					destination = point;
 				}
 			}
 		}
@@ -584,7 +584,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 			SetPath(occupant, 0, 0, 1);
 		if (currentOccupant && state->offRoad)
 			GetDriveIndicators()->Show(5);
-		if (!currentOccupant && speed.GetCurrent() != 0.0f)
+		if (!currentOccupant && currentSpeed.GetCurrent() != 0.0f)
 		{
 			GetDriveIndicators()->Show(0x10);
 			GetDriveIndicators()->Show(5);
@@ -622,7 +622,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 		marker->position = cS2DVector2(position.x, position.z);
 		marker->angle = -(float)atan2(direction.x, direction.z);
 		marker->altitude = marker->height + position.y;
-		marker->velocity.Set(currentSpeed * direction.x * 1000.0f, currentSpeed * direction.z * 1000.0f);
+		marker->velocity.Set(pathSpeed * direction.x * 1000.0f, pathSpeed * direction.z * 1000.0f);
 	}
 	if (gDisasterLayer->IsADisasterOngoing())
 	{
@@ -643,7 +643,7 @@ bool cSC4Vehicle::DoPlayerDriveTick(float elapsed)
 			}
 		}
 	}
-	measuredSpeed = (position - oldPosition).Length() / elapsed;
+	actualSpeed = (position - oldPosition).Length() / elapsed;
 	return moved;
 }
 #pragma code_seg()

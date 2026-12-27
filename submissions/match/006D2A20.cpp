@@ -206,13 +206,13 @@ public:
 };
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc<cRZAutoRefCount<cISC4RegionalCity> > > RegionalCityList;
 
-class cISC4DepartmentDetail
+class cISC4LineItem
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual int64_t GetTotalExpense();   // +0x28
+	virtual int64_t GetFullExpenses();   // +0x28
 };
 class cISC4DepartmentBudget
 {
@@ -223,7 +223,7 @@ public:
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual int64_t GetTotalExpenses();   // +0x3C
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual cISC4DepartmentDetail *GetLineItem(uint32_t purpose);   // +0x50
+	virtual cISC4LineItem *GetLineItem(uint32_t purpose);   // +0x50
 };
 class cISC4BudgetSimulator
 {
@@ -240,13 +240,13 @@ public:
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual cISC4DepartmentBudget *GetDepartmentBudget(uint32_t department);   // +0x70
 };
-class cISC4StatisticsManager
+class cISC4HistoryWarehouse
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void SetValue(uint32_t statistic, int value);   // +0x30
+	virtual void RecordHistoryData(uint32_t record, int value);   // +0x30
 };
 class cISC4City
 {
@@ -259,7 +259,7 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual cISC4StatisticsManager *GetHistoryWarehouse();   // +0x80
+	virtual cISC4HistoryWarehouse *GetHistoryWarehouse();   // +0x80
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0();
@@ -304,20 +304,20 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual int GetWaterProduced();   // +0x38
+	virtual int vfn_0x38();   // +0x38, used as the amount produced
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual int GetWaterConsumed();   // +0x5C
+	virtual int vfn_0x5C();   // +0x5C, used as the amount demanded
 };
-class cISC4LandfillInfo
+class cISC4LandfillDeveloper
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void GetCellCounts(int &used, int &total);   // +0x28
+	virtual void GetCapacity(int &used, int &total);   // +0x28
 };
-class cISC4GarbageSimulator
+class cISC4PollutionSimulator
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -328,22 +328,22 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual uint32_t vfn_0x7C();   // +0x7C
-	virtual uint32_t vfn_0x80();   // +0x80
+	virtual uint32_t GetMonthlyIncineratorCapacity();   // +0x7C
+	virtual uint32_t GetMonthlyWasteToEnergyCapacity();   // +0x80
 	virtual void vfn_0x84();
-	virtual int64_t vfn_0x88();   // +0x88
-	virtual int64_t GetGarbageProduced();   // +0x8C
+	virtual int64_t GetGarbageAbductedPrevMonth();   // +0x88
+	virtual int64_t GetGarbageProducedPrevMonth();   // +0x8C
 	virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual int64_t vfn_0x98();   // +0x98
+	virtual int64_t GetGarbageRecycledPrevMonth();   // +0x98
 };
 
 extern cISC4App *gpApp;                              // 0x00B43C94
 extern cISC4City *gpCity;                            // 0x00B43CEC
-extern cISC4LandfillInfo *gpLandfillInfo;            // 0x00B43D28
+extern cISC4LandfillDeveloper *gpLandfillDeveloper;            // 0x00B43D28
 extern cISC4Simulator *gpSimulator;                  // 0x00B43D5C
 extern cISC4BudgetSimulator *gpBudgetSimulator;      // 0x00B43D64
 extern cISC4PlumbingSimulator *gpPlumbingSimulator;  // 0x00B43D94
-extern cISC4GarbageSimulator *gpGarbageSimulator;    // 0x00B43D9C
+extern cISC4PollutionSimulator *gpPollutionSimulator;    // 0x00B43D9C
 extern cISC4PowerSimulator *gpPowerSimulator;        // 0x00B43DA0
 
 class cISC4NeighborsSimulator
@@ -361,7 +361,7 @@ public:
 	virtual void vfn_0x84();
 	virtual void UpdateCommodityStats(cISC4City *city);   // +0x88
 	virtual void vfn_0x8C(); virtual void vfn_0x90();
-	virtual cSC4NeighborEngine *GetEngine();   // +0x94
+	virtual cSC4NeighborEngine *vfn_0x94();   // +0x94, returns the member at +0x28
 };
 class cSC4NeighborsSimulator : public cISC4NeighborsSimulator
 {
@@ -385,8 +385,8 @@ void cSC4NeighborsSimulator::UpdateCommodityStats(cISC4City *city)
 	cISC4RegionalCity *regionalCity = gpApp->GetRegionalCity();
 	regionalCity->SetBudget((double)gpCity->GetBudgetSimulator()->GetTotalFunds());
 	regionalCity->SetIncome((double)gpCity->GetBudgetSimulator()->GetTotalMonthlyIncome());
-	cISCPropertyHolder *properties = GetEngine()->AsPropertyHolder();
-	cISC4StatisticsManager *statistics = gpCity->GetHistoryWarehouse();
+	cISCPropertyHolder *properties = vfn_0x94()->AsPropertyHolder();
+	cISC4HistoryWarehouse *historyWarehouse = gpCity->GetHistoryWarehouse();
 	float capacity;
 	GetPropertyValue(properties, 0xea46934f, capacity);
 	capacity *= 12.0f;
@@ -451,17 +451,17 @@ void cSC4NeighborsSimulator::UpdateCommodityStats(cISC4City *city)
 	regionalCity->SetExported(1, exported);
 	regionalCity->SetImported(1, imported);
 	regionalCity->SetCostPerUnit(1, unitCost);
-	statistics->SetValue(0xaa11f837, (int)imported);
-	statistics->SetValue(0xaa11f83a, (int)exported);
+	historyWarehouse->RecordHistoryData(0xaa11f837, (int)imported);
+	historyWarehouse->RecordHistoryData(0xaa11f83a, (int)exported);
 
-	cISC4DepartmentDetail *incinerators = department->GetLineItem(0x1f470000);
+	cISC4LineItem *incinerators = department->GetLineItem(0x1f470000);
 	double incineratorCost = 0.0;
 	if (incinerators)
-		incineratorCost = (double)incinerators->GetTotalExpense();
+		incineratorCost = (double)incinerators->GetFullExpenses();
 
 	cISC4PlumbingSimulator *plumbingSimulator = gpPlumbingSimulator;
-	produced = plumbingSimulator->GetWaterProduced();
-	consumed = plumbingSimulator->GetWaterConsumed();
+	produced = plumbingSimulator->vfn_0x38();
+	consumed = plumbingSimulator->vfn_0x5C();
 	imported = regionalCity->GetImported(2);
 	exported = regionalCity->GetExported(2);
 	unitCost = 0.00001f;
@@ -473,16 +473,16 @@ void cSC4NeighborsSimulator::UpdateCommodityStats(cISC4City *city)
 	regionalCity->SetExported(2, exported);
 	regionalCity->SetImported(2, imported);
 	regionalCity->SetCostPerUnit(2, unitCost);
-	statistics->SetValue(0x0a14ebb5, (int)imported);
-	statistics->SetValue(0xca14ebc6, (int)exported);
+	historyWarehouse->RecordHistoryData(0x0a14ebb5, (int)imported);
+	historyWarehouse->RecordHistoryData(0xca14ebc6, (int)exported);
 
-	int usedCells = 0;
-	int totalCells = 0;
-	gpLandfillInfo->GetCellCounts(usedCells, totalCells);
-	uint32_t freeCells = totalCells - usedCells;
-	cISC4GarbageSimulator *garbageSimulator = gpGarbageSimulator;
-	produced = (float)garbageSimulator->vfn_0x98() + garbageSimulator->vfn_0x88() + garbageSimulator->vfn_0x80() + garbageSimulator->vfn_0x7C() + freeCells / capacity;
-	consumed = (double)garbageSimulator->GetGarbageProduced();
+	int usedCapacity = 0;
+	int totalCapacity = 0;
+	gpLandfillDeveloper->GetCapacity(usedCapacity, totalCapacity);
+	uint32_t freeCapacity = totalCapacity - usedCapacity;
+	cISC4PollutionSimulator *pollutionSimulator = gpPollutionSimulator;
+	produced = (float)pollutionSimulator->GetGarbageRecycledPrevMonth() + pollutionSimulator->GetGarbageAbductedPrevMonth() + pollutionSimulator->GetMonthlyWasteToEnergyCapacity() + pollutionSimulator->GetMonthlyIncineratorCapacity() + freeCapacity / capacity;
+	consumed = (double)pollutionSimulator->GetGarbageProducedPrevMonth();
 	imported = regionalCity->GetImported(3);
 	exported = regionalCity->GetExported(3);
 	unitCost = 0.00001f;
@@ -500,10 +500,10 @@ void cSC4NeighborsSimulator::UpdateCommodityStats(cISC4City *city)
 	regionalCity->SetExported(3, exported);
 	regionalCity->SetImported(3, imported);
 	regionalCity->SetCostPerUnit(3, unitCost);
-	statistics->SetValue(0xea11017b, (int)exported);
-	statistics->SetValue(0xea11017e, (int)imported);
-	statistics->SetValue(0xeb54f32e, (int)consumed);
-	statistics->SetValue(0x4b54f333, (int)produced);
+	historyWarehouse->RecordHistoryData(0xea11017b, (int)exported);
+	historyWarehouse->RecordHistoryData(0xea11017e, (int)imported);
+	historyWarehouse->RecordHistoryData(0xeb54f32e, (int)consumed);
+	historyWarehouse->RecordHistoryData(0x4b54f333, (int)produced);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

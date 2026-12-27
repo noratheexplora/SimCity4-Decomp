@@ -1,6 +1,6 @@
 #include "cRZString.h"
 
-// Names inferred; types as in the matched GetChanceOfStrike (006AD950) of the same class.
+// Types as in the matched cSC4FireProtectionSimulator::GetChanceOfStrike (006AD950).
 class cISCPropertyHolder;
 #define V(n) virtual void vfn_##n();
 #define V4(n) V(n##0) V(n##1) V(n##2) V(n##3)
@@ -12,9 +12,9 @@ class cISC4AutomataControllerManager
 {
 public:
 	V4(a) V4(b) V(c) V(d)
-	virtual void PostBegin(const cRZString &text, cISC4Occupant *occupant, int option);   // +0x28
+	virtual void vfn_0x28(const cRZString &text, cISC4Occupant *occupant, int option);    // +0x28
 	V(e)
-	virtual void PostEnd(const cRZString &text, cISC4Occupant *occupant);                 // +0x30
+	virtual void vfn_0x30(const cRZString &text, cISC4Occupant *occupant);                // +0x30
 };
 class cISC4City { public: V16(a) V16(b) V4(c) V4(d) V4(e) V(h) V(i) V(j) virtual cISC4AutomataControllerManager *GetAutomataControllerManager(); V(k) V(l) virtual cISC4Simulator *GetSimulator(); };
 struct SC4Percentage { float value; SC4Percentage() : value(0) {} };
@@ -40,27 +40,27 @@ struct sStrikeInfo
 	unsigned long departmentType;
 };
 
-class cStrikeSimulator
+class cSC4ResidentialSimulator
 {
 public:
 	char pad_0x00[0x18];
 	cISC4City *city;
 	char pad_0x1c[0xb8 - 0x1c];
 	cRZRandom random;
-	bool UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, unsigned long endLevelProperty, unsigned long startLevelProperty);
+	bool UpdateStrikingState(cISC4Occupant *building, sStrikeInfo *info, unsigned long endLevelProperty, unsigned long startLevelProperty);
 };
 #pragma code_seg(".text$006FA280")
-bool cStrikeSimulator::UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, unsigned long endLevelProperty, unsigned long startLevelProperty)
+bool cSC4ResidentialSimulator::UpdateStrikingState(cISC4Occupant *building, sStrikeInfo *info, unsigned long endLevelProperty, unsigned long startLevelProperty)
 {
 	unsigned long today = city->GetSimulator()->GetSimDate()->DayNumber();
 	unsigned long oldStart = 0;
-	GetPropertyValue(station->AsPropertyHolder(), 0xeaa69f83, &oldStart);
+	GetPropertyValue(building->AsPropertyHolder(), 0xeaa69f83, &oldStart);
 	unsigned long start = oldStart;
 	if (start != 0)
 	{
 		SC4Percentage level = gDefaultStrikeEndLevel;
 		float value;
-		if (GetPropertyValue(station->AsPropertyHolder(), endLevelProperty, &value))
+		if (GetPropertyValue(building->AsPropertyHolder(), endLevelProperty, &value))
 			level.value = value;
 		if (today - oldStart > info->strikeLength)
 			start = 0;
@@ -71,7 +71,7 @@ bool cStrikeSimulator::UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, u
 	{
 		SC4Percentage level = gDefaultStrikeStartLevel;
 		float value;
-		if (GetPropertyValue(station->AsPropertyHolder(), startLevelProperty, &value))
+		if (GetPropertyValue(building->AsPropertyHolder(), startLevelProperty, &value))
 			level.value = value;
 		float chance = info->curve.GetOutputValue(level.value * 100.0f);
 		if (random.Uniform(0.0, 100.0) < chance)
@@ -79,15 +79,15 @@ bool cStrikeSimulator::UpdateStrike(cISC4Occupant *station, sStrikeInfo *info, u
 	}
 	if (start != oldStart)
 	{
-		SetPropertyValue(station->AsPropertyHolder(), 0xeaa69f83, start);
+		SetPropertyValue(building->AsPropertyHolder(), 0xeaa69f83, start);
 		cISC4AutomataControllerManager *controllerManager = gCity->GetAutomataControllerManager();
 		if (controllerManager)
 		{
 			const char *text = info->departmentType == 0x77accd2 ? gStrikeTextA : gStrikeTextB;
 			if (start != 0)
-				controllerManager->PostBegin(text, station, 0);
+				controllerManager->vfn_0x28(text, building, 0);
 			else
-				controllerManager->PostEnd(text, station);
+				controllerManager->vfn_0x30(text, building);
 		}
 		return true;
 	}

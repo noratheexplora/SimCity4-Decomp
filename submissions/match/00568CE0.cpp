@@ -1,5 +1,6 @@
 // flags: /O2 /G6
-// Position and direction in front of (or at the side of) a building. Class and method names are inferred from use.
+// Position and direction in front of (or at the side of) a prop occupant. The method name is inferred from use; it is a member of cSC4WatercraftManager
+// in its caller 0x0056C990 (this is not used).
 #include <math.h>
 #include "cRZAutoRefCount.h"
 extern const float g_b0a18c;   // 1.0f
@@ -35,7 +36,7 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual int GetOrientation();          // +0x24
 };
-class cISC4WaterLevel
+class cISTETerrain
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
@@ -45,7 +46,7 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual float GetSeaLevel();           // +0x74
 };
-extern cISC4WaterLevel *g_b43cf4;
+extern cISTETerrain *g_b43cf4;
 #pragma code_seg(".text$00568CE0")
 bool __stdcall GetFrontPoint(cISC4Occupant *occupant, cS3DVector3 *position, cS3DVector3 *direction, bool atSide)
 {
@@ -54,12 +55,12 @@ bool __stdcall GetFrontPoint(cISC4Occupant *occupant, cS3DVector3 *position, cS3
 	occupant->GetPosition(position);
 	position->y = g_b43cf4->GetSeaLevel();
 	cS3DVector3 facings[4] = { cS3DVector3(0.0f, 0.0f, 1.0f), cS3DVector3(-1.0f, 0.0f, 0.0f), cS3DVector3(0.0f, 0.0f, -1.0f), cS3DVector3(1.0f, 0.0f, 0.0f) };
-	cRZAutoRefCount<cISC4PropOccupant> building;
-	if (occupant->QueryInterface(0xe9793a65, building.AsPPVoid()) && building)
+	cRZAutoRefCount<cISC4PropOccupant> prop;
+	if (occupant->QueryInterface(0xe9793a65, prop.AsPPVoid()) && prop)
 	{
-		int orientation = building->GetOrientation();
+		int orientation = prop->GetOrientation();
 		cS3DVector3 low, high;
-		building->AsOccupant()->GetBoundingBox(&low, &high);
+		prop->AsOccupant()->GetBoundingBox(&low, &high);
 		cS3DVector3 facing = facings[orientation];
 		*direction = facing;
 		float width;

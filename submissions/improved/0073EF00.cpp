@@ -82,13 +82,13 @@ public:
 	char pad_0x80[4];
 	int mNeighborOffsets[8];     // +0x84
 };
-class cISTETerrainView
+class cISC4City
 {
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT(0x50) SLOT(0x54)
-	virtual void vfn_0x58();     // +0x58
+	virtual bool GetEstablished();     // +0x58
 };
-extern cISTETerrainView *gTerrainView;   // 0x00B43CEC
+extern cISC4City *gCity;   // 0x00B43CEC
 #undef SLOT
 #undef SLOT4
 #undef SLOT16
@@ -278,7 +278,7 @@ void cSTESurfaceWater::Simulate()
             }
         }
     }
-    gTerrainView->vfn_0x58();
+    gCity->GetEstablished();
     for (int x = area->left; x <= area->right; x++)
     {
         for (int z = area->top; z <= area->bottom; z++)

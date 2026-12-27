@@ -508,6 +508,7 @@ bool cSC4BudgetUIWinProc::DoWinProcMessage(cIGZWin *sender, cGZMessage &message)
 		{
 			cIGZWinTextEdit *edit = reinterpret_cast<cIGZWinTextEdit *>(message.data1);
 			int index = edit->AsIGZWin()->GetID() - 0x100;
+			// the binary has this test too (either comparison enters the block), so it is always true
 			if (index >= 0 || index < 12)
 			{
 				cIGZWin *panel = window->AsIGZWin()->GetParentWin()->GetChildWindowFromIDRecursive(0xaa3ac002);

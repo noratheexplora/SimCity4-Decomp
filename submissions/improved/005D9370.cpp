@@ -30,5 +30,5 @@ void cTickRateFilter::Update()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the draft read the time stamp counter after its use (uninitialised value) and stored the new counters before taking the differences
+// fixes-bug: the recorded draft (dec/prmb_005D9370.cpp) reads the time stamp counter only at the end, after it used the uninitialised variable, and divides by the time stamp itself instead of its distance from the last one
 // improves: 005D9370
