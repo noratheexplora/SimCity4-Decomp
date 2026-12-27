@@ -59,12 +59,12 @@ struct cISC4CellTester_006AF8D0
 	virtual void vfn_0x00_006AF8D0(); virtual void vfn_0x04_006AF8D0(); virtual void vfn_0x08_006AF8D0(); virtual void vfn_0x0c_006AF8D0(); virtual void vfn_0x10_006AF8D0(); virtual void vfn_0x14_006AF8D0(); virtual void vfn_0x18_006AF8D0(); virtual void vfn_0x1c_006AF8D0(); virtual void vfn_0x20_006AF8D0(); virtual void vfn_0x24_006AF8D0(); virtual void vfn_0x28_006AF8D0();
 	virtual bool TestCell(int x, int z);   // +0x2c
 };
-struct cISC4CellLookup_006AF8D0
+struct cISC4ZoneManager_006AF8D0
 {
 	virtual void vfn_0x00_006AF8D0(); virtual void vfn_0x04_006AF8D0(); virtual void vfn_0x08_006AF8D0(); virtual void vfn_0x0c_006AF8D0(); virtual void vfn_0x10_006AF8D0(); virtual void vfn_0x14_006AF8D0(); virtual void vfn_0x18_006AF8D0(); virtual void vfn_0x1c_006AF8D0(); virtual void vfn_0x20_006AF8D0(); virtual void vfn_0x24_006AF8D0(); virtual void vfn_0x28_006AF8D0(); virtual void vfn_0x2c_006AF8D0();
 	virtual int GetCellValue(int x, int z);   // +0x30
 };
-extern cISC4CellLookup_006AF8D0 *gCellLookup_006AF8D0;                                // 0xB43D14
+extern cISC4ZoneManager_006AF8D0 *gZoneManager_006AF8D0;                                // 0xB43D14
 // Rounds to the nearest integer through the bits of a float.
 inline int RoundToInt_006AF8D0(float value)
 {
@@ -100,7 +100,7 @@ void cSC4FlammabilitySimulator_006AF8D0::DoDaily(int day)
 {
 	ByteGrid_006AF8D0 *target = targetSource->GetGrid();
 	ByteGrid_006AF8D0 *input = source->GetGrid();
-	cISC4CellLookup_006AF8D0 *lookup = gCellLookup_006AF8D0;
+	cISC4ZoneManager_006AF8D0 *zoneManager = gZoneManager_006AF8D0;
 	int count = cellsPerDay;
 	while (count)
 	{
@@ -121,7 +121,7 @@ void cSC4FlammabilitySimulator_006AF8D0::DoDaily(int day)
 				if (value > flammableThreshold)
 					flammableCells.push_back(sFireCell_006AF8D0(x, z, 1));
 			}
-			if (lookup->GetCellValue(x, z))
+			if (zoneManager->GetCellValue(x, z))
 			{
 				++flammabilityCount;
 				flammabilityTotal += value;

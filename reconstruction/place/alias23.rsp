@@ -4,7 +4,7 @@
 "/alternatename:?GetVehicle_00575170@cSC4WatercraftManager_00575170@@QAEPAVcISC4Occupant_00575170@@PAV2@@Z=?G131_00567C90_00567C90@@YGHPAUT_G567_00567C90@@@Z"
 "/alternatename:?GetViewBounds@cS3DCamera_007C3F80@@QAEXHHPAUcVector3_007C3F80@@0@Z=?GetGroundPlaneVisibleAreaRectangle@G995n_VU_007F6550@@QAEXPAUG995n_V3_007F6550@@000@Z"
 "/alternatename:?GetViewControls_005655D0@@YAPAVcISC4ViewControls_005655D0@@XZ=?G19B@@YAPAXXZ"
-"/alternatename:?GetViewFrustumBoundingBox@cSC4View_00528360@@QAEXPAUVec3_00528360@@0@Z=?FUN_007f7a00@@YIXHHPAI0@Z"
+"/alternatename:?GetViewFrustumBoundingBox@SC4ViewUtilities_00528360@@QAEXPAUVec3_00528360@@0@Z=?FUN_007f7a00@@YIXHHPAI0@Z"
 "/alternatename:?GetViewTransform@cS3DCamera_007CCC60@@QAEPAUcS3DTransform_007CCC60@@XZ=?ViewXform@C_FF3_007FF3D0@@QAEAAUXf_FF3_007FF3D0@@XZ"
 "/alternatename:?GetViewport@cGDriver@nSGLDX7@@UAEXQAH@Z=?G2@cDrv_008838D0@@QAE?AUcRectC_008838D0@@XZ"
 "/alternatename:?GetViewport@cGDriver@nSGLGL@@UAEXQAH@Z=?GetViewport@cGDriverV_0087DAB0@@QAE?AUcRect_0087DAB0@@XZ"

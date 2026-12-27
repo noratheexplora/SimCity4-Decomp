@@ -25,7 +25,7 @@ public:
     char pad_0x40[0x2c];
     TerrainCell *cells;      // +0x6c
     char pad_0x70[0xc];
-    float lowestHeight;      // +0x7c
+    float seaLevel;      // +0x7c
 };
 #pragma code_seg(".text$00749660")
 bool cSTETerrain::MarkLevelRegion(unsigned int start, float tolerance, unsigned short mask)
@@ -50,7 +50,7 @@ bool cSTETerrain::MarkLevelRegion(unsigned int start, float tolerance, unsigned 
             if (neighbourY < 0 || (unsigned int)neighbourY >= depth)
                 continue;
             int neighbour = neighbourY * width + neighbourX;
-            if (!(cells[neighbour].flags & mask) && cells[neighbour].height > lowestHeight && fabs(cells[neighbour].height - height) < tolerance)
+            if (!(cells[neighbour].flags & mask) && cells[neighbour].height > seaLevel && fabs(cells[neighbour].height - height) < tolerance)
             {
                 cells[neighbour].flags |= mask;
                 region.push_back(neighbour);

@@ -171,10 +171,10 @@ public:
 	SLOT4_00438390(3) SLOT4_00438390(4) SLOT4_00438390(5) SLOT4_00438390(6) SLOT4_00438390(7) SLOT_00438390(80) SLOT_00438390(84) SLOT_00438390(88)
 	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);               // +0x8c
 	SLOT_00438390(90)
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **object);         // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);         // +0x94
 	SLOT_00438390(98) SLOT_00438390(9c) SLOT_00438390(a0)
-	virtual int GetH();                                                        // +0xa4
-	virtual int GetW();                                                        // +0xa8
+	virtual int GetW();                                                        // +0xa4
+	virtual int GetH();                                                        // +0xa8
 	SLOT_00438390(ac) SLOT4_00438390(b) SLOT4_00438390(c) SLOT4_00438390(d) SLOT4_00438390(e) SLOT4_00438390(f) SLOT4_00438390(10)
 	virtual void SetFlag(uint32_t flag, bool value);                           // +0x110
 };
@@ -207,13 +207,13 @@ public:
 	char pad_0x04[0xb4];
 	cSC4MySim_00438390 sim;                   // +0xb8
 };
-class cISC4MySimAgent_00438390 : public cIGZUnknown {};
+class cISC4MySimAgentSimulator_00438390 : public cIGZUnknown {};
 class cISC4City_00438390 : public cIGZUnknown
 {
 public:
 	SLOT_00438390(c) SLOT4_00438390(1) SLOT4_00438390(2) SLOT4_00438390(3) SLOT4_00438390(4) SLOT4_00438390(5) SLOT4_00438390(6) SLOT4_00438390(7) SLOT4_00438390(8) SLOT4_00438390(9) SLOT4_00438390(a) SLOT4_00438390(b) SLOT4_00438390(c) SLOT4_00438390(d) SLOT4_00438390(e) SLOT4_00438390(f) SLOT4_00438390(10)
 	SLOT_00438390(110) SLOT_00438390(114) SLOT_00438390(118)
-	virtual cISC4MySimAgent_00438390 *vfn_0x11c();
+	virtual cISC4MySimAgentSimulator_00438390 *GetMySimAgentSimulator();
 };
 extern cISC4City_00438390 *gCity_00438390;                                                           // 0xB43CEC
 class cISC4App_00438390 : public cIGZUnknown
@@ -235,12 +235,12 @@ public:
 	char pad_0x20[8];
 	cRZAutoRefCount<cSC4MySimOccupant_00438390> mySim;        // +0x28
 	char pad_0x2c[8];
-	cRZAutoRefCount<cISC4MySimAgent_00438390> agent;          // +0x34
+	cRZAutoRefCount<cISC4MySimAgentSimulator_00438390> agentSimulator;          // +0x34
 	char pad_0x38[4];
 	cRZAutoRefCount<cIGZWinOwner_00438390> window;            // +0x3c
 	cRZAutoRefCount<cIGZWin> pictureWindow;          // +0x40
-	int windowWidth;                                 // +0x44
-	int windowHalfHeight;                            // +0x48
+	int windowHeight;                                 // +0x44
+	int windowHalfWidth;                            // +0x48
 };
 #pragma code_seg(".text$00438390")
 bool cSC4MySimInputControlChangeHouse_00438390::Init(cSC4MySimOccupant_00438390 *occupant)
@@ -248,15 +248,15 @@ bool cSC4MySimInputControlChangeHouse_00438390::Init(cSC4MySimOccupant_00438390 
 	if (Init())
 	{
 		mySim = occupant;
-		agent = gCity_00438390->vfn_0x11c();
+		agentSimulator = gCity_00438390->GetMySimAgentSimulator();
 		RZGetService000005A4_00438390()->vfn_0x94(view->AsWin());
 		if (!window)
 		{
 			cGZPersistResourceKey key(0, 0x96a006b0, 0x6a9455c9);
 			if (CreateWindowFromKey_00438390(key, view->AsWin(), 0x27df05be, 0x5386d516, window.AsPPVoid()))
 			{
-				windowWidth = window->AsWin()->GetW();
-				windowHalfHeight = window->AsWin()->GetH() / 2;
+				windowHeight = window->AsWin()->GetH();
+				windowHalfWidth = window->AsWin()->GetW() / 2;
 				window->AsWin()->SetFlag(0x200000, true);
 				pictureWindow = window->AsWin()->GetParentWin()->GetChildWindowFromIDRecursive(0x27df05bf);
 				pictureWindow->SetFlag(0x200000, true);
@@ -276,20 +276,20 @@ bool cSC4MySimInputControlChangeHouse_00438390::Init(cSC4MySimOccupant_00438390 
 				if (picture_00438390.Load())
 				{
 					cRZAutoRefCount<cIGZWinImage_00438390> image;
-					if (window->AsWin()->GetChildAs(0xea9457ba, 0xc12cea13, image.AsPPVoid()))
+					if (window->AsWin()->GetChildAsRecursive(0xea9457ba, 0xc12cea13, image.AsPPVoid()))
 						image->SetImage(picture_00438390.buffer);
-					if (pictureWindow->GetChildAs(0xea9457bb, 0xc12cea13, image.AsPPVoid()))
+					if (pictureWindow->GetChildAsRecursive(0xea9457bb, 0xc12cea13, image.AsPPVoid()))
 						image->SetImage(picture_00438390.buffer);
 				}
 				cRZAutoRefCount<cIGZWinButton_00438390> button;
 				switch (mySim->sim.vfn_0x4c())
 				{
 				case 1:
-					if (window->AsWin()->GetChildAs(0xcbf33d81, 0x22ba0121, button.AsPPVoid()))
+					if (window->AsWin()->GetChildAsRecursive(0xcbf33d81, 0x22ba0121, button.AsPPVoid()))
 						button->vfn_0x118();
 					// (the original falls through)
 				case 2:
-					if (window->AsWin()->GetChildAs(0xcbf33d8c, 0x22ba0121, button.AsPPVoid()))
+					if (window->AsWin()->GetChildAsRecursive(0xcbf33d8c, 0x22ba0121, button.AsPPVoid()))
 						button->vfn_0x118();
 					break;
 				}

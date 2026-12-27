@@ -36429,7 +36429,7 @@ $L532
 ?GetVideoModeInfo@cGDriver@nSGLGL@@UAEXIAAUsGDMode@2@@Z
 ?GetViewBounds@cS3DCamera_007C3F80@@QAEXHHPAUcVector3_007C3F80@@0@Z
 ?GetViewControls_005655D0@@YAPAVcISC4ViewControls_005655D0@@XZ
-?GetViewFrustumBoundingBox@cSC4View_00528360@@QAEXPAUVec3_00528360@@0@Z
+?GetViewFrustumBoundingBox@SC4ViewUtilities_00528360@@QAEXPAUVec3_00528360@@0@Z
 ?GetViewTransform@cS3DCamera_007CCC60@@QAEPAUcS3DTransform_007CCC60@@XZ
 ?GetViewport@cGDriver@nSGLDX7@@UAEXQAH@Z
 ?GetViewport@cGDriver@nSGLGL@@UAEXQAH@Z
@@ -52869,7 +52869,7 @@ $L532
 ?gBudgetSimulator_006EBF60@@3PAUcISC4BudgetSimulator_006EBF60@@A
 ?gBudgetSimulator_006ECC50@@3PAUcISC4BudgetSimulator_006ECC50@@A
 ?gBudget_00646260@@3PAUcISC4BudgetSimulator_00646260@@A
-?gBuildingDevelopment_006C3100@@3PAUcISC4BuildingDevelopment_006C3100@@A
+?gBuildingDevelopment_006C3100@@3PAUcISC4BuildingDevelopmentSimulator_006C3100@@A
 ?gBuildingRecords_0069CA80@@3V?$hash_map@IUsBuildingRecord_0069CA80@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUsBuildingRecord_0069CA80@@@_STL@@@3@@_STL@@A
 ?gBuildingSimulator_004CDF80@@3PAVcISC4DemandSimulator_004CDF80@@A
 ?gCLSID_ShellLink@@3U_GUID@@B
@@ -52882,7 +52882,7 @@ $L532
 ?gCellAltitude_004E5370@@3MA
 ?gCellEntryPool_004B4710@@3UcFixedPool_004B4710@@A
 ?gCellGrid_006C1A30@@3PAUcISC4CellGrid_006C1A30@@A
-?gCellLookup_006AF8D0@@3PAUcISC4CellLookup_006AF8D0@@A
+?gZoneManager_006AF8D0@@3PAUcISC4ZoneManager_006AF8D0@@A
 ?gCellPositionX_004E5370@@3MA
 ?gCellPositionZ_004E5370@@3MA
 ?gCellStartCount_0094680F@@3HA
@@ -52955,8 +52955,8 @@ $L532
 ?gConnectionListAllocService_0071E7E0@@3PAUcIGZAllocatorService_0071E7E0@@A
 ?gConnectionListAllocService_00723620@@3PAUcIGZAllocatorService_00723620@@A
 ?gConnectionListAllocator_00412530@@3PAVcIGZAllocatorService_00412530@@A
-?gConnectionManager_00554EA0@@3PAUcISC4ConnectionManager_00554EA0@@A
-?gConnectionMap_00554EA0@@3PAUcISC4ConnectionMap_00554EA0@@A
+?gNeighborsSimulator_00554EA0@@3PAUcISC4NeighborsSimulator_00554EA0@@A
+?gTrafficNetwork_00554EA0@@3PAUcISC4TrafficNetwork_00554EA0@@A
 ?gCookieFilePath@@3PBDB
 ?gCoordinates_004E5370@@3PAUcCoordinateConverter_004E5370@@A
 ?gCornerTypesB_006C4BD0@@3QBIB
@@ -53527,7 +53527,7 @@ $L532
 ?gRegSep2_0092212C@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A
 ?gRegionIni_004A5BE0@@3PBDB
 ?gRegionViewState_007B1900@@3PAUcSC4RegionViewState_007B1900@@A
-?gRegion_006D4C10@@3PAUcISC4RegionalCityManager_006D4C10@@A
+?gNeighborsSimulator_006D4C10@@3PAUcISC4NeighborsSimulator_006D4C10@@A
 ?gRegionalSettings_004A5BE0@@3PBDB
 ?gRenderProperties@@3PAVcIGZProperties@@A
 ?gRenderer@@3PAVcISC4RendererI@@A
@@ -53791,10 +53791,10 @@ $L532
 ?gView@@3PAVcISC4View@@A
 ?gViewControl_00B43DC4_005DCAD0@@3PAVcISC4ViewInputControl_005DCAD0@@A
 ?gViewModeButtons_007B0470@@3QBIB
-?gViewRenderer@@3PAVcISC4ViewRenderer@@A
+?gViewRenderer@@3PAVcISC43DRender@@A
 ?gViewState_007D6540@@3PAUcViewState_007D6540@@A
 ?gView_004672E0@@3PAUcSC4View_004672E0@@A
-?gView_00528360@@3PAUcSC4View_00528360@@A
+?gView_00528360@@3PAUSC4ViewUtilities_00528360@@A
 ?gView_007068E0@@3PAUcISC4View_007068E0@@A
 ?gVisualEffectManager_005EE9C0@@3PAVcISC4VisualEffectManager_005EE9C0@@A
 ?gVolumeScale_0094680F@@3MB

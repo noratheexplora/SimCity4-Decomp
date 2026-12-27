@@ -83,8 +83,8 @@ struct cISC4OccupantManager_00528360
 	virtual void vfn_0xa0_00528360(); virtual void vfn_0xa4_00528360(); virtual void vfn_0xa8_00528360(); virtual void vfn_0xac_00528360(); virtual void vfn_0xb0_00528360(); virtual void vfn_0xb4_00528360(); virtual void vfn_0xb8_00528360(); virtual void vfn_0xbc_00528360();
 	virtual void ReleaseOccupants(OccupantList_00528360 *list);   // +0xc0
 };
-struct cSC4View_00528360 { void GetViewFrustumBoundingBox(Vec3_00528360 *lo, Vec3_00528360 *hi); };   // 0x7F7A00
-extern cSC4View_00528360 *gView_00528360;                          // 0xB43DD8
+struct SC4ViewUtilities_00528360 { void GetViewFrustumBoundingBox(Vec3_00528360 *lo, Vec3_00528360 *hi); };   // 0x7F7A00
+extern SC4ViewUtilities_00528360 *gView_00528360;                          // 0xB43DD8
 extern cISC4OccupantManager_00528360 *gOccupantManager_00528360;   // 0xB43D0C
 struct cSC4CitySituationManager_00528360
 {

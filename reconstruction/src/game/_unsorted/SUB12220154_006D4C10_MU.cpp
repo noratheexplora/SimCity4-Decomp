@@ -11,13 +11,13 @@ struct cISC4RegionalCity_006D4C10 {
 	virtual cISCPropertyHolder_006D4C10 *AsPropertyHolder();     // +0x0c
 };
 struct cSC4NeighborConnection_006D4C10;
-struct cISC4RegionalCityManager_006D4C10 {
+struct cISC4NeighborsSimulator_006D4C10 {
 	virtual void vfn_0x00_006D4C10(); virtual void vfn_0x04_006D4C10(); virtual void vfn_0x08_006D4C10(); virtual void vfn_0x0c_006D4C10(); virtual void vfn_0x10_006D4C10(); virtual void vfn_0x14_006D4C10();
 	virtual void vfn_0x18_006D4C10(); virtual void vfn_0x1c_006D4C10(); virtual void vfn_0x20_006D4C10(); virtual void vfn_0x24_006D4C10(); virtual void vfn_0x28_006D4C10(); virtual void vfn_0x2c_006D4C10();
 	virtual void vfn_0x30_006D4C10();
 	virtual cISC4RegionalCity_006D4C10 *GetCityForConnection(cSC4NeighborConnection_006D4C10 *connection); // +0x34
 };
-extern cISC4RegionalCityManager_006D4C10 *gRegion_006D4C10;               // 0xB43D8C
+extern cISC4NeighborsSimulator_006D4C10 *gNeighborsSimulator_006D4C10;               // 0xB43D8C
 bool GetUint32ArrayProperty_006D4C10(cISCPropertyHolder_006D4C10 *properties, uint32_t id, std::vector<unsigned long> &values);   // 0x5FF510
 
 struct tPathStep_006D4C10 { uint8_t value; };
@@ -53,7 +53,7 @@ void cSC4TrafficSource_006D4C10::UpdateTrips()
 	{
 		uint32_t totals[kWealthCount * kPurposeCount];
 		needsUpdate = false;
-		cISC4RegionalCity_006D4C10 *city = gRegion_006D4C10->GetCityForConnection(
+		cISC4RegionalCity_006D4C10 *city = gNeighborsSimulator_006D4C10->GetCityForConnection(
 			// TODO(layout): this is the traffic source subobject at +0x1c of the connection
 			reinterpret_cast<cSC4NeighborConnection_006D4C10 *>(reinterpret_cast<char *>(this) - 0x1c));
 		if (city)

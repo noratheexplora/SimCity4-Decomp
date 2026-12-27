@@ -43,8 +43,8 @@ public:
 	char pad_0x04[0xc];
 	tPathNode *path;                                // +0x10
 	char pad_0x14[4];
-	cSC4Rect goal;                                  // +0x18
-	cSC4Rect start;                                 // +0x28
+	cSC4Rect start;                                  // +0x18
+	cSC4Rect goal;                                 // +0x28
 	char pad_0x38[0x58 - 0x38];
 	int startX, startZ;                             // +0x58, the cell where the path begins
 	char pad_0x60[4];
@@ -222,7 +222,7 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 		{
 			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->start, trip->destinationX, trip->destinationZ, 0, trip->purpose);
 			search->state = tTripSearch::kFindRoute;
 			return result;
 		}
@@ -231,7 +231,7 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 			trip->isOneWay = true;
 			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 2, trip->purpose);
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->start, trip->destinationX, trip->destinationZ, 2, trip->purpose);
 			search->state = tTripSearch::kFindRoute;
 			return result;
 		}
@@ -241,7 +241,7 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 			cISC4LotManager *lotManager = gLotManager;
 			cISC4Lot *lot = lotManager->GetLot(finder->startX, finder->startZ, false);
 			if (lot)
-				lot->GetBoundingRect(returnFinder->goal);
+				lot->GetBoundingRect(returnFinder->start);
 		}
 		else
 		{
@@ -250,28 +250,28 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 			int travelType = finder->path->travelType;
 			if ((travelType == 1 || travelType == 2) && (GetTrafficNeighborConnection(x, z)->networkFlags & kHighwayFlags))
 				FindHighwayReturnTile(&x, &z, false);
-			returnFinder->goal.left = x;
-			returnFinder->goal.top = z;
-			returnFinder->goal.right = x;
-			returnFinder->goal.bottom = z;
+			returnFinder->start.left = x;
+			returnFinder->start.top = z;
+			returnFinder->start.right = x;
+			returnFinder->start.bottom = z;
 		}
-		if (cityRect.Contains(finder->goal.left, finder->goal.top))
-			returnFinder->start = finder->goal;
+		if (cityRect.Contains(finder->start.left, finder->start.top))
+			returnFinder->goal = finder->start;
 		else
 		{
-			int x = finder->goal.left;
-			int z = finder->goal.top;
+			int x = finder->start.left;
+			int z = finder->start.top;
 			tNeighborConnection *connection = GetTrafficNeighborConnection(x, z);
 			if (connection && (connection->networkFlags & kHighwayFlags))
 			{
 				FindHighwayReturnTile(&x, &z, true);
-				returnFinder->start.left = x;
-				returnFinder->start.top = z;
-				returnFinder->start.right = x;
-				returnFinder->start.bottom = z;
+				returnFinder->goal.left = x;
+				returnFinder->goal.top = z;
+				returnFinder->goal.right = x;
+				returnFinder->goal.bottom = z;
 			}
 			else
-				returnFinder->start = finder->goal;
+				returnFinder->goal = finder->start;
 		}
 		returnFinder->ClearAllFlags();
 		returnFinder->SetFlag(1);
@@ -301,8 +301,8 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 	trip->travelTypes |= returnTravelTypes;
 	if (!notApplied)
 	{
-		ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
-		ApplyRoute(&trip->returnRoute, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 1, trip->purpose);
+		ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->start, trip->destinationX, trip->destinationZ, 0, trip->purpose);
+		ApplyRoute(&trip->returnRoute, finder->GetTrafficArrived(), finder->start, trip->destinationX, trip->destinationZ, 1, trip->purpose);
 	}
 	return result;
 }

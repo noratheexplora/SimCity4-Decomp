@@ -142,7 +142,7 @@ public:
 	virtual cIGZUnknown *GetObject();   // +0x0C
 };
 
-class cISC4ViewRenderer
+class cISC43DRender
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -164,9 +164,9 @@ public:
 	virtual void vfn_0x100();
 	virtual bool Pick(int x, int y, cISC4OccupantFilter *filter, cISC4PickResult **result);   // +0x104
 };
-extern cISC4ViewRenderer *gViewRenderer;    // 0x00B43DD0
+extern cISC43DRender *gViewRenderer;    // 0x00B43DD0
 
-class cISC43DRender
+class cIGZWin
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -187,8 +187,8 @@ public:
 	virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
 	virtual void vfn_0x110(); virtual void vfn_0x114();
-	virtual void Invalidate();   // +0x118
-	virtual bool IsCameraMoving();   // +0x11C
+	virtual void HideWindow();   // +0x118
+	virtual bool IsVisible();   // +0x11C
 };
 
 struct tViewPoint
@@ -200,7 +200,7 @@ struct tViewPoint
 class cISC4View : public cIGZUnknown
 {
 public:
-	virtual cISC43DRender *GetRenderer();   // +0x0C
+	virtual cIGZWin *AsIGZWin();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
@@ -221,7 +221,7 @@ public:
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual bool PickTerrain(int x, int y, cS3DVector3 &position, bool flag);   // +0x90
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
-	virtual void SetCursor(uint32_t cursor);   // +0xA4
+	virtual void ClearCursorText(uint32_t cursor);   // +0xA4
 };
 
 class cSC4ViewInputControlQuery;
@@ -270,7 +270,7 @@ bool PickOccupant(int x, int y, cISC4Occupant **occupant, cISC4OccupantFilter *f
 {
 	bool found = false;
 	*occupant = 0;
-	cISC4ViewRenderer *renderer = gViewRenderer;
+	cISC43DRender *renderer = gViewRenderer;
 	if (renderer)
 	{
 		cISC4PickResult *result;
@@ -393,8 +393,8 @@ bool cSC4ViewInputControlQuery::OnMouseMove(int x, int y, uint32_t modifiers)
 
 		if (changed)
 		{
-			window->SetCursor(0x2a456cb1);
-			view->GetRenderer()->Invalidate();
+			window->ClearCursorText(0x2a456cb1);
+			view->AsIGZWin()->HideWindow();
 		}
 		if (!toolTipDisabled)
 		{
@@ -402,7 +402,7 @@ bool cSC4ViewInputControlQuery::OnMouseMove(int x, int y, uint32_t modifiers)
 			timerRunning = true;
 			timer.Start(toolTipDelay, this);
 		}
-		if (view && view->GetRenderer()->IsCameraMoving())
+		if (view && view->AsIGZWin()->IsVisible())
 			view->SetCursorPosition(tViewPoint(x, y));
 	}
 	return true;

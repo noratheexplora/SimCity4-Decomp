@@ -47588,10 +47588,10 @@
 00526380 F ?ChooseRandomOccupant_00528360@cSC4CitySituationManager_00528360@@QAEPAUcISC4Occupant_00528360@@PAV?$list@PAUcISC4Occupant_00528360@@V?$ListAlloc_00528360@PAUcISC4Occupant_00528360@@@@@_STL@@@Z
 00526610 F ??0cSC4OccupantFilterByGroupAndDistance_00528360@@QAE@XZ
 005447B0 F ??4?$cRZAutoRefCount@UcISC4Occupant_00528360@@@@QAEAAV0@PAUcISC4Occupant_00528360@@@Z
-007F7A00 F ?GetViewFrustumBoundingBox@cSC4View_00528360@@QAEXPAUVec3_00528360@@0@Z
+007F7A00 F ?GetViewFrustumBoundingBox@SC4ViewUtilities_00528360@@QAEXPAUVec3_00528360@@0@Z
 00B207E4 D ?gListAllocService_00528360@@3PAUcIGZAllocatorService_00528360@@A
 00B43D0C D ?gOccupantManager_00528360@@3PAUcISC4OccupantManager_00528360@@A
-00B43DD8 D ?gView_00528360@@3PAUcSC4View_00528360@@A
+00B43DD8 D ?gView_00528360@@3PAUSC4ViewUtilities_00528360@@A
 00524A00 F ??0cSituationEntry_0052A650@@QAE@PAVcISC4Situation_0052A650@@@Z
 00528ED0 F ?MarkOccupant_0052A650@cSC4CitySituationManager_0052A650@@QAEXPAVcISC4Occupant_0052A650@@AAH_N@Z
 0052A1E0 F ?PickOccupant_0052A650@cSC4CitySituationManager_0052A650@@QAE?AV?$cRZAutoRefCount@VcISC4Occupant_0052A650@@@@PAVcISC4Situation_0052A650@@@Z
@@ -47644,8 +47644,8 @@
 006DB440 F ?clear@?$deque@URouteStep_00554EA0@@V?$allocator@URouteStep_00554EA0@@@_STL@@@_STL@@QAEXXZ
 00B207DC D ?gListAllocService_00554EA0@@3PAUcIGZAllocatorService_00554EA0@@A
 00B43CEC D ?gCity_00554EA0@@3PAUcISC4City_00554EA0@@A
-00B43D54 D ?gConnectionMap_00554EA0@@3PAUcISC4ConnectionMap_00554EA0@@A
-00B43D8C D ?gConnectionManager_00554EA0@@3PAUcISC4ConnectionManager_00554EA0@@A
+00B43D54 D ?gTrafficNetwork_00554EA0@@3PAUcISC4TrafficNetwork_00554EA0@@A
+00B43D8C D ?gNeighborsSimulator_00554EA0@@3PAUcISC4NeighborsSimulator_00554EA0@@A
 00B43DA8 D ?gTrafficSimulator_00554EA0@@3PAUcISC4TrafficSimulator_00554EA0@@A
 0055C350 F ?Check2DIntersection_0055C480@cSC4Vehicle_0055C480@@QAEXMMMMABUcS3DVector3_0055C480@@MAAU2@AAM@Z
 00B43CEC D ?gCity_0055C480@@3PAVcISC4City_0055C480@@A
@@ -47925,7 +47925,7 @@
 0049D1C0 F ?Reset@RandomIterator_006AF8D0@@QAEX_N@Z
 00626240 F ?_M_insert_overflow@?$vector@UsFireCell_006AF8D0@@V?$allocator@UsFireCell_006AF8D0@@@_STL@@@_STL@@IAEXPAUsFireCell_006AF8D0@@ABU3@ABU__false_type@2@I_N@Z
 006AF810 F ?FinishPass_006AF8D0@cSC4FlammabilitySimulator_006AF8D0@@QAEXXZ
-00B43D14 D ?gCellLookup_006AF8D0@@3PAUcISC4CellLookup_006AF8D0@@A
+00B43D14 D ?gZoneManager_006AF8D0@@3PAUcISC4ZoneManager_006AF8D0@@A
 00411870 F ??1AllocHold_006B2760@@QAE@XZ
 00413E60 F ?clear@?$_List_base@PAUcISC4Occupant_006B2760@@V?$OccupantAlloc_006B2760@PAUcISC4Occupant_006B2760@@@@@_STL@@QAEXXZ
 005D9670 F ?IsOpen@cSaveRecord_006B2760@@QAE_NXZ
@@ -47985,7 +47985,7 @@
 00B0D3AC D ?gLotPool_006C3100@@3VcPoolRing_006C3100@@A
 00B43CCC D ?gMessageServer_006C3100@@3PAUcIGZMessageServer2_006C3100@@A
 00B43D5C D ?gSimulator_006C3100@@3PAUcISC4Simulator_006C3100@@A
-00B43D68 D ?gBuildingDevelopment_006C3100@@3PAUcISC4BuildingDevelopment_006C3100@@A
+00B43D68 D ?gBuildingDevelopment_006C3100@@3PAUcISC4BuildingDevelopmentSimulator_006C3100@@A
 009136B1 F ?RandomUint32Uniform@cRZRandom_006C4BD0@@QAEII@Z
 0091381F F ?RandomDoubleRangeGaussian@cRZRandom_006C4BD0@@QAENNN@Z
 00AB1AD4 D ?gLargeRubbleTypes_006C4BD0@@3QBIB
@@ -48020,7 +48020,7 @@
 00459E80 F ??0tPath_006D4C10@@QAE@ABU0@@Z
 005FF510 F ?GetUint32ArrayProperty_006D4C10@@YA_NPAUcISCPropertyHolder_006D4C10@@IAAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z
 006C0FF0 F ?clear@?$_List_base@UtTrip_006D4C10@@V?$allocator@UtTrip_006D4C10@@@_STL@@@_STL@@QAEXXZ
-00B43D8C D ?gRegion_006D4C10@@3PAUcISC4RegionalCityManager_006D4C10@@A
+00B43D8C D ?gNeighborsSimulator_006D4C10@@3PAUcISC4NeighborsSimulator_006D4C10@@A
 00AB20D8 D ?kStepX_006D6510@@3QBHB
 00AB20E8 D ?kStepZ_006D6510@@3QBHB
 00413F70 F ?erase@?$list@PAVcISC4Occupant_006E1C90@@V?$ListAlloc_006E1C90@PAVcISC4Occupant_006E1C90@@@@@_STL@@QAE?AU?$_List_iterator@PAVcISC4Occupant_006E1C90@@U?$_Nonconst_traits@PAVcISC4Occupant_006E1C90@@@_STL@@@2@U32@@Z
@@ -50483,7 +50483,7 @@
 007CB920 D ?Release@cSC4OccupantFilter@@UAEIXZ
 00B21858 D ?gUnsetComponent_00B21858@@3MA
 00B43D08 D ?gLotManager@@3PAVcISC4LotManager@@A
-00B43DD0 D ?gViewRenderer@@3PAVcISC4ViewRenderer@@A
+00B43DD0 D ?gViewRenderer@@3PAVcISC43DRender@@A
 004F20A0 F ?AsPPVoid@?$cRZAutoRefCount@UcISC4Prop@@@@QAEPAPAXXZ
 005FE210 F ?SetPropertyValue@@YAXPAUcISCPropertyHolder@@IH@Z
 00B2192C D ?kInvalidCoordinate@@3MA
