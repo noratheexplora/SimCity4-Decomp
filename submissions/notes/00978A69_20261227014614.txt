@@ -1,0 +1,1 @@
+00978A69	noratheexplora	b130 xe: searched the whole code section: (x + 7) >> 3 followed by a multiplication occurs only in this function (0x978AB2 and 0x978B0E), so no sibling can support or refute the name for the colour map entry size. Held file is still exact. Written from the binary only.
