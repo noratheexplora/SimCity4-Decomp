@@ -23,6 +23,7 @@ struct cS3DVector3
 	}
 };
 
+// codegen-only: novtable, the binary stores only the cRZString vtable where a cRZString is built in line; without the mark cl also stores the interface vtable (172 bytes instead of 165)
 class __declspec(novtable) cIGZString
 {
 public:
@@ -44,6 +45,7 @@ protected:
 	uint32_t refCount;
 };
 
+// codegen-only: novtable, the constructor stores no vtable pointer of this class; its code is the same without the mark, but cl then also emits an unused vtable
 class __declspec(novtable) cBase0 { public: virtual void vfn_0() = 0; };
 class cBase1 { public: virtual void vfn_1(); };                // its constructor sets vtable 0x00A80784
 

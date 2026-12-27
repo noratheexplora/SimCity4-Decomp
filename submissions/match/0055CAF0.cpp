@@ -88,11 +88,11 @@ public:
 
 	char pad_0x004[0x40 - 4];
 	cS3DVector3 position;               // +0x40
-	cS3DVector3 center;                 // +0x4c
+	cS3DVector3 destination;            // +0x4c
 	char pad_0x058[0x7c - 0x58];
 	float length;                       // +0x7c
 	char pad_0x080[0x94 - 0x80];
-	float speed;                        // +0x94
+	float actualSpeed;                  // +0x94
 	char pad_0x098[0xb0 - 0x98];
 	cISC4PathFollower *follower;        // +0xb0
 	char pad_0x0b4[0x1f8 - 0xb4];
@@ -154,8 +154,8 @@ bool cSC4Vehicle::DoPathTick(float elapsed)
 				direction = heading;
 			else
 				direction = cS3DVector3(0.0f, 0.0f, 1.0f);
-			center = newFront - direction * length * 0.5f;
-			MoveTo(center, direction);
+			destination = newFront - direction * length * 0.5f;
+			MoveTo(destination, direction);
 			heading = direction;
 			front = newFront;
 			SetAutomataFlag(0x20, 0);
@@ -171,7 +171,7 @@ bool cSC4Vehicle::DoPathTick(float elapsed)
 		}
 	}
 	cS3DVector3 moved = position - oldPosition;
-	speed = (float)sqrt(moved[1] * moved[1] + moved[2] * moved[2] + moved[0] * moved[0]) / elapsed;
+	actualSpeed = (float)sqrt(moved[1] * moved[1] + moved[2] * moved[2] + moved[0] * moved[0]) / elapsed;
 	return result;
 }
 #pragma code_seg()

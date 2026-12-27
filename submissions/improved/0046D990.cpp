@@ -134,11 +134,11 @@ struct cBillboardVertex
 	void Set(float x_, float y_, float z_, float u_, float v_) { x = x_; y = y_; z = z_; u = u_; v = v_; }
 };
 
-class cSpinTimer                                          // cRZTimer
+class cRZTimer
 {
 public:
-	cSpinTimer(int mode);                                 // 0x0088FEDF
-	~cSpinTimer();
+	cRZTimer(int mode);                                 // 0x0088FEDF
+	~cRZTimer();
 	void GetElapsedTime(float &milliseconds);             // 0x00890377
 	void Restart();                                       // 0x0089058F
 	void Stop();                                          // 0x008905F0
@@ -163,7 +163,7 @@ class cISC4AnimatedModel : public cIGZUnknown {};
 class cS3DModelProcessor;
 struct cMarkerTexture { uint32_t *texture; };
 
-struct cDispatchMarker                                    // as in 0046F240
+struct TrackInfo                                    // as in 0046F240
 {
 	uint32_t id;                                          // +0x00
 	int type;                                             // +0x04
@@ -226,13 +226,13 @@ class cISTETerrain
 public:
 	V4(0) V4(1)
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual bool LocationIsInBounds(float x, float z);    // +0x2c, name inferred
+	virtual bool LocationIsInBounds(float x, float z);    // +0x2c
 	virtual void vfn_0x30();
-	virtual float GetAltitude(float x, float z);          // +0x34, name inferred
+	virtual float GetAltitude(float x, float z);          // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3c();
 	V4(4) V4(5) V4(6)
 	virtual void vfn_0x70();
-	virtual float GetSeaLevel();                          // +0x74, name inferred
+	virtual float GetSeaLevel();                          // +0x74
 };
 extern cISTETerrain *gTerrain;                            // 0x00B43CF4
 
@@ -274,12 +274,12 @@ public:
 	virtual uint32_t Release();
 	virtual bool Update(SC4DrawContext *context);
 private:
-	typedef std::multimap<uint8_t, cDispatchMarker> tMarkers;
+	typedef std::multimap<uint8_t, TrackInfo> tMarkers;
 
-	void Update3DModelIndicator(SC4DrawContext *context, cDispatchMarker *marker, float milliseconds);   // 0x0046B8F0
+	void Update3DModelIndicator(SC4DrawContext *context, TrackInfo *marker, float milliseconds);   // 0x0046B8F0
 	void SortIndicatorPriority(cISC4Occupant *occupant);  // 0x0046C600
 	void BuildWindowClipList();                           // 0x0046D1D0
-	void RemoveTrackInfo(tMarkers::iterator position, cDispatchMarker *marker);   // 0x0046D650
+	void RemoveTrackInfo(tMarkers::iterator position, TrackInfo *marker);   // 0x0046D650
 
 	char pad_0x04[0x10];
 	cRenderState mNormalState;                            // +0x14
@@ -319,7 +319,7 @@ bool testOverlap(cClipRect *rect, std::list<cClipRect> *others, cClipRect *bound
 #pragma code_seg(".text$0046D990")
 bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 {
-	static cSpinTimer sTimer(4);
+	static cRZTimer sTimer(4);
 	sTimer.Stop();
 	float milliseconds;
 	sTimer.GetElapsedTime(milliseconds);
@@ -348,7 +348,7 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 		{
 			tMarkers::iterator current = next;
 			++next;
-			cDispatchMarker &marker = (*current).second;
+			TrackInfo &marker = (*current).second;
 			cS3DVector3 place;
 			cS3DVector3 topLeft;
 			cS3DVector3 bottomRight;

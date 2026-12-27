@@ -6,7 +6,7 @@
 #include "gzcom.h"
 typedef void *HANDLE;
 
-// codegen-only: novtable (here and GZ_UNKNOWN_NOVTABLE) as in 0x0043B860 of the same class: the strings expanded here store only the cRZString vtable (plain form tested here: 0.237, extra interface vtable stores)
+// codegen-only: novtable (here and GZ_UNKNOWN_NOVTABLE) as in 0x0043B860 of the same class: the strings expanded here store only the cRZString vtable (plain form tested here: 0.181 instead of 0.143, extra interface vtable stores)
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:

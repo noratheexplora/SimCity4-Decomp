@@ -1,6 +1,6 @@
 // flags: o1
 // 0x009B31E1 RotatedBlit: copies an area of a 8 or 16 bit surface to another one, turned by 0, 90, 180 or 270 degrees
-// 0x009B5B16 cGZWinPieMenu (class inferred from the neighbours): draws the caption and two labels; the second label can be turned
+// 0x009B5B16 cGZGraph::DrawTitles (vtable 0x00ADE188, slot 159): draws the caption and two labels; the second label can be turned
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
@@ -58,10 +58,10 @@ struct cRZString   // the text fields only
 	const char *c_str() const { return begin; }
 	int size() const { return finish - begin; }
 };
-class cGZWinPieMenu
+class cGZGraph
 {
 public:
-	void DrawLabels(cIGZBuffer *canvas);
+	void DrawTitles(cIGZBuffer *canvas);
 	char pad_0x0[0xF4];
 	cRZString caption;                // +0xF4
 	cRZRect captionArea;              // +0x108
@@ -127,6 +127,7 @@ static bool RotatedBlit(cIGZBuffer *src, uint32_t angle, const cRZRect *area, co
 		}
 		else
 		{
+			// the binary adds origin->x here without * 2 (0x9B332C), unlike the three turned cases
 			out = out + origin->y * dstPitch + origin->x;
 			advance = dstPitch - width * 2;
 			step = 2;
@@ -241,7 +242,7 @@ static bool RotatedBlit(cIGZBuffer *src, uint32_t angle, const cRZRect *area, co
 }
 #pragma code_seg()
 #pragma code_seg(".text$009B5B16")
-void cGZWinPieMenu::DrawLabels(cIGZBuffer *canvas)
+void cGZGraph::DrawTitles(cIGZBuffer *canvas)
 {
 	if (labels[0].size() != 0 && labelFonts[0])
 	{
@@ -323,5 +324,5 @@ void cGZWinPieMenu::DrawLabels(cIGZBuffer *canvas)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the 8 bit arm reduced the angle modulo 360, the original does that only in the 16 bit arm; the colour key is read into a 32 bit local
+// fixes-bug: the recorded draft (dec/d7_g16_nm.cpp) reduces the angle modulo 360 in the 8 bit arm too (the binary only in the 16 bit arm), adds origin->x * 2 at 0 degrees in the 16 bit arm (the binary adds origin->x, 0x9B332C), and passes the address of an 8 or 16 bit variable for the 32 bit colour key
 // improves: 009B31E1

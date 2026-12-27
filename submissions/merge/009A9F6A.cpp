@@ -405,7 +405,7 @@ public:
 	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
 };
 
-class __declspec(novtable) cIGZWin : public cIGZUnknown
+class cIGZWin : public cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
@@ -815,7 +815,7 @@ struct cCellFormat
 	uint32_t rest[8];
 };
 
-class __declspec(novtable) cIGZWinGrid : public cIGZUnknown
+class cIGZWinGrid : public cIGZUnknown
 {
 public:
 	virtual bool Init() = 0;   // 3

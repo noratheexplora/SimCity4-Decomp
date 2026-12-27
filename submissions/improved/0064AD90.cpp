@@ -129,16 +129,16 @@ public:
 	virtual cISCResExemplar *GetExemplar();                                 // +0x10
 };
 
-struct cSC4ViewRotation
+struct SC4ViewUtilities
 {
 	char pad_0x00[0x1c];
 	float yaw;                                                              // +0x1c
 };
 
 extern cIGZPersistResourceManager *gResourceManager_00B46768;
-extern cSC4ViewRotation *gView_00B43DD8;
-bool GetProperty_005FD5B0(cISCPropertyHolder *holder, uint32_t id, cGZPersistResourceKey *key);
-uint32_t GetModelInstanceID_00497180(cISC4Occupant *occupant, int, int, int, int, int, int);
+extern SC4ViewUtilities *gView_00B43DD8;
+bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t id, cGZPersistResourceKey *key);
+uint32_t GetModelInstanceID(cISC4Occupant *occupant, int, int, int, int, int, int);
 
 class cSC4PowerPoleOccupant
 {
@@ -165,7 +165,7 @@ bool cSC4PowerPoleOccupant::LoadModel()
 	{
 		cGZPersistResourceKey key(0x5ad0e817, 0xbadb57f1, 0);
 		cISCPropertyHolder *holder = exemplar->AsISCPropertyHolder();
-		GetProperty_005FD5B0(holder, 0x27812821, &key);
+		GetPropertyValue(holder, 0x27812821, &key);
 		int variant = 0;
 		switch (poleType)
 		{
@@ -174,7 +174,7 @@ bool cSC4PowerPoleOccupant::LoadModel()
 			variant = 1;
 			break;
 		}
-		key.instance = GetModelInstanceID_00497180(&occupantBase, modelIndex, modelRotation, variant, 0, 0, 0);
+		key.instance = GetModelInstanceID(&occupantBase, modelIndex, modelRotation, variant, 0, 0, 0);
 		if (gResourceManager_00B46768)
 		{
 			cISC4ModelResource *resource;
@@ -185,7 +185,7 @@ bool cSC4PowerPoleOccupant::LoadModel()
 				{
 					SetModelPosition();
 					model->SetOccupant(&occupantBase);
-					cSC4ViewRotation *view = gView_00B43DD8;
+					SC4ViewUtilities *view = gView_00B43DD8;
 					cS3DTransform transform;
 					model->GetTransform(&transform);
 					transform.SetRotation(0.0f, -view->yaw, 0.0f);

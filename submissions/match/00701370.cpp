@@ -24,7 +24,7 @@ public:
 	virtual void Release();                                 // +0x08
 	SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b)
 	SLOT(c0) SLOT(c4) SLOT(c8)
-	virtual void SetAltitude(int x, int z, int value);    // +0xcc
+	virtual void SetAltitude(int x, int z, float altitude);    // +0xcc
 };
 extern cISTETerrain *gTerrain;              // 0xB43CF4
 class cISC4Lot
@@ -35,11 +35,11 @@ public:
 	SLOT(3c) SLOT4(4) SLOT(50) SLOT(54) SLOT(58)
 	virtual int GetFacing();                       // +0x5c
 };
-typedef std::vector<std::vector<int> > tCellValues;
+typedef std::vector<std::vector<float> > tCellAltitudes;
 struct cPortLotLayout
 {
 	char pad_0x00[0x24];
-	tCellValues cellValues;                             // +0x24, indexed [x][z] in the lot's own orientation
+	tCellAltitudes cellAltitudes;                             // +0x24, indexed [x][z] in the lot's own orientation
 };
 class cPortLot
 {
@@ -70,16 +70,16 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 {
 	UpdateLotCapacity(portLot);
 	lotsChanged = true;
-	if (portLot.layout->cellValues.empty())
+	if (portLot.layout->cellAltitudes.empty())
 		return;
 	cISTETerrain *terrain = gTerrain;
 	terrain->AddRef();
 	cISC4Lot *lot = portLot.GetLot();
 	SC4Rect<long> area;
 	lot->GetBoundingRect(area);
-	if (!portLot.layout->cellValues.empty())
+	if (!portLot.layout->cellAltitudes.empty())
 	{
-		if (area.Width() * area.Height() == portLot.layout->cellValues[0].size() * portLot.layout->cellValues.size())
+		if (area.Width() * area.Height() == portLot.layout->cellAltitudes[0].size() * portLot.layout->cellAltitudes.size())
 		{
 			float x, z;
 			switch (lot->GetFacing())
@@ -90,7 +90,7 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[cellX - area.left][cellZ - area.top]);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[cellX - area.left][cellZ - area.top]);
 					}
 				}
 				break;
@@ -100,7 +100,7 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[area.right - cellX - 1][area.bottom - cellZ - 1]);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[area.right - cellX - 1][area.bottom - cellZ - 1]);
 					}
 				}
 				break;
@@ -110,7 +110,7 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[area.bottom - cellZ - 1][area.right - cellX - 1]);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[area.bottom - cellZ - 1][area.right - cellX - 1]);
 					}
 				}
 				break;
@@ -120,7 +120,7 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 					for (long cellX = area.left; cellX < area.right; ++cellX)
 					{
 						city->CellCenterToPosition(cellX, cellZ, x, z);
-						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellValues[cellZ - area.top][cellX - area.left]);
+						terrain->SetAltitude(static_cast<int>(x), static_cast<int>(z), portLot.layout->cellAltitudes[cellZ - area.top][cellX - area.left]);
 					}
 				}
 				break;
@@ -131,4 +131,4 @@ void cSC4SeaportDeveloper::OnNewLotCreated(cPortLot &portLot)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: orientation 1 and 2 swapped: the jump table sends 1 to the block at 0x701591 (values[bottom - z - 1][right - x - 1]) and 2 to 0x7014E7
+// fixes-bug: the recorded draft (dec/sub12040127_00701370_nm.cpp) has orientation 1 and 2 swapped: the jump table at 0x7016F8 sends 1 to 0x701591 (values[bottom - z - 1][right - x - 1]) and 2 to 0x7014E7 (values[right - x - 1][bottom - z - 1])

@@ -1,4 +1,4 @@
-// cSC4Vehicle::FindCollision (names inferred): counts the automata whose footprint overlaps this one and returns the relative
+// cSC4Vehicle::DoCollisionCheck: counts the automata whose footprint overlaps this one and returns the relative
 // velocity and the size ratio of the fastest one.
 #include <math.h>
 #include <float.h>
@@ -147,22 +147,22 @@ class cVehicleBase
 {
 public:
 	V16 V16 V16 V4 V4 V1
-	virtual int vfn_0xe4(int);                                               // +0xe4
+	virtual void *FindState(unsigned long id);                               // +0xe4
 	V4 V4 V4 V1 V1 V1
-	virtual bool CanCollideWith(cISC4Automaton *other);                      // +0x124
+	virtual bool ShouldCollide(cISC4Automaton *other);                       // +0x124
 };
 class cSC4Vehicle : public cVehicleBase, public cISC4Occupant
 {
 public:
-	char FindCollision(cS3DVector3 *difference, float *sizeRatio);
+	char DoCollisionCheck(cS3DVector3 &difference, float &sizeRatio);
 
 	char pad_0x08[0x58 - 8];
-	cS3DVector3 heading;                                                     // +0x58
+	cS3DVector3 direction;                                                   // +0x58
 	char pad_0x64[0x1a0 - 0x64];
-	cInterpolator speed;                                                     // +0x1a0
+	cInterpolator currentSpeed;                                              // +0x1a0
 };
 #pragma code_seg(".text$005620E0")
-char cSC4Vehicle::FindCollision(cS3DVector3 *difference, float *sizeRatio)
+char cSC4Vehicle::DoCollisionCheck(cS3DVector3 &difference, float &sizeRatio)
 {
 	char count = 0;
 	cISC4OccupantManager *manager = DAT_00b43d0c;
@@ -170,8 +170,8 @@ char cSC4Vehicle::FindCollision(cS3DVector3 *difference, float *sizeRatio)
 	cISC4Automaton *other = 0;
 	float fastest = -FLT_MAX;
 	cS3DVector3 middle;
-	cS3DVector3 velocity(heading);
-	float ownSpeed = speed.GetValue();
+	cS3DVector3 velocity(direction);
+	float ownSpeed = currentSpeed.GetValue();
 	float square = velocity.x * velocity.x + velocity.z * velocity.z + velocity.y * velocity.y;
 	if (square > 0.0f)
 	{
@@ -210,7 +210,7 @@ char cSC4Vehicle::FindCollision(cS3DVector3 *difference, float *sizeRatio)
 				{
 					cISC4Automaton *automaton = other;   // in a register over the next two calls; the later uses read `other` again
 					cOrientedFootprint otherFootprint(automaton, cS3DVector3(0.0f, 0.0f, 0.0f), 1.0f);
-					if (CanCollideWith(automaton) && footprint.Intersects(otherFootprint))
+					if (ShouldCollide(automaton) && footprint.Intersects(otherFootprint))
 					{
 						++count;
 						float otherArea = otherFootprint.GetArea();
@@ -223,8 +223,8 @@ char cSC4Vehicle::FindCollision(cS3DVector3 *difference, float *sizeRatio)
 						if (relativeSpeed > fastest || ratio >= 2.0f)
 						{
 							fastest = relativeSpeed;
-							*difference = relative;
-							*sizeRatio = ratio;
+							difference = relative;
+							sizeRatio = ratio;
 						}
 						if (ratio < 2.0f)
 						{
@@ -233,7 +233,7 @@ char cSC4Vehicle::FindCollision(cS3DVector3 *difference, float *sizeRatio)
 							middle.z = (commonMax[2] - commonMin[2]) * 0.5f + commonMin[2];
 							other->HandleCollision(this, middle);
 						}
-						if (vfn_0xe4(0x10))
+						if (FindState(0x10))
 						{
 							GetSoundManager()->vfn_0x18(7);
 							GetSoundManager()->vfn_0x14(7);

@@ -77,18 +77,18 @@ public:
 };
 extern cISC4City *DAT_00b43cec;
 
-struct cViewState
+struct SC4ViewUtilities
 {
 	uint8_t pad_0x00[0x0C];
 	int mZoom;  // +0x0C
 };
-extern cViewState *DAT_00b43dd8;
+extern SC4ViewUtilities *DAT_00b43dd8;
 extern bool DAT_00b09824;
 
 class cSC4AudioAmbienceManager
 {
 public:
-	void UpdateListener();
+	void _UpdateAttentionRect();
 
 private:
 	uint8_t pad_0x00[0x24];
@@ -107,7 +107,7 @@ private:
 };
 
 #pragma code_seg(".text$004E92A0")
-void cSC4AudioAmbienceManager::UpdateListener()
+void cSC4AudioAmbienceManager::_UpdateAttentionRect()
 {
 	cSC4AudioCOMDirector *director = GetSC4AudioCOMDirector();
 	cAudioListener *listener = director ? director->mListener : cRZAutoRefCount<cAudioListener>();

@@ -866,5 +866,5 @@ undefined4 __fastcall FUN_005a51e0(int param_1, int _edx, int *param_2)
 
 
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the default elements for the 0x28-byte and 0x1c-byte vectors were declared too small (8 and 4 ints), so their fields were written past the end of the local; the first loop released the old object before the new pointer was stored (the original stores first)
+// fixes-bug: in the recorded draft (dec/sub12140814_005A51E0_nm.cpp) the default elements for the 0x28-byte and 0x1c-byte vectors have only 8 and 4 ints: the vector copies 10 ints from the first, and seven are written into the second; the first loop releases the old object before the new pointer is stored (the binary stores first, 0x5A52A7)
 // improves: 005A51E0

@@ -1,11 +1,11 @@
-// The registry keeps the ids of the tutorials that are not valid (not offered) in the preferences.
+// The preferences keep the ids of the tutorials that are not active. startTutorial (0x43F0FE) passes true, endTutorial (0x43F159) false.
 struct sTutorialEntry
 {
 	int id;
 	int order;
 	int firstTask;
 	int taskCount;
-	bool isValid;                                 // +0x10
+	bool isActive;                                // +0x10
 };
 struct sPreferences
 {
@@ -31,22 +31,22 @@ extern cISC4App *DAT_00b43c94;                    // the application
 class cSC4TutorialRegistry
 {
 public:
-	bool SetValid(int id, bool isValid);
+	bool SetActive(int id, bool isActive);
 private:
-	sTutorialEntry *FindTutorial(int id);         // 0x004B5D10
+	sTutorialEntry *GetItem(int id);              // 0x004B5D10
 };
 
 #pragma code_seg(".text$004B5D80")
-bool cSC4TutorialRegistry::SetValid(int id, bool isValid)
+bool cSC4TutorialRegistry::SetActive(int id, bool isActive)
 {
-	sTutorialEntry *entry = FindTutorial(id);
-	if (!entry || entry->isValid == isValid)
+	sTutorialEntry *entry = GetItem(id);
+	if (!entry || entry->isActive == isActive)
 		return false;
-	entry->isValid = isValid;
+	entry->isActive = isActive;
 	int *tutorialId = DAT_00b43c94->GetPreferences()->tutorialIds;
 	for (int i = 0; i < 256; i++, tutorialId++)
 	{
-		if (isValid)
+		if (isActive)
 		{
 			if (*tutorialId == id)
 			{
@@ -66,5 +66,5 @@ bool cSC4TutorialRegistry::SetValid(int id, bool isValid)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: draft declares this function and FindTutorial (004B5D10) as __stdcall free functions; 004B5D10 reads this from ecx, so both are members of cSC4TutorialRegistry
+// fixes-bug: the recorded draft (dec/sub12141141_004B5D80_nm.cpp) declares this function and GetItem (004B5D10) as __stdcall free functions; 004B5D10 reads this from ecx, so both are members of cSC4TutorialRegistry
 // improves: 004B5D80

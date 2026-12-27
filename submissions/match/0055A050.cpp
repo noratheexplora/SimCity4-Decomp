@@ -36,7 +36,7 @@ class cISC4PathInfo
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual const tPathPoints *GetPath(int pathKey, int reversed);   // +0x0C
+	virtual const tPathPoints *GetPath(unsigned long pathKey, float *length);   // +0x0C
 };
 
 class cISC4NetworkOccupant
@@ -62,9 +62,9 @@ public:
 	virtual void GetOccupiedCell(int *x, int *z);   // +0xEC
 };
 
-class cSC4Train;
+class cSC4TrafficAutomaton;
 
-class cISC4TrafficManager
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -77,7 +77,7 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual void RemoveVehicle(cSC4Train *train, int x, int z);   // +0x9C
+	virtual void UnmarkTrainInCell(cSC4TrafficAutomaton *train, int x, int z);   // +0x9C
 };
 
 class cISC4City
@@ -93,7 +93,7 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual cISC4TrafficManager *GetTrafficNetwork();   // +0xA0
+	virtual cISC4TrafficNetwork *GetTrafficNetwork();   // +0xA0
 };
 
 extern cISC4City *gCity;                    // 00B43CEC
@@ -101,10 +101,10 @@ extern cISC4City *gCity;                    // 00B43CEC
 struct tTrailSegment
 {
     cISC4NetworkOccupant *occupant;
-    int pathKey;
+    unsigned long pathKey;
 };
 
-class cISC4TrainCar
+class cSC4TrafficAutomaton
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -117,14 +117,14 @@ public:
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78();
-	virtual bool CheckAutomataFlag(int flag);   // +0x7C
+	virtual bool CheckAutomataFlag(unsigned long flag);   // +0x7C
 	virtual float GetOpacity();   // +0x80
 	virtual void SetOpacity(float opacity, float step);   // +0x84
 	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
 	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
 	virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0();
-	virtual void SetLeader(cISC4TrainCar *leader);   // +0xC4
+	virtual void SetLeader(cSC4TrafficAutomaton *leader);   // +0xC4
 	virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4();
 	virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0(); virtual void vfn_0xE4();
 	virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0(); virtual void vfn_0xF4();
@@ -134,7 +134,7 @@ public:
 	virtual void vfn_0x128(); virtual void vfn_0x12C(); virtual void vfn_0x130(); virtual void vfn_0x134();
 	virtual void vfn_0x138(); virtual void vfn_0x13C(); virtual void vfn_0x140(); virtual void vfn_0x144();
 	virtual void vfn_0x148();
-	virtual void UpdateOpacity(int state);   // +0x14C
+	virtual void UpdateOpacity(float elapsed);   // +0x14C
 	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C();
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C();
 	virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17C();
@@ -147,12 +147,12 @@ public:
 	virtual void vfn_0x1E0(); virtual void vfn_0x1E4(); virtual void vfn_0x1E8(); virtual void vfn_0x1EC();
 	virtual void vfn_0x1F0(); virtual void vfn_0x1F4(); virtual void vfn_0x1F8(); virtual void vfn_0x1FC();
 	virtual void vfn_0x200(); virtual void vfn_0x204(); virtual void vfn_0x208(); virtual void vfn_0x20C();
-	virtual void SetPath(cISC4NetworkOccupant *occupant, int pathKey, const tPathPoints *path, int moveNow);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned long pathKey, const tPathPoints *path, bool);   // +0x210
 	virtual void vfn_0x214(); virtual void vfn_0x218(); virtual void vfn_0x21C(); virtual void vfn_0x220();
 	virtual cISC4NetworkOccupant *GetNetworkOccupant();   // +0x224
 };
 
-class cSC4TrainCar : public cISC4TrainCar
+class cSC4TrainCar : public cSC4TrafficAutomaton
 {
 public:
     bool FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector3 &end, const cS3DVector3 &center,
@@ -163,7 +163,7 @@ public:
     char pad_0x64[0x1ec - 0x64];
     cISC4NetworkOccupant *currentOccupant;      // +0x1ec
     int field_0x1f0;
-    int currentPathKey;                         // +0x1f4
+    unsigned long currentPathKey;                         // +0x1f4
     const tPathPoints *currentPath;             // +0x1f8
     char pad_0x1fc[0x264 - 0x1fc];
     cS3DVector3 frontHitch;                     // +0x264
@@ -176,7 +176,7 @@ public:
 class cSC4Train : public cSC4TrainCar
 {
 public:
-    void MoveCars(int driveState);
+    void MoveCars(float elapsed);
 
     unsigned int carCount;                      // +0x2c8
     int field_0x2cc;
@@ -184,9 +184,9 @@ public:
 };
 
 #pragma code_seg(".text$0055A050")
-void cSC4Train::MoveCars(int driveState)
+void cSC4Train::MoveCars(float elapsed)
 {
-    cISC4TrafficManager *trafficManager = gCity->GetTrafficNetwork();
+    cISC4TrafficNetwork *trafficNetwork = gCity->GetTrafficNetwork();
     const tPathPoints *path = currentPath;
     bool onPath = false;
     bool placeFront = true;
@@ -198,7 +198,7 @@ void cSC4Train::MoveCars(int driveState)
     std::deque<tTrailSegment>::reverse_iterator segment = trail.rend();
     float opacity = GetOpacity();
     cISC4NetworkOccupant *occupant = currentOccupant;
-    int pathKey = currentPathKey;
+    unsigned long pathKey = currentPathKey;
     if (path)
     {
         previousPoint = path->back();
@@ -220,7 +220,7 @@ void cSC4Train::MoveCars(int driveState)
         if (opacity < 1.0f && CheckAutomataFlag(1))
         {
             car->SetOpacity(opacity, 0.01f);
-            car->UpdateOpacity(driveState);
+            car->UpdateOpacity(elapsed);
         }
         float radius;
         if (placeFront)
@@ -298,10 +298,10 @@ void cSC4Train::MoveCars(int driveState)
                 {
                     int x, z;
                     lastOccupant->GetOccupiedCell(&x, &z);
-                    trafficManager->RemoveVehicle(this, x, z);
+                    trafficNetwork->UnmarkTrainInCell(this, x, z);
                 }
             }
-            car->SetPath(occupant, pathKey, path, 1);
+            car->SetPath(occupant, pathKey, path, true);
 
             cS3DVector3 newDirection = car->frontHitch - car->rearHitch;
             if (newDirection.Length() < 0.00001f)

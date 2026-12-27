@@ -8,7 +8,7 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 
-// codegen-only: cIGZString.h with novtable; without it 009904D0 is closer (0.174) but the integrated 00990210 no longer matches
+// codegen-only: cIGZString.h with novtable; without it 009904D0 is closer (0.138 instead of 0.299) but the integrated 00990210 no longer matches
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:

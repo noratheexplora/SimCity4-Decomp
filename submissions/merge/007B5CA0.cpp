@@ -66,7 +66,7 @@ public:
 	int columnCount, rowCount;        // +0x30
 };
 
-class cIGZGraphicSystem
+class cISC43DRender
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
@@ -74,9 +74,9 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50();   // +0x50
+	virtual void ForceFullRedraw();   // +0x50
 };
-extern cIGZGraphicSystem *gpGraphicSystem;   // 0x00B43DD0
+extern cISC43DRender *gp3DRender;   // 0x00B43DD0
 
 class cSC4WinRegionView
 {
@@ -128,7 +128,7 @@ void cSC4WinRegionView::RedrawTile(tRegionTile *tile)
 	cRZRect area = tile->image->GetArea();
 	area.MoveTo(x, y);
 	tileCache->InvalidateRect(&area);
-	gpGraphicSystem->vfn_0x50();
+	gp3DRender->ForceFullRedraw();
 	DrawTile(tile);
 }
 #pragma code_seg()

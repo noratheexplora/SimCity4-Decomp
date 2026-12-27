@@ -343,5 +343,4 @@ int cGZCursorConv::Load(cIGZPersistDBSerialRecord *rec)
 }
 #pragma code_seg()
 
-// fixes-bug: best draft shifts the mask before PutPixel (original draws then shifts) and reads the cursor plane bytes in the wrong order (original reads bytes 0,1,2,3); also relies on volatile
 // submitted: noratheexplora; model Claude Opus 5.6

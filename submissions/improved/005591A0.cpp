@@ -154,13 +154,13 @@ public:
 	char pad_0x10[0x64 - 0x10];
 	cDriveParameters *driveParameters;  // +0x64
 };
-// A value measured from the time of its last change of target.
-struct cTimedSpeed
+// A value that moves from start to target over the duration.
+struct cTimedValue
 {
-	float value, target;
-	float field_0x08, field_0x0c;
+	float start, target;
+	float duration, elapsed;
 	float GetCurrent();                                                     // 0x004FA960
-	void Set(float newTarget, float arg);                                   // 0x004FDF90
+	void Set(float newTarget, float newDuration);                           // 0x004FDF90
 };
 class cISC4VisualEffect
 {
@@ -256,14 +256,14 @@ public:
 
 	char pad_0x004[0x40 - 4];
 	cS3DVector3 position;               // +0x40
-	cS3DVector3 center;                 // +0x4c
+	cS3DVector3 destination;            // +0x4c
 	cS3DVector3 direction;              // +0x58
 	char pad_0x064[0x7c - 0x64];
 	float length;                       // +0x7c
 	char pad_0x080[0x94 - 0x80];
-	float speed;                        // +0x94
+	float actualSpeed;                  // +0x94
 	char pad_0x098[0x1a0 - 0x98];
-	cTimedSpeed currentSpeed;           // +0x1a0
+	cTimedValue currentSpeed;           // +0x1a0
 	char pad_0x1b0[0x1ec - 0x1b0];
 	cISC4NetworkOccupant *tile;         // +0x1ec
 	cSC4PathInfo *pathInfo;             // +0x1f0
@@ -437,9 +437,9 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				if (along.Length() < 1e-05f)
 					return true;
 			}
-			center = newFront - along * 0.5f;
+			destination = newFront - along * 0.5f;
 			along.Normalize();
-			MoveTo(center, along);
+			MoveTo(destination, along);
 			heading = along;
 			front = newFront;
 			SetAutomataFlag(0x20, 0);
@@ -472,7 +472,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 		}
 		UpdateCars();
 	}
-	speed = (position - oldPosition).Length() / elapsed;
+	actualSpeed = (position - oldPosition).Length() / elapsed;
 	return result;
 }
 #pragma code_seg()

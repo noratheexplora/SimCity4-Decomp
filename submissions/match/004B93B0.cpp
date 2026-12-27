@@ -488,7 +488,6 @@ void cSC4ViewInputControlDemolish::UpdateSelectedRegion()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the scan loop skipped z++ on every continue (endless loop), the marking loop started at left+1, the filter holder was cleared before its Release() call
 // improves: 004B93B0
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 004B93B0

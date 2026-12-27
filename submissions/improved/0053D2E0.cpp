@@ -22,15 +22,15 @@ struct cS3DVector3
 	double Length() const { return sqrt(LengthSquared()); }
 };
 typedef std::vector<cS3DVector3> cPathPoints;
-bool SegmentsIntersect(const cS3DVector2 &start1, const cS3DVector2 &end1, const cS3DVector2 &start2, const cS3DVector2 &end2, cS3DVector2 &point);   // 0x005D74D0
+bool LinesIntersect2D(const cS3DVector2 &start1, const cS3DVector2 &end1, const cS3DVector2 &start2, const cS3DVector2 &end2, cS3DVector2 &point);   // 0x005D74D0
 float Distance(const cS3DVector2 &a, const cS3DVector2 &b);        // 0x005D6FC0
-class cSC4PathInfoFactory
+class cSC4PathInfo
 {
 public:
-	int SnapToPath(cS3DVector3 &position, const cPathPoints *path);
+	int SnapPointToPath(cS3DVector3 &position, const cPathPoints *path) const;
 };
 #pragma code_seg(".text$0053D2E0")
-int cSC4PathInfoFactory::SnapToPath(cS3DVector3 &position, const cPathPoints *path)
+int cSC4PathInfo::SnapPointToPath(cS3DVector3 &position, const cPathPoints *path) const
 {
 	if (!path || path->empty())
 		return -1;
@@ -59,7 +59,7 @@ int cSC4PathInfoFactory::SnapToPath(cS3DVector3 &position, const cPathPoints *pa
 		segmentStart.y = previous.z;
 		segmentEnd.x = point->x;
 		segmentEnd.y = point->z;
-		if (SegmentsIntersect(lineStart, lineEnd, segmentStart, segmentEnd, crossing))
+		if (LinesIntersect2D(lineStart, lineEnd, segmentStart, segmentEnd, crossing))
 		{
 			position[0] = crossing.x;
 			position[2] = crossing.y;

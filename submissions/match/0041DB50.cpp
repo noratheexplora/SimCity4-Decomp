@@ -26,6 +26,7 @@ public:
 };
 
 // vtable 0x00A83548
+// codegen-only: novtable, the constructor stores no vtable pointer of this interface; its code is the same without the mark, but cl then also emits an unused vtable
 class __declspec(novtable) cIGZWinProc_0041DB50 : public cIGZUnknown
 {
 public:

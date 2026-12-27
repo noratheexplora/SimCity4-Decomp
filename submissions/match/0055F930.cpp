@@ -15,10 +15,10 @@ public:
 	virtual void vfn_0x00();
 	virtual void vfn_0x04();
 	virtual void vfn_0x08();
-	virtual const cPathPoints *GetPath(unsigned long pathKey, int option);   // 0x0c
+	virtual const cPathPoints *GetPath(unsigned long pathKey, float *length);   // 0x0c
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual cPathKeys GetPathsNearStartPoint(int travelType, const cS3DVector3 &position, uint8_t from, uint8_t to, float distance);   // 0x18
+	virtual cPathKeys GetPathsNearStartPoint(int pathType, const cS3DVector3 &position, uint8_t from, uint8_t to, float radius);   // 0x18
 };
 class cISC4NetworkOccupant : public cIGZUnknown
 {
@@ -71,7 +71,7 @@ public:
 	virtual void vfn_0xc0();
 	virtual cISC4PathInfo *GetPathInfo();   // 0xc4
 };
-class cSC4TrafficNetworkMap
+class cISC4TrafficNetwork
 {
 public:
 	virtual void vfn_0x00();
@@ -89,9 +89,9 @@ public:
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
-	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t side, int kind, int option);   // 0x3c
+	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t side, bool, int pathType);   // 0x3c
 };
-extern cSC4TrafficNetworkMap *DAT_00b43d54;
+extern cISC4TrafficNetwork *DAT_00b43d54;
 class cSC4Vehicle
 {
 public:
@@ -266,9 +266,9 @@ public:
 	virtual void vfn_0x2a0();
 	virtual void vfn_0x2a4();
 	virtual void vfn_0x2a8();
-	virtual void GetEdgeFromVector(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, uint8_t &edge, int option);   // 0x2ac
+	virtual void GetEdgeFromVector(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, uint8_t &edge, bool);   // 0x2ac
 
-	bool EnterNextCell(const cS3DVector3 &target);
+	bool ChooseNewPlayerDriveDestination(const cS3DVector3 &target);
 
 	char pad_0x004[0x1ec - 0x04];
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // 0x1ec
@@ -279,20 +279,20 @@ public:
 };
 #pragma code_seg(".text$0055F930")
 // goes on to the cell at the end of the path, on a path that leaves it towards `target` or else on any path
-bool cSC4Vehicle::EnterNextCell(const cS3DVector3 &target)
+bool cSC4Vehicle::ChooseNewPlayerDriveDestination(const cS3DVector3 &target)
 {
-	cSC4TrafficNetworkMap *map = DAT_00b43d54;
+	cISC4TrafficNetwork *network = DAT_00b43d54;
 	bool entered = false;
 	uint8_t side = (uint8_t)pathKey;
 	uint8_t opposite = (side + 2) % 4;
-	cISC4NetworkOccupant **neighbor = map->GetTileInfoAtNeighborEdge(occupant, side, 0, 1);
+	cISC4NetworkOccupant **neighbor = network->GetTileInfoAtNeighborEdge(occupant, side, false, 1);
 	if (neighbor)
 	{
 		cISC4NetworkOccupant *next = *neighbor;
 		cISC4PathInfo *paths = next->GetPathInfo();
 		unsigned long nextKey = 0;
 		uint8_t exitEdge;
-		GetEdgeFromVector(next, target, exitEdge, 1);
+		GetEdgeFromVector(next, target, exitEdge, true);
 		const cPathPoints *nextPath = 0;
 		cPathKeys keys = paths->GetPathsNearStartPoint(1, front, opposite, exitEdge, 4.0f);
 		if (!keys.empty())

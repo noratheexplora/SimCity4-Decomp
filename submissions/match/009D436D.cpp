@@ -20,7 +20,7 @@
 // out each overload group in reverse).
 
 
-class __declspec(novtable) cIGZString : public cIGZUnknown
+class cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -453,7 +453,7 @@ public:
 	virtual void UnmakeColor(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
 };
 
-class __declspec(novtable) cIGZWin : public cIGZUnknown
+class cIGZWin : public cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
@@ -875,7 +875,7 @@ public:
 	cIVoiceI *p;
 };
 
-// ---- f7: a popup-menu-like window (name inferred: "cGZWinItems"): a cGZWin (+0,
+// ---- cGZWinPieMenu (class name from the class tables): a cGZWin (+0,
 // vtable 0xAE3508) plus an interface at +0xD8 (vtable 0xAE3420, 57 slots), with
 // a vector of 0x30-byte items at +0x18C. Offsets are absolute.
 class cIGZItemsI : public cIGZUnknown
@@ -966,11 +966,11 @@ struct cItemI
 	int32_t f20, f24, f28, f2C;
 };
 
-class cGZWinItems : public cGZWin, public cIGZItemsI
+class cGZWinPieMenu : public cGZWin, public cIGZItemsI
 {
 public:
-	cGZWinItems();
-	virtual ~cGZWinItems();
+	cGZWinPieMenu();
+	virtual ~cGZWinPieMenu();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -1060,7 +1060,7 @@ public:
 };
 
 #pragma code_seg(".text$009D436D")
-bool cGZWinItems::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinPieMenu::GZOnMouseMove(int32_t x, int32_t z, uint32_t modifiers)
 {
     if (b149)
     {

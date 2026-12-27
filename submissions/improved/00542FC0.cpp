@@ -86,7 +86,7 @@ struct cColouredVertex
 	float x, y, z;
 	unsigned char blue, green, red, alpha;
 };
-class cSC3DRender
+class SC4DrawContext
 {
 public:
 	void ResetModelViewTransform();                                                          // 0x007D2D20
@@ -127,18 +127,18 @@ public:
 	V4 V1 V1
 	virtual float GetAltitude(float x, float z);                 // +0xe0
 };
-struct cNetworkCell
+struct tTileInfo
 {
 	cISC4NetworkOccupant *occupant;
 	char pad_0x04[0x54 - 4];
-	cNetworkCell *next;                                          // +0x54
+	tTileInfo *next;                                          // +0x54
 };
 struct cCellRect { int left, top, right, bottom; };
 class cISC4TrafficNetwork
 {
 public:
 	V4 V4 V4 V1
-	virtual cNetworkCell *GetTileInfoAtCell(int cellX, int cellZ);         // +0x34
+	virtual tTileInfo *GetTileInfoAtCell(int cellX, int cellZ);         // +0x34
 	V1 V1 V1
 	virtual const cCellRect *GetVisibleCellRect();                        // +0x44
 };
@@ -150,10 +150,10 @@ public:
 };
 extern cISC4City *DAT_00b43cec;
 
-class cSC4PathView
+class SC4PathInfoView
 {
 public:
-	bool Draw(cSC3DRender *render);
+	bool Update(SC4DrawContext *context);
 
 	char pad_0x00[0x10];
 	char renderState[8];                                         // +0x10
@@ -161,7 +161,7 @@ public:
 };
 
 #pragma code_seg(".text$00542FC0")
-bool cSC4PathView::Draw(cSC3DRender *render)
+bool SC4PathInfoView::Update(SC4DrawContext *context)
 {
 	if (DAT_00b228c8 >= 0xff)
 		DAT_00b228c8 = 0;
@@ -171,16 +171,16 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 	cISC4TrafficNetwork *network = DAT_00b43cec->GetTrafficNetwork();
 	if (network)
 	{
-		render->ResetModelViewTransform();
-		render->SetRenderState(renderState);
+		context->ResetModelViewTransform();
+		context->SetRenderState(renderState);
 		const cCellRect *bounds = network->GetVisibleCellRect();
 		for (int cellX = bounds->left; cellX <= bounds->right; ++cellX)
 		{
 			for (int cellZ = bounds->top; cellZ <= bounds->bottom; ++cellZ)
 			{
-				for (cNetworkCell *cell = network->GetTileInfoAtCell(cellX, cellZ); cell; cell = cell->next)
+				for (tTileInfo *tile = network->GetTileInfoAtCell(cellX, cellZ); tile; tile = tile->next)
 				{
-					cISC4NetworkOccupant *occupant = cell->occupant;
+					cISC4NetworkOccupant *occupant = tile->occupant;
 					cISC4PathInfo *info = occupant->GetPathInfo();
 					if (!info)
 						continue;
@@ -252,7 +252,7 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 									vertices[count].y = occupant->GetAltitude(vertices[count].x, vertices[count].z);
 								vertices[count].y += 0.5f;
 							}
-							render->DrawPrims(5, 1, count, vertices);
+							context->DrawPrims(5, 1, count, vertices);
 
 							// the arrow head: two lines back from the last point, along the last piece of the path that is not too short
 							std::vector<cS3DVector3>::const_reverse_iterator point = path.points.rbegin();
@@ -298,7 +298,7 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 									vertices[i].green = green;
 									vertices[i].blue = blue;
 								}
-								render->DrawPrims(5, 1, 3, vertices);
+								context->DrawPrims(5, 1, 3, vertices);
 							}
 
 							unsigned int size = path.points.size();
@@ -323,7 +323,7 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 										vertices[i].green = 0;
 										vertices[i].blue = 0;
 									}
-									render->DrawPrims(5, 1, 2, vertices);
+									context->DrawPrims(5, 1, 2, vertices);
 								}
 								else if ((unsigned char)key == 0xff)
 								{
@@ -345,7 +345,7 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 										vertices[i].green = 0;
 										vertices[i].blue = 0;
 									}
-									render->DrawPrims(5, 1, 2, vertices);
+									context->DrawPrims(5, 1, 2, vertices);
 								}
 							}
 						}
@@ -365,14 +365,14 @@ bool cSC4PathView::Draw(cSC3DRender *render)
 							vertices[1].z = centre.z;
 							vertices[1].x = centre.x + 2.0f;
 							vertices[1].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[1].x, vertices[1].z)) + 0.5f;
-							render->DrawPrims(5, 1, 2, vertices);
+							context->DrawPrims(5, 1, 2, vertices);
 							vertices[0].x = centre.x;
 							vertices[0].z = centre.z - 2.0f;
 							vertices[0].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[0].x, vertices[0].z)) + 0.5f;
 							vertices[1].x = centre.x;
 							vertices[1].z = centre.z + 2.0f;
 							vertices[1].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[1].x, vertices[1].z)) + 0.5f;
-							render->DrawPrims(5, 1, 2, vertices);
+							context->DrawPrims(5, 1, 2, vertices);
 						}
 					}
 				}

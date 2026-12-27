@@ -324,5 +324,5 @@ bool cSC4TrafficSimulator::WorkOnFullTrips(TimeArg *limit)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the filed draft cleared the source pointer before calling Release through it (null call); rewritten on std::list, std::vector and the smart pointer
+// fixes-bug: the earlier submissions/improved/0071D440.cpp (PR 105) cleared the source pointer before calling Release through it (null call); the recorded draft dec/sub12132125_0071D440_nm.cpp does not have this error
 // improves: 0071D440

@@ -118,5 +118,5 @@ cClockCalibrator::cClockCalibrator()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: 0088FDC0: the draft left the loop only for ratios outside 0.98..1.02, measured only when the ratio was inside, and ended the wait above 0.33 s through a stand-in __ftol; the binary accepts ratios inside the range and measures whenever no frequency was set
+// fixes-bug: 0088FDC0: the recorded draft (dec/prmb_0088FDC0.cpp) skips every ratio (ratio > 0.98 || ratio < 1.02 is always true) and measures only inside the loop, so the processor frequency stays 0; the binary stops at a ratio between 0.98 and 1.02 and measures when none of the five is in that range
 // improves: 0088FDC0 0088FF4E
