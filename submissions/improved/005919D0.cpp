@@ -8,8 +8,9 @@ struct Vec3
     Vec3(const Vec3 &o) : x(o.x), y(o.y), z(o.z) {}
     Vec3 &operator=(const Vec3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-// codegen-only: __forceinline on the vector, matrix and transform helpers, because plain
-// inline leaves calls; the original has them expanded.
+// codegen-only: __forceinline on the matrix product and the transform members, because without
+// it cl leaves calls (each mark tested alone); the original has them expanded.
+// The sums of the matrix product are added statement by statement in the order of the binary; found by trying, plain sums give 0.068.
 inline Vec3 operator+(const Vec3 &a, const Vec3 &b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline Vec3 operator*(const Vec3 &a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
 struct Matrix3
@@ -49,54 +50,49 @@ inline Vec3 operator*(const Vec3 &v, const Matrix3 &m)
 __forceinline Matrix3 operator*(const Matrix3 &a, const Matrix3 &b) { return Matrix3(a.row[0] * b, a.row[1] * b, a.row[2] * b); }
 struct cS3DTransform
 {
-    unsigned char serial;   // +0x0, change counter, not copied
-    bool valid;             // +0x1
+    unsigned char changeCount;   // +0x0, not copied
+    unsigned char flags;          // +0x1, 0 while it is the identity
     Matrix3 rotation;       // +0x4
     Vec3 position;          // +0x28
     float scale;            // +0x34
-    cS3DTransform() {}
-    __forceinline cS3DTransform(const cS3DTransform &o) : serial(0)
+    __forceinline cS3DTransform(const cS3DTransform &o) : changeCount(0)
     {
         rotation = o.rotation;
         position = o.position;
         scale = o.scale;
-        valid = o.valid;
+        flags = o.flags;
     }
     __forceinline cS3DTransform &operator=(const cS3DTransform &o)
     {
-        ++serial;
+        ++changeCount;
         rotation = o.rotation;
         position = o.position;
         scale = o.scale;
-        valid = o.valid;
+        flags = o.flags;
         return *this;
     }
-    __forceinline Vec3 Apply(const Vec3 &p) const { return Vec3(rotation * p) * scale + position; }
-    __forceinline void Compose(const cS3DTransform &local)
+    __forceinline void Multiply(const cS3DTransform &o)
     {
-        if (local.valid)
+        if (flags)
         {
-            if (valid)
-            {
-                position = Apply(local.position);
-                rotation = rotation * local.rotation;
-                scale *= local.scale;
-                valid |= local.valid;
-            }
-            else
-            {
-                *this = local;
-            }
+            position = rotation * o.position * scale + position;
+            rotation = rotation * o.rotation;
+            flags |= o.flags;
+            scale *= o.scale;
+            ++changeCount;
         }
+        else
+            *this = o;
     }
 };
 __forceinline cS3DTransform operator*(const cS3DTransform &parent, const cS3DTransform &local)
 {
-    cS3DTransform world(parent);
-    world.Compose(local);
-    return world;
+    cS3DTransform result(parent);
+    if (local.flags)
+        result.Multiply(local);
+    return result;
 }
-class cISC4VisualEffect   // TODO(layout): slot names
+class cSC4EffectComponent   // TODO(layout): slots named vfn_ are not known here
 {
 public:
     virtual void Start(int transition);
@@ -104,24 +100,79 @@ public:
     virtual bool IsStarted();
     virtual void SetTransforms(const cS3DTransform &local, const cS3DTransform &parent);   // +0xc
     virtual void vfn_0x10();
-    virtual void vfn_0x14();
+    virtual void SetParameter(unsigned int id, const float *values, unsigned int count);   // +0x14
     virtual void vfn_0x18();
     virtual void AddRef();                                                                 // +0x1c
     virtual void Release();                                                                // +0x20
+    virtual void vfn_0x24();
+};
+struct tParticleDescription
+{
+    char pad_0x0[8];
+    unsigned char flags;               // +0x8
+    char pad_0x9[0x1cf];
+    float field_0x1d8;                 // +0x1d8
+};
+class cSC4ParticleEffectBase : public cSC4EffectComponent
+{
+public:
+    virtual void SetDescription(tParticleDescription *description);                        // +0x28
+};
+class cSC4ParticleEffect : public cSC4ParticleEffectBase
+{
+public:
+    void Add(cSC4ParticleEffect *effect);   // 0x5AC1C0
+    void Detach();                          // 0x5B2230
+};
+class cSC4SequenceEffect : public cSC4EffectComponent
+{
+public:
+    virtual void vfn_0x28();
+    virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void vfn_0x34();
+    virtual void vfn_0x38();
+    virtual void SetSequence(void *sequence);                                              // +0x3c
+};
+struct tDecalDescription { char pad_0x0[0x64]; };
+class cSC4DecalEffect : public cSC4EffectComponent
+{
+public:
+    void SetDescription(tDecalDescription *description);   // 0x583480
+};
+class cSharedResource
+{
+public:
+    virtual void vfn_0x0();
+    virtual cSC4EffectComponent *Clone();                                                  // +0x4
+};
+struct tResourceGroup
+{
+    char pad_0x0[0x14];
+    std::vector<cSharedResource *> items;   // +0x14
 };
 struct cEffectRef
 {
-    cISC4VisualEffect *object;
+    cSC4EffectComponent *object;
     ~cEffectRef() { if (object) object->Release(); }
-    void Clear() { cISC4VisualEffect *old = object; if (old) { object = 0; old->Release(); } }
-    cISC4VisualEffect *operator->() const { return object; }
+    void Clear() { cSC4EffectComponent *old = object; if (old) { object = 0; old->Release(); } }
+    void operator=(cSC4EffectComponent *effect) { cSC4EffectComponent *old = object; if (effect != old) { effect->AddRef(); object = effect; if (old) old->Release(); } }
+    bool Set(cSC4EffectComponent *effect);   // 0x58D8D0
+    cSC4EffectComponent *operator->() const { return object; }
 };
 struct tComponentDescription
 {
-    char pad_0x0[0x14];
+    std::string name;
+    int type;                          // +0xc
+    unsigned int field_0x10_bit0 : 1;
+    unsigned int chained : 1;
+    unsigned int field_0x10_rest : 30;
+    bool IsChained() const { return chained; }
     cS3DTransform transform;           // +0x14
     unsigned char lodMin, lodMax;      // +0x4c
-    char pad_0x4e[0x16];
+    unsigned short count;              // +0x4e
+    unsigned short step;               // +0x50
+    char pad_0x52[0x12];
     unsigned short group;              // +0x64, components of one group are alternatives
     unsigned short weight;             // +0x66
     int resource;                      // +0x68
@@ -144,13 +195,17 @@ struct tComponent
     tComponent &operator=(const tComponent &other);   // 0x58DBA0
 };
 struct tParameterRun { unsigned short first, count; };   // values of one parameter, read by 0x5BFCD0
-struct tEffectKey { int group, instance; };
+// Built from the two members at the call, as in the integrated 0x00593AE0.
+struct tEffectKey { unsigned int group, instance; tEffectKey(unsigned int newGroup, unsigned int newInstance) : group(newGroup), instance(newInstance) {} };
 class cSC4VisualEffect
 {
 public:
-    char pad_0x0[0xc];
+    char pad_0x0[4];
+    void *componentVtable;             // +0x4, start of the cSC4EffectComponent base
+    char pad_0x8[4];
     std::string name;                  // +0xc
-    tEffectKey key;                    // +0x18
+    unsigned int group;                // +0x18
+    unsigned int instance;             // +0x1c
     int description;                   // +0x20
     bool started;                      // +0x24
     bool paused;                       // +0x25
@@ -160,6 +215,8 @@ public:
     std::vector<tComponent> components;   // +0x114
     char pad_0x120[0xc];
     std::vector<tParameterRun> parameters;   // +0x12c
+    cSC4EffectComponent *AsComponent() { return reinterpret_cast<cSC4EffectComponent *>(&componentVtable); }
+    void SetDescription(tEffectDescription *description);   // 0x5BFF80
     void ApplyParameters();            // 0x5BFCD0
 };
 struct cRZRandomMT { unsigned int RandInt(unsigned int range); };   // 0x913A06
@@ -168,7 +225,15 @@ class cSC4EffectsManager
 public:
     char pad_0x0[0xac];
     std::vector<tEffectDescription> effects;   // +0xac
-    char pad_0xb8[0x108];
+    char pad_0xb8[0x14];
+    std::vector<tParticleDescription *> particleDescriptions;   // +0xcc
+    char pad_0xd8[0x14];
+    std::vector<void *> sequenceDescriptions;   // +0xec
+    char pad_0xf8[0x14];
+    std::vector<tDecalDescription> decalDescriptions;   // +0x10c
+    char pad_0x118[0x40];
+    std::vector<tResourceGroup> resourceGroups;   // +0x158
+    char pad_0x164[0x5c];
     cRZRandomMT random;                // +0x1c0
     char pad_0x1c1[0x9cb];
     bool reloading;                    // +0xb8c
@@ -178,9 +243,97 @@ public:
     void UpdateLODScale(const tComponentDescription &description, tComponent &component);   // 0x58DC50
     int FindEffectDesc(const std::string &name);     // 0x58F5A0
     int FindEffectDesc(tEffectKey key);              // 0x58F2E0
-    void CreateComponent(const tComponentDescription &description, tComponent &component, void *&chain);   // 0x591730
+    void CreateComponentFromDescription(const tComponentDescription &description, tComponent &component, cSC4ParticleEffect *&chain);   // 0x591730
+    cSC4ParticleEffect *NewParticleEffect();                 // 0x590D40
+    cSC4ParticleEffectBase *NewParticleEffect2();            // 0x590EA0
+    cSC4ParticleEffectBase *NewParticleEffect3();            // 0x590BC0
+    cSC4SequenceEffect *NewSequenceEffect();                 // 0x591000
+    cSC4DecalEffect *NewDecalEffect();                       // 0x591160
+    cSC4VisualEffect *NewVisualEffect();                     // 0x590A60
     void UpdateVisualEffect(cSC4VisualEffect *effect, bool restart);
 };
+#pragma code_seg(".text$00591730")
+extern float DAT_00a81054;                               // 0.0f
+// 0x00591730, integrated (SUB12030153_00591730_MU.cpp). Visible here because the original clears chain only after it has
+// read the component list: cl does that when it knows that the function does not keep the address of chain.
+void cSC4EffectsManager::CreateComponentFromDescription(const tComponentDescription &description, tComponent &component, cSC4ParticleEffect *&chain)
+{
+    int type = description.type;
+    if (type == 0)
+    {
+        tParticleDescription *particles = particleDescriptions[description.resource];
+        for (int i = 0; i < description.count; i++)
+        {
+            cSC4ParticleEffect *linked = 0;
+            cSC4ParticleEffectBase *created;
+            if (particles->flags & 1)
+            {
+                if (particles->field_0x1d8 == DAT_00a81054)
+                    created = linked = NewParticleEffect();
+                else
+                    created = NewParticleEffect2();
+            }
+            else
+                created = NewParticleEffect3();
+            created->SetDescription(particles);
+            if (i > 0)
+            {
+                float offset = (float)(int)(description.step * i);
+                created->SetParameter(0x101, &offset, 1);
+            }
+            if (linked && description.IsChained())
+            {
+                if (chain)
+                {
+                    chain->Add(linked);
+                    linked->Detach();
+                }
+                chain = linked;
+            }
+            else
+                chain = 0;
+            component.effect = created;
+        }
+    }
+    else if (type == 0x10)
+    {
+        void *sequence = sequenceDescriptions[description.resource];
+        cSC4SequenceEffect *created = NewSequenceEffect();
+        created->SetSequence(sequence);
+        component.effect = created;
+    }
+    else if (type == 1)
+    {
+        tDecalDescription *decal = decalDescriptions.begin() + description.resource;
+        cSC4DecalEffect *created = NewDecalEffect();
+        created->SetDescription(decal);
+        component.effect.Set(created);
+    }
+    else if (type == 2)
+    {
+        cSC4VisualEffect *created = NewVisualEffect();
+        created->name = description.name;
+        int index = FindEffectDesc(description.name);
+        created->description = index;
+        if (index >= 0)
+            created->SetDescription(effects.begin() + index);
+        component.effect.Set(created->AsComponent());
+    }
+    else if (type >= 3 && type <= 15)
+    {
+        int group = type - 3;
+        if (description.resource < 0)
+            return;
+        if ((unsigned int)description.resource >= resourceGroups[group].items.size())
+            return;
+        component.effect.Set(resourceGroups[group].items[description.resource]->Clone());
+        component.flags |= 2;
+    }
+    if (description.field_0x10_bit0)
+        component.flags |= 4;
+    else
+        component.flags &= ~4u;
+}
 #pragma code_seg(".text$005919D0")
 void cSC4EffectsManager::UpdateVisualEffect(cSC4VisualEffect *effect, bool restart)
 {
@@ -220,13 +373,13 @@ void cSC4EffectsManager::UpdateVisualEffect(cSC4VisualEffect *effect, bool resta
         if (!effect->name.empty())
             effect->description = FindEffectDesc(effect->name);
         else
-            effect->description = FindEffectDesc(effect->key);
+            effect->description = FindEffectDesc(tEffectKey(effect->group, effect->instance));
     }
     if (effect->description >= 0)
     {
         tEffectDescription &description = effects[effect->description];
         unsigned int lastGroup = 0;
-        void *chain = 0;
+        cSC4ParticleEffect *chain = 0;
         unsigned int roll;
         unsigned int sum;
         for (unsigned int i = 0; i < description.components.size(); ++i)
@@ -258,7 +411,7 @@ void cSC4EffectsManager::UpdateVisualEffect(cSC4VisualEffect *effect, bool resta
             effect->components.push_back(tComponent());
             tComponent &component = effect->components.back();
             component.description = i;
-            CreateComponent(part, component, chain);
+            CreateComponentFromDescription(part, component, chain);
             UpdateLODScale(part, component);
             component.transform = part.transform;
             component.effect->SetTransforms(effect->transform * part.transform, effect->parentTransform);
@@ -276,6 +429,7 @@ void cSC4EffectsManager::UpdateVisualEffect(cSC4VisualEffect *effect, bool resta
 }
 
 #pragma code_seg()
+// needs-merge-with: src/game/cSC4EffectsManager/SUB12030153_00591730_MU.cpp
 
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 005919D0
