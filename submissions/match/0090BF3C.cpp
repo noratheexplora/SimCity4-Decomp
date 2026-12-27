@@ -127,4 +127,3 @@ bool cClassA2FFB5D3::Dither(const GImage *image, const char *pixels, cIGimexSurf
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

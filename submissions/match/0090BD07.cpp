@@ -142,4 +142,3 @@ bool cClassA2FFB5D3::SaveWith(cClassCA316C55 *p, int kind, cIGimexSurface *surf,
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -575,6 +575,5 @@ bool cSCResExemplarFactory_0067C590::SerialWrite(cIGZPersistResource_0067C590 &r
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSCResExemplarFactory/SUB12220154_00680030_MU.cpp
 // merge-vas: 0067C2B0

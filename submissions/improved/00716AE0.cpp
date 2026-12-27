@@ -160,16 +160,15 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 	{
 		if (GetPropertyValue(properties, i + 0x491332e7, speeds))
 		{
-			int size = speeds.size();
-			int limit = 13;
-			int n = std::min(size, limit);
-			int j;
-			for (j = 0; j < n; ++j)
+			int n = std::min((int)speeds.size(), 13);
+			for (int j = 0; j < n; ++j)
 			{
 				if (speeds[j] > 0.0f)
 				{
 					// km/h to cells per minute
-					float speed = speeds[j] * 16.666666f / gCity->CellWidthX();
+					// the city as a local, as in the matched 007A79B0
+					cISC4City *city = gCity;
+					float speed = speeds[j] * 16.666666f / city->CellWidthX();
 					mTravelSpeed[i][j] = speed;
 					gInverseTravelSpeed[i][j] = 1.0f / speed;
 				}
@@ -179,7 +178,7 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 					gInverseTravelSpeed[i][j] = 3.4028235e+38f;
 				}
 			}
-			for (j = n; j < 13; ++j)
+			for (int j = n; j < 13; ++j)
 			{
 				mTravelSpeed[i][j] = 0.0f;
 				gInverseTravelSpeed[i][j] = 3.4028235e+38f;
@@ -217,9 +216,8 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 	{
 		for (int k = 0; k < 13; ++k)
 		{
-			float x = k < networkSpeeds.size() ? networkSpeeds[k] : 0.0f;
-			mTunables_0xbcc[k] = x;
-			mInverseNetworkSpeed[k] = fabs(x) > 1e-10 ? 1.0f / x : 1.0f;
+			mTunables_0xbcc[k] = k < networkSpeeds.size() ? networkSpeeds[k] : 0.0f;
+			mInverseNetworkSpeed[k] = fabs(mTunables_0xbcc[k]) > 1e-10 ? 1.0f / mTunables_0xbcc[k] : 1.0f;
 		}
 	}
 	std::vector<bool> flags;
@@ -249,7 +247,7 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 	std::vector<float> costs;
 	if (GetPropertyValue(properties, 0xa92356bb, costs))
 	{
-		mValueCount = (uint8_t)costs.size();
+		mValueCount = costs.size();
 		mInverseValues.resize(mValueCount, 0.0f);
 		for (int k = 0; k < mValueCount; ++k)
 			mInverseValues[k] = 1.0f / costs[k];
@@ -293,9 +291,7 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 	std::vector<float> limits;
 	if (GetPropertyValue(properties, 0xa92356be, limits))
 	{
-		int size = limits.size();
-		int limit = 3;
-		int n = std::min(size, limit);
+		int n = std::min((int)limits.size(), 3);
 		int k;
 		for (k = 0; k < n; ++k)
 			mTunables_0xce8[k] = limits[k];
@@ -367,6 +363,3 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00716AE0
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00716AE0
-// cleaner: real classes, member names and value types (the 0x005FDAC0 values are percentages stored as float)

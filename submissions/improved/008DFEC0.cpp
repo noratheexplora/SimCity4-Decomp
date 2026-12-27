@@ -1,4 +1,7 @@
-// cGDriver's software vertex stage: a cache of 32 x 4 transformed vertices (names inferred).
+// Software vertex stage of the driver: a cache of 32 x 4 transformed vertices (names inferred).
+// The source file seems to be compiled without aliasing (/Oa): 008E05D0 of the same file is closer with it, and here
+// stride, batchID and constantColor are read before the stores through set that stand above them in the text.
+#pragma optimize("a", on)
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -24,18 +27,6 @@ struct sVertexCacheSet           // 0xa8 bytes
 
 void BlendColor(uint32_t *color, uint32_t other);   // 0x008DFAB0
 
-struct cS3DVector3
-{
-	float x, y, z;
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-};
-struct sTextureRow
-{
-	cS3DVector3 axis;
-	float offset;
-	float Transform(const cS3DVector3 &v) const { return axis.Dot(v) + offset; }
-};
-
 class cVertexCache
 {
 public:
@@ -47,13 +38,13 @@ private:
 	char pad_0x00[0x18];
 	sVertexCacheSet *sets;       // +0x18
 	uint32_t batchID;            // +0x1c
-	char pad_0x20[0x1ac];
+	char pad_0x20[0x1cc - 0x20];
 	uint32_t constantColor;      // +0x1cc
 	char pad_0x1d0[0x0a];
 	bool generateUV;             // +0x1da
 	bool uvFromPosition;         // +0x1db
 	float uvMatrix[2][4];        // +0x1dc
-	sTextureRow positionToUV[2];    // +0x1fc
+	float positionToUV[2][4];    // +0x1fc
 	char pad_0x21c[4];
 	uint32_t stride;             // +0x220
 	char pad_0x224[4];
@@ -94,14 +85,19 @@ sTransformedVertex *cVertexCache::GetNextVertex(uint8_t *clipFlags)
 	{
 		if (uvFromPosition)
 		{
-			set->vertices[way].u = positionToUV[0].Transform(*reinterpret_cast<const cS3DVector3 *>(source));
-			set->vertices[way].v = positionToUV[1].Transform(*reinterpret_cast<const cS3DVector3 *>(source));
+			float u = positionToUV[0][2] * source[2];
+			u += positionToUV[0][0] * source[0];
+			u += positionToUV[0][1] * source[1];
+			set->vertices[way].u = u + positionToUV[0][3];
+			float v = positionToUV[1][2] * source[2];
+			v += positionToUV[1][0] * source[0];
+			v += positionToUV[1][1] * source[1];
+			set->vertices[way].v = v + positionToUV[1][3];
 		}
 		else
 		{
 			float u = uvMatrix[0][0] * set->vertices[way].u + uvMatrix[0][1] * set->vertices[way].v + uvMatrix[0][2];
-			float v = uvMatrix[1][0] * set->vertices[way].u + uvMatrix[1][1] * set->vertices[way].v + uvMatrix[1][2];
-			set->vertices[way].v = v;
+			set->vertices[way].v = uvMatrix[1][0] * set->vertices[way].u + uvMatrix[1][1] * set->vertices[way].v + uvMatrix[1][2];
 			set->vertices[way].u = u;
 		}
 	}

@@ -131,4 +131,3 @@ void cSC4WaterPathFinder::EncodePath(cPathNode *last, std::vector<unsigned char>
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

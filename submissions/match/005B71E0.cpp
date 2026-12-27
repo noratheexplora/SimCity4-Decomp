@@ -158,4 +158,3 @@ bool cSC4ParticlesEffect::PlaceParticle(sParticle *particle)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

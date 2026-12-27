@@ -167,7 +167,7 @@ struct cISC4NetworkManager : cIGZUnknown
 	SLOT4 SLOT1
 	virtual void RemoveOrReplaceOccupant(cSC4NetworkTool *tool, cISC4Occupant *occupant, bool *cellRemains);	// +0x20
 	SLOT2 SLOT1
-	virtual void GetAllIntersectionPieces(cISC4NetworkOccupant *occupant, OccupantList &occupants, int, int);	// +0x30
+	virtual void GetAllIntersectionPieces(cISC4NetworkOccupant *occupant, OccupantList &occupants, cISC4OccupantManager *manager, cISC4NetworkOccupant *other);	// +0x30
 };
 cISC4NetworkManager *GetNetworkManager();	// 0x602680
 
@@ -182,8 +182,6 @@ struct tPathStep { int first, second, kind; };
 struct tCellPoint
 {
 	uint32_t x, z;
-	tCellPoint() {}
-	explicit tCellPoint(uint32_t cellKey) : x(cellKey & 0xffff), z(cellKey >> 16) {}
 };
 struct tCellRect { uint32_t left, top, right, bottom; };
 
@@ -199,7 +197,7 @@ class cSC4VertexHtConstraintSatisfier
 public:
 	void Clear();	// 0x6601A0
 	bool Init(int, float height);	// 0x65E710
-	void SetVertexHeight(int vertex, float height);	// 0x660360
+	void InsertFixedVertex(int vertex, float height);	// 0x660360
 };
 
 class cSC4NetworkTool
@@ -345,12 +343,11 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 								}
 								else if (edge)
 								{
-									int opposite = (side - 2) & 3;
-									neighbor->SetEdgeType(type, opposite, 0);
+									neighbor->SetEdgeType(type, (side - 2) & 3, 0);
 									if (type == 10)
 									{
 										tOneWayDirections directions = neighbor->GetOneWayDirections();
-										directions.Set(opposite, 0);
+										directions.Set((side - 2) & 3, 0);
 										neighbor->SetOneWayDirections(directions);
 									}
 									changed = true;
@@ -452,9 +449,8 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 		mVertexHeights.Init(0, mTerrain->MaxAllowedHeight() + 20.0);
 		for (std::hash_set<uint32_t>::iterator it = cellsToSolve.begin(); it != cellsToSolve.end(); ++it)
 		{
-			uint32_t cell = *it;
-			uint32_t z = cell >> 16;
-			uint32_t x = cell & 0xffff;
+			uint32_t z = *it >> 16;
+			uint32_t x = *it & 0xffff;
 			tCellRect area;
 			area.left = x > 2 ? x - 2 : 0;
 			area.right = x + 2;
@@ -488,13 +484,13 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 						float heights[4];
 						occupant->GetVertexHeights(heights);
 						if (corners & 1)
-							mVertexHeights.SetVertexHeight(vertex, heights[0]);
+							mVertexHeights.InsertFixedVertex(vertex, heights[0]);
 						if (corners & 2)
-							mVertexHeights.SetVertexHeight(vertex + mVertexCountX, heights[1]);
+							mVertexHeights.InsertFixedVertex(vertex + mVertexCountX, heights[1]);
 						if (corners & 4)
-							mVertexHeights.SetVertexHeight(vertex + mVertexCountX + 1, heights[2]);
+							mVertexHeights.InsertFixedVertex(vertex + mVertexCountX + 1, heights[2]);
 						if (corners & 8)
-							mVertexHeights.SetVertexHeight(vertex + 1, heights[3]);
+							mVertexHeights.InsertFixedVertex(vertex + 1, heights[3]);
 						if (!occupant->HasNetworkFlag(0x400000))
 							mCells.insert((z << 16) + x);
 					}
@@ -509,9 +505,10 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 		vfn_0xDC(&mSteps, &segments, 0);
 		for (std::hash_set<uint32_t>::iterator it = mCells.begin(); it != mCells.end(); ++it)
 		{
-			tCellPoint cell(*it);
+			uint32_t x = *it & 0xffff;
+			uint32_t z = *it >> 16;
 			cRZAutoRefCount<cISC4Occupant> cellOccupant;
-			if (!mOccupantManager->FindOccupant(&cellOccupant.p, cell.x, cell.z, mNetworkFilter))
+			if (!mOccupantManager->FindOccupant(&cellOccupant.p, x, z, mNetworkFilter))
 				continue;
 			cISC4NetworkOccupant *occupant = static_cast<cSC4NetworkOccupant *>(cellOccupant.p);
 			if (occupant->HasNetworkFlag(0x200000))
@@ -524,6 +521,7 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 			uint32_t flags = occupant->GetNetworkFlag() & 0x1fff;
 			uint32_t secondFlag = flags & (flags - 1);
 			uint32_t firstFlag = flags ^ secondFlag;
+			bool resolved = false;
 			if (secondFlag && !HasMoreThanOneFlag(secondFlag))
 			{
 				int firstType = GetNetworkType(firstFlag);
@@ -560,11 +558,14 @@ void cSC4NetworkTool::DestroyOccupantsAndResolve(const std::vector<cISC4NetworkO
 					occupant->SetEdgeTypesFlag(secondType, 0);
 					occupant->ClearNetworkFlag(secondFlag);
 					cellsToSolve.insert((position.z << 16) + position.x);
-					continue;
+					resolved = true;
 				}
 			}
-			occupant->AddRef();
-			queue.push_back(occupant);
+			if (!resolved)
+			{
+				occupant->AddRef();
+				queue.push_back(occupant);
+			}
 		}
 		PlayConstruction(&segments, true);
 	}

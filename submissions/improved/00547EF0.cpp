@@ -204,7 +204,7 @@ public:
 extern cRZRandomMT DAT_00b21d78;
 extern unsigned int DAT_00a9b2b8[];   // sounds by kind
 
-class cSC4CrewMember
+class cSC4SimFireCrew
 {
 public:
 	V16
@@ -212,7 +212,7 @@ public:
 	V16
 	virtual void SetSpeed(float speed, float animationSpeed);               // +0x84
 
-	void Setup();
+	void SetupFireCrew();
 	void AdjustPosition(cS3DVector3 *position);                             // 0x00547930
 	void PostSound(unsigned int id, cISC4Occupant *source, unsigned int sound, int, int, int);   // 0x00546D20
 
@@ -229,7 +229,7 @@ public:
 };
 
 #pragma code_seg(".text$00547EF0")
-void cSC4CrewMember::Setup()
+void cSC4SimFireCrew::SetupFireCrew()
 {
 	cISC4TrafficNetwork *terrain = DAT_00b43cec->GetTrafficNetwork();
 	if (terrain)

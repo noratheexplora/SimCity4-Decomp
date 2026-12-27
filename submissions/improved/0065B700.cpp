@@ -22,8 +22,7 @@ struct cS3DVector4
 	float x, y, z, w;
 	cS3DVector4() {}
 	cS3DVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
-	cS3DVector4(const cS3DVector4 &o) : x(o[0]), y(o[1]), z(o[2]), w(o[3]) {}
-	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o[0]; y = o[1]; z = o[2]; w = o[3]; return *this; }
+	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 	float operator[](int i) const { return (&x)[i]; }
 	float &operator[](int i) { return (&x)[i]; }
 };
@@ -125,12 +124,14 @@ struct cS3DMatrix4
 		SetColumn(3, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f));
 	}
 };
+// Found by trying: the parentheses round each whole sum give the frame (0xac) and the code size of the original; without them cl spills one
+// more product. Only the order of the terms in the last row of the first product and one pair per sum of the second differ.
 __forceinline cS3DVector4 operator*(const cS3DVector4 &row, const cS3DMatrix4 &m)
 {
-	return cS3DVector4(row[0] * m.rows[0][0] + row[1] * m.rows[1][0] + row[2] * m.rows[2][0] + row[3] * m.rows[3][0],
-	                   row[0] * m.rows[0][1] + row[1] * m.rows[1][1] + row[2] * m.rows[2][1] + row[3] * m.rows[3][1],
-	                   row[0] * m.rows[0][2] + row[1] * m.rows[1][2] + row[2] * m.rows[2][2] + row[3] * m.rows[3][2],
-	                   row[0] * m.rows[0][3] + row[1] * m.rows[1][3] + row[2] * m.rows[2][3] + row[3] * m.rows[3][3]);
+	return cS3DVector4((row[0] * m.rows[0][0] + row[1] * m.rows[1][0] + row[2] * m.rows[2][0] + row[3] * m.rows[3][0]),
+		(row[0] * m.rows[0][1] + row[1] * m.rows[1][1] + row[2] * m.rows[2][1] + row[3] * m.rows[3][1]),
+		(row[0] * m.rows[0][2] + row[1] * m.rows[1][2] + row[2] * m.rows[2][2] + row[3] * m.rows[3][2]),
+		(row[0] * m.rows[0][3] + row[1] * m.rows[1][3] + row[2] * m.rows[2][3] + row[3] * m.rows[3][3]));
 }
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {

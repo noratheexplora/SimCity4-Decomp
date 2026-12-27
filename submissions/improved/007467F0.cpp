@@ -34,8 +34,8 @@ public:
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
 	virtual void RedisplayTerrain(int first, int count, tCellRegion *region, int flags);   // +0x110
 
-	void UpdateFlood();
-	void RestoreWater(tCellRegion *region);                         // 0x744d60
+	void DoFloodFlowStep();
+	void RestoreWaterLevelsFromTempArray(tCellRegion *region);                         // 0x744d60
 	int GetNeighborWithLowestWaterLevel(unsigned int vertex);      // 0x744760
 	unsigned char GetNeighbors(int x, int z);
 	bool IsBorderVertex(unsigned int vertex) const
@@ -124,13 +124,13 @@ int cSTETerrain::GetNeighborWithLowestWaterLevel(unsigned int vertex)
 	return lowest;
 }
 #pragma code_seg(".text$007467F0")
-void cSTETerrain::UpdateFlood()
+void cSTETerrain::DoFloodFlowStep()
 {
 	static int dryStartIteration = RoundDown_007467F0(350.0f);
 	if (floodIteration > 500)
 	{
 		isFlooding = false;
-		RestoreWater(&bounds);
+		RestoreWaterLevelsFromTempArray(&bounds);
 		tCellRegion &region = floodRegion;
 		PostMessage_007467F0(0x678e6e3a, (region.left << 16) + region.right, (region.top << 16) + region.bottom, 0, 0);
 		RedisplayTerrain(0, 1, &region, 0);

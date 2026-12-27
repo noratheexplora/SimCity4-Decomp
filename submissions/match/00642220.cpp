@@ -550,4 +550,3 @@ void ReadBridgeTypeInfo(const cRZString &key, const cRZString &value, std::vecto
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

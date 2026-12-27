@@ -76,4 +76,3 @@ void cRZRGBColorConverter::Convert(uint8_t *dst, int dstStride, const uint8_t *s
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6
