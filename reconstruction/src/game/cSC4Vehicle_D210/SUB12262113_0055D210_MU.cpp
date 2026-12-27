@@ -45,7 +45,7 @@ class cSC4Vehicle_0055D210
 {
 public:
 	V16
-	virtual void SetPosition_0055D210(const cS3DVector3_0055D210 &position, const cS3DVector3_0055D210 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3_0055D210 &position, const cS3DVector3_0055D210 &direction);   // +0x40
 	V4 V4 V4 V1
 	virtual void SetFlag(int flag, int on);                      // +0x78
 	virtual bool HasFlag_0055D210(int flag);                              // +0x7c
@@ -53,7 +53,7 @@ public:
 	virtual bool AdvanceAlongPath_0055D210(float distance, const cS3DVector3_0055D210 &from, cS3DVector3_0055D210 &to, int &segment,
 		cPathPoints_0055D210 *path, float &remaining);                    // +0x214
 	V16 V1
-	virtual float GetSpeed_0055D210();                                  // +0x25c
+	virtual float GetSafeDistance();                                  // +0x25c
 
 	bool StartTripBase_0055D210(int, int, int);
 	bool StartTrip(int occupant, int pathKey, int arg);
@@ -81,7 +81,7 @@ bool cSC4Vehicle_0055D210::StartTrip(int occupant, int pathKey, int arg)
 		return started;
 	if (distance > 0.0f)
 	{
-		float step = Min_0055D210(distance, GetSpeed_0055D210());
+		float step = Min_0055D210(distance, GetSafeDistance());
 		distance = step;
 		cS3DVector3_0055D210 direction;
 		cS3DVector3_0055D210 start = (*path)[0];
@@ -104,7 +104,7 @@ bool cSC4Vehicle_0055D210::StartTrip(int occupant, int pathKey, int arg)
 			direction = heading;
 		}
 		center = front - direction * length * 0.5f;
-		SetPosition_0055D210(center, direction);
+		MoveTo(center, direction);
 		heading = direction;
 		SetFlag(0x20, 0);
 		return started;

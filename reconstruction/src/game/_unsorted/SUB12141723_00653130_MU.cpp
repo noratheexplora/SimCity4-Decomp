@@ -42,10 +42,10 @@ struct cSC4SubwayOccupant_00aaa340_VT_00653130 {        // vtable 00aaa340, 34 s
     virtual int Init();   // +0xc
     virtual int slot4_00653130();   // +0x10
     virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_00653130();   // +0x18
-    virtual int GetTractCountZ_00653130();   // +0x1c
+    virtual int AsPropertyHolder();   // +0x18
+    virtual int GetType();   // +0x1c
     virtual int GetPosition_00653130(int);   // +0x20
-    virtual int DebugDumpEdgeTypes_00653130(int);   // +0x24
+    virtual int SetPosition(int);   // +0x24
     virtual int GetBoundingBox_00653130(int, int);   // +0x28
     virtual int GetBoundingCityCells_00653130(int);   // +0x2c
     virtual int SetRemovalFlags_00653130(int);   // +0x30
@@ -53,9 +53,9 @@ struct cSC4SubwayOccupant_00aaa340_VT_00653130 {        // vtable 00aaa340, 34 s
     virtual int CanRemove_00653130(int);   // +0x38
     virtual int PostOccupantMessage_00653130(int, int);   // +0x3c
     virtual int GetHighlight_00653130();   // +0x40
-    virtual int CheckTimeOfDay_00653130(int, int);   // +0x44
+    virtual int SetHighlight(int, int);   // +0x44
     virtual int SetVisibility_00653130(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___00653130();   // +0x4c
+    virtual int GetPlaceableObject();   // +0x4c
     virtual int GetOrCreatePlaceableObject_00653130();   // +0x50
     virtual int SetPlaceableObject_00653130(int);   // +0x54
     virtual int IsOccupantGroup_00653130(int);   // +0x58
@@ -63,8 +63,8 @@ struct cSC4SubwayOccupant_00aaa340_VT_00653130 {        // vtable 00aaa340, 34 s
     virtual int GetOccupantGroups_00653130(int);   // +0x60
     virtual int GetOccupantManagerBBox_00653130(int);   // +0x64
     virtual int SetOccupantManagerBBox_00653130(int);   // +0x68
-    virtual int CanHandleOccupant_00653130(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_28_00653130(int);   // +0x70
+    virtual int GetLotTag(int);   // +0x6c
+    virtual int SetLotTag(int);   // +0x70
     virtual int SetFlag(int);   // +0x74
     virtual int SetAllFlags_00653130(int);   // +0x78
     virtual int ClearFlag_00653130(int);   // +0x7c

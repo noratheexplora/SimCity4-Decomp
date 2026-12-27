@@ -25,8 +25,8 @@ struct cSC4ResidentialSimulator_00ab2c10_VT {        // vtable 00ab2c10, 64 slot
     virtual int GetSchoolSystemTotals(int, int);   // +0x38
     virtual int GetHospitalSystemTotals(int, int);   // +0x3c
     virtual int GetPopulation();   // +0x40
-    virtual int GetProjectionMatrixEntries();   // +0x44
-    virtual int GetProjectionMatrixEntries_18();   // +0x48
+    virtual int GetTotalCityEducationUpkeepCost();   // +0x44
+    virtual int GetTotalCityHealthUpkeepCost();   // +0x48
     virtual int SetOccupantFundingPercentages(int, int, int, int);   // +0x4c
     virtual int GetOccupantFundingPercentages(int, int, int, int);   // +0x50
     virtual int GetAverageEQGrid(int, int, int);   // +0x54
@@ -47,9 +47,9 @@ struct cSC4ResidentialSimulator_00ab2c10_VT {        // vtable 00ab2c10, 64 slot
     virtual int GetCellHQ(int, int);   // +0x90
     virtual int GetCellEQByWealth(int, int, int);   // +0x94
     virtual int GetCellHQByWealth(int, int, int);   // +0x98
-    virtual int GetResGroup();   // +0x9c
-    virtual int GetVisualTimeMode();   // +0xa0
-    virtual int GetMonthlyConsumption();   // +0xa4
+    virtual int GetSchoolAverageGradeMap();   // +0x9c
+    virtual int GetHospitalAverageGradeMap();   // +0xa0
+    virtual int GetAverageAgeMap();   // +0xa4
     virtual int GetAverageNewAgeByWealth(int);   // +0xa8
     virtual int GetEQMinAndMaxCellCoords(int, int, int, int, int, int);   // +0xac
     virtual int GetHQMinAndMaxCellCoords(int, int, int, int, int, int);   // +0xb0
@@ -59,7 +59,7 @@ struct cSC4ResidentialSimulator_00ab2c10_VT {        // vtable 00ab2c10, 64 slot
     virtual int GetHospitalBuildingCount();   // +0xc0
     virtual int GetHospitalBuildings(int, int);   // +0xc4
     virtual int GetMaxEQ();   // +0xc8
-    virtual int GetMaxEQ_51();   // +0xcc
+    virtual int GetMaxHQ();   // +0xcc
     virtual int GetGlobalAutoBudgetForSchools();   // +0xd0
     virtual int SetGlobalAutoBudgetForSchools(int);   // +0xd4
     virtual int GetGlobalAutoBudgetForHospitals();   // +0xd8
@@ -105,8 +105,8 @@ struct cISC4ResidentialSimulator_VT {        // interface of cSC4ResidentialSimu
     virtual int GetSchoolSystemTotals(int, int);   // +0x38
     virtual int GetHospitalSystemTotals(int, int);   // +0x3c
     virtual int GetPopulation();   // +0x40
-    virtual int GetProjectionMatrixEntries();   // +0x44
-    virtual int GetProjectionMatrixEntries_18();   // +0x48
+    virtual int GetTotalCityEducationUpkeepCost();   // +0x44
+    virtual int GetTotalCityHealthUpkeepCost();   // +0x48
     virtual int SetOccupantFundingPercentages(int, int, int, int);   // +0x4c
     virtual int GetOccupantFundingPercentages(int, int, int, int);   // +0x50
     virtual int GetAverageEQGrid(int, int, int);   // +0x54
@@ -127,9 +127,9 @@ struct cISC4ResidentialSimulator_VT {        // interface of cSC4ResidentialSimu
     virtual int GetCellHQ(int, int);   // +0x90
     virtual int GetCellEQByWealth(int, int, int);   // +0x94
     virtual int GetCellHQByWealth(int, int, int);   // +0x98
-    virtual int GetResGroup();   // +0x9c
-    virtual int GetVisualTimeMode();   // +0xa0
-    virtual int GetMonthlyConsumption();   // +0xa4
+    virtual int GetSchoolAverageGradeMap();   // +0x9c
+    virtual int GetHospitalAverageGradeMap();   // +0xa0
+    virtual int GetAverageAgeMap();   // +0xa4
     virtual int GetAverageNewAgeByWealth(int);   // +0xa8
     virtual int GetEQMinAndMaxCellCoords(int, int, int, int, int, int);   // +0xac
     virtual int GetHQMinAndMaxCellCoords(int, int, int, int, int, int);   // +0xb0
@@ -139,7 +139,7 @@ struct cISC4ResidentialSimulator_VT {        // interface of cSC4ResidentialSimu
     virtual int GetHospitalBuildingCount();   // +0xc0
     virtual int GetHospitalBuildings(int, int);   // +0xc4
     virtual int GetMaxEQ();   // +0xc8
-    virtual int GetMaxEQ_51();   // +0xcc
+    virtual int GetMaxHQ();   // +0xcc
     virtual int GetGlobalAutoBudgetForSchools();   // +0xd0
     virtual int SetGlobalAutoBudgetForSchools(int);   // +0xd4
     virtual int GetGlobalAutoBudgetForHospitals();   // +0xd8

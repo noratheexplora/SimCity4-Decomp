@@ -79,7 +79,7 @@ public:
 	virtual void vfn_0xb4_0099A0AF();
 	virtual void vfn_0xb8_0099A0AF();
 	virtual void vfn_0xbc_0099A0AF();
-	virtual uint32_t GetID();   // 0xc0
+	virtual cRZRect *GetArea();   // 0xc0
 	virtual void vfn_0xc4_0099A0AF();
 	virtual void vfn_0xc8_0099A0AF();
 	virtual void vfn_0xcc_0099A0AF();
@@ -157,7 +157,7 @@ void cGZWinGen_0099A0AF::SetArea(int32_t left, int32_t top, int32_t right, int32
 		message.data1 = &innerArea;
 		message.data2 = message.data3 = 0;
 		message.type = 0xa2bf8ad3;
-		message.data2 = GetID();
+		message.data2 = reinterpret_cast<uint32_t>(GetArea());
 		if (!messageTarget->DoWinMessage(this, message) && messageTarget)
 			messageTarget->DoWinMsg(this, message.type, message.data1, message.data2, message.data3);
 	}

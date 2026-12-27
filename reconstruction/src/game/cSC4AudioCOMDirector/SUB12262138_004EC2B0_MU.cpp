@@ -42,7 +42,7 @@ public:
 	T *p;
 };
 
-class cIGZSystemService : public cIGZUnknown   // interface id 0x89e51472
+class cIGZInitShutdown : public cIGZUnknown   // interface id 0x89e51472
 {
 public:
 	virtual bool Init();       // +0x0c
@@ -86,13 +86,13 @@ private:
 	cRZAutoRefCount<cSC4AudioSemManager_004EC2B0> mSemManager;       // +0x5c
 	cRZAutoRefCount<cSC4AudioSoundManager_004EC2B0> mSoundManager;   // +0x60
 	cRZAutoRefCount<cSC4AudioListener_004EC2B0> mListener;           // +0x64
-	cRZAutoRefCount<cIGZSystemService> mService_0x68;
+	cRZAutoRefCount<cIGZInitShutdown> mService_0x68;   // TODO(type): asked for as cISC4AudioScapeManager (0x29e39db4, 0x004EC06D)
 };
 
 #pragma code_seg(".text$004EC2B0")
 bool cSC4AudioCOMDirector_004EC2B0::PreAppShutdown()
 {
-	cRZAutoRefCount<cIGZSystemService> service;
+	cRZAutoRefCount<cIGZInitShutdown> service;
 	if (mService_0x50)
 	{
 		if (mService_0x50->QueryInterface(0x89e51472, service.AsPPVoid()))

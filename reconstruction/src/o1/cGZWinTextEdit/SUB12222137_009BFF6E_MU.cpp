@@ -31,7 +31,7 @@ struct cGZWin : FillOn_009BFF6E<cGZWinSlot144_009BFF6E, 7>
 class cIGZWinTextEdit_009BFF6E : public Fill<17>
 {
 public:
-	virtual void SetTextColor_009BFF6E(uint32_t index) = 0;   // slot 17 (takes 0 to 5 here)
+	virtual void ClearFontColor(uint32_t index) = 0;   // slot 17 (takes 0 to 5 here)
 };
 struct cIGZWinTextEditSlot77_009BFF6E : FillOn_009BFF6E<cIGZWinTextEdit_009BFF6E, 59>
 {
@@ -189,12 +189,12 @@ bool cGZWinTextEdit_009BFF6E::InitDefaults(uint32_t flags)
 	selLine = 0;
 	highlightColor = 0xFF000000;
 	SetFillColor(0xFF, 0xFF, 0xFF);
-	SetTextColor_009BFF6E(0);
-	SetTextColor_009BFF6E(1);
-	SetTextColor_009BFF6E(2);
-	SetTextColor_009BFF6E(3);
-	SetTextColor_009BFF6E(4);
-	SetTextColor_009BFF6E(5);
+	ClearFontColor(0);
+	ClearFontColor(1);
+	ClearFontColor(2);
+	ClearFontColor(3);
+	ClearFontColor(4);
+	ClearFontColor(5);
 	keyTimer.SetMode(4);
 	repeatDelay = 1000;
 	repeatInterval = 500;

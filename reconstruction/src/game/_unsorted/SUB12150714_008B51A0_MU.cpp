@@ -12,16 +12,16 @@ struct cGZLuaScriptServer_00ac86dc_VT_008B51A0 {        // vtable 00ac86dc, 13 s
     virtual int slot0_008B51A0(int, int);   // +0x0
     virtual int slot1_008B51A0();   // +0x4
     virtual int slot2_008B51A0();   // +0x8
-    virtual int GetParameterCount_008B51A0();   // +0xc
-    virtual int SetCountry_008B51A0(int);   // +0x10
-    virtual int GetID();   // +0x14
+    virtual int GetServiceID();   // +0xc
+    virtual int SetServiceID(int);   // +0x10
+    virtual int GetServicePriority();   // +0x14
     virtual int IsServiceRunning_008B51A0();   // +0x18
     virtual int SetServiceRunning_008B51A0(int);   // +0x1c
     virtual int slot8_008B51A0();   // +0x20
     virtual int slot9_008B51A0();   // +0x24
     virtual int OnTick_008B51A0(int);   // +0x28
-    virtual int SetVolumeNoLock_008B51A0(int);   // +0x2c
-    virtual int SetSegmentID_008B51A0();   // +0x30
+    virtual int OnIdle(int);   // +0x2c
+    virtual int GetServiceTickPriority();   // +0x30
 };
 struct cGZLuaScriptServer_00ac8710_VT_008B51A0 {        // vtable 00ac8710, 26 slots (OpenSC4 ABI tables)
     virtual int QueryInterface(int, int);   // +0x0
@@ -48,7 +48,7 @@ struct cGZLuaScriptServer_00ac8710_VT_008B51A0 {        // vtable 00ac8710, 26 s
     virtual int GetCurrentRunningScriptID_008B51A0();   // +0x54
     virtual int GetScriptAutoYieldEnabled_008B51A0(int);   // +0x58
     virtual int SetScriptAutoYieldEnabled_008B51A0(int, int);   // +0x5c
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___008B51A0();   // +0x60
+    virtual int GetLastCreatedScriptID();   // +0x60
     virtual int slot25_008B51A0();   // +0x64
 };
 struct cIGZLuaScriptServer_VT_008B51A0 {        // interface of cGZLuaScriptServer, 25 slots (OpenSC4 ABI tables)
@@ -76,7 +76,7 @@ struct cIGZLuaScriptServer_VT_008B51A0 {        // interface of cGZLuaScriptServ
     virtual int GetCurrentRunningScriptID_008B51A0();   // +0x54
     virtual int GetScriptAutoYieldEnabled_008B51A0(int);   // +0x58
     virtual int SetScriptAutoYieldEnabled_008B51A0(int, int);   // +0x5c
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___008B51A0();   // +0x60
+    virtual int GetLastCreatedScriptID();   // +0x60
 };
 struct cIGZWinMgr_VT_008B51A0 {        // interface, 64 slots (OpenSC4 ABI tables)
     virtual int QueryInterface(int, int);   // +0x0
@@ -159,7 +159,7 @@ struct cSCLua_00ac4280_VT_008B51A0 {        // vtable 00ac4280, 15 slots (OpenSC
     virtual int GetGCThreshold_008B51A0();   // +0x2c
     virtual int SetGCThreshold_008B51A0(int);   // +0x30
     virtual int SetErrorReporter_008B51A0(int, int);   // +0x34
-    virtual int GetTractCountX_008B51A0();   // +0x38
+    virtual int GetErrorReporter();   // +0x38
 };
 struct cSCLua_00ac4444_VT_008B51A0 {        // vtable 00ac4444, 6 slots (OpenSC4 ABI tables)
     virtual int QueryInterface(int, int);   // +0x0

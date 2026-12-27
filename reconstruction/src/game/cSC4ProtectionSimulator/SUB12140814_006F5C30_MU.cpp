@@ -44,9 +44,9 @@ template <class T> struct TmpArray_6F5C30_006F5C30 {
 };
 class cSC4ProtectionSimulator_6F5C30_006F5C30 {
 public:
-    V8 V4 virtual void GetInfoForType_006F5C30(unsigned type, ProtInfo_6F5C30_006F5C30 *info);
-    virtual unsigned GetLotKind_006F5C30();
-    virtual void GetInfoForBuilding_006F5C30(void *b, ProtInfo_6F5C30_006F5C30 *info);
+    V8 V4 virtual void ProtectionGetDispatchEffect(unsigned type, ProtInfo_6F5C30_006F5C30 *info);
+    virtual unsigned ProtectionGetDispatchType();
+    virtual void ProtectionGetStationEffect(void *b, ProtInfo_6F5C30_006F5C30 *info);
     char pad_0xad4[0x78];
     SimGrid_6F5C30_006F5C30 *grid;
     std::list<void *> buildings;
@@ -62,13 +62,13 @@ void cSC4ProtectionSimulator_6F5C30_006F5C30::UpdateUnadjustedProtectionGrid()
     Grid_6F5C30_006F5C30 *data = grid->GetData();
     ProtInfo_6F5C30_006F5C30 info;
     for (std::list<void *>::iterator it = buildings.begin(); it != buildings.end(); ++it) {
-        GetInfoForBuilding_006F5C30(*it, &info);
+        ProtectionGetStationEffect(*it, &info);
         FUN_005e4500_6F5C30_006F5C30(data, w, h, (int)(info.x * scale), (int)(info.z * scale), info.radius * scale, (float)info.peak, (float)info.edge);
     }
     LotMgr_6F5C30_006F5C30 *mgr = g_lotMgr_b43d04_6F5C30_006F5C30;
     if (mgr) {
         TmpArray_6F5C30_006F5C30<unsigned> arr;
-        unsigned kind = GetLotKind_006F5C30();
+        unsigned kind = ProtectionGetDispatchType();
         unsigned count = mgr->GetCount(kind);
         unsigned *ids = arr.Get(count);
         if (count > 0) {
@@ -76,7 +76,7 @@ void cSC4ProtectionSimulator_6F5C30_006F5C30::UpdateUnadjustedProtectionGrid()
             for (unsigned i = 0; i < count; i++) {
                 LotRec_6F5C30_006F5C30 rec;
                 if (mgr->GetLot(ids[i], &rec) && rec.valid) {
-                    GetInfoForType_006F5C30(rec.type, &info);
+                    ProtectionGetDispatchEffect(rec.type, &info);
                     FUN_005e4500_6F5C30_006F5C30(data, w, h, (int)(rec.x * scale), (int)(rec.z * scale), info.radius * scale, (float)info.peak, (float)info.edge);
                 }
             }

@@ -5,11 +5,11 @@
 struct SC4Percentage_006C10F0 { float v; SC4Percentage_006C10F0() : v(0) {} };
 typedef std::map<unsigned long, unsigned short> tTypeCountMap_006C10F0;
 typedef std::map<unsigned long, SC4Percentage_006C10F0> tPercentMap_006C10F0;
-struct cSC4LotConfiguration_006C10F0 {
+struct tBuildingTypeEntry_006C10F0 {   // TODO(name)
     char pad_0x00[0xc];
     std::vector<tTypeCountMap_006C10F0> occupantTypes;
 };
-struct cISC4LotConfigurationManager_006C10F0 {
+struct cISC4BuildingDevelopmentSimulator_006C10F0 {
     virtual void vfn_0x00_006C10F0(); virtual void vfn_0x04_006C10F0(); virtual void vfn_0x08_006C10F0(); virtual void vfn_0x0c_006C10F0();
     virtual void vfn_0x10_006C10F0(); virtual void vfn_0x14_006C10F0(); virtual void vfn_0x18_006C10F0(); virtual void vfn_0x1c_006C10F0();
     virtual void vfn_0x20_006C10F0(); virtual void vfn_0x24_006C10F0(); virtual void vfn_0x28_006C10F0(); virtual void vfn_0x2c_006C10F0();
@@ -20,9 +20,9 @@ struct cISC4LotConfigurationManager_006C10F0 {
     virtual void vfn_0x70_006C10F0(); virtual void vfn_0x74_006C10F0(); virtual void vfn_0x78_006C10F0(); virtual void vfn_0x7c_006C10F0();
     virtual void vfn_0x80_006C10F0(); virtual void vfn_0x84_006C10F0(); virtual void vfn_0x88_006C10F0(); virtual void vfn_0x8c_006C10F0();
     virtual void vfn_0x90_006C10F0(); virtual void vfn_0x94_006C10F0(); virtual void vfn_0x98_006C10F0();
-    virtual cSC4LotConfiguration_006C10F0 *GetLotConfiguration(int id);
+    virtual tBuildingTypeEntry_006C10F0 *vfn_0x9c(int buildingType);
 };
-extern cISC4LotConfigurationManager_006C10F0 *DAT_00b43d68_006C10F0;
+extern cISC4BuildingDevelopmentSimulator_006C10F0 *DAT_00b43d68_006C10F0;
 class cSC4Lot_006C10F0 {
 public:
     virtual void vfn_0x00_006C10F0(); virtual void vfn_0x04_006C10F0(); virtual void vfn_0x08_006C10F0(); virtual void vfn_0x0c_006C10F0();
@@ -37,7 +37,7 @@ public:
     virtual void vfn_0x90_006C10F0(); virtual void vfn_0x94_006C10F0(); virtual void vfn_0x98_006C10F0(); virtual void vfn_0x9c_006C10F0();
     virtual void vfn_0xa0_006C10F0(); virtual void vfn_0xa4_006C10F0(); virtual void vfn_0xa8_006C10F0(); virtual void vfn_0xac_006C10F0();
     virtual void vfn_0xb0_006C10F0(); virtual void vfn_0xb4_006C10F0();
-    virtual int GetLotConfigID_006C10F0(int flags);
+    virtual int GetBuildingType(int flags);
     char pad_0x04[0x54 - 4];
     std::vector<tTypeCountMap_006C10F0> occupantCounts;
     void GetOccupancyByType(tPercentMap_006C10F0 *out);
@@ -51,8 +51,8 @@ void cSC4Lot_006C10F0::GetOccupancyByType(tPercentMap_006C10F0 *out)
     long total = 0;
     // long, not int: push_back calls the copy of _M_insert_overflow at 0x51CA60, std::vector<int> has its own at 0x6151B0
     std::vector<long> averages;
-    int id = GetLotConfigID_006C10F0(1);
-    std::vector<tTypeCountMap_006C10F0> &types = DAT_00b43d68_006C10F0->GetLotConfiguration(id)->occupantTypes;
+    int buildingType = GetBuildingType(1);
+    std::vector<tTypeCountMap_006C10F0> &types = DAT_00b43d68_006C10F0->vfn_0x9c(buildingType)->occupantTypes;
     for (i = 0; i < types.size(); i++) {
         averages.push_back(0);
         tTypeCountMap_006C10F0 &counts = types[i];

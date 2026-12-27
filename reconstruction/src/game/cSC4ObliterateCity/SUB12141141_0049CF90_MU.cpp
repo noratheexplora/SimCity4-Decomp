@@ -15,7 +15,7 @@ public:
 class __declspec(novtable) cISC4ObliterateCity_0049CF90 : public cIGZUnknown
 {
 public:
-	virtual bool Run() = 0;
+	virtual bool Init() = 0;
 };
 class cSC4ObliterateCity_0049CF90 : public cSC4ViewInputControl_0049CF90, public cISC4ObliterateCity_0049CF90
 {
@@ -25,7 +25,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Run();
+	virtual bool Init();
 	int a2c_0049CF90, a30_0049CF90, a34_0049CF90, a38_0049CF90;
 	int a3c, a40;
 	int a44_0049CF90;

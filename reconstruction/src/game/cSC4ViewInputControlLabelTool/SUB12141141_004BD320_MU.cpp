@@ -12,9 +12,9 @@ struct cSC4ViewInputControlLabelTool_00a90528_VT_004BD320 {        // vtable 00a
     virtual int Release();   // +0x8
     virtual int Init();   // +0xc
     virtual int Shutdown();   // +0x10
-    virtual int GetLua_004BD320();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
+    virtual int GetID();   // +0x14
+    virtual int SetID(int);   // +0x18
+    virtual int GetCursor();   // +0x1c
     virtual int SetCursor(int);   // +0x20
     virtual int SetCursor_9_004BD320(int);   // +0x24
     virtual int SetWindow_004BD320(int);   // +0x28

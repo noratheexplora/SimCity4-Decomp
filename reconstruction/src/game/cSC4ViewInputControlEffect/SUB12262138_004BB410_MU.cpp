@@ -92,7 +92,7 @@ public:
 	virtual void vfn_0x14_004BB410();
 	virtual void vfn_0x18_004BB410();
 	virtual void vfn_0x1c_004BB410();
-	virtual void OnActivate_004BB410(int parameter);   // 0x20
+	virtual void SetCursor(int parameter);   // 0x20
 	bool OnMouseDownL(int x, int y, uint32_t modifiers);
 private:
 	void PlayTriggerEffect_004BB410(const cS3DTransform_004BB410 &transform);   // 0x004BB360
@@ -161,7 +161,7 @@ bool cSC4ViewInputControlEffect_004BB410::OnMouseDownL(int x, int y, uint32_t mo
 		}
 		mbActive = true;
 		SetCapture_004BB410();
-		OnActivate_004BB410(mParameter);
+		SetCursor(mParameter);
 	}
 	return true;
 }

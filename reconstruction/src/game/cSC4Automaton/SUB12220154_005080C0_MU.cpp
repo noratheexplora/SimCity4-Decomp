@@ -116,7 +116,7 @@ struct cSC4Automaton_005080C0 {
     virtual void vfn_0x00_005080C0(); virtual void vfn_0x04_005080C0(); virtual void vfn_0x08_005080C0(); virtual void vfn_0x0c_005080C0(); virtual void vfn_0x10_005080C0();
     virtual void vfn_0x14_005080C0(); virtual void vfn_0x18_005080C0(); virtual void vfn_0x1c_005080C0(); virtual void vfn_0x20_005080C0(); virtual void vfn_0x24_005080C0();
     virtual void vfn_0x28_005080C0(); virtual void vfn_0x2c_005080C0(); virtual void vfn_0x30_005080C0();
-    virtual void Finish(int reason);    // +0x34
+    virtual void Remove(int reason);    // +0x34
     virtual void vfn_0x38_005080C0(); virtual void vfn_0x3c_005080C0();
     virtual void MoveTo(const cS3DVector3_005080C0 *position, const cS3DVector3_005080C0 *direction);    // +0x40
     virtual void vfn_0x44_005080C0(); virtual void vfn_0x48_005080C0(); virtual void vfn_0x4c_005080C0(); virtual void vfn_0x50_005080C0(); virtual void vfn_0x54_005080C0();
@@ -182,7 +182,7 @@ void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const 
         if (position->x < 0.0f || position->z < 0.0f
             || position->x >= DAT_00b43cec_005080C0->SizeX() || position->z >= DAT_00b43cec_005080C0->SizeZ())
         {
-            Finish(0);
+            Remove(0);
             return;
         }
         mPosition = *position;
@@ -204,9 +204,9 @@ void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const 
             int cellX = FastFloor_005080C0(mPosition.x * 0.0625f);
             int cellZ = FastFloor_005080C0(mPosition.z * 0.0625f);
             if (HasFlag_005080C0(0x400000) && lots->GetLotAt(cellX, cellZ, 0))
-                Finish(0);
+                Remove(0);
             else if (HasFlag_005080C0(0x800000) && networks->GetNetworkAt(cellX, cellZ))
-                Finish(0);
+                Remove(0);
         }
         moved = true;
     }

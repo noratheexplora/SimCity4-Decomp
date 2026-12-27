@@ -42,7 +42,7 @@ class cSC4AudioAmbienceLayer_004E5670
 {
 public:
     V16 V1 V1 V1
-    virtual bool IsActive_004E5670();                 // +0x4c
+    virtual bool CanHandle();                 // +0x4c
     char pad_0x4[0x24];
     cGroupLayer_004E5670 *occupantGroup;              // +0x28
     cGroupLayer_004E5670 *cellGroup;                  // +0x2c
@@ -68,7 +68,7 @@ public:
 #pragma code_seg(".text$004E5670")
 bool cSC4AudioAmbienceLayer_004E5670::HandleOccupant(cISC4Occupant_004E5670 *occupant)
 {
-    if (!IsActive_004E5670())
+    if (!CanHandle())
         return false;
     if (!occupant)
         return false;

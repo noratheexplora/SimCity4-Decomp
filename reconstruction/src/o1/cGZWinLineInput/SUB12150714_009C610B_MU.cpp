@@ -498,15 +498,15 @@ public:
 	virtual void Slot090() = 0;
 	virtual void InvalidateSelf() = 0;
 	virtual void InvalidateSelfAndParents() = 0;
-	virtual cIGZWinDraw *GetMember6C() = 0;
-	virtual void *GetMember68() = 0;
+	virtual cIGZWinDraw *GetDrawContext() = 0;
+	virtual void *GetBufferToDrawTo() = 0;
 	virtual void Slot095() = 0;
 	virtual void Slot095Recursive() = 0;
 	virtual void Slot097() = 0;
 	virtual void Slot097Recursive() = 0;
 	virtual void Slot099() = 0;
 	virtual bool Slot100(bool value) = 0;
-	virtual cIGZBuffer *GetDrawBuffer() = 0;
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;
 	virtual bool GetFillColor(uint32_t &color) = 0;
 	virtual uint32_t GetFillColorNative() = 0;
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
@@ -661,15 +661,15 @@ public:
 	virtual void Slot090();
 	virtual void InvalidateSelf();
 	virtual void InvalidateSelfAndParents();
-	virtual cIGZWinDraw *GetMember6C();
-	virtual void *GetMember68();
+	virtual cIGZWinDraw *GetDrawContext();
+	virtual void *GetBufferToDrawTo();
 	virtual void Slot095();
 	virtual void Slot095Recursive();
 	virtual void Slot097();
 	virtual void Slot097Recursive();
 	virtual void Slot099();
 	virtual bool Slot100(bool value);
-	virtual cIGZBuffer *GetDrawBuffer();
+	virtual cIGZBuffer *GetPrivateBuffer();
 	virtual bool GetFillColor(uint32_t &color);
 	virtual uint32_t GetFillColorNative();
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue);
@@ -859,34 +859,34 @@ public:
 	virtual bool SetFontColorAll_009C610B(uint32_t color) = 0;
 	virtual bool GetFontColor_009C610B(int32_t index, uint32_t *color) = 0;
 	virtual bool ClearFontColor_009C610B(int32_t index) = 0;
-	virtual bool SetFlag138_009C610B(bool value) = 0;                       // 9
-	virtual bool GetFlag138_009C610B() = 0;
-	virtual bool SetBackgroundType_009C610B(int32_t type) = 0;              // 11
-	virtual bool GetBackgroundType_009C610B(int32_t *type) = 0;
-	virtual bool SetColorAll_009C610B(uint32_t color) = 0;                  // 13
-	virtual bool SetColor(int32_t index, uint32_t color) = 0;
-	virtual bool GetColor(int32_t index, uint32_t *color) = 0;
-	virtual bool SetBackgroundFlag_009C610B(bool value) = 0;                // 16
-	virtual bool SetCaretColor_009C610B(uint32_t color) = 0;
-	virtual bool GetCaretColor_009C610B(uint32_t *color) = 0;
-	virtual bool SetAlpha(float alpha) = 0;                        // 19
-	virtual bool GetAlpha_009C610B(float *alpha) = 0;
+	virtual bool SetFilled(bool value) = 0;                       // 9
+	virtual bool IsFilled() = 0;
+	virtual bool SetOutlineType(int32_t type) = 0;              // 11
+	virtual bool GetOutlineType(int32_t *type) = 0;
+	virtual bool vfn_0x34(uint32_t color) = 0;                  // 13
+	virtual bool SetOutlineColor(int32_t index, uint32_t color) = 0;
+	virtual bool GetOutlineColor(int32_t index, uint32_t *color) = 0;
+	virtual bool SetOutline(bool value) = 0;                // 16
+	virtual bool SetHighlightFillColor(uint32_t color) = 0;
+	virtual bool GetHighlightFillColor(uint32_t *color) = 0;
+	virtual bool SetHighlightFillAlpha(float alpha) = 0;                        // 19
+	virtual bool GetHighlightFillAlpha(float *alpha) = 0;
 	virtual int32_t GetText_009C610B(cIGZString *out) = 0;                  // 21
 	virtual bool SetTextChars_009C610B(const char *text) = 0;
 	virtual bool SetTextString_009C610B(cIGZString *text) = 0;              // 23
 	virtual bool SetTextString2_009C610B(cIGZString *text) = 0;             // 24
 	virtual bool SetCaretPos_009C610B(uint32_t pos) = 0;                    // 25
 	virtual bool GetCaretPos_009C610B(uint32_t *pos) = 0;                   // 26
-	virtual bool GetFlag139_009C610B() = 0;                                 // 27
-	virtual bool SetFlag139_009C610B(bool value) = 0;
+	virtual bool IsEditable() = 0;                                 // 27
+	virtual bool SetEditable(bool value) = 0;
 	virtual bool SetLimit_009C610B(int32_t limit) = 0;                      // 29
 	virtual bool GetLimit_009C610B(int32_t *limit) = 0;
 	virtual bool SetSelection_009C610B(uint32_t start, uint32_t length) = 0;   // 31
 	virtual bool GetSelection_009C610B(uint32_t *start, uint32_t *length) = 0;
 	virtual bool SetGutters_009C610B(uint8_t a, uint8_t b, uint8_t c, uint8_t d) = 0;   // 33
 	virtual bool GetGutters_009C610B(uint8_t *a, uint8_t *b, uint8_t *c, uint8_t *d) = 0;
-	virtual bool GetInsets_009C610B(cRZRect *out) = 0;                      // 35
-	virtual bool SetImage_009C610B(int32_t index, void *image) = 0;         // 36
+	virtual bool GetMinMaxInfo(cRZRect *out) = 0;                      // 35
+	virtual bool SetSoundID(int32_t index, void *image) = 0;         // 36
 	virtual bool Slot37_009C610B(int32_t index) = 0;                        // 37
 };
 
@@ -969,34 +969,34 @@ public:
 	virtual bool SetFontColorAll_009C610B(uint32_t color);
 	virtual bool GetFontColor_009C610B(int32_t index, uint32_t *color);
 	virtual bool ClearFontColor_009C610B(int32_t index);
-	virtual bool SetFlag138_009C610B(bool value);
-	virtual bool GetFlag138_009C610B();
-	virtual bool SetBackgroundType_009C610B(int32_t type);
-	virtual bool GetBackgroundType_009C610B(int32_t *type);
-	virtual bool SetColorAll_009C610B(uint32_t color);
-	virtual bool SetColor(int32_t index, uint32_t color);
-	virtual bool GetColor(int32_t index, uint32_t *color);
-	virtual bool SetBackgroundFlag_009C610B(bool value);
-	virtual bool SetCaretColor_009C610B(uint32_t color);
-	virtual bool GetCaretColor_009C610B(uint32_t *color);
-	virtual bool SetAlpha(float alpha);
-	virtual bool GetAlpha_009C610B(float *alpha);
+	virtual bool SetFilled(bool value);
+	virtual bool IsFilled();
+	virtual bool SetOutlineType(int32_t type);
+	virtual bool GetOutlineType(int32_t *type);
+	virtual bool vfn_0x34(uint32_t color);
+	virtual bool SetOutlineColor(int32_t index, uint32_t color);
+	virtual bool GetOutlineColor(int32_t index, uint32_t *color);
+	virtual bool SetOutline(bool value);
+	virtual bool SetHighlightFillColor(uint32_t color);
+	virtual bool GetHighlightFillColor(uint32_t *color);
+	virtual bool SetHighlightFillAlpha(float alpha);
+	virtual bool GetHighlightFillAlpha(float *alpha);
 	virtual int32_t GetText_009C610B(cIGZString *out);
 	virtual bool SetTextChars_009C610B(const char *text);
 	virtual bool SetTextString_009C610B(cIGZString *text);
 	virtual bool SetTextString2_009C610B(cIGZString *text);
 	virtual bool SetCaretPos_009C610B(uint32_t pos);
 	virtual bool GetCaretPos_009C610B(uint32_t *pos);
-	virtual bool GetFlag139_009C610B();
-	virtual bool SetFlag139_009C610B(bool value);
+	virtual bool IsEditable();
+	virtual bool SetEditable(bool value);
 	virtual bool SetLimit_009C610B(int32_t limit);
 	virtual bool GetLimit_009C610B(int32_t *limit);
 	virtual bool SetSelection_009C610B(uint32_t start, uint32_t length);
 	virtual bool GetSelection_009C610B(uint32_t *start, uint32_t *length);
 	virtual bool SetGutters_009C610B(uint8_t a, uint8_t b, uint8_t c, uint8_t d);
 	virtual bool GetGutters_009C610B(uint8_t *a, uint8_t *b, uint8_t *c, uint8_t *d);
-	virtual bool GetInsets_009C610B(cRZRect *out);
-	virtual bool SetImage_009C610B(int32_t index, void *image);
+	virtual bool GetMinMaxInfo(cRZRect *out);
+	virtual bool SetSoundID(int32_t index, void *image);
 	virtual bool Slot37_009C610B(int32_t index);
 	bool CaptureMouse();      // 0x0099BDFE
 	bool IsMouseCaptured();   // 0x0099BE0A

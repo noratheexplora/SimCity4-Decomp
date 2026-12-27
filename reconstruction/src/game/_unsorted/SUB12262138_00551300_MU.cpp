@@ -48,11 +48,11 @@ public:
 	V4 V1 V1 V1
 	virtual void GetPosition(cS3DVector3_00551300 &position);      // +0x1c
 	V4 V4 V1
-	virtual float GetLength_00551300();                            // +0x44
+	virtual float GetRadius();                            // +0x44
 	V4 V4 V4 V1
 	virtual bool HasFlag_00551300(int flag);                       // +0x7c
 	V64 V16 V16 V16 V4 V1 V1
-	virtual bool IsBlocked_00551300();                             // +0x258
+	virtual bool GetDetectCollisions();                             // +0x258
 
 	float GetSafeDistance();
 
@@ -74,15 +74,15 @@ float cSC4TrafficAutomaton_00551300::GetSafeDistance()
 	{
 		offset = path->back();
 		offset -= position;
-		pathDistance = offset.Length() - GetLength_00551300();
+		pathDistance = offset.Length() - GetRadius();
 		if (pathDistance < 1.0f)
 			pathDistance = 0.0f;
 	}
-	if (obstacle && IsBlocked_00551300())
+	if (obstacle && GetDetectCollisions())
 	{
 		obstacle->GetPosition(offset);
 		offset = offset - position;
-		obstacleDistance = offset.Length() - GetLength_00551300() - 3.0f;
+		obstacleDistance = offset.Length() - GetRadius() - 3.0f;
 	}
 	return Min_00551300(pathDistance, obstacleDistance);
 }

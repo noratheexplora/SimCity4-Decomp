@@ -25,7 +25,7 @@ public:
 	virtual void vfn_0x120_00485710(); virtual void vfn_0x124_00485710(); virtual void vfn_0x128_00485710(); virtual void vfn_0x12c_00485710(); virtual void vfn_0x130_00485710(); virtual void vfn_0x134_00485710();
 	virtual void vfn_0x138_00485710(); virtual void vfn_0x13c_00485710(); virtual void vfn_0x140_00485710(); virtual void vfn_0x144_00485710(); virtual void vfn_0x148_00485710(); virtual void vfn_0x14c_00485710();
 	virtual void vfn_0x150_00485710();
-	virtual void SelectTool_00485710(int buttonID, int);                  // +0x154
+	virtual void SetCursor(class cIGZCursor *cursor, bool);                  // +0x154
 	virtual void vfn_0x158_00485710(); virtual void vfn_0x15c_00485710(); virtual void vfn_0x160_00485710(); virtual void vfn_0x164_00485710(); virtual void vfn_0x168_00485710(); virtual void vfn_0x16c_00485710();
 	virtual void vfn_0x170_00485710(); virtual void vfn_0x174_00485710(); virtual void vfn_0x178_00485710(); virtual void vfn_0x17c_00485710(); virtual void vfn_0x180_00485710(); virtual void vfn_0x184_00485710();
 	virtual void vfn_0x188_00485710(); virtual void vfn_0x18c_00485710(); virtual void vfn_0x190_00485710(); virtual void vfn_0x194_00485710(); virtual void vfn_0x198_00485710(); virtual void vfn_0x19c_00485710();
@@ -64,7 +64,7 @@ public:
 	char pad_0x04[0x128];
 	bool modified;                                               // +0x12C
 	char pad_0x12d[0x13];
-	int selectButtonID;                                          // +0x140
+	cIGZCursor *selectCursor;                                          // +0x140
 	char pad_0x144[0x58];
 	int tool;                                                    // +0x19C
 	char pad_0x1a0[0x10];
@@ -86,7 +86,7 @@ bool cSC4WinLotConfigurationEditor_00485710::GZOnKeyDown(unsigned int key, unsig
 		if (key == 0x1b)
 		{
 			tool = 0;
-			SelectTool_00485710(selectButtonID, 1);
+			SetCursor(selectCursor, true);
 		}
 		else if (key == 'C')
 		{

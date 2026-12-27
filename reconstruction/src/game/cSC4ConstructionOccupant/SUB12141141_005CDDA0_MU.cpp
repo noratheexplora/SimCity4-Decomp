@@ -42,10 +42,10 @@ struct cSC4ConstructionOccupant_00aa21b8_VT_005CDDA0 {        // vtable 00aa21b8
     virtual int Init();   // +0xc
     virtual int Shutdown();   // +0x10
     virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_005CDDA0();   // +0x18
-    virtual int GetTractCountZ_005CDDA0();   // +0x1c
+    virtual int AsPropertyHolder();   // +0x18
+    virtual int GetType();   // +0x1c
     virtual int GetPosition_005CDDA0(int);   // +0x20
-    virtual int DebugDumpEdgeTypes_005CDDA0(int);   // +0x24
+    virtual int SetPosition(int);   // +0x24
     virtual int GetBoundingBox_005CDDA0(int, int);   // +0x28
     virtual int GetBoundingCityCells_005CDDA0(int);   // +0x2c
     virtual int SetRemovalFlags_005CDDA0(int);   // +0x30
@@ -55,7 +55,7 @@ struct cSC4ConstructionOccupant_00aa21b8_VT_005CDDA0 {        // vtable 00aa21b8
     virtual int GetHighlight_005CDDA0();   // +0x40
     virtual int SetHighlight_005CDDA0(int, int);   // +0x44
     virtual int SetVisibility_005CDDA0(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___005CDDA0();   // +0x4c
+    virtual int GetPlaceableObject();   // +0x4c
     virtual int GetOrCreatePlaceableObject_005CDDA0();   // +0x50
     virtual int SetPlaceableObject_005CDDA0(int);   // +0x54
     virtual int IsOccupantGroup_005CDDA0(int);   // +0x58
@@ -63,8 +63,8 @@ struct cSC4ConstructionOccupant_00aa21b8_VT_005CDDA0 {        // vtable 00aa21b8
     virtual int GetOccupantGroups_005CDDA0(int);   // +0x60
     virtual int GetOccupantManagerBBox_005CDDA0(int);   // +0x64
     virtual int SetOccupantManagerBBox_005CDDA0(int);   // +0x68
-    virtual int CanHandleOccupant_005CDDA0(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_28_005CDDA0(int);   // +0x70
+    virtual int GetLotTag(int);   // +0x6c
+    virtual int SetLotTag(int);   // +0x70
     virtual int SetFlag(int);   // +0x74
     virtual int SetAllFlags_005CDDA0(int);   // +0x78
     virtual int ClearFlag_005CDDA0(int);   // +0x7c
@@ -75,7 +75,7 @@ struct cSC4ConstructionOccupant_00aa2250_VT_005CDDA0 {        // vtable 00aa2250
     virtual int QueryInterface(int, int);   // +0x0
     virtual int AddRef();   // +0x4
     virtual int Release();   // +0x8
-    virtual int AsIGZPersistDBSegment_005CDDA0();   // +0xc
+    virtual int AsOccupant();   // +0xc
     virtual int SetLot_005CDDA0(int);   // +0x10
 };
 struct cIGZSerializable_ConstructionOccupant__VT_005CDDA0 {        // interface of cSC4ConstructionOccupant, 6 slots (OpenSC4 ABI tables)

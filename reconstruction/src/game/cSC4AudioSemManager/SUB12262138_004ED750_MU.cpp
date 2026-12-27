@@ -47,7 +47,7 @@ public:
 	T *p;
 };
 
-class cIGZSystemService : public cIGZUnknown   // interface id 0x89e51472
+class cIGZInitShutdown : public cIGZUnknown   // interface id 0x89e51472
 {
 public:
 	virtual bool Init();       // +0x0c
@@ -93,7 +93,7 @@ bool cSC4AudioSemManager_004ED750::Shutdown()
 	Replace(0x7dcded3d, mPrevious_0x14);
 	mSound->Unregister(0x0a63a543);
 
-	cRZAutoRefCount<cIGZSystemService> service;
+	cRZAutoRefCount<cIGZInitShutdown> service;
 	if (mManager_0x08)
 	{
 		if (mManager_0x08->QueryInterface(0x89e51472, service.AsPPVoid()))

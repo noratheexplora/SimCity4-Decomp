@@ -49,7 +49,7 @@ public:
     virtual int GetUIState_0046AA20();
     virtual void SetBitmapInfo_0046AA20();
     virtual void SetDispatchType_0046AA20(int type);
-    virtual int GetAdvisorID_0046AA20();
+    virtual int GetDispatchType();
     virtual void SetDispatchState(int state);
     virtual int GetDispatchState_0046AA20();
     virtual void SetCallNumber_0046AA20(uint16_t number);

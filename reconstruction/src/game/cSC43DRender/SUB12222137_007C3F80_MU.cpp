@@ -101,7 +101,7 @@ public:
 	virtual void vfn_0xB8_007C3F80();
 	virtual void ClearViewport(bool everything);   // +0xBC
 	virtual void vfn_0xC0_007C3F80();
-	virtual void ClearRect_007C3F80(const cRect_007C3F80 &area, const float *color, bool clearDepth, bool clearColor);   // +0xC4
+	virtual void DrawViewportRectangle(const cRect_007C3F80 &area, const float *color, bool clearDepth, bool clearColor);   // +0xC4
 };
 
 class cSC43DRender_007C3F80 : public cISC43DRender_007C3F80
@@ -150,7 +150,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 			if (mCamera->mbSubViewport)
 			{
 				cRect_007C3F80 area(mCamera->mSubLeft, mCamera->mSubTop, mCamera->mSubRight, mCamera->mSubBottom);
-				ClearRect_007C3F80(area, mClearColor, true, false);
+				DrawViewportRectangle(area, mClearColor, true, false);
 				mDrawContext->EnableDepthTest(true);
 				mDrawContext->EnableDepthWrite(true);
 				mDrawContext->SetDepthFunc(3);
@@ -226,14 +226,14 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 				if ((float)mViewportHeight > horizon.y)
 				{
 					cRect_007C3F80 area(0, (int)horizon.y, mViewportWidth, mViewportHeight);
-					ClearRect_007C3F80(area, mClearColor, false, true);
+					DrawViewportRectangle(area, mClearColor, false, true);
 				}
 				IntersectGroundPlane_007C3F80(&mCamera->mFar, &direction, &horizon);
 				mCamera->Project(&horizon);
 				if (horizon.y > 0.0f)
 				{
 					cRect_007C3F80 area(0, 0, mViewportWidth, (int)horizon.y);
-					ClearRect_007C3F80(area, mClearColor, false, true);
+					DrawViewportRectangle(area, mClearColor, false, true);
 				}
 			}
 		}
@@ -296,7 +296,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 		if (mCamera->mbSubViewport)
 		{
 			cRect_007C3F80 area(mCamera->mSubLeft, mCamera->mSubTop, mCamera->mSubRight, mCamera->mSubBottom);
-			ClearRect_007C3F80(area, mClearColor, true, outsideCity);
+			DrawViewportRectangle(area, mClearColor, true, outsideCity);
 		}
 		else if (outsideCity && !field_0x62)
 		{

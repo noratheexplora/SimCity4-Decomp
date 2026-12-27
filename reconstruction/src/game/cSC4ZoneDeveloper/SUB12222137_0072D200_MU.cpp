@@ -22,7 +22,7 @@ class cIGZMessageServer2_0072D200 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0072D200();
-	virtual void MessageSend_0072D200(cRZMessage2Standard_0072D200 *message, int flags);   // +0x10
+	virtual void MessagePost(cRZMessage2Standard_0072D200 *message, int flags);   // +0x10
 };
 
 class cISC4City_0072D200 : public cIGZUnknown

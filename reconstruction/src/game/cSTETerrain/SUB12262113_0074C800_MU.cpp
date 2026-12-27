@@ -95,11 +95,11 @@ class cRZIniFile_0074C800
 public:
 	cRZIniFile_0074C800(cIGZFile *file);                                             // 0x0091CF46
 	virtual ~cRZIniFile_0074C800();                                                  // 0x0091CDE3
+	virtual const cRZString &GetPath() const;
 	virtual void SetPath(const cRZString &path);
 	virtual cIGZFile *GetFile_0074C800() const;
 	virtual bool SetFile_0074C800(cIGZFile *file);
 	virtual bool Close();
-	virtual void vfn_0x14_0074C800();
 	virtual bool GetString(const cRZString &section, const cRZString &key, cRZString &value);   // +0x18, 0x0091CBB3
 	bool EnumEntries_0074C800(const cRZString &section, void (*callback)(const cRZString &key, const cRZString &value, void *context), void *context);   // 0x0091D91C
 

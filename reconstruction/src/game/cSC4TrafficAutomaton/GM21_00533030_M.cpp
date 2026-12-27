@@ -74,7 +74,7 @@ class cSC4TrafficAutomaton
 {
 public:
 	SLOT4(0x00, 0x04, 0x08, 0x0c) SLOT4(0x10, 0x14, 0x18, 0x1c) virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void SetPosition(const cS3DVector3 &position);         // +0x28
+	virtual void SetDestination(const cS3DVector3 &position);         // +0x28
 	virtual void vfn_0x2c();
 	SLOT4(0x30, 0x34, 0x38, 0x3c) SLOT4(0x40, 0x44, 0x48, 0x4c) SLOT4(0x50, 0x54, 0x58, 0x5c) SLOT4(0x60, 0x64, 0x68, 0x6c)
 	virtual void vfn_0x70(); virtual void vfn_0x74();
@@ -132,7 +132,7 @@ bool cSC4FireTruck::ChooseNewDestination()
 			SetPath(last.occupant, vfn_0x220(), 0, true);
 			field_0x1f8 = 0;
 			SetAutomataFlag(0x2000, true);
-			SetPosition(position);
+			SetDestination(position);
 			SetAutomataFlag(4, false);
 		}
 		return true;

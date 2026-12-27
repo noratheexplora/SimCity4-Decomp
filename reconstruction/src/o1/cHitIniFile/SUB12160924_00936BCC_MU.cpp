@@ -87,7 +87,7 @@ public:
 	virtual bool Read(void *buffer, uint32_t size) = 0;   virtual void Unused15() = 0;
 	virtual bool Write(const void *buffer, uint32_t size) = 0;   virtual void Unused17() = 0;
 	virtual void Unused18() = 0;   virtual void Unused19() = 0;
-	virtual void Unused20() = 0;   virtual bool RetryOpen_00936BCC() = 0;
+	virtual void Unused20() = 0;   virtual bool Exists() = 0;
 	virtual void Unused22() = 0;   virtual void Unused23() = 0;
 	virtual void Unused24() = 0;   virtual void Unused25() = 0;
 	virtual void Unused26() = 0;   virtual void Unused27() = 0;
