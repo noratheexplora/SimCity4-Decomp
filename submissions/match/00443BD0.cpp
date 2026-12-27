@@ -124,7 +124,7 @@ private:
 	char pad_0x04[0x10 - 4];
 	cRZAutoRefCount<cIGZWinGen> mpWindow;      // +0x10
 	cRZAutoRefCount<cIGZWin> mpTextWindow;  // +0x14
-	cRZAutoRefCount<cIGZWin> mpNextButton;  // +0x18
+	cRZAutoRefCount<cIGZWin> mpArrow;  // +0x18
 	char pad_0x1c[0x2c - 0x1c];
 	cRZAutoRefCount<cISC4Sound> mpSound;    // +0x2c
 	int mTaskNumber;                        // +0x30
@@ -140,8 +140,8 @@ void cSC4TutorialUIWinProc::MoveToNextTask()
 	cRZAutoRefCount<cSC4TutorialTask> task(GetCurrentTask());
 	if (task)
 	{
-		if (mpNextButton)
-			mpNextButton->HideWindow();
+		if (mpArrow)
+			mpArrow->HideWindow();
 		cRZAutoRefCount<cSC4TutorialProgress> progress(gTutorialProgress);
 		if (progress)
 		{
@@ -162,8 +162,8 @@ void cSC4TutorialUIWinProc::MoveToNextTask()
 					mpSound = 0;
 				}
 				task->Leave();
-				if (task->GetType() == 4 && mpNextButton)
-					mpNextButton->HideWindow();
+				if (task->GetType() == 4 && mpArrow)
+					mpArrow->HideWindow();
 				gTutorialProgress->NextTask();
 				mTaskNumber = gTutorialProgress->GetTaskIndex() + first;
 				task = GetCurrentTask();

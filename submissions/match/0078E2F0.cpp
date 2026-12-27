@@ -1,4 +1,4 @@
-// nSC4UI::GenericNotificationDialog, version that returns the pressed button (0x0078E2F0)
+// nSC4UI::DoScriptedModalDialog: shows a scripted dialog and returns the pressed button (0x0078E2F0)
 #include "gzcom.h"
 #include "cIGZString.h"
 
@@ -139,18 +139,13 @@ public:
 	virtual void vfn_0x0c();
 	virtual void SetCaption(const cIGZString &text);   // 0x10
 };
-class cIGZWinMgrOwner : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *GetMainWindow();   // 0x0c
-};
 class cIGZWinMgr
 {
 public:
 	virtual void vfn_0x00();
 	virtual void vfn_0x04();
 	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
+	virtual cIGZWin *GetMainWindow();   // 0x0c
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
@@ -215,8 +210,8 @@ public:
 extern cModalWindowHost *DAT_00b43ce0;
 cIGZWinMgr *RZGetWindowManager();   // 0x00913C46
 cIGZFramework *RZGetFramework();    // 0x008793EC
-bool SC4IsAppReady();               // 0x005F9090, the name is a guess
-bool SC4CreateDialog(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id, uint32_t iid, void **ppv);   // 0x005F9480
+bool SC4GetPopupModalDialogsEnabled();   // 0x005F9090
+bool SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id, uint32_t iid, void **ppv);   // 0x005F9480
 
 class cIGZWinMgrPtr
 {
@@ -227,10 +222,10 @@ public:
 			framework->GetSystemService(0xa417445e, 0x5a4, (void **)&p);
 	}
 	~cIGZWinMgrPtr();   // 0x004177F0
-	cIGZWinMgrOwner *operator->() const { return p; }
+	cIGZWinMgr *operator->() const { return p; }
 
 private:
-	cIGZWinMgrOwner *p;
+	cIGZWinMgr *p;
 };
 
 class cSC4AutoGamePause
@@ -259,9 +254,9 @@ private:
 };
 
 #pragma code_seg(".text$0078E2F0")
-int GenericNotificationDialog(uint32_t dialogKey, uint32_t dialogId)
+int DoScriptedModalDialog(uint32_t dialogKey, uint32_t dialogId)
 {
-	if (SC4IsAppReady())
+	if (SC4GetPopupModalDialogsEnabled())
 	{
 		cIGZWinMgr *windowManager = RZGetWindowManager();
 		cIGZWin *parent = cIGZWinMgrPtr()->GetMainWindow();
@@ -270,7 +265,7 @@ int GenericNotificationDialog(uint32_t dialogKey, uint32_t dialogId)
 		cRZAutoRefCount<cIGZWin> dialog;
 		cRZAutoRefCount<cIGZWinGen> dialogControl;
 		cRZAutoRefCount<cIGZWinProc> winProc;
-		SC4CreateDialog(key, parent, dialogId, 0x22ba0121, dialog.AsPPVoid());
+		SC4CreateWindowFromScript(key, parent, dialogId, 0x22ba0121, dialog.AsPPVoid());
 		if (dialog)
 		{
 			cSC4AutoGamePause pause(false, false, true, true);

@@ -72,7 +72,7 @@ public:
     virtual void v40(); virtual void v44(); virtual void v48();
     virtual bool CanHandle();   // 0x4c
 
-    void SelectPositions(PositionList *list, int count, cS3DVector3 *out, int *outCount);   // 0x4E6070
+    void _GetEquallyDistributedPositions(PositionList *list, unsigned int count, cS3DVector3 *out, int *outCount);   // 0x4E6070
     void UpdateScores(unsigned dt);   // 0x4E5920
     void UpdateLoops(unsigned dt);    // 0x4E5D50
     void Update(unsigned dt, cS3DVector3 &listener, cS3DVector3 &camera);
@@ -172,7 +172,7 @@ void cSC4AudioAmbienceLayer::Update(unsigned dt, cS3DVector3 &listener, cS3DVect
         }
         if (mPositionCount)
         {
-            SelectPositions(&positions, mPositionCount, mPositions, &mPositionCount);
+            _GetEquallyDistributedPositions(&positions, mPositionCount, mPositions, &mPositionCount);
             cS3DVector3 sum(g_fAmbienceBias, g_fAmbienceBias, g_fAmbienceBias);
             float totalWeight = 0.0f;
             float nearest = 3.4028235e38f;

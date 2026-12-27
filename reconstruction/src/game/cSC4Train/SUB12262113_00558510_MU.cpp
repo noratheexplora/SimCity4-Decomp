@@ -1,5 +1,6 @@
 //@@block 00558510
 // cSC4Train_00558510::DoPathTick: moves the engine of a train along its path, the rear end follows the front.
+#include <deque>
 #include <math.h>
 #include <vector>
 #pragma intrinsic(fabs, sqrt)
@@ -7,6 +8,8 @@
 extern const float DAT_00b0a090_00558510;    // 1.0f
 extern float DAT_00b22964_00558510;          // fill value of an unset vector component
 
+class cISC4NetworkOccupant_00558510;
+struct tPathNode { cISC4NetworkOccupant_00558510 *occupant; int pathId; };   // a tile the train has passed
 struct cS3DVector3_00558510
 {
 	float x, y, z;
@@ -81,7 +84,7 @@ public:
 	V4 V4 V1
 	virtual void vfn_0x284_00558510();
 	V16 V4
-	virtual void GetRearPosition_00558510(const cS3DVector3_00558510 &front, cS3DVector3_00558510 &rear, float length, cS3DVector3_00558510 &rearDirection);   // +0x2d8
+	virtual void FindBackPosition_00558510(const cS3DVector3_00558510 &front, cS3DVector3_00558510 &rear, float length, const std::deque<tPathNode> &pathHistory) const;   // +0x2d8
 
 	bool DoPathTick(float elapsed);
 
@@ -105,8 +108,8 @@ public:
 	float distance;                     // +0x260
 	cS3DVector3_00558510 front;                  // +0x264
 	cS3DVector3_00558510 heading;                // +0x270
-	cS3DVector3_00558510 rearDirection;          // +0x27c
-	char pad_0x288[0x2bc - 0x288];
+	std::deque<tPathNode> pathHistory;   // +0x27c
+	char pad_0x2a4[0x2bc - 0x2a4];
 	cS3DVector3_00558510 rear;                   // +0x2bc
 };
 
@@ -141,7 +144,7 @@ bool cSC4Train_00558510::DoPathTick(float elapsed)
 		}
 		else
 		{
-			GetRearPosition_00558510(newFront, rear, length, rearDirection);
+			FindBackPosition_00558510(newFront, rear, length, pathHistory);
 			cS3DVector3_00558510 direction = front - rear;
 			float size = direction.Length();
 			if (size < 1e-05f)

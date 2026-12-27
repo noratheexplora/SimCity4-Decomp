@@ -53,12 +53,12 @@ public:
 };
 extern cISC4City *DAT_00b43cec;
 
-struct tPassedTile                                   // sixteen in each node of the deque
+struct tPathNode                                   // sixteen in each node of the deque
 {
 	cISC4NetworkOccupant *occupant;
 	int pathId;
 };
-typedef std::deque<tPassedTile> cPassedTiles;
+typedef std::deque<tPathNode> cPassedTiles;
 
 class cSC4TrailerVehicle
 {
@@ -159,7 +159,7 @@ void cSC4TrailerVehicle::TickFollowingCars(float elapsed)
 					++tile;
 				if (tile == tiles.rend())
 					continue;
-				tPassedTile &passed = *(tile.base() - 1);   // the binary adds -1 with the full index arithmetic (0x005567BD)
+				tPathNode &passed = *(tile.base() - 1);   // the binary adds -1 with the full index arithmetic (0x005567BD)
 				cISC4NetworkOccupant *passedOccupant = passed.occupant;
 				if (!passedOccupant)
 					continue;

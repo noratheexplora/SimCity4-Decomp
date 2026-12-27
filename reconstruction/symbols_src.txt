@@ -34375,8 +34375,8 @@
 00000000 X ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcS3DModelInstanceBase_0064DFC0@@@  # src/game/cSC4PowerPoleOccupant/SUB12220154_0064DFC0_MU.cpp
 00000000 X ??_7cSC4PowerPoleOccupant_0064DFC0@@6BcS3DModelInstanceBasic_0064DFC0@@@  # src/game/cSC4PowerPoleOccupant/SUB12220154_0064DFC0_MU.cpp
 00000000 X ?AddDifference@cSC4VertexHtConstraintSatisfier_0065E930@@QAE_NPBUVertexPair_0065E930@@@Z  # src/game/_unsorted/SUB12220154_0065E930_MU.cpp
-00000000 X ?ApplyHeightToSums@cSC4VertexHtConstraintSatisfier_0065EFA0@@QAE_NJMPAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z  # src/game/std/SUB12220154_0065EFA0_MU.cpp
-00000000 X ?ApplyRangeToSums@cSC4VertexHtConstraintSatisfier_0065F180@@QAE_NJPBUHeightRange_0065F180@@PAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z  # src/game/cSC4VertexHtConstraintSatisfier/SUB12220154_0065F180_MU.cpp
+00000000 X ?ApplyHeightToDifferences@cSC4VertexHtConstraintSatisfier_0065EFA0@@QAE_NJMPAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z  # src/game/std/SUB12220154_0065EFA0_MU.cpp
+00000000 X ?ApplyRangeToDifferences@cSC4VertexHtConstraintSatisfier_0065F180@@QAE_NJPBUHeightRange_0065F180@@PAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z  # src/game/cSC4VertexHtConstraintSatisfier/SUB12220154_0065F180_MU.cpp
 00000000 X ?ApplyRangeToTriples@cSC4VertexHtConstraintSatisfier_0065FA10@@QAE_NHPBUHeightRange_0065FA10@@@Z  # src/game/_unsorted/SUB12220154_0065FA10_MU.cpp
 00000000 X ?PropertiesSectionCallback_00672670@@YAXPAUSectionLine_00672670@@PAUStringObject_00672670@@@Z  # src/game/cSCPropertyView/SUB12220154_00672670_MU.cpp
 00000000 X ?ParseCommandArguments@cCommandParser_679120_00679120@@QAEXAAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z  # src/game/nSCRes/SUB12220154_00679120_MU.cpp

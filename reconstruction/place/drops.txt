@@ -18949,7 +18949,7 @@ $L532
 ?ApplyEntry@@YAXPAVcRZString@@0PAX@Z
 ?ApplyFlagProps@@YAXPAVcWinObj@@PAUPropBag@@_N@Z
 ?ApplyHeightToEqualitySet@cSC4VertexHtConstraintSatisfier_0065F2C0@@QAE_NJMPAV?$set@JUVertexLess_0065F2C0@@V?$allocator@J@_STL@@@_STL@@@Z
-?ApplyHeightToSums@cSC4VertexHtConstraintSatisfier_0065EFA0@@QAE_NJMPAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z
+?ApplyHeightToDifferences@cSC4VertexHtConstraintSatisfier_0065EFA0@@QAE_NJMPAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z
 ?ApplyImageProps@@YAXPAVcWinObj@@PAUPropBag@@_N@Z
 ?ApplyLProps@@YAXPAVcWinObj@@PAUPropBag@@_N@Z
 ?ApplyLabelProps_0094CE28@@YAXPAVcWinObj@@PAUPropBag@@_N@Z
@@ -18963,7 +18963,7 @@ $L532
 ?ApplyProps@@YAXPAVcIGZUnknown@@PAUPropBag@@_N@Z
 ?ApplyProps@@YAXPAVcWinObj@@PAUPropBag@@_N@Z
 ?ApplyQProps@@YAXPAVcWinObj@@PAUPropBag@@_N@Z
-?ApplyRangeToSums@cSC4VertexHtConstraintSatisfier_0065F180@@QAE_NJPBUHeightRange_0065F180@@PAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z
+?ApplyRangeToDifferences@cSC4VertexHtConstraintSatisfier_0065F180@@QAE_NJPBUHeightRange_0065F180@@PAV?$set@JU?$less@J@_STL@@V?$allocator@J@2@@_STL@@@Z
 ?ApplyRangeToTriples@cSC4VertexHtConstraintSatisfier_0065FA10@@QAE_NHPBUHeightRange_0065FA10@@@Z
 ?ApplyRenderState_007D5310@SC4DrawContext_007D5310@@QAEXPAUsPackedRenderState_007D5310@@@Z
 ?ApplyRgb@sStage@nSGLDX7@@QAEJIPAVIDirect3DDevice7@2@@Z

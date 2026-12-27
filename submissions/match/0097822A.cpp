@@ -42,10 +42,10 @@ private:
 	uint32_t *mEndOfStorage;
 };
 
-class cBitmapConverter
+class cGZPersistBufferResource
 {
 public:
-	bool ConvertRows24To16Dithered(const cBitmapInfoHeader *info, const uint8_t *src);
+	bool translate_24_to_ARGB4_dither(const cBitmapInfoHeader *info, const uint8_t *src);
 
 private:
 	char pad_0x00[0x1c];
@@ -55,7 +55,7 @@ private:
 };
 
 #pragma code_seg(".text$0097822A")
-bool cBitmapConverter::ConvertRows24To16Dithered(const cBitmapInfoHeader *info, const uint8_t *src)
+bool cGZPersistBufferResource::translate_24_to_ARGB4_dither(const cBitmapInfoHeader *info, const uint8_t *src)
 {
 	uint32_t width = info->width;
 	uint32_t height = info->height;

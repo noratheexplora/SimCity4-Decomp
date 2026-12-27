@@ -11,37 +11,37 @@ struct cSC4VertexHtConstraintSatisfier_0065F180 {
     char pad_0x00[0x28];   // TODO(layout): only the members used here are known
     std::hash_map<long, VertexHeight_0065F180> vertices;
     char pad_0x3c[0x4c - 0x3c];
-    std::list<VertexPair_0065F180> sums;
+    std::list<VertexPair_0065F180> differences;
     bool ClampVertex_0065F180(long vertex, const HeightRange_0065F180 *limits, bool *changed);
-    bool ApplyRangeToSums(long vertex, const HeightRange_0065F180 *range, std::set<long> *changedVertices);
+    bool ApplyRangeToDifferences(long vertex, const HeightRange_0065F180 *range, std::set<long> *changedVertices);
 };
 #pragma code_seg(".text$0065F180")
-bool cSC4VertexHtConstraintSatisfier_0065F180::ApplyRangeToSums(long vertex, const HeightRange_0065F180 *range, std::set<long> *changedVertices)
+bool cSC4VertexHtConstraintSatisfier_0065F180::ApplyRangeToDifferences(long vertex, const HeightRange_0065F180 *range, std::set<long> *changedVertices)
 {
     bool changed;
-    std::list<VertexPair_0065F180>::iterator it = sums.begin(), last = sums.end();
+    std::list<VertexPair_0065F180>::iterator it = differences.begin(), last = differences.end();
     for (; it != last; ++it)
     {
         HeightRange_0065F180 limits;
-        const VertexPair_0065F180 &sum = *it;
-        if (sum.a == vertex)
+        const VertexPair_0065F180 &difference = *it;
+        if (difference.a == vertex)
         {
-            limits.high = (sum.low - range->high) * -0.5f;
-            limits.low = (sum.high - range->low) * -0.5f;
-            std::hash_map<long, VertexHeight_0065F180>::iterator found = vertices.find(sum.b);
+            limits.high = (difference.low - range->high) * -0.5f;
+            limits.low = (difference.high - range->low) * -0.5f;
+            std::hash_map<long, VertexHeight_0065F180>::iterator found = vertices.find(difference.b);
             if (found != vertices.end() && !(*found).second.range.Clamp(&limits, &changed))
                 return false;
             if (changed)
-                changedVertices->insert(sum.b);
+                changedVertices->insert(difference.b);
         }
-        else if (sum.b == vertex)
+        else if (difference.b == vertex)
         {
-            limits.low = range->low * 2 + sum.low;
-            limits.high = range->high * 2 + sum.high;
-            if (!ClampVertex_0065F180(sum.a, &limits, &changed))
+            limits.low = range->low * 2 + difference.low;
+            limits.high = range->high * 2 + difference.high;
+            if (!ClampVertex_0065F180(difference.a, &limits, &changed))
                 return false;
             if (changed)
-                changedVertices->insert(sum.a);
+                changedVertices->insert(difference.a);
         }
     }
     return true;

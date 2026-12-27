@@ -27,7 +27,7 @@ struct cBitmapInfoHeader
 	int32_t height;
 };
 
-class cBitmapConverter
+class cGZPersistBufferResource
 {
 public:
 	bool CopyRows8(const cBitmapInfoHeader *info, const uint8_t *src);
@@ -38,7 +38,7 @@ private:
 };
 
 #pragma code_seg(".text$0097768C")
-bool cBitmapConverter::CopyRows8(const cBitmapInfoHeader *info, const uint8_t *src)
+bool cGZPersistBufferResource::CopyRows8(const cBitmapInfoHeader *info, const uint8_t *src)
 {
 	int32_t height = info->height;
 	int32_t width = info->width;

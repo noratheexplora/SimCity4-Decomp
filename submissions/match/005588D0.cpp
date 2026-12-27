@@ -2,6 +2,7 @@
 // cSC4Train::StartTrip: puts a train on a network tile and a path of it. When something is on the tile already an accident
 // is created and announced. Then the engine is placed at the start of the path or at its end. Classes as in 00558510,
 // 00559C30 and 005591A0.
+#include <deque>
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -84,6 +85,8 @@ public:
 	V16 V1 V1 V1
 	virtual void SnapPointToPath(cS3DVector3 &position, const cPathPoints *path);   // +0x4c
 };
+class cISC4NetworkOccupant;
+struct tPathNode { cISC4NetworkOccupant *occupant; int pathId; };   // a tile the train has passed
 class cISC4NetworkOccupant
 {
 public:
@@ -122,7 +125,7 @@ public:
 	V16 V4 V1 V1
 	virtual cAccidentCreator *GetAccidentCreator();                             // +0x2b8
 	V4 V1 V1 V1
-	virtual void GetRearPosition(const cS3DVector3 &front, cS3DVector3 &rear, float length, cS3DVector3 &rearDirection);   // +0x2d8
+	virtual void FindBackPosition(const cS3DVector3 &front, cS3DVector3 &rear, float length, const std::deque<tPathNode> &pathHistory) const;   // +0x2d8
 };
 class cSC4Vehicle : public cSC4AutomatonBase, public cISC4Occupant
 {
@@ -142,8 +145,8 @@ public:
 	float distance;                     // +0x260
 	cS3DVector3 front;                  // +0x264
 	cS3DVector3 heading;                // +0x270
-	cS3DVector3 rearDirection;          // +0x27c
-	char pad_0x288[0x2bc - 0x288];
+	std::deque<tPathNode> pathHistory;   // +0x27c
+	char pad_0x2a4[0x2bc - 0x2a4];
 	cS3DVector3 rear;                   // +0x2bc
 };
 class cSC4Train : public cSC4Vehicle
@@ -191,7 +194,7 @@ bool cSC4Train::StartTrip(cISC4NetworkOccupant *tile, uint32_t pathKey, bool fro
 			segment = path->size() - 2;
 			front = (*path)[path->size() - 1];
 		}
-		GetRearPosition(front, rear, length, rearDirection);
+		FindBackPosition(front, rear, length, pathHistory);
 		cS3DVector3 along;
 		if (rear.HasNaN())
 		{

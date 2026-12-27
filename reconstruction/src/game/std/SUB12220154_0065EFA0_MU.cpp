@@ -27,39 +27,39 @@ struct cSC4VertexHtConstraintSatisfier_0065EFA0 {
     char pad_0x00[0x28];   // TODO(layout): only the members used here are known
     std::hash_map<long, VertexHeight_0065EFA0> vertices;
     char pad_0x3c[0x4c - 0x3c];
-    std::list<VertexPair_0065EFA0> sums;
-    bool ApplyHeightToSums(long vertex, float height, std::set<long> *changedVertices);
+    std::list<VertexPair_0065EFA0> differences;
+    bool ApplyHeightToDifferences(long vertex, float height, std::set<long> *changedVertices);
 };
 #pragma code_seg(".text$0065EFA0")
-bool cSC4VertexHtConstraintSatisfier_0065EFA0::ApplyHeightToSums(long vertex, float height, std::set<long> *changedVertices)
+bool cSC4VertexHtConstraintSatisfier_0065EFA0::ApplyHeightToDifferences(long vertex, float height, std::set<long> *changedVertices)
 {
     bool changed;
-    std::list<VertexPair_0065EFA0>::iterator it = sums.begin();
-    while (it != sums.end())
+    std::list<VertexPair_0065EFA0>::iterator it = differences.begin();
+    while (it != differences.end())
     {
         HeightRange_0065EFA0 limits;
-        const VertexPair_0065EFA0 &sum = *it;
-        if (sum.a == vertex)
+        const VertexPair_0065EFA0 &difference = *it;
+        if (difference.a == vertex)
         {
-            limits.high = (sum.low - height) * -0.5f;
-            limits.low = (sum.high - height) * -0.5f;
-            std::hash_map<long, VertexHeight_0065EFA0>::iterator found = vertices.find(sum.b);
+            limits.high = (difference.low - height) * -0.5f;
+            limits.low = (difference.high - height) * -0.5f;
+            std::hash_map<long, VertexHeight_0065EFA0>::iterator found = vertices.find(difference.b);
             if (found != vertices.end() && !(*found).second.range.Clamp(&limits, &changed))
                 return false;
             if (changed)
-                changedVertices->insert(sum.b);
-            sums.erase(it++);
+                changedVertices->insert(difference.b);
+            differences.erase(it++);
         }
-        else if (sum.b == vertex)
+        else if (difference.b == vertex)
         {
-            limits.low = height * 2 + sum.low;
-            limits.high = height * 2 + sum.high;
-            std::hash_map<long, VertexHeight_0065EFA0>::iterator found = vertices.find(sum.a);
+            limits.low = height * 2 + difference.low;
+            limits.high = height * 2 + difference.high;
+            std::hash_map<long, VertexHeight_0065EFA0>::iterator found = vertices.find(difference.a);
             if (found != vertices.end() && !(*found).second.range.Clamp(&limits, &changed))
                 return false;
             if (changed)
-                changedVertices->insert(sum.a);
-            sums.erase(it++);
+                changedVertices->insert(difference.a);
+            differences.erase(it++);
         }
         else
             ++it;

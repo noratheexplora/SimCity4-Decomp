@@ -277,7 +277,9 @@ private:
 	char redisplayRegion[0x5c - 0x40];                  // +0x40
 	uint32_t cellCount;                                 // +0x5c
 	char pad_0x60[0x6c - 0x60];
-	std::vector<cTerrainCell> cells;                    // +0x6c
+	cTerrainCell *cells;                                // +0x6c
+	float minimumHeight;                                // +0x70
+	float maximumHeight;                                // +0x74
 	char pad_0x78[4];
 	float seaLevel;                                     // +0x7c
 };

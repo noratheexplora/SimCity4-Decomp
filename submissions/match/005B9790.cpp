@@ -92,10 +92,10 @@ static const float kLongestStep = 1.0f / 15.0f;
 class cSC4ParticlesEffect
 {
 public:
-	bool UpdateParticlePhysics(cParticle *particle, float time);
+	bool UpdateParticlePhysicsExtra(cParticle *particle, float time);
 private:
 	void MoveInTractorBeam(cParticle *particle, float step);	// 0x5B6600
-	bool CollideWithTerrain(cParticle *particle, cS3DVector3 *worldPosition, float step);	// 0x5B8DC0
+	bool ApplyTerrainForces(cParticle *particle, cS3DVector3 *worldPosition, float step);	// 0x5B8DC0
 	void CollideWithBuildings(cParticle *particle);	// 0x5B8020
 
 	char pad_0x00[0x24];
@@ -112,7 +112,7 @@ private:
 };
 
 #pragma code_seg(".text$005B9790")
-bool cSC4ParticlesEffect::UpdateParticlePhysics(cParticle *particle, float time)
+bool cSC4ParticlesEffect::UpdateParticlePhysicsExtra(cParticle *particle, float time)
 {
 	particle->age += time;
 	if (particle->age >= particle->lifetime)
@@ -169,7 +169,7 @@ bool cSC4ParticlesEffect::UpdateParticlePhysics(cParticle *particle, float time)
 		{
 			if (mDescription->HasFlag(8) || mDescription->HasFlag(10))
 			{
-				if (!CollideWithTerrain(particle, &worldPosition, step))
+				if (!ApplyTerrainForces(particle, &worldPosition, step))
 				{
 					particle->alive = false;
 					return false;
