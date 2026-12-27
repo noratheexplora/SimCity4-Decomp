@@ -68,19 +68,21 @@ template <class T> class cRZAutoRefCount
 {
 public:
 	cRZAutoRefCount(T *q) : p(q) { if (p) p->AddRef(); }
+	cRZAutoRefCount &operator=(T *q)
+	{
+		T *old = p;
+		if (q != old)
+		{
+			if (q) q->AddRef();
+			p = q;
+			if (old) old->Release();
+		}
+		return *this;
+	}
 	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
 	{
-		if (this != &other)
-		{
-			T *q = other.p;
-			T *old = p;
-			if (q != old)
-			{
-				if (q) q->AddRef();
-				p = q;
-				if (old) old->Release();
-			}
-		}
+		if (&other != this)
+			*this = other.p;
 		return *this;
 	}
 	~cRZAutoRefCount() { if (p) p->Release(); }
@@ -95,22 +97,21 @@ class cWinDrv77
 public:
 	char pad_0x000[0x384];
 	cRZAutoRefCount<cBackBufIf77> device;   // +0x384
-	u8 flag388, flag389;
+	u8 keepDevice, deviceOpen;
 	u8 pad2[2];
 	void *hwnd;             // +0x38c
 	u8 pad3[0x398 - 0x390];
 	u8 flag398;
 	u8 pad3b[0x39c - 0x399];
-	tWndProc77 prevProc;    // +0x39c
+	tWndProc77 windowProc;    // +0x39c
 	u8 pad3c[0x3b4 - 0x3a0];
-	u32 w, h, bpp;          // +0x3b4
+	u32 width, height, bitsPerPixel;   // +0x3b4
 	u8 pad4[0x3d0 - 0x3c0];
 	u8 fullscreen;          // +0x3d0
 	bool Reopen();          // 0x008E12E0
 	void Present(i32 x, i32 y, i32 w, i32 h, bool useList);   // 0x008E18E0
-	void Fn8DC300();        // 0x008DC300
-	void Fn8DCD80();        // 0x008DCD80
-	tWndProc77 PrevProc() const { return prevProc; }
+	void ResetSurfaces();   // 0x008DC300
+	void ReleaseSurfaces(); // 0x008DCD80
 	long WndProc(void *wnd, u32 msg, u32 wParam, long lParam);
 };
 
@@ -125,12 +126,12 @@ long cWinDrv77::WndProc(void *wnd, u32 msg, u32 wParam, long lParam)
 	case 0x05:   // WM_SIZE
 		if (wParam != 1 && gB623E9 && !fullscreen)
 		{
-			u32 nw = ((u16)lParam + 3) & ~3u;
-			u32 nh = (u32)lParam >> 16;
-			if (w != nw || h != nh)
+			u32 newWidth = ((u16)lParam + 3) & ~3u;
+			u32 newHeight = (u32)lParam >> 16;
+			if (width != newWidth || height != newHeight)
 			{
-				h = nh;
-				w = nw;
+				height = newHeight;
+				width = newWidth;
 				Reopen();
 			}
 		}
@@ -144,17 +145,17 @@ long cWinDrv77::WndProc(void *wnd, u32 msg, u32 wParam, long lParam)
 				cRZAutoRefCount<cBackBufIf77> holder((cBackBufIf77 *)new cDDraw);
 				if (fullscreen)
 					device->Close();
-				if (!flag388)
+				if (!keepDevice)
 					holder->Reset();
-				if (holder->Init() && holder->Open(wnd, w, h, bpp, fullscreen) == 0)
+				if (holder->Init() && holder->Open(wnd, width, height, bitsPerPixel, fullscreen) == 0)
 				{
 					device->Shutdown();
 					device = holder;
-					Fn8DC300();
-					Fn8DCD80();
+					ResetSurfaces();
+					ReleaseSurfaces();
 				}
 				else if (fullscreen)
-					device->Open(wnd, w, h, bpp, fullscreen);
+					device->Open(wnd, width, height, bitsPerPixel, fullscreen);
 			}
 			ReleaseDC(wnd, dc);
 		}
@@ -183,23 +184,25 @@ long cWinDrv77::WndProc(void *wnd, u32 msg, u32 wParam, long lParam)
 			sRect77 rc;
 			rc.l = 0;
 			rc.t = 0;
-			rc.r = w;
-			rc.b = h;
+			rc.r = width;
+			rc.b = height;
 			AdjustWindowRect(&rc, GetWindowLongA(wnd, -16), GetMenu(wnd) != 0);
-			sMinMax77 *mm = (sMinMax77 *)lParam;
-			i32 cw = rc.r - rc.l;
-			i32 ch = rc.b - rc.t;
-			mm->maxSize[0] = cw;
-			mm->minTrack[0] = cw;
-			mm->maxTrack[0] = cw;
-			mm->maxSize[1] = ch;
-			mm->minTrack[1] = ch;
-			mm->maxTrack[1] = ch;
+			sMinMax77 *info = (sMinMax77 *)lParam;
+			i32 frameWidth = rc.r - rc.l;
+			i32 frameHeight = rc.b - rc.t;
+			info->maxSize[0] = frameWidth;
+			info->minTrack[0] = frameWidth;
+			info->maxTrack[0] = frameWidth;
+			info->maxSize[1] = frameHeight;
+			info->minTrack[1] = frameHeight;
+			info->maxTrack[1] = frameHeight;
 		}
 		return 0;
 	case 0x100:  // WM_KEYDOWN
-		// the binary keeps this case and sends it to the shared call below; a case with only a break is dropped by cl
-		return PrevProc()(wnd, msg, wParam, lParam);
+		// The binary keeps this case (sub eax, 0x100; je at 0x008E1D75) and jumps straight to the call below. A case with
+		// nothing but a break leaves no compare (181 rows differ). What stood here is not known: an if without a body or
+		// an unused local gives the same bytes as this goto (used the same way in the merged 0x007A65D0, case 0).
+		goto callPrevious;
 	case 0x113:  // WM_TIMER
 		if (wParam == 0x39a6)
 		{
@@ -213,8 +216,8 @@ long cWinDrv77::WndProc(void *wnd, u32 msg, u32 wParam, long lParam)
 		{
 			sRect77 rc;
 			GetClientRect(wnd, &rc);
-			w = (rc.r + 3) & ~3;
-			h = rc.b;
+			width = (rc.r + 3) & ~3;
+			height = rc.b;
 			Reopen();
 		}
 		break;
@@ -226,8 +229,10 @@ long cWinDrv77::WndProc(void *wnd, u32 msg, u32 wParam, long lParam)
 			InvalidateRect(wnd, 0, 0);
 		break;
 	}
-	return PrevProc()(wnd, msg, wParam, lParam);
+callPrevious:
+	// read into a register before the four pushes (0x008E1E51) and called through it (0x008E1E5B)
+	tWndProc77 proc = windowProc;
+	return proc(wnd, msg, wParam, lParam);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 008E1A70

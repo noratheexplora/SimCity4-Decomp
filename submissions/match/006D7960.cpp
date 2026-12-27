@@ -90,7 +90,10 @@ extern cISC4OccupantManager *gOccupantManager;                         // 0xB43D
 
 struct cCellRect
 {
-	bool Contains(int32_t x, int32_t z) const;   // 0x0043FDE0
+	bool Contains(int32_t x, int32_t z) const   // 0x0043FDE0
+	{
+		return x >= left && z >= top && x <= right && z <= bottom;
+	}
 	int32_t left, top, right, bottom;
 };
 
@@ -166,8 +169,7 @@ bool cSC4PathFinder::AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellO
 	switch (mDestinationType)
 	{
 	case 0:   // a lot or neighbor connection with room for more trips
-		// the test of IsInCity, written out: the call leaves more rows (0.069 against 0.060)
-		if (!((uint32_t)x < mCityWidth && (uint32_t)z < mCityHeight) && !mSource.Contains(x, z) && !mExcluded.Contains(x, z))
+		if (!IsInCity(x, z) && !mSource.Contains(x, z) && !mExcluded.Contains(x, z))
 		{
 			uint8_t &cell = mTrafficSimulator->modes[x + 1][z + 1];
 			cISCPropertyHolder *connection = mTrafficSimulator->GetNeighborPoolPropertyHolder(travelType, x, z);
@@ -197,7 +199,7 @@ bool cSC4PathFinder::AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellO
 			int32_t nextX = gNeighborX[i] + x;
 			int32_t nextZ = gNeighborZ[i] + z;
 			if (IsInCity(nextX, nextZ)
-				&& (nextX < mSource.left || nextZ < mSource.top || nextX > mSource.right || nextZ > mSource.bottom))
+				&& !mSource.Contains(nextX, nextZ))
 			{
 				uint8_t cellModes = mTrafficSimulator->modes[nextX + 1][nextZ + 1];
 				if (cellModes & mTravelModes)
@@ -246,7 +248,7 @@ bool cSC4PathFinder::AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellO
 		{
 			int32_t nextX = gNeighborX[i] + x;
 			int32_t nextZ = gNeighborZ[i] + z;
-			if (nextX >= mTarget.left && nextZ >= mTarget.top && nextX <= mTarget.right && nextZ <= mTarget.bottom
+			if (mTarget.Contains(nextX, nextZ)
 				&& (!cellOnly || !IsInCity(nextX, nextZ)))
 			{
 				mTrips = mMaxTrips;
@@ -280,7 +282,6 @@ bool cSC4PathFinder::AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellO
 			return found;
 		}
 
-	case 1:
 	case 4:
 		return false;
 	}
@@ -288,4 +289,3 @@ bool cSC4PathFinder::AtGoal(int32_t x, int32_t z, int32_t travelType, bool cellO
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 006D7960
