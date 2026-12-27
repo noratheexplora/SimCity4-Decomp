@@ -23,7 +23,7 @@ public:
 	virtual bool vfn_0x80(int);                      // +0x80
 };
 struct cS3DVector3 { float x, y, z; };
-struct sSpreadScale { float x, z; };
+struct sAmbientWind { float x, z; };
 class cISC4WeatherSimulator                                      // 0xB43DAC, name is a guess
 {
 public:
@@ -32,7 +32,7 @@ public:
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual float GetSpreadScale(sSpreadScale *scale);   // +0x58
+	virtual float GetAmbientWind(sAmbientWind *wind);   // +0x58
 };
 extern cISC4WeatherSimulator *gWeatherSimulator;                 // 0xB43DAC
 class cSC4FireOccupantBase                                       // second base of the fire occupant
@@ -46,12 +46,12 @@ class cISC4FireOccupant
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cISC4Occupant *GetBurningOccupant();     // +0x14
+	virtual cISC4Occupant *GetTarget();     // +0x14
 	virtual uint32_t GetStage();                     // +0x18
-	virtual uint32_t GetStageCount();                // +0x1C
+	virtual uint32_t GetMaxStage();                // +0x1C
 	virtual void SetStage(uint32_t stage);           // +0x20
-	virtual int GetIntensity();                      // +0x24
-	virtual void SetIntensity(int intensity);        // +0x28
+	virtual int GetCounter();                      // +0x24
+	virtual void SetCounter(int intensity);        // +0x28
 	virtual uint32_t vfn_0x2c();                     // +0x2C
 	virtual void vfn_0x30();
 	virtual int vfn_0x34();                          // +0x34
@@ -63,20 +63,20 @@ public:
 	char pad_0x08[0x48];
 	uint32_t expiryTime;                             // +0x50
 };
-class cISC4FlammabilitySimulator
+class cISC4SimGrid
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual unsigned char GetFlammability(int x, int z, int width, int depth);   // +0x20
+	virtual unsigned char vfn_0x20(int x, int z, int width, int depth);   // +0x20
 };
-class cISC4FireManager                                           // 0xB43D78
+class cISC4FireProtectionSimulator                                           // 0xB43D78
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cISC4FlammabilitySimulator *GetFlammabilitySimulator();   // +0x14
+	virtual cISC4SimGrid *GetFireProtectionGrid();   // +0x14
 };
-extern cISC4FireManager *gFireManager;                           // 0xB43D78
+extern cISC4FireProtectionSimulator *gFireProtectionSimulator;                           // 0xB43D78
 class cISC4Lot
 {
 public:
@@ -196,14 +196,14 @@ bool cSC4DisasterInstanceFire::GetSpreadCell(cSC4FireOccupant *fire, int *x, int
 	cS3DVector3 low, high;
 	fire->GetBoundingBox(&low, &high);
 	float distance = (float)spreadDistances[fire->GetStage()];
-	sSpreadScale scale;
-	gWeatherSimulator->GetSpreadScale(&scale);
-	scale.x = scale.x * spreadFactor;
-	scale.z = scale.z * spreadFactor;
-	low.x = low.x - (scale.x + distance);
-	low.z = low.z - (scale.z + distance);
-	high.x = high.x + scale.x + distance;
-	high.z = high.z + scale.z + distance;
+	sAmbientWind wind;
+	gWeatherSimulator->GetAmbientWind(&wind);
+	wind.x = wind.x * spreadFactor;
+	wind.z = wind.z * spreadFactor;
+	low.x = low.x - (wind.x + distance);
+	low.z = low.z - (wind.z + distance);
+	high.x = high.x + wind.x + distance;
+	high.z = high.z + wind.z + distance;
 	float positionX = (float)random.RandomDoubleNormal(low.x, high.x);
 	float positionZ = (float)random.RandomDoubleNormal(low.z, high.z);
 	int cellX, cellZ;
@@ -216,7 +216,7 @@ bool cSC4DisasterInstanceFire::GetSpreadCell(cSC4FireOccupant *fire, int *x, int
 #pragma code_seg(".text$0057BB90")
 void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 {
-	cISC4Occupant *occupant = fire->GetBurningOccupant();
+	cISC4Occupant *occupant = fire->GetTarget();
 	if (occupant)
 		occupant->AddRef();
 	if (!occupant->vfn_0x80(1))
@@ -237,32 +237,32 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 	bounds.Intersect(bounds, cRZRect(0, 0, cellCountX - 1, cellCountZ - 1));
 	int width = bounds.right - bounds.left + 1;
 	int depth = bounds.bottom - bounds.top + 1;
-	int flammability = gFireManager->GetFlammabilitySimulator()->GetFlammability(bounds.left, bounds.top, width, depth);
+	int fireProtection = gFireProtectionSimulator->GetFireProtectionGrid()->vfn_0x20(bounds.left, bounds.top, width, depth);
 	int change = 1;
-	int growth = RoundToInt(growthCurve.GetValue((float)flammability));
+	int growth = RoundToInt(growthCurve.GetValue((float)fireProtection));
 	uint32_t extra = fire->vfn_0x2c();
 	if (extra > 0)
 		growth += extra * 4;
 	if (growth > 0)
 		change = -(int)random.RandomUint32Uniform(growth + 1);
 	bool crossed = false;
-	int intensity = fire->GetIntensity();
+	int intensity = fire->GetCounter();
 	if (intensity < 20 && intensity + change >= 20)
 		crossed = true;
 	intensity += change;
 	if (intensity < 0)
 	{
-		fire->SetIntensity(0);
+		fire->SetCounter(0);
 		OnFireOut(fire);
 		occupant->Release();
 		return;
 	}
-	fire->SetIntensity(intensity);
+	fire->SetCounter(intensity);
 	uint32_t stage = GetStageForIntensity(intensity);
-	uint32_t stageCount = fire->GetStageCount();
+	uint32_t maxStage = fire->GetMaxStage();
 	if (stage != fire->GetStage())
 	{
-		if (stage >= stageCount)
+		if (stage >= maxStage)
 		{
 			if (!field_0x54)
 				OnBurnedDown(fire);
@@ -273,15 +273,15 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 		if (intensity >= 20)
 			crossed = true;
 	}
-	uint32_t type = fire->GetBurningOccupant()->GetType();
+	uint32_t type = fire->GetTarget()->GetType();
 	if (type == 0x278128a0 || (type == 0xa823821e && crossed))
 	{
-		cISC4Lot *lot = LotManager()->GetOccupantLot(fire->GetBurningOccupant());
+		cISC4Lot *lot = LotManager()->GetOccupantLot(fire->GetTarget());
 		if (lot)
 		{
-			if (stage >= stageCount - 1)
+			if (stage >= maxStage - 1)
 				lot->vfn_0x90(6);
-			else if (stage >= stageCount - 2)
+			else if (stage >= maxStage - 2)
 				lot->vfn_0x90(5);
 		}
 	}

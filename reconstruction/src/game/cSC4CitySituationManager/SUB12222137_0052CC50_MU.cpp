@@ -154,9 +154,9 @@ public:
 	virtual void vfn_0x58_0052CC50(); virtual void vfn_0x5c_0052CC50(); virtual void vfn_0x60_0052CC50(); virtual void vfn_0x64_0052CC50(); virtual void vfn_0x68_0052CC50();
 	virtual void vfn_0x6c_0052CC50(); virtual void vfn_0x70_0052CC50(); virtual void vfn_0x74_0052CC50(); virtual void vfn_0x78_0052CC50(); virtual void vfn_0x7c_0052CC50();
 	virtual void vfn_0x80_0052CC50(); virtual void vfn_0x84_0052CC50(); virtual void vfn_0x88_0052CC50();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);          // +0x8C
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);          // +0x8C
 	virtual void vfn_0x90_0052CC50();
-	virtual bool GetChildAs(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
 	virtual void vfn_0x98_0052CC50(); virtual void vfn_0x9c_0052CC50(); virtual void vfn_0xa0_0052CC50();
 	virtual int GetW();                                          // +0xA4
 	virtual int GetH();                                          // +0xA8
@@ -181,7 +181,7 @@ public:
 	virtual void GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue);   // +0x1A0
 	virtual void vfn_0x1a4_0052CC50(); virtual void vfn_0x1a8_0052CC50(); virtual void vfn_0x1ac_0052CC50(); virtual void vfn_0x1b0_0052CC50(); virtual void vfn_0x1b4_0052CC50();
 	virtual void vfn_0x1b8_0052CC50(); virtual void vfn_0x1bc_0052CC50(); virtual void vfn_0x1c0_0052CC50(); virtual void vfn_0x1c4_0052CC50();
-	virtual void SetProperty(uint32_t id, cRZVariant *value);    // +0x1C8
+	virtual void SetParam(uint32_t id, cRZVariant *value);    // +0x1C8
 };
 class cIGZWinText_0052CC50 : public cIGZUnknown                           // iid 0x4A11FD4A
 {
@@ -276,7 +276,7 @@ public:
 	virtual const cIGZString *GetVehicleLockedText();   // +0x88
 	virtual int GetVehicleLockedAdvisor();   // +0x8C
 };
-struct cVehicleInfo_0052CC50
+struct cBuildingStatus_0052CC50
 {
 	uint8_t field_0x00_0 : 1;
 	uint8_t available : 1;
@@ -297,20 +297,20 @@ public:
 	virtual cIGZVehicle_0052CC50 *Find(uint32_t vehicleType);   // +0x30
 };
 typedef std::map<uint32_t, cIGZVehicleSource_0052CC50 *> VehicleSourceMap_0052CC50;
-class cISC4VehicleInfoTable_0052CC50 : public cIGZUnknown
+class cISC4CivicBuildingSimulator_0052CC50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0052CC50(); virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50();
-	virtual cVehicleInfo_0052CC50 *GetInfo(uint32_t vehicleType);   // +0x18
+	virtual cBuildingStatus_0052CC50 *GetConditionalBuildingStatus(uint32_t vehicleType);   // +0x18
 };
-class cISC4VehicleManager_0052CC50 : public cIGZUnknown
+class cISC4AdvisorSystem_0052CC50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0052CC50(); virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50(); virtual void vfn_0x18_0052CC50(); virtual void vfn_0x1c_0052CC50();
 	virtual VehicleSourceMap_0052CC50 &GetSources();   // +0x20
 };
-extern cISC4VehicleInfoTable_0052CC50 *gVehicleInfoTable_0052CC50;   // 0x00B43DB4
-extern cISC4VehicleManager_0052CC50 *gVehicleManager_0052CC50;       // 0x00B43D34
+extern cISC4CivicBuildingSimulator_0052CC50 *gCivicBuildingSimulator_0052CC50;   // 0x00B43DB4
+extern cISC4AdvisorSystem_0052CC50 *gAdvisorSystem_0052CC50;       // 0x00B43D34
 struct cResourceKey_0052CC50
 {
 	uint32_t type;
@@ -369,7 +369,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 	int mood = 3;
 	int advisor = 0;
 	cRZAutoRefCount<cIGZWinText_0052CC50> text;
-	if (dialog->GetChildAs(2, 0x4a11fd4a, text.AsPPVoid()))
+	if (dialog->GetChildAsRecursive(2, 0x4a11fd4a, text.AsPPVoid()))
 	{
 		cRZString html;
 		cIGZFontStyle_0052CC50 *titleStyle = RZGetFontService_0052CC50()->GetFontStyle(0x4a809914);
@@ -446,13 +446,13 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 			if (vehicleType)
 			{
 				// both services are loaded before the test
-				cISC4VehicleInfoTable_0052CC50 *infoTable = gVehicleInfoTable_0052CC50;
-				cISC4VehicleManager_0052CC50 *vehicles = gVehicleManager_0052CC50;
+				cISC4CivicBuildingSimulator_0052CC50 *civicBuildings = gCivicBuildingSimulator_0052CC50;
+				cISC4AdvisorSystem_0052CC50 *advisorSystem = gAdvisorSystem_0052CC50;
 				bool available = false;
-				if (!infoTable)
+				if (!civicBuildings)
 					break;
-				cVehicleInfo_0052CC50 *info = infoTable->GetInfo(vehicleType);
-				VehicleSourceMap_0052CC50 &sources = vehicles->GetSources();
+				cBuildingStatus_0052CC50 *info = civicBuildings->GetConditionalBuildingStatus(vehicleType);
+				VehicleSourceMap_0052CC50 &sources = advisorSystem->GetSources();
 				VehicleSourceMap_0052CC50::iterator end = sources.end();
 				for (VehicleSourceMap_0052CC50::iterator it = sources.begin(); it != end; ++it)
 				{
@@ -522,7 +522,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 				growth = 450 - dialog->GetH();
 			dialog->SetSize(dialog->GetW(), dialog->GetH() + growth);
 			text->AsIGZWin()->SetSize(area.Width(), area.Height() + growth);
-			cIGZWin *button = dialog->GetChildWindowFromID(5);
+			cIGZWin *button = dialog->GetChildWindowFromIDRecursive(5);
 			if (button)
 				button->GZWinMoveTo(button->GetL(), button->GetT() + growth);
 		}
@@ -530,11 +530,11 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 	cIGZWin *parent = dialog->GetParentWin();
 	if (parent)
 		dialog->GZWinMoveTo((parent->GetW() - dialog->GetW()) / 2, (parent->GetH() - dialog->GetH()) / 2);
-	dialog->SetProperty(0xea9f13c0, new cRZVariant(situation));
+	dialog->SetParam(0xea9f13c0, new cRZVariant(situation));
 	if (owner)
-		dialog->SetProperty(0x8bb696c1, new cRZVariant(owner));
+		dialog->SetParam(0x8bb696c1, new cRZVariant(owner));
 	cRZAutoRefCount<cIGZWinCustom_0052CC50> picture;
-	if (dialog->GetChildAs(4, 0x5386d516, picture.AsPPVoid()))
+	if (dialog->GetChildAsRecursive(4, 0x5386d516, picture.AsPPVoid()))
 	{
 		mImageProc = new cSC4SituationUIImageWinProc_0052CC50(advisor);
 		mImageProc->Init(picture->AsIGZWin());
@@ -544,7 +544,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 		if (!mImageProc->field_0x24)
 		{
 			cRZAutoRefCount<cIGZWinImage_0052CC50> portrait;
-			if (dialog->GetChildAs(3, 0xc12cea13, portrait.AsPPVoid()))
+			if (dialog->GetChildAsRecursive(3, 0xc12cea13, portrait.AsPPVoid()))
 			{
 				cRZAutoRefCount<cIGZImage_0052CC50> image;
 				cResourceKey_0052CC50 key = { 0x856ddbac, 0x46a006b0, advisor };

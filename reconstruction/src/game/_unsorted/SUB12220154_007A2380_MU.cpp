@@ -38,7 +38,7 @@ struct cISC4MapView_007A2380
 	virtual char *GetPixels();                        // +0x88
 	virtual int GetPitch();                           // +0x8c
 };
-struct cISTETerrain_007A2380
+struct cISC4City_007A2380
 {
 	virtual void vfn_0x00_007A2380(); virtual void vfn_0x04_007A2380(); virtual void vfn_0x08_007A2380(); virtual void vfn_0x0c_007A2380(); virtual void vfn_0x10_007A2380();
 	virtual void vfn_0x14_007A2380(); virtual void vfn_0x18_007A2380(); virtual void vfn_0x1c_007A2380(); virtual void vfn_0x20_007A2380(); virtual void vfn_0x24_007A2380();
@@ -59,10 +59,10 @@ struct cISTETerrain_007A2380
 	virtual void vfn_0x140_007A2380(); virtual void vfn_0x144_007A2380(); virtual void vfn_0x148_007A2380(); virtual void vfn_0x14c_007A2380(); virtual void vfn_0x150_007A2380();
 	virtual void vfn_0x154_007A2380(); virtual void vfn_0x158_007A2380(); virtual void vfn_0x15c_007A2380(); virtual void vfn_0x160_007A2380(); virtual void vfn_0x164_007A2380();
 	virtual void vfn_0x168_007A2380();
-	virtual float GetSizeX();                         // +0x16c
-	virtual float GetSizeZ();                         // +0x170
-	virtual int GetCellCountX();                      // +0x174
-	virtual int GetCellCountZ();                      // +0x178
+	virtual float CellWidthX();                         // +0x16c
+	virtual float CellWidthZ();                         // +0x170
+	virtual int CellCountX();                      // +0x174
+	virtual int CellCountZ();                      // +0x178
 };
 struct tCell_007A2380 { int x, z; tCell_007A2380(int cellX, int cellZ) : x(cellX), z(cellZ) {} };
 struct cMarkedCells_007A2380
@@ -76,7 +76,7 @@ struct cMarkedCells_007A2380
 };
 
 void ResampleGrid_007A2380(cUint8Grid_007A2380 *target, cUint8Grid_007A2380 *source);                             // 0x79EB40
-extern cISTETerrain_007A2380 *gTerrain_007A2380;                        // 0xB43CEC
+extern cISC4City_007A2380 *gCity_007A2380;                        // 0xB43CEC
 
 struct cSC4WinMapView_007A2380
 {
@@ -94,20 +94,20 @@ struct cSC4WinMapView_007A2380
 	void DisplayGrid(cUint8Grid_007A2380 *grid, cISC4MapView_007A2380 *view, float cellSizeX, float cellSizeZ);
 };
 
-struct cISC4Occupant_007A2380
+struct cISC4Lot_007A2380
 {
 	virtual void vfn_0x00_007A2380(); virtual void vfn_0x04_007A2380(); virtual void vfn_0x08_007A2380(); virtual void vfn_0x0c_007A2380(); virtual void vfn_0x10_007A2380();
 	virtual void vfn_0x14_007A2380(); virtual void vfn_0x18_007A2380(); virtual void vfn_0x1c_007A2380(); virtual void vfn_0x20_007A2380(); virtual void vfn_0x24_007A2380();
 	virtual void vfn_0x28_007A2380(); virtual void vfn_0x2c_007A2380(); virtual void vfn_0x30_007A2380(); virtual void vfn_0x34_007A2380();
-	virtual void GetCellRect(tRect_007A2380 *out);             // +0x38
+	virtual void GetBoundingRect(tRect_007A2380 *out);             // +0x38
 	virtual void vfn_0x3c_007A2380(); virtual void vfn_0x40_007A2380(); virtual void vfn_0x44_007A2380(); virtual void vfn_0x48_007A2380(); virtual void vfn_0x4c_007A2380();
 	virtual void vfn_0x50_007A2380(); virtual void vfn_0x54_007A2380(); virtual void vfn_0x58_007A2380(); virtual void vfn_0x5c_007A2380(); virtual void vfn_0x60_007A2380();
 	virtual void vfn_0x64_007A2380(); virtual void vfn_0x68_007A2380(); virtual void vfn_0x6c_007A2380(); virtual void vfn_0x70_007A2380(); virtual void vfn_0x74_007A2380();
 	virtual void vfn_0x78_007A2380();
-	virtual int vfn_0x7c();
+	virtual int GetZoneType();
 };
 struct cOccupantIterator_007A2380;
-struct tOccupantNode_007A2380 { tOccupantNode_007A2380 *next, *previous; cISC4Occupant_007A2380 *occupant; };
+struct tOccupantNode_007A2380 { tOccupantNode_007A2380 *next, *previous; cISC4Lot_007A2380 *lot; };
 struct tIteratorNode_007A2380 { tIteratorNode_007A2380 *next, *previous; cOccupantIterator_007A2380 *iterator; };
 struct cOccupantList_007A2380 { tOccupantNode_007A2380 *head; tIteratorNode_007A2380 *iterators; };
 struct cOccupantIterator_007A2380
@@ -134,19 +134,19 @@ void FillPixels_007A2380(char *target, unsigned long color, int count);   // 0x9
 // byte-verified here.
 inline __declspec(noinline) void QuantizeGrid_007A2380(cUint8Grid_007A2380 *target, cUint8Grid_007A2380 *source, int base, int kindMask)   // 0x79FEF0
 {
-	cISTETerrain_007A2380 *terrain = gTerrain_007A2380;
-	terrain->GetCellCountX();
-	terrain->GetCellCountZ();
+	cISC4City_007A2380 *city = gCity_007A2380;
+	city->CellCountX();
+	city->CellCountZ();
 	cOccupantIterator_007A2380 *iterator = gLotManager_007A2380->CreateIterator();
 	while (iterator->owner && iterator->current != iterator->owner->head)
 	{
 		tOccupantNode_007A2380 *node = iterator->current;
 		iterator->current = node->next;
-		cISC4Occupant_007A2380 *occupant = node->occupant;
-		if (((1 << occupant->vfn_0x7c()) & kindMask) == 0)
+		cISC4Lot_007A2380 *lot = node->lot;
+		if (((1 << lot->GetZoneType()) & kindMask) == 0)
 			continue;
 		tRect_007A2380 cells;
-		occupant->GetCellRect(&cells);
+		lot->GetBoundingRect(&cells);
 		int area = (cells.bottom - cells.top + 1) * (cells.right - cells.left + 1);
 		int sum = 0;
 		for (int x = cells.left; x <= cells.right; ++x)
@@ -280,25 +280,25 @@ void cSC4WinMapView_007A2380::DisplayGrid(cUint8Grid_007A2380 *grid, cISC4MapVie
 	int columnCount = (*shown)[0].size();
 	if (resample)
 	{
-		cISTETerrain_007A2380 *terrain = gTerrain_007A2380;
-		int countX = terrain->GetCellCountX();
-		int countZ = terrain->GetCellCountZ();
+		cISC4City_007A2380 *city = gCity_007A2380;
+		int countX = city->CellCountX();
+		int countZ = city->CellCountZ();
 		if (rowCount < countX || columnCount < countZ)
 		{
 			cUint8Grid_007A2380 resampled_007A2380(countX);
 			for (int i = 0; i < countZ; ++i)
 				resampled_007A2380[i].resize(countZ);
 			ResampleGrid_007A2380(&resampled_007A2380, grid);
-			DisplayGrid(&resampled_007A2380, view, terrain->GetSizeX(), terrain->GetSizeZ());
+			DisplayGrid(&resampled_007A2380, view, city->CellWidthX(), city->CellWidthZ());
 			return;
 		}
 	}
 	cUint8Grid_007A2380 quantized;
 	if (quantize)
 	{
-		cISTETerrain_007A2380 *terrain = gTerrain_007A2380;
-		terrain->GetCellCountX();
-		int countZ = terrain->GetCellCountZ();
+		cISC4City_007A2380 *city = gCity_007A2380;
+		city->CellCountX();
+		int countZ = city->CellCountZ();
 		quantized.resize(rowCount, tGridRow_007A2380());
 		for (int i = 0; i < countZ; ++i)
 			quantized[i].resize(countZ);

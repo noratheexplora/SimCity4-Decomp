@@ -116,7 +116,7 @@ public:
 	virtual ShortGrid_006F6A70 *GetGrid();
 };
 
-class cISC4ZoneManager_006F6A70
+class cISC4SimGrid_006F6A70
 {
 public:
 	virtual void vfn_0x00_006F6A70();
@@ -144,10 +144,10 @@ public:
 	virtual void vfn_0x58_006F6A70();
 	virtual void vfn_0x5C_006F6A70();
 	virtual void vfn_0x60_006F6A70();
-	virtual ByteGrid_006F6A70 *GetZoneGrid();
+	virtual ByteGrid_006F6A70 *GetGrid();
 };
 
-class cISC4City_006F6A70
+class cISC4ZoneManager_006F6A70
 {
 public:
 	virtual void vfn_0x00_006F6A70();
@@ -155,7 +155,7 @@ public:
 	virtual void vfn_0x08_006F6A70();
 	virtual void vfn_0x0C_006F6A70();
 	virtual void vfn_0x10_006F6A70();
-	virtual cISC4ZoneManager_006F6A70 *GetZoneManager();
+	virtual cISC4SimGrid_006F6A70 *GetZoneGrid();
 };
 
 extern float DAT_00b4af88_006F6A70;  // average efficiency when no zoned cell was seen
@@ -191,7 +191,7 @@ private:
 	uint8_t pad_0x2C[8];
 	cRandomCellIterator_006F6A70 mCellIterator;  // +0x34
 	uint8_t pad_0x64[0xC];
-	cISC4City_006F6A70 *mCity;                   // +0x70
+	cISC4ZoneManager_006F6A70 *mZoneManager;                   // +0x70
 	int field_0x74;
 	cISC4ByteGridSource_006F6A70 *mOutputGrid;   // +0x78
 	cISC4ShortGridSource_006F6A70 *mInputGrid;   // +0x7C
@@ -209,7 +209,7 @@ void cSC4ProtectionSimulator_006F6A70::DoDailySimulation(uint32_t day)
 	int count = mCellsPerDay;
 	ByteGrid_006F6A70 *output = mOutputGrid->GetGrid();
 	ShortGrid_006F6A70 *input = mInputGrid->GetGrid();
-	ByteGrid_006F6A70 *zones = mCity->GetZoneManager()->GetZoneGrid();
+	ByteGrid_006F6A70 *zones = mZoneManager->GetZoneGrid()->GetGrid();
 	while (count)
 	{
 		int x, z;

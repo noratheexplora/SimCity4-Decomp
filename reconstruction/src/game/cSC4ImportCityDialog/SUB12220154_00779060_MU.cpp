@@ -143,8 +143,8 @@ public:
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-struct cISC4City_00779060 { V1 virtual uint32_t AddRef(); virtual uint32_t Release(); V1 virtual void vfn_0x10(); };
-typedef std::list<cRZAutoRefCount<cISC4City_00779060>, ListAlloc_00779060<cRZAutoRefCount<cISC4City_00779060> > > CityList_00779060;   // clear(): 0x411DF0
+struct cISC4RegionalCity_00779060 { V1 virtual uint32_t AddRef(); virtual uint32_t Release(); V1 virtual void vfn_0x10(); };
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity_00779060>, ListAlloc_00779060<cRZAutoRefCount<cISC4RegionalCity_00779060> > > CityList_00779060;   // clear(): 0x411DF0
 
 struct cRZRect {
 	long left, top, right, bottom;
@@ -178,22 +178,22 @@ struct cISC4Region_00779060 {
 	V1 V1 V1
 	virtual const cIGZString &GetName();                             // +0xc
 	V4
-	virtual void Load();                                             // +0x20
-	virtual void Unload();                                           // +0x24
+	virtual void Init();                                             // +0x20
+	virtual void Shutdown();                                           // +0x24
 	V4 V1 V1 V1
-	virtual void GetCities(CityList_00779060 &cities);                        // +0x44
+	virtual void GetAllCities(CityList_00779060 &cities);                        // +0x44
 };
-struct cISC4RegionManager_00779060 {
+struct cISC4Nation_00779060 {
 	V4 V1 V1
 	virtual uint32_t GetRegionCount();                               // +0x18
 	V1
-	virtual cISC4Region_00779060 *GetCurrentRegion();                         // +0x20
+	virtual cISC4Region_00779060 *GetActiveRegion();                         // +0x20
 	V1 V1
 	virtual cISC4Region_00779060 *GetRegion(uint32_t index);                  // +0x2c
 	V1 V1 V1
-	virtual const cIGZString &GetDownloadsDirectory();               // +0x3c
+	virtual const cIGZString &GetRegionDownloadDirectory();               // +0x3c
 };
-struct cISC4App_00779060 { V16 V16 V1 V1 virtual cISC4RegionManager_00779060 *GetRegionManager(); };
+struct cISC4App_00779060 { V16 V16 V1 V1 virtual cISC4Nation_00779060 *GetNation(); };
 extern cISC4App_00779060 *gSC4App_00779060;                                              // 0xB43C94
 
 struct LocaleFilter_00779060;
@@ -223,9 +223,9 @@ private:
 void cSC4ImportCityDialog_00779060::GZOnAttach()
 {
 	cIGZWinTreeView_00779060 *tree = QueryAs_00779060<cIGZWinTreeView_00779060>(window->GetChildWindowFromIDRecursive(0x1000), 0x3ae8bad2);
-	cISC4RegionManager_00779060 *regionManager = gSC4App_00779060->GetRegionManager();
-	cISC4Region_00779060 *currentRegion = regionManager->GetCurrentRegion();
-	uint32_t regionCount = regionManager->GetRegionCount();
+	cISC4Nation_00779060 *nation = gSC4App_00779060->GetNation();
+	cISC4Region_00779060 *currentRegion = nation->GetActiveRegion();
+	uint32_t regionCount = nation->GetRegionCount();
 	switch (mode)
 	{
 		case 1: window->GetChildWindowFromIDRecursive(0x2000)->vfn_0x110(true, true); break;
@@ -261,20 +261,20 @@ void cSC4ImportCityDialog_00779060::GZOnAttach()
 	CityList_00779060 cities;
 	for (uint32_t index = 0; index < regionCount; index++)
 	{
-		cISC4Region_00779060 *region = regionManager->GetRegion(index);
+		cISC4Region_00779060 *region = nation->GetRegion(index);
 		if (region != currentRegion)
-			region->Load();
-		region->GetCities(cities);
+			region->Init();
+		region->GetAllCities(cities);
 		AddCities_00779060(tree, cities, region->GetName(), index, false);
 		cities.clear();
 		if (region != currentRegion)
-			region->Unload();
+			region->Shutdown();
 	}
 
 	cRZString downloads;
 	if (!GetLocalizedString_00779060(downloads, 0x6a231eaa, 0x2a8f9a7d, 0))
 		static_cast<std::string &>(downloads) = "Downloads";
-	const cIGZString &directory = regionManager->GetDownloadsDirectory();
+	const cIGZString &directory = nation->GetRegionDownloadDirectory();
 	LoadCitiesFromDirectory_00779060(cities, cRZString(directory.Data(), directory.Strlen()));
 	AddCities_00779060(tree, cities, downloads, -1, true);
 	CityList_00779060::iterator end = cities.end();

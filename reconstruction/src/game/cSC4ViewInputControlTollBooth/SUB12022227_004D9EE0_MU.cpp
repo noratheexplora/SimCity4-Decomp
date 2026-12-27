@@ -71,7 +71,7 @@ struct cISC4Effect : cIGZUnknown
 struct cISC4EffectsManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool CreateEffect(const char *name, cISC4Effect **out);   // +0x1c
+	virtual bool CreateVisualEffect(const char *name, cISC4Effect **out);   // +0x1c
 };
 struct cISCPropertyHolder;
 struct cSC4PlacementWindow
@@ -89,10 +89,10 @@ struct cISC4Prop : cIGZUnknown
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void SetOrientation(int orientation);   // +0x28
 };
-struct cISC4OccupantManager
+struct cISC4PropManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual bool CreateOccupant(const cGZPersistResourceKey &key, cISC4Prop **out);   // +0x40
+	virtual bool CreateGenericProp(const cGZPersistResourceKey &key, cISC4Prop **out);   // +0x40
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void RemoveOccupant(cSC4PlacementWindow *occupant);   // +0x74
 };
@@ -103,7 +103,7 @@ struct sBuildingModel
 	char pad_0x10[0x18];         // TODO(layout)
 	int *ids;                    // +0x28
 };
-struct cISC4BuildingInfo
+struct cISC4LotConfiguration
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetSize(uint32_t *width, uint32_t *depth);   // +0x1c
@@ -113,12 +113,12 @@ struct cISC4BuildingInfo
 struct cISC4LotConfigurationManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4BuildingInfo *GetInfo(uint32_t id);          // +0x20
+	virtual cISC4LotConfiguration *GetLotConfiguration(uint32_t id);          // +0x20
 };
-struct cISC4PropManager
+struct cISC4BuildingDevelopmentSimulator
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual bool GetPropKey(int id, cGZPersistResourceKey *out);        // +0x38
+	virtual bool GetBuildingKeyFromType(int id, cGZPersistResourceKey *out);        // +0x38
 };
 // Global service pointer. The original keeps the pointer in a register over the evaluation of the
 // other arguments, as an inline operator-> does; a plain pointer global is read again after them.
@@ -131,9 +131,9 @@ extern cServicePtr<cISC4View3DWin> gView3DWin;                    // 0xB43DC4
 extern cServicePtr<cISC4City> gCity;                              // 0xB43CEC
 extern cServicePtr<cISTETerrain> gTerrain;                        // 0xB43CF4
 extern cServicePtr<cISC4EffectsManager> gEffectsManager;          // 0xB43D1C
-extern cServicePtr<cISC4OccupantManager> gOccupantManager;        // 0xB43D10
-extern cServicePtr<cISC4LotConfigurationManager> gLotManager;     // 0xB43D18
-extern cServicePtr<cISC4PropManager> gPropManager;                // 0xB43D68
+extern cServicePtr<cISC4PropManager> gPropManager_004D9EE0;        // 0xB43D10
+extern cServicePtr<cISC4LotConfigurationManager> gLotConfigurationManager;     // 0xB43D18
+extern cServicePtr<cISC4BuildingDevelopmentSimulator> gBuildingDevelopmentSimulator;                // 0xB43D68
 void SetPropertyValue(cISCPropertyHolder *holder, uint32_t id, int value);   // 0x5FE210
 
 struct cSC4ViewInputControlTollBooth
@@ -153,15 +153,15 @@ struct cSC4ViewInputControlTollBooth
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Lot_004D9EE0 {
-    V1 V1 V1 V4 V4 virtual void vpadn0_0_004D9EE0(); virtual unsigned s12();
-    V1 V1 V1 V4 V1 V1 virtual char s22(int r);
-    V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 virtual unsigned s38(int r);
+struct cISC4NetworkOccupant_004D9EE0 {
+    V1 V1 V1 V4 V4 virtual void vpadn0_0_004D9EE0(); virtual unsigned GetNetworkFlag();
+    V1 V1 V1 V4 V1 V1 virtual char IsOfType(int r);
+    V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 virtual unsigned GetEdgeTypesFlag(int r);
 };
-struct M1_004D9EE0 { V64 V16 V16 V1 virtual void s97(int a, int b, float* x, float* z); };
-struct M2_004D9EE0 { V4 V4 virtual Lot_004D9EE0* s8(int a, int b, int id, int n); };
-extern M1_004D9EE0* DAT_00b43cec_004D9EE0;
-extern M2_004D9EE0* DAT_00b43d54_004D9EE0;
+struct cISC4City_004D9EE0 { V64 V16 V16 V1 virtual void CellCenterToPosition(int a, int b, float* x, float* z); };
+struct cISC4TrafficNetwork_004D9EE0 { V4 V4 virtual cISC4NetworkOccupant_004D9EE0* FindNetworkTile(int a, int b, int id, int n); };
+extern cISC4City_004D9EE0* DAT_00b43cec_004D9EE0;
+extern cISC4TrafficNetwork_004D9EE0* DAT_00b43d54_004D9EE0;
 extern int DAT_00a92a88_004D9EE0[];
 // 0x4D9EE0, body from its integrated source (SUB12022227_004D9EE0_MU.cpp), here as the member function
 // it is: the caller passes this in ecx. codegen-only: visible because the original caller reuses the
@@ -174,29 +174,29 @@ void cSC4ViewInputControlTollBooth::GetPlacement(int a1, int a2, uint32_t *a3, u
     *a4 = 0;
     *a5 = 0;
     float* z = a6 + 2;
-    DAT_00b43cec_004D9EE0->s97(a1, a2, a6, z);
-    Lot_004D9EE0* lot = DAT_00b43d54_004D9EE0->s8(a1, a2, 0x144d, 1);
-    if (!lot)
+    DAT_00b43cec_004D9EE0->CellCenterToPosition(a1, a2, a6, z);
+    cISC4NetworkOccupant_004D9EE0* networkOccupant = DAT_00b43d54_004D9EE0->FindNetworkTile(a1, a2, 0x144d, 1);
+    if (!networkOccupant)
         return;
     int r;
-    if (lot->s22(0))
+    if (networkOccupant->IsOfType(0))
         r = 0;
-    else if (lot->s22(2))
+    else if (networkOccupant->IsOfType(2))
         r = 2;
-    else if (lot->s22(3))
+    else if (networkOccupant->IsOfType(3))
         r = 3;
-    else if (lot->s22(6))
+    else if (networkOccupant->IsOfType(6))
         r = 6;
-    else if (lot->s22(10))
+    else if (networkOccupant->IsOfType(10))
         r = 10;
-    else if (lot->s22(12))
+    else if (networkOccupant->IsOfType(12))
         r = 12;
     else
         return;
-    unsigned f = lot->s12() & 0x1f4f;
+    unsigned f = networkOccupant->GetNetworkFlag() & 0x1f4f;
     if (f != ((1 << r) & f))
         return;
-    unsigned v = lot->s38(r);
+    unsigned v = networkOccupant->GetEdgeTypesFlag(r);
     int cnt = 0;
     bool t[4];
     bool u[4];
@@ -288,13 +288,13 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 			switch (state)
 			{
 			case 0:
-				gEffectsManager->CreateEffect("building_footprint_notok", (cISC4Effect **)footprintEffect.AsPPVoid());
+				gEffectsManager->CreateVisualEffect("building_footprint_notok", (cISC4Effect **)footprintEffect.AsPPVoid());
 				break;
 			case 1:
-				gEffectsManager->CreateEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
+				gEffectsManager->CreateVisualEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
 				break;
 			case 2:
-				gEffectsManager->CreateEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
+				gEffectsManager->CreateVisualEffect("building_footprint_ok", (cISC4Effect **)footprintEffect.AsPPVoid());
 				break;
 			}
 		}
@@ -312,25 +312,25 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 			previewLotId = lotId;
 			if (previewProp)
 			{
-				gOccupantManager->RemoveOccupant(previewProp->AsOccupant());
+				gPropManager_004D9EE0->RemoveOccupant(previewProp->AsOccupant());
 				previewProp = 0;
 			}
 			if (previewLotId)
 			{
-				cISC4BuildingInfo *info = gLotManager->GetInfo(previewLotId);
-				if (info)
+				cISC4LotConfiguration *lotConfiguration = gLotConfigurationManager->GetLotConfiguration(previewLotId);
+				if (lotConfiguration)
 				{
 					uint32_t width, depth;
-					info->GetSize(&width, &depth);
+					lotConfiguration->GetSize(&width, &depth);
 					cGZPersistResourceKey key;
-					sBuildingModel *model = info->GetModel();
+					sBuildingModel *model = lotConfiguration->GetModel();
 					int id = *model->ids;
 					cS3DVector3 corner = model->position;
 					corner.x -= (float)(width * 16 / 2);
 					corner.z -= (float)(depth * 16 / 2);
-					if (gPropManager->GetPropKey(id, &key))
+					if (gBuildingDevelopmentSimulator->GetBuildingKeyFromType(id, &key))
 					{
-						if (gOccupantManager->CreateOccupant(key, (cISC4Prop **)previewProp.AsPPVoid()))
+						if (gPropManager_004D9EE0->CreateGenericProp(key, (cISC4Prop **)previewProp.AsPPVoid()))
 						{
 							cSC4PlacementWindow *occupant = previewProp->AsOccupant();
 							occupant->SetFlag(0x10);

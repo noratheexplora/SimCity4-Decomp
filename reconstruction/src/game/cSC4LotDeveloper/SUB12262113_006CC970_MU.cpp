@@ -34,7 +34,7 @@ struct cISC4Lot_006CC970 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006CC970(); virtual void vfn_0x10_006CC970(); virtual void vfn_0x14_006CC970(); virtual void vfn_0x18_006CC970(); virtual void vfn_0x1c_006CC970(); virtual void vfn_0x20_006CC970();
 	virtual void vfn_0x24_006CC970(); virtual void vfn_0x28_006CC970(); virtual void vfn_0x2c_006CC970(); virtual void vfn_0x30_006CC970(); virtual void vfn_0x34_006CC970();
-	virtual bool GetBounds(cRect_006CC970 *bounds);
+	virtual bool GetBoundingRect(cRect_006CC970 *bounds);
 	virtual void vfn_0x3c(); virtual void vfn_0x40_006CC970(); virtual void vfn_0x44_006CC970(); virtual void vfn_0x48_006CC970(); virtual void vfn_0x4c_006CC970(); virtual void vfn_0x50_006CC970();
 	virtual void vfn_0x54_006CC970();
 	virtual void GetSize(uint8_t *width, uint8_t *depth);
@@ -72,8 +72,8 @@ struct cISC4ZoneManager_006CC970 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006CC970(); virtual void vfn_0x10_006CC970(); virtual void vfn_0x14_006CC970(); virtual void vfn_0x18_006CC970(); virtual void vfn_0x1c_006CC970(); virtual void vfn_0x20_006CC970();
 	virtual void vfn_0x24_006CC970(); virtual void vfn_0x28_006CC970(); virtual void vfn_0x2c_006CC970(); virtual void vfn_0x30_006CC970(); virtual void vfn_0x34_006CC970(); virtual void vfn_0x38_006CC970();
-	virtual uint32_t GetZoneColor(int zoneType);
-	virtual uint8_t GetZoneAlpha();
+	virtual uint32_t GetZoneDragColor(int zoneType);
+	virtual uint8_t GetZoneDisplayAlpha();
 };
 struct cISC4Occupant_006CC970 : cIGZUnknown
 {
@@ -141,15 +141,15 @@ void cSC4LotDeveloper_006CC970::SetEmptyLotBaseTexture(cISC4Lot_006CC970 *lot)
 		return;
 	}
 	cISC4ZoneManager_006CC970 *zoneManager = DAT_00b43d14_006CC970;
-	uint32_t zoneColor = zoneManager->GetZoneColor(zoneType);
+	uint32_t zoneColor = zoneManager->GetZoneDragColor(zoneType);
 	cRGBA_006CC970 color;
 	color.red = (uint8_t)(zoneColor >> 24);
 	color.green = (uint8_t)(zoneColor >> 16);
 	color.blue = (uint8_t)(zoneColor >> 8);
-	color.alpha = zoneManager->GetZoneAlpha();
+	color.alpha = zoneManager->GetZoneDisplayAlpha();
 	cRect_006CC970 cityBounds_006CC970(0, 0, DAT_00b43cec_006CC970->GetCellCountX() - 1, DAT_00b43cec_006CC970->GetCellCountZ() - 1);
 	cRect_006CC970 bounds;
-	lot->GetBounds(&bounds);
+	lot->GetBoundingRect(&bounds);
 	bool drawEdges = true;
 	if (zoneType >= 7 && zoneType <= 9)
 	{

@@ -47,15 +47,15 @@ class cISTETerrainView_007D6540 : public cIGZUnknown // 0x00B43CF4
 {
 public:
 	SLOT_007D6540(0x0c) SLOT_007D6540(0x10)
-	virtual bool IsReady();                                                      // +0x14
+	virtual bool IsInitialized();                                                      // +0x14
 	SLOT_007D6540(0x18) SLOT_007D6540(0x1c) SLOT4_007D6540(0x2) SLOT_007D6540(0x30) SLOT_007D6540(0x34) SLOT_007D6540(0x38)
-	virtual void GetVertexColors(cSC4Rect_007D6540 *area, float *colors, int columnStep, int rowStep);   // +0x3c
+	virtual void GetAltitudes(cSC4Rect_007D6540 *area, float *colors, int columnStep, int rowStep);   // +0x3c
 	SLOT4_007D6540(0x4) SLOT4_007D6540(0x5) SLOT4_007D6540(0x6) SLOT4_007D6540(0x7) SLOT4_007D6540(0x8) SLOT4_007D6540(0x9) SLOT4_007D6540(0xa) SLOT4_007D6540(0xb)
 	SLOT4_007D6540(0xc) SLOT4_007D6540(0xd) SLOT4_007D6540(0xe) SLOT4_007D6540(0xf) SLOT_007D6540(0x100) SLOT_007D6540(0x104) SLOT_007D6540(0x108)
-	virtual void InvalidateArea(cSC4Rect_007D6540 *area);                                 // +0x10c
-	virtual void UpdateArea(int first, int second, cSC4Rect_007D6540 *area, int flags);   // +0x110
+	virtual void DoLighting(cSC4Rect_007D6540 *area);                                 // +0x10c
+	virtual void RedisplayTerrain(int first, int second, cSC4Rect_007D6540 *area, int flags);   // +0x110
 };
-struct cViewState_007D6540
+struct SC4ViewUtilities_007D6540
 {
 	char pad_0x00[0xc];
 	int zoom, rotation;                // +0x0c
@@ -68,11 +68,11 @@ public:
 	char pad_0x04[0x20];
 	struct sSettings_007D6540 { char pad_0x000[0x10c]; float lightChangeThreshold; } *settings;    // +0x24
 };
-class cISC4App_007D6540
+class cISC43DRender_007D6540
 {
 public:
 	SLOT4_007D6540(0x0) SLOT4_007D6540(0x1) SLOT4_007D6540(0x2) SLOT4_007D6540(0x3) SLOT4_007D6540(0x4)
-	virtual void vfn_0x50();
+	virtual void ForceFullRedraw();
 };
 
 struct sZoomRotation_007D6540 { int zoom, rotation; };
@@ -106,13 +106,13 @@ public:
 	virtual bool MessageSend(cRZMessage2Standard_007D6540 *message);                      // +0x0c
 };
 
-extern cViewState_007D6540 *gViewState_007D6540;                                                       // 0x00B43DD8
+extern SC4ViewUtilities_007D6540 *gViewUtilities_007D6540;                                                       // 0x00B43DD8
 extern cISTETerrainView_007D6540 *gTerrainView_007D6540;                                               // 0x00B43CF4
 extern cISTETerrain_007D6540 *gTerrain_007D6540;                                                       // 0x00B43CF8
 extern cGraphicsOptions_007D6540 *gGraphicsOptions_007D6540;                                           // 0x00B43CC4
 extern float gLightChangeThreshold_007D6540;                                                      // 0x00B0DC6C
 extern cIGZMessageServer2_007D6540 *gMessageServer_007D6540;                                           // 0x00B43CCC
-extern cISC4App_007D6540 *gSC4App_007D6540;                                                            // 0x00B43DD0
+extern cISC43DRender_007D6540 *g3DRender_007D6540;                                                            // 0x00B43DD0
 void GetRectFromMessage_007D6540(cIGZMessage2_007D6540 *message, cSC4Rect_007D6540 *rect);                      // 0x007523F0
 
 class cISC4LightingManager_007D6540
@@ -183,15 +183,15 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 	{
 	case 0x6a3b0afd:
 		deferUpdates = false;
-		if (enabled && dirtyArea.left <= dirtyArea.right && terrainView->IsReady())
+		if (enabled && dirtyArea.left <= dirtyArea.right && terrainView->IsInitialized())
 		{
-			terrainView->GetVertexColors(&dirtyArea, &heights[dirtyArea.top * rowStep + dirtyArea.left * columnStep + start], rowStep, columnStep);
+			terrainView->GetAltitudes(&dirtyArea, &heights[dirtyArea.top * rowStep + dirtyArea.left * columnStep + start], rowStep, columnStep);
 			FindHillShadows_007D6540();
 			if (shadowArea.top >= 0)
 			{
-				RotateRect_007D6540(gViewState_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
-				terrainView->InvalidateArea(&dirtyArea);
-				terrainView->UpdateArea(0, 0, &dirtyArea, 0);
+				RotateRect_007D6540(gViewUtilities_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
+				terrainView->DoLighting(&dirtyArea);
+				terrainView->RedisplayTerrain(0, 0, &dirtyArea, 0);
 			}
 		}
 		break;
@@ -210,7 +210,7 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 		extentZ = cellCountZ * cellSize;
 		heights.resize((int)(vertexCountX * vertexCountZ));
 		shades.resize(heights.size());
-		Update_007D6540(gViewState_007D6540->zoom, gViewState_007D6540->rotation);
+		Update_007D6540(gViewUtilities_007D6540->zoom, gViewUtilities_007D6540->rotation);
 		break;
 	case 0x278e6003:
 		if (terrainView && enabled)
@@ -221,14 +221,14 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 			{
 				dirtyArea.Combine(area);
 			}
-			else if (terrainView->IsReady())
+			else if (terrainView->IsInitialized())
 			{
-				terrainView->GetVertexColors(&area, &heights[area.top * rowStep + area.left * columnStep + start], rowStep, columnStep);
+				terrainView->GetAltitudes(&area, &heights[area.top * rowStep + area.left * columnStep + start], rowStep, columnStep);
 				FindHillShadows_007D6540();
 				if (shadowArea.top >= 0)
 				{
-					RotateRect_007D6540(gViewState_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
-					terrainView->InvalidateArea(&dirtyArea);
+					RotateRect_007D6540(gViewUtilities_007D6540->rotation, (int)vertexCountX, (int)vertexCountZ, &shadowArea, &dirtyArea);
+					terrainView->DoLighting(&dirtyArea);
 				}
 			}
 		}
@@ -250,13 +250,13 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 		enabled = gGraphicsOptions_007D6540->GetLevel(12) >= 2;
 		if (wasEnabled != enabled)
 		{
-			Update_007D6540(gViewState_007D6540->zoom, gViewState_007D6540->rotation);
+			Update_007D6540(gViewUtilities_007D6540->zoom, gViewUtilities_007D6540->rotation);
 			cRZAutoRefCount<cRZMessage2Standard_007D6540> notification_007D6540(new cRZMessage2Standard_007D6540);
 			notification_007D6540->SetType(0xc9da96ea);
 			notification_007D6540->SetData1(dayFactor);
 			notification_007D6540->SetData2(nightFactor);
 			gMessageServer_007D6540->MessageSend(notification_007D6540);
-			gSC4App_007D6540->vfn_0x50();
+			g3DRender_007D6540->ForceFullRedraw();
 		}
 		break;
 	}

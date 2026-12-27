@@ -29,7 +29,7 @@ public:
 	virtual void vfn_0x8c_004DAD40(); virtual void vfn_0x90_004DAD40(); virtual void vfn_0x94_004DAD40(); virtual void vfn_0x98_004DAD40(); virtual void vfn_0x9c_004DAD40();
 	virtual void vfn_0xa0_004DAD40(); virtual void vfn_0xa4_004DAD40(); virtual void vfn_0xa8_004DAD40(); virtual void vfn_0xac_004DAD40(); virtual void vfn_0xb0_004DAD40();
 	virtual void vfn_0xb4_004DAD40(); virtual void vfn_0xb8_004DAD40(); virtual void vfn_0xbc_004DAD40();
-	virtual cISC4Occupant_004DAD40 *GetOccupant();
+	virtual cISC4Occupant_004DAD40 *GetBuilding();
 };
 
 extern char PTR_FUN_00a86364_004DAD40;
@@ -91,9 +91,9 @@ void cSC4ViewInputControlZone_004DAD40::ClearHighlights()
 {
 	for (std::set<cRZAutoRefCount<cISC4Lot_004DAD40> >::iterator it = mHighlightedLots.begin(); it != mHighlightedLots.end(); ++it)
 	{
-		cISC4Occupant_004DAD40 *occupant = it->p->GetOccupant();
-		if (occupant)
-			occupant->AsHighlight()->SetHighlight(0, 0);
+		cISC4Occupant_004DAD40 *building = it->p->GetBuilding();
+		if (building)
+			building->AsHighlight()->SetHighlight(0, 0);
 	}
 	mHighlightedLots.clear();
 	cCellRegion_004DAD40 region(tCellRect_004DAD40(0, 0, 0, 0), false);

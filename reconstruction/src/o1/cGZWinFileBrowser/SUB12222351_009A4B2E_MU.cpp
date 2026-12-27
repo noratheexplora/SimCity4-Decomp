@@ -144,7 +144,7 @@ public:
 	virtual void vfn_0x130_009A4B2E(); virtual void vfn_0x134_009A4B2E(); virtual void vfn_0x138_009A4B2E(); virtual void vfn_0x13C_009A4B2E();
 	virtual void vfn_0x140_009A4B2E(); virtual void vfn_0x144_009A4B2E(); virtual void vfn_0x148_009A4B2E(); virtual void vfn_0x14C_009A4B2E();
 	virtual void vfn_0x150_009A4B2E();
-	virtual void SetCellField(int32_t column, int32_t row, cFileBrowserField_009A4B2E *field);   // +0x154
+	virtual void SetCellFormat(int32_t column, int32_t row, cFileBrowserField_009A4B2E *field);   // +0x154
 	virtual void vfn_0x158_009A4B2E(); virtual void vfn_0x15C_009A4B2E(); virtual void vfn_0x160_009A4B2E(); virtual void vfn_0x164_009A4B2E();
 	virtual void vfn_0x168_009A4B2E(); virtual void vfn_0x16C_009A4B2E(); virtual void vfn_0x170_009A4B2E(); virtual void vfn_0x174_009A4B2E();
 	virtual void vfn_0x178_009A4B2E(); virtual void vfn_0x17C_009A4B2E(); virtual void vfn_0x180_009A4B2E(); virtual void vfn_0x184_009A4B2E();
@@ -155,9 +155,9 @@ public:
 	virtual void vfn_0x1A4_009A4B2E(); virtual void vfn_0x1A8_009A4B2E(); virtual void vfn_0x1AC_009A4B2E();
 	virtual void ScrollToCell_009A4B2E(int32_t column, int32_t row);   // +0x1B0
 	virtual void vfn_0x1B4_009A4B2E(); virtual void vfn_0x1B8_009A4B2E(); virtual void vfn_0x1BC_009A4B2E();
-	virtual void SetCellText(int32_t column, int32_t row, const char *text, int32_t length, bool redraw, uint32_t format);   // +0x1C0
+	virtual void SetCellTextValue(int32_t column, int32_t row, const char *text, int32_t length, bool redraw, uint32_t format);   // +0x1C0
 	virtual void vfn_0x1C4_009A4B2E();
-	virtual void SetCellImage(int32_t column, int32_t row, cIGZBuffer *image, bool redraw);   // +0x1C8
+	virtual void SetCellBitmap(int32_t column, int32_t row, cIGZBuffer *image, bool redraw);   // +0x1C8
 };
 
 // (one row of the path list: 0x20 bytes)
@@ -335,8 +335,8 @@ bool cGZWinFileBrowser_009A4B2E::UpdatePathList()
 	{
 		pathGrid->ClearSelection();
 		if (current->icon)
-			pathGrid->SetCellImage(0, 0, current->icon, true);
-		pathGrid->SetCellField(0, 0, &iconField);
+			pathGrid->SetCellBitmap(0, 0, current->icon, true);
+		pathGrid->SetCellFormat(0, 0, &iconField);
 		if (current->icon)
 			pathGrid->SetColumnWidth(0, 1, current->icon->GetWidth() + 2);
 
@@ -346,8 +346,8 @@ bool cGZWinFileBrowser_009A4B2E::UpdatePathList()
 			FitStringIntoWidth_009A4B2E(text, width, driveField.font);
 		else
 			FitStringIntoWidth_009A4B2E(text, width, defaultFont);
-		pathGrid->SetCellText(1, 0, text.data(), text.size(), true, 0);
-		pathGrid->SetCellField(1, 0, &driveField);
+		pathGrid->SetCellTextValue(1, 0, text.data(), text.size(), true, 0);
+		pathGrid->SetCellFormat(1, 0, &driveField);
 	}
 	return true;
 }

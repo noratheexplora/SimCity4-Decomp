@@ -17,9 +17,9 @@ class cISC4Occupant : public cIGZUnknown
 public:
     virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual int GetHighlightType();
+    virtual int GetType();
     V4(2) V4(3) V4(4)
-    virtual cIGZUnknown *GetOwner();
+    virtual cIGZUnknown *GetOrCreatePlaceableObject();
 };
 class cISC4ModelInstance
 {
@@ -27,7 +27,7 @@ public:
     V4(0) V4(1) virtual void vfn_0x20();
     virtual void SetPosition(const cS3DVector3 &position);
 };
-class cISC4PickedObject : public cIGZUnknown
+class cIS3DModelInstance : public cIGZUnknown
 {
 public:
     virtual cIGZUnknown *GetOccupant();
@@ -49,7 +49,7 @@ public:
     virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
     V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
     virtual void vfn_0x100();
-    virtual bool PickObject(int x, int y, int filter, cISC4PickedObject **object);
+    virtual bool Pick(int x, int y, int filter, cIS3DModelInstance **object);
 };
 class cISTETerrain
 {
@@ -115,16 +115,16 @@ bool cSC4MySimInputControlDispatch::PickOccupant(int x, int y, cISC4Occupant **o
     bool found = false;
     cISC43DRender *renderer = g3DRender;
     *occupant = 0;
-    cRZAutoRefCount<cISC4PickedObject> picked;
-    if (renderer->PickObject(x, y, mPickFilter, &picked.p))
+    cRZAutoRefCount<cIS3DModelInstance> picked;
+    if (renderer->Pick(x, y, mPickFilter, &picked.p))
     {
         cIGZUnknown *object = picked->GetOccupant();
         cRZAutoRefCount<cISC4Occupant> pickedOccupant;
         if (object && object->QueryInterface(0xc9b6d7d6, pickedOccupant.AsPPVoid()))
         {
-            cRZAutoRefCount<cIGZUnknown> network;
-            cIGZUnknown *owner = pickedOccupant->GetOwner();
-            if (owner && owner->QueryInterface(0x0a1da42f, network.AsPPVoid()))
+            cRZAutoRefCount<cIGZUnknown> mySim;
+            cIGZUnknown *placeableObject = pickedOccupant->GetOrCreatePlaceableObject();
+            if (placeableObject && placeableObject->QueryInterface(0x0a1da42f, mySim.AsPPVoid()))
             {
                 *occupant = pickedOccupant;
                 pickedOccupant->AddRef();
@@ -172,7 +172,7 @@ bool cSC4MySimInputControlDispatch::OnMouseMove(int x, int y, uint32_t modifiers
             }
             else if (PickOccupant(x, y, &occupant.p))
             {
-                if (occupant->GetHighlightType())
+                if (occupant->GetType())
                 {
                     SetHoverOccupant(occupant);
                     SetCursor(0x13b138d0);

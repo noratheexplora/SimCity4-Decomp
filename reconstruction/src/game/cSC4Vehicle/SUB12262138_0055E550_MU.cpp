@@ -95,11 +95,11 @@ public:
 	V16
 	virtual bool ContainsPoint(const cS3DVector3_0055E550 &position, int arg);       // +0x5c
 };
-class cISC4NetworkManager_0055E550
+class cISC4TrafficNetwork_0055E550
 {
 public:
 	V16 V1 V1
-	virtual float GetAltitude(float x, float z);                            // +0x48
+	virtual float GetRoadAltitude(float x, float z);                            // +0x48
 };
 class cISC4City_0055E550
 {
@@ -111,9 +111,9 @@ class cISC4TrafficSimulator_0055E550
 {
 public:
 	V16 V4 V4 V1
-	virtual int GetCongestion(int kind, int cellX, int cellZ);              // +0x64
+	virtual int GetConnectionCount(int kind, int cellX, int cellZ);              // +0x64
 };
-extern cISC4NetworkManager_0055E550 *DAT_00b43d54_0055E550;
+extern cISC4TrafficNetwork_0055E550 *DAT_00b43d54_0055E550;
 extern cISC4City_0055E550 *DAT_00b43cec_0055E550;
 extern cISC4TrafficSimulator_0055E550 *DAT_00b43da8_0055E550;
 
@@ -192,7 +192,7 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 				cS3DVector3_0055E550 forwardStep = state->along;
 				forwardStep.SetLength(step);
 				cS3DVector3_0055E550 newPosition = forwardStep + position + sideStep;
-				newPosition.y = DAT_00b43d54_0055E550->GetAltitude(newPosition.x, newPosition.z);
+				newPosition.y = DAT_00b43d54_0055E550->GetRoadAltitude(newPosition.x, newPosition.z);
 				cS3DVector3_0055E550 newDirection = newPosition - position;
 				newDirection *= DAT_00b0a0e8_0055E550 / newDirection.Length();
 				if (!IsNaN_0055E550(newDirection.y))
@@ -211,7 +211,7 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 			int cellX = 0;
 			int cellZ = 0;
 			DAT_00b43cec_0055E550->PositionToCell(position.x, position.z, cellX, cellZ);
-			if (DAT_00b43da8_0055E550->GetCongestion(1, cellX, cellZ) > 3)
+			if (DAT_00b43da8_0055E550->GetConnectionCount(1, cellX, cellZ) > 3)
 				Remove();
 			if (!state->road->ContainsPoint(position, 0))
 				Remove();

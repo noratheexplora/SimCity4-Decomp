@@ -115,14 +115,14 @@ struct cISC4City_006E7130 {
     V1
     virtual void AddRef();
     V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1
-    virtual IRef_006E7130* Get90();
+    virtual IRef_006E7130* GetZoneManager();
     V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1
-    virtual IRef_006E7130* GetF8();
-    virtual IRef_006E7130* GetFC();
+    virtual IRef_006E7130* GetNeighborsSimulator();
+    virtual IRef_006E7130* GetOrdinanceSimulator();
     V1 V1 V1
-    virtual IRef_006E7130* Get10C();
-    virtual IRef_006E7130* Get110();
-    virtual IRef_006E7130* Get114();
+    virtual IRef_006E7130* GetPowerSimulator();
+    virtual IRef_006E7130* GetResidentialSimulator();
+    virtual IRef_006E7130* GetTrafficSimulator();
 };
 template <class T> struct AutoRef_006E7130 {
     T* p;
@@ -321,12 +321,12 @@ bool cSC4PollutionSimulator_006E7130::Init()
     }
     if (!m18) { m18 = gCity_006E7130; m18->AddRef(); }
     if (!m38) { m38 = gB43d1c_006E7130; m38->AddRef(); }
-    if (!m20) { m20 = m18->GetFC(); m20->AddRef(); }
-    if (!m24) { m24 = m18->Get90(); m24->AddRef(); }
-    if (!m28) { m28 = m18->Get114(); m28->AddRef(); }
-    if (!m2c) { m2c = m18->Get110(); m2c->AddRef(); }
-    if (!m30) { m30 = m18->GetF8(); m30->AddRef(); }
-    if (!m34) { m34 = m18->Get10C(); m34->AddRef(); }
+    if (!m20) { m20 = m18->GetOrdinanceSimulator(); m20->AddRef(); }
+    if (!m24) { m24 = m18->GetZoneManager(); m24->AddRef(); }
+    if (!m28) { m28 = m18->GetTrafficSimulator(); m28->AddRef(); }
+    if (!m2c) { m2c = m18->GetResidentialSimulator(); m2c->AddRef(); }
+    if (!m30) { m30 = m18->GetNeighborsSimulator(); m30->AddRef(); }
+    if (!m34) { m34 = m18->GetPowerSimulator(); m34->AddRef(); }
     m3c = gB43d28_006E7130;
     return true;
 }

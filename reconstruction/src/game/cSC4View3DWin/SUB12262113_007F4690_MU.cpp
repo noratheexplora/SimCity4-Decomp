@@ -141,7 +141,7 @@ public:
 	virtual void vfn_0x4c_007F4690();
 	virtual void vfn_0x50(uint32_t command, int unknown, int unknown2);   // 0x50
 };
-class cISC4DayNight_007F4690_007F4690 : public cIGZUnknown
+class cISC4PropDeveloper_007F4690_007F4690 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007F4690();
@@ -151,9 +151,9 @@ public:
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual void vfn_0x24();
-	virtual bool vfn_0x28();   // 0x28
+	virtual bool AreSignsAndLabelsVisible();   // 0x28
 };
-class cISC4CityWindow_007F4690_007F4690 : public cIGZUnknown
+class cISC4AdvisorSystem_007F4690_007F4690 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007F4690();
@@ -179,10 +179,10 @@ public:
 	virtual void vfn_0x5c_007F4690();
 	virtual void vfn_0x60_007F4690();
 	virtual void vfn_0x64_007F4690();
-	virtual void vfn_0x68();   // 0x68
+	virtual void HideAdvisorWindow();   // 0x68
 	virtual bool vfn_0x6c();   // 0x6c
 };
-class cISC4ViewInputControl_007F4690_007F4690 : public cIGZUnknown
+class cISC4TutorialSystem_007F4690_007F4690 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007F4690();
@@ -190,7 +190,7 @@ public:
 	virtual void vfn_0x14_007F4690();
 	virtual void vfn_0x18_007F4690();
 	virtual void vfn_0x1c();
-	virtual bool vfn_0x20();   // 0x20
+	virtual bool IsTutorial();   // 0x20
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
@@ -279,13 +279,13 @@ public:
 	virtual void vfn_0x138_007F4690();
 	virtual void vfn_0x13c_007F4690();
 	virtual void vfn_0x140_007F4690();
-	virtual cISC4CityWindow_007F4690_007F4690 *GetWindow_0x144();   // 0x144
-	virtual cISC4ViewInputControl_007F4690_007F4690 *GetCurrentTool();   // 0x148
+	virtual cISC4AdvisorSystem_007F4690_007F4690 *GetAdvisorSystem();   // 0x144
+	virtual cISC4TutorialSystem_007F4690_007F4690 *GetTutorialSystem();   // 0x148
 };
 extern cIGZCommandServer_007F4690_007F4690 *DAT_00b43cb0_007F4690;
 extern cIGZSound_007F4690_007F4690 *DAT_00b43cb8_007F4690;
 extern cISC4City_007F4690_007F4690 *DAT_00b43cec_007F4690;
-extern cISC4DayNight_007F4690_007F4690 *DAT_00b43db8_007F4690;
+extern cISC4PropDeveloper_007F4690_007F4690 *DAT_00b43db8_007F4690;
 
 class cSC4GraphsViewWinProc_007F4690_007F4690
 {
@@ -527,8 +527,8 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 	case 0xaa9211b3:
 		if (field_0x374 == 0)
 		{
-			if (DAT_00b43cec_007F4690->GetWindow_0x144()->vfn_0x6c())
-				DAT_00b43cec_007F4690->GetWindow_0x144()->vfn_0x68();
+			if (DAT_00b43cec_007F4690->GetAdvisorSystem()->vfn_0x6c())
+				DAT_00b43cec_007F4690->GetAdvisorSystem()->HideAdvisorWindow();
 			if (field_0x2e8 && field_0x2e8->vfn_0x24())
 				field_0x2e8->vfn_0x1c();
 			if (field_0x300)
@@ -646,7 +646,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 		{
 			InvokeSecondaryMenu_007E5D80_007F4690(0xcb95403e, 0xab954023, win, 0xab9537b7, -0x4b);
 			if (field_0x1fc)
-				SetButtonToggleState_009AFE69_007F4690(field_0x1fc, 0xeb9541eb, DAT_00b43db8_007F4690->vfn_0x28());
+				SetButtonToggleState_009AFE69_007F4690(field_0x1fc, 0xeb9541eb, DAT_00b43db8_007F4690->AreSignsAndLabelsVisible());
 		}
 		break;
 	case 0x30:
@@ -724,9 +724,9 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 	}
 	if (DAT_00b43cec_007F4690)
 	{
-		cISC4ViewInputControl_007F4690_007F4690 *tool = DAT_00b43cec_007F4690->GetCurrentTool();
-		if (tool && tool->vfn_0x20())
-			tool->vfn_0x38();
+		cISC4TutorialSystem_007F4690_007F4690 *tutorialSystem = DAT_00b43cec_007F4690->GetTutorialSystem();
+		if (tutorialSystem && tutorialSystem->IsTutorial())
+			tutorialSystem->vfn_0x38();
 	}
 }
 #pragma code_seg()

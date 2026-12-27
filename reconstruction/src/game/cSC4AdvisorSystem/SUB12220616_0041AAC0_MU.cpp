@@ -15,7 +15,7 @@ struct cIGZMessage2_0041AAC0 {
   V4 virtual cIGZStringArg_0041AAC0* Get3c();
 };
 struct cRZMessage2Standard_0041AAC0 {
-  V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetId(uint); V4 V1 virtual void SetData(int);
+  V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(uint); V4 V1 virtual void SetData1(int);
   cRZMessage2Standard_0041AAC0* Construct();
 };
 void* __cdecl AllocateMessage_0041AAC0(uint);
@@ -54,18 +54,18 @@ struct cRZDate_0041AAC0 {
   int InterfaceYear();   // 0x00912964, cGZDate_0041AAC0::Year on the cIGZDate part
 };
 struct cGZDate_0041AAC0 { char p[8]; cRZDate_0041AAC0 d; void Construct(); void Destruct(); };
-struct cIGZMessageServer2_0041AAC0 { V4 virtual void Post(cRZMessage2Standard_0041AAC0*, int); };
+struct cIGZMessageServer2_0041AAC0 { V4 virtual void MessagePost(cRZMessage2Standard_0041AAC0*, int); };
 extern cIGZMessageServer2_0041AAC0* DAT_00b43ccc_0041AAC0;
 struct cISC4City_0041AAC0 { V16 V4 V1 V1 virtual char B58(); };
 extern cISC4City_0041AAC0* DAT_00b43cec_0041AAC0;
-struct cISC424HourClock_0041AAC0 {
-  V4 V1 virtual void GetStart(cRZDate_0041AAC0*); V1 virtual int Now(); V4 V4 V1 V1 virtual char Paused();
+struct cISC4Simulator_0041AAC0 {
+  V4 V1 virtual void GetSimStartDate(cRZDate_0041AAC0*); V1 virtual int GetSimDate(); V4 V4 V1 V1 virtual char IsAnyPaused();
 };
-extern cISC424HourClock_0041AAC0* DAT_00b43d5c_0041AAC0;
+extern cISC4Simulator_0041AAC0* DAT_00b43d5c_0041AAC0;
 struct cISCLua_0041AAC0 { V16 V16 V16 V4 V4 virtual void E0(); virtual void E4(); virtual void E8(int); };
 struct cStopwatch_0041AAC0 { uint ElapsedMilliseconds(); void Restart(); };
 struct cISC4AdvisorSystem_0041AAC0 {
-  V4 V4 V4 V1 virtual void SetVar(const char*, double); V1 virtual void Post(uint, int);
+  V4 V4 V4 V1 virtual void SetGlobalValue(const char*, double); V1 virtual void PushEvent(uint, int);
   void PostTickMessage();
   void UpdateAdvisors(int);
   char ReloadScripts();
@@ -150,9 +150,9 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     holder.Set(created);
                 }
                 cRZMessage2Standard_0041AAC0* message = holder.p;
-                message->SetId(0xea917750);
-                message->SetData(show != 0);
-                DAT_00b43ccc_0041AAC0->Post(message, 0);
+                message->SetType(0xea917750);
+                message->SetData1(show != 0);
+                DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                 message->Release();
             }
             else
@@ -172,9 +172,9 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     }
                     holder.Set(created);
                     cRZMessage2Standard_0041AAC0* message = holder.p;
-                    message->SetId(0x4a91dd6e);
-                    message->SetData(RZHexToULong_0041AAC0(value.ToChar()));
-                    DAT_00b43ccc_0041AAC0->Post(message, 0);
+                    message->SetType(0x4a91dd6e);
+                    message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
+                    DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                     message->Release();
                 }
                 else
@@ -194,9 +194,9 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                         }
                         holder.Set(created);
                         cRZMessage2Standard_0041AAC0* message = holder.p;
-                        message->SetId(0x4a92ecef);
-                        message->SetData(RZHexToULong_0041AAC0(value.ToChar()));
-                        DAT_00b43ccc_0041AAC0->Post(message, 0);
+                        message->SetType(0x4a92ecef);
+                        message->SetData1(RZHexToULong_0041AAC0(value.ToChar()));
+                        DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                         message->Release();
                     }
                     else
@@ -216,8 +216,8 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                             }
                             holder.Set(created);
                             cRZMessage2Standard_0041AAC0* message = holder.p;
-                            message->SetId(0x8a917759);
-                            DAT_00b43ccc_0041AAC0->Post(message, 0);
+                            message->SetType(0x8a917759);
+                            DAT_00b43ccc_0041AAC0->MessagePost(message, 0);
                             message->Release();
                         }
                         else
@@ -244,7 +244,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
         case 0x26d31ec4:
         {
             cISC4AdvisorSystem_0041AAC0* system = (cISC4AdvisorSystem_0041AAC0*)((char*)this - 4);
-            system->Post(0xaa31a210, 0);
+            system->PushEvent(0xaa31a210, 0);
             system->PostTickMessage();
             if (lastDate >= 1)
             {
@@ -260,7 +260,7 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                 break;
             }
             cRZDate_0041AAC0 date;
-            date.Construct(DAT_00b43d5c_0041AAC0->Now());
+            date.Construct(DAT_00b43d5c_0041AAC0->GetSimDate());
             if (date.val > lastDate)
             {
                 lastDate = date.val;
@@ -272,19 +272,19 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
                     ((cISC4AdvisorSystem_0041AAC0*)((char*)this - 4))->UpdateAdvisors(1);
                 }
                 cISC4AdvisorSystem_0041AAC0* system = (cISC4AdvisorSystem_0041AAC0*)((char*)this - 4);
-                system->SetVar("g_year", (double)(uint)date.Year());
-                system->SetVar("g_month", (double)(uint)date.Month());
-                system->SetVar("g_day", (double)(uint)date.DayOfMonth());
-                system->SetVar("g_date", (double)(uint)date.val);
+                system->SetGlobalValue("g_year", (double)(uint)date.Year());
+                system->SetGlobalValue("g_month", (double)(uint)date.Month());
+                system->SetGlobalValue("g_day", (double)(uint)date.DayOfMonth());
+                system->SetGlobalValue("g_date", (double)(uint)date.val);
                 cGZDate_0041AAC0 startDate;
                 startDate.Construct();
-                DAT_00b43d5c_0041AAC0->GetStart(&startDate.d);
-                system->SetVar("g_year_count", (double)(uint)(date.Year() - startDate.d.InterfaceYear()));
+                DAT_00b43d5c_0041AAC0->GetSimStartDate(&startDate.d);
+                system->SetGlobalValue("g_year_count", (double)(uint)(date.Year() - startDate.d.InterfaceYear()));
                 startDate.Destruct();
             }
             else
             {
-                if (!(DAT_00b43d5c_0041AAC0->Paused() ? IsStopwatchExpired_0041AAC0(&timer) : false)) goto tick;
+                if (!(DAT_00b43d5c_0041AAC0->IsAnyPaused() ? IsStopwatchExpired_0041AAC0(&timer) : false)) goto tick;
             }
             if (reloadPending)
             {

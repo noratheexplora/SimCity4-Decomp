@@ -21,13 +21,13 @@ public:
 	V4 V1 V1 V1
 	virtual void GetPosition(cS3DVector3_0054FC30 *position);             // +0x1c
 	V16 V4 V1 V1 V1
-	virtual bool IsFlagSet(unsigned int flag);                   // +0x7c
+	virtual bool CheckAutomataFlag(unsigned int flag);                   // +0x7c
 	V16 V16 V4 V4 V1
 	virtual bool CanFollow_0054FC30(cSC4TrafficAutomaton_0054FC30 *other);         // +0x124
 	V4 V4 V1 V1 V1
 	virtual bool vfn_0x154();
 	V16 V16 V16 V1 V1
-	virtual unsigned int GetDirectionFlags();                    // +0x220
+	virtual unsigned int GetPathKey();                    // +0x220
 	V1 V1 V1
 	virtual const cS3DVector3_0054FC30 &vfn_0x230_0054FC30();
 	char pad_0x04[0x1ec - 4];
@@ -40,18 +40,18 @@ struct cSC4TrafficTile_0054FC30
 	char pad_0x00[0x1c];
 	AutomatonList_0054FC30 mAutomata;   // +0x1c
 };
-struct cISC4TrafficTileMap_0054FC30
+struct cISC4TrafficNetwork_0054FC30
 {
 	V16
-	virtual cSC4TrafficTile_0054FC30 *GetTile(unsigned int tileKey);      // +0x40
+	virtual cSC4TrafficTile_0054FC30 *GetTileInfoByNetwork(unsigned int tileKey);      // +0x40
 };
-extern cISC4TrafficTileMap_0054FC30 *DAT_00b43d54_0054FC30;
+extern cISC4TrafficNetwork_0054FC30 *DAT_00b43d54_0054FC30;
 extern float DAT_00b2293c_0054FC30;
 #pragma code_seg(".text$0054FC30")
 cSC4TrafficAutomaton_0054FC30 *cSC4TrafficAutomaton_0054FC30::FindLeaderInTile(unsigned int tileKey, unsigned int direction, unsigned int entryMask, unsigned int exitMask)
 {
 	cSC4TrafficAutomaton_0054FC30 *leader = 0;
-	cSC4TrafficTile_0054FC30 *tile = DAT_00b43d54_0054FC30->GetTile(tileKey);
+	cSC4TrafficTile_0054FC30 *tile = DAT_00b43d54_0054FC30->GetTileInfoByNetwork(tileKey);
 	if (tile)
 	{
 		float bestDistance = FLT_MAX;
@@ -67,9 +67,9 @@ cSC4TrafficAutomaton_0054FC30 *cSC4TrafficAutomaton_0054FC30::FindLeaderInTile(u
 			cSC4TrafficAutomaton_0054FC30 *other = *it;
 			if (!other->vfn_0x154() && CanFollow_0054FC30(other))
 			{
-				if (other->IsFlagSet(0x2000)
-					|| (other->GetDirectionFlags() & entryMask) == (direction & entryMask)
-					|| (other->GetDirectionFlags() & exitMask) == (direction & exitMask))
+				if (other->CheckAutomataFlag(0x2000)
+					|| (other->GetPathKey() & entryMask) == (direction & entryMask)
+					|| (other->GetPathKey() & exitMask) == (direction & exitMask))
 				{
 					cS3DVector3_0054FC30 otherPosition_0054FC30(DAT_00b2293c_0054FC30, DAT_00b2293c_0054FC30, DAT_00b2293c_0054FC30);
 					other->GetPosition(&otherPosition_0054FC30);

@@ -141,7 +141,7 @@ public:
 	virtual void vfn_0x20_00775CC0();
 	virtual void vfn_0x24_00775CC0();
 	virtual void vfn_0x28_00775CC0();
-	virtual cIGZWin *GetMainWindow();   // 0x2c
+	virtual cIGZWin *GetParentWin();   // 0x2c
 	virtual void vfn_0x30_00775CC0();
 	virtual void vfn_0x34_00775CC0();
 	virtual void vfn_0x38_00775CC0();
@@ -165,9 +165,9 @@ public:
 	virtual void vfn_0x80_00775CC0();
 	virtual void vfn_0x84_00775CC0();
 	virtual void vfn_0x88_00775CC0();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual void vfn_0x90_00775CC0();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **ppv);   // 0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
 	virtual void vfn_0x98_00775CC0();
 	virtual void vfn_0x9c_00775CC0();
 	virtual void vfn_0xa0_00775CC0();
@@ -316,7 +316,7 @@ public:
 	virtual void vfn_0x54_00775CC0();
 	virtual void vfn_0x58_00775CC0();
 	virtual void vfn_0x5c_00775CC0();
-	virtual bool IsModal(cIGZWin *window);   // 0x60
+	virtual bool IsWindowValid(cIGZWin *window);   // 0x60
 	virtual void vfn_0x64_00775CC0();
 	virtual void vfn_0x68_00775CC0();
 	virtual void vfn_0x6c_00775CC0();
@@ -328,14 +328,14 @@ public:
 	virtual void vfn_0x84_00775CC0();
 	virtual void vfn_0x88_00775CC0();
 	virtual void vfn_0x8c_00775CC0();
-	virtual cIGZWin *GetModalWindow();   // 0x90
-	virtual void EndModal(cIGZWin *window);   // 0x94
+	virtual cIGZWin *GZGetFocus();   // 0x90
+	virtual void GZSetFocus(cIGZWin *window);   // 0x94
 	virtual void vfn_0x98_00775CC0();
 	virtual void vfn_0x9c_00775CC0();
 	virtual void vfn_0xa0_00775CC0();
-	virtual void DoModal(cIGZWin *window);   // 0xa4
+	virtual void DoModalWin(cIGZWin *window);   // 0xa4
 };
-class cIGZCanvasInput_00775CC0
+class cSLWinLocationSaver_00775CC0
 {
 public:
 	virtual void vfn_0x00_00775CC0();
@@ -344,13 +344,13 @@ public:
 	virtual void vfn_0x0c_00775CC0();
 	virtual void vfn_0x10_00775CC0();
 	virtual void vfn_0x14_00775CC0();
-	virtual void Pop(cIGZWin *window);   // 0x18
+	virtual void SaveWindowLocation(cIGZWin *window);   // 0x18
 	virtual void vfn_0x1c_00775CC0();
 	virtual void vfn_0x20_00775CC0();
 	virtual void vfn_0x24_00775CC0();
-	virtual void Push(cIGZWin *window, int flag);   // 0x28
+	virtual void RestoreWindowLocation(cIGZWin *window, int flag);   // 0x28
 };
-extern cIGZCanvasInput_00775CC0 *DAT_00b43ce0_00775CC0;
+extern cSLWinLocationSaver_00775CC0 *DAT_00b43ce0_00775CC0;
 cIGZWinMgr *RZGetWindowManager_00775CC0();   // 0x00913C46
 bool LoadWindow_00775CC0(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id, uint32_t iid, void **ppv);   // 0x005F9480
 
@@ -412,7 +412,7 @@ public:
 void cSC4PickSimWinProc_00775CC0::Init()
 {
 	cIGZWinMgr *windowManager = RZGetWindowManager_00775CC0();
-	cRZAutoRefCount<cIGZWin> previousModal_00775CC0(windowManager->GetModalWindow());
+	cRZAutoRefCount<cIGZWin> previousFocus_00775CC0(windowManager->GZGetFocus());
 	cGZPersistResourceKey key;
 	key.type = 0;
 	key.group = 0x96a006b0;
@@ -420,16 +420,16 @@ void cSC4PickSimWinProc_00775CC0::Init()
 	if (LoadWindow_00775CC0(key, 0, 0x6a243d9e, 0x5386d516, dialog.AsPPVoid()))
 		dialog->SetWinProc(this);
 	cRZAutoRefCount<cIGZWin> window(dialog->AsIGZWin());
-	cRZAutoRefCount<cIGZWin> main(window->GetMainWindow());
+	cRZAutoRefCount<cIGZWin> main(window->GetParentWin());
 	cRZAutoRefCount<cIGZWinStyled_00775CC0> styled;
-	dialog->AsIGZWin()->GetMainWindow()->GetChildWindowFromID(0x6a243d9f)->SetFlag(1, false);
-	if (main->GetChildAs(0x8a243f1f, 0x231a1c57, styled.AsPPVoid()))
+	dialog->AsIGZWin()->GetParentWin()->GetChildWindowFromIDRecursive(0x6a243d9f)->SetFlag(1, false);
+	if (main->GetChildAsRecursive(0x8a243f1f, 0x231a1c57, styled.AsPPVoid()))
 		styled->SetStyle(0x80);
-	if (main->GetChildAs(0x8a243f6e, 0x231a1c57, styled.AsPPVoid()))
+	if (main->GetChildAsRecursive(0x8a243f6e, 0x231a1c57, styled.AsPPVoid()))
 		styled->SetStyle(0x800);
-	main->GetChildWindowFromID(0xea57da77)->SetNotificationTarget(window);
+	main->GetChildWindowFromIDRecursive(0xea57da77)->SetNotificationTarget(window);
 	cRZAutoRefCount<cIGZWinCombo_00775CC0> zodiac;
-	if (main->GetChildAs(0xaa243f5e, 0x412ce496, zodiac.AsPPVoid()))
+	if (main->GetChildAsRecursive(0xaa243f5e, 0x412ce496, zodiac.AsPPVoid()))
 	{
 		zodiac->RemoveAllItems();
 		zodiac->InsertItem(cRZString(cSLString_00775CC0(0x6a231eaa, 0xea822e90, 1)), -2);
@@ -451,7 +451,7 @@ void cSC4PickSimWinProc_00775CC0::Init()
 	order = new uint32_t[simCount];
 	for (uint32_t i = 0; i < simCount; i++)
 		order[i] = i;
-	cIGZWin *list = window->GetChildWindowFromID(0x2a243df9);
+	cIGZWin *list = window->GetChildWindowFromIDRecursive(0x2a243df9);
 	if (list)
 		list->SetFlag(2, pool->HasSimFiles());
 	SetupPickSims_00775CC0(firstSim);
@@ -461,12 +461,12 @@ void cSC4PickSimWinProc_00775CC0::Init()
 	active = true;
 	{
 		cSC4AutoGamePause_00775CC0 pause_00775CC0(false, true, true, true);
-		DAT_00b43ce0_00775CC0->Push(window, 1);
-		windowManager->DoModal(window);
-		DAT_00b43ce0_00775CC0->Pop(window);
+		DAT_00b43ce0_00775CC0->RestoreWindowLocation(window, 1);
+		windowManager->DoModalWin(window);
+		DAT_00b43ce0_00775CC0->SaveWindowLocation(window);
 	}
-	if (windowManager->IsModal(previousModal_00775CC0))
-		windowManager->EndModal(previousModal_00775CC0);
+	if (windowManager->IsWindowValid(previousFocus_00775CC0))
+		windowManager->GZSetFocus(previousFocus_00775CC0);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

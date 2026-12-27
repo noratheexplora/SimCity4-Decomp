@@ -183,7 +183,7 @@ public:
 	virtual bool SetFieldVariant(cIGZVariant *value);           // +0xc8
 };
 class cISCCohort_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual void vfn_0x14_0067C590(); virtual void vfn_0x18_0067C590(); virtual void vfn_0x1c_0067C590(); virtual void vfn_0x20_0067C590(); virtual void vfn_0x24_0067C590(); virtual void vfn_0x28_0067C590(); virtual void GetKey(sResourceKey_0067C590 &key); };   // +0x2c
-class cIGZPersistResource_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual uint32_t GetClassID(); };   // +0x14
+class cIGZPersistResource_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual uint32_t GetType(); };   // +0x14
 class cISCPropertyHolder_0067C590 { public: virtual void vfn_0x00_0067C590(); virtual void vfn_0x04_0067C590(); virtual void vfn_0x08_0067C590(); virtual void vfn_0x0c_0067C590(); virtual void vfn_0x10_0067C590(); virtual void vfn_0x14_0067C590(); virtual void vfn_0x18_0067C590(); virtual void vfn_0x1c_0067C590(); virtual void vfn_0x20_0067C590(); virtual cISCCohort_0067C590 *GetParentCohort(); };   // +0x24
 struct sPropertyEntry_0067C590 { uint32_t id; cISCProperty_0067C590 *property; };
 class cSCResExemplar_0067C590 : public cISCPropertyHolder_0067C590, public cIGZPersistResource_0067C590
@@ -454,7 +454,7 @@ static __declspec(noinline) bool WritePropertyText_0067C590(cIGZPersistDBSerialR
 bool cSCResExemplarFactory_0067C590::SerialWrite(cIGZPersistResource_0067C590 &resource, cIGZPersistDBSerialRecord_0067C590 &record)
 {
 	bool ok = false;
-	if (resource.GetClassID() == 0x6534284a)
+	if (resource.GetType() == 0x6534284a)
 	{
 		cSCResExemplar_0067C590 &exemplar = static_cast<cSCResExemplar_0067C590 &>(resource);
 		sResourceKey_0067C590 parentKey;

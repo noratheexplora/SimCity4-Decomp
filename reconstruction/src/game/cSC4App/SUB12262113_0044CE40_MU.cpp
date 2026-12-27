@@ -152,12 +152,12 @@ class cIGZLanguageManager_0044CE40 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_0044CE40(); virtual void vfn_0x10_0044CE40(); virtual void vfn_0x14_0044CE40(); virtual void vfn_0x18_0044CE40(); virtual void vfn_0x1C_0044CE40();
 	virtual void SetCurrentLanguage(uint32_t language);   // +0x20
-	virtual bool IsLanguageSupported(uint32_t language);   // +0x24
-	virtual uint32_t GetDefaultLanguage();   // +0x28
+	virtual bool CanSwitchToLanguage(uint32_t language);   // +0x24
+	virtual uint32_t GetCurrentSystemLanguage();   // +0x28
 	virtual void vfn_0x2C_0044CE40(); virtual void vfn_0x30_0044CE40(); virtual void vfn_0x34_0044CE40(); virtual void vfn_0x38_0044CE40(); virtual void vfn_0x3C_0044CE40(); virtual void vfn_0x40_0044CE40();
 	virtual void vfn_0x44_0044CE40();
-	virtual bool GetLanguageFromName(const cIGZString &name, uint32_t &language);   // +0x48
-	virtual bool GetLanguageFromCode(const cIGZString &name, uint32_t &language);   // +0x4C
+	virtual bool GetLanguageIDFromLanguageEnglishName(const cIGZString &name, uint32_t &language);   // +0x48
+	virtual bool GetLanguageIDFromLanguageLocalName(const cIGZString &name, uint32_t &language);   // +0x4C
 };
 cIGZLanguageManager_0044CE40 *RZGetLanguageManager_0044CE40();                       // 0x00913D7A
 bool SC4GetSystemLanguage_0044CE40(uint32_t *language, uint32_t *region);   // 0x005FAEF0
@@ -290,23 +290,23 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 			// a named language that is not supported, or none at all, falls back to the system's language
 			if (languageName_0044CE40.size() == 0)
 				goto useSystemLanguage;
-			if (languageManager->GetLanguageFromName(languageName_0044CE40, language))
+			if (languageManager->GetLanguageIDFromLanguageEnglishName(languageName_0044CE40, language))
 			{
-				if (!languageManager->IsLanguageSupported(language))
+				if (!languageManager->CanSwitchToLanguage(language))
 					goto useSystemLanguage;
 			}
-			else if (!languageManager->GetLanguageFromCode(languageName_0044CE40, language) || !languageManager->IsLanguageSupported(language))
+			else if (!languageManager->GetLanguageIDFromLanguageLocalName(languageName_0044CE40, language) || !languageManager->CanSwitchToLanguage(language))
 			{
 			useSystemLanguage:
-				if (!SC4GetSystemLanguage_0044CE40(&language, &region) || !languageManager->IsLanguageSupported(language))
+				if (!SC4GetSystemLanguage_0044CE40(&language, &region) || !languageManager->CanSwitchToLanguage(language))
 				{
-					language = languageManager->GetDefaultLanguage();
-					if (!languageManager->IsLanguageSupported(language))
+					language = languageManager->GetCurrentSystemLanguage();
+					if (!languageManager->CanSwitchToLanguage(language))
 					{
 						// (the binary tests `language`, not `candidate`)
 						for (uint32_t candidate = 1; candidate < 45; candidate++)
 						{
-							if (languageManager->IsLanguageSupported(language))
+							if (languageManager->CanSwitchToLanguage(language))
 							{
 								language = candidate;
 								break;

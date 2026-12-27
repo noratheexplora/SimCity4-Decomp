@@ -18,7 +18,7 @@ R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
-R ?clear@?$_List_base@V?$cRZAutoRefCount@UcISC4City_00779060@@@@V?$ListAlloc_00779060@V?$cRZAutoRefCount@UcISC4City_00779060@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@UcISC4RegionalCity_00779060@@@@V?$ListAlloc_00779060@V?$cRZAutoRefCount@UcISC4RegionalCity_00779060@@@@@@@_STL@@QAEXXZ
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
 R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
 R ??0cRZString@@QAE@XZ

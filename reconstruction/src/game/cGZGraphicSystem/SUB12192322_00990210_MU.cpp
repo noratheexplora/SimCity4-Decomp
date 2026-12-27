@@ -100,7 +100,7 @@ class cIGZCOM : public cIGZUnknown
 public:
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);   // +0x0C
 	virtual void vfn_0x10_00990210();
-	virtual void AddLibraryPath(const cIGZString &path);                         // +0x14
+	virtual void AddLibrary(const cIGZString &path);                         // +0x14
 };
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -149,9 +149,9 @@ void CallbackDriverLoad_00990210(const cRZString &key, const cRZString &value, t
 		RZGetServiceE0203660String04_00990210(appDir);
 		path = appDir + dllName_00990210;
 		if (RZFileExists_00990210(path))
-			GZCOM()->AddLibraryPath(path);
+			GZCOM()->AddLibrary(path);
 		else if (RZFileExists_00990210(dllName_00990210))
-			GZCOM()->AddLibraryPath(dllName_00990210);
+			GZCOM()->AddLibrary(dllName_00990210);
 	}
 	if (drivers)
 	{

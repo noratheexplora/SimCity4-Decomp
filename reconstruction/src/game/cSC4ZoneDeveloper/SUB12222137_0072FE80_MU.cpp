@@ -23,7 +23,7 @@ class cISC4NetworkOccupant_0072FE80 : public cIGZUnknown
 {
 public:
 	SLOTS16_0072FE80(slotA) SLOTS16_0072FE80(slotB) SLOTS4_0072FE80(slotC) SLOTS4_0072FE80(slotD) SLOTS4_0072FE80(slotE)
-	virtual bool HasConnection(int edge, uint32_t networkType);   // +0xBC
+	virtual bool ConnectsToNeighbor(int edge, uint32_t networkType);   // +0xBC
 };
 class cISC4NetworkManager_0072FE80 : public cIGZUnknown
 {
@@ -74,7 +74,7 @@ bool cSC4ZoneDeveloper_0072FE80::ConnectsAcrossEdge(int x, int z, uint32_t netwo
 	}
 	bool connected = false;
 	cISC4NetworkOccupant_0072FE80 *occupant = GetNetworkOccupant_0072FE80(x, z, networkMask);
-	if (occupant && occupant->HasConnection(edgeIndex, networkType))
+	if (occupant && occupant->ConnectsToNeighbor(edgeIndex, networkType))
 		connected = true;
 	else if (!mUpdateZone && (networkMask & 0x808))
 	{

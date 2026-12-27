@@ -40,7 +40,7 @@ class cISC4City_00558510
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4AutomataManager_00558510 *GetAutomataManager();                         // +0xa0
+	virtual cISC4AutomataManager_00558510 *GetTrafficNetwork();                         // +0xa0
 };
 extern cISC4City_00558510 *DAT_00b43cec_00558510;
 class cISC4PathFollower_00558510
@@ -114,7 +114,7 @@ public:
 bool cSC4Train_00558510::DoPathTick(float elapsed)
 {
 	bool result = true;
-	DAT_00b43cec_00558510->GetAutomataManager();
+	DAT_00b43cec_00558510->GetTrafficNetwork();
 	float currentSpeed = GetSpeed_00558510();
 	float step = GetSpeedFactor_00558510() * currentSpeed * elapsed;
 	speed = currentSpeed;

@@ -34,9 +34,9 @@ struct cTract_007068E0
 	char pad_0x28[0x38 - 0x28];
 	cRZRect area;                                // +0x38
 };
-struct cISC4Demand_007068E0 { V4 V1 V1 V1 virtual int GetKind(); };                                      // +0x1c
-struct cISC4LotConfiguration_007068E0 { V4 V1 V1 V1 virtual void GetDimensions(int *width, int *depth); };   // +0x1c
-struct cSC4MessageSender_007068E0 { V4 V1 V1 V1 virtual void Post(int, LotRefList_007068E0 *lots, int, int, int, int, int, int); };   // +0x1c
+struct cISC4GrowthDeveloper_007068E0 { V4 V1 V1 V1 virtual int GetPurpose(); };                                      // +0x1c
+struct cISC4LotConfiguration_007068E0 { V4 V1 V1 V1 virtual void GetSize(int *width, int *depth); };   // +0x1c
+struct cISC4Demolition_007068E0 { V4 V1 V1 V1 virtual void DemolishLots(int, LotRefList_007068E0 *lots, int, int, int, int, int, int); };   // +0x1c
 struct cISC4LotManager_007068E0
 {
 	V16 V4 V1 V1
@@ -44,15 +44,15 @@ struct cISC4LotManager_007068E0
 	V1
 	virtual void DeleteLot(cISC4Lot_007068E0 *lot);                                                      // +0x60
 };
-struct cISC4View_007068E0 { V64 V4 virtual void Invalidate(int, int, const cRZRect *area, int); };              // +0x110
-extern cSC4MessageSender_007068E0 *gMessageSender_007068E0;        // 0x00B43D00
-extern cISC4View_007068E0 *gView_007068E0;                         // 0x00B43CF4
+struct cISTETerrain_007068E0 { V64 V4 virtual void RedisplayTerrain(int, int, const cRZRect *area, int); };              // +0x110
+extern cISC4Demolition_007068E0 *gDemolition_007068E0;        // 0x00B43D00
+extern cISTETerrain_007068E0 *gTerrain_007068E0;                         // 0x00B43CF4
 struct cSC4TractDeveloper_007068E0
 {
 	char pad_0x0[0x2c];
 	cISC4LotManager_007068E0 *lotManager;                 // +0x2c
 	char pad_0x30[0x80 - 0x30];
-	cISC4Demand_007068E0 *demand;                         // +0x80
+	cISC4GrowthDeveloper_007068E0 *growthDeveloper;                         // +0x80
 	char pad_0x84[0xc0 - 0x84];
 	int capacity;                                // +0xc0
 	char pad_0xc4[0xf0 - 0xc4];
@@ -73,31 +73,31 @@ bool cSC4TractDeveloper_007068E0::PerformAggregation(cTract_007068E0 *tract, cIS
 			lotResults.erase(found);
 		LotRefList_007068E0 removed;
 		removed.push_back(cRZAutoRefCount<cISC4Lot_007068E0>(lot));
-		gMessageSender_007068E0->Post(1, &removed, 0, 0x800, 0, 0, 0, 0);
+		gDemolition_007068E0->DemolishLots(1, &removed, 0, 0x800, 0, 0, 0, 0);
 		lotManager->DeleteLot(lot);
 		lot->Release();
 	}
 	capacity -= tract->capacity;
 	*newLot = 0;
 	int facing = tract->facing;
-	int kind = demand->GetKind();
+	int kind = growthDeveloper->GetPurpose();
 	if (kind >= 5 && kind <= 8)
 	{
 		int width, depth;
-		configuration->GetDimensions(&width, &depth);
+		configuration->GetSize(&width, &depth);
 		if (width == depth)
 			facing = -1;
 	}
 	const cRZRect &area = tract->area;
 	lotManager->CreateLot(area.topLeft, area.CellsX(), area.CellsZ(), facing, newLot, 0, 0, 0);
-	if (cISC4View_007068E0 *view = gView_007068E0)
+	if (cISTETerrain_007068E0 *terrain = gTerrain_007068E0)
 	{
 		cRZRect dirty;
 		dirty.topLeft.x = area.topLeft.x;
 		dirty.bottomRight.x = area.bottomRight.x;
 		dirty.topLeft.z = area.topLeft.z;
 		dirty.bottomRight.z = area.bottomRight.z;
-		view->Invalidate(0, 0, &dirty, 0);
+		terrain->RedisplayTerrain(0, 0, &dirty, 0);
 	}
 	return *newLot != 0;
 }

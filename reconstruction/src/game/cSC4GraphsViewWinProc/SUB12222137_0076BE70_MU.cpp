@@ -77,20 +77,20 @@ class cIGZLineGraph_0076BE70 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70();
-	virtual void SetSeriesCapacity(uint32_t count);   // +0x14
+	virtual void SetSeriesCount(uint32_t count);   // +0x14
 	virtual void vfn_0x18_0076BE70(); virtual void vfn_0x1C_0076BE70();
 	virtual void RemoveAllSeries();                   // +0x20
 	virtual void vfn_0x24_0076BE70(); virtual void vfn_0x28_0076BE70(); virtual void vfn_0x2C_0076BE70(); virtual void vfn_0x30_0076BE70();
 	virtual void vfn_0x34_0076BE70();
-	virtual void SetSeries(const LineGraphSeriesInfo_0076BE70 &info, uint32_t index);   // +0x38
+	virtual void SetSeriesInfo(const LineGraphSeriesInfo_0076BE70 &info, uint32_t index);   // +0x38
 	virtual void vfn_0x3C_0076BE70(); virtual void vfn_0x40_0076BE70();
-	virtual void SetAxisLabel(const cRZString &label, int column);             // +0x44
+	virtual void InsertCategoryName(const cRZString &label, int column);             // +0x44
 	virtual void vfn_0x48_0076BE70();
-	virtual void Refresh();                                                    // +0x4C
-	virtual void AddPoint(float value, int series, int column);                // +0x50
+	virtual void RemoveCategoryNames();                                                    // +0x4C
+	virtual void InsertData(float value, int series, int column);                // +0x50
 	virtual void vfn_0x54_0076BE70(); virtual void vfn_0x58_0076BE70(); virtual void vfn_0x5C_0076BE70(); virtual void vfn_0x60_0076BE70();
-	virtual float GetMaximum(int axis);   // +0x64
-	virtual float GetMinimum(int axis);   // +0x68
+	virtual float GetHighestAxisValue(int axis);   // +0x64
+	virtual float GetLowestAxisValue(int axis);   // +0x68
 };
 class cIGZAreaGraph_0076BE70 : public cIGZUnknown
 {
@@ -110,7 +110,7 @@ class cIGZWinBtn_0076BE70 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0076BE70();
-	virtual bool IsChecked(int state);   // +0x10
+	virtual bool GetBtnFlag(int state);   // +0x10
 };
 
 // The graph window: the axis settings are its second interface.
@@ -156,16 +156,16 @@ class cISC4Simulator_0076BE70 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70();
-	virtual void GetSimDate(cIGZDate_0076BE70 &date);   // +0x14
+	virtual void GetSimStartDate(cIGZDate_0076BE70 &date);   // +0x14
 	virtual void vfn_0x18_0076BE70(); virtual void vfn_0x1C_0076BE70();
 	virtual uint32_t GetSimDateNumber();       // +0x20
 };
-class cISC4DataHistory_0076BE70 : public cIGZUnknown
+class cISC4HistoryWarehouse_0076BE70 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70(); virtual void vfn_0x14_0076BE70(); virtual void vfn_0x18_0076BE70();
 	virtual void vfn_0x1C_0076BE70();
-	virtual bool GetValue(uint32_t id, const cIGZDate_0076BE70 &date, float &value);   // +0x20
+	virtual bool GetPoint(uint32_t id, const cIGZDate_0076BE70 &date, float &value);   // +0x20
 };
 class cISC4City_0076BE70 : public cIGZUnknown
 {
@@ -178,7 +178,7 @@ public:
 	virtual void vfn_0x5C_0076BE70(); virtual void vfn_0x60_0076BE70(); virtual void vfn_0x64_0076BE70(); virtual void vfn_0x68_0076BE70();
 	virtual void vfn_0x6C_0076BE70(); virtual void vfn_0x70_0076BE70(); virtual void vfn_0x74_0076BE70(); virtual void vfn_0x78_0076BE70();
 	virtual void vfn_0x7C_0076BE70();
-	virtual cISC4DataHistory_0076BE70 *GetDataHistory();   // +0x80
+	virtual cISC4HistoryWarehouse_0076BE70 *GetHistoryWarehouse();   // +0x80
 };
 class cIGZGraphicSystem : public cIGZUnknown
 {
@@ -252,7 +252,7 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 				break;
 			cGZDate_0076BE70 today_0076BE70(gSimulator_0076BE70->GetSimDateNumber());
 			cGZDate_0076BE70 firstDay_0076BE70(today_0076BE70.Hash() - 60);
-			cISC4DataHistory_0076BE70 *history = gCity_0076BE70->GetDataHistory();
+			cISC4HistoryWarehouse_0076BE70 *history = gCity_0076BE70->GetHistoryWarehouse();
 			cFloatVector_0076BE70 lines[16];
 			for (uint32_t line = 0; line < mLineCount; line++)
 				lines[line].resize(mSeriesCount, 0.0f);
@@ -260,7 +260,7 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 			{
 				sGraphSeries_0076BE70 &series = mSeries[i];
 				float value;
-				if (!history->GetValue(series.dataID, today_0076BE70, value))
+				if (!history->GetPoint(series.dataID, today_0076BE70, value))
 					value = 0.0f;
 				if (series.operation == kOpLogarithmic && mMaximum != -FLT_MAX && mMinimum != FLT_MAX)
 				{
@@ -333,14 +333,14 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 			uint32_t daysPerColumn = gTimeScales_0076BE70[mTimeScale].daysPerColumn;
 			uint32_t visibleCount = 0;
 			graph->RemoveAllSeries();
-			graph->SetSeriesCapacity(mSeriesCount);
+			graph->SetSeriesCount(mSeriesCount);
 			for (uint32_t i = 0; i < mSeriesCount; i++)
 			{
 				sGraphSeries_0076BE70 &series = mSeries[i];
 				cIGZWinBtn_0076BE70 *button;
 				if (mpGraph->GetChildAs(0x4000000 + i, 0x8810, (void **)&button))
 				{
-					bool visible = button->IsChecked(1);
+					bool visible = button->GetBtnFlag(1);
 					series.visible = visible;
 					mSeriesVisibility[series.dataID] = visible;
 				}
@@ -354,15 +354,15 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 					info.color = RZGetGraphicSystem()->MakeColor(series.red, series.green, series.blue);
 					info.lineWidth = 1;
 					info.name.erase(0, std::string::npos);
-					graph->SetSeries(info, visibleCount);
+					graph->SetSeriesInfo(info, visibleCount);
 					visibleCount++;
 				}
 			}
 
 			cGZDate_0076BE70 columnDate_0076BE70(gSimulator_0076BE70->GetSimDateNumber() - 4);
-			cGZDate_0076BE70 today_0076BE70;
-			gSimulator_0076BE70->GetSimDate(today_0076BE70);
-			cISC4DataHistory_0076BE70 *history = gCity_0076BE70->GetDataHistory();
+			cGZDate_0076BE70 startDate_0076BE70;
+			gSimulator_0076BE70->GetSimStartDate(startDate_0076BE70);
+			cISC4HistoryWarehouse_0076BE70 *history = gCity_0076BE70->GetHistoryWarehouse();
 			columnDate_0076BE70.Set((columnDate_0076BE70.Hash() + daysPerColumn - 1) / daysPerColumn * daysPerColumn);
 			columnDate_0076BE70.Set(columnDate_0076BE70.Hash() - (columns + 1) * daysPerColumn);
 			int columnsLeft = columns + 1;
@@ -379,16 +379,16 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 					sGraphSeries_0076BE70 &series = mSeries[i];
 					if (series.visible)
 					{
-						if (!(today_0076BE70 < columnDate_0076BE70))
+						if (!(startDate_0076BE70 < columnDate_0076BE70))
 						{
 							value = 0.0f;
 							secondValue = 0.0f;
 						}
 						else
 						{
-							if (!history->GetValue(series.dataID, nextDate_0076BE70, value))
+							if (!history->GetPoint(series.dataID, nextDate_0076BE70, value))
 								value = 0.0f;
-							if (series.operation != kOpNone && !history->GetValue(series.secondDataID, nextDate_0076BE70, secondValue))
+							if (series.operation != kOpNone && !history->GetPoint(series.secondDataID, nextDate_0076BE70, secondValue))
 								secondValue = 0.0f;
 						}
 						switch (series.operation)
@@ -410,18 +410,18 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 							break;
 						}
 						value *= series.scale;
-						graph->AddPoint(value, visibleIndex, -1);
+						graph->InsertData(value, visibleIndex, -1);
 						visibleIndex++;
 					}
 				}
 				columnDate_0076BE70 = nextDate_0076BE70;
 			} while (--columnsLeft);
-			graph->Refresh();
-			graph->SetAxisLabel(cSLString_0076BE70(0x6a231eaa, gTimeScales_0076BE70[mTimeScale].labelID + 1, true), 0);
-			graph->SetAxisLabel(cSLString_0076BE70(0x6a231eaa, 0x8a5d420d, true), columns);
+			graph->RemoveCategoryNames();
+			graph->InsertCategoryName(cSLString_0076BE70(0x6a231eaa, gTimeScales_0076BE70[mTimeScale].labelID + 1, true), 0);
+			graph->InsertCategoryName(cSLString_0076BE70(0x6a231eaa, 0x8a5d420d, true), columns);
 
-			float maximum = graph->GetMaximum(1);
-			float minimum = graph->GetMinimum(1);
+			float maximum = graph->GetHighestAxisValue(1);
+			float minimum = graph->GetLowestAxisValue(1);
 			float step;
 			if (minimum > 0.0)
 				minimum = 0.0f;

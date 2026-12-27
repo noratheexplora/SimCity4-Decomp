@@ -4,7 +4,7 @@
 typedef unsigned int uint32_t;
 struct cS3DVector3_004BBAF0 { float x, y, z; };
 
-class cISC43DRender_004BBAF0
+class cISC4View3DWin_004BBAF0
 {
 public:
     V4_004BBAF0(0) V4_004BBAF0(1) V4_004BBAF0(2) V4_004BBAF0(3) V4_004BBAF0(4) V4_004BBAF0(5) V4_004BBAF0(6) V4_004BBAF0(7) V4_004BBAF0(8)
@@ -37,7 +37,7 @@ public:
     V4_004BBAF0(1) virtual void vfn_0x20_004BBAF0(); virtual void vfn_0x24_004BBAF0(); virtual void vfn_0x28_004BBAF0();
     virtual void SendAudioMessage(uint32_t message, uint32_t arg1, int arg2, int arg3, int arg4);
 };
-class cISC4EffectsManager_004BBAF0
+class cISC4AuraSimulator_004BBAF0
 {
 public:
     V4_004BBAF0(0) virtual void vfn_0x10_004BBAF0(); virtual void vfn_0x14_004BBAF0();
@@ -45,7 +45,7 @@ public:
 };
 extern cISC4BudgetSimulator_004BBAF0 *gBudgetSim_004BBAF0;      // 0x00B43D64
 extern cIGZAudioSystem_004BBAF0 *gAudioSystem_004BBAF0;         // 0x00B43CB8
-extern cISC4EffectsManager_004BBAF0 *gEffectsManager_004BBAF0;  // 0x00B43D60
+extern cISC4AuraSimulator_004BBAF0 *gAuraSimulator_004BBAF0;  // 0x00B43D60
 void *GetAudioSoundManager_004BBAF0();                 // 0x004BB9E0
 uint32_t GetNewSoundInstanceID_004BBAF0();             // 0x004F7BB0
 bool IsWaterTerrain_004BBAF0(float x, float z);        // 0x004BBAA0
@@ -58,7 +58,7 @@ public:
     bool OnMouseDownL(int x, int y, uint32_t modifiers);
 private:
     char pad_0x08[0x1c - 8];                // (the class is 8-byte aligned)
-    cISC43DRender_004BBAF0 *mRenderer;              // +0x1c
+    cISC4View3DWin_004BBAF0 *mView3DWin;              // +0x1c
     char pad_0x20[8];
     int mFloraType;                        // +0x28
     cISC4FloraSimulator_004BBAF0 *mFloraSim;        // +0x2c
@@ -74,7 +74,7 @@ private:
 bool cSC4ViewInputControlFlora_004BBAF0::OnMouseDownL(int x, int y, uint32_t modifiers)
 {
     cS3DVector3_004BBAF0 position;
-    if (mRenderer && mRenderer->PickTerrain(x, y, &position, 0))
+    if (mView3DWin && mView3DWin->PickTerrain(x, y, &position, 0))
     {
         cISC4BudgetSimulator_004BBAF0 *budget = gBudgetSim_004BBAF0;
         if (gBudgetSim_004BBAF0->GetTotalFunds() >= mCost)
@@ -92,9 +92,9 @@ bool cSC4ViewInputControlFlora_004BBAF0::OnMouseDownL(int x, int y, uint32_t mod
                 if (budget->WithdrawFunds(mCost))
                 {
                     mTotalCost += mCost;
-                    mRenderer->ShowCost((int)mTotalCost, (int)mCost);
+                    mView3DWin->ShowCost((int)mTotalCost, (int)mCost);
                 }
-                gEffectsManager_004BBAF0->AddDirt(position.x, position.z, 1);
+                gAuraSimulator_004BBAF0->AddDirt(position.x, position.z, 1);
             }
             else if (IsWaterTerrain_004BBAF0(position.x, position.z))
                 PlayResultSound_004BBAF0(0xaa62c9d5);

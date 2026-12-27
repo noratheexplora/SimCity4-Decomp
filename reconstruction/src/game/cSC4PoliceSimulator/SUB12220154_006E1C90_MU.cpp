@@ -158,20 +158,20 @@ public:
 	SLOT4_006E1C90(0)
 	virtual void MessagePost(cGZMessage *message, int flags);   // +0x10
 };
-class cISC4SituationManager_006E1C90   // TODO(layout): the interface name is not known
+class cISC4AutomataControllerManager_006E1C90   // TODO(layout): the interface name is not known
 {
 public:
 	SLOT4_006E1C90(0) SLOT4_006E1C90(1) SLOT4_006E1C90(2)
 	virtual void EndSituation(const cRZString &name, cISC4Occupant_006E1C90 *occupant);   // +0x30
 };
-class cISC4App_006E1C90
+class cISC4City_006E1C90
 {
 public:
 	SLOT4_006E1C90(0) SLOT4_006E1C90(1) SLOT4_006E1C90(2) SLOT4_006E1C90(3) SLOT4_006E1C90(4) SLOT4_006E1C90(5) SLOT4_006E1C90(6) SLOT4_006E1C90(7) SLOT4_006E1C90(8) SLOT4_006E1C90(9) SLOT4_006E1C90(a)
 	SLOT_006E1C90(b0) SLOT_006E1C90(b4) SLOT_006E1C90(b8)
-	virtual cISC4SituationManager_006E1C90 *GetSituationManager();       // +0xbc
+	virtual cISC4AutomataControllerManager_006E1C90 *GetAutomataControllerManager();       // +0xbc
 };
-extern cISC4App_006E1C90 *gSC4App_006E1C90;                            // 0x00B43CEC
+extern cISC4City_006E1C90 *gCity_006E1C90;                            // 0x00B43CEC
 extern const char *kJailbreakSituation_006E1C90;              // 0x00B0D3F4, "jailbreak"
 
 typedef std::list<cISC4Occupant_006E1C90 *, ListAlloc_006E1C90<cISC4Occupant_006E1C90 *> > tOccupantList_006E1C90;
@@ -193,9 +193,9 @@ bool cSC4PoliceSimulator_006E1C90::EndJailbreak(cISC4Occupant_006E1C90 *jail)
 {
 	if (jail && IsJail_006E1C90(jail))
 	{
-		cISC4SituationManager_006E1C90 *situations = gSC4App_006E1C90->GetSituationManager();
-		if (situations)
-			situations->EndSituation(kJailbreakSituation_006E1C90, jail);
+		cISC4AutomataControllerManager_006E1C90 *controllerManager = gCity_006E1C90->GetAutomataControllerManager();
+		if (controllerManager)
+			controllerManager->EndSituation(kJailbreakSituation_006E1C90, jail);
 		tOccupantList_006E1C90::iterator it = jailbreaks.begin();
 		for (; it != jailbreaks.end(); ++it)
 		{

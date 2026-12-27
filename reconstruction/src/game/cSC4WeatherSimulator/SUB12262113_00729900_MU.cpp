@@ -92,14 +92,14 @@ public:
 	virtual void vfn_0x0c_00729900(); virtual void vfn_0x10_00729900();
 	virtual void AddNotification(class cIGZMessageTarget2_00729900 *target, uint32_t message);   // +0x14
 };
-class cISC4SerializationManager_00729900 : public cIGZUnknown
+class cISC4Simulator_00729900 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00729900(); virtual void vfn_0x10_00729900(); virtual void vfn_0x14_00729900(); virtual void vfn_0x18_00729900();
 	virtual void vfn_0x1c_00729900(); virtual void vfn_0x20_00729900(); virtual void vfn_0x24_00729900(); virtual void vfn_0x28_00729900();
 	virtual void vfn_0x2c_00729900(); virtual void vfn_0x30_00729900(); virtual void vfn_0x34_00729900(); virtual void vfn_0x38_00729900();
 	virtual void vfn_0x3c_00729900(); virtual void vfn_0x40_00729900(); virtual void vfn_0x44_00729900(); virtual void vfn_0x48_00729900();
-	virtual void RegisterTarget(class cIGZMessageTarget2_00729900 *target, int event, const cRZString &name, int version);   // +0x4c
+	virtual void AddAgent(class cIGZMessageTarget2_00729900 *target, int event, const cRZString &name, int version);   // +0x4c
 };
 class cISC4City_00729900 : public cIGZUnknown
 {
@@ -198,7 +198,7 @@ private:
 extern cIGZMessageServer2_00729900 *gMessageServer_00729900;                 // 0x00B43CCC
 extern cISC4City_00729900 *gCity_00729900;                                   // 0x00B43CEC
 extern cIGZUnknown *gSharedPart_00729900;                           // 0x00B43CF4
-extern cISC4SerializationManager_00729900 *gSerializationManager_00729900;   // 0x00B43D5C
+extern cISC4Simulator_00729900 *gSimulator_00729900;   // 0x00B43D5C
 
 class cSC4WeatherSimulator_00729900 : public cISC4WeatherSimulator_00729900, public cIGZSerializable_00729900, public cIGZMessageTarget2_00729900
 {
@@ -214,7 +214,7 @@ private:
 	char pad_0x11[7];
 	bool isLoaded;                       // +0x18
 	cISC4City_00729900 *city;                     // +0x1c
-	cISC4SerializationManager_00729900 *serializationManager;   // +0x20
+	cISC4Simulator_00729900 *simulator;   // +0x20
 	uint32_t field_0x24;
 	cIGZUnknown *field_0x28;
 	int columnCount, rowCount;           // +0x2c
@@ -283,14 +283,14 @@ bool cSC4WeatherSimulator_00729900::Init()
 			field_0x28 = gSharedPart_00729900;
 			field_0x28->AddRef();
 		}
-		if (!serializationManager)
+		if (!simulator)
 		{
-			serializationManager = gSerializationManager_00729900;
-			serializationManager->AddRef();
+			simulator = gSimulator_00729900;
+			simulator->AddRef();
 			cRZString name("cSC4WeatherSimulator");
-			serializationManager->RegisterTarget(this, 6, name, 2);
-			serializationManager->RegisterTarget(this, 5, name, 2);
-			serializationManager->RegisterTarget(this, 4, name, 2);
+			simulator->AddAgent(this, 6, name, 2);
+			simulator->AddAgent(this, 5, name, 2);
+			simulator->AddAgent(this, 4, name, 2);
 		}
 		cellIterator.SetArea(cCellRect_00729900(0, 0, columnCount - 1, rowCount - 1));
 		cellIterator.SetUseStep(true);

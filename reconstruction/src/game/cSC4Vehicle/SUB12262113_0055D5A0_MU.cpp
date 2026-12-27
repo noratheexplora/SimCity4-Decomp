@@ -90,18 +90,18 @@ public:
 cSoundPlayer_0055D5A0 *GetSoundPlayer_0055D5A0();      // 0x00602640
 
 class cSC4Vehicle_0055D5A0;
-class cISC4TrafficAutomataManager_0055D5A0
+class cISC4TrafficNetwork_0055D5A0
 {
 public:
 	V16 V4 V4 V4 V1 V1
-	virtual void AddVehicle(cSC4Vehicle_0055D5A0 *vehicle, cISC4NetworkOccupant_0055D5A0 *occupant);                      // +0x78
-	virtual void RemoveVehicle(cSC4Vehicle_0055D5A0 *vehicle, cISC4NetworkOccupant_0055D5A0 *occupant, uint32_t pathKey); // +0x7c
+	virtual void EnterNetwork(cSC4Vehicle_0055D5A0 *vehicle, cISC4NetworkOccupant_0055D5A0 *occupant);                      // +0x78
+	virtual void ExitNetwork(cSC4Vehicle_0055D5A0 *vehicle, cISC4NetworkOccupant_0055D5A0 *occupant, uint32_t pathKey); // +0x7c
 };
 class cISC4City_0055D5A0
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4TrafficAutomataManager_0055D5A0 *GetTrafficAutomataManager();   // +0xa0
+	virtual cISC4TrafficNetwork_0055D5A0 *GetTrafficNetwork();   // +0xa0
 };
 extern cISC4City_0055D5A0 *DAT_00b43cec_0055D5A0;
 
@@ -212,14 +212,14 @@ void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, u
 				GetSoundPlayer_0055D5A0()->Stop(0xe);
 		}
 	}
-	cISC4TrafficAutomataManager_0055D5A0 *manager = DAT_00b43cec_0055D5A0->GetTrafficAutomataManager();
-	if (manager)
+	cISC4TrafficNetwork_0055D5A0 *trafficNetwork = DAT_00b43cec_0055D5A0->GetTrafficNetwork();
+	if (trafficNetwork)
 	{
 		if (oldOccupant_0055D5A0)
-			manager->RemoveVehicle(this, oldOccupant_0055D5A0, oldPathKey);
+			trafficNetwork->ExitNetwork(this, oldOccupant_0055D5A0, oldPathKey);
 		if (occupant)
 		{
-			manager->AddVehicle(this, occupant);
+			trafficNetwork->EnterNetwork(this, occupant);
 			if (IsCounted_0055D5A0())
 				counter.Set(GetTrafficType_0055D5A0());
 		}

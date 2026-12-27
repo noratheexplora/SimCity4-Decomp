@@ -473,7 +473,7 @@
 "/alternatename:?allocate@?$ListAlloc_006FB120@U?$_List_node@PAVcISC4Occupant_006FB120@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006FB120@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
 "/alternatename:?allocate@?$RZAlloc_006ACE00@U?$_List_node@PAUcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAUcISC4Occupant@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
 "/alternatename:?allocate@?$RZAlloc_006DFF70@U?$_List_node@PAUcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAUcISC4Occupant@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
-"/alternatename:?allocate@?$SC4Alloc_004A58D0@U?$_List_node@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@@_STL@@@@QAEPAU?$_List_node@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@@_STL@@IPBX@Z=?Alloc_00411B60@AlC_00411B60_00411840@@QAEPAXHH@Z"
+"/alternatename:?allocate@?$SC4Alloc_004A58D0@U?$_List_node@V?$cRZAutoRefCount@VcISC4RegionalCity_004A58D0@@@@@_STL@@@@QAEPAU?$_List_node@V?$cRZAutoRefCount@VcISC4RegionalCity_004A58D0@@@@@_STL@@IPBX@Z=?Alloc_00411B60@AlC_00411B60_00411840@@QAEPAXHH@Z"
 "/alternatename:?allocate@?$SC4Alloc_006B1790_006B1790@U?$_List_node@PAVcISC4Occupant_006B1790_006B1790@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006B1790_006B1790@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
 "/alternatename:?allocate@?$SC4Alloc_006B1880@U?$_List_node@PAVcISC4Occupant_006B1880@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006B1880@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
 "/alternatename:?allocate@?$ServiceAllocator_006E1DB0@U?$_List_node@PAVcISC4Occupant_006E1DB0@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006E1DB0@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"

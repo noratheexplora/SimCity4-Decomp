@@ -38,9 +38,9 @@ struct cISC4Occupant_004E5370 { V4 V4 virtual void GetPosition_004E5370(Vec3_004
 struct cAmbienceCellFilter_004E5370 : cIGZUnknown { V1 V1 virtual bool IsMatch(int x, int z); };                 // +0x14
 struct cFilterList_004E5370 { cIGZUnknown **items; char pad_0x4[8]; int count; };
 struct cGroupLayer_004E5370 { bool AddInstance(const Vec3_004E5370 &position, int flags); };   // 0x4F0E80
-struct cCoordinateConverter_004E5370 { V16 V16 V16 V16 V16 V16 V1 virtual void CellCornerToPosition(int x, int z, float *px, float *pz); };   // +0x184
+struct cISC4City_004E5370 { V16 V16 V16 V16 V16 V16 V1 virtual void CellCenterToPosition(int x, int z, float *px, float *pz); };   // +0x184
 struct cTerrain_004E5370 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };   // +0x34
-extern cCoordinateConverter_004E5370 *gCoordinates_004E5370;   // 0x00B43CEC
+extern cISC4City_004E5370 *gCity_004E5370;   // 0x00B43CEC
 extern cTerrain_004E5370 *gTerrain_004E5370;                   // 0x00B43CF4
 extern int gLastCellX_004E5370;                       // 0x00B09810
 extern int gLastCellZ_004E5370;                       // 0x00B09814
@@ -130,7 +130,7 @@ bool cSC4AudioAmbienceLayer_004E5370::HandleCell(int x, int z)
         matchedCells++;
         if (x != gLastCellX_004E5370 || z != gLastCellZ_004E5370)
         {
-            gCoordinates_004E5370->CellCornerToPosition(x, z, &gCellPositionX_004E5370, &gCellPositionZ_004E5370);
+            gCity_004E5370->CellCenterToPosition(x, z, &gCellPositionX_004E5370, &gCellPositionZ_004E5370);
             gCellAltitude_004E5370 = gTerrain_004E5370->GetAltitude(gCellPositionX_004E5370, gCellPositionZ_004E5370);
             gLastCellX_004E5370 = x;
             gLastCellZ_004E5370 = z;

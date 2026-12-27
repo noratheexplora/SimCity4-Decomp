@@ -115,7 +115,7 @@ public:
 	virtual void vfn_0x60_007AB130(); virtual void vfn_0x64_007AB130(); virtual void vfn_0x68_007AB130(); virtual void vfn_0x6C_007AB130();
 	virtual void vfn_0x70_007AB130(); virtual void vfn_0x74_007AB130(); virtual void vfn_0x78_007AB130(); virtual void vfn_0x7C_007AB130();
 	virtual void vfn_0x80_007AB130(); virtual void vfn_0x84_007AB130();
-	virtual void GetCursorPosition(cSC4WinRegionScroll_007AB130 *window, int *x, int *y);   // +0x88
+	virtual void GetCursorRelativePosition(cSC4WinRegionScroll_007AB130 *window, int *x, int *y);   // +0x88
 };
 
 class cSC4WinRegionScroll_007AB130
@@ -196,7 +196,7 @@ bool cSC4WinRegionScroll_007AB130::GZPaint()
 	{
 		int cursorX;
 		int cursorY;
-		mWindowManager->GetCursorPosition(this, &cursorX, &cursorY);
+		mWindowManager->GetCursorRelativePosition(this, &cursorX, &cursorY);
 		if (cursorX <= GetL() + 1)
 			scroll[0] -= mEdgeScroll;
 		else if (cursorX >= GetR() - 1)

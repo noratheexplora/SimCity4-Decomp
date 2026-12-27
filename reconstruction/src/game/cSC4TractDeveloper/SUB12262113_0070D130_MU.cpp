@@ -112,36 +112,36 @@ public:
 	virtual void vfn_0x2c_0070D130();
 	virtual float GetDemand();   // 0x30
 };
-class cISC4DevelopmentType_0070D130 : public cIGZUnknown
+class cISC4GrowthDeveloper_0070D130 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0070D130();
 	virtual void vfn_0x10_0070D130();
 	virtual void vfn_0x14_0070D130();
 	virtual void vfn_0x18_0070D130();
-	virtual int GetType();   // 0x1c
+	virtual int GetPurpose();   // 0x1c
 	virtual void vfn_0x20_0070D130();
-	virtual void GetColor(void *out);   // 0x24
+	virtual void GetConstructionInfo(void *out);   // 0x24
 	virtual void vfn_0x28_0070D130();
 	virtual void vfn_0x2c_0070D130();
 	virtual void vfn_0x30_0070D130();
-	virtual cSimGridTract_0070D130 *GetTractGrid();   // 0x34
-	virtual cSimGridUint16_0070D130 *GetPotentialGrid();   // 0x38
-	virtual cSimGridSint16_0070D130 *GetSecondGrid();   // 0x3c
-	virtual cSimGridUint16_0070D130 *GetThirdGrid();   // 0x40
+	virtual cSimGridTract_0070D130 *GetDesirabilityMap();   // 0x34
+	virtual cSimGridUint16_0070D130 *GetCapacityMap();   // 0x38
+	virtual cSimGridSint16_0070D130 *GetPopulationMap();   // 0x3c
+	virtual cSimGridUint16_0070D130 *GetMaxCapacityMap();   // 0x40
 	virtual void vfn_0x44_0070D130();
-	virtual cISC4GrowthDemand_0070D130 *GetGrowthDemand();   // 0x48
+	virtual cISC4GrowthDemand_0070D130 *GetSourceDemand();   // 0x48
 };
-class cISC424HourClock_0070D130 : public cIGZUnknown
+class cISC4Simulator_0070D130 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0070D130();
 	virtual void vfn_0x10_0070D130();
 	virtual void vfn_0x14_0070D130();
 	virtual void vfn_0x18_0070D130();
-	virtual const cIGZDate_0070D130 *GetDate();   // 0x1c
+	virtual const cIGZDate_0070D130 *GetSimDate();   // 0x1c
 };
-class cISC4LotManager_0070D130 : public cIGZUnknown
+class cISC4BuildingDevelopmentSimulator_0070D130 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0070D130();
@@ -189,10 +189,10 @@ public:
 	virtual void vfn_0xb4_0070D130();
 	virtual void vfn_0xb8_0070D130();
 	virtual void vfn_0xbc_0070D130();
-	virtual uint16_t GetLotCount();   // 0xc0
+	virtual uint16_t GetFreeConstructionResources();   // 0xc0
 };
-extern cISC424HourClock_0070D130 *DAT_00b43d5c_0070D130;
-extern cISC4LotManager_0070D130 *DAT_00b43d68_0070D130;
+extern cISC4Simulator_0070D130 *DAT_00b43d5c_0070D130;
+extern cISC4BuildingDevelopmentSimulator_0070D130 *DAT_00b43d68_0070D130;
 
 class cISC4Lot_0070D130;
 struct cCandidateLot_0070D130
@@ -223,7 +223,7 @@ struct cOutcomeCounts_0070D130 : public std::vector<std::vector<unsigned long> >
 
 struct cGrowthProfile_0070D130
 {
-	cISC4DevelopmentType_0070D130 *type;
+	cISC4GrowthDeveloper_0070D130 *growthDeveloper;
 	int x;
 	int z;
 	uint8_t density;
@@ -249,12 +249,12 @@ private:
 	char pad_0x000[0x40];
 	float mGrowthFactor;                      // +0x40
 	char pad_0x044[0x80 - 0x44];
-	cISC4DevelopmentType_0070D130 *mType;              // +0x80
+	cISC4GrowthDeveloper_0070D130 *mGrowthDeveloper;              // +0x80
 	int mX;
 	int mZ;
 	int mDensity;
-	char mColor[0x24];                        // +0x90
-	int mPotential;                           // +0xb4
+	char mConstructionInfo[0x24];                        // +0x90
+	int mMapCapacity;                           // +0xb4
 	int mCapacityWanted;                      // +0xb8
 	int mCapacityLimit;
 	int mCapacityBuilt;                       // +0xc0
@@ -273,16 +273,16 @@ private:
 	std::map<cISC4Lot_0070D130 *, int> mLotResults;    // +0x10c
 	char pad_0x118[0x140 - 0x118];
 	uint32_t mAttemptDate;                    // +0x140
-	cISC4DevelopmentType_0070D130 *mAttemptType;
+	cISC4GrowthDeveloper_0070D130 *mAttemptGrowthDeveloper;
 	int mAttemptX;
 	int mAttemptZ;
-	int mAttemptSecondValue;                  // +0x150
+	int mAttemptPopulation;                  // +0x150
 	int field_0x154;
-	int mAttemptPotential;
-	int mAttemptThirdValue;
-	int mAttemptTract;                        // +0x160
+	int mAttemptMapCapacity;
+	int mAttemptMaxCapacity;
+	int mAttemptDesirability;                        // +0x160
 	int mAttemptCapacity;
-	int mAttemptLotCount;
+	int mAttemptFreeResources;
 	cBuildAttemptList_0070D130 mAttempts;              // +0x16c
 	cOutcomeCounts_0070D130 mOutcomeCounts;            // +0x170
 };
@@ -290,17 +290,17 @@ private:
 #pragma code_seg(".text$0070D130")
 uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profile, std::list<int> &outcomes, bool &changed)
 {
-	cISC4DevelopmentType_0070D130 *type = profile.type;
+	cISC4GrowthDeveloper_0070D130 *growthDeveloper = profile.growthDeveloper;
 	int x = profile.x;
 	int z = profile.z;
-	int typeId = type->GetType();
-	mType = type;
+	int purpose = growthDeveloper->GetPurpose();
+	mGrowthDeveloper = growthDeveloper;
 	mX = x;
 	mZ = z;
 	mDensity = profile.density;
-	type->GetColor(mColor);
-	mPotential = type->GetPotentialGrid()->GetCellValue(x, z);
-	mCapacityWanted = (int)type->GetGrowthDemand()->GetDemand();
+	growthDeveloper->GetConstructionInfo(mConstructionInfo);
+	mMapCapacity = growthDeveloper->GetCapacityMap()->GetCellValue(x, z);
+	mCapacityWanted = (int)growthDeveloper->GetSourceDemand()->GetDemand();
 	if (mCapacityWanted < 1)
 		mCapacityWanted = 1;
 	mCapacityLimit = (int)(mCapacityWanted * mGrowthFactor);
@@ -311,19 +311,19 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 	mChanged = false;
 	{
 		// own block: the date shares its stack slot with the fill vector below
-		cRZDate_0070D130 today_0070D130(*DAT_00b43d5c_0070D130->GetDate());
+		cRZDate_0070D130 today_0070D130(*DAT_00b43d5c_0070D130->GetSimDate());
 		mAttemptDate = today_0070D130.dateCode;
 	}
-	mAttemptType = type;
+	mAttemptGrowthDeveloper = growthDeveloper;
 	mAttemptX = x;
 	mAttemptZ = z;
-	mAttemptSecondValue = type->GetSecondGrid()->GetCellValue(x, z);
-	mAttemptPotential = mPotential;
+	mAttemptPopulation = growthDeveloper->GetPopulationMap()->GetCellValue(x, z);
+	mAttemptMapCapacity = mMapCapacity;
 	field_0x154 = 0;
-	mAttemptThirdValue = type->GetThirdGrid()->GetCellValue(x, z);
-	mAttemptTract = type->GetTractGrid()->GetCellValue(x, z);
+	mAttemptMaxCapacity = growthDeveloper->GetMaxCapacityMap()->GetCellValue(x, z);
+	mAttemptDesirability = growthDeveloper->GetDesirabilityMap()->GetCellValue(x, z);
 	mAttemptCapacity = mCapacityWanted;
-	mAttemptLotCount = DAT_00b43d68_0070D130->GetLotCount();
+	mAttemptFreeResources = DAT_00b43d68_0070D130->GetFreeConstructionResources();
 	mAttempts.clear();
 	mOutcomeCounts.resize(13, std::vector<unsigned long>());
 	for (int i = 0; i < 13; i++)
@@ -335,7 +335,7 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 
 	bool firstRound = true;
 	bool done = false;
-	int tractSize = type->GetTractGrid()->GetTractSize();
+	int tractSize = growthDeveloper->GetDesirabilityMap()->GetTractSize();
 	int roundsLeft = tractSize * tractSize + 1;
 	do
 	{
@@ -369,7 +369,7 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 			result = ListCandidateLots_Aggregation_0070D130();
 			if (result > best)
 				best = result;
-			if (typeId != 5)
+			if (purpose != 5)
 			{
 				result = ListCandidateLots_Zone_0070D130();
 				if (result > best)
@@ -391,7 +391,7 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 				for (std::vector<cCandidateLot_0070D130 *>::iterator it = mCandidates.begin(); it != mCandidates.end(); ++it)
 				{
 					cCandidateLot_0070D130 *candidate = *it;
-					if (mType->GetType() == 5)
+					if (mGrowthDeveloper->GetPurpose() == 5)
 						best = BuildReplacement_0070D130(candidate);
 					else
 						best = BuildCandidate_0070D130(candidate);
@@ -410,8 +410,8 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 					}
 					if (outcome == 27)
 					{
-						int candidateType = mType->GetType();
-						if (candidateType >= 5 && candidateType <= 8)
+						int candidatePurpose = mGrowthDeveloper->GetPurpose();
+						if (candidatePurpose >= 5 && candidatePurpose <= 8)
 							done = true;
 						break;
 					}

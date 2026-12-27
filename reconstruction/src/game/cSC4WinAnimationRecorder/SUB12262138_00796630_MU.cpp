@@ -252,12 +252,12 @@ public:
 	virtual void vfn_0x58_00796630();
 	virtual void SetTextColor(int state, uint32_t color);   // 0x5c
 };
-class cIGZWinCombo_00796630 : public cIGZUnknown
+class cIGZWinOptGrp_00796630 : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
 	virtual void vfn_0x10_00796630();
-	virtual void SetStyle(uint32_t style, bool value);   // 0x14
+	virtual void SetOptGrpFlag(uint32_t style, bool value);   // 0x14
 	virtual void vfn_0x18_00796630();
 	virtual void vfn_0x1c_00796630();
 	virtual void vfn_0x20_00796630();
@@ -266,8 +266,8 @@ public:
 	virtual void vfn_0x2c_00796630();
 	virtual void vfn_0x30_00796630();
 	virtual void vfn_0x34_00796630();
-	virtual void SetSelection(int id);   // 0x38
-	virtual void AddItem(int id, const cIGZString &text, int a, int b, int c);   // 0x3c
+	virtual void SetValue(int id);   // 0x38
+	virtual void OptBtnAdd(int id, const cIGZString &text, int a, int b, int c);   // 0x3c
 };
 class cIGZWinCtrlMgr_00796630 : public cIGZUnknown
 {
@@ -283,7 +283,7 @@ public:
 	virtual void vfn_0x2c_00796630();
 	virtual void vfn_0x30_00796630();
 	virtual void vfn_0x34_00796630();
-	virtual cIGZWinCombo_00796630 *CreateCombo(int a, const cIGZString &caption, int b);   // 0x38
+	virtual cIGZWinOptGrp_00796630 *CreateOptGrp(int a, const cIGZString &caption, int b);   // 0x38
 };
 cIGZWinCtrlMgr_00796630 *RZGetWinCtrlMgr_00796630();   // 0x00913C72
 class cIGZFontSystem_00796630 : public cIGZUnknown
@@ -300,22 +300,22 @@ public:
 	virtual cIGZFont_00796630 *CreateFont(const cIGZString &name, int a, int size, int b, int c);   // 0x2c
 };
 cIGZFontSystem_00796630 *RZGetFontSystem_00796630();   // 0x00913D22
-// remembers the positions of the windows
-class cISC4WindowPositions_00796630 : public cIGZUnknown
+// remembers the locationSaver of the windows
+class cSLWinLocationSaver_00796630 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00796630();
 	virtual void vfn_0x10_00796630();
 	virtual void vfn_0x14_00796630();
 	virtual void vfn_0x18_00796630();
-	virtual bool GetSize(uint32_t windowID, int32_t *width, int32_t *height, bool a);   // 0x1c
+	virtual bool GetWindowRestoreLocation(uint32_t windowID, int32_t *width, int32_t *height, bool a);   // 0x1c
 	virtual void vfn_0x20_00796630();
 	virtual void vfn_0x24();
-	virtual void Restore(cIGZWin *win, bool a);   // 0x28
+	virtual void RestoreWindowLocation(cIGZWin *win, bool a);   // 0x28
 };
 extern cIGZWin *DAT_00b43dc8_00796630;                 // the main view window
 extern cIGZUnknown *DAT_00b43ca4_00796630;
-extern cISC4WindowPositions_00796630 *DAT_00b43ce0_00796630;
+extern cSLWinLocationSaver_00796630 *DAT_00b43ce0_00796630;
 extern uint8_t DAT_00b0db28, DAT_00b0db29, DAT_00b0db2a, DAT_00b0db2b, DAT_00b0db2c, DAT_00b0db2d_00796630;   // two outline colours
 
 class cGZWinText_00796630 : public cGZWin, public cIGZWinText_00796630
@@ -372,7 +372,7 @@ private:
 	cIGZWinBtn_00796630 *mSnapButton;             // +0x130
 	int field_0x134;
 	int field_0x138;
-	cIGZWinCombo_00796630 *mFormatCombo;          // +0x13c
+	cIGZWinOptGrp_00796630 *mFormatOptGrp;          // +0x13c
 	uint32_t mBlack;                     // +0x140
 	int field_0x144;
 	int field_0x148;
@@ -487,17 +487,17 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 	mSnapButton->SetStyle(0x20, false);
 	mSnapButton->AsIGZWin()->SetArea(0xde, 0x46, 0x116, 0x5c);
 	ChildAdd(mSnapButton->AsIGZWin());
-	mFormatCombo = ctrlMgr->CreateCombo(0, cRZString(), 0);
-	mFormatCombo->SetStyle(1, false);
-	mFormatCombo->SetStyle(2, true);
-	mFormatCombo->SetStyle(4, false);
-	mFormatCombo->SetStyle(8, false);
-	mFormatCombo->AsIGZWin()->SetArea(0x35, 0x2c, 0x116, 0x44);
-	mFormatCombo->AddItem(1, cRZString("bmp"), 0, 0, 0);
-	mFormatCombo->AddItem(2, cRZString("png"), 0, 0, 0);
-	mFormatCombo->AddItem(3, cRZString("jpg"), 0, 0, 0);
-	mFormatCombo->SetSelection(3);
-	ChildAdd(mFormatCombo->AsIGZWin());
+	mFormatOptGrp = ctrlMgr->CreateOptGrp(0, cRZString(), 0);
+	mFormatOptGrp->SetOptGrpFlag(1, false);
+	mFormatOptGrp->SetOptGrpFlag(2, true);
+	mFormatOptGrp->SetOptGrpFlag(4, false);
+	mFormatOptGrp->SetOptGrpFlag(8, false);
+	mFormatOptGrp->AsIGZWin()->SetArea(0x35, 0x2c, 0x116, 0x44);
+	mFormatOptGrp->OptBtnAdd(1, cRZString("bmp"), 0, 0, 0);
+	mFormatOptGrp->OptBtnAdd(2, cRZString("png"), 0, 0, 0);
+	mFormatOptGrp->OptBtnAdd(3, cRZString("jpg"), 0, 0, 0);
+	mFormatOptGrp->SetValue(3);
+	ChildAdd(mFormatOptGrp->AsIGZWin());
 	if (!mOutline)
 	{
 		cIGZWin *mainView = DAT_00b43dc8_00796630;   // read before the outline is created
@@ -514,14 +514,14 @@ bool cSC4WinAnimationRecorder_00796630::Init()
 		font->Release();
 	if (!field_0x14c && DAT_00b43ca4_00796630)
 		DAT_00b43ca4_00796630->QueryInterface(0xe69bfe2a, (void **)&field_0x14c);
-	cISC4WindowPositions_00796630 *positions = DAT_00b43ce0_00796630;
-	if (positions)
+	cSLWinLocationSaver_00796630 *locationSaver = DAT_00b43ce0_00796630;
+	if (locationSaver)
 	{
 		cRZPoint size;   // (an 8-byte object in the binary's frame, it does not reuse the slot of `font`)
-		if (positions->GetSize(mOutline->GetID() + 1, &size.x, &size.y, true))
+		if (locationSaver->GetWindowRestoreLocation(mOutline->GetID() + 1, &size.x, &size.y, true))
 			mOutline->SetSize(size.x, size.y);
-		positions->Restore(mOutline, true);
-		positions->Restore(this, true);
+		locationSaver->RestoreWindowLocation(mOutline, true);
+		locationSaver->RestoreWindowLocation(this, true);
 	}
 	mOutline->vfn_0x5c();
 	mOutline->SetFlag(0x800, false);

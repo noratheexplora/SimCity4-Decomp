@@ -8,7 +8,7 @@ struct cIGZUnknown
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-class cISC4ResidentialSimulator_006E3820 : public cIGZUnknown
+class cISC4LandfillDeveloper_006E3820 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_006E3820();
@@ -18,15 +18,15 @@ public:
 	virtual void vfn_0x1c_006E3820();
 	virtual void vfn_0x20_006E3820();
 	virtual void vfn_0x24_006E3820();
-	virtual void GetGarbageRange(int *low, int *high);   // 0x28
-	virtual int GetPopulation();   // 0x2c
+	virtual void GetLandfillUsage(int *landfillUsed, int *landfillCapacity);   // 0x28
+	virtual int GetLandfillTileCount();   // 0x2c
 };
 class cSC4ResponseCurve_006E3820
 {
 public:
 	float GetOutputValue(float input);   // 0x005F4250
 };
-extern cSC4ResponseCurve_006E3820 *gRecyclingCurve_006E3820;   // 0x00B49BC0
+extern cSC4ResponseCurve_006E3820 *gLandfillCurve_006E3820;   // 0x00B49BC0
 extern int gMaxGarbage_006E3820;                      // 0x00B49B70
 
 // float to int through the bits of value + 1.5 * 2^23
@@ -85,7 +85,7 @@ public:
 	float EatGarbage(float amount, uint32_t *capacityA, uint32_t *capacityB);
 private:
 	char pad_0x004[0x3c - 4];
-	cISC4ResidentialSimulator_006E3820 *mSimulator;   // +0x3c
+	cISC4LandfillDeveloper_006E3820 *mLandfillDeveloper;   // +0x3c
 	char pad_0x040[0x150 - 0x40];
 	__int64 field_0x150;
 	char pad_0x158[8];
@@ -163,12 +163,12 @@ float cSC4PollutionSimulator_006E3820::EatGarbage(float amount, uint32_t *capaci
 				}
 				if (amount > 0.0f)
 				{
-					int low = 0;
-					int high = 0;
-					mSimulator->GetGarbageRange(&low, &high);
-					room = high - low;
+					int landfillUsed = 0;
+					int landfillCapacity = 0;
+					mLandfillDeveloper->GetLandfillUsage(&landfillUsed, &landfillCapacity);
+					room = landfillCapacity - landfillUsed;
 					float scale = field_0x228;
-					int limit = RoundToInt_006E3820(gRecyclingCurve_006E3820->GetOutputValue((float)mSimulator->GetPopulation()) * scale) - field_0x22c;
+					int limit = RoundToInt_006E3820(gLandfillCurve_006E3820->GetOutputValue((float)mLandfillDeveloper->GetLandfillTileCount()) * scale) - field_0x22c;
 					room = Min_006E3820(room, limit);
 					if (room > 0)
 					{

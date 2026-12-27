@@ -57,7 +57,7 @@ struct cISC4Occupant_006C1A30 : cIGZUnknown { };
 struct cISC4NetworkOccupant_006C1A30 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30();
-	virtual bool HasNetworkFlag(uint32_t flag);   // +0x24
+	virtual bool HasAnyNetworkFlag(uint32_t flag);   // +0x24
 };
 typedef std::list<cISC4Occupant_006C1A30 *, ListAlloc_006C1A30<cISC4Occupant_006C1A30 *> > OccupantList_006C1A30;
 struct sCell_006C1A30 { int x, z; };
@@ -67,7 +67,7 @@ struct sCellRect_006C1A30
 	sCellRect_006C1A30() {}
 	sCellRect_006C1A30(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 };
-struct cISC4CellGrid_006C1A30
+struct cISC4LotManager_006C1A30
 {
 	virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30(); virtual void vfn_0x24_006C1A30(); virtual void vfn_0x28_006C1A30(); virtual void vfn_0x2c_006C1A30();
 	virtual void GetCellBounds(const sCellRect_006C1A30 &lot, int margin, sCellRect_006C1A30 &bounds);   // +0x30
@@ -79,11 +79,11 @@ struct cISC4OccupantManager_006C1A30
 	virtual void vfn_0xa8_006C1A30(); virtual void vfn_0xac_006C1A30(); virtual void vfn_0xb0_006C1A30(); virtual void vfn_0xb4_006C1A30(); virtual void vfn_0xb8_006C1A30(); virtual void vfn_0xbc_006C1A30();
 	virtual void ReleaseOccupants(OccupantList_006C1A30 &occupants);   // +0xc0
 };
-struct cISC4PropertyHolder_006C1A30 { virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30(); virtual void vfn_0x24_006C1A30(); virtual void vfn_0x28_006C1A30(); virtual void vfn_0x2c_006C1A30(); virtual void vfn_0x30_006C1A30(); virtual void vfn_0x34_006C1A30(); virtual void vfn_0x38_006C1A30(); virtual void vfn_0x3c_006C1A30(); virtual void vfn_0x40_006C1A30(); virtual void vfn_0x44_006C1A30(); virtual void vfn_0x48_006C1A30(); virtual void vfn_0x4c_006C1A30(); virtual void vfn_0x50_006C1A30(); virtual void vfn_0x54_006C1A30(); virtual bool HasProperty(uint32_t id); };   // +0x58
-struct cISC4BuildingOccupant_006C1A30 { virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual cISC4PropertyHolder_006C1A30 *GetProperties(); };
+struct cISC4PropertyHolder_006C1A30 { virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30(); virtual void vfn_0x24_006C1A30(); virtual void vfn_0x28_006C1A30(); virtual void vfn_0x2c_006C1A30(); virtual void vfn_0x30_006C1A30(); virtual void vfn_0x34_006C1A30(); virtual void vfn_0x38_006C1A30(); virtual void vfn_0x3c_006C1A30(); virtual void vfn_0x40_006C1A30(); virtual void vfn_0x44_006C1A30(); virtual void vfn_0x48_006C1A30(); virtual void vfn_0x4c_006C1A30(); virtual void vfn_0x50_006C1A30(); virtual void vfn_0x54_006C1A30(); virtual bool IsOccupantGroup(uint32_t id); };   // +0x58
+struct cISC4BuildingOccupant_006C1A30 { virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual cISC4PropertyHolder_006C1A30 *AsOccupant(); };
 struct cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30 { enum DeveloperType_006C1A30 { kType0 }; };   // element type of the integrated map at 0x6C0F30
 typedef cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30::DeveloperType_006C1A30 DeveloperType_006C1A30;
-extern cISC4CellGrid_006C1A30 *gCellGrid_006C1A30;                  // 0xB43D08
+extern cISC4LotManager_006C1A30 *gLotManager_006C1A30;                  // 0xB43D08
 extern cISC4OccupantManager_006C1A30 *gOccupantManager_006C1A30;    // 0xB43D0C
 struct cSC4LotNetworkCheck_006C1A30
 {
@@ -104,9 +104,9 @@ struct cSC4LotNetworkCheck_006C1A30
 bool cSC4LotNetworkCheck_006C1A30::CheckNetworkAccess()
 {
 	cISC4BuildingOccupant_006C1A30 *building = GetBuilding_006C1A30();
-	if (building && building->GetProperties()->HasProperty(0x1304))
+	if (building && building->AsOccupant()->IsOccupantGroup(0x1304))
 		return CheckWaterAccess_006C1A30();
-	cISC4CellGrid_006C1A30 *cellGrid = gCellGrid_006C1A30;
+	cISC4LotManager_006C1A30 *lotManager = gLotManager_006C1A30;
 	cISC4OccupantManager_006C1A30 *occupantManager = gOccupantManager_006C1A30;
 	int firstLevel = 0;
 	int lastLevel = 3;
@@ -116,7 +116,7 @@ bool cSC4LotNetworkCheck_006C1A30::CheckNetworkAccess()
 	{
 		sCellRect_006C1A30 lot(left, top, right, bottom);
 		sCellRect_006C1A30 bounds;
-		cellGrid->GetCellBounds(lot, 1 << level, bounds);
+		lotManager->GetCellBounds(lot, 1 << level, bounds);
 		sCell_006C1A30 first = { bounds.left, bounds.top };
 		sCell_006C1A30 last = { bounds.right, bounds.bottom };
 		OccupantList_006C1A30 occupants;
@@ -124,7 +124,7 @@ bool cSC4LotNetworkCheck_006C1A30::CheckNetworkAccess()
 		for (OccupantList_006C1A30::iterator it = occupants.begin(); it != occupants.end(); ++it)
 		{
 			cRZAutoRefCount<cISC4NetworkOccupant_006C1A30> network;
-			if ((*it)->QueryInterface(0xa821ef94, network.AsPPVoid()) && network->HasNetworkFlag(0x449))
+			if ((*it)->QueryInterface(0xa821ef94, network.AsPPVoid()) && network->HasAnyNetworkFlag(0x449))
 			{
 				accessByType[cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30::kType0] = 1;
 				occupantManager->ReleaseOccupants(occupants);

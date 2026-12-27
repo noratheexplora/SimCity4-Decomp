@@ -93,7 +93,7 @@ class cISC4DemandSimulator_006BF800
 public:
 	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_006BF800(); virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800();
-	virtual void GetJobFractions(float *jobs, int demandType, int year);   // +0x20
+	virtual void CalculateJobsPerUnitOfDemand(float *jobs, int demandType, int year);   // +0x20
 };
 extern cISC4BuildingDevelopmentSimulator_006BF800 *gDevelopmentSimulator_006BF800;   // 0x00B43D68
 extern cISC4DemandSimulator_006BF800 *gDemandSimulator_006BF800;                     // 0x00B43D74
@@ -140,7 +140,7 @@ void cSC4Lot_006BF800::GetJobs(float *jobs)
 		{
 			int developerType = simulator->GetDeveloperType(purpose, wealth);
 			unsigned short capacity = GetCapacity_006BF800(developerType);
-			gDemandSimulator_006BF800->GetJobFractions(jobs, developerType + 1, 0);
+			gDemandSimulator_006BF800->CalculateJobsPerUnitOfDemand(jobs, developerType + 1, 0);
 			float count = capacity;
 			jobs[1] *= count;
 			jobs[2] *= count;

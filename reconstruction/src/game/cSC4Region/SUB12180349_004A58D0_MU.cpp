@@ -102,19 +102,19 @@ public:
 template <class T, class U> inline bool operator==(const SC4Alloc_004A58D0<T> &, const SC4Alloc_004A58D0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const SC4Alloc_004A58D0<T> &, const SC4Alloc_004A58D0<U> &) { return false; }
 
-class cISC4City_004A58D0
+class cISC4RegionalCity_004A58D0
 {
 public:
 	virtual bool QueryInterface(uint32_t, void **);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void v0c_004A58D0(); virtual void v10_004A58D0(); virtual void GetPosition(int *x, int *z); virtual void v18_004A58D0(); virtual void GetSize(int *w, int *h);
+	virtual void v0c_004A58D0(); virtual void v10_004A58D0(); virtual void GetPosition(int *x, int *z); virtual void v18_004A58D0(); virtual void GetCitySize(int *w, int *h);
 	virtual void v20_004A58D0(); virtual void v24_004A58D0(); virtual void v28_004A58D0(); virtual void v2c_004A58D0(); virtual void v30_004A58D0();
 	virtual void v34_004A58D0(); virtual void v38_004A58D0(); virtual void v3c_004A58D0(); virtual void v40_004A58D0(); virtual void v44_004A58D0();
 	virtual void v48_004A58D0(); virtual void v4c_004A58D0(); virtual void v50_004A58D0(); virtual void v54_004A58D0(); virtual void v58_004A58D0();
 	virtual void v5c_004A58D0(); virtual void v60_004A58D0(); virtual void v64_004A58D0(); virtual void v68_004A58D0(); virtual void v6c_004A58D0();
 	virtual void v70_004A58D0(); virtual void v74_004A58D0(); virtual void v78_004A58D0(); virtual void v7c_004A58D0();
-	virtual void SetPath(const cRZString &path);
+	virtual void SetCitySaveFilePath(const cRZString &path);
 };
 template <class T> class cRZAutoRefCount
 {
@@ -124,16 +124,16 @@ public:
 	~cRZAutoRefCount() { if (p) p->Release(); }
 	T *p;
 };
-typedef std::list<cRZAutoRefCount<cISC4City_004A58D0>, SC4Alloc_004A58D0<cRZAutoRefCount<cISC4City_004A58D0> > > CityList_004A58D0;
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity_004A58D0>, SC4Alloc_004A58D0<cRZAutoRefCount<cISC4RegionalCity_004A58D0> > > CityList_004A58D0;
 // codegen-only: this is the list's own base destructor (0x411FE0: clear, then free the head node) written
 // out as a noinline specialization, because cl inlines the template's copy into LoadCities while the
 // original calls it there.
-template <> inline __declspec(noinline) std::_List_base<cRZAutoRefCount<cISC4City_004A58D0>, SC4Alloc_004A58D0<cRZAutoRefCount<cISC4City_004A58D0> > >::~_List_base()
+template <> inline __declspec(noinline) std::_List_base<cRZAutoRefCount<cISC4RegionalCity_004A58D0>, SC4Alloc_004A58D0<cRZAutoRefCount<cISC4RegionalCity_004A58D0> > >::~_List_base()
 {
 	clear();
 	_M_node.deallocate(_M_node._M_data, 1);
 }
-bool __cdecl ReadCityFile_004A58D0(const cRZString &path, cISC4City_004A58D0 **city);
+bool __cdecl ReadCityFile_004A58D0(const cRZString &path, cISC4RegionalCity_004A58D0 **city);
 extern const char *gCityFileExtension_004A58D0;
 
 //@@block 004A58D0
@@ -154,13 +154,13 @@ void __cdecl LoadCitiesFromDirectory_004A58D0(CityList_004A58D0 *list, cRZString
 			if (ext == gCityFileExtension_004A58D0)
 			{
 				cRZString path(*static_cast<std::string *>(dir) + *static_cast<std::string *>(&entry->name));
-				cISC4City_004A58D0 *city = 0;
+				cISC4RegionalCity_004A58D0 *city = 0;
 				if (ReadCityFile_004A58D0(path, &city))
 				{
 					if (!cRZFile::CheckAttributes(path, 2))
 						cRZFile::SetAttributes(path, 2, true);
-					list->push_back(cRZAutoRefCount<cISC4City_004A58D0>(city));
-					city->SetPath(path);
+					list->push_back(cRZAutoRefCount<cISC4RegionalCity_004A58D0>(city));
+					city->SetCitySaveFilePath(path);
 					city->Release();
 				}
 			}
@@ -169,10 +169,10 @@ void __cdecl LoadCitiesFromDirectory_004A58D0(CityList_004A58D0 *list, cRZString
 }
 #pragma code_seg()
 //@@block 004A6330
-struct cIGZApp
+struct cISC4Nation
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual cIGZString *GetUserDirectory();     // +0x14
+	virtual cIGZString *GetRegionDirectory();     // +0x14
 };
 struct cISC4App
 {
@@ -181,7 +181,7 @@ struct cISC4App
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual cIGZApp *AsApp();                   // +0x88
+	virtual cISC4Nation *GetNation();                   // +0x88
 };
 extern cISC4App *DAT_00b43c94;
 
@@ -192,8 +192,8 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void InsertCity(cISC4City_004A58D0 *city);   // +0x30
-	bool Overlaps(cISC4City_004A58D0 *city);             // 0x4A4970
+	virtual void InsertCity(cISC4RegionalCity_004A58D0 *city);   // +0x30
+	bool Overlaps(cISC4RegionalCity_004A58D0 *city);             // 0x4A4970
 	void LoadCities();
 
 	char pad_0x04[0x1c];
@@ -205,9 +205,9 @@ public:
 #pragma code_seg(".text$004A6330")
 void cSC4Region::LoadCities()
 {
-	cIGZString *userDirectory = DAT_00b43c94->AsApp()->GetUserDirectory();
-	uint32_t length = userDirectory->Strlen();
-	cRZString path(userDirectory->Data(), length);
+	cIGZString *regionDirectory = DAT_00b43c94->GetNation()->GetRegionDirectory();
+	uint32_t length = regionDirectory->Strlen();
+	cRZString path(regionDirectory->Data(), length);
 	path.append(*static_cast<std::string *>(&directoryName));
 	path.push_back('\\');
 	CityList_004A58D0 cities;
@@ -215,12 +215,12 @@ void cSC4Region::LoadCities()
 	CityList_004A58D0::iterator it = cities.begin();
 	while (it != cities.end())
 	{
-		cISC4City_004A58D0 *city = (*it).p;
+		cISC4RegionalCity_004A58D0 *city = (*it).p;
 		if (!Overlaps(city))
 		{
 			int x, z, w, h;
 			city->GetPosition(&x, &z);
-			city->GetSize(&w, &h);
+			city->GetCitySize(&w, &h);
 			for (std::vector<CityLocation>::iterator location = locations.begin(); location != locations.end(); ++location)
 			{
 				if ((uint32_t)((z - location->z) | (x - location->x)) < (uint32_t)(1 << location->sizeShift))

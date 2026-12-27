@@ -22,16 +22,16 @@ public:
     virtual void vfn_0x0C_0068DEC0(); virtual void vfn_0x10_0068DEC0(); virtual void vfn_0x14_0068DEC0();
     virtual void RemoveNotification(cIGZMessageTarget_0068DEC0 *target, unsigned int message);     // +0x18
 };
-class TargetRegistry_0068DEC0 {
+class cISC4Simulator_0068DEC0 {
 public:
     virtual void vfn_0x00_0068DEC0(); virtual void vfn_0x04_0068DEC0(); virtual void vfn_0x08_0068DEC0(); virtual void vfn_0x0C_0068DEC0();
     virtual void vfn_0x10_0068DEC0(); virtual void vfn_0x14_0068DEC0(); virtual void vfn_0x18_0068DEC0(); virtual void vfn_0x1C_0068DEC0();
     virtual void vfn_0x20_0068DEC0(); virtual void vfn_0x24_0068DEC0(); virtual void vfn_0x28_0068DEC0(); virtual void vfn_0x2C_0068DEC0();
     virtual void vfn_0x30_0068DEC0(); virtual void vfn_0x34_0068DEC0(); virtual void vfn_0x38_0068DEC0(); virtual void vfn_0x3C_0068DEC0();
     virtual void vfn_0x40_0068DEC0(); virtual void vfn_0x44_0068DEC0(); virtual void vfn_0x48_0068DEC0(); virtual void vfn_0x4C_0068DEC0();
-    virtual void vfn_0x50(cIGZMessageTarget_0068DEC0 *target);   // +0x50
+    virtual void RemoveAgent(cIGZMessageTarget_0068DEC0 *target);   // +0x50
 };
-class cISC4App_0068DEC0 {
+class cISC4City_0068DEC0 {
 public:
     virtual void vfn_0x00_0068DEC0(); virtual void vfn_0x04_0068DEC0(); virtual void vfn_0x08_0068DEC0(); virtual void vfn_0x0C_0068DEC0();
     virtual void vfn_0x10_0068DEC0(); virtual void vfn_0x14_0068DEC0(); virtual void vfn_0x18_0068DEC0(); virtual void vfn_0x1C_0068DEC0();
@@ -46,9 +46,9 @@ public:
     virtual void vfn_0xA0_0068DEC0(); virtual void vfn_0xA4_0068DEC0(); virtual void vfn_0xA8_0068DEC0(); virtual void vfn_0xAC_0068DEC0();
     virtual void vfn_0xB0_0068DEC0(); virtual void vfn_0xB4_0068DEC0(); virtual void vfn_0xB8_0068DEC0(); virtual void vfn_0xBC_0068DEC0();
     virtual void vfn_0xC0_0068DEC0(); virtual void vfn_0xC4_0068DEC0();
-    virtual TargetRegistry_0068DEC0 *vfn_0xC8();   // +0xc8
+    virtual cISC4Simulator_0068DEC0 *GetSimulator();   // +0xc8
 };
-extern cISC4App_0068DEC0 *g_app_0068DEC0;   // 00B43CEC
+extern cISC4City_0068DEC0 *g_city_0068DEC0;   // 00B43CEC
 // Data maps owned by the simulator: slot 2 releases, slot 4 shuts down.
 class AuraMap_0068DEC0 {
 public:
@@ -122,9 +122,9 @@ bool cSC4AuraSimulator_0068DEC0::Shutdown()
             RemoveFromDataRegistry_0068DEC0(this, registry.object);
         }
         DeleteGrid_0068DEC0(grid_0x144);
-        TargetRegistry_0068DEC0 *registry = g_app_0068DEC0->vfn_0xC8();
+        cISC4Simulator_0068DEC0 *registry = g_city_0068DEC0->GetSimulator();
         if (registry)
-            registry->vfn_0x50(this);
+            registry->RemoveAgent(this);
         if (messageServer)
         {
             messageServer->RemoveNotification(this, 0x99ef1142);

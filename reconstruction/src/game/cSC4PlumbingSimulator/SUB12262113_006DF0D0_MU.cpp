@@ -17,7 +17,7 @@ class cISC4LineItem_006DF0D0
 public:
 	virtual void vfn_0x00_006DF0D0(); virtual void vfn_0x04_006DF0D0(); virtual void vfn_0x08_006DF0D0(); virtual void vfn_0x0c_006DF0D0();
 	virtual void vfn_0x10_006DF0D0(); virtual void vfn_0x14_006DF0D0(); virtual void vfn_0x18_006DF0D0();
-	virtual void SetBudgetKey(uint32_t department, uint32_t lineItem);   // +0x1c
+	virtual void SetName(uint32_t department, uint32_t lineItem);   // +0x1c
 };
 class cISC4DepartmentBudget_006DF0D0 : public cIGZUnknown
 {
@@ -26,9 +26,9 @@ public:
 	virtual void SetName(uint32_t group, uint32_t instance);   // +0x14
 	virtual void vfn_0x18_006DF0D0(); virtual void vfn_0x1c_006DF0D0(); virtual void vfn_0x20_006DF0D0(); virtual void vfn_0x24_006DF0D0();
 	virtual void vfn_0x28_006DF0D0(); virtual void vfn_0x2c_006DF0D0(); virtual void vfn_0x30_006DF0D0();
-	virtual void SetFunding(void *funding);   // +0x34
+	virtual void SetMaxAllowedFundingPercentage(void *funding);   // +0x34
 	virtual void vfn_0x38_006DF0D0(); virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0();
-	virtual cISC4LineItem_006DF0D0 *AddLineItem(uint32_t id, int kind);   // +0x44
+	virtual cISC4LineItem_006DF0D0 *CreateLineItem(uint32_t id, int kind);   // +0x44
 	virtual void vfn_0x48_006DF0D0();
 	virtual void vfn_0x4c(int value);   // +0x4c
 };
@@ -41,7 +41,7 @@ public:
 	virtual void vfn_0x3c_006DF0D0(); virtual void vfn_0x40_006DF0D0(); virtual void vfn_0x44_006DF0D0(); virtual void vfn_0x48_006DF0D0();
 	virtual void vfn_0x4c(); virtual void vfn_0x50_006DF0D0(); virtual void vfn_0x54_006DF0D0(); virtual void vfn_0x58_006DF0D0();
 	virtual void vfn_0x5c_006DF0D0(); virtual void vfn_0x60_006DF0D0();
-	virtual cISC4DepartmentBudget_006DF0D0 *CreateDepartment(uint32_t id, uint32_t group);   // +0x64
+	virtual cISC4DepartmentBudget_006DF0D0 *CreateDepartmentBudget(uint32_t id, uint32_t group);   // +0x64
 	virtual void vfn_0x68_006DF0D0(); virtual void vfn_0x6c();
 	virtual cISC4DepartmentBudget_006DF0D0 *GetDepartment_006DF0D0(uint32_t id);   // +0x70
 };
@@ -98,7 +98,7 @@ public:
 	virtual void vfn_0x0c_006DF0D0(); virtual void vfn_0x10_006DF0D0();
 	virtual void AddNotification(class cIGZMessageTarget2_006DF0D0 *target, uint32_t message);   // +0x14
 };
-class cISC4SerializationManager_006DF0D0
+class cISC4Simulator_006DF0D0
 {
 public:
 	virtual void vfn_0x00_006DF0D0(); virtual void vfn_0x04_006DF0D0(); virtual void vfn_0x08_006DF0D0(); virtual void vfn_0x0c_006DF0D0();
@@ -106,7 +106,7 @@ public:
 	virtual void vfn_0x20_006DF0D0(); virtual void vfn_0x24_006DF0D0(); virtual void vfn_0x28_006DF0D0(); virtual void vfn_0x2c_006DF0D0();
 	virtual void vfn_0x30_006DF0D0(); virtual void vfn_0x34_006DF0D0(); virtual void vfn_0x38_006DF0D0(); virtual void vfn_0x3c_006DF0D0();
 	virtual void vfn_0x40_006DF0D0(); virtual void vfn_0x44_006DF0D0(); virtual void vfn_0x48_006DF0D0();
-	virtual void RegisterTarget(class cIGZMessageTarget2_006DF0D0 *target, int event, const cRZString &name, int version);   // +0x4c
+	virtual void AddAgent(class cIGZMessageTarget2_006DF0D0 *target, int event, const cRZString &name, int version);   // +0x4c
 };
 class cISC4WaterSimulator_006DF0D0 : public cIGZUnknown
 {
@@ -122,7 +122,7 @@ class cIGZSerializable_006DF0D0 : public cIGZUnknown
 
 extern bool gPlumbingSimulatorCreated_006DF0D0;                     // 0x00B49B40
 extern cISC4City_006DF0D0 *gCity_006DF0D0;                                   // 0x00B43CEC
-extern cISC4SerializationManager_006DF0D0 *gSerializationManager_006DF0D0;   // 0x00B43D5C
+extern cISC4Simulator_006DF0D0 *gSimulator_006DF0D0;   // 0x00B43D5C
 extern cIGZMessageServer2_006DF0D0 *gMessageServer_006DF0D0;                 // 0x00B43CCC
 extern cISC4BudgetSimulator_006DF0D0 *gBudgetSimulator_006DF0D0;             // 0x00B43D64
 void *AllocateObject_006DF0D0(size_t size);                         // 0x005E55E0
@@ -266,11 +266,11 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 	{
 		isActive = true;
 		ReadSimulatorTunableValues_006DF0D0();
-		cISC4SerializationManager_006DF0D0 *serialization = gSerializationManager_006DF0D0;
+		cISC4Simulator_006DF0D0 *simulator = gSimulator_006DF0D0;
 		cRZString name("cSC4PlumbingSimulator");
-		serialization->RegisterTarget(this, 6, name, 2);
-		serialization->RegisterTarget(this, 4, name, 2);
-		serialization->RegisterTarget(this, 10, name, 2);
+		simulator->AddAgent(this, 6, name, 2);
+		simulator->AddAgent(this, 4, name, 2);
+		simulator->AddAgent(this, 10, name, 2);
 		if (!messageServer)
 		{
 			messageServer = gMessageServer_006DF0D0;
@@ -284,10 +284,10 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 		}
 		if (!department)
 		{
-			department = gBudgetSimulator_006DF0D0->CreateDepartment(0xaa4014b4, 0x4a357eaf);
+			department = gBudgetSimulator_006DF0D0->CreateDepartmentBudget(0xaa4014b4, 0x4a357eaf);
 			department->SetName(0x6a3ff01c, 0x2a4937d3);
-			department->SetFunding(funding);
-			department->AddLineItem(2, 0)->SetBudgetKey(0x6a3ff01c, 0x8a75f61e);
+			department->SetMaxAllowedFundingPercentage(funding);
+			department->CreateLineItem(2, 0)->SetName(0x6a3ff01c, 0x8a75f61e);
 		}
 		else
 			department->vfn_0x4c(1);

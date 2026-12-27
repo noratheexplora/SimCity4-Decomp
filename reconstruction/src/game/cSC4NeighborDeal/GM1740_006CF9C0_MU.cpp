@@ -355,7 +355,7 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006D0E50<T> &, const ListAlloc_006D0E50<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006D0E50<T> &, const ListAlloc_006D0E50<U> &) { return false; }
 class cISCPropertyHolder_006D0E50;
-class cISC4DepartmentBudget_006D0E50 : public cIGZUnknown
+class cISC4RegionalCity_006D0E50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -405,15 +405,15 @@ public:
 	virtual void vfn_0xbc();
 	virtual void vfn_0xc0();
 	virtual void vfn_0xc4();
-	virtual double GetTotalFunds();   // 0xc8
+	virtual double GetBudget();   // 0xc8
 	virtual void vfn_0xcc();
 	virtual void vfn_0xd0();
 	virtual void vfn_0xd4();
-	virtual double GetFunds(int period);   // 0xd8
+	virtual double GetExported(int period);   // 0xd8
 	virtual void vfn_0xdc();
-	virtual double GetIncome(int period);   // 0xe0
+	virtual double GetProduced(int period);   // 0xe0
 	virtual void vfn_0xe4();
-	virtual double GetExpenses(int period);   // 0xe8
+	virtual double GetImported(int period);   // 0xe8
 };
 class cISC4NeighborDeal_006D0E50 : public cIGZUnknown
 {
@@ -422,11 +422,11 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual cISC4DepartmentBudget_006D0E50 *GetDepartmentBudget();   // 0x1c
-	virtual uint32_t GetDealType();   // 0x20
+	virtual cISC4RegionalCity_006D0E50 *GetCityOnOtherSideOfConnection();   // 0x1c
+	virtual uint32_t GetType();   // 0x20
 	virtual void vfn_0x24();
-	virtual int GetCancellationFee();   // 0x28
-	virtual void SetActive(int active);   // 0x2c
+	virtual int GetAmount();   // 0x28
+	virtual void SetAmount(int active);   // 0x2c
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual void vfn_0x38();
@@ -441,31 +441,31 @@ public:
 	virtual void UpdateCost();   // 0x5c
 	virtual void GetStartDate(cIGZDate_006D0E50 &date);   // 0x60
 	virtual void SetStartDate(const cIGZDate_006D0E50 &date);   // 0x64
-	virtual void GetEndDate(cIGZDate_006D0E50 &date);   // 0x68
-	virtual void SetEndDate(const cIGZDate_006D0E50 *date);   // 0x6c
+	virtual void GetExpirationDate(cIGZDate_006D0E50 &date);   // 0x68
+	virtual void SetExpirationDate(const cIGZDate_006D0E50 *date);   // 0x6c
 	virtual void vfn_0x70();
-	virtual void SetLastDate(const cIGZDate_006D0E50 &date);   // 0x74
-	virtual void GetDelayDate(cIGZDate_006D0E50 &date);   // 0x78
-	virtual void SetDelayDate(const cIGZDate_006D0E50 &date);   // 0x7c
+	virtual void SetCurrentDate(const cIGZDate_006D0E50 &date);   // 0x74
+	virtual void GetSuspensionDate(cIGZDate_006D0E50 &date);   // 0x78
+	virtual void SetSuspensionDate(const cIGZDate_006D0E50 &date);   // 0x7c
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();   // 0x84
 	virtual void vfn_0x88();   // 0x88
 	virtual bool vfn_0x8c();   // 0x8c
 	virtual void vfn_0x90();
 	virtual void SetFlags(uint32_t flags, bool set);   // 0x94
-	virtual bool TestAllFlags(uint32_t flags);   // 0x98
-	virtual bool TestAnyFlag(uint32_t flags);   // 0x9c
+	virtual bool CheckFlagsAnd(uint32_t flags);   // 0x98
+	virtual bool CheckFlagsOr(uint32_t flags);   // 0x9c
 };
-class cISC424HourClock_006D0E50 : public cIGZUnknown
+class cISC4Simulator_006D0E50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual const cIGZDate_006D0E50 *GetDate();   // 0x1c
+	virtual const cIGZDate_006D0E50 *GetSimDate();   // 0x1c
 };
-class cISC4DemandSimulator_006D0E50 : public cIGZUnknown
+class cISC4LandfillDeveloper_006D0E50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -477,7 +477,7 @@ public:
 	virtual void vfn_0x24();
 	virtual void GetRange(int *first, int *second);   // 0x28
 };
-class cISC4BudgetSimulator_006D0E50 : public cIGZUnknown
+class cISC4App_006D0E50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
@@ -513,20 +513,20 @@ public:
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
-	virtual cISC4DepartmentBudget_006D0E50 *GetNeighborDealBudget();   // 0x90
+	virtual cISC4RegionalCity_006D0E50 *GetRegionalCity();   // 0x90
 };
-class cIGZApp_006D0E50 : public cIGZUnknown
+class cISCResExemplar_006D0E50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual cISCPropertyHolder_006D0E50 *AsPropertyHolder();   // 0x18
+	virtual cISCPropertyHolder_006D0E50 *AsISCPropertyHolder();   // 0x18
 };
 class cISC4City_006D0E50;
-extern cISC424HourClock_006D0E50 *DAT_00b43d5c;
-extern cISC4DemandSimulator_006D0E50 *DAT_00b43d28;
-extern cISC4BudgetSimulator_006D0E50 *DAT_00b43c94;
+extern cISC4Simulator_006D0E50 *DAT_00b43d5c;
+extern cISC4LandfillDeveloper_006D0E50 *DAT_00b43d28;
+extern cISC4App_006D0E50 *DAT_00b43c94;
 void SendMessage_006D0E50(uint32_t type, int data1, int data2, int data3, int data4, int data5);   // 0x005F98C0
 bool GetProperty_006D0E50(cISCPropertyHolder_006D0E50 *holder, uint32_t id, float *value);                 // 0x005FD4F0
 typedef std::list<cRZAutoRefCount<cISC4NeighborDeal_006D0E50>, ListAlloc_006D0E50<cRZAutoRefCount<cISC4NeighborDeal_006D0E50> > > cDealList_006D0E50;
@@ -571,7 +571,7 @@ public:
 	virtual void vfn_0x88(cISC4City_006D0E50 *city);   // 0x88
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
-	virtual cIGZApp_006D0E50 *GetTuning();   // 0x94
+	virtual cISCResExemplar_006D0E50 *GetTuning();   // 0x94
 	void SimulateDeals();
 private:
 	void UpdateDeals(bool removed, bool changed);   // 0x006D0A40
@@ -602,7 +602,7 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 		if (!field_0x3e)
 		{
 			mEndedDeals.clear();
-			cISCPropertyHolder_006D0E50 *tuning = GetTuning()->AsPropertyHolder();
+			cISCPropertyHolder_006D0E50 *tuning = GetTuning()->AsISCPropertyHolder();
 			float growth = 0.0f;
 			GetProperty_006D0E50(tuning, 0xea46934f, &growth);
 			growth *= 12.0f;
@@ -610,75 +610,75 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 			int second = 0;
 			DAT_00b43d28->GetRange(&first, &second);
 			uint32_t range = second - first;
-			cISC4DepartmentBudget_006D0E50 *cityBudget = DAT_00b43c94->GetNeighborDealBudget();
-			double funds = cityBudget->GetFunds(3);
-			double limit = cityBudget->GetIncome(3) + cityBudget->GetExpenses(3) + (1.0f - 1.0f / (growth + 0.000107f)) * range;
+			cISC4RegionalCity_006D0E50 *ownCity = DAT_00b43c94->GetRegionalCity();
+			double funds = ownCity->GetExported(3);
+			double limit = ownCity->GetProduced(3) + ownCity->GetImported(3) + (1.0f - 1.0f / (growth + 0.000107f)) * range;
 			cDealList_006D0E50::iterator it = mDeals.begin();
 			while (it != mDeals.end())
 			{
 				cISC4NeighborDeal_006D0E50 *deal = *it;
-				if (deal->TestAnyFlag(0x80))
+				if (deal->CheckFlagsOr(0x80))
 					continue;
 				deal->vfn_0x84();
-				if (deal->GetDealType() == 0x4773ffe5 && funds > limit)
+				if (deal->GetType() == 0x4773ffe5 && funds > limit)
 				{
-					funds -= deal->GetCancellationFee();
+					funds -= deal->GetAmount();
 					deal->SetFlags(0x20, true);
 				}
-				if (deal->TestAnyFlag(0x3c))
+				if (deal->CheckFlagsOr(0x3c))
 				{
-					if (deal->TestAnyFlag(4))
+					if (deal->CheckFlagsOr(4))
 					{
 						mEndedDeals.push_back(it);
 						G1232Report_006CF5C0(deal, true, 2);
-						deal->SetActive(0);
+						deal->SetAmount(0);
 					}
-					else if (!deal->TestAnyFlag(0x200))
+					else if (!deal->CheckFlagsOr(0x200))
 					{
 						deal->SetFlags(0x100, true);
 						deal->SetFlags(0x38, false);
-						deal->SetDelayDate(*DAT_00b43d5c->GetDate());
+						deal->SetSuspensionDate(*DAT_00b43d5c->GetSimDate());
 					}
-					else if (deal->TestAnyFlag(8))
+					else if (deal->CheckFlagsOr(8))
 					{
 						mEndedDeals.push_back(it);
 						G1232Report_006CF5C0(deal, true, 3);
-						deal->SetActive(0);
+						deal->SetAmount(0);
 					}
-					else if (deal->TestAnyFlag(0x10))
+					else if (deal->CheckFlagsOr(0x10))
 					{
 						mEndedDeals.push_back(it);
 						G1232Report_006CF5C0(deal, true, 4);
-						deal->SetActive(0);
+						deal->SetAmount(0);
 					}
-					else if (deal->TestAnyFlag(0x20))
+					else if (deal->CheckFlagsOr(0x20))
 					{
 						mEndedDeals.push_back(it);
 						G1232Report_006CF5C0(deal, true, 5);
-						deal->SetActive(0);
+						deal->SetAmount(0);
 					}
 				}
-				else if (deal->TestAnyFlag(1))
+				else if (deal->CheckFlagsOr(1))
 				{
 					if (deal->vfn_0x8c())
 					{
-						deal->SetLastDate(*DAT_00b43d5c->GetDate());
+						deal->SetCurrentDate(*DAT_00b43d5c->GetSimDate());
 						G1232Report_006CF5C0(deal, true, 1);
 						mDealsChanged = true;
 					}
 				}
-				else if (deal->TestAnyFlag(2))
+				else if (deal->CheckFlagsOr(2))
 				{
 					cGZDate_006D0E50 endDate;
-					cGZDate_006D0E50 today(*DAT_00b43d5c->GetDate());
-					deal->SetLastDate(today);
-					deal->GetEndDate(endDate);
-					if (deal->TestAnyFlag(0x100))
+					cGZDate_006D0E50 today(*DAT_00b43d5c->GetSimDate());
+					deal->SetCurrentDate(today);
+					deal->GetExpirationDate(endDate);
+					if (deal->CheckFlagsOr(0x100))
 					{
 						float delay = 0.0f;
 						GetProperty_006D0E50(tuning, 0x6b588fad, &delay);
 						cGZDate_006D0E50 delayEnd;
-						deal->GetDelayDate(delayEnd);
+						deal->GetSuspensionDate(delayEnd);
 						delayEnd += (int)delay;
 						if (today >= delayEnd)
 						{
@@ -686,43 +686,43 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 							deal->SetFlags(0x200, true);
 						}
 					}
-					else if (deal->TestAnyFlag(0x200))
+					else if (deal->CheckFlagsOr(0x200))
 					{
 						float extraDelay = 0.0f;
 						GetProperty_006D0E50(tuning, 0x8b58c59e, &extraDelay);
 						float delay = 0.0f;
 						GetProperty_006D0E50(tuning, 0x6b588fad, &delay);
 						cGZDate_006D0E50 delayEnd;
-						deal->GetDelayDate(delayEnd);
+						deal->GetSuspensionDate(delayEnd);
 						delayEnd += (int)(delay + extraDelay);
 						if (today >= delayEnd)
 							deal->SetFlags(0x200, false);
 					}
-					else if (deal->TestAllFlags(0x40))
+					else if (deal->CheckFlagsAnd(0x40))
 					{
 						deal->SetFlags(0x40, false);
-						cISC4DepartmentBudget_006D0E50 *budget = cityBudget;
-						switch (deal->GetDealType())
+						cISC4RegionalCity_006D0E50 *payingCity = ownCity;
+						switch (deal->GetType())
 						{
 						case 0x4773ffe1:
 						case 0x4773ffe3:
 						case 0x4773ffe5:
-							budget = deal->GetDepartmentBudget();
+							payingCity = deal->GetCityOnOtherSideOfConnection();
 							break;
 						}
 						deal->UpdateCost();
 						double cost = (double)deal->GetCost();
-						if (cost <= budget->GetTotalFunds())
+						if (cost <= payingCity->GetBudget())
 						{
 							cGZDate_006D0E50 start;
 							cGZDate_006D0E50 end;
-							cGZDate_006D0E50 now(*DAT_00b43d5c->GetDate());
-							deal->SetLastDate(now);
+							cGZDate_006D0E50 now(*DAT_00b43d5c->GetSimDate());
+							deal->SetCurrentDate(now);
 							deal->GetStartDate(start);
-							deal->GetEndDate(end);
+							deal->GetExpirationDate(end);
 							int length = end.Hash() - start.Hash();
 							deal->SetStartDate(now);
-							deal->SetEndDate(&cGZDate_006D0E50(now.Hash() + length));
+							deal->SetExpirationDate(&cGZDate_006D0E50(now.Hash() + length));
 							G1232Report_006CF5C0(deal, true, 7);
 						}
 						else

@@ -15,7 +15,7 @@ struct cGfxSurfaceFormat_00991EC0
 	int32_t type, flags;
 };
 
-class cIGZDrawContext_00991EC0 : public cIGZUnknown
+class cIGZBuffer_00991EC0 : public cIGZUnknown
 {
 public:
 	virtual bool Init(uint32_t width, uint32_t height, int32_t type, int32_t flags);   // 0x0c
@@ -38,7 +38,7 @@ public:
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	virtual bool CreateDrawContext(cIGZDrawContext_00991EC0 **context);   // 0x0c
+	virtual bool CreateBuffer(cIGZBuffer_00991EC0 **context);   // 0x0c
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
@@ -203,7 +203,7 @@ private:
 	cGZRect_00991EC0 fullArea;                       // +0x64
 	cIGZGraphicSystem *graphicSystem;       // +0x74
 	void *driver;                           // +0x78
-	cIGZDrawContext_00991EC0 *drawContext;           // +0x7c
+	cIGZBuffer_00991EC0 *gzBuffer;           // +0x7c
 	void *field_0x80;
 	cRZAutoRefCount<cIGZUnknown> target;    // +0x84
 };
@@ -232,22 +232,22 @@ bool cGfxScreenBuffer_00991EC0::Init(int32_t width, int32_t height, bool unused,
 	format = newFormat;
 	vfn_0xb4_00991EC0();
 
-	if (!drawContext)
+	if (!gzBuffer)
 	{
-		if (graphicSystem->CreateDrawContext(&drawContext))
+		if (graphicSystem->CreateBuffer(&gzBuffer))
 		{
-			if (drawContext->Init(4, 4, format.type, format.flags))
+			if (gzBuffer->Init(4, 4, format.type, format.flags))
 			{
-				if (drawContext->Lock(0x8001))
+				if (gzBuffer->Lock(0x8001))
 				{
-					drawContext->vfn_0x48(field_0x80, 0);
-					drawContext->Unlock(0x8001);
+					gzBuffer->vfn_0x48(field_0x80, 0);
+					gzBuffer->Unlock(0x8001);
 				}
 			}
 			else
 			{
-				drawContext->Release();
-				drawContext = 0;
+				gzBuffer->Release();
+				gzBuffer = 0;
 			}
 		}
 	}

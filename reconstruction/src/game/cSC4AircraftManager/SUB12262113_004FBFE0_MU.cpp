@@ -58,7 +58,7 @@ public:
 	virtual void vfn_0xa0_004FBFE0(); virtual void vfn_0xa4_004FBFE0(); virtual void vfn_0xa8_004FBFE0(); virtual void vfn_0xac_004FBFE0();
 	virtual void vfn_0xb0_004FBFE0(); virtual void vfn_0xb4_004FBFE0(); virtual void vfn_0xb8_004FBFE0(); virtual void vfn_0xbc_004FBFE0();
 	virtual void vfn_0xc0_004FBFE0(); virtual void vfn_0xc4_004FBFE0(); virtual void vfn_0xc8_004FBFE0(); virtual void vfn_0xcc_004FBFE0();
-	virtual void AddState(int32_t state, int32_t a, float duration, int32_t b, int32_t c, int32_t d, int32_t e);   // +0xd0
+	virtual void PushState(int32_t state, int32_t a, float duration, int32_t b, int32_t c, int32_t d, int32_t e);   // +0xd0
 };
 
 template <class T> class cRZAutoRefCount
@@ -151,7 +151,7 @@ void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant_004FBFE0
 			aircraft->AddRef();
 			mAircraft[occupant] = aircraft;
 			if (state)
-				aircraft->AddState(state, 0, -1.0f, 0, 0, 0, 0);
+				aircraft->PushState(state, 0, -1.0f, 0, 0, 0, 0);
 		}
 	}
 	uint8_t heliport = 0;

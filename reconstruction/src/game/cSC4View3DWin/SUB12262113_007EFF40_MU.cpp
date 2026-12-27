@@ -91,16 +91,16 @@ struct cSC4BuildingInfo_007EFF40_007EFF40
 	uint8_t pad_0x00[0x1c];
 	uint8_t flags;   // +0x1c, any of the low three bits: not in the menus
 };
-class cISC4BuildingManager_007EFF40_007EFF40
+class cISC4BuildingDevelopmentSimulator_007EFF40_007EFF40
 {
 public:
 	virtual void vfn_0x00_007EFF40(); virtual void vfn_0x04_007EFF40(); virtual void vfn_0x08_007EFF40(); virtual void vfn_0x0C_007EFF40();
 	virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40(); virtual void vfn_0x1C_007EFF40();
 	virtual void vfn_0x20_007EFF40(); virtual void vfn_0x24_007EFF40(); virtual void vfn_0x28_007EFF40();
-	virtual void GetBuildingTypes(std::vector<uint32_t> *types);   // +0x2C
+	virtual void GetAllBuildingTypes(std::vector<uint32_t> *types);   // +0x2C
 	virtual uint32_t GetBuildingTypeCount(int unknown, uint32_t *count);   // +0x30
 	virtual void vfn_0x34_007EFF40();
-	virtual bool GetBuildingKey(uint32_t type, cGZPersistResourceKey_007EFF40_007EFF40 *key);   // +0x38
+	virtual bool GetBuildingKeyFromType(uint32_t type, cGZPersistResourceKey_007EFF40_007EFF40 *key);   // +0x38
 	virtual void vfn_0x3C_007EFF40(); virtual void vfn_0x40_007EFF40(); virtual void vfn_0x44_007EFF40(); virtual void vfn_0x48_007EFF40();
 	virtual void vfn_0x4C_007EFF40(); virtual void vfn_0x50_007EFF40(); virtual void vfn_0x54_007EFF40(); virtual void vfn_0x58_007EFF40();
 	virtual void vfn_0x5C_007EFF40(); virtual void vfn_0x60_007EFF40(); virtual void vfn_0x64_007EFF40(); virtual void vfn_0x68_007EFF40();
@@ -109,31 +109,31 @@ public:
 	virtual void vfn_0x8C_007EFF40(); virtual void vfn_0x90_007EFF40(); virtual void vfn_0x94_007EFF40(); virtual void vfn_0x98_007EFF40();
 	virtual cSC4BuildingInfo_007EFF40_007EFF40 *GetBuildingInfo(uint32_t type);   // +0x9C
 };
-extern cISC4BuildingManager_007EFF40_007EFF40 *g_b43d68_007EFF40;
+extern cISC4BuildingDevelopmentSimulator_007EFF40_007EFF40 *g_b43d68_007EFF40;
 
 struct cSC4BuildingCondition_007EFF40_007EFF40
 {
 	uint8_t flags;            // bit 0: hide while unavailable, bit 1: met
 	cRZString description;    // +0x04
 };
-class cISC4ConditionalBuildings_007EFF40_007EFF40
+class cISC4CivicBuildingSimulator_007EFF40_007EFF40
 {
 public:
 	virtual void vfn_0x00_007EFF40(); virtual void vfn_0x04_007EFF40(); virtual void vfn_0x08_007EFF40(); virtual void vfn_0x0C_007EFF40();
 	virtual void vfn_0x10_007EFF40();
-	virtual bool IsPlaced(uint32_t building);   // +0x14
-	virtual cSC4BuildingCondition_007EFF40_007EFF40 *GetCondition(uint32_t building);   // +0x18
+	virtual bool IsBuildingExcluded(uint32_t building);   // +0x14
+	virtual cSC4BuildingCondition_007EFF40_007EFF40 *GetConditionalBuildingStatus(uint32_t building);   // +0x18
 };
-extern cISC4ConditionalBuildings_007EFF40_007EFF40 *g_b43db4_007EFF40;
-class cISC4LotConfigurations_007EFF40_007EFF40
+extern cISC4CivicBuildingSimulator_007EFF40_007EFF40 *g_b43db4_007EFF40;
+class cISC4LotConfigurationManager_007EFF40_007EFF40
 {
 public:
 	virtual void vfn_0x00_007EFF40(); virtual void vfn_0x04_007EFF40(); virtual void vfn_0x08_007EFF40(); virtual void vfn_0x0C_007EFF40();
 	virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40(); virtual void vfn_0x1C_007EFF40();
-	virtual int GetLotCount(uint32_t building);   // +0x20
+	virtual int GetLotConfiguration(uint32_t building);   // +0x20
 };
-extern cISC4LotConfigurations_007EFF40_007EFF40 *g_b43d18_007EFF40;
-class cISC4GroupCounts_007EFF40_007EFF40
+extern cISC4LotConfigurationManager_007EFF40_007EFF40 *g_b43d18_007EFF40;
+class cISC4TrafficSimulator_007EFF40_007EFF40
 {
 public:
 	virtual void vfn_0x00_007EFF40(); virtual void vfn_0x04_007EFF40(); virtual void vfn_0x08_007EFF40(); virtual void vfn_0x0C_007EFF40();
@@ -144,9 +144,9 @@ public:
 	virtual void vfn_0x50_007EFF40(); virtual void vfn_0x54_007EFF40(); virtual void vfn_0x58_007EFF40(); virtual void vfn_0x5C_007EFF40();
 	virtual void vfn_0x60_007EFF40(); virtual void vfn_0x64_007EFF40(); virtual void vfn_0x68_007EFF40(); virtual void vfn_0x6C_007EFF40();
 	virtual void vfn_0x70_007EFF40(); virtual void vfn_0x74_007EFF40(); virtual void vfn_0x78_007EFF40(); virtual void vfn_0x7C_007EFF40();
-	virtual int GetCount(uint32_t group);   // +0x80
+	virtual int GetFerryTerminalCount(uint32_t group);   // +0x80
 };
-extern cISC4GroupCounts_007EFF40_007EFF40 *g_b43da8_007EFF40;
+extern cISC4TrafficSimulator_007EFF40_007EFF40 *g_b43da8_007EFF40;
 
 void *SC4OperatorNew_007EFF40(size_t size);   // 0x005E55E0
 
@@ -158,7 +158,7 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_007EFF40(); virtual void vfn_0x10_007EFF40(); virtual void vfn_0x14_007EFF40(); virtual void vfn_0x18_007EFF40();
-	virtual void SetTokenCallback(void (*callback)(), cISCPropertyHolder_007EFF40_007EFF40 *holder, bool add);   // +0x1C
+	virtual void AddUnknownTokenReplacementMethod(void (*callback)(), cISCPropertyHolder_007EFF40_007EFF40 *holder, bool add);   // +0x1C
 	cSCStringDetokenizer_007EFF40_007EFF40();   // 0x0044B990
 	void *operator new(size_t size) { return SC4OperatorNew_007EFF40(size); }
 	uint32_t pad_0x04[0x24];
@@ -277,21 +277,21 @@ public:
 #pragma code_seg(".text$007EFF40")
 void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupantGroups_007EFF40_007EFF40 &include, cOccupantGroups_007EFF40_007EFF40 &exclude, cCatalogItems_007EFF40_007EFF40 &items)
 {
-	cISC4ConditionalBuildings_007EFF40_007EFF40 *conditionalBuildings = g_b43db4_007EFF40;
-	cISC4BuildingManager_007EFF40_007EFF40 *buildingManager = g_b43d68_007EFF40;
+	cISC4CivicBuildingSimulator_007EFF40_007EFF40 *civicBuildingSimulator = g_b43db4_007EFF40;
+	cISC4BuildingDevelopmentSimulator_007EFF40_007EFF40 *buildingDevelopmentSimulator = g_b43d68_007EFF40;
 	cIGZPersistResourceManager_007EFF40_007EFF40 *resourceManager = g_b43ca8_007EFF40;
 	std::vector<uint32_t> types;
 	uint32_t count = 0;
 	cSCStringDetokenizer_007EFF40_007EFF40 *detokenizer = new cSCStringDetokenizer_007EFF40_007EFF40;
 	detokenizer->AddRef();
-	count = buildingManager->GetBuildingTypeCount(0, &count);
+	count = buildingDevelopmentSimulator->GetBuildingTypeCount(0, &count);
 	types.reserve(count);
-	buildingManager->GetBuildingTypes(&types);
+	buildingDevelopmentSimulator->GetAllBuildingTypes(&types);
 	for (std::vector<uint32_t>::iterator it = types.begin(), end = types.end(); it != end; ++it)
 	{
 		cGZPersistResourceKey_007EFF40_007EFF40 key;
 		cISCResExemplar_007EFF40_007EFF40 *exemplar;
-		if ((buildingManager->GetBuildingInfo(*it)->flags & 7) == 0 && buildingManager->GetBuildingKey(*it, &key)
+		if ((buildingDevelopmentSimulator->GetBuildingInfo(*it)->flags & 7) == 0 && buildingDevelopmentSimulator->GetBuildingKeyFromType(*it, &key)
 			&& resourceManager->GetResource(&key, 0xa52160f5, (void **)&exemplar, 0, 0))
 		{
 			cISCPropertyHolder_007EFF40_007EFF40 *properties = exemplar->AsPropertyHolder();
@@ -325,18 +325,18 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 						cRZString description;
 						uint32_t building = 0;
 						GetPropertyUint32_007EFF40_007EFF40(properties, 0xea260589, building);
-						if (building && !g_b43d18_007EFF40->GetLotCount(building))
+						if (building && !g_b43d18_007EFF40->GetLotConfiguration(building))
 							building = 0;
 						if (building)
 						{
-							detokenizer->SetTokenCallback(BuildingTokenCallback_0078EAC0_007EFF40, properties, true);
+							detokenizer->AddUnknownTokenReplacementMethod(BuildingTokenCallback_0078EAC0_007EFF40, properties, true);
 							if (!GetPropertyLocaleString_007EFF40_007EFF40(name, properties, 0x8a416a99, detokenizer)
 								&& !GetPropertyString_007EFF40_007EFF40(properties, 0x899afbad, name))
 								GetPropertyString_007EFF40_007EFF40(properties, 0x20, name);
 							if (!GetPropertyLocaleString_007EFF40_007EFF40(description, properties, 0xca416ab5, detokenizer)
 								&& !GetPropertyString_007EFF40_007EFF40(properties, 0x8a2602a9, description))
 								GetPropertyString_007EFF40_007EFF40(properties, 0x20, description);
-							detokenizer->SetTokenCallback(BuildingTokenCallback_0078EAC0_007EFF40, properties, false);
+							detokenizer->AddUnknownTokenReplacementMethod(BuildingTokenCallback_0078EAC0_007EFF40, properties, false);
 							if (!name.empty() && !description.empty())
 							{
 								cGZPersistResourceKey_007EFF40_007EFF40 buildingKey;
@@ -352,7 +352,7 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 								cGZPersistResourceKey_007EFF40_007EFF40 iconKey_007EFF40(0x856ddbac, 0x6a386d26, icon);
 								uint32_t uniqueBuilding;
 								if (GetPropertyUint32_007EFF40_007EFF40(exemplar->AsPropertyHolder(), 0xea2e078b, uniqueBuilding)
-									&& conditionalBuildings->IsPlaced(uniqueBuilding))
+									&& civicBuildingSimulator->IsBuildingExcluded(uniqueBuilding))
 								{
 									description += "\n\n";
 									description += cSC4LocaleString_007EFF40_007EFF40(0x6a231eaa, 0x0a765619, true);
@@ -361,7 +361,7 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 								if (conditional && enabled)
 								{
 									enabled = false;
-									cSC4BuildingCondition_007EFF40_007EFF40 *condition = conditionalBuildings->GetCondition(buildingKey.instance);
+									cSC4BuildingCondition_007EFF40_007EFF40 *condition = civicBuildingSimulator->GetConditionalBuildingStatus(buildingKey.instance);
 									if (condition)
 									{
 										if (!(condition->flags & 2))
@@ -384,7 +384,7 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 								{
 									uint8_t limitedGroup;
 									GetPropertyUint8_007EFF40_007EFF40(properties, 0x0bd86fd3, limitedGroup);
-									if (g_b43da8_007EFF40->GetCount(limitedGroup) >= 16)
+									if (g_b43da8_007EFF40->GetFerryTerminalCount(limitedGroup) >= 16)
 										enabled = false;
 								}
 								if (show)

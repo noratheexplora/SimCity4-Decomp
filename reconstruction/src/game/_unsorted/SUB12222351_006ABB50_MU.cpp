@@ -21,11 +21,11 @@ struct cISC4LineItem_006ABB50_006ABB50 {
     virtual int GetType();                      // +0x10
     virtual void vfn_0x14_006ABB50(); virtual void vfn_0x18_006ABB50(); virtual void vfn_0x1c_006ABB50();
     virtual void vfn_0x20_006ABB50(); virtual void vfn_0x24_006ABB50();
-    virtual __int64 GetFullExpense();           // +0x28
-    virtual __int64 GetCurrentExpense();        // +0x2c
+    virtual __int64 GetFullExpenses();           // +0x28
+    virtual __int64 GetCurrentExpenses();        // +0x2c
     virtual void vfn_0x30_006ABB50(); virtual void vfn_0x34_006ABB50(); virtual void vfn_0x38_006ABB50(); virtual void vfn_0x3c_006ABB50();
     virtual void vfn_0x40_006ABB50(); virtual void vfn_0x44_006ABB50(); virtual void vfn_0x48_006ABB50();
-    virtual bool IsLocked();                    // +0x4c
+    virtual bool IsLocalFundingItem();                    // +0x4c
 };
 struct cSC4LineItem_006ABB50_006ABB50 : cISC4LineItem_006ABB50_006ABB50 {
     char pad_0x04[0x3c];
@@ -78,7 +78,7 @@ void cSC4DepartmentBudget_006ABB50_006ABB50::RecalculateAllLineItemCurrentExpens
     for (LineItemMap_006ABB50_006ABB50::iterator it = lineItems.begin(), last = lineItems.end(); it != last; ++it)
     {
         cSC4LineItem_006ABB50_006ABB50 *item = it->second;
-        if (!item->IsLocked())
+        if (!item->IsLocalFundingItem())
             ++roundingCount;
         else if (item->GetType() == 0)
             expenses[it->first] = 0;
@@ -107,7 +107,7 @@ void cSC4DepartmentBudget_006ABB50_006ABB50::RecalculateAllLineItemCurrentExpens
         unsigned long department = expense->first;     // the binary passes a copy of the key in its own slot, [esp + 0x2c]
         cSC4LineItem_006ABB50_006ABB50 *item = lineItems[department];
         __int64 amount = expense->second / 100;
-        item->GetCurrentExpense();      // the binary calls it and drops the result
+        item->GetCurrentExpenses();      // the binary calls it and drops the result
         item->currentExpense = amount < 0 ? 0 : amount;
     }
 
@@ -118,8 +118,8 @@ void cSC4DepartmentBudget_006ABB50_006ABB50::RecalculateAllLineItemCurrentExpens
     for (; it != last; ++it)
     {
         cSC4LineItem_006ABB50_006ABB50 *item = it->second;
-        currentTotal += item->GetCurrentExpense();
-        fullTotal += item->GetFullExpense();
+        currentTotal += item->GetCurrentExpenses();
+        fullTotal += item->GetFullExpenses();
     }
     if (fullTotal > 0)
     {

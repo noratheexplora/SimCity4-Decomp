@@ -151,7 +151,7 @@ public:
 	virtual void vfn_0x188_00430800();
 	virtual void vfn_0x18c_00430800();
 	virtual void vfn_0x190_00430800();
-	virtual cIGZBuffer *GetBuffer();   // 0x194
+	virtual cIGZBuffer *GetPrivateBuffer();   // 0x194
 };
 class cIGZWinOwner_00430800 : public cIGZUnknown
 {
@@ -174,7 +174,7 @@ void cSC4MySimBalloonWinProc_00430800::DrawBalloon()
 {
 	if (needsRedraw)
 	{
-		cIGZBuffer *buffer = window->AsWin()->GetBuffer();
+		cIGZBuffer *buffer = window->AsWin()->GetPrivateBuffer();
 		if (buffer)
 		{
 			cIGZBuffer *balloon = images[0];

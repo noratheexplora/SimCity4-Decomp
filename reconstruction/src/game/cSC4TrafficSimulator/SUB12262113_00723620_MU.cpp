@@ -149,7 +149,7 @@ class cISC4NeighborConnection_00723620 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00723620(); virtual void vfn_0x10_00723620(); virtual void vfn_0x14_00723620();
-	virtual void GetCell(int &x, int &z);   // +0x18
+	virtual void GetConnectionCell(int &x, int &z);   // +0x18
 };
 typedef std::list<cISC4Occupant_00723620 *, OccupantListAlloc_00723620<cISC4Occupant_00723620 *> > OccupantList_00723620;
 typedef std::list<cISC4NeighborConnection_00723620 *, ConnectionListAlloc_00723620<cISC4NeighborConnection_00723620 *> > ConnectionList_00723620;
@@ -209,18 +209,18 @@ public:
 	virtual void vfn_0x7c_00723620(); virtual void vfn_0x80_00723620(); virtual void vfn_0x84_00723620();
 	virtual bool IsWater(int x, int z);   // +0x88
 };
-class cISC4NeighborManager_00723620 : public cIGZUnknown
+class cISC4NeighborsSimulator_00723620 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00723620(); virtual void vfn_0x10_00723620(); virtual void vfn_0x14_00723620(); virtual void vfn_0x18_00723620();
 	virtual void vfn_0x1c_00723620(); virtual void vfn_0x20_00723620(); virtual void vfn_0x24_00723620(); virtual void vfn_0x28_00723620();
 	virtual void vfn_0x2c_00723620(); virtual void vfn_0x30_00723620(); virtual void vfn_0x34_00723620(); virtual void vfn_0x38_00723620();
 	virtual void vfn_0x3c_00723620(); virtual void vfn_0x40_00723620();
-	virtual void GetConnections(int type, ConnectionList_00723620 &result);   // +0x44
+	virtual void GetConnectionsOfType(int type, ConnectionList_00723620 &result);   // +0x44
 };
 extern cISC4OccupantManager_00723620 *gOccupantManager_00723620;     // 0xB43D0C
 extern cISC4Terrain_00723620 *gTerrain_00723620;                     // 0xB43CF4
-extern cISC4NeighborManager_00723620 *gNeighborManager_00723620;     // 0xB43D8C
+extern cISC4NeighborsSimulator_00723620 *gNeighborsSimulator_00723620;     // 0xB43D8C
 extern const uint16_t kRouteCapacity_00723620[3];           // 0xAB32C8
 extern const int kNeighborX_00723620[4];                    // 0xAB325C
 extern const int kNeighborZ_00723620[4];                    // 0xAB326C
@@ -369,11 +369,11 @@ void cSC4TrafficSimulator_00723620::AddRoute(cISC4Occupant_00723620 *occupant)
 			LinkRoutes_00723620(addedRoute, otherRoute);
 	}
 	ConnectionList_00723620 connections;
-	gNeighborManager_00723620->GetConnections(9, connections);
+	gNeighborsSimulator_00723620->GetConnectionsOfType(9, connections);
 	for (ConnectionList_00723620::iterator connection = connections.begin(), end = connections.end(); connection != end; ++connection)
 	{
 		int x, z;
-		(*connection)->GetCell(x, z);
+		(*connection)->GetConnectionCell(x, z);
 		LinkRouteToCell_00723620(addedRoute, x, z);
 	}
 }

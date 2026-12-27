@@ -93,41 +93,41 @@ struct cRZRect
 		return right >= other.left && left <= other.right && bottom >= other.top && top <= other.bottom;
 	}
 };
-struct cISC4PathOccupant_004CFD20
+struct cISC4TrafficSource_004CFD20
 {
 	virtual void vfn_0x00_004CFD20(); virtual void vfn_0x04_004CFD20(); virtual void vfn_0x08_004CFD20();
 	virtual std::list<cSC4PathRecord_004CFD20> *GetPaths();   // +0x0c
 	virtual void vfn_0x10_004CFD20();
 	virtual cRZRect GetBounds();                     // +0x14
 };
-struct cISC4Occupant_004CFD20
+struct cILotOrConnection_004CFD20
 {
 	virtual void vfn_0x00_004CFD20(); virtual void vfn_0x04_004CFD20(); virtual void vfn_0x08_004CFD20(); virtual void vfn_0x0c_004CFD20();
-	virtual cISC4PathOccupant_004CFD20 *AsPathOccupant();     // +0x10
+	virtual cISC4TrafficSource_004CFD20 *AsTrafficSource();     // +0x10
 };
-struct OccupantNode_004CFD20 { OccupantNode_004CFD20 *next, *prev; cISC4Occupant_004CFD20 *occupant; };
+struct OccupantNode_004CFD20 { OccupantNode_004CFD20 *next, *prev; cILotOrConnection_004CFD20 *occupant; };
 struct OccupantIterator_004CFD20   // a position in a list plus the list it runs over
 {
 	OccupantNode_004CFD20 *position;
 	OccupantNode_004CFD20 **list;
 	bool More() const { return list && position != *list; }
-	cISC4Occupant_004CFD20 *Next() { OccupantNode_004CFD20 *node = position; position = node->next; return node->occupant; }
+	cILotOrConnection_004CFD20 *Next() { OccupantNode_004CFD20 *node = position; position = node->next; return node->occupant; }
 };
-struct cISC4PathOccupantManager_004CFD20
+struct cISC4LotManager_004CFD20
 {
 	virtual void vfn_0x00_004CFD20(); virtual void vfn_0x04_004CFD20(); virtual void vfn_0x08_004CFD20(); virtual void vfn_0x0c_004CFD20(); virtual void vfn_0x10_004CFD20(); virtual void vfn_0x14_004CFD20(); virtual void vfn_0x18_004CFD20(); virtual void vfn_0x1c_004CFD20();
 	virtual void vfn_0x20_004CFD20(); virtual void vfn_0x24_004CFD20(); virtual void vfn_0x28_004CFD20(); virtual void vfn_0x2c_004CFD20(); virtual void vfn_0x30_004CFD20(); virtual void vfn_0x34_004CFD20(); virtual void vfn_0x38_004CFD20();
 	virtual OccupantIterator_004CFD20 *GetOccupants();        // +0x3c
 };
-typedef std::list<cISC4Occupant_004CFD20 *, ListAlloc_004CFD20<cISC4Occupant_004CFD20 *> > OccupantList_004CFD20;
-struct cISC4NeighborOccupantManager_004CFD20
+typedef std::list<cILotOrConnection_004CFD20 *, ListAlloc_004CFD20<cILotOrConnection_004CFD20 *> > OccupantList_004CFD20;
+struct cISC4NeighborsSimulator_004CFD20
 {
 	virtual void vfn_0x00_004CFD20(); virtual void vfn_0x04_004CFD20(); virtual void vfn_0x08_004CFD20(); virtual void vfn_0x0c_004CFD20(); virtual void vfn_0x10_004CFD20(); virtual void vfn_0x14_004CFD20(); virtual void vfn_0x18_004CFD20(); virtual void vfn_0x1c_004CFD20();
 	virtual void vfn_0x20_004CFD20(); virtual void vfn_0x24_004CFD20(); virtual void vfn_0x28_004CFD20(); virtual void vfn_0x2c_004CFD20(); virtual void vfn_0x30_004CFD20(); virtual void vfn_0x34_004CFD20(); virtual void vfn_0x38_004CFD20(); virtual void vfn_0x3c_004CFD20();
-	virtual void GetOccupants(OccupantList_004CFD20 *list);   // +0x40
+	virtual void GetAllConnections(OccupantList_004CFD20 *list);   // +0x40
 };
-extern cISC4PathOccupantManager_004CFD20 *DAT_00b43d08_004CFD20;
-extern cISC4NeighborOccupantManager_004CFD20 *DAT_00b43d8c_004CFD20;
+extern cISC4LotManager_004CFD20 *DAT_00b43d08_004CFD20;
+extern cISC4NeighborsSimulator_004CFD20 *DAT_00b43d8c_004CFD20;
 extern uint32_t gTravelTypeNameIds_004CFD20[9];   // 0xB09604
 
 class cSC4ViewInputControlQuery_004CFD20
@@ -136,16 +136,16 @@ public:
 	void CalculateTripVolumeFromTrafficPaths(const cRZRect *cells, cRZString *text, bool all);
 	bool PathTouchesCells_004CFD20(const cSC4PathRecord_004CFD20 *path, const cRZRect *cells, bool all);   // 0x4C4AE0
 	uint32_t GetRouteDirectionMask_004CFD20(const cSC4PathRecord_004CFD20 *path, bool all);            // 0x4C3860
-	__forceinline void AddTrips(cISC4PathOccupant_004CFD20 *occupant, const cRZRect *cells, bool all, uint32_t *trips);
+	__forceinline void AddTrips(cISC4TrafficSource_004CFD20 *trafficSource, const cRZRect *cells, bool all, uint32_t *trips);
 };
-__forceinline void cSC4ViewInputControlQuery_004CFD20::AddTrips(cISC4PathOccupant_004CFD20 *occupant, const cRZRect *cells, bool all, uint32_t *trips)
+__forceinline void cSC4ViewInputControlQuery_004CFD20::AddTrips(cISC4TrafficSource_004CFD20 *trafficSource, const cRZRect *cells, bool all, uint32_t *trips)
 {
-	std::list<cSC4PathRecord_004CFD20> *paths = occupant->GetPaths();
+	std::list<cSC4PathRecord_004CFD20> *paths = trafficSource->GetPaths();
 	std::list<cSC4PathRecord_004CFD20>::iterator end = paths->end();
 	std::list<cSC4PathRecord_004CFD20>::iterator it = paths->begin();
-	occupant->GetBounds();
+	trafficSource->GetBounds();
 	bool inside = false;
-	if (cells->Intersects(occupant->GetBounds()))
+	if (cells->Intersects(trafficSource->GetBounds()))
 		inside = true;
 	for (; it != end; ++it)
 	{
@@ -174,19 +174,19 @@ void cSC4ViewInputControlQuery_004CFD20::CalculateTripVolumeFromTrafficPaths(con
 	OccupantIterator_004CFD20 *position = DAT_00b43d08_004CFD20->GetOccupants();
 	while (position->More())
 	{
-		cISC4PathOccupant_004CFD20 *occupant = position->Next()->AsPathOccupant();
-		if (occupant)
-			AddTrips(occupant, cells, all, trips);
+		cISC4TrafficSource_004CFD20 *trafficSource = position->Next()->AsTrafficSource();
+		if (trafficSource)
+			AddTrips(trafficSource, cells, all, trips);
 	}
 	OccupantList_004CFD20 neighbors;
-	DAT_00b43d8c_004CFD20->GetOccupants(&neighbors);
+	DAT_00b43d8c_004CFD20->GetAllConnections(&neighbors);
 	OccupantList_004CFD20::iterator it = neighbors.begin();
 	OccupantList_004CFD20::iterator end = neighbors.end();
 	for (; it != end; ++it)
 	{
-		cISC4PathOccupant_004CFD20 *occupant = (*it)->AsPathOccupant();
-		if (occupant)
-			AddTrips(occupant, cells, all, trips);
+		cISC4TrafficSource_004CFD20 *trafficSource = (*it)->AsTrafficSource();
+		if (trafficSource)
+			AddTrips(trafficSource, cells, all, trips);
 	}
 	for (int i = 0; i < 9; i++)
 	{

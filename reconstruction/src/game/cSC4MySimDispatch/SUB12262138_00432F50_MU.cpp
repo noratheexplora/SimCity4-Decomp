@@ -53,7 +53,7 @@ class cISC4BuildingOccupant_00432F50 : public cIGZUnknown
 public:
 	virtual cISC4Occupant_00432F50 *AsOccupant();   // 0x0c
 };
-class cISC4OccupantHit_00432F50 : public cIGZUnknown
+class cISC4Lot_00432F50 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00432F50();
@@ -101,9 +101,9 @@ public:
 	virtual void vfn_0xb4_00432F50();
 	virtual void vfn_0xb8_00432F50();
 	virtual void vfn_0xbc_00432F50();
-	virtual cISC4BuildingOccupant_00432F50 *AsBuildingOccupant();   // 0xc0
+	virtual cISC4BuildingOccupant_00432F50 *GetBuilding();   // 0xc0
 };
-class cISC4OccupantManager_00432F50
+class cISC4LotManager_00432F50
 {
 public:
 	virtual void vfn_0x00_00432F50();
@@ -112,9 +112,9 @@ public:
 	virtual void vfn_0x0c_00432F50();
 	virtual void vfn_0x10_00432F50();
 	virtual void vfn_0x14_00432F50();
-	virtual cISC4OccupantHit_00432F50 *GetOccupantAt(int cellX_00432F50, int cellZ_00432F50, int which);   // 0x18
+	virtual cISC4Lot_00432F50 *GetLot(int cellX_00432F50, int cellZ_00432F50, int which);   // 0x18
 };
-class cISC4NeighborConnection_00432F50
+class cISC4RegionalCity_00432F50
 {
 public:
 	virtual void vfn_0x00_00432F50();
@@ -122,9 +122,9 @@ public:
 	virtual void vfn_0x08_00432F50();
 	virtual void vfn_0x0c_00432F50();
 	virtual void vfn_0x10_00432F50();
-	virtual void GetNeighborCell(int *x, int *z);   // 0x14
+	virtual void GetPosition(int *x, int *z);   // 0x14
 };
-class cISC4RegionManager_00432F50
+class cISC4NeighborsSimulator_00432F50
 {
 public:
 	virtual void vfn_0x00_00432F50();
@@ -139,7 +139,7 @@ public:
 	virtual void vfn_0x24_00432F50();
 	virtual void vfn_0x28_00432F50();
 	virtual void vfn_0x2c_00432F50();
-	virtual cISC4NeighborConnection_00432F50 *GetConnectionAt(int cellX_00432F50, int cellZ_00432F50);   // 0x30
+	virtual cISC4RegionalCity_00432F50 *FindCityOnOtherSideOfConnection(int cellX_00432F50, int cellZ_00432F50);   // 0x30
 };
 class cISC4City_00432F50
 {
@@ -237,13 +237,13 @@ public:
 	virtual void vfn_0x168_00432F50();
 	virtual void vfn_0x16c_00432F50();
 	virtual void vfn_0x170_00432F50();
-	virtual int GetCellCountX();   // 0x174
-	virtual int GetCellCountZ();   // 0x178
+	virtual int CellCountX();   // 0x174
+	virtual int CellCountZ();   // 0x178
 	virtual void vfn_0x17c_00432F50();
 	virtual void vfn_0x180_00432F50();
 	virtual void vfn_0x184_00432F50();
 	virtual void vfn_0x188_00432F50();
-	virtual bool IsCellInCity(int cellX_00432F50, int cellZ_00432F50);   // 0x18c
+	virtual bool CellIsInBounds(int cellX_00432F50, int cellZ_00432F50);   // 0x18c
 };
 class cISC4CellPicker_00432F50 : public cIGZUnknown
 {
@@ -332,8 +332,8 @@ struct cLocation_00432F50
 };
 
 extern cISC4City_00432F50 *DAT_00b43cec_00432F50;
-extern cISC4RegionManager_00432F50 *DAT_00b43d8c_00432F50;
-extern cISC4OccupantManager_00432F50 *DAT_00b43d08_00432F50;
+extern cISC4NeighborsSimulator_00432F50 *DAT_00b43d8c_00432F50;
+extern cISC4LotManager_00432F50 *DAT_00b43d08_00432F50;
 
 class cSC4MySimDispatch_00432F50
 {
@@ -388,29 +388,29 @@ bool cSC4MySimDispatch_00432F50::ValidateCommuteLocation(cLocation_00432F50 &loc
 		cISC4City_00432F50 *city = DAT_00b43cec_00432F50;
 		int cellX_00432F50, cellZ_00432F50;
 		picker->GetSelectedCell(&cellX_00432F50, &cellZ_00432F50);
-		if (!city->IsCellInCity(cellX_00432F50, cellZ_00432F50))
+		if (!city->CellIsInBounds(cellX_00432F50, cellZ_00432F50))
 		{
-			cISC4NeighborConnection_00432F50 *connection = DAT_00b43d8c_00432F50->GetConnectionAt(cellX_00432F50, cellZ_00432F50);
-			if (!connection)
+			cISC4RegionalCity_00432F50 *neighborCity = DAT_00b43d8c_00432F50->FindCityOnOtherSideOfConnection(cellX_00432F50, cellZ_00432F50);
+			if (!neighborCity)
 				return false;
 			if (cellX_00432F50 < 0)
 				cellX_00432F50 = 0;
 			if (cellZ_00432F50 < 0)
 				cellZ_00432F50 = 0;
-			if (cellX_00432F50 >= city->GetCellCountX())
-				cellX_00432F50 = city->GetCellCountX() - 1;
-			if (cellZ_00432F50 >= city->GetCellCountZ())
-				cellZ_00432F50 = city->GetCellCountZ() - 1;
+			if (cellX_00432F50 >= city->CellCountX())
+				cellX_00432F50 = city->CellCountX() - 1;
+			if (cellZ_00432F50 >= city->CellCountZ())
+				cellZ_00432F50 = city->CellCountZ() - 1;
 			location.inCity = false;
 			location.occupant = 0;
 			location.SetCell(cellX_00432F50, cellZ_00432F50);
-			connection->GetNeighborCell(&location.neighborX, &location.neighborZ);
+			neighborCity->GetPosition(&location.neighborX, &location.neighborZ);
 			return true;
 		}
-		cISC4OccupantHit_00432F50 *hit = DAT_00b43d08_00432F50->GetOccupantAt(cellX_00432F50, cellZ_00432F50, 0);
-		if (hit)
+		cISC4Lot_00432F50 *lot = DAT_00b43d08_00432F50->GetLot(cellX_00432F50, cellZ_00432F50, 0);
+		if (lot)
 		{
-			cISC4BuildingOccupant_00432F50 *building = hit->AsBuildingOccupant();
+			cISC4BuildingOccupant_00432F50 *building = lot->GetBuilding();
 			if (building)
 			{
 				cLocation_00432F50 previous(location);

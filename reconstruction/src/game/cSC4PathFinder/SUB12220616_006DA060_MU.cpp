@@ -52,14 +52,14 @@ public:
 	virtual void vfn_0x50_006DA060(); virtual void vfn_0x54_006DA060(); virtual void vfn_0x58_006DA060(); virtual void vfn_0x5c_006DA060();
 	virtual std::vector<std::vector<float> > &GetData();           // +0x60
 };
-class cISC4Simulator_006DA060
+class cISC4OrdinanceSimulator_006DA060
 {
 public:
 	virtual void vfn_0x00_006DA060(); virtual void vfn_0x04_006DA060(); virtual void vfn_0x08_006DA060(); virtual void vfn_0x0c_006DA060();
 	virtual void vfn_0x10_006DA060(); virtual void vfn_0x14_006DA060(); virtual void vfn_0x18_006DA060(); virtual void vfn_0x1c_006DA060();
-	virtual bool vfn_0x20(unsigned int id);
+	virtual bool IsOrdinanceOn(unsigned int id);
 };
-extern cISC4Simulator_006DA060 *gSimulator_006DA060;       // 0xB43D90 (TODO(layout): the interface is not identified)
+extern cISC4OrdinanceSimulator_006DA060 *gOrdinanceSimulator_006DA060;       // 0xB43D90 (TODO(layout): the interface is not identified)
 extern int gNetworkOfTravelType_006DA060[];       // 0xAB20F8
 class cSC4TrafficSimulator_006DA060
 {
@@ -121,7 +121,7 @@ void cSC4PathFinder_006DA060::ApplyTraffic(int style)
 		std::vector<std::vector<unsigned long> > &junctionGrid = trafficSimulator->junctionGrid->GetData();
 		float travellers = (float)population;
 		float cars = travellers;
-		if (gSimulator_006DA060->vfn_0x20(0xa2bf1ddc))
+		if (gOrdinanceSimulator_006DA060->IsOrdinanceOn(0xa2bf1ddc))
 			cars = (float)ceil(travellers * 0.8f);
 		unsigned char previousX = (unsigned char)startX;
 		unsigned char previousZ = (unsigned char)startZ;

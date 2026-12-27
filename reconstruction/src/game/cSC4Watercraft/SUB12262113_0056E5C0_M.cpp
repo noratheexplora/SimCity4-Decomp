@@ -83,11 +83,11 @@ public:
 	V4 V1 V1
 	virtual bool Play(const cRZString &name, int arg1, int arg2);     // +0x30
 };
-class cISC4Automaton
+class cISC4Occupant
 {
 public:
 	V16 V4 V1 V1
-	virtual bool IsType(int type);                                    // +0x58
+	virtual bool IsOccupantGroup(int type);                                    // +0x58
 };
 class cISC4VisualEffect
 {
@@ -165,7 +165,7 @@ class cSC4Automaton
 {
 public:
 	V4 V1
-	virtual cISC4Automaton *GetAutomaton();                           // +0x14
+	virtual cISC4Occupant *AsOccupant();                           // +0x14
 	V4 V1 V1
 	virtual void GetTransform(cS3DTransform *transform);              // +0x30
 	V16 V16 V16 V4 V1 V1
@@ -315,7 +315,7 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 			state->soundCount++;
 		}
 	}
-	if (GetAutomaton()->IsType(0x4409) && spray != 0)
+	if (AsOccupant()->IsOccupantGroup(0x4409) && spray != 0)
 	{
 		if (state->toggleSpray != 0)
 		{

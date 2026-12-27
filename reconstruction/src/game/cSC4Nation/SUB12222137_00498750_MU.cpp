@@ -148,7 +148,7 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_00498750<T> &, const ListAlloc_00498750<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_00498750<T> &, const ListAlloc_00498750<U> &) { return false; }
 
-class cISC4City_00498750
+class cISC4RegionalCity_00498750
 {
 public:
 	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750(); virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750(); virtual void vfn_0x14_00498750();
@@ -162,20 +162,20 @@ public:
 	virtual void vfn_0xc0_00498750(); virtual void vfn_0xc4_00498750(); virtual void vfn_0xc8(); virtual void vfn_0xcc_00498750(); virtual void vfn_0xd0_00498750(); virtual void vfn_0xd4_00498750();
 	virtual void vfn_0xd8_00498750(); virtual void vfn_0xdc_00498750(); virtual void vfn_0xe0_00498750(); virtual void vfn_0xe4_00498750(); virtual void vfn_0xe8_00498750(); virtual void vfn_0xec_00498750();
 	virtual void vfn_0xf0_00498750(); virtual void vfn_0xf4_00498750(); virtual void vfn_0xf8_00498750(); virtual void vfn_0xfc_00498750(); virtual void vfn_0x100_00498750();
-	virtual int GetCityNumber();   // +0x104
+	virtual int GetTutorialGUID();   // +0x104
 };
-typedef std::list<cISC4City_00498750 *, ListAlloc_00498750<cISC4City_00498750 *> > tCityList_00498750;
+typedef std::list<cISC4RegionalCity_00498750 *, ListAlloc_00498750<cISC4RegionalCity_00498750 *> > tCityList_00498750;
 class cISC4Region_00498750 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750();
-	virtual cIGZString *GetName();   // +0x14
+	virtual cIGZString *GetDirectoryName();   // +0x14
 	virtual void vfn_0x18_00498750(); virtual void vfn_0x1c_00498750();
 	virtual bool vfn_0x20();   // +0x20
 	virtual void vfn_0x24();   // +0x24
 	virtual void vfn_0x28_00498750(); virtual void vfn_0x2c_00498750(); virtual void vfn_0x30_00498750(); virtual void vfn_0x34_00498750(); virtual void vfn_0x38_00498750(); virtual void vfn_0x3c_00498750();
 	virtual void vfn_0x40_00498750();
-	virtual void GetCities(tCityList_00498750 &cities);   // +0x44
+	virtual void GetAllCities(tCityList_00498750 &cities);   // +0x44
 };
 class cSC4TutorialRegistry_00498750
 {
@@ -202,7 +202,7 @@ class cIGZLanguageManager_00498750
 public:
 	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750(); virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750(); virtual void vfn_0x14_00498750();
 	virtual void vfn_0x18_00498750();
-	virtual long GetLanguage();   // +0x1c
+	virtual long GetCurrentLanguage();   // +0x1c
 };
 class cIGZMessageTarget2_00498750
 {
@@ -265,7 +265,7 @@ bool cSC4Nation_00498750::Init()
 			mRegions.push_back(cRZAutoRefCount<cISC4Region_00498750>(CreateDefaultRegion_00498750()));
 		int count = mRegions.size();
 		cSC4TutorialRegistry_00498750 *registry = DAT_00b43c94_00498750->GetTutorialRegistry();
-		cRZString defaultName_00498750(registry->GetDefDir(DAT_00b43c98_00498750->GetLanguage()));
+		cRZString defaultName_00498750(registry->GetDefDir(DAT_00b43c98_00498750->GetCurrentLanguage()));
 		mActiveRegion = -1;
 		int index;
 		if (GetIndexOfCurrentRegionSettingInPreferences_00498750(&index))
@@ -281,11 +281,11 @@ bool cSC4Nation_00498750::Init()
 				if (mRegions[i]->vfn_0x20())
 				{
 					tCityList_00498750 cities;
-					mRegions[i]->GetCities(cities);
+					mRegions[i]->GetAllCities(cities);
 					// the end iterator has its own slot (esp+0x30) and is not read again in the loop
 					for (tCityList_00498750::iterator it = cities.begin(), last = cities.end(); it != last; ++it)
 					{
-						if ((*it)->GetCityNumber() != -1)
+						if ((*it)->GetTutorialGUID() != -1)
 						{
 							candidates.push_back(i);
 							break;
@@ -298,7 +298,7 @@ bool cSC4Nation_00498750::Init()
 			{
 				int region = candidates.front();
 				candidates.pop_front();
-				cIGZString *regionName = mRegions[region]->GetName();
+				cIGZString *regionName = mRegions[region]->GetDirectoryName();
 				cRZString name(regionName->Data(), regionName->Strlen());
 				name.MakeLower();
 				if (defaultName_00498750 == name)
@@ -321,7 +321,7 @@ bool cSC4Nation_00498750::Init()
 		{
 			for (int i = 0, regionCount = mRegions.size(); i < regionCount && !found; ++i)
 			{
-				cIGZString *regionName = mRegions[i]->GetName();
+				cIGZString *regionName = mRegions[i]->GetDirectoryName();
 				cRZString name(regionName->Data(), regionName->Strlen());
 				name.MakeLower();
 				found = defaultName_00498750 == name;

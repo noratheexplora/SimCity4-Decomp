@@ -8,7 +8,7 @@ struct cISC4Occupant_0058E260 : cIGZUnknown {
     virtual cISCPropertyHolder_0058E260* AsPropertyHolder();     // 0x18
     virtual void v1c_0058E260(); virtual void v20_0058E260(); virtual void v24_0058E260();
     virtual void GetBoundingBox(cS3DVector3_0058E260* mn, cS3DVector3_0058E260* mx);  // 0x28
-    virtual void GetOccupiedRect(int* r);               // 0x2c
+    virtual void GetBoundingCityCells(int* r);               // 0x2c
 };
 template <class T> struct cRZAutoRefCount {
     T* p;
@@ -45,7 +45,7 @@ struct cISC4OccupantGrid_0058E260 { virtual void vfn_0x0(); virtual void v04_005
     virtual void Mark(int a, int* rect, float h, int b); };
 struct BBox_0058E260 { cS3DVector3_0058E260 mn, mx; BBox_0058E260() : mn(1.0f, 1.0f, 1.0f), mx(0.0f, 0.0f, 0.0f) {} };
 struct Rect_0058E260 { int x, y, w, h; };
-struct cSC4View_0058E260 {
+struct cSC4EffectsManager_0058E260 {
     char pad_0xad0[0x1ae];
     bool m1ae;
     char pad_0x1af[0xd98 - 0x1af];
@@ -55,7 +55,7 @@ struct cSC4View_0058E260 {
     void AddOccupant(cISC4Occupant_0058E260* occ);
 };
 #pragma code_seg(".text$0058E720")
-void cSC4View_0058E260::AddOccupant(cISC4Occupant_0058E260* occ)
+void cSC4EffectsManager_0058E260::AddOccupant(cISC4Occupant_0058E260* occ)
 {
     if (!md98 || m1ae)
         return;
@@ -65,7 +65,7 @@ void cSC4View_0058E260::AddOccupant(cISC4Occupant_0058E260* occ)
     occ->GetBoundingBox(&b.mn, &b.mx);
     float h = b.mx.y - b.mn.y;
     int r[4];
-    occ->GetOccupiedRect(r);
+    occ->GetBoundingCityCells(r);
     r[2]++;
     r[3]++;
     md98->Mark(1, r, h, 2);
@@ -134,7 +134,7 @@ struct cISC4OccupantGrid_00590380 {
     virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28();
     virtual void Invalidate(int a, int* rect);  // 0x2c
 };
-struct cSC4View_00590380 {
+struct cSC4EffectsManager_00590380 {
     char pad_0x0[0x1ae];
     bool m1ae;
     char pad_0x1af[0xd98 - 0x1af];
@@ -143,7 +143,7 @@ struct cSC4View_00590380 {
     void AddOccupant(cISC4Occupant_0058E260* occ);   // 0058E720
 };
 #pragma code_seg(".text$00590380")
-void cSC4View_00590380::DoOccupantInserted(cISC4Occupant_0058E260* occ)
+void cSC4EffectsManager_00590380::DoOccupantInserted(cISC4Occupant_0058E260* occ)
 {
     if (!md98 || m1ae)
         return;
@@ -152,7 +152,7 @@ void cSC4View_00590380::DoOccupantInserted(cISC4Occupant_0058E260* occ)
     BBox_0058E260 b;
     occ->GetBoundingBox(&b.mn, &b.mx);
     int r[4];
-    occ->GetOccupiedRect(r);
+    occ->GetBoundingCityCells(r);
     r[2]++; r[3]++;
     r[0] -= 2; r[1] -= 2; r[2] += 2; r[3] += 2;
     md98->Invalidate(1, r);

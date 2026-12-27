@@ -98,14 +98,14 @@ class cIGZWinBMP_0047B890 : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void SetImage(cIGZBuffer *image);   // 0x10
+	virtual void SetBMP(cIGZBuffer *image);   // 0x10
 	virtual void vfn_0x14_0047B890();
 	virtual void vfn_0x18_0047B890();
 	virtual void vfn_0x1c_0047B890();
 	virtual void vfn_0x20_0047B890();
 	virtual void vfn_0x24_0047B890();
 	virtual void vfn_0x28_0047B890();
-	virtual void SetAlignment(int horizontal, int vertical);   // 0x2c
+	virtual void SetWinBMPFlag(int horizontal, int vertical);   // 0x2c
 };
 class cIGZGraphicSystem
 {
@@ -195,13 +195,13 @@ void cSC4WinLotConfigurationEditor_0047B890::PostInit()
 	{
 		GetChildAs(0x692352b5, 0xc12cea13, mLotImage.AsPPVoid());
 		mLotImage->AsIGZWin()->SetFlag(0x200000, true);
-		mLotImage->SetAlignment(2, 1);
+		mLotImage->SetWinBMPFlag(2, 1);
 
 		cIGZBuffer *image = 0;
 		if (gGraphicSystem_0047B890->CreateBuffer(&image))
 		{
 			image->Init(mLotImage->AsIGZWin()->GetW(), mLotImage->AsIGZWin()->GetH(), cGZBufferFormat_0047B890(3, 16));
-			mLotImage->SetImage(image);
+			mLotImage->SetBMP(image);
 			InitBlendTables_0047B890(image->GetFormat());
 			image->Release();
 		}

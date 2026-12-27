@@ -199,13 +199,13 @@ public:
 	virtual cISCPropertyHolder_004C1740 *AsPropertyHolder();   // +0x18
 };
 
-class cISC4Lot_004C1740 : public cIGZUnknown
+class cISC4BuildingOccupant_004C1740 : public cIGZUnknown
 {
 public:
 	virtual cISC4Occupant_004C1740 *AsOccupant();   // +0x0C
 };
 
-class cISC4LotOccupant_004C1740 : public cIGZUnknown
+class cISC4Lot_004C1740 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_004C1740(); virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740();
@@ -220,7 +220,7 @@ public:
 	virtual void vfn_0x9C_004C1740(); virtual void vfn_0xA0_004C1740(); virtual void vfn_0xA4_004C1740(); virtual void vfn_0xA8_004C1740();
 	virtual void vfn_0xAC_004C1740(); virtual void vfn_0xB0_004C1740(); virtual void vfn_0xB4_004C1740(); virtual void vfn_0xB8_004C1740();
 	virtual void vfn_0xBC_004C1740();
-	virtual cISC4Lot_004C1740 *AsLot();   // +0xC0
+	virtual cISC4BuildingOccupant_004C1740 *GetBuilding();   // +0xC0
 };
 
 // An effect occupant that is attached_004C1740 to another occupant (dispatch, placement puff).
@@ -292,10 +292,10 @@ public:
 	virtual void GetSize_004C1740(int &width, int &depth);   // +0x1C
 	virtual void vfn_0x20_004C1740(); virtual void vfn_0x24_004C1740(); virtual void vfn_0x28_004C1740(); virtual void vfn_0x2C_004C1740();
 	virtual void vfn_0x30_004C1740(); virtual void vfn_0x34_004C1740();
-	virtual bool IsFlag38();   // +0x38
+	virtual bool IsCompatibleWithWater();   // +0x38
 	virtual void vfn_0x3C_004C1740(); virtual void vfn_0x40_004C1740(); virtual void vfn_0x44_004C1740(); virtual void vfn_0x48_004C1740();
 	virtual void vfn_0x4C_004C1740();
-	virtual bool IsFlag50();   // +0x50
+	virtual bool IsDoConstruction();   // +0x50
 };
 
 class cISC4LotConfigurationManager_004C1740
@@ -306,7 +306,7 @@ public:
 	virtual cISC4LotConfiguration_004C1740 *GetLotConfiguration(uint32_t lotID);   // +0x20
 };
 
-class cISC4TutorialArea_004C1740
+class cISC4TutorialTask_004C1740
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
@@ -314,14 +314,14 @@ public:
 	virtual const tCellRect_004C1740 *GetAllowedCells();   // +0x14
 };
 
-class cISC4Tutorial_004C1740
+class cISC4TutorialSystem_004C1740
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740(); virtual void vfn_0x1C_004C1740();
-	virtual bool IsRunning();   // +0x20
+	virtual bool IsTutorial();   // +0x20
 	virtual void vfn_0x24_004C1740();
-	virtual cISC4TutorialArea_004C1740 *GetArea();   // +0x28
+	virtual cISC4TutorialTask_004C1740 *GetCurrentTask();   // +0x28
 };
 
 class cISC4City_004C1740
@@ -348,13 +348,13 @@ public:
 	virtual void vfn_0x120_004C1740(); virtual void vfn_0x124_004C1740(); virtual void vfn_0x128_004C1740(); virtual void vfn_0x12C_004C1740();
 	virtual void vfn_0x130_004C1740(); virtual void vfn_0x134_004C1740(); virtual void vfn_0x138_004C1740(); virtual void vfn_0x13C_004C1740();
 	virtual void vfn_0x140_004C1740(); virtual void vfn_0x144_004C1740();
-	virtual cISC4Tutorial_004C1740 *GetTutorial();   // +0x148
+	virtual cISC4TutorialSystem_004C1740 *GetTutorialSystem();   // +0x148
 	virtual void vfn_0x14C_004C1740(); virtual void vfn_0x150_004C1740(); virtual void vfn_0x154_004C1740(); virtual void vfn_0x158_004C1740();
 	virtual void vfn_0x15C_004C1740(); virtual void vfn_0x160_004C1740(); virtual void vfn_0x164_004C1740(); virtual void vfn_0x168_004C1740();
 	virtual void vfn_0x16C_004C1740(); virtual void vfn_0x170_004C1740(); virtual void vfn_0x174_004C1740(); virtual void vfn_0x178_004C1740();
 	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17C
 	virtual void vfn_0x180_004C1740();
-	virtual bool CellToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
+	virtual bool CellCenterToPosition(int cellX, int cellZ, float &x, float &z);   // +0x184
 };
 
 class cISTETerrain_004C1740
@@ -373,24 +373,24 @@ public:
 	virtual void vfn_0x0C_004C1740(); virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740();
 	virtual void vfn_0x1C_004C1740(); virtual void vfn_0x20_004C1740(); virtual void vfn_0x24_004C1740(); virtual void vfn_0x28_004C1740();
 	virtual void vfn_0x2C_004C1740();
-	virtual uint32_t GetNetworkFlags();   // +0x30
+	virtual uint32_t GetNetworkFlag();   // +0x30
 	virtual void vfn_0x34_004C1740(); virtual void vfn_0x38_004C1740(); virtual void vfn_0x3C_004C1740(); virtual void vfn_0x40_004C1740();
 	virtual void vfn_0x44_004C1740(); virtual void vfn_0x48_004C1740(); virtual void vfn_0x4C_004C1740(); virtual void vfn_0x50_004C1740();
 	virtual void vfn_0x54_004C1740();
-	virtual bool HasNetwork(int network);   // +0x58
+	virtual bool IsOfType(int network);   // +0x58
 	virtual void vfn_0x5C_004C1740(); virtual void vfn_0x60_004C1740(); virtual void vfn_0x64_004C1740(); virtual void vfn_0x68_004C1740();
 	virtual void vfn_0x6C_004C1740(); virtual void vfn_0x70_004C1740(); virtual void vfn_0x74_004C1740(); virtual void vfn_0x78_004C1740();
 	virtual void vfn_0x7C_004C1740(); virtual void vfn_0x80_004C1740(); virtual void vfn_0x84_004C1740(); virtual void vfn_0x88_004C1740();
 	virtual void vfn_0x8C_004C1740(); virtual void vfn_0x90_004C1740(); virtual void vfn_0x94_004C1740();
-	virtual uint32_t GetEdgeFlags(int network);   // +0x98
+	virtual uint32_t GetEdgeTypesFlag(int network);   // +0x98
 };
 
-class cISC4NetworkManager_004C1740
+class cISC4TrafficNetwork_004C1740
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740(); virtual void vfn_0x1C_004C1740();
-	virtual cISC4NetworkOccupant_004C1740 *GetOccupant(int cellX, int cellZ, int networks, int flag);   // +0x20
+	virtual cISC4NetworkOccupant_004C1740 *FindNetworkTile(int cellX, int cellZ, int networks, int flag);   // +0x20
 };
 
 class cISC4BudgetSimulator_004C1740
@@ -403,12 +403,12 @@ public:
 	virtual bool WithdrawFunds(int64_t amount);   // +0x20
 };
 
-class cISC4OccupantManager_004C1740
+class cISC4Demolition_004C1740
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740();
-	virtual bool ClearArea(bool notify, const cSC4CellRegion_004C1740 &region, bool flag, uint32_t flags, int a, cIGZUnknown *filter, int b, int c, int d, int e, int f);   // +0x18
+	virtual bool DemolishRegion(bool notify, const cSC4CellRegion_004C1740 &region, bool flag, uint32_t flags, int a, cIGZUnknown *filter, int b, int c, int d, int e, int f);   // +0x18
 };
 
 class cISC4ZoneManager_004C1740
@@ -430,7 +430,7 @@ public:
 	virtual void vfn_0x40_004C1740(); virtual void vfn_0x44_004C1740(); virtual void vfn_0x48_004C1740(); virtual void vfn_0x4C_004C1740();
 	virtual void vfn_0x50_004C1740();
 	virtual int CanPlaceLot(tCellRect_004C1740 cells, int orientation, cISC4LotConfiguration_004C1740 *configuration);   // +0x54
-	virtual bool CreateLot(int cellX, int cellZ, int width, int depth, int orientation, cISC4LotOccupant_004C1740 **lot, bool a, bool flag38, cISC4LotConfiguration_004C1740 *configuration);   // +0x58
+	virtual bool CreateLot(int cellX, int cellZ, int width, int depth, int orientation, cISC4Lot_004C1740 **lot, bool a, bool compatibleWithWater, cISC4LotConfiguration_004C1740 *configuration);   // +0x58
 };
 
 class cISC4LotDeveloper_004C1740
@@ -438,17 +438,17 @@ class cISC4LotDeveloper_004C1740
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740();
-	virtual bool PlaceBuilding(cISC4LotOccupant_004C1740 *lot, cISC4LotConfiguration_004C1740 *configuration, uint32_t buildingID, bool flag50);   // +0x1C
+	virtual bool ConstructDefaultLot(cISC4Lot_004C1740 *lot, cISC4LotConfiguration_004C1740 *configuration, uint32_t buildingID, bool doConstruction);   // +0x1C
 	virtual void vfn_0x20_004C1740(); virtual void vfn_0x24_004C1740(); virtual void vfn_0x28_004C1740(); virtual void vfn_0x2C_004C1740();
 	virtual void vfn_0x30_004C1740(); virtual void vfn_0x34_004C1740(); virtual void vfn_0x38_004C1740(); virtual void vfn_0x3C_004C1740();
 	virtual void vfn_0x40_004C1740(); virtual void vfn_0x44_004C1740(); virtual void vfn_0x48_004C1740(); virtual void vfn_0x4C_004C1740();
 	virtual void vfn_0x50_004C1740(); virtual void vfn_0x54_004C1740(); virtual void vfn_0x58_004C1740(); virtual void vfn_0x5C_004C1740();
 	virtual void vfn_0x60_004C1740(); virtual void vfn_0x64_004C1740(); virtual void vfn_0x68_004C1740(); virtual void vfn_0x6C_004C1740();
 	virtual void vfn_0x70_004C1740(); virtual void vfn_0x74_004C1740(); virtual void vfn_0x78_004C1740(); virtual void vfn_0x7C_004C1740();
-	virtual int64_t GetDemolitionCost(const tCellRect_004C1740 &cells);   // +0x80
+	virtual int64_t GetLotDevelopmentCost(const tCellRect_004C1740 &cells);   // +0x80
 };
 
-class cISC4Simulators68_004C1740
+class cISC4BuildingDevelopmentSimulator_004C1740
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
@@ -463,7 +463,7 @@ public:
 	virtual cISC4LotDeveloper_004C1740 *GetLotDeveloper();   // +0x90
 };
 
-class cISC4EffectOccupantManager_004C1740
+class cISC4OccupantManager_004C1740
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
@@ -521,16 +521,16 @@ public:
 };
 
 extern cISC4City_004C1740 *gpCity_004C1740;                              // 0x00B43CEC
-extern cISC4OccupantManager_004C1740 *gpOccupantManager_004C1740;        // 0x00B43D00
+extern cISC4Demolition_004C1740 *gpDemolition_004C1740;        // 0x00B43D00
 extern cISC4LotManager_004C1740 *gpLotManager_004C1740;                  // 0x00B43D08
-extern cISC4EffectOccupantManager_004C1740 *gpEffectOccupants_004C1740;  // 0x00B43D0C
+extern cISC4OccupantManager_004C1740 *gpCityOccupantManager_004C1740;  // 0x00B43D0C
 extern cISC4ZoneManager_004C1740 *gpZoneManager_004C1740;                // 0x00B43D14
 extern cISC4EffectsManager_004C1740 *gpEffectsManager_004C1740;          // 0x00B43D1C
 extern cISTETerrain_004C1740 *gpTerrain_004C1740;                        // 0x00B43CF4
-extern cISC4NetworkManager_004C1740 *gpNetworkManager_004C1740;          // 0x00B43D54
+extern cISC4TrafficNetwork_004C1740 *gpTrafficNetwork_004C1740;          // 0x00B43D54
 extern const uint32_t kNetworkLotIDs_004C1740[];                // 0x00A90650
 extern cISC4BudgetSimulator_004C1740 *gpBudgetSimulator_004C1740;        // 0x00B43D64
-extern cISC4Simulators68_004C1740 *gpSimulators68_004C1740;              // 0x00B43D68
+extern cISC4BuildingDevelopmentSimulator_004C1740 *gpBuildingDevelopmentSimulator_004C1740;              // 0x00B43D68
 
 // (the original reads the global and the vtable only after the arguments are pushed, so the object is an expression of
 // its own; naming the global directly loads both first)
@@ -586,26 +586,26 @@ inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::FindNetw
 	lotID = 0xebf9a440;
 	kind = 2;
 	gpCity_004C1740->PositionToCell(center_004C1740.x, center_004C1740.z, cellX, cellZ);
-	gpCity_004C1740->CellToPosition(cellX, cellZ, center_004C1740.x, center_004C1740.z);
+	gpCity_004C1740->CellCenterToPosition(cellX, cellZ, center_004C1740.x, center_004C1740.z);
 	cells.Set(cellX, cellZ, cellX, cellZ + 1);
 	center_004C1740.z += 8.0f;
-	cISC4NetworkOccupant_004C1740 *occupant = gpNetworkManager_004C1740->GetOccupant(cellX, cellZ, 0x1045, 1);
+	cISC4NetworkOccupant_004C1740 *occupant = gpTrafficNetwork_004C1740->FindNetworkTile(cellX, cellZ, 0x1045, 1);
 	if (!occupant)
 		return false;
-	if (occupant->HasNetwork(0))
+	if (occupant->IsOfType(0))
 		network = 0;
-	else if (occupant->HasNetwork(2))
+	else if (occupant->IsOfType(2))
 		network = 2;
-	else if (occupant->HasNetwork(6))
+	else if (occupant->IsOfType(6))
 		network = 6;
-	else if (occupant->HasNetwork(12))
+	else if (occupant->IsOfType(12))
 		network = 12;
 	else
 		return false;
-	uint32_t networks = occupant->GetNetworkFlags() & 0x1f4f;
+	uint32_t networks = occupant->GetNetworkFlag() & 0x1f4f;
 	if (networks != (networks & (1 << network)))
 		return false;
-	uint32_t edges = occupant->GetEdgeFlags(network);
+	uint32_t edges = occupant->GetEdgeTypesFlag(network);
 	int count = 0;
 	for (int i = 0; i < 4; ++i)
 	{
@@ -699,7 +699,7 @@ inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::ComputeC
 			int cellX = (int)x;
 			if (cellX < mHoverCells.left || cellZ < mHoverCells.top || cellX > mHoverCells.right || cellZ > mHoverCells.bottom)
 			{
-				cost = mLotCost ? gpSimulators68_004C1740->GetLotDeveloper()->GetDemolitionCost(cells) + mLotCost : 0;
+				cost = mLotCost ? gpBuildingDevelopmentSimulator_004C1740->GetLotDeveloper()->GetLotDevelopmentCost(cells) + mLotCost : 0;
 				reason = gpLotManager_004C1740->CanPlaceLot(cells, orientation, configuration);
 				if (reason == 8)
 				{
@@ -766,8 +766,8 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 			int kind;
 			covered = FindNetworkLot(lotID, kind, center_004C1740, cells);
 			float left, top, right, bottom;
-			city->CellToPosition(cells.left, cells.top, left, top);
-			city->CellToPosition(cells.right, cells.bottom, right, bottom);
+			city->CellCenterToPosition(cells.left, cells.top, left, top);
+			city->CellCenterToPosition(cells.right, cells.bottom, right, bottom);
 			center_004C1740.x = (right - left) * 0.5f + left;
 			center_004C1740.z = (bottom - top) * 0.5f + top;
 			if (lotID != mLotID)
@@ -785,27 +785,27 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 		bool allowed = true;
 		if (gpCity_004C1740)
 		{
-			cISC4Tutorial_004C1740 *tutorial = gpCity_004C1740->GetTutorial();
-			if (tutorial && tutorial->IsRunning())
+			cISC4TutorialSystem_004C1740 *tutorialSystem = gpCity_004C1740->GetTutorialSystem();
+			if (tutorialSystem && tutorialSystem->IsTutorial())
 			{
-				if (cISC4TutorialArea_004C1740 *area = tutorial->GetArea())
-					allowed = RectsAreEqual_004C1740(*area->GetAllowedCells(), cells);
+				if (cISC4TutorialTask_004C1740 *task = tutorialSystem->GetCurrentTask())
+					allowed = RectsAreEqual_004C1740(*task->GetAllowedCells(), cells);
 			}
 		}
 		if (covered && allowed)
 		{
 			cISC4BudgetSimulator_004C1740 *budget = gpBudgetSimulator_004C1740;
-			cRZAutoRefCount<cISC4LotOccupant_004C1740> lot;
+			cRZAutoRefCount<cISC4Lot_004C1740> lot;
 			bool isFree = cost == 0;
 			if (isFree || budget->GetTotalFunds() >= cost)
 			{
 				cISC4LotManager_004C1740 *lotManager = gpLotManager_004C1740;
 				cISC4ZoneManager_004C1740 *zoneManager = gpZoneManager_004C1740;
-				cISC4OccupantManager_004C1740 *occupantManager = gpOccupantManager_004C1740;
-				bool flag38 = configuration->IsFlag38();
+				cISC4Demolition_004C1740 *demolition = gpDemolition_004C1740;
+				bool compatibleWithWater = configuration->IsCompatibleWithWater();
 				cSC4CellRegion_004C1740 region(cells, true);
 				cRZAutoRefCount<cSC4PlaceLotOccupantFilter_004C1740> filter(new cSC4PlaceLotOccupantFilter_004C1740);
-				if (occupantManager->ClearArea(true, region, true, 0x2000, 0, filter, 0, 0, 0, 0, 0)
+				if (demolition->DemolishRegion(true, region, true, 0x2000, 0, filter, 0, 0, 0, 0, 0)
 					&& zoneManager->PlaceZone(region, 0, true, isFree, true, true, 0, 0, 0, 0))
 				{
 					int zoneType = 15;
@@ -813,52 +813,52 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 					{
 						if (mpLotTool->GetOptions()->IsSet(0x1508))
 							zoneType = 11;
-						if (mpLotTool->GetOptions()->IsSet(0x1509) || flag38)
+						if (mpLotTool->GetOptions()->IsSet(0x1509) || compatibleWithWater)
 							zoneType = 12;
 					}
 					cSC4CellRegion_004C1740 lotRegion_004C1740(cells, true);
 					if (zoneManager->PlaceZone(lotRegion_004C1740, zoneType, true, true, true, true, 0, 0, 0, 0))
 					{
 						placed = lotManager->CreateLot(cells.left, cells.top, cells.right - cells.left + 1, cells.bottom - cells.top + 1,
-							orientation, &lot.p, true, flag38, configuration);
+							orientation, &lot.p, true, compatibleWithWater, configuration);
 					}
 				}
 			}
 			if (lot)
 			{
-				cISC4LotDeveloper_004C1740 *developer = gpSimulators68_004C1740->GetLotDeveloper();
-				bool flag50 = configuration->IsFlag50();
-				placed = developer->PlaceBuilding(lot, configuration, mBuildingID, flag50);
+				cISC4LotDeveloper_004C1740 *developer = gpBuildingDevelopmentSimulator_004C1740->GetLotDeveloper();
+				bool doConstruction = configuration->IsDoConstruction();
+				placed = developer->ConstructDefaultLot(lot, configuration, mBuildingID, doConstruction);
 				if (placed)
 				{
-					cISC4Lot_004C1740 *placedLot = lot->AsLot();
-					cISCPropertyHolder_004C1740 *properties = placedLot->AsOccupant()->AsPropertyHolder();
+					cISC4BuildingOccupant_004C1740 *building = lot->GetBuilding();
+					cISCPropertyHolder_004C1740 *properties = building->AsOccupant()->AsPropertyHolder();
 					if (!isFree)
 						budget->WithdrawFunds(cost);
-					PlaySoundFor_004C1740(placedLot->AsOccupant());
+					PlaySoundFor_004C1740(building->AsOccupant());
 					if (properties->GetProperty(0x88ed3303))
 					{
 						float target[3];
-						City_004C1740()->CellToPosition((cells.right - cells.left + 2) / 2 + cells.left - 1,
+						City_004C1740()->CellCenterToPosition((cells.right - cells.left + 2) / 2 + cells.left - 1,
 							(cells.bottom - cells.top + 2) / 2 + cells.top - 1, target[0], target[2]);
 						target[1] = center_004C1740.y;
 						cRZAutoRefCount<cISC4AttachedOccupant_004C1740> attached_004C1740(new cSC4PlacementOccupantA_004C1740);
 						attached_004C1740->SetPosition(target);
 						attached_004C1740->Init();
-						attached_004C1740->SetTarget(placedLot->AsOccupant());
-						gpEffectOccupants_004C1740->AddOccupant(attached_004C1740, 0);
+						attached_004C1740->SetTarget(building->AsOccupant());
+						gpCityOccupantManager_004C1740->AddOccupant(attached_004C1740, 0);
 					}
-					if (GetDispatchFilter_004C1740()->Accepts(placedLot->AsOccupant()))
+					if (GetDispatchFilter_004C1740()->Accepts(building->AsOccupant()))
 					{
 						float target[3];
-						City_004C1740()->CellToPosition((cells.right - cells.left + 2) / 2 + cells.left - 1,
+						City_004C1740()->CellCenterToPosition((cells.right - cells.left + 2) / 2 + cells.left - 1,
 							(cells.bottom - cells.top + 2) / 2 + cells.top - 1, target[0], target[2]);
 						target[1] = center_004C1740.y;
 						cRZAutoRefCount<cISC4AttachedOccupant_004C1740> attached_004C1740(new cSC4PlacementOccupantB_004C1740);
 						attached_004C1740->SetPosition(target);
 						attached_004C1740->Init();
-						attached_004C1740->SetTarget(placedLot->AsOccupant());
-						gpEffectOccupants_004C1740->AddOccupant(attached_004C1740, 0);
+						attached_004C1740->SetTarget(building->AsOccupant());
+						gpCityOccupantManager_004C1740->AddOccupant(attached_004C1740, 0);
 					}
 				}
 				else

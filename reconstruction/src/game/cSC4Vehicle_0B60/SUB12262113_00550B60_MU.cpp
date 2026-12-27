@@ -52,7 +52,7 @@ public:
 	V16 V16 V16 V1
 	virtual cISC4PathInfo_00550B60 *GetPathInfo();                                       // +0xc4
 };
-class cISC4AutomataManager_00550B60
+class cISC4TrafficNetwork_00550B60
 {
 public:
 	V4 V4 V1 V1 V1
@@ -62,7 +62,7 @@ class cISC4City_00550B60
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4AutomataManager_00550B60 *GetAutomataManager();                         // +0xa0
+	virtual cISC4TrafficNetwork_00550B60 *GetTrafficNetwork();                         // +0xa0
 	V16 V16 V16 V4 V1 V1
 	virtual bool PositionToCell(float x, float z, int &cellX, int &cellZ);      // +0x17c
 };
@@ -109,13 +109,13 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 {
 	if (position.IsNear(DAT_00b09a04_00550B60))
 		return false;
-	cISC4AutomataManager_00550B60 *automataManager = DAT_00b43cec_00550B60->GetAutomataManager();
+	cISC4TrafficNetwork_00550B60 *trafficNetwork = DAT_00b43cec_00550B60->GetTrafficNetwork();
 	cISC4TrafficManager_00550B60 *trafficManager = GetTrafficManager_00550B60();
 	cS3DVector3_00550B60 newPosition;
 	cS3DVector3_00550B60 newDirection;
 	int cellX, cellZ;
 	DAT_00b43cec_00550B60->PositionToCell(position.x, position.z, cellX, cellZ);
-	cISC4NetworkOccupant_00550B60 *occupant = automataManager->GetNetworkOccupant(cellX, cellZ);
+	cISC4NetworkOccupant_00550B60 *occupant = trafficNetwork->GetNetworkOccupant(cellX, cellZ);
 	if (!occupant)
 		return false;
 	cISC4PathInfo_00550B60 *pathInfo = occupant->GetPathInfo();

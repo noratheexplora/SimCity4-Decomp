@@ -25,12 +25,12 @@ struct g868e_Src_00644FD0 {
     virtual int Get46();                                  // +0xb8
 };
 struct cSoundPlayer_00645F50 { V4 V4 V1 V1 V1 virtual void PlaySound(int category, int sound, int a, int b, int c); };   // +0x2c
-struct cGraphicManager_00645F50 { V64 V16 V16 V4 V4 V1 V1 virtual void vfn_0x1a8(); };
+struct cISC4City_00645F50 { V64 V16 V16 V4 V4 V1 V1 virtual void vfn_0x1a8(); };
 struct cTerrainView_00645F50 { V4 V4 V1 V1 virtual bool ShowGrid(bool show); };                                       // +0x28
 cTerrainView_00645F50 *__cdecl GetTerrainView_00645F50();    // 0x602160
 unsigned int __cdecl GetTickTime_00645F50();                 // 0x932A45
 bool __cdecl IsKeyDownNow_00645F50(int key);                 // 0x891AE4
-extern cGraphicManager_00645F50 *DAT_00b43cec;
+extern cISC4City_00645F50 *DAT_00b43cec;
 extern int DAT_00aa9014[];
 struct g868e_View_00644FD0 { V4 virtual g868e_ViewPort_00644FD0* GetViewPort(); V16 V4 V4 V4 V1 V1 V1 virtual bool Pick(int x, int y, g868e_Vec3_00644FD0* out, int z); };
 struct g868e_Grid_00644FD0 { V4 V1 V1 virtual float CellSize(); virtual int Width(); virtual int Height(); };

@@ -34,16 +34,16 @@ public:
 	virtual void vfn_0x50_007CB0B0(); virtual void vfn_0x54_007CB0B0(); virtual void vfn_0x58_007CB0B0(); virtual void vfn_0x5c_007CB0B0();
 	virtual int GetData4();                              // +0x60
 };
-class cISC4View3DWin_007CB0B0 : public cIGZUnknown
+class cISTETerrain_007CB0B0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007CB0B0(); virtual void vfn_0x10_007CB0B0();
-	virtual bool IsVisible();                            // +0x14
-	virtual float GetScale();                            // +0x18
+	virtual bool IsInitialized();                            // +0x14
+	virtual float CellWidth();                            // +0x18
 	virtual void vfn_0x1c_007CB0B0(); virtual void vfn_0x20_007CB0B0(); virtual void vfn_0x24_007CB0B0(); virtual void vfn_0x28_007CB0B0(); virtual void vfn_0x2c_007CB0B0(); virtual void vfn_0x30_007CB0B0(); virtual void vfn_0x34_007CB0B0(); virtual void vfn_0x38_007CB0B0(); virtual void vfn_0x3c_007CB0B0(); virtual void vfn_0x40_007CB0B0(); virtual void vfn_0x44_007CB0B0(); virtual void vfn_0x48_007CB0B0(); virtual void vfn_0x4c_007CB0B0(); virtual void vfn_0x50_007CB0B0(); virtual void vfn_0x54_007CB0B0(); virtual void vfn_0x58_007CB0B0(); virtual void vfn_0x5c_007CB0B0(); virtual void vfn_0x60_007CB0B0(); virtual void vfn_0x64_007CB0B0(); virtual void vfn_0x68_007CB0B0(); virtual void vfn_0x6c_007CB0B0(); virtual void vfn_0x70_007CB0B0(); virtual void vfn_0x74_007CB0B0(); virtual void vfn_0x78_007CB0B0(); virtual void vfn_0x7c_007CB0B0(); virtual void vfn_0x80_007CB0B0(); virtual void vfn_0x84_007CB0B0(); virtual void vfn_0x88_007CB0B0(); virtual void vfn_0x8c_007CB0B0(); virtual void vfn_0x90_007CB0B0(); virtual void vfn_0x94_007CB0B0(); virtual void vfn_0x98_007CB0B0(); virtual void vfn_0x9c_007CB0B0();
-	virtual void Refresh();                              // +0xa0
+	virtual void DoPostCityInit();                              // +0xa0
 	virtual void vfn_0xa4_007CB0B0(); virtual void vfn_0xa8_007CB0B0(); virtual void vfn_0xac_007CB0B0(); virtual void vfn_0xb0_007CB0B0(); virtual void vfn_0xb4_007CB0B0(); virtual void vfn_0xb8_007CB0B0(); virtual void vfn_0xbc_007CB0B0(); virtual void vfn_0xc0_007CB0B0(); virtual void vfn_0xc4_007CB0B0(); virtual void vfn_0xc8_007CB0B0(); virtual void vfn_0xcc_007CB0B0(); virtual void vfn_0xd0_007CB0B0(); virtual void vfn_0xd4_007CB0B0(); virtual void vfn_0xd8_007CB0B0(); virtual void vfn_0xdc_007CB0B0(); virtual void vfn_0xe0_007CB0B0(); virtual void vfn_0xe4_007CB0B0(); virtual void vfn_0xe8_007CB0B0(); virtual void vfn_0xec_007CB0B0(); virtual void vfn_0xf0_007CB0B0(); virtual void vfn_0xf4_007CB0B0(); virtual void vfn_0xf8_007CB0B0(); virtual void vfn_0xfc_007CB0B0(); virtual void vfn_0x100_007CB0B0(); virtual void vfn_0x104_007CB0B0();
-	virtual cIGZUnknown *GetCamera();                    // +0x108
+	virtual cIGZUnknown *GetView();                    // +0x108
 };
 class cISC4City_007CB0B0
 {
@@ -55,11 +55,11 @@ public:
 struct cCursorLimits_007CB0B0 { char pad_0x000[0x15c]; int maxDetail; };
 struct cTerrainView_007CB0B0 { char pad_0x000[0x3dc]; bool hidden; };
 struct cRenderSettings_007CB0B0 { char pad_0x00[0xc]; cTerrainView_007CB0B0 *terrain; char pad_0x10[8]; cCursorLimits_007CB0B0 *limits; };
-struct cViewState_007CB0B0 { char pad_0x00[0x14]; int detail; char pad_0x18[0x30]; cISC4View3DWin_007CB0B0 *window; cIGZUnknown *camera; };
+struct cViewState_007CB0B0 { char pad_0x00[0x14]; int detail; char pad_0x18[0x30]; cISTETerrain_007CB0B0 *cityTerrain; cIGZUnknown *camera; };
 struct cViewport_007CB0B0 { char pad_0x00[0x20]; float width, depth; };
 struct ScrollRegion_007CB0B0 { char pad_0x00[0x2c]; };
 extern cISC4City_007CB0B0 *gCity_007CB0B0;                                 // 0xB43CEC
-extern cISC4View3DWin_007CB0B0 *gView3DWin_007CB0B0;                       // 0xB43CF4
+extern cISTETerrain_007CB0B0 *gTerrain_007CB0B0;                       // 0xB43CF4
 class cISC43DRender_007CB0B0
 {
 public:
@@ -106,7 +106,7 @@ public:
 	cViewState_007CB0B0 *viewState;                               // +0x11c
 	char pad_0x120[0x78];
 	cIGZUnknown *camera;                                 // +0x198
-	cISC4View3DWin_007CB0B0 *window;                              // +0x19c
+	cISTETerrain_007CB0B0 *cityTerrain;                              // +0x19c
 	char pad_0x1a0[0x24];
 	std::vector<ScrollRegion_007CB0B0> pendingScroll;                      // +0x1c4
 };
@@ -116,7 +116,7 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2_007CB0B0 *message)
 	switch (message->GetType())
 	{
 	case 0x4a9f2ffe:
-		if (window)
+		if (cityTerrain)
 			Invalidate();
 		break;
 	case 0x26d31ec1:
@@ -129,28 +129,28 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2_007CB0B0 *message)
 				viewport->width = worldWidth;
 				viewport->depth = worldDepth;
 			}
-			if (!window)
+			if (!cityTerrain)
 			{
-				window = gView3DWin_007CB0B0;
-				window->AddRef();
+				cityTerrain = gTerrain_007CB0B0;
+				cityTerrain->AddRef();
 			}
-			if (window)
-				window->Refresh();
+			if (cityTerrain)
+				cityTerrain->DoPostCityInit();
 			if (!camera)
 			{
-				cIGZUnknown *windowCamera = window->GetCamera();
-				if (windowCamera)
+				cIGZUnknown *terrainView = cityTerrain->GetView();
+				if (terrainView)
 				{
 					cRZAutoRefCount<cIGZUnknown> renderCamera;
-					if (windowCamera->QueryInterface(0xc989f960, renderCamera.AsPPVoid()))
+					if (terrainView->QueryInterface(0xc989f960, renderCamera.AsPPVoid()))
 					{
 						camera = renderCamera;
 						camera->AddRef();
 					}
 				}
 			}
-			viewState->window = window;
-			viewState->camera = window->GetCamera();
+			viewState->cityTerrain = cityTerrain;
+			viewState->camera = cityTerrain->GetView();
 			Invalidate();
 		}
 		break;
@@ -170,19 +170,19 @@ bool cSC43DRender_007CB0B0::DoMessage(cIGZMessage2_007CB0B0 *message)
 		}
 		break;
 	case 0x870bc918:
-		if (window && window->IsVisible())
+		if (cityTerrain && cityTerrain->IsInitialized())
 		{
 			unsigned int packedX = message->GetData1();
 			unsigned int packedZ = message->GetData2();
 			unsigned int packedY = message->GetData3();
 			int mode = message->GetData4();
-			float scale = window->GetScale();
+			float cellWidth = cityTerrain->CellWidth();
 			float first[3];
 			float second[3];
-			first[0] = (int)(packedX >> 16) * scale;
-			first[2] = (int)(packedZ >> 16) * scale;
-			second[0] = (int)(unsigned short)packedX * scale;
-			second[2] = (int)(unsigned short)packedZ * scale;
+			first[0] = (int)(packedX >> 16) * cellWidth;
+			first[2] = (int)(packedZ >> 16) * cellWidth;
+			second[0] = (int)(unsigned short)packedX * cellWidth;
+			second[2] = (int)(unsigned short)packedZ * cellWidth;
 			first[1] = (float)(int)(packedY >> 16);
 			second[1] = (float)(int)(unsigned short)packedY;
 			if (mode == 1 || mode == 2)

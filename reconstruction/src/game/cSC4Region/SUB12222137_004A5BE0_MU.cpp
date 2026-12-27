@@ -53,12 +53,12 @@ std::string MakeDirectoryName_004A5BE0(const std::string *name, char separator);
 bool HasFileAttribute_004A5BE0(const cRZString &path, int attribute);              // 0x00919F17
 bool SetFileAttribute_004A5BE0(const cRZString &path, int attribute, bool on);     // 0x0091A035
 
-class cIGZDirectories_004A5BE0
+class cISC4Nation_004A5BE0
 {
 public:
 	virtual void vfn_0x00_004A5BE0(); virtual void vfn_0x04_004A5BE0(); virtual void vfn_0x08_004A5BE0();
 	virtual void vfn_0x0c_004A5BE0(); virtual void vfn_0x10_004A5BE0();
-	virtual cIGZString *GetRegionsDir();
+	virtual cIGZString *GetRegionDirectory();
 };
 #define V4_004A5BE0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 class cISC4App_004A5BE0
@@ -66,7 +66,7 @@ class cISC4App_004A5BE0
 public:
 	V4_004A5BE0(0) V4_004A5BE0(1) V4_004A5BE0(2) V4_004A5BE0(3) V4_004A5BE0(4) V4_004A5BE0(5) V4_004A5BE0(6) V4_004A5BE0(7)
 	virtual void vfn_0x80_004A5BE0(); virtual void vfn_0x84_004A5BE0();
-	virtual cIGZDirectories_004A5BE0 *GetDirectories();
+	virtual cISC4Nation_004A5BE0 *GetNation();
 };
 extern cISC4App_004A5BE0 *gApp_004A5BE0;
 extern const char *gRegionIni_004A5BE0;
@@ -123,7 +123,7 @@ bool cSC4Region_004A5BE0::Shutdown()
 			(*it)->OnRegionShutdown();
 		mListeners.clear();
 
-		cIGZString *dir = gApp_004A5BE0->GetDirectories()->GetRegionsDir();
+		cIGZString *dir = gApp_004A5BE0->GetNation()->GetRegionDirectory();
 		cRZString path(dir->Data(), dir->Strlen());
 		path += MakeDirectoryName_004A5BE0(&mDirName, '\\');
 		path += gRegionIni_004A5BE0;

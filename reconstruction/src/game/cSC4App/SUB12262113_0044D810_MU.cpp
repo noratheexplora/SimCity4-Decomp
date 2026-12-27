@@ -173,7 +173,7 @@ class cIGZFont_0044D810 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_0044D810(); virtual void vfn_0x10_0044D810(); virtual void vfn_0x14_0044D810(); virtual void vfn_0x18_0044D810(); virtual void vfn_0x1C_0044D810(); virtual void vfn_0x20_0044D810();
 	virtual void vfn_0x24_0044D810(); virtual void vfn_0x28_0044D810(); virtual void vfn_0x2C_0044D810(); virtual void vfn_0x30_0044D810(); virtual void vfn_0x34_0044D810();
-	virtual void SetCanvas(void *canvas, uint32_t flags);   // +0x38
+	virtual void SetFontColor(void *fontColor, uint32_t flags);   // +0x38
 };
 class cIGZFontManager_0044D810 : public cIGZUnknown
 {
@@ -194,7 +194,7 @@ public:
 	virtual void vfn_0x54_0044D810(); virtual void vfn_0x58_0044D810(); virtual void vfn_0x5C_0044D810(); virtual void vfn_0x60_0044D810(); virtual void vfn_0x64_0044D810(); virtual void vfn_0x68_0044D810();
 	virtual void vfn_0x6C_0044D810(); virtual void vfn_0x70_0044D810(); virtual void vfn_0x74_0044D810(); virtual void vfn_0x78_0044D810(); virtual void vfn_0x7C_0044D810(); virtual void vfn_0x80_0044D810();
 	virtual void vfn_0x84_0044D810();
-	virtual void *GetCanvas(int a, int b, int c);   // +0x88
+	virtual void *vfn_0x88(int a, int b, int c);   // +0x88
 };
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 class cIGZWinManager_0044D810 : public cIGZUnknown
@@ -393,7 +393,7 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 		cIGZFont_0044D810 *font = fontManager->CreateFont(cRZString("Arta"), 0, 12, 2, 1);
 		if (font)
 		{
-			font->SetCanvas(cGraphicSystemServicePtr_0044D810()->GetCanvas(0, 0, 0), 0x8000000);
+			font->SetFontColor(cGraphicSystemServicePtr_0044D810()->vfn_0x88(0, 0, 0), 0x8000000);
 			windowManager->SetFont(0x68963C4C, font);
 			windowManager->SetFont(0xC8963C5C, font);
 			windowManager->SetFont(0x68963C54, font);
@@ -403,7 +403,7 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 		cIGZFont_0044D810 *titleFont = fontManager->CreateFont(cRZString("Arta"), 0, 20, 2, 1);
 		if (titleFont)
 		{
-			titleFont->SetCanvas(cGraphicSystemServicePtr_0044D810()->GetCanvas(0, 0, 0), 0x8000000);
+			titleFont->SetFontColor(cGraphicSystemServicePtr_0044D810()->vfn_0x88(0, 0, 0), 0x8000000);
 			windowManager->SetFont(0x28963C70, titleFont);
 			titleFont->Release();
 		}

@@ -58,11 +58,11 @@ public:
 	virtual bool MessageSend(cRZMessage2Standard_007D9DF0 *message);                      // +0x0c
 	virtual bool MessagePost(cRZMessage2Standard_007D9DF0 *message, int priority);        // +0x10
 };
-class cISC4Simulator_007D9DF0
+class cISC4WeatherSimulator_007D9DF0
 {
 public:
 	SLOT4_007D9DF0(0x0) SLOT4_007D9DF0(0x1) SLOT4_007D9DF0(0x2) SLOT_007D9DF0(0x30) SLOT_007D9DF0(0x34) SLOT_007D9DF0(0x38)
-	virtual int GetDayNumber();                                                  // +0x3c
+	virtual int GetCurrentSeasonMonth();                                                  // +0x3c
 };
 struct cGraphicsOptions_007D9DF0
 {
@@ -70,7 +70,7 @@ struct cGraphicsOptions_007D9DF0
 	char pad_0x00[0xc];
 	sSettings_007D9DF0 *settings;                       // +0x0c
 };
-extern cISC4Simulator_007D9DF0 *gSimulator_007D9DF0;                                                   // 0x00B43DAC
+extern cISC4WeatherSimulator_007D9DF0 *gWeatherSimulator_007D9DF0;                                                   // 0x00B43DAC
 extern cIGZMessageServer2_007D9DF0 *gMessageServer_007D9DF0;                                           // 0x00B43CCC
 extern cGraphicsOptions_007D9DF0 *gGraphicsOptions_007D9DF0;                                           // 0x00B43CC4
 extern float gLightChangeThreshold_007D9DF0;                                                  // 0x00B0DC6C (0.0001)
@@ -87,7 +87,7 @@ public:
 	cIGZUnknown *terrain;                  // +0x14
 	int field_0x18;
 	float timeOfDay;                       // +0x1c
-	int day;                               // +0x20
+	int seasonMonth;                               // +0x20
 	bool isNight;                          // +0x24
 	char pad_0x25[0x8c - 0x25];
 	cS3DVector3_007D9DF0 lightColor;                // +0x8c
@@ -103,7 +103,7 @@ public:
 bool cSC4LightingManager_007D9DF0::SetTimeOfDay(float time)
 {
 	if (time < timeOfDay)
-		day = gSimulator_007D9DF0->GetDayNumber() - 1;
+		seasonMonth = gWeatherSimulator_007D9DF0->GetCurrentSeasonMonth() - 1;
 	timeOfDay = time;
 	SetTimeDependentLightingValues_007D9DF0();
 

@@ -45,7 +45,7 @@ struct cIGZSndEventStd_004E9870 : cIGZUnknown {
     virtual void vfn_0x14_004E9870();
     virtual cIGZSndEventData_004E9870 *GetData();                // +0x18
 };
-struct cISC4AudioAmbienceLayer_004E9870 : cIGZUnknown {
+struct cFreshDimensionPlayer_004E9870 : cIGZUnknown {
     virtual bool LoadFreshnessScore(const cGZPersistResourceKey &key); // +0x0c
     virtual void vfn_0x10_004E9870(); virtual void vfn_0x14_004E9870(); virtual void vfn_0x18_004E9870();
     virtual void Stop();                                // +0x1c
@@ -83,22 +83,22 @@ bool cSC4AudioAmbienceManager_004E9870::DoEvent(cIGZSndEventStd_004E9870 *event)
         cRZAutoRefCount<cIGZUnknown> target(event->GetData()->GetObject());
         if (!target)
             return false;
-        cRZAutoRefCount<cISC4AudioAmbienceLayer_004E9870> layer;
-        if (target->QueryInterface(0xdc1cf595, (void **)&layer.object))
+        cRZAutoRefCount<cFreshDimensionPlayer_004E9870> player;
+        if (target->QueryInterface(0xdc1cf595, (void **)&player.object))
         {
-            if (!layer)
+            if (!player)
                 return false;
             cRZAutoRefCount<cIGZSndEventData_004E9870> data;
             switch (event->GetType())
             {
             case 0x2a2c0393:
-                layer->Fade(3000, 0, 1);
+                player->Fade(3000, 0, 1);
                 return true;
             case 0x2a2c0384:
                 if (event->QueryInterface(0x65297976, data.AsPPVoid()))
                 {
                     cGZPersistResourceKey key(data->GetValue1(), data->GetValue2(), data->GetValue3());
-                    if (!layer->LoadFreshnessScore(key))
+                    if (!player->LoadFreshnessScore(key))
                     {
                         cRZString text;
                         text.Sprintf("Error: cSC4AudioAmbienceLayer::DoEvent : Failed to load freshness score (%08x:%08x:%08x)\n",
@@ -107,21 +107,21 @@ bool cSC4AudioAmbienceManager_004E9870::DoEvent(cIGZSndEventStd_004E9870 *event)
                 }
                 return true;
             case 0x0a414c5c:
-                layer->SetVolume(event->GetData()->GetValue1());
+                player->SetVolume(event->GetData()->GetValue1());
                 return true;
             case 0x4a2c0389:
-                layer->Start();
-                layer->Stop();
+                player->Start();
+                player->Stop();
                 return true;
             case 0xea2d827c:
-                layer->SetPosition(event->GetData()->GetValue1(), event->GetData()->GetValue2());
+                player->SetPosition(event->GetData()->GetValue1(), event->GetData()->GetValue2());
                 return true;
             case 0xea2c0390:
-                layer->Enable(event->GetData()->GetValue1() != 0);
-                layer->Refresh();
+                player->Enable(event->GetData()->GetValue1() != 0);
+                player->Refresh();
                 return true;
             case 0x4a3da208:
-                layer->SetState(event->GetData()->GetValue1());
+                player->SetState(event->GetData()->GetValue1());
                 return true;
             default:
                 return false;

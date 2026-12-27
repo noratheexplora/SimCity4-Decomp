@@ -101,29 +101,29 @@ public:
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-class cISC4Effect_00530AF0 : public cIGZUnknown
+class cISC4AutomataController_00530AF0 : public cIGZUnknown
 {
 public:
 	V1
-	virtual void Stop();                                        // +0x10
+	virtual void Shutdown();                                        // +0x10
 	V4 V4 V4 V1
-	virtual void SetTarget(int target);                         // +0x48
+	virtual void Activate(bool active);                         // +0x48
 };
-class cEffectManager_00530AF0
+class cISC4AutomataControllerManager_00530AF0
 {
 public:
 	V4 V1
-	virtual cISC4Effect_00530AF0 *StartEffect(void *owner, const cIGZString &name, int arg3);   // +0x14
+	virtual cISC4AutomataController_00530AF0 *AddControllerFromTemplateName(void *owner, const cIGZString &name, int arg3);   // +0x14
 	V1
-	virtual void RemoveEffect(cISC4Effect_00530AF0 *effect);             // +0x1c
+	virtual void RemoveController(cISC4AutomataController_00530AF0 *effect);             // +0x1c
 };
-class cISC4App_00530AF0
+class cISC4City_00530AF0
 {
 public:
 	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual cEffectManager_00530AF0 *GetEffectManager();                 // +0xbc
+	virtual cISC4AutomataControllerManager_00530AF0 *GetAutomataControllerManager();                 // +0xbc
 };
-extern cISC4App_00530AF0 *DAT_00b43cec_00530AF0;
+extern cISC4City_00530AF0 *DAT_00b43cec_00530AF0;
 class cAutomataSoundManager_00530AF0
 {
 public:
@@ -151,7 +151,7 @@ public:
 	void ShowEmergencyLights(bool on);
 	char pad_0x004[0x2d0 - 4];
 	cRZAutoRefCount<cS3DModelInstance_00530AF0> mLights;                 // +0x2d0
-	cRZAutoRefCount<cISC4Effect_00530AF0> mPulloverEffect;               // +0x2d4
+	cRZAutoRefCount<cISC4AutomataController_00530AF0> mPulloverController;               // +0x2d4
 };
 #pragma code_seg(".text$00530AF0")
 void cSC4EmergencyVehicle_00530AF0::ShowEmergencyLights(bool on)
@@ -159,19 +159,19 @@ void cSC4EmergencyVehicle_00530AF0::ShowEmergencyLights(bool on)
 	bool lit = mLights != 0;
 	if (lit != on)
 	{
-		cEffectManager_00530AF0 *effects = DAT_00b43cec_00530AF0->GetEffectManager();
-		if (mPulloverEffect)
+		cISC4AutomataControllerManager_00530AF0 *controllerManager = DAT_00b43cec_00530AF0->GetAutomataControllerManager();
+		if (mPulloverController)
 		{
-			mPulloverEffect->SetTarget(0);
-			effects->RemoveEffect(mPulloverEffect);
-			mPulloverEffect->Stop();
-			mPulloverEffect = 0;
+			mPulloverController->Activate(0);
+			controllerManager->RemoveController(mPulloverController);
+			mPulloverController->Shutdown();
+			mPulloverController = 0;
 		}
 		if (on)
 		{
 			{
 				cRZString name("automata_pullover");
-				mPulloverEffect = effects->StartEffect(AsOccupant_00530AF0(), name, 0);
+				mPulloverController = controllerManager->AddControllerFromTemplateName(AsOccupant_00530AF0(), name, 0);
 			}
 			AttachModel_00530AF0(2, mLights.AsPPVoid());
 		}

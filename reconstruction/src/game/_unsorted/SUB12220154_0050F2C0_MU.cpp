@@ -61,7 +61,7 @@ struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virt
 struct cISC4Occupant_0050F2C0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_0050F2C0(); virtual void vfn_0x10_0050F2C0(); virtual void vfn_0x14_0050F2C0(); virtual void vfn_0x18_0050F2C0(); virtual void vfn_0x1c_0050F2C0(); virtual void vfn_0x20_0050F2C0(); virtual void vfn_0x24_0050F2C0(); virtual void vfn_0x28_0050F2C0(); virtual void vfn_0x2c_0050F2C0(); virtual void vfn_0x30_0050F2C0(); virtual void vfn_0x34_0050F2C0(); virtual void vfn_0x38_0050F2C0(); virtual void vfn_0x3c_0050F2C0(); virtual void vfn_0x40_0050F2C0(); virtual void vfn_0x44_0050F2C0(); virtual void vfn_0x48_0050F2C0(); virtual void vfn_0x4c_0050F2C0(); virtual void vfn_0x50_0050F2C0(); virtual void vfn_0x54_0050F2C0(); virtual void vfn_0x58_0050F2C0(); virtual void vfn_0x5c_0050F2C0();
-	virtual void GetModelGroups(GroupSet_0050F2C0 &groups);   // +0x60
+	virtual void GetOccupantGroups(GroupSet_0050F2C0 &groups);   // +0x60
 };
 typedef std::list<cISC4Occupant_0050F2C0 *, ListAlloc_0050F2C0<cISC4Occupant_0050F2C0 *> > OccupantList_0050F2C0;
 struct cISC4OccupantFilter_0050F2C0 : cIGZUnknown { };
@@ -83,10 +83,10 @@ struct cISC4OccupantManager_0050F2C0
 extern cISC4OccupantManager_0050F2C0 *gOccupantManager_0050F2C0;    // 0xB43D0C
 struct cSC4Automaton_0050F2C0 : cIGZUnknown
 {
-	virtual void Update();                 // +0x0c
+	virtual void Init();                 // +0x0c
 	virtual void Shutdown();               // +0x10
 	virtual void vfn_0x14_0050F2C0(); virtual void vfn_0x18_0050F2C0(); virtual void vfn_0x1c_0050F2C0(); virtual void vfn_0x20_0050F2C0(); virtual void vfn_0x24_0050F2C0(); virtual void vfn_0x28_0050F2C0(); virtual void vfn_0x2c_0050F2C0(); virtual void vfn_0x30_0050F2C0(); virtual void vfn_0x34_0050F2C0(); virtual void vfn_0x38_0050F2C0(); virtual void vfn_0x3c_0050F2C0(); virtual void vfn_0x40_0050F2C0(); virtual void vfn_0x44_0050F2C0(); virtual void vfn_0x48_0050F2C0(); virtual void vfn_0x4c_0050F2C0(); virtual void vfn_0x50_0050F2C0(); virtual void vfn_0x54_0050F2C0(); virtual void vfn_0x58_0050F2C0(); virtual void vfn_0x5c_0050F2C0(); virtual void vfn_0x60_0050F2C0(); virtual void vfn_0x64_0050F2C0(); virtual void vfn_0x68_0050F2C0(); virtual void vfn_0x6c_0050F2C0(); virtual void vfn_0x70_0050F2C0(); virtual void vfn_0x74_0050F2C0(); virtual void vfn_0x78_0050F2C0();
-	virtual bool HasFlag(uint32_t flag);   // +0x7c
+	virtual bool CheckAutomataFlag(uint32_t flag);   // +0x7c
 };
 struct cSC4AutomataManager_0050F2C0
 {
@@ -113,7 +113,7 @@ void cSC4AutomataManager_0050F2C0::HandlePostCityInit()
 		while (current != automata.end())
 		{
 			cSC4Automaton_0050F2C0 *automaton = *current;
-			if (automaton->HasFlag(0x8000))
+			if (automaton->CheckAutomataFlag(0x8000))
 			{
 				std::list<cSC4Automaton_0050F2C0 *>::iterator next = automata.erase(current);
 				--automatonCount;
@@ -124,7 +124,7 @@ void cSC4AutomataManager_0050F2C0::HandlePostCityInit()
 			}
 			else
 			{
-				automaton->Update();
+				automaton->Init();
 				++current;
 			}
 		}
@@ -147,7 +147,7 @@ void cSC4AutomataManager_0050F2C0::HandlePostCityInit()
 				GroupSet_0050F2C0 occupantGroups;
 				for (OccupantList_0050F2C0::iterator it = occupants.begin(); it != end; ++it)
 				{
-					(*it)->GetModelGroups(occupantGroups);
+					(*it)->GetOccupantGroups(occupantGroups);
 					for (GroupSet_0050F2C0::iterator id = occupantGroups.begin(); id != occupantGroups.end(); ++id)
 					{
 						group = occupantsByGroup.find(*id);

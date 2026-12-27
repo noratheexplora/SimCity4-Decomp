@@ -59,13 +59,13 @@ class cISC4WeatherSimulator_00594A30 : public cIGZUnknown
 public:
 };
 class cISC4DrawDevice_00594A30 : public cIGZUnknown {};
-class cSC4RenderWindow_00594A30
+class cSC4DrawContext_00594A30
 {
 public:
 	char pad_0x00[0x30];
 	cISC4DrawDevice_00594A30 *drawDevice;                    // +0x30
 };
-class cISC4Renderer_00594A30 : public cIGZUnknown
+class cISC43DRender_00594A30 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00594A30();
@@ -75,7 +75,7 @@ public:
 	virtual void vfn_0x1c_00594A30();
 	virtual void vfn_0x20_00594A30();
 	virtual void vfn_0x24_00594A30();
-	virtual cSC4RenderWindow_00594A30 *GetRenderWindow();   // 0x28
+	virtual cSC4DrawContext_00594A30 *GetDrawContext();   // 0x28
 	virtual void vfn_0x2c_00594A30();
 	virtual void vfn_0x30_00594A30();
 	virtual void vfn_0x34_00594A30();
@@ -97,7 +97,7 @@ public:
 	virtual void vfn_0x74_00594A30();
 	virtual void vfn_0x78_00594A30();
 	virtual void vfn_0x7c_00594A30();
-	virtual void AddDrawContributor(cISC4DrawContributor_00594A30 *contributor, int pass, int priority);   // 0x80
+	virtual void AddViewObject(cISC4DrawContributor_00594A30 *contributor, int pass, int priority);   // 0x80
 };
 class cIGZMessageServer_00594A30 : public cIGZUnknown
 {
@@ -113,7 +113,7 @@ public:
 	virtual void vfn_0x10_00594A30();
 	virtual void vfn_0x14_00594A30();
 	virtual void vfn_0x18_00594A30();
-	virtual void AddNotification(cIGZMessageTarget_00594A30 *target, uint32_t messageID);   // 0x1c
+	virtual void AddNotification2(cIGZMessageTarget_00594A30 *target, uint32_t messageID);   // 0x1c
 };
 class cISC4App_00594A30 : public cIGZUnknown
 {
@@ -136,7 +136,7 @@ public:
 	virtual void vfn_0x48_00594A30();
 	virtual void vfn_0x4c_00594A30();
 	virtual void vfn_0x50_00594A30();
-	virtual bool IsDebugBuild();   // 0x54
+	virtual bool GetDebugFunctionalityEnabled();   // 0x54
 };
 class cISC4HotKeyManager_00594A30
 {
@@ -239,7 +239,7 @@ private:
 	char pad_0xD00[0xd98 - 0xd00];
 	cRZAutoRefCount<cSC4EffectMap_00594A30> effectMap;       // +0xD98
 	char pad_0xD9C[0xde0 - 0xd9c];
-	cRZAutoRefCount<cISC4Renderer_00594A30> renderer;        // +0xDE0
+	cRZAutoRefCount<cISC43DRender_00594A30> renderer;        // +0xDE0
 	float cityCenterX;                              // +0xDE4
 	float cityCenterZ;                              // +0xDE8
 	cEffectRef_00594A30<cISC4DeviceEffects_00594A30> deviceEffects;   // +0xDEC
@@ -251,7 +251,7 @@ extern cIGZCheatCodeManager_00594A30 *gCheatCodeManager_00594A30;     // 0xB43CA
 extern cIGZMessageServer_00594A30 *gMessageServer_00594A30;           // 0xB43CCC
 extern cISTETerrain_00594A30 *gTerrainGrid_00594A30;                            // 0xB43CF8
 extern cISC4WeatherSimulator_00594A30 *gWeatherSimulator_00594A30;                      // 0xB43DAC
-extern cISC4Renderer_00594A30 *gRenderer_00594A30;                    // 0xB43DD0
+extern cISC43DRender_00594A30 *gRenderer_00594A30;                    // 0xB43DD0
 extern const char *kEffectsCheat_00594A30;                   // 0xB0A260
 extern const char *kEffectCheat_00594A30;                    // 0xB0A264
 extern const char *kHeapCheckCheat_00594A30;                 // 0xB0A268
@@ -285,9 +285,9 @@ bool cSC4EffectsManager_00594A30::Init()
 		cityCenterZ = centerZ;
 
 		renderer = gRenderer_00594A30;
-		renderer->AddDrawContributor(this, 5, 1900);
+		renderer->AddViewObject(this, 5, 1900);
 		weather = gWeatherSimulator_00594A30;
-		deviceEffects = QueryDeviceEffects_00594A30(renderer->GetRenderWindow()->drawDevice);
+		deviceEffects = QueryDeviceEffects_00594A30(renderer->GetDrawContext()->drawDevice);
 		InitRandomTables_00594A30();
 		effectMap = new cSC4EffectMap_00594A30();
 		effectMap->Init();
@@ -313,9 +313,9 @@ bool cSC4EffectsManager_00594A30::Init()
 		}
 		if (cIGZCheatCodeManager_00594A30 *cheats = gCheatCodeManager_00594A30)
 		{
-			cheats->AddNotification(this, 0);
+			cheats->AddNotification2(this, 0);
 			cheats->RegisterCheatCode(0x4921ff8e, cRZString(kEffectCheat_00594A30));
-			if (gApp_00594A30->IsDebugBuild())
+			if (gApp_00594A30->GetDebugFunctionalityEnabled())
 			{
 				cheats->RegisterCheatCode(0x4921ff8d, cRZString(kEffectsCheat_00594A30));
 				cheats->RegisterCheatCode(0x4921ff8f, cRZString(kHeapCheckCheat_00594A30));

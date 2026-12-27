@@ -27,17 +27,17 @@ class cISC4NeighborConnection_007153C0
 {
 public:
 	SLOT4_007153C0(0) SLOT4_007153C0(1) SLOT_007153C0(20)
-	virtual cISC4RegionalCity_007153C0 *GetNeighborCity();       // +0x24
+	virtual cISC4RegionalCity_007153C0 *GetCityOnOtherSideOfConnection();       // +0x24
 };
-class cISC4NetworkManager_007153C0
+class cISC4NeighborsSimulator_007153C0
 {
 public:
 	SLOT4_007153C0(0) SLOT4_007153C0(1) SLOT_007153C0(20) SLOT_007153C0(24) SLOT_007153C0(28)
-	virtual cISC4NeighborConnection_007153C0 *GetNeighborConnection(int network, int x, int z);   // +0x2c
+	virtual cISC4NeighborConnection_007153C0 *FindConnection(int network, int x, int z);   // +0x2c
 	SLOT_007153C0(30)
 	virtual cISC4Occupant_007153C0 *GetConnectionOccupant(cISC4NeighborConnection_007153C0 *connection);   // +0x34
 };
-extern cISC4NetworkManager_007153C0 *gNetworkManager_007153C0;            // 0xB43D8C
+extern cISC4NeighborsSimulator_007153C0 *gNeighborsSimulator_007153C0;            // 0xB43D8C
 
 struct cTrafficNeighborConnection_007153C0
 {
@@ -59,7 +59,7 @@ public:
 #pragma code_seg(".text$007153C0")
 void cSC4TrafficSimulator_007153C0::AddNeighborConnection(int network, int x, int z)
 {
-	cISC4NeighborConnection_007153C0 *connection = gNetworkManager_007153C0->GetNeighborConnection(network, x, z);
+	cISC4NeighborConnection_007153C0 *connection = gNeighborsSimulator_007153C0->FindConnection(network, x, z);
 	if (connection)
 	{
 		cTrafficNeighborConnection_007153C0 *trafficConnection = GetTrafficNeighborConnection_007153C0(x, z);
@@ -67,12 +67,12 @@ void cSC4TrafficSimulator_007153C0::AddNeighborConnection(int network, int x, in
 		{
 			trafficConnection->networkFlags |= 1 << network;
 			float cost = defaultCommuteCost;
-			cISC4Occupant_007153C0 *occupant = gNetworkManager_007153C0->GetConnectionOccupant(connection);
+			cISC4Occupant_007153C0 *occupant = gNeighborsSimulator_007153C0->GetConnectionOccupant(connection);
 			if (occupant)
 				GetPropertyValue_007153C0(occupant->AsPropertyHolder(), 0xca947077, cost);
 			if (trafficConnection->commuteCost < cost)
 				trafficConnection->commuteCost = cost;
-			cISC4RegionalCity_007153C0 *city = connection->GetNeighborCity();
+			cISC4RegionalCity_007153C0 *city = connection->GetCityOnOtherSideOfConnection();
 			if (city && city->GetEstablished())
 			{
 				unsigned long cityX, cityZ;

@@ -59,7 +59,7 @@ struct Vec3_005B8020
 };
 struct Box3_005B8020 { Vec3_005B8020 low, high; Box3_005B8020(const Vec3_005B8020 &a, const Vec3_005B8020 &b) : low(a), high(b) {} };
 struct CellRect_005B8020 { int x0, z0, x1, z1; };
-struct cISC4Occupant_005B8020 { virtual void vfn_0x0_005B8020(); virtual void vfn_0x4_005B8020(); virtual void vfn_0x8_005B8020(); virtual void vfn_0xc_005B8020(); virtual void vfn_0x10_005B8020(); virtual void vfn_0x14_005B8020(); virtual void vfn_0x18_005B8020(); virtual uint32_t GetType(); virtual void vfn_0x20_005B8020(); virtual void vfn_0x24_005B8020(); virtual void vfn_0x28_005B8020(); virtual void GetCellRect(CellRect_005B8020 *rect); };
+struct cISC4Occupant_005B8020 { virtual void vfn_0x0_005B8020(); virtual void vfn_0x4_005B8020(); virtual void vfn_0x8_005B8020(); virtual void vfn_0xc_005B8020(); virtual void vfn_0x10_005B8020(); virtual void vfn_0x14_005B8020(); virtual void vfn_0x18_005B8020(); virtual uint32_t GetType(); virtual void vfn_0x20_005B8020(); virtual void vfn_0x24_005B8020(); virtual void vfn_0x28_005B8020(); virtual void GetBoundingCityCells(CellRect_005B8020 *rect); };
 typedef std::list<cISC4Occupant_005B8020 *, OccupantAlloc_005B8020<cISC4Occupant_005B8020 *> > OccupantList_005B8020;
 struct cISC4OccupantManager_005B8020
 {
@@ -152,7 +152,7 @@ void __stdcall FUN_005b8020_005B8020(cEffectSite_005B8020 *site)
 		if (type == 0x278128a0 || type == 0xa823821e)
 		{
 			CellRect_005B8020 rect;
-			occupant->GetCellRect(&rect);
+			occupant->GetBoundingCityCells(&rect);
 			cFootprint_005B8020 footprint_005B8020(rect, true);
 			site->active = false;
 			break;

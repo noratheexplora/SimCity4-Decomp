@@ -49,51 +49,44 @@ public:
 };
 template <class T, class U> inline bool operator==(const ListAlloc_006E7B60<T> &, const ListAlloc_006E7B60<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006E7B60<T> &, const ListAlloc_006E7B60<U> &) { return false; }
-struct Occ_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
+struct cISC4NeighborDeal_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
     virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
-    virtual int GetValue(); virtual void vfn_0x2c_006E7B60(); virtual void vfn_0x30_006E7B60(); virtual void vfn_0x34_006E7B60(); virtual void vfn_0x38_006E7B60();
+    virtual int GetAmount(); virtual void vfn_0x2c_006E7B60(); virtual void vfn_0x30_006E7B60(); virtual void vfn_0x34_006E7B60(); virtual void vfn_0x38_006E7B60();
     virtual void vfn_0x3c_006E7B60(); virtual void vfn_0x40_006E7B60(); virtual void vfn_0x44_006E7B60(); virtual void vfn_0x48_006E7B60(); virtual void vfn_0x4c_006E7B60();
-    virtual void vfn_0x50_006E7B60(); virtual void Touch(int); };
-typedef std::list<cRZAutoRefCount<Occ_006E7B60>, ListAlloc_006E7B60<cRZAutoRefCount<Occ_006E7B60> > > OccList_006E7B60;
-struct OccMgr_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
+    virtual void vfn_0x50_006E7B60(); virtual void SetAmountUsed(int); };
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal_006E7B60>, ListAlloc_006E7B60<cRZAutoRefCount<cISC4NeighborDeal_006E7B60> > > NeighborDealList_006E7B60;
+struct cISC4NeighborsSimulator_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
     virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
     virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void vfn_0x30_006E7B60(); virtual void vfn_0x34_006E7B60(); virtual void vfn_0x38_006E7B60();
     virtual void vfn_0x3c_006E7B60(); virtual void vfn_0x40_006E7B60(); virtual void vfn_0x44_006E7B60(); virtual void vfn_0x48_006E7B60(); virtual void vfn_0x4c_006E7B60();
     virtual void vfn_0x50_006E7B60(); virtual void vfn_0x54_006E7B60(); virtual void vfn_0x58_006E7B60(); virtual void vfn_0x5c_006E7B60(); virtual void vfn_0x60_006E7B60();
     virtual void vfn_0x64_006E7B60(); virtual void vfn_0x68_006E7B60(); virtual void vfn_0x6c_006E7B60(); virtual void vfn_0x70_006E7B60(); virtual void vfn_0x74_006E7B60();
-    virtual void GetOccupants(unsigned int, OccList_006E7B60 *); };
-struct Stat_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
+    virtual void FindDeals(unsigned int, NeighborDealList_006E7B60 *); virtual void MarkDealsDirty(); };
+struct cISC4LineItem_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
     virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
-    virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void Set(__int64); };
-struct StatMgr_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
-    virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
-    virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void vfn_0x30_006E7B60(); virtual void vfn_0x34_006E7B60(); virtual void vfn_0x38_006E7B60();
-    virtual void vfn_0x3c_006E7B60(); virtual void vfn_0x40_006E7B60(); virtual void vfn_0x44_006E7B60(); virtual void vfn_0x48_006E7B60(); virtual void vfn_0x4c_006E7B60();
-    virtual Stat_006E7B60 *Get(int); };
-struct Recorder_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
-    virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
-    virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void Record(unsigned int, int); };
-struct View_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
+    virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void SetFullExpenses(__int64); };
+struct cISC4DepartmentBudget_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
     virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
     virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void vfn_0x30_006E7B60(); virtual void vfn_0x34_006E7B60(); virtual void vfn_0x38_006E7B60();
     virtual void vfn_0x3c_006E7B60(); virtual void vfn_0x40_006E7B60(); virtual void vfn_0x44_006E7B60(); virtual void vfn_0x48_006E7B60(); virtual void vfn_0x4c_006E7B60();
-    virtual void vfn_0x50_006E7B60(); virtual void vfn_0x54_006E7B60(); virtual void vfn_0x58_006E7B60(); virtual void vfn_0x5c_006E7B60(); virtual void vfn_0x60_006E7B60();
-    virtual void vfn_0x64_006E7B60(); virtual void vfn_0x68_006E7B60(); virtual void vfn_0x6c_006E7B60(); virtual void vfn_0x70_006E7B60(); virtual void vfn_0x74_006E7B60();
-    virtual void vfn_0x78_006E7B60(); virtual void Refresh(); };
-extern Recorder_006E7B60 *g_recorder_006E7B60;  // b43dc0
-extern View_006E7B60 *g_view_006E7B60;          // b43d8c
+    virtual cISC4LineItem_006E7B60 *GetLineItem(int); };
+struct cISC4HistoryWarehouse_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
+    virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
+    virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void RecordHistoryData(unsigned int, int); };
+extern cISC4HistoryWarehouse_006E7B60 *gHistoryWarehouse_006E7B60;  // b43dc0
+extern cISC4NeighborsSimulator_006E7B60 *gNeighborsSimulator_006E7B60;          // b43d8c
 
 class cSC4PollutionSimulator_006E7B60 {
 public:
     char pad_0x0[0x30];
-    OccMgr_006E7B60 *occMgr;            // 30
+    cISC4NeighborsSimulator_006E7B60 *neighborsSimulator;            // 30
     char pad_0x34[0x68 - 0x34];
     int grid68;                // 68
     int grid6c;                // 6c
     int grid70;                // 70
     int grid74;                // 74
     char pad_0x78[0xd8 - 0x78];
-    StatMgr_006E7B60 *stats;            // d8
+    cISC4DepartmentBudget_006E7B60 *departmentBudget;            // d8
     char pad_0xdc[0x140 - 0xdc];
     __int64 current_0x140;
     __int64 current_0x148;
@@ -126,23 +119,23 @@ public:
 #pragma code_seg(".text$006E7B60")
 void cSC4PollutionSimulator_006E7B60::DoMonthlySimulation()
 {
-    OccList_006E7B60 list;
-    occMgr->GetOccupants(0x4773ffe5, &list);
+    NeighborDealList_006E7B60 list;
+    neighborsSimulator->FindDeals(0x4773ffe5, &list);
     while (!list.empty()) {
-        list.front()->Touch(0);
+        list.front()->SetAmountUsed(0);
         list.pop_front();
     }
     list.clear();
-    occMgr->GetOccupants(0x4773ffe4, &list);
+    neighborsSimulator->FindDeals(0x4773ffe4, &list);
     __int64 total = 0;
     while (!list.empty()) {
-        Occ_006E7B60 *o = list.front();
-        o->Touch(0);
-        total += o->GetValue();
+        cISC4NeighborDeal_006E7B60 *o = list.front();
+        o->SetAmountUsed(0);
+        total += o->GetAmount();
         list.pop_front();
     }
     __int64 q = (__int64)((current_0x168 + current_0x170 + total + current_0x160) * scale);
-    stats->Get(0x14)->Set(q);
+    departmentBudget->GetLineItem(0x14)->SetFullExpenses(q);
     previous_0x190 = current_0x158;
     previous_0x1b8 = current_0x1b4;
     previous_0x178 = current_0x140;
@@ -152,14 +145,14 @@ void cSC4PollutionSimulator_006E7B60::DoMonthlySimulation()
     previous_0x1a0 = current_0x168;
     previous_0x1c8 = q;
     previous_0x1a8 = current_0x170;
-    Recorder_006E7B60 *g = g_recorder_006E7B60;
-    g->Record(0xea110158, (int)current_0x140);
-    g->Record(0x8ab2f258, (int)current_0x148);
-    g->Record(0x6ab2f260, (int)current_0x150);
-    g->Record(0xea11016f, (int)current_0x158);
-    g->Record(0xea110197, (int)current_0x160);
-    g->Record(0xea1101a1, (int)current_0x168);
-    g->Record(0xea1101aa, (int)current_0x170);
+    cISC4HistoryWarehouse_006E7B60 *g = gHistoryWarehouse_006E7B60;
+    g->RecordHistoryData(0xea110158, (int)current_0x140);
+    g->RecordHistoryData(0x8ab2f258, (int)current_0x148);
+    g->RecordHistoryData(0x6ab2f260, (int)current_0x150);
+    g->RecordHistoryData(0xea11016f, (int)current_0x158);
+    g->RecordHistoryData(0xea110197, (int)current_0x160);
+    g->RecordHistoryData(0xea1101a1, (int)current_0x168);
+    g->RecordHistoryData(0xea1101aa, (int)current_0x170);
     current_0x158 = 0.0;
     current_0x140 = 0;
     current_0x148 = 0;
@@ -177,7 +170,7 @@ void cSC4PollutionSimulator_006E7B60::DoMonthlySimulation()
     UpdateGarbage_006E7B60();
     Spread_006E7B60(&grid70, 0x88ecf76c, 0x28fcdbb0);
     UpdateWater_006E7B60();
-    g_view_006E7B60->Refresh();
+    gNeighborsSimulator_006E7B60->MarkDealsDirty();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

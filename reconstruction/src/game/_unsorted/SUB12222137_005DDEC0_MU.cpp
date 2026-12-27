@@ -217,14 +217,14 @@ class cISC43DRender_005DCAD0 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_005DCAD0(); virtual void vfn_0x10_005DCAD0(); virtual void vfn_0x14_005DCAD0(); virtual void vfn_0x18_005DCAD0();
 	virtual void vfn_0x1C_005DCAD0(); virtual void vfn_0x20_005DCAD0();
-	virtual cISC4Lighting_005DCAD0 *GetLighting();   // +0x24
+	virtual cISC4Lighting_005DCAD0 *GetLightingManager();   // +0x24
 	virtual void vfn_0x28_005DCAD0(); virtual void vfn_0x2C_005DCAD0(); virtual void vfn_0x30_005DCAD0();
-	virtual void SetViewOffset(float x, float y);   // +0x34
+	virtual void SetSubpixelImageBias(float x, float y);   // +0x34
 	virtual void vfn_0x38_005DCAD0(); virtual void vfn_0x3C_005DCAD0();
 	virtual cSC4CameraControl_005DCAD0 *GetCameraControl();   // +0x40
 	virtual void vfn_0x44_005DCAD0(); virtual void vfn_0x48_005DCAD0(); virtual void vfn_0x4C_005DCAD0();
-	virtual void Draw();   // +0x50
-	virtual void Present();   // +0x54
+	virtual void ForceFullRedraw();   // +0x50
+	virtual void Draw();   // +0x54
 	virtual void vfn_0x58_005DCAD0(); virtual void vfn_0x5C_005DCAD0(); virtual void vfn_0x60_005DCAD0(); virtual void vfn_0x64_005DCAD0();
 	virtual void vfn_0x68_005DCAD0(); virtual void vfn_0x6C_005DCAD0(); virtual void vfn_0x70_005DCAD0(); virtual void vfn_0x74_005DCAD0();
 	virtual void vfn_0x78_005DCAD0(); virtual void vfn_0x7C_005DCAD0(); virtual void vfn_0x80_005DCAD0(); virtual void vfn_0x84_005DCAD0();
@@ -233,9 +233,9 @@ public:
 	virtual void vfn_0xA8_005DCAD0(); virtual void vfn_0xAC_005DCAD0(); virtual void vfn_0xB0_005DCAD0(); virtual void vfn_0xB4_005DCAD0();
 	virtual void vfn_0xB8_005DCAD0(); virtual void vfn_0xBC_005DCAD0(); virtual void vfn_0xC0_005DCAD0(); virtual void vfn_0xC4_005DCAD0();
 	virtual void vfn_0xC8_005DCAD0(); virtual void vfn_0xCC_005DCAD0();
-	virtual cIGZBuffer *GetRenderTarget(int &option);   // +0xD0
+	virtual cIGZBuffer *GetBackgroundPicture(int &option);   // +0xD0
 	virtual void vfn_0xD4_005DCAD0();
-	virtual void SetRenderTarget(cIGZBuffer *target, int option);   // +0xD8
+	virtual void SetBackgroundPicture(cIGZBuffer *target, int option);   // +0xD8
 };
 class cISC4ViewInputControl_005DCAD0 : public cIGZUnknown
 {
@@ -254,7 +254,7 @@ class cISC4App_005DCAD0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_005DCAD0(); virtual void vfn_0x10_005DCAD0();
-	virtual void RunFor(int minimumTime, int maximumTime, int count);   // +0x14
+	virtual void RunMessageServer2Pump(int minimumTime, int maximumTime, int count);   // +0x14
 };
 class cISC4City_005DCAD0 : public cIGZUnknown
 {
@@ -300,12 +300,12 @@ public:
 	virtual bool IsVisible();   // +0x2C
 	virtual void SetVisible(bool visible);   // +0x30
 };
-class cISC4EffectsManager_005DCAD0 : public cIGZUnknown
+class cISC4ViewManager_005DCAD0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_005DCAD0();
-	virtual void PushDate(int date);   // +0x10
-	virtual void PopDate(int date);   // +0x14
+	virtual void PushView(int viewID);   // +0x10
+	virtual void PopView(int viewID);   // +0x14
 };
 struct cGraphicMode_005DCAD0
 {
@@ -339,7 +339,7 @@ extern const int kCityHeights_00AA2BAC_005DCAD0[3];
 extern const uint32_t kCityWidths_00AA2BB8_005DCAD0[3];
 
 cISC4GridView_005DCAD0 *SC4GetGridView_005DCAD0();                                            // 0x00602160
-cISC4EffectsManager_005DCAD0 *SC4GetEffectsManager_005DCAD0();                                // 0x00602180
+cISC4ViewManager_005DCAD0 *SC4GetViewManager_005DCAD0();                                // 0x00602180
 void SC4SetInterfaceActive_005DCAD0(bool active, bool a, bool b, bool c, bool d);    // 0x005F91C0
 cIGZBuffer *SC4CaptureView_005DCAD0(int left, int top, int width, int height);       // 0x005F9510
 void DrawCityMask_005DCAD0();                                                        // 0x005DCCF0
@@ -494,15 +494,15 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	cISC4City_005DCAD0 *city = gCity_00B43CEC_005DCAD0;
 	cSC4CameraControl_005DCAD0 *camera = renderer->GetCameraControl();
 	cISC4DrawOptions_005DCAD0 *drawOptions = gDrawOptions_00B43CC4_005DCAD0;
-	cISC4Lighting_005DCAD0 *lighting = renderer->GetLighting();
+	cISC4Lighting_005DCAD0 *lighting = renderer->GetLightingManager();
 	cISC4GridView_005DCAD0 *gridView = SC4GetGridView_005DCAD0();
 
 	int savedViewMode = 0;
 	cISC4OccupantFilter_005DCAD0 *savedFilter = 0;
 	cS3DVector3_005DCAD0 savedPosition_005DCAD0(gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0, gDefaultCoordinate_00B23050_005DCAD0);
-	cRZAutoRefCount<cIGZBuffer> savedTarget;
+	cRZAutoRefCount<cIGZBuffer> savedBackground;
 	SC4SetInterfaceActive_005DCAD0(true, true, true, true, true);
-	app->RunFor(20, 100, -1);
+	app->RunMessageServer2Pump(20, 100, -1);
 
 	int savedZoom = static_cast<int>(camera->GetZoom());
 	int savedRotation = camera->mRotation;
@@ -510,14 +510,14 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	viewControl->GetOccupantFilter(&savedFilter);
 	savedPosition_005DCAD0 = camera->mViewTarget;
 	float savedMagnification = camera->GetCustomMagnification();
-	int savedTargetOption;
-	savedTarget = renderer->GetRenderTarget(savedTargetOption);
+	int savedBackgroundOption;
+	savedBackground = renderer->GetBackgroundPicture(savedBackgroundOption);
 	float savedTimeOfDay = lighting->GetTimeOfDay();
 	bool savedGridVisible = gridView->IsVisible();
 	gridView->SetVisible(false);
 	drawOptions->SetOption(0x1c, true);
 	lighting->SetTimeOfDay(12.0f);
-	SC4GetEffectsManager_005DCAD0()->PushDate(0);
+	SC4GetViewManager_005DCAD0()->PushView(0);
 
 	{
 		cRZAutoRefCount<cIGZBuffer> target;
@@ -528,7 +528,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 				target->Fill(0, 0);
 				target->Unlock(0x8001);
 			}
-			renderer->SetRenderTarget(target, 0);
+			renderer->SetBackgroundPicture(target, 0);
 		}
 		else
 			succeeded = false;
@@ -544,11 +544,11 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			beginMessage_005DCAD0->SetType(0x4ab04cbe);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(beginMessage_005DCAD0);
 			viewControl->SetZoomAndRotation(0, 0);
-			app->RunFor(20, 100, -1);
+			app->RunMessageServer2Pump(20, 100, -1);
 			viewControl->SetViewMode(&viewMode);
-			app->RunFor(20, 100, -1);
+			app->RunMessageServer2Pump(20, 100, -1);
 			viewControl->SetOccupantFilter(&occupantFilter);
-			app->RunFor(20, 100, -1);
+			app->RunMessageServer2Pump(20, 100, -1);
 			cRZAutoRefCount<cRZMessage2Standard_005DCAD0> endMessage_005DCAD0(new cRZMessage2Standard_005DCAD0);
 			endMessage_005DCAD0->SetType(0x4ab04cbf);
 			gMessageServer_00B43CCC_005DCAD0->MessageSend(endMessage_005DCAD0);
@@ -561,7 +561,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 			camera->SetCustomMagnification(0.25f);
 			camera->SetViewTargetPosition(center_005DCAD0);
 		}
-		app->RunFor(20, 100, -1);
+		app->RunMessageServer2Pump(20, 100, -1);
 
 		int citySize = city->GetSizeType();
 		int centerX = graphicMode->width / 2;
@@ -574,9 +574,9 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 		cRZAutoRefCount<cIGZBuffer> nightMasks[4];
 		for (int i = 0; i < 4; i++)
 		{
-			renderer->SetViewOffset(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+			renderer->SetSubpixelImageBias(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+			renderer->ForceFullRedraw();
 			renderer->Draw();
-			renderer->Present();
 			dayViews[i].p = SC4CaptureView_005DCAD0(area.left, area.top, area.Width(), area.Height());
 			if (!dayViews[i])
 			{
@@ -593,13 +593,13 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 		}
 		if (succeeded)
 		{
-			SC4GetEffectsManager_005DCAD0()->PushDate(0xf3);
-			app->RunFor(20, 100, -1);
+			SC4GetViewManager_005DCAD0()->PushView(0xf3);
+			app->RunMessageServer2Pump(20, 100, -1);
 			for (int i = 0; i < 4; i++)
 			{
-				renderer->SetViewOffset(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+				renderer->SetSubpixelImageBias(kViewOffsets_00AA2B8C[i][0], kViewOffsets_00AA2B8C[i][1]);
+				renderer->ForceFullRedraw();
 				renderer->Draw();
-				renderer->Present();
 				nightViews[i].p = SC4CaptureView_005DCAD0(area.left, area.top, area.Width(), area.Height());
 				if (!nightViews[i])
 				{
@@ -614,9 +614,9 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 					break;
 				}
 			}
-			SC4GetEffectsManager_005DCAD0()->PopDate(0xf3);
+			SC4GetViewManager_005DCAD0()->PopView(0xf3);
 		}
-		renderer->SetViewOffset(0.0f, 0.0f);
+		renderer->SetSubpixelImageBias(0.0f, 0.0f);
 
 		if (succeeded)
 		{
@@ -681,7 +681,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	drawOptions->SetOption(0x1c, false);
 	lighting->SetTimeOfDay(savedTimeOfDay);
 	gridView->SetVisible(savedGridVisible);
-	renderer->SetRenderTarget(savedTarget, savedTargetOption);
+	renderer->SetBackgroundPicture(savedBackground, savedBackgroundOption);
 	camera->SetViewTargetPosition(savedPosition_005DCAD0);
 	camera->SetCustomMagnification(savedMagnification);
 	viewControl->SetViewMode(&savedViewMode);
@@ -689,10 +689,10 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	if (savedFilter)
 		savedFilter->Release();
 	viewControl->SetZoomAndRotation(savedZoom, savedRotation);
-	SC4GetEffectsManager_005DCAD0()->PopDate(0);
-	app->RunFor(20, 100, -1);
+	SC4GetViewManager_005DCAD0()->PopView(0);
+	app->RunMessageServer2Pump(20, 100, -1);
+	renderer->ForceFullRedraw();
 	renderer->Draw();
-	renderer->Present();
 	SC4SetInterfaceActive_005DCAD0(false, true, true, true, true);
 
 	focusWatcher_005DCAD0->Update();

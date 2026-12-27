@@ -23,14 +23,14 @@ struct Occ833f_005E3070 {
     IBox833f_005E3070 box;
     Occ833f_005E3070 *Init();   // 0x005E2F40
 };
-struct ILM833f_005E3070 {
+struct cISC4OccupantManager_005E3070 {
     V16 V4 virtual void Add(void *o);                       // slot 20
     virtual void Remove(IUnk833f_005E3070 *o, int a, int b);         // slot 21
     V4 V4 V1 V1 V1 virtual bool Find(IUnk833f_005E3070 **o, int x, int z, u32_005E3070 id);   // slot 33
 };
-struct IWT833f_005E3070 { V16 V4 V4 V4 V1 virtual bool Check(Occ833f_005E3070 *o, u32_005E3070 t); };   // slot 29
-extern ILM833f_005E3070 *gLM833f_005E3070;   // 0x00B43D0C
-extern IWT833f_005E3070 *gWT833f_005E3070;   // 0x00B43D68
+struct cISC4BuildingDevelopmentSimulator_005E3070 { V16 V4 V4 V4 V1 virtual bool LoadLotRetainingWallProperties(Occ833f_005E3070 *o, u32_005E3070 t); };   // slot 29
+extern cISC4OccupantManager_005E3070 *gOccupantManager_005E3070;   // 0x00B43D0C
+extern cISC4BuildingDevelopmentSimulator_005E3070 *gBuildingDevelopmentSimulator_005E3070;   // 0x00B43D68
 bool __cdecl GetLotWallEdgeFlags833f_005E3070(ILot833f_005E3070 *l, float h, Rect833f_005E3070 *r, int *e, float *top);   // 0x005E2CE0
 void *__cdecl OccAlloc833f_005E3070(u32_005E3070 n);   // 0x005E2A50
 u32_005E3070 __cdecl GetRetainingWallType833f_005E3070(ILot833f_005E3070 *l);   // 0x005E2ED0
@@ -49,13 +49,13 @@ bool __cdecl AddRetainingWallOccupant833f_005E3070(ILot833f_005E3070 *lot, bool 
             int edges[4];
             if (GetLotWallEdgeFlags833f_005E3070(lot, height, &rect, edges, &top))
             {
-                ILM833f_005E3070 *lotManager = gLM833f_005E3070;
+                cISC4OccupantManager_005E3070 *occupantManager = gOccupantManager_005E3070;
                 void *memory = OccAlloc833f_005E3070(0x6c);
                 Occ833f_005E3070 *wall = memory ? ((Occ833f_005E3070 *)memory)->Init() : 0;
                 wall->AddRef();
                 u32_005E3070 type = GetRetainingWallType833f_005E3070(lot);
-                IWT833f_005E3070 *textures = gWT833f_005E3070;
-                if (type == 0 || textures->Check(wall, type))
+                cISC4BuildingDevelopmentSimulator_005E3070 *developmentSimulator = gBuildingDevelopmentSimulator_005E3070;
+                if (type == 0 || developmentSimulator->LoadLotRetainingWallProperties(wall, type))
                 {
                     struct { u32_005E3070 edge0, edge1, edge2, edge3; } used = { edges[0] != 0, edges[1] != 0, edges[2] != 0, edges[3] != 0 };
                     wall->SetEdges(((used.edge3 << 1 | used.edge2) << 1 | used.edge1) << 1 | used.edge0);
@@ -72,7 +72,7 @@ bool __cdecl AddRetainingWallOccupant833f_005E3070(ILot833f_005E3070 *lot, bool 
                     wall->SetEdgeArr(edges);
                     wall->SetType(type);
                     wall->box.Commit();
-                    lotManager->Add(wall->Get(0));
+                    occupantManager->Add(wall->Get(0));
                     u32_005E3070 flags = lot->GetFlags() | 4;
                     lot->SetFlags(flags);
                 }
@@ -82,14 +82,14 @@ bool __cdecl AddRetainingWallOccupant833f_005E3070(ILot833f_005E3070 *lot, bool 
     }
     else
     {
-        ILM833f_005E3070 *lotManager = gLM833f_005E3070;
+        cISC4OccupantManager_005E3070 *occupantManager = gOccupantManager_005E3070;
         IUnk833f_005E3070 *occupant;
         int cellX, cellZ;
         occupant = 0;
         lot->GetCell(&cellX, &cellZ);
-        if (lotManager->Find(&occupant, cellX, cellZ, 0x895d1169) && occupant)
+        if (occupantManager->Find(&occupant, cellX, cellZ, 0x895d1169) && occupant)
         {
-            lotManager->Remove(occupant, 1, 0);
+            occupantManager->Remove(occupant, 1, 0);
             occupant->Release();
             removed = true;
         }

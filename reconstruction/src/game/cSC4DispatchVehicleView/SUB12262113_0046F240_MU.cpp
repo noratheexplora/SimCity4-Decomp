@@ -26,13 +26,13 @@ public:
 	virtual bool Init(); virtual bool Shutdown(); virtual bool IsInitialized(); virtual void *AsPropertyHolder_0046F240();
 	virtual uint32_t GetType();                           // +0x1c
 };
-class cISC4NetworkOccupant_0046F240 : public cIGZUnknown           // GZIID 0xA9B40F05
+class cISC4Automaton_0046F240 : public cIGZUnknown           // GZIID 0xA9B40F05
 {
 public:
 	virtual void vfn_0x0c_0046F240();
 	V4_0046F240(1) V4_0046F240(2) V4_0046F240(3) V4_0046F240(4) V4_0046F240(5) V4_0046F240(6)
 	virtual void vfn_0x70_0046F240(); virtual void vfn_0x74_0046F240();
-	virtual void SetNetworkFlag(uint32_t flag, bool set);   // +0x78
+	virtual void SetAutomataFlag(uint32_t flag, bool set);   // +0x78
 };
 
 struct cModelDrawState_0046F240 { uint8_t flags; char pad_0x01[0x13]; };
@@ -76,12 +76,12 @@ public:
 private:
 	char pad_0x00[0x40];
 };
-class cSC4Camera_0046F240
+class SC4ViewUtilities_0046F240
 {
 public:
 	void GetZoomAndRotation(int &zoom, int &rotation);    // 0x007F66A0
 };
-extern cSC4Camera_0046F240 *gCamera_0046F240;                               // 0x00B43DD8
+extern SC4ViewUtilities_0046F240 *gViewUtilities_0046F240;                               // 0x00B43DD8
 
 struct cDispatchMarker_0046F240
 {
@@ -208,7 +208,7 @@ uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant_0046F240 
 					instance->SetOccupant(occupant);
 					instance->SetVisibility(1);
 					int zoom, rotation;
-					gCamera_0046F240->GetZoomAndRotation(zoom, rotation);
+					gViewUtilities_0046F240->GetZoomAndRotation(zoom, rotation);
 					model->SetZoomAndRotation(zoom, rotation);
 					marker.model = model;
 					marker.modelProcessor = new cS3DModelProcessor_0046F240;
@@ -237,11 +237,11 @@ uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant_0046F240 
 			marker.flags &= ~cDispatchMarker_0046F240::kOnBuilding;
 			if (occupant->GetType() == 0x496e5783 || occupant->GetType() == 0xc7cc75f1)
 			{
-				cISC4NetworkOccupant_0046F240 *network = 0;
-				if (occupant->QueryInterface(0xa9b40f05, (void **)&network))
+				cISC4Automaton_0046F240 *automaton = 0;
+				if (occupant->QueryInterface(0xa9b40f05, (void **)&automaton))
 				{
-					network->SetNetworkFlag(0x200000, true);
-					network->Release();
+					automaton->SetAutomataFlag(0x200000, true);
+					automaton->Release();
 				}
 			}
 		}

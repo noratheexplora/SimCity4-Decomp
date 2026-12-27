@@ -65,7 +65,7 @@ private:
     T *mObject;
 };
 
-class cISC4Sim_004293B0
+class cISC4Occupant_004293B0
 {
 public:
     virtual void vfn_0x00_004293B0();
@@ -75,11 +75,11 @@ public:
     V4_004293B0(1)
     virtual void GetPosition(cS3DVector3_004293B0 *position);
 };
-class cISC4Occupant_004293B0
+class cISC4BuildingOccupant_004293B0
 {
 public:
     virtual void vfn_0x00_004293B0(); virtual void vfn_0x04_004293B0(); virtual void vfn_0x08_004293B0();
-    virtual cISC4Sim_004293B0 *AsSim();
+    virtual cISC4Occupant_004293B0 *AsOccupant();
 };
 class cSC4CameraControl_004293B0
 {
@@ -89,13 +89,13 @@ public:
     char pad_0x00[0x108];
     int mZoom;                                               // +0x108
 };
-class cISC4View3DWin_004293B0
+class cISC43DRender_004293B0
 {
 public:
     V4_004293B0(0) V4_004293B0(1) V4_004293B0(2) V4_004293B0(3)
     virtual cSC4CameraControl_004293B0 *GetCameraControl();
 };
-extern cISC4View3DWin_004293B0 *gView3DWin_004293B0;                 // 0x00B43DD0
+extern cISC43DRender_004293B0 *g3DRender_004293B0;                 // 0x00B43DD0
 
 struct GameOptions_004293B0 { char pad_0x00[0x4bc]; bool zoomOnFind; };
 struct GamePreferences_004293B0 { int pad_0x00[3]; GameOptions_004293B0 *options; };
@@ -103,7 +103,7 @@ extern GamePreferences_004293B0 *gPreferences_004293B0;              // 0x00B43C
 
 struct MySimLocation_004293B0
 {
-    cRZAutoRefCount<cISC4Sim_004293B0> sim;
+    cRZAutoRefCount<cISC4Occupant_004293B0> sim;
     int value04, value08, value0c, value10, value14, value18;
     bool flag1c, flag1d;
     int value20, value24;
@@ -147,9 +147,9 @@ public:
 private:
     int mValue04b;
     int mMode;                                     // +0x08 (from the cISC4MySim_004293B0 part)
-    cISC4Occupant_004293B0 *mVehicle;                       // +0x0c
+    cISC4BuildingOccupant_004293B0 *mResidence;                       // +0x0c
     char pad_0x10[0x18];
-    cISC4Occupant_004293B0 *mResidence;                     // +0x28
+    cISC4BuildingOccupant_004293B0 *mJob;                     // +0x28
     int mHasLeft;                                  // +0x2c
     char pad_0x30[0x8c];
     CityInfo_004293B0 *mCity;                               // +0xbc
@@ -161,17 +161,17 @@ private:
 void cSC4MySim_004293B0::Find()
 {
     cS3DVector3_004293B0 position(gZero_004293B0, gZero_004293B0, gZero_004293B0);
-    if (!gView3DWin_004293B0)
+    if (!g3DRender_004293B0)
         return;
-    cSC4CameraControl_004293B0 *camera = gView3DWin_004293B0->GetCameraControl();
+    cSC4CameraControl_004293B0 *camera = g3DRender_004293B0->GetCameraControl();
     if (!camera)
         return;
     GamePreferences_004293B0 *preferences = gPreferences_004293B0;
 
-    cISC4Occupant_004293B0 *occupant;
+    cISC4BuildingOccupant_004293B0 *occupant;
     if (mMode == 3)
     {
-        occupant = mResidence;
+        occupant = mJob;
         if (occupant)
             goto haveOccupant;
         if (mHasLeft)
@@ -187,10 +187,10 @@ void cSC4MySim_004293B0::Find()
             goto done;
         }
     }
-    else if (mMode == 2 && (occupant = mVehicle) != 0)
+    else if (mMode == 2 && (occupant = mResidence) != 0)
     {
     haveOccupant:
-        occupant->AsSim()->GetPosition(&position);
+        occupant->AsOccupant()->GetPosition(&position);
     }
     else
     {

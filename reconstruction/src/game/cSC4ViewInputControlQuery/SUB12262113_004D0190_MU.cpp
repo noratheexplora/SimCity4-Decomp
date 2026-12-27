@@ -70,7 +70,7 @@ public:
 	virtual void vfn_0x10_004D0190(); virtual void vfn_0x14_004D0190(); virtual void vfn_0x18_004D0190(); virtual void vfn_0x1c_004D0190();
 	virtual void vfn_0x20_004D0190(); virtual void vfn_0x24_004D0190(); virtual void vfn_0x28_004D0190(); virtual void vfn_0x2c_004D0190();
 	virtual void vfn_0x30_004D0190(); virtual void vfn_0x34_004D0190();
-	virtual void GetBounds(cRZRect *bounds);   // +0x38
+	virtual void GetBoundingRect(cRZRect *bounds);   // +0x38
 	virtual void vfn_0x3c_004D0190(); virtual void vfn_0x40_004D0190(); virtual void vfn_0x44_004D0190(); virtual void vfn_0x48_004D0190();
 	virtual void vfn_0x4c_004D0190(); virtual void vfn_0x50_004D0190(); virtual void vfn_0x54_004D0190(); virtual void vfn_0x58_004D0190();
 	virtual void vfn_0x5c_004D0190(); virtual void vfn_0x60_004D0190(); virtual void vfn_0x64_004D0190(); virtual void vfn_0x68_004D0190();
@@ -82,7 +82,7 @@ public:
 	virtual void vfn_0xbc_004D0190(); virtual void vfn_0xc0_004D0190(); virtual void vfn_0xc4_004D0190(); virtual void vfn_0xc8_004D0190();
 	virtual void vfn_0xcc_004D0190(); virtual void vfn_0xd0_004D0190(); virtual void vfn_0xd4_004D0190(); virtual void vfn_0xd8_004D0190();
 	virtual void vfn_0xdc_004D0190(); virtual void vfn_0xe0_004D0190(); virtual void vfn_0xe4_004D0190(); virtual void vfn_0xe8_004D0190();
-	virtual cISC4Lot_004D0190 *GetParentLot();   // +0xec
+	virtual cISC4Lot_004D0190 *GetTravelDesignate();   // +0xec
 };
 class cISC4PickedOccupant_004D0190
 {
@@ -151,11 +151,11 @@ void cSC4ViewInputControlQuery_004D0190::GetQueryTip(cRZString *title, cRZString
 		return;
 	uint32_t count = property->GetCount();
 	const uint32_t *groups = property->GetUint32Array();
-	if (lot->GetParentLot())
-		lot = lot->GetParentLot();
+	if (lot->GetTravelDesignate())
+		lot = lot->GetTravelDesignate();
 	cRZRect area;
 	mTipKind = 1;
-	lot->GetBounds(&area);
+	lot->GetBoundingRect(&area);
 	if (Contains(groups, count, 0x1000))
 	{
 		title->Assign(cSLString_004D0190(0xea5524eb, 0x0baab7ff, true));

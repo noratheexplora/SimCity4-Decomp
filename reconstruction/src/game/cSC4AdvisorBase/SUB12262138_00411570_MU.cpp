@@ -384,11 +384,11 @@ struct sAdviceEntry_00411570
 	int32_t f4, f8, fc;
 };
 
-class cDateService_00411570 : public cIGZUnknown
+class cISC4Simulator_00411570 : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_00411570() = 0; virtual void S06_00411570() = 0;
-	virtual class cICalendar_00411570 *GetCalendar_00411570() = 0;         // +0x1C
+	virtual class cICalendar_00411570 *GetSimDate_00411570() = 0;         // +0x1C
 };
 class cICalendar_00411570 : public cIGZUnknown
 {
@@ -401,7 +401,7 @@ public:
 	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
 	virtual int32_t GetDay_00411570() = 0;                   // +0x68
 };
-extern cDateService_00411570 *gDateService_00411570;   // 0x00B43D5C
+extern cISC4Simulator_00411570 *gSimulator_00411570;   // 0x00B43D5C
 class cISC4AdviceSubjectX_00411570;
 class cAdvSysI_00411570 : public cIGZUnknown
 {
@@ -534,30 +534,30 @@ public:
 	virtual void vfn_0x0c_00411570() = 0;
 	virtual uint32_t GetBuildingType() = 0;               // +0x10
 };
-struct cBuildingAdviceInfo_00411570
+struct cBuildingKey_00411570
 {
-	cBuildingAdviceInfo_00411570() : field_0x00_00411570(0), field_0x04_00411570(0), messageID(0) {}
+	cBuildingKey_00411570() : field_0x00_00411570(0), field_0x04_00411570(0), resourceInstance(0) {}
 
 	uint32_t field_0x00_00411570;
 	uint32_t field_0x04_00411570;
-	uint32_t messageID;                                   // +0x08, passed on to PostAdvisorMessage_00411570
+	uint32_t resourceInstance;                                   // +0x08, passed on to PostAdvisorMessage_00411570
 };
-class cISC4BuildingAdviceTable_00411570 : public cIGZUnknown
+class cISC4BuildingDevelopmentSimulator_00411570 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00411570() = 0; virtual void vfn_0x10_00411570() = 0; virtual void vfn_0x14_00411570() = 0; virtual void vfn_0x18_00411570() = 0;
 	virtual void vfn_0x1c_00411570() = 0; virtual void vfn_0x20_00411570() = 0; virtual void vfn_0x24_00411570() = 0; virtual void vfn_0x28_00411570() = 0;
 	virtual void vfn_0x2c_00411570() = 0; virtual void vfn_0x30_00411570() = 0; virtual void vfn_0x34_00411570() = 0;
-	virtual bool GetInfo(uint32_t buildingType, cBuildingAdviceInfo_00411570 &info) = 0;   // +0x38
+	virtual bool GetBuildingKeyFromType(uint32_t buildingType, cBuildingKey_00411570 &buildingKey) = 0;   // +0x38
 };
-extern cISC4BuildingAdviceTable_00411570 *gSvcB43D68_00411570;   // 0x00B43D68
-class cISC4AdviceStatusTable_00411570 : public cIGZUnknown
+extern cISC4BuildingDevelopmentSimulator_00411570 *gSvcB43D68_00411570;   // 0x00B43D68
+class cISC4CivicBuildingSimulator_00411570 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00411570() = 0; virtual void vfn_0x10_00411570() = 0; virtual void vfn_0x14_00411570() = 0;
-	virtual const uint8_t *GetStatus(uint32_t guid) = 0;  // +0x18
+	virtual const uint8_t *GetConditionalBuildingStatus(uint32_t guid) = 0;  // +0x18
 };
-extern cISC4AdviceStatusTable_00411570 *gCivicSim_00411570;      // 0x00B43DB4
+extern cISC4CivicBuildingSimulator_00411570 *gCivicSim_00411570;      // 0x00B43DB4
 
 bool GetPropertyValue_00411570(cISCPropertyHolder_00411570 *holder, uint32_t property, bool &value);   // 0x005FD390
 // the binary asks for the holder first and only then clears the result and takes its address (0x004115EF..0x004115FD);
@@ -600,12 +600,12 @@ bool cSC4AdvisorBase_00411570::DoMessage(cIGZMessage2_00411570 *message)
 		if (occupant->GetType() == 0x278128A0 && GetBoolProperty_00411570(occupant->AsPropertyHolder(), 0xEA3209F8))
 		{
 			cQueryRef_00411570<cISC4BuildingOccupant_00411570> building;
-			cBuildingAdviceInfo_00411570 info;
+			cBuildingKey_00411570 buildingKey;
 			if (occupant->QueryInterface(0x87DDA3A9, building.AsPPVoid()))
 			{
-				cISC4BuildingAdviceTable_00411570 *table = gSvcB43D68_00411570;
-				if (table && table->GetInfo(building->GetBuildingType(), info))
-					PostAdvisorMessage_00411570(1, info.messageID);
+				cISC4BuildingDevelopmentSimulator_00411570 *buildingDevelopment = gSvcB43D68_00411570;
+				if (buildingDevelopment && buildingDevelopment->GetBuildingKeyFromType(building->GetBuildingType(), buildingKey))
+					PostAdvisorMessage_00411570(1, buildingKey.resourceInstance);
 			}
 		}
 		break;
@@ -618,7 +618,7 @@ bool cSC4AdvisorBase_00411570::DoMessage(cIGZMessage2_00411570 *message)
 			if (advice)
 			{
 				advice->GetTrigger();
-				const uint8_t *status = gCivicSim_00411570->GetStatus(guid);
+				const uint8_t *status = gCivicSim_00411570->GetConditionalBuildingStatus(guid);
 				if (!status || !(*status & 2))
 				{
 					advice->SetFlags(8, true);

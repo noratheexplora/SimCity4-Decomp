@@ -19,7 +19,7 @@ struct cISCLua : cIGZUnknown {
     virtual void PushNil();                            // +0x78
     virtual void PushNumber(double v);                 // +0x7c
     virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36();
-    virtual void GetField(const char* name);           // +0x94
+    virtual void GetGlobal(const char* name);           // +0x94
 };
 struct sLuaRef {
     cISCLua* p;
@@ -40,7 +40,7 @@ int LuaSetText(lua_State* L)
     sLuaRef lua(L);
     if (lua->GetTop() > 0 && lua->Type(-1) == 4) {
         int id = 0;
-        lua->GetField(kIdField);
+        lua->GetGlobal(kIdField);
         if (lua->IsNumber(-1))
             id = (int)lua->ToNumber(-1);
         lua->Pop(1);

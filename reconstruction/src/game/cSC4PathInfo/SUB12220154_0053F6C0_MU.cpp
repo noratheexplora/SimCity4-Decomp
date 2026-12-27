@@ -15,9 +15,9 @@ typedef std::hash_map<unsigned long, PathEntry_0053F6C0> PathMap_0053F6C0;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cISC4NetworkOccupant_0053F6C0 { V16 V16 V16 V4 V4 V1 V1 V1 virtual void GetCell(int*, int*); };
-struct cISTETerrainGrid_0053F6C0 { V64 V16 V16 V1 virtual void CellToWorld(int, int, float*, float*); };
-extern cISTETerrainGrid_0053F6C0* g_b43cec_0053F6C0;
+struct cISC4NetworkOccupant_0053F6C0 { V16 V16 V16 V4 V4 V1 V1 V1 virtual void GetOccupiedCell(int*, int*); };
+struct cISC4City_0053F6C0 { V64 V16 V16 V1 virtual void CellCenterToPosition(int, int, float*, float*); };
+extern cISC4City_0053F6C0* g_b43cec_0053F6C0;
 struct cS3DVector2_0053F6C0 { float x, y; cS3DVector2_0053F6C0(){} cS3DVector2_0053F6C0(float x_, float y_) : x(x_), y(y_) {} };
 struct cSC4PathInfo_0053F6C0 { char pad_0x00[0x1c]; PathMap_0053F6C0 paths; bool VerifyPathEdges(cISC4NetworkOccupant_0053F6C0*occupant); };
 #pragma code_seg(".text$0053F6C0")
@@ -25,9 +25,9 @@ bool cSC4PathInfo_0053F6C0::VerifyPathEdges(cISC4NetworkOccupant_0053F6C0 *occup
 {
     bool ok = true;
     int cx, cz;
-    occupant->GetCell(&cx, &cz);
+    occupant->GetOccupiedCell(&cx, &cz);
     float wx, wz;
-    g_b43cec_0053F6C0->CellToWorld(cx, cz, &wx, &wz);
+    g_b43cec_0053F6C0->CellCenterToPosition(cx, cz, &wx, &wz);
     cS3DVector2_0053F6C0 low(wx - 8.0f, wz - 8.0f);
     cS3DVector2_0053F6C0 high(wx + 8.0f, wz + 8.0f);
     PathMap_0053F6C0::iterator it;

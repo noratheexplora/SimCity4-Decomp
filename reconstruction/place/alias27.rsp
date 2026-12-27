@@ -924,7 +924,7 @@
 "/alternatename:?ReadButtons_00441360@cSC4TutorialTask_00441360@@QAEXABVcRZString@@@Z=?FUN_00440be0@TS_00440BE0_00440BE0@@QAEEPAUIStr_00440BE0@@@Z"
 "/alternatename:?ReadBytes_005749E0@@YAPAVcIGZIStream_005749E0@@PAV1@PAV?$vector@DV?$allocator@D@_STL@@@_STL@@@Z=?G137Rd_005DB520@@YAPAUG137S_005DB520@@PAU1@PAUG137Str_005DB520@@@Z"
 "/alternatename:?ReadC733_005B1DC0@@YAXPAUStream733_005B1DC0@@PAX@Z=?G78Rd_005DA550@@YAPAUG78S_005DA550@@PAU1@PAH@Z"
-"/alternatename:?ReadCityFile_004A58D0@@YA_NABVcRZString@@PAPAVcISC4City_004A58D0@@@Z=_sub_005DC220"
+"/alternatename:?ReadCityFile_004A58D0@@YA_NABVcRZString@@PAPAVcISC4RegionalCity_004A58D0@@@Z=_sub_005DC220"
 "/alternatename:?ReadCity_004A7200@@YA_NPAVcRZString@@PAPAUCityT_004A7200@@@Z=_sub_005DC220"
 "/alternatename:?ReadClassObject_005D9730_00505E50@@YA_NAAVcIGZIStream_00505E50@@IAAIH@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
 "/alternatename:?ReadCommandInput@cRZNetCommandGenerator@@QAE_NPAUcRZNetStreamSocket@@PAUCStr@@PAH@Z=?ReadCommandInput@cRZNetCommandGenerator_0081EF00@@QAE_NPAVcIGZIStream_0081EF00@@PAVcRZString@@PAH@Z"

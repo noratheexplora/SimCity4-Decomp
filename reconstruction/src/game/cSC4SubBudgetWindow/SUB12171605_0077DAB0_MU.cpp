@@ -121,7 +121,7 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGZWin* GetChildWindowFromID(uint32_t id);   // 0x8c
+	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
 	virtual bool GetChildAs(uint32_t id, uint32_t iid, void** ppv);   // 0x90
 	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void* ppv);   // 0x94
 	virtual void vfn_0x98();
@@ -184,7 +184,7 @@ public:
 	virtual void vfn_0x10();
 	virtual uint32_t GetColor(uint32_t id);   // 0x14
 };
-class cISC4NeighborDeal
+class cISC4RegionalCity
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
@@ -214,15 +214,15 @@ public:
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
 	virtual void vfn_0x68();
-	virtual uint32_t GetNeighborID();   // 0x6c
+	virtual uint32_t GetCitySerialNumber();   // 0x6c
 	virtual void vfn_0x70();
 	virtual void vfn_0x74();
 	virtual void vfn_0x78();
 	virtual void vfn_0x7c();
 	virtual void vfn_0x80();
-	virtual void GetNeighborName(cRZString& name);   // 0x84
+	virtual void GetCityName(cRZString& name);   // 0x84
 };
-class cISC4LineItem
+class cISC4NeighborDeal
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
@@ -232,22 +232,22 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual cISC4NeighborDeal* GetDeal();   // 0x1c
-	virtual void Refresh();   // 0x20
+	virtual cISC4RegionalCity* GetCityOnOtherSideOfConnection();   // 0x1c
+	virtual void GetType();   // 0x20
 	virtual void vfn_0x24();
-	virtual int GetMax();   // 0x28
+	virtual int GetAmount();   // 0x28
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual void SetSavedMax(int value);   // 0x34
+	virtual void SetLastAmount(int value);   // 0x34
 	virtual void vfn_0x38();
-	virtual void SetSavedStep(int value);   // 0x3c
-	virtual int GetStep();   // 0x40
-	virtual void SetStep(int step);   // 0x44
+	virtual void SetLastIncAmount(int value);   // 0x3c
+	virtual int GetIncAmount();   // 0x40
+	virtual void SetIncAmount(int step);   // 0x44
 	virtual void vfn_0x48();
-	virtual void SetPage(int page);   // 0x4c
+	virtual void SetIncAmount2(int page);   // 0x4c
 	virtual void vfn_0x50();
 	virtual void vfn_0x54();
-	virtual __int64 GetAmount();   // 0x58
+	virtual __int64 GetCost();   // 0x58
 	virtual void vfn_0x5c();
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
@@ -264,7 +264,7 @@ public:
 	virtual uint32_t GetFlags();   // 0x90
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
-	virtual bool TestFlag(uint32_t flag);   // 0x9c
+	virtual bool CheckFlagsOr(uint32_t flag);   // 0x9c
 };
 // allocator service of the list (0x00B20D58), as in the shared list allocator
 struct cIGZFramework {
@@ -313,7 +313,7 @@ public:
 };
 template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
-typedef std::list<cRZAutoRefCount<cISC4LineItem>, ListAlloc<cRZAutoRefCount<cISC4LineItem> > > LineItemList;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, ListAlloc<cRZAutoRefCount<cISC4NeighborDeal> > > NeighborDealList;
 
 class cIGZWinCombo
 {
@@ -344,8 +344,8 @@ public:
 	virtual void vfn_0x5c();
 	virtual void vfn_0x60();
 	virtual void vfn_0x64();
-	virtual void Clear();   // 0x68
-	virtual void AddItem(const cRZString& text, int where);   // 0x6c
+	virtual void RemoveAllStrings();   // 0x68
+	virtual void InsertString(const cRZString& text, int where);   // 0x6c
 	virtual void SetSelection(int index, int notify);   // 0x70
 };
 class cISCPropertyHolder
@@ -355,7 +355,7 @@ public:
 	virtual uint32_t AddRef();   // 0x04
 	virtual uint32_t Release();   // 0x08
 };
-class cIGZPersistResource
+class cISCResExemplar
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
@@ -365,7 +365,7 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual cISCPropertyHolder* GetPropertyHolder();   // 0x1c
+	virtual cISCPropertyHolder* AsISCPropertyHolder();   // 0x1c
 };
 struct cGZPersistResourceKey { uint32_t type, group, instance; };
 class cIGZPersistResourceManager
@@ -376,7 +376,7 @@ public:
 	virtual uint32_t Release();   // 0x08
 	virtual bool GetResource(const cGZPersistResourceKey& key, uint32_t iid, void* ppv, int a, int b);   // 0x0c
 };
-class cISC4NeighborDealSim
+class cISC4NeighborsSimulator
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
@@ -404,18 +404,18 @@ public:
 	virtual void vfn_0x58();
 	virtual void vfn_0x5c();
 	virtual void vfn_0x60();
-	virtual void GetAllLineItems(LineItemList& list, int flag);   // 0x64
+	virtual void ProposeDeals(NeighborDealList& list, int flag);   // 0x64
 	virtual void vfn_0x68();
 	virtual void vfn_0x6c(int flag);   // 0x6c
 	virtual void vfn_0x70();
 	virtual void vfn_0x74();
-	virtual void GetLineItems(uint32_t kind, LineItemList& list);   // 0x78
+	virtual void FindDeals(uint32_t kind, NeighborDealList& list);   // 0x78
 	virtual void vfn_0x7c();
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
-	virtual float GetValue(uint32_t type, cISC4NeighborDeal* deal);   // 0x90
+	virtual float GetDealMaxAmount(uint32_t type, cISC4RegionalCity* otherCity);   // 0x90
 };
 class cISC4City
 {
@@ -482,9 +482,9 @@ public:
 	virtual void vfn_0xec();
 	virtual void vfn_0xf0();
 	virtual void vfn_0xf4();
-	virtual cISC4NeighborDealSim* GetNeighborDealSim();   // 0xf8
+	virtual cISC4NeighborsSimulator* GetNeighborsSimulator();   // 0xf8
 };
-class cISC4BudgetSimulator
+class cISC4NeighborsSimulatorTotals
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
@@ -519,14 +519,14 @@ public:
 	virtual void vfn_0x74();
 	virtual void vfn_0x78();
 	virtual void vfn_0x7c();
-	virtual __int64 GetNeighborIncome();   // 0x80
-	virtual __int64 GetNeighborExpense();   // 0x84
+	virtual __int64 GetTotalMonthlyNeighborDealIncome();   // 0x80
+	virtual __int64 GetTotalMonthlyNeighborDealExpense();   // 0x84
 };
 
-struct BudgetItem     // one line item of the department list
+struct NeighborDealEntry     // one neighbor deal and its kind
 {
 	uint32_t kind;
-	cRZAutoRefCount<cISC4LineItem> item;
+	cRZAutoRefCount<cISC4NeighborDeal> neighborDeal;
 };
 struct ActiveDeal     // neighbor and kind of a deal that is in force
 {
@@ -538,7 +538,7 @@ struct BudgetRow      // control id of a table row and what it stands for
 {
 	uint32_t id;
 	__int64 value;
-	cRZAutoRefCount<cISC4LineItem> item;
+	cRZAutoRefCount<cISC4NeighborDeal> neighborDeal;
 };
 
 cIGZWinManager* RZGetWinManager();                  // 0x00913C72
@@ -547,7 +547,7 @@ bool GetPropertyFloat(cISCPropertyHolder* props, uint32_t id, float* out);   // 
 bool GetPropertyInt(cISCPropertyHolder* props, uint32_t id, int* out);       // 0x005FD450
 extern cIGZPersistResourceManager* DAT_00b43ca8;
 extern cISC4City* DAT_00b43cec;
-extern cISC4BudgetSimulator* DAT_00b43d8c;
+extern cISC4NeighborsSimulatorTotals* DAT_00b43d8c;
 
 class cSC4SubBudgetWindow
 {
@@ -558,7 +558,7 @@ public:
 	char pad_0x14[0x3c];
 	std::vector<BudgetRow> rows;           // 0x50
 	std::vector<ActiveDeal> activeDeals;   // 0x5c
-	std::vector<BudgetItem> items;         // 0x68
+	std::vector<NeighborDealEntry> dealEntries;         // 0x68
 	char pad_0x74[0x0c];
 	int height;                             // 0x80
 	int width;                            // 0x84
@@ -578,10 +578,10 @@ public:
 	uint32_t incomeRows;                   // 0x124
 	uint32_t expenseRows;                  // 0x128
 	int pad_0x12c;
-	LineItemList lineItems;                // 0x130
+	NeighborDealList deals;                // 0x130
 
 	void add_image_button2(cIGZWin* parent, uint32_t id, int x, int y, uint32_t imageID, int a6, int a7);   // 0x0077B960
-	void set_comboBox(cIGZWin* parent, uint32_t id, uint32_t kind, cISC4LineItem* item, int format, int state, BudgetRow* row);   // 0x0077DAB0
+	void set_comboBox(cIGZWin* parent, uint32_t id, uint32_t kind, cISC4NeighborDeal* neighborDeal, int format, int state, BudgetRow* row);   // 0x0077DAB0
 	int add_text(cIGZWin* parent, uint32_t id, int x, int y, const cRZString& text, int alignment, uint32_t style, int r, int g, int b);   // 0x00779660
 	void add_image(uint32_t imageID, int x, int y, cIGZWin* parent, uint32_t id);   // 0x0077A250
 	void add_comboBox(cIGZWin* parent, uint32_t id, int x, int y, int enabled);     // 0x007798C0
@@ -592,10 +592,10 @@ public:
 
 // integrated function; its visible body lets cl keep the BudgetRow locals of the callers in registers
 #pragma code_seg(".text$0077DAB0")
-void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32_t type, cISC4LineItem* item, int format, int mode, BudgetRow* row)
+void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32_t type, cISC4NeighborDeal* neighborDeal, int format, int mode, BudgetRow* row)
 {
-	cISC4City* sim = DAT_00b43cec;
-	cRZAutoRefCount<cIGZPersistResource> res;
+	cISC4City* city = DAT_00b43cec;
+	cRZAutoRefCount<cISCResExemplar> res;
 	cGZPersistResourceKey key;
 	key.type = 0x6534284a;
 	key.group = 0x7a4a8458;
@@ -607,21 +607,21 @@ void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32
 	key2.type = 0x6534284a;
 	key2.group = 0xe7e2c2db;
 	key2.instance = 0xc911e35b;
-	cIGZPersistResource* res2;
+	cISCResExemplar* res2;
 	if (DAT_00b43ca8->GetResource(key2, 0xa52160f5, &res2, 0, 0))
 	{
-		cISCPropertyHolder* holder = res2->GetPropertyHolder();
+		cISCPropertyHolder* holder = res2->AsISCPropertyHolder();
 		GetPropertyFloat(holder, 0x9135482, &scale);
 	}
 	cRZAutoRefCount<cIGZWinCombo> combo;
 	if (parent->GetChildAsRecursive(comboID, 0x412ce496, &combo))
 	{
-		int count = (int)sim->GetNeighborDealSim()->GetValue(type, item->GetDeal());
+		int count = (int)city->GetNeighborsSimulator()->GetDealMaxAmount(type, neighborDeal->GetCityOnOtherSideOfConnection());
 		if (count <= 0)
-			count = item->GetMax();
+			count = neighborDeal->GetAmount();
 		int step = count / 10;
 		int minval = 0;
-		cRZAutoRefCount<cISCPropertyHolder> props(res->GetPropertyHolder());
+		cRZAutoRefCount<cISCPropertyHolder> props(res->AsISCPropertyHolder());
 		switch (type)
 		{
 		case 0x4773ffe0:
@@ -641,58 +641,58 @@ void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32
 		if (step < minval)
 			step = minval;
 		combo->AsIGZWin()->SetFlag(2, true);
-		combo->Clear();
-		item->SetPage(0);
+		combo->RemoveAllStrings();
+		neighborDeal->SetIncAmount2(0);
 		if (mode == 0)
 		{
-			combo->AddItem(cRZString(cSLString(0x6a3ff01c, 0xca5793c0, 1)), -2);
+			combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0xca5793c0, 1)), -2);
 			selected = 0;
-			item->SetStep(step);
+			neighborDeal->SetIncAmount(step);
 		}
 		else if (mode == 2)
 		{
-			combo->AddItem(cRZString(cSLString(0x6a3ff01c, 0xca5793c1, 1)), -2);
+			combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0xca5793c1, 1)), -2);
 			combo->SetSelection(0, 0);
 			combo->AsIGZWin()->SetFlag(2, false);
 			return;
 		}
-		else if (!item->TestFlag(0x300))
+		else if (!neighborDeal->CheckFlagsOr(0x300))
 		{
-			combo->AddItem(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), -2);
-			step = item->GetStep();
-			if ((step == item->GetMax() && step > minval) || step == 0)
+			combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), -2);
+			step = neighborDeal->GetIncAmount();
+			if ((step == neighborDeal->GetAmount() && step > minval) || step == 0)
 			{
 				step = count / 10;
-				item->SetStep(step);
+				neighborDeal->SetIncAmount(step);
 				if (step == 0)
 				{
-					combo->AddItem(cRZString(cSLString(0x6a3ff01c, 0xca5793c1, 1)), -2);
+					combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0xca5793c1, 1)), -2);
 					combo->SetSelection(step, step);
 					combo->AsIGZWin()->SetFlag(2, false);
 					return;
 				}
 			}
-			selected = item->GetMax() / step;
+			selected = neighborDeal->GetAmount() / step;
 		}
 		else
 		{
-			combo->AddItem(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), -2);
-			step = item->GetMax();
-			count = item->GetMax();
-			item->SetStep(step);
-			item->SetPage(step);
+			combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), -2);
+			step = neighborDeal->GetAmount();
+			count = neighborDeal->GetAmount();
+			neighborDeal->SetIncAmount(step);
+			neighborDeal->SetIncAmount2(step);
 			selected = 1;
 		}
 		if ((unsigned int)count < step * selected)
 			count = step * selected;
 		if (count < step)
 			count = step;
-		if (item->GetMax() != 0 && (unsigned int)(count / item->GetStep()) > 15)
+		if (neighborDeal->GetAmount() != 0 && (unsigned int)(count / neighborDeal->GetIncAmount()) > 15)
 		{
 			__int64 tenth = count / 10;
-			item->SetPage((int)tenth);
+			neighborDeal->SetIncAmount2((int)tenth);
 			int i;
-			for (i = step; i <= item->GetMax(); i += step)
+			for (i = step; i <= neighborDeal->GetAmount(); i += step)
 			{
 				cRZString text;
 				switch (format)
@@ -708,11 +708,11 @@ void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32
 					break;
 				}
 				if (i >= 0)
-					combo->AddItem(text, -2);
+					combo->InsertString(text, -2);
 			}
 			for (i = (int)tenth; i <= count; i += (int)tenth)
 			{
-				if (i > item->GetMax())
+				if (i > neighborDeal->GetAmount())
 				{
 				cRZString text;
 				switch (format)
@@ -728,7 +728,7 @@ void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32
 					break;
 				}
 				if (i >= 0)
-					combo->AddItem(text, -2);
+					combo->InsertString(text, -2);
 				}
 			}
 		}
@@ -750,7 +750,7 @@ void cSC4SubBudgetWindow::set_comboBox(cIGZWin* parent, uint32_t comboID, uint32
 					break;
 				}
 				if (i >= 0)
-					combo->AddItem(text, -2);
+					combo->InsertString(text, -2);
 			}
 		}
 	}
@@ -772,162 +772,162 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 	cISC4City* city = DAT_00b43cec;
 	cRZString money;
 	int counted;
-	LineItemList::iterator it;
+	NeighborDealList::iterator it;
 	incomeRows = 0;
 	expenseRows = 0;
-	city->GetNeighborDealSim()->vfn_0x6c(1);
+	city->GetNeighborsSimulator()->vfn_0x6c(1);
 	rows.clear();
 	activeDeals.clear();
-	items.clear();
-	lineItems.clear();
-	city->GetNeighborDealSim()->GetAllLineItems(lineItems, 1);
-	for (it = lineItems.begin(); it != lineItems.end(); ++it)
-		(*it)->Refresh();
-	lineItems.clear();
+	dealEntries.clear();
+	deals.clear();
+	city->GetNeighborsSimulator()->ProposeDeals(deals, 1);
+	for (it = deals.begin(); it != deals.end(); ++it)
+		(*it)->GetType();
+	deals.clear();
 	counted = 0;
-	city->GetNeighborDealSim()->GetLineItems(0x4773ffe1, lineItems);
-	for (it = lineItems.begin(); it != lineItems.end(); ++it)
+	city->GetNeighborsSimulator()->FindDeals(0x4773ffe1, deals);
+	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4LineItem* item = *it;
+		cISC4NeighborDeal* neighborDeal = *it;
 		if (!counted)
 		{
 			counted = 1;
 			incomeRows++;
 		}
 		incomeRows++;
-		BudgetItem entry;
+		NeighborDealEntry entry;
 		entry.kind = 0x4773ffe1;
-		entry.item = item;
-		items.push_back(entry);
-		if (item->GetFlags() & 2)
+		entry.neighborDeal = neighborDeal;
+		dealEntries.push_back(entry);
+		if (neighborDeal->GetFlags() & 2)
 		{
-			sumE1 += item->GetAmount();
-			item->SetSavedMax(item->GetMax());
-			item->SetSavedStep(item->GetStep());
-			activeDeals.push_back(ActiveDeal(item->GetDeal()->GetNeighborID(), 0x4773ffe1));
+			sumE1 += neighborDeal->GetCost();
+			neighborDeal->SetLastAmount(neighborDeal->GetAmount());
+			neighborDeal->SetLastIncAmount(neighborDeal->GetIncAmount());
+			activeDeals.push_back(ActiveDeal(neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber(), 0x4773ffe1));
 		}
 	}
-	lineItems.clear();
+	deals.clear();
 	counted = 0;
-	city->GetNeighborDealSim()->GetLineItems(0x4773ffe0, lineItems);
-	for (it = lineItems.begin(); it != lineItems.end(); ++it)
+	city->GetNeighborsSimulator()->FindDeals(0x4773ffe0, deals);
+	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4LineItem* item = *it;
+		cISC4NeighborDeal* neighborDeal = *it;
 		if (!counted)
 		{
 			counted = 1;
 			expenseRows++;
 		}
 		expenseRows++;
-		BudgetItem entry;
+		NeighborDealEntry entry;
 		entry.kind = 0x4773ffe0;
-		entry.item = item;
-		items.push_back(entry);
-		if (item->GetFlags() & 2)
+		entry.neighborDeal = neighborDeal;
+		dealEntries.push_back(entry);
+		if (neighborDeal->GetFlags() & 2)
 		{
-			sumE0 += item->GetAmount();
-			item->SetSavedMax(item->GetMax());
-			item->SetSavedStep(item->GetStep());
-			activeDeals.push_back(ActiveDeal(item->GetDeal()->GetNeighborID(), 0x4773ffe0));
+			sumE0 += neighborDeal->GetCost();
+			neighborDeal->SetLastAmount(neighborDeal->GetAmount());
+			neighborDeal->SetLastIncAmount(neighborDeal->GetIncAmount());
+			activeDeals.push_back(ActiveDeal(neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber(), 0x4773ffe0));
 		}
 	}
-	lineItems.clear();
+	deals.clear();
 	counted = 0;
-	city->GetNeighborDealSim()->GetLineItems(0x4773ffe3, lineItems);
-	for (it = lineItems.begin(); it != lineItems.end(); ++it)
+	city->GetNeighborsSimulator()->FindDeals(0x4773ffe3, deals);
+	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4LineItem* item = *it;
+		cISC4NeighborDeal* neighborDeal = *it;
 		if (!counted)
 		{
 			counted = 1;
 			incomeRows++;
 		}
 		incomeRows++;
-		BudgetItem entry;
+		NeighborDealEntry entry;
 		entry.kind = 0x4773ffe3;
-		entry.item = item;
-		items.push_back(entry);
-		if (item->GetFlags() & 2)
+		entry.neighborDeal = neighborDeal;
+		dealEntries.push_back(entry);
+		if (neighborDeal->GetFlags() & 2)
 		{
-			sumE3 += item->GetAmount();
-			item->SetSavedMax(item->GetMax());
-			item->SetSavedStep(item->GetStep());
-			activeDeals.push_back(ActiveDeal(item->GetDeal()->GetNeighborID(), 0x4773ffe3));
+			sumE3 += neighborDeal->GetCost();
+			neighborDeal->SetLastAmount(neighborDeal->GetAmount());
+			neighborDeal->SetLastIncAmount(neighborDeal->GetIncAmount());
+			activeDeals.push_back(ActiveDeal(neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber(), 0x4773ffe3));
 		}
 	}
-	lineItems.clear();
+	deals.clear();
 	counted = 0;
-	city->GetNeighborDealSim()->GetLineItems(0x4773ffe2, lineItems);
-	for (it = lineItems.begin(); it != lineItems.end(); ++it)
+	city->GetNeighborsSimulator()->FindDeals(0x4773ffe2, deals);
+	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4LineItem* item = *it;
+		cISC4NeighborDeal* neighborDeal = *it;
 		if (!counted)
 		{
 			counted = 1;
 			expenseRows++;
 		}
 		expenseRows++;
-		BudgetItem entry;
+		NeighborDealEntry entry;
 		entry.kind = 0x4773ffe2;
-		entry.item = item;
-		items.push_back(entry);
-		if (item->GetFlags() & 2)
+		entry.neighborDeal = neighborDeal;
+		dealEntries.push_back(entry);
+		if (neighborDeal->GetFlags() & 2)
 		{
-			sumE2 += item->GetAmount();
-			item->SetSavedMax(item->GetMax());
-			item->SetSavedStep(item->GetStep());
-			activeDeals.push_back(ActiveDeal(item->GetDeal()->GetNeighborID(), 0x4773ffe2));
+			sumE2 += neighborDeal->GetCost();
+			neighborDeal->SetLastAmount(neighborDeal->GetAmount());
+			neighborDeal->SetLastIncAmount(neighborDeal->GetIncAmount());
+			activeDeals.push_back(ActiveDeal(neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber(), 0x4773ffe2));
 		}
 	}
-	lineItems.clear();
+	deals.clear();
 	counted = 0;
-	city->GetNeighborDealSim()->GetLineItems(0x4773ffe5, lineItems);
-	for (it = lineItems.begin(); it != lineItems.end(); ++it)
+	city->GetNeighborsSimulator()->FindDeals(0x4773ffe5, deals);
+	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4LineItem* item = *it;
+		cISC4NeighborDeal* neighborDeal = *it;
 		if (!counted)
 		{
 			counted = 1;
 			incomeRows++;
 		}
 		incomeRows++;
-		BudgetItem entry;
+		NeighborDealEntry entry;
 		entry.kind = 0x4773ffe5;
-		entry.item = item;
-		items.push_back(entry);
-		if (item->GetFlags() & 2)
+		entry.neighborDeal = neighborDeal;
+		dealEntries.push_back(entry);
+		if (neighborDeal->GetFlags() & 2)
 		{
-			sumE5 += item->GetAmount();
-			item->SetSavedMax(item->GetMax());
-			item->SetSavedStep(item->GetStep());
-			activeDeals.push_back(ActiveDeal(item->GetDeal()->GetNeighborID(), 0x4773ffe5));
+			sumE5 += neighborDeal->GetCost();
+			neighborDeal->SetLastAmount(neighborDeal->GetAmount());
+			neighborDeal->SetLastIncAmount(neighborDeal->GetIncAmount());
+			activeDeals.push_back(ActiveDeal(neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber(), 0x4773ffe5));
 		}
 	}
-	lineItems.clear();
+	deals.clear();
 	counted = 0;
-	city->GetNeighborDealSim()->GetLineItems(0x4773ffe4, lineItems);
-	for (it = lineItems.begin(); it != lineItems.end(); ++it)
+	city->GetNeighborsSimulator()->FindDeals(0x4773ffe4, deals);
+	for (it = deals.begin(); it != deals.end(); ++it)
 	{
-		cISC4LineItem* item = *it;
+		cISC4NeighborDeal* neighborDeal = *it;
 		if (!counted)
 		{
 			counted = 1;
 			expenseRows++;
 		}
 		expenseRows++;
-		BudgetItem entry;
+		NeighborDealEntry entry;
 		entry.kind = 0x4773ffe4;
-		entry.item = item;
-		items.push_back(entry);
-		if (item->GetFlags() & 2)
+		entry.neighborDeal = neighborDeal;
+		dealEntries.push_back(entry);
+		if (neighborDeal->GetFlags() & 2)
 		{
-			sumE4 += item->GetAmount();
-			item->SetSavedMax(item->GetMax());
-			item->SetSavedStep(item->GetStep());
-			activeDeals.push_back(ActiveDeal(item->GetDeal()->GetNeighborID(), 0x4773ffe4));
+			sumE4 += neighborDeal->GetCost();
+			neighborDeal->SetLastAmount(neighborDeal->GetAmount());
+			neighborDeal->SetLastIncAmount(neighborDeal->GetIncAmount());
+			activeDeals.push_back(ActiveDeal(neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber(), 0x4773ffe4));
 		}
 	}
-	lineItems.clear();
+	deals.clear();
 	uint32_t incomeShown = incomeRows;
 	uint32_t expenseShown = expenseRows;
 	cRZString title(cSLString(0x6a3ff01c, 0x2a579ad2, 1));
@@ -956,10 +956,10 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 		add_text(win, ctl++, width - 38, incomeY - rowHeight - 2, incomeAmountCaption, 6, 0xea85d304, 0x44, 0x55, 0x66);
 		shown = 0;
 		headerDone = 0;
-		for (i = 0; i < items.size(); i++)
+		for (i = 0; i < dealEntries.size(); i++)
 		{
-			cRZAutoRefCount<cISC4LineItem> item(items[i].item);
-			if (items[i].kind == 0x4773ffe1)
+			cRZAutoRefCount<cISC4NeighborDeal> neighborDeal(dealEntries[i].neighborDeal);
+			if (dealEntries[i].kind == 0x4773ffe1)
 			{
 				if (!headerDone)
 				{
@@ -974,11 +974,11 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 						add_comboBox(w, comboID, 218, incomeY + 1, 0);
 						BudgetRow row;
 						row.id = comboID;
-						row.item = item;
+						row.neighborDeal = neighborDeal;
 						rows.push_back(row);
-						w->GetChildWindowFromID(buttonID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, false);
 						buttonID++;
-						w->GetChildWindowFromID(comboID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(comboID)->SetFlag(1, false);
 						comboID++;
 						incomeY += rowHeight;
 						shown++;
@@ -987,12 +987,12 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 				if (shown < 9)
 				{
 					cRZString name;
-					item->GetDeal()->GetNeighborName(name);
+					neighborDeal->GetCityOnOtherSideOfConnection()->GetCityName(name);
 					add_text(win, ctl++, 18, incomeY, name, 0, 0xea85d305, 0x44, 0x55, 0x66);
 					add_text(win, ctl, 218, incomeY, cSLString(0x6a3ff01c, 0xca579b63, 1), 0, 0xea85d305, 0x44, 0x55, 0x66);
-					win->GetChildWindowFromID(ctl++)->SetFlag(1, false);
-					__int64 amount = item->GetAmount();
-					if (!(item->GetFlags() & 2))
+					win->GetChildWindowFromIDRecursive(ctl++)->SetFlag(1, false);
+					__int64 amount = neighborDeal->GetCost();
+					if (!(neighborDeal->GetFlags() & 2))
 						amount = 0;
 					FormatMoney(amount, money);
 					add_text(win, ctl++, width - 38, incomeY, money, 6, 0xea85d305, 0x44, 0x55, 0x66);
@@ -1000,16 +1000,16 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 					add_comboBox(w, comboID, 218, incomeY + 1, 1);
 					BudgetRow row;
 					row.id = comboID;
-					row.item = item;
+					row.neighborDeal = neighborDeal;
 					int state = 0;
-					if ((item->GetFlags() & 2) && !(item->GetFlags() & 4))
+					if ((neighborDeal->GetFlags() & 2) && !(neighborDeal->GetFlags() & 4))
 						state = 1;
 					for (uint32_t j = 0; j < activeDeals.size(); j++)
 					{
-						if (activeDeals[j].kind == 0x4773ffe0 && item->GetDeal()->GetNeighborID() == activeDeals[j].neighborID)
+						if (activeDeals[j].kind == 0x4773ffe0 && neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber() == activeDeals[j].neighborID)
 							state = 2;
 					}
-					set_comboBox(w, comboID, 0x4773ffe1, item, 0, state, &row);
+					set_comboBox(w, comboID, 0x4773ffe1, neighborDeal, 0, state, &row);
 					rows.push_back(row);
 					buttonID++;
 					comboID++;
@@ -1019,10 +1019,10 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 			}
 		}
 		headerDone = 0;
-		for (i = 0; i < items.size(); i++)
+		for (i = 0; i < dealEntries.size(); i++)
 		{
-			cRZAutoRefCount<cISC4LineItem> item(items[i].item);
-			if (items[i].kind == 0x4773ffe3)
+			cRZAutoRefCount<cISC4NeighborDeal> neighborDeal(dealEntries[i].neighborDeal);
+			if (dealEntries[i].kind == 0x4773ffe3)
 			{
 				if (!headerDone)
 				{
@@ -1037,11 +1037,11 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 						add_comboBox(w, comboID, 218, incomeY + 1, 0);
 						BudgetRow row;
 						row.id = comboID;
-						row.item = item;
+						row.neighborDeal = neighborDeal;
 						rows.push_back(row);
-						w->GetChildWindowFromID(buttonID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, false);
 						buttonID++;
-						w->GetChildWindowFromID(comboID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(comboID)->SetFlag(1, false);
 						comboID++;
 						incomeY += rowHeight;
 						shown++;
@@ -1050,12 +1050,12 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 				if (shown < 9)
 				{
 					cRZString name;
-					item->GetDeal()->GetNeighborName(name);
+					neighborDeal->GetCityOnOtherSideOfConnection()->GetCityName(name);
 					add_text(win, ctl++, 18, incomeY, name, 0, 0xea85d305, 0x44, 0x55, 0x66);
 					add_text(win, ctl, 218, incomeY, cSLString(0x6a3ff01c, 0xca579b63, 1), 0, 0xea85d305, 0x44, 0x55, 0x66);
-					win->GetChildWindowFromID(ctl++)->SetFlag(1, false);
-					__int64 amount = item->GetAmount();
-					if (!(item->GetFlags() & 2))
+					win->GetChildWindowFromIDRecursive(ctl++)->SetFlag(1, false);
+					__int64 amount = neighborDeal->GetCost();
+					if (!(neighborDeal->GetFlags() & 2))
 						amount = 0;
 					FormatMoney(amount, money);
 					add_text(win, ctl++, width - 38, incomeY, money, 6, 0xea85d305, 0x44, 0x55, 0x66);
@@ -1063,16 +1063,16 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 					add_comboBox(w, comboID, 218, incomeY + 1, 0);
 					BudgetRow row;
 					row.id = comboID;
-					row.item = item;
+					row.neighborDeal = neighborDeal;
 					int state = 0;
-					if ((item->GetFlags() & 2) && !(item->GetFlags() & 4))
+					if ((neighborDeal->GetFlags() & 2) && !(neighborDeal->GetFlags() & 4))
 						state = 1;
 					for (int j = 0, count = activeDeals.size(); j < count; j++)
 					{
-						if (activeDeals[j].kind == 0x4773ffe2 && item->GetDeal()->GetNeighborID() == activeDeals[j].neighborID)
+						if (activeDeals[j].kind == 0x4773ffe2 && neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber() == activeDeals[j].neighborID)
 							state = 2;
 					}
-					set_comboBox(w, comboID, 0x4773ffe3, item, 1, state, &row);
+					set_comboBox(w, comboID, 0x4773ffe3, neighborDeal, 1, state, &row);
 					rows.push_back(row);
 					buttonID++;
 					comboID++;
@@ -1082,10 +1082,10 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 			}
 		}
 		headerDone = 0;
-		for (i = 0; i < items.size(); i++)
+		for (i = 0; i < dealEntries.size(); i++)
 		{
-			cRZAutoRefCount<cISC4LineItem> item(items[i].item);
-			if (items[i].kind == 0x4773ffe5)
+			cRZAutoRefCount<cISC4NeighborDeal> neighborDeal(dealEntries[i].neighborDeal);
+			if (dealEntries[i].kind == 0x4773ffe5)
 			{
 				if (!headerDone)
 				{
@@ -1100,11 +1100,11 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 						add_comboBox(w, comboID, 218, incomeY + 1, 0);
 						BudgetRow row;
 						row.id = comboID;
-						row.item = item;
+						row.neighborDeal = neighborDeal;
 						rows.push_back(row);
-						w->GetChildWindowFromID(buttonID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, false);
 						buttonID++;
-						w->GetChildWindowFromID(comboID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(comboID)->SetFlag(1, false);
 						comboID++;
 						incomeY += rowHeight;
 						shown++;
@@ -1113,12 +1113,12 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 				if (shown < 9)
 				{
 					cRZString name;
-					item->GetDeal()->GetNeighborName(name);
+					neighborDeal->GetCityOnOtherSideOfConnection()->GetCityName(name);
 					add_text(win, ctl++, 18, incomeY, name, 0, 0xea85d305, 0x44, 0x55, 0x66);
 					add_text(win, ctl, 218, incomeY, cSLString(0x6a3ff01c, 0xca579b63, 1), 0, 0xea85d305, 0x44, 0x55, 0x66);
-					win->GetChildWindowFromID(ctl++)->SetFlag(1, false);
-					__int64 amount = item->GetAmount();
-					if (!(item->GetFlags() & 2))
+					win->GetChildWindowFromIDRecursive(ctl++)->SetFlag(1, false);
+					__int64 amount = neighborDeal->GetCost();
+					if (!(neighborDeal->GetFlags() & 2))
 						amount = 0;
 					FormatMoney(amount, money);
 					add_text(win, ctl++, width - 38, incomeY, money, 6, 0xea85d305, 0x44, 0x55, 0x66);
@@ -1126,16 +1126,16 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 					add_comboBox(w, comboID, 218, incomeY + 1, 0);
 					BudgetRow row;
 					row.id = comboID;
-					row.item = item;
+					row.neighborDeal = neighborDeal;
 					int state = 0;
-					if ((item->GetFlags() & 2) && !(item->GetFlags() & 4))
+					if ((neighborDeal->GetFlags() & 2) && !(neighborDeal->GetFlags() & 4))
 						state = 1;
 					for (uint32_t j = 0; j < activeDeals.size(); j++)
 					{
-						if (activeDeals[j].kind == 0x4773ffe4 && item->GetDeal()->GetNeighborID() == activeDeals[j].neighborID)
+						if (activeDeals[j].kind == 0x4773ffe4 && neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber() == activeDeals[j].neighborID)
 							state = 2;
 					}
-					set_comboBox(w, comboID, 0x4773ffe5, item, 2, state, &row);
+					set_comboBox(w, comboID, 0x4773ffe5, neighborDeal, 2, state, &row);
 					rows.push_back(row);
 					buttonID++;
 					comboID++;
@@ -1147,7 +1147,7 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 		if (!(incomeShown & 1))
 			incomeY += rowHeight;
 		add_text(win, ctl++, 250, incomeY, totalCaption, 0, 0xea85d304, 0x44, 0x55, 0x66);
-		total = DAT_00b43d8c->GetNeighborIncome();
+		total = DAT_00b43d8c->GetTotalMonthlyNeighborDealIncome();
 		FormatMoney(total, money);
 		add_text(win, ctl++, width - 38, incomeY, money, 6, 0xea85d304, 0, 0x66, 0);
 	}
@@ -1159,10 +1159,10 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 		add_text(win, ctl++, 18, expenseY - rowHeight - 2, expenseCaption, 0, 0xea85d304, 0x44, 0x55, 0x66);
 		add_text(win, ctl++, width - 38, expenseY - rowHeight - 2, expenseAmountCaption, 6, 0xea85d304, 0x44, 0x55, 0x66);
 		headerDone = 0;
-		for (i = 0; i < items.size(); i++)
+		for (i = 0; i < dealEntries.size(); i++)
 		{
-			cRZAutoRefCount<cISC4LineItem> item(items[i].item);
-			if (items[i].kind == 0x4773ffe0)
+			cRZAutoRefCount<cISC4NeighborDeal> neighborDeal(dealEntries[i].neighborDeal);
+			if (dealEntries[i].kind == 0x4773ffe0)
 			{
 				if (!headerDone)
 				{
@@ -1177,11 +1177,11 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 						add_comboBox(w, comboID, 218, expenseY + 1, 0);
 						BudgetRow row;
 						row.id = comboID;
-						row.item = item;
+						row.neighborDeal = neighborDeal;
 						rows.push_back(row);
-						w->GetChildWindowFromID(buttonID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, false);
 						buttonID++;
-						w->GetChildWindowFromID(comboID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(comboID)->SetFlag(1, false);
 						comboID++;
 						expenseY += rowHeight;
 						shown++;
@@ -1190,12 +1190,12 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 				if (shown < 9)
 				{
 					cRZString name;
-					item->GetDeal()->GetNeighborName(name);
+					neighborDeal->GetCityOnOtherSideOfConnection()->GetCityName(name);
 					add_text(win, ctl++, 18, expenseY, name, 0, 0xea85d305, 0x44, 0x55, 0x66);
 					add_text(win, ctl, 218, expenseY, cSLString(0x6a3ff01c, 0xca579b63, 1), 0, 0xea85d305, 0x44, 0x55, 0x66);
-					win->GetChildWindowFromID(ctl++)->SetFlag(1, false);
-					__int64 amount = item->GetAmount();
-					if (!(item->GetFlags() & 2))
+					win->GetChildWindowFromIDRecursive(ctl++)->SetFlag(1, false);
+					__int64 amount = neighborDeal->GetCost();
+					if (!(neighborDeal->GetFlags() & 2))
 						amount = 0;
 					FormatMoney(amount, money);
 					add_text(win, ctl++, width - 38, expenseY, money, 6, 0xea85d305, 0x77, 0, 0);
@@ -1203,16 +1203,16 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 					add_comboBox(w, comboID, 218, expenseY + 1, 0);
 					BudgetRow row;
 					row.id = comboID;
-					row.item = item;
+					row.neighborDeal = neighborDeal;
 					int state = 0;
-					if ((item->GetFlags() & 2) && !(item->GetFlags() & 4))
+					if ((neighborDeal->GetFlags() & 2) && !(neighborDeal->GetFlags() & 4))
 						state = 1;
 					for (uint32_t j = 0; j < activeDeals.size(); j++)
 					{
-						if (activeDeals[j].kind == 0x4773ffe1 && item->GetDeal()->GetNeighborID() == activeDeals[j].neighborID)
+						if (activeDeals[j].kind == 0x4773ffe1 && neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber() == activeDeals[j].neighborID)
 							state = 2;
 					}
-					set_comboBox(w, comboID, 0x4773ffe0, item, 0, state, &row);
+					set_comboBox(w, comboID, 0x4773ffe0, neighborDeal, 0, state, &row);
 					rows.push_back(row);
 					buttonID++;
 					comboID++;
@@ -1222,10 +1222,10 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 			}
 		}
 		headerDone = 0;
-		for (i = 0; i < items.size(); i++)
+		for (i = 0; i < dealEntries.size(); i++)
 		{
-			cRZAutoRefCount<cISC4LineItem> item(items[i].item);
-			if (items[i].kind == 0x4773ffe2)
+			cRZAutoRefCount<cISC4NeighborDeal> neighborDeal(dealEntries[i].neighborDeal);
+			if (dealEntries[i].kind == 0x4773ffe2)
 			{
 				if (!headerDone)
 				{
@@ -1240,11 +1240,11 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 						add_comboBox(w, comboID, 218, expenseY + 1, 0);
 						BudgetRow row;
 						row.id = comboID;
-						row.item = item;
+						row.neighborDeal = neighborDeal;
 						rows.push_back(row);
-						w->GetChildWindowFromID(buttonID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, false);
 						buttonID++;
-						w->GetChildWindowFromID(comboID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(comboID)->SetFlag(1, false);
 						comboID++;
 						expenseY += rowHeight;
 						shown++;
@@ -1253,12 +1253,12 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 				if (shown < 9)
 				{
 					cRZString name;
-					item->GetDeal()->GetNeighborName(name);
+					neighborDeal->GetCityOnOtherSideOfConnection()->GetCityName(name);
 					add_text(win, ctl++, 18, expenseY, name, 0, 0xea85d305, 0x44, 0x55, 0x66);
 					add_text(win, ctl, 218, expenseY, cSLString(0x6a3ff01c, 0xca579b63, 1), 0, 0xea85d305, 0x44, 0x55, 0x66);
-					win->GetChildWindowFromID(ctl++)->SetFlag(1, false);
-					__int64 amount = item->GetAmount();
-					if (!(item->GetFlags() & 2))
+					win->GetChildWindowFromIDRecursive(ctl++)->SetFlag(1, false);
+					__int64 amount = neighborDeal->GetCost();
+					if (!(neighborDeal->GetFlags() & 2))
 						amount = 0;
 					FormatMoney(amount, money);
 					add_text(win, ctl++, width - 38, expenseY, money, 6, 0xea85d305, 0x77, 0, 0);
@@ -1266,16 +1266,16 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 					add_comboBox(w, comboID, 218, expenseY + 1, 0);
 					BudgetRow row;
 					row.id = comboID;
-					row.item = item;
+					row.neighborDeal = neighborDeal;
 					int state = 0;
-					if ((item->GetFlags() & 2) && !(item->GetFlags() & 4))
+					if ((neighborDeal->GetFlags() & 2) && !(neighborDeal->GetFlags() & 4))
 						state = 1;
 					for (uint32_t j = 0; j < activeDeals.size(); j++)
 					{
-						if (activeDeals[j].kind == 0x4773ffe3 && item->GetDeal()->GetNeighborID() == activeDeals[j].neighborID)
+						if (activeDeals[j].kind == 0x4773ffe3 && neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber() == activeDeals[j].neighborID)
 							state = 2;
 					}
-					set_comboBox(w, comboID, 0x4773ffe2, item, 1, state, &row);
+					set_comboBox(w, comboID, 0x4773ffe2, neighborDeal, 1, state, &row);
 					rows.push_back(row);
 					buttonID++;
 					comboID++;
@@ -1285,10 +1285,10 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 			}
 		}
 		headerDone = 0;
-		for (i = 0; i < items.size(); i++)
+		for (i = 0; i < dealEntries.size(); i++)
 		{
-			cRZAutoRefCount<cISC4LineItem> item(items[i].item);
-			if (items[i].kind == 0x4773ffe4)
+			cRZAutoRefCount<cISC4NeighborDeal> neighborDeal(dealEntries[i].neighborDeal);
+			if (dealEntries[i].kind == 0x4773ffe4)
 			{
 				if (!headerDone)
 				{
@@ -1303,11 +1303,11 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 						add_comboBox(w, comboID, 218, expenseY + 1, 0);
 						BudgetRow row;
 						row.id = comboID;
-						row.item = item;
+						row.neighborDeal = neighborDeal;
 						rows.push_back(row);
-						w->GetChildWindowFromID(buttonID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(buttonID)->SetFlag(1, false);
 						buttonID++;
-						w->GetChildWindowFromID(comboID)->SetFlag(1, false);
+						w->GetChildWindowFromIDRecursive(comboID)->SetFlag(1, false);
 						comboID++;
 						expenseY += rowHeight;
 						shown++;
@@ -1316,12 +1316,12 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 				if (shown < 9)
 				{
 					cRZString name;
-					item->GetDeal()->GetNeighborName(name);
+					neighborDeal->GetCityOnOtherSideOfConnection()->GetCityName(name);
 					add_text(win, ctl++, 18, expenseY, name, 0, 0xea85d305, 0x44, 0x55, 0x66);
 					add_text(win, ctl, 218, expenseY, cSLString(0x6a3ff01c, 0xca579b63, 1), 0, 0xea85d305, 0x44, 0x55, 0x66);
-					win->GetChildWindowFromID(ctl++)->SetFlag(1, false);
-					__int64 amount = item->GetAmount();
-					if (!(item->GetFlags() & 2))
+					win->GetChildWindowFromIDRecursive(ctl++)->SetFlag(1, false);
+					__int64 amount = neighborDeal->GetCost();
+					if (!(neighborDeal->GetFlags() & 2))
 						amount = 0;
 					FormatMoney(amount, money);
 					add_text(win, ctl++, width - 38, expenseY, money, 6, 0xea85d305, 0x77, 0, 0);
@@ -1329,16 +1329,16 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 					add_comboBox(w, comboID, 218, expenseY + 1, 0);
 					BudgetRow row;
 					row.id = comboID;
-					row.item = item;
+					row.neighborDeal = neighborDeal;
 					int state = 0;
-					if ((item->GetFlags() & 2) && !(item->GetFlags() & 4))
+					if ((neighborDeal->GetFlags() & 2) && !(neighborDeal->GetFlags() & 4))
 						state = 1;
 					for (uint32_t j = 0; j < activeDeals.size(); j++)
 					{
-						if (activeDeals[j].kind == 0x4773ffe5 && item->GetDeal()->GetNeighborID() == activeDeals[j].neighborID)
+						if (activeDeals[j].kind == 0x4773ffe5 && neighborDeal->GetCityOnOtherSideOfConnection()->GetCitySerialNumber() == activeDeals[j].neighborID)
 							state = 2;
 					}
-					set_comboBox(w, comboID, 0x4773ffe4, item, 2, state, &row);
+					set_comboBox(w, comboID, 0x4773ffe4, neighborDeal, 2, state, &row);
 					rows.push_back(row);
 					buttonID++;
 					comboID++;
@@ -1350,34 +1350,34 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 		if (!(expenseShown & 1))
 			expenseY += rowHeight;
 		add_text(win, ctl++, 250, expenseY, totalCaption, 0, 0xea85d304, 0x44, 0x55, 0x66);
-		total = DAT_00b43d8c->GetNeighborExpense();
+		total = DAT_00b43d8c->GetTotalMonthlyNeighborDealExpense();
 		FormatMoney(total, money);
 		add_text(win, ctl, width - 38, expenseY, money, 6, 0xea85d304, 0x77, 0, 0);
 	}
 	add_image_button2(w, 0x67, 14, height - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromID(0x67)->SetSize(180, 30);
-	w->GetChildWindowFromID(0x167)->SetSize(180, 30);
-	w->GetChildWindowFromID(0x67)->SetCaption(cRZString(cSLString(0x0a554ae8, 0x2a6cd8fd, 1)));
-	w->GetChildWindowFromID(0x67)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x67)->SetSize(180, 30);
+	w->GetChildWindowFromIDRecursive(0x167)->SetSize(180, 30);
+	w->GetChildWindowFromIDRecursive(0x67)->SetCaption(cRZString(cSLString(0x0a554ae8, 0x2a6cd8fd, 1)));
+	w->GetChildWindowFromIDRecursive(0x67)->SetNotificationTarget(w);
 	add_image_button2(w, 0xcf, width - 0xc3, height - 0x28, 0x144161eb, 0, 1);
-	w->GetChildWindowFromID(0xcf)->SetSize(180, 30);
-	w->GetChildWindowFromID(0x1cf)->SetSize(180, 30);
-	w->GetChildWindowFromID(0xcf)->SetCaption(cRZString(cSLString(0x6a231eaa, 0x6a56b0bb, 1)));
-	w->GetChildWindowFromID(0xcf)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0xcf)->SetSize(180, 30);
+	w->GetChildWindowFromIDRecursive(0x1cf)->SetSize(180, 30);
+	w->GetChildWindowFromIDRecursive(0xcf)->SetCaption(cRZString(cSLString(0x6a231eaa, 0x6a56b0bb, 1)));
+	w->GetChildWindowFromIDRecursive(0xcf)->SetNotificationTarget(w);
 	add_image_button2(w, 0x451, width - 0x21, incomeTop + 4, 0x140155cb, 0, 0);
-	w->GetChildWindowFromID(0x451)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x451)->SetNotificationTarget(w);
 	add_image_button2(w, 0x452, width - 0x21, incomeTop + rowHeight * 8 + 4, 0x140155cc, 0, 0);
-	w->GetChildWindowFromID(0x452)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x452)->SetNotificationTarget(w);
 	add_image_button2(w, 0x453, width - 0x21, expenseTop + 4, 0x140155cb, 0, 0);
-	w->GetChildWindowFromID(0x453)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x453)->SetNotificationTarget(w);
 	add_image_button2(w, 0x454, width - 0x21, expenseTop + rowHeight * 8 + 4, 0x140155cc, 0, 0);
-	w->GetChildWindowFromID(0x454)->SetNotificationTarget(w);
-	w->GetChildWindowFromID(0x451)->SetFlag(1, false);
+	w->GetChildWindowFromIDRecursive(0x454)->SetNotificationTarget(w);
+	w->GetChildWindowFromIDRecursive(0x451)->SetFlag(1, false);
 	if (incomeRows <= 9)
-		w->GetChildWindowFromID(0x452)->SetFlag(1, false);
-	w->GetChildWindowFromID(0x453)->SetFlag(1, false);
+		w->GetChildWindowFromIDRecursive(0x452)->SetFlag(1, false);
+	w->GetChildWindowFromIDRecursive(0x453)->SetFlag(1, false);
 	if (expenseRows <= 9)
-		w->GetChildWindowFromID(0x454)->SetFlag(1, false);
+		w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

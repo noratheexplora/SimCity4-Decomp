@@ -91,7 +91,7 @@ struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virt
 struct cISC4Occupant_00612820 : cIGZUnknown
 {
 	virtual void vfn_0x0c_00612820(); virtual void vfn_0x10_00612820(); virtual void vfn_0x14_00612820(); virtual void vfn_0x18_00612820(); virtual void vfn_0x1c(); virtual void vfn_0x20_00612820(); virtual void vfn_0x24_00612820(); virtual void vfn_0x28_00612820(); virtual void vfn_0x2c_00612820(); virtual void vfn_0x30_00612820(); virtual void vfn_0x34_00612820(); virtual void vfn_0x38_00612820();
-	virtual void SetProperty(uint32_t id, int value);   // +0x3c
+	virtual void PostOccupantMessage(uint32_t id, int value);   // +0x3c
 };
 struct cISC4NetworkOccupant_00612820 : cIGZUnknown
 {
@@ -103,12 +103,12 @@ struct cISC4NetworkOccupant_00612820 : cIGZUnknown
 	virtual void vfn_0x30_00612820(); virtual void vfn_0x34_00612820(); virtual void vfn_0x38_00612820(); virtual void vfn_0x3c_00612820(); virtual void vfn_0x40_00612820(); virtual void vfn_0x44_00612820(); virtual void vfn_0x48_00612820(); virtual void vfn_0x4c_00612820(); virtual void vfn_0x50_00612820(); virtual void vfn_0x54_00612820(); virtual void vfn_0x58_00612820(); virtual void vfn_0x5c_00612820(); virtual void vfn_0x60_00612820(); virtual void vfn_0x64_00612820();
 	virtual uint8_t GetRotationAndFlip();           // +0x68
 	virtual void vfn_0x6c_00612820(); virtual void vfn_0x70_00612820(); virtual void vfn_0x74_00612820();
-	virtual void SetPiece(uint32_t pieceId, uint8_t rotationAndFlip);   // +0x78
+	virtual void SetQuadDraw(uint32_t pieceId, uint8_t rotationAndFlip);   // +0x78
 	virtual void vfn_0x7c_00612820(); virtual void vfn_0x80_00612820(); virtual void vfn_0x84_00612820(); virtual void vfn_0x88_00612820(); virtual void vfn_0x8c_00612820(); virtual void vfn_0x90_00612820(); virtual void vfn_0x94_00612820(); virtual void vfn_0x98_00612820(); virtual void vfn_0x9c_00612820(); virtual void vfn_0xa0_00612820(); virtual void vfn_0xa4_00612820(); virtual void vfn_0xa8_00612820(); virtual void vfn_0xac_00612820(); virtual void vfn_0xb0_00612820(); virtual void vfn_0xb4_00612820(); virtual void vfn_0xb8_00612820(); virtual void vfn_0xbc_00612820(); virtual void vfn_0xc0_00612820(); virtual void vfn_0xc4_00612820(); virtual void vfn_0xc8_00612820();
 	virtual void vfn_0xcc(int value);
-	virtual uint32_t GetIntersectionType();         // +0xd0
+	virtual uint32_t GetPathIDOverride();         // +0xd0
 	virtual void vfn_0xd4_00612820(); virtual void vfn_0xd8_00612820(); virtual void vfn_0xdc_00612820(); virtual void vfn_0xe0_00612820(); virtual void vfn_0xe4_00612820(); virtual void vfn_0xe8_00612820();
-	virtual void GetCell(int *x, int *z);           // +0xec
+	virtual void GetOccupiedCell(int *x, int *z);           // +0xec
 };
 struct cSC4RetrofitOccupant_00612820 : cIGZUnknown
 {
@@ -191,7 +191,7 @@ void cSC4NetworkManager_00612820::Retrofit()
 					continue;
 				cRZAutoRefCount<cISC4NetworkOccupant_00612820> center;
 				found->QueryInterface(0xa821ef94, center.AsPPVoid());
-				uint32_t type = center->GetIntersectionType();
+				uint32_t type = center->GetPathIDOverride();
 				uint8_t rotationAndFlip = center->GetRotationAndFlip();
 				uint32_t baseId = FindPieceBase_00612820(type);
 				if (baseId == 0)
@@ -203,7 +203,7 @@ void cSC4NetworkManager_00612820::Retrofit()
 					cRZAutoRefCount<cISC4NetworkOccupant_00612820> networkOccupant;
 					(*piece)->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
 					int cellX, cellZ;
-					networkOccupant->GetCell(&cellX, &cellZ);
+					networkOccupant->GetOccupiedCell(&cellX, &cellZ);
 					int dx = cellX - x;
 					int dz = cellZ - z;
 					if (rotationAndFlip & 0x80)
@@ -228,7 +228,7 @@ void cSC4NetworkManager_00612820::Retrofit()
 					cRZAutoRefCount<cISC4NetworkOccupant_00612820> networkOccupant;
 					pieceOccupant->QueryInterface(0xa821ef94, networkOccupant.AsPPVoid());
 					int cellX, cellZ;
-					networkOccupant->GetCell(&cellX, &cellZ);
+					networkOccupant->GetOccupiedCell(&cellX, &cellZ);
 					int dx = cellX - x;
 					int dz = cellZ - z;
 					if (rotationAndFlip & 0x80)
@@ -259,12 +259,12 @@ void cSC4NetworkManager_00612820::Retrofit()
 						}
 					}
 					networkOccupant->vfn_0xcc(0);
-					networkOccupant->SetPiece(pieceId, rotationAndFlip);
+					networkOccupant->SetQuadDraw(pieceId, rotationAndFlip);
 					networkOccupant->ClearNetworkFlag(0x2000000);
 					networkOccupant->ClearNetworkFlag(0x4000000);
 					networkOccupant->SetNetworkFlag(0x8000000);
 					networkOccupant->vfn_0x1c(0);
-					pieceOccupant->SetProperty(0x99ef1145, 0);
+					pieceOccupant->PostOccupantMessage(0x99ef1145, 0);
 					pieceOccupant->Release();
 				}
 			}

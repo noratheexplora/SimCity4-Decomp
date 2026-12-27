@@ -30,7 +30,7 @@ struct cS3DVector3_00546220
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cRiotMap_00546220
+class cISC4TrafficNetwork_00546220
 {
 public:
 	V4 V4 V4 V1 V1
@@ -48,7 +48,7 @@ class cISC4City_00546220
 {
 public:
 	V16 V16 V4 V4
-	virtual cRiotMap_00546220 *GetRiotMap();                    // +0xa0
+	virtual cISC4TrafficNetwork_00546220 *GetTrafficNetwork();                    // +0xa0
 };
 class cISC4NetworkManager_00546220
 {
@@ -126,7 +126,7 @@ bool cSC4Pedestrian_00546220::DoRiotLeaderTick(float elapsed, bool start)
 	cRiotLeaderState_00546220 *state = GetRiotLeaderState_00546220();
 	int riotX = (int)(position.x * 0.0625f);
 	int riotZ = (int)(position.z * 0.0625f);
-	if (!DAT_00b43cec_00546220->GetRiotMap()->HasRiot(riotX, riotZ))
+	if (!DAT_00b43cec_00546220->GetTrafficNetwork()->HasRiot(riotX, riotZ))
 	{
 		Remove(0);
 		return false;

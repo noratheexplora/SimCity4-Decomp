@@ -5,7 +5,7 @@
 
 void RZGameFree_005D0CE0(void *block);   // 0x005E5620
 
-class cIS3DModelInstance_005D0CE0
+class cISC4Occupant_005D0CE0
 {
 public:
 	virtual void vfn_0x00_005D0CE0();
@@ -17,17 +17,17 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);   // 0x00
 	virtual uint32_t AddRef();                                  // 0x04
 	virtual uint32_t Release();                                 // 0x08
-	virtual cIS3DModelInstance_005D0CE0 *AsModelInstance();              // 0x0c
+	virtual cISC4Occupant_005D0CE0 *AsOccupant();              // 0x0c
 private:
 	uint32_t pad_0x04[2];
 };
 
 // the model instance interface is the second base: its address is this + 0xc
-class cSC4ConstructionProp_005D0CE0 : public cSC4PropModel_005D0CE0, public cIS3DModelInstance_005D0CE0
+class cSC4ConstructionProp_005D0CE0 : public cSC4PropModel_005D0CE0, public cISC4Occupant_005D0CE0
 {
 };
 
-class cISC43DRender_005D0CE0
+class cISC4PropManager_005D0CE0
 {
 public:
 	virtual void vfn_0x00_005D0CE0();
@@ -59,9 +59,9 @@ public:
 	virtual void vfn_0x68_005D0CE0();
 	virtual void vfn_0x6c_005D0CE0();
 	virtual void vfn_0x70_005D0CE0();
-	virtual void RemoveModelInstance(cIS3DModelInstance_005D0CE0 *instance);   // 0x74
+	virtual void RemoveProp(cISC4Occupant_005D0CE0 *instance);   // 0x74
 };
-extern cRZAutoRefCount<cISC43DRender_005D0CE0> DAT_00b43d10_005D0CE0;
+extern cRZAutoRefCount<cISC4PropManager_005D0CE0> DAT_00b43d10_005D0CE0;
 
 class cIGZMessageTarget2_005D0CE0
 {
@@ -103,7 +103,7 @@ public:
 	virtual uint32_t Release();                                 // 0x08
 };
 
-class cISC4EffectsManager_005D0CE0
+class cISC4PedestrianManager_005D0CE0
 {
 public:
 	virtual void vfn_0x00_005D0CE0();
@@ -164,7 +164,7 @@ public:
 	virtual void vfn_0xa4_005D0CE0();
 	virtual void vfn_0xa8_005D0CE0();
 	virtual void vfn_0xac_005D0CE0();
-	virtual cISC4EffectsManager_005D0CE0 *GetEffectsManager();   // 0xb0
+	virtual cISC4PedestrianManager_005D0CE0 *GetPedestrianManager();   // 0xb0
 };
 extern cISC4City_005D0CE0 *DAT_00b43cec_005D0CE0;
 
@@ -277,35 +277,35 @@ bool cSC4ConstructionOccupant_005D0CE0::Shutdown()
 			RZGameFree_005D0CE0(craneVertices);
 			craneVertices = 0;
 		}
-		cISC43DRender_005D0CE0 *render = DAT_00b43d10_005D0CE0;
+		cISC4PropManager_005D0CE0 *propManager = DAT_00b43d10_005D0CE0;
 		for (std::list<cSC4PropModel_005D0CE0 *>::iterator it = occupants.begin(); it != occupants.end(); ++it)
 		{
 			cSC4PropModel_005D0CE0 *model = *it;
-			if (render)
-				DAT_00b43d10_005D0CE0->RemoveModelInstance(model->AsModelInstance());
+			if (propManager)
+				DAT_00b43d10_005D0CE0->RemoveProp(model->AsOccupant());
 			model->Release();
 		}
 		occupants.clear();
 		for (std::list<cSC4PropModel_005D0CE0 *>::iterator it = props.begin(); it != props.end(); ++it)
 		{
 			cSC4PropModel_005D0CE0 *model = *it;
-			if (render)
-				DAT_00b43d10_005D0CE0->RemoveModelInstance(model->AsModelInstance());
+			if (propManager)
+				DAT_00b43d10_005D0CE0->RemoveProp(model->AsOccupant());
 			model->Release();
 		}
 		props.clear();
-		if (render)
-			render->RemoveModelInstance(ground);
+		if (propManager)
+			propManager->RemoveProp(ground);
 		ground->Release();
 		for (uint32_t i = 0; i < piles.size(); i++)
 		{
-			if (render)
-				render->RemoveModelInstance(piles[i]);
+			if (propManager)
+				propManager->RemoveProp(piles[i]);
 			piles[i]->Release();
 		}
 		if (!effects.empty())
 		{
-			cISC4EffectsManager_005D0CE0 *manager = DAT_00b43cec_005D0CE0->GetEffectsManager();
+			cISC4PedestrianManager_005D0CE0 *manager = DAT_00b43cec_005D0CE0->GetPedestrianManager();
 			for (std::list<ScaffoldEffect_005D0CE0>::iterator it = effects.begin(), last = effects.end(); it != last; ++it)
 			{
 				if (manager)

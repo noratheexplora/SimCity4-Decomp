@@ -58,11 +58,11 @@ public:
 
 	char pad_0x04[0x14 - 4];
 };
-class cISC4Automaton_005399D0
+class cISC4Occupant_005399D0
 {
 public:
 	V16 V4 V1 V1
-	virtual bool IsType(int type);                                    // +0x58
+	virtual bool IsOccupantGroup(int type);                                    // +0x58
 };
 
 // A value measured from the time of its last change of target.
@@ -177,9 +177,9 @@ class cSC4Automaton_005399D0
 {
 public:
 	V4 V1
-	virtual cISC4Automaton_005399D0 *GetAutomaton_005399D0();                           // +0x14
+	virtual cISC4Occupant_005399D0 *AsOccupant();                           // +0x14
 	V16 V16 V16 V16 V4 V1 V1 V1
-	virtual void SetEngineRunning_005399D0(bool running);                      // +0x134
+	virtual void EnableActiveSound(bool running);                      // +0x134
 
 	bool TranslatePlayerDriveCommands(cPlayerDriveState_005399D0 *state, float elapsed);   // 0x00509070
 
@@ -200,7 +200,7 @@ public:
 	// codegen-only: __forceinline because the plain member stays a call; the binary expands it at both places
 	__forceinline void UpdateEngineSounds_005399D0()
 	{
-		SetEngineRunning_005399D0(body->engineOn != 0);
+		EnableActiveSound(body->engineOn != 0);
 		if (body->engineOn == 0)
 		{
 			engineOffSound.Start(1);
@@ -252,7 +252,7 @@ bool cSC4Helicopter_005399D0::TranslatePlayerDriveCommands(cPlayerDriveState_005
 			state->soundCount++;
 		}
 	}
-	if (GetAutomaton_005399D0()->IsType(0x4308))
+	if (AsOccupant()->IsOccupantGroup(0x4308))
 	{
 		if (state->beamKey != DAT_00a952e0_005399D0)
 			GetAudioManager_005399D0()->Start(11);

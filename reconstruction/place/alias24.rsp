@@ -661,7 +661,7 @@
 "/alternatename:?LoadBmp@cGZImageConv2@@QAE_NPAVcIGZPersistDBSerialRecord@@PBUtFmt@@@Z=_sub_0097D0C5"
 "/alternatename:?LoadBuildingModels_00494390@cSC4ModelMaker_00494390@@QAE_NPAUcISC4Occupant_00494390@@HHI@Z=?Load@M131_004919F0@@QAE_NHHHH@Z"
 "/alternatename:?LoadByName@cGZImageFactory1@@UAE_NPBVcIGZUnknown@@PAPAXIIII@Z=?LoadByName@@YG_NABVcIGZString@@PAPAXIIII@Z"
-"/alternatename:?LoadCitiesFromDirectory_00779060@@YAXAAV?$list@V?$cRZAutoRefCount@UcISC4City_00779060@@@@V?$ListAlloc_00779060@V?$cRZAutoRefCount@UcISC4City_00779060@@@@@@@_STL@@ABVcRZString@@@Z=?LoadCitiesFromDirectory_004A58D0@@YAXPAV?$list@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@V?$SC4Alloc_004A58D0@V?$cRZAutoRefCount@VcISC4City_004A58D0@@@@@@@_STL@@PAVcRZString@@@Z"
+"/alternatename:?LoadCitiesFromDirectory_00779060@@YAXAAV?$list@V?$cRZAutoRefCount@UcISC4RegionalCity_00779060@@@@V?$ListAlloc_00779060@V?$cRZAutoRefCount@UcISC4RegionalCity_00779060@@@@@@@_STL@@ABVcRZString@@@Z=?LoadCitiesFromDirectory_004A58D0@@YAXPAV?$list@V?$cRZAutoRefCount@VcISC4RegionalCity_004A58D0@@@@V?$SC4Alloc_004A58D0@V?$cRZAutoRefCount@VcISC4RegionalCity_004A58D0@@@@@@@_STL@@PAVcRZString@@@Z"
 "/alternatename:?LoadCity_007AF4B0@Screen_7AF4B0_007AF4B0@@QAEPAUCityRef_7AF4B0_007AF4B0@@PAUEntry_7AF4B0_007AF4B0@@H@Z=?GetOrCreateRegionalCity@Scr@@QAEHPAUInfo@@D@Z"
 "/alternatename:?LoadDefaultA_00459B20@@YA_NPAUIProps_00459B20@@@Z=?SC4WriteCityRegionViewThumbnail_005DCAD0@@YA_NPAX@Z"
 "/alternatename:?LoadDefaultB_00459B20@@YAXPAUIProps_00459B20@@@Z=?SC4WriteDefaultCityRegionViewThumbnail_005DDDC0@@YA_NPAX@Z"

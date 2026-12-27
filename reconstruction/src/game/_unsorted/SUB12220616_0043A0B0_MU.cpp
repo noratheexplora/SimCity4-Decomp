@@ -205,15 +205,15 @@ public:
 	SLOT_0043A0B0(0) SLOT_0043A0B0(4) SLOT_0043A0B0(8)
 	virtual cIGZWin *AsWin();                        // +0x0c
 };
-class cIGZWinMgr
+class cWinSC4App
 {
 public:
 	SLOT4_0043A0B0(0) SLOT4_0043A0B0(1) SLOT4_0043A0B0(2) SLOT_0043A0B0(30) SLOT_0043A0B0(34)
-	virtual void AddWindow(cIGZWin *window);         // +0x38
+	virtual void ChildAdd(cIGZWin *window);         // +0x38
 };
-extern cIGZWinMgr *gMainWindow_0043A0B0;                      // 0xB43DC8
+extern cWinSC4App *gMainWindow_0043A0B0;                      // 0xB43DC8
 // (the original reads the global once, before the AsWin() call)
-inline cIGZWinMgr *GetMainWindow() { return gMainWindow_0043A0B0; }
+inline cWinSC4App *GetMainWindow() { return gMainWindow_0043A0B0; }
 
 class cSC4WinCalloutBox_0043A0B0 : public cIGZUnknown
 {
@@ -328,14 +328,14 @@ public:
 	virtual bool PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
 };
 extern cISC4City_0043A0B0 *gCity_0043A0B0;                             // 0xB43CEC
-class cISC4LevelSource_0043A0B0
+class cISC4ResidentialSimulator_0043A0B0
 {
 public:
 	SLOT4_0043A0B0(0) SLOT4_0043A0B0(1) SLOT4_0043A0B0(2) SLOT4_0043A0B0(3) SLOT4_0043A0B0(4) SLOT4_0043A0B0(5) SLOT4_0043A0B0(6) SLOT4_0043A0B0(7) SLOT4_0043A0B0(8) SLOT_0043A0B0(90)
-	virtual float vfn_0x94(int cellX, int cellZ, int level);
-	virtual float vfn_0x98(int cellX, int cellZ, int level);
+	virtual float GetCellEQByWealth(int cellX, int cellZ, int level);
+	virtual float GetCellHQByWealth(int cellX, int cellZ, int level);
 };
-extern cISC4LevelSource_0043A0B0 *gLevelSource_0043A0B0;               // 0xB43DA4
+extern cISC4ResidentialSimulator_0043A0B0 *gResidentialSimulator_0043A0B0;               // 0xB43DA4
 class cQueryTarget_0043A0B0
 {
 public:
@@ -405,7 +405,7 @@ bool cSC4ViewInputControl_0043A0B0::OnMouseMove(int x, int y, uint32_t modifiers
 				callout->vfn_0x30(0);
 				cImageHolder_0043A0B0 icon(cGZPersistResourceKey(0x856ddbac, 0x46a006b0, 0x14416208), 1, false);
 				callout->SetIcon(icon.image, 12, 10);
-				GetMainWindow()->AddWindow(callout->AsWin());
+				GetMainWindow()->ChildAdd(callout->AsWin());
 				cRZRect pointerArea_0043A0B0(-cursorOffsetX, -1000, cursorOffsetX, 28);
 				callout->SetPointerArea(pointerArea_0043A0B0);
 			}
@@ -429,9 +429,9 @@ bool cSC4ViewInputControl_0043A0B0::OnMouseMove(int x, int y, uint32_t modifiers
 			building->AsOccupant()->GetPosition(position);
 			int cellX, cellZ;
 			gCity_0043A0B0->PositionToCell(position.x, position.z, cellX, cellZ);
-			cISC4LevelSource_0043A0B0 *source = gLevelSource_0043A0B0;
-			float first = source->vfn_0x94(cellX, cellZ, level);
-			float second = source->vfn_0x98(cellX, cellZ, level);
+			cISC4ResidentialSimulator_0043A0B0 *source = gResidentialSimulator_0043A0B0;
+			float first = source->GetCellEQByWealth(cellX, cellZ, level);
+			float second = source->GetCellHQByWealth(cellX, cellZ, level);
 			cRZString firstText;
 			cRZString secondText;
 			cRZString text;

@@ -84,13 +84,13 @@ public:
 	virtual void vfn_0x7c(void *data) = 0;
 };
 
-class cISC4OccupantType_00519360
+class cISCPropertyHolder_00519360
 {
 public:
 	virtual void vfn_0x00_00519360() = 0;
 	virtual void vfn_0x04_00519360() = 0;
 	virtual void vfn_0x08_00519360() = 0;
-	virtual bool IsType(uint32_t type) = 0;   // +0x0c
+	virtual bool HasProperty(uint32_t type) = 0;   // +0x0c
 };
 
 class cISC4Occupant_00519360 : public cIGZUnknown
@@ -99,7 +99,7 @@ public:
 	virtual void vfn_0x0c_00519360() = 0;
 	virtual void vfn_0x10_00519360() = 0;
 	virtual void vfn_0x14_00519360() = 0;
-	virtual cISC4OccupantType_00519360 *GetOccupantType() = 0;   // +0x18
+	virtual cISCPropertyHolder_00519360 *AsPropertyHolder() = 0;   // +0x18
 };
 
 struct cAutomataGroup_00519360
@@ -151,14 +151,14 @@ struct cS3DVector3_00519360
 
 float LengthOfLineSquared_00519360(const cS3DVector3_00519360 *a, const cS3DVector3_00519360 *b);
 
-struct cSC4Camera_00519360
+struct SC4ViewUtilities_00519360
 {
 	char pad_0x00[0x0c];
 	int zoom;               // +0x0c
 	char pad_0x10[0x2c];
 	cS3DVector3_00519360 position;   // +0x3c
 };
-extern cSC4Camera_00519360 *gCamera_00519360;               // 0x00B43DD8
+extern SC4ViewUtilities_00519360 *gViewUtilities_00519360;               // 0x00B43DD8
 extern const float kUpdateDistance_00519360[];     // 0x00A95FFC, by zoom level
 
 struct cControllerCell_00519360
@@ -270,7 +270,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 				cellIt->second.relevant = false;
 			network->Release();
 		}
-		if (!occupant->GetOccupantType()->IsType(0x029244db))
+		if (!occupant->AsPropertyHolder()->HasProperty(0x029244db))
 			RemoveControllers_00519360(occupant);
 		break;
 	}
@@ -278,7 +278,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 	case 0x99ef1142:
 	{
 		cISC4Occupant_00519360 *occupant = static_cast<cISC4Occupant_00519360 *>(message->GetVoid1());
-		if (!occupant->GetOccupantType()->IsType(0x029244db))
+		if (!occupant->AsPropertyHolder()->HasProperty(0x029244db))
 			AddControllers_00519360(occupant);
 		break;
 	}
@@ -310,10 +310,10 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 	case 0xa6b79612:
 		if (!updatesPaused)
 		{
-			cSC4Camera_00519360 *camera = gCamera_00519360;
-			if (LengthOfLineSquared_00519360(&lastCameraPosition, &camera->position) > kUpdateDistance_00519360[camera->zoom])
+			SC4ViewUtilities_00519360 *viewUtilities = gViewUtilities_00519360;
+			if (LengthOfLineSquared_00519360(&lastCameraPosition, &viewUtilities->position) > kUpdateDistance_00519360[viewUtilities->zoom])
 			{
-				lastCameraPosition = camera->position;
+				lastCameraPosition = viewUtilities->position;
 				FUN_005177f0_00519360();
 			}
 		}
@@ -327,7 +327,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 	{
 		uint32_t groupId = message->GetData4();
 		cISC4Occupant_00519360 *occupant = static_cast<cISC4Occupant_00519360 *>(message->GetVoid1());
-		if (!occupant->GetOccupantType()->IsType(0x029244db))
+		if (!occupant->AsPropertyHolder()->HasProperty(0x029244db))
 		{
 			cAutomataGroup_00519360 *group = groups->GetGroup(groupId);
 			if (group)

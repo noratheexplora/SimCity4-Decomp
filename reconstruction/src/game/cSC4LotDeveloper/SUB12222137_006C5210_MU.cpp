@@ -79,7 +79,7 @@ public:
 	virtual void vfn_0x10_006C5210();
 	virtual void vfn_0x14_006C5210();
 	virtual void vfn_0x18_006C5210();
-	virtual cISC4BuildingOccupant_006C5210 *CreateBuilding(uint32_t buildingType, const cS3DVector3_006C5210 &position, int orientation);
+	virtual cISC4BuildingOccupant_006C5210 *AddNewBuildingOccupant(uint32_t buildingType, const cS3DVector3_006C5210 &position, int orientation);
 };
 
 class cSC4LotDeveloper_006C5210
@@ -174,7 +174,7 @@ void cSC4LotDeveloper_006C5210::ChangeBuilding(cISC4Lot_006C5210 *lot, uint32_t 
 	int orientation = 0;
 	cS3DVector3_006C5210 position;
 	GetPositionForBuilding_006C5210(lot, position, orientation);
-	cISC4BuildingOccupant_006C5210 *building = mBuildingDevelopment->CreateBuilding(buildingType, position, orientation);
+	cISC4BuildingOccupant_006C5210 *building = mBuildingDevelopment->AddNewBuildingOccupant(buildingType, position, orientation);
 	if (building)
 	{
 		bool noLevelling = (lot->GetFlags() & 3) != 0;

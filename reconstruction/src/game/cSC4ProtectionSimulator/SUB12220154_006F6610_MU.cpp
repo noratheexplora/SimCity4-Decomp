@@ -20,26 +20,26 @@ template <class T, class U> inline bool operator==(const ServiceAllocator_006F66
 template <class T, class U> inline bool operator!=(const ServiceAllocator_006F6610<T> &, const ServiceAllocator_006F6610<U> &) { return false; }
 struct SC4Percentage_006F6610 { float value; SC4Percentage_006F6610() : value(0) {} };
 struct ProtectionInfo_006F6610 { float x; float z; float radius; int peak; int edge; int field_0x14; };
-struct ModelKey_006F6610 { int instance; int field_0x04[6]; SC4Percentage_006F6610 variant; };
-class cIModel_006F6610;
+struct BudgetItem_006F6610 { int instance; int field_0x04[6]; SC4Percentage_006F6610 variant; };
+class cISCPropertyHolder_006F6610;
 class cISC4Occupant_006F6610
 {
 public:
 	virtual void vfn_0x00_006F6610();
 	virtual void AddRef();
 	virtual void vfn_0x08_006F6610(); virtual void vfn_0x0c_006F6610(); virtual void vfn_0x10_006F6610(); virtual void vfn_0x14_006F6610();
-	virtual cIModel_006F6610 *GetModel();
+	virtual cISCPropertyHolder_006F6610 *AsPropertyHolder();
 	virtual unsigned GetType();
 };
 #define SLOT_006F6610(n) virtual void vfn_##n();
 #define SLOTS4_006F6610(n) SLOT_006F6610(n##0) SLOT_006F6610(n##1) SLOT_006F6610(n##2) SLOT_006F6610(n##3)
 #define SLOTS16_006F6610(n) SLOTS4_006F6610(n##0) SLOTS4_006F6610(n##1) SLOTS4_006F6610(n##2) SLOTS4_006F6610(n##3)
-class cIOverlay_006F6610 { public: SLOTS16_006F6610(a) SLOTS4_006F6610(b) SLOT_006F6610(c0) SLOT_006F6610(c1) virtual void Attach(cIModel_006F6610 *model, int property); };
-class cIOverlayManager_006F6610
+class cISC4DepartmentBudget_006F6610 { public: SLOTS16_006F6610(a) SLOTS4_006F6610(b) SLOT_006F6610(c0) SLOT_006F6610(c1) virtual void AddLocallyFundedObject(cISCPropertyHolder_006F6610 *model, int property); };
+class cISC4BudgetSimulator_006F6610
 {
 public:
-	SLOTS16_006F6610(a) SLOTS4_006F6610(b) SLOTS4_006F6610(c) SLOTS4_006F6610(d) virtual cIOverlay_006F6610 *GetOverlay(int instance);
-	SLOTS16_006F6610(e) SLOTS4_006F6610(f) SLOT_006F6610(g0) SLOT_006F6610(g1) virtual bool GetModelKey(cIModel_006F6610 *model, int property, ModelKey_006F6610 *key);
+	SLOTS16_006F6610(a) SLOTS4_006F6610(b) SLOTS4_006F6610(c) SLOTS4_006F6610(d) virtual cISC4DepartmentBudget_006F6610 *GetDepartmentBudget(int instance);
+	SLOTS16_006F6610(e) SLOTS4_006F6610(f) SLOT_006F6610(g0) SLOT_006F6610(g1) virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006F6610 *model, int property, BudgetItem_006F6610 *key);
 };
 class cISimGrid_006F6610
 {
@@ -62,14 +62,14 @@ class cSC4ProtectionSimulator_006F6610 : public cProtectionBase_006F6610, public
 {
 public:
 	char pad_0x08[0x64];
-	cIOverlayManager_006F6610 *overlays;                 // 0x6c
+	cISC4BudgetSimulator_006F6610 *budgetSimulator;                 // 0x6c
 	char pad_0x70[8];
 	cISimGrid_006F6610 *grid;                            // 0x78
 	cIResultGrid_006F6610 *result;                       // 0x7c
 	std::list<cISC4Occupant_006F6610 *, ServiceAllocator_006F6610<cISC4Occupant_006F6610 *> > stations;        // 0x80
 	char pad_0x84[0x20];
 	unsigned vehicleCount;                      // 0xa4
-	int overlayProperty;                        // 0xa8
+	int budgetPurpose;                        // 0xa8
 	void UpdateUnadjustedProtectionGrid_006F6610();                                           // 0x6F5C30
 	void UpdateProtectionGrid_006F6610(int cellX, int cellZ, int radius, int result, int source);  // 0x6F5EB0
 	void UpdateBothGridsByPosition(float x, float z, float radius);                     // 0x6F6110
@@ -121,12 +121,12 @@ void cSC4ProtectionSimulator_006F6610::AddStation(cISC4Occupant_006F6610 *statio
 		}
 		SetFirstVehicle_006F6610(station, first);
 		vehicleCount = std::max(vehicleCount, first + slotCount);
-		ModelKey_006F6610 key;
-		if (overlays->GetModelKey(station->GetModel(), overlayProperty, &key))
+		BudgetItem_006F6610 key;
+		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), budgetPurpose, &key))
 		{
-			cIOverlay_006F6610 *overlay = overlays->GetOverlay(key.instance);
-			if (overlay)
-				overlay->Attach(station->GetModel(), overlayProperty);
+			cISC4DepartmentBudget_006F6610 *department = budgetSimulator->GetDepartmentBudget(key.instance);
+			if (department)
+				department->AddLocallyFundedObject(station->AsPropertyHolder(), budgetPurpose);
 		}
 		UpdateBothGridsByPosition(info.x, info.z, info.radius);
 	}

@@ -101,22 +101,22 @@ class cISC4LineItem_006FB120
 {
 public:
 	SLOT4_006FB120(0) SLOT4_006FB120(1)
-	virtual int64_t GetCount();                         // +0x20
-	virtual void SetCount(int64_t count);               // +0x24
+	virtual int64_t GetSecondaryInfoField();                         // +0x20
+	virtual void SetSecondaryInfoField(int64_t count);               // +0x24
 	SLOT_006FB120(28) SLOT_006FB120(2c) SLOT4_006FB120(3) SLOT_006FB120(40) SLOT_006FB120(44)
-	virtual void SetFlag(uint32_t flag, bool value);    // +0x48
+	virtual void SetDisplayFlag(uint32_t flag, bool value);    // +0x48
 };
 
 class cISC4DepartmentBudget_006FB120
 {
 public:
 	SLOT4_006FB120(0) SLOT4_006FB120(1) SLOT4_006FB120(2) SLOT4_006FB120(3) SLOT_006FB120(40) SLOT_006FB120(44)
-	virtual cISC4LineItem_006FB120 *AddLineItem(uint32_t id, bool create);              // +0x48
+	virtual cISC4LineItem_006FB120 *CreateLineItemForBuildingType(uint32_t id, bool create);              // +0x48
 	virtual void RemoveLineItem(uint32_t id);                                  // +0x4c
 	virtual cISC4LineItem_006FB120 *GetLineItem(uint32_t id);                           // +0x50
 	SLOT_006FB120(54)
-	virtual void AddBuilding(cISCPropertyHolder_006FB120 *building, uint32_t purpose);      // +0x58
-	virtual void RemoveBuilding(cISCPropertyHolder_006FB120 *building, uint32_t purpose);   // +0x5c
+	virtual void AddLocallyFundedObject(cISCPropertyHolder_006FB120 *building, uint32_t purpose);      // +0x58
+	virtual void RemoveLocallyFundedObject(cISCPropertyHolder_006FB120 *building, uint32_t purpose);   // +0x5c
 };
 
 struct tBuildingBudget_006FB120
@@ -135,8 +135,8 @@ public:
 	SLOT4_006FB120(0) SLOT4_006FB120(1) SLOT4_006FB120(2) SLOT4_006FB120(3) SLOT4_006FB120(4) SLOT4_006FB120(5) SLOT4_006FB120(6)
 	virtual cISC4DepartmentBudget_006FB120 *GetDepartmentBudget(uint32_t department);   // +0x70
 	SLOT_006FB120(74) SLOT_006FB120(78) SLOT_006FB120(7c) SLOT4_006FB120(8) SLOT4_006FB120(9) SLOT4_006FB120(a) SLOT4_006FB120(b) SLOT_006FB120(c0) SLOT_006FB120(c4) SLOT_006FB120(c8)
-	virtual bool GetBuildingBudget(cISCPropertyHolder_006FB120 *building, uint32_t purpose, tBuildingBudget_006FB120 *budget);   // +0xcc
-	virtual void SetBuildingLineItem(cISCPropertyHolder_006FB120 *building, uint32_t purpose, uint32_t lineItem);       // +0xd0
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006FB120 *building, uint32_t purpose, tBuildingBudget_006FB120 *budget);   // +0xcc
+	virtual void ChangeBudgetItemLine(cISCPropertyHolder_006FB120 *building, uint32_t purpose, uint32_t lineItem);       // +0xd0
 };
 
 typedef std::list<cISC4Occupant_006FB120 *, ListAlloc_006FB120<cISC4Occupant_006FB120 *> > tOccupantList_006FB120;
@@ -166,37 +166,37 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 
 	bool isHospital;
 	tBuildingBudget_006FB120 hospitalBudget;
-	if (mBudgetSimulator->GetBuildingBudget(holder, 0xCA565486, &hospitalBudget))
+	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xCA565486, &hospitalBudget))
 	{
 		if (hospitalBudget.lineItem == 0)
 		{
 			hospitalBudget.lineItem = building->GetBuildingType();
-			mBudgetSimulator->SetBuildingLineItem(holder, hospitalBudget.purpose, hospitalBudget.lineItem);
+			mBudgetSimulator->ChangeBudgetItemLine(holder, hospitalBudget.purpose, hospitalBudget.lineItem);
 		}
 		cISC4DepartmentBudget_006FB120 *department = mBudgetSimulator->GetDepartmentBudget(hospitalBudget.department);
 		if (!department)
 			return;
 		if (added && !department->GetLineItem(hospitalBudget.lineItem))
-			department->AddLineItem(hospitalBudget.lineItem, true)->SetFlag(2, true);
+			department->CreateLineItemForBuildingType(hospitalBudget.lineItem, true)->SetDisplayFlag(2, true);
 		if (!added)
-			department->RemoveBuilding(holder, 0xCA565486);
+			department->RemoveLocallyFundedObject(holder, 0xCA565486);
 		else
-			department->AddBuilding(holder, 0xCA565486);
+			department->AddLocallyFundedObject(holder, 0xCA565486);
 		cISC4LineItem_006FB120 *lineItem = department->GetLineItem(hospitalBudget.lineItem);
-		lineItem->SetCount(lineItem->GetCount() + (added ? 1 : -1));
-		if (!added && lineItem->GetCount() == 0)
+		lineItem->SetSecondaryInfoField(lineItem->GetSecondaryInfoField() + (added ? 1 : -1));
+		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(hospitalBudget.lineItem);
 
 		tBuildingBudget_006FB120 staffBudget;
-		if (mBudgetSimulator->GetBuildingBudget(holder, 0xEA56549E, &staffBudget))
+		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA56549E, &staffBudget))
 		{
 			cISC4DepartmentBudget_006FB120 *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
 			if (!staffDepartment)
 				return;
 			if (!added)
-				staffDepartment->RemoveBuilding(holder, 0xEA56549E);
+				staffDepartment->RemoveLocallyFundedObject(holder, 0xEA56549E);
 			else
-				staffDepartment->AddBuilding(holder, 0xEA56549E);
+				staffDepartment->AddLocallyFundedObject(holder, 0xEA56549E);
 		}
 		isHospital = true;
 	}
@@ -250,37 +250,37 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 
 	bool isSchool;
 	tBuildingBudget_006FB120 schoolBudget;
-	if (mBudgetSimulator->GetBuildingBudget(holder, 0xEA5654B6, &schoolBudget))
+	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA5654B6, &schoolBudget))
 	{
 		if (schoolBudget.lineItem == 0)
 		{
 			schoolBudget.lineItem = building->GetBuildingType();
-			mBudgetSimulator->SetBuildingLineItem(holder, schoolBudget.purpose, schoolBudget.lineItem);
+			mBudgetSimulator->ChangeBudgetItemLine(holder, schoolBudget.purpose, schoolBudget.lineItem);
 		}
 		cISC4DepartmentBudget_006FB120 *department = mBudgetSimulator->GetDepartmentBudget(schoolBudget.department);
 		if (!department)
 			return;
 		if (added && !department->GetLineItem(schoolBudget.lineItem))
-			department->AddLineItem(schoolBudget.lineItem, true)->SetFlag(2, true);
+			department->CreateLineItemForBuildingType(schoolBudget.lineItem, true)->SetDisplayFlag(2, true);
 		if (!added)
-			department->RemoveBuilding(holder, 0xEA5654B6);
+			department->RemoveLocallyFundedObject(holder, 0xEA5654B6);
 		else
-			department->AddBuilding(holder, 0xEA5654B6);
+			department->AddLocallyFundedObject(holder, 0xEA5654B6);
 		cISC4LineItem_006FB120 *lineItem = department->GetLineItem(schoolBudget.lineItem);
-		lineItem->SetCount(lineItem->GetCount() + (added ? 1 : -1));
-		if (!added && lineItem->GetCount() == 0)
+		lineItem->SetSecondaryInfoField(lineItem->GetSecondaryInfoField() + (added ? 1 : -1));
+		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(schoolBudget.lineItem);
 
 		tBuildingBudget_006FB120 staffBudget;
-		if (mBudgetSimulator->GetBuildingBudget(holder, 0x4A5654BA, &staffBudget))
+		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0x4A5654BA, &staffBudget))
 		{
 			cISC4DepartmentBudget_006FB120 *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
 			if (!staffDepartment)
 				return;
 			if (!added)
-				staffDepartment->RemoveBuilding(holder, 0x4A5654BA);
+				staffDepartment->RemoveLocallyFundedObject(holder, 0x4A5654BA);
 			else
-				staffDepartment->AddBuilding(holder, 0x4A5654BA);
+				staffDepartment->AddLocallyFundedObject(holder, 0x4A5654BA);
 		}
 		isSchool = true;
 	}

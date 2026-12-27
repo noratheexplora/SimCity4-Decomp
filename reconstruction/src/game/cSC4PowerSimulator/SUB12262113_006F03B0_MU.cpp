@@ -16,7 +16,7 @@ class cISC4LineItem_006F03B0
 public:
 	virtual void vfn_0x00_006F03B0(); virtual void vfn_0x04_006F03B0(); virtual void vfn_0x08_006F03B0(); virtual void vfn_0x0c_006F03B0();
 	virtual void vfn_0x10_006F03B0(); virtual void vfn_0x14_006F03B0(); virtual void vfn_0x18_006F03B0();
-	virtual void SetBudgetKey(uint32_t department, uint32_t lineItem);   // +0x1c
+	virtual void SetName(uint32_t department, uint32_t lineItem);   // +0x1c
 };
 class cISC4DepartmentBudget_006F03B0 : public cIGZUnknown
 {
@@ -25,9 +25,9 @@ public:
 	virtual void SetName(uint32_t group, uint32_t instance);   // +0x14
 	virtual void vfn_0x18_006F03B0(); virtual void vfn_0x1c_006F03B0(); virtual void vfn_0x20_006F03B0(); virtual void vfn_0x24_006F03B0();
 	virtual void vfn_0x28_006F03B0(); virtual void vfn_0x2c_006F03B0(); virtual void vfn_0x30_006F03B0();
-	virtual void SetFunding(void *funding);   // +0x34
+	virtual void SetMaxAllowedFundingPercentage(void *funding);   // +0x34
 	virtual void vfn_0x38_006F03B0(); virtual void vfn_0x3c_006F03B0(); virtual void vfn_0x40_006F03B0();
-	virtual cISC4LineItem_006F03B0 *AddLineItem(uint32_t id, int kind);   // +0x44
+	virtual cISC4LineItem_006F03B0 *CreateLineItem(uint32_t id, int kind);   // +0x44
 };
 class cISC4BudgetSimulator_006F03B0 : public cIGZUnknown
 {
@@ -38,9 +38,9 @@ public:
 	virtual void vfn_0x3c_006F03B0(); virtual void vfn_0x40_006F03B0(); virtual void vfn_0x44_006F03B0(); virtual void vfn_0x48_006F03B0();
 	virtual void vfn_0x4c_006F03B0(); virtual void vfn_0x50_006F03B0(); virtual void vfn_0x54_006F03B0(); virtual void vfn_0x58_006F03B0();
 	virtual void vfn_0x5c_006F03B0(); virtual void vfn_0x60_006F03B0();
-	virtual cISC4DepartmentBudget_006F03B0 *CreateDepartment(uint32_t id, uint32_t group);   // +0x64
+	virtual cISC4DepartmentBudget_006F03B0 *CreateDepartmentBudget(uint32_t id, uint32_t group);   // +0x64
 	virtual void vfn_0x68_006F03B0(); virtual void vfn_0x6c();
-	virtual cISC4DepartmentBudget_006F03B0 *GetDepartment(uint32_t id);   // +0x70
+	virtual cISC4DepartmentBudget_006F03B0 *GetDepartmentBudget(uint32_t id);   // +0x70
 };
 class cISC4City_006F03B0 : public cIGZUnknown
 {
@@ -73,8 +73,8 @@ public:
 	virtual void vfn_0x14c_006F03B0(); virtual void vfn_0x150_006F03B0(); virtual void vfn_0x154_006F03B0(); virtual void vfn_0x158_006F03B0();
 	virtual void vfn_0x15c_006F03B0(); virtual void vfn_0x160_006F03B0(); virtual void vfn_0x164_006F03B0(); virtual void vfn_0x168_006F03B0();
 	virtual void vfn_0x16c_006F03B0(); virtual void vfn_0x170_006F03B0();
-	virtual int GetCellCountX();   // +0x174
-	virtual int GetCellCountZ();   // +0x178
+	virtual int CellCountX();   // +0x174
+	virtual int CellCountZ();   // +0x178
 };
 class cISC4SimGrid_006F03B0 : public cIGZUnknown
 {
@@ -97,7 +97,7 @@ public:
 	virtual void vfn_0x0c_006F03B0(); virtual void vfn_0x10_006F03B0();
 	virtual void AddNotification(class cIGZMessageTarget2_006F03B0 *target, uint32_t message);   // +0x14
 };
-class cISC4SerializationManager_006F03B0
+class cISC4Simulator_006F03B0
 {
 public:
 	virtual void vfn_0x00_006F03B0(); virtual void vfn_0x04_006F03B0(); virtual void vfn_0x08_006F03B0(); virtual void vfn_0x0c_006F03B0();
@@ -105,16 +105,16 @@ public:
 	virtual void vfn_0x20_006F03B0(); virtual void vfn_0x24_006F03B0(); virtual void vfn_0x28_006F03B0(); virtual void vfn_0x2c_006F03B0();
 	virtual void vfn_0x30_006F03B0(); virtual void vfn_0x34_006F03B0(); virtual void vfn_0x38_006F03B0(); virtual void vfn_0x3c_006F03B0();
 	virtual void vfn_0x40_006F03B0(); virtual void vfn_0x44_006F03B0(); virtual void vfn_0x48_006F03B0();
-	virtual void RegisterTarget(class cIGZMessageTarget2_006F03B0 *target, int event, const cRZString &name, int version);   // +0x4c
+	virtual void AddAgent(class cIGZMessageTarget2_006F03B0 *target, int event, const cRZString &name, int version);   // +0x4c
 };
-class cISC4ResourcePreloader_006F03B0
+class cISC4HistoryWarehouse_006F03B0
 {
 public:
 	virtual void vfn_0x00_006F03B0(); virtual void vfn_0x04_006F03B0(); virtual void vfn_0x08_006F03B0(); virtual void vfn_0x0c_006F03B0();
 	virtual void vfn_0x10_006F03B0(); virtual void vfn_0x14_006F03B0(); virtual void vfn_0x18_006F03B0(); virtual void vfn_0x1c_006F03B0();
 	virtual void vfn_0x20_006F03B0(); virtual void vfn_0x24_006F03B0(); virtual void vfn_0x28_006F03B0(); virtual void vfn_0x2c_006F03B0();
 	virtual void vfn_0x30_006F03B0();
-	virtual void Preload(uint32_t id, int priority);   // +0x34
+	virtual void SetHistoryDataQueueLength(uint32_t id, int priority);   // +0x34
 };
 class cISC4PowerSimulator_006F03B0 : public cIGZUnknown
 {
@@ -131,8 +131,8 @@ class cIGZSerializable_006F03B0 : public cIGZUnknown
 extern bool gPowerSimulatorCreated_006F03B0;                        // 0x00B4A5AC
 extern cISC4City_006F03B0 *gCity_006F03B0;                                   // 0x00B43CEC
 extern cISC4CityPart_006F03B0 *gSharedPart_006F03B0;                         // 0x00B43D00
-extern cISC4SerializationManager_006F03B0 *gSerializationManager_006F03B0;   // 0x00B43D5C
-extern cISC4ResourcePreloader_006F03B0 *gResourcePreloader_006F03B0;         // 0x00B43DC0
+extern cISC4Simulator_006F03B0 *gSimulator_006F03B0;   // 0x00B43D5C
+extern cISC4HistoryWarehouse_006F03B0 *gHistoryWarehouse_006F03B0;         // 0x00B43DC0
 extern cIGZMessageServer2_006F03B0 *gMessageServer_006F03B0;                 // 0x00B43CCC
 void *AllocateObject_006F03B0(size_t size);                         // 0x005E55E0
 
@@ -257,7 +257,7 @@ bool cSC4PowerSimulator_006F03B0::Init()
 	}
 	if (budget && !department)
 	{
-		department = budget->GetDepartment(0x8910bc8a);
+		department = budget->GetDepartmentBudget(0x8910bc8a);
 		if (department)
 			department->AddRef();
 	}
@@ -265,26 +265,26 @@ bool cSC4PowerSimulator_006F03B0::Init()
 	{
 		isActive = true;
 		ReadSimulatorTunableValues_006F03B0();
-		cISC4SerializationManager_006F03B0 *serialization = gSerializationManager_006F03B0;
-		if (serialization)
+		cISC4Simulator_006F03B0 *simulator = gSimulator_006F03B0;
+		if (simulator)
 		{
 			cRZString name("cSC4PowerSimulator");
-			serialization->RegisterTarget(this, 6, name, 2);
-			serialization->RegisterTarget(this, 4, name, 2);
-			serialization->RegisterTarget(this, 10, name, 2);
+			simulator->AddAgent(this, 6, name, 2);
+			simulator->AddAgent(this, 4, name, 2);
+			simulator->AddAgent(this, 10, name, 2);
 		}
-		cISC4ResourcePreloader_006F03B0 *preloader = gResourcePreloader_006F03B0;
-		if (preloader)
+		cISC4HistoryWarehouse_006F03B0 *historyWarehouse = gHistoryWarehouse_006F03B0;
+		if (historyWarehouse)
 		{
-			preloader->Preload(0xaa120d5e, 2);
-			preloader->Preload(0xaa120d61, 2);
-			preloader->Preload(0xaa120d63, 2);
-			preloader->Preload(0xaa120d65, 2);
-			preloader->Preload(0xaa120d66, 2);
-			preloader->Preload(0xaa120d68, 2);
-			preloader->Preload(0xaa120d6a, 2);
-			preloader->Preload(0xaa120d6b, 2);
-			preloader->Preload(0xaa120d6d, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d5e, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d61, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d63, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d65, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d66, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d68, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d6a, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d6b, 2);
+			historyWarehouse->SetHistoryDataQueueLength(0xaa120d6d, 2);
 		}
 		cIGZMessageServer2_006F03B0 *messageServer = gMessageServer_006F03B0;
 		if (messageServer)
@@ -300,8 +300,8 @@ bool cSC4PowerSimulator_006F03B0::Init()
 			messageServer->AddNotification(this, 0x6ac284f3);
 			messageServer->AddNotification(this, 0x26d31ec1);
 		}
-		uint32_t width = city->GetCellCountX();
-		uint32_t height = city->GetCellCountZ();
+		uint32_t width = city->CellCountX();
+		uint32_t height = city->CellCountZ();
 		if (consumption.size() != width)
 		{
 			consumption.resize(width, std::vector<short>());
@@ -340,11 +340,11 @@ bool cSC4PowerSimulator_006F03B0::Init()
 		updateStep = 4;
 		if (!department)
 		{
-			department = budget->CreateDepartment(0x8910bc8a, 0x4a357eaf);
+			department = budget->CreateDepartmentBudget(0x8910bc8a, 0x4a357eaf);
 			department->AddRef();
 			department->SetName(0x6a3ff01c, 0x4a493980);
-			department->SetFunding(funding);
-			department->AddLineItem(1, 0)->SetBudgetKey(0x6a3ff01c, 0x2a75f757);
+			department->SetMaxAllowedFundingPercentage(funding);
+			department->CreateLineItem(1, 0)->SetName(0x6a3ff01c, 0x2a75f757);
 		}
 	}
 	return true;

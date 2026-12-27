@@ -122,23 +122,23 @@ public:
 	SLOT_007EAEB0(0x18) SLOT_007EAEB0(0x1c) SLOT4_007EAEB0(0x2) SLOT4_007EAEB0(0x3) SLOT4_007EAEB0(0x4)
 	virtual int vfn_0x50();                  // +0x50
 };
-class cISC4MenuListener_007EAEB0
+class cISC4TutorialSystem_007EAEB0
 {
 public:
 	SLOT4_007EAEB0(0x0) SLOT4_007EAEB0(0x1)
-	virtual bool IsActive();                 // +0x20
+	virtual bool IsTutorial();                 // +0x20
 	SLOT_007EAEB0(0x24) SLOT_007EAEB0(0x28) SLOT_007EAEB0(0x2c) SLOT_007EAEB0(0x30) SLOT_007EAEB0(0x34) SLOT_007EAEB0(0x38)
-	virtual void OnMenuOpened(cISC4Menu_007EAEB0 *menu);   // +0x3c
+	virtual void HandleCatalogMenu(cISC4Menu_007EAEB0 *menu);   // +0x3c
 };
-class cISC4App_007EAEB0
+class cISC4City_007EAEB0
 {
 public:
 	SLOT4_007EAEB0(0x0) SLOT4_007EAEB0(0x1) SLOT4_007EAEB0(0x2) SLOT4_007EAEB0(0x3) SLOT4_007EAEB0(0x4) SLOT4_007EAEB0(0x5) SLOT4_007EAEB0(0x6) SLOT4_007EAEB0(0x7) SLOT4_007EAEB0(0x8)
 	SLOT4_007EAEB0(0x9) SLOT4_007EAEB0(0xa) SLOT4_007EAEB0(0xb) SLOT4_007EAEB0(0xc) SLOT4_007EAEB0(0xd) SLOT4_007EAEB0(0xe) SLOT4_007EAEB0(0xf) SLOT4_007EAEB0(0x10) SLOT4_007EAEB0(0x11)
 	SLOT4_007EAEB0(0x12) SLOT4_007EAEB0(0x13) SLOT_007EAEB0(0x140) SLOT_007EAEB0(0x144)
-	virtual cISC4MenuListener_007EAEB0 *GetMenuListener();   // +0x148
+	virtual cISC4TutorialSystem_007EAEB0 *GetTutorialSystem();   // +0x148
 };
-extern cISC4App_007EAEB0 *gApp_007EAEB0;   // 0x00B43CEC
+extern cISC4City_007EAEB0 *gCity_007EAEB0;   // 0x00B43CEC
 
 struct sMenuPosition_007EAEB0
 {
@@ -235,12 +235,12 @@ void cSC4View3DWin_007EAEB0::InvokeTertiaryMenu(uint32_t menuID, cIGZWin *parent
 		frameWindow->ChildAdd(menu->AsIGZWin());
 		frameWindow->SetNotificationTarget(menu->AsIGZWin());
 		bool handled = false;
-		if (gApp_007EAEB0)
+		if (gCity_007EAEB0)
 		{
-			cISC4MenuListener_007EAEB0 *listener = gApp_007EAEB0->GetMenuListener();
-			if (listener && listener->IsActive())
+			cISC4TutorialSystem_007EAEB0 *tutorialSystem = gCity_007EAEB0->GetTutorialSystem();
+			if (tutorialSystem && tutorialSystem->IsTutorial())
 			{
-				listener->OnMenuOpened(menu);
+				tutorialSystem->HandleCatalogMenu(menu);
 				handled = true;
 			}
 		}

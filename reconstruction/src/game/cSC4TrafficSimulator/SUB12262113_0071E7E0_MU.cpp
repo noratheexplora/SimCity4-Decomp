@@ -1,4 +1,4 @@
-// cSC4TrafficSimulator_0071E7E0::Init: registers the simulator, makes its maps, cell tables, overlays and helpers.
+// cSC4TrafficSimulator_0071E7E0::Init: registers the simulator, makes its maps, cell tables, budget and helpers.
 #include <new>
 #include <list>
 #include <time.h>
@@ -119,7 +119,7 @@ typedef cSC4SimGrid_0071E7E0<uint8_t, 0x49b9e602> cSC4SimGridUint8_0071E7E0;
 typedef cSC4SimGrid_0071E7E0<float, 0x49b9e60a> cSC4SimGridFloat_0071E7E0;
 typedef cSC4SimGrid_0071E7E0<uint32_t, 0x49b9e606> cSC4SimGridUint32_0071E7E0;
 
-class cIGZSerialTargetManager_0071E7E0
+class cISC4Simulator_0071E7E0
 {
 public:
 	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0();
@@ -127,7 +127,7 @@ public:
 	virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0(); virtual void vfn_0x28_0071E7E0(); virtual void vfn_0x2c_0071E7E0();
 	virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0(); virtual void vfn_0x38_0071E7E0(); virtual void vfn_0x3c_0071E7E0();
 	virtual void vfn_0x40_0071E7E0(); virtual void vfn_0x44_0071E7E0(); virtual void vfn_0x48_0071E7E0();
-	virtual void AddTarget(cIGZMessageTarget_0071E7E0 *target, int phase, const cRZString &name, int priority); // +0x4c
+	virtual void AddAgent(cIGZMessageTarget_0071E7E0 *target, int phase, const cRZString &name, int priority); // +0x4c
 };
 class cIGZMessageServer_0071E7E0
 {
@@ -152,7 +152,7 @@ public:
 	virtual void vfn_0x78_0071E7E0(); virtual void vfn_0x7c_0071E7E0(); virtual void vfn_0x80_0071E7E0(); virtual void vfn_0x84_0071E7E0();
 	virtual void vfn_0x88_0071E7E0(); virtual void vfn_0x8c_0071E7E0(); virtual void vfn_0x90_0071E7E0(); virtual void vfn_0x94_0071E7E0();
 	virtual void vfn_0x98_0071E7E0(); virtual void vfn_0x9c_0071E7E0();
-	virtual cIGZUnknown *GetSimulator();             // +0xa0
+	virtual cIGZUnknown *GetTrafficNetwork();             // +0xa0
 	virtual void vfn_0xa4_0071E7E0(); virtual void vfn_0xa8_0071E7E0(); virtual void vfn_0xac_0071E7E0(); virtual void vfn_0xb0_0071E7E0();
 	virtual void vfn_0xb4_0071E7E0(); virtual void vfn_0xb8_0071E7E0(); virtual void vfn_0xbc_0071E7E0(); virtual void vfn_0xc0_0071E7E0();
 	virtual void vfn_0xc4_0071E7E0(); virtual void vfn_0xc8_0071E7E0(); virtual void vfn_0xcc_0071E7E0(); virtual void vfn_0xd0_0071E7E0();
@@ -166,34 +166,34 @@ public:
 	virtual void vfn_0x144_0071E7E0(); virtual void vfn_0x148_0071E7E0(); virtual void vfn_0x14c_0071E7E0(); virtual void vfn_0x150_0071E7E0();
 	virtual void vfn_0x154_0071E7E0(); virtual void vfn_0x158_0071E7E0(); virtual void vfn_0x15c_0071E7E0(); virtual void vfn_0x160_0071E7E0();
 	virtual void vfn_0x164_0071E7E0(); virtual void vfn_0x168_0071E7E0(); virtual void vfn_0x16c_0071E7E0(); virtual void vfn_0x170_0071E7E0();
-	virtual int GetCellCountX();                     // +0x174
-	virtual int GetCellCountZ();                     // +0x178
+	virtual int CellCountX();                     // +0x174
+	virtual int CellCountZ();                     // +0x178
 };
-class cISC4OverlayLayer_0071E7E0
+class cISC4LineItem_0071E7E0
 {
 public:
 	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0();
 	virtual void vfn_0x10_0071E7E0();
-	virtual void SetFlag(int flag);                  // +0x14
+	virtual void SetType(int flag);                  // +0x14
 	virtual void vfn_0x18_0071E7E0();
-	virtual void SetTexture(uint32_t group, uint32_t instance); // +0x1c
+	virtual void SetName(uint32_t group, uint32_t instance); // +0x1c
 };
-class cISC4Overlay_0071E7E0
+class cISC4DepartmentBudget_0071E7E0
 {
 public:
 	virtual void vfn_0x00_0071E7E0();
 	virtual uint32_t AddRef();                       // +0x04
 	virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0(); virtual void vfn_0x10_0071E7E0();
-	virtual void SetTexture(uint32_t group, uint32_t instance); // +0x14
+	virtual void SetName(uint32_t group, uint32_t instance); // +0x14
 	virtual void vfn_0x18_0071E7E0(); virtual void vfn_0x1c_0071E7E0(); virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0();
 	virtual void vfn_0x28_0071E7E0(); virtual void vfn_0x2c_0071E7E0(); virtual void vfn_0x30_0071E7E0();
-	virtual void SetColor(uint32_t *color);          // +0x34
+	virtual void SetMaxAllowedFundingPercentage(uint32_t *color);          // +0x34
 	virtual void vfn_0x38_0071E7E0(); virtual void vfn_0x3c_0071E7E0(); virtual void vfn_0x40_0071E7E0();
-	virtual cISC4OverlayLayer_0071E7E0 *AddLayer(int index, int flags); // +0x44
+	virtual cISC4LineItem_0071E7E0 *CreateLineItem(int index, int flags); // +0x44
 	virtual void vfn_0x48_0071E7E0(); virtual void vfn_0x4c_0071E7E0();
-	virtual cISC4OverlayLayer_0071E7E0 *GetLayer(int index);  // +0x50
+	virtual cISC4LineItem_0071E7E0 *GetLineItem(int index);  // +0x50
 };
-class cISC4OverlayManager_0071E7E0
+class cISC4BudgetSimulator_0071E7E0
 {
 public:
 	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0();
@@ -203,7 +203,7 @@ public:
 	virtual void vfn_0x40_0071E7E0(); virtual void vfn_0x44_0071E7E0(); virtual void vfn_0x48_0071E7E0(); virtual void vfn_0x4c_0071E7E0();
 	virtual void vfn_0x50_0071E7E0(); virtual void vfn_0x54_0071E7E0(); virtual void vfn_0x58_0071E7E0(); virtual void vfn_0x5c_0071E7E0();
 	virtual void vfn_0x60_0071E7E0();
-	virtual cISC4Overlay_0071E7E0 *GetOverlay(uint32_t id, uint32_t iid); // +0x64
+	virtual cISC4DepartmentBudget_0071E7E0 *CreateDepartmentBudget(uint32_t id, uint32_t iid); // +0x64
 };
 class cISC4LotManager_0071E7E0
 {
@@ -214,21 +214,21 @@ public:
 	virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0(); virtual void vfn_0x38_0071E7E0();
 	virtual tLotCursor_0071E7E0 *CreateCursor();              // +0x3c
 };
-class cISC4NeighborManager_0071E7E0
+class cISC4NeighborsSimulator_0071E7E0
 {
 public:
 	virtual void vfn_0x00_0071E7E0(); virtual void vfn_0x04_0071E7E0(); virtual void vfn_0x08_0071E7E0(); virtual void vfn_0x0c_0071E7E0();
 	virtual void vfn_0x10_0071E7E0(); virtual void vfn_0x14_0071E7E0(); virtual void vfn_0x18_0071E7E0(); virtual void vfn_0x1c_0071E7E0();
 	virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0(); virtual void vfn_0x28_0071E7E0(); virtual void vfn_0x2c_0071E7E0();
 	virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0(); virtual void vfn_0x38_0071E7E0(); virtual void vfn_0x3c_0071E7E0();
-	virtual void GetConnections(ConnectionList_0071E7E0 &result); // +0x40
+	virtual void GetAllConnections(ConnectionList_0071E7E0 &result); // +0x40
 };
-extern cIGZSerialTargetManager_0071E7E0 *gSerialTargetManager_0071E7E0;   // 0xB43D5C
+extern cISC4Simulator_0071E7E0 *gSimulator_0071E7E0;   // 0xB43D5C
 extern cIGZMessageServer_0071E7E0 *gMessageServer_0071E7E0;           // 0xB43CCC
 extern cISC4City_0071E7E0 *gCity_0071E7E0;                            // 0xB43CEC
-extern cISC4OverlayManager_0071E7E0 *gOverlayManager_0071E7E0;        // 0xB43D64
+extern cISC4BudgetSimulator_0071E7E0 *gBudgetSimulator_0071E7E0;        // 0xB43D64
 extern cISC4LotManager_0071E7E0 *gLotManager_0071E7E0;                // 0xB43D08
-extern cISC4NeighborManager_0071E7E0 *gNeighborManager_0071E7E0;      // 0xB43D8C
+extern cISC4NeighborsSimulator_0071E7E0 *gNeighborsSimulator_0071E7E0;      // 0xB43D8C
 extern bool gTrafficClassesReady_0071E7E0;                   // 0xB4B2E4
 
 class cRZDate_0071E7E0
@@ -345,7 +345,7 @@ struct tConnectionCursor_0071E7E0                            // 0x10 bytes
 	{
 		if (!lots)
 			lots = gLotManager_0071E7E0->CreateCursor();
-		gNeighborManager_0071E7E0->GetConnections(connections);
+		gNeighborsSimulator_0071E7E0->GetAllConnections(connections);
 		lots->Restart();
 		current = connections.begin();
 		index = 0;
@@ -375,7 +375,7 @@ private:
 	char pad_0x00d[0x14 - 0xd];
 	cISC4City_0071E7E0 *mCity;                               // +0x014
 	cIGZMessageServer_0071E7E0 *mMessageServer;
-	cIGZUnknown *mSimulator;
+	cIGZUnknown *mTrafficNetwork;
 	int mCellCountX, mCellCountZ;                   // +0x020
 	int mLastX, mLastZ;
 	cISC4SimGrid_0071E7E0 *mGrid_0x30;                       // +0x030
@@ -409,8 +409,8 @@ private:
 	cISC4SimGrid_0071E7E0 *mGrid_0x700;
 	cISC4SimGrid_0071E7E0 *mJunctionGrid;
 	char pad_0x708[0x724 - 0x708];
-	cISC4Overlay_0071E7E0 *mRouteOverlay;                    // +0x724
-	cISC4Overlay_0071E7E0 *mPathOverlay;
+	cISC4DepartmentBudget_0071E7E0 *mDepartmentBudget_0x724;                    // +0x724
+	cISC4DepartmentBudget_0071E7E0 *mDepartmentBudget_0x728;
 	char pad_0x72c[0x814 - 0x72c];
 	int field_0x814;
 	tCellIterator_0071E7E0 *mCellIterator;                   // +0x818
@@ -431,7 +431,7 @@ private:
 	char pad_0x914[0x970 - 0x914];
 	int mCellSize;                                  // +0x970
 	char pad_0x974[0xb88 - 0x974];
-	uint32_t mRouteColor, mPathColor;               // +0xb88
+	uint32_t mMaxFunding_0x724, mMaxFunding_0x728;               // +0xb88
 };
 
 // The binary repeats this sequence, with the type, cell size and id, for eleven members.
@@ -454,11 +454,11 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		if (!gTrafficClassesReady_0071E7E0)
 			gTrafficClassesReady_0071E7E0 = true;
 		ReadSimulatorTunableValues_0071E7E0();
-		cIGZSerialTargetManager_0071E7E0 *targets = gSerialTargetManager_0071E7E0;
+		cISC4Simulator_0071E7E0 *gameSimulator = gSimulator_0071E7E0;
 		cRZString name("cSC4TrafficSimulator");
-		targets->AddTarget(this, 0, name, 2);
-		targets->AddTarget(this, 6, name, 2);
-		targets->AddTarget(this, 4, name, 2);
+		gameSimulator->AddAgent(this, 0, name, 2);
+		gameSimulator->AddAgent(this, 6, name, 2);
+		gameSimulator->AddAgent(this, 4, name, 2);
 		if (!mMessageServer)
 		{
 			mMessageServer = gMessageServer_0071E7E0;
@@ -478,8 +478,8 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 			mCity = gCity_0071E7E0;
 			mCity->AddRef();
 		}
-		mCellCountX = mCity->GetCellCountX();
-		mCellCountZ = mCity->GetCellCountZ();
+		mCellCountX = mCity->CellCountX();
+		mCellCountZ = mCity->CellCountZ();
 		mLastX = mCellCountX - 1;
 		mLastZ = mCellCountZ - 1;
 		mBounds.Set(0, 0, mLastX, mLastZ);
@@ -491,10 +491,10 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		mEdgeTraffic[1].assign(mCellCountX, noTraffic);
 		mEdgeTraffic[2].assign(mCellCountZ, noTraffic);
 		mEdgeTraffic[3].assign(mCellCountX, noTraffic);
-		if (!mSimulator)
+		if (!mTrafficNetwork)
 		{
-			mSimulator = mCity->GetSimulator();
-			mSimulator->AddRef();
+			mTrafficNetwork = mCity->GetTrafficNetwork();
+			mTrafficNetwork->AddRef();
 		}
 		CREATE_GRID_0071E7E0(mGrid_0x30, cSC4SimGridUint8_0071E7E0, mCellSize, 0x89d5c3a2)
 		CREATE_GRID_0071E7E0(mCongestionGrid, cSC4SimGridFloat_0071E7E0, mCellSize, 0x69d5c3ac)
@@ -551,47 +551,47 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 			mRandom = new cRZRandomMT_0071E7E0(GetClockSeed_0071E7E0());
 		}
 
-		cISC4OverlayManager_0071E7E0 *overlays = gOverlayManager_0071E7E0;
-		if (!mRouteOverlay)
+		cISC4BudgetSimulator_0071E7E0 *budget = gBudgetSimulator_0071E7E0;
+		if (!mDepartmentBudget_0x724)
 		{
-			mRouteOverlay = overlays->GetOverlay(0xc921ceea, 0xaa369059);
-			mRouteOverlay->AddRef();
-			mRouteOverlay->SetTexture(0x6a3ff01c, 0x4a493b73);
-			mRouteOverlay->SetColor(&mRouteColor);
-			mRouteOverlay->AddLayer(1, 0)->SetTexture(0x6a3ff01c, 0xea8446be);
-			mRouteOverlay->AddLayer(2, 0)->SetTexture(0x6a3ff01c, 0x2a8446da);
-			mRouteOverlay->AddLayer(3, 0)->SetTexture(0x6a3ff01c, 0x2a8446df);
+			mDepartmentBudget_0x724 = budget->CreateDepartmentBudget(0xc921ceea, 0xaa369059);
+			mDepartmentBudget_0x724->AddRef();
+			mDepartmentBudget_0x724->SetName(0x6a3ff01c, 0x4a493b73);
+			mDepartmentBudget_0x724->SetMaxAllowedFundingPercentage(&mMaxFunding_0x724);
+			mDepartmentBudget_0x724->CreateLineItem(1, 0)->SetName(0x6a3ff01c, 0xea8446be);
+			mDepartmentBudget_0x724->CreateLineItem(2, 0)->SetName(0x6a3ff01c, 0x2a8446da);
+			mDepartmentBudget_0x724->CreateLineItem(3, 0)->SetName(0x6a3ff01c, 0x2a8446df);
 		}
-		if (!mPathOverlay)
+		if (!mDepartmentBudget_0x728)
 		{
-			mPathOverlay = overlays->GetOverlay(0xc921ceeb, 0xaa369059);
-			mPathOverlay->AddRef();
-			mPathOverlay->SetTexture(0x6a3ff01c, 0xea493b83);
-			mPathOverlay->SetColor(&mPathColor);
-			mPathOverlay->AddLayer(1, 0);
-			mPathOverlay->GetLayer(1)->SetTexture(0x6a3ff01c, 0xea5f96e7);
-			mPathOverlay->AddLayer(2, 0);
-			cISC4OverlayLayer_0071E7E0 *layer = mPathOverlay->GetLayer(2);
-			layer->SetFlag(1);
-			layer->SetTexture(0x6a3ff01c, 0x8a5f978c);
-			mPathOverlay->AddLayer(3, 0)->SetTexture(0x6a3ff01c, 0x6a8b0cfb);
+			mDepartmentBudget_0x728 = budget->CreateDepartmentBudget(0xc921ceeb, 0xaa369059);
+			mDepartmentBudget_0x728->AddRef();
+			mDepartmentBudget_0x728->SetName(0x6a3ff01c, 0xea493b83);
+			mDepartmentBudget_0x728->SetMaxAllowedFundingPercentage(&mMaxFunding_0x728);
+			mDepartmentBudget_0x728->CreateLineItem(1, 0);
+			mDepartmentBudget_0x728->GetLineItem(1)->SetName(0x6a3ff01c, 0xea5f96e7);
+			mDepartmentBudget_0x728->CreateLineItem(2, 0);
+			cISC4LineItem_0071E7E0 *lineItem = mDepartmentBudget_0x728->GetLineItem(2);
+			lineItem->SetType(1);
+			lineItem->SetName(0x6a3ff01c, 0x8a5f978c);
+			mDepartmentBudget_0x728->CreateLineItem(3, 0)->SetName(0x6a3ff01c, 0x6a8b0cfb);
 		}
-		if (!mPathOverlay->GetLayer(4))
-			mPathOverlay->AddLayer(4, 0)->SetTexture(0x6a3ff01c, 0x2ab7ea93);
-		if (!mPathOverlay->GetLayer(5))
-			mPathOverlay->AddLayer(5, 0)->SetTexture(0x6a3ff01c, 0x8bce33e0);
-		if (!mRouteOverlay->GetLayer(4))
-			mRouteOverlay->AddLayer(4, 0)->SetTexture(0x6a3ff01c, 0xcbce33d5);
-		if (!mPathOverlay->GetLayer(6))
-			mPathOverlay->AddLayer(6, 0)->SetTexture(0x6a3ff01c, 0x8bce33e1);
-		if (!mRouteOverlay->GetLayer(5))
+		if (!mDepartmentBudget_0x728->GetLineItem(4))
+			mDepartmentBudget_0x728->CreateLineItem(4, 0)->SetName(0x6a3ff01c, 0x2ab7ea93);
+		if (!mDepartmentBudget_0x728->GetLineItem(5))
+			mDepartmentBudget_0x728->CreateLineItem(5, 0)->SetName(0x6a3ff01c, 0x8bce33e0);
+		if (!mDepartmentBudget_0x724->GetLineItem(4))
+			mDepartmentBudget_0x724->CreateLineItem(4, 0)->SetName(0x6a3ff01c, 0xcbce33d5);
+		if (!mDepartmentBudget_0x728->GetLineItem(6))
+			mDepartmentBudget_0x728->CreateLineItem(6, 0)->SetName(0x6a3ff01c, 0x8bce33e1);
+		if (!mDepartmentBudget_0x724->GetLineItem(5))
 		{
-			cISC4OverlayLayer_0071E7E0 *layer = mRouteOverlay->AddLayer(5, 0);
-			layer->SetTexture(0x6a3ff01c, 0xc3bf3c4);
-			layer->SetFlag(1);
+			cISC4LineItem_0071E7E0 *lineItem = mDepartmentBudget_0x724->CreateLineItem(5, 0);
+			lineItem->SetName(0x6a3ff01c, 0xc3bf3c4);
+			lineItem->SetType(1);
 		}
-		if (!mRouteOverlay->GetLayer(6))
-			mRouteOverlay->AddLayer(6, 0)->SetTexture(0x6a3ff01c, 0xea5f96e7);
+		if (!mDepartmentBudget_0x724->GetLineItem(6))
+			mDepartmentBudget_0x724->CreateLineItem(6, 0)->SetName(0x6a3ff01c, 0xea5f96e7);
 
 		if (!mCellIterator)
 		{

@@ -3,16 +3,16 @@ struct cIGZUnknown
 {
 	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
 };
-struct cISC4Lot_007A8EA0 : cIGZUnknown
+struct cISC4NetworkOccupant_007A8EA0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_007A8EA0(); virtual void vfn_0x20_007A8EA0(); virtual void vfn_0x24_007A8EA0(); virtual void vfn_0x28_007A8EA0(); virtual void vfn_0x2c_007A8EA0(); virtual void vfn_0x30_007A8EA0(); virtual void vfn_0x34_007A8EA0(); virtual void vfn_0x38_007A8EA0(); virtual void vfn_0x3c_007A8EA0(); virtual void vfn_0x40_007A8EA0(); virtual void vfn_0x44_007A8EA0(); virtual void vfn_0x48_007A8EA0(); virtual void vfn_0x4c_007A8EA0(); virtual void vfn_0x50_007A8EA0(); virtual void vfn_0x54_007A8EA0(); virtual void vfn_0x58_007A8EA0(); virtual void vfn_0x5c_007A8EA0(); virtual void vfn_0x60_007A8EA0(); virtual void vfn_0x64_007A8EA0(); virtual void vfn_0x68_007A8EA0(); virtual void vfn_0x6c_007A8EA0(); virtual void vfn_0x70_007A8EA0(); virtual void vfn_0x74_007A8EA0(); virtual void vfn_0x78_007A8EA0(); virtual void vfn_0x7c_007A8EA0(); virtual void vfn_0x80_007A8EA0(); virtual void vfn_0x84_007A8EA0(); virtual void vfn_0x88_007A8EA0(); virtual void vfn_0x8c_007A8EA0(); virtual void vfn_0x90_007A8EA0(); virtual void vfn_0x94_007A8EA0(); virtual void vfn_0x98_007A8EA0(); virtual void vfn_0x9c_007A8EA0(); virtual void vfn_0xa0_007A8EA0(); virtual void vfn_0xa4_007A8EA0(); virtual void vfn_0xa8_007A8EA0(); virtual void vfn_0xac_007A8EA0(); virtual void vfn_0xb0_007A8EA0(); virtual void vfn_0xb4_007A8EA0(); virtual void vfn_0xb8_007A8EA0(); virtual void vfn_0xbc_007A8EA0(); virtual void vfn_0xc0_007A8EA0(); virtual void vfn_0xc4(); virtual void vfn_0xc8_007A8EA0(); virtual void vfn_0xcc_007A8EA0(); virtual void vfn_0xd0_007A8EA0(); virtual void vfn_0xd4_007A8EA0(); virtual void vfn_0xd8_007A8EA0(); virtual void vfn_0xdc_007A8EA0(); virtual void vfn_0xe0_007A8EA0(); virtual void vfn_0xe4_007A8EA0(); virtual void vfn_0xe8_007A8EA0();
-	virtual void GetCell(uint32_t *x, uint32_t *z);   // +0xec
+	virtual void GetOccupiedCell(uint32_t *x, uint32_t *z);   // +0xec
 };
-struct cISC4LotRef_007A8EA0
+struct cISC4NetworkOccupantRef_007A8EA0
 {
-	cISC4Lot_007A8EA0 *object;
-	cISC4LotRef_007A8EA0() : object(0) {}
-	~cISC4LotRef_007A8EA0() { if (object) object->Release(); }
+	cISC4NetworkOccupant_007A8EA0 *object;
+	cISC4NetworkOccupantRef_007A8EA0() : object(0) {}
+	~cISC4NetworkOccupantRef_007A8EA0() { if (object) object->Release(); }
 	void **AsPPVoid();   // 0x4F20A0
 };
 class cRZRect
@@ -35,9 +35,9 @@ struct cGZMessage
 	virtual void vfn_0x40_007A8EA0(); virtual void vfn_0x44_007A8EA0(); virtual void vfn_0x48_007A8EA0();
 	virtual int GetData3();   // +0x4c
 };
-struct cSC4ViewMode_007A8EA0 { virtual void vfn_0x00_007A8EA0(); virtual void vfn_0x04_007A8EA0(); virtual void vfn_0x08_007A8EA0(); virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual int vfn_0x18(); };
-struct cISC4App_007A8EA0 { virtual void vfn_0x00_007A8EA0(); virtual void vfn_0x04_007A8EA0(); virtual void vfn_0x08_007A8EA0(); virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_007A8EA0(); virtual void vfn_0x20_007A8EA0(); virtual void vfn_0x24_007A8EA0(); virtual void vfn_0x28_007A8EA0(); virtual void vfn_0x2c_007A8EA0(); virtual void vfn_0x30_007A8EA0(); virtual void vfn_0x34_007A8EA0(); virtual void vfn_0x38_007A8EA0(); virtual void vfn_0x3c_007A8EA0(); virtual void vfn_0x40_007A8EA0(); virtual void vfn_0x44_007A8EA0(); virtual void vfn_0x48_007A8EA0(); virtual void vfn_0x4c_007A8EA0(); virtual void vfn_0x50_007A8EA0(); virtual void vfn_0x54_007A8EA0(); virtual void vfn_0x58_007A8EA0(); virtual void vfn_0x5c_007A8EA0(); virtual void vfn_0x60_007A8EA0(); virtual void vfn_0x64_007A8EA0(); virtual void vfn_0x68_007A8EA0(); virtual void vfn_0x6c_007A8EA0(); virtual void vfn_0x70_007A8EA0(); virtual void vfn_0x74_007A8EA0(); virtual void vfn_0x78_007A8EA0(); virtual void vfn_0x7c_007A8EA0(); virtual void vfn_0x80_007A8EA0(); virtual void vfn_0x84_007A8EA0(); virtual void vfn_0x88_007A8EA0(); virtual void vfn_0x8c_007A8EA0(); virtual void vfn_0x90_007A8EA0(); virtual void vfn_0x94_007A8EA0(); virtual void vfn_0x98_007A8EA0(); virtual void vfn_0x9c_007A8EA0(); virtual void vfn_0xa0_007A8EA0(); virtual void vfn_0xa4_007A8EA0(); virtual void vfn_0xa8_007A8EA0(); virtual void vfn_0xac_007A8EA0(); virtual void vfn_0xb0_007A8EA0(); virtual void vfn_0xb4_007A8EA0(); virtual void vfn_0xb8_007A8EA0(); virtual void vfn_0xbc_007A8EA0(); virtual void vfn_0xc0_007A8EA0(); virtual cSC4ViewMode_007A8EA0 *vfn_0xc4(); };
-extern cISC4App_007A8EA0 *gApp_007A8EA0;   // 0xB43CEC
+struct cISC4CitySituationManager_007A8EA0 { virtual void vfn_0x00_007A8EA0(); virtual void vfn_0x04_007A8EA0(); virtual void vfn_0x08_007A8EA0(); virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual int GetActiveSituation(); };
+struct cISC4City_007A8EA0 { virtual void vfn_0x00_007A8EA0(); virtual void vfn_0x04_007A8EA0(); virtual void vfn_0x08_007A8EA0(); virtual void vfn_0x0c_007A8EA0(); virtual void vfn_0x10_007A8EA0(); virtual void vfn_0x14_007A8EA0(); virtual void vfn_0x18(); virtual void vfn_0x1c_007A8EA0(); virtual void vfn_0x20_007A8EA0(); virtual void vfn_0x24_007A8EA0(); virtual void vfn_0x28_007A8EA0(); virtual void vfn_0x2c_007A8EA0(); virtual void vfn_0x30_007A8EA0(); virtual void vfn_0x34_007A8EA0(); virtual void vfn_0x38_007A8EA0(); virtual void vfn_0x3c_007A8EA0(); virtual void vfn_0x40_007A8EA0(); virtual void vfn_0x44_007A8EA0(); virtual void vfn_0x48_007A8EA0(); virtual void vfn_0x4c_007A8EA0(); virtual void vfn_0x50_007A8EA0(); virtual void vfn_0x54_007A8EA0(); virtual void vfn_0x58_007A8EA0(); virtual void vfn_0x5c_007A8EA0(); virtual void vfn_0x60_007A8EA0(); virtual void vfn_0x64_007A8EA0(); virtual void vfn_0x68_007A8EA0(); virtual void vfn_0x6c_007A8EA0(); virtual void vfn_0x70_007A8EA0(); virtual void vfn_0x74_007A8EA0(); virtual void vfn_0x78_007A8EA0(); virtual void vfn_0x7c_007A8EA0(); virtual void vfn_0x80_007A8EA0(); virtual void vfn_0x84_007A8EA0(); virtual void vfn_0x88_007A8EA0(); virtual void vfn_0x8c_007A8EA0(); virtual void vfn_0x90_007A8EA0(); virtual void vfn_0x94_007A8EA0(); virtual void vfn_0x98_007A8EA0(); virtual void vfn_0x9c_007A8EA0(); virtual void vfn_0xa0_007A8EA0(); virtual void vfn_0xa4_007A8EA0(); virtual void vfn_0xa8_007A8EA0(); virtual void vfn_0xac_007A8EA0(); virtual void vfn_0xb0_007A8EA0(); virtual void vfn_0xb4_007A8EA0(); virtual void vfn_0xb8_007A8EA0(); virtual void vfn_0xbc_007A8EA0(); virtual void vfn_0xc0_007A8EA0(); virtual cISC4CitySituationManager_007A8EA0 *GetCitySituationManager(); };
+extern cISC4City_007A8EA0 *gCity_007A8EA0;   // 0xB43CEC
 class cGZWin
 {
 public:
@@ -134,7 +134,7 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cGZMessage *message)
 			{
 				elapsed = 0;
 				Update_007A8EA0();
-				if ((mapFlags & 0x10) && gApp_007A8EA0->vfn_0xc4()->vfn_0x18())
+				if ((mapFlags & 0x10) && gCity_007A8EA0->GetCitySituationManager()->GetActiveSituation())
 					redrawNeeded = true;
 			}
 			if (redrawNeeded)
@@ -155,11 +155,11 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cGZMessage *message)
 		cIGZUnknown *occupant = (cIGZUnknown *)message->GetVoid1();
 		if (message->GetData3() == (int)0xc772bf98)
 		{
-			cISC4LotRef_007A8EA0 lot;
-			if (occupant->QueryInterface(0xa821ef94, lot.AsPPVoid()))
+			cISC4NetworkOccupantRef_007A8EA0 network;
+			if (occupant->QueryInterface(0xa821ef94, network.AsPPVoid()))
 			{
 				uint32_t x, z;
-				lot.object->GetCell(&x, &z);
+				network.object->GetOccupiedCell(&x, &z);
 				if (x < cellCountX && z < cellCountZ)
 				{
 					uint32_t bit = (cellCountX * z + x) * 2;

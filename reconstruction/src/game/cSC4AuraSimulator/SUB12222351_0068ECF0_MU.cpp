@@ -113,9 +113,9 @@ public:
 	virtual int GetCellCountZ();   // +0x178
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17C
 };
-struct BuildingFunding_0068ECF0
+struct BudgetItem_0068ECF0
 {
-	BuildingFunding_0068ECF0() : fraction_0068ECF0(0.0f) {}
+	BudgetItem_0068ECF0() : fraction_0068ECF0(0.0f) {}
 	uint32_t department;
 	char pad_0x04[0x18];
 	float fraction_0068ECF0;   // +0x1C
@@ -136,7 +136,7 @@ public:
 	virtual void vfn_0xA0_0068ECF0(); virtual void vfn_0xA4_0068ECF0(); virtual void vfn_0xA8_0068ECF0(); virtual void vfn_0xAC_0068ECF0();
 	virtual void vfn_0xB0_0068ECF0(); virtual void vfn_0xB4_0068ECF0(); virtual void vfn_0xB8_0068ECF0(); virtual void vfn_0xBC_0068ECF0();
 	virtual void vfn_0xC0_0068ECF0(); virtual void vfn_0xC4_0068ECF0(); virtual void vfn_0xC8_0068ECF0();
-	virtual bool GetBuildingFunding(cISCPropertyHolder_0068ECF0 *building, uint32_t line, BuildingFunding_0068ECF0 &funding);   // +0xCC
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_0068ECF0 *building, uint32_t line, BudgetItem_0068ECF0 &budgetItem);   // +0xCC
 };
 extern cISC4BudgetSimulator_0068ECF0 *gBudgetSimulator_0068ECF0;   // 0xB43D64
 
@@ -265,9 +265,9 @@ void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant_0068ECF0 *occu
 			float height = (float)(added ? values[0] : -values[0]);
 			float radius = (float)values[1];
 			uint32_t department = 0;
-			BuildingFunding_0068ECF0 funding;
-			if (gBudgetSimulator_0068ECF0->GetBuildingFunding(properties, 0xaa59670c, funding))
-				department = funding.department;
+			BudgetItem_0068ECF0 budgetItem;
+			if (gBudgetSimulator_0068ECF0->GetBudgetItemForPurpose(properties, 0xaa59670c, budgetItem))
+				department = budgetItem.department;
 			std::map<uint32_t, cISC4SimGrid_0068ECF0<short> *>::iterator it = mDepartmentGrids.find(department);
 			cISC4SimGrid_0068ECF0<short> *grid;
 			if (it == mDepartmentGrids.end())

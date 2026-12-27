@@ -98,8 +98,8 @@ public:
 	virtual void vfn_0x10_004C9520();
 	virtual void vfn_0x14_004C9520();
 	virtual void vfn_0x18_004C9520();
-	virtual cSC4ByteMap_004C9520 *GetLotLandValueMap();   // 0x1c
-	virtual cSC4ByteMap_004C9520 *GetLandValueMap();   // 0x20
+	virtual cSC4ByteMap_004C9520 *GetIntrinsicLandValueMap();   // 0x1c
+	virtual cSC4ByteMap_004C9520 *GetTotalLandValueMap();   // 0x20
 	virtual cSC4FloatMap_004C9520 *GetSlopeMap();   // 0x24
 };
 class cISC4ResidentialSimulator_004C9520
@@ -209,7 +209,7 @@ public:
 	virtual void vfn_0x18_004C9520();
 	virtual void vfn_0x1c_004C9520();
 	virtual void vfn_0x20_004C9520();
-	virtual cSC4ByteMap_004C9520 *GetTrafficMap();   // 0x24
+	virtual cSC4ByteMap_004C9520 *GetCommercialTrafficMap();   // 0x24
 	virtual void vfn_0x28_004C9520();
 	virtual void vfn_0x2c_004C9520();
 	virtual void vfn_0x30_004C9520();
@@ -264,7 +264,7 @@ class cSC4TractModel_004C9520
 {
 public:
 	char pad_0x00[0x47];
-	bool usesLotLandValue;                          // +0x47
+	bool usesIntrinsicLandValue;                          // +0x47
 	cSC4ResponseCurve_004C9520 *landValueCurve;              // +0x48
 	cSC4ResponseCurve_004C9520 *slopeCurve;                  // +0x4C
 	std::vector<cSC4ResponseCurve_004C9520 *> pollutionCurves;   // +0x50, by pollution type
@@ -349,7 +349,7 @@ public:
 	virtual void vfn_0x7c_004C9520();
 	virtual cSC4TractModel_004C9520 *GetTractModel(int type);   // 0x80
 };
-class cSC4DevelopmentSimulator_004C9520 : public cSC4DemandBase_004C9520
+class cISC4BuildingDevelopmentSimulator_004C9520 : public cSC4DemandBase_004C9520
 {
 public:
 	char pad_0x04[0x9c - 4];
@@ -374,7 +374,7 @@ public:
 
 extern cISC4Simulator_004C9520 *gSimulator_004C9520;                  // 0xB43D5C
 extern cISC4AuraSimulator_004C9520 *gAuraSimulator_004C9520;          // 0xB43D60
-extern cSC4DevelopmentSimulator_004C9520 *gDevelopmentSimulator_004C9520;   // 0xB43D68
+extern cISC4BuildingDevelopmentSimulator_004C9520 *gBuildingDevelopmentSimulator_004C9520;   // 0xB43D68
 extern cISC4CommercialSimulator_004C9520 *gCommercialSimulator_004C9520;   // 0xB43D6C
 extern cISC4CrimeSimulator_004C9520 *gCrimeSimulator_004C9520;        // 0xB43D70
 extern cISC4LandValueSimulator_004C9520 *gLandValueSimulator_004C9520;   // 0xB43D88
@@ -395,7 +395,7 @@ extern "C" int __cdecl atexit(void (__cdecl *function)());
 #pragma code_seg(".text$004C9520")
 void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 {
-	cSC4DevelopmentSimulator_004C9520 *simulator = gDevelopmentSimulator_004C9520;
+	cISC4BuildingDevelopmentSimulator_004C9520 *simulator = gBuildingDevelopmentSimulator_004C9520;
 	cSC4TractModel_004C9520 *model = simulator->GetTractModel(type);
 	int shift = model->desirabilityMap->GetCellShift();
 	int tractX = x >> shift;
@@ -405,8 +405,8 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 
 	if (model->landValueCurve)
 	{
-		cSC4ByteMap_004C9520 *map = model->usesLotLandValue ? gLandValueSimulator_004C9520->GetLotLandValueMap()
-			: gLandValueSimulator_004C9520->GetLandValueMap();
+		cSC4ByteMap_004C9520 *map = model->usesIntrinsicLandValue ? gLandValueSimulator_004C9520->GetIntrinsicLandValueMap()
+			: gLandValueSimulator_004C9520->GetTotalLandValueMap();
 		int value = map->GetValueAtCell(x, z);
 		int effect = (int)model->landValueCurve->Evaluate(value);
 		DebugPrintf_004C9520("|   + land value effect, f(value: %d): %d\n", value, effect);
@@ -531,7 +531,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 		DebugPrintf_004C9520("|   + crime effect (disabled)\n");
 	if (model->trafficCurve)
 	{
-		int value = gTrafficSimulator_004C9520->GetTrafficMap()->GetValueAtCell(x, z);
+		int value = gTrafficSimulator_004C9520->GetCommercialTrafficMap()->GetValueAtCell(x, z);
 		int effect = (int)model->trafficCurve->Evaluate(value);
 		DebugPrintf_004C9520("|   + traffic effect, f(%d): %d\n", value, effect);
 		total += effect;

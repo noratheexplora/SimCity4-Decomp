@@ -32,7 +32,7 @@ public:
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
 };
-class cISC4PickResult
+class cIS3DModelInstance
 {
 public:
 	virtual bool QueryInterface(unsigned int iid, void **out);
@@ -40,22 +40,22 @@ public:
 	virtual unsigned int Release();
 	virtual cIGZUnknown *GetObject();                     // +0x0c
 };
-class cISC4Renderer
+class cISC43DRender
 {
 public:
 	VFN4(0x0) VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN4(0x4) VFN4(0x5) VFN4(0x6) VFN4(0x7)
 	VFN4(0x8) VFN4(0x9) VFN4(0xa) VFN4(0xb) VFN4(0xc) VFN4(0xd) VFN4(0xe) VFN4(0xf)
 	virtual void vfn_0x100();
-	virtual bool Pick(int screenX, int screenY, int mode, cISC4PickResult **result);   // +0x104
+	virtual bool Pick(int screenX, int screenY, int mode, cIS3DModelInstance **result);   // +0x104
 };
-extern cISC4Renderer *DAT_00b43dd0;   // 0xB43DD0
+extern cISC43DRender *DAT_00b43dd0;   // 0xB43DD0
 class cISC4View3DWin
 {
 public:
 	VFN4(0x0) VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN4(0x4) VFN4(0x5) VFN4(0x6) VFN4(0x7) VFN4(0x8)
 	virtual bool PickTerrain(int screenX, int screenY, cS3DVector3 *position, bool allowOutside);   // +0x90
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0();
-	virtual void SetCursor(unsigned int cursorId);        // +0xa4
+	virtual void ClearCursorText(unsigned int cursorId);        // +0xa4
 };
 class cISC4City
 {
@@ -118,8 +118,8 @@ private:
 #pragma code_seg(".text$00563140")
 bool cSC4ViewInputControlPlayerDrive::PickOccupant(int screenX, int screenY, void **occupant)
 {
-	cISC4Renderer *renderer = DAT_00b43dd0;
-	cISC4PickResult *result = 0;
+	cISC43DRender *renderer = DAT_00b43dd0;
+	cIS3DModelInstance *result = 0;
 	bool found = false;
 	*occupant = 0;
 	if (renderer->Pick(screenX, screenY, mPickMode, &result))
@@ -171,7 +171,7 @@ bool cSC4ViewInputControlPlayerDrive::OnMouseMove(int screenX, int screenY, unsi
 		else
 		{
 			mHoverOccupant.Clear();
-			mView->SetCursor(0xab73510c);
+			mView->ClearCursorText(0xab73510c);
 		}
 	}
 	return true;

@@ -137,20 +137,20 @@ public:
 	SLOT_007EC980(0x74) SLOT_007EC980(0x78) SLOT_007EC980(0x7c) SLOT4_007EC980(0x8) SLOT_007EC980(0x90)
 	virtual uint32_t GetCount(uint32_t id);                // +0x94
 };
-class cISC4AutomataManager_007EC980
+class cISC4CitySituationManager_007EC980
 {
 public:
 	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT_007EC980(0x40) SLOT_007EC980(0x44) SLOT_007EC980(0x48)
 	virtual bool vfn_0x4c(uint32_t id);
 };
-class cISC4App_007EC980
+class cISC4City_007EC980
 {
 public:
 	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT4_007EC980(0x4) SLOT4_007EC980(0x5) SLOT4_007EC980(0x6) SLOT4_007EC980(0x7) SLOT4_007EC980(0x8)
 	SLOT4_007EC980(0x9) SLOT4_007EC980(0xa) SLOT4_007EC980(0xb) SLOT_007EC980(0xc0)
-	virtual cISC4AutomataManager_007EC980 *GetAutomataManager();    // +0xc4
+	virtual cISC4CitySituationManager_007EC980 *GetCitySituationManager();    // +0xc4
 };
-extern cISC4App_007EC980 *gApp_007EC980;   // 0x00B43CEC
+extern cISC4City_007EC980 *gCity_007EC980;   // 0x00B43CEC
 
 class cIGZBuffer
 {
@@ -223,8 +223,8 @@ public:
 #pragma code_seg(".text$007EC980")
 void cSC4View3DWin_007EC980::AddAutomataToItemList(cISC4AutomataCollection_007EC980 *automata, cItemList_007EC980 &items)
 {
-	cISC4AutomataManager_007EC980 *manager = gApp_007EC980->GetAutomataManager();
-	if (!manager || !automata)
+	cISC4CitySituationManager_007EC980 *situationManager = gCity_007EC980->GetCitySituationManager();
+	if (!situationManager || !automata)
 		return;
 	std::vector<cAutomataEntry_007EC980> &entries = automata->GetEntries();
 	std::vector<cAutomataEntry_007EC980>::iterator end = entries.end();
@@ -245,7 +245,7 @@ void cSC4View3DWin_007EC980::AddAutomataToItemList(cISC4AutomataCollection_007EC
 			if (!name.empty())
 			{
 				uint32_t icon = 0x144161ec;
-				if (manager->vfn_0x4c(it->id))
+				if (situationManager->vfn_0x4c(it->id))
 					GetPropertyValue_007EC980(holder, 0xabe1af70, icon);
 				else
 					GetPropertyValue_007EC980(holder, 0x8a2602b8, icon);

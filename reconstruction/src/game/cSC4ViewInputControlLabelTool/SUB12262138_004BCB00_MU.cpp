@@ -21,7 +21,7 @@ public:
 	V64 V16 V4 V4 V4 V2 V1
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
 	V1
-	virtual void CellToPosition(int cellX, int cellZ, float *x, float *z) = 0;   // +0x184
+	virtual void CellCenterToPosition(int cellX, int cellZ, float *x, float *z) = 0;   // +0x184
 };
 
 class cISC4Occupant_004BCB00
@@ -33,15 +33,15 @@ public:
 	virtual unsigned vfn_0x98(int kind) = 0;      // +0x98
 };
 
-class cISC4OccupantGrid_004BCB00
+class cISC4TrafficNetwork_004BCB00
 {
 public:
 	V8
-	virtual cISC4Occupant_004BCB00 *GetOccupant(int cellX, int cellZ, unsigned type, int which) = 0;   // +0x20
+	virtual cISC4Occupant_004BCB00 *FindNetworkTile(int cellX, int cellZ, unsigned type, int which) = 0;   // +0x20
 };
 
 extern cISC4City_004BCB00 *DAT_00b43cec_004BCB00;
-extern cISC4OccupantGrid_004BCB00 *DAT_00b43d54_004BCB00;
+extern cISC4TrafficNetwork_004BCB00 *DAT_00b43d54_004BCB00;
 
 #pragma code_seg(".text$004BCB00")
 void __stdcall FUN_004bcb00_004BCB00(cS3DVector3_004BCB00 *pos, int *orientation)
@@ -52,7 +52,7 @@ void __stdcall FUN_004bcb00_004BCB00(cS3DVector3_004BCB00 *pos, int *orientation
 	*orientation = 1;
 	DAT_00b43cec_004BCB00->PositionToCell(pos->x, pos->z, &cellX, &cellZ);
 	cS3DVector3_004BCB00 offset(0.0f, 0.0f, 0.0f);
-	cISC4Occupant_004BCB00 *occupant = DAT_00b43d54_004BCB00->GetOccupant(cellX, cellZ, 0x40b, 0);
+	cISC4Occupant_004BCB00 *occupant = DAT_00b43d54_004BCB00->FindNetworkTile(cellX, cellZ, 0x40b, 0);
 	if (occupant)
 	{
 		int count = 0;
@@ -112,11 +112,11 @@ void __stdcall FUN_004bcb00_004BCB00(cS3DVector3_004BCB00 *pos, int *orientation
 			}
 		}
 	}
-	DAT_00b43cec_004BCB00->CellToPosition(cellX, cellZ, &pos->x, &pos->z);
+	DAT_00b43cec_004BCB00->CellCenterToPosition(cellX, cellZ, &pos->x, &pos->z);
 	*pos += offset;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.5
-// fixes-bug: best draft adds the x offset before CellToPosition overwrites pos->x (orig adds offset.x after it) and reads is[3] before assigning it
+// fixes-bug: best draft adds the x offset before CellCenterToPosition overwrites pos->x (orig adds offset.x after it) and reads is[3] before assigning it
 // improves: 004BCB00
 // submitted: noratheexplora; model Claude Opus 5.6

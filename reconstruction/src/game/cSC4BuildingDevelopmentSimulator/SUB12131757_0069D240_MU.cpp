@@ -66,8 +66,8 @@ struct cISC4Demand_0069D240 {
     V1 virtual void AddRef(); virtual void Release();
     virtual void Init();
     V4 V4 V4 V1 V1
-    virtual void SetMax(float f);
-    virtual void SetValue(int v);
+    virtual void SetSupplyValue(float f);
+    virtual void SetDemandValue(int v);
 };
 struct cSC4Demand_0069D240 {
     cSC4Demand_0069D240();
@@ -75,28 +75,28 @@ struct cSC4Demand_0069D240 {
     void* operator new(unsigned n) { return GZNewArray_0069D240(n); }
 };
 struct IRef_0069D240 { V1 virtual void AddRef(); virtual void Release(); };
-struct IResMgr_0069D240 {
+struct cISTETerrain_0069D240 {
     V1 virtual void AddRef(); virtual void Release(); V4
     virtual int GetA();
     virtual int GetB();
 };
-struct IAudio_0069D240 { V16 V1 V1 V1 virtual void Register(void* t, int kind, cRZString& name, int f); };
+struct cISC4Simulator_0069D240 { V16 V1 V1 V1 virtual void AddAgent(void* t, int kind, cRZString& name, int f); };
 struct IMsgServer_0069D240 { V1 virtual void AddRef(); V1 V1 V1 virtual void AddNotification(void* t, unsigned long id); };
 struct ICheats_0069D240 { V4 V1 V1 virtual void Register(unsigned long id, const char* name, int f); };
 struct IStrings_0069D240 { V1 V1 V1 virtual void SetString(unsigned long id, cRZString& s); V1 V1 V1 virtual void Bind(void* t, unsigned long id); };
 struct IExemplarCB_0069D240 { V1 V1 virtual void Release(); V4 virtual void Add(void* fn, void* self); };
-struct cISC4City_0069D240 {
+struct cIGZPersistResourceManager_0069D240 {
     V1 virtual void AddRef(); V16
     virtual int Query(void** out, unsigned long id);
 };
-struct IZoneMgr_0069D240 { V1 virtual void AddRef(); V16 V16 virtual IRef_0069D240* Get88(); };
-extern cISC4City_0069D240* gCity_0069D240;          // b43ca8
-extern IZoneMgr_0069D240* gZ1_0069D240;              // b43cec
+struct cISC4City_0069D240 { V1 virtual void AddRef(); V16 V16 virtual IRef_0069D240* GetOccupantManager(); };
+extern cIGZPersistResourceManager_0069D240* gResourceManager_0069D240;          // b43ca8
+extern cISC4City_0069D240* gSC4City_0069D240;              // b43cec
 extern IRef_0069D240* gB43d14_0069D240; extern IRef_0069D240* gB43d08_0069D240; extern IRef_0069D240* gB43d88_0069D240; extern IRef_0069D240* gB43da0_0069D240;
-extern IResMgr_0069D240* gB43cf4_0069D240; extern IRef_0069D240* gB43d20_0069D240; extern IRef_0069D240* gB43d24_0069D240;
+extern cISTETerrain_0069D240* gB43cf4_0069D240; extern IRef_0069D240* gB43d20_0069D240; extern IRef_0069D240* gB43d24_0069D240;
 extern IMsgServer_0069D240* gMsgServer_0069D240;     // b43ccc
 extern ICheats_0069D240* gCheats_0069D240;           // b43cb0
-extern IAudio_0069D240* gAudio_0069D240;             // b43d5c
+extern cISC4Simulator_0069D240* gSimulator_0069D240;             // b43d5c
 extern IStrings_0069D240* gStrings_0069D240;         // b43cac
 extern const char* gName1_0069D240; extern const char* gName2_0069D240; extern const char* gName3_0069D240;
 struct MapNode_0069D240 {
@@ -137,11 +137,11 @@ struct cSC4BuildingDevelopmentSimulator_0069D240 {
     void* vt0; void* vt4; void* vt8; int mC;
     bool m10; bool mInit; char pad_0x12[6];
     IMsgServer_0069D240* m18;
-    IZoneMgr_0069D240* m1c;
+    cISC4City_0069D240* m1c;
     IRef_0069D240* m20;
-    cISC4City_0069D240* m24;
+    cIGZPersistResourceManager_0069D240* m24;
     IRef_0069D240* m28; IRef_0069D240* m2c; IRef_0069D240* m30; IRef_0069D240* m34;
-    IResMgr_0069D240* m38;
+    cISTETerrain_0069D240* m38;
     int m3c, m40, m44;
     cISC4SimGrid_0069D240* m48;
     int m4c;
@@ -162,7 +162,7 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
     {
         mInit = true;
         StaticInit_0069D240(this);
-        cISC4City_0069D240* c = gCity_0069D240;
+        cIGZPersistResourceManager_0069D240* c = gResourceManager_0069D240;
         if (c)
         {
             IExemplarCB_0069D240* p = 0;
@@ -178,9 +178,9 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
             for (MapNode_0069D240* n = m5c.header->left; n != m5c.header; n = NextNode_0069D240(n))
                 m50[(DeveloperType_0069D240)n->key] = 0;
         }
-        if (!m24) { m24 = gCity_0069D240; m24->AddRef(); }
-        if (!m1c) { m1c = gZ1_0069D240; m1c->AddRef(); }
-        if (!m20) { m20 = m1c->Get88(); m20->AddRef(); }
+        if (!m24) { m24 = gResourceManager_0069D240; m24->AddRef(); }
+        if (!m1c) { m1c = gSC4City_0069D240; m1c->AddRef(); }
+        if (!m20) { m20 = m1c->GetOccupantManager(); m20->AddRef(); }
         if (!m28) { m28 = gB43d14_0069D240; m28->AddRef(); }
         if (!m2c) { m2c = gB43d08_0069D240; m2c->AddRef(); }
         if (!m30) { m30 = gB43d88_0069D240; m30->AddRef(); }
@@ -205,8 +205,8 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
             m70 = (cISC4Demand_0069D240*)new cSC4Demand_0069D240;
             m70->AddRef();
             m70->Init();
-            m70->SetMax(100.0f);
-            m70->SetValue(0);
+            m70->SetSupplyValue(100.0f);
+            m70->SetDemandValue(0);
         }
         else
             m70->Init();
@@ -222,12 +222,12 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
             m18->AddNotification((char*)this + 8, 0x0b99ae81);
             gCheats_0069D240->Register(0x0b99ae81, "PlaceBuilding", 0);
         }
-        IAudio_0069D240* audio = gAudio_0069D240;
+        cISC4Simulator_0069D240* simulator = gSimulator_0069D240;
         cRZString name("cSC4BuildingDevelopmentSimulator");
-        audio->Register((char*)this + 8, 0, name, 2);
-        audio->Register((char*)this + 8, 4, name, 2);
-        audio->Register((char*)this + 8, 6, name, 2);
-        audio->Register((char*)this + 8, 10, name, 2);
+        simulator->AddAgent((char*)this + 8, 0, name, 2);
+        simulator->AddAgent((char*)this + 8, 4, name, 2);
+        simulator->AddAgent((char*)this + 8, 6, name, 2);
+        simulator->AddAgent((char*)this + 8, 10, name, 2);
         IStrings_0069D240* s = gStrings_0069D240;
         if (s)
         {

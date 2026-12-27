@@ -30,9 +30,9 @@ public:
 	V4 V1 V1 V1
 	virtual void GetPosition(cS3DVector3_0055D9D0 &position);             // +0x1c
 	V4 V1 V1 V1
-	virtual void GetDirection(cS3DVector3_0055D9D0 &direction);           // +0x3c
+	virtual void GetOrientation(cS3DVector3_0055D9D0 &direction);           // +0x3c
 	V1
-	virtual float GetLength();                                   // +0x44
+	virtual float GetRadius();                                   // +0x44
 	V4 V4 V4 V1
 	virtual bool HasFlag_0055D9D0(int flag);                              // +0x7c
 	V16 V16 V16 V16 V16 V16 V16 V4 V1 V1
@@ -68,8 +68,8 @@ float cSC4Vehicle_0055D9D0::GetSafeDistance()
 		cS3DVector3_0055D9D0 leaderPosition;
 		cS3DVector3_0055D9D0 leaderDirection;
 		leader->GetPosition(leaderPosition);
-		leader->GetDirection(leaderDirection);
-		cS3DVector3_0055D9D0 leaderRear = leaderPosition - leaderDirection * leader->GetLength();
+		leader->GetOrientation(leaderDirection);
+		cS3DVector3_0055D9D0 leaderRear = leaderPosition - leaderDirection * leader->GetRadius();
 		float rearDistance = (leaderRear - position).Length();
 		leaderDistance = (leaderPosition - position).Length();
 		if (leaderDistance >= rearDistance)

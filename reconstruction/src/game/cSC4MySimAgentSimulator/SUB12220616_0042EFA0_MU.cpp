@@ -3,11 +3,11 @@
 #include "cRZAutoRefCount.h"
 #define SLOT_0042EFA0(n) virtual void vfn_##n() = 0;
 #define SLOT4_0042EFA0(n) SLOT_0042EFA0(n##0) SLOT_0042EFA0(n##4) SLOT_0042EFA0(n##8) SLOT_0042EFA0(n##c)
-class cISC4Occupant_0042EFA0 : public cIGZUnknown              // the interface names are guesses
+class cISC4MySim_0042EFA0 : public cIGZUnknown              // the interface names are guesses
 {
 public:
 	SLOT_0042EFA0(0x0c) SLOT4_0042EFA0(0x1) SLOT4_0042EFA0(0x2) SLOT4_0042EFA0(0x3) SLOT4_0042EFA0(0x4) SLOT4_0042EFA0(0x5) SLOT4_0042EFA0(0x6) SLOT4_0042EFA0(0x7) SLOT4_0042EFA0(0x8) SLOT4_0042EFA0(0x9) SLOT_0042EFA0(0xa0)
-	virtual void vfn_0xa4(uint32_t value) = 0;        // +0xa4
+	virtual void DoScriptCommand(uint32_t value) = 0;        // +0xa4
 };
 class cIGZMessage2_0042EFA0 : public cIGZUnknown
 {
@@ -16,16 +16,16 @@ public:
 	virtual uint32_t GetType() = 0;                   // +0x10
 	SLOT_0042EFA0(0x14) SLOT_0042EFA0(0x18) SLOT_0042EFA0(0x1c) SLOT_0042EFA0(0x20)
 	virtual uint32_t GetData1() = 0;                  // +0x24
-	virtual uint32_t GetData2() = 0;                  // +0x28
+	virtual uint32_t GetVoid1() = 0;                  // +0x28
 	SLOT_0042EFA0(0x2c) SLOT_0042EFA0(0x30) SLOT_0042EFA0(0x34)
-	virtual uint32_t GetData3() = 0;                  // +0x38
-	virtual cIGZString *GetString() = 0;              // +0x3c
+	virtual uint32_t GetData2() = 0;                  // +0x38
+	virtual cIGZString *GetVoid2() = 0;              // +0x3c
 	SLOT_0042EFA0(0x40) SLOT_0042EFA0(0x44) SLOT_0042EFA0(0x48)
-	virtual uint32_t GetData4() = 0;                  // +0x4c
+	virtual uint32_t GetData3() = 0;                  // +0x4c
 	SLOT4_0042EFA0(0x5)
-	virtual uint32_t GetData5() = 0;                  // +0x60
+	virtual uint32_t GetData4() = 0;                  // +0x60
 	SLOT_0042EFA0(0x64) SLOT_0042EFA0(0x68) SLOT_0042EFA0(0x6c) SLOT4_0042EFA0(0x7)
-	virtual cIGZUnknown *GetObject() = 0;             // +0x80
+	virtual cIGZUnknown *GetIGZUnknown() = 0;             // +0x80
 };
 class cIGZMessage2Standard_0042EFA0 : public cIGZUnknown
 {
@@ -50,7 +50,7 @@ class cIGZMessageServer2_0042EFA0 : public cIGZUnknown
 {
 public:
 	SLOT_0042EFA0(0x0c)
-	virtual void MessageSend(cIGZMessage2Standard_0042EFA0 *message, int) = 0;   // +0x10
+	virtual void MessagePost(cIGZMessage2Standard_0042EFA0 *message, int) = 0;   // +0x10
 };
 extern cIGZMessageServer2_0042EFA0 *DAT_00b43ccc_0042EFA0;
 unsigned long RZHexToULong_0042EFA0(const char *text);         // 0x0090FCEF
@@ -94,73 +94,73 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2_0042EFA0 *message)
 	switch (message->GetType())
 	{
 	case 0x44778230:
-		vfn_42eae0_0042EFA0(message->GetData3());
+		vfn_42eae0_0042EFA0(message->GetData2());
 		break;
 	case 0x230e27ac:
 		if (message->GetData1() == 0xeb6f3c97)
 		{
-			cRZCmdLine_0042EFA0 arguments(message->GetString()->ToChar());
+			cRZCmdLine_0042EFA0 arguments(message->GetVoid2()->ToChar());
 			cRZString value;
 			if (arguments.IsSwitchPresent(cRZString("print"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0x0b6f3e27);
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("newjob"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0xab6f3e2d);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("newhouse"), value, true))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0x4b6f3ebf);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 			else if (arguments.IsSwitchPresent(cRZString("dispatch")))
 			{
 				cMessageHolder_0042EFA0 request(new cRZMessage2Standard_0042EFA0);
 				request->SetType(0x0bb04126);
 				request->SetData1(RZHexToULong_0042EFA0(value.ToChar()));
-				DAT_00b43ccc_0042EFA0->MessageSend(request, 0);
+				DAT_00b43ccc_0042EFA0->MessagePost(request, 0);
 			}
 		}
 		break;
 	case 0x0a36f1e9:
-		vfn_42e7f0_0042EFA0(message->GetData3(), message->GetData4());
+		vfn_42e7f0_0042EFA0(message->GetData2(), message->GetData3());
 		break;
 	case 0x8a09fa6c:
 	{
-		cRZAutoRefCount<cISC4Occupant_0042EFA0> occupant;
-		if (message->GetObject()->QueryInterface(0x0a1da42f, occupant.AsPPVoid()))
-			occupant->vfn_0xa4(message->GetData1());
+		cRZAutoRefCount<cISC4MySim_0042EFA0> mySim;
+		if (message->GetIGZUnknown()->QueryInterface(0x0a1da42f, mySim.AsPPVoid()))
+			mySim->DoScriptCommand(message->GetData1());
 		break;
 	}
 	case 0x99ef1143:
-		if (message->GetData4() == 0x278128a0)
+		if (message->GetData3() == 0x278128a0)
 		{
-			uint32_t agent = message->GetData2();
-			vfn_42e880_0042EFA0(agent, message->GetData5());
+			uint32_t agent = message->GetVoid1();
+			vfn_42e880_0042EFA0(agent, message->GetData4());
 		}
 		break;
 	case 0x99ef1142:
 	{
-		uint32_t kind = message->GetData4();
+		uint32_t kind = message->GetData3();
 		if (kind == 0x278128a0)
-			vfn_42e690_0042EFA0(message->GetData2());
+			vfn_42e690_0042EFA0(message->GetVoid1());
 		else if (kind == 0x69d25c5f)
-			vfn_42e750_0042EFA0(message->GetData2());
+			vfn_42e750_0042EFA0(message->GetVoid1());
 	}
 		// fall through
 	case 0x99ef1145:
-		if (message->GetData4() == 0x278128a0)
+		if (message->GetData3() == 0x278128a0)
 		{
-			uint32_t agent = message->GetData2();
-			message->GetData5();
+			uint32_t agent = message->GetVoid1();
+			message->GetData4();
 			vfn_42e6f0_0042EFA0(agent);
 		}
 		break;
@@ -172,10 +172,10 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2_0042EFA0 *message)
 		vfn_42e640_0042EFA0(message);
 		break;
 	case 0xea1f0dcd:
-		vfn_42e7a0_0042EFA0(message->GetData1(), message->GetData3());
+		vfn_42e7a0_0042EFA0(message->GetData1(), message->GetData2());
 		break;
 	case 0xea0d163e:
-		vfn_42e840_0042EFA0(message->GetData3(), message->GetData4());
+		vfn_42e840_0042EFA0(message->GetData2(), message->GetData3());
 		break;
 	}
 	return true;

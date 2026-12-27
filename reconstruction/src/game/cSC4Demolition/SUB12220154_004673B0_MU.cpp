@@ -18,7 +18,7 @@ struct cS3DBoundingBox_004672E0
 	}
 };
 
-struct cISC4BuildingOccupant_004672E0
+struct cISC4NetworkOccupant_004672E0
 {
 	virtual void vfn_0x00_004672E0();
 	virtual void AddRef();
@@ -27,13 +27,13 @@ struct cISC4BuildingOccupant_004672E0
 	virtual void vfn_0x20_004672E0(); virtual void vfn_0x24_004672E0(); virtual void vfn_0x28_004672E0(); virtual void vfn_0x2c_004672E0(); virtual void vfn_0x30_004672E0();
 	virtual void vfn_0x34_004672E0(); virtual void vfn_0x38_004672E0(); virtual void vfn_0x3c_004672E0(); virtual void vfn_0x40_004672E0(); virtual void vfn_0x44_004672E0();
 	virtual void vfn_0x48_004672E0(); virtual void vfn_0x4c_004672E0(); virtual void vfn_0x50_004672E0(); virtual void vfn_0x54_004672E0();
-	virtual bool vfn_0x58(int value);
+	virtual bool IsOfType(int value);
 };
 struct cISC4Occupant_004672E0
 {
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual void vfn_0x04_004672E0(); virtual void vfn_0x08_004672E0(); virtual void vfn_0x0c_004672E0(); virtual void vfn_0x10_004672E0(); virtual void vfn_0x14_004672E0();
-	virtual cISCPropertyHolder_004672E0 *GetProperties();      // +0x18
+	virtual cISCPropertyHolder_004672E0 *AsPropertyHolder();      // +0x18
 	virtual uint32_t GetType();                       // +0x1c
 	virtual void vfn_0x20_004672E0(); virtual void vfn_0x24_004672E0();
 	virtual void GetBoundingBox(float *minimum, float *maximum);   // +0x28
@@ -72,7 +72,7 @@ struct cISC4DemolitionSource_004672E0
 	virtual void vfn_0x78_004672E0(); virtual void vfn_0x7c_004672E0(); virtual void vfn_0x80_004672E0(); virtual void vfn_0x84_004672E0(); virtual void vfn_0x88_004672E0();
 	virtual int vfn_0x8c();
 };
-struct cSC4View_004672E0
+struct SC4ViewUtilities_004672E0
 {
 	char pad_0x00[0x154];
 	float zoomScale;                                  // +0x154
@@ -88,7 +88,7 @@ extern uint32_t gLargeEffectExtent_004672E0;                   // 0xB07F44
 extern const float gEffectValues_004672E0[3];                  // 0xB215EC
 extern cSC4OptionsOwner_004672E0 *gOptionsOwner_004672E0;               // 0xB43CC4
 extern cISC4EffectsManager_004672E0 *gEffectsManager_004672E0;          // 0xB43D1C
-extern cSC4View_004672E0 *gView_004672E0;                               // 0xB43DD8
+extern SC4ViewUtilities_004672E0 *gViewUtilities_004672E0;                               // 0xB43DD8
 
 #pragma code_seg(".text$004672E0")
 static __declspec(noinline) bool IsOccupantTooSmall_004672E0(cISC4Occupant_004672E0 *occupant, float *extentOut)
@@ -102,7 +102,7 @@ static __declspec(noinline) bool IsOccupantTooSmall_004672E0(cISC4Occupant_00467
 	float extent = *std::max_element(size, size + 3);
 	if (extentOut)
 		*extentOut = extent;
-	return extent * gView_004672E0->zoomScale < gOptionsOwner_004672E0->options->smallestEffectExtent;
+	return extent * gViewUtilities_004672E0->zoomScale < gOptionsOwner_004672E0->options->smallestEffectExtent;
 }
 #pragma code_seg()
 
@@ -120,10 +120,10 @@ static __declspec(noinline) bool AddOccupantEffectFlags_004672E0(cISC4Occupant_0
 		break;
 	case 0xc772bf98:
 	{
-		cRZAutoRefCount<cISC4BuildingOccupant_004672E0> building;
-		if (occupant->QueryInterface(0xa821ef94, (void **)&building.p) && !building->vfn_0x58(2))
+		cRZAutoRefCount<cISC4NetworkOccupant_004672E0> network;
+		if (occupant->QueryInterface(0xa821ef94, (void **)&network.p) && !network->IsOfType(2))
 		{
-			if (building->vfn_0x58(1))
+			if (network->IsOfType(1))
 				*effectId |= 0x50;
 			else
 				*effectId |= 0x40;
@@ -135,7 +135,7 @@ static __declspec(noinline) bool AddOccupantEffectFlags_004672E0(cISC4Occupant_0
 	case 0xa823821e:
 	{
 		bool enabled;
-		if (!ReadBool_004672E0(occupant->GetProperties(), 0x8a5e5db8, &enabled) || !enabled)
+		if (!ReadBool_004672E0(occupant->AsPropertyHolder(), 0x8a5e5db8, &enabled) || !enabled)
 			return false;
 		if (occupant->IsOccupantGroup(0x5004))
 			*effectId |= 0x20;
@@ -174,7 +174,7 @@ void __stdcall DoDemolishOccupantEffect_004672E0(cISC4Occupant_004672E0 *occupan
 				if (atCursor)
 				{
 					cS3DVector3_004672E0 ray[2];
-					gView_004672E0->ScreenToWorldRay(cursorX, cursorY, &ray[0], &ray[1]);
+					gViewUtilities_004672E0->ScreenToWorldRay(cursorX, cursorY, &ray[0], &ray[1]);
 					effect->SetVectors(9, ray, 2);
 				}
 				if (source && source->vfn_0x8c() && source->vfn_0x8c() != 1)

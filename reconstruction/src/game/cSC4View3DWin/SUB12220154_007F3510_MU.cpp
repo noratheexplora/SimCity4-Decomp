@@ -52,7 +52,7 @@ class cISC4OccupantFilter_007F3510 : public cIGZUnknown
 {
 public:
 	SLOT_007F3510(0c) SLOT_007F3510(10)
-	virtual uint32_t GetType();                        // +0x14
+	virtual uint32_t GetGZCLSID();                        // +0x14
 };
 class cFilterInterface0x4_007F3510
 {
@@ -72,7 +72,7 @@ class cViewOccupantFilter_007F3510 : public cSC4OccupantFilter_007F3510   // vta
 {
 public:
 	cViewOccupantFilter_007F3510() : field_0x0c(false), field_0x0d(false), field_0x0e(false) {}
-	virtual uint32_t GetType();
+	virtual uint32_t GetGZCLSID();
 	virtual void vfn_b_0x00_007F3510();
 	bool field_0x0c, field_0x0d, field_0x0e;
 };
@@ -156,7 +156,7 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 		cISC4OccupantFilter_007F3510 *current = occupantFilter;
 		cRZAutoRefCount<cViewOccupantFilter_007F3510> filter(new cViewOccupantFilter_007F3510);
 		cRZAutoRefCount<cISC4OccupantFilter_007F3510> viewFilter;
-		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetType() == 0x8a7a1c2c)
+		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetGZCLSID() == 0x8a7a1c2c)
 		{
 			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(current);
 			filter->field_0x0d = old->field_0x0d;
@@ -171,7 +171,7 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 		cISC4OccupantFilter_007F3510 *current = occupantFilter;
 		cRZAutoRefCount<cViewOccupantFilter_007F3510> filter(new cSC4RealisticOccupantFilter_007F3510);
 		cRZAutoRefCount<cISC4OccupantFilter_007F3510> viewFilter;
-		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetType() == 0x8a7a1c2c)
+		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetGZCLSID() == 0x8a7a1c2c)
 		{
 			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(current);
 			filter->field_0x0d = !old->field_0x0d;

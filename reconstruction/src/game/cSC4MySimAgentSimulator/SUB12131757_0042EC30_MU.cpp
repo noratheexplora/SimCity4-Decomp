@@ -31,18 +31,18 @@ template <class T> struct AutoRef_0042EC30 {
     operator T*() const { return p; }
 };
 struct cISC4MySim_0042EC30 : cIGZUnknown2_0042EC30 {};
-struct cISC4Occupant2_0042EC30 : cIGZUnknown2_0042EC30 {
+struct cISC4Advisor_0042EC30 : cIGZUnknown2_0042EC30 {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30();
-    virtual int GetType();
+    virtual int GetID();
 };
-// STLport 4.5.3 map<uint, cISC4Occupant2_0042EC30*> node / header (header held by pointer)
+// STLport 4.5.3 map<uint, cISC4Advisor_0042EC30*> node / header (header held by pointer)
 struct MapNode_0042EC30 {
     int color;
     MapNode_0042EC30* parent;
     MapNode_0042EC30* left;
     MapNode_0042EC30* right;
     unsigned long key;
-    cISC4Occupant2_0042EC30* value;
+    cISC4Advisor_0042EC30* value;
 };
 struct OccMap_0042EC30 { MapNode_0042EC30* header; };
 __forceinline MapNode_0042EC30* NextNode_0042EC30(MapNode_0042EC30* n)
@@ -66,9 +66,9 @@ __forceinline MapNode_0042EC30* NextNode_0042EC30(MapNode_0042EC30* n)
     }
     return n;
 }
-struct cISC4MySimPool_0042EC30 : cIGZUnknown2_0042EC30 {
+struct cISC4AdvisorSystem_0042EC30 : cIGZUnknown2_0042EC30 {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30(); virtual void v14_0042EC30(); virtual void v18_0042EC30(); virtual void v1c_0042EC30();
-    virtual OccMap_0042EC30* GetMySims();
+    virtual OccMap_0042EC30* GetAdvisors();
 };
 struct cISC4City2_0042EC30 : cIGZUnknown2_0042EC30 {
     char pad_0xc[0x144 - 0xc];
@@ -81,7 +81,7 @@ struct cISC4City2_0042EC30 : cIGZUnknown2_0042EC30 {
 #define V64 V16 V16 V16 V16
 struct cISC4City_0042EC30 : cIGZUnknown2_0042EC30 {
     V64 V4 V4 V4 V1 V1
-    virtual cISC4MySimPool_0042EC30* GetMySimPool();
+    virtual cISC4AdvisorSystem_0042EC30* GetAdvisorSystem();
 };
 struct cIGZMessageServer2_0042EC30 : cIGZUnknown2_0042EC30 {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30();
@@ -118,18 +118,18 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
         mInit = true;
         if (!mCity)
             mCity = gCity_0042EC30;
-        AutoRef_0042EC30<cISC4MySimPool_0042EC30> pool(mCity->GetMySimPool());
-        if (pool)
+        AutoRef_0042EC30<cISC4AdvisorSystem_0042EC30> advisorSystem(mCity->GetAdvisorSystem());
+        if (advisorSystem)
         {
-            OccMap_0042EC30* sims = pool->GetMySims();
+            OccMap_0042EC30* advisors = advisorSystem->GetAdvisors();
             int k = 0;
-            for (MapNode_0042EC30* n = sims->header->left; n != sims->header; n = NextNode_0042EC30(n))
+            for (MapNode_0042EC30* n = advisors->header->left; n != advisors->header; n = NextNode_0042EC30(n))
             {
-                cISC4Occupant2_0042EC30* occ = n->value;
+                cISC4Advisor_0042EC30* advisor = n->value;
                 AutoRef_0042EC30<cISC4MySim_0042EC30> sim;
-                if (occ->QueryInterface(0xa1da42f, (void**)&sim))
+                if (advisor->QueryInterface(0xa1da42f, (void**)&sim))
                 {
-                    if (occ->GetType() != 0x1e)
+                    if (advisor->GetID() != 0x1e)
                         mMySims[k++] = sim;
                     else
                         mMySims[5] = sim;

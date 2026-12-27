@@ -19,20 +19,20 @@ public:
 	SLOT_006F91C0(0c) SLOT_006F91C0(10) SLOT_006F91C0(14)
 	virtual cISCPropertyHolder_006F91C0 *AsPropertyHolder();   // +0x18
 };
-struct cAnchorInfo_006F91C0
+struct BudgetItem_006F91C0
 {
-	cAnchorInfo_006F91C0() : factor(0.0f) {}
+	BudgetItem_006F91C0() : factor(0.0f) {}
 	int container;
 	int fields_0x04[3];
 	int value_0x10;
 	int fields_0x14[2];
 	float factor;                                    // +0x1c
 };
-class cAnchorManager_006F91C0 : public cIGZUnknown
+class cISC4BudgetSimulator_006F91C0 : public cIGZUnknown
 {
 public:
 	SLOT_006F91C0(0c) SLOT4_006F91C0(1) SLOT4_006F91C0(2) SLOT4_006F91C0(3) SLOT4_006F91C0(4) SLOT4_006F91C0(5) SLOT4_006F91C0(6) SLOT4_006F91C0(7) SLOT4_006F91C0(8) SLOT4_006F91C0(9) SLOT4_006F91C0(a) SLOT4_006F91C0(b) SLOT_006F91C0(c0) SLOT_006F91C0(c4) SLOT_006F91C0(c8)
-	virtual bool Find(cISCPropertyHolder_006F91C0 *properties, uint32_t kind, cAnchorInfo_006F91C0 *info);   // +0xcc
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006F91C0 *properties, uint32_t kind, BudgetItem_006F91C0 *info);   // +0xcc
 };
 struct cSchoolQueryData_006F91C0
 {
@@ -55,7 +55,7 @@ public:
 	virtual bool GetSchoolQueryData(cISC4Occupant_006F91C0 *occupant, cSchoolQueryData_006F91C0 *data);
 
 	char pad_0x04[0xd0 - 4];                         // TODO(layout): only the members used here are known
-	cAnchorManager_006F91C0 *anchors;                                // +0xd0
+	cISC4BudgetSimulator_006F91C0 *budgetSimulator;                                // +0xd0
 	char pad_0xd4[0x2f4 - 0xd4];
 	uint32_t unitSize;                               // +0x2f4
 };
@@ -67,7 +67,7 @@ bool cSC4ResidentialSimulator_006F91C0::GetSchoolQueryData(cISC4Occupant_006F91C
 	unsigned long schoolCapacity;
 	if (GetPropertyValue_006F91C0(properties, 0x8922041b, &schoolCapacity))
 	{
-		cAnchorInfo_006F91C0 info;
+		BudgetItem_006F91C0 info;
 		float value;
 		if (GetPropertyValue_006F91C0(properties, 0x8922041b, &data->capacity)
 			&& GetPropertyValue_006F91C0(properties, 0xe9244b2e, &data->enrollment)
@@ -79,7 +79,7 @@ bool cSC4ResidentialSimulator_006F91C0::GetSchoolQueryData(cISC4Occupant_006F91C
 				data->field_0x24 = 0;
 			data->capacityUnits = data->capacity / unitSize;
 			data->enrollmentUnits = (data->enrollment + unitSize - 1) / unitSize;
-			if (anchors->Find(properties, 0xea5654b6, &info))
+			if (budgetSimulator->GetBudgetItemForPurpose(properties, 0xea5654b6, &info))
 			{
 				data->firstValue = info.value_0x10;
 				data->firstFactor = info.factor;
@@ -89,7 +89,7 @@ bool cSC4ResidentialSimulator_006F91C0::GetSchoolQueryData(cISC4Occupant_006F91C
 				data->firstValue = 0;
 				data->firstFactor = DAT_00b0d440_006F91C0;
 			}
-			if (anchors->Find(properties, 0x4a5654ba, &info))
+			if (budgetSimulator->GetBudgetItemForPurpose(properties, 0x4a5654ba, &info))
 			{
 				data->secondValue = info.value_0x10;
 				data->secondFactor = info.factor;

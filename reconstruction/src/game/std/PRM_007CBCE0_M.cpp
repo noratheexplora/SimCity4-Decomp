@@ -36,11 +36,11 @@ public:
     cS3DTransform_007CCC60 *GetViewTransform();   // 0x007FFED0
 };
 
-class cSC4View3DWin_007CCC60 {
+class SC4ViewUtilities_007CCC60 {
 public:
     void GetCorner(int corner, cS3DVector3_007CCC60 &out);
 };
-extern cSC4View3DWin_007CCC60 *DAT_00b43dd8;
+extern SC4ViewUtilities_007CCC60 *DAT_00b43dd8;
 extern float DAT_00b4e268;
 
 // (field names inferred from how UpdateScrollBounds uses them)
@@ -86,7 +86,7 @@ void cSC4CameraControl_007CCC60::WorldToPlane(const cS3DVector3_007CCC60 &world,
 void cSC4CameraControl_007CCC60::UpdateScrollBounds()
 {
     if (mbScrollBounds) {
-        cSC4View3DWin_007CCC60 *view = DAT_00b43dd8;
+        SC4ViewUtilities_007CCC60 *view = DAT_00b43dd8;
         mScrollBounds.clear();
         cS3DVector3_007CCC60 c1(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);
         cS3DVector3_007CCC60 c0(DAT_00b4e268, DAT_00b4e268, DAT_00b4e268);

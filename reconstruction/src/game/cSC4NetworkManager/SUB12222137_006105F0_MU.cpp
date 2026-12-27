@@ -17,12 +17,12 @@ class cISC4NetworkOccupant_006105F0 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_006105F0(); virtual void vfn_0x10_006105F0(); virtual void vfn_0x14(); virtual void vfn_0x18_006105F0();
 	virtual void vfn_0x1C_006105F0();
-	virtual bool HasAnyNetworkFlag(uint32_t flags);   // +0x20
+	virtual bool HasNetworkFlag(uint32_t flags);   // +0x20
 	virtual void vfn_0x24_006105F0(); virtual void vfn_0x28_006105F0(); virtual void vfn_0x2C_006105F0(); virtual void vfn_0x30_006105F0();
 	virtual void vfn_0x34_006105F0(); virtual void vfn_0x38_006105F0(); virtual void vfn_0x3C_006105F0(); virtual void vfn_0x40_006105F0();
 	virtual void vfn_0x44_006105F0(); virtual void vfn_0x48_006105F0(); virtual void vfn_0x4C_006105F0(); virtual void vfn_0x50_006105F0();
 	virtual void vfn_0x54_006105F0();
-	virtual bool HasNetworkType(int32_t type);   // +0x58
+	virtual bool IsOfType(int32_t type);   // +0x58
 	virtual void vfn_0x5C_006105F0(); virtual void vfn_0x60_006105F0(); virtual void vfn_0x64_006105F0(); virtual void vfn_0x68_006105F0();
 	virtual void vfn_0x6C_006105F0(); virtual void vfn_0x70(); virtual void vfn_0x74_006105F0(); virtual void vfn_0x78_006105F0();
 	virtual void vfn_0x7C_006105F0(); virtual void vfn_0x80_006105F0(); virtual void vfn_0x84_006105F0(); virtual void vfn_0x88_006105F0();
@@ -34,7 +34,7 @@ public:
 	virtual void vfn_0xDC_006105F0();
 	virtual float GetAltitude(float x, float z);   // +0xE0
 	virtual void vfn_0xE4_006105F0(); virtual void vfn_0xE8_006105F0();
-	virtual void GetCell(int32_t &x, int32_t &z);   // +0xEC
+	virtual void GetOccupiedCell(int32_t &x, int32_t &z);   // +0xEC
 };
 class cISC4Occupant_006105F0 : public cIGZUnknown
 {
@@ -181,7 +181,7 @@ public:
 	virtual int32_t GetCellCountZ();   // +0x178
 };
 extern cISC4City_006105F0 *gCity_006105F0;   // 0x00B43CEC
-class cIGZUnknownService_00B43DBC_006105F0
+class cISC424HourClock_006105F0
 {
 public:
 	virtual void vfn_0x00_006105F0(); virtual void vfn_0x04_006105F0(); virtual void vfn_0x08_006105F0(); virtual void vfn_0x0C_006105F0();
@@ -193,7 +193,7 @@ public:
 	virtual void vfn_0x60_006105F0(); virtual void vfn_0x64_006105F0(); virtual void vfn_0x68_006105F0(); virtual void vfn_0x6C_006105F0();
 	virtual bool vfn_0x70();   // +0x70
 };
-extern cIGZUnknownService_00B43DBC_006105F0 *gService_00B43DBC_006105F0;     // 0x00B43DBC
+extern cISC424HourClock_006105F0 *g24HourClock_006105F0;     // 0x00B43DBC
 
 class cSC4NetworkLotManager_006105F0
 {
@@ -249,13 +249,13 @@ public:
 	virtual uint32_t GetType();   // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18_006105F0(); virtual void vfn_0x1C_006105F0(); virtual void vfn_0x20_006105F0();
 	virtual uint32_t GetData1();   // +0x24
-	virtual cIGZToolSource_006105F0 *GetObject1();   // +0x28
+	virtual cIGZToolSource_006105F0 *GetVoid1();   // +0x28
 	virtual void vfn_0x2C_006105F0(); virtual void vfn_0x30_006105F0(); virtual void vfn_0x34_006105F0();
 	virtual uint32_t GetData2();   // +0x38
-	virtual cIGZToolSource_006105F0 *GetObject2();   // +0x3C
+	virtual cIGZToolSource_006105F0 *GetVoid2();   // +0x3C
 	virtual void vfn_0x40_006105F0(); virtual void vfn_0x44_006105F0(); virtual void vfn_0x48_006105F0(); virtual void vfn_0x4C_006105F0();
 	virtual void vfn_0x50_006105F0(); virtual void vfn_0x54_006105F0(); virtual void vfn_0x58_006105F0(); virtual void vfn_0x5C_006105F0();
-	virtual int32_t GetData3();   // +0x60
+	virtual int32_t GetData4();   // +0x60
 };
 
 class cISC4NetworkManager_006105F0 : public cIGZUnknown
@@ -304,7 +304,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 
 	case 0x26d31ec1:
 		fn_00612820_006105F0();
-		if (!gService_00B43DBC_006105F0->vfn_0x70())
+		if (!g24HourClock_006105F0->vfn_0x70())
 			break;
 	case 0xc9da96e9:
 	{
@@ -354,7 +354,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 			mDirtyCells.first.z = firstCell.z;
 			mDirtyCells.last.z = lastCell.z;
 		}
-		if (message->GetData3() != 5)
+		if (message->GetData4() != 5)
 		{
 			cHeldRef_006105F0<cISC4OccupantManager_006105F0> occupantManager_006105F0(gOccupantManager_006105F0);
 			cSC4OccupantList_006105F0 occupants;
@@ -368,12 +368,12 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 				{
 					cISC4Occupant_006105F0 *occupant = node->value;
 					cSC4NetworkOccupant_006105F0 *network = static_cast<cSC4NetworkOccupant_006105F0 *>(occupant);
-					if (message->GetData3() != 4 && (message->GetData3() == 3 || (!network->HasNetworkType(4) && !network->HasNetworkType(7))))
+					if (message->GetData4() != 4 && (message->GetData4() == 3 || (!network->IsOfType(4) && !network->IsOfType(7))))
 					{
 						tCellPoint_006105F0 cell;
-						network->GetCell(cell.x, cell.z);
+						network->GetOccupiedCell(cell.x, cell.z);
 						if (IsAboveOrBelowTerrain_006105F0(cell.x, cell.z, network, DAT_00b43cf4_006105F0)
-							&& (message->GetData3() != 6 || !network->HasAnyNetworkFlag(0x80000)))
+							&& (message->GetData4() != 6 || !network->HasNetworkFlag(0x80000)))
 						{
 							misplaced.push_back(occupant);
 							continue;
@@ -413,10 +413,10 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 						cISC4NetworkOccupant_006105F0 *network = static_cast<cSC4NetworkOccupant_006105F0 *>(node->value);
 						for (int32_t type = 0; type < 13; type++)
 						{
-							if (network->HasNetworkType(type))
+							if (network->IsOfType(type))
 							{
 								tCellPoint_006105F0 cell;
-								network->GetCell(cell.x, cell.z);
+								network->GetOccupiedCell(cell.x, cell.z);
 								cellsByType[type].push_back(cell);
 								if (type == 4)
 								{
@@ -460,7 +460,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 
 	case 0x99ef1142:
 	{
-		cIGZToolSource_006105F0 *source = message->GetObject1();
+		cIGZToolSource_006105F0 *source = message->GetVoid1();
 		cISC4NetworkTool_006105F0 *tool = 0;
 		if (source && source->QueryInterface(0xa821ef94, (void **)&tool))
 		{
@@ -477,8 +477,8 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 
 	case 0xa6b79602:
 	{
-		cIGZToolSource_006105F0 *from = message->GetObject1();
-		cIGZToolSource_006105F0 *to = message->GetObject2();
+		cIGZToolSource_006105F0 *from = message->GetVoid1();
+		cIGZToolSource_006105F0 *to = message->GetVoid2();
 		if (from->mValue != to->mValue)
 		{
 			ChangeRotation_006105F0(from->mValue, to->mValue);
@@ -489,7 +489,7 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 
 	case 0x99ef1143:
 	{
-		cIGZToolSource_006105F0 *source = message->GetObject1();
+		cIGZToolSource_006105F0 *source = message->GetVoid1();
 		cISC4NetworkTool_006105F0 *tool = 0;
 		if (source && source->QueryInterface(0xa821ef94, (void **)&tool))
 		{

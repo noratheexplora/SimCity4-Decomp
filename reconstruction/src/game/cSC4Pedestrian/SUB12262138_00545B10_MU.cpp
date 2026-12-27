@@ -65,7 +65,7 @@ struct cCrowd_00545B10
 	char pad_0x0c[0x24 - 0x0c];
 	cCrowdDestinations_00545B10 *destinations;                           // +0x24
 };
-class cISTETerrain_00545B10
+class cISC4TrafficNetwork_00545B10
 {
 public:
 	V16 V16 V4 V4 V4
@@ -75,7 +75,7 @@ class cISC4City_00545B10
 {
 public:
 	V16 V16 V4 V4
-	virtual cISTETerrain_00545B10 *GetTerrain();                         // +0xa0
+	virtual cISC4TrafficNetwork_00545B10 *GetTrafficNetwork();                         // +0xa0
 };
 extern cISC4City_00545B10 *DAT_00b43cec_00545B10;
 class cRZRandomMT_00545B10
@@ -127,7 +127,7 @@ bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 		newPosition_00545B10 += push;
 		isPushed = false;
 	}
-	DAT_00b43cec_00545B10->GetTerrain()->AdjustMove(position, newPosition_00545B10, 0xc49);
+	DAT_00b43cec_00545B10->GetTrafficNetwork()->AdjustMove(position, newPosition_00545B10, 0xc49);
 	if (!TestCollision_00545B10(newPosition_00545B10, elapsed))
 		SetPosition_00545B10(newPosition_00545B10, cS3DVector3_00545B10(direction.x, 0.0f, direction.z));
 	if (!paths.empty() && crowd->destinations)

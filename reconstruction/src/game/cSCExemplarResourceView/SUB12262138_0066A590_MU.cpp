@@ -157,7 +157,7 @@ class cISCResExemplar_0066A590 : public cIGZUnknown {
 public:
 	virtual void vfn_0x0c_0066A590(); virtual void vfn_0x10_0066A590(); virtual void vfn_0x14_0066A590(); virtual void vfn_0x18_0066A590();
 	virtual void vfn_0x1c_0066A590(); virtual void vfn_0x20_0066A590();
-	virtual cISCPropertyHolder_0066A590 *AsPropertyHolder();               // +0x24
+	virtual cISCPropertyHolder_0066A590 *GetCohort();               // +0x24
 	virtual bool HasLocalProperty(uint32_t id);                   // +0x28
 };
 class cIGZPersistResourceManager_0066A590 : public cIGZUnknown {
@@ -178,7 +178,7 @@ public:
 	virtual void vfn_0x8c_0066A590(); virtual void vfn_0x90_0066A590(); virtual void vfn_0x94_0066A590(); virtual void vfn_0x98_0066A590();
 	virtual void vfn_0x9c_0066A590(); virtual void vfn_0xa0_0066A590(); virtual void vfn_0xa4_0066A590(); virtual void vfn_0xa8_0066A590();
 	virtual void vfn_0xac_0066A590();
-	virtual void ShowMessageBox(const cIGZString &text, const cIGZString &title, int a, int b, int c);   // +0xb0
+	virtual void GZMsgBox(const cIGZString &text, const cIGZString &title, int a, int b, int c);   // +0xb0
 };
 class cSCExemplarResourceView_0066A590 {
 public:
@@ -267,7 +267,7 @@ void cSCExemplarResourceView_0066A590::editProperty()
 		return;
 	cISCPropertyHolder_0066A590 *holder;
 	if (isExemplar)
-		holder = exemplar->AsPropertyHolder();
+		holder = exemplar->GetCohort();
 	else
 		holder = cohort->AsPropertyHolder();
 	cISCPropertyList_0066A590 *properties;
@@ -288,7 +288,7 @@ void cSCExemplarResourceView_0066A590::editProperty()
 				else
 				{
 					cRZString text("You cannot edit this property because it is inherited from a cohort and is not local to this object.\rYou may go edit the cohort, or create a new property here with the same name to override it.\rCohort properties are indicated by the letter 'C' following their name.");
-					mWinMgr->ShowMessageBox(text, cRZString("Cohort property"), 0, 1, 0);
+					mWinMgr->GZMsgBox(text, cRZString("Cohort property"), 0, 1, 0);
 				}
 				property->Release();
 			}

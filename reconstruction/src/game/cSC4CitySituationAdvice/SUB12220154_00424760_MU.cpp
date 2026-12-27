@@ -121,19 +121,19 @@ public:
 	SLOT4_00424760(0x0) SLOT4_00424760(0x1)
 	virtual bool vfn_0x20();
 };
-class cSC4AdviceSource_00424760
+class cISC4Advisor_00424760
 {
 public:
 	SLOT4_00424760(0x0) SLOT4_00424760(0x1) SLOT4_00424760(0x2)
 	virtual cSC4AdviceTarget_00424760 *FindTarget(uint32_t id);   // +0x30
 };
-class cSC4AdviceManager_00424760
+class cISC4AdvisorSystem_00424760
 {
 public:
 	SLOT4_00424760(0x0) SLOT_00424760(0x10) SLOT_00424760(0x14) SLOT_00424760(0x18)
-	virtual cSC4AdviceSource_00424760 *FindSource(uint32_t id);   // +0x1c
+	virtual cISC4Advisor_00424760 *GetAdvisor(uint32_t id);   // +0x1c
 };
-extern cSC4AdviceManager_00424760 *gAdviceManager_00424760;   // 0x00B43D34
+extern cISC4AdvisorSystem_00424760 *gAdvisorSystem_00424760;   // 0x00B43D34
 
 class cSC4AdviceBase0x00_00424760
 {
@@ -177,11 +177,11 @@ cIGZString &cSC4CitySituationAdvice_00424760::GetTextMessage()
 		atexit(DestroyMessageText_00424760);
 	}
 	cRZString message(GetText_00424760("message"));
-	cSC4AdviceSource_00424760 *source;
+	cISC4Advisor_00424760 *advisor;
 	cSC4AdviceTarget_00424760 *target;
 	uint32_t sourceId, id;
-	if (targetId && (sourceId = GetSourceId_00424760(), gAdviceManager_00424760) && (source = gAdviceManager_00424760->FindSource(sourceId)) != 0
-		&& (target = source->FindTarget(targetId)) != 0 && target->vfn_0x20() && (id = targetId) != 0)
+	if (targetId && (sourceId = GetSourceId_00424760(), gAdvisorSystem_00424760) && (advisor = gAdvisorSystem_00424760->GetAdvisor(sourceId)) != 0
+		&& (target = advisor->FindTarget(targetId)) != 0 && target->vfn_0x20() && (id = targetId) != 0)
 	{
 		cSLString_00424760 format(0x6a231ea4, 0x2c104d8c, false);
 		cSC4AdviceString_00424760 targetText;

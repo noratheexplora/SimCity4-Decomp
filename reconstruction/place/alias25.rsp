@@ -507,7 +507,7 @@
 "/alternatename:?MarkF179@cRZTimer@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
 "/alternatename:?MarkList_00608770@@YAXPAV?$list@PAUG2Occ_00608770@@V?$allocator@PAUG2Occ_00608770@@@_STL@@@_STL@@H@Z=?G113F_00605B30@@YAXPAUG113L_00605B30@@_N@Z"
 "/alternatename:?MarkOccupantUsable_00605F60@@YAXPAUOcc5F60_00605F60@@@Z=?G82Mark_00605870@@YAXPAUG82O_00605870@@@Z"
-"/alternatename:?MarkOccupant_0052A650@cSC4CitySituationManager_0052A650@@QAEXPAVcISC4Occupant_0052A650@@AAH_N@Z=?TrackAutomaton@cSC4CitySituationManager_00528ED0@@QAEXPAUcISC4Automaton_00528ED0@@PAH_N@Z"
+"/alternatename:?TrackAutomaton_0052A650@cSC4CitySituationManager_0052A650@@QAEXPAVcISC4Automaton_0052A650@@AAH_N@Z=?TrackAutomaton@cSC4CitySituationManager_00528ED0@@QAEXPAUcISC4Automaton_00528ED0@@PAH_N@Z"
 "/alternatename:?MarkOccupants@@YAXPAV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@_N@Z=?G113F_00605B30@@YAXPAUG113L_00605B30@@_N@Z"
 "/alternatename:?MarkOccupantsUsable990_00607920@@YAXPAXH@Z=?G113F_00605B30@@YAXPAUG113L_00605B30@@_N@Z"
 "/alternatename:?MarkRegion_0074A220@cSTETerrain_0074A220@@QAEXHP81@AE_NH@Z0G@Z=?Apply@H@@QAEXHP8G@@AEDH@Z0G@Z"

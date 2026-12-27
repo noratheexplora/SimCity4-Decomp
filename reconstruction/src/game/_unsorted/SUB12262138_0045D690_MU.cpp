@@ -45,7 +45,7 @@ public:
 	virtual void vfn_0x60_0045D690();
 	virtual void vfn_0x64_0045D690();
 	virtual void vfn_0x68_0045D690();
-	virtual bool GetElementId(unsigned long *id);   // 0x6c
+	virtual bool GetLotTag(unsigned long *id);   // 0x6c
 };
 
 // The framework's allocator service, looked up on first use, behind the lists that cross interfaces.
@@ -270,7 +270,7 @@ public:
 	virtual void vfn_0x70_0045D690();
 	virtual void RemoveProp(cISC4Occupant_0045D690 *occupant);   // 0x74
 };
-class cISC4FloraManager_0045D690
+class cISC4FloraSimulator_0045D690
 {
 public:
 	virtual void vfn_0x00_0045D690();
@@ -292,7 +292,7 @@ public:
 	virtual void vfn_0x40_0045D690();
 	virtual void vfn_0x44_0045D690();
 	virtual void vfn_0x48_0045D690();
-	virtual void RemoveFlora(cISC4Occupant_0045D690 *occupant, int flags);   // 0x4c
+	virtual void DemolishFloraOccupant(cISC4Occupant_0045D690 *occupant, int flags);   // 0x4c
 };
 class cISC4City_0045D690
 {
@@ -356,7 +356,7 @@ public:
 	virtual void vfn_0xe0_0045D690();
 	virtual void vfn_0xe4_0045D690();
 	virtual void vfn_0xe8_0045D690();
-	virtual cISC4FloraManager_0045D690 *GetFloraManager();   // 0xec
+	virtual cISC4FloraSimulator_0045D690 *GetFloraSimulator();   // 0xec
 	virtual void vfn_0xf0_0045D690();
 	virtual void vfn_0xf4_0045D690();
 	virtual void vfn_0xf8_0045D690();
@@ -376,7 +376,7 @@ public:
 	virtual void vfn_0x130_0045D690();
 	virtual void vfn_0x134_0045D690();
 	virtual void vfn_0x138_0045D690();
-	virtual class cISC4LotPlacer_0045D690 *GetLotPlacer();   // 0x13c
+	virtual class cISC4LotDeveloper_0045D690 *GetLotDeveloper();   // 0x13c
 };
 extern cISC4City_0045D690 *DAT_00b43cec_0045D690;
 
@@ -406,9 +406,9 @@ void FUN_0045d690_0045D690()
 	cISC4LotManager_0045D690 *lotManager = DAT_00b43cec_0045D690->GetLotManager();
 	// (the binary makes the next four calls and drops their results)
 	DAT_00b43cec_0045D690->GetOccupantManager();
-	DAT_00b43cec_0045D690->GetFloraManager();
+	DAT_00b43cec_0045D690->GetFloraSimulator();
 	DAT_00b43cec_0045D690->GetPropManager();
-	DAT_00b43cec_0045D690->GetLotPlacer();
+	DAT_00b43cec_0045D690->GetLotDeveloper();
 	cLotListIterator_0045D690 *lots = lotManager->GetLotIterator();
 	if (!lots)
 		return;
@@ -442,14 +442,14 @@ void FUN_0045d690_0045D690()
 				case 0x74758926:
 				{
 					unsigned long floraId;
-					if (occupant->GetElementId(&floraId) && ids_0045D690.find(floraId) == ids_0045D690.end())
-						DAT_00b43cec_0045D690->GetFloraManager()->RemoveFlora(occupant, 0);
+					if (occupant->GetLotTag(&floraId) && ids_0045D690.find(floraId) == ids_0045D690.end())
+						DAT_00b43cec_0045D690->GetFloraSimulator()->DemolishFloraOccupant(occupant, 0);
 					break;
 				}
 				case 0xa823821e:
 				{
 					unsigned long propId;
-					if (occupant->GetElementId(&propId) && ids_0045D690.find(propId) == ids_0045D690.end())
+					if (occupant->GetLotTag(&propId) && ids_0045D690.find(propId) == ids_0045D690.end())
 						DAT_00b43cec_0045D690->GetPropManager()->RemoveProp(occupant);
 					break;
 				}

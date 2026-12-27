@@ -47,7 +47,7 @@ class cISC4BuildingOccupant_00427120 : public cIGZUnknown
 public:
 	virtual cISC4Occupant_00427120 *AsOccupant();   // 0x0c
 };
-class cISC4OccupantHit_00427120 : public cIGZUnknown
+class cISC4Lot_00427120 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00427120();
@@ -95,9 +95,9 @@ public:
 	virtual void vfn_0xb4_00427120();
 	virtual void vfn_0xb8_00427120();
 	virtual void vfn_0xbc_00427120();
-	virtual cISC4BuildingOccupant_00427120 *AsBuildingOccupant();   // 0xc0
+	virtual cISC4BuildingOccupant_00427120 *GetBuilding();   // 0xc0
 };
-class cISC4OccupantManager_00427120
+class cISC4LotManager_00427120
 {
 public:
 	virtual void vfn_0x00_00427120();
@@ -106,7 +106,7 @@ public:
 	virtual void vfn_0x0c_00427120();
 	virtual void vfn_0x10_00427120();
 	virtual void vfn_0x14_00427120();
-	virtual cISC4OccupantHit_00427120 *GetOccupantAt(int cellX, int cellZ, int which);   // 0x18
+	virtual cISC4Lot_00427120 *GetLot(int cellX, int cellZ, int which);   // 0x18
 };
 class cISC4SimView_00427120 : public cIGZUnknown
 {
@@ -188,7 +188,7 @@ public:
 	char pad_0x24c[0x298 - 0x24c];
 	int field_0x298;
 };
-extern cISC4OccupantManager_00427120 *DAT_00b43d08_00427120;
+extern cISC4LotManager_00427120 *DAT_00b43d08_00427120;
 void SC4SendMessage2_00427120(uint32_t message, int data1, int data2, int data3, int data4, cISC4MySim_00427120 *sender);   // 0x005F98C0
 #pragma code_seg(".text$00427120")
 // turns the sim's view on or off; when it goes on, the sim moves to the occupant that the view shows
@@ -199,10 +199,10 @@ bool cSC4MySim_00427120::SetViewEnabled(bool enable)
 		cRZAutoRefCount<cISC4Occupant_00427120> occupant(view->GetOccupant());
 		cLocation_00427120 location;
 		location.SetByOccupant(occupant);
-		cISC4OccupantHit_00427120 *hit = DAT_00b43d08_00427120->GetOccupantAt(location.cell.x, location.cell.z, 0);
-		if (hit)
+		cISC4Lot_00427120 *lot = DAT_00b43d08_00427120->GetLot(location.cell.x, location.cell.z, 0);
+		if (lot)
 		{
-			cISC4BuildingOccupant_00427120 *building = hit->AsBuildingOccupant();
+			cISC4BuildingOccupant_00427120 *building = lot->GetBuilding();
 			if (building)
 			{
 				occupant = building->AsOccupant();

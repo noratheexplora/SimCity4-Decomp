@@ -55,7 +55,7 @@
 "/alternatename:?GetZoom@G172C_007E6150@@QAEHXZ=?GetVirtualZoom@G13N@@QAEHXZ"
 "/alternatename:?GetZoomAndRotation@View@@QAEXPAH0@Z=?FUN_007f66a0@@YIXHHPAI0@Z"
 "/alternatename:?GetZoomAndRotation@ZoomSource_006460F0@@QAEXPAH0@Z=?FUN_007f66a0@@YIXHHPAI0@Z"
-"/alternatename:?GetZoomAndRotation@cSC4Camera_0046F240@@QAEXAAH0@Z=?FUN_007f66a0@@YIXHHPAI0@Z"
+"/alternatename:?GetZoomAndRotation@SC4ViewUtilities_0046F240@@QAEXAAH0@Z=?FUN_007f66a0@@YIXHHPAI0@Z"
 "/alternatename:?GetZoomAndRotation_00490C70@@YAXPAUcISC4Occupant_00490C70@@PAH1@Z=?FUN_00496670@@YAXPAUU49@@PAH1@Z"
 "/alternatename:?GetZoomRot@ViewUtil_0061E340@@QAEXPAH0@Z=?FUN_007f66a0@@YIXHHPAI0@Z"
 "/alternatename:?Get_0046b4a0@G186R_00534270@@QAEPAUG186Q_00534270@@XZ=?Get@G14Og_0046b4a0@@QAEHXZ"

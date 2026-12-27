@@ -4,13 +4,13 @@
 #include <vector>
 #include <string>
 
-class cSC4Simulator_005900A0
+class SC4ViewUtilities_005900A0
 {
 public:
     char pad_0x00[0xc];
-    long date;   // +0x0c
+    long zoom;   // +0x0c
 };
-extern cSC4Simulator_005900A0 *gSimulator_005900A0;   // 0x00B43DD8
+extern SC4ViewUtilities_005900A0 *gViewUtilities_005900A0;   // 0x00B43DD8
 
 class cIGZMessageTarget2_005900A0
 {
@@ -120,7 +120,7 @@ void cSC4EffectsManager_005900A0::EndCollection()
 {
     cSC4EffectsCollection_005900A0::EndCollection();
     curve = defaultCurve;
-    float position = (float)gSimulator_005900A0->date * 0.25f;
+    float position = (float)gViewUtilities_005900A0->zoom * 0.25f;
     curveValue = curve.Evaluate(position);
 
     for (unsigned i = 0; i < messageEffects.size(); i++)

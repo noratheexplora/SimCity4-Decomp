@@ -73,7 +73,7 @@ struct cS3DTransform_00546F30
 };
 struct cRZRect { int left, top, right, bottom; };
 struct cISC4Occupant_00546F30 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cRZRect *cells); };                     // +0x2c
-struct cISC4Lot_00546F30 { V16 V16 V16 virtual cISC4Occupant_00546F30 *AsOccupant(); };                                          // +0xc0
+struct cISC4Lot_00546F30 { V16 V16 V16 virtual cISC4Occupant_00546F30 *GetBuilding(); };                                          // +0xc0
 struct cISC4Automaton_00546F30
 {
 	V4 V1 V1 V1
@@ -81,25 +81,25 @@ struct cISC4Automaton_00546F30
 	V4
 	virtual void GetTransform(cS3DTransform_00546F30 *transform);  // +0x30
 	V1 V1
-	virtual void GetDirection(cS3DVector3_00546F30 *direction);    // +0x3c
+	virtual void GetOrientation(cS3DVector3_00546F30 *direction);    // +0x3c
 	V4 V4 V1 V1
-	virtual int GetState();                               // +0x68
+	virtual int GetDispatchState();                               // +0x68
 	V64 V16 V16 V4 V4 V4 V1 V1
 	virtual cISC4Lot_00546F30 *GetLot();                           // +0x224
 	V4 V1
 	virtual const cS3DVector3_00546F30 *GetTarget();               // +0x23c
 };
-struct cISTETerrain_00546F30 { V1 virtual void AddRef(); virtual void Release(); V4 V4 V4 V1 V1 V1 virtual float GetAltitude(float x, float z); };   // +0x48
+struct cISC4TrafficNetwork_00546F30 { V1 virtual void AddRef(); virtual void Release(); V4 V4 V4 V1 V1 V1 virtual float GetRoadAltitude(float x, float z); };   // +0x48
 struct cISC4City_00546F30
 {
 	V16 V16 V4 V4
-	virtual cISTETerrain_00546F30 *GetTerrain();                                     // +0xa0
+	virtual cISC4TrafficNetwork_00546F30 *GetTrafficNetwork();                                     // +0xa0
 	V16 V16 V16 V4 V1 V1
 	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ);  // +0x17c
 };
-struct cViewer_00546F30 { char pad_0x0[0x54]; cS3DVector3_00546F30 direction; };
+struct SC4ViewUtilities_00546F30 { char pad_0x0[0x54]; cS3DVector3_00546F30 direction; };
 extern cISC4City_00546F30 *g_b43cec_00546F30;
-extern cViewer_00546F30 *g_b43dd8_00546F30;
+extern SC4ViewUtilities_00546F30 *g_b43dd8_00546F30;
 extern unsigned int g_a9ae80_00546F30[];
 struct cSC4RiotPolice_00546F30
 {
@@ -120,10 +120,10 @@ struct cSC4RiotPolice_00546F30
 #pragma code_seg(".text$00546F30")
 void cSC4RiotPolice_00546F30::SetupRiotPolice()
 {
-	cISTETerrain_00546F30 *terrain = g_b43cec_00546F30->GetTerrain();
-	if (terrain)
-		terrain->AddRef();
-	switch (leader->GetState())
+	cISC4TrafficNetwork_00546F30 *trafficNetwork = g_b43cec_00546F30->GetTrafficNetwork();
+	if (trafficNetwork)
+		trafficNetwork->AddRef();
+	switch (leader->GetDispatchState())
 	{
 	case 5:
 	{
@@ -136,10 +136,10 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 		if (length < 1e-05f)
 			direction *= g_one_b0a028_00546F30 / length;
 		else
-			leader->GetDirection(&direction);
+			leader->GetOrientation(&direction);
 		target = position + direction * 8.0f;
 		AdjustPosition_00546F30(&target);
-		target.y = terrain->GetAltitude(target.x, target.z);
+		target.y = trafficNetwork->GetRoadAltitude(target.x, target.z);
 		SetTarget_00546F30(&target, &direction);
 		PostSound_00546F30(0xaa0f3f75, leader ? (char *)leader + 4 : 0, g_a9ae80_00546F30[kind], 0, 0, 0);
 		break;
@@ -159,13 +159,13 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 		if (lot)
 		{
 			cRZRect cells;
-			lot->AsOccupant()->GetBoundingCityCells(&cells);
+			lot->GetBuilding()->GetBoundingCityCells(&cells);
 			int cellX, cellZ;
 			g_b43cec_00546F30->PositionToCell(target.x, target.z, cellX, cellZ);
 			if (cellX < cells.left || cellX > cells.right || cellZ < cells.top || cellZ > cells.bottom)
 				target = position + -forward * 6.0f;
 			AdjustPosition_00546F30(&target);
-			target.y = terrain->GetAltitude(target.x, target.z);
+			target.y = trafficNetwork->GetRoadAltitude(target.x, target.z);
 			cS3DVector3_00546F30 facing = -g_b43dd8_00546F30->direction;
 			SetTarget_00546F30(&target, &facing);
 		}
@@ -176,8 +176,8 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 	}
 	SetSpeed_00546F30(0.0f, 0.0f);
 	SetSpeed_00546F30(1.0f, 1.0f);
-	if (terrain)
-		terrain->Release();
+	if (trafficNetwork)
+		trafficNetwork->Release();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

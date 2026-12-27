@@ -133,8 +133,8 @@ public:
 	virtual void vfn_0x10_00794BF0(); virtual void vfn_0x14_00794BF0(); virtual void vfn_0x18_00794BF0(); virtual void vfn_0x1C_00794BF0();
 	virtual void vfn_0x20_00794BF0(); virtual void vfn_0x24_00794BF0(); virtual void vfn_0x28_00794BF0(); virtual void vfn_0x2C_00794BF0();
 	virtual void vfn_0x30_00794BF0(); virtual void vfn_0x34_00794BF0(); virtual void vfn_0x38_00794BF0();
-	virtual int GetDrawMode();   // +0x3C
-	virtual void SetDrawMode(int mode);   // +0x40
+	virtual int GetAntialiasing();   // +0x3C
+	virtual void SetAntialiasing(int mode);   // +0x40
 	virtual void vfn_0x44_00794BF0(); virtual void vfn_0x48_00794BF0(); virtual void vfn_0x4C_00794BF0(); virtual void vfn_0x50_00794BF0();
 	virtual void vfn_0x54_00794BF0(); virtual void vfn_0x58_00794BF0(); virtual void vfn_0x5C_00794BF0(); virtual void vfn_0x60_00794BF0();
 	virtual void vfn_0x64_00794BF0(); virtual void vfn_0x68_00794BF0(); virtual void vfn_0x6C_00794BF0(); virtual void vfn_0x70_00794BF0();
@@ -144,7 +144,7 @@ public:
 	virtual void vfn_0xA4_00794BF0(); virtual void vfn_0xA8_00794BF0(); virtual void vfn_0xAC_00794BF0(); virtual void vfn_0xB0_00794BF0();
 	virtual void vfn_0xB4_00794BF0(); virtual void vfn_0xB8_00794BF0(); virtual void vfn_0xBC_00794BF0(); virtual void vfn_0xC0_00794BF0();
 	virtual void vfn_0xC4_00794BF0(); virtual void vfn_0xC8_00794BF0();
-	virtual void DrawText(cIGZBuffer *buffer, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t background, int flags, int clip);   // +0xCC
+	virtual void DrawTextLine(cIGZBuffer *buffer, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t background, int flags, int clip);   // +0xCC
 };
 
 class cSC4WinResizableOutline_00794BF0
@@ -192,10 +192,10 @@ bool cSC4WinResizableOutline_00794BF0::DrawFrame()
 	{
 		cRZString text;
 		text.Sprintf("%u x %u", mArea.Width() - 2, mArea.Height() - 2);
-		int oldMode = mFont->GetDrawMode();
-		mFont->SetDrawMode(1);
-		mFont->DrawText(mBuffer, 8, 8, text.data(), text.size(), color, 0x8000000, 0, 0);
-		mFont->SetDrawMode(oldMode);
+		int oldMode = mFont->GetAntialiasing();
+		mFont->SetAntialiasing(1);
+		mFont->DrawTextLine(mBuffer, 8, 8, text.data(), text.size(), color, 0x8000000, 0, 0);
+		mFont->SetAntialiasing(oldMode);
 	}
 	return true;
 }

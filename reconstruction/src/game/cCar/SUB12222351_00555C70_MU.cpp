@@ -23,7 +23,7 @@ inline cS3DVector3_00555C70 operator+(const cS3DVector3_00555C70 &a, const cS3DV
 inline cS3DVector3_00555C70 operator-(const cS3DVector3_00555C70 &a, const cS3DVector3_00555C70 &b) { return cS3DVector3_00555C70(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline cS3DVector3_00555C70 operator*(const cS3DVector3_00555C70 &a, float s) { return cS3DVector3_00555C70(a.x * s, a.y * s, a.z * s); }
 
-class cISC4NetworkManager_00555C70
+class cISC4TrafficNetwork_00555C70
 {
 public:
 	virtual void vfn_0x00_00555C70(); virtual void vfn_0x04_00555C70(); virtual void vfn_0x08_00555C70(); virtual void vfn_0x0C_00555C70();
@@ -31,9 +31,9 @@ public:
 	virtual void vfn_0x20_00555C70(); virtual void vfn_0x24_00555C70(); virtual void vfn_0x28_00555C70(); virtual void vfn_0x2C_00555C70();
 	virtual void vfn_0x30_00555C70(); virtual void vfn_0x34_00555C70(); virtual void vfn_0x38_00555C70(); virtual void vfn_0x3C_00555C70();
 	virtual void vfn_0x40_00555C70(); virtual void vfn_0x44_00555C70();
-	virtual float GetAltitude(float x, float z);   // +0x48
+	virtual float GetRoadAltitude(float x, float z);   // +0x48
 };
-extern cISC4NetworkManager_00555C70 *gNetworkManager_00555C70;   // 00B43D54
+extern cISC4TrafficNetwork_00555C70 *gTrafficNetwork_00555C70;   // 00B43D54
 
 struct tDriveState_00555C70
 {
@@ -74,7 +74,7 @@ public:
 	virtual void vfn_0x128_00555C70(); virtual void vfn_0x12C_00555C70(); virtual void vfn_0x130_00555C70(); virtual void vfn_0x134_00555C70();
 	virtual void vfn_0x138_00555C70(); virtual void vfn_0x13C_00555C70(); virtual void vfn_0x140_00555C70(); virtual void vfn_0x144_00555C70();
 	virtual void vfn_0x148_00555C70();
-	virtual void SetDriveState(int state);   // +0x14C
+	virtual void UpdateOpacity(int state);   // +0x14C
 	virtual void vfn_0x150_00555C70(); virtual void vfn_0x154_00555C70(); virtual void vfn_0x158_00555C70(); virtual void vfn_0x15C_00555C70();
 	virtual void vfn_0x160_00555C70(); virtual void vfn_0x164_00555C70(); virtual void vfn_0x168_00555C70(); virtual void vfn_0x16C_00555C70();
 	virtual void vfn_0x170_00555C70(); virtual void vfn_0x174_00555C70(); virtual void vfn_0x178_00555C70(); virtual void vfn_0x17C_00555C70();
@@ -99,9 +99,9 @@ public:
 	virtual void vfn_0x2A0_00555C70(); virtual void vfn_0x2A4_00555C70(); virtual void vfn_0x2A8_00555C70(); virtual void vfn_0x2AC_00555C70();
 	virtual void vfn_0x2B0_00555C70(); virtual void vfn_0x2B4_00555C70(); virtual void vfn_0x2B8_00555C70(); virtual void vfn_0x2BC_00555C70();
 	virtual void vfn_0x2C0_00555C70(); virtual void vfn_0x2C4_00555C70();
-	virtual void SetFrontHitch(const cS3DVector3_00555C70 &position);   // +0x2C8
+	virtual void SetPathPos(const cS3DVector3_00555C70 &position);   // +0x2C8
 	virtual void vfn_0x2CC_00555C70();
-	virtual void SetHitchDirection(const cS3DVector3_00555C70 &direction);   // +0x2D0
+	virtual void SetPrevOrient(const cS3DVector3_00555C70 &direction);   // +0x2D0
 	
 	char pad_0x04[0x58 - 0x04];
 	cS3DVector3_00555C70 direction;                     // +0x058
@@ -120,7 +120,7 @@ public:
 void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 {
 	float opacity = GetOpacity_00555C70();
-	cISC4NetworkManager_00555C70 *networkManager = gNetworkManager_00555C70;
+	cISC4TrafficNetwork_00555C70 *trafficNetwork = gTrafficNetwork_00555C70;
 	cSC4Vehicle_00555C70 *leader = this;
 	tDriveState_00555C70 *state = GetDriveState_00555C70(0x10);
 
@@ -130,7 +130,7 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 		if (opacity < 1.0f && CheckAutomataFlag_00555C70(1))
 		{
 			car->SetOpacity(opacity, 0.01f);
-			car->SetDriveState(driveState);
+			car->UpdateOpacity(driveState);
 		}
 
 		cS3DVector3_00555C70 front;
@@ -152,7 +152,7 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 			cS3DVector3_00555C70 behind = front - direction * radius * 2.0f;
 			rear.x = behind.x;
 			rear.z = behind.z;
-			rear.y = networkManager->GetAltitude(behind.x, behind.z);
+			rear.y = trafficNetwork->GetRoadAltitude(behind.x, behind.z);
 		}
 		else
 		{
@@ -174,8 +174,8 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 		// named: the binary reads the car's vtable only after this value is complete
 		cS3DVector3_00555C70 center = front - newDirection * radius;
 		car->MoveTo(center, newDirection);
-		car->SetFrontHitch(front);
-		car->SetHitchDirection(newDirection);
+		car->SetPathPos(front);
+		car->SetPrevOrient(newDirection);
 		leader = car;
 	}
 }

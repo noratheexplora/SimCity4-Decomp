@@ -38,7 +38,7 @@ public:
 	virtual void Trigger(int id, cIGZTriggerParameters_007F3E50 *parameters, int);   // +0x50
 };
 extern cISC4TriggerSystem_007F3E50 *gTriggerSystem_007F3E50;                       // 0xB43CB0
-extern void *gSC4App_007F3E50;                                            // 0xB43CEC
+extern void *gCity_007F3E50;                                            // 0xB43CEC
 class cSC4KeyAccelerators_007F3E50
 {
 public:
@@ -173,7 +173,7 @@ bool cSC4View3DWin_007F3E50::DoMessage(cGZMessage &message)
 		vfn_007EA810_007F3E50();
 		break;
 	case 0x10:
-		if (gSC4App_007F3E50)
+		if (gCity_007F3E50)
 		{
 			field_0x348 = 0;
 			field_0x34c = 0;

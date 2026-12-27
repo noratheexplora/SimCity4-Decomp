@@ -124,16 +124,16 @@ private:
 };
 // The settings of the region view are private and set through inline setters. Evidence: at 0x007B1C8B the caller
 // loads the two values of +0xF8/+0xFC last one first and then stores them in order, as for call arguments.
-// (With a direct store to mCityIndex, plain form tested, the next register choices differ: rel 0.005.)
+// (With a direct store to mRegionIndex, plain form tested, the next register choices differ: rel 0.005.)
 class cSC4WinRegionView_007B1900 : public cGZWin
 {
 public:
 	cSC4WinRegionView_007B1900();                    // 0x007B4090
-	void SetCityIndex(int index) { mCityIndex = index; }
+	void SetCityIndex(int index) { mRegionIndex = index; }
 	void SetPosition0xF8(int x, int y) { field_0xF8 = x; field_0xFC = y; }
 private:
 	int field_0xD8_007B1900;
-	int mCityIndex;                         // +0xDC
+	int mRegionIndex;                         // +0xDC
 	char pad_0xe0[0xF8 - 0xE0];
 	int field_0xF8;                         // +0xF8
 	int field_0xFC;                         // +0xFC
@@ -238,15 +238,15 @@ public:
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **ppvObj);   // +0x0C
 };
 cIGZCOM *GZCOM();                                   // 0x0090DDF1
-class cISC4Region_007B1900
+class cISC4Nation_007B1900
 {
 public:
 	virtual void vfn_0x00_007B1900(); virtual void vfn_0x04_007B1900(); virtual void vfn_0x08_007B1900(); virtual void vfn_0x0C_007B1900();
 	virtual void vfn_0x10_007B1900(); virtual void vfn_0x14_007B1900();
 	virtual void vfn_0x18();   // +0x18
-	virtual int GetCityIndex();   // +0x1C
+	virtual int GetActiveRegionIndex();   // +0x1C
 	virtual void vfn_0x20_007B1900(); virtual void vfn_0x24_007B1900();
-	virtual bool GetSavedCityIndex(int *index);   // +0x28
+	virtual bool GetIndexOfCurrentRegionSettingInPreferences(int *index);   // +0x28
 };
 struct cSC4Preferences_007B1900 { char pad_0x000[0xF11]; char mShowClouds; };
 class cISC4App_007B1900
@@ -261,7 +261,7 @@ public:
 	virtual void vfn_0x60_007B1900(); virtual void vfn_0x64_007B1900(); virtual void vfn_0x68_007B1900(); virtual void vfn_0x6C_007B1900();
 	virtual void vfn_0x70_007B1900(); virtual void vfn_0x74_007B1900(); virtual void vfn_0x78_007B1900(); virtual void vfn_0x7C_007B1900();
 	virtual void vfn_0x80_007B1900(); virtual void vfn_0x84_007B1900();
-	virtual cISC4Region_007B1900 *GetRegion();   // +0x88
+	virtual cISC4Nation_007B1900 *GetNation();   // +0x88
 	virtual void vfn_0x8C_007B1900(); virtual void vfn_0x90_007B1900(); virtual void vfn_0x94_007B1900();
 	virtual cSC4Preferences_007B1900 *GetPreferences();   // +0x98
 };
@@ -282,7 +282,7 @@ class cIGZMessageServer2_007B1900
 {
 public:
 	virtual void vfn_0x00_007B1900(); virtual void vfn_0x04_007B1900(); virtual void vfn_0x08_007B1900(); virtual void vfn_0x0C_007B1900();
-	virtual bool MessageSend(cRZMessage2Standard_007B1900 *message, int unused);   // +0x10
+	virtual bool MessagePost(cRZMessage2Standard_007B1900 *message, int unused);   // +0x10
 };
 class cIGZCheatCodeManager_007B1900
 {
@@ -310,14 +310,14 @@ public:
 	virtual void vfn_0x0C_007B1900(); virtual void vfn_0x10_007B1900(); virtual void vfn_0x14_007B1900(); virtual void vfn_0x18();
 	virtual bool CreateModel(const char *name, cISceneModel_007B1900 **model);   // +0x1C
 };
-class cIS3DCamera_007B1900
+class cISTETerrain_007B1900
 {
 public:
 	virtual void vfn_0x00_007B1900(); virtual void vfn_0x04_007B1900(); virtual void vfn_0x08_007B1900(); virtual void vfn_0x0C_007B1900();
 	virtual void vfn_0x10_007B1900(); virtual void vfn_0x14_007B1900();
-	virtual float GetUnitsPerPixel();   // +0x18
-	virtual int GetViewportWidth();   // +0x1C
-	virtual int GetViewportHeight();   // +0x20
+	virtual float CellWidth();   // +0x18
+	virtual int CellCountX();   // +0x1C
+	virtual int CellCountZ();   // +0x20
 };
 struct cSC4RegionViewState_007B1900 { char pad_0x000[0xEFC]; int mSavedX, mSavedY; };
 class cIGZMessageTarget2_007B1900
@@ -338,7 +338,7 @@ extern cISC4App_007B1900 *gSC4App_007B1900;                               // 0x0
 extern cIGZMessageServer2_007B1900 *gMessageServer_007B1900;              // 0x00B43CCC
 extern cIGZUnknown *gUnknown_00B43C9C_007B1900;
 extern cIGZCheatCodeManager_007B1900 *gCheatCodeManager_007B1900;         // 0x00B43CB0
-extern cIS3DCamera_007B1900 *gCamera_007B1900;                            // 0x00B43CF8
+extern cISTETerrain_007B1900 *gTerrain_007B1900;                            // 0x00B43CF8
 extern cSC4RegionViewState_007B1900 *gRegionViewState_007B1900;           // 0x00B43CD8
 extern float gTileXToScreenX_007B1900;                           // 0x00B0DBA4
 extern float gTileXToScreenY_007B1900;                           // 0x00B0DBA8
@@ -378,7 +378,7 @@ private:
 	float mViewY;                                       // +0x17C
 	cRZRect mBaseLimits;                                // +0x180
 	char pad_0x190[0x1A4 - 0x190];
-	int mCityIndex;                                     // +0x1A4
+	int mRegionIndex;                                     // +0x1A4
 	char pad_0x1a8[0x1B0 - 0x1A8];
 	int field_0x1B0;
 	int field_0x1B4;
@@ -401,17 +401,17 @@ bool cSC4WinRegionScreen_007B1900::Init()
 			if (GZCOM()->GetClassObject(0x42e967be, 0xe2c1b3c4, field_0x108.AsPPVoid()))
 				resource->SetOwner(field_0x108);
 		}
-		cISC4Region_007B1900 *region = gSC4App_007B1900->GetRegion();
-		region->vfn_0x18();
-		int savedCityIndex;
-		bool restoreView = region->GetSavedCityIndex(&savedCityIndex);
-		mCityIndex = region->GetCityIndex();
-		if (restoreView && mCityIndex != savedCityIndex)
+		cISC4Nation_007B1900 *nation = gSC4App_007B1900->GetNation();
+		nation->vfn_0x18();
+		int savedRegionIndex;
+		bool restoreView = nation->GetIndexOfCurrentRegionSettingInPreferences(&savedRegionIndex);
+		mRegionIndex = nation->GetActiveRegionIndex();
+		if (restoreView && mRegionIndex != savedRegionIndex)
 			restoreView = false;
 		cRZAutoRefCount<cRZMessage2Standard_007B1900> message(new cRZMessage2Standard_007B1900);
 		message->SetType(0x2a3ad653);
 		message->SetData1(1);
-		gMessageServer_007B1900->MessageSend(message, 0);
+		gMessageServer_007B1900->MessagePost(message, 0);
 		SetArea(0, 0, GetMainWindow()->GetW(), GetMainWindow()->GetH());
 		field_0x154 = gUnknown_00B43C9C_007B1900;
 		InitApplicationServices_007B1900();
@@ -432,7 +432,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		mRegionView->SetFlag(0x800, false);
 		mRegionView->SetFlag(0x80000, true);
 		mRegionView->SetFlag(1, true);
-		mRegionView->SetCityIndex(mCityIndex);
+		mRegionView->SetCityIndex(mRegionIndex);
 		mRegionView->SetPosition0xF8(field_0x1B0, field_0x1B4);
 
 		for (int i = 0; i < 6; ++i)
@@ -511,9 +511,9 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		field_0x1E8 = 2;
 		if (mModelManager->CreateModel("region_global", reinterpret_cast<cISceneModel_007B1900 **>(mGlobalModel.AsPPVoid())))
 		{
-			cIS3DCamera_007B1900 *camera = gCamera_007B1900;
-			float unitsPerPixel = camera->GetUnitsPerPixel();
-			cS3DVector3_007B1900 position(camera->GetViewportWidth() * unitsPerPixel * 0.5f, 0.0f, camera->GetViewportHeight() * unitsPerPixel * 0.5f);
+			cISTETerrain_007B1900 *terrain = gTerrain_007B1900;
+			float cellWidth = terrain->CellWidth();
+			cS3DVector3_007B1900 position(terrain->CellCountX() * cellWidth * 0.5f, 0.0f, terrain->CellCountZ() * cellWidth * 0.5f);
 			cS3DTransform_007B1900 transform;
 			transform.SetPosition(position);
 			mGlobalModel->SetTransform(transform);
@@ -524,7 +524,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 		{
 			cRZAutoRefCount<cRZMessage2Standard_007B1900> ready_007B1900(new cRZMessage2Standard_007B1900);
 			ready_007B1900->SetType(0xcbb5bb45);
-			messageServer->MessageSend(ready_007B1900, 0);
+			messageServer->MessagePost(ready_007B1900, 0);
 		}
 	}
 	return true;

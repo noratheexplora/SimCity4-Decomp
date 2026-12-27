@@ -76,24 +76,24 @@ public:
 	V16 V16 V4 V4 V4
 	virtual cModelRecord_00547630 *Find(cGZPersistResourceKey *key);     // +0xb0
 };
-class cEffectManager_00547630
+class cISC4AutomataControllerManager_00547630
 {
 public:
 	V4 V1
-	virtual void StartEffect(void *owner, const cIGZString &name, int arg3);   // +0x14
+	virtual void AddControllerFromTemplateName(void *owner, const cIGZString &name, int arg3);   // +0x14
 };
-class cISC4App_00547630
+class cISC4City_00547630
 {
 public:
 	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual cEffectManager_00547630 *GetEffectManager();             // +0xbc
+	virtual cISC4AutomataControllerManager_00547630 *GetAutomataControllerManager();             // +0xbc
 };
-extern cISC4App_00547630 *DAT_00b43cec_00547630;
-class cSituationSource_00547630
+extern cISC4City_00547630 *DAT_00b43cec_00547630;
+class cISC4Automaton_00547630
 {
 public:
 	V16 V4 V4 V1 V1
-	virtual int GetSituationType();                             // +0x68
+	virtual int GetDispatchState();                             // +0x68
 };
 class cInitializable_00547630
 {
@@ -120,7 +120,7 @@ public:
 	char pad_0x08[0x18];
 	cAnimationState_00547630 mAnimation;             // +0x20
 	char pad_0x24[0x24c];
-	cSituationSource_00547630 *mSituation;           // +0x270
+	cISC4Automaton_00547630 *mLeader;           // +0x270
 	float mStrength;                        // +0x274
 	unsigned char mLevel;                   // +0x278
 	unsigned char field_0x279;
@@ -137,7 +137,7 @@ bool cSC4RiotPolice_00547630::Init()
 	if (!mOccupant.IsInitialized())
 	{
 		cGZPersistResourceKey key;
-		switch (mSituation->GetSituationType())
+		switch (mLeader->GetDispatchState())
 		{
 		case 5:
 			for (mLevel = 0; mLevel < 3; mLevel++)
@@ -163,11 +163,11 @@ bool cSC4RiotPolice_00547630::Init()
 			break;
 		}
 		}
-		cEffectManager_00547630 *effects = DAT_00b43cec_00547630->GetEffectManager();
-		if (effects)
+		cISC4AutomataControllerManager_00547630 *controllerManager = DAT_00b43cec_00547630->GetAutomataControllerManager();
+		if (controllerManager)
 		{
 			cRZString name("riot_police_repulsor");
-			effects->StartEffect(AsOccupant_00547630(), name, 0);
+			controllerManager->AddControllerFromTemplateName(AsOccupant_00547630(), name, 0);
 		}
 		SetFlag(0x2000, true);
 		SetFlag(0x4000, true);

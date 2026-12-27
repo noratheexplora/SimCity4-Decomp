@@ -24,7 +24,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void vfn_0x0c_004BC670(); virtual void vfn_0x10_004BC670(); virtual void vfn_0x14_004BC670();
-	virtual float CellSize();                             // +0x18
+	virtual float CellWidth();                             // +0x18
 	virtual int CellCountX();                             // +0x1c
 	virtual int CellCountZ();                             // +0x20
 	virtual void vfn_0x24_004BC670(); virtual void vfn_0x28_004BC670(); virtual void vfn_0x2c_004BC670();
@@ -33,11 +33,11 @@ public:
 	virtual void vfn_0x100_004BC670(); virtual void vfn_0x104_004BC670();
 	virtual cISC4TerrainView_004BC670 *GetView();                  // +0x108
 };
-class cISC4ViewLayerManager_004BC670
+class cISC43DRender_004BC670
 {
 public:
 	VFN4_004BC670(0x00) VFN4_004BC670(0x01) VFN4_004BC670(0x02) VFN4_004BC670(0x03) VFN4_004BC670(0x04) VFN4_004BC670(0x05) VFN4_004BC670(0x06) VFN4_004BC670(0x07)
-	virtual void AddLayer(void *layer, int kind, int priority);   // +0x80
+	virtual void AddViewObject(void *layer, int kind, int priority);   // +0x80
 };
 
 class cSC4MarkedCellView_004BC670                                  // 0x50 bytes
@@ -78,7 +78,7 @@ private:
 };
 
 extern cISTETerrain_004BC670 *DAT_00b43cf4_004BC670;                        // 0xB43CF4
-extern cISC4ViewLayerManager_004BC670 *DAT_00b43dd0_004BC670;               // 0xB43DD0
+extern cISC43DRender_004BC670 *DAT_00b43dd0_004BC670;               // 0xB43DD0
 extern char DAT_00a90438_004BC670[];                               // the marker colour
 void MarkCell_004BC670(int x, int z, void *context);               // 0x004BBE50
 bool __cdecl LoadLocalizedString_004BC670(void *text, uint32_t group, uint32_t instance, int flags);   // 0x00603040
@@ -119,12 +119,12 @@ bool cSC4ViewInputControlGameOfLife_004BC670::Init()
 		{
 			mTerrain = DAT_00b43cf4_004BC670;
 			mTerrain->AddRef();
-			mCellSize = mTerrain->CellSize();
+			mCellSize = mTerrain->CellWidth();
 			mInverseCellSize = 1.0f / mCellSize;
 		}
 		if (!mCellView)
 		{
-			cISC4ViewLayerManager_004BC670 *layers = DAT_00b43dd0_004BC670;   // read before the allocation, kept in edi
+			cISC43DRender_004BC670 *renderer = DAT_00b43dd0_004BC670;   // read before the allocation, kept in edi
 			mCellView = new cSC4MarkedCellView_004BC670;
 			mCellView->AddRef();
 			mCellView->Init();
@@ -132,7 +132,7 @@ bool cSC4ViewInputControlGameOfLife_004BC670::Init()
 			mCellView->SetCellSize(mCellSize, mCellSize);
 			mCellView->SetField(true);
 			mCellView->SetColor(DAT_00a90438_004BC670);
-			layers->AddLayer(mCellView, 5, 1000);
+			renderer->AddViewObject(mCellView, 5, 1000);
 			mTerrain->GetView()->SetMode(0);
 		}
 		mSimulator.mMode = 0;

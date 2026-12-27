@@ -192,11 +192,11 @@ public:
 	virtual void vfn_0xb8_004CF2B0(); virtual void vfn_0xbc_004CF2B0();
 	virtual cISC4BuildingOccupant_004CF2B0 *GetBuilding_004CF2B0();   // +0xc0
 	virtual void vfn_0xc4_004CF2B0(); virtual void vfn_0xc8_004CF2B0(); virtual void vfn_0xcc_004CF2B0();
-	virtual uint16_t GetCapacity(int developer, int flag);   // +0xd0
+	virtual uint16_t GetAvailableCapacity(int developer, int flag);   // +0xd0
 	virtual void vfn_0xd4_004CF2B0(); virtual void vfn_0xd8_004CF2B0(); virtual void vfn_0xdc_004CF2B0(); virtual void vfn_0xe0_004CF2B0(); virtual void vfn_0xe4_004CF2B0(); virtual void vfn_0xe8_004CF2B0();
 	virtual int vfn_0xec_004CF2B0();   // +0xec
 	virtual void vfn_0xf0_004CF2B0(); virtual void vfn_0xf4_004CF2B0();
-	virtual void GetPopulationShares(std::map<uint32_t, float> &shares);   // +0xf8
+	virtual void GetOccupancyByType(std::map<uint32_t, float> &occupancyByType);   // +0xf8
 };
 class cISC4LotManager_004CF2B0
 {
@@ -458,7 +458,7 @@ public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
 	virtual cISCGrid_004CF2B0 *GetFlammabilityMap_004CF2B0();   // +0x14
 };
-class cISC4LandfillSimulator_004CF2B0
+class cISC4LandfillDeveloper_004CF2B0
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0(); virtual void vfn_0x14_004CF2B0();
@@ -470,7 +470,7 @@ extern cISTETerrain_004CF2B0 *gTerrain_004CF2B0;                              //
 extern cISC4PowerSimulator_004CF2B0 *gPowerSimulator_004CF2B0;                // 0x00B43DA0
 extern cISC4PollutionSimulator_004CF2B0 *gPollutionSimulator_004CF2B0;        // 0x00B43D9C
 extern cISC4FlammabilitySimulator_004CF2B0 *gFlammabilitySimulator_004CF2B0;  // 0x00B43D7C
-extern cISC4LandfillSimulator_004CF2B0 *gLandfillSimulator_004CF2B0;          // 0x00B43D28
+extern cISC4LandfillDeveloper_004CF2B0 *gLandfillDeveloper_004CF2B0;          // 0x00B43D28
 extern const char *gNetworkNames_004CF2B0[6];                        // 0x00B0972C
 extern const char *gTravelTypeNames_004CF2B0[9];                     // 0x00B09708
 class cISC4PopulationMap_004CF2B0
@@ -518,7 +518,7 @@ public:
 	virtual void vfn_0x3c_004CF2B0();
 	virtual cISC4SimMap_004CF2B0<uint16_t> *GetMaximumCapacityMap_004CF2B0();         // +0x40
 };
-class cISC4DemandSimulator_004CF2B0                                       // 0xB43D68
+class cISC4BuildingDevelopmentSimulator_004CF2B0                                       // 0xB43D68
 {
 public:
 	virtual void vfn_0x00_004CF2B0(); virtual void vfn_0x04_004CF2B0(); virtual void vfn_0x08_004CF2B0(); virtual void vfn_0x0c_004CF2B0(); virtual void vfn_0x10_004CF2B0();
@@ -530,7 +530,7 @@ public:
 	virtual void vfn_0x78_004CF2B0(); virtual void vfn_0x7c_004CF2B0();
 	virtual cISC4DemandMaps_004CF2B0 *GetDemand_004CF2B0(int purpose);             // +0x80
 };
-extern cISC4DemandSimulator_004CF2B0 *gDemandSimulator_004CF2B0;
+extern cISC4BuildingDevelopmentSimulator_004CF2B0 *gBuildingDevelopmentSimulator_004CF2B0;
 #pragma code_seg()
 
 #pragma code_seg(".text$004CF2B0")
@@ -540,9 +540,9 @@ void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 	cISC4Lot_004CF2B0 *lot = DAT_00b43d08_004CF2B0->GetLot(x, z, false);
 	if (lot)
 	{
-		std::map<uint32_t, float> shares;
-		lot->GetPopulationShares(shares);
-		for (std::map<uint32_t, float>::iterator it = shares.begin(); it != shares.end(); ++it)
+		std::map<uint32_t, float> occupancyByType;
+		lot->GetOccupancyByType(occupancyByType);
+		for (std::map<uint32_t, float>::iterator it = occupancyByType.begin(); it != occupancyByType.end(); ++it)
 		{
 			uint32_t purpose = it->first;
 			float share = it->second;
@@ -563,7 +563,7 @@ void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 			case 0x4400: name = "Ih"; break;
 			}
 			cISC4Developer_004CF2B0 *developer = gDeveloperManager_004CF2B0->GetDeveloper(purpose);
-			int capacity = lot->GetCapacity(developer->GetGroup(), 0);
+			int capacity = lot->GetAvailableCapacity(developer->GetGroup(), 0);
 			int population = developer->GetPopulationMap()->GetCell(x, z);
 			float occupancy = capacity > 0 ? population * 0.01f : 0.0f;
 			if (occupancy < 0.0f)

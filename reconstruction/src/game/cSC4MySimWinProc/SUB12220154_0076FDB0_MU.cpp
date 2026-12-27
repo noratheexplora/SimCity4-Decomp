@@ -179,7 +179,7 @@ public:
     virtual void vfn_0x190_0076FDB0(); virtual void vfn_0x194_0076FDB0(); virtual void vfn_0x198_0076FDB0(); virtual void vfn_0x19c_0076FDB0(); virtual void vfn_0x1a0_0076FDB0();
     virtual void vfn_0x1a4_0076FDB0(); virtual void vfn_0x1a8_0076FDB0(); virtual void vfn_0x1ac_0076FDB0(); virtual void vfn_0x1b0_0076FDB0(); virtual void vfn_0x1b4_0076FDB0();
     virtual void vfn_0x1b8_0076FDB0(); virtual void vfn_0x1bc_0076FDB0(); virtual void vfn_0x1c0_0076FDB0(); virtual void vfn_0x1c4_0076FDB0();
-    virtual void SetUserData(unsigned id, class cRZVariant *value); // +0x1C8
+    virtual void SetParam(unsigned id, class cRZVariant *value); // +0x1C8
 };
 struct cISCPropertyHolder_0076FDB0;
 class cSC4Vehicle_0076FDB0 : public cIGZUnknown          // interface of a drivable automaton
@@ -195,7 +195,7 @@ struct sVehicleRecord_0076FDB0                                             // 0x
     char pad_0x34[0x6c - 0x34];
 };
 typedef std::vector<sVehicleRecord_0076FDB0> VehicleRecords_0076FDB0;
-struct cVehicleSource_0076FDB0
+struct cISC4AutomataManager_0076FDB0
 {
     virtual void vfn_0x00_0076FDB0(); virtual void vfn_0x04_0076FDB0(); virtual void vfn_0x08_0076FDB0(); virtual void vfn_0x0c_0076FDB0(); virtual void vfn_0x10_0076FDB0();
     virtual void vfn_0x14_0076FDB0(); virtual void vfn_0x18_0076FDB0(); virtual void vfn_0x1c_0076FDB0(); virtual void vfn_0x20_0076FDB0(); virtual void vfn_0x24_0076FDB0();
@@ -205,8 +205,8 @@ struct cVehicleSource_0076FDB0
     virtual void vfn_0x64_0076FDB0(); virtual void vfn_0x68_0076FDB0(); virtual void vfn_0x6c_0076FDB0();
     virtual const VehicleRecords_0076FDB0 &GetVehicles();                  // +0x70
 };
-extern cVehicleSource_0076FDB0 *gMissionVehicles_0076FDB0;                          // 0xB43D48
-extern cVehicleSource_0076FDB0 *gCityVehicles_0076FDB0;                             // 0xB43D44
+extern cISC4AutomataManager_0076FDB0 *gPedestrianManager_0076FDB0;                          // 0xB43D48
+extern cISC4AutomataManager_0076FDB0 *gVehicleManager_0076FDB0;                             // 0xB43D44
 struct cMySimTab_0076FDB0
 {
     virtual void vfn_0x00_0076FDB0(); virtual void vfn_0x04_0076FDB0(); virtual void vfn_0x08_0076FDB0(); virtual void vfn_0x0c_0076FDB0(); virtual void vfn_0x10_0076FDB0();
@@ -223,18 +223,18 @@ public:
     virtual void vfn_0x24_0076FDB0(); virtual void vfn_0x28_0076FDB0(); virtual void vfn_0x2c_0076FDB0(); virtual void vfn_0x30_0076FDB0(); virtual void vfn_0x34_0076FDB0();
     virtual void vfn_0x38_0076FDB0(); virtual void vfn_0x3c_0076FDB0(); virtual void vfn_0x40_0076FDB0(); virtual void vfn_0x44_0076FDB0(); virtual void vfn_0x48();
     virtual void vfn_0x4c_0076FDB0(); virtual void vfn_0x50_0076FDB0(); virtual void vfn_0x54_0076FDB0();
-    virtual void SetTextColor(int state, sColor_0076FDB0 color);           // +0x58
+    virtual void SetFontColor(int state, sColor_0076FDB0 color);           // +0x58
     virtual void vfn_0x5c_0076FDB0(); virtual void vfn_0x60_0076FDB0(); virtual void vfn_0x64_0076FDB0(); virtual void vfn_0x68_0076FDB0(); virtual void vfn_0x6c_0076FDB0();
     virtual void vfn_0x70_0076FDB0(); virtual void vfn_0x74_0076FDB0(); virtual void vfn_0x78_0076FDB0(); virtual void vfn_0x7c_0076FDB0(); virtual void vfn_0x80_0076FDB0();
     virtual void vfn_0x84_0076FDB0(); virtual void vfn_0x88_0076FDB0();
-    virtual void SetToolTip(const cIGZString &text);              // +0x8C
+    virtual void SetTipText(const cIGZString &text);              // +0x8C
 };
 struct cIGZBuffer;
 class cIGZWinBMP_0076FDB0 : public cIGZUnknown                             // iid 0xC12CEA13
 {
 public:
     virtual cIGZWin *AsIGZWin();                                  // +0x0C
-    virtual void SetBuffer(cIGZBuffer *buffer);                   // +0x10
+    virtual void SetBMP(cIGZBuffer *buffer);                   // +0x10
 };
 class cSLBuffer_0076FDB0
 {
@@ -280,7 +280,7 @@ public:
 #pragma code_seg(".text$0076FDB0")
 void cSC4MySimWinProc_0076FDB0::DisplayVehicleIcons(cIGZWin *window)
 {
-    const VehicleRecords_0076FDB0 &records = (showMissions ? gMissionVehicles_0076FDB0 : gCityVehicles_0076FDB0)->GetVehicles();
+    const VehicleRecords_0076FDB0 &records = (showMissions ? gPedestrianManager_0076FDB0 : gVehicleManager_0076FDB0)->GetVehicles();
     VehicleMap_0076FDB0 vehicles;
     {
         cMySimTab_0076FDB0 *tab = tabs[currentTab];
@@ -341,8 +341,8 @@ void cSC4MySimWinProc_0076FDB0::DisplayVehicleIcons(cIGZWin *window)
             if (!GetPropertyValue_0076FDB0(properties, 0x899afbad, name) && !GetLocalizedString_0076FDB0(name, properties, 0x8a416a99, false)
                 && !GetPropertyValue_0076FDB0(properties, 0x20, name))
                 name = cRZString("(Automata needs a name!)");
-            button->SetToolTip(name);
-            button->AsIGZWin()->SetUserData(0x8c0855d4, new cRZVariant(vehicle));
+            button->SetTipText(name);
+            button->AsIGZWin()->SetParam(0x8c0855d4, new cRZVariant(vehicle));
         }
         if (window->GetChildAsRecursive(i + 0x23450000, 0xc12cea13, picture.AsPPVoid()))
         {
@@ -352,7 +352,7 @@ void cSC4MySimWinProc_0076FDB0::DisplayVehicleIcons(cIGZWin *window)
             {
                 cSLBuffer_0076FDB0 buffer(0, 0x4c06f888, icon, true, 0);
                 if (buffer.buffer)
-                    picture->SetBuffer(buffer.buffer);
+                    picture->SetBMP(buffer.buffer);
             }
         }
     }
@@ -374,7 +374,7 @@ void cSC4MySimWinProc_0076FDB0::DisplayVehicleIcons(cIGZWin *window)
         {
             button->AsIGZWin()->SetCaption(number);
             button->AsIGZWin()->SetFlag(2, buttonPage < pageCount);
-            button->SetTextColor(0, buttonPage == page ? sColor_0076FDB0(255, 255, 255, 255) : sColor_0076FDB0(255, 0, 0, 255));
+            button->SetFontColor(0, buttonPage == page ? sColor_0076FDB0(255, 255, 255, 255) : sColor_0076FDB0(255, 0, 0, 255));
         }
     }
 }

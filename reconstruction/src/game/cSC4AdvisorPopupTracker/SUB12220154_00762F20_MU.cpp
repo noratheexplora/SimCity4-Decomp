@@ -153,9 +153,9 @@ public:
 	virtual void vfn_0x58_00762F20(); virtual void vfn_0x5c_00762F20(); virtual void vfn_0x60_00762F20(); virtual void vfn_0x64_00762F20(); virtual void vfn_0x68_00762F20();
 	virtual void vfn_0x6c_00762F20(); virtual void vfn_0x70_00762F20(); virtual void vfn_0x74_00762F20(); virtual void vfn_0x78_00762F20(); virtual void vfn_0x7c_00762F20();
 	virtual void vfn_0x80_00762F20(); virtual void vfn_0x84_00762F20(); virtual void vfn_0x88_00762F20();
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);          // +0x8C
+	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);          // +0x8C
 	virtual void vfn_0x90_00762F20();
-	virtual bool GetChildAs(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
+	virtual bool GetChildAsRecursive(uint32_t id, uint32_t riid, void **ppvObj);   // +0x94
 	virtual void vfn_0x98_00762F20(); virtual void vfn_0x9c_00762F20(); virtual void vfn_0xa0_00762F20();
 	virtual int GetW();                                          // +0xA4
 	virtual int GetH();                                          // +0xA8
@@ -180,7 +180,7 @@ public:
 	virtual void GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue);   // +0x1A0
 	virtual void vfn_0x1a4_00762F20(); virtual void vfn_0x1a8_00762F20(); virtual void vfn_0x1ac_00762F20(); virtual void vfn_0x1b0_00762F20(); virtual void vfn_0x1b4_00762F20();
 	virtual void vfn_0x1b8_00762F20(); virtual void vfn_0x1bc_00762F20(); virtual void vfn_0x1c0_00762F20(); virtual void vfn_0x1c4_00762F20();
-	virtual void SetProperty(uint32_t id, cRZVariant *value);    // +0x1C8
+	virtual void SetParam(uint32_t id, cRZVariant *value);    // +0x1C8
 };
 class cIGZWinText_00762F20 : public cIGZUnknown                           // iid 0x4A11FD4A
 {
@@ -258,7 +258,7 @@ void cSC4AdviceTracker_00762F20::SetupDialog(cIGZWin *dialog, cISC4Advice_00762F
 	if (dialog && advice)
 	{
 		cRZAutoRefCount<cIGZWinText_00762F20> text;
-		if (dialog->GetChildAs(2, 0x4a11fd4a, text.AsPPVoid()))
+		if (dialog->GetChildAsRecursive(2, 0x4a11fd4a, text.AsPPVoid()))
 		{
 			cRZString html;
 			cIGZFontStyle_00762F20 *titleStyle = RZGetFontService_00762F20()->GetFontStyle(0x4a809914);
@@ -320,7 +320,7 @@ void cSC4AdviceTracker_00762F20::SetupDialog(cIGZWin *dialog, cISC4Advice_00762F
 					growth = 450 - dialog->GetH();
 				dialog->SetSize(dialog->GetW(), dialog->GetH() + growth);
 				text->AsIGZWin()->SetSize(area.Width(), area.Height() + growth);
-				cIGZWin *button = dialog->GetChildWindowFromID(5);
+				cIGZWin *button = dialog->GetChildWindowFromIDRecursive(5);
 				if (button)
 					button->GZWinMoveTo(button->GetL(), button->GetT() + growth);
 			}
@@ -328,9 +328,9 @@ void cSC4AdviceTracker_00762F20::SetupDialog(cIGZWin *dialog, cISC4Advice_00762F
 		cIGZWin *parent = dialog->GetParentWin();
 		if (parent)
 			dialog->GZWinMoveTo((parent->GetW() - dialog->GetW()) / 2, (parent->GetH() - dialog->GetH()) / 2);
-		dialog->SetProperty(0xea9f13c0, new cRZVariant(advice));
+		dialog->SetParam(0xea9f13c0, new cRZVariant(advice));
 		cRZAutoRefCount<cIGZWinCustom_00762F20> picture;
-		if (dialog->GetChildAs(4, 0x5386d516, picture.AsPPVoid()))
+		if (dialog->GetChildAsRecursive(4, 0x5386d516, picture.AsPPVoid()))
 		{
 			imageProc = new cSC4AdvisorUIImageWinProc_00762F20(advice->GetAdvisor());
 			imageProc->SetEnabled(true);

@@ -19,7 +19,7 @@ struct cS3DVector3_00508740
 
 extern float kOne_00508740;   // 0x00B09978
 
-class cISC4OccupantManager_00508740 : public cIGZUnknown
+class cISC4TrafficNetwork_00508740 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00508740() = 0;
@@ -63,7 +63,7 @@ public:
 	virtual void vfn_0xa4_00508740() = 0;
 	virtual void vfn_0xa8_00508740() = 0;
 	virtual void vfn_0xac_00508740() = 0;
-	virtual void MoveOccupant(const cS3DVector3_00508740 &from, const cS3DVector3_00508740 &to, uint32_t type) = 0;   // +0xb0
+	virtual void ConstrainVectorToNetworkTile(const cS3DVector3_00508740 &from, const cS3DVector3_00508740 &to, uint32_t type) = 0;   // +0xb0
 };
 
 class cISC4City_00508740 : public cIGZUnknown
@@ -106,7 +106,7 @@ public:
 	virtual void vfn_0x94_00508740() = 0;
 	virtual void vfn_0x98_00508740() = 0;
 	virtual void vfn_0x9c_00508740() = 0;
-	virtual cISC4OccupantManager_00508740 *GetOccupantManager() = 0;   // +0xa0
+	virtual cISC4TrafficNetwork_00508740 *GetTrafficNetwork() = 0;   // +0xa0
 };
 extern cISC4City_00508740 *gCity_00508740;   // 0x00B43CEC
 
@@ -300,7 +300,7 @@ bool cSC4Automaton_00508740::DoAnimationTick(int time, float elapsed)
 			cS3DVector3_00508740 velocity = direction * GetSpeed_00508740();
 			cS3DVector3_00508740 newPosition = velocity * GetSpeedFactor_00508740() * elapsed + position;
 			if (!HasFlag_00508740(0x20000))
-				gCity_00508740->GetOccupantManager()->MoveOccupant(position, newPosition, 0xc49);
+				gCity_00508740->GetTrafficNetwork()->ConstrainVectorToNetworkTile(position, newPosition, 0xc49);
 			SetPosition_00508740(newPosition, direction);
 			actualSpeed = (newPosition - oldPosition).Length() / elapsed;
 		}

@@ -27,7 +27,7 @@ public:
 	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3)
 	virtual void SetIDs(const tIDVector_005276A0 &ids);                   // +0x40
 };
-class cIIDReceiverSource_005276A0
+class cISC4AutomataControllerManager_005276A0
 {
 public:
 	SLOT4_005276A0(0) SLOT_005276A0(10)
@@ -38,16 +38,16 @@ class cISC4City_005276A0
 public:
 	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3) SLOT4_005276A0(4) SLOT4_005276A0(5) SLOT4_005276A0(6) SLOT4_005276A0(7) SLOT4_005276A0(8) SLOT4_005276A0(9) SLOT4_005276A0(a)
 	SLOT_005276A0(b0) SLOT_005276A0(b4) SLOT_005276A0(b8)
-	virtual cIIDReceiverSource_005276A0 *GetReceiverSource();             // +0xbc
+	virtual cISC4AutomataControllerManager_005276A0 *GetAutomataControllerManager();             // +0xbc
 };
 extern cISC4City_005276A0 *gCity_005276A0;                                         // 0x00B43CEC
-class cISC4OccupantManager_005276A0
+class cISC4VehicleManager_005276A0
 {
 public:
 	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3) SLOT4_005276A0(4) SLOT4_005276A0(5) SLOT4_005276A0(6) SLOT_005276A0(70) SLOT_005276A0(74)
-	virtual bool vfn_0x78(uint32_t id);
+	virtual bool CanCreateGroup(uint32_t id);
 };
-extern cISC4OccupantManager_005276A0 *gOccupantManager_005276A0;                   // 0x00B43D44
+extern cISC4VehicleManager_005276A0 *gVehicleManager_005276A0;                   // 0x00B43D44
 class cISC4Occupant_005276A0
 {
 public:
@@ -93,21 +93,21 @@ void cSC4CitySituationManager_005276A0::ActivateSituation()
 		situation->vfn_0xdc();
 		if (situation->HasFlag(2))
 		{
-			cIIDReceiverSource_005276A0 *source = gCity_005276A0->GetReceiverSource();
-			cISC4OccupantManager_005276A0 *occupantManager = gOccupantManager_005276A0;
-			if (source && occupantManager)
+			cISC4AutomataControllerManager_005276A0 *controllerManager = gCity_005276A0->GetAutomataControllerManager();
+			cISC4VehicleManager_005276A0 *vehicleManager = gVehicleManager_005276A0;
+			if (controllerManager && vehicleManager)
 			{
 				const tIDVector_005276A0 &ids = situation->GetIDs();
 				tIDVector_005276A0::const_iterator end = ids.end();
 				tIDVector_005276A0 available;
 				for (tIDVector_005276A0::const_iterator it = ids.begin(); it != end; ++it)
 				{
-					if (occupantManager->vfn_0x78(*it))
+					if (vehicleManager->CanCreateGroup(*it))
 						available.push_back(*it);
 				}
 				if (!available.empty())
 				{
-					cIIDReceiver_005276A0 *receiver = source->GetReceiver(activeOccupant->vfn_0x14(kReceiverKey_005276A0, 0));
+					cIIDReceiver_005276A0 *receiver = controllerManager->GetReceiver(activeOccupant->vfn_0x14(kReceiverKey_005276A0, 0));
 					if (receiver)
 						receiver->SetIDs(available);
 				}

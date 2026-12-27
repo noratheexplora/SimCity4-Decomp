@@ -49,7 +49,7 @@ public:
 	virtual void SetPosition(const cS3DVector3_005CC020 *pos);   // +0x24
 	virtual void vfn_0x28_005CC020(); virtual void vfn_0x2c_005CC020(); virtual void vfn_0x30_005CC020(); virtual void vfn_0x34_005CC020();
 	virtual void vfn_0x38_005CC020();
-	virtual void SetPropertyFlag(uint32_t id, int value);   // +0x3c
+	virtual void PostOccupantMessage(uint32_t id, int value);   // +0x3c
 };
 
 class cSC4PropModel_005CC020
@@ -194,7 +194,7 @@ void cSC4ConstructionOccupant_005CC020::SetScaffoldHeight(float height)
 		pos.y = height;
 		model->AsOccupant()->SetPosition(&pos);
 		manager->OccupantMoved(model->AsOccupant(), 0);
-		model->AsOccupant()->SetPropertyFlag(0x99ef1146, 0);
+		model->AsOccupant()->PostOccupantMessage(0x99ef1146, 0);
 	}
 	for (std::list<ScaffoldEffect_005CC020>::iterator it = effects.begin(), last = effects.end(); it != last; ++it)
 	{
