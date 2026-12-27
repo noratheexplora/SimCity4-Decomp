@@ -1,0 +1,1 @@
+005C0740	noratheexplora	b130 ux: 0.042 stays (28 rows). Row product with parentheses round each sum 30 rows with the row by value, 50 by const reference. In the binary the three rows of the last product have different orders (rows 2, 1, 0: xzy yxz yxz, xzy yxz yzx, zyx zxy zyx). Written from the binary only.

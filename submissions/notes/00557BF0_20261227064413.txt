@@ -1,0 +1,1 @@
+00557BF0	noratheexplora	b130 vi: 0.106 (129 rows) stays. Dot without inner brackets but with the whole sum in parentheses 149 rows, (x + z) + y 172, nine sums written out with parentheses 217, bracketed Dot with operator*= written out instead of the loop 162. 4 forms. Written from the binary only.

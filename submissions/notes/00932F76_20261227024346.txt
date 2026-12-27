@@ -1,0 +1,1 @@
+00932F76	noratheexplora	Byte-identical, held: constructor, CRC24 and names are nearly those of nRZHash.cpp and cRZHashStringCRCInitializer.cpp in Scion (LGPL-2.1+), which the merged RZUtil933.cpp also leaves out. Belongs with the library-derived files.

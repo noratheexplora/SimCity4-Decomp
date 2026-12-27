@@ -1,0 +1,1 @@
+008E0FE0	noratheexplora	Batch 130 vd: nothing new to try. The exact text is held (batch129 agentda) and needs the asm body of 0x008DFE70 above it in SGLMMXRaster.cpp, which submit refuses. Only an integrator can place it there. Written from the binary only.
