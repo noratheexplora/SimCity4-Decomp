@@ -53,7 +53,7 @@ template <class T, class U> inline bool operator==(const ListAlloc_006C1A30<T> &
 template <class T, class U> inline bool operator!=(const ListAlloc_006C1A30<T> &, const ListAlloc_006C1A30<U> &) { return false; }
 
 struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release(); };
-struct cISC4Occupant_006C1A30 : cIGZUnknown { };
+struct cISC4Occupant_006C1A30;
 struct cISC4NetworkOccupant_006C1A30 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30();
@@ -79,8 +79,8 @@ struct cISC4OccupantManager_006C1A30
 	virtual void vfn_0xa8_006C1A30(); virtual void vfn_0xac_006C1A30(); virtual void vfn_0xb0_006C1A30(); virtual void vfn_0xb4_006C1A30(); virtual void vfn_0xb8_006C1A30(); virtual void vfn_0xbc_006C1A30();
 	virtual void ReleaseOccupants(OccupantList_006C1A30 &occupants);   // +0xc0
 };
-struct cISC4PropertyHolder_006C1A30 { virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30(); virtual void vfn_0x24_006C1A30(); virtual void vfn_0x28_006C1A30(); virtual void vfn_0x2c_006C1A30(); virtual void vfn_0x30_006C1A30(); virtual void vfn_0x34_006C1A30(); virtual void vfn_0x38_006C1A30(); virtual void vfn_0x3c_006C1A30(); virtual void vfn_0x40_006C1A30(); virtual void vfn_0x44_006C1A30(); virtual void vfn_0x48_006C1A30(); virtual void vfn_0x4c_006C1A30(); virtual void vfn_0x50_006C1A30(); virtual void vfn_0x54_006C1A30(); virtual bool IsOccupantGroup(uint32_t id); };   // +0x58
-struct cISC4BuildingOccupant_006C1A30 { virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual cISC4PropertyHolder_006C1A30 *AsOccupant(); };
+struct cISC4Occupant_006C1A30 : cIGZUnknown { virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30(); virtual void vfn_0x24_006C1A30(); virtual void vfn_0x28_006C1A30(); virtual void vfn_0x2c_006C1A30(); virtual void vfn_0x30_006C1A30(); virtual void vfn_0x34_006C1A30(); virtual void vfn_0x38_006C1A30(); virtual void vfn_0x3c_006C1A30(); virtual void vfn_0x40_006C1A30(); virtual void vfn_0x44_006C1A30(); virtual void vfn_0x48_006C1A30(); virtual void vfn_0x4c_006C1A30(); virtual void vfn_0x50_006C1A30(); virtual void vfn_0x54_006C1A30(); virtual bool IsOccupantGroup(uint32_t id); };   // +0x58
+struct cISC4BuildingOccupant_006C1A30 { virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual cISC4Occupant_006C1A30 *AsOccupant(); };
 struct cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30 { enum DeveloperType_006C1A30 { kType0 }; };   // element type of the integrated map at 0x6C0F30
 typedef cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30::DeveloperType_006C1A30 DeveloperType_006C1A30;
 extern cISC4LotManager_006C1A30 *gLotManager_006C1A30;                  // 0xB43D08

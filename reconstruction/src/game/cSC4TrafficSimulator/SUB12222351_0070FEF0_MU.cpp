@@ -1,5 +1,5 @@
-// cSC4TrafficSimulator_0070FEF0: gives every inactive lot in the queue, of the two lot types 8 and 9, the grid value
-// of its designate lot or of the nearest active lot of the same type in one of the four directions.
+// cSC4TrafficSimulator_0070FEF0: gives every lot in the queue without road access, of the two zone types 8 and 9, the grid value
+// of its travel designate or of the nearest lot with road access of the same type in one of the four directions.
 #include <list>
 #include <vector>
 typedef unsigned int uint32_t;

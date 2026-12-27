@@ -53,7 +53,7 @@ public:
 	virtual int GetCellCountX();                     // +0x174
 	virtual int GetCellCountZ();                     // +0x178
 };
-class cISTETerrain_007249D0                                          // 0xB43CF4, name is a guess
+class cISTETerrain_007249D0                                          // 0xB43CF4
 {
 public:
 	virtual void vfn_0x00_007249D0(); virtual void vfn_0x04_007249D0(); virtual void vfn_0x08_007249D0(); virtual void vfn_0x0c_007249D0(); virtual void vfn_0x10_007249D0();

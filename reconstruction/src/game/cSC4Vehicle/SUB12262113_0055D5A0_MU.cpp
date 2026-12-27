@@ -1,5 +1,5 @@
 //@@block 0055D5A0
-// cSC4Vehicle_0055D5A0::SetPath: puts the vehicle on a path of a network occupant and reports the change to the automata manager.
+// cSC4Vehicle_0055D5A0::SetPath: puts the vehicle on a path of a network occupant and reports the change to the traffic network.
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt)

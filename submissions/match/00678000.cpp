@@ -111,7 +111,7 @@ public:
 using nSCRes::cParseError;
 
 extern const char *DAT_00b0d058;   // characters that start a parameter reference
-extern cRZString DAT_00b46970;     // characters between which an argument is put in parentheses
+extern std::string DAT_00b46974;     // characters between which an argument is put in parentheses
 
 struct Macro
 {
@@ -162,8 +162,8 @@ void Macro::Expand(cRZString &text, const std::vector<cRZString> &arguments)
 
 		// an argument next to other text is put in parentheses when it stands between separators
 		const bool wrap = (start != 0 || end != text.size())
-			&& (start == 0 || DAT_00b46970.find(text[start - 1]) != std::string::npos)
-			&& (end == text.size() || DAT_00b46970.find(text[end]) != std::string::npos);
+			&& (start == 0 || DAT_00b46974.find(text[start - 1]) != std::string::npos)
+			&& (end == text.size() || DAT_00b46974.find(text[end]) != std::string::npos);
 		if (wrap)
 			result += "(";
 		result += arguments[index];

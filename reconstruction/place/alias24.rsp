@@ -374,7 +374,7 @@
 "/alternatename:?IsNameCharacter_0063DDF0@@YA_NE@Z=_FUN_0063bf50"
 "/alternatename:?IsNameStart_0063DDF0@@YA_NE@Z=_FUN_0063bf70"
 "/alternatename:?IsNear_0042D150@cSC4MySim_0042D150@@QAE_NPAUSimLocation_0042D150@@@Z=?Fn4259E0@MN_004259E0@@QAE_NPAH@Z"
-"/alternatename:?IsNeighborConnectedToCurrentGrid_006EE110@cSC4PowerSimulator_006EE110@@AAE_NH_N0@Z=?IsNeighborConnectedToCurrentGrid@cSC4PowerSimulator_006EDB40@@QAE_NH_N0@Z"
+"/alternatename:?IsNeighborConnectedToCurrentGrid_006EE110@cSC4PowerSimulator_006EE110@@AAE_NPAVcISC4RegionalCity_006EE110@@_N1@Z=?IsNeighborConnectedToCurrentGrid@cSC4PowerSimulator_006EDB40@@QAE_NH_N0@Z"
 "/alternatename:?IsNumberStart_0063DDF0@@YA_NE@Z=_FUN_0063bf30"
 "/alternatename:?IsNumericAddress_0081E400@@YA_NPBD@Z=?IsNumeric@G11D2@@SA_NPBD@Z"
 "/alternatename:?IsNumeric_00815D30@@YA_NPBD@Z=?IsNumeric@G11D2@@SA_NPBD@Z"

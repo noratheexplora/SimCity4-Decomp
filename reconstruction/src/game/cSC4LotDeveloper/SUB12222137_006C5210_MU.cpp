@@ -26,7 +26,23 @@ public:
 	virtual void vfn_0x2C_006C5210();
 	virtual void vfn_0x30_006C5210();
 	virtual void vfn_0x34_006C5210();
-	virtual uint8_t vfn_0x38();
+};
+
+class cISC4LotConfiguration_006C5210 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0c_006C5210();
+	virtual void vfn_0x10_006C5210();
+	virtual void vfn_0x14_006C5210();
+	virtual void vfn_0x18_006C5210();
+	virtual void vfn_0x1c_006C5210();
+	virtual void vfn_0x20_006C5210();
+	virtual void vfn_0x24_006C5210();
+	virtual void vfn_0x28_006C5210();
+	virtual void vfn_0x2c_006C5210();
+	virtual void vfn_0x30_006C5210();
+	virtual void vfn_0x34_006C5210();
+	virtual uint8_t IsCompatibleWithWater();
 };
 
 class cISC4Lot_006C5210
@@ -41,7 +57,7 @@ public:
 	virtual void vfn_0x18_006C5210();
 	virtual void vfn_0x1C_006C5210();
 	virtual void vfn_0x20_006C5210();
-	virtual cISC4BuildingOccupant_006C5210 *GetBuilding();
+	virtual cISC4LotConfiguration_006C5210 *GetLotConfiguration();
 	virtual void vfn_0x28_006C5210();
 	virtual void vfn_0x2C_006C5210();
 	virtual uint32_t GetFlags();
@@ -106,7 +122,7 @@ public:
 	virtual void vfn_0x48_006C5210();
 	virtual void vfn_0x4C_006C5210();
 	virtual void vfn_0x50_006C5210();
-	virtual int AttemptAreaLevelling_006C5210(const cCellRect_006C5210 &cells, float maxSlope, int mode, uint8_t slopeMode, int maxCost, cISC4Lot_006C5210 *lot);
+	virtual int AttemptAreaLevelling_006C5210(const cCellRect_006C5210 &cells, float maxSlope, int mode, uint8_t allowsWater, int maxCost, cISC4Lot_006C5210 *lot);
 	virtual void GetOccupantCellCoverage_006C5210(cISC4Occupant_006C5210 *occupant, cCellRect_006C5210 &cells);
 	virtual void vfn_0x5C_006C5210();
 	virtual void vfn_0x60_006C5210();
@@ -116,7 +132,7 @@ public:
 	virtual void vfn_0x70_006C5210();
 	virtual void vfn_0x74_006C5210();
 	virtual void vfn_0x78_006C5210();
-	virtual float GetOccupantSlope_006C5210(cISC4Occupant_006C5210 *occupant, uint8_t slopeMode);
+	virtual float GetOccupantSlope_006C5210(cISC4Occupant_006C5210 *occupant, uint8_t allowsWater);
 	virtual void vfn_0x80_006C5210();
 	virtual void vfn_0x84_006C5210();
 	virtual void vfn_0x88_006C5210();
@@ -143,7 +159,7 @@ public:
 	virtual void vfn_0xDC_006C5210();
 	virtual void vfn_0xE0_006C5210();
 	virtual void vfn_0xE4_006C5210();
-	virtual void AddBuildingFoundation_006C5210(cISC4BuildingOccupant_006C5210 *building, cISC4BuildingOccupant_006C5210 *oldBuilding);
+	virtual void AddBuildingFoundation_006C5210(cISC4BuildingOccupant_006C5210 *building, cISC4LotConfiguration_006C5210 *lotConfiguration);
 	virtual void vfn_0xEC_006C5210();
 	virtual void vfn_0xF0_006C5210();
 	virtual void vfn_0xF4_006C5210();
@@ -166,8 +182,8 @@ private:
 #pragma code_seg(".text$006C5210")
 void cSC4LotDeveloper_006C5210::ChangeBuilding(cISC4Lot_006C5210 *lot, uint32_t buildingType)
 {
-	cISC4BuildingOccupant_006C5210 *oldBuilding = lot->GetBuilding();
-	if (!oldBuilding)
+	cISC4LotConfiguration_006C5210 *lotConfiguration = lot->GetLotConfiguration();
+	if (!lotConfiguration)
 		return;
 
 	ClearLotBuildings_006C5210(lot, 1, true, 0);
@@ -178,18 +194,18 @@ void cSC4LotDeveloper_006C5210::ChangeBuilding(cISC4Lot_006C5210 *lot, uint32_t 
 	if (building)
 	{
 		bool noLevelling = (lot->GetFlags() & 3) != 0;
-		uint8_t slopeMode = oldBuilding->vfn_0x38();
+		uint8_t allowsWater = lotConfiguration->IsCompatibleWithWater();
 		if (!noLevelling)
 		{
-			float slope = GetOccupantSlope_006C5210(building->AsOccupant(), slopeMode);
+			float slope = GetOccupantSlope_006C5210(building->AsOccupant(), allowsWater);
 			if (slope > mMaxBuildingSlope)
 			{
 				cCellRect_006C5210 cells;
 				GetOccupantCellCoverage_006C5210(building->AsOccupant(), cells);
-				if (AttemptAreaLevelling_006C5210(cells, mMaxBuildingSlope, 1, slopeMode, mMaxLevellingCost, lot))
-					slope = GetOccupantSlope_006C5210(building->AsOccupant(), slopeMode);
+				if (AttemptAreaLevelling_006C5210(cells, mMaxBuildingSlope, 1, allowsWater, mMaxLevellingCost, lot))
+					slope = GetOccupantSlope_006C5210(building->AsOccupant(), allowsWater);
 				if (slope > mMaxBuildingSlope)
-					AddBuildingFoundation_006C5210(building, oldBuilding);
+					AddBuildingFoundation_006C5210(building, lotConfiguration);
 			}
 		}
 	}

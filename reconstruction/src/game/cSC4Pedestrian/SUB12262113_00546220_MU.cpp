@@ -43,6 +43,8 @@ public:
 		int *cell = GetCell_00546220(cellX, cellZ);
 		return cell && *cell;
 	}
+	V4 V4 V4 V1 V1
+	virtual bool CanWalkTo(int cellX, int cellZ, int fromEdge, int direction, int networkType);   // +0x74
 };
 class cISC4City_00546220
 {
@@ -50,14 +52,8 @@ public:
 	V16 V16 V4 V4
 	virtual cISC4TrafficNetwork_00546220 *GetTrafficNetwork();                    // +0xa0
 };
-class cISC4NetworkManager_00546220
-{
-public:
-	V16 V4 V4 V4 V1
-	virtual bool CanWalkTo(int cellX, int cellZ, int fromEdge, int direction, int networkType);   // +0x74
-};
 extern cISC4City_00546220 *DAT_00b43cec_00546220;
-extern cISC4NetworkManager_00546220 *DAT_00b43d54_00546220;
+extern cISC4TrafficNetwork_00546220 *DAT_00b43d54_00546220;
 
 class cRZRandomMT_00546220
 {
@@ -143,7 +139,7 @@ bool cSC4Pedestrian_00546220::DoRiotLeaderTick(float elapsed, bool start)
 	}
 	if (cellX != state->cellX || cellZ != state->cellZ)
 	{
-		cISC4NetworkManager_00546220 *network = DAT_00b43d54_00546220;
+		cISC4TrafficNetwork_00546220 *network = DAT_00b43d54_00546220;
 		int turn;
 		for (turn = 0; turn < 4; ++turn)
 		{

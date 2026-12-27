@@ -359,9 +359,9 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 		if (building)
 		{
 			vfn_0xf0_007E9FA0();
-			cISC4CitySituationManager_007E9FA0_007E9FA0 *tool_007E9FA0 = DAT_00b43cec_007E9FA0->GetCitySituationManager();
-			if (tool_007E9FA0)
-				tool_007E9FA0->Select(building, 1, 1);
+			cISC4CitySituationManager_007E9FA0_007E9FA0 *situationManager = DAT_00b43cec_007E9FA0->GetCitySituationManager();
+			if (situationManager)
+				situationManager->Select(building, 1, 1);
 		}
 		break;
 	}

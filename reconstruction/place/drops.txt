@@ -19461,7 +19461,7 @@ $L532
 ?Attach@cClassFA3562FB@@UAE_NPAVcIGZUnknown@@@Z
 ?Attach@cSCLua@@UAE_NPAVcLuaHost@@PAUlua_State@@H@Z
 ?AttachAutomaton@Sim_0043D1F0@@QAE_NPAUAuto_0043D1F0@@@Z
-?AttachQueryListener_004D3C30@@YA_NIIPAX0@Z
+?AttachQueryListener_004D3C30@@YA_NPAVcIGZWin@@IPAX1@Z
 ?AttachWindow@cGDriver@nSGLGL@@UAE_NPAUHWND__@@HI@Z
 ?AttachWindow@cGDriver@nSGLGL@@UAE_NPAUHWND__@@IP6GJ0IIJ@Z@Z
 ?Attempt@G88X_0057F5A0@@QAEXXZ
@@ -22689,7 +22689,7 @@ $L532
 ?CreateDXContext@nSGLDX7@@YAJPAPAVcDXContext@1@@Z
 ?CreateDXContextEx@nSGLDX7@@YAJH_N0PAUHWND__@@HHHHPAPAVIUnkT@1@@Z
 ?CreateDXContextEx@nSGLDX7@@YAJH_N0PAUHWND__@@HHHHPAPAVcDXContext@1@@Z
-?CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z
+?CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIPBUcISC4RegionalCity_006D0520@@AAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z
 ?CreateDefaultIcon@cGZWinFileBrowser_0099EF11@@QAE_NIPAVcISurface_0099EF11@@PBUcRZRect@@@Z
 ?CreateDefaultImage@cGZWinFileBrowser@@QAE_NIPAPAVcIGZUnknown@@@Z
 ?CreateDefaultImage@cGZWinFileBrowser_009A1163@@QAE_NIPAPAVcIGZUnknown@@@Z
@@ -26586,7 +26586,7 @@ $L532
 ?DAT_00b43d54_004BFB30@@3PAUOccs_004BFB30@@A
 ?DAT_00b43d54_004D9EE0@@3PAUcISC4TrafficNetwork_004D9EE0@@A
 ?DAT_00b43d54_00527D30@@3PAVcISC4NetworkTileMap_00527D30@@A
-?DAT_00b43d54_00546220@@3PAVcISC4NetworkManager_00546220@@A
+?DAT_00b43d54_00546220@@3PAVcISC4TrafficNetwork_00546220@@A
 ?DAT_00b43d54_0054EB90@@3PAUG4eb9_0054EB90@@A
 ?DAT_00b43d54_0054FC30@@3PAUcISC4TrafficNetwork_0054FC30@@A
 ?DAT_00b43d54_00558FA0@@3PAUGl_558_00558FA0@@A
@@ -28860,7 +28860,7 @@ $L532
 ?DetachChildList@cGZWin@@QAEPAUcGZWinChildList@@XZ
 ?DetachFromParent@cGZWinDnDMgr@@QAEXXZ
 ?DetachModel_00530AF0@cSC4EmergencyVehicle_00530AF0@@QAE_NPAVcS3DModelInstance_00530AF0@@@Z
-?DetachQueryListener_004D3C30@@YA_NIIPAX0@Z
+?DetachQueryListener_004D3C30@@YA_NPAVcIGZWin@@IPAX1@Z
 ?Detect@Rw227_00761E70@@QAEXXZ
 ?Detect@cFontKind@@QAEHPBUcIName@@@Z
 ?DetectCollisions_0053B4E0@cSC4Helicopter_0053B4E0@@QAEXXZ
@@ -44392,7 +44392,7 @@ $L532
 ?G202T_0086B9A0_0086B9B0@@YAXXZ
 ?G202Z_008688B0_0086B9B0@@YAXII@Z
 ?G202_0043B710_0043B710@@YAXPAUG202Key_0043B710_0043B710@@PAUG202Out_0043B710_0043B710@@@Z
-?G202_004C8470_004C8470@@YA_NHH_NH@Z
+?G202_004C8470_004C8470@@YA_NHH_NPAVcISC4Occupant_004C8470@@@Z
 ?G202_00752520_00752520@@YAXXZ
 ?G202_0086B9B0_0086B9B0@@YAXPAI@Z
 ?G203F_005D75D0@@YAMPBUG203V_005D75D0@@00@Z
@@ -48189,7 +48189,7 @@ $L532
 ?GetOpenModes@cRZFile@@UAE_NAAI00@Z
 ?GetOption@cRZRadio@@UAE_NI@Z
 ?GetOrCreateRegionalCity@Scr@@QAEHPAUInfo@@D@Z
-?GetOrCreateRegionalCity_007AEDD0@cSC4WinRegionScreen_007AEDD0@@QAEHPAUsRegionCityInfo_007AEDD0@@_N@Z
+?GetOrCreateRegionalCity_007AEDD0@cSC4WinRegionScreen_007AEDD0@@QAEPAV?$cRZAutoRefCount@VcISC4RegionalCity_007AEDD0@@@@PAUsRegionCityInfo_007AEDD0@@_N@Z
 ?GetOrdinanceEffectListForOccupant@cSC4ResidentialSimulator6FD_006FD070@@QAEXPAUOcc6FD_006FD070@@HPAV?$list@UtOrdEffD07_006FD070@@V?$allocator@UtOrdEffD07_006FD070@@@_STL@@@_STL@@1@Z
 ?GetOrdinanceEffectListForOccupant_006FD0F0@cSC4ResidentialSimulator_006FD0F0@@QAEXPAUcISC4Occupant_006FD0F0@@IPAV?$list@UtOrdinanceEffect_006FD0F0@@V?$allocator@UtOrdinanceEffect_006FD0F0@@@_STL@@@_STL@@1@Z
 ?GetOrdinanceEffectListForOccupant_006FD680@cSC4ResidentialSimulator_006FD680@@QAEXPAVcISC4Occupant_006FD680@@HPAV?$list@UOrdinanceEffect_006FD680@@V?$allocator@UOrdinanceEffect_006FD680@@@_STL@@@_STL@@1@Z
@@ -51583,7 +51583,7 @@ $L532
 ?IsNavigable@cSTESurfaceWater_0073CEF0@@QBE_NUPosition@@HPAX@Z
 ?IsNear_0042D150@cSC4MySim_0042D150@@QAE_NPAUSimLocation_0042D150@@@Z
 ?IsNeighborConnectedToCurrentGrid@cSC4PowerSimulator_006EDB40@@QAE_NH_N0@Z
-?IsNeighborConnectedToCurrentGrid_006EE110@cSC4PowerSimulator_006EE110@@AAE_NH_N0@Z
+?IsNeighborConnectedToCurrentGrid_006EE110@cSC4PowerSimulator_006EE110@@AAE_NPAVcISC4RegionalCity_006EE110@@_N1@Z
 ?IsNight@cSC424HourClock@@UAE_NXZ
 ?IsNightHour@cSC424HourClock@@QAE_NI@Z
 ?IsNil@cSCLua@@UAE_NH@Z
@@ -56783,11 +56783,11 @@ $L532
 ?Query@cThing_006D4760@@QAEEXZ
 ?Query@cThing_006F6F10@@QAE_NXZ
 ?Query@cThing_0081F9A0@@QAE_NXZ
-?QueryAcceptCallback_004D3C30@@YA_NIIPAX0@Z
+?QueryAcceptCallback_004D3C30@@YA_NPAVcIGZWin@@IPAX1@Z
 ?QueryBase@G5@@QAE_NIPAPAX@Z
 ?QueryBuffer@cGZCursorConv@@UAE_NIPAPAX@Z
 ?QueryBuffer@cGZImageConv2@@UAE_NIPAPAX@Z
-?QueryDialogCallback_004D3C30@@YA_NIIPAX0@Z
+?QueryDialogCallback_004D3C30@@YA_NPAVcIGZWin@@IPAX1@Z
 ?QueryInterface98B7A0@CanvasA@@QAE_NIPAPAX@Z
 ?QueryInterface98DEF0@GSQI@@QAE_NIPAPAX@Z
 ?QueryInterface@AgentSim@@QAE_NIPAPAX@Z
@@ -57531,7 +57531,7 @@ $L532
 ?QueryInterface_0082BE90@gm12AP_0082BE90_007E6030@@UAE_NIPAPAX@Z
 ?QueryInterface_0082FD60@gm12AP_0082FD60_007E6030@@UAE_NIPAPAX@Z
 ?QueryInterface_0091dd67_00667860@G116_Base_00667860_00667860@@QAE_NIPAPAX@Z
-?QueryKeyCallback_004D3C30@@YA_NIIPAX0@Z
+?QueryKeyCallback_004D3C30@@YA_NPAVcIGZWin@@IPAX1@Z
 ?QueryOpenMode@@YAHHH@Z
 ?QuerySound@cSndSystem@@UAE_NIIPAPAX@Z
 ?QueryTarget@tIf18@@QAE_NPAPAX@Z
@@ -59335,7 +59335,7 @@ $L532
 ?Reg_00667940@G306T_00667940@@QAE_NXZ
 ?Reg_00676b80@BC_596@@QAEXPBDPAX@Z
 ?Reg_007F83F0@G166F_Svc_007CCF80@@QAEXPAUG166F_Cam_007CCF80@@@Z
-?RegionScreenCallback_007B0470@@YAXPAVcIGZWin@@PAX@Z
+?RegionScreenCallback_007B0470@@YAXPAVcIGZWin@@IPAX1@Z
 ?Register@HMgr_0048A690@@QAEDPAUHCfg_0048A690@@D@Z
 ?Register@S61@@QAEXPAUI61@@@Z
 ?Register@cPersistMgr@@UAEXABUcGZPersistResourceKey@@PAVcIGZPersistResource@@@Z
@@ -66250,7 +66250,7 @@ $L532
 ?Tick@cSC4Aircraft2@@QAE_NHH@Z
 ?Tick@cSC4Effect_006B99F0@@QAEXH@Z
 ?Tick@cSndTrack@@UAEXI@Z
-?TickFollowingCarsOffRoad@cSC4TrailerVehicle_00555C70@@QAEXH@Z
+?TickFollowingCarsOffRoad@cSC4TrailerVehicle_00555C70@@QAEXM@Z
 ?TickIntersections@cSC4TrafficNetworkMap_004B2F70@@QAEXM@Z
 ?TickLeaksInWait@PipeBurst_0057CD70@@QAEXXZ
 ?TickOccupant_004B2F70@cSC4TrafficNetworkMap_004B2F70@@QAEXIPAUOccupantTraffic_004B2F70@@M@Z
@@ -74741,7 +74741,7 @@ $L532
 ?gWeightA127@@3PAUsW@@A
 ?gWeightB127@@3PAUsW@@A
 ?gView3DWin_0043FF60@@3PAVcISC4View3DWin@@A
-?gWinMgr_00775BE0@@3PAVcIGZWinMgr@@A
+?gWinLocationSaver_00775BE0@@3PAVcSLWinLocationSaver_00775BE0@@A
 ?gWinSys@@3PAUGX@@A
 ?gWindowClassName@nSGLDX7@@3PBDB
 ?gWindowClassName@nSGLGL@@3PBDB
@@ -78206,7 +78206,7 @@ $L532
 ?kRZNoLineStartChineseT@@3QBGB
 ?kRZNoLineStartJapanese@@3QBGB
 ?kRZNoLineStartKorean@@3QBGB
-?kReceiverKey_005276A0@@3QBDB
+?kControllerName_005276A0@@3VcRZString@@A
 ?kRouteCapacity_00723620@@3QBGB
 ?kSearchOffsets_00AAAFCC_00661260@@3QBUtCellOffset_00661260@@B
 ?kShade@nSGLDX7@@3QBIB

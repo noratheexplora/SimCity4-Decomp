@@ -46,7 +46,7 @@ public:
 	S16 S4 S4 S1
 	virtual bool CheckAutomataFlag(unsigned int flag);                  // +0x7c
 	S16 S4 S4 S4
-	virtual void HandlePlayerDriveCommand(int state, int argument);           // +0xf0
+	virtual void HandlePlayerDriveCommand(int command, bool argument);           // +0xf0
 };
 class cISC4Situation_005655D0
 {
@@ -203,7 +203,7 @@ bool cSC4ViewInputControlPlayerDrive_005655D0::OnMouseDownL(int x, int y, unsign
 	{
 		if (!gCity_00B43CEC_005655D0->GetCitySituationManager()->CountdownIsInProgress() && driven->AsOccupant()->IsOccupantGroup(0x4006) && CanStopDriving_005655D0())
 		{
-			driven->HandlePlayerDriveCommand(7, 1);
+			driven->HandlePlayerDriveCommand(7, true);
 			GetViewControls_005655D0()->SetMode(4);
 		}
 	}

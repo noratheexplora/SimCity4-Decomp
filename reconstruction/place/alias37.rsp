@@ -221,7 +221,7 @@
 "/alternatename:?createLabel_00667320_00667320@@YAXAAPAUcIGZWinText_00667320@@ABUcRZString@@IPAX@Z=?FUN_0066ddb0@@YAXPAIIIH@Z"
 "/alternatename:?createLabel_00675c90_00684F10@View625_00684F10@@QAEPAUWin@@HHPAUStr_00684F10@@H@Z=?Do@X337_00675C90@@QAEPAUR337_00675C90@@HHHH@Z"
 "/alternatename:?createLineInput_00688000@@YAXHHPAUT20View_00688000@@KPAUT20Str_00688000@@H@Z=?CreateLineInput_0066DF60@@YAXHHPAVcIGZWin@@IABVcIGZString@@I@Z"
-"/alternatename:?create_deal_006D21A0@G626Sim_006D21A0@@QAEDIHPAUG626City_006D21A0@@PAUG626DealList_006D21A0@@_N@Z=?CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z"
+"/alternatename:?create_deal_006D21A0@G626Sim_006D21A0@@QAEDIHPAUG626City_006D21A0@@PAUG626DealList_006D21A0@@_N@Z=?CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIPBUcISC4RegionalCity_006D0520@@AAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z"
 "/alternatename:?create_node@G1120Tree@@QAEPAUG1120Node@@ABUG1120Val@@@Z=?FUN_0063D8B0@@YGPAUG363Nd_0063D8B0@@PAI@Z"
 "/alternatename:?create_node@G1246Tree@@QAEPAUG1246Node@@ABUG1246Val@@@Z=?FUN_00693E80@@YGPAUG363Nd@@PAI@Z"
 "/alternatename:?create_node@G1257Tree_005C89A0@@QAEPAUG1257Node_005C89A0@@ABUG1257Val_005C89A0@@@Z=?FUN_005C8960@@YGPAUG363Nd_005C8960@@PAI@Z"

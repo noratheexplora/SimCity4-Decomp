@@ -1,5 +1,5 @@
-// cSC4PollutionSimulator_006E3820::EatGarbage: takes garbage out of the city, first into the landfills, then into two other
-// collectors, then by recycling and last into the uncollected amount. Returns how much was taken.
+// cSC4PollutionSimulator_006E3820::EatGarbage: takes garbage out of the city, first up to the limit field_0x1b0, then into two
+// other collectors, then into the landfills and last into the uncollected amount. Returns how much was taken.
 typedef unsigned int uint32_t;
 
 struct cIGZUnknown

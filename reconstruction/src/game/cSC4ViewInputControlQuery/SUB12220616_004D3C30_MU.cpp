@@ -19,14 +19,15 @@ public:
 	SLOT_004D3C30(0x0c) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14) SLOT_004D3C30(0x18)
 	virtual void SetWinProc(void *winProc);           // +0x1c, the name is a guess
 };
-typedef bool (*tWinProcCallback)(uint32_t message, uint32_t data, void *window, void *owner);
+class cIGZWin;
+typedef bool (*tEnumChildrenCallback)(cIGZWin *parent, uint32_t id, void *object, void *context);
 class cIGZWin : public cIGZUnknown
 {
 public:
 	SLOT_004D3C30(0x0c) SLOT4_004D3C30(0x1) SLOT4_004D3C30(0x2) SLOT4_004D3C30(0x3) SLOT4_004D3C30(0x4) SLOT_004D3C30(0x50) SLOT_004D3C30(0x54) SLOT_004D3C30(0x58)
 	virtual void PullToFront();                        // +0x5c
 	SLOT4_004D3C30(0x6) SLOT4_004D3C30(0x7)
-	virtual void EnumChildren(uint32_t id, tWinProcCallback callback, void *owner);   // +0x80, the name is a guess
+	virtual void EnumChildren(uint32_t id, tEnumChildrenCallback callback, void *context);   // +0x80
 };
 class cCoverageRadiusHelper_004D3C30                          // cSC4CoverageRadiusEffectHelper
 {
@@ -54,10 +55,10 @@ public:
 	SLOT4_004D3C30(0x6) SLOT4_004D3C30(0x7) SLOT4_004D3C30(0x8) SLOT_004D3C30(0x90)
 	virtual void GZSetFocus(int value);
 	SLOT_004D3C30(0x98) SLOT_004D3C30(0x9c) SLOT_004D3C30(0xa0)
-	virtual int DoModalWin(cIGZWin *window);             // +0xa4, the name is a guess
+	virtual int DoModalWin(cIGZWin *window);             // +0xa4
 };
 cIGZWinMgr *RZGetWindowManager_004D3C30();                     // 0x00913C46
-class cSLWinLocationSaver_004D3C30                               // 0xB43CE0, the names are guesses
+class cSLWinLocationSaver_004D3C30                               // 0xB43CE0, the window location saver
 {
 public:
 	SLOT4_004D3C30(0x0) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14)
@@ -125,18 +126,18 @@ struct sQueryDialogState_004D3C30                             // 0x00B21840
 {
 	cISC4Occupant_004D3C30 *occupant;
 	int field_0x04;
-	tWinProcCallback callback;
+	tEnumChildrenCallback callback;
 	cIGZWin *window;
 };
 extern sQueryDialogState_004D3C30 gQueryDialog_004D3C30;
 bool GetPropertyValue_004D3C30(cISCPropertyHolder_004D3C30 *holder, uint32_t id, uint32_t &value);   // 0x005FD480
 cIGZWin *CreateWindowFromResource_004D3C30(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t iid);   // 0x005F9390
 void QueryTimerCallback_004D3C30(void *data);                  // 0x004C4EE0
-bool AttachQueryListener_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);    // 0x004C4340
-bool DetachQueryListener_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);    // 0x004C4370
-bool QueryDialogCallback_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);    // 0x004D3B40
-bool QueryKeyCallback_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);       // 0x004D3AE0
-bool QueryAcceptCallback_004D3C30(uint32_t message, uint32_t data, void *window, void *owner);    // 0x004D3BD0
+bool AttachQueryListener_004D3C30(cIGZWin *parent, uint32_t id, void *object, void *context);    // 0x004C4340
+bool DetachQueryListener_004D3C30(cIGZWin *parent, uint32_t id, void *object, void *context);    // 0x004C4370
+bool QueryDialogCallback_004D3C30(cIGZWin *parent, uint32_t id, void *object, void *context);    // 0x004D3B40
+bool QueryKeyCallback_004D3C30(cIGZWin *parent, uint32_t id, void *object, void *context);       // 0x004D3AE0
+bool QueryAcceptCallback_004D3C30(cIGZWin *parent, uint32_t id, void *object, void *context);    // 0x004D3BD0
 #pragma code_seg(".text$004D3C30")
 bool DoQueryDialog_004D3C30(cISC4Occupant_004D3C30 *occupant)
 {

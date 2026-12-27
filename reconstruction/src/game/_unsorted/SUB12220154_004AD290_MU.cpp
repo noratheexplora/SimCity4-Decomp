@@ -2,7 +2,7 @@
 #include <vector>
 #include <map>
 typedef unsigned int uint32_t;
-struct tMapPosition_004AD290 { int x, y, z; };
+struct tMapPosition_004AD290 { float x, y, z; };
 struct cISC4Lot_004AD290
 {
 	virtual void vfn_0x00_004AD290(); virtual void vfn_0x04_004AD290();

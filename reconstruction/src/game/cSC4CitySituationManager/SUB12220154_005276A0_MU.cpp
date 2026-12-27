@@ -21,7 +21,9 @@ public:
 	SLOT_005276A0(7c) SLOT4_005276A0(8) SLOT4_005276A0(9) SLOT4_005276A0(a) SLOT4_005276A0(b) SLOT4_005276A0(c) SLOT_005276A0(d0) SLOT_005276A0(d4) SLOT_005276A0(d8)
 	virtual void vfn_0xdc();
 };
-class cIIDReceiver_005276A0
+class cRZString;
+class cISC4Occupant_005276A0;
+class cISC4AutomataController_005276A0
 {
 public:
 	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3)
@@ -31,7 +33,7 @@ class cISC4AutomataControllerManager_005276A0
 {
 public:
 	SLOT4_005276A0(0) SLOT_005276A0(10)
-	virtual cIIDReceiver_005276A0 *GetReceiver(void *key);                // +0x14
+	virtual cISC4AutomataController_005276A0 *AddControllerFromTemplateName(cISC4Occupant_005276A0 *owner, const cRZString &name, const float *parameters);                // +0x14
 };
 class cISC4City_005276A0
 {
@@ -48,13 +50,13 @@ public:
 	virtual bool CanCreateGroup(uint32_t id);
 };
 extern cISC4VehicleManager_005276A0 *gVehicleManager_005276A0;                   // 0x00B43D44
-class cISC4Occupant_005276A0
+class cISC4Automaton_005276A0
 {
 public:
 	SLOT4_005276A0(0) SLOT_005276A0(10)
-	virtual void *vfn_0x14(const void *key, int flags);
+	virtual cISC4Occupant_005276A0 *AsOccupant();
 };
-extern const char kReceiverKey_005276A0[];                                // 0x00B227E8, TODO(layout): type unknown
+extern cRZString kControllerName_005276A0;                                // 0x00B227E8
 
 class cSC4CitySituationManager_005276A0
 {
@@ -71,7 +73,7 @@ public:
 	cISC4Situation_005276A0 *situation;                                   // +0x9f4
 	char pad_0x9f8[0x50];
 	int state;                                                   // +0xa48
-	cISC4Occupant_005276A0 *activeOccupant;                               // +0xa4c
+	cISC4Automaton_005276A0 *activeAutomaton;                               // +0xa4c
 	char pad_0xa50[0x38];
 	int field_0xa88;
 	int elapsed;                                                 // +0xa8c
@@ -107,9 +109,9 @@ void cSC4CitySituationManager_005276A0::ActivateSituation()
 				}
 				if (!available.empty())
 				{
-					cIIDReceiver_005276A0 *receiver = controllerManager->GetReceiver(activeOccupant->vfn_0x14(kReceiverKey_005276A0, 0));
-					if (receiver)
-						receiver->SetIDs(available);
+					cISC4AutomataController_005276A0 *controller = controllerManager->AddControllerFromTemplateName(activeAutomaton->AsOccupant(), kControllerName_005276A0, 0);
+					if (controller)
+						controller->SetIDs(available);
 				}
 			}
 		}

@@ -1,4 +1,5 @@
 // fixes the draft's arity: the function takes a 4th parameter (the GetRecyclingCenterCurrentCapacity selector at [esp+0x10]); the draft passed a2 there
+class cISC4Occupant_004C8470;
 struct cISC4PollutionSimulator_004C8470_004C8470 {
     virtual void vfn_0x0_004C8470(); virtual void vfn_0x4_004C8470(); virtual void vfn_0x8_004C8470(); virtual void vfn_0xc_004C8470();
     virtual void vfn_0x10_004C8470(); virtual void vfn_0x14_004C8470(); virtual void vfn_0x18_004C8470(); virtual void vfn_0x1c_004C8470();
@@ -16,13 +17,13 @@ struct cISC4PollutionSimulator_004C8470_004C8470 {
     virtual void vfn_0xac_004C8470(); virtual void vfn_0xb0_004C8470(); virtual void vfn_0xb4_004C8470(); virtual void vfn_0xb8_004C8470();
     virtual void vfn_0xbc_004C8470(); virtual void vfn_0xc0_004C8470(); virtual void vfn_0xc4_004C8470(); virtual void vfn_0xc8_004C8470();
     virtual void vfn_0xcc_004C8470(); virtual void vfn_0xd0_004C8470(); virtual void vfn_0xd4_004C8470(); virtual void vfn_0xd8_004C8470();
-    virtual void GetRecyclingCenterCurrentCapacity(int which, float* out);   // +0xdc
+    virtual void GetRecyclingCenterCurrentCapacity(cISC4Occupant_004C8470 *occupant, float* out);   // +0xdc
 };
 extern cISC4PollutionSimulator_004C8470_004C8470* DAT_00b43d9c_004C8470;
 extern float DAT_00b21854_004C8470;
 bool __cdecl G202F_004C6CA0_004C8470(int a, int b, int percent);
 #pragma code_seg(".text$004C8470")
-bool __cdecl G202_004C8470_004C8470(int a1, int a2, bool flag, int which)
+bool __cdecl G202_004C8470_004C8470(int a1, int a2, bool flag, cISC4Occupant_004C8470 *occupant)
 {
     if (flag) {
         __int64 den = DAT_00b43d9c_004C8470->GetGarbageProducedPrevMonth();
@@ -30,7 +31,7 @@ bool __cdecl G202_004C8470_004C8470(int a1, int a2, bool flag, int which)
         float pct = 0.0f;
         if (den != 0) pct = (float)num / (float)den;
         float out = 0.0f;
-        DAT_00b43d9c_004C8470->GetRecyclingCenterCurrentCapacity(which, &out);
+        DAT_00b43d9c_004C8470->GetRecyclingCenterCurrentCapacity(occupant, &out);
         float v = 0.0f;
         if (out > DAT_00b21854_004C8470) {
             v = pct / out;

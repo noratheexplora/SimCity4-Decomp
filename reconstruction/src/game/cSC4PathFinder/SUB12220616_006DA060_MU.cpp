@@ -59,7 +59,7 @@ public:
 	virtual void vfn_0x10_006DA060(); virtual void vfn_0x14_006DA060(); virtual void vfn_0x18_006DA060(); virtual void vfn_0x1c_006DA060();
 	virtual bool IsOrdinanceOn(unsigned int id);
 };
-extern cISC4OrdinanceSimulator_006DA060 *gOrdinanceSimulator_006DA060;       // 0xB43D90 (TODO(layout): the interface is not identified)
+extern cISC4OrdinanceSimulator_006DA060 *gOrdinanceSimulator_006DA060;       // 0xB43D90 (cISC4OrdinanceSimulator, set in 00601C20)
 extern int gNetworkOfTravelType_006DA060[];       // 0xAB20F8
 class cSC4TrafficSimulator_006DA060
 {

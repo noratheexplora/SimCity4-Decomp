@@ -74,7 +74,7 @@ public:
 	virtual void vfn_0x128_00555C70(); virtual void vfn_0x12C_00555C70(); virtual void vfn_0x130_00555C70(); virtual void vfn_0x134_00555C70();
 	virtual void vfn_0x138_00555C70(); virtual void vfn_0x13C_00555C70(); virtual void vfn_0x140_00555C70(); virtual void vfn_0x144_00555C70();
 	virtual void vfn_0x148_00555C70();
-	virtual void UpdateOpacity(int state);   // +0x14C
+	virtual void UpdateOpacity(float elapsed);   // +0x14C
 	virtual void vfn_0x150_00555C70(); virtual void vfn_0x154_00555C70(); virtual void vfn_0x158_00555C70(); virtual void vfn_0x15C_00555C70();
 	virtual void vfn_0x160_00555C70(); virtual void vfn_0x164_00555C70(); virtual void vfn_0x168_00555C70(); virtual void vfn_0x16C_00555C70();
 	virtual void vfn_0x170_00555C70(); virtual void vfn_0x174_00555C70(); virtual void vfn_0x178_00555C70(); virtual void vfn_0x17C_00555C70();
@@ -111,13 +111,13 @@ public:
 class cSC4TrailerVehicle_00555C70 : public cSC4Vehicle_00555C70
 {
 public:
-	void TickFollowingCarsOffRoad(int driveState);
+	void TickFollowingCarsOffRoad(float elapsed);
 
 	std::vector<cSC4Vehicle_00555C70 *> followers;      // +0x2c4
 };
 
 #pragma code_seg(".text$00555C70")
-void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
+void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(float elapsed)
 {
 	float opacity = GetOpacity_00555C70();
 	cISC4TrafficNetwork_00555C70 *trafficNetwork = gTrafficNetwork_00555C70;
@@ -130,7 +130,7 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 		if (opacity < 1.0f && CheckAutomataFlag_00555C70(1))
 		{
 			car->SetOpacity(opacity, 0.01f);
-			car->UpdateOpacity(driveState);
+			car->UpdateOpacity(elapsed);
 		}
 
 		cS3DVector3_00555C70 front;

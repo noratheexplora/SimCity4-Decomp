@@ -60,7 +60,7 @@ GZALLOC_0049FCD0(VecAlloc_0049FCD0, DAT_00b21750_0049FCD0)
 struct cISC4Occupant_0049FCD0_0049FCD0 {
     virtual void vfn_0x00_0049FCD0(); virtual void vfn_0x04_0049FCD0(); virtual void Release(); virtual void vfn_0x0c_0049FCD0();
     virtual void vfn_0x10(); virtual void vfn_0x14_0049FCD0();
-    virtual int AsPropertyHolder();
+    virtual struct cISCPropertyHolder_0049FCD0 *AsPropertyHolder();
     virtual void vfn_0x1c_0049FCD0(); virtual void vfn_0x20_0049FCD0(); virtual void vfn_0x24_0049FCD0(); virtual void vfn_0x28_0049FCD0(); virtual void vfn_0x2c_0049FCD0();
     virtual void vfn_0x30_0049FCD0(); virtual void vfn_0x34_0049FCD0(); virtual void vfn_0x38_0049FCD0();
     virtual void PostOccupantMessage(unsigned msg, void *data);
@@ -68,7 +68,7 @@ struct cISC4Occupant_0049FCD0_0049FCD0 {
     virtual void vfn_0x50_0049FCD0(); virtual void vfn_0x54_0049FCD0(); virtual void vfn_0x58_0049FCD0(); virtual void vfn_0x5c_0049FCD0(); virtual void vfn_0x60_0049FCD0();
     virtual bool GetOccupantManagerBBox(unsigned char *r);
     virtual void vfn_0x68_0049FCD0(); virtual void vfn_0x6c_0049FCD0(); virtual void vfn_0x70_0049FCD0(); virtual void vfn_0x74_0049FCD0(); virtual void vfn_0x78_0049FCD0();
-    virtual void ClearFlag(bool b);
+    virtual void ClearFlag(unsigned long flag);
 };
 struct cISC4OccupantFilter_0049FCD0_0049FCD0 {
     virtual void vfn_0x00_0049FCD0(); virtual void vfn_0x04_0049FCD0(); virtual void vfn_0x08_0049FCD0();
@@ -139,7 +139,7 @@ bool cSC4OccupantManager_0049FCD0_0049FCD0::RemoveAllOccupants(cISC4OccupantFilt
                         }
                     }
                     removed.push_back(o);
-                    o->ClearFlag(true);
+                    o->ClearFlag(1);
                 }
             }
             found.clear();

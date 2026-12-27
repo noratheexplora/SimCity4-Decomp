@@ -39,7 +39,7 @@ struct cGZPersistResourceKey
 };
 struct cIGZString;
 class cIGZWin;
-typedef void (*tWinCallback)(cIGZWin *window, void *context);
+typedef void (*tEnumChildrenCallback)(cIGZWin *parent, unsigned id, void *object, void *context);
 class cIGZWin
 {
 public:
@@ -53,7 +53,7 @@ public:
     virtual void PullToFront();                                     // +0x5C
     virtual void vfn_0x60_007B0470(); virtual void vfn_0x64_007B0470(); virtual void vfn_0x68_007B0470(); virtual void vfn_0x6c_007B0470(); virtual void vfn_0x70_007B0470();
     virtual void vfn_0x74_007B0470(); virtual void vfn_0x78_007B0470(); virtual void vfn_0x7c_007B0470();
-    virtual void EnumChildren(unsigned id, tWinCallback callback, void *context); // +0x80
+    virtual void EnumChildren(unsigned id, tEnumChildrenCallback callback, void *context); // +0x80
     virtual void vfn_0x84_007B0470();
     virtual cIGZWin *GetChildWindowFromID(unsigned id);            // +0x88
     virtual cIGZWin *GetChildWindowFromIDRecursive(unsigned id);   // +0x8C
@@ -140,7 +140,7 @@ bool FitWindows_007B0470(WindowSet_007B0470 &windows, cIGZWin *parent);         
 cIGZWin *CreateWindowFromScript_007B0470(const cGZPersistResourceKey &key, cIGZWin *parent, unsigned id); // 0x5F9390
 bool FindSiblingAs_007B0470(cIGZWin *window, unsigned id, unsigned riid, void **ppvObj); // 0x9AFCDE
 bool SetWindowVisible_007B0470(cIGZWin *parent, unsigned id, bool visible, bool a);      // 0x9AFCFE
-void RegionScreenCallback_007B0470(cIGZWin *window, void *context);         // 0x7AAB10
+void RegionScreenCallback_007B0470(cIGZWin *parent, unsigned id, void *object, void *context);         // 0x7AAB10
 const unsigned kIID_cIGZWin = 0x22ba0121;
 class cSC4WinRegionScreen_007B0470 : public cIGZWin
 {

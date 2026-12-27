@@ -66,6 +66,7 @@ public:
 	virtual void vfn_0x1C_006EE110(); virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110();
 	virtual void GetBoundingBox(cVector3_006EE110 *minimum, cVector3_006EE110 *maximum);   // +0x28
 };
+class cISC4RegionalCity_006EE110;
 class cISC4NeighborDeal_006EE110
 {
 public:
@@ -73,7 +74,7 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_006EE110(); virtual void vfn_0x10_006EE110(); virtual void vfn_0x14_006EE110(); virtual void vfn_0x18_006EE110();
-	virtual int GetCityOnOtherSideOfConnection();   // +0x1C
+	virtual cISC4RegionalCity_006EE110 *GetCityOnOtherSideOfConnection();   // +0x1C
 	virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110();
 	virtual int GetAmount();   // +0x28
 	virtual void vfn_0x2C_006EE110(); virtual void vfn_0x30_006EE110(); virtual void vfn_0x34_006EE110(); virtual void vfn_0x38_006EE110();
@@ -249,7 +250,7 @@ public:
 
 private:
 	uint32_t GetCurrentPowerProduced_006EE110(cISC4Occupant_006EE110 *plant);                     // 0x006EB1C0
-	bool IsNeighborConnectedToCurrentGrid_006EE110(int type, bool notify, bool mark);    // 0x006EDB40
+	bool IsNeighborConnectedToCurrentGrid_006EE110(cISC4RegionalCity_006EE110 *city, bool notify, bool mark);    // 0x006EDB40
 	void SetPlantUsage_006EE110(uint32_t used, uint32_t capacity);                       // 0x006EBC10
 
 	// same index arithmetic as the test in 0x006EDB40
@@ -331,8 +332,8 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	for (it = importDeals.begin(); it != importDeals.end(); ++it)
 	{
 		cISC4NeighborDeal_006EE110 *importDeal = *it;
-		int type = importDeal->GetCityOnOtherSideOfConnection();
-		if (importDeal->GetAmountUsed() < importDeal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(type, true, false))
+		cISC4RegionalCity_006EE110 *city = importDeal->GetCityOnOtherSideOfConnection();
+		if (importDeal->GetAmountUsed() < importDeal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(city, true, false))
 			demand += importDeal->GetAmount() - importDeal->GetAmountUsed();
 	}
 
@@ -344,8 +345,8 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	for (it = exportDeals.begin(); it != exportDeals.end(); ++it)
 	{
 		cISC4NeighborDeal_006EE110 *exportDeal = *it;
-		int type = exportDeal->GetCityOnOtherSideOfConnection();
-		if (exportDeal->GetAmountUsed() < exportDeal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(type, false, available > 0))
+		cISC4RegionalCity_006EE110 *city = exportDeal->GetCityOnOtherSideOfConnection();
+		if (exportDeal->GetAmountUsed() < exportDeal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(city, false, available > 0))
 		{
 			int amount = std::min<int>(available, exportDeal->GetAmount() - exportDeal->GetAmountUsed());
 			if (amount > 0)
@@ -413,8 +414,8 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	for (it = importDeals.begin(); it != importDeals.end(); ++it)
 	{
 		cISC4NeighborDeal_006EE110 *importDeal = *it;
-		int type = importDeal->GetCityOnOtherSideOfConnection();
-		if (importDeal->GetAmountUsed() < importDeal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(type, false, false))
+		cISC4RegionalCity_006EE110 *city = importDeal->GetCityOnOtherSideOfConnection();
+		if (importDeal->GetAmountUsed() < importDeal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(city, false, false))
 		{
 			int amount = std::min(used, importDeal->GetAmount() - importDeal->GetAmountUsed());
 			mLocalConsumed += amount;

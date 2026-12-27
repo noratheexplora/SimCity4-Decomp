@@ -37,7 +37,7 @@ struct cISC4Occupant_004691F0 : cIGZUnknown
 // An occupant class whose cISC4Occupant_004691F0 base is at +4.
 struct cSC4OccupantOwner_004691F0 { virtual void vfn_0x00_004691F0(); };
 struct cSC4BaseOccupant_004691F0 : cSC4OccupantOwner_004691F0, cISC4Occupant_004691F0 {};
-// The interface names below are guesses from how this function uses them.
+// The interface names follow work/gx/classtables.
 struct cISC4PowerPoleOccupant_004691F0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_004691F0();

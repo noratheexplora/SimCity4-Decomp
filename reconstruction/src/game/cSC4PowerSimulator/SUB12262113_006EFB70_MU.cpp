@@ -59,14 +59,6 @@ public:
 	virtual void vfn_0x10_006EFB70();
 	virtual void vfn_0x14_006EFB70();
 	virtual cISCPropertyHolder_006EFB70 *AsPropertyHolder();   // 0x18
-};
-class cISC4PowerLineOccupant_006EFB70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006EFB70();
-	virtual void vfn_0x10_006EFB70();
-	virtual void vfn_0x14_006EFB70();
-	virtual void vfn_0x18_006EFB70();
 	virtual void vfn_0x1c_006EFB70();
 	virtual void vfn_0x20_006EFB70();
 	virtual void vfn_0x24_006EFB70();
@@ -92,7 +84,7 @@ public:
 	virtual void vfn_0x74_006EFB70();
 	virtual void vfn_0x78_006EFB70();
 	virtual void vfn_0x7c_006EFB70();
-	virtual bool IsConnected(int direction);   // 0x80
+	virtual bool IsFlagSet(uint32_t flag);   // 0x80
 };
 class cISC4Lot_006EFB70 : public cIGZUnknown
 {
@@ -472,8 +464,8 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 		while (it != mPowerLines.end())
 		{
 			cISC4Occupant_006EFB70 *occupant = *it;
-			cRZAutoRefCount<cISC4PowerLineOccupant_006EFB70> powerLine;
-			if (occupant->QueryInterface(0x26bb767e, powerLine.AsPPVoid()) && !powerLine->IsConnected(1))
+			cRZAutoRefCount<cISC4Occupant_006EFB70> powerLine;
+			if (occupant->QueryInterface(0x26bb767e, powerLine.AsPPVoid()) && !powerLine->IsFlagSet(1))
 			{
 				occupant->Release();
 				it = mPowerLines.erase(it);

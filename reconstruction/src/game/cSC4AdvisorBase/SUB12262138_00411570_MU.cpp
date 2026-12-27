@@ -540,7 +540,7 @@ struct cBuildingKey_00411570
 
 	uint32_t field_0x00_00411570;
 	uint32_t field_0x04_00411570;
-	uint32_t resourceInstance;                                   // +0x08, passed on to PostAdvisorMessage_00411570
+	uint32_t resourceInstance;                                   // +0x08, the instance id, passed on to PostAdvisorMessage_00411570
 };
 class cISC4BuildingDevelopmentSimulator_00411570 : public cIGZUnknown
 {

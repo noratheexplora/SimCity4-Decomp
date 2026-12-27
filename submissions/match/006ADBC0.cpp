@@ -20,7 +20,7 @@ public:
 	virtual void PostEnd(const cRZString &text, cISC4Occupant *occupant);                 // +0x30
 };
 class cISC4City { public: V16(a) V16(b) V4(c) V4(d) V4(e) V(h) V(i) V(j) virtual cISC4AutomataControllerManager *GetAutomataControllerManager(); V(k) V(l) virtual cISC4Simulator *GetSimulator(); };
-class cRZRandom { public: float Uniform(double low, double high); int field_0x00; };
+class cRZRandom { public: double RandomDoubleRangeUniform(double low, double high); int field_0x00; };
 class cSC4ResponseCurve { public: float GetOutputValue(float x); };
 extern SC4Percentage gFull;      // 0xB0D28C
 extern const char *gStrikeText;  // 0xB0D288
@@ -74,7 +74,8 @@ bool cSC4FireProtectionSimulator::UpdateStrike(cISC4Occupant *station)
 		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, &info))
 			strength = info.strength;
 		float chance = curve.GetOutputValue(strength.value * 100.0f);
-		if (random.Uniform(0.0, 100.0) < chance)
+		float roll = random.RandomDoubleRangeUniform(0.0, 100.0);
+		if (roll < chance)
 			start = today;
 	}
 	if (start != oldStart)

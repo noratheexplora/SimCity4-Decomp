@@ -46,7 +46,7 @@ public:
 	VFN4(0x0) VFN4(0x1) VFN4(0x2) VFN4(0x3) VFN4(0x4) VFN4(0x5) VFN4(0x6) VFN4(0x7)
 	VFN4(0x8) VFN4(0x9) VFN4(0xa) VFN4(0xb) VFN4(0xc) VFN4(0xd) VFN4(0xe) VFN4(0xf)
 	virtual void vfn_0x100();
-	virtual bool Pick(int screenX, int screenY, int mode, cIS3DModelInstance **result);   // +0x104
+	virtual bool Pick(int screenX, int screenY, class cISC4OccupantFilter *filter, cIS3DModelInstance **result);   // +0x104
 };
 extern cISC43DRender *DAT_00b43dd0;   // 0xB43DD0
 class cISC4View3DWin
@@ -108,7 +108,7 @@ private:
 	char pad_0x34[0x2c];
 	cRZAutoRefCount<cIGZUnknown> mHoverOccupant;          // +0x60
 	char pad_0x64[0x20];
-	int mPickMode;                                        // +0x84
+	class cISC4OccupantFilter *mPickFilter;                                        // +0x84
 	char pad_0x88[0x14];
 	tHoverCell *mHoverCell;                               // +0x9c
 };
@@ -122,7 +122,7 @@ bool cSC4ViewInputControlPlayerDrive::PickOccupant(int screenX, int screenY, voi
 	cIS3DModelInstance *result = 0;
 	bool found = false;
 	*occupant = 0;
-	if (renderer->Pick(screenX, screenY, mPickMode, &result))
+	if (renderer->Pick(screenX, screenY, mPickFilter, &result))
 	{
 		cIGZUnknown *object = result->GetObject();
 		void *candidate = 0;

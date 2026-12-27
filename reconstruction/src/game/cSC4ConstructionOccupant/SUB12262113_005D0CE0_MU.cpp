@@ -22,7 +22,7 @@ private:
 	uint32_t pad_0x04[2];
 };
 
-// the model instance interface is the second base: its address is this + 0xc
+// the occupant interface is the second base: its address is this + 0xc
 class cSC4ConstructionProp_005D0CE0 : public cSC4PropModel_005D0CE0, public cISC4Occupant_005D0CE0
 {
 };

@@ -67,7 +67,7 @@ class cISC4AutomataControllerManager_00566A70
 {
 public:
 	S4 S1
-	virtual cISC4AutomataController_00566A70 *AddControllerFromTemplateName(cISC4Occupant_00566A70 *owner, const cIGZString &name, int a);   // +0x14
+	virtual cISC4AutomataController_00566A70 *AddControllerFromTemplateName(cISC4Occupant_00566A70 *owner, const cIGZString &name, const float *parameters);   // +0x14
 	S4 S4 S4 S1
 	virtual cISC4AutomataController_00566A70 *GetController(cISC4Occupant_00566A70 *owner, const cIGZString &name);            // +0x4c
 };

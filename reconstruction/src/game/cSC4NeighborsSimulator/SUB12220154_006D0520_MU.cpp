@@ -78,21 +78,22 @@ inline int RoundToInt_006D0520(float value)
 		++result;
 	return result;
 }
+struct cISC4RegionalCity_006D0520;
 struct cSC4NeighborsSimulator_006D0520
 {
 	virtual void vfn_0x00_006D0520(); virtual void vfn_0x04_006D0520(); virtual void vfn_0x08_006D0520(); virtual void vfn_0x0c_006D0520(); virtual void vfn_0x10_006D0520(); virtual void vfn_0x14_006D0520(); virtual void vfn_0x18_006D0520(); virtual void vfn_0x1c_006D0520(); virtual void vfn_0x20_006D0520(); virtual void vfn_0x24_006D0520(); virtual void vfn_0x28_006D0520(); virtual void vfn_0x2c_006D0520(); virtual void vfn_0x30_006D0520(); virtual void vfn_0x34_006D0520(); virtual void vfn_0x38_006D0520(); virtual void vfn_0x3c_006D0520(); virtual void vfn_0x40_006D0520(); virtual void vfn_0x44_006D0520(); virtual void vfn_0x48_006D0520(); virtual void vfn_0x4c_006D0520(); virtual void vfn_0x50_006D0520(); virtual void vfn_0x54_006D0520(); virtual void vfn_0x58_006D0520(); virtual void vfn_0x5c_006D0520();
-	virtual bool ProposeDeal_006D0520(uint32_t dealType, uint32_t cityId, cISC4NeighborDeal_006D0520 **deal);   // +0x60
+	virtual bool ProposeDeal_006D0520(uint32_t dealType, const cISC4RegionalCity_006D0520 *city, cISC4NeighborDeal_006D0520 **deal);   // +0x60
 	virtual void vfn_0x64_006D0520(); virtual void vfn_0x68_006D0520(); virtual void vfn_0x6c_006D0520(); virtual void vfn_0x70_006D0520(); virtual void vfn_0x74_006D0520(); virtual void vfn_0x78_006D0520(); virtual void vfn_0x7c_006D0520(); virtual void vfn_0x80_006D0520(); virtual void vfn_0x84_006D0520(); virtual void vfn_0x88_006D0520(); virtual void vfn_0x8c_006D0520(); virtual void vfn_0x90_006D0520();
 	virtual cSC4NeighborEngine_006D0520 *GetEngine_006D0520();   // +0x94
 	char pad_0x04[0x1c];
 	DealList_006D0520 deals;                            // +0x20
-	bool CreateDealProposition(uint32_t dealType, uint32_t amount, uint32_t cityId, DealList_006D0520 &proposals, bool isActive);
+	bool CreateDealProposition(uint32_t dealType, uint32_t amount, const cISC4RegionalCity_006D0520 *city, DealList_006D0520 &proposals, bool isActive);
 };
 #pragma code_seg(".text$006D0520")
-bool cSC4NeighborsSimulator_006D0520::CreateDealProposition(uint32_t dealType, uint32_t amount, uint32_t cityId, DealList_006D0520 &proposals, bool isActive)
+bool cSC4NeighborsSimulator_006D0520::CreateDealProposition(uint32_t dealType, uint32_t amount, const cISC4RegionalCity_006D0520 *city, DealList_006D0520 &proposals, bool isActive)
 {
 	cRZAutoRefCount<cISC4NeighborDeal_006D0520> deal;
-	if (ProposeDeal_006D0520(dealType, cityId, deal.AsPtrPtr()))
+	if (ProposeDeal_006D0520(dealType, city, deal.AsPtrPtr()))
 	{
 		if (isActive)
 		{

@@ -1,4 +1,4 @@
-// cSC4TrafficSimulator_0071E7E0::Init: registers the simulator, makes its maps, cell tables, budget and helpers.
+// cSC4TrafficSimulator_0071E7E0::Init: registers the simulator, makes its maps, cell tables, department budgets and helpers.
 #include <new>
 #include <list>
 #include <time.h>

@@ -74,7 +74,7 @@ struct cISC4EffectsManager
 	virtual bool CreateVisualEffect(const char *name, cISC4Effect **out);   // +0x1c
 };
 struct cISCPropertyHolder;
-struct cSC4PlacementWindow
+struct cISC4Occupant
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISCPropertyHolder *AsPropertyHolder();         // +0x18
@@ -85,7 +85,7 @@ struct cSC4PlacementWindow
 };
 struct cISC4Prop : cIGZUnknown
 {
-	virtual cSC4PlacementWindow *AsOccupant();   // +0x0c
+	virtual cISC4Occupant *AsOccupant();   // +0x0c
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void SetOrientation(int orientation);   // +0x28
 };
@@ -94,7 +94,7 @@ struct cISC4PropManager
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual bool CreateGenericProp(const cGZPersistResourceKey &key, cISC4Prop **out);   // +0x40
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual void RemoveOccupant(cSC4PlacementWindow *occupant);   // +0x74
+	virtual void RemoveOccupant(cISC4Occupant *occupant);   // +0x74
 };
 struct sBuildingModel
 {
@@ -332,7 +332,7 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 					{
 						if (gPropManager_004D9EE0->CreateGenericProp(key, (cISC4Prop **)previewProp.AsPPVoid()))
 						{
-							cSC4PlacementWindow *occupant = previewProp->AsOccupant();
+							cISC4Occupant *occupant = previewProp->AsOccupant();
 							occupant->SetFlag(0x10);
 							SetPropertyValue(occupant->AsPropertyHolder(), 0x29244db, 1);
 							SetPropertyValue(occupant->AsPropertyHolder(), 0x29f013e6, 1);

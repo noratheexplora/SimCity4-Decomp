@@ -263,9 +263,9 @@ class cISC4App_007AEDD0
 {
 public:
 	virtual void vfn_0x00_007AEDD0(); virtual void vfn_0x04_007AEDD0(); virtual void vfn_0x08_007AEDD0(); virtual void vfn_0x0c_007AEDD0(); virtual void vfn_0x10_007AEDD0(); virtual void vfn_0x14_007AEDD0();
-	virtual void RequestNewCity(int city);                                   // +0x18
+	virtual void RequestNewCity(cRZAutoRefCount<cISC4RegionalCity_007AEDD0> *city);                                   // +0x18
 	virtual void vfn_0x1c_007AEDD0(); virtual void vfn_0x20_007AEDD0(); virtual void vfn_0x24_007AEDD0(); virtual void vfn_0x28_007AEDD0(); virtual void vfn_0x2c_007AEDD0();
-	virtual void RequestGoToRegionView(int state);                              // +0x30
+	virtual void RequestGoToRegionView(bool state);                              // +0x30
 	virtual void vfn_0x34_007AEDD0();
 	virtual void CloseCity();                                          // +0x38
 	virtual void SaveCity(const cRZString &name, int flags);           // +0x3c
@@ -307,7 +307,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	int GetOrCreateRegionalCity_007AEDD0(sRegionCityInfo_007AEDD0 *info, bool create);   // 0x007AEA00
+	cRZAutoRefCount<cISC4RegionalCity_007AEDD0> *GetOrCreateRegionalCity_007AEDD0(sRegionCityInfo_007AEDD0 *info, bool create);   // 0x007AEA00
 	void CreateRegionFromBitmap();
 
 private:
@@ -407,8 +407,8 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 						cSC4NewCitySpecification_007AEDD0 *city = app->GetNewCitySpecification();
 						city->mHeightMap = heightMap;
 						// a value of its own: the original reads the vtable of app after this call
-						int cityFile = GetOrCreateRegionalCity_007AEDD0(&info, true);
-						app->RequestNewCity(cityFile);
+						cRZAutoRefCount<cISC4RegionalCity_007AEDD0> *newCity = GetOrCreateRegionalCity_007AEDD0(&info, true);
+						app->RequestNewCity(newCity);
 						city->mHeightMap = 0;
 						cRZString name;
 						app->GetCity()->GetCitySaveFilePath(name);
@@ -417,7 +417,7 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 					}
 				}
 				Release();
-				app->RequestGoToRegionView(0);
+				app->RequestGoToRegionView(false);
 			}
 			else
 			{

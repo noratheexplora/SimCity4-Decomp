@@ -51,7 +51,7 @@ class cISC4Lighting_005DF9E0
 {
 public:
 	S16 S1 S1 S1
-	virtual void GetVertexLight(const cS3DVector3_005DF9E0 &position, const cS3DVector3_005DF9E0 &normal, int &red, int &green, int &blue);   // +0x4c
+	virtual void GetVertexLight(const cS3DVector3_005DF9E0 &position, const cS3DVector3_005DF9E0 &normal, unsigned char &red, unsigned char &green, unsigned char &blue);   // +0x4c
 };
 extern cISTETerrain_005DF9E0 *gTerrain_00B43CF4_005DF9E0;
 extern cISC4LotManager_005DF9E0 *gLotManager_00B43D08_005DF9E0;
@@ -169,11 +169,11 @@ bool cSC4CellTextureModel_005DF9E0::SetupVertices(bool updateGeometry, bool upda
 		for (int i = 0; i < 4; ++i)
 		{
 			cS3DVector3_005DF9E0 position(vertices[i].position.x, vertices[i].position.y, vertices[i].position.z);
-			int red, green, blue;
+			unsigned char red, green, blue;
 			lighting->GetVertexLight(position, up, red, green, blue);
-			vertices[i].blue = (unsigned char)blue;
-			vertices[i].red = (unsigned char)red;
-			vertices[i].green = (unsigned char)green;
+			vertices[i].blue = blue;
+			vertices[i].red = red;
+			vertices[i].green = green;
 			vertices[i].alpha = vertexAlpha;
 		}
 	}

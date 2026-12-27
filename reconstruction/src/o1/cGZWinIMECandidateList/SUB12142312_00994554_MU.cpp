@@ -84,7 +84,7 @@ struct cIGZWinGrid_00994554
 	virtual void ClearFlag(uint32_t bit);
 	virtual void vfn_0x34_00994554();
 	virtual void vfn_0x38_00994554();
-	virtual void SetDefaultFont(int rows);
+	virtual void SetDefaultFont(cIGZWinFont_00994554 *font);
 	virtual void vfn_0x40_00994554();
 	virtual void SetDefaultFontColor(uint32_t color, int which);
 	virtual void vfn_0x48_00994554();
@@ -270,7 +270,7 @@ struct cGZWinIMECandidateList_00994554 : cIGZWinCandidateBase_00994554, cGZWin, 
 	uint32_t colors[6];
 	cRZAutoPtr_00994554<cIGZWinFont_00994554> font;
 	cRZAutoPtr_00994554<cIGZWinGrid_00994554> grid;
-	int gridFont;
+	cIGZWinFont_00994554 *gridFont;
 	bool Init();
 };
 

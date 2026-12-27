@@ -76,14 +76,14 @@ class cISC4LotDeveloper_0070B640
 public:
 	virtual void vfn_0x00_0070B640(); virtual void vfn_0x04_0070B640(); virtual void vfn_0x08_0070B640(); virtual void vfn_0x0c_0070B640();
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640();
-	virtual void StartConstruction(cISC4Lot_0070B640 *lot, int configuration, int building, int flag);   // +0x18
+	virtual void StartConstruction(cISC4Lot_0070B640 *lot, cISC4LotConfiguration_0070B640 *configuration, int building, int flag);   // +0x18
 };
 class cISC4LotConfigurationManager_0070B640
 {
 public:
 	virtual void vfn_0x00_0070B640(); virtual void vfn_0x04_0070B640(); virtual void vfn_0x08_0070B640(); virtual void vfn_0x0c_0070B640();
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640(); virtual void vfn_0x18_0070B640(); virtual void vfn_0x1c_0070B640();
-	virtual int GetLotConfiguration(int building);   // +0x20
+	virtual cISC4LotConfiguration_0070B640 *GetLotConfiguration(int building);   // +0x20
 };
 struct cGZPersistResourceKey
 {
@@ -525,7 +525,7 @@ int cSC4TractDeveloper_0070B640::BuildFarm(cTract_0070B640 *tract)
 				fieldID = fieldIDs[gRandom_0070B640.RandomUint32Uniform(fieldCount)];
 			}
 			int capacity = buildingDevelopmentSimulator->GetClass(fieldID)->capacity;
-			int configuration = lotConfigurationManager->GetLotConfiguration(fieldID);
+			cISC4LotConfiguration_0070B640 *configuration = lotConfigurationManager->GetLotConfiguration(fieldID);
 			if (configuration)
 			{
 				for (LotList_0070B640::iterator it = farmLots.begin(); it != farmLots.end(); ++it)

@@ -17,23 +17,34 @@ public:
 	char body[0x14];
 };
 
+class cIGZWin;
+class cIGZWinMgr
+{
+public:
+	V16 V8
+	virtual bool IsWindowValid(cIGZWin* w);        // +0x60
+	V8 V2 V1
+	virtual cIGZWin* GZGetFocus();                // +0x90
+	virtual void GZSetFocus(cIGZWin* w);          // +0x94
+	V2 V1
+	virtual void DoModalWin(cIGZWin* w);          // +0xa4
+};
 class cIGZWin
 {
 public:
 	V2 V1
 	virtual cIGZWin* GetMainWindow();             // +0x0c
 	V2
-	virtual cIGZWin* GetParentWin();              // +0x18
+	virtual cIGZWinMgr* GetWindowManager();       // +0x18
 	V4
 	virtual cIGZWin* GetRoot();                   // +0x2c
 	V8 V4
-	virtual bool IsChild(int id);                 // +0x60
+	V1
 	V8 V2
 	virtual cIGZWin* GetChildWindowFromID(unsigned id); // +0x8c
-	virtual int GetFocusID();                     // +0x90
-	virtual void SetFocusID(int id);              // +0x94
+	V2
 	V2 V1
-	virtual void SetFocus(cIGZWin* w);            // +0xa4
+	V1
 	V16 V8 V2
 	virtual void Show(bool a, bool b);            // +0x110
 	V4
@@ -59,13 +70,13 @@ public:
 	virtual bool Dismiss(int* id);                // +0x1c
 };
 
-class cIGZWinMgr
+class cSLWinLocationSaver_00775BE0
 {
 public:
 	V4 V2
-	virtual void SetModal(cIGZWin* w);            // +0x18
+	virtual void SaveWindowLocation(cIGZWin* w);            // +0x18
 	V2 V1
-	virtual void BringToFront(cIGZWin* w, int a); // +0x28
+	virtual void RestoreWindowLocation(cIGZWin* w, int a); // +0x28
 };
 
 class cIGZSound_00775BE0
@@ -77,7 +88,7 @@ public:
 
 struct cGZMessage { unsigned type; unsigned sub; unsigned id; };
 
-extern cIGZWinMgr* gWinMgr_00775BE0;
+extern cSLWinLocationSaver_00775BE0* gWinLocationSaver_00775BE0;
 extern unsigned kAdviceButtonIDs_00775BE0[];
 cIGZSound_00775BE0* GetSound_00775BE0();
 bool IsKeyDownNowStatic_00775BE0(unsigned key);
@@ -229,7 +240,7 @@ bool cSC4AdviceWinProc_00775BE0::DoWinProcMessage(int win, cGZMessage* msg)
 		break;
 	case 0x2a243df9:
 	{
-		cIGZWin* parent = mWin->GetMainWindow()->GetParentWin();
+		cIGZWinMgr* windowManager = mWin->GetMainWindow()->GetWindowManager();
 		mMessages.clear();
 		mAdvisor->GetMessages(&mMessages);
 		unsigned oldCount = mMessages.size();
@@ -256,12 +267,12 @@ bool cSC4AdviceWinProc_00775BE0::DoWinProcMessage(int win, cGZMessage* msg)
 			}
 			cIGZWin* list = root->GetChildWindowFromID(0x6a243d9f);
 			list->Show(true, true);
-			int focus = parent->GetFocusID();
-			gWinMgr_00775BE0->BringToFront(list, 1);
-			parent->SetFocus(list);
-			gWinMgr_00775BE0->SetModal(list);
-			if (parent->IsChild(focus))
-				parent->SetFocusID(focus);
+			cIGZWin* focus = windowManager->GZGetFocus();
+			gWinLocationSaver_00775BE0->RestoreWindowLocation(list, 1);
+			windowManager->DoModalWin(list);
+			gWinLocationSaver_00775BE0->SaveWindowLocation(list);
+			if (windowManager->IsWindowValid(focus))
+				windowManager->GZSetFocus(focus);
 
 			FreeIndex_00775BE0(mIndex);
 			mIndex = AllocIndex_00775BE0(mCount << 2);

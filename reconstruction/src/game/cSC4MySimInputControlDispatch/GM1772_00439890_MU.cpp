@@ -41,11 +41,17 @@ public:
     V4(3)
     virtual bool IsHeld();
 };
+class cISC4View3DWin_00439890
+{
+public:
+    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8)
+    virtual bool PickTerrain(int x, int y, cS3DVector3 *position, bool flag);   // +0x90
+};
 class cISC43DRender
 {
 public:
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8)
-    virtual bool PickTerrain(int x, int y, cS3DVector3 *position, int flags);
+    virtual void vfn_0x90();
     virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
     V4(a) V4(b) V4(c) V4(d) V4(e) V4(f)
     virtual void vfn_0x100();
@@ -95,7 +101,7 @@ public:
     void SetHoverOccupant(cISC4Occupant *occupant);              // 0x00439660
 private:
     char pad_0x04[0x18];
-    cISC43DRender *mRenderer;                      // +0x1c
+    cISC4View3DWin_00439890 *mView3DWin;                      // +0x1c
     char pad_0x20[0x10];
     bool mCanDrop;                                 // +0x30
     int mOffsetX, mOffsetY;                        // +0x34
@@ -139,7 +145,7 @@ bool cSC4MySimInputControlDispatch::PickOccupant(int x, int y, cISC4Occupant **o
 #pragma code_seg(".text$00439C90")
 bool cSC4MySimInputControlDispatch::OnMouseMove(int x, int y, uint32_t modifiers)
 {
-    if (mRenderer)
+    if (mView3DWin)
     {
         cRZAutoRefCount<cISC4HeldSim> heldSim(mMySimManager->GetHeldSim());
         cRZAutoRefCount<cISC4Occupant> occupant;
@@ -157,7 +163,7 @@ bool cSC4MySimInputControlDispatch::OnMouseMove(int x, int y, uint32_t modifiers
                 x += mOffsetX;
                 y += mOffsetY;
                 cS3DVector3 position;
-                if (mRenderer->PickTerrain(x, y, &position, 0))
+                if (mView3DWin->PickTerrain(x, y, &position, false))
                 {
                     position.y = gCity->GetTerrain()->GetAltitude(position.x, position.z);
                     mCanDrop = mMySimManager->CanDropAt(position.x, position.z);

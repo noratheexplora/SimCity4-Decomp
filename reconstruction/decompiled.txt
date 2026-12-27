@@ -35529,7 +35529,7 @@
 0044BA80 1CF text  # ?IsStartupResolutionOK@cSC4App_0044BA80_0044BA80@@QAE_NII@Z  src/game/cSC4App/SUB12161717_0044BA80_MU.cpp
 00A86CA4 8 rdata  # ??_C@_07MHHIKOPA@enabled?$AA@  src/game/cSC4App/SUB12161717_0044BA80_MU.cpp
 00A86CAC 11 rdata  # ??_C@_0BB@NEOGNILM@CustomResolution?$AA@  src/game/cSC4App/SUB12161717_0044BA80_MU.cpp
-004C8470 D9 text  # ?G202_004C8470_004C8470@@YA_NHH_NH@Z  src/game/cSC4ViewInputControlQuery/SUB12161717_004C8470_MU.cpp
+004C8470 D9 text  # ?G202_004C8470_004C8470@@YA_NHH_NPAVcISC4Occupant_004C8470@@@Z  src/game/cSC4ViewInputControlQuery/SUB12161717_004C8470_MU.cpp
 0050AFD0 2C0 text  # ?Run@Sel0050AFD0_0050AFD0@@QAEXXZ  src/game/cSC4Automaton/SUB12161717_0050AFD0_MU.cpp
 0052FE50 10C text  # ?DoRepathingTick@cSC4EmergencyVehicle_0052FE50@@QAE_NH@Z  src/game/cSC4EmergencyVehicle/SUB12161717_0052FE50_MU.cpp
 0054C2E0 2C7 text  # ?Run@Sel0054C2E0_0054C2E0@@QAEXXZ  src/game/cSC4Tank/SUB12161717_0054C2E0_MU.cpp
@@ -36246,10 +36246,10 @@
 00AB1B68 8 rdata  # __real@3f80000000000000  src/game/cSC4LotDeveloper/SUB12220154_006C4BD0_MU.cpp
 006C8AB0 198 text  # ?AddLotFoundation@cSC4LotDeveloper_006C8AB0@@QAE_NPAUcISC4Lot_006C8AB0@@H_N11@Z  src/game/cSC4LotDeveloper/SUB12220154_006C8AB0_MU.cpp
 006D01E0 337 text  # ?GetNeighborCities_006D01E0@@YGXAAV?$list@URef_006D01E0@@V?$NeighborAlloc_006D01E0@URef_006D01E0@@@@@_STL@@_N@Z  src/game/std/SUB12220154_006D01E0_MU.cpp
-006D0520 23A text  # ?CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
+006D0520 23A text  # ?CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIPBUcISC4RegionalCity_006D0520@@AAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
 00AB1CAC 4 rdata  # __real@4b400000  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
-00B49B18 18 bss  # ?random@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4UcRZRandom_006D0520@@A  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
-00B49B30 4 bss  # ?$S1@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4IA  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
+00B49B18 18 bss  # ?random@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIPBUcISC4RegionalCity_006D0520@@AAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4UcRZRandom_006D0520@@A  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
+00B49B30 4 bss  # ?$S1@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIPBUcISC4RegionalCity_006D0520@@AAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4IA  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
 006D4C10 433 text  # ?UpdateTrips@cSC4TrafficSource_006D4C10@@UAEXXZ  src/game/_unsorted/SUB12220154_006D4C10_MU.cpp
 006D6510 1DB text  # ?GetNext@cSC4CompressedRouteReader_006D6510@@QAE_NPAUsRouteCell_006D6510@@@Z  src/game/cSC4CompressedRouteReader/SUB12220154_006D6510_MU.cpp
 006E1C90 112 text  # ?EndJailbreak@cSC4PoliceSimulator_006E1C90@@UAE_NPAVcISC4Occupant_006E1C90@@@Z  src/game/cSC4PoliceSimulator/SUB12220154_006E1C90_MU.cpp
@@ -37001,7 +37001,7 @@
 00A8CF48 43 rdata  # ??_C@_0ED@NPIEMGGF@Lot?5template?50x?$CF08x?5should?5have?5@  src/game/cSC4LotConfiguration/SUB12222351_00479F70_MU.cpp
 004A3DB0 456 text  # ?LoadPropProperties_004A3DB0@@YGXPAVcISCPropertyHolder_004A3DB0@@I_N@Z  src/game/cSC4PropManager/SUB12222351_004A3DB0_MU.cpp
 004D4FD0 CB1 text  # ?GetLotHeadlines_004D4FD0@@YAXPAVcISC4Lot_004D4FD0@@AAV?$multimap@JVcRZString@@U?$less@J@_STL@@V?$allocator@U?$pair@$$CBJVcRZString@@@_STL@@@3@@_STL@@@Z  src/game/cSC4ViewInputControlQuery/SUB12222351_004D4FD0_MU.cpp
-00555C70 45F text  # ?TickFollowingCarsOffRoad@cSC4TrailerVehicle_00555C70@@QAEXH@Z  src/game/cCar/SUB12222351_00555C70_MU.cpp
+00555C70 45F text  # ?TickFollowingCarsOffRoad@cSC4TrailerVehicle_00555C70@@QAEXM@Z  src/game/cCar/SUB12222351_00555C70_MU.cpp
 0060C0A0 67F text  # ?InitCustomView@cSC4NetworkLayoutCustomView_0060C0A0@@QAE_NXZ  src/game/cSC4NetworkLayoutCustomView/SUB12222351_0060C0A0_MU.cpp
 0062D450 6DA text  # ?CompleteIntersections@cSC4NetworkTool_0062D450@@QAEXXZ  src/game/cSC4NetworkTool/SUB12222351_0062D450_MU.cpp
 00AA888C 28 rdata  # ??_C@_0CI@ILOEPIHN@?$CD?$CD?5Intersection?5query?5string?5mis@  src/game/cSC4NetworkTool/SUB12222351_0062D450_MU.cpp

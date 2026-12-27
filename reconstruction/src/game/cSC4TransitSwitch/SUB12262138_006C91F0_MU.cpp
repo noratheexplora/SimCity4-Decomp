@@ -82,15 +82,17 @@ public:
     virtual bool SetPosition(const cS3DVector3_006C91F0 *pos);    // +0x24
 };
 typedef std::list<cISC4Occupant_006C91F0 *, cGZAllocator_006C91F0<cISC4Occupant_006C91F0 *> > OccupantList_006C91F0;
+class cISC4LotConfiguration_006C91F0;
+class cSC4LotConfigurationObject_006C91F0;
 class cISC4Lot_006C91F0
 {
 public:
     virtual void vfn_0x00_006C91F0(); virtual void vfn_0x04_006C91F0(); virtual void vfn_0x08_006C91F0(); virtual void vfn_0x0c_006C91F0();
     virtual void vfn_0x10_006C91F0(); virtual void vfn_0x14_006C91F0(); virtual void vfn_0x18_006C91F0(); virtual void vfn_0x1c_006C91F0();
     virtual void vfn_0x20_006C91F0();
-    virtual int GetLotConfiguration();                            // +0x24
+    virtual cISC4LotConfiguration_006C91F0 *GetLotConfiguration();                            // +0x24
     virtual void vfn_0x28_006C91F0();
-    virtual int GetLotConfigurationObject(cISC4Occupant_006C91F0 *o);       // +0x2c
+    virtual cSC4LotConfigurationObject_006C91F0 *GetLotConfigurationObject(cISC4Occupant_006C91F0 *o);       // +0x2c
     virtual void vfn_0x30_006C91F0(); virtual void vfn_0x34_006C91F0(); virtual void vfn_0x38_006C91F0(); virtual void vfn_0x3c_006C91F0();
     virtual void vfn_0x40_006C91F0(); virtual void vfn_0x44_006C91F0(); virtual void vfn_0x48_006C91F0(); virtual void vfn_0x4c_006C91F0();
     virtual void vfn_0x50_006C91F0(); virtual void vfn_0x54_006C91F0(); virtual void vfn_0x58_006C91F0(); virtual void vfn_0x5c_006C91F0();
@@ -144,7 +146,7 @@ public:
     virtual void vfn_0x70_006C91F0(); virtual void vfn_0x74_006C91F0(); virtual void vfn_0x78_006C91F0(); virtual void vfn_0x7c_006C91F0();
     virtual void vfn_0x80_006C91F0(); virtual void vfn_0x84_006C91F0(); virtual void vfn_0x88_006C91F0(); virtual void vfn_0x8c_006C91F0();
     virtual void vfn_0x90_006C91F0(); virtual void vfn_0x94_006C91F0(); virtual void vfn_0x98_006C91F0();
-    virtual void GetSlopePosition_006C91F0(cISC4Lot_006C91F0 *lot, int lotConfiguration, int lotConfigurationObject, cS3DVector3_006C91F0 *pos, float *out);   // +0x9c
+    virtual void GetSlopePosition_006C91F0(cISC4Lot_006C91F0 *lot, cISC4LotConfiguration_006C91F0 *lotConfiguration, cSC4LotConfigurationObject_006C91F0 *lotConfigurationObject, cS3DVector3_006C91F0 *pos, float *out);   // +0x9c
     virtual void vfn_0xa0_006C91F0(); virtual void vfn_0xa4_006C91F0(); virtual void vfn_0xa8_006C91F0(); virtual void vfn_0xac_006C91F0();
     virtual void vfn_0xb0_006C91F0(); virtual void vfn_0xb4_006C91F0(); virtual void vfn_0xb8_006C91F0(); virtual void vfn_0xbc_006C91F0();
     virtual cIRouteInfo_006C91F0 *GetRouteInfo_006C91F0(cISC4Occupant_006C91F0 *o);   // +0xc0
@@ -152,7 +154,7 @@ public:
     virtual void vfn_0xd0_006C91F0(); virtual void vfn_0xd4_006C91F0(); virtual void vfn_0xd8_006C91F0(); virtual void vfn_0xdc_006C91F0();
     virtual bool IsReady_006C91F0(cISC4Occupant_006C91F0 *o);                // +0xe0
     virtual void vfn_0xe4_006C91F0();
-    virtual void AttachByLevel_006C91F0(cISC4BuildingOccupant_006C91F0 *b, int lotConfiguration);   // +0xe8
+    virtual void AttachByLevel_006C91F0(cISC4BuildingOccupant_006C91F0 *b, cISC4LotConfiguration_006C91F0 *lotConfiguration);   // +0xe8
     virtual void AttachByRoute_006C91F0(cISC4BuildingOccupant_006C91F0 *b, unsigned id); // +0xec
     virtual void DetachRoute_006C91F0(cISC4Occupant_006C91F0 *o);            // +0xf0
 
@@ -189,8 +191,8 @@ bool cSC4TransitSwitch_006C91F0::UpdateLotOccupants(cISC4Lot_006C91F0 *lot)
         if (type == 0x278128a0 || type == 0xa823821e || type == 0x74758926) {
             cS3DVector3_006C91F0 pos;
             occupant->GetPosition(&pos);
-            int lotConfiguration = lot->GetLotConfiguration();
-            int lotConfigurationObject = lot->GetLotConfigurationObject(occupant);
+            cISC4LotConfiguration_006C91F0 *lotConfiguration = lot->GetLotConfiguration();
+            cSC4LotConfigurationObject_006C91F0 *lotConfigurationObject = lot->GetLotConfigurationObject(occupant);
             cS3DVector3_006C91F0 target;
             float out;
             if (lotConfigurationObject) {
