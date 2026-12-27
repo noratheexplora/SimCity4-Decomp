@@ -17,7 +17,6 @@ struct cS3DVector3
 	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
 	// a loop over the components, as in the matched 00535560 of the same class
 	cS3DVector3 &operator*=(float s) { for (int i = 0; i < 3; ++i) (*this)[i] *= s; return *this; }
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 	float Dot(const cS3DVector3 &o) const { return x * o[0] + y * o[1] + z * o[2]; }
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o[2] - z * o[1], z * o[0] - x * o[2], x * o[1] - y * o[0]); }
 	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
@@ -28,8 +27,6 @@ struct cS3DVector3
 		y *= inverse;
 		z *= inverse;
 	}
-	// makes a unit vector and returns the old length
-
 };
 inline float ToRadians(float tenths) { return (float)(tenths * 0.0017453292f); }
 // layout as in the matched 00535560
@@ -42,9 +39,9 @@ struct cS3DQuaternion
 	// turn around an axis
 	void SetRotation(const cS3DVector3 &a, float angle)
 	{
-		double half = angle * 0.5f;
-		float sine = (float)sin(half);
-		float cosine = (float)cos(half);
+		float half = angle * 0.5f;   // sinf and cosf as in the matched 005EE800
+		float sine = sinf(half);
+		float cosine = cosf(half);
 		w = cosine;
 		axis = a;
 		axis *= sine;
@@ -56,7 +53,6 @@ struct cS3DQuaternion
 		axis *= inverse;
 	}
 };
-inline float DotRow(float x, float y, float z, const float *row) { return x * row[0] + (y * row[1] + z * row[2]); }
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + (a.y * b.y + a.z * b.z); }
 // layout and identity as in the matched 005AE6E0 and 00569E70
 struct cS3DMatrix3
@@ -71,7 +67,6 @@ struct cS3DMatrix3
 		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 	cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(::Dot(rows[0], v), ::Dot(rows[1], v), ::Dot(rows[2], v)); }
-
 
 	cS3DVector3 TransposedMultiply(const cS3DVector3 &v) const
 	{
@@ -97,7 +92,7 @@ struct cS3DMatrix3
 };
 struct cS3DTransform
 {
-	unsigned char serial;     // +0x0, change counter
+	unsigned char changeCount; // +0x0
 	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
 	cS3DMatrix3 rotation;         // +0x4
 	cS3DVector3 position;     // +0x28
@@ -108,10 +103,10 @@ struct cS3DTransform
 		scale = 1.0f;
 		position = cS3DVector3(0.0f, 0.0f, 0.0f);
 		flags = 0;
-		serial = 0;
+		changeCount = 0;
 	}
 
-	__forceinline void SetRotation(const cS3DQuaternion &q) { rotation.SetRotation(q); flags |= 4; }
+	__forceinline void SetRotation(const cS3DQuaternion &q) { rotation.SetRotation(q); flags |= 4; ++changeCount; }
 	__forceinline cS3DVector3 InverseRotate(const cS3DVector3 &v) const { return rotation.TransposedMultiply(v) * (g_one_b09b34 / scale); }
 };
 struct FlightPose
@@ -122,13 +117,13 @@ struct FlightPose
 struct FlightParameters
 {
 	char pad_0x0[0xc];
-	float maxPitchRate;       // +0xc
+	float maxRoll;       // +0xc
 	char pad_0x10[4];
-	float maxRollRate;        // +0x14
+	float maxPitch;        // +0x14
 	char pad_0x18[4];
-	float rollFactor;         // +0x1c
+	float pitchGain;         // +0x1c
 	char pad_0x20[4];
-	float pitchFactor;        // +0x24
+	float rollGain;        // +0x24
 };
 struct FlightBody
 {
@@ -141,16 +136,16 @@ struct FlightBody
 	char pad_0xdc[0xe8 - 0xdc];
 	float heading;                  // +0xe8, degrees * 10
 	char pad_0xec[0x104 - 0xec];
-	float pitchRate;                // +0x104
+	float roll;                // +0x104
 	char pad_0x108[4];
-	float rollRate;                 // +0x10c
+	float pitch;                 // +0x10c
 	char pad_0x110[0x1c8 - 0x110];
-	float rollScale;                // +0x1c8
+	float field_0x1c8;                // +0x1c8
 };
 struct Rotor
 {
-	float pitch;                    // +0x0
-	float collective;               // +0x4
+	float roll;                    // +0x0
+	float pitch;               // +0x4
 	char pad_0x8[4];
 	float yaw;                      // +0xc
 };
@@ -178,20 +173,20 @@ struct cSC4Helicopter
 	char pad_0x64[0x254 - 0x64];
 	FlightBody *body;           // +0x254
 	Rotor *rotor;               // +0x258
-	__forceinline void ApplyControls(float pitch, float collective);
+	__forceinline void ApplyControls(float roll, float pitch);
 	void AI_FollowVector(const cS3DVector3 &toGoal, float time, float dt);
 };
-void cSC4Helicopter::ApplyControls(float pitch, float collective)
+void cSC4Helicopter::ApplyControls(float roll, float pitch)
 {
 	FlightParameters *parameters = body->parameters;
-	body->rollRate = Clamp(body->rollScale * parameters->rollFactor * collective * 0.025f, -parameters->maxRollRate, parameters->maxRollRate);
-	body->pitchRate = Clamp(pitch * parameters->pitchFactor * 0.025f, -parameters->maxPitchRate, parameters->maxPitchRate);
+	body->pitch = Clamp(body->field_0x1c8 * parameters->pitchGain * pitch * 0.025f, -parameters->maxPitch, parameters->maxPitch);
+	body->roll = Clamp(roll * parameters->rollGain * 0.025f, -parameters->maxRoll, parameters->maxRoll);
 }
 #pragma code_seg(".text$005368B0")
 void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, float dt)
 {
+	float roll = 0.0f;
 	float pitch = 0.0f;
-	float collective = 0.0f;
 	float yaw = 0.0f;
 	float distance = Length(toGoal[0], toGoal[1], toGoal[2]);
 	if (distance > 0.0f)
@@ -219,31 +214,33 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 		float forwardSpeed = motion.Dot(forward) * speed;
 		if ((float)fabs(motion.Dot(goal)) < 0.4f && speed > 2.0f)
 		{
-			cS3DVector3 drift = body->velocity * 0.3f;
-			drift[1] = 0.0f;
-			drift = body->pose->transform.InverseRotate(drift);
-			float newPitch = rotor->pitch;
-			StepTowards(&newPitch, drift[0] * 10.0f, dt * 100.0f);
-			float newCollective = -rotor->collective;
-			StepTowards(&newCollective, drift[2] * -10.0f, dt * 100.0f);
-			float newYaw = rotor->yaw;
+			// same steps as in the matched 00535180 (AI_ControlMaintainPositionXZ), with a target for the yaw control
+			FlightBody *state = body;
+			cS3DVector3 drift(state->velocity.x * 0.3f, 0.0f, state->velocity.z * 0.3f);
+			drift = state->pose->transform.InverseRotate(drift);
+			Rotor *current = rotor;
+			float newRoll = current->roll;
+			StepTowards(&newRoll, drift[0] * 10.0f, dt * 100.0f);
+			float newPitch = -current->pitch;
+			StepTowards(&newPitch, drift[2] * -10.0f, dt * 100.0f);
+			float newYaw = current->yaw;
 			StepTowards(&newYaw, drift[0] * -1.0f, dt * 100.0f);
-			rotor->pitch = newPitch;
-			rotor->collective = -newCollective;
+			rotor->roll = newRoll;
+			rotor->pitch = -newPitch;
 			rotor->yaw = newYaw;
-			ApplyControls(newPitch, newCollective);
+			ApplyControls(newRoll, newPitch);
 			return;
 		}
 		if (side[1] > 0.0f)
 		{
 			if (cosine > 0.0f)
 			{
-				pitch = sine * -10.0f;
+				roll = sine * -10.0f;
 				yaw = sine * 20.0f;
 			}
 			else
 			{
-				pitch = -10.0f;
+				roll = -10.0f;
 				yaw = 20.0f;
 			}
 		}
@@ -251,37 +248,38 @@ void cSC4Helicopter::AI_FollowVector(const cS3DVector3 &toGoal, float time, floa
 		{
 			if (cosine > 0.0f)
 			{
-				pitch = sine * 10.0f;
+				roll = sine * 10.0f;
 				yaw = sine * -20.0f;
 			}
 			else
 			{
-				pitch = 10.0f;
+				roll = 10.0f;
 				yaw = -20.0f;
 			}
 		}
 		if (cosine > 0.0f || speed < 5.0f)
 		{
 			// both limits are computed before the value in the binary (slots 0x10 and 0x18)
-			float maxCollective = (1.0f - sine) * 50.0f;
-			float minCollective = forwardSpeed * -10.0f;
-			collective = (distance / time - forwardSpeed) * 0.2f - rotor->collective;
-			collective = Clamp(collective, minCollective, maxCollective);
-			collective = Clamp(collective, -100.0f, 100.0f);
+			float highPitch = (1.0f - sine) * 50.0f;
+			float lowPitch = forwardSpeed * -10.0f;
+			pitch = (distance / time - forwardSpeed) * 0.2f - rotor->pitch;
+			pitch = Clamp(pitch, lowPitch, highPitch);
+			pitch = Clamp(pitch, -100.0f, 100.0f);
 		}
 		else if (forwardSpeed > 5.0f)
-			collective = Clamp(forwardSpeed * -10.0f, -100.0f, 100.0f);
+			pitch = Clamp(forwardSpeed * -10.0f, -100.0f, 100.0f);
 	}
-	float newPitch = rotor->pitch;
+	Rotor *current = rotor;
+	float newRoll = current->roll;
+	StepTowards(&newRoll, roll, dt * 100.0f);
+	float newPitch = -current->pitch;
 	StepTowards(&newPitch, pitch, dt * 100.0f);
-	float newCollective = -rotor->collective;
-	StepTowards(&newCollective, collective, dt * 100.0f);
-	float newYaw = rotor->yaw;
+	float newYaw = current->yaw;
 	StepTowards(&newYaw, yaw, dt * 100.0f);
-	rotor->pitch = newPitch;
-	rotor->collective = -newCollective;
+	rotor->roll = newRoll;
+	rotor->pitch = -newPitch;
 	rotor->yaw = Clamp(newYaw, -100.0f, 100.0f);
-	ApplyControls(newPitch, newCollective);
+	ApplyControls(newRoll, newPitch);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
