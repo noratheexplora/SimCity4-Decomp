@@ -1,0 +1,1 @@
+00738A50	noratheexplora	b130 vw: nothing filed, no form compiled. All real rows left stand in or directly behind the 4x4 inverse (four cross products, determinant, division), the rest are relocations and alignment. The inverse looks like code of a published vector library, so its origin must be settled before anybody goes on with it. Written from the binary only.

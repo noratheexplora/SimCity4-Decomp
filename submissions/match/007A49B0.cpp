@@ -230,7 +230,7 @@ public:
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out);   // +0x0c
 };
 cIGZCOM *RZGetGZCOM();                              // 0x0090DDF1
-class cMarkedCellView
+class SC4MarkedCellView
 {
 public:
 	void Clear();                                   // 0x007DCD00
@@ -256,7 +256,7 @@ private:
 
 	int pad_0x000[2];
 	cGZWin mWindow;                     // +0x008
-	cMarkedCellView *mMarkedCellView;   // +0x13c
+	SC4MarkedCellView *mMarkedCellView;   // +0x13c
 	bool mbMarkCells;
 	bool mbMarkedCellViewShown;
 	bool mbActive;                      // +0x142

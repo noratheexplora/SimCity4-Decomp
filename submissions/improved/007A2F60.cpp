@@ -21,7 +21,6 @@ public:
 		}
 		return (void **)&p;
 	}
-private:
 	T *p;
 };
 struct cGZRect
@@ -43,8 +42,22 @@ struct cCell
 	cCell(int r, int c) : row(r), column(c) {}
 };
 
+// the resize of the game takes the fill value by reference (0x00462130 gets the address of a zero)
+template <class T> class cGameVector : public std::vector<T>
+{
+public:
+	void resize(size_type count, const T &fill)
+	{
+		if (count < size())
+			erase(begin() + count, end());
+		else
+			insert(end(), count - size(), fill);
+	}
+	void resize(size_type count) { resize(count, T()); }
+};
+
 // the simulator's cell maps: rows of columns
-template <class T> class cSimMap : public cIGZUnknown
+template <class T> class cSC4SimGrid : public cIGZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x00
@@ -61,24 +74,24 @@ public:
 	virtual float GetCellSizeZ();   // 0x3c
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual std::vector<std::vector<T> > *GetDataForWrite();   // 0x60
-	virtual std::vector<std::vector<T> > *GetData();   // 0x64
+	virtual cGameVector<cGameVector<T> > *GetDataForWrite();   // 0x60
+	virtual cGameVector<cGameVector<T> > *GetData();   // 0x64
 	virtual void vfn_0x68();
 	virtual void Fill(T value);   // 0x6c
-	cSimMap(uint32_t classID);
+	cSC4SimGrid(uint32_t classID);
 private:
 	char pad_0x04[0x40];   // the object has 0x44 bytes
 };
-typedef cSimMap<uint8_t> cUint8Map;
-typedef std::vector<std::vector<uint8_t> > tUint8Grid;
-typedef cSimMap<signed char> cSint8Map;
-typedef std::vector<std::vector<signed char> > tSint8Grid;
-typedef cSimMap<uint16_t> cUint16Map;
-typedef std::vector<std::vector<uint16_t> > tUint16Grid;
-typedef cSimMap<int16_t> cSint16Map;
-typedef std::vector<std::vector<int16_t> > tSint16Grid;
-typedef cSimMap<float> cFloatMap;
-typedef std::vector<std::vector<float> > tFloatGrid;
+typedef cSC4SimGrid<uint8_t> cUint8Map;
+typedef cGameVector<cGameVector<uint8_t> > tUint8Grid;
+typedef cSC4SimGrid<signed char> cSint8Map;
+typedef cGameVector<cGameVector<signed char> > tSint8Grid;
+typedef cSC4SimGrid<uint16_t> cUint16Map;
+typedef cGameVector<cGameVector<uint16_t> > tUint16Grid;
+typedef cSC4SimGrid<int16_t> cSint16Map;
+typedef cGameVector<cGameVector<int16_t> > tSint16Grid;
+typedef cSC4SimGrid<float> cFloatMap;
+typedef cGameVector<cGameVector<float> > tFloatGrid;
 
 class cIGZBuffer : public cIGZUnknown
 {
@@ -137,7 +150,7 @@ public:
 };
 cIGZFrameWork *RZGetFrameWork();   // 0x0090DDF1
 struct cCamera { char pad_0x00[0x10c]; int offset; };
-class cMarkedCellView;
+class SC4MarkedCellView;
 class cISC43DRender
 {
 public:
@@ -150,7 +163,7 @@ public:
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void AddViewObject(cMarkedCellView *view, int layer, int order);   // 0x80
+	virtual void AddViewObject(SC4MarkedCellView *view, int layer, int order);   // 0x80
 };
 class cISTETerrain
 {
@@ -315,14 +328,22 @@ struct cTrafficRoute
 	cSC4CompressedRoute outbound;               // 0x1c
 	cSC4CompressedRoute inbound;                // 0x28
 };
-struct cRouteCell { short x, z; int pad_0x04; uint8_t direction; };
+struct cRouteCell                                  // 10 bytes
+{
+	short x, z;
+	uint8_t inFlags, outFlags, isStep, entryEdge, exitEdge, field_0x09;
+};
 class cSC4CompressedRouteReader
 {
 public:
-	cSC4CompressedRouteReader(const cSC4CompressedRoute &route);   // 0x006D64B0
-	bool Next(cRouteCell &cell);                                   // 0x006D6510
+	void SetRoute(const cSC4CompressedRoute *route);   // 0x006D64B0
+	bool GetNext(cRouteCell *cell);                    // 0x006D6510
 private:
-	int pad_0x00[7];
+	const cSC4CompressedRoute *route;
+	const uint8_t *next;
+	uint8_t stepsLeft, stepIndex, stepBits;
+	bool done;
+	cRouteCell cell;   // 0x0c
 };
 class cISC4TrafficSimulator
 {
@@ -341,12 +362,6 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void GetFerryRoutesInUse(std::list<cTrafficRoute> &routes);   // 0x7c
-};
-// the resize of the game takes the fill value by reference (0x00462130 gets the address of a zero)
-class cSint16Row : public std::vector<int16_t>
-{
-public:
-	void resize(size_type count, const int16_t &value);
 };
 struct cDemandSource { int row, column; int16_t value; };
 class cDemand
@@ -391,12 +406,28 @@ public:
 };
 struct cHighlight { int pad_0x00; float radius, x, y, z; };
 typedef std::map<cISC4Occupant *, cHighlight> tHighlights;
-class cMarkedCellView
+// SetCells and AddCells are inline in the class, as the game's cached end of the cell list in Update shows:
+// the list does not escape through them.
+class SC4MarkedCellView
 {
 public:
-	void SetCells(const std::vector<cCell> &cells);           // 0x004BC4A0
-	void SetColors(const std::vector<uint32_t> &colors);      // 0x007DCCF0
+	void SetCells(const std::vector<cCell> &source)           // 0x004BC4A0
+	{
+		cells.clear();
+		AddCells(source);
+	}
+	void AddCells(const std::vector<cCell> &source)           // 0x004BC3B0
+	{
+		for (std::vector<cCell>::const_iterator it = source.begin(); it != source.end(); ++it)
+			cells.push_back(cCell(it->row, it->column));
+	}
+	void SetColors(const std::vector<uint32_t> &source);      // 0x007DCCF0
 	void SetCellSize(float x, float z);                       // 0x007DC1D0
+private:
+	char pad_0x00[0x10];
+	std::vector<cCell> cells;                                 // 0x10
+	char pad_0x1c[0x14];
+	std::vector<uint32_t> colors;                             // 0x30
 };
 extern cISC43DRender *g3DRender;   // 0x00B43DD0
 extern cISTETerrain *gTerrain;   // 0x00B43CF4
@@ -420,7 +451,7 @@ void DrawCircle(cIGZBuffer *target, float x, float z, float radius, uint32_t col
 void DrawOutline(cIGZBuffer *target, const cGZRect *rect, uint32_t color);                         // 0x0079E0C0
 uint32_t GetTickTime();                                                                            // 0x00932A45
 
-// codegen-only: __forceinline, the original has all ten copies in place (plain inline leaves calls, rel 0.294)
+// codegen-only: __forceinline, the original has all ten copies in place (plain inline leaves calls, rel 0.208)
 __forceinline int16_t ClampToSint16(int value)
 {
 	if (value < -32768)
@@ -445,7 +476,7 @@ private:
 
 	int pad_0x00[2];                    // TODO(layout): members not used here
 	cGZWin mWindow;                     // 0x008
-	cMarkedCellView *mMarkedCellView;   // 0x13c
+	SC4MarkedCellView *mMarkedCellView;   // 0x13c
 	bool mbMarkCells;                   // 0x140
 	bool mbMarkedCellViewShown;         // 0x141
 	bool mbActive;                      // 0x142
@@ -508,7 +539,8 @@ void cSC4WinMapView::Update()
 			case 2:
 			{
 				cUint8Map *map = gLandValueSim->GetTotalLandValueMap();
-				DisplayGrid(map->GetData(), buffer, map->GetCellSizeX(), map->GetCellSizeZ());
+				tUint8Grid *grid = map->GetData();
+				DisplayGrid(grid, buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				break;
 			}
 			case 10:
@@ -522,11 +554,11 @@ void cSC4WinMapView::Update()
 				cISTETerrain *terrain = gTerrain;
 				tUint8Grid *grid;
 				gWeatherSimulator->GetMoistureValueMapPtr(&grid);
-				int rowCount = grid->size();
-				int columnCount = (*grid)[0].size();
-				rowCount = (int)((float)terrain->CellCountX() * terrain->CellWidth() / rowCount);
-				columnCount = (int)((float)terrain->CellCountZ() * terrain->CellWidth() / columnCount);
-				DisplayGrid(grid, buffer, (float)rowCount, (float)columnCount);
+				const int rowCount = grid->size();
+				const int columnCount = (*grid)[0].size();
+				const int cellSizeX = (int)(terrain->CellCountX() * terrain->CellWidth() / rowCount);
+				const int cellSizeZ = (int)(terrain->CellCountZ() * terrain->CellWidth() / columnCount);
+				DisplayGrid(grid, buffer, (float)cellSizeX, (float)cellSizeZ);
 				break;
 			}
 			case 6:
@@ -666,39 +698,36 @@ void cSC4WinMapView::Update()
 					const std::list<cTrafficRoute>::iterator end = routes.end();
 					for (std::list<cTrafficRoute>::iterator it = routes.begin(); it != end; ++it)
 					{
+						cSC4CompressedRouteReader reader;
 						cRouteCell cell;
+						reader.SetRoute(&it->outbound);
+						while (reader.GetNext(&cell))
 						{
-							cSC4CompressedRouteReader reader(it->outbound);
-							while (reader.Next(cell))
+							const int count = evening ? it->outboundEvening : it->outboundMorning;
+							volumes[cell.x][cell.z] += count;
+							const int flowX = flowsX[cell.x][cell.z];
+							const int flowZ = flowsZ[cell.x][cell.z];
+							switch (cell.exitEdge)
 							{
-								const int count = evening ? it->outboundEvening : it->outboundMorning;
-								volumes[cell.x][cell.z] += count;
-								const int flowX = flowsX[cell.x][cell.z];
-								const int flowZ = flowsZ[cell.x][cell.z];
-								switch (cell.direction)
-								{
-								case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
-								case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
-								case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
-								case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
-								}
+							case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
+							case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
+							case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
+							case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
 							}
 						}
+						reader.SetRoute(&it->inbound);
+						while (reader.GetNext(&cell))
 						{
-							cSC4CompressedRouteReader reader(it->inbound);
-							while (reader.Next(cell))
+							const int count = evening ? it->inboundEvening : it->inboundMorning;
+							volumes[cell.x][cell.z] += count;
+							const int flowX = flowsX[cell.x][cell.z];
+							const int flowZ = flowsZ[cell.x][cell.z];
+							switch (cell.exitEdge)
 							{
-								const int count = evening ? it->inboundEvening : it->inboundMorning;
-								volumes[cell.x][cell.z] += count;
-								const int flowX = flowsX[cell.x][cell.z];
-								const int flowZ = flowsZ[cell.x][cell.z];
-								switch (cell.direction)
-								{
-								case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
-								case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
-								case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
-								case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
-								}
+							case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
+							case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
+							case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
+							case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
 							}
 						}
 					}
@@ -789,7 +818,8 @@ void cSC4WinMapView::Update()
 						{
 							const double x = flowsX[row][column] / (float)volume;
 							const double z = flowsZ[row][column] / (float)volume;
-							if (fabs(x) > fabs(z))
+							// codegen-only: the two casts; without them two fxch of the binary (0x007A405F) are missing
+							if ((float)fabs(x) > (float)fabs(z))
 							{
 								if (x > 0.9)
 								{
@@ -836,8 +866,7 @@ void cSC4WinMapView::Update()
 				DisplayGrid(grid, buffer, map->GetCellSizeX(), map->GetCellSizeZ());
 				std::vector<cMapLabel> labels;
 				crime->GetCrimeIncidentArray(labels);
-				const float pixels = (float)width;
-				const float scale = pixels / gCity->CellCountX();
+				const float scale = (float)width / gCity->CellCountX();
 				cFontManager *fonts = gFontManager;
 				const uint32_t colorType = buffer->GetColorType().type;
 				const int count = labels.size();
@@ -846,7 +875,7 @@ void cSC4WinMapView::Update()
 					const cMapLabel &label = labels[i];
 					cRZAutoRefCount<cIGZBuffer> text;
 					fonts->DrawText(label.text, 1, text.AsPPVoid(), colorType);
-					CopyWithOffset(buffer, text, (int)(label.x * scale), (int)(label.z * scale), -g3DRender->GetCameraControl()->offset);
+					CopyWithOffset(buffer, text.p, (int)(label.x * scale), (int)(label.z * scale), -g3DRender->GetCameraControl()->offset);
 				}
 				break;
 			}
@@ -929,7 +958,7 @@ void cSC4WinMapView::Update()
 					const int columnCount = demand->GetDesirabilityMap()->GetColumnCount();
 					grid.resize(rowCount);
 					for (int row = 0; row < rowCount; ++row)
-						static_cast<cSint16Row &>(grid[row]).resize(columnCount, 0);
+						grid[row].resize(columnCount, 0);
 					if (demand->HasSources())
 					{
 						const std::vector<cDemandSource> &sources = *demand->GetSources();
@@ -974,7 +1003,8 @@ void cSC4WinMapView::Update()
 			{
 				tHighlights::iterator end = mHighlights.end();
 				tHighlights::iterator it = mHighlights.begin();
-				const float scale = (float)width / gCity->SizeX();
+				cISC4City *city = gCity;
+				const float scale = (float)width / city->SizeX();
 				for (; it != end; ++it)
 				{
 					if (it->second.radius > 0.0f)

@@ -1,0 +1,1 @@
+007D8C80	noratheexplora	b130 vs: 0.062 stays, 5 forms with the class text found in 00757650: inverse /= determinant is neutral (89 rows); SetColumn and the matrix read through operator[] 158, cross product through operator[] 133, row product written out 172. Written from the binary only.
