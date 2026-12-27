@@ -8,7 +8,7 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 
-// codegen-only: cIGZString.h with novtable; without it 009904D0 is closer (0.138 instead of 0.299) but the integrated 00990210 no longer matches
+// codegen-only: cIGZString.h with novtable, as in the integrated 00990210; without it 00990210 has 10 and 009904D0 74 differing rows
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:
@@ -171,7 +171,7 @@ void CallbackDriverLoad_00990210(const cRZString &key, const cRZString &value, t
 }
 #pragma code_seg()
 
-typedef void (*tIniEntryCallback)(cRZString *key, cRZString *value, void *context);
+typedef void (*tIniEntryCallback)(const cRZString &key, const cRZString &value, void *context);
 
 class cIGZFile;
 class cRZIniFileSections
@@ -209,11 +209,11 @@ public:
 	virtual bool WriteNumber(const cRZString &section, const cRZString &key, int value);
 	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
 	virtual bool EnumEntries(const cRZString &section, tIniEntryCallback callback, void *context);   // 0x0091D91C
-	virtual void Method14();
+	virtual bool EnumSections(tIniEntryCallback callback, void *context);
 	virtual bool SectionExists(const cIGZString &section);   // 0x0091C95A
 	virtual bool SetLeaveFileOpenBetweenOperations(bool value);
 	virtual bool LoadSectionNames(bool create);
-	virtual void Method18();
+	virtual bool GetFileLine(cRZString &line);
 	virtual bool Open(bool forWriting);
 
 protected:
@@ -233,16 +233,15 @@ public:
 	char pad_0x4[0x1c];
 };
 
-class cIGZGraphicSystem   // TODO(layout): only the slots used here
+class cIGZGraphicSystem2 : public cIGZUnknown   // interface 0xc47b747c, at +0x20; TODO(layout): only the slots used here
 {
 public:
-	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();
 	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cIGZGDriver *GetDriver(uint32_t id);   // +0x18
 	virtual void SetDriver(cIGZGDriver *driver);   // +0x1c
 };
 
-class cGZGraphicSystem : public cGZGraphicSystemBase, public cIGZGraphicSystem
+class cGZGraphicSystem : public cGZGraphicSystemBase, public cIGZGraphicSystem2
 {
 public:
 	bool LoadAllDrivers();
@@ -275,19 +274,25 @@ bool cGZGraphicSystem::LoadAllDrivers()
 		CallbackDriverLoad_00990210("D3D7", "SimGLDx7.dll,  BADB6906", &drivers);
 	}
 
-	cIGZGDriver *driver;
-	if (currentDriverID == 0 || (driver = GetDriver(currentDriverID)) == 0)
+	cIGZGDriver *driver = 0;
+	if (currentDriverID)
+		driver = GetDriver(currentDriverID);
+	if (!driver)
 	{
 		currentDriverID = 0xBADB6906;
 		cRZString value;
 		if (ini.SectionExists(cRZString("Current Graphics Driver")) &&
 		    ini.ReadEntry(cRZString("Current Graphics Driver"), cRZString("Driver"), value))
-			sscanf(value.ToChar(), "%X", &currentDriverID);
+		{
+			// (0x009907E5: the text is read before the other arguments are pushed)
+			const char *text = value.ToChar();
+			sscanf(text, "%X", &currentDriverID);
+		}
 		driver = GetDriver(currentDriverID);
 		if (!driver)
 		{
 			currentDriverID = 0x7ACA35C6;
-			driver = GetDriver(0x7ACA35C6);
+			driver = GetDriver(currentDriverID);
 		}
 	}
 	if (driver)
@@ -298,8 +303,6 @@ bool cGZGraphicSystem::LoadAllDrivers()
 	return false;
 }
 #pragma code_seg()
-
-
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 009904D0
-// needs-merge-with: src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
+// merge-into: src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
+// merge-vas: 009904D0

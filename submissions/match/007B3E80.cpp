@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "gzcom.h"
 
-// The assignment is the one of the integrated copy assignment 0x00735820
+// The assignment is the one of the copy assignment 0x0054DB10
 template <class T> class cRZAutoRefCount
 {
 public:
@@ -51,7 +51,8 @@ public:
 	int columns, rows;                               // +0x30
 };
 
-inline int FloorDiv(const int &value, const int &divisor)
+// division that rounds towards minus infinity
+inline int FloorDivide(int value, int divisor)
 {
 	int quotient = value / divisor;
 	if (value >= 0)
@@ -64,8 +65,8 @@ inline int FloorDiv(const int &value, const int &divisor)
 #pragma code_seg(".text$007B3E80")
 void cSC4TiledScrollingCanvas::ScrollTo(int x, int y)
 {
-	int column = FloorDiv(x, tileWidth);
-	int row = FloorDiv(y, tileHeight);
+	int column = FloorDivide(x, tileWidth);
+	int row = FloorDivide(y, tileHeight);
 	int columnShift = column - firstColumn;
 	int rowShift = row - firstRow;
 	if (abs(columnShift) < columns && abs(rowShift) < rows)
@@ -75,7 +76,6 @@ void cSC4TiledScrollingCanvas::ScrollTo(int x, int y)
 		{
 			for (int i = 0; i < columns; i++)
 			{
-				// 0x007B3F32 computes the row once before the loop and keeps it for both uses
 				int shiftedColumn = i + columnShift;
 				int shiftedRow = j + rowShift;
 				int sourceColumn = (shiftedColumn + columns) % columns;
@@ -85,7 +85,7 @@ void cSC4TiledScrollingCanvas::ScrollTo(int x, int y)
 					moved[j * columns + i].dirty = true;
 			}
 		}
-		tiles.swap(moved);
+		moved.swap(tiles);
 	}
 	else
 	{
@@ -93,10 +93,9 @@ void cSC4TiledScrollingCanvas::ScrollTo(int x, int y)
 			it->dirty = true;
 	}
 	firstColumn = column;
-	offsetX = x - column * tileWidth;
 	firstRow = row;
+	offsetX = x - column * tileWidth;
 	offsetY = y - row * tileHeight;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 007B3E80

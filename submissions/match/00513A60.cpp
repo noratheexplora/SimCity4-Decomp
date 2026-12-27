@@ -1,6 +1,7 @@
-//@@block 00513A60
-// Enumeration callback: loads one exemplar and, if it has the wanted type, adds a record of it to the manager and
-// files the record's index under each of its group ids.
+// cSC4AutomataManager::EnumAutomatonExemplar (Mac name), an enumeration callback: loads one exemplar and, if it has the wanted type, adds its data to the
+// exemplar data list and files the index under each of its occupant groups.
+// The group id is a local: 0x00513B72 stores it to its own slot and hands that address to find (0x00497520).
+// Members of tExemplarData as in 0x0050F9C0.
 #include <vector>
 #include <map>
 #include "gzcom.h"
@@ -28,27 +29,36 @@ extern cIGZPersistResourceManager *DAT_00b43ca8;
 
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t property, uint32_t &value);   // 0x005FD480
 
-struct cS3DVector3
+// std::vector<uint32_t>, under a name of its own because this file calls the game's copy constructor at 0x00462F00
+// and not the one the build has at 0x008FEC00
+struct cExemplarIndexList : public std::vector<uint32_t>
 {
-	float x, y, z;
+	cExemplarIndexList() {}
+	// codegen-only: noinline with a visible body (only declared: 495 instead of 478 bytes). The body is not the game's:
+	// 19 bytes that call the vector constructor, the game has 71.
+	__declspec(noinline) cExemplarIndexList(const cExemplarIndexList &other) : std::vector<uint32_t>(other) {}
 };
 
-struct tExemplarRecord
+class cISC4AutomataManager
 {
-	tExemplarRecord();              // 0x0050CB40
+public:
+	struct tExemplarData
+	{
+		tExemplarData();              // 0x0050CB40
 
-	uint32_t field_0x00[4];
-	cS3DVector3 field_0x10;
-	cRZString name;                 // +0x1c
-	cISCResExemplar *exemplar;      // +0x30
-	uint8_t field_0x34;
-	uint32_t field_0x38;
-	uint32_t groups[10];            // +0x3c
-	uint8_t groupCount;             // +0x64
-	uint32_t field_0x68;
+		uint32_t masks[4];              // +0x00
+		int values[3];                  // +0x10
+		cRZString name;                 // +0x1c
+		cISCResExemplar *exemplar;      // +0x30
+		bool flag;                      // +0x34
+		uint32_t field_0x38;
+		uint32_t groups[10];            // +0x3c
+		uint8_t groupCount;             // +0x64
+		uint32_t type;                  // +0x68
+	};
 };
 
-class cExemplarManager
+class cSC4AutomataManager : public cISC4AutomataManager
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **object) = 0;
@@ -71,19 +81,20 @@ public:
 	virtual void vfn_0xe0() = 0; virtual void vfn_0xe4() = 0; virtual void vfn_0xe8() = 0; virtual void vfn_0xec() = 0;
 	virtual void vfn_0xf0() = 0; virtual void vfn_0xf4() = 0; virtual void vfn_0xf8() = 0; virtual void vfn_0xfc() = 0;
 	virtual void vfn_0x100() = 0; virtual void vfn_0x104() = 0; virtual void vfn_0x108() = 0;
-	virtual void LoadRecord(tExemplarRecord &record, cISCResExemplar *exemplar) = 0;   // +0x10c
+	virtual void InitExemplarData(tExemplarData &data, cISCResExemplar *exemplar) = 0;   // +0x10c
+	static void EnumAutomatonExemplar(const cGZPersistResourceKey &key, cSC4AutomataManager *manager);
 
 	uint8_t pad_0x0004[0xa18 - 0x4];
-	std::vector<tExemplarRecord> records;                              // +0xa18
-	std::map<unsigned long, std::vector<uint32_t> > recordsByGroup;    // +0xa24
+	std::vector<tExemplarData> exemplarData;                              // +0xa18
+	std::map<uint32_t, cExemplarIndexList> exemplarDataMap;    // +0xa24
 	uint8_t pad_0x0a30[0xa40 - 0xa30];
 	uint32_t exemplarType;                                             // +0xa40
 };
 
 #pragma code_seg(".text$00513A60")
-void FUN_00513a60(const cGZPersistResourceKey &key, cExemplarManager *manager)
+void cSC4AutomataManager::EnumAutomatonExemplar(const cGZPersistResourceKey &key, cSC4AutomataManager *manager)
 {
-	typedef std::map<unsigned long, std::vector<uint32_t> > GroupMap;
+	typedef std::map<uint32_t, cExemplarIndexList> GroupMap;
 
 	cISCResExemplar *exemplar;
 	if (DAT_00b43ca8->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
@@ -92,26 +103,26 @@ void FUN_00513a60(const cGZPersistResourceKey &key, cExemplarManager *manager)
 		uint32_t type = 0;
 		if (GetPropertyValue(properties, 0x10, type) && type == manager->exemplarType)
 		{
-			std::vector<tExemplarRecord> &records = manager->records;
-			records.push_back(tExemplarRecord());
-			tExemplarRecord &record = records.back();
+			std::vector<tExemplarData> &records = manager->exemplarData;
+			records.push_back(tExemplarData());
+			tExemplarData &data = records.back();
 			uint32_t index = records.size() - 1;
-			record.exemplar = exemplar;
+			data.exemplar = exemplar;
 			exemplar->AddRef();
-			manager->LoadRecord(record, exemplar);
+			manager->InitExemplarData(data, exemplar);
 
-			GroupMap &recordsByGroup = manager->recordsByGroup;
-			for (uint32_t i = 0; i < record.groupCount; i++)
+			GroupMap &exemplarDataMap = manager->exemplarDataMap;
+			for (uint32_t i = 0; i < data.groupCount; i++)
 			{
-				uint32_t group = record.groups[i];
-				GroupMap::iterator it = recordsByGroup.find(group);
-				if (it == recordsByGroup.end())
+				uint32_t group = data.groups[i];
+				GroupMap::iterator it = exemplarDataMap.find(group);
+				if (it == exemplarDataMap.end())
 				{
-					std::pair<GroupMap::iterator, bool> result = recordsByGroup.insert(GroupMap::value_type(group, std::vector<uint32_t>()));
+					std::pair<GroupMap::iterator, bool> result = exemplarDataMap.insert(GroupMap::value_type(group, cExemplarIndexList()));
 					if (result.second)
 						it = result.first;
 				}
-				if (it != recordsByGroup.end())
+				if (it != exemplarDataMap.end())
 					it->second.push_back(index);
 			}
 		}
@@ -120,5 +131,3 @@ void FUN_00513a60(const cGZPersistResourceKey &key, cExemplarManager *manager)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: best draft skips the insert and push_back when the id is not in the map, calls Register before AddRef and sets the pair key after the vector copy
-// improves: 00513A60
