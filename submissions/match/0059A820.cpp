@@ -45,11 +45,11 @@ struct tArgument { char data[0x14]; };
 typedef std::vector<tArgument> tArgumentList;
 typedef std::vector<uint32_t> tIndexList;
 extern tIndexList gArgumentIndices;                     // 0xB22D2C, positions of the values of the option found last
-bool FindOption(tIndexList &indices, const tArgumentList &arguments, const char *name, int minValues);   // 0x0067A7D0
+bool FindSwitchArgumentIndices(tIndexList &indices, const tArgumentList &arguments, const char *name, int minValues);   // 0x0067A7D0
 int GetArgumentCount(const tArgument &argument);        // 0x0067A320, number of components in the value
-float GetFloat(const tArgument &argument);              // 0x0067BBA0
-uint32_t GetId(const tArgument &argument);              // 0x0067BC70
-cS3DVector3 GetVector(const tArgument &argument);       // 0x0067C060
+float ParseFloat(const tArgument &argument);              // 0x0067BBA0
+uint32_t ParseUint(const tArgument &argument);              // 0x0067BC70
+cS3DVector3 ParseVector3(const tArgument &argument);       // 0x0067C060
 
 struct cTractorPoint
 {
@@ -114,84 +114,84 @@ struct cParticlesDescription
 #pragma code_seg(".text$0059A820")
 void __stdcall ParseMotionOptions(const tArgumentList &arguments, cParticlesDescription &description)
 {
-	if (FindOption(gArgumentIndices, arguments, "reset", 0))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "reset", 0))
 	{
 		description.gravity.x = 0.0f;
 		description.gravity.y = 0.0f;
 		description.gravity.z = 0.0f;
 		description.tractorPoints.clear();
 	}
-	if (FindOption(gArgumentIndices, arguments, "gravity", 1))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "gravity", 1))
 	{
-		float strength = GetFloat(VALUE(0));
+		float strength = ParseFloat(VALUE(0));
 		description.gravity += cS3DVector3(0.0f, -strength, 0.0f);
 	}
-	if (FindOption(gArgumentIndices, arguments, "wind", 1))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "wind", 1))
 	{
-		cS3DVector3 wind = GetVector(VALUE(0)).Normalized();
+		cS3DVector3 wind = ParseVector3(VALUE(0)).Normalized();
 		if (gArgumentIndices.size() >= 2)
-			wind *= GetFloat(VALUE(1));
+			wind *= ParseFloat(VALUE(1));
 		description.gravity += wind;
 	}
-	if (FindOption(gArgumentIndices, arguments, "global_wind", 1))
-		description.globalWind = GetFloat(VALUE(0));
-	if (FindOption(gArgumentIndices, arguments, "screw", 1))
-		description.screwRate = GetFloat(VALUE(0)) * 0.02;
-	if (FindOption(gArgumentIndices, arguments, "bomb", 1))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "global_wind", 1))
+		description.globalWind = ParseFloat(VALUE(0));
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "screw", 1))
+		description.screwRate = ParseFloat(VALUE(0)) * 0.02;
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "bomb", 1))
 	{
-		description.bombStrength = GetFloat(VALUE(0));
+		description.bombStrength = ParseFloat(VALUE(0));
 		if (gArgumentIndices.size() >= 2)
-			description.bombPosition = GetVector(VALUE(1));
+			description.bombPosition = ParseVector3(VALUE(1));
 	}
-	if (FindOption(gArgumentIndices, arguments, "drag", 1))
-		description.drag = GetFloat(VALUE(0));
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "drag", 1))
+		description.drag = ParseFloat(VALUE(0));
 
-	if (FindOption(gArgumentIndices, arguments, "motherDuck", 1))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "motherDuck", 1))
 	{
-		description.attractorRange = GetFloat(VALUE(0));
+		description.attractorRange = ParseFloat(VALUE(0));
 		description.attractorStrengths.clear();
 		for (uint32_t i = 1; i < gArgumentIndices.size(); ++i)
-			description.attractorStrengths.push_back(GetFloat(VALUE(i)));
+			description.attractorStrengths.push_back(ParseFloat(VALUE(i)));
 		description.flags |= cParticlesDescription::kMotherDuck;
 	}
-	else if (FindOption(gArgumentIndices, arguments, "attractor", 1))
+	else if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "attractor", 1))
 	{
-		description.attractorRange = GetFloat(VALUE(0));
+		description.attractorRange = ParseFloat(VALUE(0));
 		description.attractorStrengths.clear();
 		for (uint32_t i = 1; i < gArgumentIndices.size(); ++i)
-			description.attractorStrengths.push_back(GetFloat(VALUE(i)));
+			description.attractorStrengths.push_back(ParseFloat(VALUE(i)));
 	}
-	else if (FindOption(gArgumentIndices, arguments, "alphaAttractor", 1))
+	else if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "alphaAttractor", 1))
 	{
-		description.attractorRange = GetFloat(VALUE(0));
+		description.attractorRange = ParseFloat(VALUE(0));
 		description.attractorStrengths.clear();
 		for (uint32_t i = 1; i < gArgumentIndices.size(); ++i)
-			description.attractorStrengths.push_back(GetFloat(VALUE(i)));
+			description.attractorStrengths.push_back(ParseFloat(VALUE(i)));
 		description.flags |= cParticlesDescription::kAlphaAttractor;
 		description.renderFlags |= cParticlesDescription::kNeedsAlpha;
 	}
-	else if (FindOption(gArgumentIndices, arguments, "automata", 2))
+	else if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "automata", 2))
 	{
 		if (description.attractorStrengths.empty() || description.automataId != 0)
 		{
 			description.attractorRange = 1.0f;
-			description.automataId = GetId(VALUE(0));
+			description.automataId = ParseUint(VALUE(0));
 			description.attractorStrengths.clear();
-			description.attractorStrengths.push_back(GetFloat(VALUE(1)));
+			description.attractorStrengths.push_back(ParseFloat(VALUE(1)));
 		}
 	}
 
-	bool relative = FindOption(gArgumentIndices, arguments, "tractorRel", 2);
-	if (relative || FindOption(gArgumentIndices, arguments, "tractor", 2))
+	bool relative = FindSwitchArgumentIndices(gArgumentIndices, arguments, "tractorRel", 2);
+	if (relative || FindSwitchArgumentIndices(gArgumentIndices, arguments, "tractor", 2))
 	{
 		std::vector<cTractorPoint> &tractorPoints = description.tractorPoints;
 		cTractorPoint point;
 		float timeScale = description.tractorTimeScale;
-		point.position = GetVector(VALUE(0));
+		point.position = ParseVector3(VALUE(0));
 		if (GetArgumentCount(VALUE(1)) == 1)
 		{
 			// a speed: head for this point from the previous one, or from the middle of the source
-			float speed = GetFloat(VALUE(1)) / timeScale;
+			float speed = ParseFloat(VALUE(1)) / timeScale;
 			if (!tractorPoints.empty())
 				point.velocity = point.position - tractorPoints.back().position;
 			else
@@ -199,20 +199,20 @@ void __stdcall ParseMotionOptions(const tArgumentList &arguments, cParticlesDesc
 			point.velocity.SetLength(speed);
 		}
 		else
-			point.velocity = GetVector(VALUE(1)) / timeScale;
+			point.velocity = ParseVector3(VALUE(1)) / timeScale;
 		if (relative && !tractorPoints.empty())
 			point.position += description.tractorPoints.back().position;
 		point.startTime = description.tractorTime;
 		if (gArgumentIndices.size() > 2)
-			point.endTime = description.tractorTime += GetFloat(VALUE(2)) * timeScale;
+			point.endTime = description.tractorTime += ParseFloat(VALUE(2)) * timeScale;
 		tractorPoints.push_back(point);
 		description.flags |= cParticlesDescription::kTractor;
 	}
-	if (FindOption(gArgumentIndices, arguments, "tractorResetSpeed", 1))
-		description.tractorResetSpeed = GetFloat(VALUE(0));
-	if (FindOption(gArgumentIndices, arguments, "tractorTimeScale", 1))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "tractorResetSpeed", 1))
+		description.tractorResetSpeed = ParseFloat(VALUE(0));
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "tractorTimeScale", 1))
 	{
-		float timeScale = GetFloat(VALUE(0));
+		float timeScale = ParseFloat(VALUE(0));
 		description.tractorTimeScale = timeScale;
 		description.tractorTime *= timeScale;
 		description.field_0x0fc *= timeScale;
@@ -225,29 +225,29 @@ void __stdcall ParseMotionOptions(const tArgumentList &arguments, cParticlesDesc
 			tractorPoints[i].endTime *= timeScale;
 		}
 	}
-	if (FindOption(gArgumentIndices, arguments, "terrainRepel", 2))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "terrainRepel", 2))
 	{
-		description.repelStrength = GetFloat(VALUE(0));
-		description.repelHeight = GetFloat(VALUE(1));
+		description.repelStrength = ParseFloat(VALUE(0));
+		description.repelHeight = ParseFloat(VALUE(1));
 		description.flags |= cParticlesDescription::kTerrainRepel;
 		if (gArgumentIndices.size() > 2)
-			description.field_0x234 = GetFloat(VALUE(2));
+			description.field_0x234 = ParseFloat(VALUE(2));
 		if (gArgumentIndices.size() > 3)
-			description.field_0x238 = GetFloat(VALUE(3));
+			description.field_0x238 = ParseFloat(VALUE(3));
 		if (gArgumentIndices.size() > 4)
-			description.field_0x23c = GetFloat(VALUE(4));
+			description.field_0x23c = ParseFloat(VALUE(4));
 	}
-	if (FindOption(gArgumentIndices, arguments, "explosion", 2))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "explosion", 2))
 	{
-		description.explosionRange = GetFloat(VALUE(0));
+		description.explosionRange = ParseFloat(VALUE(0));
 		description.explosionStrengths.clear();
 		for (uint32_t i = 1; i < gArgumentIndices.size(); ++i)
-			description.explosionStrengths.push_back(GetFloat(VALUE(i)));
+			description.explosionStrengths.push_back(ParseFloat(VALUE(i)));
 	}
-	if (FindOption(gArgumentIndices, arguments, "explosionFront", 2))
+	if (FindSwitchArgumentIndices(gArgumentIndices, arguments, "explosionFront", 2))
 	{
-		description.explosionFrontSpeed = GetFloat(VALUE(0));
-		description.explosionFrontWidth = GetFloat(VALUE(1));
+		description.explosionFrontSpeed = ParseFloat(VALUE(0));
+		description.explosionFrontWidth = ParseFloat(VALUE(1));
 	}
 }
 #pragma code_seg()

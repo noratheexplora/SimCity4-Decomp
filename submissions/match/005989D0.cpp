@@ -83,21 +83,33 @@ struct cS3DTransform
 	__forceinline void RotateZ(float angle) { rotation.RotateZ(angle); changeFlags |= 4; changeCount++; }
 };
 
-struct cParseError                                      // as in the integrated constructor 0x0067A250
+class cIGZExceptionBase
 {
-	virtual ~cParseError();
-	int code;
-	cRZString message;
-	cParseError(const char *format, ...);
+public:
+	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
+	virtual const char *What() const;                    // 0x00517F70
 };
+namespace nSCRes
+{
+class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328
+{
+public:
+	cParseError(const char *format, ...);                // 0x0067A250
+	cParseError(const cParseError &other);               // 0x0059BD70
+	~cParseError();                                      // 0x005998C0
+	int code;                                            // +0x04
+	cRZString message;                                   // +0x08
+};
+}
+using nSCRes::cParseError;
 
 typedef std::vector<cRZString> tArgumentList;
 typedef std::vector<unsigned long> tIndexList;
 extern tIndexList gArgumentIndices;                     // 0xB22D2C, positions of the values of the option found last
-bool FindOption(tIndexList *indices, tArgumentList *arguments, const char *name, unsigned int minValues);   // 0x0067A7D0
-float GetFloat(const cRZString &argument);              // 0x0067BBA0
-unsigned long GetId(const cRZString &argument);         // 0x0067BC70
-cS3DVector3 GetVector(const cRZString &argument);       // 0x0067C060
+bool FindSwitchArgumentIndices(tIndexList *indices, tArgumentList *arguments, const char *name, unsigned int minValues);   // 0x0067A7D0
+float ParseFloat(const cRZString &argument);              // 0x0067BBA0
+unsigned long ParseUint(const cRZString &argument);         // 0x0067BC70
+cS3DVector3 ParseVector3(const cRZString &argument);       // 0x0067C060
 
 struct cSubEffectDescription
 {
@@ -126,48 +138,46 @@ inline uint16_t RoundToUint16(float value)
 	value += 12582912.0f;
 	return *reinterpret_cast<uint16_t *>(&value);
 }
-#define HAS_OPTION(name, minValues) FindOption(&gArgumentIndices, &arguments, name, minValues)
-#define VALUE(i) arguments[gArgumentIndices[i]]
-inline float TurnsToRadians(float angle) { angle *= 6.2831855f; return angle; }
-#define ANGLE(i) TurnsToRadians(GetFloat(VALUE(i)))      // given in turns
 
+#define HAS_OPTION(name, minValues) FindSwitchArgumentIndices(&gArgumentIndices, &arguments, name, minValues)
+#define VALUE(i) arguments[gArgumentIndices[i]]
 #pragma code_seg(".text$005989D0")
 void cSC4EffectsParser::ParseDescRecOptions(tArgumentList &arguments, cSubEffectDescription &description)
 {
 	if (HAS_OPTION("offset", 1))
-		description.transform.SetPosition(GetVector(VALUE(0)));
+		description.transform.SetPosition(ParseVector3(VALUE(0)));
 	if (HAS_OPTION("rotateX", 1))
-		description.transform.RotateX(ANGLE(0));
+		description.transform.RotateX(ParseFloat(VALUE(0)) * 6.2831855f);
 	if (HAS_OPTION("rotateY", 1))
-		description.transform.RotateY(ANGLE(0));
+		description.transform.RotateY(ParseFloat(VALUE(0)) * 6.2831855f);
 	if (HAS_OPTION("rotateZ", 1))
-		description.transform.RotateZ(ANGLE(0));
+		description.transform.RotateZ(ParseFloat(VALUE(0)) * 6.2831855f);
 	if (HAS_OPTION("rotateXYZ", 3))
 	{
-		description.transform.RotateX(ANGLE(0));
-		description.transform.RotateY(ANGLE(1));
-		description.transform.RotateZ(ANGLE(2));
+		description.transform.RotateX(ParseFloat(VALUE(0)) * 6.2831855f);
+		description.transform.RotateY(ParseFloat(VALUE(1)) * 6.2831855f);
+		description.transform.RotateZ(ParseFloat(VALUE(2)) * 6.2831855f);
 	}
 	if (HAS_OPTION("rotateZXY", 3))
 	{
-		description.transform.RotateZ(ANGLE(0));
-		description.transform.RotateX(ANGLE(1));
-		description.transform.RotateY(ANGLE(2));
+		description.transform.RotateZ(ParseFloat(VALUE(0)) * 6.2831855f);
+		description.transform.RotateX(ParseFloat(VALUE(1)) * 6.2831855f);
+		description.transform.RotateY(ParseFloat(VALUE(2)) * 6.2831855f);
 	}
 	if (HAS_OPTION("scale", 1))
-		description.transform.SetScale(GetFloat(VALUE(0)));
+		description.transform.SetScale(ParseFloat(VALUE(0)));
 	if (HAS_OPTION("lodRange", 2))
 	{
 		if (selectGroup)
 			throw cParseError("Can't specify LOD in a select");
-		description.minLod = GetId(VALUE(0));
-		description.maxLod = GetId(VALUE(1)) + 1;
+		description.minLod = ParseUint(VALUE(0));
+		description.maxLod = ParseUint(VALUE(1)) + 1;
 	}
 	else if (HAS_OPTION("lod", 1))
 	{
 		if (selectGroup)
 			throw cParseError("Can't specify LOD in a select");
-		description.minLod = GetId(VALUE(0));
+		description.minLod = ParseUint(VALUE(0));
 		description.maxLod = description.minLod + 1;
 	}
 	else
@@ -177,26 +187,25 @@ void cSC4EffectsParser::ParseDescRecOptions(tArgumentList &arguments, cSubEffect
 	}
 	if (HAS_OPTION("emitScale", 1))
 	{
-		float scale = GetFloat(VALUE(0));
+		float scale = ParseFloat(VALUE(0));
 		description.emitScale[0] = scale;
 		if (gArgumentIndices.size() >= 2)
-			scale = GetFloat(VALUE(1));
+			scale = ParseFloat(VALUE(1));
 		description.emitScale[1] = scale;
 	}
 	if (HAS_OPTION("sizeScale", 1))
 	{
-		float scale = GetFloat(VALUE(0));
+		float scale = ParseFloat(VALUE(0));
 		description.sizeScale[0] = scale;
 		if (gArgumentIndices.size() >= 2)
-			scale = GetFloat(VALUE(1));
+			scale = ParseFloat(VALUE(1));
 		description.sizeScale[1] = scale;
 	}
 	if (HAS_OPTION("prob", 1))
 	{
 		if (!selectGroup)
 			throw cParseError("-prob only valid inside a select group");
-		// rounds to an integer in the low bits of the mantissa
-		description.probability = RoundToUint16(GetFloat(VALUE(0)) * 65535.0f);
+		description.probability = RoundToUint16(ParseFloat(VALUE(0)) * 65535.0f);
 	}
 	if (HAS_OPTION("ignoreLength", 0))
 		description.flags |= cSubEffectDescription::kIgnoreLength;
@@ -204,6 +213,4 @@ void cSC4EffectsParser::ParseDescRecOptions(tArgumentList &arguments, cSubEffect
 		description.flags &= ~cSubEffectDescription::kIgnoreLength;
 }
 #pragma code_seg()
-
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005989D0

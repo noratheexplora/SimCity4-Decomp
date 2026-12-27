@@ -1,4 +1,5 @@
 // cSC4CitySituationManager::SetTarget: moves the arrow, the area effect and the callbacks from the old target to the new one.
+// __forceinline below is codegen-only: each mark was removed alone in this final source and the match was lost (the binary expands all of them).
 #include <math.h>
 #pragma intrinsic(sqrt, sin, cos)
 
@@ -43,11 +44,10 @@ struct cS3DVector3 {
 	float operator[](int i) const { return (&x)[i]; }
 	__forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 };
-// rows, columns and RotateY as in the matched 0046B8F0; cosf and sinf as in the matched 005EE800
+// rows, columns and RotateY as in the matched 0046B8F0; cosine and sine as in the matched 005AE6E0 and 005989D0
 struct cS3DMatrix3 {
 	cS3DVector3 rows[3];
 	__forceinline cS3DMatrix3() {}
-	__forceinline explicit cS3DMatrix3(float fill) { rows[0] = cS3DVector3(fill, fill, fill); rows[1] = cS3DVector3(fill, fill, fill); rows[2] = cS3DVector3(fill, fill, fill); }
 	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
 	void SetIdentity()
 	{
@@ -59,24 +59,24 @@ struct cS3DMatrix3 {
 	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	__forceinline void RotateY(float angle)
 	{
-		float cosine = cosf(angle);
-		float sine = sinf(angle);
+		float cosine = (float)cos(angle);
+		float sine = (float)sin(angle);
 		cS3DVector3 side = Column(0);
 		cS3DVector3 front = Column(2);
 		SetColumn(0, side * cosine - front * sine);
 		SetColumn(2, side * sine + front * cosine);
 	}
 };
-void FUN_0080b830(const cS3DVector3 *direction, cS3DMatrix3 *rotation);   // 0x80B830
+namespace nS3D { void AlignZToDirWithYUp(const cS3DVector3 &direction, cS3DMatrix3 &rotation); }   // 0x80B830
 
 enum { kPositionChanged = 1, kRotationChanged = 4 };
-struct EffectTransform {
+struct cS3DTransform {
 	unsigned char changeCount;        // +0x00
 	unsigned char changeFlags;        // +0x01
 	cS3DMatrix3 rotation;             // +0x04
 	cS3DVector3 position;             // +0x28
 	float scale;                      // +0x34
-	__forceinline EffectTransform() { rotation.SetIdentity(); scale = 1.0f; position.x = 0.0f; position.y = 0.0f; position.z = 0.0f; changeFlags = 0; changeCount = 0; }
+	__forceinline cS3DTransform() { rotation.SetIdentity(); scale = 1.0f; position = cS3DVector3(0.0f, 0.0f, 0.0f); changeFlags = 0; changeCount = 0; }
 	__forceinline void SetRotation(const cS3DMatrix3 &r) { rotation = r; changeFlags |= kRotationChanged; ++changeCount; }
 	__forceinline void RotateY(float angle) { rotation.RotateY(angle); changeFlags |= kRotationChanged; ++changeCount; }
 	__forceinline void SetPosition(const cS3DVector3 &p) { position = p; changeFlags |= kPositionChanged; ++changeCount; }
@@ -116,7 +116,7 @@ struct cISC4VisualEffect : cIGZUnknown {
 	virtual void Start(int mode);                          // +0x0c
 	virtual void Stop(int mode);                           // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetTransform(const EffectTransform *transform);   // +0x20
+	virtual void SetTransform(const cS3DTransform *transform);   // +0x20
 };
 struct cISC4EffectsManager {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -134,7 +134,7 @@ struct ServiceHold {
 	~ServiceHold();                                        // 0x424E70
 };
 struct GridCells : cIGZUnknown { char pad_0x04[8]; tRect *cells; };   // cells at +0x0c
-struct GridCellsRef { GridCells *object; GridCellsRef &operator=(GridCells *other); void Clear() { if (object) { GridCells *old = object; object = 0; old->Release(); } } };   // = is 0x5447B0
+template <> cRZAutoRefCount<GridCells> &cRZAutoRefCount<GridCells>::operator=(GridCells *other);   // a call in the binary, 0x5447B0
 struct cISC4LandfillDeveloper {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -190,7 +190,7 @@ struct cSC4CitySituationManager : cSituationBase, cIGZMessageTarget2 {
 	cISC4Automaton *activeAutomaton;          // +0xa4c
 	cRZAutoRefCount<cISC4Occupant> target;    // +0xa50
 	cRZAutoRefCount<cISC4VisualEffect> areaEffect;   // +0xa54
-	GridCellsRef targetCells;                 // +0xa58
+	cRZAutoRefCount<GridCells> targetCells;                 // +0xa58
 	char pad_0xa5c[0xa68 - 0xa5c];
 	OccupantSet pastTargets;                  // +0xa68
 	char pad_0xa69[0xa8c - 0xa69];
@@ -203,8 +203,8 @@ struct cSC4CitySituationManager : cSituationBase, cIGZMessageTarget2 {
 	void SetTarget(cISC4Occupant *newTarget);
 	__forceinline bool GetTargetArea(tRect &area)
 	{
-		if (targetCells.object) {
-			tRect *cells = targetCells.object->cells;
+		if (targetCells) {
+			tRect *cells = targetCells->cells;
 			if (!cells)
 				return false;
 			area = *cells;
@@ -274,9 +274,9 @@ void cSC4CitySituationManager::SetTarget(cISC4Occupant *newTarget)
 				float length = direction.Length();
 				if (length > 0.001f) {
 					direction *= gOne / length;
-					cS3DMatrix3 rotation(gZeroF);
-					FUN_0080b830(&direction, &rotation);
-					EffectTransform transform;
+					cS3DMatrix3 rotation;
+					nS3D::AlignZToDirWithYUp(direction, rotation);
+					cS3DTransform transform;
 					transform.SetRotation(rotation);
 					transform.RotateY(4.712389f);
 					position.y += 10.0f;
@@ -311,11 +311,7 @@ void cSC4CitySituationManager::SetTarget(cISC4Occupant *newTarget)
 		tRect area;
 		if (GetTargetArea(area) && effects) {
 			if (effects->CreateVisualEffect(gAreaEffectName, areaEffect.AsPP())) {
-				tRect cells;
-				cells.left = area.left;
-				cells.top = area.top;
-				cells.right = area.right + 1;
-				cells.bottom = area.bottom + 1;
+				tRect cells = { area.left, area.top, area.right + 1, area.bottom + 1 };
 				SetEffectRect(areaEffect, &cells);
 				areaEffect->Start(1);
 			}
@@ -327,4 +323,3 @@ void cSC4CitySituationManager::SetTarget(cISC4Occupant *newTarget)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00528580
