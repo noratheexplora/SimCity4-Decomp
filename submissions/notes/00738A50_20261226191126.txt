@@ -1,0 +1,1 @@
+00738A50	noratheexplora	b130 la: read only, no new form. All four calls of 0x41D490 with the element constructor 0x4B8860 in the binary are here (0x739148) and in 00757650 (0x757DE1, 0x757EA7, 0x758164); every other user of 0x41D490 passes another constructor, so no matched function shows when cl calls it for this matrix. Written from the binary only.
