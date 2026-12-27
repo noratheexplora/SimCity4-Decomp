@@ -6,7 +6,7 @@
 // out each overload group in reverse).
 #include "gzcom.h"
 
-// codegen-only (0.266 instead of 0.193 without the novtable marks): a copy of cIGZString.h with novtable added, because the original constructors store only
+// codegen-only (0.214 instead of 0.134 without the novtable mark): a copy of cIGZString.h with novtable added, because the original constructors store only
 // the cRZString vtable (no interface vtable store before it).
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -97,6 +97,7 @@ protected:
 };
 
 
+
 #include "cRZAutoRefCount.h"
 extern const float gVectorZero;                       // 0xB4AF94
 struct cS3DVector3
@@ -110,7 +111,7 @@ struct cS3DVector3
 struct cS3DMatrix3
 {
 	cS3DVector3 row[3];
-	// codegen-only: __forceinline (tested: plain inline leaves a call)
+	// codegen-only: __forceinline (tested: plain inline leaves a call; both plain: 0.181 instead of 0.134)
 	__forceinline cS3DMatrix3() {}
 	void SetIdentity()
 	{
@@ -126,7 +127,7 @@ struct cS3DTransform
 	cS3DMatrix3 rotation;     // +0x04
 	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
-	// codegen-only: __forceinline (tested: plain inline leaves a call)
+	// codegen-only: __forceinline (tested: plain inline leaves a call; both plain: 0.181 instead of 0.134)
 	__forceinline cS3DTransform(const cS3DVector3 &position_) : position(position_)
 	{
 		rotation.SetIdentity();
@@ -140,7 +141,7 @@ struct cS3DTransform
 struct cSC4ResponseCurve
 {
 	char data[0x10];
-	float GetValue(float x) const;                                // 0x5F4250
+	float GetOutputValue(float x) const;                                // 0x5F4250
 };
 // TODO(layout): names follow the use in this function
 struct sResidentTuning
@@ -159,43 +160,24 @@ struct sResidentTuning
 	float buzzardChance;                                       // +0x3c, percent
 	cSC4ResponseCurve pollutionEffect[3];                      // +0x40
 };
-class cFloatGrid
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT(0x30) SLOT(0x34)
-	virtual float GetCellSizeX();                              // +0x38
-	virtual float GetCellSizeZ();                              // +0x3c
-	SLOT4(0x4) SLOT(0x50) SLOT(0x54)
-	virtual float GetValue(int x, int z);                      // +0x58
-	SLOT(0x5c) SLOT(0x60) SLOT(0x64)
-	virtual void SetValue(int x, int z, float value);          // +0x68
-	float GetCellCenterX(int x) { return GetCellSizeX() * x + GetCellSizeX() * 0.5f; }
-	float GetCellCenterZ(int z) { return GetCellSizeZ() * z + GetCellSizeZ() * 0.5f; }
-};
-class cWordGrid
+template <class T> class cSC4SimGrid
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT(0x0c) SLOT4(0x1) SLOT(0x20) SLOT(0x24)
-	virtual int GetCellSize();                                 // +0x28
-	SLOT(0x2c) SLOT4(0x3) SLOT4(0x4) SLOT(0x50) SLOT(0x54)
-	virtual unsigned short GetValue(int x, int z);             // +0x58
+	virtual int GetCellsPerTract();                            // +0x28: city cells per tract and side
+	SLOT(0x2c) SLOT(0x30) SLOT(0x34)
+	virtual float GetTractSizeX();                             // +0x38
+	virtual float GetTractSizeZ();                             // +0x3c
+	SLOT4(0x4) SLOT(0x50) SLOT(0x54)
+	virtual T GetTractValue(int x, int z);                     // +0x58
 	SLOT(0x5c) SLOT(0x60) SLOT(0x64)
-	virtual void SetValue(int x, int z, unsigned short value); // +0x68
-	int GetCellCorner(int index) { return GetCellSize() * index; }
-};
-class cByteGrid
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT(0x50) SLOT(0x54)
-	virtual unsigned char GetValue(int x, int z);              // +0x58
-	SLOT(0x5c) SLOT(0x60) SLOT(0x64)
-	virtual void SetValue(int x, int z, unsigned char value);  // +0x68
+	virtual void SetTractValue(int x, int z, T value);         // +0x68
 };
 class cPopulationSource
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT(0x30) SLOT(0x34) SLOT(0x38)
-	virtual cWordGrid *GetGrid();                              // +0x3c
+	virtual cSC4SimGrid<unsigned short> *GetGrid();                              // +0x3c
 };
 class cISC4VisualEffect
 {
@@ -242,16 +224,17 @@ public:
 class cSC4ResidentialSimulator : public cISC4ResidentialSimulator
 {
 public:
-	unsigned char GetAveragePollution(int kind, int x, int z, int size);   // 0x6F7FF0, does not use this
+	unsigned char GetPollutionTractValue(int kind, int x, int z, int size);   // 0x6F7FF0, does not use this
 	void UpdateCell(const sResidentTuning &tuning, int x, int z);
 	char pad_0x004[0x24];
-	cRZAutoRefCount<cPopulationSource> newPopulation[3];                       // +0x028, by wealth
+	// Plain pointers, as in the matched 006F7380: Shutdown (0x006F97F0) releases the grids and clears them by hand.
+	cPopulationSource *newPopulation[3];                       // +0x028, by wealth
 	char pad_0x034[0x14];
-	cRZAutoRefCount<cWordGrid> population[3];                                  // +0x048
-	cRZAutoRefCount<cByteGrid> age;                                            // +0x054
+	cSC4SimGrid<unsigned short> *populationGrids[3];                                  // +0x048
+	cSC4SimGrid<unsigned char> *age;                                            // +0x054
 	char pad_0x058[0x24];
-	cRZAutoRefCount<cFloatGrid> education[3];                                  // +0x07c
-	cRZAutoRefCount<cFloatGrid> health[3];                                     // +0x088
+	cSC4SimGrid<float> *eqGrids[3];                                  // +0x07c
+	cSC4SimGrid<float> *hqGrids[3];                                     // +0x088
 	char pad_0x094[0x14];
 	unsigned long totalPopulation;                             // +0x0a8
 	char pad_0x0ac[0xc];
@@ -262,42 +245,39 @@ public:
 	char pad_0x264[0xe4];
 	__int64 totalLifeExpectancy;                               // +0x348
 };
-inline void ScaleValue(cRZAutoRefCount<cFloatGrid> &grid, int x, int z, float factor)
+// The grid is passed by reference: the binary reads the member again for the second call.
+inline void ScaleValue(cSC4SimGrid<float> *&grid, int x, int z, float factor)
 {
-	float value = grid->GetValue(x, z) * factor;
-	grid->SetValue(x, z, value);
+	float value = grid->GetTractValue(x, z) * factor;
+	grid->SetTractValue(x, z, value);
 }
 #pragma code_seg(".text$006FA450")
 void cSC4ResidentialSimulator::UpdateCell(const sResidentTuning &tuning, int x, int z)
 {
 	cRZString effectName("buzzards");
-	cWordGrid *lowWealthGrid = newPopulation[0]->GetGrid();
-	cWordGrid *mediumWealthGrid = newPopulation[1]->GetGrid();
-	cWordGrid *highWealthGrid = newPopulation[2]->GetGrid();
-	int cellSize = population[0]->GetCellSize();
+	cSC4SimGrid<unsigned short> *lowWealthGrid = newPopulation[0]->GetGrid();
+	cSC4SimGrid<unsigned short> *mediumWealthGrid = newPopulation[1]->GetGrid();
+	cSC4SimGrid<unsigned short> *highWealthGrid = newPopulation[2]->GetGrid();
+	int cellSize = populationGrids[0]->GetCellsPerTract();
 	float hqDecay = tuning.hqDecay;
 	int cityX = cellSize * x;
 	int cityZ = cellSize * z;
-	int pollution = GetAveragePollution(0, cityX, cityZ, cellSize);
-	hqDecay += tuning.pollutionEffect[0].GetValue(pollution);
-	pollution = GetAveragePollution(1, cityX, cityZ, cellSize);
-	hqDecay += tuning.pollutionEffect[1].GetValue(pollution);
-	pollution = GetAveragePollution(2, cityX, cityZ, cellSize);
-	hqDecay += tuning.pollutionEffect[2].GetValue(pollution);
+	hqDecay += tuning.pollutionEffect[0].GetOutputValue(GetPollutionTractValue(0, cityX, cityZ, cellSize));
+	hqDecay += tuning.pollutionEffect[1].GetOutputValue(GetPollutionTractValue(1, cityX, cityZ, cellSize));
+	hqDecay += tuning.pollutionEffect[2].GetOutputValue(GetPollutionTractValue(2, cityX, cityZ, cellSize));
 
-	int i;
 	bool effectStarted = false;
-	for (i = 0; i < 3; ++i)
+	for (int i = 0; i < 3; ++i)
 	{
-		float value = education[i]->GetValue(x, z) - tuning.eqDecay;
+		float value = eqGrids[i]->GetTractValue(x, z) - tuning.eqDecay;
 		if (value < 0.0f)
 			value = 0.0f;
-		education[i]->SetValue(x, z, value);
-		float hq = health[i]->GetValue(x, z) - hqDecay;
+		eqGrids[i]->SetTractValue(x, z, value);
+		float hq = hqGrids[i]->GetTractValue(x, z) - hqDecay;
 		if (hq < 0.0f)
 			hq = 0.0f;
-		health[i]->SetValue(x, z, hq);
-		if (hq < tuning.buzzardHQ && !effectStarted && population[i]->GetValue(x, z) != 0
+		hqGrids[i]->SetTractValue(x, z, hq);
+		if (hq < tuning.buzzardHQ && !effectStarted && populationGrids[i]->GetTractValue(x, z) != 0
 			&& random.RandomDoubleRangeUniform(0.0, 100.0) < tuning.buzzardChance)
 		{
 			cRZAutoRefCount<cISC4VisualEffect> effect;
@@ -305,8 +285,8 @@ void cSC4ResidentialSimulator::UpdateCell(const sResidentTuning &tuning, int x, 
 			if (effect)
 			{
 				cS3DVector3 position;
-				position.x = education[i]->GetCellCenterX(x);
-				position.z = education[i]->GetCellCenterZ(z);
+				position.x = eqGrids[i]->GetTractSizeX() * x + eqGrids[i]->GetTractSizeX() * 0.5f;
+				position.z = eqGrids[i]->GetTractSizeZ() * z + eqGrids[i]->GetTractSizeZ() * 0.5f;
 				position.y = gTerrain->GetAltitude(position.x, position.z) + tuning.buzzardHeight
 					+ random.RandomDoubleRangeUniform(-tuning.buzzardHeightJitter, tuning.buzzardHeightJitter);
 				cS3DTransform transform(position);
@@ -318,46 +298,46 @@ void cSC4ResidentialSimulator::UpdateCell(const sResidentTuning &tuning, int x, 
 	}
 
 	unsigned short count[3];
-	count[0] = lowWealthGrid->GetValue(x, z);
-	count[1] = mediumWealthGrid->GetValue(x, z);
-	count[2] = highWealthGrid->GetValue(x, z);
+	count[0] = lowWealthGrid->GetTractValue(x, z);
+	count[1] = mediumWealthGrid->GetTractValue(x, z);
+	count[2] = highWealthGrid->GetTractValue(x, z);
 	unsigned short oldCount[3];
 	short added[3];
 	bool grown = false;
 	int total = 0;
-	for (i = 0; i < 3; ++i)
+	for (int i = 0; i < 3; ++i)
 	{
 		total += count[i];
-		oldCount[i] = population[i]->GetValue(x, z);
-		population[i]->SetValue(x, z, count[i]);
+		oldCount[i] = populationGrids[i]->GetTractValue(x, z);
+		populationGrids[i]->SetTractValue(x, z, count[i]);
 		totalPopulation += count[i];
 		if (oldCount[i] < count[i])
 		{
 			added[i] = count[i] - oldCount[i];
-			float eq = education[i]->GetValue(x, z);
+			float eq = eqGrids[i]->GetTractValue(x, z);
 			float parts = eq > 0.0f ? 2.0f : 1.0f;
 			float newEQ = ((eq + tuning.newResidentEQ[i]) / parts * added[i] + oldCount[i] * eq) / count[i];
 			if (newEQ > 200.0f)
 				newEQ = 200.0f;
-			education[i]->SetValue(x, z, newEQ);
-			float hq = health[i]->GetValue(x, z);
+			eqGrids[i]->SetTractValue(x, z, newEQ);
+			float hq = hqGrids[i]->GetTractValue(x, z);
 			parts = hq > 0.0f ? 2.0f : 1.0f;
 			float newHQ = ((hq + tuning.newResidentHQ[i]) / parts * added[i] + oldCount[i] * hq) / count[i];
 			if (newHQ > 200.0f)
 				newHQ = 200.0f;
-			health[i]->SetValue(x, z, newHQ);
+			hqGrids[i]->SetTractValue(x, z, newHQ);
 			grown = true;
 		}
 		else
 			added[i] = 0;
 		if (count[i] == 0)
 		{
-			education[i]->SetValue(x, z, 0.0f);
-			health[i]->SetValue(x, z, 0.0f);
+			eqGrids[i]->SetTractValue(x, z, 0.0f);
+			hqGrids[i]->SetTractValue(x, z, 0.0f);
 		}
 	}
 
-	unsigned char oldAge = age->GetValue(x, z);
+	unsigned char oldAge = age->GetTractValue(x, z);
 	if (total != 0)
 	{
 		int month;
@@ -378,25 +358,25 @@ void cSC4ResidentialSimulator::UpdateCell(const sResidentTuning &tuning, int x, 
 			newAge = 0;
 	}
 
-	int lifeExpectancy = GetCellLifeExpectancy(population[0]->GetCellCorner(x), population[0]->GetCellCorner(z));
+	int lifeExpectancy = GetCellLifeExpectancy(populationGrids[0]->GetCellsPerTract() * x, populationGrids[0]->GetCellsPerTract() * z);
 	if (newAge > lifeExpectancy)
 	{
 		newAge = tuning.inheritedAge;
-		for (i = 0; i < 3; ++i)
+		for (int i = 0; i < 3; ++i)
 		{
-			ScaleValue(education[i], x, z, tuning.inheritedEQ);
-			ScaleValue(health[i], x, z, tuning.inheritedHQ);
+			ScaleValue(eqGrids[i], x, z, tuning.inheritedEQ);
+			ScaleValue(hqGrids[i], x, z, tuning.inheritedHQ);
 		}
 	}
-	age->SetValue(x, z, newAge);
+	age->SetTractValue(x, z, newAge);
 	totalLifeExpectancy += lifeExpectancy * total;
 	unsigned ageGroup = (newAge - 20) / 3;
 	if (ageGroup >= 20)
 		ageGroup = 19;
-	for (i = 0; i < 3; ++i)
+	for (int i = 0; i < 3; ++i)
 	{
-		int people = population[i]->GetValue(x, z);
-		int eq = (int)education[i]->GetValue(x, z);
+		int people = populationGrids[i]->GetTractValue(x, z);
+		int eq = (int)eqGrids[i]->GetTractValue(x, z);
 		populationByAge[ageGroup] += people;
 		educationByAge[ageGroup] += eq * people;
 	}

@@ -1,0 +1,1 @@
+009317F0	noratheexplora	b130 od: symbol count scan with 1 to 16 dead locals changes no row, so the exchanged add order of the two three-byte sums (3 to 4 and 3 to 3 bytes) is not reached by the number of locals. The other seven loops agree. Written from the binary only.

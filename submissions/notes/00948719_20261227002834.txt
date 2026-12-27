@@ -1,0 +1,1 @@
+00948719	noratheexplora	b130 od: listing read before the draft, no fact differs (slots, bounds, calls, loop forms agree). No new form compiled: the same 15 rows as in 00947220, whose symbol count scan and visible RandomUint32 body had no effect. Left: the random number in [ebp-0x10] with 0xFF in ebx; ours keeps the number in ebx. Written from the binary only.
