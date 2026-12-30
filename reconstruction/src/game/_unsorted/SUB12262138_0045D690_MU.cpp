@@ -3,8 +3,8 @@
 #include <hash_set>
 #include <stddef.h>
 #include <new>
+#include "cIGZAllocatorService.h"
 
-typedef unsigned int uint32_t;
 
 struct cLotObject_0045D690   // 0x34 bytes
 {
@@ -49,15 +49,6 @@ public:
 };
 
 // The framework's allocator service, looked up on first use, behind the lists that cross interfaces.
-class cIGZAllocatorService_0045D690
-{
-public:
-	virtual void vfn_0x00_0045D690();
-	virtual void vfn_0x04_0045D690();
-	virtual void vfn_0x08_0045D690();
-	virtual void *Allocate(unsigned int size);   // 0x0c
-	virtual void Deallocate(void *p);   // 0x10
-};
 class cIGZFramework
 {
 public:
@@ -71,10 +62,10 @@ public:
 cIGZFramework *RZGetFramework();   // 0x008793EC
 struct cAllocatorServiceHolder_0045D690
 {
-	cIGZAllocatorService_0045D690 *p;
+	cIGZAllocatorService *p;
 	~cAllocatorServiceHolder_0045D690();   // 0x00411870
 };
-extern cIGZAllocatorService_0045D690 *DAT_00b207e4_0045D690;
+extern cIGZAllocatorService *DAT_00b207e4_0045D690;
 
 template <class T> class cGZAllocatorServiceSTLAllocator_0045D690
 {
@@ -88,7 +79,7 @@ public:
 	template <class U> cGZAllocatorServiceSTLAllocator_0045D690(const cGZAllocatorServiceSTLAllocator_0045D690<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0045D690 *Service_0045D690()
+	static cIGZAllocatorService *Service_0045D690()
 	{
 		if (DAT_00b207e4_0045D690 == 0)
 		{

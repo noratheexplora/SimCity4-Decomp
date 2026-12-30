@@ -2,13 +2,8 @@
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cIGZAllocatorService.h"
 
-class cIGZAllocatorService_00412530 : public cIGZUnknown
-{
-public:
-	virtual void *Allocate(uint32_t size) = 0;   // +0x0C
-	virtual void Deallocate(void *p) = 0;        // +0x10
-};
 class cIGZCityLocation_00412530 : public cIGZUnknown
 {
 public:
@@ -30,12 +25,12 @@ cIGZCOM *RZGetCOM_00412530();   // 0x0090DDF1
 
 struct cAllocatorServiceHolder_00412530
 {
-	cIGZAllocatorService_00412530 *p;
+	cIGZAllocatorService *p;
 	cAllocatorServiceHolder_00412530() : p(0) {}
 	~cAllocatorServiceHolder_00412530();   // 0x00411870
 };
 // list allocator of the game's containers: the framework's allocator service, looked up once per element type
-template <class T, cIGZAllocatorService_00412530 *&sService> class ListAlloc_00412530
+template <class T, cIGZAllocatorService *&sService> class ListAlloc_00412530
 {
 public:
 	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
@@ -47,7 +42,7 @@ public:
 	template <class U> ListAlloc_00412530(const ListAlloc_00412530<U, sService> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00412530 *Service_00412530()
+	static cIGZAllocatorService *Service_00412530()
 	{
 		if (sService == 0)
 		{
@@ -65,13 +60,13 @@ public:
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
 };
-template <class T, class U, cIGZAllocatorService_00412530 *&s> inline bool operator==(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return true; }
-template <class T, class U, cIGZAllocatorService_00412530 *&s> inline bool operator!=(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return false; }
+template <class T, class U, cIGZAllocatorService *&s> inline bool operator==(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return true; }
+template <class T, class U, cIGZAllocatorService *&s> inline bool operator!=(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return false; }
 
 class cISC4NeighborConnection_00412530 : public cIGZUnknown {};
 class cISC4RegionalCity_00412530 : public cIGZUnknown {};
-extern cIGZAllocatorService_00412530 *gConnectionListAllocator_00412530;   // 0x00B207DC
-extern cIGZAllocatorService_00412530 *gCityListAllocator_00412530;         // 0x00B207E0
+extern cIGZAllocatorService *gConnectionListAllocator_00412530;   // 0x00B207DC
+extern cIGZAllocatorService *gCityListAllocator_00412530;         // 0x00B207E0
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection_00412530>, ListAlloc_00412530<cRZAutoRefCount<cISC4NeighborConnection_00412530>, gConnectionListAllocator_00412530> > tConnectionList_00412530;
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity_00412530>, ListAlloc_00412530<cRZAutoRefCount<cISC4RegionalCity_00412530>, gCityListAllocator_00412530> > tCityList_00412530;
 

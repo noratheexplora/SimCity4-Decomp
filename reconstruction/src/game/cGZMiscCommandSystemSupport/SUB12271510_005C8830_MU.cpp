@@ -7,6 +7,7 @@
 #include <string>
 #include "cIGZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZAllocatorService.h"
 
 class cRZString : public cIGZString, public std::string
 {
@@ -83,13 +84,8 @@ public:
 	virtual void SetDebugOutput(int mode);   // +0x74
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_005C8830 {
-	virtual void vfn_0x00_005C8830(); virtual void vfn_0x04_005C8830(); virtual void vfn_0x08_005C8830();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_005C8830 { cIGZAllocatorService_005C8830 *p; ~AllocHold_005C8830(); };   // 0x411870
-extern cIGZAllocatorService_005C8830 *gOccupantListAllocService_005C8830;   // 0xB207E4
+struct AllocHold_005C8830 { cIGZAllocatorService *p; ~AllocHold_005C8830(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_005C8830;   // 0xB207E4
 
 template <class T> class ListAlloc_005C8830
 {
@@ -103,7 +99,7 @@ public:
 	template <class U> ListAlloc_005C8830(const ListAlloc_005C8830<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_005C8830 *Service_005C8830()
+	static cIGZAllocatorService *Service_005C8830()
 	{
 		if (gOccupantListAllocService_005C8830 == 0)
 		{

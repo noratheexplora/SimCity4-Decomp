@@ -3,20 +3,15 @@
 #include <list>
 #include <map>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
 
 struct cIGZFramework {
 	virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30(); virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30();
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_006C1A30 {
-	virtual void vfn_0x00_006C1A30(); virtual void vfn_0x04_006C1A30(); virtual void vfn_0x08_006C1A30();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_006C1A30 { cIGZAllocatorService_006C1A30 *p; ~AllocHold_006C1A30(); };   // 0x411870
-extern cIGZAllocatorService_006C1A30 *gListAllocService_006C1A30;   // 0xB207E4
+struct AllocHold_006C1A30 { cIGZAllocatorService *p; ~AllocHold_006C1A30(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_006C1A30;   // 0xB207E4
 
 template <class T> class ListAlloc_006C1A30
 {
@@ -30,7 +25,7 @@ public:
 	template <class U> ListAlloc_006C1A30(const ListAlloc_006C1A30<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006C1A30 *Service_006C1A30()
+	static cIGZAllocatorService *Service_006C1A30()
 	{
 		if (gListAllocService_006C1A30 == 0)
 		{
@@ -52,7 +47,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006C1A30<T> &, const ListAlloc_006C1A30<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006C1A30<T> &, const ListAlloc_006C1A30<U> &) { return false; }
 
-struct cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 struct cISC4Occupant_006C1A30 : cIGZUnknown { };
 struct cISC4NetworkOccupant_006C1A30 : cIGZUnknown
 {

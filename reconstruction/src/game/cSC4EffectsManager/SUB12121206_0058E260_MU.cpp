@@ -1,5 +1,5 @@
+#include "cIGZAllocatorService.h"
 struct cS3DVector3_0058E260 { float x, y, z; cS3DVector3_0058E260(float a, float b, float c) : x(a), y(b), z(c) {} };
-struct cIGZUnknown { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
 struct cISCPropertyHolder_0058E260 : cIGZUnknown {
     virtual bool HasProperty(unsigned id);  // 0x0c
 };
@@ -77,12 +77,6 @@ void cSC4View_0058E260::AddOccupant(cISC4Occupant_0058E260* occ)
 #pragma code_seg()
 #pragma code_seg()
 // 00590380 cSC4View::DoOccupantInserted
-class cIGZAllocatorService_00590380 {
-public:
-    virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();
-    virtual void* Allocate(unsigned int size);          // 0x0c
-    virtual void Deallocate(void* p);                   // 0x10
-};
 class cIGZFramework_00590380 {
 public:
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
@@ -90,11 +84,11 @@ public:
 };
 cIGZFramework_00590380* __cdecl RZGetFramework();
 struct cRZAllocatorRef_00590380 {
-    cIGZAllocatorService_00590380* mpService;
+    cIGZAllocatorService* mpService;
     ~cRZAllocatorRef_00590380();                                 // 00411870
 };
-extern cIGZAllocatorService_00590380* DAT_00b207e4;
-__forceinline cIGZAllocatorService_00590380* GetAllocatorService_00590380()
+extern cIGZAllocatorService* DAT_00b207e4;
+__forceinline cIGZAllocatorService* GetAllocatorService_00590380()
 {
     if (!DAT_00b207e4) {
         cRZAllocatorRef_00590380 ref;

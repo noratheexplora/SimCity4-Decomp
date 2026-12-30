@@ -3,19 +3,15 @@
 #include <deque>
 #include <stddef.h>
 #include <new>
+#include "cIGZAllocatorService.h"
 
 struct cIGZFramework {
     virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360(); virtual void vfn_0x0c_004A1360(); virtual void vfn_0x10_004A1360();
     virtual int GetSystemService(unsigned clsid, unsigned iid, void *out);
 };
-struct cIGZAllocatorService_004A1360 {
-    virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360();
-    virtual void *Allocate(int n);
-    virtual void Deallocate(void *p);
-};
-struct AllocHold_004A1360 { cIGZAllocatorService_004A1360 *p; ~AllocHold_004A1360(); };   // 0x411870
+struct AllocHold_004A1360 { cIGZAllocatorService *p; ~AllocHold_004A1360(); };   // 0x411870
 cIGZFramework *__cdecl RZGetFramework();
-extern cIGZAllocatorService_004A1360 *DAT_00b207e4_004A1360;
+extern cIGZAllocatorService *DAT_00b207e4_004A1360;
 
 #define GZALLOC_004A1360(NAME, GLOBAL) \
 template <class T> class NAME \
@@ -30,7 +26,7 @@ public: \
     template <class U> NAME(const NAME<U> &) {} \
     pointer address(reference x) const { return &x; } \
     const_pointer address(const_reference x) const { return &x; } \
-    static cIGZAllocatorService_004A1360 *Service_004A1360() { \
+    static cIGZAllocatorService *Service_004A1360() { \
         if (GLOBAL == 0) { \
             AllocHold_004A1360 loc; \
             loc.p = GLOBAL; \

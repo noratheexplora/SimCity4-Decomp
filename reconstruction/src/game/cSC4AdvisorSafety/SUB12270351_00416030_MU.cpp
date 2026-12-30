@@ -3,6 +3,7 @@
 #include <new>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZAllocatorService.h"
 
 // cRZAutoRefCount.h with an operator=(T *) that reads the old pointer only after the compare (as in 00563970); with the
 // form of the shared header the registers of both station loops change.
@@ -55,13 +56,8 @@ struct cIGZFramework {
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00416030 {
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00416030 { cIGZAllocatorService_00416030 *p; ~AllocHold_00416030(); };   // 0x411870
-extern cIGZAllocatorService_00416030 *gOccupantListAllocService_00416030;   // 0xB207E4
+struct AllocHold_00416030 { cIGZAllocatorService *p; ~AllocHold_00416030(); };   // 0x411870
+extern cIGZAllocatorService *gOccupantListAllocService_00416030;   // 0xB207E4
 
 template <class T> class ListAlloc_00416030
 {
@@ -75,7 +71,7 @@ public:
 	template <class U> ListAlloc_00416030(const ListAlloc_00416030<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00416030 *Service_00416030()
+	static cIGZAllocatorService *Service_00416030()
 	{
 		if (gOccupantListAllocService_00416030 == 0)
 		{

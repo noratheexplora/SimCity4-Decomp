@@ -4,15 +4,7 @@
 #include <new>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-class cIGZAllocatorService_00529680
-{
-public:
-    virtual bool QueryInterface(unsigned riid, void **obj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual void *Allocate(unsigned size);   // +0x0c
-    virtual void Deallocate(void *p);        // +0x10
-};
+#include "cIGZAllocatorService.h"
 class cIGZFramework
 {
 public:
@@ -23,9 +15,9 @@ public:
     virtual bool GetSystemService(unsigned clsid, unsigned iid, void *out);   // +0x14
 };
 cIGZFramework *__cdecl RZGetFramework();
-struct cAllocatorRef_00529680 { cIGZAllocatorService_00529680 *p; ~cAllocatorRef_00529680(); };   // dtor 0x411870
-extern cIGZAllocatorService_00529680 *DAT_00b207e4_00529680;
-inline cIGZAllocatorService_00529680 *GetAllocator_00529680()
+struct cAllocatorRef_00529680 { cIGZAllocatorService *p; ~cAllocatorRef_00529680(); };   // dtor 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_00529680;
+inline cIGZAllocatorService *GetAllocator_00529680()
 {
     if (DAT_00b207e4_00529680 == 0) {
         cAllocatorRef_00529680 ref;

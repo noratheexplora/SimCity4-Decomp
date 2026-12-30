@@ -2,26 +2,21 @@
 // velocity_005620E0 and the size ratio of the fastest one.
 #include <math.h>
 #include <float.h>
+#include "cIGZAllocatorService.h"
 #pragma intrinsic(fabs, sqrt)
 #include <stddef.h>
 #include <math.h>
 #include <new>
 #include <list>
 #pragma intrinsic(fabs)
-typedef unsigned int uint32_t;
 
 struct cIGZFramework {
 	virtual void vfn_0x00_005620E0(); virtual void vfn_0x04_005620E0(); virtual void vfn_0x08_005620E0(); virtual void vfn_0x0c_005620E0(); virtual void vfn_0x10_005620E0();
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_005620E0 {
-	virtual void vfn_0x00_005620E0(); virtual void vfn_0x04_005620E0(); virtual void vfn_0x08_005620E0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_005620E0 { cIGZAllocatorService_005620E0 *p; ~AllocHold_005620E0(); };   // 0x411870
-extern cIGZAllocatorService_005620E0 *DAT_00b207e4_005620E0;   // 0xB207E4
+struct AllocHold_005620E0 { cIGZAllocatorService *p; ~AllocHold_005620E0(); };   // 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_005620E0;   // 0xB207E4
 
 template <class T> class ListAlloc_005620E0
 {
@@ -35,7 +30,7 @@ public:
 	template <class U> ListAlloc_005620E0(const ListAlloc_005620E0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_005620E0 *Service_005620E0()
+	static cIGZAllocatorService *Service_005620E0()
 	{
 		if (DAT_00b207e4_005620E0 == 0)
 		{

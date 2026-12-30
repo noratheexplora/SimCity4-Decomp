@@ -1,19 +1,14 @@
 #include <list>
 #include <new>
 #include <stddef.h>
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
 struct cIGZFramework {
 	virtual void vfn_0x00_004FC440(); virtual void vfn_0x04_004FC440(); virtual void vfn_0x08_004FC440(); virtual void vfn_0x0c_004FC440(); virtual void vfn_0x10_004FC440();
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_004FC440 {
-	virtual void vfn_0x00_004FC440(); virtual void vfn_0x04_004FC440(); virtual void vfn_0x08_004FC440();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_004FC440 { cIGZAllocatorService_004FC440 *p; ~AllocHold_004FC440(); };   // 0x411870
-extern cIGZAllocatorService_004FC440 *gListAllocService_004FC440;   // 0xB207E4
+struct AllocHold_004FC440 { cIGZAllocatorService *p; ~AllocHold_004FC440(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_004FC440;   // 0xB207E4
 
 template <class T> class ListAlloc_004FC440
 {
@@ -27,7 +22,7 @@ public:
 	template <class U> ListAlloc_004FC440(const ListAlloc_004FC440<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_004FC440 *Service_004FC440()
+	static cIGZAllocatorService *Service_004FC440()
 	{
 		if (gListAllocService_004FC440 == 0)
 		{

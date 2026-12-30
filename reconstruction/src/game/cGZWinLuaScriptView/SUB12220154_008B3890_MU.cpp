@@ -3,22 +3,17 @@
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-typedef unsigned int uint32_t;
 
 #include <new>
+#include "cIGZAllocatorService.h"
 
 struct cIGZFramework {
 	virtual void vfn_0x00_008B37C0(); virtual void vfn_0x04_008B37C0(); virtual void vfn_0x08_008B37C0(); virtual void vfn_0x0c_008B37C0(); virtual void vfn_0x10_008B37C0();
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_008B37C0 {
-	virtual void vfn_0x00_008B37C0(); virtual void vfn_0x04_008B37C0(); virtual void vfn_0x08_008B37C0();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_008B37C0 { cIGZAllocatorService_008B37C0 *p; ~AllocHold_008B37C0(); };   // 0x411870
-extern cIGZAllocatorService_008B37C0 *gLuaAllocService_008B37C0;   // 0xB5C42C
+struct AllocHold_008B37C0 { cIGZAllocatorService *p; ~AllocHold_008B37C0(); };   // 0x411870
+extern cIGZAllocatorService *gLuaAllocService_008B37C0;   // 0xB5C42C
 
 template <class T> class LuaAlloc_008B37C0
 {
@@ -32,7 +27,7 @@ public:
 	template <class U> LuaAlloc_008B37C0(const LuaAlloc_008B37C0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_008B37C0 *Service_008B37C0()
+	static cIGZAllocatorService *Service_008B37C0()
 	{
 		if (gLuaAllocService_008B37C0 == 0)
 		{

@@ -5,22 +5,17 @@
 #include <string>
 #include <list>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
 
 #include <new>
 #include "cRZRect.h"
+#include "cIGZAllocatorService.h"
 struct cIGZFramework {
 	virtual void vfn_0x00_00779060(); virtual void vfn_0x04_00779060(); virtual void vfn_0x08_00779060(); virtual void vfn_0x0c_00779060(); virtual void vfn_0x10();
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_00779060 {
-	virtual void vfn_0x00_00779060(); virtual void vfn_0x04_00779060(); virtual void vfn_0x08_00779060();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_00779060 { cIGZAllocatorService_00779060 *p; ~AllocHold_00779060(); };   // 0x411870
-extern cIGZAllocatorService_00779060 *gListAllocService_00779060;   // 0xB207E0
+struct AllocHold_00779060 { cIGZAllocatorService *p; ~AllocHold_00779060(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_00779060;   // 0xB207E0
 
 template <class T> class ListAlloc_00779060
 {
@@ -34,7 +29,7 @@ public:
 	template <class U> ListAlloc_00779060(const ListAlloc_00779060<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_00779060 *Service_00779060()
+	static cIGZAllocatorService *Service_00779060()
 	{
 		if (gListAllocService_00779060 == 0)
 		{

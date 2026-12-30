@@ -2,20 +2,15 @@
 #include <new>
 #include <list>
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
 
 struct cIGZFramework {
 	virtual void vfn_0x00_0048D800(); virtual void vfn_0x04_0048D800(); virtual void vfn_0x08_0048D800(); virtual void vfn_0x0c_0048D800(); virtual void vfn_0x10_0048D800();
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0048D800 {
-	virtual void vfn_0x00_0048D800(); virtual void vfn_0x04_0048D800(); virtual void vfn_0x08_0048D800();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_0048D800 { cIGZAllocatorService_0048D800 *p; ~AllocHold_0048D800(); };   // 0x411870
-extern cIGZAllocatorService_0048D800 *gListAllocService_0048D800;   // 0xB207E4
+struct AllocHold_0048D800 { cIGZAllocatorService *p; ~AllocHold_0048D800(); };   // 0x411870
+extern cIGZAllocatorService *gListAllocService_0048D800;   // 0xB207E4
 
 template <class T> class ListAlloc_0048D800
 {
@@ -29,7 +24,7 @@ public:
 	template <class U> ListAlloc_0048D800(const ListAlloc_0048D800<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0048D800 *Service_0048D800()
+	static cIGZAllocatorService *Service_0048D800()
 	{
 		if (gListAllocService_0048D800 == 0)
 		{

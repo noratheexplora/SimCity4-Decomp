@@ -2,16 +2,8 @@
 #include <vector>
 #include <stddef.h>
 #include <new>
+#include "cIGZAllocatorService.h"
 
-class cIGZAllocatorService_00639170
-{
-public:
-    virtual bool QueryInterface(unsigned riid, void **obj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual void *Allocate(unsigned size);   // +0x0c
-    virtual void Deallocate(void *p);        // +0x10
-};
 class cIGZFramework
 {
 public:
@@ -22,9 +14,9 @@ public:
     virtual bool GetSystemService(unsigned clsid, unsigned iid, void *out);   // +0x14
 };
 cIGZFramework *__cdecl RZGetFramework();
-struct cAllocatorRef_00639170 { cIGZAllocatorService_00639170 *p; ~cAllocatorRef_00639170(); };   // dtor 0x411870
-extern cIGZAllocatorService_00639170 *DAT_00b207e4_00639170;
-inline cIGZAllocatorService_00639170 *GetAllocator_00639170()
+struct cAllocatorRef_00639170 { cIGZAllocatorService *p; ~cAllocatorRef_00639170(); };   // dtor 0x411870
+extern cIGZAllocatorService *DAT_00b207e4_00639170;
+inline cIGZAllocatorService *GetAllocator_00639170()
 {
     if (DAT_00b207e4_00639170 == 0) {
         cAllocatorRef_00639170 ref;

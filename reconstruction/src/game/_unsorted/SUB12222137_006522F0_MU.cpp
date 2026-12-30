@@ -1,7 +1,7 @@
 #include <list>
 #include <new>
 #include <vector>
-typedef unsigned int uint32_t;
+#include "cIGZAllocatorService.h"
 
 struct cIGZFramework
 {
@@ -9,14 +9,8 @@ struct cIGZFramework
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);   // +0x14
 };
 cIGZFramework *RZGetFramework();                                      // 0x008793EC
-struct cIGZAllocatorService_006522F0
-{
-	virtual void vfn_0x00_006522F0(); virtual void vfn_0x04_006522F0(); virtual void vfn_0x08_006522F0();
-	virtual void *Allocate(uint32_t size);                               // +0x0c
-	virtual void Deallocate(void *memory);                                  // +0x10
-};
-struct AllocatorServiceHolder_006522F0 { cIGZAllocatorService_006522F0 *service; ~AllocatorServiceHolder_006522F0(); };   // 0x00411870
-extern cIGZAllocatorService_006522F0 *gListAllocatorService_006522F0;                   // 0x00B207E4
+struct AllocatorServiceHolder_006522F0 { cIGZAllocatorService *service; ~AllocatorServiceHolder_006522F0(); };   // 0x00411870
+extern cIGZAllocatorService *gListAllocatorService_006522F0;                   // 0x00B207E4
 
 // Allocator of the game's occupant lists: takes the nodes from the framework's allocator service.
 template <class T> class cServiceAllocator_006522F0
@@ -29,7 +23,7 @@ public:
 	cServiceAllocator_006522F0() {}
 	cServiceAllocator_006522F0(const cServiceAllocator_006522F0 &) {}
 	template <class U> cServiceAllocator_006522F0(const cServiceAllocator_006522F0<U> &) {}
-	static cIGZAllocatorService_006522F0 *Service_006522F0()
+	static cIGZAllocatorService *Service_006522F0()
 	{
 		if (gListAllocatorService_006522F0 == 0)
 		{
