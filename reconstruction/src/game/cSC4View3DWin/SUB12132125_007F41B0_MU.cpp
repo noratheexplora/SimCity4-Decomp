@@ -7,9 +7,8 @@
 typedef unsigned int uint;
 #define M(T, o) (*(T *)((char *)this + (o)))
 extern char DAT_00a80810[], DAT_00a88084[], DAT_00a8806c[], DAT_00a85b40[], DAT_00a85b41_007F41B0[];
-extern "C" void *FUN_0090cf54_007F41B0(uint);
-extern "C" int FUN_0090cf63_007F41B0(void *);
-extern "C" void *FUN_005e55e0_007F41B0(uint);
+void *RZSTLAlloc(unsigned);
+void RZSTLFree(void *);
 extern "C" void FUN_00602590_007F41B0();
 template <class T> struct W_prmw_007F41B0 { T v; W_prmw_007F41B0() {} W_prmw_007F41B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007F41B0 &operator=(T x) { v = x; return *this; } };
 struct Obj_007F41B0 {
@@ -37,12 +36,12 @@ struct RZStr_007F41B0 { void *vt; Str_007F41B0 s; int n; };
 struct SL_007F41B0 { void *vt; Str_007F41B0 s; int n; int m; SL_007F41B0 *ctor(uint, uint, int); int _pad_prm[2]; };
 struct Prog_007F41B0 { void SetCaption(int, void *); };
 extern "C" void FUN_005f9a20_007F41B0(int, RZStr_007F41B0 *);
-#define NEWSTR_007F41B0(v) { v.s.b = 0; v.s.e = 0; v.s.c = 0; char *p = (char *)FUN_0090cf54_007F41B0(8); \
+#define NEWSTR_007F41B0(v) { v.s.b = 0; v.s.e = 0; v.s.c = 0; char *p = (char *)RZSTLAlloc(8); \
     v.s.b = p; v.s.e = p; v.s.c = p + 8; *p = 0; }
 #define ENSURE2_007F41B0(off, id1, id2, sz, CT) { \
     Obj_007F41B0 **slot = &off; \
     if ((!*slot ? (flag = 1, 1) : (flag = 1, 0)) && !FUN_0090ddf1_007F41B0()->Get(id1, id2, slot)) { \
-        void *m = FUN_005e55e0_007F41B0(sz); \
+        void *m = operator new(sz); \
         Obj_007F41B0 *o; \
         if (m) o = ((Obj_007F41B0 *)m)->CT(); else o = 0; \
         *slot = o; \
@@ -51,7 +50,7 @@ extern "C" void FUN_005f9a20_007F41B0(int, RZStr_007F41B0 *);
 #define ENSURE_007F41B0(off, id1, id2, sz, CT) { \
     Obj_007F41B0 **slot = &off; \
     if (!*slot && !FUN_0090ddf1_007F41B0()->Get(id1, id2, slot)) { \
-        void *m = FUN_005e55e0_007F41B0(sz); \
+        void *m = operator new(sz); \
         Obj_007F41B0 *o; \
         if (m) o = ((Obj_007F41B0 *)m)->CT(); else o = 0; \
         *slot = o; \
@@ -116,7 +115,7 @@ void View3D_007F41B0::DoPreCityInit()
                                                         }
                                                         if (M(int, 0x320) == 0)
                                                         {
-                                                            Filter_007F41B0 *m = (Filter_007F41B0 *)FUN_005e55e0_007F41B0(0x10);
+                                                            Filter_007F41B0 *m = (Filter_007F41B0 *)operator new(0x10);
                                                             if (m)
                                                             {
                                                                 m->ctor();
@@ -198,7 +197,7 @@ void View3D_007F41B0::DoPreCityInit()
                                                                         sl.vt = DAT_00a80810;
                                                                         if (sl.s.b)
                                                                         {
-                                                                            FUN_0090cf63_007F41B0(sl.s.b);
+                                                                            RZSTLFree(sl.s.b);
                                                                         }
                                                                         Str_007F41B0 c_446 = tmp.s;
                                                                         tmp.s.app1(DAT_00a85b40, DAT_00a85b41_007F41B0, (&al));
@@ -224,13 +223,13 @@ void View3D_007F41B0::DoPreCityInit()
                                                                 }
                                                                 if (fr)
                                                                 {
-                                                                    FUN_0090cf63_007F41B0(fr);
+                                                                    RZSTLFree(fr);
                                                                 }
                                                             }
                                                             *(&s.vt) = DAT_00a80810;
                                                             if (0 != s.s.b)
                                                             {
-                                                                FUN_0090cf63_007F41B0(s.s.b);
+                                                                RZSTLFree(s.s.b);
                                                             }
                                                         }
                                                         Progress_007F41B0();
@@ -251,7 +250,7 @@ void View3D_007F41B0::DoPreCityInit()
                                                             s.vt = DAT_00a80810;
                                                             if (s.s.b)
                                                             {
-                                                                FUN_0090cf63_007F41B0(s.s.b);
+                                                                RZSTLFree(s.s.b);
                                                             }
                                                         }
                                                         AddGUI_007F41B0();

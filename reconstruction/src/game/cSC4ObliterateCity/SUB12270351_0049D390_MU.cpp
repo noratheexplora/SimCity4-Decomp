@@ -71,7 +71,6 @@ public:
 };
 void ReadTuningParameters_0049C9B0_0049D390();
 void FUN_0049c7c0_0049D390();
-void *FUN_005e55e0_0049D390(unsigned);
 G49_0049D390 *FUN_00602600_0049D390();
 void FUN_0049ca70_0049D390(unsigned, int, int, int);
 extern bool DAT_00b21738_0049D390;
@@ -108,7 +107,7 @@ char C49_0049D390::Init()
         FUN_005fb130_0049D390();
         G49_0049D390 *city = DAT_00b43cec_0049D390;
         city->s104();
-        char *mem = (char *)FUN_005e55e0_0049D390(0xc);
+        char *mem = (char *)operator new(0xc);
         G49_0049D390 *f;
         if (mem)
         {

@@ -1,5 +1,5 @@
 //@@block 005FC9B0
-void __cdecl G195Free_0090cf63_005FC9B0(void *p);
+void RZSTLFree(void *);
 extern char DAT_00a80810_005FC9B0[];
 struct Alloc { Alloc() {} };
 struct Str_005FC9B0 {
@@ -106,7 +106,7 @@ bool __cdecl G195_005FC9B0_005FC9B0(G195L_005FC9B0_005FC9B0 *L, int a2, RZStr_00
             out->b.Assign_00408A70(f, tmp_005FC9B0.b.finish, Alloc());
         } else
             f = tmp_005FC9B0.b.start;
-        if (f) G195Free_0090cf63_005FC9B0(f);
+        if (f) RZSTLFree(f);
         r = true;
     }
     else

@@ -19,7 +19,6 @@ struct G129_R_00454B20_00454B20 {
     virtual void vfn_0x70(G129_X_00454B20_00454B20* x);
 };
 extern G129_R_00454B20_00454B20* DAT_00b43ca8_00454B20;
-void* __cdecl G129_Alloc_005E55E0_00454B20(unsigned n);
 struct G129_C_00454B20_00454B20 {
     char pad_0xad[0x654];
     G129_X_00454B20_00454B20* seg;
@@ -28,7 +27,7 @@ struct G129_C_00454B20_00454B20 {
 #pragma code_seg(".text$00454B20")
 void G129_C_00454B20_00454B20::F(int a1)
 {
-    G129_O_00454B20_00454B20 *p = (G129_O_00454B20_00454B20 *)G129_Alloc_005E55E0_00454B20(0x1dc);
+    G129_O_00454B20_00454B20 *p = (G129_O_00454B20_00454B20 *)operator new(0x1dc);
     G129_O_00454B20_00454B20 *o = p ? p->Ctor() : 0;
     G129_X_00454B20_00454B20 *x = o->V3();
     x->AddRef();

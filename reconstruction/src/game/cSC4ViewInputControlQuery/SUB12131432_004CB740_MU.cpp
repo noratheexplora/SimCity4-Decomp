@@ -1,8 +1,8 @@
 struct Pt_004CB740 { float x, y; };
 struct TT_004CB740 { TT_004CB740() {} };
 struct PtVec_004CB740 { Pt_004CB740* b; Pt_004CB740* e; Pt_004CB740* c; void FUN_007c61a0(Pt_004CB740*, const Pt_004CB740&, const TT_004CB740&, unsigned, bool); };
-void FUN_0090cf63_004CB740(void*);
-struct RC_004CB740 { void* data; int b, c, d; RC_004CB740(); ~RC_004CB740() { if (data) FUN_0090cf63_004CB740(data); } void FUN_005f4480(PtVec_004CB740*); void SetData(void*); float Out(float); };
+void RZSTLFree(void *);
+struct RC_004CB740 { void* data; int b, c, d; RC_004CB740(); ~RC_004CB740() { if (data) RZSTLFree(data); } void FUN_005f4480(PtVec_004CB740*); void SetData(void*); float Out(float); };
 struct Src_004CB740 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void* Get(unsigned); };
 struct Glob_004CB740 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual char Level(); };
 extern Glob_004CB740* DAT_00b43d60_004CB740;
@@ -45,7 +45,7 @@ char __cdecl FUN_004cb740_004CB740(unsigned a, unsigned b, char flag, Src_004CB7
             if (d) cv.SetData(d);
             r = FUN_004c6bf0_004CB740(a, b, (long)cv.Out((float)DAT_00b43d60_004CB740->Level()));
         }
-        if (pts.b) FUN_0090cf63_004CB740(pts.b);
+        if (pts.b) RZSTLFree(pts.b);
         return r;
     }
     return 1;

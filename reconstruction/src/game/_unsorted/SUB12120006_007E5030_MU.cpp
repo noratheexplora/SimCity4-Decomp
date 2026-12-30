@@ -1,25 +1,25 @@
-extern "C" void FUN_0090cf63_007E5030(void *);
+void RZSTLFree(void *);
 extern char PTR_FUN_00abbfec_007E5030, PTR_FUN_00abbfe0_007E5030, PTR_FUN_00abbfac_007E5030,
     PTR_FUN_00a80810_007E5030_007E5030;
 struct Unk_7E5_007E5030 { virtual void A(); virtual void B(); virtual void Release(); };
 struct Ref_7E5_007E5030 { Unk_7E5_007E5030 *p; __forceinline ~Ref_7E5_007E5030() { if (p) p->Release(); } };
-struct Buf_7E5_007E5030 { void *p; __forceinline ~Buf_7E5_007E5030() { if (p) FUN_0090cf63_007E5030(p); } };
+struct Buf_7E5_007E5030 { void *p; __forceinline ~Buf_7E5_007E5030() { if (p) RZSTLFree(p); } };
 struct Str_7E5_007E5030 { void *vt; Buf_7E5_007E5030 b; __forceinline ~Str_7E5_007E5030() { vt = &PTR_FUN_00a80810_007E5030_007E5030; } };
-struct Vec_7E5_007E5030 { void *b, *e, *c; __forceinline ~Vec_7E5_007E5030() { if (b) FUN_0090cf63_007E5030(b); } };
+struct Vec_7E5_007E5030 { void *b, *e, *c; __forceinline ~Vec_7E5_007E5030() { if (b) RZSTLFree(b); } };
 struct El_7E5_007E5030 { char d[0x7c]; void Dtor(); };
 struct VecEl_7E5_007E5030 {
     El_7E5_007E5030 *b, *e, *c;
     __forceinline ~VecEl_7E5_007E5030() {
         El_7E5_007E5030 *l = e;
         for (El_7E5_007E5030 *p = b; p != l; ++p) p->Dtor();
-        if (b) FUN_0090cf63_007E5030(b);
+        if (b) RZSTLFree(b);
     }
 };
 struct Alloc_7E5_007E5030 { };
 extern "C" void FUN_007d07a0_007E5030(void *hdr, void *root, Alloc_7E5_007E5030 *a);
 struct Tree_7E5_007E5030 {
     void *hdr; void *root; int n, m, k;
-    __forceinline ~Tree_7E5_007E5030() { Alloc_7E5_007E5030 al; FUN_007d07a0_007E5030(hdr, root, &al); if (hdr) FUN_0090cf63_007E5030(hdr); }
+    __forceinline ~Tree_7E5_007E5030() { Alloc_7E5_007E5030 al; FUN_007d07a0_007E5030(hdr, root, &al); if (hdr) RZSTLFree(hdr); }
 };
 struct D_7E5_007E5030 {
     void *vt0;

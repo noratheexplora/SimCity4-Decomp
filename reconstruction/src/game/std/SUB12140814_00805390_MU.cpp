@@ -1,7 +1,7 @@
 //@@block 00805390
 #include <new>
 #include <string>
-void *__cdecl RZSTLAlloc_90CF54_00805390(unsigned n);
+void *RZSTLAlloc(unsigned);
 struct cRZString_00805390_00805390 : public std::string {
     virtual ~cRZString_00805390_00805390() {}
     unsigned refCount;
@@ -27,7 +27,7 @@ struct Tree_00805390_00805390 {
 #pragma code_seg(".text$00805390")
 Node_00805390_00805390 *Tree_00805390_00805390::_M_create_node(const Pair_00805390_00805390 &v)
 {
-    Node_00805390_00805390 *n = (Node_00805390_00805390 *)RZSTLAlloc_90CF54_00805390(sizeof(Node_00805390_00805390));
+    Node_00805390_00805390 *n = (Node_00805390_00805390 *)RZSTLAlloc(sizeof(Node_00805390_00805390));
     new (&n->value) Pair_00805390_00805390(v);
     return n;
 }

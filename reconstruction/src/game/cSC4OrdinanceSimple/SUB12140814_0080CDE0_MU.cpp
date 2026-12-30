@@ -4,8 +4,8 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void* FUN_0090cf54_0080CDE0(int);
-void FUN_0090cf63_0080CDE0(void*);
+void *RZSTLAlloc(unsigned);
+void RZSTLFree(void *);
 extern void* PTR_FUN_00a80810_0080CDE0;
 struct Iface_0080CDE0 { V1 V1 virtual void a2(); };
 struct Svc_0080CDE0 { V1 V1 V1 virtual char a3(void*, unsigned int, Iface_0080CDE0**, int, int); };
@@ -55,7 +55,7 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
         s1.e = 0;
         s1.c = 0;
         {
-            char* p = (char*)FUN_0090cf54_0080CDE0(8);
+            char* p = (char*)RZSTLAlloc(8);
             s1.b = p;
             s1.e = p;
             s1.c = p + 8;
@@ -77,7 +77,7 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
             tmp.vt = &PTR_FUN_00a80810_0080CDE0;
             if (tmp.b != 0)
             {
-                FUN_0090cf63_0080CDE0(tmp.b);
+                RZSTLFree(tmp.b);
             }
         }
         if (f40 == f44)
@@ -99,7 +99,7 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
             tmp.vt = &PTR_FUN_00a80810_0080CDE0;
             if (tmp.b != 0)
             {
-                FUN_0090cf63_0080CDE0(tmp.b);
+                RZSTLFree(tmp.b);
             }
         }
         if (f54 == f58)
@@ -123,7 +123,7 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
         s1.vt = &PTR_FUN_00a80810_0080CDE0;
         if (s1.b != 0)
         {
-            FUN_0090cf63_0080CDE0(s1.b);
+            RZSTLFree(s1.b);
         }
     }
     if (out != 0)

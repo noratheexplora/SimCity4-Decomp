@@ -23,7 +23,7 @@ struct RangeMap_0065F720 {
     __forceinline RangeIter_0065F720 end() { return RangeIter_0065F720(0, this); }
     bool Propagate(int id, float value, IntSet_0065F720 *changedSet);
 };
-void __cdecl FUN_0090cf63_0065F720(void *);
+void RZSTLFree(void *);
 #pragma code_seg(".text$0065F720")
 bool RangeMap_0065F720::Propagate(int id, float value, IntSet_0065F720 *changedSet)
 {
@@ -65,7 +65,7 @@ bool RangeMap_0065F720::Propagate(int id, float value, IntSet_0065F720 *changedS
             LinkNode_0065F720 *prev = d->prev;
             prev->next = next;
             next->prev = prev;
-            FUN_0090cf63_0065F720(d);
+            RZSTLFree(d);
         }
         else
             n = n->next;

@@ -1,13 +1,40 @@
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-undefined4  FUN_00747ce0(undefined4 arg1, undefined4 arg2, undefined4 *arg3);
-void __fastcall FUN_00747da0(int arg1);
-undefined1  ReadBrushUIProperties_00747DE0(undefined4 arg1, int arg2);
-void  FUN_00749f50(int arg1, int arg2);
-int FUN_005fd480(...);
-int FUN_0090cf63(...);
+typedef unsigned int uint32_t;
+void RZSTLFree(void *);
 
-undefined4  FUN_00747ce0(undefined4 arg1, undefined4 arg2, undefined4 *arg3);
+class cISCPropertyHolder;
+
+// A resource key without its type.
+struct sBrushKey { uint32_t group, instance; };
+
+// The keys and ids that a terrain brush reads from its exemplar (names inferred, offsets from the binary).
+struct sBrushUI
+{
+	char pad_0x00[0x38];
+	sBrushKey keys[4];       // 0x38
+	uint32_t value58;       // 0x58
+	uint32_t value5c;       // 0x5c
+};
+
+bool FUN_00747ce0(cISCPropertyHolder *properties, uint32_t id, sBrushKey *key);
+bool FUN_005fd480(cISCPropertyHolder *properties, uint32_t id, uint32_t *value);
+
+// The memory of a vector of plain values.
+struct sBuffer
+{
+	void *begin, *end, *capacity;
+	~sBuffer() { if (begin) RZSTLFree(begin); }
+};
+
+// 0x4c bytes; what the three buffers hold is not known.
+struct sBrushRecord
+{
+	char pad_0x00[0x10];
+	sBuffer buffer10;
+	sBuffer buffer1c;
+	char pad_0x28[0x18];
+	sBuffer buffer40;
+	~sBrushRecord();
+};
 
 // The part of the water simulation grid that 00744DE0 and 00747720 use (names inferred, offsets from the binary).
 struct sWaterCell { float level; char pad_0x04[0x20]; };
@@ -69,71 +96,45 @@ void cWaterGrid::StartFlood()
 }
 
 #pragma code_seg(".text$00747DA0")
-void __fastcall FUN_00747da0(int arg1)
+sBrushRecord::~sBrushRecord()
 {
-  if (*(int *)(arg1 + 0x40) != 0) {
-    FUN_0090cf63(*(int *)(arg1 + 0x40));
-  }
-  if (*(int *)(arg1 + 0x1c) != 0) {
-    FUN_0090cf63(*(int *)(arg1 + 0x1c));
-  }
-  if (*(int *)(arg1 + 0x10) != 0) {
-    FUN_0090cf63(*(int *)(arg1 + 0x10));
-  }
-  return;
 }
 
 #pragma code_seg(".text$00747DE0")
-undefined1  ReadBrushUIProperties_00747DE0(undefined4 arg1, int arg2)
+bool ReadBrushUIProperties_00747DE0(cISCPropertyHolder *properties, sBrushUI *ui)
 {
-  char c1;
-  
-  c1 = FUN_00747ce0(arg1,0xaa2ed800,(undefined4 *)(arg2 + 0x38));
-  if (c1 == '\0') {
-    *(undefined4 *)(arg2 + 0x38) = 0xea3169e6;
-    *(undefined4 *)(arg2 + 0x3c) = 2;
-  }
-  c1 = FUN_00747ce0(arg1,0xaa2ed801,(undefined4 *)(arg2 + 0x40));
-  if (c1 == '\0') {
-    *(undefined4 *)(arg2 + 0x40) = 0xea3169e6;
-    *(undefined4 *)(arg2 + 0x44) = 1;
-  }
-  c1 = FUN_00747ce0(arg1,0xaa2ed802,(undefined4 *)(arg2 + 0x48));
-  if (c1 == '\0') {
-    *(undefined4 *)(arg2 + 0x48) = 0xea3169e6;
-    *(undefined4 *)(arg2 + 0x4c) = 4;
-  }
-  c1 = FUN_00747ce0(arg1,0xaa2ed803,(undefined4 *)(arg2 + 0x50));
-  if (c1 == '\0') {
-    *(undefined4 *)(arg2 + 0x50) = 0xea3169e6;
-    *(undefined4 *)(arg2 + 0x54) = 3;
-  }
-  c1 = FUN_005fd480(arg1,0xaa2ed804,(undefined4 *)(arg2 + 0x58));
-  if (c1 == '\0') {
-    *(undefined4 *)(arg2 + 0x58) = 0x71e5700;
-  }
-  c1 = FUN_005fd480(arg1,0xaa2ed805,(undefined4 *)(arg2 + 0x5c));
-  if (c1 == '\0') {
-    *(undefined4 *)(arg2 + 0x5c) = 0x71e5705;
-  }
-  return 1;
+	if (!FUN_00747ce0(properties, 0xaa2ed800, &ui->keys[0]))
+	{
+		ui->keys[0].group = 0xea3169e6;
+		ui->keys[0].instance = 2;
+	}
+	if (!FUN_00747ce0(properties, 0xaa2ed801, &ui->keys[1]))
+	{
+		ui->keys[1].group = 0xea3169e6;
+		ui->keys[1].instance = 1;
+	}
+	if (!FUN_00747ce0(properties, 0xaa2ed802, &ui->keys[2]))
+	{
+		ui->keys[2].group = 0xea3169e6;
+		ui->keys[2].instance = 4;
+	}
+	if (!FUN_00747ce0(properties, 0xaa2ed803, &ui->keys[3]))
+	{
+		ui->keys[3].group = 0xea3169e6;
+		ui->keys[3].instance = 3;
+	}
+	if (!FUN_005fd480(properties, 0xaa2ed804, &ui->value58))
+		ui->value58 = 0x71e5700;
+	if (!FUN_005fd480(properties, 0xaa2ed805, &ui->value5c))
+		ui->value5c = 0x71e5705;
+	return true;
 }
 
 #pragma code_seg(".text$00749F50")
-void  FUN_00749f50(int arg1, int arg2)
+void FUN_00749f50(sBrushRecord *first, sBrushRecord *last)
 {
-  for (; arg1 != arg2; arg1 = arg1 + 0x4c) {
-    if (*(int *)(arg1 + 0x40) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x40));
-    }
-    if (*(int *)(arg1 + 0x1c) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x1c));
-    }
-    if (*(int *)(arg1 + 0x10) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x10));
-    }
-  }
-  return;
+	for (; first != last; ++first)
+		first->~sBrushRecord();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

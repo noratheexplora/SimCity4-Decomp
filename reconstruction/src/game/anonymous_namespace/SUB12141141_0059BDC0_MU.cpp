@@ -25,7 +25,7 @@ void FUN_0067a660_0059BDC0(std::vector<unsigned long>*, std::vector<cRZString>*,
 char FUN_0067a7d0_0059BDC0(std::vector<unsigned long>*, std::vector<cRZString>*, const char*, int);
 G1713V3_0059BDC0* FUN_0067bde0_0059BDC0(G1713V3_0059BDC0 *out, cRZString *s);
 G1713V3_0059BDC0* ParseRangedVector3_0059BF10_0059BDC0(G1713V3_0059BDC0 *out, cRZString *s, float lo, float hi);
-extern "C" void FUN_0090cf63_0059BDC0(void*);
+void RZSTLFree(void *);
 extern "C" int memcmp(const void*, const void*, unsigned);
 void FUN_0059bff0_0059BDC0(float f, G1713VecV3_0059BDC0 *v);
 #pragma code_seg(".text$0059BDC0")
@@ -53,7 +53,7 @@ void __stdcall Parse_0059BDC0(std::vector<cRZString> *a, G1713P_0059BDC0_0059BDC
     unsigned n = r->e - r->b;
     b8 = n == 3 && memcmp(r->b, "255", r->e - r->b) == 0;
     if (t.b)
-        FUN_0090cf63_0059BDC0(t.b);
+        RZSTLFree(t.b);
     }
     if (b8)
         FUN_0059bff0_0059BDC0(0.003921569f, vp);

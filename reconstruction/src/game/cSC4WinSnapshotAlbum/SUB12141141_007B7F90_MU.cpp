@@ -9,8 +9,8 @@ extern "C" unsigned int strlen(const char*);
 #pragma intrinsic(strlen)
 extern int DAT_00a80810_007B7F90;
 extern char* DAT_00b0dbdc_007B7F90;
-char* FUN_0090cf54_007B7F90(unsigned n);
-void FUN_0090cf63_007B7F90(void* p);
+void *RZSTLAlloc(unsigned);
+void RZSTLFree(void *);
 void FUN_009eeb70_007B7F90(char* d, char* s, unsigned n);
 char FUN_00910928_007B7F90(char* s, unsigned n, int f);
 struct Std_007B7F90 {
@@ -25,7 +25,7 @@ struct RZS_007B7F90 {
     void* vt; Std_007B7F90 s; int x;
     __forceinline void init() {
         s.b = 0; s.e = 0; s.c = 0;
-        char* p = FUN_0090cf54_007B7F90(8);
+        char* p = (char *)RZSTLAlloc(8);
         s.b = p; s.e = p; s.c = p + 8;
         *p = 0;
         vt = &DAT_00a80810_007B7F90;
@@ -34,7 +34,7 @@ struct RZS_007B7F90 {
     __forceinline void kill() {
         char* p = s.b;
         vt = &DAT_00a80810_007B7F90;
-        if (p) FUN_0090cf63_007B7F90(p);
+        if (p) RZSTLFree(p);
     }
 };
 struct VZ_007B7F90 { V4 V4 V4 V1 virtual void f34(int v); };

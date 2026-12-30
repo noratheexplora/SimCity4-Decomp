@@ -240,8 +240,6 @@ public:
 extern cISC4City_00767270 *DAT_00b43cec_00767270;
 extern cISC4NeighborDealSimulator_00767270 *DAT_00b43d8c_00767270;
 extern cISC4OrdinanceSimulator_00767270 *DAT_00b43d90_00767270;
-void *__cdecl FUN_005e55e0_00767270(uint32_t size);   // operator new[]
-void __cdecl FUN_005e5620_00767270(void *p);           // operator delete[]
 
 // every monthly total is followed by its yearly value
 class cSC4BudgetUIWinProc_00767270
@@ -316,7 +314,7 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 		cISC4OrdinanceSimulator_00767270 *ordinances = DAT_00b43d90_00767270;
 		uint32_t count = 0;
 		count = ordinances->GetOrdinanceAvailableCount();
-		uint32_t *ids = static_cast<uint32_t *>(FUN_005e55e0_00767270(count * sizeof(uint32_t)));
+		uint32_t *ids = new uint32_t[count];
 		ordinances->GetOrdinanceAvailableArray(ids, &count);
 		for (uint32_t i = 0; i < count; i++)
 		{
@@ -330,7 +328,7 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 			}
 		}
 		if (ids)
-			FUN_005e5620_00767270(ids);
+			delete[] ids;
 		ordinanceIncomeYearly = ordinanceIncome * 12;
 		ordinanceExpenseYearly = ordinanceExpense * 12;
 

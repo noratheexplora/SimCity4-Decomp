@@ -15,8 +15,8 @@ struct Sim_0076F450 { V1 V1 V1 virtual W* v3(); V4 V4 V4 virtual uchar v16(); vi
 char FUN_009afcfe_0076F450(int, uint, int, int);
 char FUN_009afd9d_0076F450(int, uint, const void*);
 char FUN_009aff38_0076F450(int, uint, int);
-void* FUN_0090cf54_0076F450(uint);
-void FUN_0090cf63_0076F450(void*);
+void *RZSTLAlloc(unsigned);
+void RZSTLFree(void *);
 int FUN_0090f574_0076F450(RZ_0076F450*, const char*, ...);
 extern void* PTR_FUN_00a80810_0076F450;
 extern uint DAT_00ab5074_0076F450[];
@@ -45,7 +45,7 @@ void MySim_0076F450::SetMySimStatWindow()
         a.s.b = 0;
         a.s.e = 0;
         a.s.c = 0;
-        p = (char*)FUN_0090cf54_0076F450(8);
+        p = (char*)RZSTLAlloc(8);
         a.s.b = p;
         a.s.e = p;
         a.s.c = p + 8;
@@ -56,7 +56,7 @@ void MySim_0076F450::SetMySimStatWindow()
         b.s.b = 0;
         b.s.e = 0;
         b.s.c = 0;
-        p = (char*)FUN_0090cf54_0076F450(8);
+        p = (char*)RZSTLAlloc(8);
         b.s.b = p;
         b.s.e = p;
         b.s.c = p + 8;
@@ -86,13 +86,13 @@ void MySim_0076F450::SetMySimStatWindow()
         c.vt = vt;
         if (p)
         {
-            FUN_0090cf63_0076F450(p);
+            RZSTLFree(p);
         }
         p = sl.s.s.b;
         sl.s.vt = vt;
         if (p != 0)
         {
-            FUN_0090cf63_0076F450(p);
+            RZSTLFree(p);
         }
         { int v = sims[idx]->v17(); FUN_0090f574_0076F450(&a, "%d", v); }
         FUN_009afd9d_0076F450(win, 0x8a1f1f02, &a);
@@ -111,19 +111,19 @@ void MySim_0076F450::SetMySimStatWindow()
         b.vt = vt;
         if (p)
         {
-            FUN_0090cf63_0076F450(p);
+            RZSTLFree(p);
         }
         p = a.s.b;
         a.vt = vt;
         if (p)
         {
-            FUN_0090cf63_0076F450(p);
+            RZSTLFree(p);
         }
         p = name.s.b;
         name.vt = vt;
         if (p)
         {
-            FUN_0090cf63_0076F450(p);
+            RZSTLFree(p);
         }
     }
 }

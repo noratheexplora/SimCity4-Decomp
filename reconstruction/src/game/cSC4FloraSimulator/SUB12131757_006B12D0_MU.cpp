@@ -31,12 +31,11 @@ struct FloraSim_006B12D0 {
     char AddStaticFloraData(unsigned id, Ex_006B12D0* ex);
 };
 extern "C" Reg_006B12D0* DAT_00b43ca8_006B12D0;
-void* FUN_005e55e0_006B12D0(unsigned);
 char FUN_005fd4f0_006B12D0(Holder_006B12D0*, unsigned, void*);
 char FUN_005fd390_006B12D0(Holder_006B12D0*, unsigned, bool*);
 char FUN_005ff510_006B12D0(Holder_006B12D0*, unsigned, UVec_006B12D0*);
 char FUN_005fd4b0_006B12D0(Holder_006B12D0*, unsigned, void*);
-void FUN_0090cf63_006B12D0(void*);
+void RZSTLFree(void *);
 #pragma code_seg(".text$006B12D0")
 char FloraSim_006B12D0::AddStaticFloraData(unsigned id, Ex_006B12D0* ex)
 {
@@ -47,7 +46,7 @@ char FloraSim_006B12D0::AddStaticFloraData(unsigned id, Ex_006B12D0* ex)
         UVec_006B12D0 vec;
         vec.b = 0; vec.e = 0; vec.c = 0;
         Holder_006B12D0* h = ex->GetHolder();
-        FloraData_006B12D0* mem = (FloraData_006B12D0*)FUN_005e55e0_006B12D0(0x178);
+        FloraData_006B12D0* mem = (FloraData_006B12D0*)operator new(0x178);
         FloraData_006B12D0* d = 0;
         if (mem) {
             mem->m[9] = 0;
@@ -103,7 +102,7 @@ char FloraSim_006B12D0::AddStaticFloraData(unsigned id, Ex_006B12D0* ex)
         FUN_005fd4b0_006B12D0(h, 0x49cac341, q160);
         result = Insert(d);
         d->FUN_00472c70();
-        if (vec.b) FUN_0090cf63_006B12D0(vec.b);
+        if (vec.b) RZSTLFree(vec.b);
         if (ex) ex->Release();
     }
     return result;

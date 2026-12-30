@@ -1,5 +1,4 @@
 typedef unsigned int uint;
-void* __cdecl FUN_005e55e0_00808BD0(uint n);
 struct Sub_00808BD0 { virtual void v0_00808BD0(); virtual void v1_00808BD0(); virtual void v2_00808BD0(); virtual void v3(); virtual void v4(); virtual void v5_00808BD0(); virtual void v6_00808BD0(); virtual void v7_00808BD0(); virtual void v8_00808BD0(); virtual void v9_00808BD0(); virtual void v10_00808BD0(); virtual void v11_00808BD0();
  virtual void del(int f); };
 struct Obj_00808BD0 { virtual char f(uint a, uint* b); Sub_00808BD0 s; };
@@ -12,7 +11,7 @@ char __stdcall CreateInstance_00808BD0(int id, uint a, uint* out)
     Obj_00808BD0* o;
     if (id == 0x29a5d1ec)
     {
-        void* m = FUN_005e55e0_00808BD0(0x5c);
+        void* m = operator new(0x5c);
         if (m)
         {
             o = (Obj_00808BD0*)m;
@@ -34,7 +33,7 @@ char __stdcall CreateInstance_00808BD0(int id, uint a, uint* out)
         }
         else
         {
-            void* m = FUN_005e55e0_00808BD0(0x20);
+            void* m = operator new(0x20);
             if (m)
             {
                 o = FUN_00808ba0_00808BD0(m);

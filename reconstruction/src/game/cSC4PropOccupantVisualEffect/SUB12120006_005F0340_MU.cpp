@@ -1,9 +1,9 @@
-extern "C" void FUN_0090cf63_005F0340(void *);
+void RZSTLFree(void *);
 extern char PTR_FUN_00aa4ed8_005F0340, PTR_FUN_00aa4e78_005F0340, PTR_FUN_00aa4e68_005F0340,
     PTR_FUN_00aa4de0_005F0340, PTR_FUN_00aa4dc4_005F0340, PTR_FUN_00aa4d60_005F0340,
     PTR_FUN_00aa4d4c_005F0340, PTR_FUN_00a80810_005F0340_005F0340;
 struct Unk_5F0_005F0340 { virtual void A(); virtual void B(); virtual void Release(); };
-struct Buf_5F0_005F0340 { void *p; __forceinline ~Buf_5F0_005F0340() { if (p) FUN_0090cf63_005F0340(p); } };
+struct Buf_5F0_005F0340 { void *p; __forceinline ~Buf_5F0_005F0340() { if (p) RZSTLFree(p); } };
 struct Str_5F0_005F0340 { void *vt; Buf_5F0_005F0340 b; __forceinline ~Str_5F0_005F0340() { vt = &PTR_FUN_00a80810_005F0340_005F0340; } };
 struct Ref_5F0_005F0340 { Unk_5F0_005F0340 *p; __forceinline ~Ref_5F0_005F0340() { if (p) p->Release(); } };
 struct X_5F0_005F0340 { void *vt3, *vt4, *vt5; int pad[4]; void *vt6; void Dtor(); };

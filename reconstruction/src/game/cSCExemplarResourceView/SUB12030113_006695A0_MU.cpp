@@ -7,7 +7,7 @@ typedef unsigned int uint;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern char g_a80810_006695A0[];
-void FUN_0090cf63_006695A0(void*);
+void RZSTLFree(void *);
 struct S { void* vt; char* b; char* e; char* c; int rc; void FUN_00578390(); };
 void FUN_0090f574_006695A0(S*, const char*, ...);
 struct K_006695A0 { uint a, b, c; };
@@ -169,7 +169,7 @@ void cSCExemplarResourceView_006695A0::updateView(bool keep)
                 s.vt = g_a80810_006695A0;
                 if (s.b)
                 {
-                    FUN_0090cf63_006695A0(s.b);
+                    RZSTLFree(s.b);
                 }
             }
         }

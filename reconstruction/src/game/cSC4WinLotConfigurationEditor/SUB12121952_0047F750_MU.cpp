@@ -14,8 +14,8 @@ struct CNode_0047F750 { CNode_0047F750* next; unsigned key; void* vptr; SInner_0
 extern CNode_0047F750** DAT_00b21694_0047F750;
 extern CNode_0047F750** DAT_00b21698_0047F750;
 extern char PTR_FUN_00a80810_0047F750[];
-extern "C" void* FUN_0090cf54_0047F750(unsigned);
-extern "C" void FUN_0090cf63_0047F750(void*);
+void *RZSTLAlloc(unsigned);
+void RZSTLFree(void *);
 struct Ed_0047F750 { void Name(unsigned,RStr_0047F750*,Family_0047F750*); void Family1(unsigned id, RStr_0047F750* out, Family_0047F750* fam); };
 
 struct CIt_0047F750 { CNode_0047F750* cur; void* ht_0047F750; CIt_0047F750(CNode_0047F750* c, void* h) : cur(c), ht_0047F750(h) {} };
@@ -46,7 +46,7 @@ void Ed_0047F750::Family1(unsigned id, RStr_0047F750* out, Family_0047F750* fam)
         str.s.b = 0;
         str.s.e = 0;
         str.s.c = 0;
-        char* p = (char*)FUN_0090cf54_0047F750(8);
+        char* p = (char*)RZSTLAlloc(8);
         str.s.c = p + 8;
         str.s.b = p;
         str.s.e = p;
@@ -78,7 +78,7 @@ void Ed_0047F750::Family1(unsigned id, RStr_0047F750* out, Family_0047F750* fam)
         p = str.s.b;
         str.vptr = PTR_FUN_00a80810_0047F750;
         if (p)
-            FUN_0090cf63_0047F750(p);
+            RZSTLFree(p);
     } else {
         RStr_0047F750 str;
         str.Ctor("<Family>");
@@ -89,11 +89,11 @@ void Ed_0047F750::Family1(unsigned id, RStr_0047F750* out, Family_0047F750* fam)
         } else
             p = str.s.b;
         if (p)
-            FUN_0090cf63_0047F750(p);
+            RZSTLFree(p);
     }
     hs.Clear();
     if (hs.b)
-        FUN_0090cf63_0047F750(hs.b);
+        RZSTLFree(hs.b);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model claude-opus-5-5

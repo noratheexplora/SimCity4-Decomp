@@ -18,7 +18,6 @@ struct Map_695_006951A0 {
 };
 struct Set_695_006951A0 { void *ins_0049a050(void *res, const unsigned *k); };
 struct Group_695_006951A0 { char pad_u1[0x28]; Set_695_006951A0 s; };
-void *__cdecl New_005e55e0_006951A0(unsigned);
 extern char DAT_00b0d1c4_006951A0;
 struct Sim_695_006951A0 {
     char pad_u2[0x54]; Map_695_006951A0 map;
@@ -38,7 +37,7 @@ Obj_695_006951A0 *Sim_695_006951A0::Get(unsigned key, int grp)
     }
     if (it == map.header)
     {
-        void *m = New_005e55e0_006951A0(0x68);
+        void *m = operator new(0x68);
         Obj_695_006951A0 *o = m ? ((Obj_695_006951A0 *)m)->ctor_006aab90() : 0;
         o->AddRef();
         o->Init_0045e110();

@@ -3,9 +3,8 @@
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-void __cdecl FUN_0090cf63_004A67B0(void *p);
-void *__cdecl FUN_005e55e0_004A67B0(int n);
-char *__cdecl FUN_0090cf54_004A67B0(int n);
+void RZSTLFree(void *);
+void *RZSTLAlloc(unsigned);
 extern bool PTR_FUN_00a80810_004A67B0;
 extern char *DAT_00b09564_004A67B0;
 struct SS_004A67B0 {
@@ -22,7 +21,7 @@ struct RStr_004A67B0 {
     s.b = 0;
     s.e = 0;
     s.c = 0;
-    char *p = FUN_0090cf54_004A67B0(8);
+    char *p = (char *)RZSTLAlloc(8);
     s.b = p;
     s.e = p;
     s.c = p + 8;
@@ -30,7 +29,7 @@ struct RStr_004A67B0 {
   }
   __forceinline void done() {
     vptr = &PTR_FUN_00a80810_004A67B0;
-    if (s.b) FUN_0090cf63_004A67B0(s.b);
+    if (s.b) RZSTLFree(s.b);
   }
   int FUN_00408b90(SS_004A67B0 *o);
 };
@@ -71,7 +70,7 @@ Region_004A67B0 *CreateRegion_004A67B0(void *name)
                     {
                         SS_004A67B0 t1;
                         {
-                            void *m = FUN_005e55e0_004A67B0(100);
+                            void *m = operator new(100);
                             Region_004A67B0 * c_285 = r;
                             r = m ? ((Region_004A67B0 *)m)->FUN_004a5b30() : 0;
                         }
@@ -140,11 +139,11 @@ Region_004A67B0 *CreateRegion_004A67B0(void *name)
                                                             s4.FUN_00408b90(FUN_0041e270_004A67B0(&t2, FUN_0044d440_004A67B0(&t1, &s2.s, '\\'), DAT_00b09564_004A67B0));
                                                             if (t2.b)
                                                             {
-                                                                FUN_0090cf63_004A67B0(t2.b);
+                                                                RZSTLFree(t2.b);
                                                             }
                                                             if (t1.b)
                                                             {
-                                                                FUN_0090cf63_004A67B0(t1.b);
+                                                                RZSTLFree(t1.b);
                                                             }
                                                             FUN_005dbdc0_004A67B0(key, &s4);
                                                             s4.done();

@@ -243,7 +243,6 @@ short  FUN_004beef0(...);
 int *  DoUserBuildingTypePick_004BF2F0(...);
 /* WARNING: Removing unreachable block (ram,0x004c16e7) */ char __fastcall FUN_004c13e0(int *arg1);
 uint FUN_004c0680(...);
-uint FUN_005e55e0(...);
 uint Init_005FB1D0(...);
 uint FUN_005fb340(...);
 uint FUN_00602180(...);
@@ -314,7 +313,7 @@ char __fastcall FUN_004c13e0(int *self)
             {
                 if (self[0x19] == 0)
                 {
-                    void *m = (void *)FUN_005e55e0(0x1c);
+                    void *m = operator new(0x1c);
                     int *f = m != 0 ? ((G9F0 *)m)->FUN_004be0c0(*(unsigned char *)(self + 0x14)) : 0;
                     VC0(f,1);
                     VC2((int *)self[0x13],13,((G9H *)(self + 0x15)),f);
@@ -361,7 +360,7 @@ char __fastcall FUN_004c13e0(int *self)
             }
             ((G9H *)(self + 0x15))->FUN_008eba60();
             {
-                void *m = (void *)FUN_005e55e0(0x10);
+                void *m = operator new(0x10);
                 int *f = m != 0 ? ((G9F1 *)m)->FUN_004be100(self[0xd]) : 0;
                 VC0(f,1);
                 VC2((int *)self[0x13],13,((G9H *)(self + 0x15)),f);

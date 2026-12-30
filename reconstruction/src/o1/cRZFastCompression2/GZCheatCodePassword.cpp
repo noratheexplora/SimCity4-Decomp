@@ -96,8 +96,6 @@ public:
 };
 cIGZService0073283C *RZGetService0073283C();   // 0x00913C1A
 
-void *G20NewArray(unsigned n);                 // 0x005E55E0
-void __cdecl G84L_DelArr_005E5620(void *p);    // 0x005E5620
 
 struct sCodec
 {
@@ -194,7 +192,7 @@ bool cGZImageFactory1::LoadFromSerialRecord(cIGZBufferX **out, cIGZPersistDBSeri
 		{
 			if (type == 2)
 			{
-				packed = (uint8_t *)G20NewArray(dataSize);
+				packed = new uint8_t[dataSize];
 				ok = record->GetFieldVoid(packed, dataSize);
 				if (ok)
 				{
@@ -202,7 +200,7 @@ bool cGZImageFactory1::LoadFromSerialRecord(cIGZBufferX **out, cIGZPersistDBSeri
 					uint8_t *dst = bits;
 					if (!pitchOK)
 					{
-						pixels = (uint8_t *)G20NewArray(total);
+						pixels = new uint8_t[total];
 						dst = pixels;
 					}
 					uint32_t outSize = total;
@@ -229,7 +227,7 @@ bool cGZImageFactory1::LoadFromSerialRecord(cIGZBufferX **out, cIGZPersistDBSeri
 				uint8_t *dst = bits;
 				if (!pitchOK)
 				{
-					packed = (uint8_t *)G20NewArray(dataSize);
+					packed = new uint8_t[dataSize];
 					dst = packed;
 				}
 				ok = record->GetFieldVoid(dst, dataSize);
@@ -261,7 +259,7 @@ bool cGZImageFactory1::LoadFromSerialRecord(cIGZBufferX **out, cIGZPersistDBSeri
 		if (ok)
 		{
 			ok = RZGetService0073283C()->CreateBuffer(&buffer);
-			pixels = (uint8_t *)G20NewArray(height * width * 4);
+			pixels = new uint8_t[height * width * 4];
 			if (ok)
 			{
 				ok = record->GetFieldUint32((uint32_t *)pixels, height * width);
@@ -280,9 +278,9 @@ bool cGZImageFactory1::LoadFromSerialRecord(cIGZBufferX **out, cIGZPersistDBSeri
 		}
 	}
 	if (pixels)
-		G84L_DelArr_005E5620(pixels);
+		delete[] pixels;
 	if (packed)
-		G84L_DelArr_005E5620(packed);
+		delete[] packed;
 	if (!ok)
 	{
 		if (buffer)

@@ -1,4 +1,4 @@
-extern "C" void __cdecl Free_0090cf63_006FE840(void *p);
+void RZSTLFree(void *);
 extern void *vt_00ab2c10_006FE840[];
 extern void *vt_00ab2bfc_006FE840[];
 extern void *vt_00ab2be4_006FE840[];
@@ -6,11 +6,11 @@ struct Tag6FE_006FE840 { };
 void __cdecl Destroy_006fcec0_006FE840(void *b, void *e, Tag6FE_006FE840 *t);
 struct Buf6FE_006FE840 {
     void *b; void *e; void *c;
-    __forceinline ~Buf6FE_006FE840() { if (b) Free_0090cf63_006FE840(b); }
+    __forceinline ~Buf6FE_006FE840() { if (b) RZSTLFree(b); }
 };
 struct Buf6FE16_006FE840 {
     void *b; void *e; void *c; int x;
-    __forceinline ~Buf6FE16_006FE840() { if (b) Free_0090cf63_006FE840(b); }
+    __forceinline ~Buf6FE16_006FE840() { if (b) RZSTLFree(b); }
 };
 struct Ref6FE_006FE840 {
     void *p;
@@ -19,11 +19,11 @@ struct Ref6FE_006FE840 {
 struct List6FE_006FE840 {
     void *head;
     void clear();
-    __forceinline ~List6FE_006FE840() { clear(); void *h = head; if (h) Free_0090cf63_006FE840(h); }
+    __forceinline ~List6FE_006FE840() { clear(); void *h = head; if (h) RZSTLFree(h); }
 };
 struct Vec6FE_006FE840 {
     void *b; void *e; void *c;
-    __forceinline ~Vec6FE_006FE840() { Tag6FE_006FE840 t; Destroy_006fcec0_006FE840(b, e, &t); if (b) Free_0090cf63_006FE840(b); }
+    __forceinline ~Vec6FE_006FE840() { Tag6FE_006FE840 t; Destroy_006fcec0_006FE840(b, e, &t); if (b) RZSTLFree(b); }
 };
 struct C6FE840_006FE840 {
     void *vt0; void *vt4; void *vt8;

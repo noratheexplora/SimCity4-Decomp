@@ -8,7 +8,6 @@ struct cISC43DRender_5EBE80_005EBE80 {
     virtual void RemoveModel(Model_5EBE80_005EBE80 *m);
 };
 extern cISC43DRender_5EBE80_005EBE80 *DAT_00b43dd0_005EBE80;
-extern "C" void __cdecl FUN_005e5620_005EBE80(void *p);
 struct cSC43DPlaceableObject_5EBE80_005EBE80 {
     char pad_0x0[6];
     short count;
@@ -32,7 +31,7 @@ bool cSC43DPlaceableObject_5EBE80_005EBE80::RemoveModel(Model_5EBE80_005EBE80 *m
             arr[count - 2] = 0;
             if (count == 2)
             {
-                FUN_005e5620_005EBE80(arr);
+                delete[] arr;
                 arr = 0;
             }
         }
@@ -55,7 +54,7 @@ bool cSC43DPlaceableObject_5EBE80_005EBE80::RemoveModel(Model_5EBE80_005EBE80 *m
                 arr[i] = 0;
                 if (i == 0)
                 {
-                    FUN_005e5620_005EBE80(arr);
+                    delete[] arr;
                     arr = 0;
                 }
                 count--;

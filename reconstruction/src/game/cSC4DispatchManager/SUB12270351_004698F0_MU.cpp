@@ -55,7 +55,7 @@ struct Req_004698F0 {
     cIVehicle_004698F0* veh;             // +0x24
     cITrack_004698F0* tracker;           // +0x28
 };
-struct cIMessage_004698F0 {
+struct cRZMessage2Standard_004698F0 {
     V1 virtual void AddRef(); virtual void Release(); V1 V1
     virtual void SetType(unsigned);                              // +0x14
     V4 V1
@@ -64,9 +64,11 @@ struct cIMessage_004698F0 {
     virtual void SetOwner(int);                                  // +0x40
     V16
     virtual void SetSender(void*);                               // +0x84
+    cRZMessage2Standard_004698F0();                              // 0x9134D6
+    static void* operator new(unsigned size);                    // 0x9133DA
+    char pad_0x4[0x2c - 4];
 };
-struct cMessage_004698F0 : cIMessage_004698F0 { cMessage_004698F0* Construct(); };          // 0x9134D6
-struct cIQueue_004698F0 { V4 virtual void Post(cIMessage_004698F0*, int); };       // +0x10
+struct cIQueue_004698F0 { V4 virtual void Post(cRZMessage2Standard_004698F0*, int); };       // +0x10
 struct cSC4DispatchManager_004698F0 {
     V4 V4 V4 V1 V1 V1 virtual cIGroup_004698F0* GetDispatchSource_004698F0(int);           // +0x3c
     char dispatcher[0x14];      // +0x4
@@ -77,7 +79,6 @@ struct cSC4DispatchManager_004698F0 {
     bool BeginDispatch(Req_004698F0* p);
 };
 cIVehicleMgr_004698F0* FUN_0050cca0_004698F0(int);
-void* FUN_009133da_004698F0(unsigned);
 
 #pragma code_seg(".text$004698F0")
 bool cSC4DispatchManager_004698F0::BeginDispatch(Req_004698F0* p)
@@ -169,8 +170,7 @@ bool cSC4DispatchManager_004698F0::BeginDispatch(Req_004698F0* p)
     {
         p->tracker->SetRoute((p->veh->GetRoute()));
     }
-    cMessage_004698F0* memory = (cMessage_004698F0*)FUN_009133da_004698F0(0x2c);
-    cIMessage_004698F0* msg = memory ? memory->Construct() : 0;
+    cRZMessage2Standard_004698F0* msg = new cRZMessage2Standard_004698F0;
     if (msg)
     {
         msg->AddRef();

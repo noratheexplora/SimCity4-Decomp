@@ -13,7 +13,6 @@ public:
 };
 
 void RZSTLFree_007A00B0(void *p);                  // 0x90CF63
-void G84L_DelArr_005E5620_007A00B0(void *p);       // operator delete, 0x5E5620
 
 // A list that keeps track of the iterators that walk it, so that they survive a removal.
 struct OccupantNode_007A00B0 { OccupantNode_007A00B0 *next, *prev; cISC4Lot_007A00B0 *occupant; };
@@ -122,7 +121,7 @@ void PaintOccupantAverages_007A00B0(ByteGrid_007A00B0 &colors, const ByteGrid_00
 		}
 	}
 	iterator->Unregister();
-	G84L_DelArr_005E5620_007A00B0(iterator);
+	delete iterator;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

@@ -20,7 +20,6 @@ struct Lua_00425BD0 {
 struct Enc_00425BD0 { V16 V4 V1 V1 virtual int Encoding(int n); };
 struct App_00425BD0 { V64 V16 V1 virtual Enc_00425BD0 *Encodings(); };
 extern App_00425BD0 *DAT_00b43cec_00425BD0;
-void *__cdecl FUN_005e55e0_00425BD0(unsigned n);
 struct ILoc_00425BD0 : IStr_00425BD0 { V4 virtual void Set(void *o); };
 struct ICOM_00425BD0 { V1 V1 V1 virtual bool GetClassObject(unsigned clsid, unsigned iid, void **out); };
 ICOM_00425BD0 *__cdecl GZCOM_00429080_00425BD0();
@@ -95,7 +94,7 @@ void MySim_00425BD0::UpdateQuickVariables()
         SetNumU_00425BD0("last_local_disaster", lastDisaster, L);
         PushLocation_00425BD0(L, "home_location", home);
         PushLocation_00425BD0(L, "job_location", job);
-        void *m = FUN_005e55e0_00425BD0(0x14);
+        void *m = operator new(0x14);
         IStr_00425BD0 *s = m ? new (m) RZStr_00425BD0(*names.Name()) : 0;
         if (s)
             s->AddRef();

@@ -54,7 +54,6 @@ struct Box5_004C57A0 {
 struct Own5_004C57A0 { V2 V1 virtual W5_004C57A0* Win(); V16 V16 V2 V1 virtual char Flag(); };
 struct Disp5_004C57A0 { V4 V1 virtual void Add(void*, unsigned); };
 struct Timer5_004C57A0 { V8 V1 virtual void Set(void*, void*); };
-void* __cdecl FUN_005e55e0_004C57A0(unsigned);
 char __cdecl FUN_005f9480_004C57A0(unsigned*, W5_004C57A0*, unsigned, unsigned, W5_004C57A0**);
 extern Disp5_004C57A0* DAT_00b43ccc_004C57A0;
 void FUN_004c4e70_004C57A0();
@@ -109,7 +108,7 @@ char Query5_004C57A0::Init()
         timer.Set((void*)FUN_004c4e70_004C57A0, this);
         f78 = 1;
         f94 = own->Flag();
-        void* mem = FUN_005e55e0_004C57A0(0x1b4);
+        void* mem = operator new(0x1b4);
         Box5_004C57A0* nb = mem ? ((Box5_004C57A0*)mem)->FUN_00799dd0() : 0;
         Box5_004C57A0* ob = box;
         if (nb != ob)
@@ -146,7 +145,7 @@ char Query5_004C57A0::Init()
             }
             if (root)
             {
-                QProc5_004C57A0* qp = (QProc5_004C57A0*)FUN_005e55e0_004C57A0(0xc);
+                QProc5_004C57A0* qp = (QProc5_004C57A0*)operator new(0xc);
                 Proc5_004C57A0* proc = qp ? qp->Init(this) : 0;
                 if (proc)
                     proc->AddRef();

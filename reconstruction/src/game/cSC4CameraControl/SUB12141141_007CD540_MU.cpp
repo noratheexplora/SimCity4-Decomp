@@ -4,17 +4,18 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 typedef unsigned int uint;
-struct Msg_007CD540 {
+struct cRZMessage2Standard_007CD540 {
     V1 virtual void add(); virtual void rel(); V1 V1 virtual void type(uint);
     V4 V1 V1 virtual void d1(void *); V4 virtual void d2(void *);
-    Msg_007CD540 *FUN_009134d6();
+    cRZMessage2Standard_007CD540();                 // 0x009134D6
+    static void *operator new(uint size);           // 0x009133DA
+    char pad_0x4[0x2c - 4];
 };
-struct Disp_007CD540 { V1 V1 V1 virtual void send(Msg_007CD540 *); };
+struct Disp_007CD540 { V1 V1 V1 virtual void send(cRZMessage2Standard_007CD540 *); };
 struct SvcPtr_007CD540 { Disp_007CD540 *p; void FUN_004495c0(); };
 struct Svc_007CD540 { V4 V1 virtual void get(uint, uint, void *); };
 struct Vw_007CD540 { void FUN_007f83f0(void *); };
 Svc_007CD540 *__cdecl FUN_008793ec_007CD540();
-void *__cdecl FUN_009133da_007CD540(uint);
 extern Vw_007CD540 *DAT_00b43dd8_007CD540;
 struct Pr_007CD540 { int a, b; };
 struct Cam_007CD540 {
@@ -45,9 +46,8 @@ char Cam_007CD540::F(int n)
             Svc_007CD540 *svc = FUN_008793ec_007CD540();
             if (svc)
                 svc->get(0x4fa845b, 0x652294c7, &s);
-            void *mem = FUN_009133da_007CD540(0x2c);
-            Msg_007CD540 *msg = mem ? ((Msg_007CD540 *)mem)->FUN_009134d6() : 0;
-            if (mem && msg)
+            cRZMessage2Standard_007CD540 *msg = new cRZMessage2Standard_007CD540;
+            if (msg)
                 msg->add();
             msg->type(0x4a9f2ffe);
             msg->d1(this);

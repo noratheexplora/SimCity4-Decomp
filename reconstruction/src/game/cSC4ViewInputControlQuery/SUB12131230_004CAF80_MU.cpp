@@ -25,7 +25,7 @@ int F4c40b0_004CAF80(int id);
 char F4c4100_004CAF80(int v, int *a, int *b);
 IFac_004CAF80 *F8793ec_004CAF80();
 char F4c3c00_004CAF80(int a1, int a2, SLStr_004CAF80 *s);
-void F90cf63_004CAF80(void *p);
+void RZSTLFree(void *);
 #pragma code_seg(".text$004CAF80")
 char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
 {
@@ -122,7 +122,7 @@ char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
                                 char r = F4c3c00_004CAF80(a1, a2, &s);
                                 s.vt = VT_a80810_004CAF80;
                                 if (s.p != 0)
-                                    F90cf63_004CAF80(s.p);
+                                    RZSTLFree(s.p);
                                 return r;
                             }
                         }

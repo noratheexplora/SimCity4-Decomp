@@ -39,7 +39,6 @@ template <class T> struct cRZAutoRefCount {
 extern "C" cISC4City_007A8640 *DAT_00b43cec_007A8640;
 extern "C" cISC43DRender_007A8640 *DAT_00b43dd0_007A8640;
 extern "C" cISC4OccupantManager_007A8640 *DAT_00b43d0c_007A8640;
-extern "C" void FUN_005e5620_007A8640(void *p);
 extern "C" void FUN_007a66f0_007A8640(int a, void *pixels, unsigned long pitch, int width, int camera);
 extern "C" void FUN_007a67f0_007A8640(int a, void *pixels, int b, int width, cIGZTexture_007A8640 *texture, int camera);
 
@@ -87,7 +86,7 @@ void cSC4WinMiniMap_007A8640::Update()
 {
     if (!IsReady_007A8640(this))
     {
-        FUN_005e5620_007A8640(buffer);
+        operator delete(buffer);
         buffer = 0;
     }
     if (buffer && needsUpdate)

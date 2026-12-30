@@ -5,9 +5,8 @@ typedef unsigned int uint;
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" void* __cdecl FUN_0090cf54_0075C0C0(uint);
-extern "C" void __cdecl FUN_0090cf63_0075C0C0(void*);
-extern "C" void* __cdecl FUN_005e55e0_0075C0C0(uint);
+void *RZSTLAlloc(unsigned);
+void RZSTLFree(void *);
 extern "C" void FUN_00758bc0_0075C0C0();
 extern "C" unsigned ReadTuningParameters_00758990_0075C0C0();
 struct Key { uint a, b, c; };
@@ -15,8 +14,8 @@ struct Key { uint a, b, c; };
 struct Bufs_0075C0C0 {
   char* p2; char* pe2; char* pc2; int y1; int y2;
   char* p1; char* pe1; char* pc1; int x1;
-  __forceinline Bufs_0075C0C0() { p1 = (char*)FUN_0090cf54_0075C0C0(8); *p1 = 0; p2 = (char*)FUN_0090cf54_0075C0C0(8); *p2 = 0; }
-  __forceinline ~Bufs_0075C0C0() { FUN_0090cf63_0075C0C0(p2); FUN_0090cf63_0075C0C0(p1); } };
+  __forceinline Bufs_0075C0C0() { p1 = (char*)RZSTLAlloc(8); *p1 = 0; p2 = (char*)RZSTLAlloc(8); *p2 = 0; }
+  __forceinline ~Bufs_0075C0C0() { RZSTLFree(p2); RZSTLFree(p1); } };
 struct Key2_0075C0C0 { uint a, b, c; int d; };
 struct IApp_0075C0C0 { V16 V16 V16 V16 V4 V1 virtual void f69(void(*)(), int); };
 extern IApp_0075C0C0* DAT_00b43c94_0075C0C0;
@@ -91,7 +90,7 @@ char cSTETerrainView3D_0075C0C0::StaticInit()
     uint** pp = DAT_00b4c670_0075C0C0;
     do
     {
-        *pp = (uint*)FUN_005e55e0_0075C0C0(DAT_00b4bc44_0075C0C0 * 4);
+        *pp = new uint[DAT_00b4bc44_0075C0C0];
         for (uint i = 0; i < DAT_00b4bc44_0075C0C0; ++i)
         {
             (*pp)[i] = 0;
@@ -131,7 +130,7 @@ char cSTETerrainView3D_0075C0C0::StaticInit()
     }
     DAT_00b4c704_0075C0C0->f5(0x912220f, &DAT_00b4c7b4_0075C0C0);
     {
-        void** nd = (void**)FUN_0090cf54_0075C0C0(0x10);
+        void** nd = (void**)RZSTLAlloc(0x10);
         nd[0] = nd; nd[1] = nd;
         TmpList_0075C0C0 l;
         l.head = nd;
@@ -146,7 +145,7 @@ char cSTETerrainView3D_0075C0C0::StaticInit()
             DAT_00b4c7e0_0075C0C0.grow(e, 0x100 - n, l);
         }
         l.clear();
-        FUN_0090cf63_0075C0C0(nd);
+        RZSTLFree(nd);
     }
     DAT_00b4c7ec_0075C0C0.resize(0x100, 0);
     DAT_00b4c740_0075C0C0 = 1;

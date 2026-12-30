@@ -21,13 +21,12 @@ struct Oc42A_0042A420 {
     virtual void GetPos(float *o);
 };
 struct Gg42A_0042A420 { V4 V4 V4 V1 V1 virtual void GetValues(unsigned id, Ky42A_0042A420 *out); };   // slot 14
-extern "C" void *FUN_005e55e0_0042A420(unsigned n);
 extern "C" int DAT_00a84b44_0042A420;
 extern "C" int DAT_00a84b2c_0042A420;
 struct Fl42A_0042A420 { V1 virtual void AddRef(); virtual void Release(); void Ctor(); };
 __forceinline Fl42A_0042A420 *NewFilter42A_0042A420()
 {
-    Fl42A_0042A420 *mf = (Fl42A_0042A420 *)FUN_005e55e0_0042A420(0x10);
+    Fl42A_0042A420 *mf = (Fl42A_0042A420 *)operator new(0x10);
     if (mf)
     {
         mf->Ctor();
@@ -55,7 +54,7 @@ extern "C" Al42A_0042A420 *DAT_00b207e4_0042A420;
 extern "C" Ci42A_0042A420 *DAT_00b43cec_0042A420;
 extern "C" Sv42A_0042A420 *FUN_008793ec_0042A420();
 extern "C" void FUN_005e9500_0042A420(Ky42A_0042A420 *t, Vu42A_0042A420 *v);
-extern "C" void FUN_0090cf63_0042A420(void *p);
+void RZSTLFree(void *);
 struct Ow42A_0042A420 {
     char pad_0x0[0xc4];
     int mc4;
@@ -94,7 +93,7 @@ void Ow42A_0042A420::Rebuild()
         Fl42A_0042A420 *f = NewFilter42A_0042A420();
         if (f) f->AddRef();
         if (!m1e8) {
-            void *mem = FUN_005e55e0_0042A420(0xc);
+            void *mem = operator new(0xc);
             m1e8 = mem ? ((Mp42A_0042A420 *)mem)->Ctor() : 0;
         } else {
             m1e8->clear();
@@ -132,7 +131,7 @@ void Ow42A_0042A420::Rebuild()
             lst.Clear();
         }
         if (f) f->Release();
-        if (v.b) FUN_0090cf63_0042A420(v.b);
+        if (v.b) RZSTLFree(v.b);
     }
     lst.Dtor();
 }
