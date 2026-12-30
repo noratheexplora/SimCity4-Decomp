@@ -1,8 +1,6 @@
 //@@block 008B51A0
 typedef unsigned int uint32_t;
-#define FLD_008B51A0(t, o) (*(t *)((char *)this + (o)))
 
-template <class T> struct W_prmw_008B51A0 { T v; W_prmw_008B51A0() {} W_prmw_008B51A0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_008B51A0 &operator=(T x) { v = x; return *this; } };
 template <int N> struct Idx_008B51A0 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B51A0<N>) = 0; };
 template <> struct Fill<0> {};
@@ -10,7 +8,7 @@ template <> struct Fill<0> {};
 struct lua_State_008B51A0 { char pad0[0x10]; void *l_G; char pad1[0x2e - 0x14]; unsigned short nCcalls; };
 typedef int (*lua_CFunction)(lua_State_008B51A0 *L);
 
-struct sDbgCtx_008B51A0 { char pad[0x49]; char flag; char pad2[2]; W_prmw_008B51A0<int> line; };
+struct sDbgCtx_008B51A0 { char pad[0x49]; char flag; char pad2[2]; int line; };
 
 // cSCLua_008B51A0 slots (see LuaThreads.cpp)
 class cSCLua_008B51A0 : public Fill<4>
@@ -72,6 +70,8 @@ struct sBpC_008B51A0 { char pad[0x20]; cSubIf_008B51A0 sub; };
 
 struct Obj15_008B51A0
 {
+	char pad_0x00[0x3c];
+	cDbgMap_008B51A0 infoByKey;   // 0x3c
 	sBp_008B51A0 *Fn8B42C0_008B51A0(sInfo_008B51A0 *info, uint32_t a, uint32_t b, bool create, char *p);
 	void Fn8B1B80_008B51A0(sInfo_008B51A0 *info, uint32_t a, uint32_t b, char *p);
 	unsigned char Post8AEC60_008B51A0(uint32_t key);
@@ -90,7 +90,7 @@ struct Obj15_008B51A0
 bool Obj15_008B51A0::fn8B51A0(int key, uint32_t a, uint32_t b, uint32_t x)
 {
     unsigned kk = key;
-    cDbgMap_008B51A0 *m = &FLD_008B51A0(cDbgMap_008B51A0, 0x3c);
+    cDbgMap_008B51A0 *m = &infoByKey;
     cMapIt_008B51A0 it = m->find(kk);
     if (it.node != (cMapNode_008B51A0 *)m->header)
     {

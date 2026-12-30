@@ -69,17 +69,18 @@ public:
 	virtual bool m4c(unsigned v);
 };
 
-struct SubZ_009999BA
+class cWinBase_009999BA : public cIParent_009999BA { char pad_0x04[0xd4]; };
+class cICreator_009999BA { public: virtual bool f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r) = 0; };
+class SubZ_009999BA : public cWinBase_009999BA, public cICreator_009999BA
 {
-	char pad_0xad[0xd8];
-	bool f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r);
+public:
+	virtual bool f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r);
 };
 
 #pragma code_seg(".text$009999BA")
 bool SubZ_009999BA::f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r)
 {
-	cIParent_009999BA *w = (cIParent_009999BA *)((char *)this - 0xd8);
-	if (w->m4c(a))
+	if (m4c(a))
 		return false;
 	cIObjZ_009999BA *obj;
 	if (GZCOM()->GetClassObject(0xc2afa76e, 0xc2afa76f, (void **)&obj))
@@ -95,9 +96,9 @@ bool SubZ_009999BA::f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r)
 		obj->m20(y);
 		obj->m48(b);
 		obj->m30(c);
-		if (!w->m38(win))
+		if (!m38(win))
 		{
-			w->m18()->m5c(win);
+			m18()->m5c(win);
 			obj->Release();
 			obj = 0;
 			return false;

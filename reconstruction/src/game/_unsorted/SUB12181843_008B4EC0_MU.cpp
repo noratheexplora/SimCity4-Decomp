@@ -1,5 +1,4 @@
 typedef unsigned int uint32_t;
-#define FLD_008B4EC0(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx_008B4EC0 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B4EC0<N>) = 0; };
@@ -67,6 +66,8 @@ struct cOutIf_008B4EC0 { virtual void v0_008B4EC0(); virtual void v1_008B4EC0();
 
 struct Obj15_008B4EC0
 {
+	char pad_0x00[0x3c];
+	cDbgMap_008B4EC0 infoByKey;   // 0x3c
 	sBp_008B4EC0 *Fn8B42C0_008B4EC0(sInfo_008B4EC0 *info, uint32_t a, uint32_t b, bool create, char *p);
 	void Fn8B1B80_008B4EC0(sInfo_008B4EC0 *info, uint32_t a, uint32_t b, char *p);
 	void Post8AEC60_008B4EC0(uint32_t key);
@@ -82,7 +83,7 @@ struct Obj15_008B4EC0
 #pragma code_seg(".text$008B4EC0")
 bool Obj15_008B4EC0::fn8B4EC0(int key, uint32_t a, uint32_t b, bool v)
 {
-	cDbgMap_008B4EC0 *m = &FLD_008B4EC0(cDbgMap_008B4EC0, 0x3c);
+	cDbgMap_008B4EC0 *m = &infoByKey;
 	sInfo_008B4EC0 *info;
 	{
 		int k = key;

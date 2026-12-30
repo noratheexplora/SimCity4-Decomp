@@ -1,5 +1,5 @@
 // flags: o1
-// Secondary-interface methods of a window-like object (this = sub-object at +0x4C; offsets only).
+// Method of the second base class of a window-like object (offsets only).
 #include "gzcom.h"
 #pragma optimize("ty", on)
 
@@ -29,41 +29,40 @@ struct Ref_00991B10
 	operator cIGZUnknown *() const { return p; }
 };
 
-// layout seen from the primary object; the methods below are called on the sub-object at +0x4C
-struct FullW_00991B10
+struct FirstW_00991B10
 {
 	virtual bool m0_00991B10();
 	char pad[0x14 - 4];
 	RectL_00991B10 r14;
-	char pad2[0x54 - 0x24];
-	RectL_00991B10 r54;
-	RectL_00991B10 r64;
-	char pad3[0x84 - 0x74];
-	cIGZUnknown *p84;
+	char pad2[0x4c - 0x24];
 };
-struct SubW_00991B10
+struct SecondW_00991B10
 {
-	char pad[0x2c];
-	Painter_00991B10 *p2c;
-	char pad2[8];
-	Ref_00991B10 m38;
+	virtual bool f991B10(const RectL_00991B10 *r) = 0;
 	cIGZUnknown *GetRef_00991B10();
-	bool f991B10(const RectL_00991B10 *r);
 	bool f9918B0_00991B10();
 };
-
-
+struct FullW_00991B10 : FirstW_00991B10, SecondW_00991B10
+{
+	char pad3[4];
+	RectL_00991B10 r54;
+	RectL_00991B10 r64;
+	char pad4[4];
+	Painter_00991B10 *p78;
+	char pad5[8];
+	Ref_00991B10 p84;
+	virtual bool f991B10(const RectL_00991B10 *r);
+};
 
 #pragma code_seg(".text$00991B10")
-bool SubW_00991B10::f991B10(const RectL_00991B10 *r)
+bool FullW_00991B10::f991B10(const RectL_00991B10 *r)
 {
-	FullW_00991B10 *f = (FullW_00991B10 *)((char *)this - 0x4c);
-	f->r54 = *r;
-	f->r14.r = r->r - r->l;
-	f->r14.b = r->b - r->t;
-	f->r64 = f->r14;
+	r54 = *r;
+	r14.r = r->r - r->l;
+	r14.b = r->b - r->t;
+	r64 = r14;
 	cIGZUnknown *o = 0;
-	cIGZUnknown *q = f->p84;
+	cIGZUnknown *q = p84;
 	if (q)
 	{
 		if (q->QueryInterface(0xab300b2b, (void **)&o))

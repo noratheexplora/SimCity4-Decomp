@@ -125,16 +125,20 @@ struct sCommandEntry_008B6A00 { int key; cRZString a; cRZString b; sCommandEntry
 typedef std::hash_map<unsigned, int> IndexMap_008B6A00;
 // 0x8B69A0: resize with a default entry
 struct cEntryVector_008B6A00 { void Resize(unsigned count); };
-struct cGZLua5CommandGenerator_008B6A00
+struct cBase0_008B6A00 { virtual void vfn_0x0(); };
+struct cBase4_008B6A00 { virtual void vfn_0x0(); };
+struct cBase8_008B6A00 { virtual bool RegisterCommand(int key, cIGZString *a, cIGZString *b) = 0; };
+struct cBaseC_008B6A00 { virtual void vfn_0x0(); };
+// the offsets are those from the third base class
+struct cGZLua5CommandGenerator_008B6A00 : cBase0_008B6A00, cBase4_008B6A00, cBase8_008B6A00, cBaseC_008B6A00
 {
-	void *vtable; void *vtable2;
 	cSCLua_008B6A00 *win;                     // +8
 	std::vector<sCommandEntry_008B6A00> entries;     // +0xc
 	std::list<int> freeList;         // +0x18
 	IndexMap_008B6A00 indexByKey;             // +0x1c
 	char pad_0x30[0x3c - 0x1c - sizeof(IndexMap_008B6A00)];
 	cRZString name;                  // +0x3c
-	bool RegisterCommand(int key, cIGZString *a, cIGZString *b);
+	virtual bool RegisterCommand(int key, cIGZString *a, cIGZString *b);
 };
 #pragma code_seg(".text$008B6A00")
 bool cGZLua5CommandGenerator_008B6A00::RegisterCommand(int key, cIGZString *a, cIGZString *b)
@@ -179,8 +183,7 @@ bool cGZLua5CommandGenerator_008B6A00::RegisterCommand(int key, cIGZString *a, c
 			w->PushString(e->a.ToChar());
 		}
 		win->PushNumber((double)idx);
-		// TODO(layout): this interface is the subobject at +8 of the full generator object
-		win->PushLightUserData((char *)this - 8);
+		win->PushLightUserData(this);
 		win->PushLightUserData(win);
 		win->PushCClosure((lua_CFunction)0x8b5b70, 3);
 		win->RawSet(-3);

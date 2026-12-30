@@ -2,8 +2,6 @@
 // Message handlers (DoMessage overrides) of two GUI classes (offsets only).
 #include "gzcom.h"
 
-#define AT(t, o) ((t *)((char *)this + (o)))
-
 template <int N> struct Idx_00994992 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00994992<N>) = 0; };
 template <> struct Fill<0> {};
@@ -21,27 +19,32 @@ struct OwnerF_00994992 : Fill<0x3c / 4>
 
 struct SubF_00994992
 {
-	char pad_0xad[0x144];
-	Hnd_00994992 *p144;
+	virtual bool DoMessage(Msg_00994992 &r) = 0;
 	bool DoMessageX_00994992(Msg_00994992 &m);   // cGZWin::DoMessage (0x99CCF0)
-	bool DoMessage(Msg_00994992 &r);
+};
+
+struct WinF_00994992 : OwnerF_00994992, SubF_00994992
+{
+	char pad_0x08[0x140];
+	Hnd_00994992 *p148;
+	virtual bool DoMessage(Msg_00994992 &r);
 };
 
 #pragma code_seg(".text$00994992")
-bool SubF_00994992::DoMessage(Msg_00994992 &r)
+bool WinF_00994992::DoMessage(Msg_00994992 &r)
 {
 	switch (r.type) {
 	case 4: {
-		Hnd_00994992 *h = p144;
+		Hnd_00994992 *h = p148;
 		if (h)
 			return h->m0c(&r);
 		break;
 	}
 	case 0x2ac44ed8:
-		((OwnerF_00994992 *)((char *)this - 4))->m3c(r.a4);
+		m3c(r.a4);
 		break;
 	case 0x2ac44ef0:
-		((OwnerF_00994992 *)((char *)this - 4))->m40(r.a4);
+		m40(r.a4);
 		break;
 	}
 	return DoMessageX_00994992(r);

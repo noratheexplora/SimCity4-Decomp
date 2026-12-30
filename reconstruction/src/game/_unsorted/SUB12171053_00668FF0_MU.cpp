@@ -16,9 +16,7 @@ struct Sec_8FF0_00668FF0 {
     virtual void b0_00668FF0(); virtual void b1_00668FF0(); virtual void b2_00668FF0(); virtual void b3_00668FF0();
     virtual void b4_00668FF0(); virtual void b5_00668FF0(); virtual void b6_00668FF0(); virtual void b7_00668FF0();
     virtual bool Check(Obj_8FF0_00668FF0 *p);
-    char pad[0x24 - 4];
-    Map_8FF0_00668FF0 m24;
-    bool F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out);
+    virtual bool F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out) = 0;
 };
 struct Outer_8FF0_00668FF0 {
     virtual void c0_00668FF0(); virtual void c1_00668FF0(); virtual void c2_00668FF0(); virtual void c3_00668FF0();
@@ -27,8 +25,13 @@ struct Outer_8FF0_00668FF0 {
     virtual void c12_00668FF0(); virtual void c13_00668FF0(); virtual bool Add(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 *l);
     char p[0x1c - 4];
 };
+struct Whole_8FF0_00668FF0 : Outer_8FF0_00668FF0, Sec_8FF0_00668FF0 {
+    char pad[0x24 - 4];
+    Map_8FF0_00668FF0 m40;
+    virtual bool F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out);
+};
 #pragma code_seg(".text$00668FF0")
-bool Sec_8FF0_00668FF0::F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out)
+bool Whole_8FF0_00668FF0::F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out)
 {
     if (!out || !p)
     {
@@ -45,12 +48,12 @@ bool Sec_8FF0_00668FF0::F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out)
             *out = new List_8FF0_00668FF0;
             (*out)->AddRef();
 
-            (*out)->Set(m24[p->Key()].b.p);
+            (*out)->Set(m40[p->Key()].b.p);
             return true;
         }
         *out = new List_8FF0_00668FF0;
         (*out)->AddRef();
-        if (((Outer_8FF0_00668FF0 *)((char *)this - sizeof(Outer_8FF0_00668FF0)))->Add(p, *out))
+        if (Add(p, *out))
         {
             return true;
         }
@@ -59,7 +62,7 @@ bool Sec_8FF0_00668FF0::F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out)
     }
     *out = new List_8FF0_00668FF0;
     (*out)->AddRef();
-    if (((Outer_8FF0_00668FF0 *)((char *)this - sizeof(Outer_8FF0_00668FF0)))->Add(p, *out))
+    if (Add(p, *out))
     {
         return true;
     }

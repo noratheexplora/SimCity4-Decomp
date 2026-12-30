@@ -37,15 +37,17 @@ void* __cdecl G20NewArray_006DB620(unsigned);
 inline void* RC689_006DB620::operator new(unsigned n) { return G20NewArray_006DB620(n); }
 bool __cdecl ReadRect_006DB620(cIGZIStream_006DB620*, RC689_006DB620*);
 template <class T> __forceinline void Alloc689_006DB620(T*& p, unsigned n) { if (!p) p = (T*)G20NewArray_006DB620(n * sizeof(T)); }
-struct Owner689_006DB620 { void ReadEntry(cIGZIStream_006DB620*, D689_006DB620*); };
-struct C689_006DB620 {
-    char _a[5]; bool x5; char _b[0x28 - 6]; long x28, x2c; char _c[0x80 - 0x30];
+struct Owner689_006DB620 { virtual void vfn_0x0(); int x4; void ReadEntry(cIGZIStream_006DB620*, D689_006DB620*); };
+struct Serializable_006DB620 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual bool Read(cIGZIStream_006DB620* s) = 0; };
+// the names of the members give their offset from the second base class
+struct C689_006DB620 : Owner689_006DB620, Serializable_006DB620 {
+    char _a[1]; bool x5; char _b[0x28 - 6]; long x28, x2c; char _c[0x80 - 0x30];
     unsigned char* x80; unsigned long x84, x88; long* x8c; long x90; long x94; unsigned long x98; long x9c;
     char _d[0xb4 - 0xa0];
     std::list<D689_006DB620> xb4; unsigned long xb8; char _e[0x108 - 0xbc];
     __int64 x108, x110, x118, x120, x128; char _p130[8]; D689_006DB620* x138; RC689_006DB620* x13c; __int64 x140; char _f[0x168 - 0x148];
     std::list<long> x168; unsigned long x16c, x170, x174; char _g[0x190 - 0x178]; unsigned long x190;
-    bool Read(cIGZIStream_006DB620* s);
+    virtual bool Read(cIGZIStream_006DB620* s);
 };
 #pragma code_seg(".text$006DB620")
 bool C689_006DB620::Read(cIGZIStream_006DB620* s)
@@ -81,13 +83,13 @@ bool C689_006DB620::Read(cIGZIStream_006DB620* s)
     {
         d.x24 = 0;
         d.x28 = false;
-        ((Owner689_006DB620*)((char*)this - 8))->ReadEntry(s, &d);
+        ReadEntry(s, &d);
         xb4.push_back(d);
     }
     {
         sel.x24 = 0;
         sel.x2c = 0;
-        ((Owner689_006DB620*)((char*)this - 8))->ReadEntry(s, &sel);
+        ReadEntry(s, &sel);
         std::list<D689_006DB620>::iterator end = xb4.end();
         std::list<D689_006DB620>::iterator it = xb4.begin();
         IRef_006DB620* id = sel.x2c;
