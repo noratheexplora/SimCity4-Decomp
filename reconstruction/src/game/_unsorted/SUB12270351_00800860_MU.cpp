@@ -5,7 +5,7 @@ class cIGZPersistDBSerialRecord_00800860;
 
 struct tFSHFrameInfo_00800860                                 // filled in by 0x00808D70
 {
-	uint32_t code;
+	uint32_t formatCode;
 	uint32_t width, height;
 	uint32_t id;
 	bool field_0x10;
@@ -15,7 +15,7 @@ struct tFSHFrameInfo_00800860                                 // filled in by 0x
 };
 struct tFSHPaletteInfo_00800860                               // filled in by 0x00808DE0
 {
-	uint32_t code;
+	uint32_t formatCode;
 	uint32_t width, height;
 	uint32_t entryCount;
 	void *entries;
@@ -34,7 +34,7 @@ public:
 	bool SelectFrame(uint32_t frame);                              // 0x00808CE0
 	bool GetFrameInfo(tFSHFrameInfo_00800860 *info) const;                  // 0x00808D70
 	bool GetPaletteInfo(tFSHPaletteInfo_00800860 *info) const;              // 0x00808DE0
-	uint32_t GetHalfBytesPerPixel(uint32_t code) const;            // 0x00808E40
+	uint32_t GetHalfBytesPerPixel(uint32_t formatCode) const;            // 0x00808E40
 	bool Read(cIGZPersistDBSerialRecord_00800860 *record);                  // 0x00808F00
 	bool ReadUnpacked(cIGZPersistDBSerialRecord_00800860 *record);          // 0x00808FD0
 
@@ -105,7 +105,7 @@ bool cS3DFSHTextureFactory_00800860::SerialRead(cIGZPersistResource_00800860 &re
 	if (!GetTextureFormat_00800860(&first, &palette, &texture.description))
 		return false;
 	// the formats 0x60 to 0x62 are stored in blocks of 4 x 4 pixels
-	bool blockCompressed = first.code >= 0x60 && first.code <= 0x62;
+	bool blockCompressed = first.formatCode >= 0x60 && first.formatCode <= 0x62;
 	int minimumSize = 1;
 	if (blockCompressed)
 		minimumSize = 4;
@@ -126,11 +126,11 @@ bool cS3DFSHTextureFactory_00800860::SerialRead(cIGZPersistResource_00800860 &re
 	{
 		file.SelectFrame(i);
 		file.GetFrameInfo(&info);
-		if (info.height != first.height || info.code != first.code || info.extraMipLevels != first.extraMipLevels)
+		if (info.height != first.height || info.formatCode != first.formatCode || info.extraMipLevels != first.extraMipLevels)
 			return false;
 	}
 	uint8_t **levels = new uint8_t *[mipLevels * frameCount];
-	int frameSize = file.GetHalfBytesPerPixel(first.code) * texture.description.height * texture.description.width / 2;
+	int frameSize = file.GetHalfBytesPerPixel(first.formatCode) * texture.description.height * texture.description.width / 2;
 	for (uint32_t frame = 0; frame < frameCount; frame++)
 	{
 		texture.file.SelectFrame(frame);

@@ -192,20 +192,20 @@ int ClipFlat_008E3170(const sPrimitive_008E3170 *primitive, u8_008E3170 *vertexC
 		{
 			BEGIN_PASS_008E3170(kClipBottom)
 			INTERPOLATE_008E3170(y, x, gClipBottom_008E3170)
-			u8_008E3170 code = (codes[i] & ~(kClipTop | kClipLeft | kClipRight)) | kClipBottom;
-			outCodes[out] = code;
-			if (vertex->x < gClipLeft_008E3170) outCodes[out] = code | kClipLeft;
-			else if (vertex->x > gClipRight_008E3170) outCodes[out] = code | kClipRight;
+			u8_008E3170 clipCode = (codes[i] & ~(kClipTop | kClipLeft | kClipRight)) | kClipBottom;
+			outCodes[out] = clipCode;
+			if (vertex->x < gClipLeft_008E3170) outCodes[out] = clipCode | kClipLeft;
+			else if (vertex->x > gClipRight_008E3170) outCodes[out] = clipCode | kClipRight;
 			END_PASS
 		}
 		if (mask & kClipTop)
 		{
 			BEGIN_PASS_008E3170(kClipTop)
 			INTERPOLATE_008E3170(y, x, gClipTop_008E3170)
-			u8_008E3170 code = (codes[i] & ~(kClipBottom | kClipLeft | kClipRight)) | kClipTop;
-			outCodes[out] = code;
-			if (vertex->x < gClipLeft_008E3170) outCodes[out] = code | kClipLeft;
-			else if (vertex->x > gClipRight_008E3170) outCodes[out] = code | kClipRight;
+			u8_008E3170 clipCode = (codes[i] & ~(kClipBottom | kClipLeft | kClipRight)) | kClipTop;
+			outCodes[out] = clipCode;
+			if (vertex->x < gClipLeft_008E3170) outCodes[out] = clipCode | kClipLeft;
+			else if (vertex->x > gClipRight_008E3170) outCodes[out] = clipCode | kClipRight;
 			END_PASS
 		}
 		UPDATE_MASK

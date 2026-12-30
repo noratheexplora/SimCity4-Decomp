@@ -51,9 +51,9 @@ uint32_t cGZFontFace_00898EB2::LookupGlyph(uint32_t id)
 			}
 		}
 	}
-	char code[16];
-	sprintf(code, gGlyphFmt_00898EB2, id & 0xffff);
-	int ch = T2K_FindName_00898EB2(t2k, code, &err);
+	char glyphName[16];
+	sprintf(glyphName, gGlyphFmt_00898EB2, id & 0xffff);
+	int ch = T2K_FindName_00898EB2(t2k, glyphName, &err);
 	if (ch)
 	{
 		uint32_t glyph = T2K_GetGlyphIndex_00898EB2(t2k, ch, &err);

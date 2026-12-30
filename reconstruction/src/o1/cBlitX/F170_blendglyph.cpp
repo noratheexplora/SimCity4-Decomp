@@ -34,7 +34,7 @@ struct sEntry
 	const unsigned char *bits;   // +0x10
 	int stride;                  // +0x14
 	int w, h;                    // +0x18, +0x1c
-	unsigned code;               // +0x20
+	unsigned charCode;               // +0x20
 };
 
 
@@ -239,8 +239,8 @@ bool cBlitX::DrawEntries(int a1, cSurfX *surf, sEntry *e, int n, int p5, int p6,
 		{
 			sr.r = e->w;
 			sr.b = e->h;
-			if (e->code >= 0x20)
-				Blit(a1, surf, &e->dst, e->code, e->bits, &sr, e->stride, p5, (const unsigned *)p6, (const sRect4 *)p7);
+			if (e->charCode >= 0x20)
+				Blit(a1, surf, &e->dst, e->charCode, e->bits, &sr, e->stride, p5, (const unsigned *)p6, (const sRect4 *)p7);
 			e++;
 		} while (--cnt);
 	}

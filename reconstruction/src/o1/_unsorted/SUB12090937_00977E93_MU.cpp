@@ -17,7 +17,7 @@ struct cUnkS_00977E93 { virtual bool QI_00977E93(uint32_t, void **) = 0; virtual
 
 struct sPixFmt_00977E93
 {
-	uint32_t code;
+	uint32_t formatCode;
 	uint32_t bits;
 	sPixFmt_00977E93(uint32_t c);   // 0x0044A490
 };
@@ -82,7 +82,7 @@ bool __stdcall SaveSurface_00977E93(cSurface_00977E93 *surf, cStreamW_00977E93 *
     uint32_t total = bytesPP * h * w;
     uint32_t outSize = total;
     char fmtTmp[4];
-    uint32_t fmtCode = surf->GetFormat(fmtTmp)->code;
+    uint32_t fmtCode = surf->GetFormat(fmtTmp)->formatCode;
     uint32_t row = bytesPP * w;
     uint8_t **src;
     bool ok;
@@ -108,8 +108,7 @@ bool __stdcall SaveSurface_00977E93(cSurface_00977E93 *surf, cStreamW_00977E93 *
     if (compress)
     {
         cbuf = (uint8_t *)RZNew_00977E93(total * 15 / 10 + 0x400);
-        const uint8_t * a_231 = *src;
-        if (((sCodec_00977E93 *)&compress)->Compress(a_231, total, cbuf, &outSize))
+        if (((sCodec_00977E93 *)&compress)->Compress(*src, total, cbuf, &outSize))
         {
             src = &cbuf;
         }

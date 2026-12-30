@@ -1,3 +1,4 @@
+#include "cRZAutoRefCount.h"
 template <int N> struct Idx_007637F0 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_007637F0<N>) = 0; };
 template <> struct Fill<0> {};
@@ -10,7 +11,7 @@ struct Mgr_007637F0 : Mgr1_007637F0 {
 struct Ent_007637F0 { unsigned id; int p[3]; int v; int pad; unsigned __int64 t; char flag; char pad_0xad2[7]; };
 extern Ent_007637F0 g_tab_007637F0[7];
 extern const float K_007637F0;
-struct W { char pad[0x14]; Mgr_007637F0 *mgr; char pad_0xad1[8]; unsigned __int64 base; void F(); };
+struct W { char pad[0x14]; cRZAutoRefCount<Mgr_007637F0> mgr; char pad_0xad1[8]; unsigned __int64 base; void F(); };
 #pragma code_seg(".text$007637F0")
 void W::F()
 {
@@ -33,8 +34,7 @@ void W::F()
     sum += base;
     if (mgr)
     {
-        Mgr_007637F0 * c_38 = mgr;
-        c_38->A(sum);
+        mgr->A(sum);
         mgr->B(sum * 12);
     }
 }

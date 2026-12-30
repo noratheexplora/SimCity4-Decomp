@@ -14,9 +14,7 @@ void E5Fn_0062E690(E5Rec_0062E690* g, int rows, int cols, float base, int mode)
     float y0;
     long n;
     float s;
-    E5Rec_0062E690* c_454 = g;
-    E5Rec_0062E690* c_453 = c_454;
-    E5Rec_0062E690* r0 = c_453;
+    E5Rec_0062E690* r0 = g;
     E5Rec_0062E690* ra = &g[cols];
     float fdx = (float)(int)(ra->x - r0->x);
     {

@@ -224,15 +224,15 @@ public:
 	bool on_button_activated_0078BCA0(cIGZWin* w, uint32_t id);                              // 0x0078B120
 	bool on_init_0078BCA0(cIGZWin* w);                                                       // 0x007876B0
 	bool on_shutdown_0078BCA0(cIGZWin* w);                                                   // 0x0077E440
-	bool DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, uint32_t id, int data);
+	bool DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t notifyCode, uint32_t id, int data);
 };
 #pragma code_seg(".text$0078BCA0")
-bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, uint32_t id, int data)
+bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t notifyCode, uint32_t id, int data)
 {
 	switch (msg)
 	{
 	case 5:
-		switch (code)
+		switch (notifyCode)
 		{
 		case 0xd:
 		case 0x73:
@@ -249,7 +249,7 @@ bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t
 		}
 		break;
 	case 3:
-		switch (code)
+		switch (notifyCode)
 		{
 		case 0xe8711255:
 			for (uint32_t i = 0; i < rows.size(); ++i)

@@ -54,8 +54,7 @@ static __declspec(noinline) int FUN_005e9ca0_005E9CA0(Occ_005E9CA0* o)
             bool p2 = false;
             FUN_005fd390_005E9CA0(ph, 0xcaa45671, &p2);
             bool p3 = false;
-            PH_005E9CA0* c_332 = ph;
-            FUN_005fd390_005E9CA0(c_332, 0xcaa45670, &p3);
+            FUN_005fd390_005E9CA0(ph, 0xcaa45670, &p3);
             if (p1)
             {
                 lvl = 3;

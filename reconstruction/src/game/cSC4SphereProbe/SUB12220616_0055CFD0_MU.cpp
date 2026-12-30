@@ -168,9 +168,9 @@ bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector
             float distance = toCenter.Length();
             if (distance > 1e-5f)
             {
-                cS3DVector3 c_175 = toCenter;
-                toCenter.Scale(DAT_00b0a0e8 / distance);
-                if (direction.Dot(toCenter.x, toCenter.y, toCenter.z) >= minCosine)
+                cS3DVector3 facing = toCenter;
+                facing.Scale(DAT_00b0a0e8 / distance);
+                if (direction.Dot(facing.x, facing.y, facing.z) >= minCosine)
                 {
                     found = true;
                 }

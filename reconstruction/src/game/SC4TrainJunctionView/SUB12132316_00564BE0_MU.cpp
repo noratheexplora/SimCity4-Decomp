@@ -53,9 +53,10 @@ struct G457A_00564BE0 {
     char pad_u1[0x10]; char x10[8]; float x18; int x1c, x20, x24, x28; char pad_0x2c[0x18]; G457X_00564BE0* x44; G457X_00564BE0* x48;
     int** FUN_00564a60(G457Key_00564BE0, uint, G457OccMgr_00564BE0*, int, int);
     void FUN_005637e0(void*, void*, G457Key_00564BE0, uint, G457OccMgr_00564BE0*, int, uint);
+    void FUN_00564be0(G457Rnd_00564BE0* r, int a, int b, G457Owner_00564BE0* o, uint n, uint** v, ushort idx);
 };
 #pragma code_seg(".text$00564BE0")
-void __fastcall FUN_00564be0_00564BE0(G457A_00564BE0* self, int, G457Rnd_00564BE0* r, int a, int b, G457Owner_00564BE0* o, uint n, uint** v, ushort idx)
+void G457A_00564BE0::FUN_00564be0(G457Rnd_00564BE0* r, int a, int b, G457Owner_00564BE0* o, uint n, uint** v, ushort idx)
 {
     char flag;
     G457OccMgr_00564BE0* m = o->GetOccMgr();
@@ -69,13 +70,13 @@ void __fastcall FUN_00564be0_00564BE0(G457A_00564BE0* self, int, G457Rnd_00564BE
         vec.y = g457_zero_00564BE0;
         vec.z = g457_zero_00564BE0;
         flag = 0;
-        if (a == self->x24 && b == self->x28)
+        if (a == x24 && b == x28)
         {
             f1 = 0.7f;
             f2 = 0.8f;
             flag = 1;
         }
-        else if (a == self->x1c && b == self->x20)
+        else if (a == x1c && b == x20)
         {
             f1 = 0.7f;
             f2 = 0.8f;
@@ -92,7 +93,7 @@ void __fastcall FUN_00564be0_00564BE0(G457A_00564BE0* self, int, G457Rnd_00564BE
         loc = *lp;
         r->ResetModelViewTransform();
         r->ResetTransparency();
-        r->SetRenderState(self->x10);
+        r->SetRenderState(x10);
         r->SetTransparency(f1);
         G457Key_00564BE0 k;
         int** p;
@@ -105,11 +106,11 @@ void __fastcall FUN_00564be0_00564BE0(G457A_00564BE0* self, int, G457Rnd_00564BE
                 if (e != 0)
                 {
                     k.c = (char)(id >> 8);
-                    p = self->FUN_00564a60(k, id, m, e, 0);
+                    p = FUN_00564a60(k, id, m, e, 0);
                     if (p != 0)
                     {
-                        self->FUN_005637e0(&out, &vec, k, id, m, e, id);
-                        self->x18 = self->x18 + 0.01f;
+                        FUN_005637e0(&out, &vec, k, id, m, e, id);
+                        x18 = x18 + 0.01f;
                         r->SetTexture(**p, 0);
                         r->DrawPrims(6, 2, 4, &out);
                     }
@@ -122,24 +123,24 @@ void __fastcall FUN_00564be0_00564BE0(G457A_00564BE0* self, int, G457Rnd_00564BE
         if (e != 0)
         {
             k.c = (char)(id >> 8);
-            p = self->FUN_00564a60(k, id, m, e, 1);
+            p = FUN_00564a60(k, id, m, e, 1);
             if (p)
             {
-                self->FUN_005637e0(&out, &vec, k, id, m, e, id);
-                self->x18 = self->x18 + 0.01f;
+                FUN_005637e0(&out, &vec, k, id, m, e, id);
+                x18 = x18 + 0.01f;
                 r->SetTexture(**p, 0);
                 r->DrawPrims(6, 2, 4, &out);
             }
         }
     }
     {
-        G457X_00564BE0** pp = flag ? &self->x48 : &self->x44;
+        G457X_00564BE0** pp = flag ? &x48 : &x44;
         G457X_00564BE0* t = *pp;
         if (t != 0)
         {
             t->Begin();
             G457Vec_00564BE0 pos;
-            pos.y = vec.y + self->x18 + 0.2f;
+            pos.y = vec.y + x18 + 0.2f;
             pos.x = vec.x;
             pos.z = vec.z;
             if ((id & 0xf000000) == 0x7000000)

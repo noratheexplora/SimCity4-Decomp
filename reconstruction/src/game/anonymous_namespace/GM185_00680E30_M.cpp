@@ -153,7 +153,7 @@ namespace nSCRes
 	class cParseError : public cIGZExceptionBase
 	{
 	public:
-		cParseError(int code, const char *format, ...);
+		cParseError(int errorCode, const char *format, ...);
 		cParseError(const char *format, ...);   // code 1
 		virtual const char *GetMessage() const;
 
@@ -256,8 +256,8 @@ int nSCRes::cFileParser::DoParseFile(const char *fileName, const char *directory
 				}
 				catch (const cParseError &error)
 				{
-					int code = error.mCode;
-					if (code == 2)
+					int errorCode = error.mCode;
+					if (errorCode == 2)
 					{
 						if (!(words[0] == kSilentInclude))
 							throw cParseError(3, error.GetMessage());
@@ -273,8 +273,8 @@ int nSCRes::cFileParser::DoParseFile(const char *fileName, const char *directory
 	catch (const cParseError &error)
 	{
 		file.Close();
-		int code = error.mCode;
-		throw cParseError(code, "%s at %s:%d", error.GetMessage(), name.c_str(), lineNumber);
+		int errorCode = error.mCode;
+		throw cParseError(errorCode, "%s at %s:%d", error.GetMessage(), name.c_str(), lineNumber);
 	}
 	file.Close();
 	return includedLines + lineNumber;

@@ -271,37 +271,37 @@ bool cRZWinKeyAcceleratorRes_00984587::SerialRead(cSerialStream_00984587 *stream
 			}
 		}
 		// (a copy: the binary leaves the slot of `key` alone from here on and builds the code in eax)
-		uint32_t code = key;
-		if (code == 0)
+		uint32_t keyCode = key;
+		if (keyCode == 0)
 		{
 			// a modifier key on its own
 			if (!ctrl && !shift && !alt)
 				continue;
 			if (ctrl)
 			{
-				code = 0x11;
+				keyCode = 0x11;
 				ctrl = false;
 			}
 			else if (shift)
 			{
-				code = 0x10;
+				keyCode = 0x10;
 				shift = false;
 			}
 			else
 			{
-				code = 0x12;
+				keyCode = 0x12;
 				alt = false;
 			}
 		}
 		if (up)
-			code |= 0x10000000;
+			keyCode |= 0x10000000;
 		if (ctrl)
-			code |= 0x20000;
+			keyCode |= 0x20000;
 		if (shift)
-			code |= 0x10000;
+			keyCode |= 0x10000;
 		if (alt)
-			code |= 0x40000;
-		accelerators.insert(std::pair<const uint32_t, cGZMessage>(code, message));
+			keyCode |= 0x40000;
+		accelerators.insert(std::pair<const uint32_t, cGZMessage>(keyCode, message));
 	}
 	return true;
 }

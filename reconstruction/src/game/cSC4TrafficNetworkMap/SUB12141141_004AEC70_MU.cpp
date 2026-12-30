@@ -29,7 +29,6 @@ __forceinline int FtoI745_004AEC70(float f) { FI745_004AEC70 u; u.f = f + 125829
 char Grid745_004AEC70::F(int x, int y, unsigned char idx, Out745_004AEC70 *out)
 {
     char ok;
-    Sub745_004AEC70 *c_198;
     Occ745_004AEC70 *o;
     ok = 0;
     if (x >= 0 && x < w && 0 <= y && y < h)
@@ -41,8 +40,7 @@ char Grid745_004AEC70::F(int x, int y, unsigned char idx, Out745_004AEC70 *out)
             if (s)
             {
                 ok = 1;
-                c_198 = s;
-                Info745_004AEC70 *i = c_198->f11();
+                Info745_004AEC70 *i = s->f11();
                 switch (i->kind)
                 {
                     case 3:
@@ -130,8 +128,8 @@ char Grid745_004AEC70::F(int x, int y, unsigned char idx, Out745_004AEC70 *out)
                     if ((out->f28 & DAT_00b21ca0_004AEC70) && (out->f20 & DAT_00b21c9c_004AEC70))
                     {
                         Mgr745_004AEC70 *m = DAT_00b43d68_004AEC70;
-                        int a_11 = o->f41();
-                        int a = m->f30(i->type, a_11); y = 0xffff; x = FtoI745_004AEC70((float)o->f56(a)); out->f2c[idx] = *(unsigned short *)(*(unsigned *)&x > 0xffff ? &y : &x);
+                        int occupantType = o->f41();
+                        int a = m->f30(i->type, occupantType); y = 0xffff; x = FtoI745_004AEC70((float)o->f56(a)); out->f2c[idx] = *(unsigned short *)(*(unsigned *)&x > 0xffff ? &y : &x);
                     }
                 }
             }

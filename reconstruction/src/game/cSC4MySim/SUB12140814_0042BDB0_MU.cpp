@@ -19,6 +19,7 @@ struct IUnk859_0042BDB0 { virtual void v0_0042BDB0(); virtual void AddRef(); vir
 struct AR859_0042BDB0 {
   IUnk859_0042BDB0* p;
   __forceinline AR859_0042BDB0() { p = 0; }
+  IUnk859_0042BDB0* operator->() const { return p; }
   __forceinline ~AR859_0042BDB0() { if (p) p->Release(); }
   __forceinline IUnk859_0042BDB0** AsPPObj() { if (p) { IUnk859_0042BDB0* t = p; p = 0; t->Release(); } return &p; }
 };
@@ -44,8 +45,7 @@ bool MySim859_0042BDB0::GetBitmapBuffer(IUnk859_0042BDB0** out)
         {
             return false;
         }
-        IUnk859_0042BDB0* c_25 = A.p;
-        c_25->vf4(0x20732180, B.AsPPObj());
+        A->vf4(0x20732180, B.AsPPObj());
     }
     else
     {

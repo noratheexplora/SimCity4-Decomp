@@ -45,8 +45,7 @@ __forceinline int Fl5B_005B87B0(float f)
 #pragma code_seg(".text$005B87B0")
 void Eff5B_005B87B0::Tick(float dt)
 {
-    float * c_3 = f1e8;
-    float rate = *c_3 * f1e0 * f1c4;
+    float rate = *f1e8 * f1e0 * f1c4;
     float *cv;
     if (f24->B19())
     {

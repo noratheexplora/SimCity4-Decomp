@@ -518,8 +518,8 @@ bool cGZWinCombo_009CF3C8::do_drop_down()
     li->AsIGZWin()->SetFlag(0x10000, true);
     li->SelectItem(selection, false);
     cIGZWinMgr *mgr = GetWindowManager();
-    int32_t a_17 = mgr->DoModalWin(li->AsIGZWin());
-    SetSelection_009CF3C8(a_17, true);
+    int32_t chosen = mgr->DoModalWin(li->AsIGZWin());
+    SetSelection_009CF3C8(chosen, true);
     ((cBaseLBX_009CF3C8 *)lb)->Shutdown();
     ((cBaseLBX_009CF3C8 *)lb)->Release();
     frameX = frameW + imgLeft;

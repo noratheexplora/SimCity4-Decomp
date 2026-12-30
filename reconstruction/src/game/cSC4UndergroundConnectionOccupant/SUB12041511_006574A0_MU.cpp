@@ -93,8 +93,7 @@ bool S_00657590_006574A0::F(Stream_006574A0 *s)
             p++;
         }
         while (--n);
-        float * a_7 = &m16c;
-        s->GetF32(a_7);
+        s->GetF32(&m16c);
         s->GetI32(&t);
         m174 = t;
         ReadStr_5D9FA0_006574A0(s, &m178);

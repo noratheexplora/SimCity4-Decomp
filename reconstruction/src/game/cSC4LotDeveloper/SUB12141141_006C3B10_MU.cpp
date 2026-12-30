@@ -293,9 +293,7 @@ char LotDeveloper_006C3B10::UpdateLot(Lot_006C3B10* lot)
 {
     char res = 0;
     int x, z;
-    int* a_81 = &x;
-    int* a_113 = &z;
-    lot->GetCoords(a_81, a_113);
+    lot->GetCoords(&x, &z);
     if (mb8)
     {
         lot->Touch();
@@ -429,8 +427,7 @@ char LotDeveloper_006C3B10::UpdateLot(Lot_006C3B10* lot)
     t = lot->GetUnit();
     if (t != 0)
     {
-        LotOwner_006C3B10* c_14 = t;
-        if (lot != (**c_14->GetLotsInCellRect())->first)
+        if (lot != (**t->GetLotsInCellRect())->first)
         {
             goto ret;
         }

@@ -28,7 +28,7 @@ struct TexturePtr_0048F380 {
 };
 struct ModelMaterial_0048F380 {
     char pad[0xb]; unsigned char effectLevel; char pad1[4]; uint32_t id; char pad2[0xc]; uint32_t inst; TexturePtr_0048F380 tex;
-    unsigned char b28, b29, b2a, b2b, b2c, b2d, b2e, b2f; uint32_t f30;
+    unsigned char b28, b29, b2a, b2b, b2c, b2d, b2e, b2f; float f30;
 };
 struct cIS3DMeshAndMaterial_0048F380 { V1 V1 virtual void Release(); virtual uint32_t Count(); V1 V1 virtual ModelMaterial_0048F380 *Get(uint32_t); };
 struct cISC4ModelInstance_0048F380 { virtual bool QI(uint32_t, void **); };
@@ -54,7 +54,7 @@ struct cITextureBindingFactory_0048F380 { V4 V1 V1 virtual bool GetBinding(cGZPe
 struct TextureBindingFactoryPtr_0048F380 { cITextureBindingFactory_0048F380 *p; TextureBindingFactoryPtr_0048F380() : p(0) {} ~TextureBindingFactoryPtr_0048F380(); };
 struct cIGZFramework { V4 V1 virtual bool GetClassObject(uint32_t clsid, uint32_t iid, TextureBindingFactoryPtr_0048F380 *out); };
 cIGZFramework *RZGetFramework();
-struct SimulationClock_0048F380 { char pad[0x44]; uint32_t v; };
+struct SimulationClock_0048F380 { char pad[0x44]; float v; };
 struct cISC4App_0048F380 { char pad[0x24]; SimulationClock_0048F380 *p; };
 extern cISC4App_0048F380 *DAT_00b43cc4_0048F380;
 
@@ -91,7 +91,7 @@ static __declspec(noinline) bool ClearModelEffects_0048F380(cISC4ModelInstanceSe
 static __declspec(noinline) void SetModelEffect_0048F380(cISC4ModelInstanceSet_0048F380 *r, cGZTexture_0048F380 *tex, unsigned char a, bool b)
 {
     uint32_t n = r->Count();
-    uint32_t v = DAT_00b43cc4_0048F380->p->v;
+    float v = DAT_00b43cc4_0048F380->p->v;
     if (n != 0) {
         ModelInstanceBuffer_0048F380 sb;
         cISC4ModelInstance_0048F380 **data = sb.Init(n);
@@ -159,7 +159,7 @@ static __declspec(noinline) bool ApplyModelEffect_0048F380(cISC4ModelInstanceSet
                                 it->b2c = a;
                                 it->b2d = 0;
                                 it->b2e = 0;
-                                it->f30 = 0x3f800000;
+                                it->f30 = 1.0f;
                                 if (b) {
                                     it->b28 = 2; it->b29 = 2; it->b2a = 0; it->b2b = 0;
                                 } else {

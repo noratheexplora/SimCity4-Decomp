@@ -693,7 +693,7 @@ protected:
 	uint32_t f5c;
 	uint32_t f60;
 	uint32_t f64;
-	const unsigned char *code;                       // +0x68 (start of the script)
+	const unsigned char *scriptCode;                       // +0x68 (start of the script)
 	const unsigned char *ip;                         // +0x6C
 	uint32_t f70;
 	const unsigned char *savedIp;                    // +0x74
@@ -895,7 +895,7 @@ bool cSndTrack_0093C229::Interpret()
 		cRZSysServPtrGame<cIGZServiceBB1BD9A8_0093C229, 0xBB1BD9A8, 0x1B2CE671> service;
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
-		ip = code + offset;
+		ip = scriptCode + offset;
 		break;
 	}
 	case 7:
@@ -904,7 +904,7 @@ bool cSndTrack_0093C229::Interpret()
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
 		retStack.push_front(ip);
-		ip = code + offset;
+		ip = scriptCode + offset;
 		break;
 	}
 	case 10:
@@ -1060,7 +1060,7 @@ bool cSndTrack_0093C229::Interpret()
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
 		if (cmpEq)
-			ip = code + offset;
+			ip = scriptCode + offset;
 		break;
 	}
 	case 63:
@@ -1068,7 +1068,7 @@ bool cSndTrack_0093C229::Interpret()
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
 		if (!cmpEq)
-			ip = code + offset;
+			ip = scriptCode + offset;
 		break;
 	}
 	case 64:
@@ -1076,7 +1076,7 @@ bool cSndTrack_0093C229::Interpret()
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
 		if (cmpGt && !cmpEq)
-			ip = code + offset;
+			ip = scriptCode + offset;
 		break;
 	}
 	case 65:
@@ -1084,7 +1084,7 @@ bool cSndTrack_0093C229::Interpret()
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
 		if (cmpLt && !cmpEq)
-			ip = code + offset;
+			ip = scriptCode + offset;
 		break;
 	}
 	case 66:
@@ -1092,7 +1092,7 @@ bool cSndTrack_0093C229::Interpret()
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
 		if (cmpGt || cmpEq)
-			ip = code + offset;
+			ip = scriptCode + offset;
 		break;
 	}
 	case 67:
@@ -1100,7 +1100,7 @@ bool cSndTrack_0093C229::Interpret()
 		uint32_t offset = *(const uint32_t *)ip;
 		ip += 4;
 		if (cmpLt || cmpEq)
-			ip = code + offset;
+			ip = scriptCode + offset;
 		break;
 	}
 	case 16:

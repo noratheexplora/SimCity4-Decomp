@@ -110,7 +110,7 @@ public:
 private:
 	static void GetCurrentDirectoryThread(void *client);      // 0x00816990
 	bool SendCommand(const cRZString &command);               // 0x00812290
-	bool ReadReply(int *kind, int *code);                     // 0x00813D30
+	bool ReadReply(int *kind, int *replyCode);                     // 0x00813D30
 	void Notify(uint32_t type, uint32_t data1, void *source, uint32_t data3, cRZString *text, uint32_t result, uint32_t data6);   // 0x008120E0
 
 	char pad_0x000[0x1c];
@@ -177,8 +177,8 @@ bool cGZFTPClient::GetCurrentDirectory(cRZString *directory)
 	if (result)
 	{
 		mStatus = 0x1fb;
-		int kind, code;
-		result = ReadReply(&kind, &code);
+		int kind, replyCode;
+		result = ReadReply(&kind, &replyCode);
 		if (result && kind == 2)
 		{
 			unsigned int first = mReply.find('"', 0);

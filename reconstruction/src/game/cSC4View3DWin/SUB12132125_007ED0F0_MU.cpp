@@ -106,8 +106,7 @@ void View3D_007ED0F0::Init()
     Clock24_007ED0F0(clk->f28(), clk->f34());
     Ambient_007ED0F0();
     SetWindowEnabled_007ED0F0(m18c, 0x4992046a, f30());
-    int a_14 = f34();
-    SetWindowEnabled_007ED0F0(m18c, 0xe9920494, a_14);
+    SetWindowEnabled_007ED0F0(m18c, 0xe9920494, f34());
     SimClock_007ED0F0();
     Population_007ED0F0();
     DayNight_007ED0F0();
@@ -142,12 +141,10 @@ void View3D_007ED0F0::Init()
     for (int i = 0; i < 3; i++)
     {
         Btn_007ED0F0* b;
-        void* a_11 = &b;
-        if (((Win*)((char*)this + 0xc))->Find(t[i].id, 0x89e1574c, a_11))
+        if (((Win*)((char*)this + 0xc))->Find(t[i].id, 0x89e1574c, &b))
         {
             b->SetColor((((t[i].r | 0xffffff00) << 8 | t[i].g) << 8) | t[i].b);
-            int a_441 = t[i].n;
-            b->SetIds(t[i].ids, a_441);
+            b->SetIds(t[i].ids, t[i].n);
             ((BtnF_007ED0F0*)((char*)b + 4))->f158(((Win*)((char*)this + 0xc)));
             b->Release();
         }
@@ -189,8 +186,7 @@ void View3D_007ED0F0::Init()
     {
         ((Obj_007ED0F0*)inp)->AddRef();
     }
-    Input_007ED0F0* c_438 = inp;
-    f70_007ED0F0(c_438);
+    f70_007ED0F0(inp);
     ((Win*)((char*)this + 0xc))->SetFocus();
     if (!TipShown_007ED0F0() && TipEntries_007ED0F0())
     {
@@ -203,9 +199,9 @@ void View3D_007ED0F0::Init()
         m404->Release();
         m404 = 0;
     }
-    if (c_438)
+    if (inp)
     {
-        ((Obj_007ED0F0*)c_438)->Release();
+        ((Obj_007ED0F0*)inp)->Release();
     }
 }
 #pragma code_seg()

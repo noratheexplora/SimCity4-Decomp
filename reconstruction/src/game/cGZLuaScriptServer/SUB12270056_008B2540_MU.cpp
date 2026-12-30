@@ -229,8 +229,7 @@ bool cGZLuaScriptServer_008B2540::ScriptArgSetupThreadArguments(LuaThreadData_00
     thread->PushNewTable();
     thread->PushNumber(0.0f);
     thread->PushString(data->scriptName.ToChar());
-    int a_64 = -3;
-    thread->RawSet(a_64);
+    thread->RawSet(-3);
     int count = 1;
     cRZString &commandLine = data->commandLine;
     if (commandLine.size() != 0)

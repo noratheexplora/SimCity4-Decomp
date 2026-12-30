@@ -123,15 +123,14 @@ void Q51_00516070::InitQueuePoint(Occ51_00516070 *occ)
             d18 = 0.0f;
         }
         pos = (hi_00516070 - lo) * 0.5f + lo;
-        int a_238 = (Fl51_00516070(pos.x * 0.0625f));
-        int a_170 = (Fl51_00516070(pos.z * 0.0625f));
-        if (DAT_00b43cec_00516070->GetT()->Cell(a_238, a_170))
+        int cellX = Fl51_00516070(pos.x * 0.0625f);
+        int cellZ = Fl51_00516070(pos.z * 0.0625f);
+        if (DAT_00b43cec_00516070->GetT()->Cell(cellX, cellZ))
         {
             done = 1;
         }
         else
         {
-            unsigned char c_260 = dir;
             dir = (unsigned char)((d + 1) % 4);
             ++i;
         }

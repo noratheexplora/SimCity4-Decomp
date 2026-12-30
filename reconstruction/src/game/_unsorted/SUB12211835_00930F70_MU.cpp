@@ -12,16 +12,16 @@ typedef unsigned int uint32_t;
 // (the outcode of a point)
 __forceinline int32_t OutCode_00930F70(int32_t x, int32_t y, int32_t xmin, int32_t ymin, int32_t xmax, int32_t ymax)
 {
-	int32_t code = 0;
+	int32_t outCode = 0;
 	if (x < xmin)
-		code = 4;
+		outCode = 4;
 	if (x > xmax)
-		code += 8;
+		outCode += 8;
 	if (y < ymin)
-		code++;
+		outCode++;
 	if (y > ymax)
-		code += 2;
-	return code;
+		outCode += 2;
+	return outCode;
 }
 // cl has to see this body: only then does it know that the addresses of the caller's x1..y2 do not
 // escape, and reuses their stack slots.
@@ -43,29 +43,29 @@ bool ClipLine_00930F70(int32_t *x1, int32_t *y1, int32_t *x2, int32_t *y2, int32
 			done = true;
 		else
 		{
-		int32_t code = code1 ? code1 : code2;
+		int32_t outCode = code1 ? code1 : code2;
 		int32_t x, y;
-		if (code & 1)
+		if (outCode & 1)
 		{
 			x = *x1 + (ymin - *y1) * (*x2 - *x1) / (*y2 - *y1);
 			y = ymin;
 		}
-		else if (code & 2)
+		else if (outCode & 2)
 		{
 			x = *x1 + (ymax - *y1) * (*x2 - *x1) / (*y2 - *y1);
 			y = ymax;
 		}
-		else if (code & 8)
+		else if (outCode & 8)
 		{
 			y = *y1 + (xmax - *x1) * (*y2 - *y1) / (*x2 - *x1);
 			x = xmax;
 		}
-		else if (code & 4)
+		else if (outCode & 4)
 		{
 			y = *y1 + (xmin - *x1) * (*y2 - *y1) / (*x2 - *x1);
 			x = xmin;
 		}
-		if (code == code1)
+		if (outCode == code1)
 		{
 			*x1 = x;
 			*y1 = y;
